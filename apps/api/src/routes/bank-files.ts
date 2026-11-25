@@ -38,6 +38,7 @@ import { salesMoney } from "../services/sales-quotes.ts";
 import { authenticateTenant } from "../services/tenant-auth.ts";
 import { parseInput, resourceId, uuidSchema } from "../validation.ts";
 import { approvalJson } from "./channels.ts";
+import { codeSchema, factorInput, recoveryCodeSchema } from "./platform-security.ts";
 
 type Json = Record<string, unknown>;
 
@@ -58,7 +59,9 @@ const submitSchema = z
     swift_bic: z.string().max(40),
     account_kind: z.enum(PAYOUT_ACCOUNT_KINDS),
     account_number: z.string().max(100),
-    current_password: z.string().min(1).max(1024),
+    // 两步验证（ADR 0111）：动态码和恢复码二选一
+    code: codeSchema.optional(),
+    recovery_code: recoveryCodeSchema.optional(),
   })
   .strict();
 const reviewSchema = z.object({ note: optionalNote }).strict();
@@ -232,7 +235,7 @@ export function registerBankFileRoutes(app: FastifyInstance, ctx: AppContext): v
         swiftBic: input.swift_bic,
         accountKind: input.account_kind,
         accountNumber: input.account_number,
-        currentPassword: input.current_password,
+        factor: factorInput({ code: input.code, recovery_code: input.recovery_code }, false),
       },
       request.ip,
     );

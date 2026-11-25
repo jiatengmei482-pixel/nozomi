@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3295 条：写死 3295 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3293 条：写死 3293 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 
@@ -23,7 +23,7 @@
 - [服务表现](#服务表现)（8 条）
 - [工单](#工单)（83 条）
 - [账单](#账单)（61 条）
-- [收款账户](#收款账户)（46 条）
+- [收款账户](#收款账户)（44 条）
 - [多个页面共用：区域在商品里当哪一层（area-layers.ts）](#多个页面共用区域在商品里当哪一层area-layersts)（23 条）
 - [多个页面共用：区域编辑器的地图画布（AreaMap.tsx）](#多个页面共用区域编辑器的地图画布areamaptsx)（27 条）
 - [多个页面共用：「在地图上查看」（AreaMapDialog.tsx）](#多个页面共用在地图上查看areamapdialogtsx)（18 条）
@@ -1430,52 +1430,50 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantPayoutAccountsPage.feb25b3c` | 写死 | 必填 | 文字 | [TenantPayoutAccountsPage.tsx:51](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L51) |
-| `TenantPayoutAccountsPage.a22c5e0e` | 写死 | 请选币种 | 错误提示 | [TenantPayoutAccountsPage.tsx:67](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L67) |
-| `TenantPayoutAccountsPage.ec867159` | 写死 | 提交 | 文字 | [TenantPayoutAccountsPage.tsx:90](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L90) |
-| `TenantPayoutAccountsPage.86b2fab9` | 写死 | 提交收款账户 | 标题 | [TenantPayoutAccountsPage.tsx:98](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L98)、188 行 |
-| `TenantPayoutAccountsPage.0335c27e` | 写死 | 取消 | 按钮 | [TenantPayoutAccountsPage.tsx:107](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L107)、164 行 |
-| `TenantPayoutAccountsPage.907131b2` | 写死 | 提交中… | 文字 | [TenantPayoutAccountsPage.tsx:108](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L108) |
-| `TenantPayoutAccountsPage.43c047fc` | 写死 | 提交审核 | 按钮 | [TenantPayoutAccountsPage.tsx:110](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L110) |
-| `TenantPayoutAccountsPage.916be445` | 写死 | 平台审核通过后生效，批准之前现在的账户继续有效。名称和地址请按银行开户资料写英文（国际汇款只能传英文字母、数字和少数符号）。 | 正文 | [TenantPayoutAccountsPage.tsx:115](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L115) |
-| `TenantPayoutAccountsPage.8201edeb` | 写死 | 币种 | 名称 | [TenantPayoutAccountsPage.tsx:116](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L116)、195 行 |
-| `TenantPayoutAccountsPage.dc2c155b` | 写死 | 请选择 | 输入框占位 | [TenantPayoutAccountsPage.tsx:116](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L116) |
-| `TenantPayoutAccountsPage.16b69702` | 写死 | 收款人名称（英文） | 名称 | [TenantPayoutAccountsPage.tsx:117](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L117) |
-| `TenantPayoutAccountsPage.a18c0633` | 写死 | 和银行开户名一致 | 说明 | [TenantPayoutAccountsPage.tsx:117](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L117) |
-| `TenantPayoutAccountsPage.14166419` | 写死 | 收款人地址（英文） | 名称 | [TenantPayoutAccountsPage.tsx:118](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L118) |
-| `TenantPayoutAccountsPage.9d4beeae` | 写死 | 银行名称（英文） | 名称 | [TenantPayoutAccountsPage.tsx:119](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L119) |
-| `TenantPayoutAccountsPage.64604710` | 写死 | 银行地址（英文） | 名称 | [TenantPayoutAccountsPage.tsx:120](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L120) |
-| `TenantPayoutAccountsPage.486ab81f` | 写死 | 8 或 11 位，向开户行查询 | 说明 | [TenantPayoutAccountsPage.tsx:121](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L121) |
-| `TenantPayoutAccountsPage.c73bc69a` | 写死 | SWIFT/BIC | 名称 | [TenantPayoutAccountsPage.tsx:121](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L121) |
-| `TenantPayoutAccountsPage.21b1bace` | 写死 | 账号类型 | 标题 | [TenantPayoutAccountsPage.tsx:123](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L123) |
-| `TenantPayoutAccountsPage.3a043210` | 写死 | 银行账号 | 名称 | [TenantPayoutAccountsPage.tsx:126](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L126)、132 行 |
-| `TenantPayoutAccountsPage.1a2730ad` | 写死 | 保存后只显示末 4 位，请仔细核对 | 说明 | [TenantPayoutAccountsPage.tsx:132](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L132) |
-| `TenantPayoutAccountsPage.701de308` | 写死 | 改收款账户要再确认一次是你本人 | 说明 | [TenantPayoutAccountsPage.tsx:133](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L133) |
-| `TenantPayoutAccountsPage.72510eb5` | 写死 | 当前登录密码 | 名称 | [TenantPayoutAccountsPage.tsx:133](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L133) |
-| `TenantPayoutAccountsPage.4879ea6e` | 写死 | 撤回 | 文字 | [TenantPayoutAccountsPage.tsx:149](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L149)、167 行 |
-| `TenantPayoutAccountsPage.de6d7640` | 写死 | 撤回 {currency} 账户 {account\_masked}？ | 标题 | [TenantPayoutAccountsPage.tsx:157](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L157) |
-| `TenantPayoutAccountsPage.ec7074be` | 写死 | 撤回中… | 文字 | [TenantPayoutAccountsPage.tsx:165](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L165) |
-| `TenantPayoutAccountsPage.4b42bd7e` | 写死 | 撤回后平台不再审核它；要改就重新提交。 | 正文 | [TenantPayoutAccountsPage.tsx:172](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L172) |
-| `TenantPayoutAccountsPage.f78f40c0` | 写死 | 收款账户 · NOZOMI {name} | 浏览器标题 | [TenantPayoutAccountsPage.tsx:179](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L179) |
-| `TenantPayoutAccountsPage.37ced6c9` | 写死 | 收款账户 | 名称 | [TenantPayoutAccountsPage.tsx:187](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L187)、188、219 行 |
-| `TenantPayoutAccountsPage.b98dadd4` | 写死 | 账单 | 名称 | [TenantPayoutAccountsPage.tsx:187](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L187) |
-| `TenantPayoutAccountsPage.8c5c3acc` | 写死 | 状态 | 文字 | [TenantPayoutAccountsPage.tsx:196](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L196) |
-| `TenantPayoutAccountsPage.6ea08a48` | 写死 | 收款人 | 文字 | [TenantPayoutAccountsPage.tsx:197](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L197) |
-| `TenantPayoutAccountsPage.e19f257e` | 写死 | 银行 | 文字 | [TenantPayoutAccountsPage.tsx:198](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L198) |
-| `TenantPayoutAccountsPage.3db69c41` | 写死 | 账号 | 文字 | [TenantPayoutAccountsPage.tsx:199](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L199) |
-| `TenantPayoutAccountsPage.e185e34e` | 写死 | 提交时间 | 文字 | [TenantPayoutAccountsPage.tsx:200](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L200) |
-| `TenantPayoutAccountsPage.6de1a927` | 写死 | 说明 | 文字 | [TenantPayoutAccountsPage.tsx:201](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L201) |
-| `TenantPayoutAccountsPage.ebbdd724` | 写死 | 平台审核中 | 文字 | [TenantPayoutAccountsPage.tsx:201](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L201) |
-| `TenantPayoutAccountsPage.8618c90d` | 写死 | 操作 | 文字 | [TenantPayoutAccountsPage.tsx:206](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L206) |
-| `TenantPayoutAccountsPage.c636842f` | 写死 | 撤回 {currency} 账户 | 按钮 | [TenantPayoutAccountsPage.tsx:207](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L207) |
-| `TenantPayoutAccountsPage.0aa8dd2c` | 写死 | 平台按账单的币种把钱付到这种币种生效中的账户。没有生效账户的账单付不了款。 | 正文 | [TenantPayoutAccountsPage.tsx:215](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L215) |
-| `TenantPayoutAccountsPage.459ae9d9` | 写死 | 回到账单 | 链接 | [TenantPayoutAccountsPage.tsx:215](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L215) |
-| `TenantPayoutAccountsPage.91da3820` | 写死 | 记录太多，这里只显示最新的 200 条。 | 提示 | [TenantPayoutAccountsPage.tsx:217](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L217) |
-| `TenantPayoutAccountsPage.6d46efc9` | 写死 | 请让管理员提交。 | 说明 | [TenantPayoutAccountsPage.tsx:219](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L219) |
-| `TenantPayoutAccountsPage.8482937a` | 写死 | 还没有收款账户 | 标题 | [TenantPayoutAccountsPage.tsx:219](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L219) |
-| `TenantPayoutAccountsPage.ad9741e7` | 写死 | 点右上角提交，平台审核通过后生效。 | 说明 | [TenantPayoutAccountsPage.tsx:219](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L219) |
-| `TenantPayoutAccountsPage.2683fd80` | 写死 | 已提交，平台审核通过后生效 | 提示 | [TenantPayoutAccountsPage.tsx:226](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L226) |
-| `TenantPayoutAccountsPage.50393734` | 写死 | 已撤回 | 提示 | [TenantPayoutAccountsPage.tsx:237](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L237) |
+| `TenantPayoutAccountsPage.feb25b3c` | 写死 | 必填 | 文字 | [TenantPayoutAccountsPage.tsx:65](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L65) |
+| `TenantPayoutAccountsPage.a22c5e0e` | 写死 | 请选币种 | 错误提示 | [TenantPayoutAccountsPage.tsx:81](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L81) |
+| `TenantPayoutAccountsPage.ec867159` | 写死 | 提交 | 文字 | [TenantPayoutAccountsPage.tsx:109](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L109) |
+| `TenantPayoutAccountsPage.86b2fab9` | 写死 | 提交收款账户 | 标题 | [TenantPayoutAccountsPage.tsx:118](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L118)、239 行 |
+| `TenantPayoutAccountsPage.0335c27e` | 写死 | 取消 | 按钮 | [TenantPayoutAccountsPage.tsx:127](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L127)、215 行 |
+| `TenantPayoutAccountsPage.907131b2` | 写死 | 提交中… | 文字 | [TenantPayoutAccountsPage.tsx:133](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L133) |
+| `TenantPayoutAccountsPage.43c047fc` | 写死 | 提交审核 | 按钮 | [TenantPayoutAccountsPage.tsx:135](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L135) |
+| `TenantPayoutAccountsPage.916be445` | 写死 | 平台审核通过后生效，批准之前现在的账户继续有效。名称和地址请按银行开户资料写英文（国际汇款只能传英文字母、数字和少数符号）。 | 正文 | [TenantPayoutAccountsPage.tsx:147](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L147) |
+| `TenantPayoutAccountsPage.8201edeb` | 写死 | 币种 | 名称 | [TenantPayoutAccountsPage.tsx:148](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L148)、246 行 |
+| `TenantPayoutAccountsPage.dc2c155b` | 写死 | 请选择 | 输入框占位 | [TenantPayoutAccountsPage.tsx:148](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L148) |
+| `TenantPayoutAccountsPage.16b69702` | 写死 | 收款人名称（英文） | 名称 | [TenantPayoutAccountsPage.tsx:149](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L149) |
+| `TenantPayoutAccountsPage.a18c0633` | 写死 | 和银行开户名一致 | 说明 | [TenantPayoutAccountsPage.tsx:149](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L149) |
+| `TenantPayoutAccountsPage.14166419` | 写死 | 收款人地址（英文） | 名称 | [TenantPayoutAccountsPage.tsx:150](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L150) |
+| `TenantPayoutAccountsPage.9d4beeae` | 写死 | 银行名称（英文） | 名称 | [TenantPayoutAccountsPage.tsx:151](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L151) |
+| `TenantPayoutAccountsPage.64604710` | 写死 | 银行地址（英文） | 名称 | [TenantPayoutAccountsPage.tsx:152](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L152) |
+| `TenantPayoutAccountsPage.486ab81f` | 写死 | 8 或 11 位，向开户行查询 | 说明 | [TenantPayoutAccountsPage.tsx:153](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L153) |
+| `TenantPayoutAccountsPage.c73bc69a` | 写死 | SWIFT/BIC | 名称 | [TenantPayoutAccountsPage.tsx:153](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L153) |
+| `TenantPayoutAccountsPage.21b1bace` | 写死 | 账号类型 | 标题 | [TenantPayoutAccountsPage.tsx:155](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L155) |
+| `TenantPayoutAccountsPage.3a043210` | 写死 | 银行账号 | 名称 | [TenantPayoutAccountsPage.tsx:158](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L158)、164 行 |
+| `TenantPayoutAccountsPage.1a2730ad` | 写死 | 保存后只显示末 4 位，请仔细核对 | 说明 | [TenantPayoutAccountsPage.tsx:164](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L164) |
+| `TenantPayoutAccountsPage.4879ea6e` | 写死 | 撤回 | 文字 | [TenantPayoutAccountsPage.tsx:200](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L200)、218 行 |
+| `TenantPayoutAccountsPage.de6d7640` | 写死 | 撤回 {currency} 账户 {account\_masked}？ | 标题 | [TenantPayoutAccountsPage.tsx:208](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L208) |
+| `TenantPayoutAccountsPage.ec7074be` | 写死 | 撤回中… | 文字 | [TenantPayoutAccountsPage.tsx:216](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L216) |
+| `TenantPayoutAccountsPage.4b42bd7e` | 写死 | 撤回后平台不再审核它；要改就重新提交。 | 正文 | [TenantPayoutAccountsPage.tsx:223](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L223) |
+| `TenantPayoutAccountsPage.f78f40c0` | 写死 | 收款账户 · NOZOMI {name} | 浏览器标题 | [TenantPayoutAccountsPage.tsx:230](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L230) |
+| `TenantPayoutAccountsPage.37ced6c9` | 写死 | 收款账户 | 名称 | [TenantPayoutAccountsPage.tsx:238](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L238)、239、270 行 |
+| `TenantPayoutAccountsPage.b98dadd4` | 写死 | 账单 | 名称 | [TenantPayoutAccountsPage.tsx:238](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L238) |
+| `TenantPayoutAccountsPage.8c5c3acc` | 写死 | 状态 | 文字 | [TenantPayoutAccountsPage.tsx:247](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L247) |
+| `TenantPayoutAccountsPage.6ea08a48` | 写死 | 收款人 | 文字 | [TenantPayoutAccountsPage.tsx:248](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L248) |
+| `TenantPayoutAccountsPage.e19f257e` | 写死 | 银行 | 文字 | [TenantPayoutAccountsPage.tsx:249](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L249) |
+| `TenantPayoutAccountsPage.3db69c41` | 写死 | 账号 | 文字 | [TenantPayoutAccountsPage.tsx:250](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L250) |
+| `TenantPayoutAccountsPage.e185e34e` | 写死 | 提交时间 | 文字 | [TenantPayoutAccountsPage.tsx:251](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L251) |
+| `TenantPayoutAccountsPage.6de1a927` | 写死 | 说明 | 文字 | [TenantPayoutAccountsPage.tsx:252](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L252) |
+| `TenantPayoutAccountsPage.ebbdd724` | 写死 | 平台审核中 | 文字 | [TenantPayoutAccountsPage.tsx:252](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L252) |
+| `TenantPayoutAccountsPage.8618c90d` | 写死 | 操作 | 文字 | [TenantPayoutAccountsPage.tsx:257](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L257) |
+| `TenantPayoutAccountsPage.c636842f` | 写死 | 撤回 {currency} 账户 | 按钮 | [TenantPayoutAccountsPage.tsx:258](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L258) |
+| `TenantPayoutAccountsPage.0aa8dd2c` | 写死 | 平台按账单的币种把钱付到这种币种生效中的账户。没有生效账户的账单付不了款。 | 正文 | [TenantPayoutAccountsPage.tsx:266](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L266) |
+| `TenantPayoutAccountsPage.459ae9d9` | 写死 | 回到账单 | 链接 | [TenantPayoutAccountsPage.tsx:266](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L266) |
+| `TenantPayoutAccountsPage.91da3820` | 写死 | 记录太多，这里只显示最新的 200 条。 | 提示 | [TenantPayoutAccountsPage.tsx:268](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L268) |
+| `TenantPayoutAccountsPage.6d46efc9` | 写死 | 请让管理员提交。 | 说明 | [TenantPayoutAccountsPage.tsx:270](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L270) |
+| `TenantPayoutAccountsPage.8482937a` | 写死 | 还没有收款账户 | 标题 | [TenantPayoutAccountsPage.tsx:270](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L270) |
+| `TenantPayoutAccountsPage.ad9741e7` | 写死 | 点右上角提交，平台审核通过后生效。 | 说明 | [TenantPayoutAccountsPage.tsx:270](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L270) |
+| `TenantPayoutAccountsPage.2683fd80` | 写死 | 已提交，平台审核通过后生效 | 提示 | [TenantPayoutAccountsPage.tsx:277](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L277) |
+| `TenantPayoutAccountsPage.50393734` | 写死 | 已撤回 | 提示 | [TenantPayoutAccountsPage.tsx:288](../../apps/web/src/pages/statements/TenantPayoutAccountsPage.tsx#L288) |
 
 ## 多个页面共用：区域在商品里当哪一层（area-layers.ts）
 

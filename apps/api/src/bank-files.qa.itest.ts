@@ -50,7 +50,7 @@ async function platformToken(email: string): Promise<string> {
 async function tenantToken(email: string): Promise<string> {
   let token = tokens.get(email);
   if (token === undefined) {
-    token = (await ok(api.call("POST", "/tenant/v1/auth/login", { body: { email, password: TEST_PASSWORD } }))).access_token as string;
+    token = (await ok(api.tenantLogin({ body: { email, password: TEST_PASSWORD } }))).access_token as string;
     tokens.set(email, token);
   }
   return token;
@@ -58,7 +58,14 @@ async function tenantToken(email: string): Promise<string> {
 const fin1 = (): Promise<string> => platformToken(finance1.email);
 const fin2 = (): Promise<string> => platformToken(finance2.email);
 const root = (): Promise<string> => platformToken("root@platform.test");
-const admin = (who: TenantFixture): Promise<string> => tenantToken(who.adminEmail);
+/** 供应商管理员登录；第一次登录时顺便绑定两步验证（提交收款账户要当场输动态码，ADR 0111），之后的令牌不会因为绑定而失效。 */
+const admin = async (who: TenantFixture): Promise<string> => {
+  const token = await tenantToken(who.adminEmail);
+  if (api.tenantTotpSecret(who.adminEmail) === undefined) await api.tenantStepUpCode(who.adminEmail, token);
+  return token;
+};
+/** 当前时间窗的动态码（测试里先清掉「上次用过的时间窗」） */
+const codeOf = (who: TenantFixture, token: string): Promise<string> => api.tenantStepUpCode(who.adminEmail, token);
 const owner = (sql: string, values: unknown[] = []): Promise<any> => api.db.owner.query(sql, values);
 const fakeAccount = (): string => `00${randomInt(10_000_000, 99_999_999)}`;
 
@@ -75,10 +82,11 @@ async function world(): Promise<Market> {
 }
 
 function accountBody(number: string, over: Record<string, unknown> = {}): Record<string, unknown> {
-  return { currency: "JPY", beneficiary_name: "Fictional Transport KK", beneficiary_address: "1-1 Example Dori Testville", bank_name: "Fictional Bank", bank_address: "2 Sample Street Testville", swift_bic: "FAKEJPJT", account_kind: "account", account_number: number, current_password: TEST_PASSWORD, ...over };
+  return { currency: "JPY", beneficiary_name: "Fictional Transport KK", beneficiary_address: "1-1 Example Dori Testville", bank_name: "Fictional Bank", bank_address: "2 Sample Street Testville", swift_bic: "FAKEJPJT", account_kind: "account", account_number: number, ...over };
 }
 async function submit(who: TenantFixture, body: Record<string, unknown>): Promise<any> {
-  return (await ok(api.call("POST", "/tenant/v1/payout-accounts", { token: await admin(who), body }), 201)).account;
+  const token = await admin(who);
+  return (await ok(api.call("POST", "/tenant/v1/payout-accounts", { token, body: { ...body, code: await codeOf(who, token) } }), 201)).account;
 }
 async function requestActivation(accountId: string, token?: string): Promise<string> {
   return (await ok(api.call("POST", `/platform/v1/payout-accounts/${accountId}/approval`, { token: token ?? (await fin1()), body: {} }), 202)).approval.id;
@@ -828,9 +836,9 @@ test("完整账号和密码不进任何表、日志、接口响应、错误信�
     return done;
   };
   const token = await admin(w.a);
-  const created = await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(number) }));
+  const created = await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: { ...accountBody(number), code: await codeOf(w.a, token) } }));
   assert.equal(created.status, 201, created.text);
-  await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(number) }));
+  await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: { ...accountBody(number), code: await codeOf(w.a, token) } }));
   const requested = await track(api.call("POST", `/platform/v1/payout-accounts/${created.body.account.id}/approval`, { token: await fin1(), body: {} }));
   await track(api.call("GET", `/platform/v1/approvals/${requested.body.approval.id}`, { token: await fin2() }));
   await track(approve(requested.body.approval.id));
@@ -839,7 +847,7 @@ test("完整账号和密码不进任何表、日志、接口响应、错误信�
   await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(`${number}!`) }));
   await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(`${number}${"9".repeat(100)}`) }));
   await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: { ...accountBody(number), extra: number } }));
-  await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(number, { current_password: "wrong-password-value" }) }));
+  await track(api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountBody(number, { code: "000000" }) }));
 
   await orderFor(w, "a", 10, 20_000, "JPY");
   const batch = await batchFor(w);
@@ -1023,25 +1031,29 @@ test("租户隔离：A 读不到、改不了 B 的账户；tenant_id 不接受�
   assert.equal((await api.call("GET", "/tenant/v1/payout-accounts", { token: await platformToken(finance1.email) })).status, 401, "平台令牌不能冒充供应商");
 });
 
-test("提交账户重输密码有失败限速：同一地址错 5 次后，连对的密码也被挡（429），不写账户；和改密码共用计数；对了就清零", async () => {
+test("提交账户的动态码有失败限速：同一地址错 5 次后，连对的码也被挡（429），不写账户；和登录的第二步共用计数；对了就清零", async () => {
   const w = await world();
   const token = await admin(w.a);
   const ip = "198.51.100.77";
-  const body = (password: string): Record<string, unknown> => accountBody(fakeAccount(), { current_password: password });
-  const good = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: { ...body("wrong-1") } });
-  assert.deepEqual([good.status, good.body.error.code], [400, "CURRENT_PASSWORD_INCORRECT"]);
+  const body = (code: string): Record<string, unknown> => accountBody(fakeAccount(), { code });
+  const wrongCode = async (): Promise<string> => {
+    const good = await codeOf(w.a, token);
+    return good === "000000" ? "111111" : "000000";
+  };
+  const bad = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(await wrongCode()) });
+  assert.deepEqual([bad.status, bad.body.error.code], [400, "MFA_CODE_INVALID"]);
   // 中途输对一次：计数清零
-  const passed = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(TEST_PASSWORD) });
+  const passed = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(await codeOf(w.a, token)) });
   assert.equal(passed.status, 201, passed.text);
   await ok(api.call("POST", `/tenant/v1/payout-accounts/${passed.body.account.id}/withdraw`, { token, body: {} }));
   for (let i = 0; i < 5; i += 1) {
-    const res = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(`wrong-${i}`) });
+    const res = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(await wrongCode()) });
     assert.equal(res.status, 400, `第 ${i + 1} 次`);
   }
-  const blocked = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(TEST_PASSWORD) });
+  const blocked = await api.call("POST", "/tenant/v1/payout-accounts", { token, ip, body: body(await codeOf(w.a, token)) });
   assert.deepEqual([blocked.status, blocked.body.error.code], [429, "TOO_MANY_LOGIN_ATTEMPTS"], blocked.text);
   assert.equal((await owner("select count(*)::int as n from payout_accounts where tenant_id = $1 and status = 'pending'", [w.a.tenantId])).rows[0].n, 0);
-  const shared = await api.call("POST", "/tenant/v1/auth/change-password", { token, ip, body: { current_password: TEST_PASSWORD, new_password: "Another-Quiet-Harbor-2026" } });
+  const shared = await api.call("POST", "/tenant/v1/auth/mfa/recovery-codes", { token, ip, body: { code: await codeOf(w.a, token) } });
   assert.equal(shared.status, 429, shared.text);
 });
 

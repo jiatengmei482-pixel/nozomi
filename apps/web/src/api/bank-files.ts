@@ -55,7 +55,9 @@ export interface PayoutAccountInput {
   swift_bic: string;
   account_kind: PayoutAccountKind;
   account_number: string;
-  current_password: string;
+  /** 两步验证（ADR 0111）：动态码和恢复码二选一 */
+  code?: string;
+  recovery_code?: string;
 }
 
 export interface BankFileExcluded {

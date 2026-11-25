@@ -24,7 +24,7 @@ import {
 import { tooManyLoginAttempts } from "./errors.ts";
 
 /** 哪一个验证密码的入口：各入口的计数互不影响。 */
-export type PasswordCheckEntry = "platform" | "tenant" | "platform-change-password" | "tenant-change-password" | "platform-mfa" | "platform-email-code" | "tenant-email-code";
+export type PasswordCheckEntry = "platform" | "tenant" | "platform-change-password" | "tenant-change-password" | "platform-mfa" | "tenant-mfa" | "platform-email-code" | "tenant-email-code";
 
 function throttleKey(...parts: string[]): string {
   return createHash("sha256").update(parts.join("\n"), "utf8").digest("hex");

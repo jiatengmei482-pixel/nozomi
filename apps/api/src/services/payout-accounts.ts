@@ -1,14 +1,14 @@
 /**
  * 供应商收款账户的流程（M5-02，ADR 0051）。规则在 @nozomi/domain 的 bank-transfer.ts，取数在 repos/payout-accounts.ts。
  *
- * - 供应商管理员提交：先校验，再核对当前密码（和改密码共用失败限速），账号用 SecretBox 加密后存；只有末 4 位是明文。
+ * - 供应商管理员提交：先校验，再当场输入一次两步验证的动态码或恢复码（没绑定的先绑定，M12-02，ADR 0111；取代之前的「重新输入密码」），
+ *   账号用 SecretBox 加密后存；只有末 4 位是明文。提交之后这家供应商的全部账号都必须开启两步验证。
  * - 内容不可变：改账户就是提交一条新记录，批准之前旧账户继续有效。同币种同时只有一条待审核；要改先撤回。
  * - 平台财务核对后发起复核（`payout_account.activate`），另一位批准才生效；或者驳回（原因必填）。
  * - 没有任何接口返回完整账号；审计、复核内容、错误信息里只有末 4 位。
  */
 import { randomUUID } from "node:crypto";
 import { PAYOUT_ACCOUNT_ISSUE_MESSAGES, type PayoutAccountKind, type PayoutAccountStatus, accountLast4, maskAccount, normalizeAccountNumber, normalizeSwiftBic, normalizeSwiftText, payoutAccountIssues } from "@nozomi/domain";
-import { verifyPassword, verifyPasswordAgainstNothing } from "../auth/password.ts";
 import type { AppContext } from "../context.ts";
 import { type Db, isUniqueViolation, withPlatformTx, withTenantTx } from "../db/context.ts";
 import { AppError } from "../errors.ts";
@@ -27,12 +27,12 @@ import {
   updatePayoutAccount,
 } from "../repos/payout-accounts.ts";
 import { enqueueNotification } from "../repos/notifications.ts";
-import { findTenantUserSecrets } from "../repos/tenant-users.ts";
 import { validationFailed } from "../validation.ts";
 import { type ApprovalKind, approvalStale, requestApproval } from "./approvals.ts";
 import { consoleOrigin, platformActor, tenantActor } from "./audit.ts";
-import { currentPasswordIncorrect, notFound } from "./errors.ts";
-import { clearLoginReservation, reserveLogin } from "./login-guard.ts";
+import { notFound } from "./errors.ts";
+import type { FactorInput } from "./platform-mfa.ts";
+import { consumeTenantStepUp } from "./tenant-mfa.ts";
 import type { PlatformPrincipal } from "./platform-auth.ts";
 import type { TenantPrincipal } from "./tenant-auth.ts";
 
@@ -66,7 +66,8 @@ export interface PayoutAccountInput {
   swiftBic: string;
   accountKind: PayoutAccountKind;
   accountNumber: string;
-  currentPassword: string;
+  /** 两步验证：动态码或恢复码（ADR 0111） */
+  factor: FactorInput;
 }
 
 function auditView(account: Pick<PayoutAccount, "currency" | "beneficiaryName" | "bankName" | "swiftBic" | "accountKind" | "accountLast4" | "status">): Record<string, string> {
@@ -98,12 +99,8 @@ export async function submitPayoutAccount(ctx: AppContext, principal: TenantPrin
   const issues = payoutAccountIssues({ ...fields, accountNumber });
   if (issues.length > 0) throw validationFailed("body", issues.map((issue) => ({ path: issue.path, message: PAYOUT_ACCOUNT_ISSUE_MESSAGES[issue.reason], reason: issue.reason })));
 
-  // 身份确认：重新输入当前密码（需求要两步验证，供应商账号现在还没有，ADR 0051 待确认 1）
-  const reservation = await reserveLogin(ctx, "tenant-change-password", user.email, ip, now);
-  const secrets = await withTenantTx(ctx.pool, tenantId, (db) => findTenantUserSecrets(db, tenantId, user.id));
-  const matches = secrets?.passwordHash ? await verifyPassword(input.currentPassword, secrets.passwordHash) : await verifyPasswordAgainstNothing(input.currentPassword);
-  if (!matches) throw currentPasswordIncorrect();
-  await clearLoginReservation(ctx, reservation);
+  // 身份确认：两步验证（需求「改收款账户要两步验证」，ADR 0051 待确认 1 由 ADR 0111 落实）
+  await consumeTenantStepUp(ctx, principal, "payout_account", input.factor, ip);
 
   const id = randomUUID();
   const sealed = box.seal(SEAL_PURPOSE, payoutAccountOwner(tenantId, id), accountNumber);

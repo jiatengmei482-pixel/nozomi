@@ -92,7 +92,7 @@ const EXPECTED_SHAPES: Record<keyof typeof SCHEMA_FIELDS, Record<string, string 
   },
   LoginRequest: { email: "string", password: "string" },
   PlatformLoginResponse: { access_token: "string", token_type: "enum(Bearer)", expires_at: "string(date-time)", user: "ref(PlatformUser)", must_change_password: "boolean", second_factor: "object" },
-  TenantLoginResponse: { access_token: "string", token_type: "enum(Bearer)", expires_at: "string(date-time)", user: "ref(TenantUser)", tenant: "ref(Tenant)", must_change_password: "boolean" },
+  TenantLoginResponse: { access_token: "string", token_type: "enum(Bearer)", expires_at: "string(date-time)", user: "ref(TenantUser)", tenant: "ref(Tenant)", must_change_password: "boolean", second_factor: "object" },
   AcceptInviteRequest: { token: "string", password: "string" },
   ResetPasswordRequest: { token: "string", password: "string" },
   ChangePasswordRequest: { current_password: "string", new_password: "string" },

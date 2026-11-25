@@ -25,6 +25,8 @@ export function rolePath(key: string): string {
 }
 /** 本人的账号安全（两步验证、恢复码） */
 export const ACCOUNT_SECURITY_PATH = "/platform/account/security";
+/** 供应商后台的「账号安全」（两步验证，ADR 0111） */
+export const TENANT_ACCOUNT_SECURITY_PATH = "/account/security";
 
 /** 去审计日志并带着筛选条件：某家供应商、某个操作人、某一个对象。 */
 export function auditLogPath(filter: { tenant?: string; actor?: string; resource?: string; rid?: string } = {}): string {

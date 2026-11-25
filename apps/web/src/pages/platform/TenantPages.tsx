@@ -33,6 +33,7 @@ import { usePlatformCan } from "../../lib/use-master-access.ts";
 import { PlatformProductTable } from "./ProductPages.tsx";
 import { TenantOnboardingSections } from "./TenantOnboardingSections.tsx";
 import { TenantProfileSection } from "./TenantProfileSection.tsx";
+import { TenantAccountsMfaSection } from "./TenantAccountsMfaSection.tsx";
 import { useTenantActions } from "./useTenantActions.tsx";
 import { observationText, suspensionText } from "../../lib/onboarding-display.ts";
 
@@ -586,6 +587,7 @@ export function TenantDetailPage() {
         <p>供应商自己的其他账号（调度、财务等）由他们的管理员在供应商后台里管理。</p>
         {canCreate && <p className="page-intro">之前的邀请链接没有交到对方手里、或已经过期：点「邀请管理员」，填同一个邮箱，会发出一条新的链接，旧的作废。</p>}
       </section>
+      <TenantAccountsMfaSection tenant={tenant} />
       {canReadProducts && (
         <section className="tenant-products" aria-labelledby="tenant-products-title">
           <div className="card__title-row">

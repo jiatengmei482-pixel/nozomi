@@ -6,13 +6,16 @@
  * 之后的读写全部回到那个租户的事务里做，行级安全照常生效。
  */
 import {
-  type SessionPurpose,
+  PENDING_SESSION_TTL_MS,
+  type PlatformSessionPurpose,
   type TenantAction,
+  type TenantSecondFactorState,
   checkPasswordStrength,
   maskLoginEmail,
-  passwordChangeRequiredFirst,
   tenantReadOnly,
   tenantRoleCan,
+  tenantSecondFactorState,
+  tenantSessionRefusal,
 } from "@nozomi/domain";
 import { AppError } from "../errors.ts";
 import { hashInviteToken } from "../auth/invite-token.ts";
@@ -31,6 +34,7 @@ import {
   deleteOtherTenantSessions,
   deleteTenantSession,
   deleteTenantSessionsOfUser,
+  findTenantSessionAuth,
   findTenantSessionUser,
   findTenantUserByResetToken,
   findTenantUserSecrets,
@@ -40,6 +44,7 @@ import {
   setTenantUserPassword,
   locateTenantUserByEmailAcrossTenants,
   locateTenantUserByInviteTokenAcrossTenants,
+  tenantMfaEnforced,
 } from "../repos/tenant-users.ts";
 import { type Tenant, findOwnTenant } from "../repos/tenants.ts";
 import { ANONYMOUS_ACTOR, consoleOrigin, tenantActor } from "./audit.ts";
@@ -50,6 +55,7 @@ import {
   forbidden,
   invalidCredentials,
   inviteInvalid,
+  mfaRequired,
   passwordChangeRequired,
   passwordUnchanged,
   resetTokenInvalid,
@@ -66,12 +72,16 @@ import {
   inviteUsable,
   resetTokenUsable,
 } from "./platform-auth.ts";
+import type { FactorInput } from "./platform-mfa.ts";
+import { consumeTenantStepUp } from "./tenant-mfa.ts";
 
 export interface TenantLoginResult {
   accessToken: string;
   expiresAt: Date;
   user: TenantUser;
   tenant: Tenant;
+  /** 这个会话接下来要做什么（ADR 0111）：输入动态码、先绑定，或者不用（`not_enrolled`：没绑定、供应商也不强制） */
+  secondFactor: Exclude<TenantSecondFactorState, "verified">;
 }
 
 type LoginFailure = "unknown_email" | "not_activated" | "wrong_password" | "account_disabled";
@@ -161,15 +171,18 @@ async function openTenantSession(
 ): Promise<TenantLoginResult | null> {
   const tenantId = account.tenantId;
   const session = issueSession(ctx.config.authJwtSecret, { audience: "tenant", userId: account.id, tenantId, role: account.role }, now);
-  const user = await withTenantTx(ctx.pool, tenantId, async (db) => {
+  const opened = await withTenantTx(ctx.pool, tenantId, async (db) => {
     const locked = await lockTenantUser(db, tenantId, account.id);
     if (!locked || locked.user.status !== "active" || !stillValid(locked)) return null;
+    // 要做两步验证的会话（账号绑定过，或供应商强制）先是「待验证」的：15 分钟内完成才延长到令牌的 8 小时（ADR 0111，同平台 ADR 0030）
+    const secondFactor = tenantSecondFactorState(false, locked.totpSecret !== null, await tenantMfaEnforced(db, tenantId));
+    if (secondFactor === "verified") return null;
     await insertTenantSession(db, tenantId, {
       id: session.sessionId,
       tenantId,
       userId: locked.user.id,
       createdAt: session.createdAt,
-      expiresAt: session.expiresAt,
+      expiresAt: secondFactor === "not_enrolled" ? session.expiresAt : new Date(Math.min(session.expiresAt.getTime(), now.getTime() + PENDING_SESSION_TTL_MS)),
     });
     await insertAuditLog(db, consoleOrigin(tenantActor(locked.user), ip, now), {
       tenantId,
@@ -179,9 +192,9 @@ async function openTenantSession(
       before: null,
       after: auditAfter,
     });
-    return locked.user;
+    return { user: locked.user, secondFactor };
   });
-  return user ? { accessToken: session.accessToken, expiresAt: session.expiresAt, user, tenant } : null;
+  return opened ? { accessToken: session.accessToken, expiresAt: session.expiresAt, user: opened.user, tenant, secondFactor: opened.secondFactor } : null;
 }
 
 /**
@@ -225,21 +238,31 @@ export interface TenantPrincipal {
   tenantId: string;
   user: TenantUser;
   tenant: Tenant;
+  /** 这个会话的两步验证状态（ADR 0111） */
+  secondFactor: TenantSecondFactorState;
+  /** 这家供应商是否强制两步验证（已填收款账户） */
+  mfaRequired: boolean;
+  /** 令牌的过期时间：完成两步验证时会话延长到这里 */
+  tokenExpiresAt: Date;
 }
 
 /** 一次已登录的租户请求要做什么：需要哪个操作的权限；是不是「查看自己 / 改密码 / 退出」。 */
 export interface TenantAccess {
   action?: TenantAction;
-  /** 不写就是 `general`：账号必须先修改密码时会被拦下。只有查看自己、改密码、退出三个接口写 `self_service` */
-  purpose?: SessionPurpose;
+  /**
+   * 不写就是 `general`：两步验证没完成、账号必须先修改密码时都会被拦下。
+   * 查看自己、退出写 `self_service`；两步验证本身写 `second_factor`；修改密码写 `password_change`（同平台，ADR 0030、0111）。
+   */
+  purpose?: PlatformSessionPurpose;
 }
 
 /**
  * 校验租户访问令牌并核对数据库里的会话和用户：令牌无效、过期、会话已删除、用户不在用，都是 401。
  * 核对本身就在令牌所属租户的事务里做。租户被暂停不影响登录和会话（暂停的租户还要继续履约已有订单）；
  * 租户的当前状态随 `tenant` 一起返回，由前端提示。
- * 用户被标记为「必须先修改密码」时，除 `self_service` 的请求外一律 403 `PASSWORD_CHANGE_REQUIRED`
- * ——和平台一侧同一条规则，在这里统一判断；新接口不声明用途就默认被拦。
+ * 两步验证（ADR 0111）：账号绑定过、或这家供应商强制（已填收款账户）而会话还没完成时，除 `self_service`、`second_factor` 外一律
+ * 403 `MFA_REQUIRED`（`details.status` 告诉前端去绑定还是去输入动态码）；之后，用户被标记为「必须先修改密码」时，
+ * 除 `self_service`、`password_change` 外一律 403 `PASSWORD_CHANGE_REQUIRED`——和平台一侧同一套规则，在这里统一判断；新接口不声明用途就默认被拦。
  * 传了 `action` 时再检查当前角色（以数据库为准）有没有这个操作的权限，没有则 403。
  */
 export async function authenticateTenant(
@@ -253,16 +276,19 @@ export async function authenticateTenant(
   if (!claims || claims.tid === null) throw unauthenticated();
   const tenantId = claims.tid;
   const found = await withTenantTx(ctx.pool, tenantId, async (db) => {
-    const user = await findTenantSessionUser(db, tenantId, claims.sid, claims.sub, now);
+    const auth = await findTenantSessionAuth(db, tenantId, claims.sid, claims.sub, now);
     const tenant = await findOwnTenant(db, tenantId);
-    return user && tenant ? { user, tenant } : null;
+    return auth && tenant ? { ...auth, tenant } : null;
   });
   if (!found || found.user.status !== "active") throw unauthenticated();
-  if (passwordChangeRequiredFirst(found.user.mustChangePassword, purpose)) throw passwordChangeRequired();
+  const secondFactor = tenantSecondFactorState(found.sessionVerified, found.enrolled, found.mfaRequired);
+  const refusal = tenantSessionRefusal(secondFactor, found.user.mustChangePassword, purpose);
+  if (refusal === "MFA_REQUIRED") throw mfaRequired(secondFactor === "enrollment_required" ? "enrollment_required" : "verify_required");
+  if (refusal === "PASSWORD_CHANGE_REQUIRED") throw passwordChangeRequired();
   if (action !== undefined && !tenantRoleCan(found.user.role, action)) throw forbidden(action);
   // 已清退：「只能查看历史和账单」，所有修改都拒绝（ADR 0028）
   if (action !== undefined && action.endsWith(".manage") && tenantReadOnly(found.tenant.status)) throw new AppError(409, "TENANT_TERMINATED", "这家供应商已清退，后台只能查看历史，不能再修改");
-  return { sessionId: claims.sid, tenantId, user: found.user, tenant: found.tenant };
+  return { sessionId: claims.sid, tenantId, user: found.user, tenant: found.tenant, secondFactor, mfaRequired: found.mfaRequired, tokenExpiresAt: new Date(claims.exp * 1000) };
 }
 
 export async function tenantLogout(ctx: AppContext, principal: TenantPrincipal, ip: string): Promise<void> {
@@ -330,7 +356,8 @@ export async function acceptTenantInvite(ctx: AppContext, input: AcceptInviteInp
 }
 
 /**
- * 已登录的租户用户自己改密码：要提供当前密码（核对当前密码和登录一样限速）。
+ * 已登录的租户用户自己改密码：要提供当前密码（核对当前密码和登录一样限速）；账号绑定过两步验证时还要输入一次动态码或恢复码
+ * （供应商强制而没绑定时会话本来就被拦着先绑定；ADR 0111）。动态码在核对当前密码之后才核对、才用掉。
  * 成功后这个用户的其他会话全部失效，当前会话保留；「必须先修改密码」的标记同时清掉。
  * 并发的处理和平台一侧相同（见 `changePlatformPassword`）：写入前锁住用户，确认本会话还在、
  * 库里的密码还是事务外验证过的那个；同一个当前密码只能被用来改一次。
@@ -338,7 +365,7 @@ export async function acceptTenantInvite(ctx: AppContext, input: AcceptInviteInp
 export async function changeTenantPassword(
   ctx: AppContext,
   principal: TenantPrincipal,
-  input: ChangePasswordInput,
+  input: ChangePasswordInput & { factor: FactorInput },
   ip: string,
 ): Promise<void> {
   const now = ctx.now();
@@ -353,6 +380,7 @@ export async function changeTenantPassword(
   if (input.newPassword.normalize("NFKC") === input.currentPassword.normalize("NFKC")) throw passwordUnchanged();
   const issues = checkPasswordStrength(input.newPassword, user.email);
   if (issues.length > 0) throw weakPassword(issues);
+  await consumeTenantStepUp(ctx, principal, "password_change", input.factor, ip);
   const passwordHash = await hashPassword(input.newPassword);
   await withTenantTx(ctx.pool, tenantId, async (db) => {
     const locked = await lockTenantUser(db, tenantId, user.id);

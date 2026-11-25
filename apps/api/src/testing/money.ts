@@ -13,7 +13,7 @@ export async function platformLogin(api: TestApi, email: string): Promise<string
 
 /** 供应商用户重新登录。 */
 export async function tenantLogin(api: TestApi, email: string): Promise<string> {
-  return (await ok(api.call("POST", "/tenant/v1/auth/login", { body: { email, password: TEST_PASSWORD } }))).access_token;
+  return (await ok(api.tenantLogin({ body: { email, password: TEST_PASSWORD } }))).access_token;
 }
 
 /**

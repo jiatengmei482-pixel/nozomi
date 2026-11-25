@@ -40,7 +40,7 @@ export function openApp(path: string, portal: "tenant" | "platform", role: strin
     const custom = routes(call);
     if (custom !== null) return custom;
     if (call.method === "GET" && call.url.pathname === "/platform/v1/auth/me") return json(200, { user: { id: ME, email: "me@platform.example", name: "测试员工", role, role_name: role.startsWith("custom_") ? "自建角色" : null, status: "active", ...stamps }, permissions, data_scope: dataScope, must_change_password: false });
-    if (call.method === "GET" && call.url.pathname === "/tenant/v1/auth/me") return json(200, { user: { id: "u1", email: "user@supplier.example", name: "供应商用户", role, status: "active", ...stamps }, tenant: { id: TENANT_ID, name: "乙车队", status: "active", ...stamps }, permissions: [], must_change_password: false });
+    if (call.method === "GET" && call.url.pathname === "/tenant/v1/auth/me") return json(200, { user: { id: "u1", email: "user@supplier.example", name: "供应商用户", role, status: "active", ...stamps }, tenant: { id: TENANT_ID, name: "乙车队", status: "active", ...stamps }, permissions: [], must_change_password: false, second_factor: { status: "verified", enrolled: true, enabled_at: stamps.created_at, required: true, recovery_codes_remaining: 10 } });
     if (call.method === "GET" && call.url.pathname === "/platform/v1/colleagues") return json(200, { items: [{ id: ME, name: "测试员工", active: true }, { id: COLLEAGUE, name: "佐藤", active: true }] });
     return null;
   });

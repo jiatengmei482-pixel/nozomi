@@ -3,6 +3,7 @@
  * 每条写清楚改什么、改之前和之后、谁发起的、为什么；按接口给的 `can` 显示批准 / 驳回 / 撤回——发起人看不到批准和驳回（不能审核自己发起的）。
  * 批准时按那一刻的数据再校验：不能生效的（发起后被别人改过、低于现在的下限、和别的规则冲突）把原因写出来，记录仍是待审核，可以驳回。
  */
+import { mfaCopy } from "../../lib/mfa-texts.ts";
 import { type ReactNode, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { type Approval, type ApprovalKind, type Channel, decideApproval, getChannel, listAllChannels, listApprovals } from "../../api/channels.ts";
@@ -76,6 +77,7 @@ const APPROVE_EFFECTS: Readonly<Record<ApprovalKind, string>> = {
   "rescue.manual_assign": "批准后这张单立即转给指定的供应商（按上面的结算价，不用它再接单），客人付的钱不变；差价记到原供应商的应扣款项。",
   "platform_role.update": "批准后立即生效：用这个角色的员工的权限、数据范围、IP 白名单马上按新的来，不用重新登录。",
   "staff.mfa_reset": "批准后他的两步验证立即清掉，已经登录着的也会退出；下次用密码登录时要重新绑定验证器。请先确认提出要求的就是他本人。",
+  "tenant_user.mfa_reset": mfaCopy("approvalNotice"),
   "payout_account.activate": "批准后这个账户立即生效，之后生成的转账文件付到这个账户，旧账户被替换。请先按供应商的结算账户证明核对户名、银行、SWIFT 和账号末 4 位。",
   "bank_file.generate": "批准后生成转账文件，财务才能下载并到银行转账。请逐笔核对收款人、账号末 4 位和金额。",
   "statement.payout": "批准后这张账单进付款日的付款批次（合计为 0 记为无需付款，为负转入下一期）；请先核对账单明细和供应商的确认。",
@@ -124,7 +126,7 @@ function ApprovalCard({ approval, channel, onDecide }: { approval: Approval; cha
           </Link>
         </p>
       )}
-      {approval.kind === "tenant.profile_change" && typeof approval.payload["tenant_id"] === "string" && (
+      {(approval.kind === "tenant.profile_change" || approval.kind === "tenant_user.mfa_reset") && typeof approval.payload["tenant_id"] === "string" && (
         <p>
           供应商：
           <Link className="link" to={tenantPath(approval.payload["tenant_id"])}>

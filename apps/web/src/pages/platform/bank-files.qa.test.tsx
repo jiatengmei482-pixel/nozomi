@@ -264,12 +264,12 @@ test("供应商提交：后端说币种有问题（字段不在输入框上）�
   await u.type(within(dialog).getByLabelText(/银行地址/), "2 Sample Street");
   await u.type(within(dialog).getByLabelText(/SWIFT/), "FAKESGSG");
   await u.type(within(dialog).getByRole("textbox", { name: /^银行账号/ }), "0012349876");
-  await u.type(within(dialog).getByLabelText(/当前登录密码/), "fake-password");
+  await u.type(await within(dialog).findByLabelText(/两步验证动态码/), "123456");
   await u.click(within(dialog).getByRole("button", { name: "提交审核" }));
   await within(dialog).findByText("平台不支持这种币种");
 });
 
-test("供应商提交：密码失败次数太多（429）写中文和等待时间；连点只发一次；提交失败后账号不写进网址、存储", async () => {
+test("供应商提交：动态码失败次数太多（429）写中文和等待时间；连点只发一次；提交失败后账号不写进网址、存储", async () => {
   const gate = deferred();
   const posts: unknown[] = [];
   openApp("/statements/payout-accounts", "tenant", "admin", (call) => {
@@ -290,13 +290,13 @@ test("供应商提交：密码失败次数太多（429）写中文和等待时�
   await u.type(within(dialog).getByLabelText(/银行地址/), "2 Sample Street");
   await u.type(within(dialog).getByLabelText(/SWIFT/), "FAKEJPJT");
   await u.type(within(dialog).getByRole("textbox", { name: /^银行账号/ }), "0012349876");
-  await u.type(within(dialog).getByLabelText(/当前登录密码/), "fake-password");
+  await u.type(await within(dialog).findByLabelText(/两步验证动态码/), "123456");
   await u.dblClick(within(dialog).getByRole("button", { name: /提交审核/ }));
   assert.equal(posts.length, 1, "连点只发一次");
   gate.resolve(apiError(429, "TOO_MANY_LOGIN_ATTEMPTS", "尝试次数过多，请稍后再试", { retry_after_seconds: 900 }));
   await within(dialog).findByText(/尝试次数过多/);
   const stored = JSON.stringify({ ...window.localStorage }) + JSON.stringify({ ...window.sessionStorage }) + window.location.href;
-  assert.ok(!stored.includes("0012349876") && !stored.includes("fake-password"));
+  assert.ok(!stored.includes("0012349876") && !stored.includes("123456"));
 });
 
 test("撤回：要确认；后端说状态变了（已被批准）写中文原因；连点只发一次", async () => {

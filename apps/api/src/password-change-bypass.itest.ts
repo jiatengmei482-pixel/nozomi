@@ -140,6 +140,8 @@ function generalRequests(entry: Entry, ids: { tenantId: string; userId: string; 
       ["PATCH", `/platform/v1/tenants/${ids.tenantId}`, { name: "不该生效的名称" }],
       ["PUT", `/platform/v1/tenants/${ids.tenantId}/company/profile`, { country_code: "JP", legal_name: "不该生效" }],
       ["GET", `/platform/v1/tenants/${ids.tenantId}/profile-changes`],
+      ["GET", `/platform/v1/tenants/${ids.tenantId}/accounts`],
+      ["POST", `/platform/v1/tenants/${ids.tenantId}/accounts/${ids.userId}/mfa-reset`, {}],
       ["POST", `/platform/v1/tenants/${ids.tenantId}/profile-changes/${ids.userId}/approval`, {}],
       ["POST", `/platform/v1/tenants/${ids.tenantId}/profile-changes/${ids.userId}/reject`, { reason: "不该生效" }],
       ["POST", `/platform/v1/tenants/${ids.tenantId}/suspend`, { reason: "不该生效" }],

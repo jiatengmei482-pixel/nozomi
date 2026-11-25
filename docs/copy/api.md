@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1450 条：写死 1450 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1456 条：写死 1450 条，已走 key 6 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -114,6 +114,7 @@
 - [官网（site.ts）](#官网sitets)（9 条）
 - [租户用户的登录、会话校验、退出、接受邀请（tenant-auth.ts）](#租户用户的登录会话校验退出接受邀请tenant-authts)（1 条）
 - [供应商的每日检查（tenant-jobs.ts）](#供应商的每日检查tenant-jobsts)（6 条）
+- [供应商账号两步验证（tenant-mfa-texts.ts）](#供应商账号两步验证tenant-mfa-textsts)（6 条）
 - [供应商入驻（tenant-onboarding.ts）](#供应商入驻tenant-onboardingts)（41 条）
 - [租户用户管理（tenant-users.ts）](#租户用户管理tenant-usersts)（2 条）
 - [推送给供应商（tenant-webhooks.ts）](#推送给供应商tenant-webhooksts)（12 条）
@@ -182,10 +183,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `bank-files.61102bf5` | 写死 | 流水号是 1–64 位英文字母、数字和 / \_ . : -，要以字母或数字开头 | 文字 | [bank-files.ts:80](../../apps/api/src/routes/bank-files.ts#L80) |
-| `bank-files.8601754d` | 写死 | 收款账户 | 文字 | [bank-files.ts:244](../../apps/api/src/routes/bank-files.ts#L244)、258、266 行 |
-| `bank-files.17c4cfc2` | 写死 | 付款批次 | 文字 | [bank-files.ts:275](../../apps/api/src/routes/bank-files.ts#L275)、280 行 |
-| `bank-files.d718a60c` | 写死 | 转账文件 | 文字 | [bank-files.ts:294](../../apps/api/src/routes/bank-files.ts#L294)、300、312、320 行 |
+| `bank-files.61102bf5` | 写死 | 流水号是 1–64 位英文字母、数字和 / \_ . : -，要以字母或数字开头 | 文字 | [bank-files.ts:83](../../apps/api/src/routes/bank-files.ts#L83) |
+| `bank-files.8601754d` | 写死 | 收款账户 | 文字 | [bank-files.ts:247](../../apps/api/src/routes/bank-files.ts#L247)、261、269 行 |
+| `bank-files.17c4cfc2` | 写死 | 付款批次 | 文字 | [bank-files.ts:278](../../apps/api/src/routes/bank-files.ts#L278)、283 行 |
+| `bank-files.d718a60c` | 写死 | 转账文件 | 文字 | [bank-files.ts:297](../../apps/api/src/routes/bank-files.ts#L297)、303、315、323 行 |
 
 ## 供应商应付账单与付款批次的接口（billing.ts）
 
@@ -407,11 +408,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `platform-security.845c7e02` | 写死 | 动态码和恢复码只填一个 | 提示 | [platform-security.ts:31](../../apps/api/src/routes/platform-security.ts#L31) |
-| `platform-security.4a5412f0` | 写死 | 请输入动态码或恢复码 | 提示 | [platform-security.ts:34](../../apps/api/src/routes/platform-security.ts#L34) |
-| `platform-security.fcf35227` | 写死 | 至少改一项 | 文字 | [platform-security.ts:46](../../apps/api/src/routes/platform-security.ts#L46) |
-| `platform-security.3daede26` | 写死 | 不是合法的角色 | 提示 | [platform-security.ts:77](../../apps/api/src/routes/platform-security.ts#L77) |
-| `platform-security.b91b5190` | 写死 | 账号 | 文字 | [platform-security.ts:155](../../apps/api/src/routes/platform-security.ts#L155)、160、167 行 |
+| `platform-security.845c7e02` | 写死 | 动态码和恢复码只填一个 | 提示 | [platform-security.ts:33](../../apps/api/src/routes/platform-security.ts#L33) |
+| `platform-security.4a5412f0` | 写死 | 请输入动态码或恢复码 | 提示 | [platform-security.ts:36](../../apps/api/src/routes/platform-security.ts#L36) |
+| `platform-security.fcf35227` | 写死 | 至少改一项 | 文字 | [platform-security.ts:48](../../apps/api/src/routes/platform-security.ts#L48) |
+| `platform-security.3daede26` | 写死 | 不是合法的角色 | 提示 | [platform-security.ts:79](../../apps/api/src/routes/platform-security.ts#L79) |
+| `platform-security.b91b5190` | 写死 | 账号 | 文字 | [platform-security.ts:157](../../apps/api/src/routes/platform-security.ts#L157)、162、169、198 行 |
 
 ## 运营后台的区域共享库去重（platform-shared-areas.ts）
 
@@ -654,7 +655,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `tenant.98026f4b` | 写死 | 账号 | 文字 | [tenant.ts:168](../../apps/api/src/routes/tenant.ts#L168)、175、182 行 |
+| `tenant.98026f4b` | 写死 | 账号 | 文字 | [tenant.ts:233](../../apps/api/src/routes/tenant.ts#L233)、240、247 行 |
 
 ## 跨段规则配置（trip-rules.ts）
 
@@ -1735,15 +1736,15 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `payout-accounts.ce6ff293` | 写死 | 平台还没有配置数据加密密钥（DATA\_ENCRYPTION\_KEY），现在不能处理收款账号。请联系平台 | 错误提示 | [payout-accounts.ts:56](../../apps/api/src/services/payout-accounts.ts#L56) |
-| `payout-accounts.9b0f7efa` | 写死 | {currency} 已经有一个待审核的收款账户，先撤回它再提交 | 错误提示 | [payout-accounts.ts:136](../../apps/api/src/services/payout-accounts.ts#L136) |
-| `payout-accounts.ce3b0124` | 写死 | 收款账户 | 错误提示 | [payout-accounts.ts:144](../../apps/api/src/services/payout-accounts.ts#L144)、167、190 行 |
-| `payout-accounts.e6538cf6` | 写死 | 只有待审核的账户能撤回 | 错误提示 | [payout-accounts.ts:145](../../apps/api/src/services/payout-accounts.ts#L145) |
-| `payout-accounts.321ded84` | 写死 | 只有待审核的账户能发起复核 | 错误提示 | [payout-accounts.ts:168](../../apps/api/src/services/payout-accounts.ts#L168) |
-| `payout-accounts.8c644d90` | 写死 | 这个账户已经有一条待审核的复核 | 错误提示 | [payout-accounts.ts:170](../../apps/api/src/services/payout-accounts.ts#L170) |
-| `payout-accounts.275d3732` | 写死 | 启用供应商「{name}」的 {currency} 收款账户：{beneficiaryName}，{bankName}，{swiftBic}，账号 {…}{…} | 说明 | [payout-accounts.ts:176](../../apps/api/src/services/payout-accounts.ts#L176) |
-| `payout-accounts.e0fc5410` | 写死 | （替换现在的 {…}） | 说明 | [payout-accounts.ts:176](../../apps/api/src/services/payout-accounts.ts#L176) |
-| `payout-accounts.7338d1fa` | 写死 | 只有待审核的账户能驳回 | 错误提示 | [payout-accounts.ts:191](../../apps/api/src/services/payout-accounts.ts#L191) |
-| `payout-accounts.83909e9a` | 写死 | 这个账户有一条待审核的复核，先驳回或撤回那条复核 | 错误提示 | [payout-accounts.ts:193](../../apps/api/src/services/payout-accounts.ts#L193) |
+| `payout-accounts.9b0f7efa` | 写死 | {currency} 已经有一个待审核的收款账户，先撤回它再提交 | 错误提示 | [payout-accounts.ts:133](../../apps/api/src/services/payout-accounts.ts#L133) |
+| `payout-accounts.ce3b0124` | 写死 | 收款账户 | 错误提示 | [payout-accounts.ts:141](../../apps/api/src/services/payout-accounts.ts#L141)、164、187 行 |
+| `payout-accounts.e6538cf6` | 写死 | 只有待审核的账户能撤回 | 错误提示 | [payout-accounts.ts:142](../../apps/api/src/services/payout-accounts.ts#L142) |
+| `payout-accounts.321ded84` | 写死 | 只有待审核的账户能发起复核 | 错误提示 | [payout-accounts.ts:165](../../apps/api/src/services/payout-accounts.ts#L165) |
+| `payout-accounts.8c644d90` | 写死 | 这个账户已经有一条待审核的复核 | 错误提示 | [payout-accounts.ts:167](../../apps/api/src/services/payout-accounts.ts#L167) |
+| `payout-accounts.275d3732` | 写死 | 启用供应商「{name}」的 {currency} 收款账户：{beneficiaryName}，{bankName}，{swiftBic}，账号 {…}{…} | 说明 | [payout-accounts.ts:173](../../apps/api/src/services/payout-accounts.ts#L173) |
+| `payout-accounts.e0fc5410` | 写死 | （替换现在的 {…}） | 说明 | [payout-accounts.ts:173](../../apps/api/src/services/payout-accounts.ts#L173) |
+| `payout-accounts.7338d1fa` | 写死 | 只有待审核的账户能驳回 | 错误提示 | [payout-accounts.ts:188](../../apps/api/src/services/payout-accounts.ts#L188) |
+| `payout-accounts.83909e9a` | 写死 | 这个账户有一条待审核的复核，先驳回或撤回那条复核 | 错误提示 | [payout-accounts.ts:190](../../apps/api/src/services/payout-accounts.ts#L190) |
 
 ## 平台员工的两步验证（platform-mfa.ts）
 
@@ -2161,7 +2162,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `tenant-auth.d0674d08` | 写死 | 这家供应商已清退，后台只能查看历史，不能再修改 | 错误提示 | [tenant-auth.ts:264](../../apps/api/src/services/tenant-auth.ts#L264) |
+| `tenant-auth.d0674d08` | 写死 | 这家供应商已清退，后台只能查看历史，不能再修改 | 错误提示 | [tenant-auth.ts:290](../../apps/api/src/services/tenant-auth.ts#L290) |
 
 ## 供应商的每日检查（tenant-jobs.ts）
 
@@ -2175,6 +2176,19 @@
 | `tenant-jobs.32d79416` | 写死 | 履约评分低于 {…} | 文字 | [tenant-jobs.ts:179](../../apps/api/src/services/tenant-jobs.ts#L179) |
 | `tenant-jobs.844a48c7` | 写死 | 近 {noShowWindowDays} 天司机未到 {noShowSuspendCount} 次 | 文字 | [tenant-jobs.ts:180](../../apps/api/src/services/tenant-jobs.ts#L180) |
 | `tenant-jobs.46385694` | 写死 | 人工暂停 | 文字 | [tenant-jobs.ts:181](../../apps/api/src/services/tenant-jobs.ts#L181) |
+
+## 供应商账号两步验证（tenant-mfa-texts.ts）
+
+文件：`apps/api/src/services/tenant-mfa-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `tenant-mfa.issuer` | 已走 key | NOZOMI 供应商后台 | 文字 | [tenant-mfa-texts.ts:6](../../apps/api/src/services/tenant-mfa-texts.ts#L6) |
+| `tenant-mfa.requiredByTenant` | 已走 key | 这家供应商已经填了收款账户，所有账号都必须开启两步验证，不能关闭。换手机请用「更换验证器」 | 提示 | [tenant-mfa-texts.ts:7](../../apps/api/src/services/tenant-mfa-texts.ts#L7) |
+| `tenant-mfa.enrollmentRequired` | 已走 key | 这个操作要先开启两步验证：请先在「账号安全」里绑定验证器，再回来操作 | 提示 | [tenant-mfa-texts.ts:8](../../apps/api/src/services/tenant-mfa-texts.ts#L8) |
+| `tenant-mfa.tenant` | 已走 key | 供应商 | 文字 | [tenant-mfa-texts.ts:9](../../apps/api/src/services/tenant-mfa-texts.ts#L9) |
+| `tenant-mfa.account` | 已走 key | 账号 | 文字 | [tenant-mfa-texts.ts:10](../../apps/api/src/services/tenant-mfa-texts.ts#L10) |
+| `tenant-mfa.resetSummary` | 已走 key | 重置供应商「{tenant}」的账号 {email} 的两步验证 | 说明 | [tenant-mfa-texts.ts:11](../../apps/api/src/services/tenant-mfa-texts.ts#L11) |
 
 ## 供应商入驻（tenant-onboarding.ts）
 

@@ -115,7 +115,8 @@ test("各接口的请求体和响应体就是前端以为的那个 schema", () =
     }
 
     const change = operation(portal, "changePassword");
-    assert.equal(refName(schemaOf(change.requestBody)), "ChangePasswordRequest");
+    // 供应商账号改密码可以多带一个两步验证的动态码（ADR 0111）
+    assert.equal(refName(schemaOf(change.requestBody)), portal === "tenant" ? "TenantChangePasswordRequest" : "ChangePasswordRequest");
     assert.ok(change.responses["204"]);
     assert.equal(change.responses["429"]?.$ref, "#/components/responses/TooManyLoginAttempts");
   }

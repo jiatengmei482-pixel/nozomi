@@ -15,7 +15,7 @@
  */
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 
-export type SecretPurpose = "tenant-webhook-secret" | "platform-totp-secret" | "integration-secret" | "payout-account" | "passenger-data" | "passenger-index";
+export type SecretPurpose = "tenant-webhook-secret" | "platform-totp-secret" | "tenant-totp-secret" | "integration-secret" | "payout-account" | "passenger-data" | "passenger-index";
 
 export class SecretBoxError extends Error {
   constructor() {

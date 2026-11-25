@@ -91,88 +91,88 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantPages.06726350` | 写死 | 你没有权限查看这里 | 标题 | [TenantPages.tsx:41](../../apps/web/src/pages/platform/TenantPages.tsx#L41) |
-| `TenantPages.95603d5e` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [TenantPages.tsx:41](../../apps/web/src/pages/platform/TenantPages.tsx#L41) |
-| `TenantPages.805c1357` | 写死 | 状态 | 名称 | [TenantPages.tsx:50](../../apps/web/src/pages/platform/TenantPages.tsx#L50)、128、545 行 |
-| `TenantPages.4a610c78` | 写死 | 全部 | 名称 | [TenantPages.tsx:52](../../apps/web/src/pages/platform/TenantPages.tsx#L52) |
-| `TenantPages.1c9db902` | 写死 | 供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:62](../../apps/web/src/pages/platform/TenantPages.tsx#L62)、448 行 |
-| `TenantPages.0ff85ac9` | 写死 | 供应商 | 名称 | [TenantPages.tsx:88](../../apps/web/src/pages/platform/TenantPages.tsx#L88)、89、115、241、327、454、455 行 |
-| `TenantPages.67b2c63d` | 写死 | 新建供应商 | 按钮 | [TenantPages.tsx:109](../../apps/web/src/pages/platform/TenantPages.tsx#L109)、241、242 行 |
-| `TenantPages.c68a1b00` | 写死 | 观察期 | 名称 | [TenantPages.tsx:132](../../apps/web/src/pages/platform/TenantPages.tsx#L132) |
-| `TenantPages.64558d76` | 写死 | 创建时间 | 文字 | [TenantPages.tsx:136](../../apps/web/src/pages/platform/TenantPages.tsx#L136)、556 行 |
-| `TenantPages.17750871` | 写死 | 最近修改 | 文字 | [TenantPages.tsx:137](../../apps/web/src/pages/platform/TenantPages.tsx#L137)、560 行 |
-| `TenantPages.9331b37c` | 写死 | 操作 | 文字 | [TenantPages.tsx:140](../../apps/web/src/pages/platform/TenantPages.tsx#L140) |
-| `TenantPages.0bbed65c` | 写死 | 查看 {name} | 读屏说明 | [TenantPages.tsx:145](../../apps/web/src/pages/platform/TenantPages.tsx#L145) |
-| `TenantPages.20a75ba0` | 写死 | 查看 | 按钮 | [TenantPages.tsx:147](../../apps/web/src/pages/platform/TenantPages.tsx#L147) |
-| `TenantPages.eac0c01d` | 写死 | 更多 | 文字 | [TenantPages.tsx:149](../../apps/web/src/pages/platform/TenantPages.tsx#L149) |
-| `TenantPages.faf624ed` | 写死 | {name} 的更多操作 | 名称 | [TenantPages.tsx:149](../../apps/web/src/pages/platform/TenantPages.tsx#L149) |
-| `TenantPages.b2880a7c` | 写死 | 邀请管理员 | 正文 | [TenantPages.tsx:152](../../apps/web/src/pages/platform/TenantPages.tsx#L152)、580 行 |
-| `TenantPages.7920cfa8` | 写死 | 申请暂停 | 正文 | [TenantPages.tsx:157](../../apps/web/src/pages/platform/TenantPages.tsx#L157)、496 行 |
-| `TenantPages.aaee1b4a` | 写死 | 恢复 | 正文 | [TenantPages.tsx:162](../../apps/web/src/pages/platform/TenantPages.tsx#L162)、492 行 |
-| `TenantPages.6f400573` | 写死 | 没有符合条件的供应商 | 标题 | [TenantPages.tsx:179](../../apps/web/src/pages/platform/TenantPages.tsx#L179) |
-| `TenantPages.872d73a3` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [TenantPages.tsx:180](../../apps/web/src/pages/platform/TenantPages.tsx#L180) |
-| `TenantPages.82f4e3b8` | 写死 | 清空筛选 | 按钮 | [TenantPages.tsx:184](../../apps/web/src/pages/platform/TenantPages.tsx#L184) |
-| `TenantPages.982a5cc3` | 写死 | 供应商就是在平台上接单的车队。新建一家，同时给它的管理员开一个账号；对方用你发过去的链接设置密码后，就可以登录供应商后台配置区域、商品和价格。 | 说明 | [TenantPages.tsx:188](../../apps/web/src/pages/platform/TenantPages.tsx#L188) |
-| `TenantPages.f31a91f7` | 写死 | 还没有供应商 | 标题 | [TenantPages.tsx:188](../../apps/web/src/pages/platform/TenantPages.tsx#L188) |
-| `TenantPages.72cc0600` | 写死 | 你可以查看供应商，但不能修改。 | 提示 | [TenantPages.tsx:193](../../apps/web/src/pages/platform/TenantPages.tsx#L193)、501 行 |
-| `TenantPages.9f3cdc74` | 写死 | 供应商太多，只载入了最早建的 2,000 家。请联系技术处理。 | 提示 | [TenantPages.tsx:194](../../apps/web/src/pages/platform/TenantPages.tsx#L194) |
-| `TenantPages.fa7db5b6` | 写死 | 按名称搜索 | 名称 | [TenantPages.tsx:195](../../apps/web/src/pages/platform/TenantPages.tsx#L195) |
-| `TenantPages.2c590268` | 写死 | 供应商列表 | 名称 | [TenantPages.tsx:199](../../apps/web/src/pages/platform/TenantPages.tsx#L199) |
-| `TenantPages.bc4e8b39` | 写死 | 新建供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:220](../../apps/web/src/pages/platform/TenantPages.tsx#L220) |
-| `TenantPages.2170e13d` | 写死 | 名称 | 文字 | [TenantPages.tsx:251](../../apps/web/src/pages/platform/TenantPages.tsx#L251)、264、330、536 行 |
-| `TenantPages.48f39dfa` | 写死 | 这个邮箱已经是某家供应商的账号了，一个邮箱只能属于一家供应商。请换一个邮箱；如果他就是那家供应商的人，请到那家供应商的详情页处理。 | 文字 | [TenantPages.tsx:252](../../apps/web/src/pages/platform/TenantPages.tsx#L252) |
-| `TenantPages.37bf13e0` | 写死 | 姓名 | 文字 | [TenantPages.tsx:253](../../apps/web/src/pages/platform/TenantPages.tsx#L253)、266、362 行 |
-| `TenantPages.2fd40497` | 写死 | {name} 的管理员 | 文字 | [TenantPages.tsx:271](../../apps/web/src/pages/platform/TenantPages.tsx#L271) |
-| `TenantPages.2cc78fd7` | 写死 | 不确定有没有建成。 | 标题 | [TenantPages.tsx:280](../../apps/web/src/pages/platform/TenantPages.tsx#L280) |
-| `TenantPages.a4eebc8c` | 写死 | 请先回到供应商列表看一眼有没有「{…}」：有的话不要再建一次，到它的详情页点「邀请管理员」重新拿链接；没有再回来重试。 | 文字 | [TenantPages.tsx:280](../../apps/web/src/pages/platform/TenantPages.tsx#L280) |
-| `TenantPages.b0f9bcab` | 写死 | 你没有权限新建供应商。需要的话，请联系管理员开通。 | 文字 | [TenantPages.tsx:281](../../apps/web/src/pages/platform/TenantPages.tsx#L281) |
-| `TenantPages.aae1e4ad` | 写死 | 新建 | 文字 | [TenantPages.tsx:282](../../apps/web/src/pages/platform/TenantPages.tsx#L282)、381 行 |
-| `TenantPages.1ffd7fd7` | 写死 | 去供应商列表看一眼 | 链接 | [TenantPages.tsx:318](../../apps/web/src/pages/platform/TenantPages.tsx#L318) |
-| `TenantPages.34df5167` | 写死 | 车队或公司的名字。它的员工登录供应商后台时会看到这个名字。 | 文字 | [TenantPages.tsx:334](../../apps/web/src/pages/platform/TenantPages.tsx#L334) |
-| `TenantPages.a24a8ee0` | 写死 | 已经有一家叫「{…}」的供应商了。确定要再建一家同名的吗？ | 正文 | [TenantPages.tsx:339](../../apps/web/src/pages/platform/TenantPages.tsx#L339) |
-| `TenantPages.d67b6d75` | 写死 | 第一个管理员 | 标题 | [TenantPages.tsx:347](../../apps/web/src/pages/platform/TenantPages.tsx#L347) |
-| `TenantPages.03f68c1b` | 写死 | 这家供应商的第一个账号，角色是管理员：他可以给自己的同事开账号。新建成功后你会得到一条邀请链接，由你发给他。 | 正文 | [TenantPages.tsx:348](../../apps/web/src/pages/platform/TenantPages.tsx#L348) |
-| `TenantPages.85588304` | 写死 | 邮箱 | 文字 | [TenantPages.tsx:351](../../apps/web/src/pages/platform/TenantPages.tsx#L351) |
-| `TenantPages.98dac8ff` | 写死 | 对方用这个邮箱登录。请填他本人在用的邮箱。 | 文字 | [TenantPages.tsx:359](../../apps/web/src/pages/platform/TenantPages.tsx#L359) |
-| `TenantPages.c1fa0366` | 写死 | 系统不会给对方发邮件。 | 正文 | [TenantPages.tsx:364](../../apps/web/src/pages/platform/TenantPages.tsx#L364) |
-| `TenantPages.843c80e7` | 写死 | 点「新建」后，这里会显示一条邀请链接，只显示一次，请当场复制并发给对方。 | 正文 | [TenantPages.tsx:365](../../apps/web/src/pages/platform/TenantPages.tsx#L365) |
-| `TenantPages.17705b2d` | 写死 | 取消 | 按钮 | [TenantPages.tsx:378](../../apps/web/src/pages/platform/TenantPages.tsx#L378) |
-| `TenantPages.00bd896f` | 写死 | 新建中… | 文字 | [TenantPages.tsx:379](../../apps/web/src/pages/platform/TenantPages.tsx#L379) |
-| `TenantPages.85e57dfd` | 写死 | 已新建供应商「{name}」 | 提示 | [TenantPages.tsx:390](../../apps/web/src/pages/platform/TenantPages.tsx#L390) |
-| `TenantPages.1208201e` | 写死 | 填的内容还没有提交 | 标题 | [TenantPages.tsx:397](../../apps/web/src/pages/platform/TenantPages.tsx#L397) |
-| `TenantPages.77abb8b2` | 写死 | 继续填写 | 按钮 | [TenantPages.tsx:403](../../apps/web/src/pages/platform/TenantPages.tsx#L403) |
-| `TenantPages.584b2e0a` | 写死 | 不保存，离开 | 按钮 | [TenantPages.tsx:417](../../apps/web/src/pages/platform/TenantPages.tsx#L417) |
-| `TenantPages.a05e1e01` | 写死 | 离开后，这里填的内容不会保留。 | 正文 | [TenantPages.tsx:421](../../apps/web/src/pages/platform/TenantPages.tsx#L421) |
-| `TenantPages.3b48eb2e` | 写死 | {name} · 供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:448](../../apps/web/src/pages/platform/TenantPages.tsx#L448) |
-| `TenantPages.1ebfa750` | 写死 | 回到供应商列表 | 按钮 | [TenantPages.tsx:465](../../apps/web/src/pages/platform/TenantPages.tsx#L465) |
-| `TenantPages.1f8b848e` | 写死 | 链接可能有误。 | 说明 | [TenantPages.tsx:465](../../apps/web/src/pages/platform/TenantPages.tsx#L465) |
-| `TenantPages.eeb8802d` | 写死 | 找不到这家供应商 | 标题 | [TenantPages.tsx:465](../../apps/web/src/pages/platform/TenantPages.tsx#L465) |
-| `TenantPages.c9c7b49d` | 写死 | 加载失败 | 标题 | [TenantPages.tsx:474](../../apps/web/src/pages/platform/TenantPages.tsx#L474) |
-| `TenantPages.faa78291` | 写死 | 请检查网络后重试。 | 说明 | [TenantPages.tsx:475](../../apps/web/src/pages/platform/TenantPages.tsx#L475) |
-| `TenantPages.73affbc8` | 写死 | 重试 | 按钮 | [TenantPages.tsx:479](../../apps/web/src/pages/platform/TenantPages.tsx#L479)、523 行 |
-| `TenantPages.75f40e5c` | 写死 | 这家供应商已暂停。 | 正文 | [TenantPages.tsx:506](../../apps/web/src/pages/platform/TenantPages.tsx#L506) |
-| `TenantPages.f27d4216` | 写死 | 暂停期间：它的商品不参与比价、不接新订单；已经接下的订单要照常履约；它的账号仍然可以登录供应商后台。 | 正文 | [TenantPages.tsx:507](../../apps/web/src/pages/platform/TenantPages.tsx#L507) |
-| `TenantPages.81f21e3f` | 写死 | （换上新证件、审核通过后自动恢复） | 正文 | [TenantPages.tsx:508](../../apps/web/src/pages/platform/TenantPages.tsx#L508) |
-| `TenantPages.9245ecb4` | 写死 | 暂停的原因：{…}{…}。 | 正文 | [TenantPages.tsx:508](../../apps/web/src/pages/platform/TenantPages.tsx#L508) |
-| `TenantPages.91815da7` | 写死 | 暂停原因记在审计日志里，需要的话请问超级管理员。 | 正文 | [TenantPages.tsx:511](../../apps/web/src/pages/platform/TenantPages.tsx#L511) |
-| `TenantPages.7638b0f5` | 写死 | 原因加载中… | 正文 | [TenantPages.tsx:513](../../apps/web/src/pages/platform/TenantPages.tsx#L513) |
-| `TenantPages.38306a50` | 写死 | 原因：{…}（{…}，{…}） | 正文 | [TenantPages.tsx:515](../../apps/web/src/pages/platform/TenantPages.tsx#L515) |
-| `TenantPages.4d22ac9a` | 写死 | 没有填原因 | 正文 | [TenantPages.tsx:515](../../apps/web/src/pages/platform/TenantPages.tsx#L515) |
-| `TenantPages.a4191039` | 写死 | 原因：没有找到暂停的记录。 | 正文 | [TenantPages.tsx:517](../../apps/web/src/pages/platform/TenantPages.tsx#L517) |
-| `TenantPages.30c3248b` | 写死 | 原因没有加载出来。 | 正文 | [TenantPages.tsx:521](../../apps/web/src/pages/platform/TenantPages.tsx#L521) |
-| `TenantPages.15f35a3d` | 写死 | 基本信息 | 标题 | [TenantPages.tsx:533](../../apps/web/src/pages/platform/TenantPages.tsx#L533) |
-| `TenantPages.79642ec1` | 写死 | 供应商编号 | 正文 | [TenantPages.tsx:549](../../apps/web/src/pages/platform/TenantPages.tsx#L549) |
-| `TenantPages.070f6f24` | 写死 | 复制供应商编号 | 名称 | [TenantPages.tsx:552](../../apps/web/src/pages/platform/TenantPages.tsx#L552) |
-| `TenantPages.c9832a6f` | 写死 | 在观察期。 | 正文 | [TenantPages.tsx:568](../../apps/web/src/pages/platform/TenantPages.tsx#L568) |
-| `TenantPages.da9eaf0c` | 写死 | 原因：{…}。比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 正文 | [TenantPages.tsx:569](../../apps/web/src/pages/platform/TenantPages.tsx#L569) |
-| `TenantPages.dbfb521f` | 写死 | 管理员账号 | 标题 | [TenantPages.tsx:577](../../apps/web/src/pages/platform/TenantPages.tsx#L577) |
-| `TenantPages.8255a5ab` | 写死 | 发密码重置链接 | 按钮 | [TenantPages.tsx:581](../../apps/web/src/pages/platform/TenantPages.tsx#L581) |
-| `TenantPages.56ed11a3` | 写死 | 这里可以给这家供应商再开一个管理员账号，或者在管理员忘了密码、他们自己又没有别的管理员能帮忙时，给他发一条密码重置链接。 | 正文 | [TenantPages.tsx:585](../../apps/web/src/pages/platform/TenantPages.tsx#L585) |
-| `TenantPages.5349b500` | 写死 | 供应商自己的其他账号（调度、财务等）由他们的管理员在供应商后台里管理。 | 正文 | [TenantPages.tsx:586](../../apps/web/src/pages/platform/TenantPages.tsx#L586) |
-| `TenantPages.a5547826` | 写死 | 之前的邀请链接没有交到对方手里、或已经过期：点「邀请管理员」，填同一个邮箱，会发出一条新的链接，旧的作废。 | 正文 | [TenantPages.tsx:587](../../apps/web/src/pages/platform/TenantPages.tsx#L587) |
-| `TenantPages.8aed643a` | 写死 | 商品 | 标题 | [TenantPages.tsx:594](../../apps/web/src/pages/platform/TenantPages.tsx#L594) |
-| `TenantPages.4af112b2` | 写死 | 在商品列表里看 | 链接 | [TenantPages.tsx:597](../../apps/web/src/pages/platform/TenantPages.tsx#L597) |
-| `TenantPages.795c5fdb` | 写死 | 看这家供应商的操作记录 | 链接 | [TenantPages.tsx:607](../../apps/web/src/pages/platform/TenantPages.tsx#L607) |
+| `TenantPages.06726350` | 写死 | 你没有权限查看这里 | 标题 | [TenantPages.tsx:42](../../apps/web/src/pages/platform/TenantPages.tsx#L42) |
+| `TenantPages.95603d5e` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [TenantPages.tsx:42](../../apps/web/src/pages/platform/TenantPages.tsx#L42) |
+| `TenantPages.805c1357` | 写死 | 状态 | 名称 | [TenantPages.tsx:51](../../apps/web/src/pages/platform/TenantPages.tsx#L51)、129、546 行 |
+| `TenantPages.4a610c78` | 写死 | 全部 | 名称 | [TenantPages.tsx:53](../../apps/web/src/pages/platform/TenantPages.tsx#L53) |
+| `TenantPages.1c9db902` | 写死 | 供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:63](../../apps/web/src/pages/platform/TenantPages.tsx#L63)、449 行 |
+| `TenantPages.0ff85ac9` | 写死 | 供应商 | 名称 | [TenantPages.tsx:89](../../apps/web/src/pages/platform/TenantPages.tsx#L89)、90、116、242、328、455、456 行 |
+| `TenantPages.67b2c63d` | 写死 | 新建供应商 | 按钮 | [TenantPages.tsx:110](../../apps/web/src/pages/platform/TenantPages.tsx#L110)、242、243 行 |
+| `TenantPages.c68a1b00` | 写死 | 观察期 | 名称 | [TenantPages.tsx:133](../../apps/web/src/pages/platform/TenantPages.tsx#L133) |
+| `TenantPages.64558d76` | 写死 | 创建时间 | 文字 | [TenantPages.tsx:137](../../apps/web/src/pages/platform/TenantPages.tsx#L137)、557 行 |
+| `TenantPages.17750871` | 写死 | 最近修改 | 文字 | [TenantPages.tsx:138](../../apps/web/src/pages/platform/TenantPages.tsx#L138)、561 行 |
+| `TenantPages.9331b37c` | 写死 | 操作 | 文字 | [TenantPages.tsx:141](../../apps/web/src/pages/platform/TenantPages.tsx#L141) |
+| `TenantPages.0bbed65c` | 写死 | 查看 {name} | 读屏说明 | [TenantPages.tsx:146](../../apps/web/src/pages/platform/TenantPages.tsx#L146) |
+| `TenantPages.20a75ba0` | 写死 | 查看 | 按钮 | [TenantPages.tsx:148](../../apps/web/src/pages/platform/TenantPages.tsx#L148) |
+| `TenantPages.eac0c01d` | 写死 | 更多 | 文字 | [TenantPages.tsx:150](../../apps/web/src/pages/platform/TenantPages.tsx#L150) |
+| `TenantPages.faf624ed` | 写死 | {name} 的更多操作 | 名称 | [TenantPages.tsx:150](../../apps/web/src/pages/platform/TenantPages.tsx#L150) |
+| `TenantPages.b2880a7c` | 写死 | 邀请管理员 | 正文 | [TenantPages.tsx:153](../../apps/web/src/pages/platform/TenantPages.tsx#L153)、581 行 |
+| `TenantPages.7920cfa8` | 写死 | 申请暂停 | 正文 | [TenantPages.tsx:158](../../apps/web/src/pages/platform/TenantPages.tsx#L158)、497 行 |
+| `TenantPages.aaee1b4a` | 写死 | 恢复 | 正文 | [TenantPages.tsx:163](../../apps/web/src/pages/platform/TenantPages.tsx#L163)、493 行 |
+| `TenantPages.6f400573` | 写死 | 没有符合条件的供应商 | 标题 | [TenantPages.tsx:180](../../apps/web/src/pages/platform/TenantPages.tsx#L180) |
+| `TenantPages.872d73a3` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [TenantPages.tsx:181](../../apps/web/src/pages/platform/TenantPages.tsx#L181) |
+| `TenantPages.82f4e3b8` | 写死 | 清空筛选 | 按钮 | [TenantPages.tsx:185](../../apps/web/src/pages/platform/TenantPages.tsx#L185) |
+| `TenantPages.982a5cc3` | 写死 | 供应商就是在平台上接单的车队。新建一家，同时给它的管理员开一个账号；对方用你发过去的链接设置密码后，就可以登录供应商后台配置区域、商品和价格。 | 说明 | [TenantPages.tsx:189](../../apps/web/src/pages/platform/TenantPages.tsx#L189) |
+| `TenantPages.f31a91f7` | 写死 | 还没有供应商 | 标题 | [TenantPages.tsx:189](../../apps/web/src/pages/platform/TenantPages.tsx#L189) |
+| `TenantPages.72cc0600` | 写死 | 你可以查看供应商，但不能修改。 | 提示 | [TenantPages.tsx:194](../../apps/web/src/pages/platform/TenantPages.tsx#L194)、502 行 |
+| `TenantPages.9f3cdc74` | 写死 | 供应商太多，只载入了最早建的 2,000 家。请联系技术处理。 | 提示 | [TenantPages.tsx:195](../../apps/web/src/pages/platform/TenantPages.tsx#L195) |
+| `TenantPages.fa7db5b6` | 写死 | 按名称搜索 | 名称 | [TenantPages.tsx:196](../../apps/web/src/pages/platform/TenantPages.tsx#L196) |
+| `TenantPages.2c590268` | 写死 | 供应商列表 | 名称 | [TenantPages.tsx:200](../../apps/web/src/pages/platform/TenantPages.tsx#L200) |
+| `TenantPages.bc4e8b39` | 写死 | 新建供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:221](../../apps/web/src/pages/platform/TenantPages.tsx#L221) |
+| `TenantPages.2170e13d` | 写死 | 名称 | 文字 | [TenantPages.tsx:252](../../apps/web/src/pages/platform/TenantPages.tsx#L252)、265、331、537 行 |
+| `TenantPages.48f39dfa` | 写死 | 这个邮箱已经是某家供应商的账号了，一个邮箱只能属于一家供应商。请换一个邮箱；如果他就是那家供应商的人，请到那家供应商的详情页处理。 | 文字 | [TenantPages.tsx:253](../../apps/web/src/pages/platform/TenantPages.tsx#L253) |
+| `TenantPages.37bf13e0` | 写死 | 姓名 | 文字 | [TenantPages.tsx:254](../../apps/web/src/pages/platform/TenantPages.tsx#L254)、267、363 行 |
+| `TenantPages.2fd40497` | 写死 | {name} 的管理员 | 文字 | [TenantPages.tsx:272](../../apps/web/src/pages/platform/TenantPages.tsx#L272) |
+| `TenantPages.2cc78fd7` | 写死 | 不确定有没有建成。 | 标题 | [TenantPages.tsx:281](../../apps/web/src/pages/platform/TenantPages.tsx#L281) |
+| `TenantPages.a4eebc8c` | 写死 | 请先回到供应商列表看一眼有没有「{…}」：有的话不要再建一次，到它的详情页点「邀请管理员」重新拿链接；没有再回来重试。 | 文字 | [TenantPages.tsx:281](../../apps/web/src/pages/platform/TenantPages.tsx#L281) |
+| `TenantPages.b0f9bcab` | 写死 | 你没有权限新建供应商。需要的话，请联系管理员开通。 | 文字 | [TenantPages.tsx:282](../../apps/web/src/pages/platform/TenantPages.tsx#L282) |
+| `TenantPages.aae1e4ad` | 写死 | 新建 | 文字 | [TenantPages.tsx:283](../../apps/web/src/pages/platform/TenantPages.tsx#L283)、382 行 |
+| `TenantPages.1ffd7fd7` | 写死 | 去供应商列表看一眼 | 链接 | [TenantPages.tsx:319](../../apps/web/src/pages/platform/TenantPages.tsx#L319) |
+| `TenantPages.34df5167` | 写死 | 车队或公司的名字。它的员工登录供应商后台时会看到这个名字。 | 文字 | [TenantPages.tsx:335](../../apps/web/src/pages/platform/TenantPages.tsx#L335) |
+| `TenantPages.a24a8ee0` | 写死 | 已经有一家叫「{…}」的供应商了。确定要再建一家同名的吗？ | 正文 | [TenantPages.tsx:340](../../apps/web/src/pages/platform/TenantPages.tsx#L340) |
+| `TenantPages.d67b6d75` | 写死 | 第一个管理员 | 标题 | [TenantPages.tsx:348](../../apps/web/src/pages/platform/TenantPages.tsx#L348) |
+| `TenantPages.03f68c1b` | 写死 | 这家供应商的第一个账号，角色是管理员：他可以给自己的同事开账号。新建成功后你会得到一条邀请链接，由你发给他。 | 正文 | [TenantPages.tsx:349](../../apps/web/src/pages/platform/TenantPages.tsx#L349) |
+| `TenantPages.85588304` | 写死 | 邮箱 | 文字 | [TenantPages.tsx:352](../../apps/web/src/pages/platform/TenantPages.tsx#L352) |
+| `TenantPages.98dac8ff` | 写死 | 对方用这个邮箱登录。请填他本人在用的邮箱。 | 文字 | [TenantPages.tsx:360](../../apps/web/src/pages/platform/TenantPages.tsx#L360) |
+| `TenantPages.c1fa0366` | 写死 | 系统不会给对方发邮件。 | 正文 | [TenantPages.tsx:365](../../apps/web/src/pages/platform/TenantPages.tsx#L365) |
+| `TenantPages.843c80e7` | 写死 | 点「新建」后，这里会显示一条邀请链接，只显示一次，请当场复制并发给对方。 | 正文 | [TenantPages.tsx:366](../../apps/web/src/pages/platform/TenantPages.tsx#L366) |
+| `TenantPages.17705b2d` | 写死 | 取消 | 按钮 | [TenantPages.tsx:379](../../apps/web/src/pages/platform/TenantPages.tsx#L379) |
+| `TenantPages.00bd896f` | 写死 | 新建中… | 文字 | [TenantPages.tsx:380](../../apps/web/src/pages/platform/TenantPages.tsx#L380) |
+| `TenantPages.85e57dfd` | 写死 | 已新建供应商「{name}」 | 提示 | [TenantPages.tsx:391](../../apps/web/src/pages/platform/TenantPages.tsx#L391) |
+| `TenantPages.1208201e` | 写死 | 填的内容还没有提交 | 标题 | [TenantPages.tsx:398](../../apps/web/src/pages/platform/TenantPages.tsx#L398) |
+| `TenantPages.77abb8b2` | 写死 | 继续填写 | 按钮 | [TenantPages.tsx:404](../../apps/web/src/pages/platform/TenantPages.tsx#L404) |
+| `TenantPages.584b2e0a` | 写死 | 不保存，离开 | 按钮 | [TenantPages.tsx:418](../../apps/web/src/pages/platform/TenantPages.tsx#L418) |
+| `TenantPages.a05e1e01` | 写死 | 离开后，这里填的内容不会保留。 | 正文 | [TenantPages.tsx:422](../../apps/web/src/pages/platform/TenantPages.tsx#L422) |
+| `TenantPages.3b48eb2e` | 写死 | {name} · 供应商 · NOZOMI {name} | 浏览器标题 | [TenantPages.tsx:449](../../apps/web/src/pages/platform/TenantPages.tsx#L449) |
+| `TenantPages.1ebfa750` | 写死 | 回到供应商列表 | 按钮 | [TenantPages.tsx:466](../../apps/web/src/pages/platform/TenantPages.tsx#L466) |
+| `TenantPages.1f8b848e` | 写死 | 链接可能有误。 | 说明 | [TenantPages.tsx:466](../../apps/web/src/pages/platform/TenantPages.tsx#L466) |
+| `TenantPages.eeb8802d` | 写死 | 找不到这家供应商 | 标题 | [TenantPages.tsx:466](../../apps/web/src/pages/platform/TenantPages.tsx#L466) |
+| `TenantPages.c9c7b49d` | 写死 | 加载失败 | 标题 | [TenantPages.tsx:475](../../apps/web/src/pages/platform/TenantPages.tsx#L475) |
+| `TenantPages.faa78291` | 写死 | 请检查网络后重试。 | 说明 | [TenantPages.tsx:476](../../apps/web/src/pages/platform/TenantPages.tsx#L476) |
+| `TenantPages.73affbc8` | 写死 | 重试 | 按钮 | [TenantPages.tsx:480](../../apps/web/src/pages/platform/TenantPages.tsx#L480)、524 行 |
+| `TenantPages.75f40e5c` | 写死 | 这家供应商已暂停。 | 正文 | [TenantPages.tsx:507](../../apps/web/src/pages/platform/TenantPages.tsx#L507) |
+| `TenantPages.f27d4216` | 写死 | 暂停期间：它的商品不参与比价、不接新订单；已经接下的订单要照常履约；它的账号仍然可以登录供应商后台。 | 正文 | [TenantPages.tsx:508](../../apps/web/src/pages/platform/TenantPages.tsx#L508) |
+| `TenantPages.81f21e3f` | 写死 | （换上新证件、审核通过后自动恢复） | 正文 | [TenantPages.tsx:509](../../apps/web/src/pages/platform/TenantPages.tsx#L509) |
+| `TenantPages.9245ecb4` | 写死 | 暂停的原因：{…}{…}。 | 正文 | [TenantPages.tsx:509](../../apps/web/src/pages/platform/TenantPages.tsx#L509) |
+| `TenantPages.91815da7` | 写死 | 暂停原因记在审计日志里，需要的话请问超级管理员。 | 正文 | [TenantPages.tsx:512](../../apps/web/src/pages/platform/TenantPages.tsx#L512) |
+| `TenantPages.7638b0f5` | 写死 | 原因加载中… | 正文 | [TenantPages.tsx:514](../../apps/web/src/pages/platform/TenantPages.tsx#L514) |
+| `TenantPages.38306a50` | 写死 | 原因：{…}（{…}，{…}） | 正文 | [TenantPages.tsx:516](../../apps/web/src/pages/platform/TenantPages.tsx#L516) |
+| `TenantPages.4d22ac9a` | 写死 | 没有填原因 | 正文 | [TenantPages.tsx:516](../../apps/web/src/pages/platform/TenantPages.tsx#L516) |
+| `TenantPages.a4191039` | 写死 | 原因：没有找到暂停的记录。 | 正文 | [TenantPages.tsx:518](../../apps/web/src/pages/platform/TenantPages.tsx#L518) |
+| `TenantPages.30c3248b` | 写死 | 原因没有加载出来。 | 正文 | [TenantPages.tsx:522](../../apps/web/src/pages/platform/TenantPages.tsx#L522) |
+| `TenantPages.15f35a3d` | 写死 | 基本信息 | 标题 | [TenantPages.tsx:534](../../apps/web/src/pages/platform/TenantPages.tsx#L534) |
+| `TenantPages.79642ec1` | 写死 | 供应商编号 | 正文 | [TenantPages.tsx:550](../../apps/web/src/pages/platform/TenantPages.tsx#L550) |
+| `TenantPages.070f6f24` | 写死 | 复制供应商编号 | 名称 | [TenantPages.tsx:553](../../apps/web/src/pages/platform/TenantPages.tsx#L553) |
+| `TenantPages.c9832a6f` | 写死 | 在观察期。 | 正文 | [TenantPages.tsx:569](../../apps/web/src/pages/platform/TenantPages.tsx#L569) |
+| `TenantPages.da9eaf0c` | 写死 | 原因：{…}。比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 正文 | [TenantPages.tsx:570](../../apps/web/src/pages/platform/TenantPages.tsx#L570) |
+| `TenantPages.dbfb521f` | 写死 | 管理员账号 | 标题 | [TenantPages.tsx:578](../../apps/web/src/pages/platform/TenantPages.tsx#L578) |
+| `TenantPages.8255a5ab` | 写死 | 发密码重置链接 | 按钮 | [TenantPages.tsx:582](../../apps/web/src/pages/platform/TenantPages.tsx#L582) |
+| `TenantPages.56ed11a3` | 写死 | 这里可以给这家供应商再开一个管理员账号，或者在管理员忘了密码、他们自己又没有别的管理员能帮忙时，给他发一条密码重置链接。 | 正文 | [TenantPages.tsx:586](../../apps/web/src/pages/platform/TenantPages.tsx#L586) |
+| `TenantPages.5349b500` | 写死 | 供应商自己的其他账号（调度、财务等）由他们的管理员在供应商后台里管理。 | 正文 | [TenantPages.tsx:587](../../apps/web/src/pages/platform/TenantPages.tsx#L587) |
+| `TenantPages.a5547826` | 写死 | 之前的邀请链接没有交到对方手里、或已经过期：点「邀请管理员」，填同一个邮箱，会发出一条新的链接，旧的作废。 | 正文 | [TenantPages.tsx:588](../../apps/web/src/pages/platform/TenantPages.tsx#L588) |
+| `TenantPages.8aed643a` | 写死 | 商品 | 标题 | [TenantPages.tsx:596](../../apps/web/src/pages/platform/TenantPages.tsx#L596) |
+| `TenantPages.4af112b2` | 写死 | 在商品列表里看 | 链接 | [TenantPages.tsx:599](../../apps/web/src/pages/platform/TenantPages.tsx#L599) |
+| `TenantPages.795c5fdb` | 写死 | 看这家供应商的操作记录 | 链接 | [TenantPages.tsx:609](../../apps/web/src/pages/platform/TenantPages.tsx#L609) |
 | `useTenantActions.d4ed3eab` | 写死 | 你没有权限做这个操作。需要的话，请联系管理员开通。 | 文字 | [useTenantActions.tsx:27](../../apps/web/src/pages/platform/useTenantActions.tsx#L27) |
 | `useTenantActions.548856b9` | 写死 | 不确定有没有成功。 | 标题 | [useTenantActions.tsx:62](../../apps/web/src/pages/platform/useTenantActions.tsx#L62) |
 | `useTenantActions.df930ab6` | 写死 | 姓名 | 文字 | [useTenantActions.tsx:76](../../apps/web/src/pages/platform/useTenantActions.tsx#L76)、276、280、281 行 |
@@ -741,94 +741,94 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ApprovalsPage.369eb715` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [ApprovalsPage.tsx:37](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L37) |
-| `ApprovalsPage.e31333de` | 写死 | 你没有权限查看这里 | 标题 | [ApprovalsPage.tsx:37](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L37) |
-| `ApprovalsPage.2a1071de` | 写死 | 批准 | 文字 | [ApprovalsPage.tsx:39](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L39)、247 行 |
-| `ApprovalsPage.7390a981` | 写死 | 撤回 | 文字 | [ApprovalsPage.tsx:39](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L39)、237、257 行 |
-| `ApprovalsPage.79224e7a` | 写死 | 驳回 | 文字 | [ApprovalsPage.tsx:39](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L39)、252 行 |
-| `ApprovalsPage.e3f3b938` | 写死 | 发起人不能审核自己发起的改动，请让另一位有审核权限的同事处理。 | 提示 | [ApprovalsPage.tsx:43](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L43) |
-| `ApprovalsPage.9a59e176` | 写死 | 这条已经有结论了（可能刚被别人处理），刷新看看。 | 提示 | [ApprovalsPage.tsx:44](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L44) |
-| `ApprovalsPage.6d8e79c7` | 写死 | 发起之后，要改的对象已经被别的改动改过了，不能照旧生效。请驳回，让发起人按现在的内容重新发起。 | 提示 | [ApprovalsPage.tsx:45](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L45) |
-| `ApprovalsPage.fab0f3b7` | 写死 | 这份合同的生效日期已经过了，批准会让结算条款追溯生效。请驳回，让发起人按新的生效日期重新发起。 | 提示 | [ApprovalsPage.tsx:46](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L46) |
-| `ApprovalsPage.212d860c` | 写死 | 按现在的数据，这个改动不合规则了：{…}。请驳回。 | 提示 | [ApprovalsPage.tsx:47](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L47) |
-| `ApprovalsPage.0fb37433` | 写死 | 按现在的数据不能生效：{message}。请驳回。 | 提示 | [ApprovalsPage.tsx:48](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L48) |
-| `ApprovalsPage.04a4af1c` | 写死 | 你没有审核这一类改动的权限。 | 提示 | [ApprovalsPage.tsx:49](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L49) |
-| `ApprovalsPage.9fcb63cf` | 写死 | 提交 | 文字 | [ApprovalsPage.tsx:51](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L51) |
-| `ApprovalsPage.592ad4e5` | 写死 | 批准后立即生效：之后的询价按新的定价参数算。这个渠道上其他还在等审核的改动会过时，只能驳回后重新发起。 | 文字 | [ApprovalsPage.tsx:59](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L59) |
-| `ApprovalsPage.2ab7bb2d` | 写死 | 批准后渠道立即暂停：它调用销售端接口（询价等）一律被拒绝。要恢复，到渠道详情点「启用」。 | 文字 | [ApprovalsPage.tsx:60](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L60) |
-| `ApprovalsPage.8e68f0f5` | 写死 | 批准后立即生效：之后的询价按新加的这条规则算。 | 文字 | [ApprovalsPage.tsx:61](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L61) |
-| `ApprovalsPage.2465ac1f` | 写死 | 批准后立即生效：之后的询价按改过的这条规则算。 | 文字 | [ApprovalsPage.tsx:62](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L62) |
-| `ApprovalsPage.00089049` | 写死 | 批准后这条规则立即删除：之后的询价改按下一级的规则或默认加价比例算。 | 文字 | [ApprovalsPage.tsx:63](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L63) |
-| `ApprovalsPage.6ad98351` | 写死 | 批准后立即生效：之后的报价就按新的汇率算，已经生成的报价快照不受影响。 | 文字 | [ApprovalsPage.tsx:64](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L64)、65 行 |
-| `ApprovalsPage.d68d9eb9` | 写死 | 批准后供应商立即暂停：商品不参与比价、不能下单；已经接下的订单照常履约；它的账号仍然可以登录。要恢复，到供应商详情点「恢复」。 | 文字 | [ApprovalsPage.tsx:66](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L66) |
-| `ApprovalsPage.4012f3b9` | 写死 | 批准后供应商立即清退：后台只能查看历史，不能再修改任何东西，商品不再参与比价。清退不能撤销。 | 文字 | [ApprovalsPage.tsx:67](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L67) |
-| `ApprovalsPage.59197c62` | 写死 | 批准后这一版合同写入；到了生效日期就是这家供应商现在的结算条款。 | 文字 | [ApprovalsPage.tsx:68](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L68) |
-| `ApprovalsPage.537296f3` | 写死 | 批准后立即生效：改了对外显示名称的，客人和渠道之后看到新名称；法定名称、登记号写进企业信息。请先按营业执照、登记簿核对。审核期间平台直接改过这几项、或供应商撤回了申请的，批准会失败，请驳回。 | 文字 | [ApprovalsPage.tsx:69](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L69) |
-| `ApprovalsPage.94490149` | 写死 | 批准后立即生效：之后下的单按新的取消政策；已经下了的单仍按下单时的那一版。 | 文字 | [ApprovalsPage.tsx:70](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L70) |
-| `ApprovalsPage.83b5b6b8` | 写死 | 批准后这张单立即取消，按上面的金额退给客人（走 Stripe 退款）。 | 文字 | [ApprovalsPage.tsx:71](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L71) |
-| `ApprovalsPage.e322389d` | 写死 | 批准后这张单立即进入服务中（不能撤销）：客人和运营都不能再取消，也不能再提交客人未出现。请先和司机或客人确认客人确实上车了。 | 文字 | [ApprovalsPage.tsx:72](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L72) |
-| `ApprovalsPage.a850f248` | 写死 | 批准后这张单立即变成已完成（不能撤销），按结算价进供应商账单，供应商也能开始提交事后加收。请先和司机或客人确认这一单确实跑完了。 | 文字 | [ApprovalsPage.tsx:73](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L73) |
-| `ApprovalsPage.504171b0` | 写死 | 批准后立即把这张单的订单链接发到新邮箱：收到的人能查看、修改、取消这张单，等于把订单交给他。请先确认发起的同事核实过是客人本人（看发起说明里的核实方式和原因）。订单上的邮箱不改。 | 文字 | [ApprovalsPage.tsx:74](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L74) |
-| `ApprovalsPage.8dcbeb9e` | 写死 | 批准后这张单的乘客邮箱立即改成新地址：之后带订单链接的通知（订单修改、取消、派车等）都发到新地址，等于把订单交给这个邮箱的主人。请先确认发起的同事核实过是客人本人（看发起说明里的核实方式和原因）。审核期间客人自己改过邮箱的，批准会失败，请驳回。 | 文字 | [ApprovalsPage.tsx:75](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L75) |
-| `ApprovalsPage.1bb3c917` | 写死 | 批准后这张单立即转给指定的供应商（按上面的结算价，不用它再接单），客人付的钱不变；差价记到原供应商的应扣款项。 | 文字 | [ApprovalsPage.tsx:76](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L76) |
-| `ApprovalsPage.f8ea3834` | 写死 | 批准后立即生效：用这个角色的员工的权限、数据范围、IP 白名单马上按新的来，不用重新登录。 | 文字 | [ApprovalsPage.tsx:77](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L77) |
-| `ApprovalsPage.5c79d309` | 写死 | 批准后他的两步验证立即清掉，已经登录着的也会退出；下次用密码登录时要重新绑定验证器。请先确认提出要求的就是他本人。 | 文字 | [ApprovalsPage.tsx:78](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L78) |
-| `ApprovalsPage.8f261912` | 写死 | 批准后这个账户立即生效，之后生成的转账文件付到这个账户，旧账户被替换。请先按供应商的结算账户证明核对户名、银行、SWIFT 和账号末 4 位。 | 文字 | [ApprovalsPage.tsx:79](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L79) |
-| `ApprovalsPage.22880aac` | 写死 | 批准后生成转账文件，财务才能下载并到银行转账。请逐笔核对收款人、账号末 4 位和金额。 | 文字 | [ApprovalsPage.tsx:80](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L80) |
-| `ApprovalsPage.80c02880` | 写死 | 批准后这张账单进付款日的付款批次（合计为 0 记为无需付款，为负转入下一期）；请先核对账单明细和供应商的确认。 | 文字 | [ApprovalsPage.tsx:81](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L81) |
-| `ApprovalsPage.0f624cbb` | 写死 | 批准后存成新的一版赔付表，之后判定的工单按新表算；已经判定的不变。 | 文字 | [ApprovalsPage.tsx:82](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L82) |
-| `ApprovalsPage.59f4e4b7` | 写死 | 批准后按发起时的判定执行：给客人退款（退不回卡上的记为待财务另付），责任在供应商的记成它的应扣款项并计入评分；判定人记为发起的同事。发起后这一单的收款、退款变了的，会提示已过时，只能驳回。 | 文字 | [ApprovalsPage.tsx:83](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L83) |
-| `ApprovalsPage.d9c34737` | 写死 | {…}：{…}（{…} 发起） | 名称 | [ApprovalsPage.tsx:88](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L88) |
-| `ApprovalsPage.bba75ea5` | 写死 | 币种： | 正文 | [ApprovalsPage.tsx:106](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L106) |
-| `ApprovalsPage.5b0eb15b` | 写死 | {…}（去汇率页） | 链接 | [ApprovalsPage.tsx:107](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L107) |
-| `ApprovalsPage.64b95778` | 写死 | 角色： | 正文 | [ApprovalsPage.tsx:114](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L114) |
-| `ApprovalsPage.128c3ffa` | 写死 | 查看角色 | 链接 | [ApprovalsPage.tsx:115](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L115) |
-| `ApprovalsPage.907ac095` | 写死 | 员工： | 正文 | [ApprovalsPage.tsx:122](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L122) |
-| `ApprovalsPage.156854a4` | 写死 | 查看员工 | 链接 | [ApprovalsPage.tsx:123](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L123) |
-| `ApprovalsPage.a5c1b81c` | 写死 | 供应商： | 正文 | [ApprovalsPage.tsx:130](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L130)、138 行 |
-| `ApprovalsPage.9cc08f51` | 写死 | 去供应商详情 | 链接 | [ApprovalsPage.tsx:131](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L131)、139 行 |
-| `ApprovalsPage.12d07a4d` | 写死 | 订单： | 正文 | [ApprovalsPage.tsx:146](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L146) |
-| `ApprovalsPage.78533ccb` | 写死 | 去订单详情 | 链接 | [ApprovalsPage.tsx:147](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L147) |
-| `ApprovalsPage.c7f94935` | 写死 | 看现在的赔付表 | 链接 | [ApprovalsPage.tsx:155](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L155) |
-| `ApprovalsPage.c147a776` | 写死 | 工单： | 正文 | [ApprovalsPage.tsx:161](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L161) |
-| `ApprovalsPage.6e03cbb2` | 写死 | 去工单详情 | 链接 | [ApprovalsPage.tsx:162](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L162) |
-| `ApprovalsPage.37d829d0` | 写死 | 账单： | 正文 | [ApprovalsPage.tsx:169](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L169) |
-| `ApprovalsPage.58e4f1f3` | 写死 | 去账单详情 | 链接 | [ApprovalsPage.tsx:170](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L170) |
-| `ApprovalsPage.edcffdfd` | 写死 | 付款批次： | 正文 | [ApprovalsPage.tsx:177](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L177) |
-| `ApprovalsPage.20c31caa` | 写死 | 去付款批次 | 链接 | [ApprovalsPage.tsx:178](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L178) |
-| `ApprovalsPage.7f2a3ec2` | 写死 | 去收款账户 | 链接 | [ApprovalsPage.tsx:186](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L186) |
-| `ApprovalsPage.69267b33` | 写死 | 渠道： | 正文 | [ApprovalsPage.tsx:192](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L192) |
-| `ApprovalsPage.3b43938b` | 写死 | 改了什么 | 读屏说明 | [ApprovalsPage.tsx:199](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L199) |
-| `ApprovalsPage.7baeb845` | 写死 | 项目 | 表头 | [ApprovalsPage.tsx:203](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L203) |
-| `ApprovalsPage.46fd80e3` | 写死 | 改之前 | 表头 | [ApprovalsPage.tsx:204](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L204) |
-| `ApprovalsPage.076b11b2` | 写死 | 改之后 | 表头 | [ApprovalsPage.tsx:205](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L205) |
-| `ApprovalsPage.ccedd777` | 写死 | 发起 | 正文 | [ApprovalsPage.tsx:226](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L226) |
-| `ApprovalsPage.dddd5640` | 写死 | 发起说明 | 正文 | [ApprovalsPage.tsx:231](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L231) |
-| `ApprovalsPage.bc9d4dff` | 写死 | 审核 | 正文 | [ApprovalsPage.tsx:237](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L237) |
-| `ApprovalsPage.1fd6b851` | 写死 | 这是你发起的，要等另一位有审核权限的同事处理。 | 正文 | [ApprovalsPage.tsx:259](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L259) |
-| `ApprovalsPage.db4b0cfc` | 写死 | 你可以查看，但没有审核这一类改动的权限。 | 正文 | [ApprovalsPage.tsx:260](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L260) |
-| `ApprovalsPage.935114bb` | 写死 | 待审核 · NOZOMI {name} | 浏览器标题 | [ApprovalsPage.tsx:269](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L269) |
-| `ApprovalsPage.065f74e6` | 写死 | 待审核 | 名称 | [ApprovalsPage.tsx:285](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L285)、286、321 行 |
-| `ApprovalsPage.76b4b8fc` | 写死 | 请驳回；等这几条规则改到新的下限以上之后，让发起人重新发起。 | 文字 | [ApprovalsPage.tsx:297](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L297) |
-| `ApprovalsPage.eae2887e` | 写死 | 按现在的数据不能生效：{message} | 提示 | [ApprovalsPage.tsx:297](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L297) |
-| `ApprovalsPage.40f4a213` | 写死 | 已撤回 | 提示 | [ApprovalsPage.tsx:305](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L305) |
-| `ApprovalsPage.783460dd` | 写死 | 已驳回 | 提示 | [ApprovalsPage.tsx:305](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L305) |
-| `ApprovalsPage.b53ff620` | 写死 | 已批准，改动已生效 | 提示 | [ApprovalsPage.tsx:305](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L305) |
-| `ApprovalsPage.00661ec3` | 写死 | 时间按你的本地时区（{…}）显示。 | 正文 | [ApprovalsPage.tsx:319](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L319) |
-| `ApprovalsPage.1215acc0` | 写死 | 修改渠道的加价比例和加价规则、停用渠道、人工锁定或解锁汇率、修改角色、重置别人的两步验证、修改赔付表、赔付达到阈值的工单判定、代供应商回传「已接到客人」「已完成」、付款给供应商、启用收款账户、生成转账文件，都要一个人发起、另一个人批准后才生效；发起人不能审核自己发起的。每一步都记在审计日志里。{…} | 正文 | [ApprovalsPage.tsx:319](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L319) |
-| `ApprovalsPage.455cd666` | 写死 | 全部（含历史） | 名称 | [ApprovalsPage.tsx:321](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L321) |
-| `ApprovalsPage.5adfec8a` | 写死 | 显示 | 名称 | [ApprovalsPage.tsx:321](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L321) |
-| `ApprovalsPage.01857cc1` | 写死 | 重试 | 按钮 | [ApprovalsPage.tsx:325](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L325) |
-| `ApprovalsPage.083aeac6` | 写死 | 请检查网络后重试。 | 说明 | [ApprovalsPage.tsx:325](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L325) |
-| `ApprovalsPage.8ba4de74` | 写死 | 加载失败 | 标题 | [ApprovalsPage.tsx:325](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L325) |
-| `ApprovalsPage.16d9e21d` | 写死 | 还没有复核记录 | 标题 | [ApprovalsPage.tsx:330](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L330) |
-| `ApprovalsPage.b3df318b` | 写死 | 没有待审核的改动 | 标题 | [ApprovalsPage.tsx:330](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L330) |
-| `ApprovalsPage.db6c1166` | 写死 | 同事发起需要双人复核的改动（加价、汇率锁定、赔付表、工单判定、付款给供应商、启用收款账户、生成转账文件等）后，会出现在这里。 | 说明 | [ApprovalsPage.tsx:330](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L330) |
-| `ApprovalsPage.78c7ac17` | 写死 | 共 {total} 条{…} | 正文 | [ApprovalsPage.tsx:333](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L333) |
-| `ApprovalsPage.9599641d` | 写死 | ，这里显示最近的 {length} 条 | 正文 | [ApprovalsPage.tsx:333](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L333) |
-| `ApprovalsPage.b6c332d3` | 写死 | 取消 | 按钮 | [ApprovalsPage.tsx:358](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L358) |
-| `ApprovalsPage.8d952837` | 写死 | 提交中… | 文字 | [ApprovalsPage.tsx:359](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L359) |
-| `ApprovalsPage.8ca71776` | 写死 | 说明（选填） | 名称 | [ApprovalsPage.tsx:368](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L368) |
+| `ApprovalsPage.369eb715` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [ApprovalsPage.tsx:38](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L38) |
+| `ApprovalsPage.e31333de` | 写死 | 你没有权限查看这里 | 标题 | [ApprovalsPage.tsx:38](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L38) |
+| `ApprovalsPage.2a1071de` | 写死 | 批准 | 文字 | [ApprovalsPage.tsx:40](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L40)、249 行 |
+| `ApprovalsPage.7390a981` | 写死 | 撤回 | 文字 | [ApprovalsPage.tsx:40](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L40)、239、259 行 |
+| `ApprovalsPage.79224e7a` | 写死 | 驳回 | 文字 | [ApprovalsPage.tsx:40](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L40)、254 行 |
+| `ApprovalsPage.e3f3b938` | 写死 | 发起人不能审核自己发起的改动，请让另一位有审核权限的同事处理。 | 提示 | [ApprovalsPage.tsx:44](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L44) |
+| `ApprovalsPage.9a59e176` | 写死 | 这条已经有结论了（可能刚被别人处理），刷新看看。 | 提示 | [ApprovalsPage.tsx:45](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L45) |
+| `ApprovalsPage.6d8e79c7` | 写死 | 发起之后，要改的对象已经被别的改动改过了，不能照旧生效。请驳回，让发起人按现在的内容重新发起。 | 提示 | [ApprovalsPage.tsx:46](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L46) |
+| `ApprovalsPage.fab0f3b7` | 写死 | 这份合同的生效日期已经过了，批准会让结算条款追溯生效。请驳回，让发起人按新的生效日期重新发起。 | 提示 | [ApprovalsPage.tsx:47](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L47) |
+| `ApprovalsPage.212d860c` | 写死 | 按现在的数据，这个改动不合规则了：{…}。请驳回。 | 提示 | [ApprovalsPage.tsx:48](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L48) |
+| `ApprovalsPage.0fb37433` | 写死 | 按现在的数据不能生效：{message}。请驳回。 | 提示 | [ApprovalsPage.tsx:49](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L49) |
+| `ApprovalsPage.04a4af1c` | 写死 | 你没有审核这一类改动的权限。 | 提示 | [ApprovalsPage.tsx:50](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L50) |
+| `ApprovalsPage.9fcb63cf` | 写死 | 提交 | 文字 | [ApprovalsPage.tsx:52](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L52) |
+| `ApprovalsPage.592ad4e5` | 写死 | 批准后立即生效：之后的询价按新的定价参数算。这个渠道上其他还在等审核的改动会过时，只能驳回后重新发起。 | 文字 | [ApprovalsPage.tsx:60](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L60) |
+| `ApprovalsPage.2ab7bb2d` | 写死 | 批准后渠道立即暂停：它调用销售端接口（询价等）一律被拒绝。要恢复，到渠道详情点「启用」。 | 文字 | [ApprovalsPage.tsx:61](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L61) |
+| `ApprovalsPage.8e68f0f5` | 写死 | 批准后立即生效：之后的询价按新加的这条规则算。 | 文字 | [ApprovalsPage.tsx:62](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L62) |
+| `ApprovalsPage.2465ac1f` | 写死 | 批准后立即生效：之后的询价按改过的这条规则算。 | 文字 | [ApprovalsPage.tsx:63](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L63) |
+| `ApprovalsPage.00089049` | 写死 | 批准后这条规则立即删除：之后的询价改按下一级的规则或默认加价比例算。 | 文字 | [ApprovalsPage.tsx:64](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L64) |
+| `ApprovalsPage.6ad98351` | 写死 | 批准后立即生效：之后的报价就按新的汇率算，已经生成的报价快照不受影响。 | 文字 | [ApprovalsPage.tsx:65](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L65)、66 行 |
+| `ApprovalsPage.d68d9eb9` | 写死 | 批准后供应商立即暂停：商品不参与比价、不能下单；已经接下的订单照常履约；它的账号仍然可以登录。要恢复，到供应商详情点「恢复」。 | 文字 | [ApprovalsPage.tsx:67](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L67) |
+| `ApprovalsPage.4012f3b9` | 写死 | 批准后供应商立即清退：后台只能查看历史，不能再修改任何东西，商品不再参与比价。清退不能撤销。 | 文字 | [ApprovalsPage.tsx:68](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L68) |
+| `ApprovalsPage.59197c62` | 写死 | 批准后这一版合同写入；到了生效日期就是这家供应商现在的结算条款。 | 文字 | [ApprovalsPage.tsx:69](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L69) |
+| `ApprovalsPage.537296f3` | 写死 | 批准后立即生效：改了对外显示名称的，客人和渠道之后看到新名称；法定名称、登记号写进企业信息。请先按营业执照、登记簿核对。审核期间平台直接改过这几项、或供应商撤回了申请的，批准会失败，请驳回。 | 文字 | [ApprovalsPage.tsx:70](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L70) |
+| `ApprovalsPage.94490149` | 写死 | 批准后立即生效：之后下的单按新的取消政策；已经下了的单仍按下单时的那一版。 | 文字 | [ApprovalsPage.tsx:71](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L71) |
+| `ApprovalsPage.83b5b6b8` | 写死 | 批准后这张单立即取消，按上面的金额退给客人（走 Stripe 退款）。 | 文字 | [ApprovalsPage.tsx:72](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L72) |
+| `ApprovalsPage.e322389d` | 写死 | 批准后这张单立即进入服务中（不能撤销）：客人和运营都不能再取消，也不能再提交客人未出现。请先和司机或客人确认客人确实上车了。 | 文字 | [ApprovalsPage.tsx:73](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L73) |
+| `ApprovalsPage.a850f248` | 写死 | 批准后这张单立即变成已完成（不能撤销），按结算价进供应商账单，供应商也能开始提交事后加收。请先和司机或客人确认这一单确实跑完了。 | 文字 | [ApprovalsPage.tsx:74](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L74) |
+| `ApprovalsPage.504171b0` | 写死 | 批准后立即把这张单的订单链接发到新邮箱：收到的人能查看、修改、取消这张单，等于把订单交给他。请先确认发起的同事核实过是客人本人（看发起说明里的核实方式和原因）。订单上的邮箱不改。 | 文字 | [ApprovalsPage.tsx:75](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L75) |
+| `ApprovalsPage.8dcbeb9e` | 写死 | 批准后这张单的乘客邮箱立即改成新地址：之后带订单链接的通知（订单修改、取消、派车等）都发到新地址，等于把订单交给这个邮箱的主人。请先确认发起的同事核实过是客人本人（看发起说明里的核实方式和原因）。审核期间客人自己改过邮箱的，批准会失败，请驳回。 | 文字 | [ApprovalsPage.tsx:76](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L76) |
+| `ApprovalsPage.1bb3c917` | 写死 | 批准后这张单立即转给指定的供应商（按上面的结算价，不用它再接单），客人付的钱不变；差价记到原供应商的应扣款项。 | 文字 | [ApprovalsPage.tsx:77](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L77) |
+| `ApprovalsPage.f8ea3834` | 写死 | 批准后立即生效：用这个角色的员工的权限、数据范围、IP 白名单马上按新的来，不用重新登录。 | 文字 | [ApprovalsPage.tsx:78](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L78) |
+| `ApprovalsPage.5c79d309` | 写死 | 批准后他的两步验证立即清掉，已经登录着的也会退出；下次用密码登录时要重新绑定验证器。请先确认提出要求的就是他本人。 | 文字 | [ApprovalsPage.tsx:79](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L79) |
+| `ApprovalsPage.8f261912` | 写死 | 批准后这个账户立即生效，之后生成的转账文件付到这个账户，旧账户被替换。请先按供应商的结算账户证明核对户名、银行、SWIFT 和账号末 4 位。 | 文字 | [ApprovalsPage.tsx:81](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L81) |
+| `ApprovalsPage.22880aac` | 写死 | 批准后生成转账文件，财务才能下载并到银行转账。请逐笔核对收款人、账号末 4 位和金额。 | 文字 | [ApprovalsPage.tsx:82](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L82) |
+| `ApprovalsPage.80c02880` | 写死 | 批准后这张账单进付款日的付款批次（合计为 0 记为无需付款，为负转入下一期）；请先核对账单明细和供应商的确认。 | 文字 | [ApprovalsPage.tsx:83](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L83) |
+| `ApprovalsPage.0f624cbb` | 写死 | 批准后存成新的一版赔付表，之后判定的工单按新表算；已经判定的不变。 | 文字 | [ApprovalsPage.tsx:84](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L84) |
+| `ApprovalsPage.59f4e4b7` | 写死 | 批准后按发起时的判定执行：给客人退款（退不回卡上的记为待财务另付），责任在供应商的记成它的应扣款项并计入评分；判定人记为发起的同事。发起后这一单的收款、退款变了的，会提示已过时，只能驳回。 | 文字 | [ApprovalsPage.tsx:85](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L85) |
+| `ApprovalsPage.d9c34737` | 写死 | {…}：{…}（{…} 发起） | 名称 | [ApprovalsPage.tsx:90](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L90) |
+| `ApprovalsPage.bba75ea5` | 写死 | 币种： | 正文 | [ApprovalsPage.tsx:108](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L108) |
+| `ApprovalsPage.5b0eb15b` | 写死 | {…}（去汇率页） | 链接 | [ApprovalsPage.tsx:109](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L109) |
+| `ApprovalsPage.64b95778` | 写死 | 角色： | 正文 | [ApprovalsPage.tsx:116](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L116) |
+| `ApprovalsPage.128c3ffa` | 写死 | 查看角色 | 链接 | [ApprovalsPage.tsx:117](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L117) |
+| `ApprovalsPage.907ac095` | 写死 | 员工： | 正文 | [ApprovalsPage.tsx:124](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L124) |
+| `ApprovalsPage.156854a4` | 写死 | 查看员工 | 链接 | [ApprovalsPage.tsx:125](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L125) |
+| `ApprovalsPage.a5c1b81c` | 写死 | 供应商： | 正文 | [ApprovalsPage.tsx:132](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L132)、140 行 |
+| `ApprovalsPage.9cc08f51` | 写死 | 去供应商详情 | 链接 | [ApprovalsPage.tsx:133](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L133)、141 行 |
+| `ApprovalsPage.12d07a4d` | 写死 | 订单： | 正文 | [ApprovalsPage.tsx:148](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L148) |
+| `ApprovalsPage.78533ccb` | 写死 | 去订单详情 | 链接 | [ApprovalsPage.tsx:149](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L149) |
+| `ApprovalsPage.c7f94935` | 写死 | 看现在的赔付表 | 链接 | [ApprovalsPage.tsx:157](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L157) |
+| `ApprovalsPage.c147a776` | 写死 | 工单： | 正文 | [ApprovalsPage.tsx:163](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L163) |
+| `ApprovalsPage.6e03cbb2` | 写死 | 去工单详情 | 链接 | [ApprovalsPage.tsx:164](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L164) |
+| `ApprovalsPage.37d829d0` | 写死 | 账单： | 正文 | [ApprovalsPage.tsx:171](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L171) |
+| `ApprovalsPage.58e4f1f3` | 写死 | 去账单详情 | 链接 | [ApprovalsPage.tsx:172](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L172) |
+| `ApprovalsPage.edcffdfd` | 写死 | 付款批次： | 正文 | [ApprovalsPage.tsx:179](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L179) |
+| `ApprovalsPage.20c31caa` | 写死 | 去付款批次 | 链接 | [ApprovalsPage.tsx:180](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L180) |
+| `ApprovalsPage.7f2a3ec2` | 写死 | 去收款账户 | 链接 | [ApprovalsPage.tsx:188](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L188) |
+| `ApprovalsPage.69267b33` | 写死 | 渠道： | 正文 | [ApprovalsPage.tsx:194](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L194) |
+| `ApprovalsPage.3b43938b` | 写死 | 改了什么 | 读屏说明 | [ApprovalsPage.tsx:201](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L201) |
+| `ApprovalsPage.7baeb845` | 写死 | 项目 | 表头 | [ApprovalsPage.tsx:205](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L205) |
+| `ApprovalsPage.46fd80e3` | 写死 | 改之前 | 表头 | [ApprovalsPage.tsx:206](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L206) |
+| `ApprovalsPage.076b11b2` | 写死 | 改之后 | 表头 | [ApprovalsPage.tsx:207](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L207) |
+| `ApprovalsPage.ccedd777` | 写死 | 发起 | 正文 | [ApprovalsPage.tsx:228](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L228) |
+| `ApprovalsPage.dddd5640` | 写死 | 发起说明 | 正文 | [ApprovalsPage.tsx:233](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L233) |
+| `ApprovalsPage.bc9d4dff` | 写死 | 审核 | 正文 | [ApprovalsPage.tsx:239](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L239) |
+| `ApprovalsPage.1fd6b851` | 写死 | 这是你发起的，要等另一位有审核权限的同事处理。 | 正文 | [ApprovalsPage.tsx:261](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L261) |
+| `ApprovalsPage.db4b0cfc` | 写死 | 你可以查看，但没有审核这一类改动的权限。 | 正文 | [ApprovalsPage.tsx:262](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L262) |
+| `ApprovalsPage.935114bb` | 写死 | 待审核 · NOZOMI {name} | 浏览器标题 | [ApprovalsPage.tsx:271](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L271) |
+| `ApprovalsPage.065f74e6` | 写死 | 待审核 | 名称 | [ApprovalsPage.tsx:287](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L287)、288、323 行 |
+| `ApprovalsPage.76b4b8fc` | 写死 | 请驳回；等这几条规则改到新的下限以上之后，让发起人重新发起。 | 文字 | [ApprovalsPage.tsx:299](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L299) |
+| `ApprovalsPage.eae2887e` | 写死 | 按现在的数据不能生效：{message} | 提示 | [ApprovalsPage.tsx:299](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L299) |
+| `ApprovalsPage.40f4a213` | 写死 | 已撤回 | 提示 | [ApprovalsPage.tsx:307](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L307) |
+| `ApprovalsPage.783460dd` | 写死 | 已驳回 | 提示 | [ApprovalsPage.tsx:307](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L307) |
+| `ApprovalsPage.b53ff620` | 写死 | 已批准，改动已生效 | 提示 | [ApprovalsPage.tsx:307](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L307) |
+| `ApprovalsPage.00661ec3` | 写死 | 时间按你的本地时区（{…}）显示。 | 正文 | [ApprovalsPage.tsx:321](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L321) |
+| `ApprovalsPage.1215acc0` | 写死 | 修改渠道的加价比例和加价规则、停用渠道、人工锁定或解锁汇率、修改角色、重置别人的两步验证、修改赔付表、赔付达到阈值的工单判定、代供应商回传「已接到客人」「已完成」、付款给供应商、启用收款账户、生成转账文件，都要一个人发起、另一个人批准后才生效；发起人不能审核自己发起的。每一步都记在审计日志里。{…} | 正文 | [ApprovalsPage.tsx:321](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L321) |
+| `ApprovalsPage.455cd666` | 写死 | 全部（含历史） | 名称 | [ApprovalsPage.tsx:323](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L323) |
+| `ApprovalsPage.5adfec8a` | 写死 | 显示 | 名称 | [ApprovalsPage.tsx:323](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L323) |
+| `ApprovalsPage.01857cc1` | 写死 | 重试 | 按钮 | [ApprovalsPage.tsx:327](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L327) |
+| `ApprovalsPage.083aeac6` | 写死 | 请检查网络后重试。 | 说明 | [ApprovalsPage.tsx:327](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L327) |
+| `ApprovalsPage.8ba4de74` | 写死 | 加载失败 | 标题 | [ApprovalsPage.tsx:327](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L327) |
+| `ApprovalsPage.16d9e21d` | 写死 | 还没有复核记录 | 标题 | [ApprovalsPage.tsx:332](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L332) |
+| `ApprovalsPage.b3df318b` | 写死 | 没有待审核的改动 | 标题 | [ApprovalsPage.tsx:332](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L332) |
+| `ApprovalsPage.db6c1166` | 写死 | 同事发起需要双人复核的改动（加价、汇率锁定、赔付表、工单判定、付款给供应商、启用收款账户、生成转账文件等）后，会出现在这里。 | 说明 | [ApprovalsPage.tsx:332](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L332) |
+| `ApprovalsPage.78c7ac17` | 写死 | 共 {total} 条{…} | 正文 | [ApprovalsPage.tsx:335](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L335) |
+| `ApprovalsPage.9599641d` | 写死 | ，这里显示最近的 {length} 条 | 正文 | [ApprovalsPage.tsx:335](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L335) |
+| `ApprovalsPage.b6c332d3` | 写死 | 取消 | 按钮 | [ApprovalsPage.tsx:360](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L360) |
+| `ApprovalsPage.8d952837` | 写死 | 提交中… | 文字 | [ApprovalsPage.tsx:361](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L361) |
+| `ApprovalsPage.8ca71776` | 写死 | 说明（选填） | 名称 | [ApprovalsPage.tsx:370](../../apps/web/src/pages/platform/ApprovalsPage.tsx#L370) |
 
 ## 平台员工
 

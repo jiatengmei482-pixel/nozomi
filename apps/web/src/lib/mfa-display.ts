@@ -43,9 +43,9 @@ export function mfaFailureText(err: unknown): string {
 }
 
 /** 恢复码存成文件时的内容。 */
-export function recoveryCodesText(email: string, codes: readonly string[], issuedAt: Date): string {
+export function recoveryCodesText(email: string, codes: readonly string[], issuedAt: Date, title?: string): string {
   return [
-    `NOZOMI 运营后台 · 两步验证恢复码`,
+    title ?? `NOZOMI 运营后台 · 两步验证恢复码`,
     `账号：${email}`,
     `生成时间：${issuedAt.toISOString()}`,
     "",

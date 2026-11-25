@@ -77,25 +77,25 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ChangePasswordPage.46662d1d` | 写死 | 当前密码 | 名称 | [ChangePasswordPage.tsx:26](../../apps/web/src/pages/ChangePasswordPage.tsx#L26) |
-| `ChangePasswordPage.5a432cbd` | 写死 | 临时密码 | 名称 | [ChangePasswordPage.tsx:26](../../apps/web/src/pages/ChangePasswordPage.tsx#L26) |
-| `ChangePasswordPage.23369107` | 写死 | 修改密码 | 标题 | [ChangePasswordPage.tsx:27](../../apps/web/src/pages/ChangePasswordPage.tsx#L27)、103 行 |
-| `ChangePasswordPage.97261bd3` | 写死 | 设置新密码 | 标题 | [ChangePasswordPage.tsx:27](../../apps/web/src/pages/ChangePasswordPage.tsx#L27) |
-| `ChangePasswordPage.ea3d9298` | 写死 | 请输入{currentName} | 提示 | [ChangePasswordPage.tsx:48](../../apps/web/src/pages/ChangePasswordPage.tsx#L48) |
-| `ChangePasswordPage.8b1760b0` | 写死 | 新密码已生效，临时密码已作废。 | 提示 | [ChangePasswordPage.tsx:78](../../apps/web/src/pages/ChangePasswordPage.tsx#L78) |
-| `ChangePasswordPage.756397ee` | 写死 | 密码已修改。这个账号在其他设备上的登录已全部退出。 | 文字 | [ChangePasswordPage.tsx:88](../../apps/web/src/pages/ChangePasswordPage.tsx#L88) |
-| `ChangePasswordPage.d568ab3e` | 写死 | {currentName}不正确，请重新输入 | 错误提示 | [ChangePasswordPage.tsx:92](../../apps/web/src/pages/ChangePasswordPage.tsx#L92) |
-| `ChangePasswordPage.55a7c984` | 写死 | 新密码不能和{currentName}相同 | 错误提示 | [ChangePasswordPage.tsx:96](../../apps/web/src/pages/ChangePasswordPage.tsx#L96) |
-| `ChangePasswordPage.91385633` | 写死 | 密码不符合要求，请换一个再试。 | 错误提示 | [ChangePasswordPage.tsx:100](../../apps/web/src/pages/ChangePasswordPage.tsx#L100) |
-| `ChangePasswordPage.48e8a72f` | 写死 | 你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。 | 提示 | [ChangePasswordPage.tsx:115](../../apps/web/src/pages/ChangePasswordPage.tsx#L115) |
-| `ChangePasswordPage.15acecf7` | 写死 | 加载失败 | 标题 | [ChangePasswordPage.tsx:121](../../apps/web/src/pages/ChangePasswordPage.tsx#L121) |
-| `ChangePasswordPage.0a0a162e` | 写死 | 请检查网络后重试。 | 说明 | [ChangePasswordPage.tsx:122](../../apps/web/src/pages/ChangePasswordPage.tsx#L122) |
-| `ChangePasswordPage.afddec43` | 写死 | 重试 | 按钮 | [ChangePasswordPage.tsx:126](../../apps/web/src/pages/ChangePasswordPage.tsx#L126) |
-| `ChangePasswordPage.c3a4521a` | 写死 | 就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。 | 说明 | [ChangePasswordPage.tsx:139](../../apps/web/src/pages/ChangePasswordPage.tsx#L139) |
-| `ChangePasswordPage.b8e68a52` | 写死 | 新密码 | 名称 | [ChangePasswordPage.tsx:164](../../apps/web/src/pages/ChangePasswordPage.tsx#L164) |
-| `ChangePasswordPage.c60afea4` | 写死 | 再输入一次新密码 | 名称 | [ChangePasswordPage.tsx:182](../../apps/web/src/pages/ChangePasswordPage.tsx#L182) |
-| `ChangePasswordPage.cac24b49` | 写死 | 保存中… | 文字 | [ChangePasswordPage.tsx:195](../../apps/web/src/pages/ChangePasswordPage.tsx#L195) |
-| `ChangePasswordPage.4cdd6bd5` | 写死 | 保存新密码 | 按钮 | [ChangePasswordPage.tsx:197](../../apps/web/src/pages/ChangePasswordPage.tsx#L197) |
+| `ChangePasswordPage.46662d1d` | 写死 | 当前密码 | 名称 | [ChangePasswordPage.tsx:31](../../apps/web/src/pages/ChangePasswordPage.tsx#L31) |
+| `ChangePasswordPage.5a432cbd` | 写死 | 临时密码 | 名称 | [ChangePasswordPage.tsx:31](../../apps/web/src/pages/ChangePasswordPage.tsx#L31) |
+| `ChangePasswordPage.23369107` | 写死 | 修改密码 | 标题 | [ChangePasswordPage.tsx:32](../../apps/web/src/pages/ChangePasswordPage.tsx#L32)、121 行 |
+| `ChangePasswordPage.97261bd3` | 写死 | 设置新密码 | 标题 | [ChangePasswordPage.tsx:32](../../apps/web/src/pages/ChangePasswordPage.tsx#L32) |
+| `ChangePasswordPage.ea3d9298` | 写死 | 请输入{currentName} | 提示 | [ChangePasswordPage.tsx:58](../../apps/web/src/pages/ChangePasswordPage.tsx#L58) |
+| `ChangePasswordPage.8b1760b0` | 写死 | 新密码已生效，临时密码已作废。 | 提示 | [ChangePasswordPage.tsx:92](../../apps/web/src/pages/ChangePasswordPage.tsx#L92) |
+| `ChangePasswordPage.756397ee` | 写死 | 密码已修改。这个账号在其他设备上的登录已全部退出。 | 文字 | [ChangePasswordPage.tsx:102](../../apps/web/src/pages/ChangePasswordPage.tsx#L102) |
+| `ChangePasswordPage.d568ab3e` | 写死 | {currentName}不正确，请重新输入 | 错误提示 | [ChangePasswordPage.tsx:110](../../apps/web/src/pages/ChangePasswordPage.tsx#L110) |
+| `ChangePasswordPage.55a7c984` | 写死 | 新密码不能和{currentName}相同 | 错误提示 | [ChangePasswordPage.tsx:114](../../apps/web/src/pages/ChangePasswordPage.tsx#L114) |
+| `ChangePasswordPage.91385633` | 写死 | 密码不符合要求，请换一个再试。 | 错误提示 | [ChangePasswordPage.tsx:118](../../apps/web/src/pages/ChangePasswordPage.tsx#L118) |
+| `ChangePasswordPage.48e8a72f` | 写死 | 你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。 | 提示 | [ChangePasswordPage.tsx:133](../../apps/web/src/pages/ChangePasswordPage.tsx#L133) |
+| `ChangePasswordPage.15acecf7` | 写死 | 加载失败 | 标题 | [ChangePasswordPage.tsx:139](../../apps/web/src/pages/ChangePasswordPage.tsx#L139) |
+| `ChangePasswordPage.0a0a162e` | 写死 | 请检查网络后重试。 | 说明 | [ChangePasswordPage.tsx:140](../../apps/web/src/pages/ChangePasswordPage.tsx#L140) |
+| `ChangePasswordPage.afddec43` | 写死 | 重试 | 按钮 | [ChangePasswordPage.tsx:144](../../apps/web/src/pages/ChangePasswordPage.tsx#L144) |
+| `ChangePasswordPage.c3a4521a` | 写死 | 就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。 | 说明 | [ChangePasswordPage.tsx:157](../../apps/web/src/pages/ChangePasswordPage.tsx#L157) |
+| `ChangePasswordPage.b8e68a52` | 写死 | 新密码 | 名称 | [ChangePasswordPage.tsx:182](../../apps/web/src/pages/ChangePasswordPage.tsx#L182) |
+| `ChangePasswordPage.c60afea4` | 写死 | 再输入一次新密码 | 名称 | [ChangePasswordPage.tsx:200](../../apps/web/src/pages/ChangePasswordPage.tsx#L200) |
+| `ChangePasswordPage.cac24b49` | 写死 | 保存中… | 文字 | [ChangePasswordPage.tsx:214](../../apps/web/src/pages/ChangePasswordPage.tsx#L214) |
+| `ChangePasswordPage.4cdd6bd5` | 写死 | 保存新密码 | 按钮 | [ChangePasswordPage.tsx:216](../../apps/web/src/pages/ChangePasswordPage.tsx#L216) |
 
 ## 两步验证
 
@@ -103,26 +103,26 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `SecondFactorPage.5778c9d4` | 写死 | 两步验证 · NOZOMI 运营后台 | 浏览器标题 | [SecondFactorPage.tsx:22](../../apps/web/src/pages/SecondFactorPage.tsx#L22) |
-| `SecondFactorPage.ca17cc25` | 写死 | 绑定两步验证 · NOZOMI 运营后台 | 浏览器标题 | [SecondFactorPage.tsx:22](../../apps/web/src/pages/SecondFactorPage.tsx#L22) |
-| `SecondFactorPage.81888192` | 写死 | 两步验证 | 标题 | [SecondFactorPage.tsx:26](../../apps/web/src/pages/SecondFactorPage.tsx#L26) |
-| `SecondFactorPage.e7ad6f4e` | 写死 | 绑定两步验证 | 标题 | [SecondFactorPage.tsx:26](../../apps/web/src/pages/SecondFactorPage.tsx#L26) |
-| `SecondFactorPage.eea4133e` | 写死 | 退出登录 | 按钮 | [SecondFactorPage.tsx:35](../../apps/web/src/pages/SecondFactorPage.tsx#L35) |
-| `SecondFactorPage.04850cce` | 写死 | 恢复码已经用完了。 | 正文 | [SecondFactorPage.tsx:82](../../apps/web/src/pages/SecondFactorPage.tsx#L82) |
-| `SecondFactorPage.74ac76ee` | 写死 | 恢复码只剩 {remaining} 个了。 | 正文 | [SecondFactorPage.tsx:82](../../apps/web/src/pages/SecondFactorPage.tsx#L82) |
-| `SecondFactorPage.49eb3aa2` | 写死 | 进去以后请在右上角账号菜单的「账号安全」里重新生成一组，或者换上新手机的验证器。 | 正文 | [SecondFactorPage.tsx:83](../../apps/web/src/pages/SecondFactorPage.tsx#L83) |
-| `SecondFactorPage.d1598386` | 写死 | 知道了，继续 | 按钮 | [SecondFactorPage.tsx:88](../../apps/web/src/pages/SecondFactorPage.tsx#L88) |
-| `SecondFactorPage.42429e3e` | 写死 | 输入你保存的恢复码中的一个。用过的恢复码就作废了。 | 正文 | [SecondFactorPage.tsx:95](../../apps/web/src/pages/SecondFactorPage.tsx#L95) |
-| `SecondFactorPage.ef5fb3bf` | 写死 | 为了保护平台数据，运营后台每次登录都要输入验证器上的动态码。 | 正文 | [SecondFactorPage.tsx:95](../../apps/web/src/pages/SecondFactorPage.tsx#L95) |
-| `SecondFactorPage.02e68d1e` | 写死 | 恢复码 | 名称 | [SecondFactorPage.tsx:100](../../apps/web/src/pages/SecondFactorPage.tsx#L100) |
-| `SecondFactorPage.3a80ece1` | 写死 | 正在验证… | 文字 | [SecondFactorPage.tsx:115](../../apps/web/src/pages/SecondFactorPage.tsx#L115) |
-| `SecondFactorPage.32aa7e92` | 写死 | 验证 | 按钮 | [SecondFactorPage.tsx:117](../../apps/web/src/pages/SecondFactorPage.tsx#L117) |
-| `SecondFactorPage.80e29453` | 写死 | 用验证器的动态码 | 按钮 | [SecondFactorPage.tsx:130](../../apps/web/src/pages/SecondFactorPage.tsx#L130) |
-| `SecondFactorPage.dc9d5570` | 写死 | 手机不在身边？用恢复码 | 按钮 | [SecondFactorPage.tsx:130](../../apps/web/src/pages/SecondFactorPage.tsx#L130) |
-| `SecondFactorPage.29722667` | 写死 | 恢复码也找不到了：请另一位超级管理员在「平台员工」里重置你的两步验证。 | 正文 | [SecondFactorPage.tsx:133](../../apps/web/src/pages/SecondFactorPage.tsx#L133) |
-| `SecondFactorPage.71268888` | 写死 | 重试 | 按钮 | [SecondFactorPage.tsx:189](../../apps/web/src/pages/SecondFactorPage.tsx#L189) |
-| `SecondFactorPage.40dffa6b` | 写死 | 正在生成二维码 | 名称 | [SecondFactorPage.tsx:193](../../apps/web/src/pages/SecondFactorPage.tsx#L193) |
-| `SecondFactorPage.8992c3e9` | 写死 | 运营后台必须开启两步验证：以后每次登录，除了密码，还要输入手机验证器上的 6 位动态码。只需要设置这一次。 | 正文 | [SecondFactorPage.tsx:196](../../apps/web/src/pages/SecondFactorPage.tsx#L196) |
+| `SecondFactorPage.5778c9d4` | 写死 | 两步验证 · NOZOMI 运营后台 | 浏览器标题 | [SecondFactorPage.tsx:25](../../apps/web/src/pages/SecondFactorPage.tsx#L25) |
+| `SecondFactorPage.ca17cc25` | 写死 | 绑定两步验证 · NOZOMI 运营后台 | 浏览器标题 | [SecondFactorPage.tsx:25](../../apps/web/src/pages/SecondFactorPage.tsx#L25) |
+| `SecondFactorPage.81888192` | 写死 | 两步验证 | 标题 | [SecondFactorPage.tsx:29](../../apps/web/src/pages/SecondFactorPage.tsx#L29) |
+| `SecondFactorPage.e7ad6f4e` | 写死 | 绑定两步验证 | 标题 | [SecondFactorPage.tsx:29](../../apps/web/src/pages/SecondFactorPage.tsx#L29) |
+| `SecondFactorPage.eea4133e` | 写死 | 退出登录 | 按钮 | [SecondFactorPage.tsx:38](../../apps/web/src/pages/SecondFactorPage.tsx#L38) |
+| `SecondFactorPage.04850cce` | 写死 | 恢复码已经用完了。 | 正文 | [SecondFactorPage.tsx:86](../../apps/web/src/pages/SecondFactorPage.tsx#L86) |
+| `SecondFactorPage.74ac76ee` | 写死 | 恢复码只剩 {remaining} 个了。 | 正文 | [SecondFactorPage.tsx:86](../../apps/web/src/pages/SecondFactorPage.tsx#L86) |
+| `SecondFactorPage.49eb3aa2` | 写死 | 进去以后请在右上角账号菜单的「账号安全」里重新生成一组，或者换上新手机的验证器。 | 正文 | [SecondFactorPage.tsx:87](../../apps/web/src/pages/SecondFactorPage.tsx#L87) |
+| `SecondFactorPage.d1598386` | 写死 | 知道了，继续 | 按钮 | [SecondFactorPage.tsx:92](../../apps/web/src/pages/SecondFactorPage.tsx#L92) |
+| `SecondFactorPage.42429e3e` | 写死 | 输入你保存的恢复码中的一个。用过的恢复码就作废了。 | 正文 | [SecondFactorPage.tsx:99](../../apps/web/src/pages/SecondFactorPage.tsx#L99) |
+| `SecondFactorPage.ef5fb3bf` | 写死 | 为了保护平台数据，运营后台每次登录都要输入验证器上的动态码。 | 正文 | [SecondFactorPage.tsx:99](../../apps/web/src/pages/SecondFactorPage.tsx#L99) |
+| `SecondFactorPage.02e68d1e` | 写死 | 恢复码 | 名称 | [SecondFactorPage.tsx:104](../../apps/web/src/pages/SecondFactorPage.tsx#L104) |
+| `SecondFactorPage.3a80ece1` | 写死 | 正在验证… | 文字 | [SecondFactorPage.tsx:119](../../apps/web/src/pages/SecondFactorPage.tsx#L119) |
+| `SecondFactorPage.32aa7e92` | 写死 | 验证 | 按钮 | [SecondFactorPage.tsx:121](../../apps/web/src/pages/SecondFactorPage.tsx#L121) |
+| `SecondFactorPage.80e29453` | 写死 | 用验证器的动态码 | 按钮 | [SecondFactorPage.tsx:134](../../apps/web/src/pages/SecondFactorPage.tsx#L134) |
+| `SecondFactorPage.dc9d5570` | 写死 | 手机不在身边？用恢复码 | 按钮 | [SecondFactorPage.tsx:134](../../apps/web/src/pages/SecondFactorPage.tsx#L134) |
+| `SecondFactorPage.29722667` | 写死 | 恢复码也找不到了：请另一位超级管理员在「平台员工」里重置你的两步验证。 | 正文 | [SecondFactorPage.tsx:137](../../apps/web/src/pages/SecondFactorPage.tsx#L137) |
+| `SecondFactorPage.71268888` | 写死 | 重试 | 按钮 | [SecondFactorPage.tsx:194](../../apps/web/src/pages/SecondFactorPage.tsx#L194) |
+| `SecondFactorPage.40dffa6b` | 写死 | 正在生成二维码 | 名称 | [SecondFactorPage.tsx:198](../../apps/web/src/pages/SecondFactorPage.tsx#L198) |
+| `SecondFactorPage.8992c3e9` | 写死 | 运营后台必须开启两步验证：以后每次登录，除了密码，还要输入手机验证器上的 6 位动态码。只需要设置这一次。 | 正文 | [SecondFactorPage.tsx:201](../../apps/web/src/pages/SecondFactorPage.tsx#L201) |
 
 ## 找不到页面
 

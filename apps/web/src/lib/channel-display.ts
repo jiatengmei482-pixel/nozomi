@@ -2,6 +2,7 @@
  * 渠道、加价规则、双人复核在页面上的写法（ADR 0023）：类型和状态的名字、徽标、五级的说明、复核的类别和改了什么。
  * 百分比一律以基点整数进出接口；页面上写成「12.5%」。
  */
+import { mfaCopy } from "./mfa-texts.ts";
 import type { CancellationPolicyRule } from "../api/order-money.ts";
 import { POLICY_CATEGORY_NAMES, cancelReasonName, levelName, tiersText } from "./order-money-display.ts";
 import { CHANNEL_RULES, PROFILE_FIELD_NAMES, COMPENSATION_SCENARIOS, COMPENSATION_SCENARIO_NAMES, type CompensationScenario, MENU_OPERATIONS, PLATFORM_MENUS, type ServiceCategory, TICKET_STATUS_NAMES, type TicketStatus, VIEW_LINK_VERIFICATION_NAMES, type ViewLinkVerification } from "@nozomi/domain";
@@ -62,6 +63,7 @@ export const APPROVAL_KIND_NAMES: Readonly<Record<ApprovalKind, string>> = {
   "ticket.decision": "工单判定（赔付达到复核阈值）",
   "platform_role.update": "修改角色",
   "staff.mfa_reset": "重置两步验证",
+  "tenant_user.mfa_reset": mfaCopy("approvalKind"),
   "statement.payout": "付款给供应商",
   "payout_account.activate": "启用供应商收款账户",
   "bank_file.generate": "生成银行转账文件",
@@ -383,6 +385,7 @@ export function approvalChanges(kind: ApprovalKind, before: Record<string, unkno
   if (kind === "rescue.manual_assign") return manualAssignChanges(before, after);
   if (kind === "platform_role.update") return roleChanges(before, after);
   if (kind === "staff.mfa_reset") return [{ label: "两步验证", before: "已绑定", after: "清掉（下次登录重新绑定）" }];
+  if (kind === "tenant_user.mfa_reset") return [{ label: mfaCopy("approvalDiffLabel"), before: mfaCopy("approvalDiffBefore"), after: mfaCopy("approvalDiffAfter") }];
   if (kind === "statement.payout") return payoutChanges(after);
   if (kind === "payout_account.activate") return payoutAccountChanges(before, after);
   if (kind === "tenant.profile_change") return profileChangeLines(before, after);

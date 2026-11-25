@@ -1908,8 +1908,9 @@ test("账单（M5-01）：甲看不到、确认不了、异议不了乙的账单
 });
 
 test("跨租户：甲读不到、撤不了乙的收款账户；请求体带乙的编号被拒绝（M5-02，ADR 0051）", async () => {
-  const input = { currency: "SGD", beneficiary_name: "Fictional B", beneficiary_address: "1 Example Road", bank_name: "Fictional Bank", bank_address: "2 Sample Street", swift_bic: "FAKESGSGXXX", account_kind: "account", account_number: "00112233", current_password: TEST_PASSWORD };
-  const submitted = await api.call("POST", "/tenant/v1/payout-accounts", { token: b.adminToken, body: input });
+  const input = { currency: "SGD", beneficiary_name: "Fictional B", beneficiary_address: "1 Example Road", bank_name: "Fictional Bank", bank_address: "2 Sample Street", swift_bic: "FAKESGSGXXX", account_kind: "account", account_number: "00112233" };
+  // 提交要当场输两步验证的动态码（ADR 0111）：乙的管理员先在这个会话里绑定
+  const submitted = await api.call("POST", "/tenant/v1/payout-accounts", { token: b.adminToken, body: { ...input, code: await api.tenantStepUpCode(b.adminEmail, b.adminToken) } });
   assert.equal(submitted.status, 201, submitted.text);
   const id = submitted.body.account.id as string;
   cover("GET /tenant/v1/payout-accounts");
@@ -1924,6 +1925,35 @@ test("跨租户：甲读不到、撤不了乙的收款账户；请求体带乙�
   const rows = await api.db.owner.query<{ tenant_id: string; status: string }>("select tenant_id, status from payout_accounts where currency = 'SGD' and beneficiary_name = 'Fictional B'");
   assert.deepEqual(rows.rows, [{ tenant_id: b.tenantId, status: "pending" }], "乙的账户没被动过，甲也没多出一条");
   assert.equal((await api.call("POST", `/tenant/v1/payout-accounts/${id}/withdraw`, { token: b.adminToken, body: {} })).status, 200, "乙自己撤得了");
+  // 撤回后乙不再强制两步验证：关掉，后面的用例照旧用乙的管理员
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/disable", { token: b.adminToken, body: { code: await api.tenantStepUpCode(b.adminEmail, b.adminToken) } })).status, 204);
+});
+
+test("跨租户：两步验证（M12-02，ADR 0111）——甲的令牌只动甲自己的密钥和恢复码，乙的码在甲这里不认；请求体带乙的编号被拒绝", async () => {
+  for (const route of ["verify", "enrollment", "enrollment/confirm", "recovery-codes", "disable"]) cover(`POST /tenant/v1/auth/mfa/${route}`);
+  const ua = await addTenantUser(api, a.adminToken, "mfa-iso@a.test", "readonly");
+  const ub = await addTenantUser(api, b.adminToken, "mfa-iso@b.test", "readonly");
+  const bCode = await api.tenantStepUpCode("mfa-iso@b.test", ub.token);
+  const bBefore = (await api.db.owner.query("select totp_secret, totp_enabled_at from tenant_users where id = $1", [ub.id])).rows[0];
+  const bCodes = (await api.db.owner.query("select count(*)::int as n from tenant_recovery_codes where tenant_id = $1 and user_id = $2 and used_at is null", [b.tenantId, ub.id])).rows[0].n;
+
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/enrollment", { token: ua.token, body: { tenant_id: b.tenantId } })).status, 400, "绑定的请求体带租户编号被拒绝");
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/enrollment/confirm", { token: ua.token, body: { code: bCode, tenant_id: b.tenantId } })).status, 400);
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/verify", { token: ua.token, body: { code: bCode, user_id: ub.id } })).status, 400);
+  const aCode = await api.tenantStepUpCode("mfa-iso@a.test", ua.token);
+  const regen = await api.call("POST", "/tenant/v1/auth/mfa/recovery-codes", { token: ua.token, body: { code: aCode === bCode ? "000000" : bCode } });
+  assert.deepEqual([regen.status, regen.body.error.code], [400, "MFA_CODE_INVALID"], "乙的动态码在甲这里不认");
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/verify", { token: ua.token, body: { code: aCode } })).status, 409, "甲的会话已经验证过");
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/disable", { token: ua.token, body: { code: await api.tenantStepUpCode("mfa-iso@a.test", ua.token), tenant_id: b.tenantId } })).status, 400);
+  assert.equal((await api.call("POST", "/tenant/v1/auth/mfa/disable", { token: ua.token, body: { code: await api.tenantStepUpCode("mfa-iso@a.test", ua.token) } })).status, 204);
+
+  const bAfter = (await api.db.owner.query("select totp_secret, totp_enabled_at from tenant_users where id = $1", [ub.id])).rows[0];
+  assert.deepEqual(bAfter, bBefore, "乙的两步验证没被动过");
+  assert.equal((await api.db.owner.query("select count(*)::int as n from tenant_recovery_codes where tenant_id = $1 and user_id = $2 and used_at is null", [b.tenantId, ub.id])).rows[0].n, bCodes);
+  assert.equal((await api.db.owner.query("select totp_secret from tenant_users where id = $1", [ua.id])).rows[0].totp_secret, null, "甲自己的关掉了");
+  // 数据库这一层：甲的事务里读不到、改不了乙的恢复码和账号的两步验证列
+  assert.equal((await withTenantTx(api.db.pool, a.tenantId, (db) => db.query("select id from tenant_recovery_codes where user_id = $1", [ub.id]))).rows.length, 0);
+  assert.equal((await withTenantTx(api.db.pool, a.tenantId, (db) => db.query("update tenant_users set totp_secret = null, totp_enabled_at = null where id = $1", [ub.id]))).rowCount, 0);
 });
 
 test("通知（M4-08，ADR 0049）：甲读不到乙的通知和发给客人的记录，改不了乙的免打扰；带乙的编号也一样；数据库里也读不到、写不进", async () => {

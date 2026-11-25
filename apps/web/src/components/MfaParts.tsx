@@ -13,7 +13,7 @@ import { Button } from "./Button.tsx";
 import { QrCode } from "./QrCode.tsx";
 import { TextField } from "./TextField.tsx";
 
-export function CodeField({ value, onChange, errors, disabled, ref, label = "动态码" }: { value: string; onChange(value: string): void; errors: readonly string[]; disabled?: boolean | undefined; ref?: Ref<HTMLInputElement> | undefined; label?: string | undefined }) {
+export function CodeField({ value, onChange, errors, disabled, ref, label = "动态码", hint }: { value: string; onChange(value: string): void; errors: readonly string[]; disabled?: boolean | undefined; ref?: Ref<HTMLInputElement> | undefined; label?: string | undefined; hint?: string | undefined }) {
   return (
     <TextField
       {...(ref === undefined ? {} : { ref })}
@@ -29,7 +29,7 @@ export function CodeField({ value, onChange, errors, disabled, ref, label = "动
       value={value}
       onChange={(event) => onChange(cleanCodeInput(event.target.value))}
       errors={errors}
-      hint="打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。"
+      hint={hint ?? "打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。"}
     />
   );
 }
@@ -39,7 +39,7 @@ function grouped(secret: string): string {
   return secret.match(/.{1,4}/g)?.join(" ") ?? secret;
 }
 
-export function EnrollmentForm({ started, working, problem, onConfirm }: { started: EnrollmentStart; working: boolean; problem: string | null; onConfirm(code: string): void }) {
+export function EnrollmentForm({ started, working, problem, onConfirm, codeHint }: { started: EnrollmentStart; working: boolean; problem: string | null; onConfirm(code: string): void; codeHint?: string | undefined }) {
   const [code, setCode] = useState("");
   const [attempted, setAttempted] = useState(false);
   const error = attempted ? codeProblem(code) : null;
@@ -66,7 +66,7 @@ export function EnrollmentForm({ started, working, problem, onConfirm }: { start
         </li>
         <li>输入 App 里显示的 6 位数字，完成绑定。</li>
       </ol>
-      <CodeField value={code} onChange={setCode} errors={error ? [error] : []} disabled={working} />
+      <CodeField value={code} onChange={setCode} errors={error ? [error] : []} disabled={working} hint={codeHint} />
       <div className="form__actions">
         <Button type="submit" variant="primary" size="lg" block loading={working} loadingText="正在绑定…">
           完成绑定
@@ -76,10 +76,10 @@ export function EnrollmentForm({ started, working, problem, onConfirm }: { start
   );
 }
 
-export function RecoveryCodesBlock({ email, codes, issuedAt, onDone, doneLabel = "继续" }: { email: string; codes: readonly string[]; issuedAt: Date; onDone(): void; doneLabel?: string }) {
+export function RecoveryCodesBlock({ email, codes, issuedAt, onDone, doneLabel = "继续", fileTitle }: { email: string; codes: readonly string[]; issuedAt: Date; onDone(): void; doneLabel?: string; fileTitle?: string | undefined }) {
   const { copy, dialog } = useCopyText();
   const [saved, setSaved] = useState(false);
-  const text = recoveryCodesText(email, codes, issuedAt);
+  const text = recoveryCodesText(email, codes, issuedAt, fileTitle);
   const download = (): void => {
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a");

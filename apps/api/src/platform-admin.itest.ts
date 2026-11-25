@@ -82,6 +82,9 @@ const PROTECTED: { method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE"; url: str
   { method: "PATCH", url: `/platform/v1/tenants/${MISSING}`, action: "tenant.edit", body: { name: "测试" } },
   { method: "PUT", url: `/platform/v1/tenants/${MISSING}/company/profile`, action: "tenant.edit", body: { country_code: "JP" } },
   { method: "GET", url: `/platform/v1/tenants/${MISSING}/profile-changes`, action: "tenant.read" },
+  // 供应商账号的两步验证（M12-02，ADR 0111）
+  { method: "GET", url: `/platform/v1/tenants/${MISSING}/accounts`, action: "tenant.read" },
+  { method: "POST", url: `/platform/v1/tenants/${MISSING}/accounts/${MISSING_CHILD}/mfa-reset`, action: "tenant.edit" },
   { method: "POST", url: `/platform/v1/tenants/${MISSING}/profile-changes/${MISSING}/approval`, action: "tenant.review", body: {} },
   { method: "POST", url: `/platform/v1/tenants/${MISSING}/profile-changes/${MISSING}/reject`, action: "tenant.review", body: { reason: "测试" } },
   { method: "GET", url: `/platform/v1/tenants/${MISSING}/status-events`, action: "tenant.read" },
@@ -312,7 +315,7 @@ test("权限矩阵覆盖了全部平台操作，以及登录接口之外的全�
     .map((r) => `${r.method} ${r.path}`)
     .sort();
   const tested = [
-    ...PROTECTED.map((r) => `${r.method} ${r.url.replace(`changes/${MISSING}`, "changes/:changeId").replace(new RegExp(`(?<!bank-)files/${MISSING}`), "files/:fileId").replace(`documents/${MISSING}`, "documents/:documentId").replace(MISSING, ":id").replace(MISSING_ROLE, ":key").replace(MISSING_SECRET, ":key").replace(`markup-rules/${MISSING_CHILD}`, "markup-rules/:ruleId").replace(`api-clients/${MISSING_CHILD}`, "api-clients/:clientId").replace(`files/${MISSING_CHILD}`, "files/:fileId").replace(`extra-charges/${MISSING_CHILD}`, "extra-charges/:chargeId").replace(`refunds/${MISSING_CHILD}`, "refunds/:refundId").replace(/\/holidays\/[A-Z]{2}\/[\d-]+$/, "/holidays/:country/:date")}`),
+    ...PROTECTED.map((r) => `${r.method} ${r.url.replace(`changes/${MISSING}`, "changes/:changeId").replace(new RegExp(`(?<!bank-)files/${MISSING}`), "files/:fileId").replace(`documents/${MISSING}`, "documents/:documentId").replace(MISSING, ":id").replace(MISSING_ROLE, ":key").replace(MISSING_SECRET, ":key").replace(`markup-rules/${MISSING_CHILD}`, "markup-rules/:ruleId").replace(`accounts/${MISSING_CHILD}`, "accounts/:userId").replace(`api-clients/${MISSING_CHILD}`, "api-clients/:clientId").replace(`files/${MISSING_CHILD}`, "files/:fileId").replace(`extra-charges/${MISSING_CHILD}`, "extra-charges/:chargeId").replace(`refunds/${MISSING_CHILD}`, "refunds/:refundId").replace(/\/holidays\/[A-Z]{2}\/[\d-]+$/, "/holidays/:country/:date")}`),
     ...ANY_STAFF,
     ...ANY_OF.map((r) => `GET ${r.url.split("?")[0]}`),
   ].sort();
