@@ -3,7 +3,7 @@
  * 按仓库里人核对过的机场名称表（apps/api/masterdata/airport-names-reviewed.json，M12-06）给库里空着的日文、简体中文名补上。
  *
  * - 表里每一条写明来源（GeoNames 繁体转简体并经业主确认、维基数据 CC0、机场官方民航名称）；来源记进 places.name_sources。
- * - 只填空着的语言，已经有的不改；以前导入填过、后来平台删掉的不补回去；不动搜索别名。可以反复运行。
+ * - 只填空着的语言，已经有的不改（例外：表里用 replaces 写明的错名，库里恰好还是它时改正，M12-06c）；以前导入填过、后来平台删掉的不补回去；不动搜索别名。可以反复运行。
  * - 表里有一条不合格，整张表不用，什么都不写。
  * - `--dry-run` 只显示将要做什么，不写数据库。每个填了名称的机场都写审计日志（操作者「系统」，入口「命令行」）。
  */
@@ -70,6 +70,8 @@ function issueText(issue: ReviewedAirportNameIssue): string {
       return `${language} 名称要写来源（sources.${language}，1 到 300 个字）`;
     case "NOTHING_TO_FILL":
       return "没有要填的名称";
+    case "REPLACE_FORMAT":
+      return `修正（replaces.${language}）要写库里现在的错名（1 到 200 个字、首尾没有空白），names.${language} 要写改成的名称，两者不能一样`;
   }
 }
 
@@ -92,13 +94,14 @@ async function readTable(file: URL | string): Promise<ReviewedAirportName[]> {
 function report(options: Pick<Options, "countries" | "dryRun">, entries: readonly ReviewedAirportName[], plan: ReviewedAirportNamePlan): string {
   const inScope = entries.filter((entry) => options.countries.includes(entry.country)).length;
   const filled = (language: "ja" | "zh"): number => plan.fills.filter((fill) => fill.languages.includes(language)).length;
+  const corrections = plan.fills.reduce((sum, fill) => sum + fill.corrected.length, 0);
   const lines = [
     `核对表里 ${options.countries.join("、")} 的机场 ${inScope} 个；库里还没有的 ${plan.notInDatabase.length} 个（没导入的机场，不用管）`,
     options.dryRun ? "试运行：下面是将要做的改动，数据库没有任何变化。" : "写入完成。",
-    `${options.dryRun ? "将给" : "给"} ${plan.fills.length} 个机场${options.dryRun ? "填" : "填了"}名称（日文 ${filled("ja")} 个、中文 ${filled("zh")} 个）；已经都有、没有要填的 ${plan.unchanged.length} 个`,
+    `${options.dryRun ? "将给" : "给"} ${plan.fills.length} 个机场${options.dryRun ? "填" : "填了"}名称（日文 ${filled("ja")} 个、中文 ${filled("zh")} 个${corrections > 0 ? `，其中改正错名 ${corrections} 处` : ""}）；已经都有、没有要填的 ${plan.unchanged.length} 个`,
   ];
   for (const fill of plan.fills.slice(0, LIST_LIMIT * 5)) {
-    lines.push(`  - ${fill.code}：${fill.languages.map((language) => `${LANGUAGE_NAMES[language]}「${fill.after[language] ?? ""}」（${fill.refs[language] ?? ""}）`).join("；")}`);
+    lines.push(`  - ${fill.code}：${fill.languages.map((language) => `${LANGUAGE_NAMES[language]}${fill.corrected.includes(language) ? `由「${fill.before[language] ?? ""}」改正为` : ""}「${fill.after[language] ?? ""}」（${fill.refs[language] ?? ""}）`).join("；")}`);
   }
   if (plan.fills.length > LIST_LIMIT * 5) lines.push(`  - …… 其余 ${plan.fills.length - LIST_LIMIT * 5} 个略`);
   if (plan.keptFilled.length > 0) {

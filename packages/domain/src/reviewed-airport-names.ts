@@ -7,6 +7,8 @@
  * 规则和 GeoNames 导入一样（planAirportNameImport）：
  * - 按三字码 + 国家对应库里的机场；对不上的列出来，不填。
  * - 只填空着的语言；已经有名称的一律不改（不同的列出来给人看）。
+ *   例外是修正（M12-06c，监工 2026-11-28「库里的错名做成修正清单，经业主确认」）：一条里写了 `replaces.<语言>`（库里现在的错名），
+ *   库里这种语言恰好还是这个错名时，改成表里的名称；库里已经不是它了（平台改过）就不动、照旧列出来。
  * - 以前由导入（任何来源）填过、后来平台删掉的：不再补回去。
  * - 不动搜索别名（那是 GeoNames 导入的事）。
  * 来源记进 `places.name_sources`，`source` 固定是 REVIEWED_AIRPORT_NAMES_SOURCE，`ref` 是表里这一条写的来源说明。
@@ -43,14 +45,17 @@ export interface ReviewedAirportName {
   country: string;
   names: Partial<Record<AirportNameLanguage, string>>;
   sources: Partial<Record<AirportNameLanguage, string>>;
+  /** 修正：库里现在的错名，恰好是它时才改成 names 里的名称 */
+  replaces: Partial<Record<AirportNameLanguage, string>>;
 }
 
 /**
  * 核对表的问题（只给代码，文字由命令行入口写，见 cli/masterdata-import-airport-names-reviewed.ts）：
  * NO_LIST 整张表没有 airports；CODE_FORMAT 三字码格式；DUPLICATE 三字码重复；COUNTRY_FORMAT 国家码格式；UNKNOWN_LANGUAGE 不认识的语言；
- * NAME_FORMAT 名称为空 / 太长 / 首尾有空白；NOT_SIMPLIFIED 简体名里有繁体或日文字形；NOT_JAPANESE 日文名里没有汉字或假名；NO_SOURCE 没写来源；NOTHING_TO_FILL 没有要填的名称。
+ * NAME_FORMAT 名称为空 / 太长 / 首尾有空白；NOT_SIMPLIFIED 简体名里有繁体或日文字形；NOT_JAPANESE 日文名里没有汉字或假名；NO_SOURCE 没写来源；NOTHING_TO_FILL 没有要填的名称；
+ * REPLACE_FORMAT 修正写得不对（replaces 的语言没有对应的名称、错名为空 / 太长 / 首尾有空白、或和要改成的名称一样）。
  */
-export type ReviewedAirportNameProblem = "NO_LIST" | "CODE_FORMAT" | "DUPLICATE" | "COUNTRY_FORMAT" | "UNKNOWN_LANGUAGE" | "NAME_FORMAT" | "NOT_SIMPLIFIED" | "NOT_JAPANESE" | "NO_SOURCE" | "NOTHING_TO_FILL";
+export type ReviewedAirportNameProblem = "NO_LIST" | "CODE_FORMAT" | "DUPLICATE" | "COUNTRY_FORMAT" | "UNKNOWN_LANGUAGE" | "NAME_FORMAT" | "NOT_SIMPLIFIED" | "NOT_JAPANESE" | "NO_SOURCE" | "NOTHING_TO_FILL" | "REPLACE_FORMAT";
 
 export interface ReviewedAirportNameIssue {
   /** 第几条（从 1 数），整张表的问题是 0 */
@@ -84,8 +89,9 @@ export function readReviewedAirportNames(value: unknown): { entries: ReviewedAir
     if (typeof country !== "string" || !isCountryCode(country)) return report("COUNTRY_FORMAT");
     const names = (typeof row["names"] === "object" && row["names"] !== null ? row["names"] : {}) as Record<string, unknown>;
     const sources = (typeof row["sources"] === "object" && row["sources"] !== null ? row["sources"] : {}) as Record<string, unknown>;
-    const entry: ReviewedAirportName = { code, country, names: {}, sources: {} };
-    for (const key of Object.keys(names)) {
+    const replaces = (typeof row["replaces"] === "object" && row["replaces"] !== null ? row["replaces"] : {}) as Record<string, unknown>;
+    const entry: ReviewedAirportName = { code, country, names: {}, sources: {}, replaces: {} };
+    for (const key of [...Object.keys(names), ...Object.keys(replaces)]) {
       if (!(AIRPORT_NAME_LANGUAGES as readonly string[]).includes(key)) report("UNKNOWN_LANGUAGE", { language: key });
     }
     for (const language of AIRPORT_NAME_LANGUAGES) {
@@ -107,6 +113,15 @@ export function readReviewedAirportNames(value: unknown): { entries: ReviewedAir
         entry.sources[language] = ref;
       }
     }
+    for (const language of AIRPORT_NAME_LANGUAGES) {
+      const wrong = replaces[language];
+      if (wrong === undefined) continue;
+      if (typeof wrong !== "string" || !hasVisibleText(wrong) || wrong !== wrong.trim() || wrong.length > MAX_NAME_LENGTH || typeof names[language] !== "string" || wrong === names[language]) {
+        report("REPLACE_FORMAT", { language });
+        continue;
+      }
+      entry.replaces[language] = wrong;
+    }
     if (Object.keys(entry.names).length === 0) report("NOTHING_TO_FILL");
     entries.push(entry);
   });
@@ -117,6 +132,8 @@ export interface ReviewedAirportNameFill {
   id: string;
   code: string;
   languages: AirportNameLanguage[];
+  /** 其中是修正（把库里的错名改掉）的语言 */
+  corrected: AirportNameLanguage[];
   before: LocalizedText;
   after: LocalizedText;
   nameSources: NameSources;
@@ -159,17 +176,19 @@ export function planReviewedAirportNames(existing: readonly ExistingAirportNames
     const name: LocalizedText = { ...airport.name };
     const nameSources: NameSources = { ...airport.nameSources };
     const languages: AirportNameLanguage[] = [];
+    const corrected: AirportNameLanguage[] = [];
     const refs: Partial<Record<AirportNameLanguage, string>> = {};
     for (const language of AIRPORT_NAME_LANGUAGES) {
       const text = entry.names[language];
       const ref = entry.sources[language];
       if (text === undefined || ref === undefined) continue;
       const current = airport.name[language];
-      if (current !== undefined && hasVisibleText(current)) {
+      const correcting = current !== undefined && current === entry.replaces[language];
+      if (current !== undefined && hasVisibleText(current) && !correcting) {
         if (current !== text) plan.keptFilled.push({ code: entry.code, language, current, incoming: text });
         continue;
       }
-      if (airport.nameSources[language] !== undefined) {
+      if (!correcting && airport.nameSources[language] !== undefined) {
         plan.keptCleared.push({ code: entry.code, language, incoming: text });
         continue;
       }
@@ -177,9 +196,10 @@ export function planReviewedAirportNames(existing: readonly ExistingAirportNames
       nameSources[language] = { source: REVIEWED_AIRPORT_NAMES_SOURCE, ref, text };
       refs[language] = ref;
       languages.push(language);
+      if (correcting) corrected.push(language);
     }
     if (languages.length === 0) plan.unchanged.push(entry.code);
-    else plan.fills.push({ id: airport.id, code: airport.code, languages, before: airport.name, after: name, nameSources, refs });
+    else plan.fills.push({ id: airport.id, code: airport.code, languages, corrected, before: airport.name, after: name, nameSources, refs });
   }
   return plan;
 }

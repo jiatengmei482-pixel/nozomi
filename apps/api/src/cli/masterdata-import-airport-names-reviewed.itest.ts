@@ -153,6 +153,39 @@ test("平台删掉核对表填的名称后，再运行不补回去", async () =>
   assert.equal((await names())["NGS"]?.name["zh"], undefined);
 });
 
+test("修正：库里恰好还是写明的错名才改正，记来源和审计；错名对不上的不动", async () => {
+  const correcting = join(dir, "correcting.json");
+  const kixOnly = (wrong: string): unknown => ({ airports: [{ code: "KIX", country: "JP", names: { zh: "关西国际机场" }, sources: { zh: "测试：官网" }, replaces: { zh: wrong } }] });
+  await writeFile(correcting, JSON.stringify(kixOnly("关西机场（旧）")));
+  const mismatch = await run(["--country", "JP", "--file", correcting]);
+  assert.equal(mismatch.code, 0, mismatch.output);
+  assert.match(mismatch.output, /KIX 中文：库里是「关西机场（平台）」，核对表是「关西国际机场」/);
+  assert.equal((await names())["KIX"]?.name["zh"], "关西机场（平台）");
+
+  await writeFile(correcting, JSON.stringify(kixOnly("关西机场（平台）")));
+  const before = await names();
+  const audits = await auditCount();
+  const dry = await run(["--country", "JP", "--file", correcting, "--dry-run"]);
+  assert.equal(dry.code, 0, dry.output);
+  assert.match(dry.output, /其中改正错名 1 处/);
+  assert.match(dry.output, /KIX：中文由「关西机场（平台）」改正为「关西国际机场」（测试：官网）/);
+  assert.deepEqual(await names(), before);
+
+  const applied = await run(["--country", "JP", "--file", correcting]);
+  assert.equal(applied.code, 0, applied.output);
+  const after = await names();
+  assert.equal(after["KIX"]?.name["zh"], "关西国际机场");
+  assert.deepEqual(after["KIX"]?.nameSources["zh"], { source: "nozomi-reviewed", ref: "测试：官网", text: "关西国际机场" });
+  assert.equal(await auditCount(), audits + 1);
+  const log = await api.db.owner.query("select before, after from audit_logs where resource = 'place' and action = 'update' order by occurred_at desc, id desc limit 1");
+  assert.equal(log.rows[0]?.before.name.zh, "关西机场（平台）");
+  assert.deepEqual(log.rows[0]?.after.name_source.corrected, ["zh"]);
+
+  const again = await run(["--country", "JP", "--file", correcting]);
+  assert.match(again.output, /给 0 个机场填了名称/);
+  assert.equal(await auditCount(), audits + 1);
+});
+
 test("仓库里的核对表能直接用（不带 --file）：试运行成功", async () => {
   const { code, output } = await run(["--country", "JP,KR", "--dry-run"]);
   assert.equal(code, 0, output);
