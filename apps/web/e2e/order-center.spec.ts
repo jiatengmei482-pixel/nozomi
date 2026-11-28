@@ -10,6 +10,7 @@ import { randomInt } from "node:crypto";
 import { type APIRequestContext, type Page, expect, test } from "@playwright/test";
 import { createPool } from "../../api/src/db/pool.ts";
 import { createProductByApi, createSupplier, createWorld, expectAccessible, post, toast } from "./catalog.ts";
+import { nextCode } from "./mfa.ts";
 import { adminCredentials, expectNoHorizontalOverflow, loginAs, newPassword, platformAdminHeaders, uniqueEmail, issueSiteLink, OWN_SITE_SOURCE } from "./support.ts";
 
 // 官网按来源地址限速：每条用例带自己的文档专用地址，不和并行的官网用例在 127.0.0.1 上抢同一份额度（M8-17）
@@ -391,7 +392,23 @@ test("银行转账文件：供应商提交收款账户 → 两位财务启用 �
   const tenantContext = await browser.newContext();
   const tenantPage = await tenantContext.newPage();
   await tenantPage.setViewportSize({ width: 1280, height: 900 });
-  await loginAs(tenantPage, "tenant", seed.adminEmail, seed.password);
+  // 提交收款账户要两步验证（M12-02，ADR 0111）：管理员先经接口绑定，页面登录时输入动态码
+  const apiLogin = await request.post("/tenant/v1/auth/login", { data: { email: seed.adminEmail, password: seed.password } });
+  expect(apiLogin.ok(), `供应商登录失败：HTTP ${apiLogin.status()}`).toBe(true);
+  const mfaHeaders = { authorization: `Bearer ${((await apiLogin.json()) as { access_token: string }).access_token}` };
+  const enrollment = await request.post("/tenant/v1/auth/mfa/enrollment", { headers: mfaHeaders, data: {} });
+  expect(enrollment.ok(), `开始绑定失败：HTTP ${enrollment.status()}`).toBe(true);
+  const mfaSecret = ((await enrollment.json()) as { secret: string }).secret;
+  const confirmed = await request.post("/tenant/v1/auth/mfa/enrollment/confirm", { headers: mfaHeaders, data: { code: (await nextCode(mfaSecret)).code } });
+  expect(confirmed.ok(), `确认绑定失败：HTTP ${confirmed.status()}`).toBe(true);
+  await tenantPage.goto("/login");
+  await tenantPage.getByLabel("邮箱").fill(seed.adminEmail);
+  await tenantPage.getByLabel("密码", { exact: true }).fill(seed.password);
+  await tenantPage.getByRole("button", { name: "登录" }).click();
+  await expect(tenantPage.getByRole("heading", { level: 1, name: "两步验证" })).toBeVisible();
+  await tenantPage.getByLabel("动态码").fill((await nextCode(mfaSecret)).code);
+  await tenantPage.getByRole("button", { name: "验证", exact: true }).click();
+  await expect(tenantPage.getByRole("heading", { level: 1, name: "首页" })).toBeVisible();
   await menu(tenantPage).getByRole("link", { name: "账单", exact: true }).click();
   await tenantPage.getByRole("link", { name: "收款账户" }).click();
   await expect(tenantPage.getByRole("heading", { level: 1, name: "收款账户" })).toBeVisible();
@@ -404,8 +421,10 @@ test("银行转账文件：供应商提交收款账户 → 两位财务启用 �
   await form.getByLabel(/银行地址/).fill("2 Sample Street, Testville");
   await form.getByLabel(/SWIFT/).fill("FAKEJPJT");
   await form.getByRole("textbox", { name: /^银行账号/ }).fill(fakeAccount);
-  await form.getByLabel(/当前登录密码/).fill(seed.password);
   await expectAccessible(tenantPage, "提交收款账户");
+  await form.getByRole("button", { name: "提交审核" }).click();
+  await expect(form.getByText("请输入验证器上显示的 6 位数字")).toBeVisible();
+  await form.getByLabel(/两步验证动态码/).fill((await nextCode(mfaSecret)).code);
   await form.getByRole("button", { name: "提交审核" }).click();
   await expect(toast(tenantPage, "已提交，平台审核通过后生效")).toBeVisible();
   await expect(tenantPage.getByRole("row").filter({ hasText: `•••• ${last4}` })).toContainText("待审核");
@@ -438,7 +457,9 @@ test("银行转账文件：供应商提交收款账户 → 两位财务启用 �
   const statement = ((await listed.json()) as { items: { id: string; statement_no: string }[] }).items[0];
   if (statement === undefined) throw new Error("这家供应商没有出账");
   const tenantLogin = await send<{ access_token: string }>("/tenant/v1/auth/login", {}, { email: seed.adminEmail, password: seed.password }, 200, "供应商登录");
-  await send(`/tenant/v1/statements/${statement.id}/confirm`, { authorization: `Bearer ${tenantLogin.access_token}` }, {}, 200, "确认账单");
+  const tenantHeaders = { authorization: `Bearer ${tenantLogin.access_token}` };
+  await send("/tenant/v1/auth/mfa/verify", tenantHeaders, { code: (await nextCode(mfaSecret)).code }, 200, "供应商两步验证");
+  await send(`/tenant/v1/statements/${statement.id}/confirm`, tenantHeaders, {}, 200, "确认账单");
   await send(`/platform/v1/statements/${statement.id}/payout-approval`, headers, {}, 202, "发起付款复核");
   await approve(statement.statement_no, "付款给供应商");
 
