@@ -302,16 +302,21 @@ test("只用键盘：打开账号菜单 → 修改密码 → 填表提交出错 
   const accountButton = page.getByRole("button", { name: /账号菜单/ });
   await accountButton.focus();
   await page.keyboard.press("Enter");
+  // 菜单项依次是「账号安全」（M12-02）、「修改密码」、「退出登录」
+  await expect(page.getByRole("menuitem", { name: "账号安全" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: "修改密码" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: "退出登录" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("menuitem", { name: "修改密码" }), "方向键在菜单项之间循环").toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "账号安全" }), "方向键在菜单项之间循环").toBeFocused();
   await page.keyboard.press("Escape");
   await expect(accountButton).toBeFocused();
   await expect(page.getByRole("menu")).toHaveCount(0);
 
   await page.keyboard.press("Space");
+  await expect(page.getByRole("menuitem", { name: "账号安全" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: "修改密码" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "修改密码" })).toBeVisible();
@@ -351,6 +356,7 @@ test("【缺陷】换页后焦点应交给正文（AppShell 里写了这段逻�
 
   await page.getByRole("button", { name: /账号菜单/ }).focus();
   await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "修改密码" })).toBeVisible();
   expect(await focused(), "首页 → 修改密码：焦点应在 <main>").toBe("main");

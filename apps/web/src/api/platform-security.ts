@@ -124,3 +124,24 @@ export const SECURITY_SCHEMA_FIELDS = {
   RoleView: ["key", "name", "builtin", "description", "grants", "permissions", "data_scope", "ip_allowlist", "version", "staff_count", "created_at", "updated_at"],
   RoleInput: ["name", "description", "grants", "data_scope", "ip_allowlist"],
 } as const satisfies { RoleView: readonly (keyof Role)[]; RoleInput: readonly (keyof RoleInput)[] };
+
+// ───────────── 供应商账号的两步验证（M12-02，ADR 0111） ─────────────
+
+export interface TenantAccountMfa {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+  status: "invited" | "active" | "disabled";
+  mfa_enabled: boolean;
+  mfa_enabled_at: string | null;
+  recovery_codes_remaining: number | null;
+}
+
+export function listTenantAccounts(token: string, tenantId: string): Promise<{ mfa_required: boolean; items: TenantAccountMfa[] }> {
+  return apiRequest("GET", `${PLATFORM_BASE}/tenants/${encodeURIComponent(tenantId)}/accounts`, { token });
+}
+
+export function requestTenantAccountMfaReset(token: string, tenantId: string, userId: string, note: string): Promise<{ approval: Approval }> {
+  return apiRequest("POST", `${PLATFORM_BASE}/tenants/${encodeURIComponent(tenantId)}/accounts/${encodeURIComponent(userId)}/mfa-reset`, { token, body: note === "" ? {} : { request_note: note } });
+}

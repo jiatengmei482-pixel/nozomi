@@ -3810,7 +3810,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ user, tenant, permissions, must_change_password ]
+                required: [ user, tenant, permissions, must_change_password, second_factor ]
                 properties:
                   user:
                     $ref: "#/components/schemas/TenantUser"
@@ -3822,6 +3822,26 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/TenantAction"
+                  second_factor:
+                    type: object
+                    additionalProperties: false
+                    required: [ status, enrolled, enabled_at, required, recovery_codes_remaining ]
+                    description: 两步验证（ADR 0111）
+                    properties:
+                      status:
+                        $ref: "#/components/schemas/TenantSecondFactorStatus"
+                      enrolled:
+                        type: boolean
+                        description: 这个账号是否绑定了验证器
+                      enabled_at:
+                        type: [ string, "null" ]
+                        format: date-time
+                      required:
+                        type: boolean
+                        description: 这家供应商是否强制两步验证（已填收款账户：待审核或在用）；强制时不能关闭
+                      recovery_codes_remaining:
+                        type: [ integer, "null" ]
+                        description: 剩几个恢复码；没绑定、或这个会话还没完成两步验证时为 null
   /tenant/v1/auth/accept-invite:
     post:
       tags: [ 租户登录 ]
@@ -3906,7 +3926,8 @@ paths:
       operationId: changeTenantPassword
       summary: 租户用户修改自己的密码
       description: |
-        需要提供当前密码。成功后这个用户的**其他**登录会话全部失效，当前会话保留。写审计日志。
+        需要提供当前密码；账号绑定过两步验证时还要一个动态码或恢复码（`code` / `recovery_code`，ADR 0111；没带 400 `MFA_CODE_REQUIRED`）。
+        会话还没完成两步验证时 403 `MFA_REQUIRED`（先完成；供应商强制两步验证而账号还没绑定时，同样先被拦着去绑定）。成功后这个用户的**其他**登录会话全部失效，当前会话保留。写审计日志。
         账号正在用临时密码时（`must_change_password` 为 `true`）这个接口照常可用：当前密码填临时密码；
         成功后标记清除，当前令牌可以继续访问其他接口。
         核对当前密码和登录一样限速，超过返回 429。
@@ -3917,14 +3938,233 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChangePasswordRequest"
+              $ref: "#/components/schemas/TenantChangePasswordRequest"
       responses:
         "204":
           description: 已修改
         "400":
           $ref: "#/components/responses/PasswordChangeRejected"
+        "403":
+          description: "`MFA_REQUIRED`：会话还没完成两步验证"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "429":
           $ref: "#/components/responses/TooManyLoginAttempts"
+  /tenant/v1/auth/mfa/verify:
+    post:
+      tags: [ 租户登录 ]
+      operationId: verifyTenantSecondFactor
+      summary: 登录的第二步：输入动态码或恢复码（供应商账号）
+      description: |
+        账号绑定过验证器、会话还没完成两步验证时用（ADR 0111，规则同 `POST /platform/v1/auth/mfa/verify`）。`code` 和 `recovery_code` 二选一。
+        同一时间窗的码只能用一次；恢复码只能用一次。通过后会话延长到令牌的过期时间。限速单独一组计数。成功和失败都写审计日志。
+      security:
+        - tenantToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaFactorRequest"
+      responses:
+        "200":
+          description: 已通过两步验证
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantMfaVerified"
+        "400":
+          description: "`MFA_CODE_INVALID`、`MFA_CODE_REUSED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`MFA_NOT_ENROLLED`：账号还没绑定；`MFA_ALREADY_VERIFIED`：这个会话已经通过了"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
+  /tenant/v1/auth/mfa/enrollment:
+    post:
+      tags: [ 租户登录 ]
+      operationId: startTenantMfaEnrollment
+      summary: 开始绑定验证器（第一次绑定、可选开启，或换手机）
+      description: |
+        生成一个新密钥，返回密钥原文和 `otpauth://` 链接——只在这一次应答里出现，库里是加密的。15 分钟内用 `auth/mfa/enrollment/confirm` 确认才生效。
+        - 账号没绑定：请求体可以为空（供应商强制时会话被拦着先做这一步；不强制时任何时候都可以自己开启）；
+        - 换手机（账号绑定过、会话已完成两步验证）：要带现在的动态码或一个恢复码（`MFA_CODE_REQUIRED`）；
+        - 账号绑定过、会话还没验证：409 `MFA_ALREADY_ENROLLED`。
+      security:
+        - tenantToken: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaFactorRequest"
+      responses:
+        "200":
+          description: 新密钥（待确认）
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ secret, otpauth_uri, expires_at ]
+                properties:
+                  secret:
+                    type: string
+                  otpauth_uri:
+                    type: string
+                  expires_at:
+                    type: string
+                    format: date-time
+        "400":
+          description: "`MFA_CODE_REQUIRED`、`MFA_CODE_INVALID`、`MFA_CODE_REUSED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`MFA_ALREADY_ENROLLED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
+  /tenant/v1/auth/mfa/enrollment/confirm:
+    post:
+      tags: [ 租户登录 ]
+      operationId: confirmTenantMfaEnrollment
+      summary: 确认绑定：输入新密钥算出的动态码（供应商账号）
+      description: |
+        通过后新密钥生效（换手机时旧的同时作废），生成 10 个一次性恢复码——只在这一次应答里出现；这个会话算完成了两步验证；这个账号的其他会话全部失效。
+      security:
+        - tenantToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ code ]
+              properties:
+                code:
+                  type: string
+                  maxLength: 20
+      responses:
+        "200":
+          description: 已绑定
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantMfaVerified"
+        "400":
+          description: "`MFA_CODE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`MFA_ENROLLMENT_NOT_STARTED`、`MFA_ALREADY_ENROLLED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
+  /tenant/v1/auth/mfa/recovery-codes:
+    post:
+      tags: [ 租户登录 ]
+      operationId: regenerateTenantRecoveryCodes
+      summary: 重新生成恢复码（供应商账号）
+      description: 要输入现在的动态码或一个恢复码。旧的一组整组作废；新的 10 个只在这一次应答里出现。写审计日志。
+      security:
+        - tenantToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaFactorRequest"
+      responses:
+        "200":
+          description: 新的一组恢复码
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ recovery_codes ]
+                properties:
+                  recovery_codes:
+                    type: array
+                    items:
+                      type: string
+        "400":
+          description: "`MFA_CODE_INVALID`、`MFA_CODE_REUSED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`MFA_NOT_ENROLLED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
+  /tenant/v1/auth/mfa/disable:
+    post:
+      tags: [ 租户登录 ]
+      operationId: disableTenantMfa
+      summary: 关闭自己的两步验证（只有不强制的供应商能关）
+      description: |
+        要输入现在的动态码或一个恢复码。密钥、恢复码作废，之后登录不用再输动态码；当前会话照常可用。写审计日志（`mfa_disable`）。
+        这家供应商已填收款账户（强制两步验证）时 409 `MFA_REQUIRED_BY_TENANT`。
+      security:
+        - tenantToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaFactorRequest"
+      responses:
+        "204":
+          description: 已关闭
+        "400":
+          description: "`MFA_CODE_INVALID`、`MFA_CODE_REUSED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`MFA_REQUIRED_BY_TENANT`、`MFA_NOT_ENROLLED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
   /tenant/v1/auth/reset-password:
     post:
       tags: [ 租户登录 ]
@@ -15895,6 +16135,96 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /platform/v1/tenants/{id}/accounts:
+    get:
+      tags: [ 租户管理 ]
+      operationId: listPlatformTenantAccounts
+      summary: 一家供应商的全部账号和两步验证状态
+      description: 需要操作 `tenant.read`。只有姓名、邮箱、角色、状态、是否开启两步验证（ADR 0111）；没有密钥、恢复码。`mfa_required`：这家是否强制（已填收款账户）。最多 500 个。
+      security:
+        - platformToken: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: 账号
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ mfa_required, items ]
+                properties:
+                  mfa_required:
+                    type: boolean
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [ id, email, name, role, status, mfa_enabled, mfa_enabled_at, recovery_codes_remaining ]
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        email:
+                          type: string
+                        name:
+                          type: string
+                        role:
+                          type: string
+                        status:
+                          type: string
+                          enum: [ invited, active, disabled ]
+                        mfa_enabled:
+                          type: boolean
+                        mfa_enabled_at:
+                          type: [ string, "null" ]
+                          format: date-time
+                        recovery_codes_remaining:
+                          type: [ integer, "null" ]
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+  /platform/v1/tenants/{id}/accounts/{userId}/mfa-reset:
+    post:
+      tags: [ 租户管理 ]
+      operationId: requestTenantUserMfaReset
+      summary: 发起重置供应商账号的两步验证（双人复核）
+      description: |
+        需要操作 `tenant.edit`。发起一条 `tenant_user.mfa_reset` 复核，另一位有 `tenant.approve` 的同事批准（发起人不能批准自己发起的）。
+        批准后对方的密钥、恢复码作废，之前的会话全部失效；下次登录（密码不变）按需要重新绑定。对方还没绑定时 409 `MFA_NOT_ENROLLED`。
+      security:
+        - platformToken: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                request_note:
+                  type: string
+                  maxLength: 500
+      responses:
+        "202":
+          $ref: "#/components/responses/ApprovalRequested"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: "`MFA_NOT_ENROLLED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /platform/v1/roles:
     get:
       tags: [ 角色 ]
@@ -16904,7 +17234,9 @@ paths:
       operationId: submitPayoutAccount
       summary: 提交收款账户（待平台审核）
       description: |
-        需要操作 `company.manage`（只有管理员），并重新输入当前密码（400 `CURRENT_PASSWORD_INCORRECT`，失败次数限速）。账号加密存放，只返回末 4 位；内容不能改，要改就提交新的，批准之前旧账户继续有效。
+        需要操作 `company.manage`（只有管理员），并当场输入一次两步验证的动态码或恢复码（`code` / `recovery_code` 二选一，ADR 0111；
+        账号没绑定两步验证时 403 `MFA_ENROLLMENT_REQUIRED`，先绑定；没带 400 `MFA_CODE_REQUIRED`；不对 400 `MFA_CODE_INVALID` / `MFA_CODE_REUSED`；失败次数和登录的第二步共用限速）。
+        提交之后这家供应商的全部账号都必须开启两步验证（待审核、在用的账户都算）。账号加密存放，只返回末 4 位；内容不能改，要改就提交新的，批准之前旧账户继续有效。
         名称和地址只能用 SWIFT 字符集（英文字母、数字和 `/-?:().,'+`）。同币种已有待审核的 409 `PAYOUT_ACCOUNT_PENDING_EXISTS`（先撤回）。没配数据加密密钥 503。
       security:
         - tenantToken: []
@@ -16915,7 +17247,7 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [ currency, beneficiary_name, beneficiary_address, bank_name, bank_address, swift_bic, account_kind, account_number, current_password ]
+              required: [ currency, beneficiary_name, beneficiary_address, bank_name, bank_address, swift_bic, account_kind, account_number ]
               properties:
                 currency:
                   $ref: "#/components/schemas/FxCurrency"
@@ -16940,8 +17272,14 @@ paths:
                 account_number:
                   type: string
                   description: IBAN（校验位要对）或 4–34 位字母数字的账号；空格和连字符会被去掉
-                current_password:
+                code:
                   type: string
+                  maxLength: 20
+                  description: 验证器上的 6 位动态码（和 `recovery_code` 二选一）
+                recovery_code:
+                  type: string
+                  maxLength: 40
+                  description: 一次性恢复码
       responses:
         "201":
           description: 已提交
@@ -16955,13 +17293,23 @@ paths:
                   account:
                     $ref: "#/components/schemas/TenantPayoutAccount"
         "400":
-          description: "`VALIDATION_FAILED`（`details.issues` 逐项给路径和原因代码，不回显账号）；`CURRENT_PASSWORD_INCORRECT`：当前密码不正确"
+          description: "`VALIDATION_FAILED`（`details.issues` 逐项给路径和原因代码，不回显账号）；`MFA_CODE_REQUIRED`、`MFA_CODE_INVALID`、`MFA_CODE_REUSED`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "`MFA_ENROLLMENT_REQUIRED`：这个账号还没绑定两步验证，先绑定；`FORBIDDEN`：不是管理员"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "409":
           $ref: "#/components/responses/StatementStateInvalid"
+        "429":
+          $ref: "#/components/responses/TooManyLoginAttempts"
+        "503":
+          $ref: "#/components/responses/MfaUnavailable"
   /tenant/v1/payout-accounts/{id}/withdraw:
     post:
       tags: [ 财务结算 ]
@@ -20088,12 +20436,13 @@ components:
             - rescue.manual_assign
             - platform_role.update
             - staff.mfa_reset
+            - tenant_user.mfa_reset
             - statement.payout
             - payout_account.activate
             - bank_file.generate
             - compensation_table.update
             - ticket.decision
-          description: 哪一类操作（`fx_lock.*` 是汇率人工锁定 / 解锁，`resource_id` 是币种；`rescue.manual_assign` 是人工指定救援供应商；`tenant.*` 是供应商的人工暂停、清退、合同版本，`resource_id` 是供应商编号；`platform_role.update` 是修改自建角色，`resource_id` 是角色键；`staff.mfa_reset` 是重置员工的两步验证，`resource_id` 是员工编号；`statement.payout` 是付款给供应商，`resource_id` 是账单编号）；`compensation_table.update` 是改客人赔付表（`resource_id` 为 platform），`ticket.decision` 是赔付达到复核阈值的工单判定（`resource_id` 是工单编号，ADR 0034）；`order.proxy_pick_up`、`order.proxy_complete` 是平台代供应商回传「已接到客人」「已完成」（`resource_id` 是订单编号，ADR 0052）
+          description: 哪一类操作（`fx_lock.*` 是汇率人工锁定 / 解锁，`resource_id` 是币种；`rescue.manual_assign` 是人工指定救援供应商；`tenant.*` 是供应商的人工暂停、清退、合同版本，`resource_id` 是供应商编号；`platform_role.update` 是修改自建角色，`resource_id` 是角色键；`staff.mfa_reset` 是重置员工的两步验证，`resource_id` 是员工编号；`tenant_user.mfa_reset` 是重置供应商账号的两步验证，`resource_id` 是账号编号（ADR 0111）；`statement.payout` 是付款给供应商，`resource_id` 是账单编号）；`compensation_table.update` 是改客人赔付表（`resource_id` 为 platform），`ticket.decision` 是赔付达到复核阈值的工单判定（`resource_id` 是工单编号，ADR 0034）；`order.proxy_pick_up`、`order.proxy_complete` 是平台代供应商回传「已接到客人」「已完成」（`resource_id` 是订单编号，ADR 0052）
         resource:
           type: string
           description: 改的是什么（如 `channel`）
@@ -23105,7 +23454,7 @@ components:
     TenantLoginResponse:
       type: object
       additionalProperties: false
-      required: [ access_token, token_type, expires_at, user, tenant, must_change_password ]
+      required: [ access_token, token_type, expires_at, user, tenant, must_change_password, second_factor ]
       properties:
         access_token:
           type: string
@@ -23122,6 +23471,70 @@ components:
           $ref: "#/components/schemas/Tenant"
         must_change_password:
           $ref: "#/components/schemas/MustChangePassword"
+        second_factor:
+          type: object
+          additionalProperties: false
+          required: [ status ]
+          properties:
+            status:
+              type: string
+              enum: [ enrollment_required, verify_required, not_enrolled ]
+              description: |
+                这个会话接下来要做什么（ADR 0111）：`verify_required` 账号绑定过两步验证，输入动态码（`auth/mfa/verify`）；
+                `enrollment_required` 这家供应商已填收款账户、必须开启两步验证而这个账号还没绑定，先绑定；
+                `not_enrolled` 没绑定、供应商也不强制，直接可用（可选开启）。前两种在完成之前会话 15 分钟过期，
+                除 `auth/me`、`auth/logout` 和两步验证本身外的接口都返回 403 `MFA_REQUIRED`。
+    TenantSecondFactorStatus:
+      type: string
+      enum: [ enrollment_required, verify_required, verified, not_enrolled ]
+      description: "供应商账号会话的两步验证状态（ADR 0111）：先绑定；输入动态码；已通过；没绑定且供应商不强制（照常可用）"
+    TenantMfaVerified:
+      type: object
+      additionalProperties: false
+      required: [ user, must_change_password, second_factor ]
+      properties:
+        user:
+          $ref: "#/components/schemas/TenantUser"
+        must_change_password:
+          $ref: "#/components/schemas/MustChangePassword"
+        recovery_codes:
+          type: array
+          minItems: 10
+          maxItems: 10
+          items:
+            type: string
+            pattern: "^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$"
+          description: 只有确认绑定时有：一次性恢复码原文，只显示这一次
+        second_factor:
+          type: object
+          additionalProperties: false
+          required: [ status, method, recovery_codes_remaining ]
+          properties:
+            status:
+              type: string
+              enum: [ verified ]
+            method:
+              type: string
+              enum: [ totp, recovery_code, enrollment ]
+            recovery_codes_remaining:
+              type: integer
+    TenantChangePasswordRequest:
+      type: object
+      additionalProperties: false
+      required: [ current_password, new_password ]
+      properties:
+        current_password:
+          type: string
+        new_password:
+          type: string
+          description: 新密码，强度规则与接受邀请时相同，且不能和当前密码相同
+        code:
+          type: string
+          maxLength: 20
+          description: 账号绑定过两步验证时必填（和 `recovery_code` 二选一）：验证器上的 6 位动态码
+        recovery_code:
+          type: string
+          maxLength: 40
     MustChangePassword:
       type: boolean
       description: |
@@ -23322,6 +23735,7 @@ components:
             - mfa_failed
             - mfa_recovery_codes
             - mfa_reset
+            - mfa_disable
             - clear_ip_allowlist
             - dispute
             - void

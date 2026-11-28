@@ -142,6 +142,8 @@ export const TAGGED_TARGETS: readonly TaggedTarget[] = [
 export const SEALED_TARGETS: readonly SealedTarget[] = [
   { name: "tenant_webhooks", table: "tenant_webhooks", column: "secret_ciphertext", keys: ["tenant_id"], purpose: "tenant-webhook-secret", owner: (row) => row["tenant_id"] },
   { name: "platform_users.totp", table: "platform_users", column: "totp_secret", keys: ["id"], purpose: "platform-totp-secret", owner: (row) => row["id"] },
+  // 供应商账号的两步验证密钥（M12-02，ADR 0111）
+  { name: "tenant_users.totp", table: "tenant_users", column: "totp_secret", keys: ["tenant_id", "id"], purpose: "tenant-totp-secret", owner: (row) => `${row["tenant_id"]}:${row["id"]}` },
   { name: "integration_secrets", table: "integration_secrets", column: "sealed", keys: ["integration"], purpose: "integration-secret", owner: (row) => row["integration"] },
   { name: "payout_accounts", table: "payout_accounts", column: "account_sealed", keys: ["tenant_id", "id"], purpose: "payout-account", owner: (row) => `${row["tenant_id"]}:${row["id"]}` },
 ];

@@ -270,7 +270,8 @@ export function checkResetToken(portal: Portal, token: string): Promise<void> {
   return call(portal, "checkResetToken", { body: { token } });
 }
 
-export function changePassword(portal: Portal, token: string, request: ChangePasswordRequest): Promise<void> {
+/** 供应商账号绑定过两步验证时要多带一个动态码或恢复码（ADR 0111） */
+export function changePassword(portal: Portal, token: string, request: ChangePasswordRequest & { code?: string; recovery_code?: string }): Promise<void> {
   return call(portal, "changePassword", { token, body: request });
 }
 

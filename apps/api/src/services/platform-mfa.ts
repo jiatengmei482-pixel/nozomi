@@ -64,7 +64,7 @@ import type { PlatformPrincipal } from "./platform-auth.ts";
 /** 验证器 App 里显示的发行方 */
 export const TOTP_ISSUER = "NOZOMI 运营后台";
 
-const hmacSha1: HmacSha1 = (key, message) => createHmac("sha1", key).update(message).digest();
+export const hmacSha1: HmacSha1 = (key, message) => createHmac("sha1", key).update(message).digest();
 
 export function hashRecoveryCode(normalized: string): string {
   return createHash("sha256").update(normalized, "utf8").digest("hex");

@@ -221,14 +221,14 @@ test("供应商提交账户：名称写中文、SWIFT 也不对时一次都提�
   assert.equal(posted, 0);
 });
 
-test("供应商提交账户：先查填没填、SWIFT 和 IBAN 格式；密码错写在密码框下；后端的逐项错误写到对应字段；账号提交后只看到末 4 位", async () => {
+test("供应商提交账户：先查填没填、SWIFT 和 IBAN 格式；动态码错写在动态码框下；后端的逐项错误写到对应字段；账号提交后只看到末 4 位", async () => {
   const posted: Record<string, unknown>[] = [];
   let items: unknown[] = [];
   openApp("/statements/payout-accounts", "tenant", "admin", (call) => {
     if (call.method === "GET" && call.url.pathname === "/tenant/v1/payout-accounts") return json(200, { items });
     if (call.method === "POST" && call.url.pathname === "/tenant/v1/payout-accounts") {
       posted.push(call.body as Record<string, unknown>);
-      if (posted.length === 1) return apiError(400, "CURRENT_PASSWORD_INCORRECT", "当前密码不正确");
+      if (posted.length === 1) return apiError(400, "MFA_CODE_INVALID", "动态码或恢复码不正确");
       if (posted.length === 2) return apiError(400, "VALIDATION_FAILED", "请求参数校验未通过", { location: "body", issues: [{ path: "/beneficiary_name", reason: "CHARSET", message: "x" }] });
       const { tenant: _tenant, approval_id: _a, pending_approval_id: _p, recently_changed: _r, ...account } = accountOf();
       items = [account];
@@ -251,7 +251,7 @@ test("供应商提交账户：先查填没填、SWIFT 和 IBAN 格式；密码�
   await u.type(within(dialog).getByLabelText(/SWIFT/), "NOPE");
   await u.click(within(dialog).getByRole("radio", { name: "IBAN" }));
   await u.type(within(dialog).getByRole("textbox", { name: /^IBAN/ }), "GB00FAKE");
-  await u.type(within(dialog).getByLabelText(/当前登录密码/), "fake-password");
+  await u.type(await within(dialog).findByLabelText(/两步验证动态码/), "123456");
   await u.click(within(dialog).getByRole("button", { name: "提交审核" }));
   await within(dialog).findByText(/SWIFT\/BIC 要 8 或 11 位/);
   await within(dialog).findByText(/IBAN 不对/);
@@ -262,7 +262,8 @@ test("供应商提交账户：先查填没填、SWIFT 和 IBAN 格式；密码�
   await u.clear(within(dialog).getByRole("textbox", { name: /^银行账号/ }));
   await u.type(within(dialog).getByRole("textbox", { name: /^银行账号/ }), "0012349876");
   await u.click(within(dialog).getByRole("button", { name: "提交审核" }));
-  await within(dialog).findByText("当前密码不正确");
+  await within(dialog).findByText(/动态码或恢复码不对/);
+  await u.type(within(dialog).getByLabelText(/两步验证动态码/), "654321");
   await u.click(within(dialog).getByRole("button", { name: "提交审核" }));
   await within(dialog).findByText(/中文、& 银行传不了/);
   await u.click(within(dialog).getByRole("button", { name: "提交审核" }));

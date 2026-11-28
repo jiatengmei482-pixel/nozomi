@@ -15,6 +15,7 @@ import { TICKET_APPROVAL_KINDS } from "./tickets.ts";
 
 import { PLATFORM_ROLE_APPROVAL_KINDS } from "./platform-roles.ts";
 import { STAFF_APPROVAL_KINDS } from "./platform-staff.ts";
+import { TENANT_MFA_APPROVAL_KINDS } from "./tenant-mfa.ts";
 import { BILLING_APPROVAL_KINDS } from "./billing.ts";
 import { BANK_FILE_APPROVAL_KINDS } from "./bank-files.ts";
 import { PAYOUT_ACCOUNT_APPROVAL_KINDS } from "./payout-accounts.ts";
@@ -32,6 +33,7 @@ export const APPROVAL_KINDS: ApprovalKinds = approvalKinds([
   ...RESCUE_APPROVAL_KINDS,
   ...PLATFORM_ROLE_APPROVAL_KINDS,
   ...STAFF_APPROVAL_KINDS,
+  ...TENANT_MFA_APPROVAL_KINDS,
   COMPENSATION_TABLE_UPDATE,
   ...TICKET_APPROVAL_KINDS,
   ...BILLING_APPROVAL_KINDS,

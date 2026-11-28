@@ -1,8 +1,9 @@
 /**
  * 供应商后台「收款账户」（M5-02，ADR 0051；页面说明 docs/design/pages/finance.md 第 6 节）。
  * - 看（`company.read`：管理员、财务、只读）：只显示账号末 4 位；
- * - 提交、撤回（`company.manage`：只有管理员）：要重新输入当前密码；平台两位财务审核后生效，批准之前旧账户继续有效。
- * 账号和密码只在对话框的状态里，提交成功或关闭后就没了；不写进网址、本地存储。
+ * - 提交、撤回（`company.manage`：只有管理员）：提交要当场输入一次两步验证的动态码（没开启的先去「账号安全」开启，ADR 0111）；
+ *   平台两位财务审核后生效，批准之前旧账户继续有效。提交之后这家供应商的所有账号都必须开启两步验证。
+ * 账号和动态码只在对话框的状态里，提交成功或关闭后就没了；不写进网址、本地存储。
  */
 import { CURRENCIES, PAYOUT_ACCOUNT_ISSUE_MESSAGES, type PayoutAccountIssueReason, type PayoutAccountKind, accountNumberIssue, normalizeAccountNumber, normalizeSwiftBic, normalizeSwiftText, payoutAccountFieldIssues } from "@nozomi/domain";
 import { type ReactNode, useState } from "react";
@@ -12,9 +13,10 @@ import { ApiError } from "../../api/client.ts";
 import { usePortalSession } from "../../auth/PortalSession.tsx";
 import { Alert } from "../../components/Alert.tsx";
 import { AppShell, Page } from "../../components/AppShell.tsx";
-import { Button } from "../../components/Button.tsx";
+import { Button, LinkButton } from "../../components/Button.tsx";
 import { type Column, DataTable } from "../../components/DataTable.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
+import { CodeField } from "../../components/MfaParts.tsx";
 import { RadioGroup, SelectField } from "../../components/FormFields.tsx";
 import { StateBlock } from "../../components/States.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
@@ -23,20 +25,31 @@ import { useToast } from "../../components/Toast.tsx";
 import { PAYOUT_ACCOUNT_STATUS_BADGES } from "../../lib/bank-file-display.ts";
 import { TENANT_STATEMENTS_PAGE } from "../../lib/billing-display.ts";
 import { failureText } from "../../lib/failure.ts";
+import { codeProblem, mfaFailureText, recoveryCodeProblem } from "../../lib/mfa-display.ts";
+import { mfaCopy } from "../../lib/mfa-texts.ts";
+import { TENANT_ACCOUNT_SECURITY_PATH } from "../../lib/platform-paths.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
 import { useTenantCan } from "../../lib/use-master-access.ts";
 import { LocalTime, NO_ACCESS, tableStateOf } from "../platform/order-center-parts.tsx";
 
-const FIELDS = ["beneficiary_name", "beneficiary_address", "bank_name", "bank_address", "swift_bic", "account_number", "current_password"] as const;
+const FIELDS = ["beneficiary_name", "beneficiary_address", "bank_name", "bank_address", "swift_bic", "account_number"] as const;
+const MFA_CODES = new Set(["MFA_CODE_INVALID", "MFA_CODE_REUSED", "MFA_CODE_REQUIRED"]);
 type FieldName = (typeof FIELDS)[number];
 type FieldErrors = Partial<Record<FieldName, string[]>>;
 
 function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) {
-  const { token, handleAuthFailure } = usePortalSession();
+  const { token, account, handleAuthFailure } = usePortalSession();
   const [currency, setCurrency] = useState("");
   const [kind, setKind] = useState<PayoutAccountKind>("account");
-  const [values, setValues] = useState<Record<FieldName, string>>({ beneficiary_name: "", beneficiary_address: "", bank_name: "", bank_address: "", swift_bic: "", account_number: "", current_password: "" });
+  const [values, setValues] = useState<Record<FieldName, string>>({ beneficiary_name: "", beneficiary_address: "", bank_name: "", bank_address: "", swift_bic: "", account_number: "" });
+  // 两步验证（ADR 0111）：没开启的先去开启；开启了的输入一次动态码（或恢复码）
+  const enrolled = account.status === "ready" ? (account.account.mfaEnrolled ?? undefined) : undefined;
+  const [enrollFirst, setEnrollFirst] = useState(false);
+  const [useRecovery, setUseRecovery] = useState(false);
+  const [code, setCode] = useState("");
+  const [recovery, setRecovery] = useState("");
+  const [factorError, setFactorError] = useState<string[]>([]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [currencyError, setCurrencyError] = useState<string[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
@@ -65,16 +78,21 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
     if (numberIssue !== null && numberIssue !== "REQUIRED") next.account_number = [PAYOUT_ACCOUNT_ISSUE_MESSAGES[numberIssue]];
     setErrors(next);
     setCurrencyError(currency === "" ? ["请选币种"] : []);
-    if (Object.keys(next).length > 0 || currency === "") return;
+    const factorIssue = useRecovery ? recoveryCodeProblem(recovery) : codeProblem(code);
+    setFactorError(factorIssue === null ? [] : [factorIssue]);
+    if (Object.keys(next).length > 0 || currency === "" || factorIssue !== null) return;
     setBusy(true);
     setProblem(null);
     try {
-      await submitPayoutAccount(token, { currency, account_kind: kind, ...values });
+      await submitPayoutAccount(token, { currency, account_kind: kind, ...values, ...(useRecovery ? { recovery_code: recovery.trim() } : { code }) });
       onDone();
     } catch (err) {
       if (handleAuthFailure(err)) return;
-      if (err instanceof ApiError && err.code === "CURRENT_PASSWORD_INCORRECT") setErrors({ current_password: [err.message] });
-      else if (err instanceof ApiError && err.code === "VALIDATION_FAILED") {
+      if (err instanceof ApiError && err.code === "MFA_ENROLLMENT_REQUIRED") setEnrollFirst(true);
+      else if (err instanceof ApiError && MFA_CODES.has(err.code)) {
+        setFactorError([mfaFailureText(err)]);
+        setCode("");
+      } else if (err instanceof ApiError && err.code === "VALIDATION_FAILED") {
         const issues = (err.details["issues"] ?? []) as { path: string; reason?: PayoutAccountIssueReason; message: string }[];
         const mapped: FieldErrors = {};
         const elsewhere: string[] = [];
@@ -92,6 +110,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
       setBusy(false);
     }
   };
+  const needsEnrollment = enrollFirst || enrolled === false;
   return (
     <Dialog
       open
@@ -105,13 +124,25 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
           <Button variant="text" disabled={busy} onClick={onClose}>
             取消
           </Button>
-          <Button variant="primary" loading={busy} loadingText="提交中…" onClick={() => void submit()}>
-            提交审核
-          </Button>
+          {needsEnrollment ? (
+            <LinkButton variant="primary" to={TENANT_ACCOUNT_SECURITY_PATH}>
+              {mfaCopy("goEnroll")}
+            </LinkButton>
+          ) : (
+            <Button variant="primary" loading={busy} loadingText="提交中…" disabled={enrolled === undefined} onClick={() => void submit()}>
+              提交审核
+            </Button>
+          )}
         </>
       }
     >
       <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
+      {needsEnrollment && (
+        <Alert kind="warning">
+          <strong className="alert__title">{mfaCopy("payoutEnrollFirstTitle")}</strong>
+          <span>{mfaCopy("payoutEnrollFirstBody")}</span>
+        </Alert>
+      )}
       <p>平台审核通过后生效，批准之前现在的账户继续有效。名称和地址请按银行开户资料写英文（国际汇款只能传英文字母、数字和少数符号）。</p>
       <SelectField label="币种" required placeholder="请选择" value={currency} options={Object.keys(CURRENCIES).map((code) => ({ value: code, label: code }))} errors={currencyError} onChange={setCurrency} />
       <TextField label="收款人名称（英文）" required autoComplete="off" hint="和银行开户名一致" {...field("beneficiary_name")} />
@@ -130,7 +161,26 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
         onChange={setKind}
       />
       <TextField label={kind === "iban" ? "IBAN" : "银行账号"} required autoComplete="off" hint="保存后只显示末 4 位，请仔细核对" {...field("account_number")} />
-      <TextField label="当前登录密码" required type="password" autoComplete="current-password" hint="改收款账户要再确认一次是你本人" {...field("current_password")} />
+      {!needsEnrollment &&
+        (useRecovery ? (
+          <TextField label={mfaCopy("recoveryLabel")} required autoComplete="off" autoCapitalize="none" spellCheck={false} hint={mfaCopy("stepUpRecoveryHint")} value={recovery} errors={factorError} onChange={(event) => setRecovery(event.target.value)} />
+        ) : (
+          <CodeField label={mfaCopy("stepUpLabel")} value={code} onChange={setCode} errors={factorError} disabled={busy} hint={mfaCopy("payoutStepUpHint")} />
+        ))}
+      {!needsEnrollment && (
+        <p>
+          <button
+            type="button"
+            className="link link--button"
+            onClick={() => {
+              setUseRecovery(!useRecovery);
+              setFactorError([]);
+            }}
+          >
+            {mfaCopy(useRecovery ? "useCode" : "stepUpUseRecovery")}
+          </button>
+        </p>
+      )}
     </Dialog>
   );
 }

@@ -146,6 +146,7 @@ export type ApprovalKind =
   | "ticket.decision"
   | "platform_role.update"
   | "staff.mfa_reset"
+  | "tenant_user.mfa_reset"
   | "statement.payout"
   | "payout_account.activate"
   | "tenant.profile_change"

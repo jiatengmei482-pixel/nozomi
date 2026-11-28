@@ -3,6 +3,7 @@
  *
  * 账号正在用临时密码时（ADR 0013）这是唯一能用的页面：顶部说明原因，「当前密码」改叫「临时密码」，
  * 改完直接进首页，不用重新登录。
+ * 供应商账号开启了两步验证时（ADR 0111）还要输入一次验证器上的动态码。
  */
 import { type ClipboardEvent, type FormEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -14,6 +15,9 @@ import { AppShell, Page } from "../components/AppShell.tsx";
 import { Button } from "../components/Button.tsx";
 import { StateBlock } from "../components/States.tsx";
 import { PasswordField } from "../components/TextField.tsx";
+import { CodeField } from "../components/MfaParts.tsx";
+import { codeProblem, mfaFailureText } from "../lib/mfa-display.ts";
+import { mfaCopy } from "../lib/mfa-texts.ts";
 import { failureText, weakPasswordMessages } from "../lib/failure.ts";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
 import { usePressGuard } from "../lib/use-press-guard.ts";
@@ -39,6 +43,10 @@ export function ChangePasswordPage() {
   const [nextRejected, setNextRejected] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  // 供应商账号开启了两步验证：改密码要多输一次动态码（ADR 0111）
+  const needsCode = account.status === "ready" && account.account.mfaEnrolled === true;
+  const [code, setCode] = useState("");
+  const [codeErrors, setCodeErrors] = useState<string[]>([]);
 
   const guard = usePressGuard();
   const currentRef = useRef<HTMLInputElement>(null);
@@ -69,10 +77,14 @@ export function ChangePasswordPage() {
       confirmationRef.current?.focus();
       return;
     }
+    const codeIssue = needsCode ? codeProblem(code) : null;
+    setCodeErrors(codeIssue === null ? [] : [codeIssue]);
+    if (codeIssue !== null) return;
     setNotice(null);
     setSubmitting(true);
     try {
-      await changePassword(portal.key, token, { current_password: current, new_password: next });
+      await changePassword(portal.key, token, { current_password: current, new_password: next, ...(needsCode ? { code } : {}) });
+      setCode("");
       if (mustChangePassword) {
         passwordChanged();
         toast("新密码已生效，临时密码已作废。");
@@ -88,7 +100,11 @@ export function ChangePasswordPage() {
       setNotice({ kind: "success", text: "密码已修改。这个账号在其他设备上的登录已全部退出。" });
     } catch (err) {
       if (handleAuthFailure(err)) return;
-      if (err instanceof ApiError && err.code === "CURRENT_PASSWORD_INCORRECT") {
+      if (err instanceof ApiError && (err.code === "MFA_CODE_INVALID" || err.code === "MFA_CODE_REUSED" || err.code === "MFA_CODE_REQUIRED")) {
+        setCodeErrors([mfaFailureText(err)]);
+        setCode("");
+        if (err.code === "MFA_CODE_REQUIRED") reloadAccount();
+      } else if (err instanceof ApiError && err.code === "CURRENT_PASSWORD_INCORRECT") {
         setCurrentRejected(`${currentName}不正确，请重新输入`);
         currentRef.current?.focus();
         currentRef.current?.select();
@@ -191,6 +207,7 @@ export function ChangePasswordPage() {
           }}
             errors={confirmationError ? [confirmationError] : []}
           />
+          {needsCode && <CodeField label={mfaCopy("stepUpLabel")} value={code} onChange={setCode} errors={codeErrors} disabled={submitting} hint={mfaCopy("passwordStepUpHint")} />}
           <div className="form__actions form__actions--end">
             <Button type="submit" variant="primary" onPointerDown={guard.onPointerDown} loading={submitting} loadingText="保存中…">
               保存新密码

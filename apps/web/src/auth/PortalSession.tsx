@@ -5,7 +5,7 @@
  * - 有令牌：从 `auth/me` 取当前账号。任何接口返回 401（会话被退出、账号被停用、令牌过期）都走同一条路回登录页。
  * - 账号正在用临时密码（`must_change_password`，ADR 0013）：本后台的任何页面都带回修改密码页，改完才放行。
  *   以每次 `auth/me` 的结果为准；任何接口返回 403 `PASSWORD_CHANGE_REQUIRED` 也走同一条路。
- * - 运营后台的会话还没完成两步验证（ADR 0030）：本后台的任何页面都先显示两步验证（绑定或输入动态码），完成后回到原来的页面。
+ * - 会话还没完成两步验证（运营后台 ADR 0030；供应商后台 ADR 0111：绑定过的账号、或已填收款账户的供应商）：本后台的任何页面都先显示两步验证（绑定或输入动态码），完成后回到原来的页面。
  *   以每次 `auth/me` 的结果为准；任何接口返回 403 `MFA_REQUIRED` 也走同一条路。两步验证在前，必须先改密码在后。
  * - 账号资料只放在内存里，不写进浏览器存储。
  */
@@ -35,7 +35,7 @@ export interface LoginLocationState {
 export interface ShellLocationState {
   /** 刚用临时密码登录：`auth/me` 回来之前就按「必须先改密码」显示 */
   passwordChangeRequired?: boolean;
-  /** 运营后台刚输完密码：`auth/me` 回来之前就显示两步验证 */
+  /** 刚输完密码、还要两步验证：`auth/me` 回来之前就显示两步验证 */
   secondFactor?: "enrollment_required" | "verify_required";
 }
 
@@ -66,6 +66,8 @@ export interface CurrentAccount {
   dataScope: PlatformDataScope;
   /** 只有供应商后台有 */
   tenant: Tenant | null;
+  /** 供应商账号是否开启了两步验证（ADR 0111：提交收款账户、改密码要当场输动态码）；运营后台、不知道时为 null */
+  mfaEnrolled: boolean | null;
 }
 
 /** `auth/me` 的 `data_scope` 换成 domain 的写法；没给（旧版本后端）按不限处理——限定了范围的人点进去仍由后端拦下、页面说明原因。 */
@@ -94,7 +96,7 @@ export interface PortalSessionValue {
   navigationAllowed: boolean;
   /** 修改密码成功后调用：解除上面的限制（后端已清标记，当前令牌继续可用） */
   passwordChanged(): void;
-  /** 运营后台这个会话的两步验证状态（ADR 0030）；还不知道为 null，供应商后台总是 null */
+  /** 这个会话的两步验证状态（ADR 0030、0111）；还不知道为 null。供应商账号没绑定、供应商也不强制时按 `verified` 处理 */
   secondFactor: SecondFactorStatus | null;
   /** 两步验证完成后调用：重新取账号，回到原来的页面 */
   secondFactorDone(mustChangePassword: boolean): void;
@@ -147,7 +149,7 @@ function ActiveSession({ portal, token, children }: { portal: Portal; token: str
     },
     [portal],
   );
-  const [secondFactor, setSecondFactor] = useState<SecondFactorStatus | null>(() => (portal === "platform" ? (readShellLocationState(location.state).secondFactor ?? null) : null));
+  const [secondFactor, setSecondFactor] = useState<SecondFactorStatus | null>(() => readShellLocationState(location.state).secondFactor ?? null);
   const here = `${location.pathname}${location.search}`;
 
   const expire = useCallback((): void => {
@@ -185,14 +187,14 @@ function ActiveSession({ portal, token, children }: { portal: Portal; token: str
         const roleName = "role_name" in me.user && typeof me.user.role_name === "string" ? me.user.role_name : null;
         const permissions = Array.isArray(me.permissions) ? me.permissions : [];
         const dataScope = "data_scope" in me ? dataScopeOf(me.data_scope) : UNRESTRICTED_SCOPE;
-        setAccount({ status: "ready", account: { id: me.user.id, name: me.user.name, email: me.user.email, role: me.user.role, roleName, permissions, dataScope, tenant } });
+        const enrolled = "second_factor" in me && me.second_factor !== undefined && "enrolled" in me.second_factor ? me.second_factor.enrolled : undefined;
+        const mfaEnrolled = typeof enrolled === "boolean" ? enrolled : null;
+        setAccount({ status: "ready", account: { id: me.user.id, name: me.user.name, email: me.user.email, role: me.user.role, roleName, permissions, dataScope, tenant, mfaEnrolled } });
         // 只认布尔值；给的不是布尔值时保持原样（未知就继续不显示导航）
         if (typeof me.must_change_password === "boolean") setMustChange(me.must_change_password);
-        // 运营后台：两步验证的状态；后端没给（只有旧版本会这样）按已通过处理——真正的拦截在后端
-        if (portal === "platform") {
-          const status = "second_factor" in me ? me.second_factor?.status : undefined;
-          setSecondFactor(status === "enrollment_required" || status === "verify_required" ? status : "verified");
-        }
+        // 两步验证的状态；后端没给（只有旧版本会这样）、供应商账号「没绑定也不强制」都按已通过处理——真正的拦截在后端
+        const status = "second_factor" in me ? me.second_factor?.status : undefined;
+        setSecondFactor(status === "enrollment_required" || status === "verify_required" ? status : "verified");
       },
       (err: unknown) => {
         if (cancelled) return;

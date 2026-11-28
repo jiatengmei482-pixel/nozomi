@@ -12,7 +12,7 @@ import { type PlatformAction, isTenantRole, tenantRoleCan } from "@nozomi/domain
 import { Link, useLocation } from "react-router";
 import { usePortalSession } from "../auth/PortalSession.tsx";
 import { type Portal, roleName } from "../lib/portal.ts";
-import { ACCOUNT_SECURITY_PATH } from "../lib/platform-paths.ts";
+import { ACCOUNT_SECURITY_PATH, TENANT_ACCOUNT_SECURITY_PATH } from "../lib/platform-paths.ts";
 import { platformAccountCan } from "../lib/use-master-access.ts";
 import { ThemeSwitcher } from "../theme/ThemeSwitcher.tsx";
 import { Brand } from "./Brand.tsx";
@@ -280,8 +280,8 @@ function AccountMenu() {
           <span className="menu-header__detail menu-header__email">{ready.email}</span>
         </div>
       )}
-      {!mustChangePassword && portal.key === "platform" && (
-        <Link role="menuitem" className="menu-item" to={ACCOUNT_SECURITY_PATH}>
+      {!mustChangePassword && (
+        <Link role="menuitem" className="menu-item" to={portal.key === "platform" ? ACCOUNT_SECURITY_PATH : TENANT_ACCOUNT_SECURITY_PATH}>
           <span className="menu-item__text">账号安全</span>
         </Link>
       )}

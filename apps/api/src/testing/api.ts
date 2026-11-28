@@ -93,6 +93,19 @@ export interface TestApi {
   /** 这个员工在本测试库里绑定的两步验证密钥（Base32）；没经 `platformLogin` 绑定过为 undefined */
   totpSecret(email: string): string | undefined;
   /**
+   * 供应商账号登录，需要时接着完成两步验证（ADR 0111）：参数和 `call("POST", "/tenant/v1/auth/login", …)` 一样。
+   * 不是 200 时原样返回；要绑定就绑定（记下密钥），绑定过就输入当前时间窗的动态码；没绑定、供应商不强制时什么也不做。
+   * 和 `platformLogin` 一样，只在测试代码里先清掉「上次用过的时间窗」再输入（测试时钟是停住的）。
+   */
+  tenantLogin(options: CallOptions): Promise<ApiResponse>;
+  /**
+   * 敏感操作（提交收款账户、改密码）要带的动态码：账号还没绑定时先用 `token` 绑定（同一个会话），
+   * 再清掉「上次用过的时间窗」，返回当前时间窗的码。注意绑定会让这个账号的其他会话失效。
+   */
+  tenantStepUpCode(email: string, token: string): Promise<string>;
+  /** 这个供应商账号在本测试库里绑定的两步验证密钥（Base32） */
+  tenantTotpSecret(email: string): string | undefined;
+  /**
    * 平台创建租户 → 管理员接受邀请 → 登录，返回租户信息和管理员令牌。
    * 新建的供应商从「申请中」开始（ADR 0028）；不测入驻流程的测试要的是一家能上架、能参与比价的供应商，
    * 所以默认直接在库里把它摆成「正式」（`onboarding: "active"`）。测入驻的测试给 `"applying"`，走真实的审核流程。
@@ -188,6 +201,42 @@ export async function createTestApi(options: TestApiOptions = {}): Promise<TestA
     return res;
   };
 
+  const tenantTotpSecrets = new Map<string, string>();
+  const tenantLoginQueues = new Map<string, Promise<unknown>>();
+  const enrollTenant = async (email: string, extra: CallOptions): Promise<void> => {
+    const started = await call("POST", "/tenant/v1/auth/mfa/enrollment", { ...extra, body: {} });
+    assert.equal(started.status, 200, started.text);
+    const secret = started.body.secret as string;
+    const confirmed = await call("POST", "/tenant/v1/auth/mfa/enrollment/confirm", { ...extra, body: { code: totpAt(secret, clock.now()) } });
+    assert.equal(confirmed.status, 200, confirmed.text);
+    tenantTotpSecrets.set(email, secret);
+  };
+  const freshTenantCode = async (email: string): Promise<string> => {
+    const secret = tenantTotpSecrets.get(email);
+    assert.ok(secret, `${email} 绑定过两步验证，但不是经测试辅助函数绑定的，测试不知道它的密钥`);
+    await db.owner.query("update tenant_users set totp_last_step = null where email = $1", [email]);
+    return totpAt(secret, clock.now());
+  };
+  const tenantLoginNow = async (options: CallOptions): Promise<ApiResponse> => {
+    const res = await call("POST", "/tenant/v1/auth/login", options);
+    if (res.status !== 200) return res;
+    const email = String((options.body as { email?: unknown } | undefined)?.email ?? "").trim().toLowerCase();
+    const extra = { token: res.body.access_token as string, ...(options.ip === undefined ? {} : { ip: options.ip }), ...(options.headers === undefined ? {} : { headers: options.headers }) };
+    const status = res.body.second_factor?.status;
+    if (status === "enrollment_required") await enrollTenant(email, extra);
+    if (status === "verify_required") {
+      const verified = await call("POST", "/tenant/v1/auth/mfa/verify", { ...extra, body: { code: await freshTenantCode(email) } });
+      assert.equal(verified.status, 200, verified.text);
+    }
+    return res;
+  };
+  const tenantLogin = (options: CallOptions): Promise<ApiResponse> => {
+    const key = String((options.body as { email?: unknown } | undefined)?.email ?? "").trim().toLowerCase();
+    const next = (tenantLoginQueues.get(key) ?? Promise.resolve()).catch(() => undefined).then(() => tenantLoginNow(options));
+    tenantLoginQueues.set(key, next);
+    return next;
+  };
+
   const call: TestApi["call"] = async (method, url, options = {}) => {
     const res = await app.inject({
       method,
@@ -206,7 +255,7 @@ export async function createTestApi(options: TestApiOptions = {}): Promise<TestA
   };
 
   const login = async (prefix: "platform" | "tenant", email: string): Promise<ApiResponse> => {
-    const res = prefix === "platform" ? await platformLogin({ body: { email, password: TEST_PASSWORD } }) : await call("POST", `/${prefix}/v1/auth/login`, { body: { email, password: TEST_PASSWORD } });
+    const res = prefix === "platform" ? await platformLogin({ body: { email, password: TEST_PASSWORD } }) : await tenantLogin({ body: { email, password: TEST_PASSWORD } });
     assert.equal(res.status, 200, res.text);
     return res;
   };
@@ -219,6 +268,13 @@ export async function createTestApi(options: TestApiOptions = {}): Promise<TestA
     call,
     platformLogin,
     totpSecret: (email) => totpSecrets.get(email.toLowerCase()),
+    tenantLogin,
+    tenantTotpSecret: (email) => tenantTotpSecrets.get(email.toLowerCase()),
+    async tenantStepUpCode(email, token) {
+      const key = email.trim().toLowerCase();
+      if (!tenantTotpSecrets.has(key)) await enrollTenant(key, { token });
+      return freshTenantCode(key);
+    },
     async superAdminToken(email = "root@platform.test") {
       await createSuperAdmin(db.pool, { email, name: "平台超管", password: TEST_PASSWORD }, clock.now());
       return (await login("platform", email)).body.access_token as string;
@@ -265,7 +321,7 @@ export async function addTenantUser(
     body: { token: invited.body.invite.token, password: TEST_PASSWORD },
   });
   assert.equal(accepted.status, 200, accepted.text);
-  const loggedIn = await api.call("POST", "/tenant/v1/auth/login", { body: { email, password: TEST_PASSWORD } });
+  const loggedIn = await api.tenantLogin({ body: { email, password: TEST_PASSWORD } });
   assert.equal(loggedIn.status, 200, loggedIn.text);
   return { id: invited.body.user.id as string, token: loggedIn.body.access_token as string };
 }

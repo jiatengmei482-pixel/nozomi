@@ -2,6 +2,7 @@
  * 审计日志的显示（docs/design/pages/platform-settings.md 第 3 节）：对象类型和操作的中文名、从改前改后的值里找名称、
  * 「改了什么」的对照。审计日志是后台里唯一允许出现字段原名的地方——排查问题时要拿它去对接口和数据库。
  */
+import { mfaCopy } from "./mfa-texts.ts";
 import { AREA_ROLE_NAMES, EXCEPTION_STATUS_NAMES, MANUAL_QUOTE_STATUS_NAMES, ORDER_STATUS_NAMES, PLATFORM_ROLES, PRODUCT_STATUS_NAMES, STATEMENT_STATUS_NAMES, TENANT_ROLES, TICKET_STATUS_NAMES } from "@nozomi/domain";
 import type { AuditActorType, AuditLog, AuditSource } from "../api/platform.ts";
 import { APPROVAL_KIND_NAMES } from "./channel-display.ts";
@@ -114,6 +115,7 @@ export const ACTION_NAMES: Readonly<Record<string, string>> = {
   mfa_failed: "两步验证失败",
   mfa_recovery_codes: "重新生成恢复码",
   mfa_reset: "重置两步验证",
+  mfa_disable: mfaCopy("disable"),
   clear_ip_allowlist: "清空 IP 白名单",
   submit: "提交审核",
   return: "退回补充",

@@ -13,6 +13,8 @@ import { type PlatformPrincipal, authenticatePlatform, platformCredentials } fro
 import { type FactorInput, confirmPlatformEnrollment, regeneratePlatformRecoveryCodes, startPlatformEnrollment, verifyPlatformSecondFactor } from "../services/platform-mfa.ts";
 import { type RoleInput, type RoleView, createRole, getRole, listRoles, removeRole, requestRoleChange } from "../services/platform-roles.ts";
 import { type StaffDetail, getStaffMember, requestStaffMfaReset, updateStaff } from "../services/platform-staff.ts";
+import { listTenantAccountsMfa, requestTenantUserMfaReset } from "../services/tenant-mfa.ts";
+import { tenantMfaText } from "../services/tenant-mfa-texts.ts";
 import { parseInput, personNameSchema, resourceId, uuidSchema, validationFailed } from "../validation.ts";
 import { approvalJson } from "./channels.ts";
 import { roleKeySchema } from "./platform.ts";
@@ -20,13 +22,13 @@ import { platformUserJson, staffJson } from "./serialize.ts";
 
 type Json = Record<string, unknown>;
 
-const codeSchema = z.string().trim().min(1).max(20);
-const recoveryCodeSchema = z.string().trim().min(1).max(40);
+export const codeSchema = z.string().trim().min(1).max(20);
+export const recoveryCodeSchema = z.string().trim().min(1).max(40);
 
 /** 动态码和恢复码二选一 */
-const factorSchema = z.object({ code: codeSchema.optional(), recovery_code: recoveryCodeSchema.optional() }).strict();
+export const factorSchema = z.object({ code: codeSchema.optional(), recovery_code: recoveryCodeSchema.optional() }).strict();
 
-function factorInput(input: z.infer<typeof factorSchema>, required: boolean): FactorInput {
+export function factorInput(input: z.infer<typeof factorSchema>, required: boolean): FactorInput {
   if (input.code !== undefined && input.recovery_code !== undefined) {
     throw validationFailed("body", [{ path: "/", reason: "ONE_OF", message: "动态码和恢复码只填一个" }]);
   }
@@ -36,7 +38,7 @@ function factorInput(input: z.infer<typeof factorSchema>, required: boolean): Fa
   return { code: input.code, recoveryCode: input.recovery_code };
 }
 
-const confirmSchema = z.object({ code: codeSchema }).strict();
+export const confirmSchema = z.object({ code: codeSchema }).strict();
 
 const allowlistSchema = z.array(z.string().trim().min(1).max(64)).max(IP_ALLOWLIST_MAX_ENTRIES);
 
@@ -167,6 +169,35 @@ export function registerPlatformSecurityRoutes(app: FastifyInstance, ctx: AppCon
     const id = resourceId(request.params, "账号");
     const input = parseInput(noteSchema, request.body ?? {}, "body");
     const approval = await requestStaffMfaReset(ctx, principal, id, input.request_note ?? null, request.ip);
+    return reply.code(202).send({ approval: approvalJson(approval, principal) });
+  });
+
+  // ---- 供应商账号的两步验证（M12-02，ADR 0111） ----
+
+  app.get("/platform/v1/tenants/:id/accounts", async (request) => {
+    await authenticate(request, "tenant.read");
+    const listed = await listTenantAccountsMfa(ctx, resourceId(request.params, tenantMfaText("tenant")));
+    return {
+      mfa_required: listed.mfaRequired,
+      items: listed.items.map(({ user, recoveryCodesRemaining }) => ({
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        status: user.status,
+        mfa_enabled: user.totpEnabledAt !== null,
+        mfa_enabled_at: user.totpEnabledAt?.toISOString() ?? null,
+        recovery_codes_remaining: user.totpEnabledAt === null ? null : recoveryCodesRemaining,
+      })),
+    };
+  });
+
+  app.post("/platform/v1/tenants/:id/accounts/:userId/mfa-reset", async (request, reply) => {
+    const principal = await authenticate(request, "tenant.edit");
+    const tenantId = resourceId(request.params, tenantMfaText("tenant"));
+    const userId = resourceId({ id: (request.params as { userId?: unknown } | undefined)?.userId }, "账号");
+    const input = parseInput(noteSchema, request.body ?? {}, "body");
+    const approval = await requestTenantUserMfaReset(ctx, principal, tenantId, userId, input.request_note ?? null, request.ip);
     return reply.code(202).send({ approval: approvalJson(approval, principal) });
   });
 

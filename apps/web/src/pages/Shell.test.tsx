@@ -157,11 +157,14 @@ test("账号菜单：显示姓名和角色，有「修改密码」和「退出�
   await user.click(button);
   assert.equal(button.getAttribute("aria-expanded"), "true");
   const items = within(screen.getByRole("menu")).getAllByRole("menuitem");
-  assert.deepEqual(items.map((item) => item.textContent), ["修改密码", "退出登录"]);
-  assert.equal(items[0]?.getAttribute("href"), "/account/password");
+  assert.deepEqual(items.map((item) => item.textContent), ["账号安全", "修改密码", "退出登录"]);
+  assert.equal(items[0]?.getAttribute("href"), "/account/security");
+  assert.equal(items[1]?.getAttribute("href"), "/account/password");
   assertFocused(items[0] ?? null);
   await user.keyboard("{ArrowDown}");
   assertFocused(items[1] ?? null);
+  await user.keyboard("{ArrowDown}");
+  assertFocused(items[2] ?? null);
   await user.keyboard("{ArrowDown}");
   assertFocused(items[0] ?? null);
   await user.keyboard("{Escape}");

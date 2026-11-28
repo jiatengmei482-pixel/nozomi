@@ -169,8 +169,8 @@ test("遍历全部已注册的路由：必须先改密码的账号，除查看�
     .sort();
   assert.deepEqual([...passed].sort(), expectedPassed, "强制改密期间放行的接口应当恰好是这六个");
   assert.ok(blocked.length >= 16, `被拦的接口数量不对：${blocked.length}`);
-  // auth/ 下只有两步验证的接口被拦（ADR 0030：两步验证已经完成、正在等改密码时，它们按普通接口对待）
-  for (const key of blocked) assert.ok(!key.includes("/auth/") || key.includes("/platform/v1/auth/mfa/"), `${key} 不应被拦`);
+  // auth/ 下只有两步验证的接口被拦（ADR 0030、0111：两步验证已经完成或不需要、正在等改密码时，它们按普通接口对待）
+  for (const key of blocked) assert.ok(!key.includes("/auth/") || /\/(platform|tenant)\/v1\/auth\/mfa\//.test(key), `${key} 不应被拦`);
 
   for (const entry of ["platform", "tenant"] as const) {
     assert.equal(responses.get(`GET /${entry}/v1/auth/me`)?.status, 200);
@@ -390,12 +390,12 @@ test("租户：标记置上后，已有的会话下一次请求就被拦；登�
 
   const loggedIn = await login("tenant", "driver@a.test", TEST_PASSWORD);
   assert.equal(loggedIn.body.must_change_password, true);
-  assert.deepEqual(Object.keys(loggedIn.body).sort(), ["access_token", "expires_at", "must_change_password", "tenant", "token_type", "user"]);
+  assert.deepEqual(Object.keys(loggedIn.body).sort(), ["access_token", "expires_at", "must_change_password", "second_factor", "tenant", "token_type", "user"]);
   assert.ok(!("must_change_password" in loggedIn.body.user) && !("must_change_password" in loggedIn.body.tenant));
 
   const me = await api.call("GET", "/tenant/v1/auth/me", { token: loggedIn.body.access_token });
   assert.equal(me.status, 200, me.text);
-  assert.deepEqual(Object.keys(me.body).sort(), ["must_change_password", "permissions", "tenant", "user"]);
+  assert.deepEqual(Object.keys(me.body).sort(), ["must_change_password", "permissions", "second_factor", "tenant", "user"]);
   assert.equal(me.body.must_change_password, true);
   assert.equal(me.body.tenant.id, tenantA.tenantId);
 });

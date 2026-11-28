@@ -8,7 +8,7 @@
  *   它们只返回「是哪个租户的哪个用户」，后续操作仍回到租户事务里做。
  * - 对外返回的 TenantUser 不含密码哈希和邀请令牌哈希。
  */
-import type { AccountStatus, TenantRole } from "@nozomi/domain";
+import { type AccountStatus, MFA_ENFORCING_PAYOUT_STATUSES, type TenantRole } from "@nozomi/domain";
 import type { Db } from "../db/context.ts";
 import { type Page, type TimeCursor, toPage } from "../pagination.ts";
 
@@ -21,6 +21,8 @@ export interface TenantUser {
   status: AccountStatus;
   /** 必须先修改密码（ADR 0013）。只给本人看，不进账号列表的返回 */
   mustChangePassword: boolean;
+  /** 两步验证的绑定时间；null = 没绑定（M12-02，ADR 0111） */
+  totpEnabledAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -33,11 +35,12 @@ interface TenantUserRow {
   role: TenantRole;
   status: AccountStatus;
   must_change_password: boolean;
+  totp_enabled_at: Date | null;
   created_at: Date;
   updated_at: Date;
 }
 
-const COLUMNS = "id, tenant_id, email, name, role, status, must_change_password, created_at, updated_at";
+const COLUMNS = "id, tenant_id, email, name, role, status, must_change_password, totp_enabled_at, created_at, updated_at";
 
 function toUser(row: TenantUserRow): TenantUser {
   return {
@@ -48,6 +51,7 @@ function toUser(row: TenantUserRow): TenantUser {
     role: row.role,
     status: row.status,
     mustChangePassword: row.must_change_password,
+    totpEnabledAt: row.totp_enabled_at,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -58,15 +62,24 @@ export interface TenantUserSecrets {
   passwordHash: string | null;
   inviteExpiresAt: Date | null;
   resetExpiresAt: Date | null;
+  /** 加密的 TOTP 密钥（SecretBox，用途 tenant-totp-secret）；null = 没绑定 */
+  totpSecret: string | null;
+  totpLastStep: number | null;
+  totpPendingSecret: string | null;
+  totpPendingExpiresAt: Date | null;
 }
 
 type SecretsRow = TenantUserRow & {
   password_hash: string | null;
   invite_expires_at: Date | null;
   reset_expires_at: Date | null;
+  totp_secret: string | null;
+  totp_last_step: string | null;
+  totp_pending_secret: string | null;
+  totp_pending_expires_at: Date | null;
 };
 
-const SECRET_COLUMNS = `${COLUMNS}, password_hash, invite_expires_at, reset_expires_at`;
+const SECRET_COLUMNS = `${COLUMNS}, password_hash, invite_expires_at, reset_expires_at, totp_secret, totp_last_step, totp_pending_secret, totp_pending_expires_at`;
 
 function toSecrets(row: SecretsRow | undefined): TenantUserSecrets | null {
   if (!row) return null;
@@ -75,6 +88,10 @@ function toSecrets(row: SecretsRow | undefined): TenantUserSecrets | null {
     passwordHash: row.password_hash,
     inviteExpiresAt: row.invite_expires_at,
     resetExpiresAt: row.reset_expires_at,
+    totpSecret: row.totp_secret,
+    totpLastStep: row.totp_last_step === null ? null : Number(row.totp_last_step),
+    totpPendingSecret: row.totp_pending_secret,
+    totpPendingExpiresAt: row.totp_pending_expires_at,
   };
 }
 
@@ -271,7 +288,10 @@ export async function insertTenantSession(db: Db, tenantId: string, session: Ten
   ]);
 }
 
-/** 会话还有效（存在、没过期）时返回它的用户；用户和租户的状态由调用方判断。 */
+/**
+ * 会话还有效（存在、没过期、不早于平台最近一次重置两步验证）时返回它的用户；用户和租户的状态由调用方判断。
+ * 平台重置两步验证（ADR 0111）碰不到租户会话表，靠 `mfa_reset_at` 让之前的会话失效。
+ */
 export async function findTenantSessionUser(
   db: Db,
   tenantId: string,
@@ -279,15 +299,121 @@ export async function findTenantSessionUser(
   userId: string,
   now: Date,
 ): Promise<TenantUser | null> {
-  const result = await db.query<TenantUserRow>(
-    `select u.id, u.tenant_id, u.email, u.name, u.role, u.status, u.must_change_password, u.created_at, u.updated_at
+  return (await findTenantSessionAuth(db, tenantId, sessionId, userId, now))?.user ?? null;
+}
+
+/** 一个已登录请求需要知道的：账号、会话是否完成了两步验证、账号是否绑定过、这家供应商是否强制两步验证（已填收款账户）。一条查询。 */
+export interface TenantSessionAuth {
+  user: TenantUser;
+  sessionVerified: boolean;
+  enrolled: boolean;
+  mfaRequired: boolean;
+}
+
+export async function findTenantSessionAuth(db: Db, tenantId: string, sessionId: string, userId: string, now: Date): Promise<TenantSessionAuth | null> {
+  const result = await db.query<TenantUserRow & { mfa_verified_at: Date | null; enrolled: boolean; mfa_required: boolean }>(
+    `select u.id, u.tenant_id, u.email, u.name, u.role, u.status, u.must_change_password, u.totp_enabled_at, u.created_at, u.updated_at,
+            s.mfa_verified_at, u.totp_secret is not null as enrolled,
+            exists (select 1 from payout_accounts p where p.tenant_id = s.tenant_id and p.status = any($5::text[])) as mfa_required
        from tenant_sessions s
        join tenant_users u on u.tenant_id = s.tenant_id and u.id = s.user_id
-      where s.tenant_id = $1 and s.id = $2 and s.user_id = $3 and s.expires_at > $4`,
-    [tenantId, sessionId, userId, now],
+      where s.tenant_id = $1 and s.id = $2 and s.user_id = $3 and s.expires_at > $4
+        and (u.mfa_reset_at is null or s.created_at > u.mfa_reset_at)`,
+    [tenantId, sessionId, userId, now, MFA_ENFORCING_PAYOUT_STATUSES],
   );
   const row = result.rows[0];
-  return row ? toUser(row) : null;
+  return row ? { user: toUser(row), sessionVerified: row.mfa_verified_at !== null, enrolled: row.enrolled, mfaRequired: row.mfa_required } : null;
+}
+
+/** 这家供应商是否强制两步验证（已填收款账户：待审核或在用，ADR 0111）。 */
+export async function tenantMfaEnforced(db: Db, tenantId: string): Promise<boolean> {
+  const result = await db.query<{ required: boolean }>("select exists (select 1 from payout_accounts where tenant_id = $1 and status = any($2::text[])) as required", [tenantId, MFA_ENFORCING_PAYOUT_STATUSES]);
+  return result.rows[0]?.required ?? false;
+}
+
+export type TenantMfaMethod = "totp" | "recovery_code" | "enrollment";
+
+/**
+ * 会话完成两步验证：从「待验证」改成「已验证」，过期时间延长到令牌的过期时间（不超过建会话起 8 小时，数据库触发器兜底）。
+ * 会话已被作废、已验证过、已过期时返回 false。
+ */
+export async function markTenantSessionVerified(db: Db, tenantId: string, sessionId: string, method: TenantMfaMethod, expiresAt: Date, now: Date): Promise<boolean> {
+  const result = await db.query(
+    `update tenant_sessions set mfa_verified_at = $3, mfa_method = $4, expires_at = least($5::timestamptz, created_at + interval '8 hours')
+      where tenant_id = $1 and id = $2 and mfa_verified_at is null and expires_at > $3`,
+    [tenantId, sessionId, now, method, expiresAt],
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
+/** 记下一个待确认的新密钥（覆盖之前没确认的）。 */
+export async function setTenantPendingTotp(db: Db, tenantId: string, userId: string, sealedSecret: string, expiresAt: Date): Promise<void> {
+  await db.query("update tenant_users set totp_pending_secret = $3, totp_pending_expires_at = $4 where tenant_id = $1 and id = $2", [tenantId, userId, sealedSecret, expiresAt]);
+}
+
+/** 确认绑定：新密钥生效、记下这次用掉的时间窗、清掉待确认的。 */
+export async function activateTenantPendingTotp(db: Db, tenantId: string, userId: string, sealedSecret: string, step: number, now: Date): Promise<void> {
+  await db.query(
+    `update tenant_users
+        set totp_secret = $3, totp_enabled_at = $5, totp_last_step = $4, totp_pending_secret = null, totp_pending_expires_at = null, updated_at = $5
+      where tenant_id = $1 and id = $2`,
+    [tenantId, userId, sealedSecret, step, now],
+  );
+}
+
+/** 记下这次接受的时间窗：只有比上次的更晚、密钥没换过才写；返回是否写成功（同一个码并发两次只有一次成功）。 */
+export async function claimTenantTotpStep(db: Db, tenantId: string, userId: string, expectedSecret: string, step: number): Promise<boolean> {
+  const result = await db.query(
+    "update tenant_users set totp_last_step = $4 where tenant_id = $1 and id = $2 and totp_secret = $3 and (totp_last_step is null or totp_last_step < $4)",
+    [tenantId, userId, expectedSecret, step],
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
+/**
+ * 清掉两步验证：密钥、待确认的密钥、时间窗、全部恢复码。本人关闭（租户事务）和平台重置（平台事务）都用它；
+ * 平台重置另给 `resetAt`，这之前建的会话一律失效。
+ */
+export async function clearTenantTotp(db: Db, tenantId: string, userId: string, now: Date, resetAt: Date | null = null): Promise<void> {
+  await db.query(
+    `update tenant_users
+        set totp_secret = null, totp_enabled_at = null, totp_last_step = null, totp_pending_secret = null, totp_pending_expires_at = null,
+            mfa_reset_at = coalesce($4, mfa_reset_at), updated_at = $3
+      where tenant_id = $1 and id = $2`,
+    [tenantId, userId, now, resetAt],
+  );
+  await db.query("delete from tenant_recovery_codes where tenant_id = $1 and user_id = $2", [tenantId, userId]);
+}
+
+/** 整组换掉恢复码（只存哈希）。 */
+export async function replaceTenantRecoveryCodes(db: Db, tenantId: string, userId: string, codeHashes: readonly string[], now: Date): Promise<void> {
+  await db.query("delete from tenant_recovery_codes where tenant_id = $1 and user_id = $2", [tenantId, userId]);
+  await db.query("insert into tenant_recovery_codes (tenant_id, user_id, code_hash, created_at) select $1, $2, h, $4 from unnest($3::text[]) as h", [tenantId, userId, codeHashes, now]);
+}
+
+/** 用掉一个恢复码：没用过的才算；返回是否用成功（并发的两次只有一次成功）。 */
+export async function useTenantRecoveryCode(db: Db, tenantId: string, userId: string, codeHash: string, now: Date): Promise<boolean> {
+  const result = await db.query("update tenant_recovery_codes set used_at = $4 where tenant_id = $1 and user_id = $2 and code_hash = $3 and used_at is null", [tenantId, userId, codeHash, now]);
+  return (result.rowCount ?? 0) > 0;
+}
+
+export async function countTenantUnusedRecoveryCodes(db: Db, tenantId: string, userId: string): Promise<number> {
+  const result = await db.query<{ n: number }>("select count(*)::int as n from tenant_recovery_codes where tenant_id = $1 and user_id = $2 and used_at is null", [tenantId, userId]);
+  return result.rows[0]?.n ?? 0;
+}
+
+/** 运营后台看一家供应商的全部账号和两步验证（ADR 0111）。在平台事务里调用，条件带租户。 */
+export async function listTenantUsersForPlatform(db: Db, tenantId: string): Promise<(TenantUser & { recoveryCodesRemaining: number })[]> {
+  const result = await db.query<TenantUserRow & { recovery_codes_remaining: number }>(
+    `select u.id, u.tenant_id, u.email, u.name, u.role, u.status, u.must_change_password, u.totp_enabled_at, u.created_at, u.updated_at,
+            (select count(*)::int from tenant_recovery_codes c where c.tenant_id = u.tenant_id and c.user_id = u.id and c.used_at is null) as recovery_codes_remaining
+       from tenant_users u
+      where u.tenant_id = $1
+      order by u.created_at, u.id
+      limit 500`,
+    [tenantId],
+  );
+  return result.rows.map((row) => ({ ...toUser(row), recoveryCodesRemaining: row.recovery_codes_remaining }));
 }
 
 export async function deleteTenantSession(db: Db, tenantId: string, sessionId: string): Promise<void> {

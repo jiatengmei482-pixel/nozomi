@@ -158,6 +158,8 @@ export const AUDIT_ACTIONS = [
   "mfa_failed",
   "mfa_recovery_codes",
   "mfa_reset",
+  // 供应商账号自己关掉两步验证（M12-02，ADR 0111：只有不强制的供应商能关）
+  "mfa_disable",
   "clear_ip_allowlist",
   "dispute",
   "void",

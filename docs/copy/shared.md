@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1783 条：写死 1599 条，已走 key 184 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1863 条：写死 1599 条，已走 key 264 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -57,6 +57,7 @@
 - [官网的三份法律文案页面（legal-display.ts）](#官网的三份法律文案页面legal-displayts)（3 条）
 - [主数据各种值在界面上的写法（master-display.ts）](#主数据各种值在界面上的写法master-displayts)（29 条）
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
+- [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（80 条）
 - [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（37 条）
 - [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
 - [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
@@ -64,9 +65,6 @@
 - [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（74 条）
 - [付款组件的接入点（payment-driver.ts）](#付款组件的接入点payment-driverts)（4 条）
 - [Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）](#stripe-的付款错误--给客人看的中文payment-errorsts)（19 条）
-- [运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）](#运营后台供应商平台员工各页面共用的文字和校验platform-displayts)（78 条）
-- [两个后台（portal.ts）](#两个后台portalts)（4 条）
-- [价格日历的月份、格子和选日期（price-calendar.ts）](#价格日历的月份格子和选日期price-calendarts)（7 条）
 
 ## 路由表（App.tsx）
 
@@ -74,7 +72,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `App.27124ffe` | 写死 | 正在打开行程报价页 | 名称 | [App.tsx:127](../../apps/web/src/App.tsx#L127) |
+| `App.27124ffe` | 写死 | 正在打开行程报价页 | 名称 | [App.tsx:129](../../apps/web/src/App.tsx#L129) |
 
 ## 登录相关接口的客户端（client.ts）
 
@@ -231,7 +229,7 @@
 
 ## 对话框（Dialog.tsx）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；运营后台 · 主数据 · 地点；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 主数据 · 地点；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色
 
 文件：`apps/web/src/components/Dialog.tsx`
 
@@ -305,7 +303,7 @@
 
 ## 两步验证的几块界面（MfaParts.tsx）
 
-用在：登录和账号（两个后台共用） · 两步验证；运营后台 · 账号安全和角色
+用在：供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 
 文件：`apps/web/src/components/MfaParts.tsx`
 
@@ -770,166 +768,166 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `channel-display.2237353c` | 写死 | 线下代理 | 文字 | [channel-display.ts:25](../../apps/web/src/lib/channel-display.ts#L25) |
-| `channel-display.25109934` | 写死 | 自营 | 文字 | [channel-display.ts:25](../../apps/web/src/lib/channel-display.ts#L25) |
-| `channel-display.5de74acc` | 写死 | API 分销商 | 文字 | [channel-display.ts:25](../../apps/web/src/lib/channel-display.ts#L25) |
-| `channel-display.deb7236d` | 写死 | OTA（连接器） | 文字 | [channel-display.ts:25](../../apps/web/src/lib/channel-display.ts#L25) |
-| `channel-display.44104b21` | 写死 | 自己的官网、App，直接调用销售端接口 | 文字 | [channel-display.ts:27](../../apps/web/src/lib/channel-display.ts#L27) |
-| `channel-display.209e14e6` | 写死 | 旅行社、企业差旅平台，按我们的销售端接口对接 | 文字 | [channel-display.ts:28](../../apps/web/src/lib/channel-display.ts#L28) |
-| `channel-display.6b87f986` | 写死 | Klook、Trip.com 等，由我们开发连接器适配对方的规范 | 文字 | [channel-display.ts:29](../../apps/web/src/lib/channel-display.ts#L29) |
-| `channel-display.8cfc3bbf` | 写死 | 实体旅行社、酒店前台，在后台手工下单 | 文字 | [channel-display.ts:30](../../apps/web/src/lib/channel-display.ts#L30) |
-| `channel-display.fbd0624f` | 写死 | 测试 | 名称 | [channel-display.ts:34](../../apps/web/src/lib/channel-display.ts#L34)、410 行 |
-| `channel-display.9fc49eca` | 写死 | 启用 | 名称 | [channel-display.ts:35](../../apps/web/src/lib/channel-display.ts#L35)、410 行 |
-| `channel-display.7678ed5d` | 写死 | 暂停 | 名称 | [channel-display.ts:36](../../apps/web/src/lib/channel-display.ts#L36)、410 行 |
-| `channel-display.0c6c1efd` | 写死 | 名单里的不卖 | 文字 | [channel-display.ts:39](../../apps/web/src/lib/channel-display.ts#L39) |
-| `channel-display.d24b37da` | 写死 | 只卖名单里的 | 文字 | [channel-display.ts:39](../../apps/web/src/lib/channel-display.ts#L39) |
-| `channel-display.e52987b9` | 写死 | 全部供应商 | 文字 | [channel-display.ts:39](../../apps/web/src/lib/channel-display.ts#L39) |
-| `channel-display.dffac038` | 写死 | 改定价参数 | 文字 | [channel-display.ts:43](../../apps/web/src/lib/channel-display.ts#L43) |
-| `channel-display.d1de40a3` | 写死 | 暂停渠道 | 文字 | [channel-display.ts:44](../../apps/web/src/lib/channel-display.ts#L44) |
-| `channel-display.90bf47bb` | 写死 | 新增加价规则 | 文字 | [channel-display.ts:45](../../apps/web/src/lib/channel-display.ts#L45) |
-| `channel-display.3c70be11` | 写死 | 修改加价规则 | 文字 | [channel-display.ts:46](../../apps/web/src/lib/channel-display.ts#L46) |
-| `channel-display.9e770733` | 写死 | 删除加价规则 | 文字 | [channel-display.ts:47](../../apps/web/src/lib/channel-display.ts#L47) |
-| `channel-display.2c042c3c` | 写死 | 锁定汇率 | 文字 | [channel-display.ts:48](../../apps/web/src/lib/channel-display.ts#L48) |
-| `channel-display.0148cdfa` | 写死 | 解除汇率锁定 | 文字 | [channel-display.ts:49](../../apps/web/src/lib/channel-display.ts#L49) |
-| `channel-display.ab66253f` | 写死 | 暂停供应商 | 文字 | [channel-display.ts:50](../../apps/web/src/lib/channel-display.ts#L50) |
-| `channel-display.cfbb0caa` | 写死 | 清退供应商 | 文字 | [channel-display.ts:51](../../apps/web/src/lib/channel-display.ts#L51) |
-| `channel-display.a86a3a15` | 写死 | 供应商合同新版本 | 文字 | [channel-display.ts:52](../../apps/web/src/lib/channel-display.ts#L52) |
-| `channel-display.379f7e2a` | 写死 | 供应商资料修改（名称、法定名称、登记号） | 文字 | [channel-display.ts:53](../../apps/web/src/lib/channel-display.ts#L53) |
-| `channel-display.d8c400f1` | 写死 | 修改平台取消政策 | 文字 | [channel-display.ts:54](../../apps/web/src/lib/channel-display.ts#L54) |
-| `channel-display.512f87b6` | 写死 | 代取消（多退给客人） | 文字 | [channel-display.ts:55](../../apps/web/src/lib/channel-display.ts#L55) |
-| `channel-display.2b3aa226` | 写死 | 代供应商回传「已接到客人」 | 文字 | [channel-display.ts:56](../../apps/web/src/lib/channel-display.ts#L56) |
-| `channel-display.9f778eef` | 写死 | 代供应商回传「已完成」 | 文字 | [channel-display.ts:57](../../apps/web/src/lib/channel-display.ts#L57) |
-| `channel-display.910df256` | 写死 | 把官网订单链接发到新邮箱 | 文字 | [channel-display.ts:58](../../apps/web/src/lib/channel-display.ts#L58) |
-| `channel-display.92b48618` | 写死 | 代客人改乘客邮箱 | 文字 | [channel-display.ts:59](../../apps/web/src/lib/channel-display.ts#L59) |
-| `channel-display.0a46c1b6` | 写死 | 救援改派：人工指定供应商 | 文字 | [channel-display.ts:60](../../apps/web/src/lib/channel-display.ts#L60) |
-| `channel-display.79fc01a8` | 写死 | 修改客人赔付表 | 文字 | [channel-display.ts:61](../../apps/web/src/lib/channel-display.ts#L61) |
-| `channel-display.d6911c33` | 写死 | 工单判定（赔付达到复核阈值） | 文字 | [channel-display.ts:62](../../apps/web/src/lib/channel-display.ts#L62) |
-| `channel-display.5cce160b` | 写死 | 修改角色 | 文字 | [channel-display.ts:63](../../apps/web/src/lib/channel-display.ts#L63) |
-| `channel-display.c909b685` | 写死 | 重置两步验证 | 文字 | [channel-display.ts:64](../../apps/web/src/lib/channel-display.ts#L64) |
-| `channel-display.7c693b93` | 写死 | 付款给供应商 | 文字 | [channel-display.ts:65](../../apps/web/src/lib/channel-display.ts#L65) |
-| `channel-display.f6e312bf` | 写死 | 启用供应商收款账户 | 文字 | [channel-display.ts:66](../../apps/web/src/lib/channel-display.ts#L66) |
-| `channel-display.9e3744ca` | 写死 | 生成银行转账文件 | 文字 | [channel-display.ts:67](../../apps/web/src/lib/channel-display.ts#L67) |
-| `channel-display.bdaf304d` | 写死 | 待审核 | 名称 | [channel-display.ts:81](../../apps/web/src/lib/channel-display.ts#L81) |
-| `channel-display.5854f502` | 写死 | 已批准 | 名称 | [channel-display.ts:82](../../apps/web/src/lib/channel-display.ts#L82) |
-| `channel-display.47bced17` | 写死 | 已驳回 | 名称 | [channel-display.ts:83](../../apps/web/src/lib/channel-display.ts#L83) |
-| `channel-display.8ff480cf` | 写死 | 已撤回 | 名称 | [channel-display.ts:84](../../apps/web/src/lib/channel-display.ts#L84) |
-| `channel-display.716885b2` | 写死 | 供应商 × 城市 × 品类 × 车型组 | 文字 | [channel-display.ts:88](../../apps/web/src/lib/channel-display.ts#L88) |
-| `channel-display.dd201f6c` | 写死 | 供应商 | 文字 | [channel-display.ts:89](../../apps/web/src/lib/channel-display.ts#L89)、290、301、355 行 |
-| `channel-display.e73f8a0f` | 写死 | 城市 × 品类 × 车型组 | 文字 | [channel-display.ts:90](../../apps/web/src/lib/channel-display.ts#L90) |
-| `channel-display.bf7e748a` | 写死 | 城市 × 品类 | 文字 | [channel-display.ts:91](../../apps/web/src/lib/channel-display.ts#L91) |
-| `channel-display.5020e82e` | 写死 | 全渠道（促销期） | 文字 | [channel-display.ts:92](../../apps/web/src/lib/channel-display.ts#L92) |
-| `channel-display.1b9981bb` | 写死 | （供应商） | 文字 | [channel-display.ts:109](../../apps/web/src/lib/channel-display.ts#L109) |
-| `channel-display.acd5ef84` | 写死 | （城市） | 文字 | [channel-display.ts:109](../../apps/web/src/lib/channel-display.ts#L109) |
-| `channel-display.f5921fb0` | 写死 | （车型组） | 文字 | [channel-display.ts:109](../../apps/web/src/lib/channel-display.ts#L109) |
-| `channel-display.c564bf43` | 写死 | 全渠道 | 文字 | [channel-display.ts:110](../../apps/web/src/lib/channel-display.ts#L110) |
-| `channel-display.59707033` | 写死 | 不限 | 文字 | [channel-display.ts:114](../../apps/web/src/lib/channel-display.ts#L114)、116、188、399 行 |
-| `channel-display.d934b5e4` | 写死 | {…} 至 {…} | 文字 | [channel-display.ts:116](../../apps/web/src/lib/channel-display.ts#L116) |
-| `channel-display.1e387913` | 写死 | 默认加价比例 | 名称 | [channel-display.ts:133](../../apps/web/src/lib/channel-display.ts#L133)、403 行 |
-| `channel-display.be2f228c` | 写死 | 加价下限 | 名称 | [channel-display.ts:134](../../apps/web/src/lib/channel-display.ts#L134)、404 行 |
-| `channel-display.3686ff08` | 写死 | 价格带 δ | 名称 | [channel-display.ts:135](../../apps/web/src/lib/channel-display.ts#L135)、405 行 |
-| `channel-display.40e41926` | 写死 | 最低毛利 | 名称 | [channel-display.ts:136](../../apps/web/src/lib/channel-display.ts#L136)、406 行 |
-| `channel-display.d1311928` | 写死 | 不设 | 文字 | [channel-display.ts:136](../../apps/web/src/lib/channel-display.ts#L136)、393 行 |
-| `channel-display.2f00ee7b` | 写死 | 不取整（四舍五入到最小单位） | 文字 | [channel-display.ts:137](../../apps/web/src/lib/channel-display.ts#L137) |
-| `channel-display.4bc00b24` | 写死 | 向上取整到 {…} | 文字 | [channel-display.ts:137](../../apps/web/src/lib/channel-display.ts#L137)、397 行 |
-| `channel-display.beb0cb57` | 写死 | 对外价取整 | 名称 | [channel-display.ts:137](../../apps/web/src/lib/channel-display.ts#L137)、407 行 |
-| `channel-display.009b3d4c` | 写死 | 试运营 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.0765e309` | 写死 | 申请中 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.0bc5c8d2` | 写死 | 审核中 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.79f5e1f8` | 写死 | 已暂停 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.96a8e6d1` | 写死 | 已签约 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.9b8c7574` | 写死 | 已清退 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141)、147 行 |
-| `channel-display.f9f8b992` | 写死 | 正式 | 文字 | [channel-display.ts:141](../../apps/web/src/lib/channel-display.ts#L141) |
-| `channel-display.25565d71` | 写死 | 状态 | 名称 | [channel-display.ts:146](../../apps/web/src/lib/channel-display.ts#L146)、147、358、410 行 |
-| `channel-display.8481ca98` | 写死 | 已暂停（人工暂停） | 文字 | [channel-display.ts:146](../../apps/web/src/lib/channel-display.ts#L146) |
-| `channel-display.1780cd07` | 写死 | 版本 | 名称 | [channel-display.ts:150](../../apps/web/src/lib/channel-display.ts#L150) |
-| `channel-display.b8caa837` | 写死 | （还没有合同） | 文字 | [channel-display.ts:150](../../apps/web/src/lib/channel-display.ts#L150) |
-| `channel-display.cc29c798` | 写死 | 第 {…} 版 | 文字 | [channel-display.ts:150](../../apps/web/src/lib/channel-display.ts#L150) |
-| `channel-display.3b66c91d` | 写死 | 生效日期 | 名称 | [channel-display.ts:151](../../apps/web/src/lib/channel-display.ts#L151) |
-| `channel-display.664a89c5` | 写死 | 结算币种 | 名称 | [channel-display.ts:152](../../apps/web/src/lib/channel-display.ts#L152) |
-| `channel-display.3bab9076` | 写死 | 月结，次月 20 日付款 | 文字 | [channel-display.ts:153](../../apps/web/src/lib/channel-display.ts#L153) |
-| `channel-display.b0a56060` | 写死 | 结算周期 | 名称 | [channel-display.ts:153](../../apps/web/src/lib/channel-display.ts#L153) |
-| `channel-display.eff87594` | 写死 | 未锁定（中央汇率 {…}） | 文字 | [channel-display.ts:171](../../apps/web/src/lib/channel-display.ts#L171) |
-| `channel-display.58858220` | 写死 | 锁定值 | 名称 | [channel-display.ts:174](../../apps/web/src/lib/channel-display.ts#L174)、179 行 |
-| `channel-display.5971d917` | 写死 | 解除，恢复用中央汇率（发起时 {…}） | 文字 | [channel-display.ts:174](../../apps/web/src/lib/channel-display.ts#L174) |
-| `channel-display.bbd7cb22` | 写死 | 到期时间 | 名称 | [channel-display.ts:175](../../apps/web/src/lib/channel-display.ts#L175)、180 行 |
-| `channel-display.09686f75` | 写死 | 和发起时中央汇率的偏离 | 名称 | [channel-display.ts:181](../../apps/web/src/lib/channel-display.ts#L181) |
-| `channel-display.822cb3a7` | 写死 | {length} 个 | 文字 | [channel-display.ts:188](../../apps/web/src/lib/channel-display.ts#L188) |
-| `channel-display.bf8a15b7` | 写死 | 一个都不看 | 文字 | [channel-display.ts:188](../../apps/web/src/lib/channel-display.ts#L188) |
-| `channel-display.4c7968ef` | 写死 | 名字 | 名称 | [channel-display.ts:191](../../apps/web/src/lib/channel-display.ts#L191) |
-| `channel-display.0adc62ea` | 写死 | 说明 | 名称 | [channel-display.ts:192](../../apps/web/src/lib/channel-display.ts#L192) |
-| `channel-display.93c34514` | 写死 | （没有勾选） | 文字 | [channel-display.ts:193](../../apps/web/src/lib/channel-display.ts#L193) |
-| `channel-display.cffd1e31` | 写死 | 权限 | 名称 | [channel-display.ts:193](../../apps/web/src/lib/channel-display.ts#L193) |
-| `channel-display.bac43370` | 写死 | 数据范围：城市 | 名称 | [channel-display.ts:194](../../apps/web/src/lib/channel-display.ts#L194) |
-| `channel-display.8456297d` | 写死 | 数据范围：渠道 | 名称 | [channel-display.ts:195](../../apps/web/src/lib/channel-display.ts#L195) |
-| `channel-display.25601b83` | 写死 | IP 白名单 | 名称 | [channel-display.ts:196](../../apps/web/src/lib/channel-display.ts#L196) |
-| `channel-display.29a78970` | 写死 | 不限制 | 文字 | [channel-display.ts:196](../../apps/web/src/lib/channel-display.ts#L196) |
-| `channel-display.59411f0e` | 写死 | （免收取消费） | 文字 | [channel-display.ts:230](../../apps/web/src/lib/channel-display.ts#L230) |
-| `channel-display.f5a679e7` | 写死 | 取消原因 | 名称 | [channel-display.ts:230](../../apps/web/src/lib/channel-display.ts#L230) |
-| `channel-display.30db7528` | 写死 | {…}（按取消政策） | 文字 | [channel-display.ts:231](../../apps/web/src/lib/channel-display.ts#L231) |
-| `channel-display.ea9beac4` | 写死 | 退给客人 | 名称 | [channel-display.ts:231](../../apps/web/src/lib/channel-display.ts#L231) |
-| `channel-display.0e08df62` | 写死 | 订单状态 | 名称 | [channel-display.ts:239](../../apps/web/src/lib/channel-display.ts#L239)、269 行 |
-| `channel-display.c82a4e66` | 写死 | 服务中 | 文字 | [channel-display.ts:239](../../apps/web/src/lib/channel-display.ts#L239)、269 行 |
-| `channel-display.faffb46f` | 写死 | 司机已到达 | 文字 | [channel-display.ts:239](../../apps/web/src/lib/channel-display.ts#L239) |
-| `channel-display.9f095acc` | 写死 | 发生时间（当地） | 名称 | [channel-display.ts:240](../../apps/web/src/lib/channel-display.ts#L240)、270 行 |
-| `channel-display.9400ae52` | 写死 | 订单 | 名称 | [channel-display.ts:249](../../apps/web/src/lib/channel-display.ts#L249)、259、280 行 |
-| `channel-display.008769b1` | 写死 | 收件邮箱 | 名称 | [channel-display.ts:250](../../apps/web/src/lib/channel-display.ts#L250) |
-| `channel-display.a8dfb160` | 写死 | {…}（下单邮箱） | 文字 | [channel-display.ts:250](../../apps/web/src/lib/channel-display.ts#L250) |
-| `channel-display.faaa871f` | 写死 | 没有下单邮箱 | 文字 | [channel-display.ts:250](../../apps/web/src/lib/channel-display.ts#L250) |
-| `channel-display.c32b6f67` | 写死 | 核实方式 | 名称 | [channel-display.ts:251](../../apps/web/src/lib/channel-display.ts#L251)、261 行 |
-| `channel-display.67aa44f6` | 写死 | 没有邮箱 | 文字 | [channel-display.ts:260](../../apps/web/src/lib/channel-display.ts#L260) |
-| `channel-display.6d949a1f` | 写死 | 乘客邮箱 | 名称 | [channel-display.ts:260](../../apps/web/src/lib/channel-display.ts#L260) |
-| `channel-display.8241dd39` | 写死 | 已完成 | 文字 | [channel-display.ts:269](../../apps/web/src/lib/channel-display.ts#L269) |
-| `channel-display.6004ae35` | 写死 | 进供应商账单的结算价 | 名称 | [channel-display.ts:271](../../apps/web/src/lib/channel-display.ts#L271) |
-| `channel-display.5f46a295` | 写死 | 实际时长和里程 | 名称 | [channel-display.ts:272](../../apps/web/src/lib/channel-display.ts#L272) |
-| `channel-display.ca58d796` | 写死 | {…} 分钟、{…} 公里 | 文字 | [channel-display.ts:272](../../apps/web/src/lib/channel-display.ts#L272) |
-| `channel-display.2f92b8a9` | 写死 | 救援供应商 | 名称 | [channel-display.ts:281](../../apps/web/src/lib/channel-display.ts#L281) |
-| `channel-display.d20fef52` | 写死 | 候选都不接 | 文字 | [channel-display.ts:281](../../apps/web/src/lib/channel-display.ts#L281) |
-| `channel-display.540f9e82` | 写死 | 结算价 | 名称 | [channel-display.ts:282](../../apps/web/src/lib/channel-display.ts#L282) |
-| `channel-display.4941be52` | 写死 | 账单 | 名称 | [channel-display.ts:291](../../apps/web/src/lib/channel-display.ts#L291) |
-| `channel-display.96467213` | 写死 | 合计 | 名称 | [channel-display.ts:292](../../apps/web/src/lib/channel-display.ts#L292)、319 行 |
-| `channel-display.68de358d` | 写死 | 应付日 | 名称 | [channel-display.ts:293](../../apps/web/src/lib/channel-display.ts#L293) |
-| `channel-display.9495f265` | 写死 | 币种 | 名称 | [channel-display.ts:302](../../apps/web/src/lib/channel-display.ts#L302) |
-| `channel-display.cf10e3f6` | 写死 | 收款人 | 名称 | [channel-display.ts:303](../../apps/web/src/lib/channel-display.ts#L303) |
-| `channel-display.351dd187` | 写死 | 收款人地址 | 名称 | [channel-display.ts:304](../../apps/web/src/lib/channel-display.ts#L304) |
-| `channel-display.5db081eb` | 写死 | 银行 | 名称 | [channel-display.ts:305](../../apps/web/src/lib/channel-display.ts#L305) |
-| `channel-display.fe6c58cb` | 写死 | 银行地址 | 名称 | [channel-display.ts:306](../../apps/web/src/lib/channel-display.ts#L306) |
-| `channel-display.eb48bd39` | 写死 | 账号 | 名称 | [channel-display.ts:308](../../apps/web/src/lib/channel-display.ts#L308) |
-| `channel-display.f4c802f0` | 写死 | 付款日 | 名称 | [channel-display.ts:318](../../apps/web/src/lib/channel-display.ts#L318) |
-| `channel-display.c4842254` | 写死 | {currency} {…}（{length} 笔） | 文字 | [channel-display.ts:319](../../apps/web/src/lib/channel-display.ts#L319) |
-| `channel-display.e69284c8` | 写死 | 手续费 | 名称 | [channel-display.ts:320](../../apps/web/src/lib/channel-display.ts#L320) |
-| `channel-display.0f2562b9` | 写死 | 付款：{…} | 名称 | [channel-display.ts:322](../../apps/web/src/lib/channel-display.ts#L322) |
-| `channel-display.39156643` | 写死 |  · 账户最近变更，请核实 | 文字 | [channel-display.ts:324](../../apps/web/src/lib/channel-display.ts#L324) |
-| `channel-display.8b051920` | 写死 | 排除：{…} | 名称 | [channel-display.ts:326](../../apps/web/src/lib/channel-display.ts#L326) |
-| `channel-display.5d166eae` | 写死 | {…}（赔对外价） | 名称 | [channel-display.ts:338](../../apps/web/src/lib/channel-display.ts#L338) |
-| `channel-display.04df7d0a` | 写死 | 对外价的 {…} | 文字 | [channel-display.ts:340](../../apps/web/src/lib/channel-display.ts#L340) |
-| `channel-display.d58fa8ca` | 写死 | 每笔至少等值 | 名称 | [channel-display.ts:341](../../apps/web/src/lib/channel-display.ts#L341) |
-| `channel-display.10613d38` | 写死 | 替代交通报销上限 | 名称 | [channel-display.ts:342](../../apps/web/src/lib/channel-display.ts#L342) |
-| `channel-display.7498cb69` | 写死 | 判定要复核的阈值（赔客人达到） | 名称 | [channel-display.ts:343](../../apps/web/src/lib/channel-display.ts#L343) |
-| `channel-display.a70b2400` | 写死 | 成立 | 文字 | [channel-display.ts:347](../../apps/web/src/lib/channel-display.ts#L347) |
-| `channel-display.a7de6ca4` | 写死 | 通过 | 文字 | [channel-display.ts:347](../../apps/web/src/lib/channel-display.ts#L347) |
-| `channel-display.b8f8a537` | 写死 | 不成立 / 驳回 | 文字 | [channel-display.ts:347](../../apps/web/src/lib/channel-display.ts#L347) |
-| `channel-display.cfe74088` | 写死 | 已处理 | 文字 | [channel-display.ts:347](../../apps/web/src/lib/channel-display.ts#L347) |
-| `channel-display.99493d16` | 写死 | 平台 | 文字 | [channel-display.ts:355](../../apps/web/src/lib/channel-display.ts#L355) |
-| `channel-display.f97d0a2b` | 写死 | 工单 | 名称 | [channel-display.ts:357](../../apps/web/src/lib/channel-display.ts#L357) |
-| `channel-display.915dfca2` | 写死 | 已判定 | 文字 | [channel-display.ts:358](../../apps/web/src/lib/channel-display.ts#L358) |
-| `channel-display.24dcf164` | 写死 | 结论 | 名称 | [channel-display.ts:359](../../apps/web/src/lib/channel-display.ts#L359) |
-| `channel-display.c8e6b2ae` | 写死 | 情形 · 责任方 | 名称 | [channel-display.ts:360](../../apps/web/src/lib/channel-display.ts#L360) |
-| `channel-display.b4d3c13d` | 写死 | 赔客人 | 名称 | [channel-display.ts:361](../../apps/web/src/lib/channel-display.ts#L361) |
-| `channel-display.1ca24d4c` | 写死 | 其中退回原卡 | 名称 | [channel-display.ts:362](../../apps/web/src/lib/channel-display.ts#L362) |
-| `channel-display.ce34662f` | 写死 | 其中财务另付 | 名称 | [channel-display.ts:363](../../apps/web/src/lib/channel-display.ts#L363) |
-| `channel-display.55737ed1` | 写死 | （空） | 文字 | [channel-display.ts:370](../../apps/web/src/lib/channel-display.ts#L370) |
-| `channel-display.8d7dbeee` | 写死 | 两步验证 | 名称 | [channel-display.ts:385](../../apps/web/src/lib/channel-display.ts#L385) |
-| `channel-display.a686fb30` | 写死 | 已绑定 | 文字 | [channel-display.ts:385](../../apps/web/src/lib/channel-display.ts#L385) |
-| `channel-display.bd38175f` | 写死 | 清掉（下次登录重新绑定） | 文字 | [channel-display.ts:385](../../apps/web/src/lib/channel-display.ts#L385) |
-| `channel-display.e55b9a06` | 写死 | 不取整 | 文字 | [channel-display.ts:397](../../apps/web/src/lib/channel-display.ts#L397) |
-| `channel-display.441fd601` | 写死 | 加价比例 | 名称 | [channel-display.ts:412](../../apps/web/src/lib/channel-display.ts#L412) |
-| `channel-display.b00e5304` | 写死 | 开始日期 | 名称 | [channel-display.ts:413](../../apps/web/src/lib/channel-display.ts#L413) |
-| `channel-display.4ca3f3a3` | 写死 | 结束日期 | 名称 | [channel-display.ts:414](../../apps/web/src/lib/channel-display.ts#L414) |
-| `channel-display.46ac8cba` | 写死 | 备注 | 名称 | [channel-display.ts:415](../../apps/web/src/lib/channel-display.ts#L415) |
-| `channel-display.927bdf62` | 写死 | （删除） | 文字 | [channel-display.ts:418](../../apps/web/src/lib/channel-display.ts#L418) |
-| `channel-display.ba4cf1fe` | 写死 | 全部品类 | 文字 | [channel-display.ts:423](../../apps/web/src/lib/channel-display.ts#L423) |
-| `channel-display.72a35632` | 写死 | 第 {level} 级 · {…} = {…}（用车日期 {…}） | 文字 | [channel-display.ts:447](../../apps/web/src/lib/channel-display.ts#L447) |
-| `channel-display.c29f2f1a` | 写死 | 有一条规则这里还没有显示（可能刚被改过），刷新页面后再看 | 文字 | [channel-display.ts:447](../../apps/web/src/lib/channel-display.ts#L447) |
+| `channel-display.2237353c` | 写死 | 线下代理 | 文字 | [channel-display.ts:26](../../apps/web/src/lib/channel-display.ts#L26) |
+| `channel-display.25109934` | 写死 | 自营 | 文字 | [channel-display.ts:26](../../apps/web/src/lib/channel-display.ts#L26) |
+| `channel-display.5de74acc` | 写死 | API 分销商 | 文字 | [channel-display.ts:26](../../apps/web/src/lib/channel-display.ts#L26) |
+| `channel-display.deb7236d` | 写死 | OTA（连接器） | 文字 | [channel-display.ts:26](../../apps/web/src/lib/channel-display.ts#L26) |
+| `channel-display.44104b21` | 写死 | 自己的官网、App，直接调用销售端接口 | 文字 | [channel-display.ts:28](../../apps/web/src/lib/channel-display.ts#L28) |
+| `channel-display.209e14e6` | 写死 | 旅行社、企业差旅平台，按我们的销售端接口对接 | 文字 | [channel-display.ts:29](../../apps/web/src/lib/channel-display.ts#L29) |
+| `channel-display.6b87f986` | 写死 | Klook、Trip.com 等，由我们开发连接器适配对方的规范 | 文字 | [channel-display.ts:30](../../apps/web/src/lib/channel-display.ts#L30) |
+| `channel-display.8cfc3bbf` | 写死 | 实体旅行社、酒店前台，在后台手工下单 | 文字 | [channel-display.ts:31](../../apps/web/src/lib/channel-display.ts#L31) |
+| `channel-display.fbd0624f` | 写死 | 测试 | 名称 | [channel-display.ts:35](../../apps/web/src/lib/channel-display.ts#L35)、413 行 |
+| `channel-display.9fc49eca` | 写死 | 启用 | 名称 | [channel-display.ts:36](../../apps/web/src/lib/channel-display.ts#L36)、413 行 |
+| `channel-display.7678ed5d` | 写死 | 暂停 | 名称 | [channel-display.ts:37](../../apps/web/src/lib/channel-display.ts#L37)、413 行 |
+| `channel-display.0c6c1efd` | 写死 | 名单里的不卖 | 文字 | [channel-display.ts:40](../../apps/web/src/lib/channel-display.ts#L40) |
+| `channel-display.d24b37da` | 写死 | 只卖名单里的 | 文字 | [channel-display.ts:40](../../apps/web/src/lib/channel-display.ts#L40) |
+| `channel-display.e52987b9` | 写死 | 全部供应商 | 文字 | [channel-display.ts:40](../../apps/web/src/lib/channel-display.ts#L40) |
+| `channel-display.dffac038` | 写死 | 改定价参数 | 文字 | [channel-display.ts:44](../../apps/web/src/lib/channel-display.ts#L44) |
+| `channel-display.d1de40a3` | 写死 | 暂停渠道 | 文字 | [channel-display.ts:45](../../apps/web/src/lib/channel-display.ts#L45) |
+| `channel-display.90bf47bb` | 写死 | 新增加价规则 | 文字 | [channel-display.ts:46](../../apps/web/src/lib/channel-display.ts#L46) |
+| `channel-display.3c70be11` | 写死 | 修改加价规则 | 文字 | [channel-display.ts:47](../../apps/web/src/lib/channel-display.ts#L47) |
+| `channel-display.9e770733` | 写死 | 删除加价规则 | 文字 | [channel-display.ts:48](../../apps/web/src/lib/channel-display.ts#L48) |
+| `channel-display.2c042c3c` | 写死 | 锁定汇率 | 文字 | [channel-display.ts:49](../../apps/web/src/lib/channel-display.ts#L49) |
+| `channel-display.0148cdfa` | 写死 | 解除汇率锁定 | 文字 | [channel-display.ts:50](../../apps/web/src/lib/channel-display.ts#L50) |
+| `channel-display.ab66253f` | 写死 | 暂停供应商 | 文字 | [channel-display.ts:51](../../apps/web/src/lib/channel-display.ts#L51) |
+| `channel-display.cfbb0caa` | 写死 | 清退供应商 | 文字 | [channel-display.ts:52](../../apps/web/src/lib/channel-display.ts#L52) |
+| `channel-display.a86a3a15` | 写死 | 供应商合同新版本 | 文字 | [channel-display.ts:53](../../apps/web/src/lib/channel-display.ts#L53) |
+| `channel-display.379f7e2a` | 写死 | 供应商资料修改（名称、法定名称、登记号） | 文字 | [channel-display.ts:54](../../apps/web/src/lib/channel-display.ts#L54) |
+| `channel-display.d8c400f1` | 写死 | 修改平台取消政策 | 文字 | [channel-display.ts:55](../../apps/web/src/lib/channel-display.ts#L55) |
+| `channel-display.512f87b6` | 写死 | 代取消（多退给客人） | 文字 | [channel-display.ts:56](../../apps/web/src/lib/channel-display.ts#L56) |
+| `channel-display.2b3aa226` | 写死 | 代供应商回传「已接到客人」 | 文字 | [channel-display.ts:57](../../apps/web/src/lib/channel-display.ts#L57) |
+| `channel-display.9f778eef` | 写死 | 代供应商回传「已完成」 | 文字 | [channel-display.ts:58](../../apps/web/src/lib/channel-display.ts#L58) |
+| `channel-display.910df256` | 写死 | 把官网订单链接发到新邮箱 | 文字 | [channel-display.ts:59](../../apps/web/src/lib/channel-display.ts#L59) |
+| `channel-display.92b48618` | 写死 | 代客人改乘客邮箱 | 文字 | [channel-display.ts:60](../../apps/web/src/lib/channel-display.ts#L60) |
+| `channel-display.0a46c1b6` | 写死 | 救援改派：人工指定供应商 | 文字 | [channel-display.ts:61](../../apps/web/src/lib/channel-display.ts#L61) |
+| `channel-display.79fc01a8` | 写死 | 修改客人赔付表 | 文字 | [channel-display.ts:62](../../apps/web/src/lib/channel-display.ts#L62) |
+| `channel-display.d6911c33` | 写死 | 工单判定（赔付达到复核阈值） | 文字 | [channel-display.ts:63](../../apps/web/src/lib/channel-display.ts#L63) |
+| `channel-display.5cce160b` | 写死 | 修改角色 | 文字 | [channel-display.ts:64](../../apps/web/src/lib/channel-display.ts#L64) |
+| `channel-display.c909b685` | 写死 | 重置两步验证 | 文字 | [channel-display.ts:65](../../apps/web/src/lib/channel-display.ts#L65) |
+| `channel-display.7c693b93` | 写死 | 付款给供应商 | 文字 | [channel-display.ts:67](../../apps/web/src/lib/channel-display.ts#L67) |
+| `channel-display.f6e312bf` | 写死 | 启用供应商收款账户 | 文字 | [channel-display.ts:68](../../apps/web/src/lib/channel-display.ts#L68) |
+| `channel-display.9e3744ca` | 写死 | 生成银行转账文件 | 文字 | [channel-display.ts:69](../../apps/web/src/lib/channel-display.ts#L69) |
+| `channel-display.bdaf304d` | 写死 | 待审核 | 名称 | [channel-display.ts:83](../../apps/web/src/lib/channel-display.ts#L83) |
+| `channel-display.5854f502` | 写死 | 已批准 | 名称 | [channel-display.ts:84](../../apps/web/src/lib/channel-display.ts#L84) |
+| `channel-display.47bced17` | 写死 | 已驳回 | 名称 | [channel-display.ts:85](../../apps/web/src/lib/channel-display.ts#L85) |
+| `channel-display.8ff480cf` | 写死 | 已撤回 | 名称 | [channel-display.ts:86](../../apps/web/src/lib/channel-display.ts#L86) |
+| `channel-display.716885b2` | 写死 | 供应商 × 城市 × 品类 × 车型组 | 文字 | [channel-display.ts:90](../../apps/web/src/lib/channel-display.ts#L90) |
+| `channel-display.dd201f6c` | 写死 | 供应商 | 文字 | [channel-display.ts:91](../../apps/web/src/lib/channel-display.ts#L91)、292、303、357 行 |
+| `channel-display.e73f8a0f` | 写死 | 城市 × 品类 × 车型组 | 文字 | [channel-display.ts:92](../../apps/web/src/lib/channel-display.ts#L92) |
+| `channel-display.bf7e748a` | 写死 | 城市 × 品类 | 文字 | [channel-display.ts:93](../../apps/web/src/lib/channel-display.ts#L93) |
+| `channel-display.5020e82e` | 写死 | 全渠道（促销期） | 文字 | [channel-display.ts:94](../../apps/web/src/lib/channel-display.ts#L94) |
+| `channel-display.1b9981bb` | 写死 | （供应商） | 文字 | [channel-display.ts:111](../../apps/web/src/lib/channel-display.ts#L111) |
+| `channel-display.acd5ef84` | 写死 | （城市） | 文字 | [channel-display.ts:111](../../apps/web/src/lib/channel-display.ts#L111) |
+| `channel-display.f5921fb0` | 写死 | （车型组） | 文字 | [channel-display.ts:111](../../apps/web/src/lib/channel-display.ts#L111) |
+| `channel-display.c564bf43` | 写死 | 全渠道 | 文字 | [channel-display.ts:112](../../apps/web/src/lib/channel-display.ts#L112) |
+| `channel-display.59707033` | 写死 | 不限 | 文字 | [channel-display.ts:116](../../apps/web/src/lib/channel-display.ts#L116)、118、190、402 行 |
+| `channel-display.d934b5e4` | 写死 | {…} 至 {…} | 文字 | [channel-display.ts:118](../../apps/web/src/lib/channel-display.ts#L118) |
+| `channel-display.1e387913` | 写死 | 默认加价比例 | 名称 | [channel-display.ts:135](../../apps/web/src/lib/channel-display.ts#L135)、406 行 |
+| `channel-display.be2f228c` | 写死 | 加价下限 | 名称 | [channel-display.ts:136](../../apps/web/src/lib/channel-display.ts#L136)、407 行 |
+| `channel-display.3686ff08` | 写死 | 价格带 δ | 名称 | [channel-display.ts:137](../../apps/web/src/lib/channel-display.ts#L137)、408 行 |
+| `channel-display.40e41926` | 写死 | 最低毛利 | 名称 | [channel-display.ts:138](../../apps/web/src/lib/channel-display.ts#L138)、409 行 |
+| `channel-display.d1311928` | 写死 | 不设 | 文字 | [channel-display.ts:138](../../apps/web/src/lib/channel-display.ts#L138)、396 行 |
+| `channel-display.2f00ee7b` | 写死 | 不取整（四舍五入到最小单位） | 文字 | [channel-display.ts:139](../../apps/web/src/lib/channel-display.ts#L139) |
+| `channel-display.4bc00b24` | 写死 | 向上取整到 {…} | 文字 | [channel-display.ts:139](../../apps/web/src/lib/channel-display.ts#L139)、400 行 |
+| `channel-display.beb0cb57` | 写死 | 对外价取整 | 名称 | [channel-display.ts:139](../../apps/web/src/lib/channel-display.ts#L139)、410 行 |
+| `channel-display.009b3d4c` | 写死 | 试运营 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.0765e309` | 写死 | 申请中 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.0bc5c8d2` | 写死 | 审核中 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.79f5e1f8` | 写死 | 已暂停 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.96a8e6d1` | 写死 | 已签约 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.9b8c7574` | 写死 | 已清退 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143)、149 行 |
+| `channel-display.f9f8b992` | 写死 | 正式 | 文字 | [channel-display.ts:143](../../apps/web/src/lib/channel-display.ts#L143) |
+| `channel-display.25565d71` | 写死 | 状态 | 名称 | [channel-display.ts:148](../../apps/web/src/lib/channel-display.ts#L148)、149、360、413 行 |
+| `channel-display.8481ca98` | 写死 | 已暂停（人工暂停） | 文字 | [channel-display.ts:148](../../apps/web/src/lib/channel-display.ts#L148) |
+| `channel-display.1780cd07` | 写死 | 版本 | 名称 | [channel-display.ts:152](../../apps/web/src/lib/channel-display.ts#L152) |
+| `channel-display.b8caa837` | 写死 | （还没有合同） | 文字 | [channel-display.ts:152](../../apps/web/src/lib/channel-display.ts#L152) |
+| `channel-display.cc29c798` | 写死 | 第 {…} 版 | 文字 | [channel-display.ts:152](../../apps/web/src/lib/channel-display.ts#L152) |
+| `channel-display.3b66c91d` | 写死 | 生效日期 | 名称 | [channel-display.ts:153](../../apps/web/src/lib/channel-display.ts#L153) |
+| `channel-display.664a89c5` | 写死 | 结算币种 | 名称 | [channel-display.ts:154](../../apps/web/src/lib/channel-display.ts#L154) |
+| `channel-display.3bab9076` | 写死 | 月结，次月 20 日付款 | 文字 | [channel-display.ts:155](../../apps/web/src/lib/channel-display.ts#L155) |
+| `channel-display.b0a56060` | 写死 | 结算周期 | 名称 | [channel-display.ts:155](../../apps/web/src/lib/channel-display.ts#L155) |
+| `channel-display.eff87594` | 写死 | 未锁定（中央汇率 {…}） | 文字 | [channel-display.ts:173](../../apps/web/src/lib/channel-display.ts#L173) |
+| `channel-display.58858220` | 写死 | 锁定值 | 名称 | [channel-display.ts:176](../../apps/web/src/lib/channel-display.ts#L176)、181 行 |
+| `channel-display.5971d917` | 写死 | 解除，恢复用中央汇率（发起时 {…}） | 文字 | [channel-display.ts:176](../../apps/web/src/lib/channel-display.ts#L176) |
+| `channel-display.bbd7cb22` | 写死 | 到期时间 | 名称 | [channel-display.ts:177](../../apps/web/src/lib/channel-display.ts#L177)、182 行 |
+| `channel-display.09686f75` | 写死 | 和发起时中央汇率的偏离 | 名称 | [channel-display.ts:183](../../apps/web/src/lib/channel-display.ts#L183) |
+| `channel-display.822cb3a7` | 写死 | {length} 个 | 文字 | [channel-display.ts:190](../../apps/web/src/lib/channel-display.ts#L190) |
+| `channel-display.bf8a15b7` | 写死 | 一个都不看 | 文字 | [channel-display.ts:190](../../apps/web/src/lib/channel-display.ts#L190) |
+| `channel-display.4c7968ef` | 写死 | 名字 | 名称 | [channel-display.ts:193](../../apps/web/src/lib/channel-display.ts#L193) |
+| `channel-display.0adc62ea` | 写死 | 说明 | 名称 | [channel-display.ts:194](../../apps/web/src/lib/channel-display.ts#L194) |
+| `channel-display.93c34514` | 写死 | （没有勾选） | 文字 | [channel-display.ts:195](../../apps/web/src/lib/channel-display.ts#L195) |
+| `channel-display.cffd1e31` | 写死 | 权限 | 名称 | [channel-display.ts:195](../../apps/web/src/lib/channel-display.ts#L195) |
+| `channel-display.bac43370` | 写死 | 数据范围：城市 | 名称 | [channel-display.ts:196](../../apps/web/src/lib/channel-display.ts#L196) |
+| `channel-display.8456297d` | 写死 | 数据范围：渠道 | 名称 | [channel-display.ts:197](../../apps/web/src/lib/channel-display.ts#L197) |
+| `channel-display.25601b83` | 写死 | IP 白名单 | 名称 | [channel-display.ts:198](../../apps/web/src/lib/channel-display.ts#L198) |
+| `channel-display.29a78970` | 写死 | 不限制 | 文字 | [channel-display.ts:198](../../apps/web/src/lib/channel-display.ts#L198) |
+| `channel-display.59411f0e` | 写死 | （免收取消费） | 文字 | [channel-display.ts:232](../../apps/web/src/lib/channel-display.ts#L232) |
+| `channel-display.f5a679e7` | 写死 | 取消原因 | 名称 | [channel-display.ts:232](../../apps/web/src/lib/channel-display.ts#L232) |
+| `channel-display.30db7528` | 写死 | {…}（按取消政策） | 文字 | [channel-display.ts:233](../../apps/web/src/lib/channel-display.ts#L233) |
+| `channel-display.ea9beac4` | 写死 | 退给客人 | 名称 | [channel-display.ts:233](../../apps/web/src/lib/channel-display.ts#L233) |
+| `channel-display.0e08df62` | 写死 | 订单状态 | 名称 | [channel-display.ts:241](../../apps/web/src/lib/channel-display.ts#L241)、271 行 |
+| `channel-display.c82a4e66` | 写死 | 服务中 | 文字 | [channel-display.ts:241](../../apps/web/src/lib/channel-display.ts#L241)、271 行 |
+| `channel-display.faffb46f` | 写死 | 司机已到达 | 文字 | [channel-display.ts:241](../../apps/web/src/lib/channel-display.ts#L241) |
+| `channel-display.9f095acc` | 写死 | 发生时间（当地） | 名称 | [channel-display.ts:242](../../apps/web/src/lib/channel-display.ts#L242)、272 行 |
+| `channel-display.9400ae52` | 写死 | 订单 | 名称 | [channel-display.ts:251](../../apps/web/src/lib/channel-display.ts#L251)、261、282 行 |
+| `channel-display.008769b1` | 写死 | 收件邮箱 | 名称 | [channel-display.ts:252](../../apps/web/src/lib/channel-display.ts#L252) |
+| `channel-display.a8dfb160` | 写死 | {…}（下单邮箱） | 文字 | [channel-display.ts:252](../../apps/web/src/lib/channel-display.ts#L252) |
+| `channel-display.faaa871f` | 写死 | 没有下单邮箱 | 文字 | [channel-display.ts:252](../../apps/web/src/lib/channel-display.ts#L252) |
+| `channel-display.c32b6f67` | 写死 | 核实方式 | 名称 | [channel-display.ts:253](../../apps/web/src/lib/channel-display.ts#L253)、263 行 |
+| `channel-display.67aa44f6` | 写死 | 没有邮箱 | 文字 | [channel-display.ts:262](../../apps/web/src/lib/channel-display.ts#L262) |
+| `channel-display.6d949a1f` | 写死 | 乘客邮箱 | 名称 | [channel-display.ts:262](../../apps/web/src/lib/channel-display.ts#L262) |
+| `channel-display.8241dd39` | 写死 | 已完成 | 文字 | [channel-display.ts:271](../../apps/web/src/lib/channel-display.ts#L271) |
+| `channel-display.6004ae35` | 写死 | 进供应商账单的结算价 | 名称 | [channel-display.ts:273](../../apps/web/src/lib/channel-display.ts#L273) |
+| `channel-display.5f46a295` | 写死 | 实际时长和里程 | 名称 | [channel-display.ts:274](../../apps/web/src/lib/channel-display.ts#L274) |
+| `channel-display.ca58d796` | 写死 | {…} 分钟、{…} 公里 | 文字 | [channel-display.ts:274](../../apps/web/src/lib/channel-display.ts#L274) |
+| `channel-display.2f92b8a9` | 写死 | 救援供应商 | 名称 | [channel-display.ts:283](../../apps/web/src/lib/channel-display.ts#L283) |
+| `channel-display.d20fef52` | 写死 | 候选都不接 | 文字 | [channel-display.ts:283](../../apps/web/src/lib/channel-display.ts#L283) |
+| `channel-display.540f9e82` | 写死 | 结算价 | 名称 | [channel-display.ts:284](../../apps/web/src/lib/channel-display.ts#L284) |
+| `channel-display.4941be52` | 写死 | 账单 | 名称 | [channel-display.ts:293](../../apps/web/src/lib/channel-display.ts#L293) |
+| `channel-display.96467213` | 写死 | 合计 | 名称 | [channel-display.ts:294](../../apps/web/src/lib/channel-display.ts#L294)、321 行 |
+| `channel-display.68de358d` | 写死 | 应付日 | 名称 | [channel-display.ts:295](../../apps/web/src/lib/channel-display.ts#L295) |
+| `channel-display.9495f265` | 写死 | 币种 | 名称 | [channel-display.ts:304](../../apps/web/src/lib/channel-display.ts#L304) |
+| `channel-display.cf10e3f6` | 写死 | 收款人 | 名称 | [channel-display.ts:305](../../apps/web/src/lib/channel-display.ts#L305) |
+| `channel-display.351dd187` | 写死 | 收款人地址 | 名称 | [channel-display.ts:306](../../apps/web/src/lib/channel-display.ts#L306) |
+| `channel-display.5db081eb` | 写死 | 银行 | 名称 | [channel-display.ts:307](../../apps/web/src/lib/channel-display.ts#L307) |
+| `channel-display.fe6c58cb` | 写死 | 银行地址 | 名称 | [channel-display.ts:308](../../apps/web/src/lib/channel-display.ts#L308) |
+| `channel-display.eb48bd39` | 写死 | 账号 | 名称 | [channel-display.ts:310](../../apps/web/src/lib/channel-display.ts#L310) |
+| `channel-display.f4c802f0` | 写死 | 付款日 | 名称 | [channel-display.ts:320](../../apps/web/src/lib/channel-display.ts#L320) |
+| `channel-display.c4842254` | 写死 | {currency} {…}（{length} 笔） | 文字 | [channel-display.ts:321](../../apps/web/src/lib/channel-display.ts#L321) |
+| `channel-display.e69284c8` | 写死 | 手续费 | 名称 | [channel-display.ts:322](../../apps/web/src/lib/channel-display.ts#L322) |
+| `channel-display.0f2562b9` | 写死 | 付款：{…} | 名称 | [channel-display.ts:324](../../apps/web/src/lib/channel-display.ts#L324) |
+| `channel-display.39156643` | 写死 |  · 账户最近变更，请核实 | 文字 | [channel-display.ts:326](../../apps/web/src/lib/channel-display.ts#L326) |
+| `channel-display.8b051920` | 写死 | 排除：{…} | 名称 | [channel-display.ts:328](../../apps/web/src/lib/channel-display.ts#L328) |
+| `channel-display.5d166eae` | 写死 | {…}（赔对外价） | 名称 | [channel-display.ts:340](../../apps/web/src/lib/channel-display.ts#L340) |
+| `channel-display.04df7d0a` | 写死 | 对外价的 {…} | 文字 | [channel-display.ts:342](../../apps/web/src/lib/channel-display.ts#L342) |
+| `channel-display.d58fa8ca` | 写死 | 每笔至少等值 | 名称 | [channel-display.ts:343](../../apps/web/src/lib/channel-display.ts#L343) |
+| `channel-display.10613d38` | 写死 | 替代交通报销上限 | 名称 | [channel-display.ts:344](../../apps/web/src/lib/channel-display.ts#L344) |
+| `channel-display.7498cb69` | 写死 | 判定要复核的阈值（赔客人达到） | 名称 | [channel-display.ts:345](../../apps/web/src/lib/channel-display.ts#L345) |
+| `channel-display.a70b2400` | 写死 | 成立 | 文字 | [channel-display.ts:349](../../apps/web/src/lib/channel-display.ts#L349) |
+| `channel-display.a7de6ca4` | 写死 | 通过 | 文字 | [channel-display.ts:349](../../apps/web/src/lib/channel-display.ts#L349) |
+| `channel-display.b8f8a537` | 写死 | 不成立 / 驳回 | 文字 | [channel-display.ts:349](../../apps/web/src/lib/channel-display.ts#L349) |
+| `channel-display.cfe74088` | 写死 | 已处理 | 文字 | [channel-display.ts:349](../../apps/web/src/lib/channel-display.ts#L349) |
+| `channel-display.99493d16` | 写死 | 平台 | 文字 | [channel-display.ts:357](../../apps/web/src/lib/channel-display.ts#L357) |
+| `channel-display.f97d0a2b` | 写死 | 工单 | 名称 | [channel-display.ts:359](../../apps/web/src/lib/channel-display.ts#L359) |
+| `channel-display.915dfca2` | 写死 | 已判定 | 文字 | [channel-display.ts:360](../../apps/web/src/lib/channel-display.ts#L360) |
+| `channel-display.24dcf164` | 写死 | 结论 | 名称 | [channel-display.ts:361](../../apps/web/src/lib/channel-display.ts#L361) |
+| `channel-display.c8e6b2ae` | 写死 | 情形 · 责任方 | 名称 | [channel-display.ts:362](../../apps/web/src/lib/channel-display.ts#L362) |
+| `channel-display.b4d3c13d` | 写死 | 赔客人 | 名称 | [channel-display.ts:363](../../apps/web/src/lib/channel-display.ts#L363) |
+| `channel-display.1ca24d4c` | 写死 | 其中退回原卡 | 名称 | [channel-display.ts:364](../../apps/web/src/lib/channel-display.ts#L364) |
+| `channel-display.ce34662f` | 写死 | 其中财务另付 | 名称 | [channel-display.ts:365](../../apps/web/src/lib/channel-display.ts#L365) |
+| `channel-display.55737ed1` | 写死 | （空） | 文字 | [channel-display.ts:372](../../apps/web/src/lib/channel-display.ts#L372) |
+| `channel-display.8d7dbeee` | 写死 | 两步验证 | 名称 | [channel-display.ts:387](../../apps/web/src/lib/channel-display.ts#L387) |
+| `channel-display.a686fb30` | 写死 | 已绑定 | 文字 | [channel-display.ts:387](../../apps/web/src/lib/channel-display.ts#L387) |
+| `channel-display.bd38175f` | 写死 | 清掉（下次登录重新绑定） | 文字 | [channel-display.ts:387](../../apps/web/src/lib/channel-display.ts#L387) |
+| `channel-display.e55b9a06` | 写死 | 不取整 | 文字 | [channel-display.ts:400](../../apps/web/src/lib/channel-display.ts#L400) |
+| `channel-display.441fd601` | 写死 | 加价比例 | 名称 | [channel-display.ts:415](../../apps/web/src/lib/channel-display.ts#L415) |
+| `channel-display.b00e5304` | 写死 | 开始日期 | 名称 | [channel-display.ts:416](../../apps/web/src/lib/channel-display.ts#L416) |
+| `channel-display.4ca3f3a3` | 写死 | 结束日期 | 名称 | [channel-display.ts:417](../../apps/web/src/lib/channel-display.ts#L417) |
+| `channel-display.46ac8cba` | 写死 | 备注 | 名称 | [channel-display.ts:418](../../apps/web/src/lib/channel-display.ts#L418) |
+| `channel-display.927bdf62` | 写死 | （删除） | 文字 | [channel-display.ts:421](../../apps/web/src/lib/channel-display.ts#L421) |
+| `channel-display.ba4cf1fe` | 写死 | 全部品类 | 文字 | [channel-display.ts:426](../../apps/web/src/lib/channel-display.ts#L426) |
+| `channel-display.72a35632` | 写死 | 第 {level} 级 · {…} = {…}（用车日期 {…}） | 文字 | [channel-display.ts:450](../../apps/web/src/lib/channel-display.ts#L450) |
+| `channel-display.c29f2f1a` | 写死 | 有一条规则这里还没有显示（可能刚被改过），刷新页面后再看 | 文字 | [channel-display.ts:450](../../apps/web/src/lib/channel-display.ts#L450) |
 
 ## 包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）
 
@@ -1487,7 +1485,7 @@
 
 ## 两步验证的文案（mfa-display.ts）
 
-用在：登录和账号（两个后台共用） · 两步验证；运营后台 · 账号安全和角色
+用在：供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 
 文件：`apps/web/src/lib/mfa-display.ts`
 
@@ -1507,6 +1505,95 @@
 | `mfa-display.039066b8` | 写死 | 生成时间：{…} | 文字 | [mfa-display.ts:50](../../apps/web/src/lib/mfa-display.ts#L50) |
 | `mfa-display.c1ebe351` | 写死 | 手机丢了或验证器打不开时，登录时可以用其中一个代替动态码。每个只能用一次。 | 文字 | [mfa-display.ts:52](../../apps/web/src/lib/mfa-display.ts#L52) |
 | `mfa-display.44911451` | 写死 | 请存在只有你自己能打开的地方（密码管理器、打印出来锁好），不要发给任何人。 | 文字 | [mfa-display.ts:53](../../apps/web/src/lib/mfa-display.ts#L53) |
+
+## 供应商账号两步验证（mfa-texts.ts）
+
+用在：供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/mfa-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `mfa.docTitleEnroll` | 已走 key | 绑定两步验证 · NOZOMI 供应商后台 | 标题 | [mfa-texts.ts:10](../../apps/web/src/lib/mfa-texts.ts#L10) |
+| `mfa.docTitleVerify` | 已走 key | 两步验证 · NOZOMI 供应商后台 | 标题 | [mfa-texts.ts:11](../../apps/web/src/lib/mfa-texts.ts#L11) |
+| `mfa.verifyIntro` | 已走 key | 这个账号开启了两步验证：每次登录都要输入验证器上的动态码。 | 说明 | [mfa-texts.ts:12](../../apps/web/src/lib/mfa-texts.ts#L12) |
+| `mfa.enrollIntro` | 已走 key | 你们已经在平台填了收款账户，供应商后台的所有账号都必须开启两步验证：以后每次登录，除了密码，还要输入手机验证器上的 6 位动态码。只需要设置这一次。 | 说明 | [mfa-texts.ts:13](../../apps/web/src/lib/mfa-texts.ts#L13) |
+| `mfa.lostHelp` | 已走 key | 手机和恢复码都找不到了：请联系平台客服，由平台核对身份后重置你的两步验证。 | 说明 | [mfa-texts.ts:14](../../apps/web/src/lib/mfa-texts.ts#L14) |
+| `mfa.codeHint` | 已走 key | 打开手机上的验证器 App，输入「NOZOMI 供应商后台」这一项现在显示的 6 位数字。 | 说明 | [mfa-texts.ts:15](../../apps/web/src/lib/mfa-texts.ts#L15) |
+| `mfa.recoveryFileTitle` | 已走 key | NOZOMI 供应商后台 · 两步验证恢复码 | 标题 | [mfa-texts.ts:16](../../apps/web/src/lib/mfa-texts.ts#L16) |
+| `mfa.pageTitle` | 已走 key | 账号安全 | 标题 | [mfa-texts.ts:19](../../apps/web/src/lib/mfa-texts.ts#L19) |
+| `mfa.docTitle` | 已走 key | 账号安全 · NOZOMI 供应商后台 | 标题 | [mfa-texts.ts:20](../../apps/web/src/lib/mfa-texts.ts#L20) |
+| `mfa.cardTitle` | 已走 key | 两步验证 | 标题 | [mfa-texts.ts:21](../../apps/web/src/lib/mfa-texts.ts#L21) |
+| `mfa.introRequired` | 已走 key | 你们已经填了收款账户，供应商后台的所有账号都必须开启两步验证，不能关闭。 | 说明 | [mfa-texts.ts:22](../../apps/web/src/lib/mfa-texts.ts#L22) |
+| `mfa.introOptional` | 已走 key | 开启后，每次登录除了密码还要输入手机验证器上的动态码。填了收款账户以后所有账号都必须开启；提交、修改收款账户也要输入一次动态码。 | 说明 | [mfa-texts.ts:23](../../apps/web/src/lib/mfa-texts.ts#L23) |
+| `mfa.statusLabel` | 已走 key | 状态 | 名称 | [mfa-texts.ts:24](../../apps/web/src/lib/mfa-texts.ts#L24) |
+| `mfa.statusOn` | 已走 key | 已开启 | 文字 | [mfa-texts.ts:25](../../apps/web/src/lib/mfa-texts.ts#L25) |
+| `mfa.statusOff` | 已走 key | 未开启 | 文字 | [mfa-texts.ts:26](../../apps/web/src/lib/mfa-texts.ts#L26) |
+| `mfa.enabledAtLabel` | 已走 key | 绑定时间 | 名称 | [mfa-texts.ts:27](../../apps/web/src/lib/mfa-texts.ts#L27) |
+| `mfa.remainingLabel` | 已走 key | 剩余恢复码 | 名称 | [mfa-texts.ts:28](../../apps/web/src/lib/mfa-texts.ts#L28) |
+| `mfa.remainingValue` | 已走 key | {n} 个 | 文字 | [mfa-texts.ts:29](../../apps/web/src/lib/mfa-texts.ts#L29) |
+| `mfa.lowCodes` | 已走 key | 恢复码只剩 {n} 个了，建议重新生成一组。 | 文字 | [mfa-texts.ts:30](../../apps/web/src/lib/mfa-texts.ts#L30) |
+| `mfa.noCodes` | 已走 key | 恢复码已经用完了。手机丢了的话只能请平台重置，请现在重新生成一组。 | 文字 | [mfa-texts.ts:31](../../apps/web/src/lib/mfa-texts.ts#L31) |
+| `mfa.enable` | 已走 key | 开启两步验证 | 文字 | [mfa-texts.ts:32](../../apps/web/src/lib/mfa-texts.ts#L32) |
+| `mfa.rebind` | 已走 key | 换手机（重新绑定验证器） | 文字 | [mfa-texts.ts:33](../../apps/web/src/lib/mfa-texts.ts#L33) |
+| `mfa.regenerate` | 已走 key | 重新生成恢复码 | 文字 | [mfa-texts.ts:34](../../apps/web/src/lib/mfa-texts.ts#L34) |
+| `mfa.disable` | 已走 key | 关闭两步验证 | 文字 | [mfa-texts.ts:35](../../apps/web/src/lib/mfa-texts.ts#L35) |
+| `mfa.confirmTitleRebind` | 已走 key | 换手机：先确认是你本人 | 标题 | [mfa-texts.ts:36](../../apps/web/src/lib/mfa-texts.ts#L36) |
+| `mfa.confirmTitleCodes` | 已走 key | 重新生成恢复码：先确认是你本人 | 标题 | [mfa-texts.ts:37](../../apps/web/src/lib/mfa-texts.ts#L37) |
+| `mfa.confirmTitleDisable` | 已走 key | 关闭两步验证：先确认是你本人 | 标题 | [mfa-texts.ts:38](../../apps/web/src/lib/mfa-texts.ts#L38) |
+| `mfa.confirmBodyRebind` | 已走 key | 输入现在验证器上的动态码（旧手机丢了的话用一个恢复码）。新的验证器绑好之前，旧的照常可用。 | 文字 | [mfa-texts.ts:39](../../apps/web/src/lib/mfa-texts.ts#L39) |
+| `mfa.confirmBodyCodes` | 已走 key | 输入现在验证器上的动态码（或一个恢复码）。生成以后，旧的一组恢复码全部作废。 | 文字 | [mfa-texts.ts:40](../../apps/web/src/lib/mfa-texts.ts#L40) |
+| `mfa.confirmBodyDisable` | 已走 key | 输入现在验证器上的动态码（或一个恢复码）。关闭以后，登录只要密码。 | 文字 | [mfa-texts.ts:41](../../apps/web/src/lib/mfa-texts.ts#L41) |
+| `mfa.useRecovery` | 已走 key | 用恢复码 | 文字 | [mfa-texts.ts:42](../../apps/web/src/lib/mfa-texts.ts#L42) |
+| `mfa.useCode` | 已走 key | 用验证器的动态码 | 文字 | [mfa-texts.ts:43](../../apps/web/src/lib/mfa-texts.ts#L43) |
+| `mfa.recoveryLabel` | 已走 key | 恢复码 | 名称 | [mfa-texts.ts:44](../../apps/web/src/lib/mfa-texts.ts#L44) |
+| `mfa.confirm` | 已走 key | 确认 | 按钮 | [mfa-texts.ts:45](../../apps/web/src/lib/mfa-texts.ts#L45) |
+| `mfa.confirming` | 已走 key | 正在确认… | 文字 | [mfa-texts.ts:46](../../apps/web/src/lib/mfa-texts.ts#L46) |
+| `mfa.cancel` | 已走 key | 取消 | 按钮 | [mfa-texts.ts:47](../../apps/web/src/lib/mfa-texts.ts#L47) |
+| `mfa.enrollTitle` | 已走 key | 绑定验证器 | 标题 | [mfa-texts.ts:48](../../apps/web/src/lib/mfa-texts.ts#L48) |
+| `mfa.rebindTitle` | 已走 key | 绑定新的验证器 | 标题 | [mfa-texts.ts:49](../../apps/web/src/lib/mfa-texts.ts#L49) |
+| `mfa.codesTitle` | 已走 key | 恢复码 | 标题 | [mfa-texts.ts:50](../../apps/web/src/lib/mfa-texts.ts#L50) |
+| `mfa.done` | 已走 key | 完成 | 文字 | [mfa-texts.ts:51](../../apps/web/src/lib/mfa-texts.ts#L51) |
+| `mfa.toastEnabled` | 已走 key | 两步验证已开启，其他设备上的登录都已退出 | 文字 | [mfa-texts.ts:52](../../apps/web/src/lib/mfa-texts.ts#L52) |
+| `mfa.toastRebind` | 已走 key | 已换上新的验证器，其他设备上的登录都已退出 | 文字 | [mfa-texts.ts:53](../../apps/web/src/lib/mfa-texts.ts#L53) |
+| `mfa.toastDisabled` | 已走 key | 两步验证已关闭 | 文字 | [mfa-texts.ts:54](../../apps/web/src/lib/mfa-texts.ts#L54) |
+| `mfa.loadFailed` | 已走 key | 加载失败 | 提示 | [mfa-texts.ts:55](../../apps/web/src/lib/mfa-texts.ts#L55) |
+| `mfa.loadFailedHint` | 已走 key | 请检查网络后重试。 | 说明 | [mfa-texts.ts:56](../../apps/web/src/lib/mfa-texts.ts#L56) |
+| `mfa.retry` | 已走 key | 重试 | 文字 | [mfa-texts.ts:57](../../apps/web/src/lib/mfa-texts.ts#L57) |
+| `mfa.menuLabel` | 已走 key | 账号安全 | 名称 | [mfa-texts.ts:58](../../apps/web/src/lib/mfa-texts.ts#L58) |
+| `mfa.stepUpLabel` | 已走 key | 两步验证动态码 | 名称 | [mfa-texts.ts:61](../../apps/web/src/lib/mfa-texts.ts#L61) |
+| `mfa.payoutStepUpHint` | 已走 key | 改收款账户要再确认一次是你本人：输入验证器上现在的 6 位数字。 | 说明 | [mfa-texts.ts:62](../../apps/web/src/lib/mfa-texts.ts#L62) |
+| `mfa.payoutEnrollFirstTitle` | 已走 key | 提交收款账户之前，要先开启两步验证。 | 标题 | [mfa-texts.ts:63](../../apps/web/src/lib/mfa-texts.ts#L63) |
+| `mfa.payoutEnrollFirstBody` | 已走 key | 收款账户关系到打款，提交、修改都要输入一次验证器上的动态码；提交之后，你们所有账号登录都要两步验证。 | 文字 | [mfa-texts.ts:64](../../apps/web/src/lib/mfa-texts.ts#L64) |
+| `mfa.goEnroll` | 已走 key | 去开启两步验证 | 文字 | [mfa-texts.ts:65](../../apps/web/src/lib/mfa-texts.ts#L65) |
+| `mfa.passwordStepUpHint` | 已走 key | 这个账号开启了两步验证：改密码要再输入一次验证器上的动态码。 | 说明 | [mfa-texts.ts:66](../../apps/web/src/lib/mfa-texts.ts#L66) |
+| `mfa.stepUpUseRecovery` | 已走 key | 手机不在身边？用恢复码 | 文字 | [mfa-texts.ts:67](../../apps/web/src/lib/mfa-texts.ts#L67) |
+| `mfa.stepUpRecoveryHint` | 已走 key | 输入你保存的恢复码中的一个，用过就作废。 | 说明 | [mfa-texts.ts:68](../../apps/web/src/lib/mfa-texts.ts#L68) |
+| `mfa.accountsTitle` | 已走 key | 账号与两步验证 | 标题 | [mfa-texts.ts:71](../../apps/web/src/lib/mfa-texts.ts#L71) |
+| `mfa.accountsRequired` | 已走 key | 这家供应商已填收款账户，所有账号都必须开启两步验证；没开的下次登录会被要求先绑定。 | 提示 | [mfa-texts.ts:72](../../apps/web/src/lib/mfa-texts.ts#L72) |
+| `mfa.accountsOptional` | 已走 key | 这家供应商还没填收款账户，两步验证由各账号自愿开启。 | 文字 | [mfa-texts.ts:73](../../apps/web/src/lib/mfa-texts.ts#L73) |
+| `mfa.colName` | 已走 key | 姓名 | 名称 | [mfa-texts.ts:74](../../apps/web/src/lib/mfa-texts.ts#L74) |
+| `mfa.colEmail` | 已走 key | 邮箱 | 文字 | [mfa-texts.ts:75](../../apps/web/src/lib/mfa-texts.ts#L75) |
+| `mfa.colRole` | 已走 key | 角色 | 文字 | [mfa-texts.ts:76](../../apps/web/src/lib/mfa-texts.ts#L76) |
+| `mfa.colStatus` | 已走 key | 账号状态 | 文字 | [mfa-texts.ts:77](../../apps/web/src/lib/mfa-texts.ts#L77) |
+| `mfa.colMfa` | 已走 key | 两步验证 | 文字 | [mfa-texts.ts:78](../../apps/web/src/lib/mfa-texts.ts#L78) |
+| `mfa.colActions` | 已走 key | 操作 | 文字 | [mfa-texts.ts:79](../../apps/web/src/lib/mfa-texts.ts#L79) |
+| `mfa.mfaSince` | 已走 key | {date} 开启，剩 {n} 个恢复码 | 文字 | [mfa-texts.ts:80](../../apps/web/src/lib/mfa-texts.ts#L80) |
+| `mfa.resetButton` | 已走 key | 重置两步验证 | 按钮 | [mfa-texts.ts:81](../../apps/web/src/lib/mfa-texts.ts#L81) |
+| `mfa.resetTitle` | 已走 key | 重置「{name}」的两步验证 | 标题 | [mfa-texts.ts:82](../../apps/web/src/lib/mfa-texts.ts#L82) |
+| `mfa.resetBody` | 已走 key | 提交后由另一位有审核权限的同事批准。批准后他的两步验证立即清掉，已经登录着的也会退出；下次用密码登录时按需要重新绑定验证器。请先通过电话等方式确认提出要求的就是他本人。 | 文字 | [mfa-texts.ts:83](../../apps/web/src/lib/mfa-texts.ts#L83) |
+| `mfa.resetNote` | 已走 key | 说明（审核人看得到） | 说明 | [mfa-texts.ts:84](../../apps/web/src/lib/mfa-texts.ts#L84) |
+| `mfa.resetSubmit` | 已走 key | 提交审核 | 按钮 | [mfa-texts.ts:85](../../apps/web/src/lib/mfa-texts.ts#L85) |
+| `mfa.resetSubmitting` | 已走 key | 正在提交… | 文字 | [mfa-texts.ts:86](../../apps/web/src/lib/mfa-texts.ts#L86) |
+| `mfa.resetRequested` | 已走 key | 已提交审核，等另一位同事批准 | 文字 | [mfa-texts.ts:87](../../apps/web/src/lib/mfa-texts.ts#L87) |
+| `mfa.accountsEmpty` | 已走 key | 还没有账号 | 空状态 | [mfa-texts.ts:88](../../apps/web/src/lib/mfa-texts.ts#L88) |
+| `mfa.approvalKind` | 已走 key | 重置供应商账号的两步验证 | 文字 | [mfa-texts.ts:89](../../apps/web/src/lib/mfa-texts.ts#L89) |
+| `mfa.approvalNotice` | 已走 key | 批准后这个供应商账号的两步验证立即清掉，已经登录着的也会退出；下次用密码登录时按需要重新绑定。请先确认提出要求的就是他本人。 | 文字 | [mfa-texts.ts:90](../../apps/web/src/lib/mfa-texts.ts#L90) |
+| `mfa.approvalDiffLabel` | 已走 key | 两步验证 | 名称 | [mfa-texts.ts:91](../../apps/web/src/lib/mfa-texts.ts#L91) |
+| `mfa.approvalDiffBefore` | 已走 key | 已开启 | 文字 | [mfa-texts.ts:92](../../apps/web/src/lib/mfa-texts.ts#L92) |
+| `mfa.approvalDiffAfter` | 已走 key | 清掉（按需要重新绑定） | 文字 | [mfa-texts.ts:93](../../apps/web/src/lib/mfa-texts.ts#L93) |
+| `mfa.enrollmentRequiredError` | 已走 key | 这个操作要先开启两步验证：请先在「账号安全」里绑定验证器，再回来操作。 | 提示 | [mfa-texts.ts:94](../../apps/web/src/lib/mfa-texts.ts#L94) |
+| `mfa.requiredByTenantError` | 已走 key | 你们已经填了收款账户，所有账号都必须开启两步验证，不能关闭。 | 提示 | [mfa-texts.ts:95](../../apps/web/src/lib/mfa-texts.ts#L95) |
 
 ## 运营审核 no-show 时看的证据（no-show-evidence.ts）
 
@@ -1872,119 +1959,3 @@
 | `payment-errors.fba12280` | 写死 | 有效期不完整。请检查后再付。 | 文字 | [payment-errors.ts:52](../../apps/web/src/lib/payment-errors.ts#L52) |
 | `payment-errors.5305304f` | 写死 | 邮编不正确。请检查后再付。 | 文字 | [payment-errors.ts:55](../../apps/web/src/lib/payment-errors.ts#L55) |
 | `payment-errors.e14d01ac` | 写死 | 邮编不完整。请检查后再付。 | 文字 | [payment-errors.ts:56](../../apps/web/src/lib/payment-errors.ts#L56) |
-
-## 运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）
-
-用在：供应商后台 · 区域地图（运营后台也用）；运营后台 · 供应商（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 未覆盖需求；运营后台 · 账号安全和角色
-
-文件：`apps/web/src/lib/platform-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `platform-display.c44dbe95` | 写死 | {name}（测试） | 名称 | [platform-display.ts:10](../../apps/web/src/lib/platform-display.ts#L10) |
-| `platform-display.4471d26a` | 写死 | 测试供应商：只用于验收，不能上架、不参与官网和渠道比价（ADR 0077）。 | 文字 | [platform-display.ts:14](../../apps/web/src/lib/platform-display.ts#L14) |
-| `platform-display.cc94f5e6` | 写死 | 请填写邮箱 | 文字 | [platform-display.ts:20](../../apps/web/src/lib/platform-display.ts#L20) |
-| `platform-display.87a587fd` | 写死 | 这不是一个邮箱地址 | 文字 | [platform-display.ts:21](../../apps/web/src/lib/platform-display.ts#L21) |
-| `platform-display.3623cbfa` | 写死 | 请填写{what} | 文字 | [platform-display.ts:27](../../apps/web/src/lib/platform-display.ts#L27) |
-| `platform-display.d1dfbfe3` | 写死 | {what}最多 {NAME\_MAX} 个字 | 文字 | [platform-display.ts:28](../../apps/web/src/lib/platform-display.ts#L28) |
-| `platform-display.cbb7ab31` | 写死 | 请填写暂停原因 | 提示 | [platform-display.ts:32](../../apps/web/src/lib/platform-display.ts#L32) |
-| `platform-display.a6054e51` | 写死 | 原因最多 {REASON\_MAX} 个字 | 提示 | [platform-display.ts:33](../../apps/web/src/lib/platform-display.ts#L33) |
-| `platform-display.6dd5f13e` | 写死 | 待激活 | 名称 | [platform-display.ts:38](../../apps/web/src/lib/platform-display.ts#L38) |
-| `platform-display.53caa9ca` | 写死 | 在用 | 名称 | [platform-display.ts:39](../../apps/web/src/lib/platform-display.ts#L39) |
-| `platform-display.e2cdeaa4` | 写死 | 已停用 | 名称 | [platform-display.ts:40](../../apps/web/src/lib/platform-display.ts#L40) |
-| `platform-display.1f58a648` | 写死 | 什么都能做，包括管理平台员工、看审计日志。人数越少越好，但至少要有两个人，免得一个人忘了密码就没人能处理。 | 文字 | [platform-display.ts:45](../../apps/web/src/lib/platform-display.ts#L45) |
-| `platform-display.16c84a6f` | 写死 | 日常运营：管理供应商，处理订单和异常。 | 文字 | [platform-display.ts:46](../../apps/web/src/lib/platform-display.ts#L46) |
-| `platform-display.ed836636` | 写死 | 负责供应商入驻：新建供应商、邀请管理员、暂停和恢复。 | 文字 | [platform-display.ts:47](../../apps/web/src/lib/platform-display.ts#L47) |
-| `platform-display.c65b1633` | 写死 | 负责销售渠道和加价规则。 | 文字 | [platform-display.ts:48](../../apps/web/src/lib/platform-display.ts#L48) |
-| `platform-display.49cca03e` | 写死 | 处理订单、工单和投诉。 | 文字 | [platform-display.ts:49](../../apps/web/src/lib/platform-display.ts#L49) |
-| `platform-display.24a5f7b7` | 写死 | 负责对账、结算和付款。 | 文字 | [platform-display.ts:50](../../apps/web/src/lib/platform-display.ts#L50) |
-| `platform-display.af026d6d` | 写死 | 负责价格和下单的风险规则。 | 文字 | [platform-display.ts:51](../../apps/web/src/lib/platform-display.ts#L51) |
-| `platform-display.e85f5a3f` | 写死 | 维护城市、机场、车站、车型组、附加服务。 | 文字 | [platform-display.ts:52](../../apps/web/src/lib/platform-display.ts#L52) |
-| `platform-display.432c98d0` | 写死 | 负责连接器和系统配置，可以看系统状态。 | 文字 | [platform-display.ts:53](../../apps/web/src/lib/platform-display.ts#L53) |
-| `platform-display.5d56c9a2` | 写死 | 只能看，不能改。 | 文字 | [platform-display.ts:54](../../apps/web/src/lib/platform-display.ts#L54) |
-| `platform-display.063de7ae` | 写死 | 看供应商 | 文字 | [platform-display.ts:62](../../apps/web/src/lib/platform-display.ts#L62) |
-| `platform-display.f54867fe` | 写死 | 新建供应商、邀请管理员 | 文字 | [platform-display.ts:63](../../apps/web/src/lib/platform-display.ts#L63) |
-| `platform-display.76c5b82a` | 写死 | 改供应商的名称和企业信息 | 文字 | [platform-display.ts:64](../../apps/web/src/lib/platform-display.ts#L64) |
-| `platform-display.e0b0b5c5` | 写死 | 签约、开始试运营、暂停和恢复供应商（暂停、清退要另一位同事审核） | 文字 | [platform-display.ts:65](../../apps/web/src/lib/platform-display.ts#L65) |
-| `platform-display.0d2576c5` | 写死 | 审核资质、发起合同新版本、处理供应商改名称和登记号的申请 | 文字 | [platform-display.ts:66](../../apps/web/src/lib/platform-display.ts#L66) |
-| `platform-display.ac03005e` | 写死 | 审核同事发起的供应商暂停、清退、合同和资料修改（另一位同事审核） | 文字 | [platform-display.ts:67](../../apps/web/src/lib/platform-display.ts#L67) |
-| `platform-display.6af9ab07` | 写死 | 查看供应商的商品和价格 | 文字 | [platform-display.ts:68](../../apps/web/src/lib/platform-display.ts#L68) |
-| `platform-display.e993b8ea` | 写死 | 报价试算 | 文字 | [platform-display.ts:69](../../apps/web/src/lib/platform-display.ts#L69) |
-| `platform-display.7843db97` | 写死 | 看未覆盖需求（客人询价一家都报不出价的地方） | 文字 | [platform-display.ts:70](../../apps/web/src/lib/platform-display.ts#L70) |
-| `platform-display.e2798e39` | 写死 | 看主数据 | 文字 | [platform-display.ts:71](../../apps/web/src/lib/platform-display.ts#L71) |
-| `platform-display.c2d497c5` | 写死 | 维护主数据 | 文字 | [platform-display.ts:72](../../apps/web/src/lib/platform-display.ts#L72) |
-| `platform-display.769c34cb` | 写死 | 管理汇率（立即拉取、确认或放弃变动过大的汇率，发起人工锁定和解锁） | 文字 | [platform-display.ts:73](../../apps/web/src/lib/platform-display.ts#L73) |
-| `platform-display.ade773c1` | 写死 | 审核汇率的人工锁定和解锁 | 文字 | [platform-display.ts:74](../../apps/web/src/lib/platform-display.ts#L74) |
-| `platform-display.0860d5bb` | 写死 | 看渠道 | 文字 | [platform-display.ts:75](../../apps/web/src/lib/platform-display.ts#L75) |
-| `platform-display.ecbf2f05` | 写死 | 管理渠道和加价规则（改加价、停用渠道要另一位同事审核） | 文字 | [platform-display.ts:76](../../apps/web/src/lib/platform-display.ts#L76) |
-| `platform-display.1925be2e` | 写死 | 审核渠道的改动 | 文字 | [platform-display.ts:77](../../apps/web/src/lib/platform-display.ts#L77) |
-| `platform-display.5654ebc9` | 写死 | 看待审核的改动 | 文字 | [platform-display.ts:78](../../apps/web/src/lib/platform-display.ts#L78) |
-| `platform-display.b0546a29` | 写死 | 看订单 | 文字 | [platform-display.ts:79](../../apps/web/src/lib/platform-display.ts#L79) |
-| `platform-display.6c8d3518` | 写死 | 手动重推给供应商的 Webhook | 文字 | [platform-display.ts:80](../../apps/web/src/lib/platform-display.ts#L80) |
-| `platform-display.73eba78e` | 写死 | 代客人取消和改单、审核事后加收 | 文字 | [platform-display.ts:81](../../apps/web/src/lib/platform-display.ts#L81) |
-| `platform-display.e171f93f` | 写死 | 代供应商回传履约（接到客人、完成要另一位同事审核） | 文字 | [platform-display.ts:82](../../apps/web/src/lib/platform-display.ts#L82) |
-| `platform-display.2b9e57fa` | 写死 | 审核代传的接到客人和完成 | 文字 | [platform-display.ts:83](../../apps/web/src/lib/platform-display.ts#L83) |
-| `platform-display.e32134a9` | 写死 | 代供应商同意或拒绝客人的修改申请（要写原因，有审计） | 文字 | [platform-display.ts:84](../../apps/web/src/lib/platform-display.ts#L84) |
-| `platform-display.b02358cc` | 写死 | 核实客人身份后重发官网订单链接（发到新邮箱要另一位同事审核） | 文字 | [platform-display.ts:85](../../apps/web/src/lib/platform-display.ts#L85) |
-| `platform-display.fc68cb2c` | 写死 | 审核把订单链接发到新邮箱、代客人改乘客邮箱 | 文字 | [platform-display.ts:86](../../apps/web/src/lib/platform-display.ts#L86) |
-| `platform-display.cb1f54ca` | 写死 | 处理退款和扣款的异常、审核多退给客人的取消 | 文字 | [platform-display.ts:87](../../apps/web/src/lib/platform-display.ts#L87) |
-| `platform-display.7c33ac7f` | 写死 | 修改平台取消政策（要另一位同事审核） | 文字 | [platform-display.ts:88](../../apps/web/src/lib/platform-display.ts#L88) |
-| `platform-display.1db3bff9` | 写死 | 审核平台取消政策的修改 | 文字 | [platform-display.ts:89](../../apps/web/src/lib/platform-display.ts#L89) |
-| `platform-display.055f3491` | 写死 | 发起救援改派、给候选供应商发救援单、认定不可抗力 | 文字 | [platform-display.ts:90](../../apps/web/src/lib/platform-display.ts#L90) |
-| `platform-display.d0a14f2c` | 写死 | 审核人工指定的救援供应商 | 文字 | [platform-display.ts:91](../../apps/web/src/lib/platform-display.ts#L91) |
-| `platform-display.ddd60bf8` | 写死 | 认领和关闭订单异常 | 文字 | [platform-display.ts:92](../../apps/web/src/lib/platform-display.ts#L92) |
-| `platform-display.dacb6c41` | 写死 | 看工单 | 文字 | [platform-display.ts:93](../../apps/web/src/lib/platform-display.ts#L93) |
-| `platform-display.32c6f074` | 写死 | 处理工单（征求供应商意见、判定和赔付；赔付达到阈值要另一位同事审核） | 文字 | [platform-display.ts:94](../../apps/web/src/lib/platform-display.ts#L94) |
-| `platform-display.46e6562a` | 写死 | 审核超过阈值的工单判定 | 文字 | [platform-display.ts:95](../../apps/web/src/lib/platform-display.ts#L95) |
-| `platform-display.c6a7a2c1` | 写死 | 修改客人赔付表（要另一位同事审核） | 文字 | [platform-display.ts:96](../../apps/web/src/lib/platform-display.ts#L96) |
-| `platform-display.f54ca80e` | 写死 | 审核客人赔付表的修改 | 文字 | [platform-display.ts:97](../../apps/web/src/lib/platform-display.ts#L97) |
-| `platform-display.4a833013` | 写死 | 看平台员工 | 文字 | [platform-display.ts:98](../../apps/web/src/lib/platform-display.ts#L98) |
-| `platform-display.bab77cc8` | 写死 | 管理平台员工 | 文字 | [platform-display.ts:99](../../apps/web/src/lib/platform-display.ts#L99) |
-| `platform-display.3238bf40` | 写死 | 看审计日志 | 文字 | [platform-display.ts:100](../../apps/web/src/lib/platform-display.ts#L100) |
-| `platform-display.f53505a5` | 写死 | 看系统状态 | 文字 | [platform-display.ts:101](../../apps/web/src/lib/platform-display.ts#L101) |
-| `platform-display.d54c19b0` | 写死 | 管理第三方密钥（在后台填写、更换、清空和测试谷歌地图、Stripe 的密钥） | 文字 | [platform-display.ts:102](../../apps/web/src/lib/platform-display.ts#L102) |
-| `platform-display.4aa89762` | 写死 | 看角色 | 文字 | [platform-display.ts:103](../../apps/web/src/lib/platform-display.ts#L103) |
-| `platform-display.f5596a7e` | 写死 | 新建角色、发起角色的修改（要另一位超级管理员审核） | 文字 | [platform-display.ts:104](../../apps/web/src/lib/platform-display.ts#L104) |
-| `platform-display.4f54702a` | 写死 | 审核角色的修改 | 文字 | [platform-display.ts:105](../../apps/web/src/lib/platform-display.ts#L105) |
-| `platform-display.36a1b371` | 写死 | 看供应商账单和付款批次 | 文字 | [platform-display.ts:106](../../apps/web/src/lib/platform-display.ts#L106) |
-| `platform-display.b01c742f` | 写死 | 出账、答复供应商的异议、作废重出、发起付款（要另一位同事审核）、锁定付款批次 | 文字 | [platform-display.ts:107](../../apps/web/src/lib/platform-display.ts#L107) |
-| `platform-display.d716a2b0` | 写死 | 审核付款给供应商 | 文字 | [platform-display.ts:108](../../apps/web/src/lib/platform-display.ts#L108) |
-| `platform-display.997f90b7` | 写死 | 看通知记录和通知模板 | 文字 | [platform-display.ts:109](../../apps/web/src/lib/platform-display.ts#L109) |
-| `platform-display.c351d6d2` | 写死 | 手动重试发送失败的通知 | 文字 | [platform-display.ts:110](../../apps/web/src/lib/platform-display.ts#L110) |
-| `platform-display.c7bcb45e` | 写死 | 看客人留下联系方式的人工报价申请（打开详情看联系方式，有审计） | 文字 | [platform-display.ts:111](../../apps/web/src/lib/platform-display.ts#L111) |
-| `platform-display.d1efb10d` | 写死 | 跟进人工报价申请（指派、改状态、写备注） | 文字 | [platform-display.ts:112](../../apps/web/src/lib/platform-display.ts#L112) |
-| `platform-display.deb3bcf6` | 写死 | 看官网设置 | 文字 | [platform-display.ts:113](../../apps/web/src/lib/platform-display.ts#L113) |
-| `platform-display.d4582b06` | 写死 | 修改官网设置（客服 WhatsApp 号码） | 文字 | [platform-display.ts:114](../../apps/web/src/lib/platform-display.ts#L114) |
-| `platform-display.be714a18` | 写死 | 看嵌入组件（嵌入码和域名白名单） | 文字 | [platform-display.ts:115](../../apps/web/src/lib/platform-display.ts#L115) |
-| `platform-display.f83da62a` | 写死 | 管理嵌入组件（生成嵌入码、改域名白名单、停用） | 文字 | [platform-display.ts:116](../../apps/web/src/lib/platform-display.ts#L116) |
-| `platform-display.31438f26` | 写死 | 管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核） | 文字 | [platform-display.ts:134](../../apps/web/src/lib/platform-display.ts#L134) |
-| `platform-display.2148b7b1` | 写死 | 系统不接受这个邮箱地址。请核对有没有写错：@ 前面只能是英文字母、数字和常见符号，@ 后面要是完整的域名（如 example.com）。 | 文字 | [platform-display.ts:168](../../apps/web/src/lib/platform-display.ts#L168) |
-
-## 两个后台（portal.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/portal.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `portal.8a69ee33` | 写死 | 供应商后台 | 名称 | [portal.ts:28](../../apps/web/src/lib/portal.ts#L28) |
-| `portal.2e4d0678` | 写死 | 平台管理员请从此登录 | 名称 | [portal.ts:37](../../apps/web/src/lib/portal.ts#L37) |
-| `portal.e2312e4d` | 写死 | 运营后台 | 名称 | [portal.ts:41](../../apps/web/src/lib/portal.ts#L41) |
-| `portal.933bebf5` | 写死 | 我是供应商，去供应商后台登录 | 名称 | [portal.ts:50](../../apps/web/src/lib/portal.ts#L50) |
-
-## 价格日历的月份、格子和选日期（price-calendar.ts）
-
-用在：供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 报价试算
-
-文件：`apps/web/src/lib/price-calendar.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `price-calendar.649d483e` | 写死 | {…} 年 {…} 月 | 标题 | [price-calendar.ts:50](../../apps/web/src/lib/price-calendar.ts#L50) |
-| `price-calendar.7d634b5c` | 写死 | {…} 月 {…} 日{…} | 文字 | [price-calendar.ts:59](../../apps/web/src/lib/price-calendar.ts#L59) |
-| `price-calendar.ba163597` | 写死 | 止 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.e025cc45` | 写死 | 起 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.7f5b8270` | 写死 | 调完和基础价一样 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.afce6369` | 写死 | 上调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.ff615c66` | 写死 | 下调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |

@@ -210,7 +210,10 @@ const ROLE_GRANTS: Readonly<Record<string, Readonly<Record<string, string[]>>>> 
     tenant_profiles: ["INSERT", "SELECT", "UPDATE"],
     tenant_roles: ["SELECT"],
     tenant_score_daily: ["SELECT"],
-    tenant_sessions: ["DELETE", "INSERT", "SELECT"],
+    // 完成两步验证时把会话从「待验证」改成「已验证」（触发器只放行这一种改法，ADR 0111）
+    tenant_sessions: ["DELETE", "INSERT", "SELECT", "UPDATE"],
+    // 两步验证的恢复码（ADR 0111）：整组替换、用掉时记时间
+    tenant_recovery_codes: ["DELETE", "INSERT", "SELECT", "UPDATE"],
     tenant_status_events: ["SELECT"],
     tenant_users: ["INSERT", "SELECT", "UPDATE"],
     tenants: ["SELECT"],
@@ -392,6 +395,8 @@ const ROLE_GRANTS: Readonly<Record<string, Readonly<Record<string, string[]>>>> 
     tenant_profiles: ["INSERT", "SELECT", "UPDATE"],
     tenant_score_daily: ["INSERT", "SELECT", "UPDATE"],
     tenant_status_events: ["INSERT", "SELECT"],
+    // 重置供应商账号的两步验证时作废整组恢复码；运营后台数剩几个（ADR 0111）
+    tenant_recovery_codes: ["DELETE", "SELECT"],
     tenant_users: ["INSERT", "SELECT", "UPDATE"],
     tenants: ["INSERT", "SELECT", "UPDATE"],
     // 赔付表（ADR 0034）：批准时追加新版本，不改不删
@@ -428,6 +433,8 @@ interface PolicyShape {
 const CROSS_TENANT_POLICIES: Readonly<Record<string, PolicyShape>> = {
   "tenants.tenants_platform": { roles: [PLATFORM_DB_ROLE], cmd: "*", using: "true", check: "true" },
   "tenant_users.tenant_users_platform": { roles: [PLATFORM_DB_ROLE], cmd: "*", using: "true", check: "true" },
+  // 重置供应商账号的两步验证（ADR 0111）
+  "tenant_recovery_codes.tenant_recovery_codes_platform": { roles: [PLATFORM_DB_ROLE], cmd: "*", using: "true", check: "true" },
   "audit_logs.audit_logs_platform_read": { roles: [PLATFORM_DB_ROLE], cmd: "r", using: "true", check: null },
   "products.products_platform_read": { roles: [PLATFORM_DB_ROLE], cmd: "r", using: "true", check: null },
   "product_vehicle_groups.product_vehicle_groups_platform_read": { roles: [PLATFORM_DB_ROLE], cmd: "r", using: "true", check: null },

@@ -46,13 +46,18 @@ function accountInput(number: string, over: Record<string, unknown> = {}): Recor
     swift_bic: "fakejpjt",
     account_kind: "account",
     account_number: number,
-    current_password: TEST_PASSWORD,
     ...over,
   };
 }
 
+/** 提交收款账户要当场输入一次两步验证的动态码（ADR 0111）：没绑定的先绑定。 */
+async function withCode(who: TenantFixture, token: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+  return { ...body, code: await api.tenantStepUpCode(who.adminEmail, token) };
+}
+
 async function submit(who: TenantFixture, body: Record<string, unknown>): Promise<any> {
-  const res = await api.call("POST", "/tenant/v1/payout-accounts", { token: await admin(who), body });
+  const token = await admin(who);
+  const res = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: await withCode(who, token, body) });
   assert.equal(res.status, 201, res.text);
   assertMatchesOpenApi("POST", "/tenant/v1/payout-accounts", res);
   return res.body.account;
@@ -75,17 +80,22 @@ const FAKE_ACCOUNT_A = "0012349876";
 const FAKE_BBAN = "FAKE00000000000001";
 const FAKE_IBAN = `GB${ibanCheckDigits("GB", FAKE_BBAN)}${FAKE_BBAN}`;
 
-test("提交账户：校验不过逐项说明且不回显账号；密码错、非管理员不行；只返回末 4 位，库里只有密文", async () => {
+test("提交账户：校验不过逐项说明且不回显账号；动态码错、非管理员不行；只返回末 4 位，库里只有密文", async () => {
   const token = await admin(m.a);
+  const noCode = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput(FAKE_ACCOUNT_A) });
+  assert.deepEqual([noCode.status, noCode.body.error.code], [403, "MFA_ENROLLMENT_REQUIRED"], "没绑定两步验证的先绑定");
   const bad = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput("GB00SECRETVALUE", { account_kind: "iban", beneficiary_name: "甲车队", swift_bic: "NOPE" }) });
   assert.equal(bad.status, 400);
   assert.deepEqual(bad.body.error.details.issues.map((issue: any) => [issue.path, issue.reason]), [["/beneficiary_name", "CHARSET"], ["/swift_bic", "SWIFT_BIC_INVALID"], ["/account_number", "IBAN_INVALID"]]);
   assert.ok(!bad.text.includes("SECRETVALUE"), "错误信息不回显账号");
 
-  const wrong = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput(FAKE_ACCOUNT_A, { current_password: "not-the-password" }) });
-  assert.deepEqual([wrong.status, wrong.body.error.code], [400, "CURRENT_PASSWORD_INCORRECT"]);
+  await api.tenantStepUpCode(m.a.adminEmail, token);
+  const missing = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput(FAKE_ACCOUNT_A) });
+  assert.deepEqual([missing.status, missing.body.error.code], [400, "MFA_CODE_REQUIRED"], "绑定过的要输动态码");
+  const wrong = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput(FAKE_ACCOUNT_A, { code: "000000" }) });
+  assert.deepEqual([wrong.status, wrong.body.error.code], [400, "MFA_CODE_INVALID"]);
 
-  const finance = await addTenantUser(api, m.a.adminToken, "fin-a@a.test", "finance");
+  const finance = await addTenantUser(api, token, "fin-a@a.test", "finance");
   assert.equal((await api.call("POST", "/tenant/v1/payout-accounts", { token: finance.token, body: accountInput(FAKE_ACCOUNT_A) })).status, 403, "只有管理员能提交");
   assert.equal((await api.call("GET", "/tenant/v1/payout-accounts", { token: finance.token })).status, 200, "财务能看");
 
@@ -101,10 +111,11 @@ test("提交账户：校验不过逐项说明且不回显账号；密码错、�
   assert.ok(!stored.rows[0].account_sealed.includes(FAKE_ACCOUNT_A));
   assert.equal(stored.rows[0].account_last4, "9876");
 
-  const dup = await api.call("POST", "/tenant/v1/payout-accounts", { token, body: accountInput("11112222") });
+  const again = await admin(m.a);
+  const dup = await api.call("POST", "/tenant/v1/payout-accounts", { token: again, body: await withCode(m.a, again, accountInput("11112222")) });
   assert.deepEqual([dup.status, dup.body.error.code], [409, "PAYOUT_ACCOUNT_PENDING_EXISTS"]);
 
-  const list = await api.call("GET", "/tenant/v1/payout-accounts", { token });
+  const list = await api.call("GET", "/tenant/v1/payout-accounts", { token: again });
   assert.equal(list.status, 200);
   assertMatchesOpenApi("GET", "/tenant/v1/payout-accounts", list);
   assert.ok(!list.text.includes(FAKE_ACCOUNT_A) && !list.text.includes("v1."));

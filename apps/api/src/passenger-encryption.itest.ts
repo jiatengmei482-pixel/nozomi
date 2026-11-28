@@ -510,7 +510,8 @@ test("换主密钥（ADR 0106，多密钥读取）：明文已清、只有密文
   const owner = await tenantOfOrder(order.id);
   await subscribe(owner);
   const tenantId = m[owner].tenantId;
-  const payout = await ok(api.call("POST", "/tenant/v1/payout-accounts", { token: await tenantLogin(api, m[owner].adminEmail), body: { currency: "JPY", beneficiary_name: "Fictional Transport KK", beneficiary_address: "1-1 Example Dori, Testville", bank_name: "Fictional Bank", bank_address: "2 Sample Street, Testville", swift_bic: "fakejpjt", account_kind: "account", account_number: "99887766554433", current_password: TEST_PASSWORD } }), 201);
+  const payoutToken = await tenantLogin(api, m[owner].adminEmail);
+  const payout = await ok(api.call("POST", "/tenant/v1/payout-accounts", { token: payoutToken, body: { currency: "JPY", beneficiary_name: "Fictional Transport KK", beneficiary_address: "1-1 Example Dori, Testville", bank_name: "Fictional Bank", bank_address: "2 Sample Street, Testville", swift_bic: "fakejpjt", account_kind: "account", account_number: "99887766554433", code: await api.tenantStepUpCode(m[owner].adminEmail, payoutToken) } }), 201);
   const quoteId = randomUUID();
   const quoteEmail = `rotation.${randomUUID().slice(0, 8)}@example.test`;
   const oldCrypto = useCrypto(RETIRED);

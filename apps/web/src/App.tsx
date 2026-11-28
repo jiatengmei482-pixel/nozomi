@@ -46,6 +46,7 @@ import { TENANT_TICKETS_PAGE, TENANT_TICKET_NEW_PATH } from "./lib/order-center-
 import { TENANT_STATEMENTS_PAGE } from "./lib/billing-display.ts";
 import { TENANT_PAYOUT_ACCOUNTS_PAGE } from "./lib/bank-file-display.ts";
 import { TenantPayoutAccountsPage } from "./pages/statements/TenantPayoutAccountsPage.tsx";
+import { TENANT_ACCOUNT_SECURITY_PATH, TenantAccountSecurityPage } from "./pages/TenantAccountSecurityPage.tsx";
 import { TenantTicketDetailPage, TenantTicketListPage, TenantTicketNewPage } from "./pages/tickets/TenantTicketPages.tsx";
 import { TenantStatementDetailPage, TenantStatementListPage } from "./pages/statements/TenantStatementPages.tsx";
 import { Skeleton } from "./components/States.tsx";
@@ -98,6 +99,7 @@ function portalRoutes(portal: Portal) {
             <Route path={TENANT_STATEMENTS_PAGE} element={<TenantStatementListPage />} />
             <Route path={TENANT_PAYOUT_ACCOUNTS_PAGE} element={<TenantPayoutAccountsPage />} />
             <Route path={`${TENANT_STATEMENTS_PAGE}/:id`} element={<TenantStatementDetailPage />} />
+            <Route path={TENANT_ACCOUNT_SECURITY_PATH} element={<TenantAccountSecurityPage />} />
           </>
         )}
         <Route path={paths.changePassword} element={<ChangePasswordPage />} />
