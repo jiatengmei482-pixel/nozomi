@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PlatformSessionPurpose, tenantMfaRequired, tenantSecondFactorState, tenantSessionRefusal, tenantStepUp } from "./second-factor.ts";
+import { type PlatformSessionPurpose, tenantLoginSecondFactor, tenantMfaRequired, tenantSecondFactorState, tenantSessionRefusal, tenantStepUp } from "./second-factor.ts";
 
 test("供应商账号会话的两步验证状态：绑定过的每次都要验证；没绑定时看供应商强不强制", () => {
   assert.equal(tenantSecondFactorState(true, true, true), "verified");
@@ -9,6 +9,9 @@ test("供应商账号会话的两步验证状态：绑定过的每次都要验�
   assert.equal(tenantSecondFactorState(false, true, true), "verify_required");
   assert.equal(tenantSecondFactorState(false, false, true), "enrollment_required");
   assert.equal(tenantSecondFactorState(false, false, false), "not_enrolled");
+  assert.equal(tenantLoginSecondFactor(true, false), "verify_required");
+  assert.equal(tenantLoginSecondFactor(false, true), "enrollment_required");
+  assert.equal(tenantLoginSecondFactor(false, false), "not_enrolled");
 });
 
 test("供应商账号的放行表：not_enrolled 等同已通过，待验证 / 待绑定只放行查看自己和两步验证本身", () => {

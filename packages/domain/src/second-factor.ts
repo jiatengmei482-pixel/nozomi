@@ -55,7 +55,11 @@ export const ENROLLMENT_TTL_MS = 15 * 60 * 1000;
 export type TenantSecondFactorState = SecondFactorState | "not_enrolled";
 
 export function tenantSecondFactorState(sessionVerified: boolean, enrolled: boolean, required: boolean): TenantSecondFactorState {
-  if (sessionVerified) return "verified";
+  return sessionVerified ? "verified" : tenantLoginSecondFactor(enrolled, required);
+}
+
+/** 刚登录（会话还没验证）时的状态：绑定过的输动态码；没绑定的看供应商强不强制。 */
+export function tenantLoginSecondFactor(enrolled: boolean, required: boolean): Exclude<TenantSecondFactorState, "verified"> {
   if (enrolled) return "verify_required";
   return required ? "enrollment_required" : "not_enrolled";
 }

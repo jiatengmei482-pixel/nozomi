@@ -14,6 +14,7 @@ import {
   maskLoginEmail,
   tenantReadOnly,
   tenantRoleCan,
+  tenantLoginSecondFactor,
   tenantSecondFactorState,
   tenantSessionRefusal,
 } from "@nozomi/domain";
@@ -175,8 +176,7 @@ async function openTenantSession(
     const locked = await lockTenantUser(db, tenantId, account.id);
     if (!locked || locked.user.status !== "active" || !stillValid(locked)) return null;
     // 要做两步验证的会话（账号绑定过，或供应商强制）先是「待验证」的：15 分钟内完成才延长到令牌的 8 小时（ADR 0111，同平台 ADR 0030）
-    const secondFactor = tenantSecondFactorState(false, locked.totpSecret !== null, await tenantMfaEnforced(db, tenantId));
-    if (secondFactor === "verified") return null;
+    const secondFactor = tenantLoginSecondFactor(locked.totpSecret !== null, await tenantMfaEnforced(db, tenantId));
     await insertTenantSession(db, tenantId, {
       id: session.sessionId,
       tenantId,
