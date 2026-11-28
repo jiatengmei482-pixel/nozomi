@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import type { ExistingAirportNames } from "./geonames-airports.ts";
-import { REVIEWED_AIRPORT_NAMES_SOURCE, planReviewedAirportNames, readReviewedAirportNames } from "./reviewed-airport-names.ts";
+import { REVIEWED_AIRPORT_NAMES_SOURCE, type ReviewedAirportName, planReviewedAirportNames, readReviewedAirportNames } from "./reviewed-airport-names.ts";
 
 const airport = (overrides: Partial<ExistingAirportNames>): ExistingAirportNames => ({
   id: "id-" + (overrides.code ?? "HND"),
@@ -17,11 +17,18 @@ const airport = (overrides: Partial<ExistingAirportNames>): ExistingAirportNames
 });
 
 const table = (airports: unknown[]): unknown => ({ airports });
+const entry = (code: string, country: string, names: ReviewedAirportName["names"], replaces: ReviewedAirportName["replaces"] = {}): ReviewedAirportName => ({
+  code,
+  country,
+  names,
+  sources: Object.fromEntries(Object.keys(names).map((language) => [language, "x"])),
+  replaces,
+});
 
 test("读核对表：合格的原样读出", () => {
   const { entries, issues } = readReviewedAirportNames(table([{ code: "HND", country: "JP", names: { zh: "东京国际机场" }, sources: { zh: "GeoNames 繁体转简体" } }]));
   assert.deepEqual(issues, []);
-  assert.deepEqual(entries, [{ code: "HND", country: "JP", names: { zh: "东京国际机场" }, sources: { zh: "GeoNames 繁体转简体" } }]);
+  assert.deepEqual(entries, [{ code: "HND", country: "JP", names: { zh: "东京国际机场" }, sources: { zh: "GeoNames 繁体转简体" }, replaces: {} }]);
 });
 
 test("读核对表：有一条不合格整张不用，问题全列出来", () => {
@@ -35,6 +42,7 @@ test("读核对表：有一条不合格整张不用，问题全列出来", () =>
       { code: "NGO", country: "JP", names: { zh: " 中部国际机场" }, sources: { zh: "x" } },
       { code: "NGO", country: "JP", names: { zh: "中部国际机场" }, sources: { zh: "x" } },
       { code: "CTS", country: "Japan", names: { zh: "新千岁机场" }, sources: { zh: "x" } },
+      { code: "KKJ", country: "JP", names: { ja: "北九州空港" }, sources: { ja: "x" }, replaces: { ja: "北九州空港", zh: "小仓机场" } },
     ]),
   );
   assert.deepEqual(entries, []);
@@ -52,6 +60,8 @@ test("读核对表：有一条不合格整张不用，问题全列出来", () =>
       [6, "NOTHING_TO_FILL"],
       [7, "DUPLICATE"],
       [8, "COUNTRY_FORMAT"],
+      [9, "REPLACE_FORMAT"],
+      [9, "REPLACE_FORMAT"],
     ],
   );
   assert.deepEqual(issues[0], { index: 1, code: "ICN", problem: "NOT_SIMPLIFIED", language: "zh", text: "仁川國際機場", chars: "國際機場" });
@@ -62,9 +72,9 @@ test("只填空着的语言：已有的不改、不同的列出来；来源记�
   const plan = planReviewedAirportNames(
     [airport({}), airport({ code: "NRT", name: { en: "Narita", ja: "成田国際空港", zh: "成田国际机场" } }), airport({ code: "KIX", name: { en: "Kansai", zh: "关西机场" } })],
     [
-      { code: "HND", country: "JP", names: { zh: "东京国际机场", ja: "羽田空港" }, sources: { zh: "转简体", ja: "维基数据" } },
-      { code: "NRT", country: "JP", names: { zh: "成田国际机场" }, sources: { zh: "维基数据" } },
-      { code: "KIX", country: "JP", names: { zh: "关西国际机场", ja: "関西国際空港" }, sources: { zh: "维基数据", ja: "维基数据" } },
+      { code: "HND", country: "JP", names: { zh: "东京国际机场", ja: "羽田空港" }, sources: { zh: "转简体", ja: "维基数据" }, replaces: {} },
+      entry("NRT", "JP", { zh: "成田国际机场" }),
+      entry("KIX", "JP", { zh: "关西国际机场", ja: "関西国際空港" }),
     ],
     ["JP"],
   );
@@ -89,9 +99,9 @@ test("平台删掉的不补回去；库里没有的、别的国家的、国家�
     airport({ code: "ICN", countryCode: "JP", name: { en: "Incheon" } }),
   ];
   const entries = [
-    { code: "HND", country: "JP", names: { zh: "东京国际机场" }, sources: { zh: "x" } },
-    { code: "ICN", country: "KR", names: { zh: "仁川国际机场" }, sources: { zh: "x" } },
-    { code: "XXX", country: "JP", names: { zh: "不存在机场" }, sources: { zh: "x" } },
+    entry("HND", "JP", { zh: "东京国际机场" }),
+    entry("ICN", "KR", { zh: "仁川国际机场" }),
+    entry("XXX", "JP", { zh: "不存在机场" }),
   ];
   const plan = planReviewedAirportNames(existing, entries, ["JP", "KR"]);
   assert.deepEqual(plan.keptCleared, [{ code: "HND", language: "zh", incoming: "东京国际机场" }]);
@@ -108,6 +118,28 @@ test("平台删掉的不补回去；库里没有的、别的国家的、国家�
   const second = planReviewedAirportNames(after, entries, ["JP"]);
   assert.deepEqual(second.fills, []);
   assert.deepEqual(second.unchanged, ["HND"]);
+});
+
+test("修正：库里恰好还是写明的错名才改，平台改过的不动；改完再运行没事做", () => {
+  const existing = [
+    airport({ code: "KKJ", name: { en: "Kitakyushu", ja: "小倉空港", zh: "北九州机场" } }),
+    airport({ code: "TKS", name: { en: "Tokushima", ja: "徳島空港", zh: "德岛飞行场" } }),
+  ];
+  const entries = [entry("KKJ", "JP", { ja: "北九州空港", zh: "北九州机场" }, { ja: "小倉空港" }), entry("TKS", "JP", { ja: "徳島阿波おどり空港", zh: "德岛机场" }, { ja: "徳島飛行場", zh: "德岛飞行场" })];
+  const plan = planReviewedAirportNames(existing, entries, ["JP"]);
+  assert.deepEqual(
+    plan.fills.map((fill) => [fill.code, fill.languages, fill.corrected, fill.after]),
+    [
+      ["KKJ", ["ja"], ["ja"], { en: "Kitakyushu", ja: "北九州空港", zh: "北九州机场" }],
+      ["TKS", ["zh"], ["zh"], { en: "Tokushima", ja: "徳島空港", zh: "德岛机场" }],
+    ],
+  );
+  assert.deepEqual(plan.fills[0]?.nameSources, { ja: { source: REVIEWED_AIRPORT_NAMES_SOURCE, ref: "x", text: "北九州空港" } });
+  assert.deepEqual(plan.keptFilled, [{ code: "TKS", language: "ja", current: "徳島空港", incoming: "徳島阿波おどり空港" }]);
+  const after = plan.fills.map((fill) => airport({ code: fill.code, name: fill.after, nameSources: fill.nameSources }));
+  const second = planReviewedAirportNames(after, entries, ["JP"]);
+  assert.deepEqual(second.fills, []);
+  assert.deepEqual(second.unchanged, ["KKJ", "TKS"]);
 });
 
 test("仓库里的核对表合格：每条有来源、简体名没有繁体字形、业主确认的 21 个都在", async () => {

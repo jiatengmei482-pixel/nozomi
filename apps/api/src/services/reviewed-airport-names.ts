@@ -48,7 +48,7 @@ export function importReviewedAirportNames(pool: Pool, entries: readonly Reviewe
         resourceId: fill.id,
         action: "update",
         before: { name: fill.before },
-        after: { name: fill.after, name_source: { source: REVIEWED_AIRPORT_NAMES_SOURCE, refs: fill.refs, languages: fill.languages } },
+        after: { name: fill.after, name_source: { source: REVIEWED_AIRPORT_NAMES_SOURCE, refs: fill.refs, languages: fill.languages, corrected: fill.corrected } },
       });
     }
     plan.fills = applied;
