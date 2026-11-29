@@ -3095,6 +3095,181 @@ paths:
                 $ref: "#/components/schemas/City"
         "404":
           $ref: "#/components/responses/ResourceNotFound"
+  /platform/v1/functional-areas:
+    get:
+      tags: [ 主数据 ]
+      operationId: listFunctionalAreas
+      summary: 功能区域列表（M12-08）
+      description: |
+        需要操作 `master_data.read`。运营后台在地图上画的区域（航站楼 / 上车区 / 其他），按最近修改排，最多 500 个（更多时 `truncated` 为 true）。
+        `status` 默认全部；`q` 按名称包含找（不分大小写）。这一步只画和存，不接报价、订单、地址搜索。没有租户接口。
+      security:
+        - platformToken: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [ active, disabled, all ]
+        - name: kind
+          in: query
+          schema:
+            $ref: "#/components/schemas/FunctionalAreaKind"
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 100
+      responses:
+        "200":
+          description: 功能区域
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ items, truncated ]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/FunctionalArea"
+                  truncated:
+                    type: boolean
+    post:
+      tags: [ 主数据 ]
+      operationId: createFunctionalArea
+      summary: 新建功能区域（M12-08）
+      description: |
+        需要操作 `master_data.manage`。名称（首尾不能有空格，最多 100 个字）、类型、一块不带洞的多边形（坐标取 6 位小数）。
+        名称不对 400（`/name`，`reason` 是 `BLANK` / `UNTRIMMED` / `TOO_LONG`）；图形不对 400（`/geometry`，`reason` 同 `AreaInvalid` 里一块图形的那些代码）。
+        写审计（`functional_area` / `create`）。
+      security:
+        - platformToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FunctionalAreaCreate"
+      responses:
+        "201":
+          description: 新建的功能区域
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunctionalArea"
+        "400":
+          $ref: "#/components/responses/AreaInvalid"
+  /platform/v1/functional-areas/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [ 主数据 ]
+      operationId: getFunctionalArea
+      summary: 一个功能区域（M12-08）
+      description: 需要操作 `master_data.read`。
+      security:
+        - platformToken: []
+      responses:
+        "200":
+          description: 功能区域
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunctionalArea"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+    patch:
+      tags: [ 主数据 ]
+      operationId: updateFunctionalArea
+      summary: 改功能区域的名称、类型、图形（M12-08）
+      description: |
+        需要操作 `master_data.manage`，要带 `If-Match`（版本号），对不上 409。给了哪项改哪项，至少给一项；和现在一样时不写。
+        校验同新建。写审计（`functional_area` / `update`，前后的值）。
+      security:
+        - platformToken: []
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FunctionalAreaPatch"
+      responses:
+        "200":
+          description: 改后的功能区域
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunctionalArea"
+        "400":
+          $ref: "#/components/responses/AreaInvalid"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: 版本对不上（`VERSION_CONFLICT`）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "428":
+          $ref: "#/components/responses/VersionRequired"
+  /platform/v1/functional-areas/{id}/disable:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [ 主数据 ]
+      operationId: disableFunctionalArea
+      summary: 停用功能区域（M12-08）
+      description: 需要操作 `master_data.manage`。已经停用的不写。写审计（`functional_area` / `disable`）。
+      security:
+        - platformToken: []
+      responses:
+        "200":
+          description: 停用后的功能区域
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunctionalArea"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+  /platform/v1/functional-areas/{id}/enable:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [ 主数据 ]
+      operationId: enableFunctionalArea
+      summary: 启用功能区域（M12-08）
+      description: 需要操作 `master_data.manage`。已经启用的不写。写审计（`functional_area` / `enable`）。
+      security:
+        - platformToken: []
+      responses:
+        "200":
+          description: 启用后的功能区域
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunctionalArea"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
   /platform/v1/master/places:
     get:
       tags: [ 主数据 ]
@@ -24982,6 +25157,96 @@ components:
           items:
             type: string
             enum: [ name, overlap ]
+    FunctionalAreaKind:
+      type: string
+      enum: [ terminal, pickup_zone, other ]
+      description: 功能区域的类型：航站楼、上车区、其他（M12-08）
+    FunctionalAreaGeometry:
+      type: object
+      additionalProperties: false
+      required: [ type, coordinates ]
+      description: 一块不带洞的 GeoJSON 多边形（[经度, 纬度]，闭合）。提交时可以闭合也可以不闭合，后端取 6 位小数后存成闭合的
+      properties:
+        type:
+          type: string
+          enum: [ Polygon ]
+        coordinates:
+          type: array
+          maxItems: 10
+          items:
+            type: array
+            maxItems: 1100
+            items:
+              type: array
+              minItems: 2
+              maxItems: 2
+              items:
+                type: number
+    FunctionalArea:
+      type: object
+      additionalProperties: false
+      required: [ id, name, kind, geometry, status, version, created_at, updated_at, created_by, updated_by ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        kind:
+          $ref: "#/components/schemas/FunctionalAreaKind"
+        geometry:
+          $ref: "#/components/schemas/FunctionalAreaGeometry"
+        status:
+          type: string
+          enum: [ active, disabled ]
+        version:
+          type: integer
+          minimum: 1
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
+        updated_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
+    FunctionalAreaEditor:
+      type: object
+      additionalProperties: false
+      required: [ id, name ]
+      description: 平台员工（账号现在的名字）
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    FunctionalAreaCreate:
+      type: object
+      additionalProperties: false
+      required: [ name, kind, geometry ]
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        kind:
+          $ref: "#/components/schemas/FunctionalAreaKind"
+        geometry:
+          $ref: "#/components/schemas/FunctionalAreaGeometry"
+    FunctionalAreaPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        kind:
+          $ref: "#/components/schemas/FunctionalAreaKind"
+        geometry:
+          $ref: "#/components/schemas/FunctionalAreaGeometry"
     AreaPolygon:
       type: object
       additionalProperties: false

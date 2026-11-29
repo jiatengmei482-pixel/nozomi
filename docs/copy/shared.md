@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1863 条：写死 1599 条，已走 key 264 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1918 条：写死 1599 条，已走 key 319 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -51,6 +51,7 @@
 - [distance.ts](#distancets)（2 条）
 - [把一次失败的请求变成给用户看的话（failure.ts）](#把一次失败的请求变成给用户看的话failurets)（5 条）
 - [免费等待按航班定（free-wait-display.ts）](#免费等待按航班定free-wait-displayts)（24 条）
+- [运营后台「功能区域」（functional-area-texts.ts）](#运营后台功能区域functional-area-textsts)（55 条）
 - [汇率页、首页的显示规则（fx-display.ts）](#汇率页首页的显示规则fx-displayts)（35 条）
 - [库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）](#库存日历每一格的话改一天和批量设置的表单导入页的文字inventory-formts)（74 条）
 - [包车行程地图和编号（itinerary-texts.ts）](#包车行程地图和编号itinerary-textsts)（54 条）
@@ -64,7 +65,6 @@
 - [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
 - [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（74 条）
 - [付款组件的接入点（payment-driver.ts）](#付款组件的接入点payment-driverts)（4 条）
-- [Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）](#stripe-的付款错误--给客人看的中文payment-errorsts)（19 条）
 
 ## 路由表（App.tsx）
 
@@ -104,69 +104,69 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AppShell.01310034` | 写死 | 首页 | 名称 | [AppShell.tsx:53](../../apps/web/src/components/AppShell.tsx#L53) |
-| `AppShell.7e535b95` | 写死 | 供应商 | 名称 | [AppShell.tsx:54](../../apps/web/src/components/AppShell.tsx#L54) |
-| `AppShell.e08e7115` | 写死 | 资质审核 | 名称 | [AppShell.tsx:55](../../apps/web/src/components/AppShell.tsx#L55) |
-| `AppShell.a19c6540` | 写死 | 商品 | 名称 | [AppShell.tsx:56](../../apps/web/src/components/AppShell.tsx#L56)、125 行 |
-| `AppShell.8e8916ae` | 写死 | 区域地图 | 名称 | [AppShell.tsx:58](../../apps/web/src/components/AppShell.tsx#L58) |
-| `AppShell.bfaf2057` | 写死 | 报价试算 | 名称 | [AppShell.tsx:59](../../apps/web/src/components/AppShell.tsx#L59) |
-| `AppShell.e3c8fb0c` | 写死 | 未覆盖需求 | 名称 | [AppShell.tsx:61](../../apps/web/src/components/AppShell.tsx#L61) |
-| `AppShell.60719d4e` | 写死 | 渠道 | 名称 | [AppShell.tsx:62](../../apps/web/src/components/AppShell.tsx#L62) |
-| `AppShell.67a9995d` | 写死 | 嵌入组件 | 名称 | [AppShell.tsx:64](../../apps/web/src/components/AppShell.tsx#L64) |
-| `AppShell.c66927a3` | 写死 | 待审核 | 名称 | [AppShell.tsx:65](../../apps/web/src/components/AppShell.tsx#L65) |
-| `AppShell.cfe8dbbc` | 写死 | 订单 | 名称 | [AppShell.tsx:66](../../apps/web/src/components/AppShell.tsx#L66)、128 行 |
-| `AppShell.109af5ce` | 写死 | 异常队列 | 名称 | [AppShell.tsx:68](../../apps/web/src/components/AppShell.tsx#L68) |
-| `AppShell.7fa647dc` | 写死 | 工单 | 名称 | [AppShell.tsx:69](../../apps/web/src/components/AppShell.tsx#L69)、133 行 |
-| `AppShell.b53b8857` | 写死 | 人工报价 | 名称 | [AppShell.tsx:71](../../apps/web/src/components/AppShell.tsx#L71) |
-| `AppShell.b73611c3` | 写死 | 救援 | 名称 | [AppShell.tsx:73](../../apps/web/src/components/AppShell.tsx#L73) |
-| `AppShell.a3db04c5` | 写死 | 取消政策 | 名称 | [AppShell.tsx:75](../../apps/web/src/components/AppShell.tsx#L75) |
-| `AppShell.5038b870` | 写死 | 赔付表 | 名称 | [AppShell.tsx:76](../../apps/web/src/components/AppShell.tsx#L76) |
-| `AppShell.bd3f682e` | 写死 | 推送记录 | 名称 | [AppShell.tsx:77](../../apps/web/src/components/AppShell.tsx#L77) |
-| `AppShell.470c7d40` | 写死 | 通知中心 | 名称 | [AppShell.tsx:80](../../apps/web/src/components/AppShell.tsx#L80) |
-| `AppShell.8ed83f31` | 写死 | 通知记录 | 名称 | [AppShell.tsx:80](../../apps/web/src/components/AppShell.tsx#L80) |
-| `AppShell.d0db52a4` | 写死 | 通知模板 | 名称 | [AppShell.tsx:80](../../apps/web/src/components/AppShell.tsx#L80) |
-| `AppShell.6efe1820` | 写死 | 财务结算 | 名称 | [AppShell.tsx:86](../../apps/web/src/components/AppShell.tsx#L86) |
-| `AppShell.d5adca56` | 写死 | 账单 | 名称 | [AppShell.tsx:89](../../apps/web/src/components/AppShell.tsx#L89)、134 行 |
-| `AppShell.51d3ff5c` | 写死 | 付款批次 | 名称 | [AppShell.tsx:90](../../apps/web/src/components/AppShell.tsx#L90) |
-| `AppShell.ebe03a25` | 写死 | 收款账户 | 名称 | [AppShell.tsx:91](../../apps/web/src/components/AppShell.tsx#L91) |
-| `AppShell.e7957cf6` | 写死 | 主数据 | 名称 | [AppShell.tsx:98](../../apps/web/src/components/AppShell.tsx#L98) |
-| `AppShell.1eb300ec` | 写死 | 城市 | 名称 | [AppShell.tsx:101](../../apps/web/src/components/AppShell.tsx#L101) |
-| `AppShell.6535f17c` | 写死 | 地点 | 名称 | [AppShell.tsx:102](../../apps/web/src/components/AppShell.tsx#L102) |
-| `AppShell.92f52517` | 写死 | 车型组 | 名称 | [AppShell.tsx:103](../../apps/web/src/components/AppShell.tsx#L103) |
-| `AppShell.761a98a3` | 写死 | 附加服务 | 名称 | [AppShell.tsx:104](../../apps/web/src/components/AppShell.tsx#L104) |
-| `AppShell.b46928ff` | 写死 | 汇率 | 名称 | [AppShell.tsx:105](../../apps/web/src/components/AppShell.tsx#L105) |
-| `AppShell.60a29c94` | 写死 | 共享区域 | 名称 | [AppShell.tsx:107](../../apps/web/src/components/AppShell.tsx#L107) |
-| `AppShell.e8459459` | 写死 | 平台员工 | 名称 | [AppShell.tsx:114](../../apps/web/src/components/AppShell.tsx#L114) |
-| `AppShell.6b18ae98` | 写死 | 角色 | 名称 | [AppShell.tsx:115](../../apps/web/src/components/AppShell.tsx#L115) |
-| `AppShell.0af0dd6e` | 写死 | 审计日志 | 名称 | [AppShell.tsx:116](../../apps/web/src/components/AppShell.tsx#L116) |
-| `AppShell.45520825` | 写死 | 系统状态 | 名称 | [AppShell.tsx:117](../../apps/web/src/components/AppShell.tsx#L117) |
-| `AppShell.c64fdcee` | 写死 | 官网设置 | 名称 | [AppShell.tsx:118](../../apps/web/src/components/AppShell.tsx#L118) |
-| `AppShell.2a2b543e` | 写死 | 系统设置 | 名称 | [AppShell.tsx:120](../../apps/web/src/components/AppShell.tsx#L120) |
-| `AppShell.dfc21b91` | 写死 | 区域 | 名称 | [AppShell.tsx:124](../../apps/web/src/components/AppShell.tsx#L124) |
-| `AppShell.1cab697b` | 写死 | 价格规则 | 名称 | [AppShell.tsx:125](../../apps/web/src/components/AppShell.tsx#L125) |
-| `AppShell.5f4e4bbc` | 写死 | 商品配置 | 名称 | [AppShell.tsx:127](../../apps/web/src/components/AppShell.tsx#L127) |
-| `AppShell.9b4d66d1` | 写死 | 救援单 | 名称 | [AppShell.tsx:130](../../apps/web/src/components/AppShell.tsx#L130) |
-| `AppShell.ad4fdf54` | 写死 | 违约金与扣款 | 名称 | [AppShell.tsx:131](../../apps/web/src/components/AppShell.tsx#L131) |
-| `AppShell.793c6011` | 写死 | 司机 | 名称 | [AppShell.tsx:135](../../apps/web/src/components/AppShell.tsx#L135) |
-| `AppShell.f80fa932` | 写死 | 车辆 | 名称 | [AppShell.tsx:135](../../apps/web/src/components/AppShell.tsx#L135) |
-| `AppShell.e2827c63` | 写死 | 车队 | 名称 | [AppShell.tsx:136](../../apps/web/src/components/AppShell.tsx#L136) |
-| `AppShell.fc7133ba` | 写死 | 企业资质 | 名称 | [AppShell.tsx:138](../../apps/web/src/components/AppShell.tsx#L138) |
-| `AppShell.46fde615` | 写死 | 履约评分 | 名称 | [AppShell.tsx:139](../../apps/web/src/components/AppShell.tsx#L139) |
-| `AppShell.45a8bc89` | 写死 | 企业信息 | 名称 | [AppShell.tsx:142](../../apps/web/src/components/AppShell.tsx#L142) |
-| `AppShell.5742515b` | 写死 | 调度对接（Webhook） | 名称 | [AppShell.tsx:143](../../apps/web/src/components/AppShell.tsx#L143) |
-| `AppShell.3e07b4d7` | 写死 | 通知 | 名称 | [AppShell.tsx:144](../../apps/web/src/components/AppShell.tsx#L144) |
-| `AppShell.af36ee85` | 写死 | 设置 | 名称 | [AppShell.tsx:146](../../apps/web/src/components/AppShell.tsx#L146) |
-| `AppShell.fcf8674c` | 写死 | {total} 条待办 | 读屏说明 | [AppShell.tsx:166](../../apps/web/src/components/AppShell.tsx#L166) |
-| `AppShell.058b52e5` | 写死 | 正在加载菜单 | 名称 | [AppShell.tsx:232](../../apps/web/src/components/AppShell.tsx#L232) |
-| `AppShell.a5c4c6aa` | 写死 | 主菜单 | 读屏说明 | [AppShell.tsx:243](../../apps/web/src/components/AppShell.tsx#L243)、363 行 |
-| `AppShell.d58e0b10` | 写死 | 账号菜单： | 正文 | [AppShell.tsx:269](../../apps/web/src/components/AppShell.tsx#L269) |
-| `AppShell.88dfce4a` | 写死 | 账号 | 正文 | [AppShell.tsx:270](../../apps/web/src/components/AppShell.tsx#L270) |
-| `AppShell.58fd34b7` | 写死 | 账号安全 | 正文 | [AppShell.tsx:285](../../apps/web/src/components/AppShell.tsx#L285) |
-| `AppShell.bf36130e` | 写死 | 修改密码 | 正文 | [AppShell.tsx:290](../../apps/web/src/components/AppShell.tsx#L290) |
-| `AppShell.83b97d24` | 写死 | 退出登录 | 正文 | [AppShell.tsx:304](../../apps/web/src/components/AppShell.tsx#L304) |
-| `AppShell.208f0c22` | 写死 | 跳到正文 | 链接 | [AppShell.tsx:354](../../apps/web/src/components/AppShell.tsx#L354) |
-| `AppShell.024405bd` | 写死 | 打开菜单 | 名称 | [AppShell.tsx:389](../../apps/web/src/components/AppShell.tsx#L389) |
-| `AppShell.4ef6b457` | 写死 | 当前位置 | 读屏说明 | [AppShell.tsx:399](../../apps/web/src/components/AppShell.tsx#L399) |
+| `AppShell.01310034` | 写死 | 首页 | 名称 | [AppShell.tsx:55](../../apps/web/src/components/AppShell.tsx#L55) |
+| `AppShell.7e535b95` | 写死 | 供应商 | 名称 | [AppShell.tsx:56](../../apps/web/src/components/AppShell.tsx#L56) |
+| `AppShell.e08e7115` | 写死 | 资质审核 | 名称 | [AppShell.tsx:57](../../apps/web/src/components/AppShell.tsx#L57) |
+| `AppShell.a19c6540` | 写死 | 商品 | 名称 | [AppShell.tsx:58](../../apps/web/src/components/AppShell.tsx#L58)、129 行 |
+| `AppShell.8e8916ae` | 写死 | 区域地图 | 名称 | [AppShell.tsx:60](../../apps/web/src/components/AppShell.tsx#L60) |
+| `AppShell.bfaf2057` | 写死 | 报价试算 | 名称 | [AppShell.tsx:61](../../apps/web/src/components/AppShell.tsx#L61) |
+| `AppShell.e3c8fb0c` | 写死 | 未覆盖需求 | 名称 | [AppShell.tsx:63](../../apps/web/src/components/AppShell.tsx#L63) |
+| `AppShell.60719d4e` | 写死 | 渠道 | 名称 | [AppShell.tsx:64](../../apps/web/src/components/AppShell.tsx#L64) |
+| `AppShell.67a9995d` | 写死 | 嵌入组件 | 名称 | [AppShell.tsx:66](../../apps/web/src/components/AppShell.tsx#L66) |
+| `AppShell.c66927a3` | 写死 | 待审核 | 名称 | [AppShell.tsx:67](../../apps/web/src/components/AppShell.tsx#L67) |
+| `AppShell.cfe8dbbc` | 写死 | 订单 | 名称 | [AppShell.tsx:68](../../apps/web/src/components/AppShell.tsx#L68)、132 行 |
+| `AppShell.109af5ce` | 写死 | 异常队列 | 名称 | [AppShell.tsx:70](../../apps/web/src/components/AppShell.tsx#L70) |
+| `AppShell.7fa647dc` | 写死 | 工单 | 名称 | [AppShell.tsx:71](../../apps/web/src/components/AppShell.tsx#L71)、137 行 |
+| `AppShell.b53b8857` | 写死 | 人工报价 | 名称 | [AppShell.tsx:73](../../apps/web/src/components/AppShell.tsx#L73) |
+| `AppShell.b73611c3` | 写死 | 救援 | 名称 | [AppShell.tsx:75](../../apps/web/src/components/AppShell.tsx#L75) |
+| `AppShell.a3db04c5` | 写死 | 取消政策 | 名称 | [AppShell.tsx:77](../../apps/web/src/components/AppShell.tsx#L77) |
+| `AppShell.5038b870` | 写死 | 赔付表 | 名称 | [AppShell.tsx:78](../../apps/web/src/components/AppShell.tsx#L78) |
+| `AppShell.bd3f682e` | 写死 | 推送记录 | 名称 | [AppShell.tsx:79](../../apps/web/src/components/AppShell.tsx#L79) |
+| `AppShell.470c7d40` | 写死 | 通知中心 | 名称 | [AppShell.tsx:82](../../apps/web/src/components/AppShell.tsx#L82) |
+| `AppShell.8ed83f31` | 写死 | 通知记录 | 名称 | [AppShell.tsx:82](../../apps/web/src/components/AppShell.tsx#L82) |
+| `AppShell.d0db52a4` | 写死 | 通知模板 | 名称 | [AppShell.tsx:82](../../apps/web/src/components/AppShell.tsx#L82) |
+| `AppShell.6efe1820` | 写死 | 财务结算 | 名称 | [AppShell.tsx:88](../../apps/web/src/components/AppShell.tsx#L88) |
+| `AppShell.d5adca56` | 写死 | 账单 | 名称 | [AppShell.tsx:91](../../apps/web/src/components/AppShell.tsx#L91)、138 行 |
+| `AppShell.51d3ff5c` | 写死 | 付款批次 | 名称 | [AppShell.tsx:92](../../apps/web/src/components/AppShell.tsx#L92) |
+| `AppShell.ebe03a25` | 写死 | 收款账户 | 名称 | [AppShell.tsx:93](../../apps/web/src/components/AppShell.tsx#L93) |
+| `AppShell.e7957cf6` | 写死 | 主数据 | 名称 | [AppShell.tsx:100](../../apps/web/src/components/AppShell.tsx#L100) |
+| `AppShell.1eb300ec` | 写死 | 城市 | 名称 | [AppShell.tsx:103](../../apps/web/src/components/AppShell.tsx#L103) |
+| `AppShell.6535f17c` | 写死 | 地点 | 名称 | [AppShell.tsx:104](../../apps/web/src/components/AppShell.tsx#L104) |
+| `AppShell.92f52517` | 写死 | 车型组 | 名称 | [AppShell.tsx:105](../../apps/web/src/components/AppShell.tsx#L105) |
+| `AppShell.761a98a3` | 写死 | 附加服务 | 名称 | [AppShell.tsx:106](../../apps/web/src/components/AppShell.tsx#L106) |
+| `AppShell.b46928ff` | 写死 | 汇率 | 名称 | [AppShell.tsx:107](../../apps/web/src/components/AppShell.tsx#L107) |
+| `AppShell.60a29c94` | 写死 | 共享区域 | 名称 | [AppShell.tsx:109](../../apps/web/src/components/AppShell.tsx#L109) |
+| `AppShell.e8459459` | 写死 | 平台员工 | 名称 | [AppShell.tsx:118](../../apps/web/src/components/AppShell.tsx#L118) |
+| `AppShell.6b18ae98` | 写死 | 角色 | 名称 | [AppShell.tsx:119](../../apps/web/src/components/AppShell.tsx#L119) |
+| `AppShell.0af0dd6e` | 写死 | 审计日志 | 名称 | [AppShell.tsx:120](../../apps/web/src/components/AppShell.tsx#L120) |
+| `AppShell.45520825` | 写死 | 系统状态 | 名称 | [AppShell.tsx:121](../../apps/web/src/components/AppShell.tsx#L121) |
+| `AppShell.c64fdcee` | 写死 | 官网设置 | 名称 | [AppShell.tsx:122](../../apps/web/src/components/AppShell.tsx#L122) |
+| `AppShell.2a2b543e` | 写死 | 系统设置 | 名称 | [AppShell.tsx:124](../../apps/web/src/components/AppShell.tsx#L124) |
+| `AppShell.dfc21b91` | 写死 | 区域 | 名称 | [AppShell.tsx:128](../../apps/web/src/components/AppShell.tsx#L128) |
+| `AppShell.1cab697b` | 写死 | 价格规则 | 名称 | [AppShell.tsx:129](../../apps/web/src/components/AppShell.tsx#L129) |
+| `AppShell.5f4e4bbc` | 写死 | 商品配置 | 名称 | [AppShell.tsx:131](../../apps/web/src/components/AppShell.tsx#L131) |
+| `AppShell.9b4d66d1` | 写死 | 救援单 | 名称 | [AppShell.tsx:134](../../apps/web/src/components/AppShell.tsx#L134) |
+| `AppShell.ad4fdf54` | 写死 | 违约金与扣款 | 名称 | [AppShell.tsx:135](../../apps/web/src/components/AppShell.tsx#L135) |
+| `AppShell.793c6011` | 写死 | 司机 | 名称 | [AppShell.tsx:139](../../apps/web/src/components/AppShell.tsx#L139) |
+| `AppShell.f80fa932` | 写死 | 车辆 | 名称 | [AppShell.tsx:139](../../apps/web/src/components/AppShell.tsx#L139) |
+| `AppShell.e2827c63` | 写死 | 车队 | 名称 | [AppShell.tsx:140](../../apps/web/src/components/AppShell.tsx#L140) |
+| `AppShell.fc7133ba` | 写死 | 企业资质 | 名称 | [AppShell.tsx:142](../../apps/web/src/components/AppShell.tsx#L142) |
+| `AppShell.46fde615` | 写死 | 履约评分 | 名称 | [AppShell.tsx:143](../../apps/web/src/components/AppShell.tsx#L143) |
+| `AppShell.45a8bc89` | 写死 | 企业信息 | 名称 | [AppShell.tsx:146](../../apps/web/src/components/AppShell.tsx#L146) |
+| `AppShell.5742515b` | 写死 | 调度对接（Webhook） | 名称 | [AppShell.tsx:147](../../apps/web/src/components/AppShell.tsx#L147) |
+| `AppShell.3e07b4d7` | 写死 | 通知 | 名称 | [AppShell.tsx:148](../../apps/web/src/components/AppShell.tsx#L148) |
+| `AppShell.af36ee85` | 写死 | 设置 | 名称 | [AppShell.tsx:150](../../apps/web/src/components/AppShell.tsx#L150) |
+| `AppShell.fcf8674c` | 写死 | {total} 条待办 | 读屏说明 | [AppShell.tsx:170](../../apps/web/src/components/AppShell.tsx#L170) |
+| `AppShell.058b52e5` | 写死 | 正在加载菜单 | 名称 | [AppShell.tsx:236](../../apps/web/src/components/AppShell.tsx#L236) |
+| `AppShell.a5c4c6aa` | 写死 | 主菜单 | 读屏说明 | [AppShell.tsx:247](../../apps/web/src/components/AppShell.tsx#L247)、367 行 |
+| `AppShell.d58e0b10` | 写死 | 账号菜单： | 正文 | [AppShell.tsx:273](../../apps/web/src/components/AppShell.tsx#L273) |
+| `AppShell.88dfce4a` | 写死 | 账号 | 正文 | [AppShell.tsx:274](../../apps/web/src/components/AppShell.tsx#L274) |
+| `AppShell.58fd34b7` | 写死 | 账号安全 | 正文 | [AppShell.tsx:289](../../apps/web/src/components/AppShell.tsx#L289) |
+| `AppShell.bf36130e` | 写死 | 修改密码 | 正文 | [AppShell.tsx:294](../../apps/web/src/components/AppShell.tsx#L294) |
+| `AppShell.83b97d24` | 写死 | 退出登录 | 正文 | [AppShell.tsx:308](../../apps/web/src/components/AppShell.tsx#L308) |
+| `AppShell.208f0c22` | 写死 | 跳到正文 | 链接 | [AppShell.tsx:358](../../apps/web/src/components/AppShell.tsx#L358) |
+| `AppShell.024405bd` | 写死 | 打开菜单 | 名称 | [AppShell.tsx:393](../../apps/web/src/components/AppShell.tsx#L393) |
+| `AppShell.4ef6b457` | 写死 | 当前位置 | 读屏说明 | [AppShell.tsx:403](../../apps/web/src/components/AppShell.tsx#L403) |
 
 ## 公开数据源的署名（Attribution.tsx）
 
@@ -1243,6 +1243,70 @@
 | `free-wait-display.freeWait.airportFixedHint` | 已走 key | 机场接机的免费等待按客人的航班由平台统一定（所有机场、所有供应商相同），从航班落地起算{…} | 说明 | [free-wait-display.ts:30](../../apps/web/src/lib/free-wait-display.ts#L30) |
 | `free-wait-display.freeWait.p2pFlightHint` | 已走 key | 如 NH211。清空表示不是从机场接人，免费等待回到商品的设置 | 说明 | [free-wait-display.ts:31](../../apps/web/src/lib/free-wait-display.ts#L31) |
 
+## 运营后台「功能区域」（functional-area-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/functional-area-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `functional-area.title` | 已走 key | 功能区域 | 标题 | [functional-area-texts.ts:63](../../apps/web/src/lib/functional-area-texts.ts#L63) |
+| `functional-area.intro` | 已走 key | 在地图上画出航站楼、上车区等区域，起名、选类型后保存。现在只画和存，还不用于报价、订单和地址搜索；机场的 3 公里覆盖规则不变。 | 说明 | [functional-area-texts.ts:64](../../apps/web/src/lib/functional-area-texts.ts#L64) |
+| `functional-area.newButton` | 已走 key | 新建功能区域 | 按钮 | [functional-area-texts.ts:65](../../apps/web/src/lib/functional-area-texts.ts#L65) |
+| `functional-area.colName` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:66](../../apps/web/src/lib/functional-area-texts.ts#L66) |
+| `functional-area.colKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:67](../../apps/web/src/lib/functional-area-texts.ts#L67) |
+| `functional-area.colStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:68](../../apps/web/src/lib/functional-area-texts.ts#L68) |
+| `functional-area.colUpdated` | 已走 key | 最近修改 | 文字 | [functional-area-texts.ts:69](../../apps/web/src/lib/functional-area-texts.ts#L69) |
+| `functional-area.colPoints` | 已走 key | 顶点 | 文字 | [functional-area-texts.ts:70](../../apps/web/src/lib/functional-area-texts.ts#L70) |
+| `functional-area.statusActive` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:71](../../apps/web/src/lib/functional-area-texts.ts#L71) |
+| `functional-area.statusDisabled` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:72](../../apps/web/src/lib/functional-area-texts.ts#L72) |
+| `functional-area.filterStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:73](../../apps/web/src/lib/functional-area-texts.ts#L73) |
+| `functional-area.filterKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:74](../../apps/web/src/lib/functional-area-texts.ts#L74) |
+| `functional-area.filterAll` | 已走 key | 全部 | 文字 | [functional-area-texts.ts:75](../../apps/web/src/lib/functional-area-texts.ts#L75) |
+| `functional-area.searchLabel` | 已走 key | 按名称搜索 | 名称 | [functional-area-texts.ts:76](../../apps/web/src/lib/functional-area-texts.ts#L76) |
+| `functional-area.emptyTitle` | 已走 key | 还没有功能区域 | 标题 | [functional-area-texts.ts:77](../../apps/web/src/lib/functional-area-texts.ts#L77) |
+| `functional-area.emptyDescription` | 已走 key | 点「新建功能区域」，在地图上画出第一块。 | 说明 | [functional-area-texts.ts:78](../../apps/web/src/lib/functional-area-texts.ts#L78) |
+| `functional-area.noMatchTitle` | 已走 key | 没有符合条件的功能区域 | 标题 | [functional-area-texts.ts:79](../../apps/web/src/lib/functional-area-texts.ts#L79) |
+| `functional-area.noMatchDescription` | 已走 key | 换个条件试试，或清空筛选。 | 说明 | [functional-area-texts.ts:80](../../apps/web/src/lib/functional-area-texts.ts#L80) |
+| `functional-area.truncated` | 已走 key | 超过 500 个，只列出了最近修改的 500 个。 | 文字 | [functional-area-texts.ts:81](../../apps/web/src/lib/functional-area-texts.ts#L81) |
+| `functional-area.noPermissionTitle` | 已走 key | 你没有权限查看这里 | 标题 | [functional-area-texts.ts:82](../../apps/web/src/lib/functional-area-texts.ts#L82) |
+| `functional-area.noPermissionDescription` | 已走 key | 需要的话，请联系管理员开通「主数据 · 查看」。 | 说明 | [functional-area-texts.ts:83](../../apps/web/src/lib/functional-area-texts.ts#L83) |
+| `functional-area.newTitle` | 已走 key | 新建功能区域 | 标题 | [functional-area-texts.ts:84](../../apps/web/src/lib/functional-area-texts.ts#L84) |
+| `functional-area.editTitle` | 已走 key | 编辑功能区域 | 标题 | [functional-area-texts.ts:85](../../apps/web/src/lib/functional-area-texts.ts#L85) |
+| `functional-area.nameLabel` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:86](../../apps/web/src/lib/functional-area-texts.ts#L86) |
+| `functional-area.kindLabel` | 已走 key | 类型 | 名称 | [functional-area-texts.ts:87](../../apps/web/src/lib/functional-area-texts.ts#L87) |
+| `functional-area.shapeTitle` | 已走 key | 图形 | 标题 | [functional-area-texts.ts:88](../../apps/web/src/lib/functional-area-texts.ts#L88) |
+| `functional-area.drawButton` | 已走 key | 画多边形 | 按钮 | [functional-area-texts.ts:89](../../apps/web/src/lib/functional-area-texts.ts#L89) |
+| `functional-area.redrawButton` | 已走 key | 清除重画 | 按钮 | [functional-area-texts.ts:90](../../apps/web/src/lib/functional-area-texts.ts#L90) |
+| `functional-area.undo` | 已走 key | 撤销 | 文字 | [functional-area-texts.ts:91](../../apps/web/src/lib/functional-area-texts.ts#L91) |
+| `functional-area.drawHint` | 已走 key | 点「画多边形」，在地图上依次点出各个角，最后点回第一个点完成；画好后可以拖动顶点调整。一个功能区域只有一块图形。 | 说明 | [functional-area-texts.ts:92](../../apps/web/src/lib/functional-area-texts.ts#L92) |
+| `functional-area.pasteLabel` | 已走 key | 或粘贴坐标（GeoJSON、WKT，或每行一个「纬度, 经度」） | 名称 | [functional-area-texts.ts:93](../../apps/web/src/lib/functional-area-texts.ts#L93) |
+| `functional-area.pasteButton` | 已走 key | 用这些坐标 | 按钮 | [functional-area-texts.ts:94](../../apps/web/src/lib/functional-area-texts.ts#L94) |
+| `functional-area.pasteFailed` | 已走 key | 没能读出多边形，请检查格式。 | 提示 | [functional-area-texts.ts:95](../../apps/web/src/lib/functional-area-texts.ts#L95) |
+| `functional-area.centerLabel` | 已走 key | 地图移到机场（三字码，如 NRT） | 名称 | [functional-area-texts.ts:96](../../apps/web/src/lib/functional-area-texts.ts#L96) |
+| `functional-area.centerButton` | 已走 key | 移过去 | 按钮 | [functional-area-texts.ts:97](../../apps/web/src/lib/functional-area-texts.ts#L97) |
+| `functional-area.centerNotFound` | 已走 key | 没有找到这个机场。 | 文字 | [functional-area-texts.ts:98](../../apps/web/src/lib/functional-area-texts.ts#L98) |
+| `functional-area.noTiles` | 已走 key | 这个环境没有配置地图底图，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:99](../../apps/web/src/lib/functional-area-texts.ts#L99) |
+| `functional-area.mapBroken` | 已走 key | 地图没有加载出来，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:100](../../apps/web/src/lib/functional-area-texts.ts#L100) |
+| `functional-area.mapLoading` | 已走 key | 正在加载地图… | 文字 | [functional-area-texts.ts:101](../../apps/web/src/lib/functional-area-texts.ts#L101) |
+| `functional-area.save` | 已走 key | 保存 | 文字 | [functional-area-texts.ts:102](../../apps/web/src/lib/functional-area-texts.ts#L102) |
+| `functional-area.saving` | 已走 key | 正在保存… | 文字 | [functional-area-texts.ts:103](../../apps/web/src/lib/functional-area-texts.ts#L103) |
+| `functional-area.saved` | 已走 key | 已保存 | 文字 | [functional-area-texts.ts:104](../../apps/web/src/lib/functional-area-texts.ts#L104) |
+| `functional-area.created` | 已走 key | 已新建 | 文字 | [functional-area-texts.ts:105](../../apps/web/src/lib/functional-area-texts.ts#L105) |
+| `functional-area.disable` | 已走 key | 停用 | 文字 | [functional-area-texts.ts:106](../../apps/web/src/lib/functional-area-texts.ts#L106) |
+| `functional-area.enable` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:107](../../apps/web/src/lib/functional-area-texts.ts#L107) |
+| `functional-area.disabledDone` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:108](../../apps/web/src/lib/functional-area-texts.ts#L108) |
+| `functional-area.enabledDone` | 已走 key | 已启用 | 文字 | [functional-area-texts.ts:109](../../apps/web/src/lib/functional-area-texts.ts#L109) |
+| `functional-area.needShape` | 已走 key | 请先画出图形。 | 文字 | [functional-area-texts.ts:110](../../apps/web/src/lib/functional-area-texts.ts#L110) |
+| `functional-area.conflict` | 已走 key | 别人刚改过这个区域，请刷新页面后再改。 | 文字 | [functional-area-texts.ts:111](../../apps/web/src/lib/functional-area-texts.ts#L111) |
+| `functional-area.notFoundTitle` | 已走 key | 这个功能区域不存在 | 标题 | [functional-area-texts.ts:112](../../apps/web/src/lib/functional-area-texts.ts#L112) |
+| `functional-area.back` | 已走 key | 返回列表 | 文字 | [functional-area-texts.ts:113](../../apps/web/src/lib/functional-area-texts.ts#L113) |
+| `functional-area.readonlyHint` | 已走 key | 你只有查看权限，不能修改。 | 说明 | [functional-area-texts.ts:114](../../apps/web/src/lib/functional-area-texts.ts#L114) |
+| `functional-area.points` | 已走 key | {count} 个点 | 文字 | [functional-area-texts.ts:115](../../apps/web/src/lib/functional-area-texts.ts#L115) |
+| `functional-area.masterTrail` | 已走 key | 主数据 | 文字 | [functional-area-texts.ts:116](../../apps/web/src/lib/functional-area-texts.ts#L116) |
+| `functional-area.lastEdited` | 已走 key | 最近由 {name} 修改于 {at} | 文字 | [functional-area-texts.ts:117](../../apps/web/src/lib/functional-area-texts.ts#L117) |
+
 ## 汇率页、首页的显示规则（fx-display.ts）
 
 用在：供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 赔付表；运营后台 · 首页
@@ -1931,31 +1995,3 @@
 | `payment-driver.673c3899` | 写死 | Stripe.js 没有加载出来 | 错误提示 | [payment-driver.ts:214](../../apps/web/src/lib/payment-driver.ts#L214) |
 | `payment-driver.3f0070eb` | 写死 | 查不到这笔付款 | 错误提示 | [payment-driver.ts:218](../../apps/web/src/lib/payment-driver.ts#L218) |
 | `payment-driver.45c8cf1d` | 写死 | 付款表单没有加载出来 | 错误提示 | [payment-driver.ts:229](../../apps/web/src/lib/payment-driver.ts#L229) |
-
-## Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）
-
-用在：官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-
-文件：`apps/web/src/lib/payment-errors.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `payment-errors.80440a83` | 写死 | 您的银行卡被拒绝了。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:16](../../apps/web/src/lib/payment-errors.ts#L16) |
-| `payment-errors.59d379fa` | 写死 | 银行没有接受这次付款。请换一张卡，或稍后再试；多次失败请联系客服。 | 文字 | [payment-errors.ts:17](../../apps/web/src/lib/payment-errors.ts#L17) |
-| `payment-errors.c945639d` | 写死 | 请检查银行卡信息后再付。 | 文字 | [payment-errors.ts:18](../../apps/web/src/lib/payment-errors.ts#L18) |
-| `payment-errors.0290b50f` | 写死 | 卡号不正确。请检查后再付。 | 文字 | [payment-errors.ts:20](../../apps/web/src/lib/payment-errors.ts#L20) |
-| `payment-errors.35ece861` | 写死 | 安全码不正确。请检查后再付。 | 文字 | [payment-errors.ts:21](../../apps/web/src/lib/payment-errors.ts#L21) |
-| `payment-errors.66133f1d` | 写死 | 有效期不正确。请检查后再付。 | 文字 | [payment-errors.ts:22](../../apps/web/src/lib/payment-errors.ts#L22) |
-| `payment-errors.55592fbf` | 写死 | 这张卡已过期。请换一张卡。 | 文字 | [payment-errors.ts:23](../../apps/web/src/lib/payment-errors.ts#L23) |
-| `payment-errors.effe7425` | 写死 | 这张卡不支持这笔付款。请换一张卡。 | 文字 | [payment-errors.ts:24](../../apps/web/src/lib/payment-errors.ts#L24) |
-| `payment-errors.4b423312` | 写死 | 这张卡已超过可用额度或次数限制。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:25](../../apps/web/src/lib/payment-errors.ts#L25) |
-| `payment-errors.610cdbed` | 写死 | 银行暂时没能处理这笔付款。请稍后再试，或换一张卡。 | 文字 | [payment-errors.ts:26](../../apps/web/src/lib/payment-errors.ts#L26) |
-| `payment-errors.3358fe77` | 写死 | 您的银行卡余额不足。请换一张卡。 | 文字 | [payment-errors.ts:31](../../apps/web/src/lib/payment-errors.ts#L31) |
-| `payment-errors.bda330ab` | 写死 | 银行刚处理过一笔相同的付款，这次没有受理。请等几分钟，刷新页面看订单状态，还是待付款再重新付款。 | 文字 | [payment-errors.ts:37](../../apps/web/src/lib/payment-errors.ts#L37) |
-| `payment-errors.e761921d` | 写死 | 银行验证没有通过。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:42](../../apps/web/src/lib/payment-errors.ts#L42) |
-| `payment-errors.674d6475` | 写死 | 银行要求验证，但这次验证没有完成。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:43](../../apps/web/src/lib/payment-errors.ts#L43) |
-| `payment-errors.db9bb1e6` | 写死 | 卡号不完整。请检查后再付。 | 文字 | [payment-errors.ts:46](../../apps/web/src/lib/payment-errors.ts#L46) |
-| `payment-errors.61917161` | 写死 | 安全码不完整。请检查后再付。 | 文字 | [payment-errors.ts:49](../../apps/web/src/lib/payment-errors.ts#L49) |
-| `payment-errors.fba12280` | 写死 | 有效期不完整。请检查后再付。 | 文字 | [payment-errors.ts:52](../../apps/web/src/lib/payment-errors.ts#L52) |
-| `payment-errors.5305304f` | 写死 | 邮编不正确。请检查后再付。 | 文字 | [payment-errors.ts:55](../../apps/web/src/lib/payment-errors.ts#L55) |
-| `payment-errors.e14d01ac` | 写死 | 邮编不完整。请检查后再付。 | 文字 | [payment-errors.ts:56](../../apps/web/src/lib/payment-errors.ts#L56) |

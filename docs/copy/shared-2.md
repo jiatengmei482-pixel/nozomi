@@ -1,11 +1,12 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1863 条：写死 1599 条，已走 key 264 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1918 条：写死 1599 条，已走 key 319 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
 ## 页面
 
+- [Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）](#stripe-的付款错误--给客人看的中文payment-errorsts)（19 条）
 - [运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）](#运营后台供应商平台员工各页面共用的文字和校验platform-displayts)（78 条）
 - [两个后台（portal.ts）](#两个后台portalts)（4 条）
 - [价格日历的月份、格子和选日期（price-calendar.ts）](#价格日历的月份格子和选日期price-calendarts)（7 条）
@@ -23,6 +24,34 @@
 - [把一段文字写进剪贴板（use-copy-text.tsx）](#把一段文字写进剪贴板use-copy-texttsx)（5 条）
 - [主题切换（ThemeSwitcher.tsx）](#主题切换themeswitchertsx)（1 条）
 - [主题（theme.ts）](#主题themets)（3 条）
+
+## Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）
+
+用在：官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+
+文件：`apps/web/src/lib/payment-errors.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `payment-errors.80440a83` | 写死 | 您的银行卡被拒绝了。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:16](../../apps/web/src/lib/payment-errors.ts#L16) |
+| `payment-errors.59d379fa` | 写死 | 银行没有接受这次付款。请换一张卡，或稍后再试；多次失败请联系客服。 | 文字 | [payment-errors.ts:17](../../apps/web/src/lib/payment-errors.ts#L17) |
+| `payment-errors.c945639d` | 写死 | 请检查银行卡信息后再付。 | 文字 | [payment-errors.ts:18](../../apps/web/src/lib/payment-errors.ts#L18) |
+| `payment-errors.0290b50f` | 写死 | 卡号不正确。请检查后再付。 | 文字 | [payment-errors.ts:20](../../apps/web/src/lib/payment-errors.ts#L20) |
+| `payment-errors.35ece861` | 写死 | 安全码不正确。请检查后再付。 | 文字 | [payment-errors.ts:21](../../apps/web/src/lib/payment-errors.ts#L21) |
+| `payment-errors.66133f1d` | 写死 | 有效期不正确。请检查后再付。 | 文字 | [payment-errors.ts:22](../../apps/web/src/lib/payment-errors.ts#L22) |
+| `payment-errors.55592fbf` | 写死 | 这张卡已过期。请换一张卡。 | 文字 | [payment-errors.ts:23](../../apps/web/src/lib/payment-errors.ts#L23) |
+| `payment-errors.effe7425` | 写死 | 这张卡不支持这笔付款。请换一张卡。 | 文字 | [payment-errors.ts:24](../../apps/web/src/lib/payment-errors.ts#L24) |
+| `payment-errors.4b423312` | 写死 | 这张卡已超过可用额度或次数限制。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:25](../../apps/web/src/lib/payment-errors.ts#L25) |
+| `payment-errors.610cdbed` | 写死 | 银行暂时没能处理这笔付款。请稍后再试，或换一张卡。 | 文字 | [payment-errors.ts:26](../../apps/web/src/lib/payment-errors.ts#L26) |
+| `payment-errors.3358fe77` | 写死 | 您的银行卡余额不足。请换一张卡。 | 文字 | [payment-errors.ts:31](../../apps/web/src/lib/payment-errors.ts#L31) |
+| `payment-errors.bda330ab` | 写死 | 银行刚处理过一笔相同的付款，这次没有受理。请等几分钟，刷新页面看订单状态，还是待付款再重新付款。 | 文字 | [payment-errors.ts:37](../../apps/web/src/lib/payment-errors.ts#L37) |
+| `payment-errors.e761921d` | 写死 | 银行验证没有通过。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:42](../../apps/web/src/lib/payment-errors.ts#L42) |
+| `payment-errors.674d6475` | 写死 | 银行要求验证，但这次验证没有完成。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:43](../../apps/web/src/lib/payment-errors.ts#L43) |
+| `payment-errors.db9bb1e6` | 写死 | 卡号不完整。请检查后再付。 | 文字 | [payment-errors.ts:46](../../apps/web/src/lib/payment-errors.ts#L46) |
+| `payment-errors.61917161` | 写死 | 安全码不完整。请检查后再付。 | 文字 | [payment-errors.ts:49](../../apps/web/src/lib/payment-errors.ts#L49) |
+| `payment-errors.fba12280` | 写死 | 有效期不完整。请检查后再付。 | 文字 | [payment-errors.ts:52](../../apps/web/src/lib/payment-errors.ts#L52) |
+| `payment-errors.5305304f` | 写死 | 邮编不正确。请检查后再付。 | 文字 | [payment-errors.ts:55](../../apps/web/src/lib/payment-errors.ts#L55) |
+| `payment-errors.e14d01ac` | 写死 | 邮编不完整。请检查后再付。 | 文字 | [payment-errors.ts:56](../../apps/web/src/lib/payment-errors.ts#L56) |
 
 ## 运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）
 

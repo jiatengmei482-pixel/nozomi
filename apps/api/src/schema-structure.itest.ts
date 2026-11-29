@@ -44,6 +44,7 @@ const PLATFORM_TABLES = [
   "compensation_tables",
   "email_login_codes",
   "embed_keys",
+  "functional_areas",
   "fx_fetches",
   "fx_locks",
   "fx_rates",
@@ -368,6 +369,8 @@ const ROLE_GRANTS: Readonly<Record<string, Readonly<Record<string, string[]>>>> 
     site_settings: ["INSERT", "SELECT", "UPDATE"],
     // 法律文案的待补项（M9E-24，ADR 0107）：全站一行，第一次保存时写入
     site_legal_settings: ["INSERT", "SELECT", "UPDATE"],
+    // 功能区域（M12-08）：运营画、改、停用（停用是改状态），不删
+    functional_areas: ["INSERT", "SELECT", "UPDATE"],
     // AI 一句话行程（M9T-32，ADR 0104）：型号设置只改不删；调用记录 90 天后由清理任务删
     ai_trip_settings: ["INSERT", "SELECT", "UPDATE"],
     trip_parse_runs: ["DELETE", "INSERT", "SELECT", "UPDATE"],

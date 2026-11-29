@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1456 条：写死 1450 条，已走 key 6 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1470 条：写死 1450 条，已走 key 20 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -73,6 +73,7 @@
 - [服务后加收（extra-charges.ts）](#服务后加收extra-chargests)（20 条）
 - [司机、车辆的业务流程（fleet.ts）](#司机车辆的业务流程fleetts)（13 条）
 - [履约回传（fulfilment.ts）](#履约回传fulfilmentts)（4 条）
+- [功能区域（functional-areas.ts）](#功能区域functional-areasts)（14 条）
 - [汇率中心（fx-center.ts）](#汇率中心fx-centerts)（10 条）
 - [汇率人工锁定（fx-locks.ts）](#汇率人工锁定fx-locksts)（18 条）
 - [价格规则和库存的 Excel 批量导入导出（import-export.ts）](#价格规则和库存的-excel-批量导入导出import-exportts)（136 条）
@@ -129,7 +130,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:240](../../apps/api/src/app.ts#L240) |
+| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:241](../../apps/api/src/app.ts#L241) |
 
 ## 统一的错误返回格式（errors.ts）
 
@@ -1228,6 +1229,27 @@
 | `fulfilment.37152892` | 写死 | 这一单在救援改派中或已转给其他供应商，只能查看 | 错误提示 | [fulfilment.ts:75](../../apps/api/src/services/fulfilment.ts#L75) |
 | `fulfilment.b8723779` | 写死 | 包车完成时要填实际用了多少分钟 | 提示 | [fulfilment.ts:107](../../apps/api/src/services/fulfilment.ts#L107) |
 | `fulfilment.c6c3b489` | 写死 | 包车完成时要填实际跑了多少公里 | 提示 | [fulfilment.ts:108](../../apps/api/src/services/fulfilment.ts#L108) |
+
+## 功能区域（functional-areas.ts）
+
+文件：`apps/api/src/services/functional-areas.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `functional-areas.functionalAreaApi.label` | 已走 key | 功能区域 | 名称 | [functional-areas.ts:24](../../apps/api/src/services/functional-areas.ts#L24) |
+| `functional-areas.functionalAreaApi.atLeastOne` | 已走 key | 至少要改一项 | 文字 | [functional-areas.ts:25](../../apps/api/src/services/functional-areas.ts#L25) |
+| `functional-areas.functionalAreaApi.shapeInvalid` | 已走 key | 图形不符合要求 | 提示 | [functional-areas.ts:26](../../apps/api/src/services/functional-areas.ts#L26) |
+| `functional-areas.functionalAreaName.BLANK` | 已走 key | 名称不能为空 | 文字 | [functional-areas.ts:31](../../apps/api/src/services/functional-areas.ts#L31) |
+| `functional-areas.functionalAreaName.UNTRIMMED` | 已走 key | 名称首尾不能有空格 | 文字 | [functional-areas.ts:32](../../apps/api/src/services/functional-areas.ts#L32) |
+| `functional-areas.functionalAreaName.TOO_LONG` | 已走 key | 名称最多 {FUNCTIONAL\_AREA\_NAME\_MAX\_LENGTH} 个字 | 文字 | [functional-areas.ts:33](../../apps/api/src/services/functional-areas.ts#L33) |
+| `functional-areas.functionalAreaRing.HAS_HOLES` | 已走 key | 只能是一块不带洞的多边形 | 文字 | [functional-areas.ts:38](../../apps/api/src/services/functional-areas.ts#L38) |
+| `functional-areas.functionalAreaRing.INVALID_COORDINATE` | 已走 key | 有坐标不合法：纬度必须在 -90 到 90 之间，经度必须在 -180 到 180 之间 | 提示 | [functional-areas.ts:39](../../apps/api/src/services/functional-areas.ts#L39) |
+| `functional-areas.functionalAreaRing.TOO_FEW_POINTS` | 已走 key | 至少要 {minRingVertices} 个点才能围成一个范围 | 文字 | [functional-areas.ts:40](../../apps/api/src/services/functional-areas.ts#L40) |
+| `functional-areas.functionalAreaRing.TOO_MANY_VERTICES` | 已走 key | 一个多边形最多 {maxRingVertices} 个点 | 文字 | [functional-areas.ts:41](../../apps/api/src/services/functional-areas.ts#L41) |
+| `functional-areas.functionalAreaRing.DUPLICATE_POINT` | 已走 key | 相邻的两个点在同一个位置 | 文字 | [functional-areas.ts:42](../../apps/api/src/services/functional-areas.ts#L42) |
+| `functional-areas.functionalAreaRing.CROSSES_ANTIMERIDIAN` | 已走 key | 不支持跨过 180° 经线的图形 | 文字 | [functional-areas.ts:43](../../apps/api/src/services/functional-areas.ts#L43) |
+| `functional-areas.functionalAreaRing.COLLINEAR` | 已走 key | 这些点在一条直线上，围不成一个范围 | 文字 | [functional-areas.ts:44](../../apps/api/src/services/functional-areas.ts#L44) |
+| `functional-areas.functionalAreaRing.SELF_INTERSECTION` | 已走 key | 有两条边交叉了 | 文字 | [functional-areas.ts:45](../../apps/api/src/services/functional-areas.ts#L45) |
 
 ## 汇率中心（fx-center.ts）
 

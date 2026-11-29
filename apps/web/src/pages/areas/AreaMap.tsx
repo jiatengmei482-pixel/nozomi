@@ -41,6 +41,10 @@ export interface AreaMapProps {
   outside?: readonly AreaOverlapPiece[];
   /** 区域的用途（M8-20）：纯运营区域的图例不写「可以报价」（M6-08） */
   role?: AreaRole;
+  /** 图形里标的名字；不给用「营运 1」这种（功能区域 M12-08 用自己的名称） */
+  labelOf?: (shape: EditorShape) => string;
+  /** 不显示营运区 / 禁行区的图例（功能区域没有这两种，M12-08） */
+  hideLegend?: boolean;
 }
 
 const CITY_ZOOM = 11;
@@ -77,7 +81,7 @@ function isPlaced(position: Position): boolean {
   return Number.isFinite(position[0]) && Number.isFinite(position[1]);
 }
 
-export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, newKind, onToolDone, onProbe, probe, cityCenter, fitSignal, outside = [], role = "both" }: AreaMapProps) {
+export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, newKind, onToolDone, onProbe, probe, cityCenter, fitSignal, outside = [], role = "both", labelOf = shapeName, hideLegend = false }: AreaMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const clipId = `area-clip-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const mapRef = useRef<L.Map | null>(null);
@@ -341,7 +345,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
             const at = labelAt(ring, shape.kind);
             return (
               <text key={`l-${shape.key}`} className={shape.key === selected ? "area-label area-label--selected" : "area-label"} x={at.x} y={at.y} textAnchor="middle">
-                {shapeName(shape)}
+                {labelOf(shape)}
               </text>
             );
           })}
@@ -431,6 +435,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
       )}
       {tileTrouble && <p className="area-map__hint area-map__hint--trouble">底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。</p>}
       <div className="area-map__footer">
+        {!hideLegend && (
         <ul className="area-map__legend" aria-label="图例">
           <li>
             <Swatch kind="operate" />
@@ -460,6 +465,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
             </li>
           )}
         </ul>
+        )}
         <p className="area-map__attribution">
           {tiles.attribution.map((entry) =>
             entry.href !== null ? (

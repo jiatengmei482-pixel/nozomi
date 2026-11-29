@@ -5,6 +5,12 @@ export const MASTER_ROOT = "/platform/master";
 export const PENDING_AIRPORTS_PATH = `${MASTER_ROOT}/places/pending`;
 /** 共享区域去重（M8-31b） */
 export const SHARED_AREAS_PATH = `${MASTER_ROOT}/shared-areas`;
+/** 功能区域（M12-08）：列表、新建、编辑 */
+export const FUNCTIONAL_AREAS_PAGE_PATH = `${MASTER_ROOT}/functional-areas`;
+export const FUNCTIONAL_AREA_NEW_PATH = `${FUNCTIONAL_AREAS_PAGE_PATH}/new`;
+export function functionalAreaEditPath(id: string): string {
+  return `${FUNCTIONAL_AREAS_PAGE_PATH}/${id}`;
+}
 
 export function masterListPath(kind: MasterKind): string {
   return `${MASTER_ROOT}/${kind}`;
