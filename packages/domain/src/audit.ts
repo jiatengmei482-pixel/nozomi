@@ -70,6 +70,8 @@ export const AUDIT_RESOURCES = [
   "ai_trip_settings",
   // 官网、嵌入页法律文案的待补项（M9E-24，ADR 0107）：只有 update，前后值是 10 个待补项（要公开在网页上的公司信息）
   "site_legal_settings",
+  // 功能区域（M12-08，ADR 0112）：新建（create）、改名称 / 类型 / 图形（update）、停用（disable）、启用（enable）；前后值是名称、类型、状态、顶点
+  "functional_area",
 ] as const;
 
 export type AuditResource = (typeof AUDIT_RESOURCES)[number];

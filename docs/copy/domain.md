@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 836 条：写死 806 条，已走 key 30 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 839 条：写死 806 条，已走 key 33 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -18,6 +18,7 @@
 - [服务后加收（extra-charges.ts）](#服务后加收extra-chargests)（7 条）
 - [「一口价包含」清单（fixed-price-includes.ts）](#一口价包含清单fixed-price-includests)（13 条）
 - [履约（fulfilment.ts）](#履约fulfilmentts)（26 条）
+- [功能区域（functional-areas.ts）](#功能区域functional-areasts)（3 条）
 - [免费汇率源的解析（fx-source.ts）](#免费汇率源的解析fx-sourcets)（11 条）
 - [地理计算（geo.ts）](#地理计算geots)（6 条）
 - [机场的中文名、日文名从 GeoNames 导入（geonames-airports.ts）](#机场的中文名日文名从-geonames-导入geonames-airportsts)（13 条）
@@ -341,6 +342,16 @@
 | `fulfilment.e8dd47f3` | 写死 | 发生时间不能早于上一个履约节点 | 提示 | [fulfilment.ts:367](../../packages/domain/src/fulfilment.ts#L367) |
 | `fulfilment.ff20c45f` | 写死 | 发生时间不能早于用车时间前 {…} 小时 | 提示 | [fulfilment.ts:368](../../packages/domain/src/fulfilment.ts#L368) |
 | `fulfilment.09e0c029` | 写死 | 发生时间不能早于 {maxBackdateDays} 天前，更早的请走工单 | 提示 | [fulfilment.ts:369](../../packages/domain/src/fulfilment.ts#L369) |
+
+## 功能区域（functional-areas.ts）
+
+文件：`packages/domain/src/functional-areas.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `functional-areas.functionalAreaKind.terminal` | 已走 key | 航站楼 | 文字 | [functional-areas.ts:14](../../packages/domain/src/functional-areas.ts#L14) |
+| `functional-areas.functionalAreaKind.pickup_zone` | 已走 key | 上车区 | 文字 | [functional-areas.ts:15](../../packages/domain/src/functional-areas.ts#L15) |
+| `functional-areas.functionalAreaKind.other` | 已走 key | 其他 | 文字 | [functional-areas.ts:16](../../packages/domain/src/functional-areas.ts#L16) |
 
 ## 免费汇率源的解析（fx-source.ts）
 

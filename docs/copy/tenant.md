@@ -1515,33 +1515,33 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaMap.51a7eda8` | 写死 | 在禁行区内 | 文字 | [AreaMap.tsx:52](../../apps/web/src/pages/areas/AreaMap.tsx#L52) |
-| `AreaMap.6517ae96` | 写死 | 在营运区内 | 文字 | [AreaMap.tsx:52](../../apps/web/src/pages/areas/AreaMap.tsx#L52) |
-| `AreaMap.8c3f8ec0` | 写死 | 不在营运区内 | 文字 | [AreaMap.tsx:52](../../apps/web/src/pages/areas/AreaMap.tsx#L52) |
-| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:262](../../apps/web/src/pages/areas/AreaMap.tsx#L262)、399 行 |
-| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 说明 | [AreaMap.tsx:293](../../apps/web/src/pages/areas/AreaMap.tsx#L293) |
-| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 说明 | [AreaMap.tsx:296](../../apps/web/src/pages/areas/AreaMap.tsx#L296) |
-| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 说明 | [AreaMap.tsx:297](../../apps/web/src/pages/areas/AreaMap.tsx#L297) |
-| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 说明 | [AreaMap.tsx:299](../../apps/web/src/pages/areas/AreaMap.tsx#L299) |
-| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 读屏说明 | [AreaMap.tsx:304](../../apps/web/src/pages/areas/AreaMap.tsx#L304) |
-| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 读屏说明 | [AreaMap.tsx:363](../../apps/web/src/pages/areas/AreaMap.tsx#L363) |
-| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:378](../../apps/web/src/pages/areas/AreaMap.tsx#L378) |
-| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:383](../../apps/web/src/pages/areas/AreaMap.tsx#L383) |
-| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:384](../../apps/web/src/pages/areas/AreaMap.tsx#L384) |
-| `AreaMap.616ca5b2` | 写死 | 放大 | 读屏说明 | [AreaMap.tsx:414](../../apps/web/src/pages/areas/AreaMap.tsx#L414) |
-| `AreaMap.93c94c37` | 写死 | 缩小 | 读屏说明 | [AreaMap.tsx:417](../../apps/web/src/pages/areas/AreaMap.tsx#L417) |
-| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 读屏说明 | [AreaMap.tsx:420](../../apps/web/src/pages/areas/AreaMap.tsx#L420) |
-| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 读屏说明 | [AreaMap.tsx:423](../../apps/web/src/pages/areas/AreaMap.tsx#L423) |
-| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 正文 | [AreaMap.tsx:432](../../apps/web/src/pages/areas/AreaMap.tsx#L432) |
-| `AreaMap.1dba7da7` | 写死 | 图例 | 读屏说明 | [AreaMap.tsx:434](../../apps/web/src/pages/areas/AreaMap.tsx#L434) |
-| `AreaMap.40541944` | 写死 | 营运区 | 正文 | [AreaMap.tsx:437](../../apps/web/src/pages/areas/AreaMap.tsx#L437) |
-| `AreaMap.1257ec7d` | 写死 | 禁行区 | 正文 | [AreaMap.tsx:441](../../apps/web/src/pages/areas/AreaMap.tsx#L441) |
-| `AreaMap.5db79bd6` | 写死 | 不报价，优先于营运区 | 正文 | [AreaMap.tsx:441](../../apps/web/src/pages/areas/AreaMap.tsx#L441) |
-| `AreaMap.35fe36ac` | 写死 | 按禁行区算 | 正文 | [AreaMap.tsx:445](../../apps/web/src/pages/areas/AreaMap.tsx#L445) |
-| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 正文 | [AreaMap.tsx:445](../../apps/web/src/pages/areas/AreaMap.tsx#L445) |
-| `AreaMap.86716adb` | 写死 | 这部分不会报价 | 正文 | [AreaMap.tsx:453](../../apps/web/src/pages/areas/AreaMap.tsx#L453) |
-| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 正文 | [AreaMap.tsx:453](../../apps/web/src/pages/areas/AreaMap.tsx#L453) |
-| `AreaMap.52b9c974` | 写死 | 自测的位置 | 正文 | [AreaMap.tsx:460](../../apps/web/src/pages/areas/AreaMap.tsx#L460) |
+| `AreaMap.51a7eda8` | 写死 | 在禁行区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
+| `AreaMap.6517ae96` | 写死 | 在营运区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
+| `AreaMap.8c3f8ec0` | 写死 | 不在营运区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
+| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:266](../../apps/web/src/pages/areas/AreaMap.tsx#L266)、403 行 |
+| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 说明 | [AreaMap.tsx:297](../../apps/web/src/pages/areas/AreaMap.tsx#L297) |
+| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 说明 | [AreaMap.tsx:300](../../apps/web/src/pages/areas/AreaMap.tsx#L300) |
+| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 说明 | [AreaMap.tsx:301](../../apps/web/src/pages/areas/AreaMap.tsx#L301) |
+| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 说明 | [AreaMap.tsx:303](../../apps/web/src/pages/areas/AreaMap.tsx#L303) |
+| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 读屏说明 | [AreaMap.tsx:308](../../apps/web/src/pages/areas/AreaMap.tsx#L308) |
+| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 读屏说明 | [AreaMap.tsx:367](../../apps/web/src/pages/areas/AreaMap.tsx#L367) |
+| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:382](../../apps/web/src/pages/areas/AreaMap.tsx#L382) |
+| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:387](../../apps/web/src/pages/areas/AreaMap.tsx#L387) |
+| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:388](../../apps/web/src/pages/areas/AreaMap.tsx#L388) |
+| `AreaMap.616ca5b2` | 写死 | 放大 | 读屏说明 | [AreaMap.tsx:418](../../apps/web/src/pages/areas/AreaMap.tsx#L418) |
+| `AreaMap.93c94c37` | 写死 | 缩小 | 读屏说明 | [AreaMap.tsx:421](../../apps/web/src/pages/areas/AreaMap.tsx#L421) |
+| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 读屏说明 | [AreaMap.tsx:424](../../apps/web/src/pages/areas/AreaMap.tsx#L424) |
+| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 读屏说明 | [AreaMap.tsx:427](../../apps/web/src/pages/areas/AreaMap.tsx#L427) |
+| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 正文 | [AreaMap.tsx:436](../../apps/web/src/pages/areas/AreaMap.tsx#L436) |
+| `AreaMap.1dba7da7` | 写死 | 图例 | 读屏说明 | [AreaMap.tsx:439](../../apps/web/src/pages/areas/AreaMap.tsx#L439) |
+| `AreaMap.40541944` | 写死 | 营运区 | 正文 | [AreaMap.tsx:442](../../apps/web/src/pages/areas/AreaMap.tsx#L442) |
+| `AreaMap.1257ec7d` | 写死 | 禁行区 | 正文 | [AreaMap.tsx:446](../../apps/web/src/pages/areas/AreaMap.tsx#L446) |
+| `AreaMap.5db79bd6` | 写死 | 不报价，优先于营运区 | 正文 | [AreaMap.tsx:446](../../apps/web/src/pages/areas/AreaMap.tsx#L446) |
+| `AreaMap.35fe36ac` | 写死 | 按禁行区算 | 正文 | [AreaMap.tsx:450](../../apps/web/src/pages/areas/AreaMap.tsx#L450) |
+| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 正文 | [AreaMap.tsx:450](../../apps/web/src/pages/areas/AreaMap.tsx#L450) |
+| `AreaMap.86716adb` | 写死 | 这部分不会报价 | 正文 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
+| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 正文 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
+| `AreaMap.52b9c974` | 写死 | 自测的位置 | 正文 | [AreaMap.tsx:465](../../apps/web/src/pages/areas/AreaMap.tsx#L465) |
 
 ## 多个页面共用：「在地图上查看」（AreaMapDialog.tsx）
 

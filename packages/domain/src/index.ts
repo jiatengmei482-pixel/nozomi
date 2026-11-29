@@ -26,6 +26,7 @@ export * from "./reviewed-airport-names.ts";
 export * from "./reviewed-airport-terminals.ts";
 export * from "./place-content-texts.ts";
 export * from "./areas.ts";
+export * from "./functional-areas.ts";
 export * from "./area-overlap.ts";
 export * from "./shared-areas.ts";
 export * from "./city-suggestion.ts";

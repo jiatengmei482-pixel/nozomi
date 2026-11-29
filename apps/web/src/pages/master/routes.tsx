@@ -1,6 +1,8 @@
 /** 运营后台主数据的路由（地址见 lib/master-paths.ts）：每类是「列表 / new / :id」，另有「处理导入的机场」、「汇率」（M2-03）和「共享区域去重」（M8-31b）。 */
 import { Route } from "react-router";
-import { PENDING_AIRPORTS_PATH, SHARED_AREAS_PATH, masterListPath, masterNewPath } from "../../lib/master-paths.ts";
+import { FUNCTIONAL_AREAS_PAGE_PATH, FUNCTIONAL_AREA_NEW_PATH, PENDING_AIRPORTS_PATH, SHARED_AREAS_PATH, masterListPath, masterNewPath } from "../../lib/master-paths.ts";
+import { FunctionalAreaEditorPage } from "./FunctionalAreaEditorPage.tsx";
+import { FunctionalAreaListPage } from "./FunctionalAreaListPage.tsx";
 import { cityFormModel } from "./CityForm.tsx";
 import { MasterFormPage } from "./MasterForm.tsx";
 import { addonFormModel, vehicleGroupFormModel } from "./OtherForms.tsx";
@@ -29,6 +31,9 @@ export function masterRoutes() {
       <Route path={`${masterListPath("addons")}/:id`} element={<MasterFormPage key="addon-edit" model={addonFormModel} />} />
       <Route path={FX_PATH} element={<FxRatesPage />} />
       <Route path={SHARED_AREAS_PATH} element={<SharedAreaDuplicatesPage />} />
+      <Route path={FUNCTIONAL_AREAS_PAGE_PATH} element={<FunctionalAreaListPage />} />
+      <Route path={FUNCTIONAL_AREA_NEW_PATH} element={<FunctionalAreaEditorPage key="functional-area-new" />} />
+      <Route path={`${FUNCTIONAL_AREAS_PAGE_PATH}/:id`} element={<FunctionalAreaEditorPage key="functional-area-edit" />} />
     </>
   );
 }

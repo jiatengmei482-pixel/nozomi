@@ -20,6 +20,8 @@ import { IconButton } from "./Button.tsx";
 import { Dropdown } from "./Dropdown.tsx";
 import { Icon, type IconName } from "./Icon.tsx";
 import { Skeleton } from "./States.tsx";
+import { functionalAreaText } from "../lib/functional-area-texts.ts";
+import { FUNCTIONAL_AREAS_PAGE_PATH } from "../lib/master-paths.ts";
 
 /** 侧边栏常驻显示的最小宽度：tokens.css 的 --breakpoint-lg。 */
 const SIDEBAR_PINNED_QUERY = "(min-width: 1024px)";
@@ -105,6 +107,8 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
         { to: "/platform/master/fx-rates", label: "汇率", prefix: true },
         // 共享区域去重（M8-31b）：看和主数据同一个权限，标记、撤销要 master_data.manage（页面上按权限给按钮）
         { to: "/platform/master/shared-areas", label: "共享区域", prefix: true },
+        // 功能区域（M12-08）：运营画的航站楼、上车区等多边形，权限同主数据
+        { to: FUNCTIONAL_AREAS_PAGE_PATH, label: functionalAreaText("title"), prefix: true },
       ],
     });
   }
