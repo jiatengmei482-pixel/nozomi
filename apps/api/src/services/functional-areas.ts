@@ -7,7 +7,7 @@ import { randomUUID } from "node:crypto";
 import { AREA_LIMITS, type FunctionalAreaKind, type Position, type Ring, functionalAreaNameIssue, functionalAreaRing, FUNCTIONAL_AREA_NAME_MAX_LENGTH } from "@nozomi/domain";
 import type { AppContext } from "../context.ts";
 import { type Db, withPlatformTx } from "../db/context.ts";
-import { insertAuditLog } from "../repos/audit-logs.ts";
+import { type AuditValues, insertAuditLog } from "../repos/audit-logs.ts";
 import { type FunctionalArea, type FunctionalAreaFilter, findFunctionalArea, insertFunctionalArea, listFunctionalAreas, updateFunctionalArea } from "../repos/functional-areas.ts";
 import { type InputIssue, validationFailed } from "../validation.ts";
 import { consoleOrigin, platformActor } from "./audit.ts";
@@ -61,11 +61,11 @@ function ringOf(coordinates: readonly (readonly Position[])[] | undefined, issue
   return ring;
 }
 
-function auditValue(area: Pick<FunctionalArea, "name" | "kind" | "ring" | "status">): Record<string, unknown> {
+function auditValue(area: Pick<FunctionalArea, "name" | "kind" | "ring" | "status">): AuditValues {
   return { name: area.name, kind: area.kind, status: area.status, ring: area.ring.map((point) => [point[0], point[1]]) };
 }
 
-async function audit(db: Db, writer: FunctionalAreaWriter, now: Date, id: string, action: string, before: Record<string, unknown> | null, after: Record<string, unknown>): Promise<void> {
+async function audit(db: Db, writer: FunctionalAreaWriter, now: Date, id: string, action: "create" | "update" | "disable" | "enable", before: AuditValues | null, after: AuditValues): Promise<void> {
   await insertAuditLog(db, consoleOrigin(platformActor(writer.principal.user), writer.ip, now), { tenantId: null, resource: "functional_area", resourceId: id, action, before, after });
 }
 

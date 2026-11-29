@@ -3,7 +3,7 @@
 由 `pnpm copy:export` 从代码自动生成（M11-02），**不要手改**；代码里的文案改了，重新运行一次即可。
 用 `pnpm copy:export --check` 可以检查这里是不是最新的。
 
-共 12816 条：**写死 12158 条**（直接写在页面代码里，没走 i18n key），已走 key 658 条。
+共 12821 条：**写死 12163 条**（直接写在页面代码里，没走 i18n key），已走 key 658 条。
 
 - 用 Excel 看：下载 [copy.csv](copy.csv)，可以按「区域」「页面」「状态」筛选。
 - 在 GitHub 上看：点下面的区域，按页面分组，位置可以点开直接看代码。
@@ -17,7 +17,7 @@
 | [司机页](driver.md) | 69 | 69 | 0 |
 | [登录和账号（两个后台共用）](account.md) | 98 | 98 | 0 |
 | [供应商后台](tenant.md) | 3293 | 3293 | 0 |
-| [运营后台](platform.md) | 3984 | 3963 | 21 |
+| [运营后台](platform.md) | 3989 | 3968 | 21 |
 | [前端公共组件和共用文案](shared.md) | 1918 | 1599 | 319 |
 | [邮件和通知模板](mail.md) | 197 | 186 | 11 |
 | [后端返回的提示（接口错误等）](api.md) | 1470 | 1450 | 20 |
@@ -62,7 +62,7 @@ CSS 类名、网址、错误码这类不含中文的字符串（页面文字和�
 
 | 文件 | 写死条数 |
 | --- | ---: |
-| [apps/web/src/lib/audit-display.ts](../../apps/web/src/lib/audit-display.ts) | 248 |
+| [apps/web/src/lib/audit-display.ts](../../apps/web/src/lib/audit-display.ts) | 253 |
 | [packages/domain/src/price-sheet.ts](../../packages/domain/src/price-sheet.ts) | 229 |
 | [apps/web/src/pages/products/prices/PriceRulesTab.tsx](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx) | 203 |
 | [apps/web/src/pages/products/prices/AdjustRuleForm.tsx](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx) | 182 |
