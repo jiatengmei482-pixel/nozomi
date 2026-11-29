@@ -59,7 +59,8 @@ export interface ReviewedTerminal {
 export interface ReviewedAirportTerminals {
   code: string;
   country: string;
-  address: SourcedText;
+  /** 机场的固定地址；还没核对的可以先不写（监工 2026-11-28：没核对的不写进库） */
+  address: SourcedText | null;
   /** 只有没有列航站楼的（单航站楼的）机场有：集合地点挂在机场上 */
   meetingPoint: SourcedMeetingPoint | null;
   terminals: ReviewedTerminal[];
@@ -131,7 +132,7 @@ export function readReviewedAirportTerminals(value: unknown): { entries: Reviewe
     if (typeof country !== "string" || !isCountryCode(country)) return report("COUNTRY_FORMAT");
     const before = issues.length;
 
-    const address = readAddress(row["address"], country, (problem, extra) => report(problem, { field: "address", ...extra }), true);
+    const address = readAddress(row["address"], country, (problem, extra) => report(problem, { field: "address", ...extra }), false);
     const terminalsRaw = row["terminals"] ?? [];
     const terminalList = Array.isArray(terminalsRaw) ? terminalsRaw : [];
     if (!Array.isArray(terminalsRaw)) report("SUFFIX_FORMAT", { field: "terminals" });
@@ -204,7 +205,7 @@ export function readReviewedAirportTerminals(value: unknown): { entries: Reviewe
       });
     });
 
-    if (issues.length > before || address === null) return;
+    if (issues.length > before) return;
     entries.push({ code, country, address, meetingPoint, terminals });
   });
   return issues.length > 0 ? { entries: [], issues } : { entries, issues };

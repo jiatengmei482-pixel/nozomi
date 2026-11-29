@@ -129,10 +129,24 @@ test("读核对表：日本以外的机场不查邮编和日文", () => {
   assert.deepEqual(issues, []);
 });
 
-test("仓库里的核对表合格（M12-06 结构 PR 时是空列表，内容另一个 PR 填）", async () => {
+test("仓库里的核对表合格：羽田、成田各 3 个航站楼，集合地点都有中文", async () => {
   const raw = JSON.parse(await readFile(new URL("../../../apps/api/masterdata/airport-terminals-reviewed.json", import.meta.url), "utf8"));
   assert.equal(typeof raw.description, "string");
-  assert.deepEqual(readReviewedAirportTerminals(raw).issues, []);
+  const { entries, issues } = readReviewedAirportTerminals(raw);
+  assert.deepEqual(issues, []);
+  assert.deepEqual(
+    entries.map((entry) => [entry.code, entry.terminals.map((terminal) => terminal.code)]),
+    [["HND", ["HND-T1", "HND-T2", "HND-T3"]], ["NRT", ["NRT-T1", "NRT-T2", "NRT-T3"]]],
+  );
+  for (const terminal of entries.flatMap((entry) => entry.terminals)) assert.ok(terminal.meetingPoint.text.zh?.includes("接机牌"), terminal.code);
+});
+
+test("读核对表：机场的地址还没核对的可以不写，计划里不填地址", () => {
+  const entries = read([{ ...HND, address: undefined }]);
+  assert.equal(entries[0]?.address, null);
+  const plan = planReviewedAirportTerminals([place({})], [], entries, ["JP"]);
+  assert.deepEqual(plan.fills, []);
+  assert.deepEqual(plan.creates.map((create) => create.code), ["HND-T1", "HND-T3"]);
 });
 
 const read = (airports: unknown[]) => {
