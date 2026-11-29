@@ -8,6 +8,7 @@ import { parseTimeOfDay, instantToLocal, MINUTES_PER_DAY } from "./service-time.
 import { VEHICLE_LABEL_TEXTS } from "./vehicle-label.ts";
 import type { ServiceCategory } from "./master-data.ts";
 import type { TripDirection } from "./pricing.ts";
+import { meetingGuideCopy } from "./meeting-guide-texts.ts";
 
 export const NOTIFICATION_AUDIENCES = ["guest", "tenant", "staff", "driver"] as const;
 export type NotificationAudience = (typeof NOTIFICATION_AUDIENCES)[number];
@@ -107,7 +108,7 @@ export const NOTIFICATION_CHANNELS = ["email"] as const;
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 
 /** 客人邮件能用的变量。 */
-export const GUEST_VARIABLES = ["order_no", "passenger_name", "service_time", "route", "vehicle_group", "vehicle_similar", "vehicle_max_persons", "vehicle_max_luggage", "paid_amount", "view_url", "driver_name", "driver_phone", "vehicle_plate", "changed_fields", "change_decline_reason", "change_decline_advice", "extra_charge_amount", "extra_charge_type", "dispute_until", "fee_note", "area_surcharge_note", "distance_note", "pricing_basis_note", "service_reminder_note"] as const;
+export const GUEST_VARIABLES = ["order_no", "passenger_name", "service_time", "route", "vehicle_group", "vehicle_similar", "vehicle_max_persons", "vehicle_max_luggage", "paid_amount", "view_url", "driver_name", "driver_phone", "vehicle_plate", "changed_fields", "change_decline_reason", "change_decline_advice", "extra_charge_amount", "extra_charge_type", "dispute_until", "fee_note", "area_surcharge_note", "distance_note", "pricing_basis_note", "service_reminder_note", "meeting_point_note", "pickup_point_note"] as const;
 /** 供应商邮件能用的变量：行程和编号。**不能往这里加对外价、加价比例、客人付的钱**（规则 4）。 */
 export const TENANT_VARIABLES = ["order_no", "service_time", "route", "vehicle_group", "vehicle_similar", "vehicle_max_persons", "vehicle_max_luggage", "passengers", "order_url", "console_url", "dispatch_due_at", "confirm_due_at", "changed_fields", "free_wait_change", "driver_notice", "ticket_no", "document_type", "expires_on", "days_left", "tenant_status", "reasons", "payout_currency", "payout_account", "reject_reason", "charter_price_note"] as const;
 /** 平台员工邮件能用的变量。 */
@@ -126,7 +127,7 @@ export const TENANT_FORBIDDEN_PATTERN = /对外价|加价|markup|sell|paid|refun
  * - 一口价说明（M8-09，ADR 0070）：客人的 `fee_note`（分界前下的包车单为空）、供应商的 `charter_price_note`（只有分界后下的包车单有）；
  * - 含公里数（M8-13，ADR 0073 第四部分）：客人的 `distance_note`（只有设了含公里数的点对点单有）。
  */
-export const OPTIONAL_LINE_VARIABLES = ["vehicle_similar", "vehicle_max_persons", "vehicle_max_luggage", "fee_note", "charter_price_note", "distance_note"] as const;
+export const OPTIONAL_LINE_VARIABLES = ["vehicle_similar", "vehicle_max_persons", "vehicle_max_luggage", "fee_note", "charter_price_note", "distance_note", "meeting_point_note", "pickup_point_note"] as const;
 
 /**
  * 可以为空、接在别的内容后面的变量：为空时替换成空字符串，**那一行照常出现**（只是少了这一截）。同样只能用在正文里。
@@ -158,6 +159,8 @@ const VEHICLE_TEXTS = VEHICLE_LABEL_TEXTS.zh;
 /** 「车型」下面的车型标识（M7-04，ADR 0068）：同级车型说明一行、最多乘客 / 行李一行；值为空时整行不出现。代表车型就是同级说明的第一个，不单列。 */
 const VEHICLE_LABEL_LINES = `\n${VEHICLE_TEXTS.similar}：{{vehicle_similar}}\n${VEHICLE_TEXTS.maxPassengers}：{{vehicle_max_persons}}，${VEHICLE_TEXTS.maxLuggage}：{{vehicle_max_luggage}}`;
 const TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{route}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}`;
+/** 接机的集合地点、已核实的乘车处（M12-06，`meetingGuideMailNotes`）：不是接机、没登记时整行不出现。只放在确认、司机信息、用车提醒三封里 */
+const MEETING_LINES = `\n${meetingGuideCopy("meetingPoint")}：{{meeting_point_note}}\n${meetingGuideCopy("pickupPoint")}：{{pickup_point_note}}`;
 const TENANT_TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{route}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}\n人数：{{passengers}}`;
 const TENANT_FOOTER = "\n\n到后台处理：\n{{order_url}}\n\nNOZOMI 平台";
 const DRIVER_TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{trip_summary}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}`;
@@ -168,9 +171,9 @@ const zhEmail = (event: NotificationEvent, audience: NotificationAudience, subje
 
 /** 全部模板。加语言 = 在这里加常量（ADR 0049「模板」）。 */
 export const NOTIFICATION_TEMPLATES: readonly NotificationTemplate[] = [
-  zhEmail("order.confirmed", "guest", "【NOZOMI】预订已确认：{{order_no}}", `{{passenger_name}}，您好：\n\n我们已收到您的付款，订单已确认。\n\n${TRIP}\n已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}\n公里数：{{distance_note}}\n费用说明：{{fee_note}}\n\n派好司机后我们会再发邮件告诉您司机信息。${GUEST_FOOTER}`),
-  zhEmail("order.assigned", "guest", "【NOZOMI】司机信息：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。\n\n${TRIP}\n司机：{{driver_name}}\n电话：{{driver_phone}}\n车牌：{{vehicle_plate}}${GUEST_FOOTER}`),
-  zhEmail("order.service_reminder", "guest", "【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）", `{{passenger_name}}，您好：\n\n您的用车时间快到了，{{service_reminder_note}}。\n\n${TRIP}${GUEST_FOOTER}`),
+  zhEmail("order.confirmed", "guest", "【NOZOMI】预订已确认：{{order_no}}", `{{passenger_name}}，您好：\n\n我们已收到您的付款，订单已确认。\n\n${TRIP}${MEETING_LINES}\n已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}\n公里数：{{distance_note}}\n费用说明：{{fee_note}}\n\n派好司机后我们会再发邮件告诉您司机信息。${GUEST_FOOTER}`),
+  zhEmail("order.assigned", "guest", "【NOZOMI】司机信息：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。\n\n${TRIP}${MEETING_LINES}\n司机：{{driver_name}}\n电话：{{driver_phone}}\n车牌：{{vehicle_plate}}${GUEST_FOOTER}`),
+  zhEmail("order.service_reminder", "guest", "【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）", `{{passenger_name}}，您好：\n\n您的用车时间快到了，{{service_reminder_note}}。\n\n${TRIP}${MEETING_LINES}${GUEST_FOOTER}`),
   zhEmail("order.driver_arrived", "guest", "【NOZOMI】司机已到达：{{order_no}}", `{{passenger_name}}，您好：\n\n司机已经到达上车点。\n\n司机：{{driver_name}}\n电话：{{driver_phone}}\n车牌：{{vehicle_plate}}${GUEST_FOOTER}`),
   zhEmail("order.changed", "guest", "【NOZOMI】订单已修改：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单修改已生效，改动的内容：{{changed_fields}}。\n\n${TRIP}${GUEST_FOOTER}`),
   zhEmail("order.change_declined", "guest", "【NOZOMI】修改没有成功：{{order_no}}", `{{passenger_name}}，您好：\n\n很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}\n\n${TRIP}${GUEST_FOOTER}`),

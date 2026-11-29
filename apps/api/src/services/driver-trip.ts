@@ -21,6 +21,7 @@ import {
   noShowChecklist,
   orderChangeDecidable,
   orderStatusIsFinal,
+  type MeetingGuideEntry,
 } from "@nozomi/domain";
 import type { AppContext } from "../context.ts";
 import { type Db, withTenantTx } from "../db/context.ts";
@@ -53,6 +54,7 @@ import { type Order, findTenantOrder } from "../repos/orders.ts";
 import { validationFailed } from "../validation.ts";
 import { type FulfilmentInput, type ReportedLocation, applyFulfilmentEvent, assertTenantCanOperate, orderStateInvalid, pickupPoint, recordStatusChange } from "./fulfilment.ts";
 import { orderLanding, orderLandingApplies } from "./order-views.ts";
+import { orderMeetingGuide } from "./meeting-guide.ts";
 
 export function driverLinkInvalid(): AppError {
   return new AppError(401, "DRIVER_LINK_INVALID", "链接无效或已过期，请联系调度重新发送");
@@ -115,6 +117,8 @@ export interface TripView {
   place: { name: Record<string, string>; code: string | null; lng: number; lat: number } | null;
   /** 上车点的坐标（一键导航、到达时算距离用）：接机是机场，其他是客人填的上车点 */
   pickup: { lng: number; lat: number } | null;
+  /** 接机的集合地点和已核实的乘车处（M12-06）；不是接机为空 */
+  meetingGuide: MeetingGuideEntry[];
   addonNames: Map<string, Record<string, string>>;
   dispatchers: { name: string; phone: string }[];
   files: OrderFile[];
@@ -139,6 +143,7 @@ async function tripView(db: Db, session: DriverSession, order: Order, now: Date)
     link: session.link,
     place: place === null ? null : { name: place.name, code: place.code, lng: place.lng, lat: place.lat },
     pickup: await pickupPoint(db, fresh),
+    meetingGuide: await orderMeetingGuide(db, fresh),
     addonNames: await findAddonNames(db, fresh.addons.map((addon) => addon.addonId)),
     dispatchers: await listDispatchers(db, tenantId, fresh.productId),
     files: await listOrderFiles(db, tenantId, fresh.id),

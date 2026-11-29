@@ -64,6 +64,7 @@ import {
   normalizeEmailForIndex,
   normalizePhoneForIndex,
   viewLinkThrottleSteps,
+  type MeetingGuideEntry,
 } from "@nozomi/domain";
 import type { AppContext } from "../context.ts";
 import { pendingHeldFetches } from "../repos/fx.ts";
@@ -119,6 +120,7 @@ import { lastUsedIsStale } from "./sales-auth.ts";
 import type { SalesPrincipal } from "./sales-auth.ts";
 import { type SalesQuote, type SalesQuoteResult, type SalesUnavailableReason, createSalesQuotes } from "./sales-quotes.ts";
 import { type DemandSource, recordUncoveredDemandLater } from "./uncovered-demands.ts";
+import { orderMeetingGuide } from "./meeting-guide.ts";
 
 /** 官网卖的品类：接送机（M3-05）、点对点和包车（M3-10，ADR 0035）。和需求的三种品类一致；渠道没授权的品类照样不卖。 */
 export const SITE_CATEGORIES: readonly ServiceCategory[] = ["airport_transfer", "point_to_point", "charter"];
@@ -1327,6 +1329,8 @@ export interface SiteOrderExtras {
    * 别的单、旧单、对不上时为 null。`areaNames` 是明细里加价区域现在的名称
    */
   priceBreakdown: SellBreakdownItem[] | null;
+  /** 接机的集合地点和已核实的乘车处（M12-06，`orderMeetingGuide`）；不是接机为空 */
+  meetingGuide: MeetingGuideEntry[];
   areaNames: Map<string, LocalizedText>;
 }
 
@@ -1343,6 +1347,7 @@ export async function siteOrderExtras(ctx: AppContext, view: SalesOrderView): Pr
         names: await findOrderNames(db, { cityId: order.cityId, placeId: order.placeId, vehicleGroupId: order.vehicleGroupId }),
         priceBreakdown,
         areaNames: await findSurchargeAreaNames(db, [...new Set((priceBreakdown ?? []).flatMap((item) => (item.areaId === null ? [] : [item.areaId])))]),
+        meetingGuide: await orderMeetingGuide(db, order),
       };
     },
     { snapshot: true },

@@ -16,6 +16,7 @@ import { freeWaitBasisView, itineraryAmountsJson, landingJson } from "../service
 import { dateTimeSchema, parseInput, resourceId, uuidSchema } from "../validation.ts";
 import { fileJson, sendFile } from "./orders.ts";
 import { fulfilmentSchema, locationSchema, toLocation } from "./dispatch.ts";
+import { meetingGuideJson } from "../services/meeting-guide.ts";
 
 const fileQuerySchema = z.object({ kind: z.enum(["arrival_screen", "signboard", "contact_screenshot", "receipt"]) });
 const landingSchema = z.object({ landed_at: dateTimeSchema, file_id: uuidSchema });
@@ -63,6 +64,8 @@ function tripJson(view: TripView): Record<string, unknown> {
       // 包车按行程计价锁定的全程、总时长（没有金额）；没按行程计价为 null
       itinerary: order.settlement.itinerary === undefined ? null : itineraryAmountsJson(order.settlement.itinerary),
       pickup_point: view.pickup,
+      // 接机时客人在哪里等、车在哪里上客（M12-06）：机场或各航站楼的集合地点、已核实的乘车处；不是接机、没登记时为空数组
+      meeting_guide: meetingGuideJson(view.meetingGuide),
       addons: order.addons.map((addon) => ({ addon_id: addon.addonId, quantity: addon.quantity, name: view.addonNames.get(addon.addonId) ?? null })),
       driver_language: order.driverLanguage,
       free_wait_minutes: order.freeWaitMinutes,

@@ -191,3 +191,8 @@
     padding: var(--space-6);
   }
 }
+
+/* 接机的集合地点、乘车处（M12-06）：标签和说明之间不换行，多条时说明另起一行列出 */
+.driver-meeting {
+  margin: var(--space-2) 0;
+}
