@@ -430,6 +430,21 @@ export interface SiteOrderEnvelope {
   names: SiteOrderNames;
   /** 对外价明细（M9W-04）：只有包车按行程计价的单，下单时那份明细，各项之和等于 `order.price.total`；别的单、旧单、对不上时为 null */
   price_breakdown?: SitePriceBreakdownItem[] | null;
+  /** 接机的集合地点、已核实的乘车处（M12-06）：机场或各航站楼一条；不是接机、没登记时为空数组。测试替身可以不给 */
+  meeting_guide?: MeetingGuideEntry[];
+}
+
+/** 集合地点、乘车处的说明（中文、日文、英文，有哪种给哪种） */
+export type MeetingGuideText = Partial<Record<"zh" | "ja" | "en", string>>;
+
+/** 接机订单的集合地点和已核实的乘车处（M12-06）：官网订单页、司机页共用 */
+export interface MeetingGuideEntry {
+  code: string;
+  name: LocalizedText;
+  /** 这一条是航站楼（不是机场本身） */
+  terminal: boolean;
+  meeting_point: MeetingGuideText | null;
+  pickup_point: MeetingGuideText | null;
 }
 
 export interface SitePayment {
@@ -509,7 +524,7 @@ export const SITE_SCHEMA_FIELDS = {
   SiteQuote: ["quote_id", "expires_at", "service_date", "urgent", "vehicle_group", "package", "includes_area_surcharge", "distance", "pricing_basis", "price", "price_breakdown", "free_wait_minutes", "cancel_policy", "available_addons", "estimated_minutes", "includes_buffer", "auto_package_hours", "itinerary_warnings", "stop_occupancy_minutes"],
   SiteAddonOption: ["id", "code", "name", "charge_unit"],
   SiteOrderLink: ["token", "expires_at"],
-  SiteOrderEnvelope: ["return_url", "order", "timeline", "names", "price_breakdown"],
+  SiteOrderEnvelope: ["return_url", "order", "timeline", "names", "price_breakdown", "meeting_guide"],
   SiteOrderNames: ["city", "place", "vehicle_group"],
 } as const;
 

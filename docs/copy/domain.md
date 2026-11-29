@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 834 条：写死 806 条，已走 key 28 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 836 条：写死 806 条，已走 key 30 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -27,6 +27,7 @@
 - [官网和嵌入页的三份法律文案（legal-pages.ts）](#官网和嵌入页的三份法律文案legal-pagests)（33 条）
 - [人工报价申请（manual-quote.ts）](#人工报价申请manual-quotets)（10 条）
 - [平台主数据的规则（master-data.ts）](#平台主数据的规则master-datats)（38 条）
+- [接机订单的集合地点、乘车处（meeting-guide-texts.ts）](#接机订单的集合地点乘车处meeting-guide-textsts)（2 条）
 - [订单与付款（orders.ts）](#订单与付款ordersts)（12 条）
 - [机场主数据的公开数据源（ourairports.ts）](#机场主数据的公开数据源ourairportsts)（18 条）
 - [运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）](#运营代客人改单改乘客邮箱要双人复核passenger-email-reviewts)（2 条）
@@ -547,6 +548,15 @@
 | `master-data.b4939b6e` | 写死 | {label}：行李数必须是 0 到 {MAX\_LUGGAGE} 的整数 | 错误提示 | [master-data.ts:394](../../packages/domain/src/master-data.ts#L394) |
 | `master-data.21319d69` | 写死 | {label}：和前面的组合重复 | 错误提示 | [master-data.ts:397](../../packages/domain/src/master-data.ts#L397) |
 | `master-data.88920c8e` | 写死 | 格式应为 ADD-代码，代码以大写字母开头，由大写字母、数字、下划线组成，例如 ADD-CHILD\_SEAT | 文字 | [master-data.ts:407](../../packages/domain/src/master-data.ts#L407) |
+
+## 接机订单的集合地点、乘车处（meeting-guide-texts.ts）
+
+文件：`packages/domain/src/meeting-guide-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `meeting-guide.meetingPoint` | 已走 key | 集合地点 | 文字 | [meeting-guide-texts.ts:10](../../packages/domain/src/meeting-guide-texts.ts#L10) |
+| `meeting-guide.pickupPoint` | 已走 key | 乘车处 | 文字 | [meeting-guide-texts.ts:11](../../packages/domain/src/meeting-guide-texts.ts#L11) |
 
 ## 订单与付款（orders.ts）
 

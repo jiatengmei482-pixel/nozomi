@@ -46,6 +46,9 @@ import { durationText, orderItineraryText } from "../../lib/charter-itinerary.ts
 import { itineraryCopy } from "../../lib/itinerary-texts.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useMeasuredHeight } from "../../lib/measured-length.ts";
+import { MeetingGuideText } from "../../components/MeetingGuideText.tsx";
+import { meetingGuideLines } from "../../lib/meeting-guide.ts";
+import { meetingGuideCopy } from "@nozomi/domain";
 
 const PING_INTERVAL_MS = 60_000;
 /** setTimeout 一次最多能等的毫秒数（再长会立刻触发）：更远的分几次等 */
@@ -243,6 +246,8 @@ export function DriverTripPage() {
   /** 打开页面时（服务器的时间）还没到下一步最早可以点的时间 */
   const notYet = trip.next_event !== null && trip.next_event.type === next?.type && Date.parse(trip.server_time) < Date.parse(trip.next_event.earliest_at) && reachedAt !== trip.next_event.earliest_at ? trip.next_event : null;
   const placeName = order.place === null ? null : displayName(order.place.name).text;
+  const meetingLines = meetingGuideLines(order.meeting_guide ?? [], "meeting_point");
+  const pickupLines = meetingGuideLines(order.meeting_guide ?? [], "pickup_point");
   // 有经停点的包车（M9P-20）：上车、经停、下车都带编号，和官网、订单详情的行程列表一致
   const stopsNumbered = order.waypoints != null && order.waypoints.length > 0;
   const landingOpen = trip.landing !== null && trip.landing.driver_reported_at === null && ["assigned", "departed", "arrived", "in_service"].includes(order.status);
@@ -318,6 +323,19 @@ export function DriverTripPage() {
         {/* 包车机场开始 / 机场结束（M9P-22，ADR 0098）：司机一眼看到是机场接机还是送机 */}
         {order.charter_scenario != null && order.package_hours !== null && <p className="driver-key">{scenarioPackageLabel(order.charter_scenario, order.package_hours)}</p>}
         <p className="driver-key">{`${stopsNumbered ? "1 " : ""}上车：${order.pickup?.address ?? placeName ?? "—"}`}</p>
+        {/* 接机：客人在哪里等、车在哪里上客（M12-06）；没有的不出这一行 */}
+        {meetingLines.length > 0 && (
+          <div className="driver-meeting">
+            {`${meetingGuideCopy("meetingPoint")}：`}
+            <MeetingGuideText lines={meetingLines} />
+          </div>
+        )}
+        {pickupLines.length > 0 && (
+          <div className="driver-meeting">
+            {`${meetingGuideCopy("pickupPoint")}：`}
+            <MeetingGuideText lines={pickupLines} />
+          </div>
+        )}
         {/* 包车经停点（M9W-03）：按顺序，名称、停留和导航；没有价格。编号同官网行程列表（M9P-20）：上车 = 1、经停依次、下车 = 最后 */}
         {order.waypoints != null && order.waypoints.length > 0 && (
           <ol className="trip-stops" aria-label="经停点">

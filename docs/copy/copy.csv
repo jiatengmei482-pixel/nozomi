@@ -633,187 +633,187 @@
 官网（客人预订）,多个页面共用：官网报不出价时的「留下联系方式、人工报价」和「通过 What…（ManualQuote.tsx）,ManualQuote.cb84395a,写死,WhatsApp,名称,label,apps/web/src/pages/book/ManualQuote.tsx,120,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网报不出价时的「留下联系方式、人工报价」和「通过 What…（ManualQuote.tsx）,ManualQuote.bd1d66f0,写死,网站（请留空）,表单标签,<label>,apps/web/src/pages/book/ManualQuote.tsx,125,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网报不出价时的「留下联系方式、人工报价」和「通过 What…（ManualQuote.tsx）,ManualQuote.a98f88ca,写死,正在提交,文字,loadingText,apps/web/src/pages/book/ManualQuote.tsx,129,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c463ca2c,写死,机场,名称,placeName(),apps/web/src/pages/book/OrderSections.tsx,90,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1144d4fe,写死,这张订单现在不能付款了（可能已超过付款期限），订单状态马上会更新。,文字,CANNOT_PAY_TEXT,apps/web/src/pages/book/OrderSections.tsx,113,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a265b86c,写死,上次付款没有完成，请重新付款。,提示,RETURN_FAILED_TEXT,apps/web/src/pages/book/OrderSections.tsx,115,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3ee11aa4,写死,付款服务连接失败，这次付款可能没有提交。请检查网络后再点「付款」；同一张订单不会被扣两次。,文字,NETWORK_TEXT,apps/web/src/pages/book/OrderSections.tsx,116,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.89215c41,写死,银行正在处理这笔付款，处理完订单会自动确认（通常几分钟内），页面会自动更新，请不要重复付款。,文字,head,apps/web/src/pages/book/OrderSections.tsx,119,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fdea7a40,写死,付款成功，等待确认。订单通常几秒钟内确认，页面会自动更新，请不要重复付款。,文字,head,apps/web/src/pages/book/OrderSections.tsx,119,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ccc3a38c,写死,{head}确认比平时慢：您可以先关掉页面，稍后再打开这个链接查看；有疑问请联系客服。,文字,submittedText(),apps/web/src/pages/book/OrderSections.tsx,120,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.af35b579,写死,上次付款没有成功：{lastError},文字,text,apps/web/src/pages/book/OrderSections.tsx,214,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.94702b70,写死,付款组件加载失败，请检查网络后点「重新加载」。,文字,text,apps/web/src/pages/book/OrderSections.tsx,221,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ce282679,写死,准备付款,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,221,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.47ca8719,写死,付款没有完成。请稍后再试；多次失败请联系客服。,文字,showFailure(),apps/web/src/pages/book/OrderSections.tsx,279,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.56072186,写死,付款没有成功：{message},文字,showFailure(),apps/web/src/pages/book/OrderSections.tsx,279,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.bd72dc54,写死,请在当地时间 {due} 前付款，过时订单会自动取消。付款信息由 Stripe 处理，本站不保存卡号。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,293,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35e165df,写死,正在加载付款组件,名称,label,apps/web/src/pages/book/OrderSections.tsx,297,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a03e2791,写死,重新加载,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,298,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fb9ac376,写死,确认付款,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,301 307,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d3d3f0e0,写死,确认付款 {…}？,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,302,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c4bc0138,写死,如果银行要求验证，会弹出银行的验证窗口，请按提示完成。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,303,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6de825e1,写死,正在付款,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,305,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8e32606c,写死,返回,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,310,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3e4c8896,写死,正在检查,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,315,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ddd43d4a,写死,付款 {…},按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,316,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a7dee4c,写死,付款,标题,title,apps/web/src/pages/book/OrderSections.tsx,348,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e7f4081c,写死,正在读取付款方式,名称,label,apps/web/src/pages/book/OrderSections.tsx,350,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5a24acfd,写死,付款暂未开放：订单已为您保留到当地时间 {due}，到时没有付款会自动取消。付款开放后可以回到这个页面付款。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,353,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4f9d24bd,写死,点对点,名称,label,apps/web/src/pages/book/OrderSections.tsx,368,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3bc1336c,写死,包车,名称,label,apps/web/src/pages/book/OrderSections.tsx,369,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7b8191a1,写死,下车地点,名称,label,apps/web/src/pages/book/OrderSections.tsx,369,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b7336892,写死,上车地点,名称,label,apps/web/src/pages/book/OrderSections.tsx,369,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2f5b77f5,写死,送机,名称,label,apps/web/src/pages/book/OrderSections.tsx,371,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4bafdfdc,写死,接机,名称,label,apps/web/src/pages/book/OrderSections.tsx,371,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.008cef32,写死,行程,标题,title,apps/web/src/pages/book/OrderSections.tsx,380,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4c188bdf,写死,经停点,名称,label,apps/web/src/pages/book/OrderSections.tsx,389,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ecc98ba4,写死,包车行程,名称,label,apps/web/src/pages/book/OrderSections.tsx,390,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.87bc42c6,写死,{…}（{…}当地时间）,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,395,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.0b0e3ce3,写死,航班号,名称,label,apps/web/src/pages/book/OrderSections.tsx,397 804 953,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f1a4c66e,写死,车型,名称,label,apps/web/src/pages/book/OrderSections.tsx,398,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.031dde21,写死,乘客 / 行李,名称,label,apps/web/src/pages/book/OrderSections.tsx,400,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d23d41b9,写死,{passengers} 人 / {luggage} 件,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,401,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5502f689,写死,预订人,名称,label,apps/web/src/pages/book/OrderSections.tsx,404,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e62a0bac,写死,乘车人,名称,label,apps/web/src/pages/book/OrderSections.tsx,404 409,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.04682a49,写死,乘车人手机号,名称,label,apps/web/src/pages/book/OrderSections.tsx,405,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b58a31b9,写死,预订人手机号,名称,label,apps/web/src/pages/book/OrderSections.tsx,405,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.374031e9,写死,预订人邮箱,名称,label,apps/web/src/pages/book/OrderSections.tsx,406,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6154dc2f,写死,乘车人邮箱,名称,label,apps/web/src/pages/book/OrderSections.tsx,406,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e56b055,写死,乘车人电话 / WhatsApp,名称,label,apps/web/src/pages/book/OrderSections.tsx,410,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.afa4cce7,写死,举牌姓名,名称,label,apps/web/src/pages/book/OrderSections.tsx,411,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.22414b25,写死,备注,名称,label,apps/web/src/pages/book/OrderSections.tsx,412 804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a9c7a311,写死,总价,名称,label,apps/web/src/pages/book/OrderSections.tsx,413,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a1ea889f,写死,公里数,名称,label,apps/web/src/pages/book/OrderSections.tsx,419,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c404e4c6,写死,费用说明,名称,label,apps/web/src/pages/book/OrderSections.tsx,420,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.664515ac,写死,免费等待,名称,label,apps/web/src/pages/book/OrderSections.tsx,421,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.95e87b03,写死,服务方,名称,label,apps/web/src/pages/book/OrderSections.tsx,422,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.cf518019,写死,订单进度,标题,title,apps/web/src/pages/book/OrderSections.tsx,430,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.30c6c4a4,写死,司机和车辆,标题,title,apps/web/src/pages/book/OrderSections.tsx,448,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.be2a4160,写死,司机,名称,label,apps/web/src/pages/book/OrderSections.tsx,452,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.78ae6bfa,写死,用车前 24 小时显示,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,453,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ab8c72ec,写死,司机电话,名称,label,apps/web/src/pages/book/OrderSections.tsx,453,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8202a1ed,写死,车辆,名称,label,apps/web/src/pages/book/OrderSections.tsx,457,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a7b806f5,写死,已确认落地，司机会按这个时间开始免费等待。,文字,text,apps/web/src/pages/book/OrderSections.tsx,480,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.40ccd5b6,写死,确认落地,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,483,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b51ba341,写死,离航班计划到达还早，落地后再点「我已落地」。,文字,text,apps/web/src/pages/book/OrderSections.tsx,483,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.604a07c0,写死,航班落地,标题,title,apps/web/src/pages/book/OrderSections.tsx,490,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.25654b8a,写死,计划到达：当地时间 {…},正文,<p>,apps/web/src/pages/book/OrderSections.tsx,492,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.874fdc09,写死,您已确认落地：当地时间 {…}。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,495,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c5a32b70,写死,付款后，航班落地时可以在这里点「我已落地」。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,498,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c21d7aab,写死,航班落地后请点「我已落地」，司机按这个时间开始免费等待。当地时间 {…} 起可以点。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,499,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f10ffebd,写死,确认已落地,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,502 507,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9e9c55c5,写死,确认您的航班已经落地？时间按现在记录，提交后不能修改。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,503,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.efed6212,写死,正在提交,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,505 600 1012,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f0aaed77,写死,还没有,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,510,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8ebf57b0,写死,落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,515,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.75dd3eb9,写死,我已落地,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,519,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.16381122,写死,请写一下为什么有异议，如「司机没有等那么久」,提示,DISPUTE_REASON_MISSING,apps/web/src/pages/book/OrderSections.tsx,529,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.186e9e61,写死,异议已提交，这一项先不扣款，平台审核后会通知您。,文字,text,apps/web/src/pages/book/OrderSections.tsx,549,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.edac9183,写死,提交异议,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,552 602,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.657dcb72,写死,如果有异议，请在当地时间 {…} 前提出；没有异议到时会从下单时保存的银行卡扣款。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,565,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7d07f280,写死,异议的理由,表单标签,<label>,apps/web/src/pages/book/OrderSections.tsx,573,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.70b533bb,写死,写清楚哪里不对，平台审核时会看。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,597,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a3a2fe3f,写死,取消,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,605 1058,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f1213030,写死,提异议,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,611,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c7ebc1ae,写死,服务后的费用,标题,title,apps/web/src/pages/book/OrderSections.tsx,620,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a1a95a3,写死,服务结束后，司机报了下面的费用（附凭证）。提交后 48 小时内可以提异议；有异议的先不扣款，由平台审核。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,621,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.88f4e335,写死,上车地址不能为空,提示,error,apps/web/src/pages/book/OrderSections.tsx,698,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.cc8dc91c,写死,下车地址不能为空,提示,error,apps/web/src/pages/book/OrderSections.tsx,702,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.0b1e1cb5,写死,人数填 1 以上的整数,提示,error,apps/web/src/pages/book/OrderSections.tsx,707 749 795,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e8fd00e,写死,行李填 0 以上的整数,提示,error,apps/web/src/pages/book/OrderSections.tsx,711 750 796,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5ea5d4ea,写死,用车日期和时间写得不对,提示,error,apps/web/src/pages/book/OrderSections.tsx,716,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6ea687d9,写死,请填写乘车人姓名,文字,,apps/web/src/pages/book/OrderSections.tsx,737 788,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.38874190,写死,请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000,文字,,apps/web/src/pages/book/OrderSections.tsx,738 789,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a5c08609,写死,请填写正确的邮箱，如 name@example.com,文字,,apps/web/src/pages/book/OrderSections.tsx,739 790,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.397abae2,写死,接机要填航班号，司机按航班落地时间等候,文字,,apps/web/src/pages/book/OrderSections.tsx,741 791,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.338379dd,写死,航班号的格式不对，如 NH211、MU523,文字,,apps/web/src/pages/book/OrderSections.tsx,742 791,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.346fda68,写死,请填写上车的地址或酒店名,文字,,apps/web/src/pages/book/OrderSections.tsx,747,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.bb03d278,写死,请填写下车的地址或酒店名,文字,,apps/web/src/pages/book/OrderSections.tsx,747,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ead0fba5,写死,请选择日期,文字,,apps/web/src/pages/book/OrderSections.tsx,752,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e18bd36a,写死,请选择时间,文字,,apps/web/src/pages/book/OrderSections.tsx,753 794,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1cd2d37b,写死,这个时间在当地不存在（夏令时调整），请换一个时间,文字,,apps/web/src/pages/book/OrderSections.tsx,755,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ca0d5f1c,写死,这个时间已经过了，请选一个以后的时间,文字,,apps/web/src/pages/book/OrderSections.tsx,756 903,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.17636b62,写死,太长了,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,778,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5e9aed90,写死,格式不对,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,778,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b2b444b3,写死,必填,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,778,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.606e3f9d,写死,请填写{place}的地址或酒店名,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,786,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e6fd1a60,写死,地址太长了，最多 {addressMax} 个字，写酒店名或主要地址就可以,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,786,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b0c9f479,写死,姓名太长了，最多 {nameMax} 个字,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,788,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d4d8503b,写死,请填写带国家码的手机号，如 +81 90-1234-5678,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,789,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.72faacfa,写死,请填写邮箱，如 name@example.com,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,790,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9335f538,写死,邮箱太长了，最多 {emailMax} 个字符,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,790,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.43f17569,写死,上车,文字,address(),apps/web/src/pages/book/OrderSections.tsx,792,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e91c65a3,写死,下车,文字,address(),apps/web/src/pages/book/OrderSections.tsx,793,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.90831b97,写死,用车日期和时间写得不对，请重新选择,提示,INVALID_FORMAT,apps/web/src/pages/book/OrderSections.tsx,794,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.13d395f0,写死,请填写人数,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,795,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.53a00927,写死,备注太长了，最多 {notesMax} 个字，请删短一些,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,797,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4aae38d7,写死,{…}没有通过检查，请检查后再提交,文字,guestChangeIssueText(),apps/web/src/pages/book/OrderSections.tsx,801,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.14e3d53b,写死,手机号,文字,phone,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1742c048,写死,人数,文字,passengers,apps/web/src/pages/book/OrderSections.tsx,804 984,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2bc3ad1a,写死,下车地址,文字,dropoffAddress,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3ce491b0,写死,上车地址,文字,pickupAddress,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.61302c23,写死,行李,文字,luggage,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8711ed6f,写死,航班类型,文字,flightKind,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8e4cc590,写死,时间,文字,time,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e5294fb5,写死,邮箱,文字,email,apps/web/src/pages/book/OrderSections.tsx,804 952,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e5585719,写死,日期,文字,date,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f61f02e7,写死,姓名,名称,name,apps/web/src/pages/book/OrderSections.tsx,804,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b28fa59a,写死,有几项没有填好，请看标红的地方。,文字,FORM_INCOMPLETE,apps/web/src/pages/book/OrderSections.tsx,822,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ae70f997,写死,没有改动。,文字,text,apps/web/src/pages/book/OrderSections.tsx,880 896,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4d22c637,写死,已修改。,文字,text,apps/web/src/pages/book/OrderSections.tsx,892,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.53bf1de2,写死,正在补收差价，稍后查看结果。,文字,text,apps/web/src/pages/book/OrderSections.tsx,892,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e3d4ad75,写死,修改已提交，等服务方确认。确认之前原预约仍然有效，结果会发邮件告诉您，也会显示在这里。{…},文字,text,apps/web/src/pages/book/OrderSections.tsx,892,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e9599a7c,写死,姓名、电话、邮箱、备注的修改已直接生效。,文字,text,apps/web/src/pages/book/OrderSections.tsx,892,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.837bc7bd,写死,订单刚刚有了变化，请刷新页面后再改一次。,文字,text,apps/web/src/pages/book/OrderSections.tsx,897,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.394dcf39,写死,上一次的修改还在等服务方确认。姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改，其他内容要等这次有结果。,文字,text,apps/web/src/pages/book/OrderSections.tsx,898,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35b10142,写死,提交的内容不符合要求，请检查后重试。,文字,text,apps/web/src/pages/book/OrderSections.tsx,912,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d0fe4aff,写死,有几项没有通过检查，请看标红的地方。,文字,text,apps/web/src/pages/book/OrderSections.tsx,912,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.98977fe0,写死,改期后价格变高，补差价没有扣款成功，订单没有修改。可以换一个时间，或取消后重新预订。,文字,text,apps/web/src/pages/book/OrderSections.tsx,913,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.dca10002,写死,修改订单,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,914 921 946,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2e159256,写死,修改待确认：服务方确认之前，原预约仍然有效，用车时间和其他内容都不变。姓名、电话、邮箱随时可以改，备注在免费取消期内可以改，其他内容要等这次有结果。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,923,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.05121723,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以按取消政策在下面取消。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,924,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4924d700,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,924,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c0c898ca,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以在下面免费取消。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,924,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.383473c3,写死,退还,正文,<span>,apps/web/src/pages/book/OrderSections.tsx,933,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e5ab0d2,写死,补收,正文,<span>,apps/web/src/pages/book/OrderSections.tsx,933,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8348db0e,写死,乘车人、航班号随时可以改,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,943,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a00589ca,写死,乘车人随时可以改,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,943,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f71ed544,写死,{…}；地址、备注、人数行李和用车时间在免费取消期内可以改，改时间会按新时间重新计价（多退少补）。换车型请取消后重新预订。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,943,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.49a502f4,写死,乘车人姓名,名称,label,apps/web/src/pages/book/OrderSections.tsx,950,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7df9ce0a,写死,手机号（含国家码）,名称,label,apps/web/src/pages/book/OrderSections.tsx,951,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b411d21f,写死,以 + 和国家码开头，如 +81 90-1234-5678,说明,hint,apps/web/src/pages/book/OrderSections.tsx,951,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.24c160de,写死,如 NH211,说明,hint,apps/web/src/pages/book/OrderSections.tsx,953,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fa26c2be,写死,航班号（选填）,名称,label,apps/web/src/pages/book/OrderSections.tsx,953,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ed3a33cf,写死,行李（件）,名称,label,apps/web/src/pages/book/OrderSections.tsx,985,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9d438737,写死,备注（选填）,表单标签,<label>,apps/web/src/pages/book/OrderSections.tsx,990,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.519a0f29,写死,最多 {notesMax} 字,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1008,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.df615def,写死,提交修改,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1014,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.90ef4cc4,写死,不改了,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1026,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.73c57f43,写死,订单还没有付款，取消不收任何费用。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1040,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.dad027b2,写死,按取消政策，现在取消免费，全额退还 {…}，原路退回银行卡。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1042,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35fdff9d,写死,按取消政策，现在取消不退款（取消费 {…}）。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1044,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.715af313,写死,按取消政策，现在取消扣 {…}，退还 {…}，原路退回银行卡。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1045,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.18f9e8a9,写死,退款遇到问题，平台财务会处理并联系您,提示,failed,apps/web/src/pages/book/OrderSections.tsx,1048,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.adb63e25,写死,已退款,文字,succeeded,apps/web/src/pages/book/OrderSections.tsx,1048,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c4c988b7,写死,退款处理中（几天内到账）,文字,pending,apps/web/src/pages/book/OrderSections.tsx,1048,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3e33e70d,写死,取消原因,名称,label,apps/web/src/pages/book/OrderSections.tsx,1061,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.79c4567e,写死,已取消,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,1061,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5c538672,写死,取消费,名称,label,apps/web/src/pages/book/OrderSections.tsx,1062,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a6a14e10,写死,退款,名称,label,apps/web/src/pages/book/OrderSections.tsx,1063,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ed63f28d,写死,这张订单现在不能在网上取消了，请联系客服。,文字,text,apps/web/src/pages/book/OrderSections.tsx,1076,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b3b7cc10,写死,计算退款,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,1079,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fd1e8db7,写死,订单已取消。,文字,text,apps/web/src/pages/book/OrderSections.tsx,1091,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5c1c0e63,写死,取消订单,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,1094 1101 1108,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.485c8d84,写死,取消政策：{…}（按订单总价计算）。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1103,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f31998ec,写死,正在计算,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,1106,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.96f89822,写死,修改没有被确认，免费取消,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1112,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a44c0768,写死,确认取消订单,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,1116 1122,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3a33f659,写死,取消后不能恢复，要用车需要重新预订。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1118,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fedab93d,写死,正在取消,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,1120,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c7644ce6,写死,不取消了,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1125,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2031d2bf,写死,需要帮助,标题,title,apps/web/src/pages/book/OrderSections.tsx,1142,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.42b6366d,写死,对订单有疑问、找不到司机，或者要改网上改不了的内容，请打电话给客服。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1143,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b5d8f462,写死,打电话给客服 {phone},链接,<a>,apps/web/src/pages/book/OrderSections.tsx,1146,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a00e9d3,写死,联系时请提供订单号 {order_no}。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1149,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c463ca2c,写死,机场,名称,placeName(),apps/web/src/pages/book/OrderSections.tsx,94,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1144d4fe,写死,这张订单现在不能付款了（可能已超过付款期限），订单状态马上会更新。,文字,CANNOT_PAY_TEXT,apps/web/src/pages/book/OrderSections.tsx,117,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a265b86c,写死,上次付款没有完成，请重新付款。,提示,RETURN_FAILED_TEXT,apps/web/src/pages/book/OrderSections.tsx,119,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3ee11aa4,写死,付款服务连接失败，这次付款可能没有提交。请检查网络后再点「付款」；同一张订单不会被扣两次。,文字,NETWORK_TEXT,apps/web/src/pages/book/OrderSections.tsx,120,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.89215c41,写死,银行正在处理这笔付款，处理完订单会自动确认（通常几分钟内），页面会自动更新，请不要重复付款。,文字,head,apps/web/src/pages/book/OrderSections.tsx,123,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fdea7a40,写死,付款成功，等待确认。订单通常几秒钟内确认，页面会自动更新，请不要重复付款。,文字,head,apps/web/src/pages/book/OrderSections.tsx,123,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ccc3a38c,写死,{head}确认比平时慢：您可以先关掉页面，稍后再打开这个链接查看；有疑问请联系客服。,文字,submittedText(),apps/web/src/pages/book/OrderSections.tsx,124,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.af35b579,写死,上次付款没有成功：{lastError},文字,text,apps/web/src/pages/book/OrderSections.tsx,218,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.94702b70,写死,付款组件加载失败，请检查网络后点「重新加载」。,文字,text,apps/web/src/pages/book/OrderSections.tsx,225,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ce282679,写死,准备付款,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,225,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.47ca8719,写死,付款没有完成。请稍后再试；多次失败请联系客服。,文字,showFailure(),apps/web/src/pages/book/OrderSections.tsx,283,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.56072186,写死,付款没有成功：{message},文字,showFailure(),apps/web/src/pages/book/OrderSections.tsx,283,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.bd72dc54,写死,请在当地时间 {due} 前付款，过时订单会自动取消。付款信息由 Stripe 处理，本站不保存卡号。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,297,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35e165df,写死,正在加载付款组件,名称,label,apps/web/src/pages/book/OrderSections.tsx,301,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a03e2791,写死,重新加载,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,302,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fb9ac376,写死,确认付款,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,305 311,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d3d3f0e0,写死,确认付款 {…}？,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,306,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c4bc0138,写死,如果银行要求验证，会弹出银行的验证窗口，请按提示完成。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,307,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6de825e1,写死,正在付款,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,309,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8e32606c,写死,返回,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,314,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3e4c8896,写死,正在检查,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,319,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ddd43d4a,写死,付款 {…},按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,320,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a7dee4c,写死,付款,标题,title,apps/web/src/pages/book/OrderSections.tsx,352,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e7f4081c,写死,正在读取付款方式,名称,label,apps/web/src/pages/book/OrderSections.tsx,354,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5a24acfd,写死,付款暂未开放：订单已为您保留到当地时间 {due}，到时没有付款会自动取消。付款开放后可以回到这个页面付款。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,357,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4f9d24bd,写死,点对点,名称,label,apps/web/src/pages/book/OrderSections.tsx,372,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3bc1336c,写死,包车,名称,label,apps/web/src/pages/book/OrderSections.tsx,373,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7b8191a1,写死,下车地点,名称,label,apps/web/src/pages/book/OrderSections.tsx,373,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b7336892,写死,上车地点,名称,label,apps/web/src/pages/book/OrderSections.tsx,373,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2f5b77f5,写死,送机,名称,label,apps/web/src/pages/book/OrderSections.tsx,375,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4bafdfdc,写死,接机,名称,label,apps/web/src/pages/book/OrderSections.tsx,375,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.008cef32,写死,行程,标题,title,apps/web/src/pages/book/OrderSections.tsx,386,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4c188bdf,写死,经停点,名称,label,apps/web/src/pages/book/OrderSections.tsx,395,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ecc98ba4,写死,包车行程,名称,label,apps/web/src/pages/book/OrderSections.tsx,396,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.87bc42c6,写死,{…}（{…}当地时间）,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,401,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.0b0e3ce3,写死,航班号,名称,label,apps/web/src/pages/book/OrderSections.tsx,403 821 970,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f1a4c66e,写死,车型,名称,label,apps/web/src/pages/book/OrderSections.tsx,415,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.031dde21,写死,乘客 / 行李,名称,label,apps/web/src/pages/book/OrderSections.tsx,417,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d23d41b9,写死,{passengers} 人 / {luggage} 件,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,418,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5502f689,写死,预订人,名称,label,apps/web/src/pages/book/OrderSections.tsx,421,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e62a0bac,写死,乘车人,名称,label,apps/web/src/pages/book/OrderSections.tsx,421 426,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.04682a49,写死,乘车人手机号,名称,label,apps/web/src/pages/book/OrderSections.tsx,422,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b58a31b9,写死,预订人手机号,名称,label,apps/web/src/pages/book/OrderSections.tsx,422,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.374031e9,写死,预订人邮箱,名称,label,apps/web/src/pages/book/OrderSections.tsx,423,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6154dc2f,写死,乘车人邮箱,名称,label,apps/web/src/pages/book/OrderSections.tsx,423,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e56b055,写死,乘车人电话 / WhatsApp,名称,label,apps/web/src/pages/book/OrderSections.tsx,427,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.afa4cce7,写死,举牌姓名,名称,label,apps/web/src/pages/book/OrderSections.tsx,428,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.22414b25,写死,备注,名称,label,apps/web/src/pages/book/OrderSections.tsx,429 821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a9c7a311,写死,总价,名称,label,apps/web/src/pages/book/OrderSections.tsx,430,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a1ea889f,写死,公里数,名称,label,apps/web/src/pages/book/OrderSections.tsx,436,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c404e4c6,写死,费用说明,名称,label,apps/web/src/pages/book/OrderSections.tsx,437,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.664515ac,写死,免费等待,名称,label,apps/web/src/pages/book/OrderSections.tsx,438,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.95e87b03,写死,服务方,名称,label,apps/web/src/pages/book/OrderSections.tsx,439,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.cf518019,写死,订单进度,标题,title,apps/web/src/pages/book/OrderSections.tsx,447,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.30c6c4a4,写死,司机和车辆,标题,title,apps/web/src/pages/book/OrderSections.tsx,465,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.be2a4160,写死,司机,名称,label,apps/web/src/pages/book/OrderSections.tsx,469,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.78ae6bfa,写死,用车前 24 小时显示,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,470,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ab8c72ec,写死,司机电话,名称,label,apps/web/src/pages/book/OrderSections.tsx,470,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8202a1ed,写死,车辆,名称,label,apps/web/src/pages/book/OrderSections.tsx,474,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a7b806f5,写死,已确认落地，司机会按这个时间开始免费等待。,文字,text,apps/web/src/pages/book/OrderSections.tsx,497,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.40ccd5b6,写死,确认落地,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,500,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b51ba341,写死,离航班计划到达还早，落地后再点「我已落地」。,文字,text,apps/web/src/pages/book/OrderSections.tsx,500,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.604a07c0,写死,航班落地,标题,title,apps/web/src/pages/book/OrderSections.tsx,507,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.25654b8a,写死,计划到达：当地时间 {…},正文,<p>,apps/web/src/pages/book/OrderSections.tsx,509,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.874fdc09,写死,您已确认落地：当地时间 {…}。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,512,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c5a32b70,写死,付款后，航班落地时可以在这里点「我已落地」。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,515,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c21d7aab,写死,航班落地后请点「我已落地」，司机按这个时间开始免费等待。当地时间 {…} 起可以点。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,516,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f10ffebd,写死,确认已落地,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,519 524,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9e9c55c5,写死,确认您的航班已经落地？时间按现在记录，提交后不能修改。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,520,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.efed6212,写死,正在提交,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,522 617 1029,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f0aaed77,写死,还没有,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,527,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8ebf57b0,写死,落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,532,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.75dd3eb9,写死,我已落地,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,536,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.16381122,写死,请写一下为什么有异议，如「司机没有等那么久」,提示,DISPUTE_REASON_MISSING,apps/web/src/pages/book/OrderSections.tsx,546,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.186e9e61,写死,异议已提交，这一项先不扣款，平台审核后会通知您。,文字,text,apps/web/src/pages/book/OrderSections.tsx,566,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.edac9183,写死,提交异议,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,569 619,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.657dcb72,写死,如果有异议，请在当地时间 {…} 前提出；没有异议到时会从下单时保存的银行卡扣款。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,582,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7d07f280,写死,异议的理由,表单标签,<label>,apps/web/src/pages/book/OrderSections.tsx,590,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.70b533bb,写死,写清楚哪里不对，平台审核时会看。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,614,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a3a2fe3f,写死,取消,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,622 1075,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f1213030,写死,提异议,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,628,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c7ebc1ae,写死,服务后的费用,标题,title,apps/web/src/pages/book/OrderSections.tsx,637,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a1a95a3,写死,服务结束后，司机报了下面的费用（附凭证）。提交后 48 小时内可以提异议；有异议的先不扣款，由平台审核。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,638,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.88f4e335,写死,上车地址不能为空,提示,error,apps/web/src/pages/book/OrderSections.tsx,715,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.cc8dc91c,写死,下车地址不能为空,提示,error,apps/web/src/pages/book/OrderSections.tsx,719,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.0b1e1cb5,写死,人数填 1 以上的整数,提示,error,apps/web/src/pages/book/OrderSections.tsx,724 766 812,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e8fd00e,写死,行李填 0 以上的整数,提示,error,apps/web/src/pages/book/OrderSections.tsx,728 767 813,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5ea5d4ea,写死,用车日期和时间写得不对,提示,error,apps/web/src/pages/book/OrderSections.tsx,733,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6ea687d9,写死,请填写乘车人姓名,文字,,apps/web/src/pages/book/OrderSections.tsx,754 805,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.38874190,写死,请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000,文字,,apps/web/src/pages/book/OrderSections.tsx,755 806,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a5c08609,写死,请填写正确的邮箱，如 name@example.com,文字,,apps/web/src/pages/book/OrderSections.tsx,756 807,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.397abae2,写死,接机要填航班号，司机按航班落地时间等候,文字,,apps/web/src/pages/book/OrderSections.tsx,758 808,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.338379dd,写死,航班号的格式不对，如 NH211、MU523,文字,,apps/web/src/pages/book/OrderSections.tsx,759 808,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.346fda68,写死,请填写上车的地址或酒店名,文字,,apps/web/src/pages/book/OrderSections.tsx,764,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.bb03d278,写死,请填写下车的地址或酒店名,文字,,apps/web/src/pages/book/OrderSections.tsx,764,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ead0fba5,写死,请选择日期,文字,,apps/web/src/pages/book/OrderSections.tsx,769,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e18bd36a,写死,请选择时间,文字,,apps/web/src/pages/book/OrderSections.tsx,770 811,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1cd2d37b,写死,这个时间在当地不存在（夏令时调整），请换一个时间,文字,,apps/web/src/pages/book/OrderSections.tsx,772,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ca0d5f1c,写死,这个时间已经过了，请选一个以后的时间,文字,,apps/web/src/pages/book/OrderSections.tsx,773 920,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.17636b62,写死,太长了,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,795,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5e9aed90,写死,格式不对,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,795,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b2b444b3,写死,必填,文字,Set(),apps/web/src/pages/book/OrderSections.tsx,795,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.606e3f9d,写死,请填写{place}的地址或酒店名,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,803,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e6fd1a60,写死,地址太长了，最多 {addressMax} 个字，写酒店名或主要地址就可以,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,803,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b0c9f479,写死,姓名太长了，最多 {nameMax} 个字,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,805,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d4d8503b,写死,请填写带国家码的手机号，如 +81 90-1234-5678,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,806,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.72faacfa,写死,请填写邮箱，如 name@example.com,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,807,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9335f538,写死,邮箱太长了，最多 {emailMax} 个字符,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,807,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.43f17569,写死,上车,文字,address(),apps/web/src/pages/book/OrderSections.tsx,809,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e91c65a3,写死,下车,文字,address(),apps/web/src/pages/book/OrderSections.tsx,810,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.90831b97,写死,用车日期和时间写得不对，请重新选择,提示,INVALID_FORMAT,apps/web/src/pages/book/OrderSections.tsx,811,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.13d395f0,写死,请填写人数,提示,REQUIRED,apps/web/src/pages/book/OrderSections.tsx,812,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.53a00927,写死,备注太长了，最多 {notesMax} 个字，请删短一些,文字,TOO_LONG,apps/web/src/pages/book/OrderSections.tsx,814,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4aae38d7,写死,{…}没有通过检查，请检查后再提交,文字,guestChangeIssueText(),apps/web/src/pages/book/OrderSections.tsx,818,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.14e3d53b,写死,手机号,文字,phone,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1742c048,写死,人数,文字,passengers,apps/web/src/pages/book/OrderSections.tsx,821 1001,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2bc3ad1a,写死,下车地址,文字,dropoffAddress,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3ce491b0,写死,上车地址,文字,pickupAddress,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.61302c23,写死,行李,文字,luggage,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8711ed6f,写死,航班类型,文字,flightKind,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8e4cc590,写死,时间,文字,time,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e5294fb5,写死,邮箱,文字,email,apps/web/src/pages/book/OrderSections.tsx,821 969,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e5585719,写死,日期,文字,date,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f61f02e7,写死,姓名,名称,name,apps/web/src/pages/book/OrderSections.tsx,821,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b28fa59a,写死,有几项没有填好，请看标红的地方。,文字,FORM_INCOMPLETE,apps/web/src/pages/book/OrderSections.tsx,839,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ae70f997,写死,没有改动。,文字,text,apps/web/src/pages/book/OrderSections.tsx,897 913,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4d22c637,写死,已修改。,文字,text,apps/web/src/pages/book/OrderSections.tsx,909,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.53bf1de2,写死,正在补收差价，稍后查看结果。,文字,text,apps/web/src/pages/book/OrderSections.tsx,909,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e3d4ad75,写死,修改已提交，等服务方确认。确认之前原预约仍然有效，结果会发邮件告诉您，也会显示在这里。{…},文字,text,apps/web/src/pages/book/OrderSections.tsx,909,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.e9599a7c,写死,姓名、电话、邮箱、备注的修改已直接生效。,文字,text,apps/web/src/pages/book/OrderSections.tsx,909,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.837bc7bd,写死,订单刚刚有了变化，请刷新页面后再改一次。,文字,text,apps/web/src/pages/book/OrderSections.tsx,914,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.394dcf39,写死,上一次的修改还在等服务方确认。姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改，其他内容要等这次有结果。,文字,text,apps/web/src/pages/book/OrderSections.tsx,915,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35b10142,写死,提交的内容不符合要求，请检查后重试。,文字,text,apps/web/src/pages/book/OrderSections.tsx,929,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.d0fe4aff,写死,有几项没有通过检查，请看标红的地方。,文字,text,apps/web/src/pages/book/OrderSections.tsx,929,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.98977fe0,写死,改期后价格变高，补差价没有扣款成功，订单没有修改。可以换一个时间，或取消后重新预订。,文字,text,apps/web/src/pages/book/OrderSections.tsx,930,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.dca10002,写死,修改订单,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,931 938 963,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2e159256,写死,修改待确认：服务方确认之前，原预约仍然有效，用车时间和其他内容都不变。姓名、电话、邮箱随时可以改，备注在免费取消期内可以改，其他内容要等这次有结果。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,940,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.05121723,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以按取消政策在下面取消。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,941,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.4924d700,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,941,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c0c898ca,写死,您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以在下面免费取消。,提示,<Alert>,apps/web/src/pages/book/OrderSections.tsx,941,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.383473c3,写死,退还,正文,<span>,apps/web/src/pages/book/OrderSections.tsx,950,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.6e5ab0d2,写死,补收,正文,<span>,apps/web/src/pages/book/OrderSections.tsx,950,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.8348db0e,写死,乘车人、航班号随时可以改,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,960,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a00589ca,写死,乘车人随时可以改,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,960,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f71ed544,写死,{…}；地址、备注、人数行李和用车时间在免费取消期内可以改，改时间会按新时间重新计价（多退少补）。换车型请取消后重新预订。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,960,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.49a502f4,写死,乘车人姓名,名称,label,apps/web/src/pages/book/OrderSections.tsx,967,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.7df9ce0a,写死,手机号（含国家码）,名称,label,apps/web/src/pages/book/OrderSections.tsx,968,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b411d21f,写死,以 + 和国家码开头，如 +81 90-1234-5678,说明,hint,apps/web/src/pages/book/OrderSections.tsx,968,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.24c160de,写死,如 NH211,说明,hint,apps/web/src/pages/book/OrderSections.tsx,970,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fa26c2be,写死,航班号（选填）,名称,label,apps/web/src/pages/book/OrderSections.tsx,970,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ed3a33cf,写死,行李（件）,名称,label,apps/web/src/pages/book/OrderSections.tsx,1002,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.9d438737,写死,备注（选填）,表单标签,<label>,apps/web/src/pages/book/OrderSections.tsx,1007,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.519a0f29,写死,最多 {notesMax} 字,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1025,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.df615def,写死,提交修改,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1031,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.90ef4cc4,写死,不改了,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1043,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.73c57f43,写死,订单还没有付款，取消不收任何费用。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1057,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.dad027b2,写死,按取消政策，现在取消免费，全额退还 {…}，原路退回银行卡。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1059,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.35fdff9d,写死,按取消政策，现在取消不退款（取消费 {…}）。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1061,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.715af313,写死,按取消政策，现在取消扣 {…}，退还 {…}，原路退回银行卡。,文字,feeLine(),apps/web/src/pages/book/OrderSections.tsx,1062,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.18f9e8a9,写死,退款遇到问题，平台财务会处理并联系您,提示,failed,apps/web/src/pages/book/OrderSections.tsx,1065,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.adb63e25,写死,已退款,文字,succeeded,apps/web/src/pages/book/OrderSections.tsx,1065,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c4c988b7,写死,退款处理中（几天内到账）,文字,pending,apps/web/src/pages/book/OrderSections.tsx,1065,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3e33e70d,写死,取消原因,名称,label,apps/web/src/pages/book/OrderSections.tsx,1078,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.79c4567e,写死,已取消,正文,<Fact>,apps/web/src/pages/book/OrderSections.tsx,1078,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5c538672,写死,取消费,名称,label,apps/web/src/pages/book/OrderSections.tsx,1079,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a6a14e10,写死,退款,名称,label,apps/web/src/pages/book/OrderSections.tsx,1080,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.ed63f28d,写死,这张订单现在不能在网上取消了，请联系客服。,文字,text,apps/web/src/pages/book/OrderSections.tsx,1093,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b3b7cc10,写死,计算退款,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,1096,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fd1e8db7,写死,订单已取消。,文字,text,apps/web/src/pages/book/OrderSections.tsx,1108,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.5c1c0e63,写死,取消订单,文字,siteFailureText(),apps/web/src/pages/book/OrderSections.tsx,1111 1118 1125,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.485c8d84,写死,取消政策：{…}（按订单总价计算）。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1120,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.f31998ec,写死,正在计算,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,1123,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.96f89822,写死,修改没有被确认，免费取消,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1129,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.a44c0768,写死,确认取消订单,读屏说明,aria-label,apps/web/src/pages/book/OrderSections.tsx,1133 1139,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.3a33f659,写死,取消后不能恢复，要用车需要重新预订。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1135,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.fedab93d,写死,正在取消,文字,loadingText,apps/web/src/pages/book/OrderSections.tsx,1137,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.c7644ce6,写死,不取消了,按钮,<Button>,apps/web/src/pages/book/OrderSections.tsx,1142,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.2031d2bf,写死,需要帮助,标题,title,apps/web/src/pages/book/OrderSections.tsx,1159,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.42b6366d,写死,对订单有疑问、找不到司机，或者要改网上改不了的内容，请打电话给客服。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1160,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.b5d8f462,写死,打电话给客服 {phone},链接,<a>,apps/web/src/pages/book/OrderSections.tsx,1163,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：官网订单页的各个区块（OrderSections.tsx）,OrderSections.1a00e9d3,写死,联系时请提供订单号 {order_no}。,正文,<p>,apps/web/src/pages/book/OrderSections.tsx,1166,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页的一个地址框（PlaceField.tsx）,PlaceField.08fffc39,写死,地址提示暂时不可用,文字,PLACES_DAILY_LIMIT_TEXT,apps/web/src/pages/book/new/PlaceField.tsx,33,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：新预订页的一个地址框（PlaceField.tsx）,PlaceField.53ffb5ec,写死,车站,文字,suggestionDetail(),apps/web/src/pages/book/new/PlaceField.tsx,51,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：新预订页的一个地址框（PlaceField.tsx）,PlaceField.c00e886a,写死,机场,文字,suggestionDetail(),apps/web/src/pages/book/new/PlaceField.tsx,51,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
@@ -1089,75 +1089,75 @@
 嵌入预订（合作网站上的组件和嵌入页）,多个页面共用：嵌入组件的纯逻辑（widget-core.ts）,widget-core.5db797d4,写死,{passengers} 位乘客 · {luggage} 件行李,说明,guestsSummary(),apps/web/src/embed/widget-core.ts,236,嵌入预订（合作网站上的组件和嵌入页） · 嵌入组件脚本（合作网站页面上的询价框）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 嵌入预订（合作网站上的组件和嵌入页）,多个页面共用：嵌入组件的纯逻辑（widget-core.ts）,widget-core.9f088014,写死,{passengers}名 · 荷物{luggage}個,说明,guestsSummary(),apps/web/src/embed/widget-core.ts,237,嵌入预订（合作网站上的组件和嵌入页） · 嵌入组件脚本（合作网站页面上的询价框）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本的大小预算（widget-size.ts）,widget-size.3a91541b,写死,嵌入组件脚本 gzip 后 {size} 字节，超过预算 {budget} 字节,文字,widgetSizeProblem(),apps/web/src/embed/widget-size.ts,10,
-司机页,司机任务页,DriverTripPage.29665c38,写死,没有指定（包车，按客人安排）,文字,dropoffText(),apps/web/src/pages/driver/DriverTripPage.tsx,84,
-司机页,司机任务页,DriverTripPage.58bad823,写死,链接无效或已过期，请联系调度重新发送。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,95,
-司机页,司机任务页,DriverTripPage.4be20a88,写死,这一步现在不能做（可能已经有人点过了），页面已刷新。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,96,
-司机页,司机任务页,DriverTripPage.a9ddec81,写死,还没到可以点这一步的时间。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,97,
-司机页,司机任务页,DriverTripPage.4e33ec3d,写死,证据还不齐，请看下面还差哪几项。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,98,
-司机页,司机任务页,DriverTripPage.e41e2f9d,写死,免费等待还没结束，结束后才能申请离开。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,99,
-司机页,司机任务页,DriverTripPage.150ba7ae,写死,落地时间已经提交过，不能修改。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,100,
-司机页,司机任务页,DriverTripPage.26de9ac1,写死,只能上传 JPEG、PNG、WebP 或 HEIC 照片。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,101,
-司机页,司机任务页,DriverTripPage.6500b17f,写死,照片太大了（最大 5 MB）。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,102,
-司机页,司机任务页,DriverTripPage.567340a4,写死,网络连接失败，请检查网络后重试。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,105,
-司机页,司机任务页,DriverTripPage.9593f4c4,写死,司机 · NOZOMI,浏览器标题,useDocumentTitle(),apps/web/src/pages/driver/DriverTripPage.tsx,138,
-司机页,司机任务页,DriverTripPage.8dd6c5ef,写死,链接不完整,标题,<h1>,apps/web/src/pages/driver/DriverTripPage.tsx,211,
-司机页,司机任务页,DriverTripPage.ed8bbcf7,写死,请从调度发给你的消息里重新打开完整的链接。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,212,
-司机页,司机任务页,DriverTripPage.87531c69,写死,这一单,标题,<h1>,apps/web/src/pages/driver/DriverTripPage.tsx,219,
-司机页,司机任务页,DriverTripPage.50c5eeb2,写死,加载中…,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,220,
-司机页,司机任务页,DriverTripPage.b994d3b6,写死,照片太大了（最大 5 MB），请换一张或降低相机的分辨率。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,252,
-司机页,司机任务页,DriverTripPage.44ed503a,写死,请填写落地时间。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,270,
-司机页,司机任务页,DriverTripPage.c8fd6806,写死,请先拍一张到达屏的照片。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,270,
-司机页,司机任务页,DriverTripPage.cb3d34e9,写死,客人申请修改（{…}），调度正在确认。确认之前请按原任务执行。,提示,<Alert>,apps/web/src/pages/driver/DriverTripPage.tsx,286,
-司机页,司机任务页,DriverTripPage.9dff5458,写死,客人,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,288,
-司机页,司机任务页,DriverTripPage.54162cd9,写死,{name} · {passengers} 人 {luggage} 件行李,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,289,
-司机页,司机任务页,DriverTripPage.aa93ae6c,写死,乘车人：{name},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,299,
-司机页,司机任务页,DriverTripPage.e2b6779b,写死,举牌：{sign_name},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,310,
-司机页,司机任务页,DriverTripPage.f8deef70,写死,航班 {flight_no},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,311,
-司机页,司机任务页,DriverTripPage.d5bb3d7f,写死,备注：{notes},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,312,
-司机页,司机任务页,DriverTripPage.aa3dce6e,写死,附加服务：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,313,
-司机页,司机任务页,DriverTripPage.91061c15,写死,客人要求的司机语言：{driver_language},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,314,
-司机页,司机任务页,DriverTripPage.9179f9ed,写死,行程,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,317,
-司机页,司机任务页,DriverTripPage.a509d20c,写死,{…}上车：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,320,
-司机页,司机任务页,DriverTripPage.d851b2e7,写死,经停点,读屏说明,aria-label,apps/web/src/pages/driver/DriverTripPage.tsx,323,
-司机页,司机任务页,DriverTripPage.321082ca,写死,停留 {…},正文,<span>,apps/web/src/pages/driver/DriverTripPage.tsx,332,
-司机页,司机任务页,DriverTripPage.643e3654,写死,{…}下车：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,342,
-司机页,司机任务页,DriverTripPage.0aa1d6ec,写死,导航到上车点,链接,<a>,apps/web/src/pages/driver/DriverTripPage.tsx,348,
-司机页,司机任务页,DriverTripPage.6e7a752d,写死,"上车点坐标：{…}, {…}",正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,349,
-司机页,司机任务页,DriverTripPage.beeeb64c,写死,导航到下车点,链接,<a>,apps/web/src/pages/driver/DriverTripPage.tsx,356,
-司机页,司机任务页,DriverTripPage.59b0d631,写死,"下车点坐标：{…}, {…}",正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,357,
-司机页,司机任务页,DriverTripPage.4c1cfd47,写死,免费等待：{…}，从 {…} 起{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,360,
-司机页,司机任务页,DriverTripPage.a0eddf94,写死,，到 {…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,360,
-司机页,司机任务页,DriverTripPage.e23bf69b,写死,车辆：{plate} · {model},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,361,
-司机页,司机任务页,DriverTripPage.86036e21,写死,调度 {name}：,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,364,
-司机页,司机任务页,DriverTripPage.c0356f01,写死,下一步,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,373,
-司机页,司机任务页,DriverTripPage.6a03dcbf,写死,实际用了多少分钟,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,376,
-司机页,司机任务页,DriverTripPage.3ce1cdaf,写死,实际跑了多少公里,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,377,
-司机页,司机任务页,DriverTripPage.084d7d0c,写死,提交中…,文字,loadingText,apps/web/src/pages/driver/DriverTripPage.tsx,381,
-司机页,司机任务页,DriverTripPage.ab1a8445,写死,先填实际用了多少分钟和公里数,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,387,
-司机页,司机任务页,DriverTripPage.52004da3,写死,还没到时间：最早 {earliest_local}（{zone} 当地时间）才能点「{label}」。行程有变请联系调度。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,389,
-司机页,司机任务页,DriverTripPage.7033f823,写死,点按钮时会带上手机的定位（到达时用来核对是否在上车点 300 米内）。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,391,
-司机页,司机任务页,DriverTripPage.7a1f5b8f,写死,航班落地,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,396,
-司机页,司机任务页,DriverTripPage.05a0a19d,写死,现在按「{…}」算：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,397,
-司机页,司机任务页,DriverTripPage.b13cfc83,写死,① 已拍到达屏，可以重拍,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,400,
-司机页,司机任务页,DriverTripPage.e7177559,写死,① 拍到达屏（必须）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,400,
-司机页,司机任务页,DriverTripPage.3a255bdb,写死,② 实际落地时间（{zone} 当地时间）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,401,
-司机页,司机任务页,DriverTripPage.83d962cc,写死,提交落地时间（提交后不能改）,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,404,
-司机页,司机任务页,DriverTripPage.7f4d8cc1,写死,客人没出现时,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,411,
-司机页,司机任务页,DriverTripPage.d7d09c59,写死,免费等待内至少联系客人 3 次，在上车点举牌拍照；免费等待结束后申请离开，客服 10 分钟内没有反对就可以提交。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,412,
-司机页,司机任务页,DriverTripPage.6d046032,写死,记一次：打了电话,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,415,
-司机页,司机任务页,DriverTripPage.48e397ab,写死,记一次：即时通讯（拍截图）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,416,
-司机页,司机任务页,DriverTripPage.4b045224,写死,拍举牌照片,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,417,
-司机页,司机任务页,DriverTripPage.5c212c97,写死,申请离开,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,419,
-司机页,司机任务页,DriverTripPage.865dd832,写死,已申请离开（{…}）,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,419,
-司机页,司机任务页,DriverTripPage.c21b904b,写死,提交「客人未出现」,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,428,
-司机页,司机任务页,DriverTripPage.bcdd4f6d,写死,已提交「客人未出现」（{…}），等平台审核。,提示,<Alert>,apps/web/src/pages/driver/DriverTripPage.tsx,432,
-司机页,司机任务页,DriverTripPage.d2a52246,写死,已记录,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,434,
-司机页,司机任务页,DriverTripPage.075f62f7,写死,打了电话,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,437,
-司机页,司机任务页,DriverTripPage.7d8ac1dc,写死,即时通讯,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,437,
-司机页,司机任务页,DriverTripPage.8b154f4c,写死,到达屏照片,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,440,
-司机页,司机任务页,DriverTripPage.a8666643,写死,联系截图,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,440,
-司机页,司机任务页,DriverTripPage.f49137c4,写死,举牌照片,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,440,
-司机页,司机任务页,DriverTripPage.523badd9,写死,链接有效期到 {…}（{zone}）。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,445,
+司机页,司机任务页,DriverTripPage.29665c38,写死,没有指定（包车，按客人安排）,文字,dropoffText(),apps/web/src/pages/driver/DriverTripPage.tsx,87,
+司机页,司机任务页,DriverTripPage.58bad823,写死,链接无效或已过期，请联系调度重新发送。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,98,
+司机页,司机任务页,DriverTripPage.4be20a88,写死,这一步现在不能做（可能已经有人点过了），页面已刷新。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,99,
+司机页,司机任务页,DriverTripPage.a9ddec81,写死,还没到可以点这一步的时间。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,100,
+司机页,司机任务页,DriverTripPage.4e33ec3d,写死,证据还不齐，请看下面还差哪几项。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,101,
+司机页,司机任务页,DriverTripPage.e41e2f9d,写死,免费等待还没结束，结束后才能申请离开。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,102,
+司机页,司机任务页,DriverTripPage.150ba7ae,写死,落地时间已经提交过，不能修改。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,103,
+司机页,司机任务页,DriverTripPage.26de9ac1,写死,只能上传 JPEG、PNG、WebP 或 HEIC 照片。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,104,
+司机页,司机任务页,DriverTripPage.6500b17f,写死,照片太大了（最大 5 MB）。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,105,
+司机页,司机任务页,DriverTripPage.567340a4,写死,网络连接失败，请检查网络后重试。,提示,errorText(),apps/web/src/pages/driver/DriverTripPage.tsx,108,
+司机页,司机任务页,DriverTripPage.9593f4c4,写死,司机 · NOZOMI,浏览器标题,useDocumentTitle(),apps/web/src/pages/driver/DriverTripPage.tsx,141,
+司机页,司机任务页,DriverTripPage.8dd6c5ef,写死,链接不完整,标题,<h1>,apps/web/src/pages/driver/DriverTripPage.tsx,214,
+司机页,司机任务页,DriverTripPage.ed8bbcf7,写死,请从调度发给你的消息里重新打开完整的链接。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,215,
+司机页,司机任务页,DriverTripPage.87531c69,写死,这一单,标题,<h1>,apps/web/src/pages/driver/DriverTripPage.tsx,222,
+司机页,司机任务页,DriverTripPage.50c5eeb2,写死,加载中…,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,223,
+司机页,司机任务页,DriverTripPage.b994d3b6,写死,照片太大了（最大 5 MB），请换一张或降低相机的分辨率。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,257,
+司机页,司机任务页,DriverTripPage.44ed503a,写死,请填写落地时间。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,275,
+司机页,司机任务页,DriverTripPage.c8fd6806,写死,请先拍一张到达屏的照片。,文字,setProblem(),apps/web/src/pages/driver/DriverTripPage.tsx,275,
+司机页,司机任务页,DriverTripPage.cb3d34e9,写死,客人申请修改（{…}），调度正在确认。确认之前请按原任务执行。,提示,<Alert>,apps/web/src/pages/driver/DriverTripPage.tsx,291,
+司机页,司机任务页,DriverTripPage.9dff5458,写死,客人,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,293,
+司机页,司机任务页,DriverTripPage.54162cd9,写死,{name} · {passengers} 人 {luggage} 件行李,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,294,
+司机页,司机任务页,DriverTripPage.aa93ae6c,写死,乘车人：{name},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,304,
+司机页,司机任务页,DriverTripPage.e2b6779b,写死,举牌：{sign_name},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,315,
+司机页,司机任务页,DriverTripPage.f8deef70,写死,航班 {flight_no},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,316,
+司机页,司机任务页,DriverTripPage.d5bb3d7f,写死,备注：{notes},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,317,
+司机页,司机任务页,DriverTripPage.aa3dce6e,写死,附加服务：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,318,
+司机页,司机任务页,DriverTripPage.91061c15,写死,客人要求的司机语言：{driver_language},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,319,
+司机页,司机任务页,DriverTripPage.9179f9ed,写死,行程,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,322,
+司机页,司机任务页,DriverTripPage.a509d20c,写死,{…}上车：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,325,
+司机页,司机任务页,DriverTripPage.d851b2e7,写死,经停点,读屏说明,aria-label,apps/web/src/pages/driver/DriverTripPage.tsx,341,
+司机页,司机任务页,DriverTripPage.321082ca,写死,停留 {…},正文,<span>,apps/web/src/pages/driver/DriverTripPage.tsx,350,
+司机页,司机任务页,DriverTripPage.643e3654,写死,{…}下车：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,360,
+司机页,司机任务页,DriverTripPage.0aa1d6ec,写死,导航到上车点,链接,<a>,apps/web/src/pages/driver/DriverTripPage.tsx,366,
+司机页,司机任务页,DriverTripPage.6e7a752d,写死,"上车点坐标：{…}, {…}",正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,367,
+司机页,司机任务页,DriverTripPage.beeeb64c,写死,导航到下车点,链接,<a>,apps/web/src/pages/driver/DriverTripPage.tsx,374,
+司机页,司机任务页,DriverTripPage.59b0d631,写死,"下车点坐标：{…}, {…}",正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,375,
+司机页,司机任务页,DriverTripPage.4c1cfd47,写死,免费等待：{…}，从 {…} 起{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,378,
+司机页,司机任务页,DriverTripPage.a0eddf94,写死,，到 {…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,378,
+司机页,司机任务页,DriverTripPage.e23bf69b,写死,车辆：{plate} · {model},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,379,
+司机页,司机任务页,DriverTripPage.86036e21,写死,调度 {name}：,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,382,
+司机页,司机任务页,DriverTripPage.c0356f01,写死,下一步,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,391,
+司机页,司机任务页,DriverTripPage.6a03dcbf,写死,实际用了多少分钟,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,394,
+司机页,司机任务页,DriverTripPage.3ce1cdaf,写死,实际跑了多少公里,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,395,
+司机页,司机任务页,DriverTripPage.084d7d0c,写死,提交中…,文字,loadingText,apps/web/src/pages/driver/DriverTripPage.tsx,399,
+司机页,司机任务页,DriverTripPage.ab1a8445,写死,先填实际用了多少分钟和公里数,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,405,
+司机页,司机任务页,DriverTripPage.52004da3,写死,还没到时间：最早 {earliest_local}（{zone} 当地时间）才能点「{label}」。行程有变请联系调度。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,407,
+司机页,司机任务页,DriverTripPage.7033f823,写死,点按钮时会带上手机的定位（到达时用来核对是否在上车点 300 米内）。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,409,
+司机页,司机任务页,DriverTripPage.7a1f5b8f,写死,航班落地,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,414,
+司机页,司机任务页,DriverTripPage.05a0a19d,写死,现在按「{…}」算：{…},正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,415,
+司机页,司机任务页,DriverTripPage.b13cfc83,写死,① 已拍到达屏，可以重拍,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,418,
+司机页,司机任务页,DriverTripPage.e7177559,写死,① 拍到达屏（必须）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,418,
+司机页,司机任务页,DriverTripPage.3a255bdb,写死,② 实际落地时间（{zone} 当地时间）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,419,
+司机页,司机任务页,DriverTripPage.83d962cc,写死,提交落地时间（提交后不能改）,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,422,
+司机页,司机任务页,DriverTripPage.7f4d8cc1,写死,客人没出现时,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,429,
+司机页,司机任务页,DriverTripPage.d7d09c59,写死,免费等待内至少联系客人 3 次，在上车点举牌拍照；免费等待结束后申请离开，客服 10 分钟内没有反对就可以提交。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,430,
+司机页,司机任务页,DriverTripPage.6d046032,写死,记一次：打了电话,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,433,
+司机页,司机任务页,DriverTripPage.48e397ab,写死,记一次：即时通讯（拍截图）,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,434,
+司机页,司机任务页,DriverTripPage.4b045224,写死,拍举牌照片,名称,label,apps/web/src/pages/driver/DriverTripPage.tsx,435,
+司机页,司机任务页,DriverTripPage.5c212c97,写死,申请离开,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,437,
+司机页,司机任务页,DriverTripPage.865dd832,写死,已申请离开（{…}）,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,437,
+司机页,司机任务页,DriverTripPage.c21b904b,写死,提交「客人未出现」,按钮,<Button>,apps/web/src/pages/driver/DriverTripPage.tsx,446,
+司机页,司机任务页,DriverTripPage.bcdd4f6d,写死,已提交「客人未出现」（{…}），等平台审核。,提示,<Alert>,apps/web/src/pages/driver/DriverTripPage.tsx,450,
+司机页,司机任务页,DriverTripPage.d2a52246,写死,已记录,标题,title,apps/web/src/pages/driver/DriverTripPage.tsx,452,
+司机页,司机任务页,DriverTripPage.075f62f7,写死,打了电话,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,455,
+司机页,司机任务页,DriverTripPage.7d8ac1dc,写死,即时通讯,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,455,
+司机页,司机任务页,DriverTripPage.8b154f4c,写死,到达屏照片,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,458,
+司机页,司机任务页,DriverTripPage.a8666643,写死,联系截图,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,458,
+司机页,司机任务页,DriverTripPage.f49137c4,写死,举牌照片,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,458,
+司机页,司机任务页,DriverTripPage.523badd9,写死,链接有效期到 {…}（{zone}）。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,463,
 登录和账号（两个后台共用）,登录,LoginPage.76cdaa92,写死,邮箱或密码不正确。,文字,LOGIN_REJECTED_TEXT,apps/web/src/pages/LoginPage.tsx,22,
 登录和账号（两个后台共用）,登录,LoginPage.824a9dee,写死,账号已停用，请联系管理员。,文字,ACCOUNT_DISABLED_FALLBACK_TEXT,apps/web/src/pages/LoginPage.tsx,29,
 登录和账号（两个后台共用）,登录,LoginPage.3ed0f45b,写死,你现在所在的网络不在这个账号允许的范围内。请连上公司网络（或指定的网络）后再登录；需要调整的话，请联系超级管理员。,文字,IP_NOT_ALLOWED_TEXT,apps/web/src/pages/LoginPage.tsx,32,
@@ -10421,137 +10421,137 @@
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.e74c586f,写死,你正在登录 NOZOMI {…}，验证码是：,文字,text,packages/domain/src/email-login.ts,62,
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.a6297047,写死,验证码 {…} 分钟内有效，只能用一次。请不要告诉任何人，NOZOMI 的工作人员也不会向你索取。,文字,text,packages/domain/src/email-login.ts,66,
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.35185a0e,写死,如果不是你本人操作，请忽略这封邮件，你的账号不受影响。,文字,text,packages/domain/src/email-login.ts,67,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3eb38d34,写死,平台员工,文字,staff,packages/domain/src/notifications.ts,15,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7d81313a,写死,供应商,文字,tenant,packages/domain/src/notifications.ts,15,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7e74bf5c,写死,司机,文字,driver,packages/domain/src/notifications.ts,15,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ae304e12,写死,客人,文字,guest,packages/domain/src/notifications.ts,15,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e7779d8f,写死,订单确认,文字,order.confirmed,packages/domain/src/notifications.ts,61,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c0636e38,写死,司机信息,文字,order.assigned,packages/domain/src/notifications.ts,62,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fbe6dd51,写死,司机链接,文字,order.driver_link,packages/domain/src/notifications.ts,63,
-邮件和通知模板,通知中心（notifications.ts）,notifications.24b9ece3,写死,司机：客人申请修改,文字,order.driver_change_pending,packages/domain/src/notifications.ts,64,
-邮件和通知模板,通知中心（notifications.ts）,notifications.82155968,写死,司机：任务有更新,文字,order.driver_changed,packages/domain/src/notifications.ts,65,
-邮件和通知模板,通知中心（notifications.ts）,notifications.079817a4,写死,司机：修改没有通过,文字,order.driver_change_declined,packages/domain/src/notifications.ts,66,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b7c9e2d6,写死,司机：任务取消,文字,order.driver_cancelled,packages/domain/src/notifications.ts,67,
-邮件和通知模板,通知中心（notifications.ts）,notifications.abfc2509,写死,用车提醒,文字,order.service_reminder,packages/domain/src/notifications.ts,68,
-邮件和通知模板,通知中心（notifications.ts）,notifications.282b1912,写死,司机已到达,文字,order.driver_arrived,packages/domain/src/notifications.ts,69,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7256dda8,写死,订单修改,文字,order.changed,packages/domain/src/notifications.ts,70,
-邮件和通知模板,通知中心（notifications.ts）,notifications.81cb744b,写死,修改待确认,文字,order.change_pending,packages/domain/src/notifications.ts,71,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0dea2e7f,写死,修改未通过,文字,order.change_declined,packages/domain/src/notifications.ts,72,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c5146cae,写死,订单取消,文字,order.cancelled,packages/domain/src/notifications.ts,73,
-邮件和通知模板,通知中心（notifications.ts）,notifications.cab7b0d8,写死,服务后费用,文字,extra_charge.submitted,packages/domain/src/notifications.ts,74,
-邮件和通知模板,通知中心（notifications.ts）,notifications.77f361ec,写死,工单回复,文字,ticket.guest_reply,packages/domain/src/notifications.ts,75,
-邮件和通知模板,通知中心（notifications.ts）,notifications.dcd0b9e5,写死,订单链接,文字,order.view_link,packages/domain/src/notifications.ts,76,
-邮件和通知模板,通知中心（notifications.ts）,notifications.250b50bc,写死,救援新订单,文字,order.rescue_assigned,packages/domain/src/notifications.ts,77,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d808a56d,写死,进入救援改派,文字,order.rescue_started,packages/domain/src/notifications.ts,78,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2c219f07,写死,超时未派车,文字,order.dispatch_overdue,packages/domain/src/notifications.ts,79,
-邮件和通知模板,通知中心（notifications.ts）,notifications.edfae6d5,写死,司机未出发,文字,order.departure_overdue,packages/domain/src/notifications.ts,80,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bb8793f9,写死,工单待回复,文字,ticket.reply_requested,packages/domain/src/notifications.ts,81,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4d1052e0,写死,资质快到期,文字,tenant.document_expiring,packages/domain/src/notifications.ts,82,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4eef66f2,写死,资质已到期,文字,tenant.document_expired,packages/domain/src/notifications.ts,83,
-邮件和通知模板,通知中心（notifications.ts）,notifications.55b85be0,写死,进入观察期,文字,tenant.observation_started,packages/domain/src/notifications.ts,84,
-邮件和通知模板,通知中心（notifications.ts）,notifications.862ae2d9,写死,供应商状态变化,文字,tenant.status_changed,packages/domain/src/notifications.ts,85,
-邮件和通知模板,通知中心（notifications.ts）,notifications.659ede4b,写死,供应商改了企业信息,文字,tenant.profile_updated,packages/domain/src/notifications.ts,86,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7decb245,写死,供应商申请修改资料,文字,tenant.profile_change_submitted,packages/domain/src/notifications.ts,87,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a3f0b40b,写死,资料修改已生效,文字,tenant.profile_change_approved,packages/domain/src/notifications.ts,88 202,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0e461e13,写死,资料修改被驳回,文字,tenant.profile_change_rejected,packages/domain/src/notifications.ts,89,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3e797664,写死,收款账户已提交,文字,payout_account.submitted,packages/domain/src/notifications.ts,90,
-邮件和通知模板,通知中心（notifications.ts）,notifications.183ad8b7,写死,收款账户已生效,文字,payout_account.approved,packages/domain/src/notifications.ts,91,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3a1d32d9,写死,收款账户被驳回,文字,payout_account.rejected,packages/domain/src/notifications.ts,92,
-邮件和通知模板,通知中心（notifications.ts）,notifications.8961b48b,写死,新的异常,文字,exception.opened,packages/domain/src/notifications.ts,93,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a71e89d5,写死,汇率告警,文字,fx.alert,packages/domain/src/notifications.ts,94,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d8127997,写死,官网找回告警,文字,site.lookup_ceiling,packages/domain/src/notifications.ts,95,
-邮件和通知模板,通知中心（notifications.ts）,notifications.23e281a7,写死,失败,提示,failed,packages/domain/src/notifications.ts,102,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3ba8b4cd,写死,正在发送,文字,sending,packages/domain/src/notifications.ts,102,
-邮件和通知模板,通知中心（notifications.ts）,notifications.73a17aed,写死,已发送,文字,sent,packages/domain/src/notifications.ts,102,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d4faab5b,写死,等待发送,文字,pending,packages/domain/src/notifications.ts,102,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f69821b7,写死,已过期,文字,expired,packages/domain/src/notifications.ts,102,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3eb38d34,写死,平台员工,文字,staff,packages/domain/src/notifications.ts,16,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7d81313a,写死,供应商,文字,tenant,packages/domain/src/notifications.ts,16,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7e74bf5c,写死,司机,文字,driver,packages/domain/src/notifications.ts,16,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ae304e12,写死,客人,文字,guest,packages/domain/src/notifications.ts,16,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e7779d8f,写死,订单确认,文字,order.confirmed,packages/domain/src/notifications.ts,62,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c0636e38,写死,司机信息,文字,order.assigned,packages/domain/src/notifications.ts,63,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fbe6dd51,写死,司机链接,文字,order.driver_link,packages/domain/src/notifications.ts,64,
+邮件和通知模板,通知中心（notifications.ts）,notifications.24b9ece3,写死,司机：客人申请修改,文字,order.driver_change_pending,packages/domain/src/notifications.ts,65,
+邮件和通知模板,通知中心（notifications.ts）,notifications.82155968,写死,司机：任务有更新,文字,order.driver_changed,packages/domain/src/notifications.ts,66,
+邮件和通知模板,通知中心（notifications.ts）,notifications.079817a4,写死,司机：修改没有通过,文字,order.driver_change_declined,packages/domain/src/notifications.ts,67,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b7c9e2d6,写死,司机：任务取消,文字,order.driver_cancelled,packages/domain/src/notifications.ts,68,
+邮件和通知模板,通知中心（notifications.ts）,notifications.abfc2509,写死,用车提醒,文字,order.service_reminder,packages/domain/src/notifications.ts,69,
+邮件和通知模板,通知中心（notifications.ts）,notifications.282b1912,写死,司机已到达,文字,order.driver_arrived,packages/domain/src/notifications.ts,70,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7256dda8,写死,订单修改,文字,order.changed,packages/domain/src/notifications.ts,71,
+邮件和通知模板,通知中心（notifications.ts）,notifications.81cb744b,写死,修改待确认,文字,order.change_pending,packages/domain/src/notifications.ts,72,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0dea2e7f,写死,修改未通过,文字,order.change_declined,packages/domain/src/notifications.ts,73,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c5146cae,写死,订单取消,文字,order.cancelled,packages/domain/src/notifications.ts,74,
+邮件和通知模板,通知中心（notifications.ts）,notifications.cab7b0d8,写死,服务后费用,文字,extra_charge.submitted,packages/domain/src/notifications.ts,75,
+邮件和通知模板,通知中心（notifications.ts）,notifications.77f361ec,写死,工单回复,文字,ticket.guest_reply,packages/domain/src/notifications.ts,76,
+邮件和通知模板,通知中心（notifications.ts）,notifications.dcd0b9e5,写死,订单链接,文字,order.view_link,packages/domain/src/notifications.ts,77,
+邮件和通知模板,通知中心（notifications.ts）,notifications.250b50bc,写死,救援新订单,文字,order.rescue_assigned,packages/domain/src/notifications.ts,78,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d808a56d,写死,进入救援改派,文字,order.rescue_started,packages/domain/src/notifications.ts,79,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2c219f07,写死,超时未派车,文字,order.dispatch_overdue,packages/domain/src/notifications.ts,80,
+邮件和通知模板,通知中心（notifications.ts）,notifications.edfae6d5,写死,司机未出发,文字,order.departure_overdue,packages/domain/src/notifications.ts,81,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bb8793f9,写死,工单待回复,文字,ticket.reply_requested,packages/domain/src/notifications.ts,82,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4d1052e0,写死,资质快到期,文字,tenant.document_expiring,packages/domain/src/notifications.ts,83,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4eef66f2,写死,资质已到期,文字,tenant.document_expired,packages/domain/src/notifications.ts,84,
+邮件和通知模板,通知中心（notifications.ts）,notifications.55b85be0,写死,进入观察期,文字,tenant.observation_started,packages/domain/src/notifications.ts,85,
+邮件和通知模板,通知中心（notifications.ts）,notifications.862ae2d9,写死,供应商状态变化,文字,tenant.status_changed,packages/domain/src/notifications.ts,86,
+邮件和通知模板,通知中心（notifications.ts）,notifications.659ede4b,写死,供应商改了企业信息,文字,tenant.profile_updated,packages/domain/src/notifications.ts,87,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7decb245,写死,供应商申请修改资料,文字,tenant.profile_change_submitted,packages/domain/src/notifications.ts,88,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a3f0b40b,写死,资料修改已生效,文字,tenant.profile_change_approved,packages/domain/src/notifications.ts,89 205,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0e461e13,写死,资料修改被驳回,文字,tenant.profile_change_rejected,packages/domain/src/notifications.ts,90,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3e797664,写死,收款账户已提交,文字,payout_account.submitted,packages/domain/src/notifications.ts,91,
+邮件和通知模板,通知中心（notifications.ts）,notifications.183ad8b7,写死,收款账户已生效,文字,payout_account.approved,packages/domain/src/notifications.ts,92,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3a1d32d9,写死,收款账户被驳回,文字,payout_account.rejected,packages/domain/src/notifications.ts,93,
+邮件和通知模板,通知中心（notifications.ts）,notifications.8961b48b,写死,新的异常,文字,exception.opened,packages/domain/src/notifications.ts,94,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a71e89d5,写死,汇率告警,文字,fx.alert,packages/domain/src/notifications.ts,95,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d8127997,写死,官网找回告警,文字,site.lookup_ceiling,packages/domain/src/notifications.ts,96,
+邮件和通知模板,通知中心（notifications.ts）,notifications.23e281a7,写死,失败,提示,failed,packages/domain/src/notifications.ts,103,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3ba8b4cd,写死,正在发送,文字,sending,packages/domain/src/notifications.ts,103,
+邮件和通知模板,通知中心（notifications.ts）,notifications.73a17aed,写死,已发送,文字,sent,packages/domain/src/notifications.ts,103,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d4faab5b,写死,等待发送,文字,pending,packages/domain/src/notifications.ts,103,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f69821b7,写死,已过期,文字,expired,packages/domain/src/notifications.ts,103,
 邮件和通知模板,通知中心（notifications.ts）,notifications.367b38d0,写死,"
 
 查看和管理订单：
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",文字,GUEST_FOOTER,packages/domain/src/notifications.ts,156,
+NOZOMI 用车",文字,GUEST_FOOTER,packages/domain/src/notifications.ts,157,
 邮件和通知模板,通知中心（notifications.ts）,notifications.1edd4672,写死,"订单号：{{order_no}}
 用车时间：{{service_time}}（当地时间）
 行程：{{route}}
-车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,TRIP,packages/domain/src/notifications.ts,160,
+车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,TRIP,packages/domain/src/notifications.ts,161,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c4f2491c,写死,"订单号：{{order_no}}
 用车时间：{{service_time}}（当地时间）
 行程：{{route}}
 车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}
-人数：{{passengers}}",文字,TENANT_TRIP,packages/domain/src/notifications.ts,161,
+人数：{{passengers}}",文字,TENANT_TRIP,packages/domain/src/notifications.ts,164,
 邮件和通知模板,通知中心（notifications.ts）,notifications.5f3182b5,写死,"
 
 到后台处理：
 {{order_url}}
 
-NOZOMI 平台",文字,TENANT_FOOTER,packages/domain/src/notifications.ts,162,
+NOZOMI 平台",文字,TENANT_FOOTER,packages/domain/src/notifications.ts,165,
 邮件和通知模板,通知中心（notifications.ts）,notifications.188df130,写死,"订单号：{{order_no}}
 用车时间：{{service_time}}（当地时间）
 行程：{{trip_summary}}
-车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,DRIVER_TRIP,packages/domain/src/notifications.ts,163,
+车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,DRIVER_TRIP,packages/domain/src/notifications.ts,166,
 邮件和通知模板,通知中心（notifications.ts）,notifications.6df81c66,写死,"
 
-NOZOMI 用车",文字,DRIVER_FOOTER,packages/domain/src/notifications.ts,164,
+NOZOMI 用车",文字,DRIVER_FOOTER,packages/domain/src/notifications.ts,167,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e6a6f90b,写死,"
 
 到后台查看：
 {{console_url}}
 
-NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,165,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1f1d74d4,写死,【NOZOMI】预订已确认：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,171,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2970591e,写死,"{{passenger_name}}，您好：
+NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,168,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1f1d74d4,写死,【NOZOMI】预订已确认：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,174,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f5b90e91,写死,"{{passenger_name}}，您好：
 
 我们已收到您的付款，订单已确认。
 
-{TRIP}
+{TRIP}{MEETING_LINES}
 已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
 公里数：{{distance_note}}
 费用说明：{{fee_note}}
 
-派好司机后我们会再发邮件告诉您司机信息。{GUEST_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,171,
-邮件和通知模板,通知中心（notifications.ts）,notifications.26172236,写死,【NOZOMI】司机信息：{{order_no}},邮件主题,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,172,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6cec79f3,写死,"{{passenger_name}}，您好：
+派好司机后我们会再发邮件告诉您司机信息。{GUEST_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,174,
+邮件和通知模板,通知中心（notifications.ts）,notifications.26172236,写死,【NOZOMI】司机信息：{{order_no}},邮件主题,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,175,
+邮件和通知模板,通知中心（notifications.ts）,notifications.be72517d,写死,"{{passenger_name}}，您好：
 
 您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
 
-{TRIP}
+{TRIP}{MEETING_LINES}
 司机：{{driver_name}}
 电话：{{driver_phone}}
-车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,172,
-邮件和通知模板,通知中心（notifications.ts）,notifications.35656711,写死,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,173,
-邮件和通知模板,通知中心（notifications.ts）,notifications.df9cb52b,写死,"{{passenger_name}}，您好：
+车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,175,
+邮件和通知模板,通知中心（notifications.ts）,notifications.35656711,写死,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,176,
+邮件和通知模板,通知中心（notifications.ts）,notifications.cd79c7fa,写死,"{{passenger_name}}，您好：
 
 您的用车时间快到了，{{service_reminder_note}}。
 
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,173,
+{TRIP}{MEETING_LINES}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,176,
 邮件和通知模板,通知中心（notifications.ts）,notifications.1d4af1bc,写死,"{{passenger_name}}，您好：
 
 司机已经到达上车点。
 
 司机：{{driver_name}}
 电话：{{driver_phone}}
-车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,174,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2ee009c6,写死,【NOZOMI】司机已到达：{{order_no}},邮件主题,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,174,
+车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,177,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2ee009c6,写死,【NOZOMI】司机已到达：{{order_no}},邮件主题,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,177,
 邮件和通知模板,通知中心（notifications.ts）,notifications.12595293,写死,"{{passenger_name}}，您好：
 
 您的订单修改已生效，改动的内容：{{changed_fields}}。
 
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,175,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6f0d0b03,写死,【NOZOMI】订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,175,
+{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,178,
+邮件和通知模板,通知中心（notifications.ts）,notifications.6f0d0b03,写死,【NOZOMI】订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,178,
 邮件和通知模板,通知中心（notifications.ts）,notifications.9e496cb5,写死,"{{passenger_name}}，您好：
 
 很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
 
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,176,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a6fa17df,写死,【NOZOMI】修改没有成功：{{order_no}},邮件主题,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,176,
-邮件和通知模板,通知中心（notifications.ts）,notifications.15b0d0ec,写死,【NOZOMI】订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,177,
+{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,179,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a6fa17df,写死,【NOZOMI】修改没有成功：{{order_no}},邮件主题,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,179,
+邮件和通知模板,通知中心（notifications.ts）,notifications.15b0d0ec,写死,【NOZOMI】订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,180,
 邮件和通知模板,通知中心（notifications.ts）,notifications.d2e3a034,写死,"{{passenger_name}}，您好：
 
 您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
 
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,177,
+{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,180,
 邮件和通知模板,通知中心（notifications.ts）,notifications.2e055e47,写死,"{{passenger_name}}，您好：
 
 服务方提交了一项服务后费用。
@@ -10559,9 +10559,9 @@ NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,165,
 项目：{{extra_charge_type}}
 金额：{{extra_charge_amount}}
 
-如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。{GUEST_FOOTER}",邮件正文,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,178,
-邮件和通知模板,通知中心（notifications.ts）,notifications.420fa00c,写死,【NOZOMI】服务后费用待确认：{{order_no}},邮件主题,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,178,
-邮件和通知模板,通知中心（notifications.ts）,notifications.74fb06be,写死,【NOZOMI】您的订单链接：{{order_no}},邮件主题,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,183,
+如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。{GUEST_FOOTER}",邮件正文,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,181,
+邮件和通知模板,通知中心（notifications.ts）,notifications.420fa00c,写死,【NOZOMI】服务后费用待确认：{{order_no}},邮件主题,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,181,
+邮件和通知模板,通知中心（notifications.ts）,notifications.74fb06be,写死,【NOZOMI】您的订单链接：{{order_no}},邮件主题,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,186,
 邮件和通知模板,通知中心（notifications.ts）,notifications.a815f407,写死,"您好：
 
 这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
@@ -10572,78 +10572,78 @@ NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,165,
 
 如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
 
-NOZOMI 用车",邮件正文,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,184,
+NOZOMI 用车",邮件正文,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,187,
 邮件和通知模板,通知中心（notifications.ts）,notifications.58d15c50,写死,"{{passenger_name}}，您好：
 
-客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。{GUEST_FOOTER}",邮件正文,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,186,
-邮件和通知模板,通知中心（notifications.ts）,notifications.5cf4b347,写死,【NOZOMI】您的问题有新回复：{{order_no}},邮件主题,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,186,
+客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。{GUEST_FOOTER}",邮件正文,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,189,
+邮件和通知模板,通知中心（notifications.ts）,notifications.5cf4b347,写死,【NOZOMI】您的问题有新回复：{{order_no}},邮件主题,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,189,
 邮件和通知模板,通知中心（notifications.ts）,notifications.28b6dd78,写死,"你有一张新订单，请在派车截止时间前派好司机和车辆。
 
 {TENANT_TRIP}
 派车截止：{{dispatch_due_at}}（东京时间）
-{{charter_price_note}}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,188,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fe99d677,写死,新订单：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,188,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6990c83d,写死,救援新订单：{{order_no}},邮件主题,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,189,
+{{charter_price_note}}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,191,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fe99d677,写死,新订单：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,191,
+邮件和通知模板,通知中心（notifications.ts）,notifications.6990c83d,写死,救援新订单：{{order_no}},邮件主题,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,192,
 邮件和通知模板,通知中心（notifications.ts）,notifications.d134c95a,写死,"这张救援单已经转给你，请尽快派好司机和车辆。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,189,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,192,
 邮件和通知模板,通知中心（notifications.ts）,notifications.03578f2d,写死,"这张订单有修改，已经生效，改动的内容：{{changed_fields}}。{{free_wait_change}}
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,190,
-邮件和通知模板,通知中心（notifications.ts）,notifications.67a332bc,写死,订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,190,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,193,
+邮件和通知模板,通知中心（notifications.ts）,notifications.67a332bc,写死,订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,193,
 邮件和通知模板,通知中心（notifications.ts）,notifications.77b8681a,写死,"客人申请修改订单（{{changed_fields}}），确认前原预约仍然有效。
 {{driver_notice}}
 
 请在 {{confirm_due_at}}（东京时间）之前到后台同意或拒绝；正在换司机或协调的，可以先标记「调整中」。超时没有结论的，修改不生效，客人可能免费取消。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,191,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ad578cf9,写死,修改待确认：{{order_no}},邮件主题,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,191,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d3171e33,写死,订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,192,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,194,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ad578cf9,写死,修改待确认：{{order_no}},邮件主题,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,194,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d3171e33,写死,订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,195,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e93b5757,写死,"这张订单已取消，不用再安排。
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,192,
-邮件和通知模板,通知中心（notifications.ts）,notifications.18486171,写死,订单进入救援改派：{{order_no}},邮件主题,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,193,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,195,
+邮件和通知模板,通知中心（notifications.ts）,notifications.18486171,写死,订单进入救援改派：{{order_no}},邮件主题,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,196,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c1e0dedf,写死,"这张订单已进入救援改派，平台在安排别的供应商，你不用再安排。
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,193,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,196,
 邮件和通知模板,通知中心（notifications.ts）,notifications.120aaaca,写死,"这张订单已过派车截止时间，还没有派司机和车辆，请马上处理。用车前 6 小时仍未派车会进入救援改派，并按规则扣违约金。
 
 {TENANT_TRIP}
-派车截止：{{dispatch_due_at}}（东京时间）{TENANT_FOOTER}",邮件正文,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,194,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d39bd00b,写死,超时未派车：{{order_no}},邮件主题,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,194,
-邮件和通知模板,通知中心（notifications.ts）,notifications.05ac7fe6,写死,司机还没有出发：{{order_no}},邮件主题,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,195,
+派车截止：{{dispatch_due_at}}（东京时间）{TENANT_FOOTER}",邮件正文,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,197,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d39bd00b,写死,超时未派车：{{order_no}},邮件主题,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,197,
+邮件和通知模板,通知中心（notifications.ts）,notifications.05ac7fe6,写死,司机还没有出发：{{order_no}},邮件主题,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,198,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c610dff5,写死,"离用车不到 1 小时，司机还没有点「已出发」，请马上确认。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,195,
-邮件和通知模板,通知中心（notifications.ts）,notifications.87dfd631,写死,工单待回复：{{ticket_no}},邮件主题,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,196,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bfe434ad,写死,平台在工单 {{ticket_no}} 里征求你的意见，请在 24 小时内回复并上传证据。{COMPANY_FOOTER},邮件正文,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,196,
-邮件和通知模板,通知中心（notifications.ts）,notifications.16c2477d,写死,你的「{{document_type}}」将在 {{expires_on}} 到期（还有 {{days_left}} 天），请尽快上传新的证件。到期后供应商会被自动暂停。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,197,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bce4cdb8,写死,资质快到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,197,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4ba1233b,写死,资质已到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,198,
-邮件和通知模板,通知中心（notifications.ts）,notifications.eb08dd5c,写死,你的「{{document_type}}」已在 {{expires_on}} 到期，请尽快上传新的证件。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,198,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2316960a,写死,进入观察期，请整改,邮件主题,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,199,
-邮件和通知模板,通知中心（notifications.ts）,notifications.75fc4df9,写死,你的账号已进入观察期，原因：{{reasons}}。观察期内排序会受影响，请尽快整改。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,199,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2d3b1b4a,写死,你的供应商状态已变为「{{tenant_status}}」。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,200,
-邮件和通知模板,通知中心（notifications.ts）,notifications.9debd794,写死,供应商状态变化：{{tenant_status}},邮件主题,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,200,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,198,
+邮件和通知模板,通知中心（notifications.ts）,notifications.87dfd631,写死,工单待回复：{{ticket_no}},邮件主题,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,199,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bfe434ad,写死,平台在工单 {{ticket_no}} 里征求你的意见，请在 24 小时内回复并上传证据。{COMPANY_FOOTER},邮件正文,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,199,
+邮件和通知模板,通知中心（notifications.ts）,notifications.16c2477d,写死,你的「{{document_type}}」将在 {{expires_on}} 到期（还有 {{days_left}} 天），请尽快上传新的证件。到期后供应商会被自动暂停。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,200,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bce4cdb8,写死,资质快到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,200,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4ba1233b,写死,资质已到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,201,
+邮件和通知模板,通知中心（notifications.ts）,notifications.eb08dd5c,写死,你的「{{document_type}}」已在 {{expires_on}} 到期，请尽快上传新的证件。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,201,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2316960a,写死,进入观察期，请整改,邮件主题,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,202,
+邮件和通知模板,通知中心（notifications.ts）,notifications.75fc4df9,写死,你的账号已进入观察期，原因：{{reasons}}。观察期内排序会受影响，请尽快整改。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,202,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2d3b1b4a,写死,你的供应商状态已变为「{{tenant_status}}」。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,203,
+邮件和通知模板,通知中心（notifications.ts）,notifications.9debd794,写死,供应商状态变化：{{tenant_status}},邮件主题,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,203,
 邮件和通知模板,通知中心（notifications.ts）,notifications.6f30d250,写死,"你们申请修改的{{changed_fields}}已通过平台审核，现在起按新的内容显示和使用。
 
-如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""tenant.profile_change_approved"",""tenant"")",packages/domain/src/notifications.ts,202,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c5070e0c,写死,资料修改没有通过,邮件主题,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,203,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f32452ce,写死,你们申请修改的{{changed_fields}}没有通过平台审核，原因：{{reject_reason}}。原来的内容照常使用；核对后可以重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,203,
-邮件和通知模板,通知中心（notifications.ts）,notifications.55ae45a9,写死,收款账户变更已提交：{{payout_currency}},邮件主题,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,206,
+如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""tenant.profile_change_approved"",""tenant"")",packages/domain/src/notifications.ts,205,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c5070e0c,写死,资料修改没有通过,邮件主题,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,206,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f32452ce,写死,你们申请修改的{{changed_fields}}没有通过平台审核，原因：{{reject_reason}}。原来的内容照常使用；核对后可以重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,206,
+邮件和通知模板,通知中心（notifications.ts）,notifications.55ae45a9,写死,收款账户变更已提交：{{payout_currency}},邮件主题,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,209,
 邮件和通知模板,通知中心（notifications.ts）,notifications.b2eaea39,写死,"你们提交了新的 {{payout_currency}} 收款账户（账号 {{payout_account}}），平台审核通过后生效，批准之前现在的账户继续有效。
 
-如果不是你们提交的，请马上联系平台，并修改管理员密码。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,206,
+如果不是你们提交的，请马上联系平台，并修改管理员密码。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,209,
 邮件和通知模板,通知中心（notifications.ts）,notifications.10dec67b,写死,"你们的 {{payout_currency}} 收款账户（账号 {{payout_account}}）已通过审核，之后的转账付到这个账户。
 
-如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,207,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bdfd2667,写死,收款账户已生效：{{payout_currency}},邮件主题,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,207,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2bdfea49,写死,你们提交的 {{payout_currency}} 收款账户（账号 {{payout_account}}）没有通过审核，原因：{{reject_reason}}。请核对后重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,208,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6da220bd,写死,收款账户被驳回：{{payout_currency}},邮件主题,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,208,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bd6e378d,写死,用车任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,214,
+如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,210,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bdfd2667,写死,收款账户已生效：{{payout_currency}},邮件主题,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,210,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2bdfea49,写死,你们提交的 {{payout_currency}} 收款账户（账号 {{payout_account}}）没有通过审核，原因：{{reject_reason}}。请核对后重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,211,
+邮件和通知模板,通知中心（notifications.ts）,notifications.6da220bd,写死,收款账户被驳回：{{payout_currency}},邮件主题,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,211,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bd6e378d,写死,用车任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,217,
 邮件和通知模板,通知中心（notifications.ts）,notifications.5419184b,写死,"{{driver_name}}，您好：
 
 调度给您安排了一张用车任务，请打开下面的链接查看详情，并在行程中回传出发、到达、接到客人、完成。
@@ -10656,13 +10656,13 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.view_link"",""guest"")",packages/do
 请不要转发这封邮件：这个链接能看到客人信息，只给您本人使用。
 链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。
 
-NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,215,
+NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,218,
 邮件和通知模板,通知中心（notifications.ts）,notifications.01b9265f,写死,"{{driver_name}}，您好：
 
 客人申请修改下面这张任务（{{changed_fields}}），调度正在确认。确认之前请按原任务执行，有变化调度会再通知您。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,219,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1967cbeb,写死,客人申请修改任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,219,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,222,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1967cbeb,写死,客人申请修改任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,222,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e42b15f2,写死,"{{driver_name}}，您好：
 
 这张任务有更新（{{changed_fields}}），请打开下面的链接查看最新内容，以链接里的为准。
@@ -10673,81 +10673,81 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 {{driver_link_url}}
 
 请不要转发这封邮件：这个链接能看到客人信息，只给您本人使用。
-链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,220,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fa37fb77,写死,任务有更新：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,220,
-邮件和通知模板,通知中心（notifications.ts）,notifications.646528a1,写死,客人的修改没有通过：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,221,
+链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,223,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fa37fb77,写死,任务有更新：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,223,
+邮件和通知模板,通知中心（notifications.ts）,notifications.646528a1,写死,客人的修改没有通过：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,224,
 邮件和通知模板,通知中心（notifications.ts）,notifications.8df3136a,写死,"{{driver_name}}，您好：
 
 客人申请的修改（{{changed_fields}}）没有通过，请继续按原任务执行。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,221,
-邮件和通知模板,通知中心（notifications.ts）,notifications.002afb71,写死,任务已取消：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,222,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,224,
+邮件和通知模板,通知中心（notifications.ts）,notifications.002afb71,写死,任务已取消：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,225,
 邮件和通知模板,通知中心（notifications.ts）,notifications.9c4f744e,写死,"{{driver_name}}，您好：
 
 这张任务已取消或已转给别的供应商，您不用再去了。如已在路上，请联系调度。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,222,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,225,
 邮件和通知模板,通知中心（notifications.ts）,notifications.3e3cc11b,写死,"异常队列新增一条，请处理。
 
 类型：{{exception_type}}
-订单号：{{order_no}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,224,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f8fcb207,写死,新的异常：{{exception_type}}（{{order_no}}）,邮件主题,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,224,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a63ddf2a,写死,汇率告警：{{alert_kind}},邮件主题,"zhEmail(""fx.alert"",""staff"")",packages/domain/src/notifications.ts,225,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4cdcdca4,写死,供应商改了企业信息：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,227,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d3e20d9b,写死,供应商「{{tenant_name}}」在供应商后台直接改了：{{changed_fields}}。改动已经生效，改之前和改之后的内容见审计日志。如果对方没有事先打过招呼，请和供应商确认。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,227,
-邮件和通知模板,通知中心（notifications.ts）,notifications.226c649e,写死,供应商「{{tenant_name}}」申请修改：{{changed_fields}}。请按营业执照、登记簿核对后，在供应商详情里发起复核（另一位同事批准后生效）或驳回。审核期间原来的内容照常使用。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,228,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ef39d644,写死,供应商申请修改资料：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,228,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3eabd9be,写死,官网找回订单告警,邮件主题,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,229,
+订单号：{{order_no}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,227,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f8fcb207,写死,新的异常：{{exception_type}}（{{order_no}}）,邮件主题,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,227,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a63ddf2a,写死,汇率告警：{{alert_kind}},邮件主题,"zhEmail(""fx.alert"",""staff"")",packages/domain/src/notifications.ts,228,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4cdcdca4,写死,供应商改了企业信息：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,230,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d3e20d9b,写死,供应商「{{tenant_name}}」在供应商后台直接改了：{{changed_fields}}。改动已经生效，改之前和改之后的内容见审计日志。如果对方没有事先打过招呼，请和供应商确认。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,230,
+邮件和通知模板,通知中心（notifications.ts）,notifications.226c649e,写死,供应商「{{tenant_name}}」申请修改：{{changed_fields}}。请按营业执照、登记簿核对后，在供应商详情里发起复核（另一位同事批准后生效）或驳回。审核期间原来的内容照常使用。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,231,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ef39d644,写死,供应商申请修改资料：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,231,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3eabd9be,写死,官网找回订单告警,邮件主题,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,232,
 邮件和通知模板,通知中心（notifications.ts）,notifications.db47d8ee,写死,"官网找回订单：同一个订单号 24 小时内失败满 100 次，接下来连对上的联系方式也会被挡，请留意是否有人在猜。
 
-{{detail}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,229,
-邮件和通知模板,通知中心（notifications.ts）,notifications.10fd0582,写死,司机会按航班落地时间在到达口等候,说明,serviceReminderNote(),packages/domain/src/notifications.ts,237,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e6d5c010,写死,请按时到达上车点,说明,serviceReminderNote(),packages/domain/src/notifications.ts,237,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b9b40456,写死,乘客信息,文字,passenger,packages/domain/src/notifications.ts,432,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d18d668f,写死,航班号,文字,flight_no,packages/domain/src/notifications.ts,433,
-邮件和通知模板,通知中心（notifications.ts）,notifications.9d7254a1,写死,航班类型,文字,flight_kind,packages/domain/src/notifications.ts,434,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a31f4618,写死,即时通讯,文字,messaging,packages/domain/src/notifications.ts,435,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1eaf0c28,写死,备注,说明,notes,packages/domain/src/notifications.ts,436,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c002c248,写死,上车地址,文字,pickup_address,packages/domain/src/notifications.ts,437,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e8d36bf2,写死,下车地址,文字,dropoff_address,packages/domain/src/notifications.ts,438,
-邮件和通知模板,通知中心（notifications.ts）,notifications.db2f4af6,写死,用车时间,文字,service_time,packages/domain/src/notifications.ts,439,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f1e13776,写死,人数,文字,passengers,packages/domain/src/notifications.ts,440,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a869a677,写死,行李数,文字,luggage,packages/domain/src/notifications.ts,441,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1e5365fd,写死,您也可以在订单页免费取消后重新下单。,按钮,free_cancel,packages/domain/src/notifications.ts,446,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4df83649,写死,如不再需要用车，可以按取消政策在订单页取消。,文字,policy,packages/domain/src/notifications.ts,447 450,
-邮件和通知模板,通知中心（notifications.ts）,notifications.de6a5a65,写死,我们正在为您安排新的服务方，订单继续有效。,文字,rescue,packages/domain/src/notifications.ts,448,
-邮件和通知模板,通知中心（notifications.ts）,notifications.254a80f0,写死,服务已经开始，如有问题请联系客服。,文字,started,packages/domain/src/notifications.ts,449,
-邮件和通知模板,通知中心（notifications.ts）,notifications.dd119d2e,写死,因为用保存的支付方式补差价没有成功，没有生效,提示,changeDeclineReason(),packages/domain/src/notifications.ts,455,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e673c36d,写死,没有得到确认,提示,changeDeclineReason(),packages/domain/src/notifications.ts,455,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f9dcd583,写死,这张单还没有派司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,466,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2f66d2ed,写死,你们设置了手动发送,提示,reason,packages/domain/src/notifications.ts,467,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a654e760,写死,这位司机没有邮箱,提示,reason,packages/domain/src/notifications.ts,467,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ca06fba1,写死,系统没有给司机发邮件（{reason}），请马上联系司机。,文字,tell,packages/domain/src/notifications.ts,468,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e1a04063,写死,已派司机 {driverName}，需调整司机：确认前司机按原任务执行。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,469,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fc493de9,写死,系统已发邮件告诉司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,469,
-邮件和通知模板,通知中心（notifications.ts）,notifications.240c7526,写死,已派司机 {driverName}。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3343a43c,写死,系统已把最新信息发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.94a1f051,写死,已派司机 {driverName}，需调整司机：请确认司机和车辆还合适。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b455a34c,写死,系统已把最新任务发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.91d35455,写死,已派司机 {driverName}，需调整司机：司机不用再去了。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,471,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bda4f761,写死,系统已发邮件告诉司机，请确认他已经知道。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,471,
-邮件和通知模板,通知中心（notifications.ts）,notifications.49286a26,写死,评分低于观察线,文字,score_below_threshold,packages/domain/src/notifications.ts,474,
-邮件和通知模板,通知中心（notifications.ts）,notifications.78d1e4ba,写死,司机未到,文字,driver_no_show,packages/domain/src/notifications.ts,474,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f0dcec13,写死,邮件发送还没有配置，配好后自动发送,文字,NOT_CONFIGURED,packages/domain/src/notifications.ts,521,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4d843896,写死,在免打扰时段里，时段结束后发送,文字,QUIET_HOURS,packages/domain/src/notifications.ts,522,
-邮件和通知模板,通知中心（notifications.ts）,notifications.97c2b05e,写死,过了有效期，不再发送,文字,EXPIRED,packages/domain/src/notifications.ts,523,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2ded2576,写死,订单情况变了，再发只会误导，不再发送,文字,ORDER_STATE_CHANGED,packages/domain/src/notifications.ts,524,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e66567b1,写死,发送途中服务中断，不知道发出去了没有；可能已发出，重试前请先确认,文字,OUTCOME_UNKNOWN,packages/domain/src/notifications.ts,525,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0e5eaa52,写死,邮件内容生成失败（程序问题）,提示,RENDER_FAILED,packages/domain/src/notifications.ts,526,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2b53e409,写死,乘客信息解不开，没有发送；不会自动重试，请联系技术,提示,PASSENGER_DECRYPT_FAILED,packages/domain/src/notifications.ts,527,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7b5c40e5,写死,收件人地址或邮件内容不合格,提示,MESSAGE_INVALID,packages/domain/src/notifications.ts,528,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a0165115,写死,准备或发送邮件时出错，系统会自动重试；一直不好请联系技术,文字,UNEXPECTED,packages/domain/src/notifications.ts,529,
-邮件和通知模板,通知中心（notifications.ts）,notifications.850d8d23,写死,这封信排队期间链接已被作废（改派、吊销或重新生成），不再发送,文字,DRIVER_LINK_REVOKED,packages/domain/src/notifications.ts,530,
-邮件和通知模板,通知中心（notifications.ts）,notifications.888da01e,写死,这张单后来又发起了一次发送，只发最新的,文字,DRIVER_LINK_SUPERSEDED,packages/domain/src/notifications.ts,531,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f11238b6,写死,供应商已改成手动发送，不再发送,文字,DRIVER_LINK_MANUAL,packages/domain/src/notifications.ts,532,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f7c5221e,写死,司机已经没有邮箱，不再发送,文字,DRIVER_EMAIL_MISSING,packages/domain/src/notifications.ts,533,
-邮件和通知模板,通知中心（notifications.ts）,notifications.887a1eb2,写死,司机已停用，不再发送,文字,DRIVER_DISABLED,packages/domain/src/notifications.ts,534,
-邮件和通知模板,通知中心（notifications.ts）,notifications.aea4bc7a,写死,这次修改已经有结论，不再发送,文字,CHANGE_DECIDED,packages/domain/src/notifications.ts,535,
+{{detail}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,232,
+邮件和通知模板,通知中心（notifications.ts）,notifications.10fd0582,写死,司机会按航班落地时间在到达口等候,说明,serviceReminderNote(),packages/domain/src/notifications.ts,240,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e6d5c010,写死,请按时到达上车点,说明,serviceReminderNote(),packages/domain/src/notifications.ts,240,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b9b40456,写死,乘客信息,文字,passenger,packages/domain/src/notifications.ts,435,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d18d668f,写死,航班号,文字,flight_no,packages/domain/src/notifications.ts,436,
+邮件和通知模板,通知中心（notifications.ts）,notifications.9d7254a1,写死,航班类型,文字,flight_kind,packages/domain/src/notifications.ts,437,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a31f4618,写死,即时通讯,文字,messaging,packages/domain/src/notifications.ts,438,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1eaf0c28,写死,备注,说明,notes,packages/domain/src/notifications.ts,439,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c002c248,写死,上车地址,文字,pickup_address,packages/domain/src/notifications.ts,440,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e8d36bf2,写死,下车地址,文字,dropoff_address,packages/domain/src/notifications.ts,441,
+邮件和通知模板,通知中心（notifications.ts）,notifications.db2f4af6,写死,用车时间,文字,service_time,packages/domain/src/notifications.ts,442,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f1e13776,写死,人数,文字,passengers,packages/domain/src/notifications.ts,443,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a869a677,写死,行李数,文字,luggage,packages/domain/src/notifications.ts,444,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1e5365fd,写死,您也可以在订单页免费取消后重新下单。,按钮,free_cancel,packages/domain/src/notifications.ts,449,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4df83649,写死,如不再需要用车，可以按取消政策在订单页取消。,文字,policy,packages/domain/src/notifications.ts,450 453,
+邮件和通知模板,通知中心（notifications.ts）,notifications.de6a5a65,写死,我们正在为您安排新的服务方，订单继续有效。,文字,rescue,packages/domain/src/notifications.ts,451,
+邮件和通知模板,通知中心（notifications.ts）,notifications.254a80f0,写死,服务已经开始，如有问题请联系客服。,文字,started,packages/domain/src/notifications.ts,452,
+邮件和通知模板,通知中心（notifications.ts）,notifications.dd119d2e,写死,因为用保存的支付方式补差价没有成功，没有生效,提示,changeDeclineReason(),packages/domain/src/notifications.ts,458,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e673c36d,写死,没有得到确认,提示,changeDeclineReason(),packages/domain/src/notifications.ts,458,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f9dcd583,写死,这张单还没有派司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,469,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2f66d2ed,写死,你们设置了手动发送,提示,reason,packages/domain/src/notifications.ts,470,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a654e760,写死,这位司机没有邮箱,提示,reason,packages/domain/src/notifications.ts,470,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ca06fba1,写死,系统没有给司机发邮件（{reason}），请马上联系司机。,文字,tell,packages/domain/src/notifications.ts,471,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e1a04063,写死,已派司机 {driverName}，需调整司机：确认前司机按原任务执行。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,472,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fc493de9,写死,系统已发邮件告诉司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,472,
+邮件和通知模板,通知中心（notifications.ts）,notifications.240c7526,写死,已派司机 {driverName}。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3343a43c,写死,系统已把最新信息发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
+邮件和通知模板,通知中心（notifications.ts）,notifications.94a1f051,写死,已派司机 {driverName}，需调整司机：请确认司机和车辆还合适。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b455a34c,写死,系统已把最新任务发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
+邮件和通知模板,通知中心（notifications.ts）,notifications.91d35455,写死,已派司机 {driverName}，需调整司机：司机不用再去了。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,474,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bda4f761,写死,系统已发邮件告诉司机，请确认他已经知道。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,474,
+邮件和通知模板,通知中心（notifications.ts）,notifications.49286a26,写死,评分低于观察线,文字,score_below_threshold,packages/domain/src/notifications.ts,477,
+邮件和通知模板,通知中心（notifications.ts）,notifications.78d1e4ba,写死,司机未到,文字,driver_no_show,packages/domain/src/notifications.ts,477,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f0dcec13,写死,邮件发送还没有配置，配好后自动发送,文字,NOT_CONFIGURED,packages/domain/src/notifications.ts,524,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4d843896,写死,在免打扰时段里，时段结束后发送,文字,QUIET_HOURS,packages/domain/src/notifications.ts,525,
+邮件和通知模板,通知中心（notifications.ts）,notifications.97c2b05e,写死,过了有效期，不再发送,文字,EXPIRED,packages/domain/src/notifications.ts,526,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2ded2576,写死,订单情况变了，再发只会误导，不再发送,文字,ORDER_STATE_CHANGED,packages/domain/src/notifications.ts,527,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e66567b1,写死,发送途中服务中断，不知道发出去了没有；可能已发出，重试前请先确认,文字,OUTCOME_UNKNOWN,packages/domain/src/notifications.ts,528,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0e5eaa52,写死,邮件内容生成失败（程序问题）,提示,RENDER_FAILED,packages/domain/src/notifications.ts,529,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2b53e409,写死,乘客信息解不开，没有发送；不会自动重试，请联系技术,提示,PASSENGER_DECRYPT_FAILED,packages/domain/src/notifications.ts,530,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7b5c40e5,写死,收件人地址或邮件内容不合格,提示,MESSAGE_INVALID,packages/domain/src/notifications.ts,531,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a0165115,写死,准备或发送邮件时出错，系统会自动重试；一直不好请联系技术,文字,UNEXPECTED,packages/domain/src/notifications.ts,532,
+邮件和通知模板,通知中心（notifications.ts）,notifications.850d8d23,写死,这封信排队期间链接已被作废（改派、吊销或重新生成），不再发送,文字,DRIVER_LINK_REVOKED,packages/domain/src/notifications.ts,533,
+邮件和通知模板,通知中心（notifications.ts）,notifications.888da01e,写死,这张单后来又发起了一次发送，只发最新的,文字,DRIVER_LINK_SUPERSEDED,packages/domain/src/notifications.ts,534,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f11238b6,写死,供应商已改成手动发送，不再发送,文字,DRIVER_LINK_MANUAL,packages/domain/src/notifications.ts,535,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f7c5221e,写死,司机已经没有邮箱，不再发送,文字,DRIVER_EMAIL_MISSING,packages/domain/src/notifications.ts,536,
+邮件和通知模板,通知中心（notifications.ts）,notifications.887a1eb2,写死,司机已停用，不再发送,文字,DRIVER_DISABLED,packages/domain/src/notifications.ts,537,
+邮件和通知模板,通知中心（notifications.ts）,notifications.aea4bc7a,写死,这次修改已经有结论，不再发送,文字,CHANGE_DECIDED,packages/domain/src/notifications.ts,538,
 后端返回的提示（接口错误等）,构建 Fastify 应用（app.ts）,app.43e7e2d4,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/app.ts,240,
 后端返回的提示（接口错误等）,统一的错误返回格式（errors.ts）,errors.bcfe624c,写死,请求格式不正确,提示,message,apps/api/src/errors.ts,34,
 后端返回的提示（接口错误等）,统一的错误返回格式（errors.ts）,errors.7f58c9ec,写死,接口不存在,提示,message,apps/api/src/errors.ts,35,
@@ -10793,7 +10793,7 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,包车机场开始 / 机场结束套餐的机场绑定（charter-airports.ts）,charter-airports.2f4e7ffd,写死,机场区域有约 {uncovered} 平方米不在本商品的服务区域或上下车加价区域里（在那里上下车报不出价）,提示,message,apps/api/src/services/charter-airports.ts,150,
 后端返回的提示（接口错误等）,包车机场开始 / 机场结束套餐的机场绑定（charter-airports.ts）,charter-airports.38613842,写死,这个机场还有机场套餐价，先在价格页删掉再解绑,错误提示,"AppError(""AIRPORT_PRICES_EXIST"")",apps/api/src/services/charter-airports.ts,159,
 后端返回的提示（接口错误等）,派车和调度回传（dispatch.ts）,dispatch.e4a5eaca,写死,订单,文字,resourceId(),apps/api/src/routes/dispatch.ts,56 67 81 87 93 98 104,
-后端返回的提示（接口错误等）,司机 H5 的接口（driver.ts）,driver.01efa8fd,写死,照片,文字,resourceId(),apps/api/src/routes/driver.ts,150,
+后端返回的提示（接口错误等）,司机 H5 的接口（driver.ts）,driver.01efa8fd,写死,照片,文字,resourceId(),apps/api/src/routes/driver.ts,153,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.aa7a6d01,写死,"<!doctype html><html lang=""zh""><head><meta charset=""utf-8""><title>NOZOMI</title></head><body><p>这个网站不能显示 NOZOMI 预订页。</p></body></html>",文字,FRAME_REFUSED_HTML,apps/api/src/routes/embed.ts,59,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.47129d03,写死,嵌入码,文字,resourceId(),apps/api/src/routes/embed.ts,122 127,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.e36f62cd,写死,此网站未获授权使用预订组件,错误提示,"AppError(""EMBED_ORIGIN_NOT_ALLOWED"")",apps/api/src/services/embed.ts,92,
@@ -10939,55 +10939,55 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,官网的行程报价接口（site-trips.ts）,site-trips.20f52e72,写死,写成 YYYY-MM-DD,文字,z.string().regex(),apps/api/src/routes/site-trips.ts,39,
 后端返回的提示（接口错误等）,官网的行程报价接口（site-trips.ts）,site-trips.4dbe725d,写死,请写上行程,文字,z.string().transform((value)=>value.trim()).refine(),apps/api/src/routes/site-trips.ts,140,
 后端返回的提示（接口错误等）,官网的行程报价接口（site-trips.ts）,site-trips.2cabdb3b,写死,最多 {TRIP_PARSE_MAX_CHARS} 个字,文字,z.string().transform((value)=>value.trim()).refine((value)=>tripParseTextLength(,apps/api/src/routes/site-trips.ts,141,
-后端返回的提示（接口错误等）,site.ts,site.ac073318,写死,写成 HH:MM（00:00–23:59）,文字,z.string().regex(),apps/api/src/routes/site.ts,130,
-后端返回的提示（接口错误等）,site.ts,site.c96c14b0,写死,指定到达时间写成当天或次日（day_offset 0 / 1）加 HH:MM,文字,FORMAT,apps/api/src/routes/site.ts,135,
-后端返回的提示（接口错误等）,site.ts,site.cb8c87d5,写死,指定到达时间要晚于用车开始时间,文字,NOT_AFTER_START,apps/api/src/routes/site.ts,136,
-后端返回的提示（接口错误等）,site.ts,site.8593f39b,写死,指定到达时间不能晚于用车开始后 24 小时,文字,TOO_LATE,apps/api/src/routes/site.ts,137,
-后端返回的提示（接口错误等）,site.ts,site.dd2d829f,写死,最多 {maxWaypoints} 个经停点，更多请联系客服定制,文字,z.array(waypointSchema).max(),apps/api/src/routes/site.ts,180,
-后端返回的提示（接口错误等）,site.ts,site.143fafa6,写死,写成当地时间 YYYY-MM-DDTHH:mm,文字,z.string().regex(),apps/api/src/routes/site.ts,185 262,
-后端返回的提示（接口错误等）,site.ts,site.02896238,写死,地址那一端的坐标,文字,address,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.1afb6bd9,写死,下车点的坐标,文字,dropoff,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.1b4f2cbf,写死,机场,文字,airport_id,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.72df1948,写死,包车套餐时长,文字,package_hours,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.93a4ef3b,写死,接机还是送机,文字,direction,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.af0fcbc7,写死,上车点的坐标,文字,pickup,apps/api/src/routes/site.ts,204,
-后端返回的提示（接口错误等）,site.ts,site.60cb853d,写死,包车,文字,charter,apps/api/src/routes/site.ts,205,
-后端返回的提示（接口错误等）,site.ts,site.941cf7f0,写死,接送机,文字,airport_transfer,apps/api/src/routes/site.ts,205,
-后端返回的提示（接口错误等）,site.ts,site.acd4ea58,写死,点对点,文字,point_to_point,apps/api/src/routes/site.ts,205,
-后端返回的提示（接口错误等）,site.ts,site.41635483,写死,只有包车可以按行程计价,提示,message,apps/api/src/routes/site.ts,210,
-后端返回的提示（接口错误等）,site.ts,site.09411e4c,写死,{…}要填{…},提示,message,apps/api/src/routes/site.ts,218,
-后端返回的提示（接口错误等）,site.ts,site.fb64edb0,写死,{…}不用填{…}（请删掉）,提示,message,apps/api/src/routes/site.ts,219,
-后端返回的提示（接口错误等）,site.ts,site.cc2d5838,写死,{…}不用填经停点（只有包车可以填，请删掉）,提示,message,apps/api/src/routes/site.ts,222,
-后端返回的提示（接口错误等）,site.ts,site.97ffd0df,写死,会话令牌是 16–36 个字母、数字、下划线或连字符（推荐用 UUID）,文字,z.string().refine(),apps/api/src/routes/site.ts,244,
-后端返回的提示（接口错误等）,site.ts,site.fb60d004,写死,不是谷歌地点 ID 的格式,文字,z.string().refine(),apps/api/src/routes/site.ts,247,
-后端返回的提示（接口错误等）,site.ts,site.6a3698ae,写死,请填地址,文字,singleLine(300).refine(),apps/api/src/routes/site.ts,252,
-后端返回的提示（接口错误等）,site.ts,site.74c57df0,写死,"每个点写成「纬度,经度」",文字,z.string().regex(),apps/api/src/routes/site.ts,291,
-后端返回的提示（接口错误等）,site.ts,site.54c03971,写死,坐标超出范围,文字,"z.string().regex(/^-?\d{1,3}(?:\.\d{1,9})?,-?\d{1,3}(?:\.\d{1,9})?$/,""每个点写成「纬度,经",apps/api/src/routes/site.ts,296,
-后端返回的提示（接口错误等）,site.ts,site.a518bb26,写死,路线图服务没有开通，请用页面上的地图,文字,NOT_ENABLED,apps/api/src/routes/site.ts,317,
-后端返回的提示（接口错误等）,site.ts,site.e1ee6a17,写死,路线图暂时出不了，请稍后再试,文字,UNAVAILABLE,apps/api/src/routes/site.ts,318,
-后端返回的提示（接口错误等）,site.ts,site.0fa0561a,写死,经停标识只能是 1–40 个字母、数字、- 或 _,文字,z.string().regex(),apps/api/src/routes/site.ts,333,
-后端返回的提示（接口错误等）,site.ts,site.2a814408,写死,报价编号格式不对,文字,z.string().regex(),apps/api/src/routes/site.ts,334,
-后端返回的提示（接口错误等）,site.ts,site.6f4c597f,写死,会话标识是 8–64 个字母、数字、- 或 _,文字,z.string().regex(),apps/api/src/routes/site.ts,336,
-后端返回的提示（接口错误等）,site.ts,site.16f7968b,写死,关键字太长了，最多 100 个字,提示,message,apps/api/src/routes/site.ts,347,
-后端返回的提示（接口错误等）,site.ts,site.3df3a9db,写死,请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址,提示,message,apps/api/src/routes/site.ts,347,
-后端返回的提示（接口错误等）,site.ts,site.38d6c94e,写死,不是报价编号的格式,文字,z.string().regex(),apps/api/src/routes/site.ts,368,
-后端返回的提示（接口错误等）,site.ts,site.0671dc46,写死,订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/site.ts,391,
-后端返回的提示（接口错误等）,site.ts,site.63e91981,写死,请填写下单时的邮箱,提示,message,apps/api/src/routes/site.ts,394,
-后端返回的提示（接口错误等）,site.ts,site.578a1937,写死,"写成 纬度,经度，如 35.6812,139.7671",文字,z.string().max(64).regex(),apps/api/src/routes/site.ts,451,
-后端返回的提示（接口错误等）,site.ts,site.30637564,写死,纬度在 -90 到 90、经度在 -180 到 180 之间,文字,"z.string().max(64).regex(/^-?\d{1,3}(\.\d+)?(e-\d{1,3})?,-?\d{1,3}(\.\d+)?(e-\d{",apps/api/src/routes/site.ts,456,
-后端返回的提示（接口错误等）,site.ts,site.21f3f33d,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/routes/site.ts,501,
-后端返回的提示（接口错误等）,site.ts,site.1fdb30e7,写死,订单,错误提示,notFound(),apps/api/src/routes/site.ts,559,
-后端返回的提示（接口错误等）,site.ts,site.02341d59,写死,城市,文字,resourceId(),apps/api/src/routes/site.ts,604 610 670,
-后端返回的提示（接口错误等）,site.ts,site.733457b5,写死,地点编码只能是 1 到 32 位字母、数字和连字符,提示,message,apps/api/src/routes/site.ts,679,
-后端返回的提示（接口错误等）,site.ts,site.3a266ac3,写死,请给出经度,提示,message,apps/api/src/routes/site.ts,723,
-后端返回的提示（接口错误等）,site.ts,site.7fe8ec3c,写死,请给出纬度,提示,message,apps/api/src/routes/site.ts,723,
-后端返回的提示（接口错误等）,site.ts,site.aa5b5edd,写死,请给出 {name},提示,message,apps/api/src/routes/site.ts,744 771,
-后端返回的提示（接口错误等）,site.ts,site.bc3a3615,写死,请给出 p,提示,message,apps/api/src/routes/site.ts,790,
-后端返回的提示（接口错误等）,site.ts,site.85f7ee30,写死,请先询价，再申请建议顺序,错误提示,"AppError(""SUGGESTION_NEEDS_QUOTE"")",apps/api/src/routes/site.ts,805,
-后端返回的提示（接口错误等）,site.ts,site.6ca5e32d,写死,只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样,提示,message,apps/api/src/routes/site.ts,808,
-后端返回的提示（接口错误等）,site.ts,site.d06e827a,写死,只有按行程计价的包车能申请建议顺序,提示,message,apps/api/src/routes/site.ts,811,
-后端返回的提示（接口错误等）,site.ts,site.cc955b57,写死,必填,提示,message,apps/api/src/routes/site.ts,852,
-后端返回的提示（接口错误等）,site.ts,site.015d49ae,写死,加收,文字,resourceId(),apps/api/src/routes/site.ts,978,
+后端返回的提示（接口错误等）,site.ts,site.ac073318,写死,写成 HH:MM（00:00–23:59）,文字,z.string().regex(),apps/api/src/routes/site.ts,131,
+后端返回的提示（接口错误等）,site.ts,site.c96c14b0,写死,指定到达时间写成当天或次日（day_offset 0 / 1）加 HH:MM,文字,FORMAT,apps/api/src/routes/site.ts,136,
+后端返回的提示（接口错误等）,site.ts,site.cb8c87d5,写死,指定到达时间要晚于用车开始时间,文字,NOT_AFTER_START,apps/api/src/routes/site.ts,137,
+后端返回的提示（接口错误等）,site.ts,site.8593f39b,写死,指定到达时间不能晚于用车开始后 24 小时,文字,TOO_LATE,apps/api/src/routes/site.ts,138,
+后端返回的提示（接口错误等）,site.ts,site.dd2d829f,写死,最多 {maxWaypoints} 个经停点，更多请联系客服定制,文字,z.array(waypointSchema).max(),apps/api/src/routes/site.ts,181,
+后端返回的提示（接口错误等）,site.ts,site.143fafa6,写死,写成当地时间 YYYY-MM-DDTHH:mm,文字,z.string().regex(),apps/api/src/routes/site.ts,186 263,
+后端返回的提示（接口错误等）,site.ts,site.02896238,写死,地址那一端的坐标,文字,address,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.1afb6bd9,写死,下车点的坐标,文字,dropoff,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.1b4f2cbf,写死,机场,文字,airport_id,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.72df1948,写死,包车套餐时长,文字,package_hours,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.93a4ef3b,写死,接机还是送机,文字,direction,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.af0fcbc7,写死,上车点的坐标,文字,pickup,apps/api/src/routes/site.ts,205,
+后端返回的提示（接口错误等）,site.ts,site.60cb853d,写死,包车,文字,charter,apps/api/src/routes/site.ts,206,
+后端返回的提示（接口错误等）,site.ts,site.941cf7f0,写死,接送机,文字,airport_transfer,apps/api/src/routes/site.ts,206,
+后端返回的提示（接口错误等）,site.ts,site.acd4ea58,写死,点对点,文字,point_to_point,apps/api/src/routes/site.ts,206,
+后端返回的提示（接口错误等）,site.ts,site.41635483,写死,只有包车可以按行程计价,提示,message,apps/api/src/routes/site.ts,211,
+后端返回的提示（接口错误等）,site.ts,site.09411e4c,写死,{…}要填{…},提示,message,apps/api/src/routes/site.ts,219,
+后端返回的提示（接口错误等）,site.ts,site.fb64edb0,写死,{…}不用填{…}（请删掉）,提示,message,apps/api/src/routes/site.ts,220,
+后端返回的提示（接口错误等）,site.ts,site.cc2d5838,写死,{…}不用填经停点（只有包车可以填，请删掉）,提示,message,apps/api/src/routes/site.ts,223,
+后端返回的提示（接口错误等）,site.ts,site.97ffd0df,写死,会话令牌是 16–36 个字母、数字、下划线或连字符（推荐用 UUID）,文字,z.string().refine(),apps/api/src/routes/site.ts,245,
+后端返回的提示（接口错误等）,site.ts,site.fb60d004,写死,不是谷歌地点 ID 的格式,文字,z.string().refine(),apps/api/src/routes/site.ts,248,
+后端返回的提示（接口错误等）,site.ts,site.6a3698ae,写死,请填地址,文字,singleLine(300).refine(),apps/api/src/routes/site.ts,253,
+后端返回的提示（接口错误等）,site.ts,site.74c57df0,写死,"每个点写成「纬度,经度」",文字,z.string().regex(),apps/api/src/routes/site.ts,292,
+后端返回的提示（接口错误等）,site.ts,site.54c03971,写死,坐标超出范围,文字,"z.string().regex(/^-?\d{1,3}(?:\.\d{1,9})?,-?\d{1,3}(?:\.\d{1,9})?$/,""每个点写成「纬度,经",apps/api/src/routes/site.ts,297,
+后端返回的提示（接口错误等）,site.ts,site.a518bb26,写死,路线图服务没有开通，请用页面上的地图,文字,NOT_ENABLED,apps/api/src/routes/site.ts,318,
+后端返回的提示（接口错误等）,site.ts,site.e1ee6a17,写死,路线图暂时出不了，请稍后再试,文字,UNAVAILABLE,apps/api/src/routes/site.ts,319,
+后端返回的提示（接口错误等）,site.ts,site.0fa0561a,写死,经停标识只能是 1–40 个字母、数字、- 或 _,文字,z.string().regex(),apps/api/src/routes/site.ts,334,
+后端返回的提示（接口错误等）,site.ts,site.2a814408,写死,报价编号格式不对,文字,z.string().regex(),apps/api/src/routes/site.ts,335,
+后端返回的提示（接口错误等）,site.ts,site.6f4c597f,写死,会话标识是 8–64 个字母、数字、- 或 _,文字,z.string().regex(),apps/api/src/routes/site.ts,337,
+后端返回的提示（接口错误等）,site.ts,site.16f7968b,写死,关键字太长了，最多 100 个字,提示,message,apps/api/src/routes/site.ts,348,
+后端返回的提示（接口错误等）,site.ts,site.3df3a9db,写死,请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址,提示,message,apps/api/src/routes/site.ts,348,
+后端返回的提示（接口错误等）,site.ts,site.38d6c94e,写死,不是报价编号的格式,文字,z.string().regex(),apps/api/src/routes/site.ts,369,
+后端返回的提示（接口错误等）,site.ts,site.0671dc46,写死,订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/site.ts,392,
+后端返回的提示（接口错误等）,site.ts,site.63e91981,写死,请填写下单时的邮箱,提示,message,apps/api/src/routes/site.ts,395,
+后端返回的提示（接口错误等）,site.ts,site.578a1937,写死,"写成 纬度,经度，如 35.6812,139.7671",文字,z.string().max(64).regex(),apps/api/src/routes/site.ts,452,
+后端返回的提示（接口错误等）,site.ts,site.30637564,写死,纬度在 -90 到 90、经度在 -180 到 180 之间,文字,"z.string().max(64).regex(/^-?\d{1,3}(\.\d+)?(e-\d{1,3})?,-?\d{1,3}(\.\d+)?(e-\d{",apps/api/src/routes/site.ts,457,
+后端返回的提示（接口错误等）,site.ts,site.21f3f33d,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/routes/site.ts,504,
+后端返回的提示（接口错误等）,site.ts,site.1fdb30e7,写死,订单,错误提示,notFound(),apps/api/src/routes/site.ts,562,
+后端返回的提示（接口错误等）,site.ts,site.02341d59,写死,城市,文字,resourceId(),apps/api/src/routes/site.ts,607 613 673,
+后端返回的提示（接口错误等）,site.ts,site.733457b5,写死,地点编码只能是 1 到 32 位字母、数字和连字符,提示,message,apps/api/src/routes/site.ts,682,
+后端返回的提示（接口错误等）,site.ts,site.3a266ac3,写死,请给出经度,提示,message,apps/api/src/routes/site.ts,726,
+后端返回的提示（接口错误等）,site.ts,site.7fe8ec3c,写死,请给出纬度,提示,message,apps/api/src/routes/site.ts,726,
+后端返回的提示（接口错误等）,site.ts,site.aa5b5edd,写死,请给出 {name},提示,message,apps/api/src/routes/site.ts,747 774,
+后端返回的提示（接口错误等）,site.ts,site.bc3a3615,写死,请给出 p,提示,message,apps/api/src/routes/site.ts,793,
+后端返回的提示（接口错误等）,site.ts,site.85f7ee30,写死,请先询价，再申请建议顺序,错误提示,"AppError(""SUGGESTION_NEEDS_QUOTE"")",apps/api/src/routes/site.ts,808,
+后端返回的提示（接口错误等）,site.ts,site.6ca5e32d,写死,只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样,提示,message,apps/api/src/routes/site.ts,811,
+后端返回的提示（接口错误等）,site.ts,site.d06e827a,写死,只有按行程计价的包车能申请建议顺序,提示,message,apps/api/src/routes/site.ts,814,
+后端返回的提示（接口错误等）,site.ts,site.cc955b57,写死,必填,提示,message,apps/api/src/routes/site.ts,855,
+后端返回的提示（接口错误等）,site.ts,site.015d49ae,写死,加收,文字,resourceId(),apps/api/src/routes/site.ts,981,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.f7147a35,写死,两位国家代码，如 JP,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/tenant-onboarding.ts,76,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.2bd9c1bd,写死,文件,文字,resourceId(),apps/api/src/routes/tenant-onboarding.ts,322 390,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.228cee57,写死,供应商,错误提示,notFound(),apps/api/src/routes/tenant-onboarding.ts,361 369 375 380 384 390 395 413 426 434 441 448 455 462,
@@ -11263,22 +11263,22 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,司机链接自动发邮件（driver-link-email.ts）,driver-link-email.2f5996e6,写死,这位司机已停用，不能发邮件。请先恢复在职或改派,错误提示,"AppError(""DRIVER_DISABLED"")",apps/api/src/services/driver-link-email.ts,122,
 后端返回的提示（接口错误等）,司机链接自动发邮件（driver-link-email.ts）,driver-link-email.e2a6902f,写死,见任务详情,文字,vehicle_group,apps/api/src/services/driver-link-email.ts,177 215,
 后端返回的提示（接口错误等）,司机链接自动发邮件（driver-link-email.ts）,driver-link-email.8dfd3045,写死,任务信息,文字,changed_fields,apps/api/src/services/driver-link-email.ts,217,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.ff3364b7,写死,链接无效或已过期，请联系调度重新发送,错误提示,"AppError(""DRIVER_LINK_INVALID"")",apps/api/src/services/driver-trip.ts,58,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.42fcd4c0,写死,照片太大了（最大 {…} MB）,错误提示,"AppError(""FILE_TOO_LARGE"")",apps/api/src/services/driver-trip.ts,180,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.06971c73,写死,只能是 arrival_screen、signboard、contact_screenshot、receipt,提示,message,apps/api/src/services/driver-trip.ts,185,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.909e7094,写死,没有收到照片,提示,message,apps/api/src/services/driver-trip.ts,186,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.0810d92d,写死,只能上传 JPEG、PNG、WebP 或 HEIC 格式的照片，且请求头 Content-Type 要和文件一致,错误提示,"AppError(""UNSUPPORTED_MEDIA_TYPE"")",apps/api/src/services/driver-trip.ts,190,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.82beb1a1,写死,照片不存在,错误提示,"AppError(""NOT_FOUND"")",apps/api/src/services/driver-trip.ts,202,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.610d3de7,写死,落地时间已经提交过，不能修改（有争议请联系客服走工单）,错误提示,"AppError(""LANDING_ALREADY_REPORTED"")",apps/api/src/services/driver-trip.ts,208,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.61576d4f,写死,落地时间比计划到达早了 3 小时以上，请检查,文字,TOO_EARLY,apps/api/src/services/driver-trip.ts,213,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.a64f0123,写死,落地时间不能晚于现在,文字,IN_FUTURE,apps/api/src/services/driver-trip.ts,213,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.59c5747f,写死,这一单不是接机，不需要填落地时间,错误提示,"AppError(""LANDING_NOT_APPLICABLE"")",apps/api/src/services/driver-trip.ts,232,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.62cdeddd,写死,要先拍一张到达屏的照片（显示这个航班已到达）,提示,message,apps/api/src/services/driver-trip.ts,236,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.c983a881,写死,截图不存在,提示,message,apps/api/src/services/driver-trip.ts,252,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.370b6c6a,写死,已经申请过离开,错误提示,"AppError(""LEAVE_ALREADY_REQUESTED"")",apps/api/src/services/driver-trip.ts,264,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.cbbf700f,写死,免费等待还没结束，结束后才能申请离开,错误提示,"AppError(""FREE_WAIT_NOT_ENDED"")",apps/api/src/services/driver-trip.ts,267,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.edd915e7,写死,这一单是无限免费等待，不能申请离开，请联系调度,错误提示,"AppError(""FREE_WAIT_NOT_ENDED"")",apps/api/src/services/driver-trip.ts,267,
-后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.a0edc820,写死,no-show 的 5 项证据还不齐，不能提交,错误提示,"AppError(""NO_SHOW_EVIDENCE_INCOMPLETE"")",apps/api/src/services/driver-trip.ts,276,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.ff3364b7,写死,链接无效或已过期，请联系调度重新发送,错误提示,"AppError(""DRIVER_LINK_INVALID"")",apps/api/src/services/driver-trip.ts,60,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.42fcd4c0,写死,照片太大了（最大 {…} MB）,错误提示,"AppError(""FILE_TOO_LARGE"")",apps/api/src/services/driver-trip.ts,185,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.06971c73,写死,只能是 arrival_screen、signboard、contact_screenshot、receipt,提示,message,apps/api/src/services/driver-trip.ts,190,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.909e7094,写死,没有收到照片,提示,message,apps/api/src/services/driver-trip.ts,191,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.0810d92d,写死,只能上传 JPEG、PNG、WebP 或 HEIC 格式的照片，且请求头 Content-Type 要和文件一致,错误提示,"AppError(""UNSUPPORTED_MEDIA_TYPE"")",apps/api/src/services/driver-trip.ts,195,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.82beb1a1,写死,照片不存在,错误提示,"AppError(""NOT_FOUND"")",apps/api/src/services/driver-trip.ts,207,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.610d3de7,写死,落地时间已经提交过，不能修改（有争议请联系客服走工单）,错误提示,"AppError(""LANDING_ALREADY_REPORTED"")",apps/api/src/services/driver-trip.ts,213,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.61576d4f,写死,落地时间比计划到达早了 3 小时以上，请检查,文字,TOO_EARLY,apps/api/src/services/driver-trip.ts,218,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.a64f0123,写死,落地时间不能晚于现在,文字,IN_FUTURE,apps/api/src/services/driver-trip.ts,218,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.59c5747f,写死,这一单不是接机，不需要填落地时间,错误提示,"AppError(""LANDING_NOT_APPLICABLE"")",apps/api/src/services/driver-trip.ts,237,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.62cdeddd,写死,要先拍一张到达屏的照片（显示这个航班已到达）,提示,message,apps/api/src/services/driver-trip.ts,241,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.c983a881,写死,截图不存在,提示,message,apps/api/src/services/driver-trip.ts,257,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.370b6c6a,写死,已经申请过离开,错误提示,"AppError(""LEAVE_ALREADY_REQUESTED"")",apps/api/src/services/driver-trip.ts,269,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.cbbf700f,写死,免费等待还没结束，结束后才能申请离开,错误提示,"AppError(""FREE_WAIT_NOT_ENDED"")",apps/api/src/services/driver-trip.ts,272,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.edd915e7,写死,这一单是无限免费等待，不能申请离开，请联系调度,错误提示,"AppError(""FREE_WAIT_NOT_ENDED"")",apps/api/src/services/driver-trip.ts,272,
+后端返回的提示（接口错误等）,司机 H5（driver-trip.ts）,driver-trip.a0edc820,写死,no-show 的 5 项证据还不齐，不能提交,错误提示,"AppError(""NO_SHOW_EVIDENCE_INCOMPLETE"")",apps/api/src/services/driver-trip.ts,281,
 后端返回的提示（接口错误等）,登录和账号相关的业务错误（errors.ts）,errors.eae8a64a,写死,邮箱或密码不正确,错误提示,"AppError(""INVALID_CREDENTIALS"")",apps/api/src/services/errors.ts,8,
 后端返回的提示（接口错误等）,登录和账号相关的业务错误（errors.ts）,errors.54d0ded4,写死,账号已停用，请联系管理员,错误提示,"AppError(""ACCOUNT_DISABLED"")",apps/api/src/services/errors.ts,12,
 后端返回的提示（接口错误等）,登录和账号相关的业务错误（errors.ts）,errors.acac10c7,写死,请先登录,错误提示,"AppError(""UNAUTHENTICATED"")",apps/api/src/services/errors.ts,16,
@@ -11626,29 +11626,29 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.391f22da,写死,这个地点已经有所属城市；要换城市请用修改接口,提示,message,apps/api/src/services/master-data.ts,672,
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.db79ce9c,写死,这个车型组,文字,"assertNoPublishedProducts(""vehicle_group"")",apps/api/src/services/master-data.ts,776,
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.99fbd6c4,写死,这个附加服务,文字,"assertNoPublishedProducts(""addon"")",apps/api/src/services/master-data.ts,819,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4b2a598f,写死,邮件发送还没有配置，配好后自动发送,提示,NOT_CONFIGURED_MESSAGE,apps/api/src/services/notification-jobs.ts,134,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.3a27b703,写死,测试环境的验收单：只给 {QA_ACCEPTANCE_MAIL_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看,提示,ACCEPTANCE_SUPPRESSED_MESSAGE,apps/api/src/services/notification-jobs.ts,137,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4231139b,写死,包车 {packageHours} 小时,文字,route,apps/api/src/services/notification-jobs.ts,191,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9f48d156,写死,见订单,文字,route,apps/api/src/services/notification-jobs.ts,191 192,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.0c1d3ad4,写死,{before} → {after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,227,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1e74ee43,写死,{after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,227,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.723ff9a4,写死,不限时,文字,change,apps/api/src/services/notification-jobs.ts,227,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9285e611,写死,{before} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,227,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.7cc5ab0f,写死,免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。,文字,freeWaitChangeText(),apps/api/src/services/notification-jobs.ts,228,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d1558dd6,写死,订单信息,文字,changedFieldsText(),apps/api/src/services/notification-jobs.ts,231,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fd94507,写死,（见供应商详情）,名称,tenant_name,apps/api/src/services/notification-jobs.ts,299,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1086cccd,写死,企业信息,文字,changed_fields,apps/api/src/services/notification-jobs.ts,300,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a028e366,写死,请到异常队列查看,文字,exception_type,apps/api/src/services/notification-jobs.ts,305,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d57be254,写死,见汇率中心的拉取记录,文字,detail,apps/api/src/services/notification-jobs.ts,309,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.fa9188bd,写死,汇率源缺币种，这批整批拒收，继续用上一批,文字,alert_kind,apps/api/src/services/notification-jobs.ts,309,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.677e6ca0,写死,汇率变动超过 3%，已挂起，等待人工确认,文字,alert_kind,apps/api/src/services/notification-jobs.ts,313,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.c0b35d82,写死,汇率超过 48 小时没有更新，已暂停跨币种报价,文字,alert_kind,apps/api/src/services/notification-jobs.ts,313,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.64aa19b0,写死,涉及币种：{…},文字,detail,apps/api/src/services/notification-jobs.ts,314,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fb2d01e,写死,最后一次更新时间见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,314,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.cfaad56f,写死,最后一次更新：{…},文字,detail,apps/api/src/services/notification-jobs.ts,314,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d811a069,写死,见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,314,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a89b8a54,写死,订单号：{orderNo},文字,detail,apps/api/src/services/notification-jobs.ts,318,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.ef675876,写死,这个订单号不存在：有人可能在猜订单号。,文字,detail,apps/api/src/services/notification-jobs.ts,318,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4b2a598f,写死,邮件发送还没有配置，配好后自动发送,提示,NOT_CONFIGURED_MESSAGE,apps/api/src/services/notification-jobs.ts,136,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.3a27b703,写死,测试环境的验收单：只给 {QA_ACCEPTANCE_MAIL_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看,提示,ACCEPTANCE_SUPPRESSED_MESSAGE,apps/api/src/services/notification-jobs.ts,139,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4231139b,写死,包车 {packageHours} 小时,文字,route,apps/api/src/services/notification-jobs.ts,193,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9f48d156,写死,见订单,文字,route,apps/api/src/services/notification-jobs.ts,193 194,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.0c1d3ad4,写死,{before} → {after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1e74ee43,写死,{after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.723ff9a4,写死,不限时,文字,change,apps/api/src/services/notification-jobs.ts,229,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9285e611,写死,{before} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.7cc5ab0f,写死,免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。,文字,freeWaitChangeText(),apps/api/src/services/notification-jobs.ts,230,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d1558dd6,写死,订单信息,文字,changedFieldsText(),apps/api/src/services/notification-jobs.ts,233,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fd94507,写死,（见供应商详情）,名称,tenant_name,apps/api/src/services/notification-jobs.ts,305,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1086cccd,写死,企业信息,文字,changed_fields,apps/api/src/services/notification-jobs.ts,306,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a028e366,写死,请到异常队列查看,文字,exception_type,apps/api/src/services/notification-jobs.ts,311,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d57be254,写死,见汇率中心的拉取记录,文字,detail,apps/api/src/services/notification-jobs.ts,315,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.fa9188bd,写死,汇率源缺币种，这批整批拒收，继续用上一批,文字,alert_kind,apps/api/src/services/notification-jobs.ts,315,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.677e6ca0,写死,汇率变动超过 3%，已挂起，等待人工确认,文字,alert_kind,apps/api/src/services/notification-jobs.ts,319,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.c0b35d82,写死,汇率超过 48 小时没有更新，已暂停跨币种报价,文字,alert_kind,apps/api/src/services/notification-jobs.ts,319,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.64aa19b0,写死,涉及币种：{…},文字,detail,apps/api/src/services/notification-jobs.ts,320,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fb2d01e,写死,最后一次更新时间见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,320,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.cfaad56f,写死,最后一次更新：{…},文字,detail,apps/api/src/services/notification-jobs.ts,320,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d811a069,写死,见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,320,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a89b8a54,写死,订单号：{orderNo},文字,detail,apps/api/src/services/notification-jobs.ts,324,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.ef675876,写死,这个订单号不存在：有人可能在猜订单号。,文字,detail,apps/api/src/services/notification-jobs.ts,324,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.cc4f08ea,写死,邮件发送还没有配置，请超级管理员在「系统设置 → 系统状态」填写；配好后等待中的通知会自动发送,错误提示,"AppError(""MAIL_NOT_CONFIGURED"")",apps/api/src/services/notifications.ts,59,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.e9c9bb10,写死,通知,错误提示,notFound(),apps/api/src/services/notifications.ts,63 66,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.7af2efb6,写死,这条通知现在不能重试：只有失败的、过了有效期的可以,错误提示,"AppError(""NOTIFICATION_NOT_RETRYABLE"")",apps/api/src/services/notifications.ts,68,
@@ -12017,15 +12017,15 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,区域共享库（shared-areas.ts）,shared-areas.bb946b21,写死,两个区域不在同一个城市,提示,message,apps/api/src/services/shared-areas.ts,241,
 后端返回的提示（接口错误等）,区域共享库（shared-areas.ts）,shared-areas.f8272fb6,写死,不能把区域标成它自己的重复,提示,message,apps/api/src/services/shared-areas.ts,242,
 后端返回的提示（接口错误等）,区域共享库（shared-areas.ts）,shared-areas.1a380915,写死,这个区域没有标为重复，不用撤销,错误提示,"AppError(""SHARED_AREA_NOT_HIDDEN"")",apps/api/src/services/shared-areas.ts,284,
-后端返回的提示（接口错误等）,官网（site.ts）,site.5b4aed8a,写死,官网暂未开放预订，请稍后再来,错误提示,"AppError(""SITE_NOT_OPEN"")",apps/api/src/services/site.ts,137,
-后端返回的提示（接口错误等）,官网（site.ts）,site.07e3200b,写死,订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱,错误提示,"AppError(""ORDER_LINK_INVALID"")",apps/api/src/services/site.ts,141,
-后端返回的提示（接口错误等）,官网（site.ts）,site.20181878,写死,暂时发不了邮件，请联系客服找回订单,错误提示,"AppError(""ORDER_LINK_EMAIL_UNAVAILABLE"")",apps/api/src/services/site.ts,145,
-后端返回的提示（接口错误等）,官网（site.ts）,site.2a6cc074,写死,地点,错误提示,notFound(),apps/api/src/services/site.ts,446,
-后端返回的提示（接口错误等）,官网（site.ts）,site.65ebce5a,写死,城市不存在或暂不开放,提示,message,apps/api/src/services/site.ts,486 763,
-后端返回的提示（接口错误等）,官网（site.ts）,site.276319f5,写死,这个位置离城市太远，请在城市附近选点,提示,message,apps/api/src/services/site.ts,636,
-后端返回的提示（接口错误等）,官网（site.ts）,site.27f09bde,写死,第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价,错误提示,"AppError(""ITINERARY_ROUTE_UNAVAILABLE"")",apps/api/src/services/site.ts,768,
-后端返回的提示（接口错误等）,官网（site.ts）,site.003064a0,写死,机场不存在、已停用，或者不在这个城市,提示,message,apps/api/src/services/site.ts,965,
-后端返回的提示（接口错误等）,官网（site.ts）,site.35a599b0,写死,用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间,提示,message,apps/api/src/services/site.ts,971,
+后端返回的提示（接口错误等）,官网（site.ts）,site.5b4aed8a,写死,官网暂未开放预订，请稍后再来,错误提示,"AppError(""SITE_NOT_OPEN"")",apps/api/src/services/site.ts,139,
+后端返回的提示（接口错误等）,官网（site.ts）,site.07e3200b,写死,订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱,错误提示,"AppError(""ORDER_LINK_INVALID"")",apps/api/src/services/site.ts,143,
+后端返回的提示（接口错误等）,官网（site.ts）,site.20181878,写死,暂时发不了邮件，请联系客服找回订单,错误提示,"AppError(""ORDER_LINK_EMAIL_UNAVAILABLE"")",apps/api/src/services/site.ts,147,
+后端返回的提示（接口错误等）,官网（site.ts）,site.2a6cc074,写死,地点,错误提示,notFound(),apps/api/src/services/site.ts,448,
+后端返回的提示（接口错误等）,官网（site.ts）,site.65ebce5a,写死,城市不存在或暂不开放,提示,message,apps/api/src/services/site.ts,488 765,
+后端返回的提示（接口错误等）,官网（site.ts）,site.276319f5,写死,这个位置离城市太远，请在城市附近选点,提示,message,apps/api/src/services/site.ts,638,
+后端返回的提示（接口错误等）,官网（site.ts）,site.27f09bde,写死,第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价,错误提示,"AppError(""ITINERARY_ROUTE_UNAVAILABLE"")",apps/api/src/services/site.ts,770,
+后端返回的提示（接口错误等）,官网（site.ts）,site.003064a0,写死,机场不存在、已停用，或者不在这个城市,提示,message,apps/api/src/services/site.ts,967,
+后端返回的提示（接口错误等）,官网（site.ts）,site.35a599b0,写死,用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间,提示,message,apps/api/src/services/site.ts,973,
 后端返回的提示（接口错误等）,租户用户的登录、会话校验、退出、接受邀请（tenant-auth.ts）,tenant-auth.d0674d08,写死,这家供应商已清退，后台只能查看历史，不能再修改,错误提示,"AppError(""TENANT_TERMINATED"")",apps/api/src/services/tenant-auth.ts,290,
 后端返回的提示（接口错误等）,供应商的每日检查（tenant-jobs.ts）,tenant-jobs.ebcc39d5,写死,试运营满 {trialMinDays} 天，完成 {completed} 单，没有重大投诉,说明,note,apps/api/src/services/tenant-jobs.ts,147,
 后端返回的提示（接口错误等）,供应商的每日检查（tenant-jobs.ts）,tenant-jobs.e43f934b,写死,资质已恢复有效,说明,note,apps/api/src/services/tenant-jobs.ts,169,
@@ -12543,6 +12543,8 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 前后端共用的业务说法（domain 包）,平台主数据的规则（master-data.ts）,master-data.b4939b6e,写死,{label}：行李数必须是 0 到 {MAX_LUGGAGE} 的整数,错误提示,issues.push(),packages/domain/src/master-data.ts,394,
 前后端共用的业务说法（domain 包）,平台主数据的规则（master-data.ts）,master-data.21319d69,写死,{label}：和前面的组合重复,错误提示,issues.push(),packages/domain/src/master-data.ts,397,
 前后端共用的业务说法（domain 包）,平台主数据的规则（master-data.ts）,master-data.88920c8e,写死,格式应为 ADD-代码，代码以大写字母开头，由大写字母、数字、下划线组成，例如 ADD-CHILD_SEAT,文字,addonCodeIssue(),packages/domain/src/master-data.ts,407,
+前后端共用的业务说法（domain 包）,接机订单的集合地点、乘车处（meeting-guide-texts.ts）,meeting-guide.meetingPoint,已走 key,集合地点,文字,ZH,packages/domain/src/meeting-guide-texts.ts,10,
+前后端共用的业务说法（domain 包）,接机订单的集合地点、乘车处（meeting-guide-texts.ts）,meeting-guide.pickupPoint,已走 key,乘车处,文字,ZH,packages/domain/src/meeting-guide-texts.ts,11,
 前后端共用的业务说法（domain 包）,订单与付款（orders.ts）,orders.02fff3f3,写死,待支付,文字,pending_payment,packages/domain/src/orders.ts,37,
 前后端共用的业务说法（domain 包）,订单与付款（orders.ts）,orders.453d79ae,写死,已确认,文字,confirmed,packages/domain/src/orders.ts,38,
 前后端共用的业务说法（domain 包）,订单与付款（orders.ts）,orders.567a3d46,写死,已派车,文字,assigned,packages/domain/src/orders.ts,39,

@@ -8,6 +8,7 @@
  */
 import type { FlightKind } from "@nozomi/domain";
 import type { TenantOrderRescue } from "./rescues.ts";
+import type { MeetingGuideEntry } from "./site.ts";
 import type { OrderItinerary, OrderWaypoint } from "../lib/charter-itinerary.ts";
 import type { OrderAreaSurchargeView, OrderDistanceView, OrderItineraryMoneyView, OrderMileageView, OrderPricingRoute } from "../lib/order-area-price-display.ts";
 import type { DriverLinkEmailState, DriverStatus, LocalizedText, OrderStatus, PlateType, PricingBasis, TenantWebhookEvent, VehicleStatus } from "@nozomi/domain";
@@ -579,6 +580,8 @@ export interface DriverTrip {
     /** 包车按行程计价锁定的量（M9W-01，没有金额）；没有为 null 或没有这一项 */
     itinerary?: OrderItinerary | null;
     pickup_point: { lng: number; lat: number } | null;
+    /** 接机的集合地点、已核实的乘车处（M12-06）；不是接机、没登记时为空数组。测试替身可以不给 */
+    meeting_guide?: MeetingGuideEntry[];
     addons: { addon_id: string; quantity: number; name: Record<string, string> | null }[];
     driver_language: string | null;
     free_wait_minutes: number | null;

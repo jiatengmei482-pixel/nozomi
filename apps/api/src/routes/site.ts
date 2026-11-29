@@ -94,6 +94,7 @@ import { orderEntrySource, recordOrderEmbedSource, recordQuoteEmbedSources } fro
 import { QaAcceptanceHidden, currentQaAcceptance, endQaAcceptance, qaAcceptanceActive, sessionCookie, siteAudienceOf, unlockQaAcceptance } from "../services/qa-acceptance.ts";
 import { errorBody } from "../errors.ts";
 import { pathOnly } from "../logging.ts";
+import { meetingGuideJson } from "../services/meeting-guide.ts";
 
 type Json = Record<string, unknown>;
 
@@ -493,6 +494,8 @@ async function siteOrderJson(ctx: AppContext, view: SalesOrderView): Promise<Jso
     names: { city: extras.names.city, place: extras.names.place, vehicle_group: siteOrderVehicleGroupJson(extras.names.vehicleGroup) },
     // 对外价明细（M9W-04，ADR 0089 第 5 节）：包车按行程计价的单，下单时报价快照里那份明细，各项之和等于 order.price.total；别的单、旧单、对不上时为 null
     price_breakdown: extras.priceBreakdown === null ? null : priceBreakdownJson(extras.priceBreakdown, view.sale.currency, extras.areaNames),
+    // 接机时去哪里找司机、在哪里上车（M12-06）：机场或各航站楼的集合地点、已核实的乘车处；不是接机、没登记时为空数组
+    meeting_guide: meetingGuideJson(extras.meetingGuide),
   };
 }
 

@@ -15323,7 +15323,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, return_url, payment, link ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, payment, link ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
@@ -15339,6 +15339,9 @@ paths:
                     oneOf:
                       - $ref: "#/components/schemas/SitePriceBreakdown"
                       - type: "null"
+                  meeting_guide:
+                    description: 同 `SiteOrderEnvelope.meeting_guide`（M12-06）
+                    $ref: "#/components/schemas/MeetingGuide"
                   payment:
                     oneOf:
                       - $ref: "#/components/schemas/SalesOrderPayment"
@@ -15563,7 +15566,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, return_url, change ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, change ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
@@ -15579,6 +15582,9 @@ paths:
                     oneOf:
                       - $ref: "#/components/schemas/SitePriceBreakdown"
                       - type: "null"
+                  meeting_guide:
+                    description: 同 `SiteOrderEnvelope.meeting_guide`（M12-06）
+                    $ref: "#/components/schemas/MeetingGuide"
                   change:
                     oneOf:
                       - $ref: "#/components/schemas/SalesOrderChange"
@@ -15710,7 +15716,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, return_url, replayed ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, replayed ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
@@ -15726,6 +15732,9 @@ paths:
                     oneOf:
                       - $ref: "#/components/schemas/SitePriceBreakdown"
                       - type: "null"
+                  meeting_guide:
+                    description: 同 `SiteOrderEnvelope.meeting_guide`（M12-06）
+                    $ref: "#/components/schemas/MeetingGuide"
                   replayed:
                     type: boolean
         "401":
@@ -15805,7 +15814,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, return_url, extra_charge ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, extra_charge ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
@@ -15821,6 +15830,9 @@ paths:
                     oneOf:
                       - $ref: "#/components/schemas/SitePriceBreakdown"
                       - type: "null"
+                  meeting_guide:
+                    description: 同 `SiteOrderEnvelope.meeting_guide`（M12-06）
+                    $ref: "#/components/schemas/MeetingGuide"
                   extra_charge:
                     oneOf:
                       - $ref: "#/components/schemas/SalesExtraCharge"
@@ -30979,7 +30991,7 @@ components:
         order:
           type: object
           additionalProperties: false
-          required: [ order_no, status, status_name, category, direction, service_time, service_local, timezone, package_hours, passengers, luggage, flight_no, passenger, rider, messaging, notes, place, pickup, dropoff, waypoints, itinerary, pickup_point, addons, driver_language, free_wait_minutes, flight_kind, free_wait_basis ]
+          required: [ order_no, status, status_name, category, direction, service_time, service_local, timezone, package_hours, passengers, luggage, flight_no, passenger, rider, messaging, notes, place, pickup, dropoff, waypoints, itinerary, pickup_point, meeting_guide, addons, driver_language, free_wait_minutes, flight_kind, free_wait_basis ]
           properties:
             order_no:
               type: string
@@ -31076,6 +31088,9 @@ components:
                     lat:
                       type: number
                 - type: "null"
+            meeting_guide:
+              description: 接机时客人在哪里等、车在哪里上客（M12-06）：同 `SiteOrderEnvelope.meeting_guide`；不是接机、没登记时为空数组
+              $ref: "#/components/schemas/MeetingGuide"
             addons:
               type: array
               items:
@@ -33854,7 +33869,7 @@ components:
     SiteOrderEnvelope:
       type: object
       additionalProperties: false
-      required: [ order, timeline, names, price_breakdown, return_url ]
+      required: [ order, timeline, names, price_breakdown, meeting_guide, return_url ]
       properties:
         return_url:
           type: [ string, "null" ]
@@ -33873,6 +33888,35 @@ components:
           $ref: "#/components/schemas/SiteOrderTimeline"
         names:
           $ref: "#/components/schemas/SiteOrderNames"
+        meeting_guide:
+          description: 接机时去哪里找司机、在哪里上车（M12-06）：订单上的机场或它各航站楼的集合地点、已核实的乘车处。订单只记到机场，所以多航站楼的机场列出每个登记了说明的航站楼。不是接机、没登记时为空数组（新增字段）
+          $ref: "#/components/schemas/MeetingGuide"
+    MeetingGuide:
+      type: array
+      description: 集合地点和乘车处（M12-06）。机场在前，航站楼按编码排；集合地点和已核实的乘车处都没有的不列。待确认的乘车处不给
+      items:
+        type: object
+        additionalProperties: false
+        required: [ code, name, terminal, meeting_point, pickup_point ]
+        properties:
+          code:
+            type: string
+            description: 机场或航站楼编码，如 `HND`、`HND-T3`
+          name:
+            $ref: "#/components/schemas/LocalizedText"
+          terminal:
+            type: boolean
+            description: 这一条是航站楼（不是机场本身）
+          meeting_point:
+            description: 集合地点说明（中文、日文、英文，有哪种给哪种）；没有为 null
+            oneOf:
+              - $ref: "#/components/schemas/MeetingPoint"
+              - type: "null"
+          pickup_point:
+            description: 已核实的车辆乘车处说明；没有或待确认为 null
+            oneOf:
+              - $ref: "#/components/schemas/MeetingPoint"
+              - type: "null"
     RoleKey:
       type: string
       pattern: "^([a-z_]{2,40}|custom_[0-9a-f]{16})$"

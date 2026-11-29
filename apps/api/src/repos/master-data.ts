@@ -558,6 +558,17 @@ export async function listAllAirports(db: Db): Promise<Place[]> {
   return result.rows.map(PLACES.toItem);
 }
 
+/** 接机订单的集合地点（M12-06）：订单上的机场本身和它下面在用的航站楼。机场不存在时为 null。 */
+export async function findAirportWithActiveTerminals(db: Db, airportId: string): Promise<{ airport: Place; terminals: Place[] } | null> {
+  const result = await db.query<Row>(
+    `select ${selectList(PLACES)} from places where id = $1 or (parent_id = $1 and type = 'terminal' and status = 'active') order by code`,
+    [airportId],
+  );
+  const places = result.rows.map(PLACES.toItem);
+  const airport = places.find((place) => place.id === airportId);
+  return airport === undefined ? null : { airport, terminals: places.filter((place) => place.id !== airportId) };
+}
+
 /** 全部航站楼（启用的和停用的），给航站楼核对表导入做比较用。 */
 export async function listAllTerminals(db: Db): Promise<Place[]> {
   const result = await db.query<Row>(`select ${selectList(PLACES)} from places where type = 'terminal' order by code`);

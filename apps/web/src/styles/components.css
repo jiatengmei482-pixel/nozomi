@@ -878,3 +878,18 @@ input[type="datetime-local"]:focus-within {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
+
+/* 接机订单的集合地点、乘车处（M12-06）：多航站楼时一条一行，航站楼名称加粗 */
+.meeting-guide {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meeting-guide__item + .meeting-guide__item {
+  margin-top: var(--space-1);
+}
+
+.meeting-guide__place {
+  font-weight: var(--font-weight-bold);
+}

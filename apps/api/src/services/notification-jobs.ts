@@ -68,6 +68,7 @@ import {
   type NotificationVariables,
   type PlatformAction,
   profileFieldsText,
+  meetingGuideMailNotes,
 } from "@nozomi/domain";
 import type { AppContext } from "../context.ts";
 import { type Db, withPlatformTx, withTenantTx } from "../db/context.ts";
@@ -114,6 +115,7 @@ import { orderIncludesAreaSurcharge, orderPricingBasis, orderSellDistance } from
 import { sendMail } from "./mail.ts";
 import type { OrderLog } from "./orders.ts";
 import { newSiteLink } from "./site.ts";
+import { orderMeetingGuide } from "./meeting-guide.ts";
 
 const FIRST_TICK_MS = 5_000;
 const TICK_INTERVAL_MS = 5_000;
@@ -230,6 +232,9 @@ function freeWaitChangeText(value: unknown): string {
 
 const changedFieldsText = (fields: unknown): string => (Array.isArray(fields) && fields.length > 0 ? fields.map((field) => ORDER_CHANGE_FIELD_NAMES[String(field)] ?? String(field)).join("、") : "订单信息");
 
+/** 客人邮件里写集合地点、乘车处的三封（M12-06）：订单确认、司机信息、用车提醒 */
+const MEETING_GUIDE_EVENTS: readonly string[] = ["order.confirmed", "order.assigned", "order.service_reminder"];
+
 /** 客人邮件的变量。这里可以读对外价（客人自己付的钱）。 */
 async function guestVariables(db: Db, event: StoredNotificationEvent, order: Order): Promise<NotificationVariables> {
   const sale = (await findSale(db, order.id)) as OrderSale;
@@ -244,6 +249,7 @@ async function guestVariables(db: Db, event: StoredNotificationEvent, order: Ord
     base["change_decline_reason"] = changeDeclineReason(String(event.data["advice"]));
   }
   if (event.event === "order.service_reminder") base["service_reminder_note"] = serviceReminderNote(order);
+  if (MEETING_GUIDE_EVENTS.includes(event.event)) Object.assign(base, meetingGuideMailNotes(await orderMeetingGuide(db, order)));
   if (event.event === "extra_charge.submitted") {
     const charge = await findExtraChargeForPlatform(db, order.id, String(event.data["charge_id"]));
     // 邮件写「当地时间」：按订单所在城市的时区，不是供应商后台用的东京时间

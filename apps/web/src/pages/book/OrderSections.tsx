@@ -10,6 +10,7 @@ import {
   type SiteCancelReason,
   type SiteChangeRequest,
   type SiteOrder,
+  type MeetingGuideEntry,
   type SiteOrderEnvelope,
   type SiteOrderNames,
   type SitePayment,
@@ -62,6 +63,9 @@ import { SitePrice } from "./SitePrice.tsx";
 import { PriceBreakdown } from "./new/PriceBreakdown.tsx";
 import { TripStops, orderStopRows } from "../../components/TripStops.tsx";
 import { breakdownLines, orderItineraryText } from "../../lib/charter-itinerary.ts";
+import { MeetingGuideText } from "../../components/MeetingGuideText.tsx";
+import { meetingGuideLines } from "../../lib/meeting-guide.ts";
+import { meetingGuideCopy } from "@nozomi/domain";
 
 type Changed = (envelope: SiteOrderEnvelope) => void;
 
@@ -371,7 +375,9 @@ function routeFacts(order: SiteOrder, names: SiteOrderNames): { label: string; t
   return order.direction === "pickup" ? [{ label: "接机", text: `${airport} → ${dropoffAddress}` }] : [{ label: "送机", text: `${pickupAddress} → ${airport}` }];
 }
 
-export function TripSection({ order, names, breakdown = null }: { order: SiteOrder; names: SiteOrderNames; breakdown?: SitePriceBreakdownItem[] | null }) {
+export function TripSection({ order, names, breakdown = null, guide = [] }: { order: SiteOrder; names: SiteOrderNames; breakdown?: SitePriceBreakdownItem[] | null; guide?: readonly MeetingGuideEntry[] }) {
+  const meetingLines = meetingGuideLines(guide, "meeting_point");
+  const pickupLines = meetingGuideLines(guide, "pickup_point");
   const group = names.vehicle_group === null ? null : displayName(names.vehicle_group.name);
   // M8-13（规范 site-booking-v2.md 10.2、10.3）：订单上锁定的「含区域加价」「公里数」；旧单没有这些数，显示不变
   const kmNote = siteDistanceNote(order.distance);
@@ -395,6 +401,17 @@ export function TripSection({ order, names, breakdown = null }: { order: SiteOrd
           {guestLocalText(order.service_local, order.timezone, new Date())}（{names.city === null ? "" : displayName(names.city.name).text}当地时间）
         </Fact>
         {order.flight_no !== null && <Fact label="航班号">{order.flight_no}</Fact>}
+        {/* 接机去哪里找司机、在哪里上车（M12-06）：订单只记到机场，多航站楼的每条写航站楼；没有的不出这一项 */}
+        {meetingLines.length > 0 && (
+          <Fact label={meetingGuideCopy("meetingPoint")}>
+            <MeetingGuideText lines={meetingLines} />
+          </Fact>
+        )}
+        {pickupLines.length > 0 && (
+          <Fact label={meetingGuideCopy("pickupPoint")}>
+            <MeetingGuideText lines={pickupLines} />
+          </Fact>
+        )}
         <Fact label="车型">{group === null ? "—" : <span lang={group.lang}>{group.text}</span>}</Fact>
         {names.vehicle_group !== null && <VehicleLabelItems group={names.vehicle_group} itemClassName="site-facts__item" />}
         <Fact label="乘客 / 行李">

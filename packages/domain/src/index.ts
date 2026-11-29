@@ -11,6 +11,8 @@ export * from "./password-policy.ts";
 export * from "./login-throttle.ts";
 export * from "./email-login.ts";
 export * from "./master-data.ts";
+export * from "./meeting-guide.ts";
+export * from "./meeting-guide-texts.ts";
 export * from "./vehicle-label.ts";
 export * from "./fixed-price-includes.ts";
 export * from "./included-km.ts";

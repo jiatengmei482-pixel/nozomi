@@ -244,7 +244,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `driver.01efa8fd` | 写死 | 照片 | 文字 | [driver.ts:150](../../apps/api/src/routes/driver.ts#L150) |
+| `driver.01efa8fd` | 写死 | 照片 | 文字 | [driver.ts:153](../../apps/api/src/routes/driver.ts#L153) |
 
 ## 嵌入组件（embed.ts）
 
@@ -558,55 +558,55 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `site.ac073318` | 写死 | 写成 HH:MM（00:00–23:59） | 文字 | [site.ts:130](../../apps/api/src/routes/site.ts#L130) |
-| `site.c96c14b0` | 写死 | 指定到达时间写成当天或次日（day\_offset 0 / 1）加 HH:MM | 文字 | [site.ts:135](../../apps/api/src/routes/site.ts#L135) |
-| `site.cb8c87d5` | 写死 | 指定到达时间要晚于用车开始时间 | 文字 | [site.ts:136](../../apps/api/src/routes/site.ts#L136) |
-| `site.8593f39b` | 写死 | 指定到达时间不能晚于用车开始后 24 小时 | 文字 | [site.ts:137](../../apps/api/src/routes/site.ts#L137) |
-| `site.dd2d829f` | 写死 | 最多 {maxWaypoints} 个经停点，更多请联系客服定制 | 文字 | [site.ts:180](../../apps/api/src/routes/site.ts#L180) |
-| `site.143fafa6` | 写死 | 写成当地时间 YYYY-MM-DDTHH:mm | 文字 | [site.ts:185](../../apps/api/src/routes/site.ts#L185)、262 行 |
-| `site.02896238` | 写死 | 地址那一端的坐标 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.1afb6bd9` | 写死 | 下车点的坐标 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.1b4f2cbf` | 写死 | 机场 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.72df1948` | 写死 | 包车套餐时长 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.93a4ef3b` | 写死 | 接机还是送机 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.af0fcbc7` | 写死 | 上车点的坐标 | 文字 | [site.ts:204](../../apps/api/src/routes/site.ts#L204) |
-| `site.60cb853d` | 写死 | 包车 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
-| `site.941cf7f0` | 写死 | 接送机 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
-| `site.acd4ea58` | 写死 | 点对点 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
-| `site.41635483` | 写死 | 只有包车可以按行程计价 | 提示 | [site.ts:210](../../apps/api/src/routes/site.ts#L210) |
-| `site.09411e4c` | 写死 | {…}要填{…} | 提示 | [site.ts:218](../../apps/api/src/routes/site.ts#L218) |
-| `site.fb64edb0` | 写死 | {…}不用填{…}（请删掉） | 提示 | [site.ts:219](../../apps/api/src/routes/site.ts#L219) |
-| `site.cc2d5838` | 写死 | {…}不用填经停点（只有包车可以填，请删掉） | 提示 | [site.ts:222](../../apps/api/src/routes/site.ts#L222) |
-| `site.97ffd0df` | 写死 | 会话令牌是 16–36 个字母、数字、下划线或连字符（推荐用 UUID） | 文字 | [site.ts:244](../../apps/api/src/routes/site.ts#L244) |
-| `site.fb60d004` | 写死 | 不是谷歌地点 ID 的格式 | 文字 | [site.ts:247](../../apps/api/src/routes/site.ts#L247) |
-| `site.6a3698ae` | 写死 | 请填地址 | 文字 | [site.ts:252](../../apps/api/src/routes/site.ts#L252) |
-| `site.74c57df0` | 写死 | 每个点写成「纬度,经度」 | 文字 | [site.ts:291](../../apps/api/src/routes/site.ts#L291) |
-| `site.54c03971` | 写死 | 坐标超出范围 | 文字 | [site.ts:296](../../apps/api/src/routes/site.ts#L296) |
-| `site.a518bb26` | 写死 | 路线图服务没有开通，请用页面上的地图 | 文字 | [site.ts:317](../../apps/api/src/routes/site.ts#L317) |
-| `site.e1ee6a17` | 写死 | 路线图暂时出不了，请稍后再试 | 文字 | [site.ts:318](../../apps/api/src/routes/site.ts#L318) |
-| `site.0fa0561a` | 写死 | 经停标识只能是 1–40 个字母、数字、- 或 \_ | 文字 | [site.ts:333](../../apps/api/src/routes/site.ts#L333) |
-| `site.2a814408` | 写死 | 报价编号格式不对 | 文字 | [site.ts:334](../../apps/api/src/routes/site.ts#L334) |
-| `site.6f4c597f` | 写死 | 会话标识是 8–64 个字母、数字、- 或 \_ | 文字 | [site.ts:336](../../apps/api/src/routes/site.ts#L336) |
-| `site.16f7968b` | 写死 | 关键字太长了，最多 100 个字 | 提示 | [site.ts:347](../../apps/api/src/routes/site.ts#L347) |
-| `site.3df3a9db` | 写死 | 请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址 | 提示 | [site.ts:347](../../apps/api/src/routes/site.ts#L347) |
-| `site.38d6c94e` | 写死 | 不是报价编号的格式 | 文字 | [site.ts:368](../../apps/api/src/routes/site.ts#L368) |
-| `site.0671dc46` | 写死 | 订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34 | 文字 | [site.ts:391](../../apps/api/src/routes/site.ts#L391) |
-| `site.63e91981` | 写死 | 请填写下单时的邮箱 | 提示 | [site.ts:394](../../apps/api/src/routes/site.ts#L394) |
-| `site.578a1937` | 写死 | 写成 纬度,经度，如 35.6812,139.7671 | 文字 | [site.ts:451](../../apps/api/src/routes/site.ts#L451) |
-| `site.30637564` | 写死 | 纬度在 -90 到 90、经度在 -180 到 180 之间 | 文字 | [site.ts:456](../../apps/api/src/routes/site.ts#L456) |
-| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:501](../../apps/api/src/routes/site.ts#L501) |
-| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:559](../../apps/api/src/routes/site.ts#L559) |
-| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:604](../../apps/api/src/routes/site.ts#L604)、610、670 行 |
-| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:679](../../apps/api/src/routes/site.ts#L679) |
-| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:723](../../apps/api/src/routes/site.ts#L723) |
-| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:723](../../apps/api/src/routes/site.ts#L723) |
-| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:744](../../apps/api/src/routes/site.ts#L744)、771 行 |
-| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:790](../../apps/api/src/routes/site.ts#L790) |
-| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:805](../../apps/api/src/routes/site.ts#L805) |
-| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:808](../../apps/api/src/routes/site.ts#L808) |
-| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:811](../../apps/api/src/routes/site.ts#L811) |
-| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:852](../../apps/api/src/routes/site.ts#L852) |
-| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:978](../../apps/api/src/routes/site.ts#L978) |
+| `site.ac073318` | 写死 | 写成 HH:MM（00:00–23:59） | 文字 | [site.ts:131](../../apps/api/src/routes/site.ts#L131) |
+| `site.c96c14b0` | 写死 | 指定到达时间写成当天或次日（day\_offset 0 / 1）加 HH:MM | 文字 | [site.ts:136](../../apps/api/src/routes/site.ts#L136) |
+| `site.cb8c87d5` | 写死 | 指定到达时间要晚于用车开始时间 | 文字 | [site.ts:137](../../apps/api/src/routes/site.ts#L137) |
+| `site.8593f39b` | 写死 | 指定到达时间不能晚于用车开始后 24 小时 | 文字 | [site.ts:138](../../apps/api/src/routes/site.ts#L138) |
+| `site.dd2d829f` | 写死 | 最多 {maxWaypoints} 个经停点，更多请联系客服定制 | 文字 | [site.ts:181](../../apps/api/src/routes/site.ts#L181) |
+| `site.143fafa6` | 写死 | 写成当地时间 YYYY-MM-DDTHH:mm | 文字 | [site.ts:186](../../apps/api/src/routes/site.ts#L186)、263 行 |
+| `site.02896238` | 写死 | 地址那一端的坐标 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.1afb6bd9` | 写死 | 下车点的坐标 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.1b4f2cbf` | 写死 | 机场 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.72df1948` | 写死 | 包车套餐时长 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.93a4ef3b` | 写死 | 接机还是送机 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.af0fcbc7` | 写死 | 上车点的坐标 | 文字 | [site.ts:205](../../apps/api/src/routes/site.ts#L205) |
+| `site.60cb853d` | 写死 | 包车 | 文字 | [site.ts:206](../../apps/api/src/routes/site.ts#L206) |
+| `site.941cf7f0` | 写死 | 接送机 | 文字 | [site.ts:206](../../apps/api/src/routes/site.ts#L206) |
+| `site.acd4ea58` | 写死 | 点对点 | 文字 | [site.ts:206](../../apps/api/src/routes/site.ts#L206) |
+| `site.41635483` | 写死 | 只有包车可以按行程计价 | 提示 | [site.ts:211](../../apps/api/src/routes/site.ts#L211) |
+| `site.09411e4c` | 写死 | {…}要填{…} | 提示 | [site.ts:219](../../apps/api/src/routes/site.ts#L219) |
+| `site.fb64edb0` | 写死 | {…}不用填{…}（请删掉） | 提示 | [site.ts:220](../../apps/api/src/routes/site.ts#L220) |
+| `site.cc2d5838` | 写死 | {…}不用填经停点（只有包车可以填，请删掉） | 提示 | [site.ts:223](../../apps/api/src/routes/site.ts#L223) |
+| `site.97ffd0df` | 写死 | 会话令牌是 16–36 个字母、数字、下划线或连字符（推荐用 UUID） | 文字 | [site.ts:245](../../apps/api/src/routes/site.ts#L245) |
+| `site.fb60d004` | 写死 | 不是谷歌地点 ID 的格式 | 文字 | [site.ts:248](../../apps/api/src/routes/site.ts#L248) |
+| `site.6a3698ae` | 写死 | 请填地址 | 文字 | [site.ts:253](../../apps/api/src/routes/site.ts#L253) |
+| `site.74c57df0` | 写死 | 每个点写成「纬度,经度」 | 文字 | [site.ts:292](../../apps/api/src/routes/site.ts#L292) |
+| `site.54c03971` | 写死 | 坐标超出范围 | 文字 | [site.ts:297](../../apps/api/src/routes/site.ts#L297) |
+| `site.a518bb26` | 写死 | 路线图服务没有开通，请用页面上的地图 | 文字 | [site.ts:318](../../apps/api/src/routes/site.ts#L318) |
+| `site.e1ee6a17` | 写死 | 路线图暂时出不了，请稍后再试 | 文字 | [site.ts:319](../../apps/api/src/routes/site.ts#L319) |
+| `site.0fa0561a` | 写死 | 经停标识只能是 1–40 个字母、数字、- 或 \_ | 文字 | [site.ts:334](../../apps/api/src/routes/site.ts#L334) |
+| `site.2a814408` | 写死 | 报价编号格式不对 | 文字 | [site.ts:335](../../apps/api/src/routes/site.ts#L335) |
+| `site.6f4c597f` | 写死 | 会话标识是 8–64 个字母、数字、- 或 \_ | 文字 | [site.ts:337](../../apps/api/src/routes/site.ts#L337) |
+| `site.16f7968b` | 写死 | 关键字太长了，最多 100 个字 | 提示 | [site.ts:348](../../apps/api/src/routes/site.ts#L348) |
+| `site.3df3a9db` | 写死 | 请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址 | 提示 | [site.ts:348](../../apps/api/src/routes/site.ts#L348) |
+| `site.38d6c94e` | 写死 | 不是报价编号的格式 | 文字 | [site.ts:369](../../apps/api/src/routes/site.ts#L369) |
+| `site.0671dc46` | 写死 | 订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34 | 文字 | [site.ts:392](../../apps/api/src/routes/site.ts#L392) |
+| `site.63e91981` | 写死 | 请填写下单时的邮箱 | 提示 | [site.ts:395](../../apps/api/src/routes/site.ts#L395) |
+| `site.578a1937` | 写死 | 写成 纬度,经度，如 35.6812,139.7671 | 文字 | [site.ts:452](../../apps/api/src/routes/site.ts#L452) |
+| `site.30637564` | 写死 | 纬度在 -90 到 90、经度在 -180 到 180 之间 | 文字 | [site.ts:457](../../apps/api/src/routes/site.ts#L457) |
+| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:504](../../apps/api/src/routes/site.ts#L504) |
+| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:562](../../apps/api/src/routes/site.ts#L562) |
+| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:607](../../apps/api/src/routes/site.ts#L607)、613、673 行 |
+| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:682](../../apps/api/src/routes/site.ts#L682) |
+| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:726](../../apps/api/src/routes/site.ts#L726) |
+| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:726](../../apps/api/src/routes/site.ts#L726) |
+| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:747](../../apps/api/src/routes/site.ts#L747)、774 行 |
+| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:793](../../apps/api/src/routes/site.ts#L793) |
+| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:808](../../apps/api/src/routes/site.ts#L808) |
+| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:811](../../apps/api/src/routes/site.ts#L811) |
+| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:814](../../apps/api/src/routes/site.ts#L814) |
+| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:855](../../apps/api/src/routes/site.ts#L855) |
+| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:981](../../apps/api/src/routes/site.ts#L981) |
 
 ## 供应商入驻的接口（tenant-onboarding.ts）
 
@@ -1085,22 +1085,22 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `driver-trip.ff3364b7` | 写死 | 链接无效或已过期，请联系调度重新发送 | 错误提示 | [driver-trip.ts:58](../../apps/api/src/services/driver-trip.ts#L58) |
-| `driver-trip.42fcd4c0` | 写死 | 照片太大了（最大 {…} MB） | 错误提示 | [driver-trip.ts:180](../../apps/api/src/services/driver-trip.ts#L180) |
-| `driver-trip.06971c73` | 写死 | 只能是 arrival\_screen、signboard、contact\_screenshot、receipt | 提示 | [driver-trip.ts:185](../../apps/api/src/services/driver-trip.ts#L185) |
-| `driver-trip.909e7094` | 写死 | 没有收到照片 | 提示 | [driver-trip.ts:186](../../apps/api/src/services/driver-trip.ts#L186) |
-| `driver-trip.0810d92d` | 写死 | 只能上传 JPEG、PNG、WebP 或 HEIC 格式的照片，且请求头 Content-Type 要和文件一致 | 错误提示 | [driver-trip.ts:190](../../apps/api/src/services/driver-trip.ts#L190) |
-| `driver-trip.82beb1a1` | 写死 | 照片不存在 | 错误提示 | [driver-trip.ts:202](../../apps/api/src/services/driver-trip.ts#L202) |
-| `driver-trip.610d3de7` | 写死 | 落地时间已经提交过，不能修改（有争议请联系客服走工单） | 错误提示 | [driver-trip.ts:208](../../apps/api/src/services/driver-trip.ts#L208) |
-| `driver-trip.61576d4f` | 写死 | 落地时间比计划到达早了 3 小时以上，请检查 | 文字 | [driver-trip.ts:213](../../apps/api/src/services/driver-trip.ts#L213) |
-| `driver-trip.a64f0123` | 写死 | 落地时间不能晚于现在 | 文字 | [driver-trip.ts:213](../../apps/api/src/services/driver-trip.ts#L213) |
-| `driver-trip.59c5747f` | 写死 | 这一单不是接机，不需要填落地时间 | 错误提示 | [driver-trip.ts:232](../../apps/api/src/services/driver-trip.ts#L232) |
-| `driver-trip.62cdeddd` | 写死 | 要先拍一张到达屏的照片（显示这个航班已到达） | 提示 | [driver-trip.ts:236](../../apps/api/src/services/driver-trip.ts#L236) |
-| `driver-trip.c983a881` | 写死 | 截图不存在 | 提示 | [driver-trip.ts:252](../../apps/api/src/services/driver-trip.ts#L252) |
-| `driver-trip.370b6c6a` | 写死 | 已经申请过离开 | 错误提示 | [driver-trip.ts:264](../../apps/api/src/services/driver-trip.ts#L264) |
-| `driver-trip.cbbf700f` | 写死 | 免费等待还没结束，结束后才能申请离开 | 错误提示 | [driver-trip.ts:267](../../apps/api/src/services/driver-trip.ts#L267) |
-| `driver-trip.edd915e7` | 写死 | 这一单是无限免费等待，不能申请离开，请联系调度 | 错误提示 | [driver-trip.ts:267](../../apps/api/src/services/driver-trip.ts#L267) |
-| `driver-trip.a0edc820` | 写死 | no-show 的 5 项证据还不齐，不能提交 | 错误提示 | [driver-trip.ts:276](../../apps/api/src/services/driver-trip.ts#L276) |
+| `driver-trip.ff3364b7` | 写死 | 链接无效或已过期，请联系调度重新发送 | 错误提示 | [driver-trip.ts:60](../../apps/api/src/services/driver-trip.ts#L60) |
+| `driver-trip.42fcd4c0` | 写死 | 照片太大了（最大 {…} MB） | 错误提示 | [driver-trip.ts:185](../../apps/api/src/services/driver-trip.ts#L185) |
+| `driver-trip.06971c73` | 写死 | 只能是 arrival\_screen、signboard、contact\_screenshot、receipt | 提示 | [driver-trip.ts:190](../../apps/api/src/services/driver-trip.ts#L190) |
+| `driver-trip.909e7094` | 写死 | 没有收到照片 | 提示 | [driver-trip.ts:191](../../apps/api/src/services/driver-trip.ts#L191) |
+| `driver-trip.0810d92d` | 写死 | 只能上传 JPEG、PNG、WebP 或 HEIC 格式的照片，且请求头 Content-Type 要和文件一致 | 错误提示 | [driver-trip.ts:195](../../apps/api/src/services/driver-trip.ts#L195) |
+| `driver-trip.82beb1a1` | 写死 | 照片不存在 | 错误提示 | [driver-trip.ts:207](../../apps/api/src/services/driver-trip.ts#L207) |
+| `driver-trip.610d3de7` | 写死 | 落地时间已经提交过，不能修改（有争议请联系客服走工单） | 错误提示 | [driver-trip.ts:213](../../apps/api/src/services/driver-trip.ts#L213) |
+| `driver-trip.61576d4f` | 写死 | 落地时间比计划到达早了 3 小时以上，请检查 | 文字 | [driver-trip.ts:218](../../apps/api/src/services/driver-trip.ts#L218) |
+| `driver-trip.a64f0123` | 写死 | 落地时间不能晚于现在 | 文字 | [driver-trip.ts:218](../../apps/api/src/services/driver-trip.ts#L218) |
+| `driver-trip.59c5747f` | 写死 | 这一单不是接机，不需要填落地时间 | 错误提示 | [driver-trip.ts:237](../../apps/api/src/services/driver-trip.ts#L237) |
+| `driver-trip.62cdeddd` | 写死 | 要先拍一张到达屏的照片（显示这个航班已到达） | 提示 | [driver-trip.ts:241](../../apps/api/src/services/driver-trip.ts#L241) |
+| `driver-trip.c983a881` | 写死 | 截图不存在 | 提示 | [driver-trip.ts:257](../../apps/api/src/services/driver-trip.ts#L257) |
+| `driver-trip.370b6c6a` | 写死 | 已经申请过离开 | 错误提示 | [driver-trip.ts:269](../../apps/api/src/services/driver-trip.ts#L269) |
+| `driver-trip.cbbf700f` | 写死 | 免费等待还没结束，结束后才能申请离开 | 错误提示 | [driver-trip.ts:272](../../apps/api/src/services/driver-trip.ts#L272) |
+| `driver-trip.edd915e7` | 写死 | 这一单是无限免费等待，不能申请离开，请联系调度 | 错误提示 | [driver-trip.ts:272](../../apps/api/src/services/driver-trip.ts#L272) |
+| `driver-trip.a0edc820` | 写死 | no-show 的 5 项证据还不齐，不能提交 | 错误提示 | [driver-trip.ts:281](../../apps/api/src/services/driver-trip.ts#L281) |
 
 ## 登录和账号相关的业务错误（errors.ts）
 
@@ -1552,29 +1552,29 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `notification-jobs.4b2a598f` | 写死 | 邮件发送还没有配置，配好后自动发送 | 提示 | [notification-jobs.ts:134](../../apps/api/src/services/notification-jobs.ts#L134) |
-| `notification-jobs.3a27b703` | 写死 | 测试环境的验收单：只给 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看 | 提示 | [notification-jobs.ts:137](../../apps/api/src/services/notification-jobs.ts#L137) |
-| `notification-jobs.4231139b` | 写死 | 包车 {packageHours} 小时 | 文字 | [notification-jobs.ts:191](../../apps/api/src/services/notification-jobs.ts#L191) |
-| `notification-jobs.9f48d156` | 写死 | 见订单 | 文字 | [notification-jobs.ts:191](../../apps/api/src/services/notification-jobs.ts#L191)、192 行 |
-| `notification-jobs.0c1d3ad4` | 写死 | {before} → {after} 分钟 | 文字 | [notification-jobs.ts:227](../../apps/api/src/services/notification-jobs.ts#L227) |
-| `notification-jobs.1e74ee43` | 写死 | {after} 分钟 | 文字 | [notification-jobs.ts:227](../../apps/api/src/services/notification-jobs.ts#L227) |
-| `notification-jobs.723ff9a4` | 写死 | 不限时 | 文字 | [notification-jobs.ts:227](../../apps/api/src/services/notification-jobs.ts#L227) |
-| `notification-jobs.9285e611` | 写死 | {before} 分钟 | 文字 | [notification-jobs.ts:227](../../apps/api/src/services/notification-jobs.ts#L227) |
-| `notification-jobs.7cc5ab0f` | 写死 | 免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。 | 文字 | [notification-jobs.ts:228](../../apps/api/src/services/notification-jobs.ts#L228) |
-| `notification-jobs.d1558dd6` | 写死 | 订单信息 | 文字 | [notification-jobs.ts:231](../../apps/api/src/services/notification-jobs.ts#L231) |
-| `notification-jobs.9fd94507` | 写死 | （见供应商详情） | 名称 | [notification-jobs.ts:299](../../apps/api/src/services/notification-jobs.ts#L299) |
-| `notification-jobs.1086cccd` | 写死 | 企业信息 | 文字 | [notification-jobs.ts:300](../../apps/api/src/services/notification-jobs.ts#L300) |
-| `notification-jobs.a028e366` | 写死 | 请到异常队列查看 | 文字 | [notification-jobs.ts:305](../../apps/api/src/services/notification-jobs.ts#L305) |
-| `notification-jobs.d57be254` | 写死 | 见汇率中心的拉取记录 | 文字 | [notification-jobs.ts:309](../../apps/api/src/services/notification-jobs.ts#L309) |
-| `notification-jobs.fa9188bd` | 写死 | 汇率源缺币种，这批整批拒收，继续用上一批 | 文字 | [notification-jobs.ts:309](../../apps/api/src/services/notification-jobs.ts#L309) |
-| `notification-jobs.677e6ca0` | 写死 | 汇率变动超过 3%，已挂起，等待人工确认 | 文字 | [notification-jobs.ts:313](../../apps/api/src/services/notification-jobs.ts#L313) |
-| `notification-jobs.c0b35d82` | 写死 | 汇率超过 48 小时没有更新，已暂停跨币种报价 | 文字 | [notification-jobs.ts:313](../../apps/api/src/services/notification-jobs.ts#L313) |
-| `notification-jobs.64aa19b0` | 写死 | 涉及币种：{…} | 文字 | [notification-jobs.ts:314](../../apps/api/src/services/notification-jobs.ts#L314) |
-| `notification-jobs.9fb2d01e` | 写死 | 最后一次更新时间见汇率中心 | 文字 | [notification-jobs.ts:314](../../apps/api/src/services/notification-jobs.ts#L314) |
-| `notification-jobs.cfaad56f` | 写死 | 最后一次更新：{…} | 文字 | [notification-jobs.ts:314](../../apps/api/src/services/notification-jobs.ts#L314) |
-| `notification-jobs.d811a069` | 写死 | 见汇率中心 | 文字 | [notification-jobs.ts:314](../../apps/api/src/services/notification-jobs.ts#L314) |
-| `notification-jobs.a89b8a54` | 写死 | 订单号：{orderNo} | 文字 | [notification-jobs.ts:318](../../apps/api/src/services/notification-jobs.ts#L318) |
-| `notification-jobs.ef675876` | 写死 | 这个订单号不存在：有人可能在猜订单号。 | 文字 | [notification-jobs.ts:318](../../apps/api/src/services/notification-jobs.ts#L318) |
+| `notification-jobs.4b2a598f` | 写死 | 邮件发送还没有配置，配好后自动发送 | 提示 | [notification-jobs.ts:136](../../apps/api/src/services/notification-jobs.ts#L136) |
+| `notification-jobs.3a27b703` | 写死 | 测试环境的验收单：只给 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看 | 提示 | [notification-jobs.ts:139](../../apps/api/src/services/notification-jobs.ts#L139) |
+| `notification-jobs.4231139b` | 写死 | 包车 {packageHours} 小时 | 文字 | [notification-jobs.ts:193](../../apps/api/src/services/notification-jobs.ts#L193) |
+| `notification-jobs.9f48d156` | 写死 | 见订单 | 文字 | [notification-jobs.ts:193](../../apps/api/src/services/notification-jobs.ts#L193)、194 行 |
+| `notification-jobs.0c1d3ad4` | 写死 | {before} → {after} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
+| `notification-jobs.1e74ee43` | 写死 | {after} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
+| `notification-jobs.723ff9a4` | 写死 | 不限时 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
+| `notification-jobs.9285e611` | 写死 | {before} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
+| `notification-jobs.7cc5ab0f` | 写死 | 免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。 | 文字 | [notification-jobs.ts:230](../../apps/api/src/services/notification-jobs.ts#L230) |
+| `notification-jobs.d1558dd6` | 写死 | 订单信息 | 文字 | [notification-jobs.ts:233](../../apps/api/src/services/notification-jobs.ts#L233) |
+| `notification-jobs.9fd94507` | 写死 | （见供应商详情） | 名称 | [notification-jobs.ts:305](../../apps/api/src/services/notification-jobs.ts#L305) |
+| `notification-jobs.1086cccd` | 写死 | 企业信息 | 文字 | [notification-jobs.ts:306](../../apps/api/src/services/notification-jobs.ts#L306) |
+| `notification-jobs.a028e366` | 写死 | 请到异常队列查看 | 文字 | [notification-jobs.ts:311](../../apps/api/src/services/notification-jobs.ts#L311) |
+| `notification-jobs.d57be254` | 写死 | 见汇率中心的拉取记录 | 文字 | [notification-jobs.ts:315](../../apps/api/src/services/notification-jobs.ts#L315) |
+| `notification-jobs.fa9188bd` | 写死 | 汇率源缺币种，这批整批拒收，继续用上一批 | 文字 | [notification-jobs.ts:315](../../apps/api/src/services/notification-jobs.ts#L315) |
+| `notification-jobs.677e6ca0` | 写死 | 汇率变动超过 3%，已挂起，等待人工确认 | 文字 | [notification-jobs.ts:319](../../apps/api/src/services/notification-jobs.ts#L319) |
+| `notification-jobs.c0b35d82` | 写死 | 汇率超过 48 小时没有更新，已暂停跨币种报价 | 文字 | [notification-jobs.ts:319](../../apps/api/src/services/notification-jobs.ts#L319) |
+| `notification-jobs.64aa19b0` | 写死 | 涉及币种：{…} | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
+| `notification-jobs.9fb2d01e` | 写死 | 最后一次更新时间见汇率中心 | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
+| `notification-jobs.cfaad56f` | 写死 | 最后一次更新：{…} | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
+| `notification-jobs.d811a069` | 写死 | 见汇率中心 | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
+| `notification-jobs.a89b8a54` | 写死 | 订单号：{orderNo} | 文字 | [notification-jobs.ts:324](../../apps/api/src/services/notification-jobs.ts#L324) |
+| `notification-jobs.ef675876` | 写死 | 这个订单号不存在：有人可能在猜订单号。 | 文字 | [notification-jobs.ts:324](../../apps/api/src/services/notification-jobs.ts#L324) |
 
 ## 通知中心的接口层业务（notifications.ts）
 
@@ -2146,15 +2146,15 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `site.5b4aed8a` | 写死 | 官网暂未开放预订，请稍后再来 | 错误提示 | [site.ts:137](../../apps/api/src/services/site.ts#L137) |
-| `site.07e3200b` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱 | 错误提示 | [site.ts:141](../../apps/api/src/services/site.ts#L141) |
-| `site.20181878` | 写死 | 暂时发不了邮件，请联系客服找回订单 | 错误提示 | [site.ts:145](../../apps/api/src/services/site.ts#L145) |
-| `site.2a6cc074` | 写死 | 地点 | 错误提示 | [site.ts:446](../../apps/api/src/services/site.ts#L446) |
-| `site.65ebce5a` | 写死 | 城市不存在或暂不开放 | 提示 | [site.ts:486](../../apps/api/src/services/site.ts#L486)、763 行 |
-| `site.276319f5` | 写死 | 这个位置离城市太远，请在城市附近选点 | 提示 | [site.ts:636](../../apps/api/src/services/site.ts#L636) |
-| `site.27f09bde` | 写死 | 第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价 | 错误提示 | [site.ts:768](../../apps/api/src/services/site.ts#L768) |
-| `site.003064a0` | 写死 | 机场不存在、已停用，或者不在这个城市 | 提示 | [site.ts:965](../../apps/api/src/services/site.ts#L965) |
-| `site.35a599b0` | 写死 | 用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间 | 提示 | [site.ts:971](../../apps/api/src/services/site.ts#L971) |
+| `site.5b4aed8a` | 写死 | 官网暂未开放预订，请稍后再来 | 错误提示 | [site.ts:139](../../apps/api/src/services/site.ts#L139) |
+| `site.07e3200b` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱 | 错误提示 | [site.ts:143](../../apps/api/src/services/site.ts#L143) |
+| `site.20181878` | 写死 | 暂时发不了邮件，请联系客服找回订单 | 错误提示 | [site.ts:147](../../apps/api/src/services/site.ts#L147) |
+| `site.2a6cc074` | 写死 | 地点 | 错误提示 | [site.ts:448](../../apps/api/src/services/site.ts#L448) |
+| `site.65ebce5a` | 写死 | 城市不存在或暂不开放 | 提示 | [site.ts:488](../../apps/api/src/services/site.ts#L488)、765 行 |
+| `site.276319f5` | 写死 | 这个位置离城市太远，请在城市附近选点 | 提示 | [site.ts:638](../../apps/api/src/services/site.ts#L638) |
+| `site.27f09bde` | 写死 | 第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价 | 错误提示 | [site.ts:770](../../apps/api/src/services/site.ts#L770) |
+| `site.003064a0` | 写死 | 机场不存在、已停用，或者不在这个城市 | 提示 | [site.ts:967](../../apps/api/src/services/site.ts#L967) |
+| `site.35a599b0` | 写死 | 用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间 | 提示 | [site.ts:973](../../apps/api/src/services/site.ts#L973) |
 
 ## 租户用户的登录、会话校验、退出、接受邀请（tenant-auth.ts）
 
