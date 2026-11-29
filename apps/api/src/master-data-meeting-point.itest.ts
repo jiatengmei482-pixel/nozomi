@@ -1,6 +1,7 @@
 /**
  * M12-06：机场、航站楼的固定地址和集合地点说明（迁移 0700）。
- * 运营后台主数据地点的新增 / 修改接口收 airport、terminal 的 address 和 meeting_point，读接口（平台、租户）返回；
+ * 运营后台主数据地点的新增 / 修改接口收 airport、terminal 的 address、meeting_point 和车辆乘车处 pickup_point（迁移 0720），读接口（平台、租户）返回，
+ * 乘车处待确认的只给平台、租户接口是 null；
  * 其他类型不能填；格式不对 400；改动有审计日志；没有 master_data.manage 的 403；修改照样要 If-Match。
  * 全部经真实接口、真实 PostgreSQL；测试数据在这里构造，结束时连同 schema 一起删除。
  */
@@ -124,6 +125,37 @@ test("航站楼：新增时就能带地址和集合地点，之后能改；审�
   assert.deepEqual([changed.status, changed.body.meeting_point], [200, { zh: "到达大厅 1 号柱旁", en: "Arrivals lobby, pillar 1" }]);
 });
 
+test("车辆乘车处说明：待确认的只在平台接口里，租户接口是 null；确认后租户才看得到；清空时确认标记跟着去掉", async () => {
+  const terminal = await created("places", { type: "terminal", code: "HND-T2", parent_id: airport.id, name: { zh: "第 2 航站楼" }, location: { lng: 139.788556, lat: 35.550972 }, pickup_point: { zh: "1F 1 号包车乘车处" } });
+  assert.deepEqual([terminal.pickup_point, terminal.pickup_point_confirmed], [{ zh: "1F 1 号包车乘车处" }, false]);
+  const tenantView = async (): Promise<unknown> => {
+    const res = await api.call("GET", `/tenant/v1/master/places/${terminal.id}`, { token: tenantToken });
+    assert.equal(res.status, 200, res.text);
+    assert.equal("pickup_point_confirmed" in res.body, false, "确认标记不给租户");
+    return res.body.pickup_point;
+  };
+  assert.equal(await tenantView(), null, "待确认的租户看不到");
+  const listed = await api.call("GET", "/tenant/v1/master/places?code=HND-T2", { token: tenantToken });
+  assert.equal(listed.body.items[0].pickup_point, null);
+
+  const confirmed = await patch(`places/${terminal.id}`, 1, { pickup_point_confirmed: true });
+  assert.deepEqual([confirmed.status, confirmed.body.pickup_point_confirmed, confirmed.body.version], [200, true, 2]);
+  assert.deepEqual(await tenantView(), { zh: "1F 1 号包车乘车处" });
+  const log = (await audit(terminal.id)).filter((entry) => entry.action === "update");
+  assert.deepEqual([log[0].before, log[0].after], [{ pickup_point_confirmed: false }, { pickup_point_confirmed: true }]);
+
+  const edited = await patch(`places/${terminal.id}`, 2, { pickup_point: { zh: "1F 1 号包车乘车处（北侧）", en: "Charter car stand No. 1, 1F" } });
+  assert.deepEqual([edited.status, edited.body.pickup_point_confirmed], [200, true], "改文字不改确认标记");
+  const cleared = await patch(`places/${terminal.id}`, 3, { pickup_point: null });
+  assert.deepEqual([cleared.status, cleared.body.pickup_point, cleared.body.pickup_point_confirmed], [200, null, false]);
+  assert.equal(await tenantView(), null);
+
+  assert.deepEqual(issuePaths(await patch(`places/${terminal.id}`, 4, { pickup_point_confirmed: true })), ["/pickup_point_confirmed"], "没有说明不能标已确认");
+  assert.deepEqual(issuePaths(await patch(`places/${terminal.id}`, 4, { pickup_point: { zh: "  " } })), ["/pickup_point/zh"]);
+  assert.deepEqual(issuePaths(await patch(`places/${poi.id}`, (await get(`places/${poi.id}`)).body.version, { pickup_point: { zh: "某处" } })), ["/pickup_point"]);
+  assert.deepEqual(issuePaths(await post("places", { type: "terminal", code: "HND-T8", parent_id: airport.id, name: { zh: "T8" }, location: { lng: 139.78, lat: 35.55 }, pickup_point_confirmed: true })), ["/pickup_point_confirmed"]);
+});
+
 test("类型不对：车站、出口不能有地址，车站、出口、地标不能有集合地点（新增和修改都 400，数据库不变）", async () => {
   const exit = await created("places", { type: "exit", code: "STN-JP-MTG-E1", parent_id: station.id, name: { zh: "北口" }, location: { lng: 139.767, lat: 35.682 } });
   const before = await snapshot();
@@ -187,6 +219,10 @@ test("数据库兜底：绕过接口也写不进车站的地址、地标的集�
     ["值不是文字", "update places set meeting_point = '{\"zh\":1}' where id = $1", [airport.id]],
     ["不是对象", "update places set meeting_point = '[\"x\"]' where id = $1", [airport.id]],
     ["机场的地址只有空白", "update places set address = '  ' where id = $1", [airport.id]],
+    ["地标的乘车处", "update places set pickup_point = '{\"zh\":\"x\"}' where id = $1", [poi.id]],
+    ["空的乘车处", "update places set pickup_point = '{}' where id = $1", [airport.id]],
+    ["没有乘车处却已确认", "update places set pickup_point = null, pickup_point_confirmed = true where id = $1", [airport.id]],
+    ["来源里不认识的键", "update places set content_sources = '{\"other\":{}}' where id = $1", [airport.id]],
   ];
   for (const [what, sql, params] of attempts) {
     await assert.rejects(api.db.owner.query(sql, params), /check constraint/, what);

@@ -34,6 +34,8 @@ const hnd: Place = {
   flight_scope: null,
   address: null,
   meeting_point: null,
+  pickup_point: null,
+  pickup_point_confirmed: false,
   source: null,
   status: "active",
   version: 4,
@@ -177,4 +179,33 @@ test("只读角色：看到地址和集合地点的文字，没有输入框；�
   assert.ok(await screen.findByLabelText("地址（选填）"));
   assertAbsent(screen.queryByText("集合地点说明"));
   assertAbsent(screen.queryByText(/日文地址，含邮编/));
+});
+
+test("车辆乘车处：填了说明、勾「已核实」一起提交；没填说明勾已核实报错不发请求；待确认的在只读页显示「待确认」", async () => {
+  const calls = open(`/platform/master/places/${HND_ID}`, "master_data", (call) => {
+    if (call.url.pathname !== `/platform/v1/master/places/${HND_ID}`) return null;
+    return call.method === "GET" ? json(200, hnd) : json(200, { ...hnd, pickup_point: { zh: "1F 0 号专车乘车处" }, pickup_point_confirmed: true, version: 5 });
+  });
+  const user = userEvent.setup();
+  await screen.findByLabelText("地址（选填）");
+  const pickup = screen.getByRole("group", { name: "车辆乘车处" });
+  assert.ok(within(pickup).getByText(/没勾的是待确认，只在运营后台显示/));
+  await user.click(within(pickup).getByRole("checkbox", { name: "已核实（机场官网写明或车队确认）" }));
+  await user.click(screen.getByRole("button", { name: "保存" }));
+  assert.ok(await within(pickup).findByText("还没有填车辆乘车处，不能勾「已核实」"));
+  assert.deepEqual(written(calls), []);
+  await user.type(within(pickup).getByLabelText("中文"), " 1F 0 号专车乘车处 ");
+  await user.click(screen.getByRole("button", { name: "保存" }));
+  assert.ok(await screen.findByText("已保存「东京羽田机场」"));
+  assert.deepEqual(written(calls)[0]?.body, { pickup_point: { zh: "1F 0 号专车乘车处" }, pickup_point_confirmed: true });
+});
+
+test("车辆乘车处：只读角色看到说明和「待确认」", async () => {
+  open(`/platform/master/places/${T3_ID}`, "readonly", (call) => {
+    if (call.url.pathname === `/platform/v1/master/places/${HND_ID}`) return json(200, hnd);
+    return call.url.pathname === `/platform/v1/master/places/${T3_ID}` ? json(200, { ...t3, pickup_point: { zh: "P5 停车场" }, pickup_point_confirmed: false }) : null;
+  });
+  const pickup = await screen.findByRole("group", { name: "车辆乘车处" });
+  assert.ok(within(pickup).getByText("P5 停车场"));
+  assert.ok(within(pickup).getByText("待确认，只在运营后台显示"));
 });

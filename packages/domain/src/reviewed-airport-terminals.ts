@@ -41,6 +41,11 @@ export interface SourcedMeetingPoint {
   source: string;
 }
 
+/** 车辆乘车处说明（迁移 0720）：写法同集合地点，另带「已核实（机场官网写明或车队确认）」（不写 = 待确认，只在运营后台显示） */
+export interface SourcedPickupPoint extends SourcedMeetingPoint {
+  confirmed: boolean;
+}
+
 export interface ReviewedTerminal {
   /** 后缀，如 T1；编码是「机场三字码-后缀」 */
   suffix: string;
@@ -52,6 +57,8 @@ export interface ReviewedTerminal {
   flightScope: FlightScope | null;
   address: SourcedText | null;
   meetingPoint: SourcedMeetingPoint;
+  /** 车辆乘车处说明；没写是 null */
+  pickupPoint: SourcedPickupPoint | null;
   /** 名称等的来源（集合地点没有单独写来源时也用它） */
   sources: string[];
 }
@@ -63,6 +70,8 @@ export interface ReviewedAirportTerminals {
   address: SourcedText | null;
   /** 只有没有列航站楼的（单航站楼的）机场有：集合地点挂在机场上 */
   meetingPoint: SourcedMeetingPoint | null;
+  /** 车辆乘车处说明：和集合地点一样，只有没有列航站楼的机场写在机场上 */
+  pickupPoint: SourcedPickupPoint | null;
   terminals: ReviewedTerminal[];
 }
 
@@ -143,6 +152,11 @@ export function readReviewedAirportTerminals(value: unknown): { entries: Reviewe
     } else if (terminalList.length === 0) {
       report("MEETING_POINT_PLACEMENT", { field: "meetingPoint" });
     }
+    let pickupPoint: SourcedPickupPoint | null = null;
+    if (row["pickupPoint"] !== undefined) {
+      if (terminalList.length > 0) report("MEETING_POINT_PLACEMENT", { field: "pickupPoint" });
+      else pickupPoint = readPickupPoint(row["pickupPoint"], null, (problem, extra) => report(problem, { field: "pickupPoint", ...extra }));
+    }
 
     const suffixes = new Set<string>();
     const terminals: ReviewedTerminal[] = [];
@@ -189,6 +203,7 @@ export function readReviewedAirportTerminals(value: unknown): { entries: Reviewe
 
       const terminalAddress = item["address"] === undefined ? null : readAddress(item["address"], country, (problem, extra) => at(problem, { field: "address", ...extra }), true);
       const terminalMeeting = readMeetingPoint(item["meetingPoint"], sources, (problem, extra) => at(problem, { field: "meetingPoint", ...extra }));
+      const terminalPickup = item["pickupPoint"] === undefined ? null : readPickupPoint(item["pickupPoint"], sources, (problem, extra) => at(problem, { field: "pickupPoint", ...extra }));
 
       if (issues.length > terminalBefore || sources === null || terminalMeeting === null) return;
       terminals.push({
@@ -201,12 +216,13 @@ export function readReviewedAirportTerminals(value: unknown): { entries: Reviewe
         flightScope: scope as FlightScope | null,
         address: terminalAddress,
         meetingPoint: terminalMeeting,
+        pickupPoint: terminalPickup,
         sources,
       });
     });
 
     if (issues.length > before) return;
-    entries.push({ code, country, address, meetingPoint, terminals });
+    entries.push({ code, country, address, meetingPoint, pickupPoint, terminals });
   });
   return issues.length > 0 ? { entries: [], issues } : { entries, issues };
 }
@@ -278,6 +294,22 @@ function readMeetingPoint(value: unknown, fallbackSources: string[] | null, repo
   return { text: clean, source: ref };
 }
 
+/** 乘车处说明：集合地点的写法再加可选的 confirmed（true / false，不写 = false 待确认） */
+function readPickupPoint(value: unknown, fallbackSources: string[] | null, report: Reporter): SourcedPickupPoint | null {
+  const raw = asObject(value);
+  if (raw === null) {
+    report("MEETING_POINT_FORMAT");
+    return null;
+  }
+  const { confirmed = false, ...rest } = raw;
+  if (typeof confirmed !== "boolean") {
+    report("MEETING_POINT_FORMAT", { language: "confirmed" });
+    return null;
+  }
+  const read = readMeetingPoint(rest, fallbackSources, report);
+  return read === null ? null : { ...read, confirmed };
+}
+
 // ---- 计划 ----
 
 /** 名称、地址、集合地点各是哪次导入填的（同 places.name_sources / places.content_sources） */
@@ -289,6 +321,7 @@ export type TerminalNameSources = Partial<Record<TerminalNameLanguage | "ko", Fi
 export interface PlaceContentSources {
   address?: FillSource & { value: string };
   meeting_point?: FillSource & { value: MeetingPoint };
+  pickup_point?: FillSource & { value: MeetingPoint };
 }
 
 /** 库里已有的一个机场或航站楼 */
@@ -305,6 +338,8 @@ export interface ExistingPlaceContent {
   nameSources: TerminalNameSources;
   address: string | null;
   meetingPoint: MeetingPoint | null;
+  pickupPoint: MeetingPoint | null;
+  pickupPointConfirmed: boolean;
   contentSources: PlaceContentSources;
 }
 
@@ -324,9 +359,11 @@ export interface TerminalCreate {
   flightScope: FlightScope | null;
   address: string | null;
   meetingPoint: MeetingPoint;
+  pickupPoint: MeetingPoint | null;
+  pickupPointConfirmed: boolean;
   contentSources: PlaceContentSources;
   /** 来源说明（写审计日志用） */
-  refs: { names: string; coordinates: string; address: string | null; meetingPoint: string };
+  refs: { names: string; coordinates: string; address: string | null; meetingPoint: string; pickupPoint: string | null };
   distanceMeters: number;
 }
 
@@ -335,11 +372,11 @@ export interface PlaceFill {
   id: string;
   code: string;
   kind: "airport" | "terminal";
-  /** 填了哪几项：address、meeting_point、name.ja / name.zh / name.en */
+  /** 填了哪几项：address、meeting_point、pickup_point、name.ja / name.zh / name.en */
   fields: string[];
-  before: { name?: LocalizedText; address?: string | null; meeting_point?: MeetingPoint | null };
+  before: { name?: LocalizedText; address?: string | null; meeting_point?: MeetingPoint | null; pickup_point?: MeetingPoint | null; pickup_point_confirmed?: boolean };
   /** 要写的列 */
-  values: { name?: LocalizedText; name_sources?: TerminalNameSources; address?: string; meeting_point?: MeetingPoint; content_sources?: PlaceContentSources };
+  values: { name?: LocalizedText; name_sources?: TerminalNameSources; address?: string; meeting_point?: MeetingPoint; pickup_point?: MeetingPoint; pickup_point_confirmed?: boolean; content_sources?: PlaceContentSources };
   refs: Record<string, string>;
 }
 
@@ -367,7 +404,7 @@ export interface ReviewedTerminalPlan {
 const meetingText = (value: MeetingPoint): string => MEETING_POINT_LANGUAGES.filter((language) => value[language] !== undefined).map((language) => `${language}: ${value[language]}`).join(" / ");
 
 /** 算一个已有地点要填什么：只填空着的；以前导入填过、现在空了的不补；不一样的列出来 */
-function planFill(place: ExistingPlaceContent, kind: "airport" | "terminal", incoming: { address: SourcedText | null; meetingPoint: SourcedMeetingPoint | null; names: Partial<Record<TerminalNameLanguage, string>>; namesRef: string | null }, plan: ReviewedTerminalPlan): PlaceFill | null {
+function planFill(place: ExistingPlaceContent, kind: "airport" | "terminal", incoming: { address: SourcedText | null; meetingPoint: SourcedMeetingPoint | null; pickupPoint: SourcedPickupPoint | null; names: Partial<Record<TerminalNameLanguage, string>>; namesRef: string | null }, plan: ReviewedTerminalPlan): PlaceFill | null {
   const fill: PlaceFill = { id: place.id, code: place.code, kind, fields: [], before: {}, values: {}, refs: {} };
   const contentSources: PlaceContentSources = { ...place.contentSources };
   if (incoming.address !== null) {
@@ -394,6 +431,21 @@ function planFill(place: ExistingPlaceContent, kind: "airport" | "terminal", inc
       fill.values.meeting_point = incoming.meetingPoint.text;
       contentSources.meeting_point = { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: incoming.meetingPoint.source, value: incoming.meetingPoint.text };
       fill.refs["meeting_point"] = incoming.meetingPoint.source;
+    }
+  }
+  if (incoming.pickupPoint !== null) {
+    if (place.pickupPoint !== null) {
+      if (!sameMeetingPoint(place.pickupPoint, incoming.pickupPoint.text)) plan.keptFilled.push({ code: place.code, field: "pickup_point", current: meetingText(place.pickupPoint), incoming: meetingText(incoming.pickupPoint.text) });
+    } else if (place.contentSources.pickup_point !== undefined) {
+      plan.keptCleared.push({ code: place.code, field: "pickup_point" });
+    } else {
+      fill.fields.push("pickup_point");
+      fill.before.pickup_point = null;
+      fill.before.pickup_point_confirmed = place.pickupPointConfirmed;
+      fill.values.pickup_point = incoming.pickupPoint.text;
+      fill.values.pickup_point_confirmed = incoming.pickupPoint.confirmed;
+      contentSources.pickup_point = { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: incoming.pickupPoint.source, value: incoming.pickupPoint.text };
+      fill.refs["pickup_point"] = incoming.pickupPoint.source;
     }
   }
   if (incoming.namesRef !== null) {
@@ -425,7 +477,7 @@ function planFill(place: ExistingPlaceContent, kind: "airport" | "terminal", inc
     }
   }
   if (fill.fields.length === 0) return null;
-  if (fill.values.address !== undefined || fill.values.meeting_point !== undefined) fill.values.content_sources = contentSources;
+  if (fill.values.address !== undefined || fill.values.meeting_point !== undefined || fill.values.pickup_point !== undefined) fill.values.content_sources = contentSources;
   return fill;
 }
 
@@ -454,7 +506,7 @@ export function planReviewedAirportTerminals(
       plan.conflicts.push({ code: entry.code, problem: "COUNTRY_MISMATCH", country: entry.country, actual: airport.countryCode });
       continue;
     }
-    const airportFill = planFill(airport, "airport", { address: entry.address, meetingPoint: entry.meetingPoint, names: {}, namesRef: null }, plan);
+    const airportFill = planFill(airport, "airport", { address: entry.address, meetingPoint: entry.meetingPoint, pickupPoint: entry.pickupPoint, names: {}, namesRef: null }, plan);
     if (airportFill === null) plan.unchanged.push(airport.code);
     else plan.fills.push(airportFill);
 
@@ -471,7 +523,7 @@ export function planReviewedAirportTerminals(
           plan.conflicts.push({ code: terminal.code, problem: "NOT_UNDER_AIRPORT" });
           continue;
         }
-        const fill = planFill(existing, "terminal", { address: terminal.address, meetingPoint: terminal.meetingPoint, names: terminal.names, namesRef }, plan);
+        const fill = planFill(existing, "terminal", { address: terminal.address, meetingPoint: terminal.meetingPoint, pickupPoint: terminal.pickupPoint, names: terminal.names, namesRef }, plan);
         if (fill === null) plan.unchanged.push(existing.code);
         else plan.fills.push(fill);
         continue;
@@ -480,6 +532,7 @@ export function planReviewedAirportTerminals(
       for (const language of TERMINAL_NAME_LANGUAGES) nameSources[language] = { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: namesRef, text: terminal.names[language] };
       const contentSources: PlaceContentSources = { meeting_point: { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: terminal.meetingPoint.source, value: terminal.meetingPoint.text } };
       if (terminal.address !== null) contentSources.address = { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: terminal.address.source, value: terminal.address.text };
+      if (terminal.pickupPoint !== null) contentSources.pickup_point = { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, ref: terminal.pickupPoint.source, value: terminal.pickupPoint.text };
       plan.creates.push({
         airportId: airport.id,
         airportCode: airport.code,
@@ -494,8 +547,10 @@ export function planReviewedAirportTerminals(
         flightScope: terminal.flightScope,
         address: terminal.address?.text ?? null,
         meetingPoint: terminal.meetingPoint.text,
+        pickupPoint: terminal.pickupPoint?.text ?? null,
+        pickupPointConfirmed: terminal.pickupPoint?.confirmed ?? false,
         contentSources,
-        refs: { names: namesRef, coordinates: terminal.coordSource, address: terminal.address?.source ?? null, meetingPoint: terminal.meetingPoint.source },
+        refs: { names: namesRef, coordinates: terminal.coordSource, address: terminal.address?.source ?? null, meetingPoint: terminal.meetingPoint.source, pickupPoint: terminal.pickupPoint?.source ?? null },
         distanceMeters,
       });
     }

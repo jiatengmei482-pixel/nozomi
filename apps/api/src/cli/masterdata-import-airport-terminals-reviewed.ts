@@ -27,6 +27,7 @@ const USAGE = [
 const FIELD_NAMES: Readonly<Record<string, string>> = {
   address: "地址",
   meeting_point: "集合地点",
+  pickup_point: "车辆乘车处",
   "name.ja": "日文名",
   "name.zh": "中文名",
   "name.en": "英文名",
@@ -59,6 +60,7 @@ function readOptions(argv: readonly string[]): Options {
 
 function issueText(issue: ReviewedTerminalIssue): string {
   const field = issue.field === undefined ? "" : `${issue.field}`;
+  const what = field === "pickupPoint" ? "车辆乘车处" : "集合地点";
   const language = issue.language ?? "";
   switch (issue.problem) {
     case "NO_LIST":
@@ -78,11 +80,12 @@ function issueText(issue: ReviewedTerminalIssue): string {
     case "NO_SOURCE":
       return `${field} 要写来源（1 到 300 个字；sources 是 1 到 10 条）`;
     case "MEETING_POINT_FORMAT":
+      if (language === "confirmed") return "车辆乘车处的 confirmed 要写 true（已核实（机场官网写明或车队确认））或 false（待确认）";
       return language === ""
-        ? "集合地点要写成 {zh, ja?, en?, source}，中文必填"
-        : `集合地点的 ${language} 不合格（只认 zh、ja、en，每种 1 到 1000 个字、首尾没有空白；中文必填）`;
+        ? `${what}要写成 {zh, ja?, en?, source${field === "pickupPoint" ? ", confirmed?" : ""}}，中文必填`
+        : `${what}的 ${language} 不合格（只认 zh、ja、en，每种 1 到 1000 个字、首尾没有空白；中文必填）`;
     case "MEETING_POINT_PLACEMENT":
-      return "集合地点放错了地方：列了航站楼的机场写在各航站楼上，没列航站楼的（单航站楼）机场写在机场上";
+      return `${what}放错了地方：列了航站楼的机场写在各航站楼上，没列航站楼的（单航站楼）机场写在机场上`;
     case "SUFFIX_FORMAT":
       return "航站楼的后缀要是 1 到 6 位大写字母或数字（如 T1）";
     case "SUFFIX_DUPLICATE":
@@ -90,7 +93,7 @@ function issueText(issue: ReviewedTerminalIssue): string {
     case "NAME_FORMAT":
       return `名称 ${language} 不合格（ja、zh、en 都要有，每种 1 到 200 个字、首尾没有空白，不认识别的语言）`;
     case "NOT_SIMPLIFIED":
-      return `${field === "names" ? "中文名" : "集合地点的中文"}「${issue.text ?? ""}」里有繁体 / 日文字形：${issue.chars ?? ""}`;
+      return `${field === "names" ? "中文名" : `${what}的中文`}「${issue.text ?? ""}」里有繁体 / 日文字形：${issue.chars ?? ""}`;
     case "COORDINATE":
       return `坐标 ${field} 不对（纬度 ±90、经度 ±180 的数字）`;
     case "FLIGHT_SCOPE":

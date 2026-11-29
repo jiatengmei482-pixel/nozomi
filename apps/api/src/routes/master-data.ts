@@ -33,6 +33,7 @@ import {
   VEHICLE_POWERS,
   hasVisibleText,
   placeContentText,
+  confirmedPickupPoint,
 } from "@nozomi/domain";
 import { bearerToken } from "../auth/token.ts";
 import type { AppContext } from "../context.ts";
@@ -141,6 +142,8 @@ const placeSchema = z.object({
   flight_scope: z.enum(FLIGHT_SCOPES).nullable().default(null),
   address: addressSchema.nullable().default(null),
   meeting_point: meetingPointSchema.nullable().default(null),
+  pickup_point: meetingPointSchema.nullable().default(null),
+  pickup_point_confirmed: z.boolean().default(false),
 });
 
 const placePatchSchema = z.object({
@@ -154,6 +157,8 @@ const placePatchSchema = z.object({
   flight_scope: z.enum(FLIGHT_SCOPES).nullable().optional(),
   address: addressSchema.nullable().optional(),
   meeting_point: meetingPointSchema.nullable().optional(),
+  pickup_point: meetingPointSchema.nullable().optional(),
+  pickup_point_confirmed: z.boolean().optional(),
   // 包车上架的覆盖检查清单（M9P-06，ADR 0093 第七节第 4 条）：只有地标能勾
   charter_coverage: z.boolean().optional(),
 });
@@ -285,6 +290,8 @@ export function tenantPlaceJson(place: Place, refs?: PlaceRefs): Json {
     flight_scope: place.flightScope,
     address: place.address,
     meeting_point: place.meetingPoint,
+    // 车辆乘车处说明（M12-06）：租户只看到已确认的，待确认的当作没有
+    pickup_point: confirmedPickupPoint(place),
     ...versionedJson(place),
   };
 }
@@ -294,6 +301,9 @@ export function placeJson(place: Place, refs?: PlaceRefs): Json {
     ...tenantPlaceJson(place, refs),
     // 包车覆盖检查清单（M9P-06）：只在平台侧的应答里
     charter_coverage: place.charterCoverage,
+    // 平台侧看得到待确认的乘车处说明和确认标记
+    pickup_point: place.pickupPoint,
+    pickup_point_confirmed: place.pickupPointConfirmed,
     source: sourceJson(place),
   };
 }
@@ -515,6 +525,8 @@ export function registerMasterDataRoutes(app: FastifyInstance, ctx: AppContext):
         flightScope: input.flight_scope,
         address: input.address,
         meetingPoint: input.meeting_point,
+        pickupPoint: input.pickup_point,
+        pickupPointConfirmed: input.pickup_point_confirmed,
       }),
     patchSchema: placePatchSchema,
     update: (writer, id, version, patch) =>
@@ -530,6 +542,8 @@ export function registerMasterDataRoutes(app: FastifyInstance, ctx: AppContext):
         flightScope: patch.flight_scope,
         address: patch.address,
         meetingPoint: patch.meeting_point,
+        pickupPoint: patch.pickup_point,
+        pickupPointConfirmed: patch.pickup_point_confirmed,
         charterCoverage: patch.charter_coverage,
       }),
     setStatus: (writer, id, status, cityId) => setPlaceStatus(ctx, writer, id, status, cityId),

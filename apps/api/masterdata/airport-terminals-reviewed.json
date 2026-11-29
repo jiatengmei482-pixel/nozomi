@@ -1,5 +1,5 @@
 {
-  "description": "机场地址、集合地点说明和航站楼核对表（M12-06）。只用机场官网、政府资料和维基数据（CC0），不用谷歌数据；每一项写明来源。由 pnpm masterdata:import-airport-terminals-reviewed（主数据导入工作流的 airport-terminals-reviewed）写入：库里没有的航站楼新建，已有的只填空着的地址、集合地点、名称语言，不覆盖平台改过的。每个机场：code（三字码）、country（国家码）、address? {text（日本的写日文、含邮编）, source}（还没核对的先不写）、meetingPoint {zh, ja?, en?, source}（只有不列航站楼的单航站楼机场写，列了航站楼的写在各航站楼上）、terminals [{ suffix（如 T1，编码是三字码-后缀）, names {ja, zh, en}, lat, lng, coordSource, flightScope?（international / domestic / mixed）, address? {text, source}, meetingPoint {zh, ja?, en?, source?（不写时用 sources）}, sources [来源说明] }]。航站楼坐标和机场相距超过 5 公里的不用。 车辆乘车处还没确认的不写进集合地点（监工 2026-11-28），确认后由运营在后台补。",
+  "description": "机场地址、集合地点说明和航站楼核对表（M12-06）。只用机场官网、政府资料和维基数据（CC0），不用谷歌数据；每一项写明来源。由 pnpm masterdata:import-airport-terminals-reviewed（主数据导入工作流的 airport-terminals-reviewed）写入：库里没有的航站楼新建，已有的只填空着的地址、集合地点、名称语言，不覆盖平台改过的。每个机场：code（三字码）、country（国家码）、address? {text（日本的写日文、含邮编）, source}（还没核对的先不写）、meetingPoint {zh, ja?, en?, source}（只有不列航站楼的单航站楼机场写，列了航站楼的写在各航站楼上）、terminals [{ suffix（如 T1，编码是三字码-后缀）, names {ja, zh, en}, lat, lng, coordSource, flightScope?（international / domestic / mixed）, address? {text, source}, meetingPoint {zh, ja?, en?, source?（不写时用 sources）}, sources [来源说明] }]。航站楼坐标和机场相距超过 5 公里的不用。 车辆在哪里上车写在 pickupPoint {zh, ja?, en?, source?, confirmed?}（迁移 0720）：confirmed 为 true 的是官网写明或车队确认过的；不写或 false 是待确认，只在运营后台显示，不给供应商和客人看（监工 2026-11-28）。",
   "airports": [
     {
       "code": "HND",
@@ -17,12 +17,17 @@
           "coordSource": "维基数据 Q57080453（CC0）坐标",
           "flightScope": "domestic",
           "meetingPoint": {
-            "zh": "国内线到达层 1F：出到达口后到「会合广场」（北或南，按您出来的到达口），司机举写有乘客姓名的接机牌等候。车辆在 1F 0 号、19 号专车乘车处上车。",
-            "source": "羽田机场官网 https://tokyo-haneda.com/text/service/facilities/meeting_place.html；https://tokyo-haneda.com/text/access/taxi/index.html"
+            "zh": "国内线到达层 1F：出到达口后到「会合广场」（北或南，按您出来的到达口），司机举写有乘客姓名的接机牌等候。",
+            "source": "羽田机场官网 https://tokyo-haneda.com/text/service/facilities/meeting_place.html"
           },
           "sources": [
             "羽田机场官网楼层图 https://tokyo-haneda.com/text/floor/terminal1/index.html"
-          ]
+          ],
+          "pickupPoint": {
+            "zh": "1F 0 号、19 号专车乘车处",
+            "source": "羽田机场官网 https://tokyo-haneda.com/text/access/taxi/index.html",
+            "confirmed": true
+          }
         },
         {
           "suffix": "T2",
@@ -36,12 +41,17 @@
           "coordSource": "维基数据 Q57080454（CC0）坐标",
           "flightScope": "mixed",
           "meetingPoint": {
-            "zh": "国内线到达层 1F：出到达口后到「会合广场 1（北）」或「会合广场 2（南）」，司机举写有乘客姓名的接机牌等候。国际线到达层 2F：出到达口后在出口外，司机举写有乘客姓名的接机牌等候。车辆在 1F 1 号包车乘车处上车。",
-            "source": "羽田机场官网 https://tokyo-haneda.com/text/service/facilities/meeting_place.html；https://tokyo-haneda.com/text/access/taxi/index.html"
+            "zh": "国内线到达层 1F：出到达口后到「会合广场 1（北）」或「会合广场 2（南）」，司机举写有乘客姓名的接机牌等候。国际线到达层 2F：出到达口后在出口外，司机举写有乘客姓名的接机牌等候。",
+            "source": "羽田机场官网 https://tokyo-haneda.com/text/service/facilities/meeting_place.html"
           },
           "sources": [
             "羽田机场官网楼层图 https://tokyo-haneda.com/text/floor/terminal2/index.html"
-          ]
+          ],
+          "pickupPoint": {
+            "zh": "1F 1 号包车乘车处",
+            "source": "羽田机场官网 https://tokyo-haneda.com/text/access/taxi/index.html",
+            "confirmed": true
+          }
         },
         {
           "suffix": "T3",
@@ -128,12 +138,17 @@
           "lng": 140.384306,
           "coordSource": "维基数据 Q58043420（CC0）坐标",
           "meetingPoint": {
-            "zh": "到达层 1F：出到达口后在出口外，司机举写有乘客姓名的接机牌等候。一般车辆不能开到第 3 航站楼，上车地点在第 2 航站楼前的车道。",
+            "zh": "到达层 1F：出到达口后在出口外，司机举写有乘客姓名的接机牌等候。上车要走到第 2 航站楼前的车道。",
             "source": "成田机场官网 https://www.narita-airport.jp/ja/service/information/guidance/；https://www.narita-airport.jp/ja/access/car/"
           },
           "sources": [
             "成田机场官网 https://www.narita-airport.jp/ja/service/information/guidance/"
-          ]
+          ],
+          "pickupPoint": {
+            "zh": "第 2 航站楼前的车道（一般车辆不能开到第 3 航站楼）",
+            "source": "成田机场官网 https://www.narita-airport.jp/ja/access/car/",
+            "confirmed": true
+          }
         }
       ]
     }
