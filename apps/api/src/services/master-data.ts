@@ -126,6 +126,8 @@ export const PLACE: MasterResource<Place> = {
     flight_scope: place.flightScope,
     address: place.address,
     meeting_point: place.meetingPoint,
+    pickup_point: place.pickupPoint,
+    pickup_point_confirmed: place.pickupPointConfirmed,
     source: place.source,
     source_ref: place.sourceRef,
     source_overridden: place.sourceOverridden,
@@ -464,6 +466,9 @@ export interface PlaceInput {
   address: string | null;
   /** 集合地点说明（M12-06）：只有机场、航站楼能填 */
   meetingPoint: MeetingPoint | null;
+  /** 车辆乘车处说明和「已核实（机场官网写明或车队确认）」（M12-06，迁移 0720） */
+  pickupPoint: MeetingPoint | null;
+  pickupPointConfirmed: boolean;
 }
 
 export interface PlacePatch {
@@ -478,12 +483,15 @@ export interface PlacePatch {
   flightScope?: FlightScope | null | undefined;
   address?: string | null | undefined;
   meetingPoint?: MeetingPoint | null | undefined;
+  /** 清空乘车处说明（null）又没给确认标记时，确认标记跟着变成 false */
+  pickupPoint?: MeetingPoint | null | undefined;
+  pickupPointConfirmed?: boolean | undefined;
   /** 包车上架的覆盖检查清单（M9P-06）：只有地标能勾 */
   charterCoverage?: boolean | undefined;
 }
 
-function placeFieldIssues(type: PlaceType, place: Pick<PlaceInput, "lng" | "lat" | "category" | "flightScope" | "address" | "meetingPoint">): InputIssue[] {
-  const paths = { category: "/category", flightScope: "/flight_scope", address: "/address", meetingPoint: "/meeting_point" } as const;
+function placeFieldIssues(type: PlaceType, place: Pick<PlaceInput, "lng" | "lat" | "category" | "flightScope" | "address" | "meetingPoint" | "pickupPoint" | "pickupPointConfirmed">): InputIssue[] {
+  const paths = { category: "/category", flightScope: "/flight_scope", address: "/address", meetingPoint: "/meeting_point", pickupPoint: "/pickup_point", pickupPointConfirmed: "/pickup_point_confirmed" } as const;
   const issues: InputIssue[] = [
     ...coordinateIssues(place.lng, place.lat, "/location/lng", "/location/lat"),
     ...placeAttributeIssues(type, place).map(([field, message]) => ({ path: paths[field], message })),
@@ -495,6 +503,9 @@ function placeFieldIssues(type: PlaceType, place: Pick<PlaceInput, "lng" | "lat"
   }
   if (place.meetingPoint !== null && !issues.some((issue) => issue.path === "/meeting_point")) {
     for (const issue of meetingPointIssues(place.meetingPoint)) issues.push({ path: issue.language === null ? "/meeting_point" : `/meeting_point/${issue.language}`, message: issue.message });
+  }
+  if (place.pickupPoint !== null && !issues.some((issue) => issue.path === "/pickup_point")) {
+    for (const issue of meetingPointIssues(place.pickupPoint)) issues.push({ path: issue.language === null ? "/pickup_point" : `/pickup_point/${issue.language}`, message: issue.message });
   }
   return issues;
 }
@@ -552,6 +563,8 @@ export function createPlace(ctx: AppContext, writer: MasterWriter, input: PlaceI
       flight_scope: input.flightScope,
       address: input.address,
       meeting_point: input.meetingPoint,
+      pickup_point: input.pickupPoint,
+      pickup_point_confirmed: input.pickupPointConfirmed,
     };
   });
 }
@@ -581,6 +594,8 @@ export function updatePlace(ctx: AppContext, writer: MasterWriter, id: string, v
       flightScope: patch.flightScope === undefined ? current.flightScope : patch.flightScope,
       address: patch.address === undefined ? current.address : patch.address,
       meetingPoint: patch.meetingPoint === undefined ? current.meetingPoint : patch.meetingPoint,
+      pickupPoint: patch.pickupPoint === undefined ? current.pickupPoint : patch.pickupPoint,
+      pickupPointConfirmed: patch.pickupPointConfirmed ?? (patch.pickupPoint === null ? false : current.pickupPointConfirmed),
     };
     const issues = placeFieldIssues(current.type, merged);
     if (patch.charterCoverage === true && current.type !== "poi") issues.push({ path: "/charter_coverage", message: "只有地标能放进包车覆盖检查的清单" });
@@ -602,6 +617,8 @@ export function updatePlace(ctx: AppContext, writer: MasterWriter, id: string, v
         flight_scope: patch.flightScope,
         address: patch.address,
         meeting_point: patch.meetingPoint,
+        pickup_point: patch.pickupPoint,
+        pickup_point_confirmed: merged.pickupPointConfirmed === current.pickupPointConfirmed ? undefined : merged.pickupPointConfirmed,
         charter_coverage: patch.charterCoverage,
         source_overridden: current.source !== null && sourceFieldChanged ? true : undefined,
       }),

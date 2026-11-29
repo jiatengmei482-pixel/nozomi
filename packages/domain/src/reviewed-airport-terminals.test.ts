@@ -38,6 +38,8 @@ const place = (overrides: Partial<ExistingPlaceContent>): ExistingPlaceContent =
   nameSources: {},
   address: null,
   meetingPoint: null,
+  pickupPoint: null,
+  pickupPointConfirmed: false,
   contentSources: {},
   ...overrides,
 });
@@ -227,4 +229,31 @@ test("计划：航站楼离机场超过 5 公里、国家对不上、同编码�
 
   const elsewhere = planReviewedAirportTerminals([place({})], [place({ id: "x", code: "HND-T1", parentId: "other-airport" })], read([HND]), ["JP"]);
   assert.deepEqual(elsewhere.conflicts, [{ code: "HND-T1", problem: "NOT_UNDER_AIRPORT" }]);
+});
+
+test("车辆乘车处：读出 confirmed（不写 = 待确认）；新建和填写都带上确认标记；写错 confirmed 整张不用", () => {
+  const withPickup = { ...HND, terminals: [{ ...T1, pickupPoint: { zh: "1F 0 号专车乘车处", confirmed: true } }, { ...T3, pickupPoint: { zh: "待确认的乘车处", source: "车队口头" } }] };
+  const entries = read([withPickup]);
+  assert.deepEqual(entries[0]?.terminals.map((terminal) => terminal.pickupPoint), [
+    { text: { zh: "1F 0 号专车乘车处" }, source: "羽田机场官网", confirmed: true },
+    { text: { zh: "待确认的乘车处" }, source: "车队口头", confirmed: false },
+  ]);
+  const plan = planReviewedAirportTerminals([place({})], [], entries, ["JP"]);
+  assert.deepEqual(plan.creates.map((create) => [create.code, create.pickupPoint, create.pickupPointConfirmed, create.contentSources.pickup_point?.ref]), [
+    ["HND-T1", { zh: "1F 0 号专车乘车处" }, true, "羽田机场官网"],
+    ["HND-T3", { zh: "待确认的乘车处" }, false, "车队口头"],
+  ]);
+
+  const existingT1 = place({ id: "t1", code: "HND-T1", parentId: "id-HND", lat: T1.lat, lng: T1.lng, name: T1.names, meetingPoint: { zh: "1 楼到达大厅", ja: "1階到着ロビー" } });
+  const filled = planReviewedAirportTerminals([place({})], [existingT1], read([{ ...withPickup, terminals: [withPickup.terminals[0]] }]), ["JP"]);
+  const fill = filled.fills.find((item) => item.code === "HND-T1");
+  assert.deepEqual([fill?.fields, fill?.values.pickup_point, fill?.values.pickup_point_confirmed, fill?.before], [["pickup_point"], { zh: "1F 0 号专车乘车处" }, true, { pickup_point: null, pickup_point_confirmed: false }]);
+  const cleared = planReviewedAirportTerminals([place({})], [{ ...existingT1, contentSources: { pickup_point: { source: "nozomi-reviewed", ref: "x", value: { zh: "旧" } } } }], read([{ ...withPickup, terminals: [withPickup.terminals[0]] }]), ["JP"]);
+  assert.deepEqual(cleared.keptCleared, [{ code: "HND-T1", field: "pickup_point" }], "平台删掉的不补回去");
+
+  const bad = readReviewedAirportTerminals(table([{ ...HND, terminals: [{ ...T1, pickupPoint: { zh: "x", confirmed: "yes" } }] }, { ...UKB, code: "KIX", pickupPoint: { zh: "x" } }]));
+  assert.deepEqual(bad.issues.map((issue) => [issue.code, issue.field, issue.problem, issue.language]), [
+    ["HND", "pickupPoint", "MEETING_POINT_FORMAT", "confirmed"],
+    ["KIX", "pickupPoint", "NO_SOURCE", undefined],
+  ]);
 });

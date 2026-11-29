@@ -42,6 +42,8 @@ function existing(place: Place): ExistingPlaceContent {
     nameSources: place.nameSources as TerminalNameSources,
     address: place.address,
     meetingPoint: place.meetingPoint,
+    pickupPoint: place.pickupPoint,
+    pickupPointConfirmed: place.pickupPointConfirmed,
     contentSources: place.contentSources as ExistingPlaceContent["contentSources"],
   };
 }
@@ -107,6 +109,8 @@ function runImport(pool: Pool, entries: readonly ReviewedAirportTerminals[], now
           flight_scope: create.flightScope,
           address: create.address,
           meeting_point: create.meetingPoint,
+          pickup_point: create.pickupPoint,
+          pickup_point_confirmed: create.pickupPointConfirmed,
           name_sources: create.nameSources,
           content_sources: create.contentSources,
         },
@@ -131,6 +135,8 @@ function runImport(pool: Pool, entries: readonly ReviewedAirportTerminals[], now
           flight_scope: created.flightScope,
           address: created.address,
           meeting_point: created.meetingPoint,
+          pickup_point: created.pickupPoint,
+          pickup_point_confirmed: created.pickupPointConfirmed,
           status: created.status,
           fill_source: { source: REVIEWED_AIRPORT_TERMINALS_SOURCE, refs: create.refs, distance_m: create.distanceMeters },
         },

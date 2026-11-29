@@ -14,6 +14,8 @@ export type PlaceContentTextKey =
   | "zhRequired"
   | "addressType"
   | "meetingPointType"
+  | "pickupPointType"
+  | "pickupPointConfirmedEmpty"
   | "terminalImportRunning"
   | "terminalImportCodeConflict";
 
@@ -27,6 +29,8 @@ const ZH: Readonly<Record<PlaceContentTextKey, string>> = {
   zhRequired: "中文必填",
   addressType: "只有地标、机场和航站楼有地址",
   meetingPointType: "只有机场和航站楼有集合地点说明",
+  pickupPointType: "只有机场和航站楼有车辆乘车处说明",
+  pickupPointConfirmedEmpty: "还没有填车辆乘车处说明，不能标为已确认",
   terminalImportRunning: "另一个航站楼核对表导入正在运行。数据库没有任何变化，请等它结束后再试",
   terminalImportCodeConflict: "导入期间有人在后台新增了编码相同的航站楼。数据库没有任何变化，请再运行一次",
 };

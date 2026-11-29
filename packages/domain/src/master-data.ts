@@ -218,6 +218,20 @@ export type MeetingPointLanguage = (typeof MEETING_POINT_LANGUAGES)[number];
 /** 集合地点说明：多语言文字，只有机场、航站楼有。单航站楼的机场挂在机场上，多航站楼的挂在各航站楼上 */
 export type MeetingPoint = Partial<Record<MeetingPointLanguage, string>>;
 
+/**
+ * 车辆乘车处说明（M12-06，迁移 0720）：车在哪里上车。写法同集合地点说明（同一种多语言文字、同样的格式校验 meetingPointIssues），
+ * 只有机场、航站楼有；另带「已核实（机场官网写明或车队确认）」标记，待确认的只在运营后台看得到（监工 2026-11-28）。
+ */
+export interface PickupPointState {
+  pickupPoint: MeetingPoint | null;
+  pickupPointConfirmed: boolean;
+}
+
+/** 给运营后台以外（租户接口、客人和司机看的页面）用的乘车处说明：只有已确认的才给，待确认的当作没有 */
+export function confirmedPickupPoint(place: PickupPointState): MeetingPoint | null {
+  return place.pickupPointConfirmed ? place.pickupPoint : null;
+}
+
 /** 哪些类型的地点能填地址（M12-06 起：地标、机场、航站楼） */
 export function placeHasAddress(type: PlaceType): boolean {
   return type === "poi" || type === "airport" || type === "terminal";
@@ -276,6 +290,10 @@ export interface PlaceAttributes {
   address: string | null;
   /** 集合地点说明（M12-06）；没给等于 null */
   meetingPoint?: MeetingPoint | null;
+  /** 车辆乘车处说明（M12-06，迁移 0720）；没给等于 null */
+  pickupPoint?: MeetingPoint | null;
+  /** 乘车处说明已核实（机场官网写明或车队确认）；没给等于 false */
+  pickupPointConfirmed?: boolean;
 }
 
 /**
@@ -299,6 +317,8 @@ export function placeAttributeIssues(type: PlaceType, attributes: PlaceAttribute
   }
   if (attributes.address !== null && !placeHasAddress(type)) issues.push(["address", placeContentText("addressType")]);
   if ((attributes.meetingPoint ?? null) !== null && !placeHasMeetingPoint(type)) issues.push(["meetingPoint", placeContentText("meetingPointType")]);
+  if ((attributes.pickupPoint ?? null) !== null && !placeHasMeetingPoint(type)) issues.push(["pickupPoint", placeContentText("pickupPointType")]);
+  else if (attributes.pickupPointConfirmed === true && (attributes.pickupPoint ?? null) === null) issues.push(["pickupPointConfirmed", placeContentText("pickupPointConfirmedEmpty")]);
   return issues;
 }
 

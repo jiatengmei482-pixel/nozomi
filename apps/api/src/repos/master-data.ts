@@ -63,6 +63,9 @@ export interface Place extends Versioned {
   address: string | null;
   /** 集合地点说明（M12-06）：只有机场、航站楼有 */
   meetingPoint: MeetingPoint | null;
+  /** 车辆乘车处说明（M12-06，迁移 0720）：只有机场、航站楼有；待确认的只给运营后台 */
+  pickupPoint: MeetingPoint | null;
+  pickupPointConfirmed: boolean;
   source: string | null;
   sourceRef: string | null;
   sourceSyncedAt: Date | null;
@@ -83,7 +86,7 @@ export interface ContentSource {
   ref: string;
   value: string | MeetingPoint;
 }
-export type ContentSources = Partial<Record<"address" | "meeting_point", ContentSource>>;
+export type ContentSources = Partial<Record<"address" | "meeting_point" | "pickup_point", ContentSource>>;
 
 export interface VehicleGroup extends Versioned {
   grade: VehicleGrade;
@@ -175,6 +178,8 @@ export const PLACES: MasterTable<Place> = {
     "flight_scope",
     "address",
     "meeting_point",
+    "pickup_point",
+    "pickup_point_confirmed",
     "source",
     "source_ref",
     "source_synced_at",
@@ -184,7 +189,7 @@ export const PLACES: MasterTable<Place> = {
     "charter_coverage",
     "content_sources",
   ],
-  jsonColumns: ["name", "name_sources", "meeting_point", "content_sources"],
+  jsonColumns: ["name", "name_sources", "meeting_point", "pickup_point", "content_sources"],
   codeConstraint: "places_code_key",
   toItem: (row) => ({
     ...versioned(row),
@@ -199,6 +204,8 @@ export const PLACES: MasterTable<Place> = {
     flightScope: row["flight_scope"],
     address: row["address"],
     meetingPoint: row["meeting_point"] ?? null,
+    pickupPoint: row["pickup_point"] ?? null,
+    pickupPointConfirmed: row["pickup_point_confirmed"] === true,
     source: row["source"],
     sourceRef: row["source_ref"],
     sourceSyncedAt: row["source_synced_at"],

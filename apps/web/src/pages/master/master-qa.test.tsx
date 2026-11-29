@@ -36,6 +36,8 @@ const airport = (n: number): Place => ({
   flight_scope: null,
   address: null,
   meeting_point: null,
+  pickup_point: null,
+  pickup_point_confirmed: false,
   source: { name: "ourairports", ref: String(2000 + n), synced_at: "2026-01-01T00:00:00.000Z", overridden: false },
   status: "disabled",
   version: 1,

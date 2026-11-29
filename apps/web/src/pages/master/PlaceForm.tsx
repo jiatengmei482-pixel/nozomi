@@ -57,6 +57,9 @@ interface PlaceValues {
   address: string;
   /** 只有机场、航站楼：集合地点说明（M12-06），三种语言各一个文本框，空着的语言不提交 */
   meetingPoint: MeetingPointValue;
+  /** 只有机场、航站楼：车辆乘车处说明和「已核实」（迁移 0720）；没勾的是待确认，只在运营后台显示 */
+  pickupPoint: MeetingPointValue;
+  pickupPointConfirmed: boolean;
   /** 只有地标：放进包车上架的覆盖检查清单（M9P-06 / M9P-07，ADR 0093 第七节第 4 条）。只能在编辑时勾，新增接口不收这一项 */
   charterCoverage: boolean;
 }
@@ -95,11 +98,12 @@ function toMeetingPoint(value: MeetingPointValue): MeetingPoint | null {
   return Object.keys(result).length === 0 ? null : result;
 }
 
-function meetingPointErrors(value: MeetingPointValue): FieldErrors {
+/** 集合地点、车辆乘车处共用的格式检查；`field` 是表单里的字段名 */
+function meetingPointErrors(value: MeetingPointValue, field: "meetingPoint" | "pickupPoint" = "meetingPoint"): FieldErrors {
   const errors: FieldErrors = {};
-  if (value.zh.trim() === "" && (value.ja.trim() !== "" || value.en.trim() !== "")) errors["meetingPoint.zh"] = [placeCopy("meetingPointZhRequired")];
+  if (value.zh.trim() === "" && (value.ja.trim() !== "" || value.en.trim() !== "")) errors[`${field}.zh`] = [placeCopy("meetingPointZhRequired")];
   for (const { key } of MEETING_POINT_FIELDS) {
-    if (value[key].trim().length > MAX_MEETING_POINT_LENGTH) errors[`meetingPoint.${key}`] = [placeCopy("meetingPointTooLong", { max: MAX_MEETING_POINT_LENGTH })];
+    if (value[key].trim().length > MAX_MEETING_POINT_LENGTH) errors[`${field}.${key}`] = [placeCopy("meetingPointTooLong", { max: MAX_MEETING_POINT_LENGTH })];
   }
   return errors;
 }
@@ -134,7 +138,10 @@ function validatePlace(values: PlaceValues, mode: "new" | "edit", extra: PlaceEx
   if (type === "station" && values.category === null) errors["category"] = ["请选择车站类型"];
   if (type === "poi" && values.category === null) errors["category"] = ["请选择地标类型"];
   if (placeHasAddress(type) && values.address.trim().length > ADDRESS_MAX_LENGTH) errors["address"] = [`地址最多 ${ADDRESS_MAX_LENGTH} 个字`];
-  if (placeHasMeetingPoint(type)) Object.assign(errors, meetingPointErrors(values.meetingPoint));
+  if (placeHasMeetingPoint(type)) {
+    Object.assign(errors, meetingPointErrors(values.meetingPoint), meetingPointErrors(values.pickupPoint, "pickupPoint"));
+    if (values.pickupPointConfirmed && toMeetingPoint(values.pickupPoint) === null) errors["pickupPointConfirmed"] = [placeCopy("pickupPointConfirmedEmpty")];
+  }
   if (mode === "edit") return errors;
   const country = countryOf(values, extra, record);
   const parentCode = extra.parent?.code ?? null;
@@ -342,7 +349,7 @@ export const placeFormModel: FormModel<"places", PlaceValues, PlaceExtra> = {
     const mismatch = extra.parent !== null && extra.parent.type !== requiredParentType(extra.type);
     return extra.parentState === "not-found" || mismatch ? `找不到所属的${parentName(extra.type)}` : null;
   },
-  empty: (search) => ({ cityId: null, code: codePrefix(typeOf(search, null), null, null), name: {}, category: null, flightScope: "none", location: { lat: "", lng: "" }, address: "", meetingPoint: EMPTY_MEETING_POINT, charterCoverage: false }),
+  empty: (search) => ({ cityId: null, code: codePrefix(typeOf(search, null), null, null), name: {}, category: null, flightScope: "none", location: { lat: "", lng: "" }, address: "", meetingPoint: EMPTY_MEETING_POINT, pickupPoint: EMPTY_MEETING_POINT, pickupPointConfirmed: false, charterCoverage: false }),
   fromRecord: (place) => ({
     cityId: place.city_id,
     code: place.code,
@@ -352,11 +359,13 @@ export const placeFormModel: FormModel<"places", PlaceValues, PlaceExtra> = {
     location: toCoordinateValue(place.location),
     address: place.address ?? "",
     meetingPoint: toMeetingPointValue(place.meeting_point),
+    pickupPoint: toMeetingPointValue(place.pickup_point),
+    pickupPointConfirmed: place.pickup_point_confirmed,
     charterCoverage: place.charter_coverage,
   }),
   validate: (values, context) => validatePlace(values, context.mode, context.extra, context.record),
-  labels: { cityId: "所属城市", code: "编码", name: "名称", category: "类型", flightScope: "国际 / 国内", location: "坐标", address: "地址", meetingPoint: placeCopy("meetingPointLegend"), charterCoverage: "包车覆盖检查" },
-  fieldOfPath: pathMapper([...COMMON_PATHS, [/^\/city_id$/, "cityId"], [/^\/category$/, "category"], [/^\/flight_scope$/, "flightScope"], [/^\/address$/, "address"], [/^\/meeting_point\/(zh|ja|en)$/, (match) => `meetingPoint.${match[1]}`], [/^\/meeting_point$/, "meetingPoint.zh"], [/^\/charter_coverage$/, "charterCoverage"], [/^\/location\/lat$/, "location.lat"], [/^\/location\/lng$/, "location.lng"], [/^\/location$/, "location.lat"]]),
+  labels: { cityId: "所属城市", code: "编码", name: "名称", category: "类型", flightScope: "国际 / 国内", location: "坐标", address: "地址", meetingPoint: placeCopy("meetingPointLegend"), pickupPoint: placeCopy("pickupPointLegend"), pickupPointConfirmed: placeCopy("pickupPointConfirmed"), charterCoverage: "包车覆盖检查" },
+  fieldOfPath: pathMapper([...COMMON_PATHS, [/^\/city_id$/, "cityId"], [/^\/category$/, "category"], [/^\/flight_scope$/, "flightScope"], [/^\/address$/, "address"], [/^\/meeting_point\/(zh|ja|en)$/, (match) => `meetingPoint.${match[1]}`], [/^\/meeting_point$/, "meetingPoint.zh"], [/^\/pickup_point\/(zh|ja|en)$/, (match) => `pickupPoint.${match[1]}`], [/^\/pickup_point$/, "pickupPoint.zh"], [/^\/pickup_point_confirmed$/, "pickupPointConfirmed"], [/^\/charter_coverage$/, "charterCoverage"], [/^\/location\/lat$/, "location.lat"], [/^\/location\/lng$/, "location.lng"], [/^\/location$/, "location.lat"]]),
   toCreate: (values, { extra }) => {
     const { type } = extra;
     return {
@@ -369,6 +378,7 @@ export const placeFormModel: FormModel<"places", PlaceValues, PlaceExtra> = {
       ...(type === "airport" || type === "terminal" ? { flight_scope: scopeValue(values.flightScope) } : {}),
       ...(placeHasAddress(type) && values.address.trim() !== "" ? { address: values.address.trim() } : {}),
       ...(placeHasMeetingPoint(type) && toMeetingPoint(values.meetingPoint) !== null ? { meeting_point: toMeetingPoint(values.meetingPoint) } : {}),
+      ...(placeHasMeetingPoint(type) && toMeetingPoint(values.pickupPoint) !== null ? { pickup_point: toMeetingPoint(values.pickupPoint), pickup_point_confirmed: values.pickupPointConfirmed } : {}),
     };
   },
   toPatch: (values, place) => {
@@ -380,13 +390,19 @@ export const placeFormModel: FormModel<"places", PlaceValues, PlaceExtra> = {
     if ((place.type === "airport" || place.type === "terminal") && scopeValue(values.flightScope) !== place.flight_scope) patch.flight_scope = scopeValue(values.flightScope);
     if (placeHasAddress(place.type) && values.address.trim() !== (place.address ?? "")) patch.address = values.address.trim() === "" ? null : values.address.trim();
     if (placeHasMeetingPoint(place.type) && !sameMeetingPoint(toMeetingPoint(values.meetingPoint), place.meeting_point)) patch.meeting_point = toMeetingPoint(values.meetingPoint);
+    if (placeHasMeetingPoint(place.type)) {
+      const pickup = toMeetingPoint(values.pickupPoint);
+      if (!sameMeetingPoint(pickup, place.pickup_point)) patch.pickup_point = pickup;
+      // 清空乘车处时确认标记由接口跟着去掉，不用另外提交
+      if (pickup !== null && values.pickupPointConfirmed !== place.pickup_point_confirmed) patch.pickup_point_confirmed = values.pickupPointConfirmed;
+    }
     if (place.type === "poi" && values.charterCoverage !== place.charter_coverage) patch.charter_coverage = values.charterCoverage;
     return patch;
   },
   continueWith: (values, search, extra) => {
     const type = typeOf(search, null);
     const country = extra.cities?.find((city) => city.id === values.cityId)?.country_code ?? null;
-    return { cityId: values.cityId, code: codePrefix(type, country, extra.parent?.code ?? null), name: {}, category: values.category, flightScope: "none", location: { lat: "", lng: "" }, address: "", meetingPoint: EMPTY_MEETING_POINT, charterCoverage: false };
+    return { cityId: values.cityId, code: codePrefix(type, country, extra.parent?.code ?? null), name: {}, category: values.category, flightScope: "none", location: { lat: "", lng: "" }, address: "", meetingPoint: EMPTY_MEETING_POINT, pickupPoint: EMPTY_MEETING_POINT, pickupPointConfirmed: false, charterCoverage: false };
   },
   footnotes: ({ record }) => (record?.source ? ["ourairports", "geonames"] : ["geonames"]),
   returnAnchor: ({ extra }) => (isChild(extra.type) ? "children" : null),
@@ -610,6 +626,48 @@ export const placeFormModel: FormModel<"places", PlaceValues, PlaceExtra> = {
                       onBlur={() => form.touch(`meetingPoint.${key}`)}
                     />
                   ),
+                )}
+              </fieldset>
+            </FieldSlot>
+          )}
+          {placeHasMeetingPoint(type) && (
+            <FieldSlot name="pickupPoint" wide>
+              <fieldset className="field fieldset" id="place-pickup-point">
+                <legend className="field__label">{placeCopy("pickupPointLegend")}</legend>
+                <p className="field__hint" id="place-pickup-point-hint">{placeCopy("pickupPointHint")}</p>
+                {MEETING_POINT_FIELDS.map(({ key, label, lang }) =>
+                  readOnly ? (
+                    <StaticField key={key} label={label()}>
+                      <span lang={lang}>{values.pickupPoint[key] === "" ? "—" : values.pickupPoint[key]}</span>
+                    </StaticField>
+                  ) : (
+                    <TextAreaField
+                      key={key}
+                      label={label()}
+                      lang={lang}
+                      rows={2}
+                      readOnly={busy}
+                      value={values.pickupPoint[key]}
+                      errors={form.errors(`pickupPoint.${key}`)}
+                      onChange={(event) => form.set({ pickupPoint: { ...values.pickupPoint, [key]: event.target.value } })}
+                      onBlur={() => form.touch(`pickupPoint.${key}`)}
+                    />
+                  ),
+                )}
+                {readOnly ? (
+                  <p>{placeCopy(values.pickupPointConfirmed ? "pickupPointConfirmedYes" : "pickupPointConfirmedNo")}</p>
+                ) : (
+                  <FieldSlot name="pickupPointConfirmed">
+                    <label className="choice">
+                      <input type="checkbox" checked={values.pickupPointConfirmed} disabled={busy} aria-describedby="place-pickup-point-hint" onChange={(event) => form.set({ pickupPointConfirmed: event.target.checked })} />
+                      <span className="choice__text">{placeCopy("pickupPointConfirmed")}</span>
+                    </label>
+                    {form.errors("pickupPointConfirmed").map((message) => (
+                      <p key={message} className="field__error" role="alert">
+                        {message}
+                      </p>
+                    ))}
+                  </FieldSlot>
                 )}
               </fieldset>
             </FieldSlot>

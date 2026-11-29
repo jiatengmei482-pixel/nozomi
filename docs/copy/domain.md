@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 832 条：写死 806 条，已走 key 26 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 834 条：写死 806 条，已走 key 28 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -31,7 +31,7 @@
 - [机场主数据的公开数据源（ourairports.ts）](#机场主数据的公开数据源ourairportsts)（18 条）
 - [运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）](#运营代客人改单改乘客邮箱要双人复核passenger-email-reviewts)（2 条）
 - [密码最小强度规则（password-policy.ts）](#密码最小强度规则password-policyts)（5 条）
-- [机场 / 航站楼的地址、集合地点说明（place-content-texts.ts）](#机场--航站楼的地址集合地点说明place-content-textsts)（11 条）
+- [机场 / 航站楼的地址、集合地点说明（place-content-texts.ts）](#机场--航站楼的地址集合地点说明place-content-textsts)（13 条）
 - [地点名称的匹配规则（place-match.ts）](#地点名称的匹配规则place-matchts)（15 条）
 - [价格表导入第 1 阶段（price-import.ts）](#价格表导入第-1-阶段price-importts)（53 条）
 - [价格表导入第 0 阶段（price-sheet.ts）](#价格表导入第-0-阶段price-sheetts)（229 条）
@@ -527,26 +527,26 @@
 | `master-data.39a52195` | 写死 | 格式应为 STN-国家码-序号，序号是 1 到 10 位大写字母或数字，例如 STN-JP-TOKYO | 文字 | [master-data.ts:190](../../packages/domain/src/master-data.ts#L190) |
 | `master-data.abf677df` | 写死 | 格式应为 POI-序号，序号是 1 到 12 位大写字母或数字，例如 POI-000123 | 文字 | [master-data.ts:194](../../packages/domain/src/master-data.ts#L194) |
 | `master-data.f5e75e1e` | 写死 | 格式应为上级编码加后缀，后缀是 1 到 6 位大写字母或数字，例如 {…}-{…} | 文字 | [master-data.ts:199](../../packages/domain/src/master-data.ts#L199) |
-| `master-data.50680b0b` | 写死 | 只有车站和地标有类型 | 错误提示 | [master-data.ts:290](../../packages/domain/src/master-data.ts#L290) |
-| `master-data.695391a7` | 写死 | 必填 | 错误提示 | [master-data.ts:292](../../packages/domain/src/master-data.ts#L292) |
-| `master-data.24f44214` | 写死 | 地标 | 错误提示 | [master-data.ts:295](../../packages/domain/src/master-data.ts#L295) |
-| `master-data.77d93075` | 写死 | {…}的类型只能是：{names} | 错误提示 | [master-data.ts:295](../../packages/domain/src/master-data.ts#L295) |
-| `master-data.bfef7cf4` | 写死 | 车站 | 错误提示 | [master-data.ts:295](../../packages/domain/src/master-data.ts#L295) |
-| `master-data.43d4bd25` | 写死 | 只有机场和航站楼有国际 / 国内属性 | 错误提示 | [master-data.ts:298](../../packages/domain/src/master-data.ts#L298) |
-| `master-data.66727411` | 写死 | 还没有指定所属城市，不能启用 | 文字 | [master-data.ts:308](../../packages/domain/src/master-data.ts#L308) |
-| `master-data.47b16c5c` | 写死 | 所属城市已停用，请先启用城市 | 文字 | [master-data.ts:309](../../packages/domain/src/master-data.ts#L309) |
-| `master-data.0c66f1d6` | 写死 | 上级地点已停用，请先启用上级地点 | 文字 | [master-data.ts:310](../../packages/domain/src/master-data.ts#L310) |
-| `master-data.bf95056f` | 写死 | 格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7 | 文字 | [master-data.ts:346](../../packages/domain/src/master-data.ts#L346) |
-| `master-data.0b6258c8` | 写死 | 编码末尾的座位数 {…} 和座位数 {seats} 不一致 | 文字 | [master-data.ts:347](../../packages/domain/src/master-data.ts#L347) |
-| `master-data.a8f8a97f` | 写死 | 编码里的 {…} 是「{…}」的缩写，和所选的等级「{…}」不一致（{…}的缩写是 {…}） | 文字 | [master-data.ts:352](../../packages/domain/src/master-data.ts#L352) |
-| `master-data.310d7003` | 写死 | 至少要有一个「人数 / 行李数」组合 | 错误提示 | [master-data.ts:366](../../packages/domain/src/master-data.ts#L366) |
-| `master-data.977cc55c` | 写死 | 组合最多 {MAX\_VEHICLE\_COMBOS} 个 | 错误提示 | [master-data.ts:367](../../packages/domain/src/master-data.ts#L367) |
-| `master-data.4e390663` | 写死 | 第 {…} 个组合 | 名称 | [master-data.ts:370](../../packages/domain/src/master-data.ts#L370) |
-| `master-data.a15962cb` | 写死 | {label}：人数必须是不小于 1 的整数 | 错误提示 | [master-data.ts:371](../../packages/domain/src/master-data.ts#L371) |
-| `master-data.f17adca4` | 写死 | {label}：人数 {passengers} 超过了座位数 {seats} | 错误提示 | [master-data.ts:372](../../packages/domain/src/master-data.ts#L372) |
-| `master-data.b4939b6e` | 写死 | {label}：行李数必须是 0 到 {MAX\_LUGGAGE} 的整数 | 错误提示 | [master-data.ts:374](../../packages/domain/src/master-data.ts#L374) |
-| `master-data.21319d69` | 写死 | {label}：和前面的组合重复 | 错误提示 | [master-data.ts:377](../../packages/domain/src/master-data.ts#L377) |
-| `master-data.88920c8e` | 写死 | 格式应为 ADD-代码，代码以大写字母开头，由大写字母、数字、下划线组成，例如 ADD-CHILD\_SEAT | 文字 | [master-data.ts:387](../../packages/domain/src/master-data.ts#L387) |
+| `master-data.50680b0b` | 写死 | 只有车站和地标有类型 | 错误提示 | [master-data.ts:308](../../packages/domain/src/master-data.ts#L308) |
+| `master-data.695391a7` | 写死 | 必填 | 错误提示 | [master-data.ts:310](../../packages/domain/src/master-data.ts#L310) |
+| `master-data.24f44214` | 写死 | 地标 | 错误提示 | [master-data.ts:313](../../packages/domain/src/master-data.ts#L313) |
+| `master-data.77d93075` | 写死 | {…}的类型只能是：{names} | 错误提示 | [master-data.ts:313](../../packages/domain/src/master-data.ts#L313) |
+| `master-data.bfef7cf4` | 写死 | 车站 | 错误提示 | [master-data.ts:313](../../packages/domain/src/master-data.ts#L313) |
+| `master-data.43d4bd25` | 写死 | 只有机场和航站楼有国际 / 国内属性 | 错误提示 | [master-data.ts:316](../../packages/domain/src/master-data.ts#L316) |
+| `master-data.66727411` | 写死 | 还没有指定所属城市，不能启用 | 文字 | [master-data.ts:328](../../packages/domain/src/master-data.ts#L328) |
+| `master-data.47b16c5c` | 写死 | 所属城市已停用，请先启用城市 | 文字 | [master-data.ts:329](../../packages/domain/src/master-data.ts#L329) |
+| `master-data.0c66f1d6` | 写死 | 上级地点已停用，请先启用上级地点 | 文字 | [master-data.ts:330](../../packages/domain/src/master-data.ts#L330) |
+| `master-data.bf95056f` | 写死 | 格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7 | 文字 | [master-data.ts:366](../../packages/domain/src/master-data.ts#L366) |
+| `master-data.0b6258c8` | 写死 | 编码末尾的座位数 {…} 和座位数 {seats} 不一致 | 文字 | [master-data.ts:367](../../packages/domain/src/master-data.ts#L367) |
+| `master-data.a8f8a97f` | 写死 | 编码里的 {…} 是「{…}」的缩写，和所选的等级「{…}」不一致（{…}的缩写是 {…}） | 文字 | [master-data.ts:372](../../packages/domain/src/master-data.ts#L372) |
+| `master-data.310d7003` | 写死 | 至少要有一个「人数 / 行李数」组合 | 错误提示 | [master-data.ts:386](../../packages/domain/src/master-data.ts#L386) |
+| `master-data.977cc55c` | 写死 | 组合最多 {MAX\_VEHICLE\_COMBOS} 个 | 错误提示 | [master-data.ts:387](../../packages/domain/src/master-data.ts#L387) |
+| `master-data.4e390663` | 写死 | 第 {…} 个组合 | 名称 | [master-data.ts:390](../../packages/domain/src/master-data.ts#L390) |
+| `master-data.a15962cb` | 写死 | {label}：人数必须是不小于 1 的整数 | 错误提示 | [master-data.ts:391](../../packages/domain/src/master-data.ts#L391) |
+| `master-data.f17adca4` | 写死 | {label}：人数 {passengers} 超过了座位数 {seats} | 错误提示 | [master-data.ts:392](../../packages/domain/src/master-data.ts#L392) |
+| `master-data.b4939b6e` | 写死 | {label}：行李数必须是 0 到 {MAX\_LUGGAGE} 的整数 | 错误提示 | [master-data.ts:394](../../packages/domain/src/master-data.ts#L394) |
+| `master-data.21319d69` | 写死 | {label}：和前面的组合重复 | 错误提示 | [master-data.ts:397](../../packages/domain/src/master-data.ts#L397) |
+| `master-data.88920c8e` | 写死 | 格式应为 ADD-代码，代码以大写字母开头，由大写字母、数字、下划线组成，例如 ADD-CHILD\_SEAT | 文字 | [master-data.ts:407](../../packages/domain/src/master-data.ts#L407) |
 
 ## 订单与付款（orders.ts）
 
@@ -619,17 +619,19 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `place-content.blank` | 已走 key | 不能只有空白或不可见字符 | 文字 | [place-content-texts.ts:21](../../packages/domain/src/place-content-texts.ts#L21) |
-| `place-content.untrimmed` | 已走 key | 首尾不能有空白 | 文字 | [place-content-texts.ts:22](../../packages/domain/src/place-content-texts.ts#L22) |
-| `place-content.tooLong` | 已走 key | 最多 {max} 个字 | 文字 | [place-content-texts.ts:23](../../packages/domain/src/place-content-texts.ts#L23) |
-| `place-content.notObject` | 已走 key | 要是一个按语言分开的文字对象，例如 {"zh": "…"} | 文字 | [place-content-texts.ts:24](../../packages/domain/src/place-content-texts.ts#L24) |
-| `place-content.unknownLanguage` | 已走 key | 只支持这些语言：{languages} | 文字 | [place-content-texts.ts:25](../../packages/domain/src/place-content-texts.ts#L25) |
-| `place-content.noLanguage` | 已走 key | 至少填一种语言 | 文字 | [place-content-texts.ts:26](../../packages/domain/src/place-content-texts.ts#L26) |
-| `place-content.zhRequired` | 已走 key | 中文必填 | 提示 | [place-content-texts.ts:27](../../packages/domain/src/place-content-texts.ts#L27) |
-| `place-content.addressType` | 已走 key | 只有地标、机场和航站楼有地址 | 文字 | [place-content-texts.ts:28](../../packages/domain/src/place-content-texts.ts#L28) |
-| `place-content.meetingPointType` | 已走 key | 只有机场和航站楼有集合地点说明 | 文字 | [place-content-texts.ts:29](../../packages/domain/src/place-content-texts.ts#L29) |
-| `place-content.terminalImportRunning` | 已走 key | 另一个航站楼核对表导入正在运行。数据库没有任何变化，请等它结束后再试 | 文字 | [place-content-texts.ts:30](../../packages/domain/src/place-content-texts.ts#L30) |
-| `place-content.terminalImportCodeConflict` | 已走 key | 导入期间有人在后台新增了编码相同的航站楼。数据库没有任何变化，请再运行一次 | 文字 | [place-content-texts.ts:31](../../packages/domain/src/place-content-texts.ts#L31) |
+| `place-content.blank` | 已走 key | 不能只有空白或不可见字符 | 文字 | [place-content-texts.ts:23](../../packages/domain/src/place-content-texts.ts#L23) |
+| `place-content.untrimmed` | 已走 key | 首尾不能有空白 | 文字 | [place-content-texts.ts:24](../../packages/domain/src/place-content-texts.ts#L24) |
+| `place-content.tooLong` | 已走 key | 最多 {max} 个字 | 文字 | [place-content-texts.ts:25](../../packages/domain/src/place-content-texts.ts#L25) |
+| `place-content.notObject` | 已走 key | 要是一个按语言分开的文字对象，例如 {"zh": "…"} | 文字 | [place-content-texts.ts:26](../../packages/domain/src/place-content-texts.ts#L26) |
+| `place-content.unknownLanguage` | 已走 key | 只支持这些语言：{languages} | 文字 | [place-content-texts.ts:27](../../packages/domain/src/place-content-texts.ts#L27) |
+| `place-content.noLanguage` | 已走 key | 至少填一种语言 | 文字 | [place-content-texts.ts:28](../../packages/domain/src/place-content-texts.ts#L28) |
+| `place-content.zhRequired` | 已走 key | 中文必填 | 提示 | [place-content-texts.ts:29](../../packages/domain/src/place-content-texts.ts#L29) |
+| `place-content.addressType` | 已走 key | 只有地标、机场和航站楼有地址 | 文字 | [place-content-texts.ts:30](../../packages/domain/src/place-content-texts.ts#L30) |
+| `place-content.meetingPointType` | 已走 key | 只有机场和航站楼有集合地点说明 | 文字 | [place-content-texts.ts:31](../../packages/domain/src/place-content-texts.ts#L31) |
+| `place-content.pickupPointType` | 已走 key | 只有机场和航站楼有车辆乘车处说明 | 文字 | [place-content-texts.ts:32](../../packages/domain/src/place-content-texts.ts#L32) |
+| `place-content.pickupPointConfirmedEmpty` | 已走 key | 还没有填车辆乘车处说明，不能标为已确认 | 空状态 | [place-content-texts.ts:33](../../packages/domain/src/place-content-texts.ts#L33) |
+| `place-content.terminalImportRunning` | 已走 key | 另一个航站楼核对表导入正在运行。数据库没有任何变化，请等它结束后再试 | 文字 | [place-content-texts.ts:34](../../packages/domain/src/place-content-texts.ts#L34) |
+| `place-content.terminalImportCodeConflict` | 已走 key | 导入期间有人在后台新增了编码相同的航站楼。数据库没有任何变化，请再运行一次 | 文字 | [place-content-texts.ts:35](../../packages/domain/src/place-content-texts.ts#L35) |
 
 ## 地点名称的匹配规则（place-match.ts）
 
