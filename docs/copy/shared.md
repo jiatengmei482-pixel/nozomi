@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1918 条：写死 1599 条，已走 key 319 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1922 条：写死 1599 条，已走 key 323 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -51,7 +51,7 @@
 - [distance.ts](#distancets)（2 条）
 - [把一次失败的请求变成给用户看的话（failure.ts）](#把一次失败的请求变成给用户看的话failurets)（5 条）
 - [免费等待按航班定（free-wait-display.ts）](#免费等待按航班定free-wait-displayts)（24 条）
-- [运营后台「功能区域」（functional-area-texts.ts）](#运营后台功能区域functional-area-textsts)（55 条）
+- [运营后台「功能区域」（functional-area-texts.ts）](#运营后台功能区域functional-area-textsts)（59 条）
 - [汇率页、首页的显示规则（fx-display.ts）](#汇率页首页的显示规则fx-displayts)（35 条）
 - [库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）](#库存日历每一格的话改一天和批量设置的表单导入页的文字inventory-formts)（74 条）
 - [包车行程地图和编号（itinerary-texts.ts）](#包车行程地图和编号itinerary-textsts)（54 条）
@@ -1251,61 +1251,65 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `functional-area.title` | 已走 key | 功能区域 | 标题 | [functional-area-texts.ts:63](../../apps/web/src/lib/functional-area-texts.ts#L63) |
-| `functional-area.intro` | 已走 key | 在地图上画出航站楼、上车区等区域，起名、选类型后保存。现在只画和存，还不用于报价、订单和地址搜索；机场的 3 公里覆盖规则不变。 | 说明 | [functional-area-texts.ts:64](../../apps/web/src/lib/functional-area-texts.ts#L64) |
-| `functional-area.newButton` | 已走 key | 新建功能区域 | 按钮 | [functional-area-texts.ts:65](../../apps/web/src/lib/functional-area-texts.ts#L65) |
-| `functional-area.colName` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:66](../../apps/web/src/lib/functional-area-texts.ts#L66) |
-| `functional-area.colKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:67](../../apps/web/src/lib/functional-area-texts.ts#L67) |
-| `functional-area.colStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:68](../../apps/web/src/lib/functional-area-texts.ts#L68) |
-| `functional-area.colUpdated` | 已走 key | 最近修改 | 文字 | [functional-area-texts.ts:69](../../apps/web/src/lib/functional-area-texts.ts#L69) |
-| `functional-area.colPoints` | 已走 key | 顶点 | 文字 | [functional-area-texts.ts:70](../../apps/web/src/lib/functional-area-texts.ts#L70) |
-| `functional-area.statusActive` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:71](../../apps/web/src/lib/functional-area-texts.ts#L71) |
-| `functional-area.statusDisabled` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:72](../../apps/web/src/lib/functional-area-texts.ts#L72) |
-| `functional-area.filterStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:73](../../apps/web/src/lib/functional-area-texts.ts#L73) |
-| `functional-area.filterKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:74](../../apps/web/src/lib/functional-area-texts.ts#L74) |
-| `functional-area.filterAll` | 已走 key | 全部 | 文字 | [functional-area-texts.ts:75](../../apps/web/src/lib/functional-area-texts.ts#L75) |
-| `functional-area.searchLabel` | 已走 key | 按名称搜索 | 名称 | [functional-area-texts.ts:76](../../apps/web/src/lib/functional-area-texts.ts#L76) |
-| `functional-area.emptyTitle` | 已走 key | 还没有功能区域 | 标题 | [functional-area-texts.ts:77](../../apps/web/src/lib/functional-area-texts.ts#L77) |
-| `functional-area.emptyDescription` | 已走 key | 点「新建功能区域」，在地图上画出第一块。 | 说明 | [functional-area-texts.ts:78](../../apps/web/src/lib/functional-area-texts.ts#L78) |
-| `functional-area.noMatchTitle` | 已走 key | 没有符合条件的功能区域 | 标题 | [functional-area-texts.ts:79](../../apps/web/src/lib/functional-area-texts.ts#L79) |
-| `functional-area.noMatchDescription` | 已走 key | 换个条件试试，或清空筛选。 | 说明 | [functional-area-texts.ts:80](../../apps/web/src/lib/functional-area-texts.ts#L80) |
-| `functional-area.truncated` | 已走 key | 超过 500 个，只列出了最近修改的 500 个。 | 文字 | [functional-area-texts.ts:81](../../apps/web/src/lib/functional-area-texts.ts#L81) |
-| `functional-area.noPermissionTitle` | 已走 key | 你没有权限查看这里 | 标题 | [functional-area-texts.ts:82](../../apps/web/src/lib/functional-area-texts.ts#L82) |
-| `functional-area.noPermissionDescription` | 已走 key | 需要的话，请联系管理员开通「主数据 · 查看」。 | 说明 | [functional-area-texts.ts:83](../../apps/web/src/lib/functional-area-texts.ts#L83) |
-| `functional-area.newTitle` | 已走 key | 新建功能区域 | 标题 | [functional-area-texts.ts:84](../../apps/web/src/lib/functional-area-texts.ts#L84) |
-| `functional-area.editTitle` | 已走 key | 编辑功能区域 | 标题 | [functional-area-texts.ts:85](../../apps/web/src/lib/functional-area-texts.ts#L85) |
-| `functional-area.nameLabel` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:86](../../apps/web/src/lib/functional-area-texts.ts#L86) |
-| `functional-area.kindLabel` | 已走 key | 类型 | 名称 | [functional-area-texts.ts:87](../../apps/web/src/lib/functional-area-texts.ts#L87) |
-| `functional-area.shapeTitle` | 已走 key | 图形 | 标题 | [functional-area-texts.ts:88](../../apps/web/src/lib/functional-area-texts.ts#L88) |
-| `functional-area.drawButton` | 已走 key | 画多边形 | 按钮 | [functional-area-texts.ts:89](../../apps/web/src/lib/functional-area-texts.ts#L89) |
-| `functional-area.redrawButton` | 已走 key | 清除重画 | 按钮 | [functional-area-texts.ts:90](../../apps/web/src/lib/functional-area-texts.ts#L90) |
-| `functional-area.undo` | 已走 key | 撤销 | 文字 | [functional-area-texts.ts:91](../../apps/web/src/lib/functional-area-texts.ts#L91) |
-| `functional-area.drawHint` | 已走 key | 点「画多边形」，在地图上依次点出各个角，最后点回第一个点完成；画好后可以拖动顶点调整。一个功能区域只有一块图形。 | 说明 | [functional-area-texts.ts:92](../../apps/web/src/lib/functional-area-texts.ts#L92) |
-| `functional-area.pasteLabel` | 已走 key | 或粘贴坐标（GeoJSON、WKT，或每行一个「纬度, 经度」） | 名称 | [functional-area-texts.ts:93](../../apps/web/src/lib/functional-area-texts.ts#L93) |
-| `functional-area.pasteButton` | 已走 key | 用这些坐标 | 按钮 | [functional-area-texts.ts:94](../../apps/web/src/lib/functional-area-texts.ts#L94) |
-| `functional-area.pasteFailed` | 已走 key | 没能读出多边形，请检查格式。 | 提示 | [functional-area-texts.ts:95](../../apps/web/src/lib/functional-area-texts.ts#L95) |
-| `functional-area.centerLabel` | 已走 key | 地图移到机场（三字码，如 NRT） | 名称 | [functional-area-texts.ts:96](../../apps/web/src/lib/functional-area-texts.ts#L96) |
-| `functional-area.centerButton` | 已走 key | 移过去 | 按钮 | [functional-area-texts.ts:97](../../apps/web/src/lib/functional-area-texts.ts#L97) |
-| `functional-area.centerNotFound` | 已走 key | 没有找到这个机场。 | 文字 | [functional-area-texts.ts:98](../../apps/web/src/lib/functional-area-texts.ts#L98) |
-| `functional-area.noTiles` | 已走 key | 这个环境没有配置地图底图，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:99](../../apps/web/src/lib/functional-area-texts.ts#L99) |
-| `functional-area.mapBroken` | 已走 key | 地图没有加载出来，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:100](../../apps/web/src/lib/functional-area-texts.ts#L100) |
-| `functional-area.mapLoading` | 已走 key | 正在加载地图… | 文字 | [functional-area-texts.ts:101](../../apps/web/src/lib/functional-area-texts.ts#L101) |
-| `functional-area.save` | 已走 key | 保存 | 文字 | [functional-area-texts.ts:102](../../apps/web/src/lib/functional-area-texts.ts#L102) |
-| `functional-area.saving` | 已走 key | 正在保存… | 文字 | [functional-area-texts.ts:103](../../apps/web/src/lib/functional-area-texts.ts#L103) |
-| `functional-area.saved` | 已走 key | 已保存 | 文字 | [functional-area-texts.ts:104](../../apps/web/src/lib/functional-area-texts.ts#L104) |
-| `functional-area.created` | 已走 key | 已新建 | 文字 | [functional-area-texts.ts:105](../../apps/web/src/lib/functional-area-texts.ts#L105) |
-| `functional-area.disable` | 已走 key | 停用 | 文字 | [functional-area-texts.ts:106](../../apps/web/src/lib/functional-area-texts.ts#L106) |
-| `functional-area.enable` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:107](../../apps/web/src/lib/functional-area-texts.ts#L107) |
-| `functional-area.disabledDone` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:108](../../apps/web/src/lib/functional-area-texts.ts#L108) |
-| `functional-area.enabledDone` | 已走 key | 已启用 | 文字 | [functional-area-texts.ts:109](../../apps/web/src/lib/functional-area-texts.ts#L109) |
-| `functional-area.needShape` | 已走 key | 请先画出图形。 | 文字 | [functional-area-texts.ts:110](../../apps/web/src/lib/functional-area-texts.ts#L110) |
-| `functional-area.conflict` | 已走 key | 别人刚改过这个区域，请刷新页面后再改。 | 文字 | [functional-area-texts.ts:111](../../apps/web/src/lib/functional-area-texts.ts#L111) |
-| `functional-area.notFoundTitle` | 已走 key | 这个功能区域不存在 | 标题 | [functional-area-texts.ts:112](../../apps/web/src/lib/functional-area-texts.ts#L112) |
-| `functional-area.back` | 已走 key | 返回列表 | 文字 | [functional-area-texts.ts:113](../../apps/web/src/lib/functional-area-texts.ts#L113) |
-| `functional-area.readonlyHint` | 已走 key | 你只有查看权限，不能修改。 | 说明 | [functional-area-texts.ts:114](../../apps/web/src/lib/functional-area-texts.ts#L114) |
-| `functional-area.points` | 已走 key | {count} 个点 | 文字 | [functional-area-texts.ts:115](../../apps/web/src/lib/functional-area-texts.ts#L115) |
-| `functional-area.masterTrail` | 已走 key | 主数据 | 文字 | [functional-area-texts.ts:116](../../apps/web/src/lib/functional-area-texts.ts#L116) |
-| `functional-area.lastEdited` | 已走 key | 最近由 {name} 修改于 {at} | 文字 | [functional-area-texts.ts:117](../../apps/web/src/lib/functional-area-texts.ts#L117) |
+| `functional-area.title` | 已走 key | 功能区域 | 标题 | [functional-area-texts.ts:67](../../apps/web/src/lib/functional-area-texts.ts#L67) |
+| `functional-area.intro` | 已走 key | 在地图上画出航站楼、上车区等区域，起名、选类型后保存。现在只画和存，还不用于报价、订单和地址搜索；机场的 3 公里覆盖规则不变。 | 说明 | [functional-area-texts.ts:68](../../apps/web/src/lib/functional-area-texts.ts#L68) |
+| `functional-area.newButton` | 已走 key | 新建功能区域 | 按钮 | [functional-area-texts.ts:69](../../apps/web/src/lib/functional-area-texts.ts#L69) |
+| `functional-area.colName` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:70](../../apps/web/src/lib/functional-area-texts.ts#L70) |
+| `functional-area.colKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:71](../../apps/web/src/lib/functional-area-texts.ts#L71) |
+| `functional-area.colStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:72](../../apps/web/src/lib/functional-area-texts.ts#L72) |
+| `functional-area.colUpdated` | 已走 key | 最近修改 | 文字 | [functional-area-texts.ts:73](../../apps/web/src/lib/functional-area-texts.ts#L73) |
+| `functional-area.colPoints` | 已走 key | 顶点 | 文字 | [functional-area-texts.ts:74](../../apps/web/src/lib/functional-area-texts.ts#L74) |
+| `functional-area.statusActive` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:75](../../apps/web/src/lib/functional-area-texts.ts#L75) |
+| `functional-area.statusDisabled` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:76](../../apps/web/src/lib/functional-area-texts.ts#L76) |
+| `functional-area.filterStatus` | 已走 key | 状态 | 文字 | [functional-area-texts.ts:77](../../apps/web/src/lib/functional-area-texts.ts#L77) |
+| `functional-area.filterKind` | 已走 key | 类型 | 文字 | [functional-area-texts.ts:78](../../apps/web/src/lib/functional-area-texts.ts#L78) |
+| `functional-area.filterAll` | 已走 key | 全部 | 文字 | [functional-area-texts.ts:79](../../apps/web/src/lib/functional-area-texts.ts#L79) |
+| `functional-area.searchLabel` | 已走 key | 按名称搜索 | 名称 | [functional-area-texts.ts:80](../../apps/web/src/lib/functional-area-texts.ts#L80) |
+| `functional-area.emptyTitle` | 已走 key | 还没有功能区域 | 标题 | [functional-area-texts.ts:81](../../apps/web/src/lib/functional-area-texts.ts#L81) |
+| `functional-area.emptyDescription` | 已走 key | 点「新建功能区域」，在地图上画出第一块。 | 说明 | [functional-area-texts.ts:82](../../apps/web/src/lib/functional-area-texts.ts#L82) |
+| `functional-area.noMatchTitle` | 已走 key | 没有符合条件的功能区域 | 标题 | [functional-area-texts.ts:83](../../apps/web/src/lib/functional-area-texts.ts#L83) |
+| `functional-area.noMatchDescription` | 已走 key | 换个条件试试，或清空筛选。 | 说明 | [functional-area-texts.ts:84](../../apps/web/src/lib/functional-area-texts.ts#L84) |
+| `functional-area.truncated` | 已走 key | 超过 500 个，只列出了最近修改的 500 个。 | 文字 | [functional-area-texts.ts:85](../../apps/web/src/lib/functional-area-texts.ts#L85) |
+| `functional-area.noPermissionTitle` | 已走 key | 你没有权限查看这里 | 标题 | [functional-area-texts.ts:86](../../apps/web/src/lib/functional-area-texts.ts#L86) |
+| `functional-area.noPermissionDescription` | 已走 key | 需要的话，请联系管理员开通「主数据 · 查看」。 | 说明 | [functional-area-texts.ts:87](../../apps/web/src/lib/functional-area-texts.ts#L87) |
+| `functional-area.newTitle` | 已走 key | 新建功能区域 | 标题 | [functional-area-texts.ts:88](../../apps/web/src/lib/functional-area-texts.ts#L88) |
+| `functional-area.editTitle` | 已走 key | 编辑功能区域 | 标题 | [functional-area-texts.ts:89](../../apps/web/src/lib/functional-area-texts.ts#L89) |
+| `functional-area.nameLabel` | 已走 key | 名称 | 名称 | [functional-area-texts.ts:90](../../apps/web/src/lib/functional-area-texts.ts#L90) |
+| `functional-area.kindLabel` | 已走 key | 类型 | 名称 | [functional-area-texts.ts:91](../../apps/web/src/lib/functional-area-texts.ts#L91) |
+| `functional-area.shapeTitle` | 已走 key | 图形 | 标题 | [functional-area-texts.ts:92](../../apps/web/src/lib/functional-area-texts.ts#L92) |
+| `functional-area.drawButton` | 已走 key | 画多边形 | 按钮 | [functional-area-texts.ts:93](../../apps/web/src/lib/functional-area-texts.ts#L93) |
+| `functional-area.redrawButton` | 已走 key | 清除重画 | 按钮 | [functional-area-texts.ts:94](../../apps/web/src/lib/functional-area-texts.ts#L94) |
+| `functional-area.undo` | 已走 key | 撤销 | 文字 | [functional-area-texts.ts:95](../../apps/web/src/lib/functional-area-texts.ts#L95) |
+| `functional-area.drawHint` | 已走 key | 点「画多边形」，在地图上依次点出各个角，最后点回第一个点完成；画好后可以拖动顶点调整。一个功能区域只有一块图形。 | 说明 | [functional-area-texts.ts:96](../../apps/web/src/lib/functional-area-texts.ts#L96) |
+| `functional-area.pasteLabel` | 已走 key | 或粘贴坐标（GeoJSON、WKT，或每行一个「纬度, 经度」） | 名称 | [functional-area-texts.ts:97](../../apps/web/src/lib/functional-area-texts.ts#L97) |
+| `functional-area.pasteButton` | 已走 key | 用这些坐标 | 按钮 | [functional-area-texts.ts:98](../../apps/web/src/lib/functional-area-texts.ts#L98) |
+| `functional-area.pasteFailed` | 已走 key | 没能读出多边形，请检查格式。 | 提示 | [functional-area-texts.ts:99](../../apps/web/src/lib/functional-area-texts.ts#L99) |
+| `functional-area.centerLabel` | 已走 key | 地图移到机场（三字码，如 NRT） | 名称 | [functional-area-texts.ts:100](../../apps/web/src/lib/functional-area-texts.ts#L100) |
+| `functional-area.centerButton` | 已走 key | 移过去 | 按钮 | [functional-area-texts.ts:101](../../apps/web/src/lib/functional-area-texts.ts#L101) |
+| `functional-area.centerNotFound` | 已走 key | 没有找到这个机场。 | 文字 | [functional-area-texts.ts:102](../../apps/web/src/lib/functional-area-texts.ts#L102) |
+| `functional-area.noTiles` | 已走 key | 这个环境没有配置地图底图，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:103](../../apps/web/src/lib/functional-area-texts.ts#L103) |
+| `functional-area.mapBroken` | 已走 key | 地图没有加载出来，可以用下面的粘贴坐标。 | 文字 | [functional-area-texts.ts:104](../../apps/web/src/lib/functional-area-texts.ts#L104) |
+| `functional-area.mapLoading` | 已走 key | 正在加载地图… | 文字 | [functional-area-texts.ts:105](../../apps/web/src/lib/functional-area-texts.ts#L105) |
+| `functional-area.save` | 已走 key | 保存 | 文字 | [functional-area-texts.ts:106](../../apps/web/src/lib/functional-area-texts.ts#L106) |
+| `functional-area.saving` | 已走 key | 正在保存… | 文字 | [functional-area-texts.ts:107](../../apps/web/src/lib/functional-area-texts.ts#L107) |
+| `functional-area.saved` | 已走 key | 已保存 | 文字 | [functional-area-texts.ts:108](../../apps/web/src/lib/functional-area-texts.ts#L108) |
+| `functional-area.created` | 已走 key | 已新建 | 文字 | [functional-area-texts.ts:109](../../apps/web/src/lib/functional-area-texts.ts#L109) |
+| `functional-area.disable` | 已走 key | 停用 | 文字 | [functional-area-texts.ts:110](../../apps/web/src/lib/functional-area-texts.ts#L110) |
+| `functional-area.enable` | 已走 key | 启用 | 文字 | [functional-area-texts.ts:111](../../apps/web/src/lib/functional-area-texts.ts#L111) |
+| `functional-area.disabledDone` | 已走 key | 已停用 | 文字 | [functional-area-texts.ts:112](../../apps/web/src/lib/functional-area-texts.ts#L112) |
+| `functional-area.enabledDone` | 已走 key | 已启用 | 文字 | [functional-area-texts.ts:113](../../apps/web/src/lib/functional-area-texts.ts#L113) |
+| `functional-area.needShape` | 已走 key | 请先画出图形。 | 文字 | [functional-area-texts.ts:114](../../apps/web/src/lib/functional-area-texts.ts#L114) |
+| `functional-area.conflict` | 已走 key | 别人刚改过这个区域，请刷新页面后再改。 | 文字 | [functional-area-texts.ts:115](../../apps/web/src/lib/functional-area-texts.ts#L115) |
+| `functional-area.notFoundTitle` | 已走 key | 这个功能区域不存在 | 标题 | [functional-area-texts.ts:116](../../apps/web/src/lib/functional-area-texts.ts#L116) |
+| `functional-area.back` | 已走 key | 返回列表 | 文字 | [functional-area-texts.ts:117](../../apps/web/src/lib/functional-area-texts.ts#L117) |
+| `functional-area.readonlyHint` | 已走 key | 你只有查看权限，不能修改。 | 说明 | [functional-area-texts.ts:118](../../apps/web/src/lib/functional-area-texts.ts#L118) |
+| `functional-area.points` | 已走 key | {count} 个点 | 文字 | [functional-area-texts.ts:119](../../apps/web/src/lib/functional-area-texts.ts#L119) |
+| `functional-area.masterTrail` | 已走 key | 主数据 | 文字 | [functional-area-texts.ts:120](../../apps/web/src/lib/functional-area-texts.ts#L120) |
+| `functional-area.lastEdited` | 已走 key | 最近由 {name} 修改于 {at} | 文字 | [functional-area-texts.ts:121](../../apps/web/src/lib/functional-area-texts.ts#L121) |
+| `functional-area.auditCreate` | 已走 key | 新建功能区域 | 文字 | [functional-area-texts.ts:122](../../apps/web/src/lib/functional-area-texts.ts#L122) |
+| `functional-area.auditUpdate` | 已走 key | 修改功能区域（名称、类型、图形） | 文字 | [functional-area-texts.ts:123](../../apps/web/src/lib/functional-area-texts.ts#L123) |
+| `functional-area.auditDisable` | 已走 key | 停用功能区域 | 文字 | [functional-area-texts.ts:124](../../apps/web/src/lib/functional-area-texts.ts#L124) |
+| `functional-area.auditEnable` | 已走 key | 启用功能区域 | 文字 | [functional-area-texts.ts:125](../../apps/web/src/lib/functional-area-texts.ts#L125) |
 
 ## 汇率页、首页的显示规则（fx-display.ts）
 

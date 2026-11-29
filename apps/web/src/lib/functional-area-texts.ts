@@ -57,7 +57,11 @@ export type FunctionalAreaTextKey =
   | "readonlyHint"
   | "points"
   | "masterTrail"
-  | "lastEdited";
+  | "lastEdited"
+  | "auditCreate"
+  | "auditUpdate"
+  | "auditDisable"
+  | "auditEnable";
 
 const ZH: Readonly<Record<FunctionalAreaTextKey, string>> = {
   title: "功能区域",
@@ -115,6 +119,10 @@ const ZH: Readonly<Record<FunctionalAreaTextKey, string>> = {
   points: "{count} 个点",
   masterTrail: "主数据",
   lastEdited: "最近由 {name} 修改于 {at}",
+  auditCreate: "新建功能区域",
+  auditUpdate: "修改功能区域（名称、类型、图形）",
+  auditDisable: "停用功能区域",
+  auditEnable: "启用功能区域",
 };
 
 export function functionalAreaText(key: FunctionalAreaTextKey, values: Readonly<Record<string, string | number>> = {}): string {
