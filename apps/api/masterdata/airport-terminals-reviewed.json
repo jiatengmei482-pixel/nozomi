@@ -151,6 +151,87 @@
           }
         }
       ]
+    },
+    {
+      "code": "KIX",
+      "country": "JP",
+      "address": {
+        "text": "〒549-0001 大阪府泉佐野市泉州空港北1",
+        "source": "关西机场官网 https://www.kansai-airport.or.jp/（监工 2026-11-29 打开原页核对）；同一地点另有田尻町的写法，按监工 2026-11-28 决定用泉佐野市"
+      },
+      "terminals": [
+        {
+          "suffix": "T1",
+          "names": {
+            "ja": "関西国際空港第1ターミナル",
+            "zh": "关西国际机场第 1 航站楼",
+            "en": "Kansai International Airport Terminal 1"
+          },
+          "lat": 34.4342,
+          "lng": 135.2451,
+          "coordSource": "维基数据 Q131761978（CC0）坐标",
+          "flightScope": "mixed",
+          "meetingPoint": {
+            "zh": "国际线到达层 1F：到机场的官方集合点（1F 国际线到达口前），司机举写有乘客姓名的接机牌等候。国内线：出 1F 南侧的国内线到达口后在出口外，司机举写有乘客姓名的接机牌等候。",
+            "source": "关西机场官网 https://www.kansai-airport.or.jp/cn/map/t1（监工 2026-11-29 打开原页核对）"
+          },
+          "pickupPoint": {
+            "zh": "1F 送迎车道（一般车辆）",
+            "source": "关西机场官网通知 https://www.kansai-airport.or.jp/notice/22376（1F 送迎车道 2026-07-18 恢复，停车超过 10 分钟收费）（监工 2026-11-29 打开原页核对）",
+            "confirmed": true
+          },
+          "sources": [
+            "关西机场官网 https://www.kansai-airport.or.jp/cn/map/t1"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ITM",
+      "country": "JP",
+      "address": {
+        "text": "〒560-0036 大阪府豊中市蛍池西町3-555",
+        "source": "大阪国际机场（伊丹）官网 https://www.osaka-airport.co.jp/（监工 2026-11-29 打开原页核对）"
+      },
+      "meetingPoint": {
+        "zh": "出您航空公司那一侧（北侧 JAL / 南侧 ANA）的到达口后在出口外，司机举写有乘客姓名的接机牌等候。",
+        "source": "大阪国际机场（伊丹）官网 https://www.osaka-airport.co.jp/en/service/information/info-center（监工 2026-11-29 打开原页核对）；官网文字没有写到达口楼层，楼层不写"
+      },
+      "terminals": []
+    },
+    {
+      "code": "NGO",
+      "country": "JP",
+      "address": {
+        "text": "〒479-0881 愛知県常滑市セントレア1-1",
+        "source": "中部国际机场官网 https://www.centrair.jp/（监工 2026-11-29 打开原页核对）（两个航站楼共用）"
+      },
+      "terminals": [
+        {
+          "suffix": "T1",
+          "names": {
+            "ja": "中部国際空港第1ターミナル",
+            "zh": "中部国际机场第 1 航站楼",
+            "en": "Chubu Centrair International Airport Terminal 1"
+          },
+          "lat": 34.859119,
+          "lng": 136.814688,
+          "coordSource": "维基数据 Q134436421（CC0）坐标",
+          "flightScope": "mixed",
+          "meetingPoint": {
+            "zh": "到达层 2F（国际线、国内线）：出到达口后在出口外，司机举写有乘客姓名的接机牌等候。",
+            "source": "中部国际机场官网 https://www.centrair.jp/en/flight/flow/t1-international-arrival.html；https://www.centrair.jp/en/flight/flow/t1-domestic-arrival.html（监工 2026-11-29 打开原页核对）"
+          },
+          "pickupPoint": {
+            "zh": "一般车辆在 P1 / P2 停车场接人（1F 车道只能下客）",
+            "source": "中部国际机场官网 https://www.centrair.jp/en/help/faq/access/1216674_2178.html",
+            "confirmed": false
+          },
+          "sources": [
+            "中部国际机场官网 https://www.centrair.jp/en/flight/seeingoff-meeting/index.html"
+          ]
+        }
+      ]
     }
   ]
 }
