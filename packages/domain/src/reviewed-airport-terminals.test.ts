@@ -131,16 +131,23 @@ test("读核对表：日本以外的机场不查邮编和日文", () => {
   assert.deepEqual(issues, []);
 });
 
-test("仓库里的核对表合格：羽田、成田各 3 个航站楼，集合地点都有中文", async () => {
+test("仓库里的核对表合格：羽田、成田各 3 个航站楼，关西、中部各 1 个，伊丹挂在机场上；集合地点都有中文", async () => {
   const raw = JSON.parse(await readFile(new URL("../../../apps/api/masterdata/airport-terminals-reviewed.json", import.meta.url), "utf8"));
   assert.equal(typeof raw.description, "string");
   const { entries, issues } = readReviewedAirportTerminals(raw);
   assert.deepEqual(issues, []);
   assert.deepEqual(
     entries.map((entry) => [entry.code, entry.terminals.map((terminal) => terminal.code)]),
-    [["HND", ["HND-T1", "HND-T2", "HND-T3"]], ["NRT", ["NRT-T1", "NRT-T2", "NRT-T3"]]],
+    [["HND", ["HND-T1", "HND-T2", "HND-T3"]], ["NRT", ["NRT-T1", "NRT-T2", "NRT-T3"]], ["KIX", ["KIX-T1"]], ["ITM", []], ["NGO", ["NGO-T1"]]],
   );
   for (const terminal of entries.flatMap((entry) => entry.terminals)) assert.ok(terminal.meetingPoint.text.zh?.includes("接机牌"), terminal.code);
+  const itm = entries.find((entry) => entry.code === "ITM");
+  assert.ok(itm?.meetingPoint?.text.zh?.includes("接机牌"), "单栋航站楼的伊丹：集合地点挂在机场上");
+  // 只有监工核对过的乘车处是已核实的（关西 T1）；中部 T1 先待确认
+  assert.deepEqual(
+    entries.flatMap((entry) => entry.terminals).flatMap((terminal) => (terminal.pickupPoint === null ? [] : [[terminal.code, terminal.pickupPoint.confirmed]])),
+    [["HND-T1", true], ["HND-T2", true], ["NRT-T3", true], ["KIX-T1", true], ["NGO-T1", false]],
+  );
 });
 
 test("读核对表：机场的地址还没核对的可以不写，计划里不填地址", () => {
