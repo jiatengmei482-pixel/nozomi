@@ -18,7 +18,7 @@ export interface HardcodedComparison {
 }
 
 /** 按 RFC 4180 读 CSV（逗号分隔、双引号包住、"" 表示一个引号、引号里可以换行），去掉开头的 BOM */
-function parseCsv(csv: string): string[][] {
+export function parseCsv(csv: string): string[][] {
   const source = csv.startsWith("﻿") ? csv.slice(1) : csv;
   const rows: string[][] = [];
   let row: string[] = [];

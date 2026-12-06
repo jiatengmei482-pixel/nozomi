@@ -341,21 +341,21 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `SiteLayout.c99bf8ba` | 写死 | 用车 | 正文 | [SiteLayout.tsx:76](../../apps/web/src/pages/book/SiteLayout.tsx#L76) |
-| `SiteLayout.571ff4c3` | 写死 | 官网 | 读屏说明 | [SiteLayout.tsx:81](../../apps/web/src/pages/book/SiteLayout.tsx#L81) |
-| `SiteLayout.1799f126` | 写死 | 预订用车 | 链接 | [SiteLayout.tsx:84](../../apps/web/src/pages/book/SiteLayout.tsx#L84) |
-| `SiteLayout.26e410b7` | 写死 | 查订单 | 链接 | [SiteLayout.tsx:87](../../apps/web/src/pages/book/SiteLayout.tsx#L87) |
-| `SiteLayout.1f3c87e1` | 写死 | 法律文案 | 读屏说明 | [SiteLayout.tsx:92](../../apps/web/src/pages/book/SiteLayout.tsx#L92) |
-| `SiteLayout.0adf9b13` | 写死 | 页面出了点问题 | 标题 | [SiteLayout.tsx:124](../../apps/web/src/pages/book/SiteLayout.tsx#L124) |
-| `SiteLayout.7041f03d` | 写死 | 请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。 | 说明 | [SiteLayout.tsx:125](../../apps/web/src/pages/book/SiteLayout.tsx#L125) |
-| `SiteLayout.282c9af8` | 写死 | 刷新页面 | 按钮 | [SiteLayout.tsx:129](../../apps/web/src/pages/book/SiteLayout.tsx#L129) |
-| `SiteLayout.d060a2cc` | 写死 | 打开页面 | 文字 | [SiteLayout.tsx:165](../../apps/web/src/pages/book/SiteLayout.tsx#L165) |
-| `SiteLayout.6df16a83` | 写死 | 官网暂未开放预订，请稍后再来。 | 提示 | [SiteLayout.tsx:178](../../apps/web/src/pages/book/SiteLayout.tsx#L178) |
-| `SiteLayout.ab7376b6` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。 | 提示 | [SiteLayout.tsx:179](../../apps/web/src/pages/book/SiteLayout.tsx#L179) |
-| `SiteLayout.2b196432` | 写死 | 操作太频繁了，请稍后再试。 | 提示 | [SiteLayout.tsx:180](../../apps/web/src/pages/book/SiteLayout.tsx#L180) |
-| `SiteLayout.37509fa2` | 写死 | 操作太频繁了，请 {…}后再试。 | 提示 | [SiteLayout.tsx:180](../../apps/web/src/pages/book/SiteLayout.tsx#L180) |
-| `SiteLayout.43c1dcf8` | 写死 | {…} 分钟 | 提示 | [SiteLayout.tsx:180](../../apps/web/src/pages/book/SiteLayout.tsx#L180) |
-| `SiteLayout.b44ed1e6` | 写死 | {retryAfterSeconds} 秒 | 提示 | [SiteLayout.tsx:180](../../apps/web/src/pages/book/SiteLayout.tsx#L180) |
+| `SiteLayout.c99bf8ba` | 写死 | 用车 | 正文 | [SiteLayout.tsx:77](../../apps/web/src/pages/book/SiteLayout.tsx#L77) |
+| `SiteLayout.571ff4c3` | 写死 | 官网 | 读屏说明 | [SiteLayout.tsx:82](../../apps/web/src/pages/book/SiteLayout.tsx#L82) |
+| `SiteLayout.1799f126` | 写死 | 预订用车 | 链接 | [SiteLayout.tsx:85](../../apps/web/src/pages/book/SiteLayout.tsx#L85) |
+| `SiteLayout.26e410b7` | 写死 | 查订单 | 链接 | [SiteLayout.tsx:88](../../apps/web/src/pages/book/SiteLayout.tsx#L88) |
+| `SiteLayout.1f3c87e1` | 写死 | 法律文案 | 读屏说明 | [SiteLayout.tsx:93](../../apps/web/src/pages/book/SiteLayout.tsx#L93) |
+| `SiteLayout.0adf9b13` | 写死 | 页面出了点问题 | 标题 | [SiteLayout.tsx:125](../../apps/web/src/pages/book/SiteLayout.tsx#L125) |
+| `SiteLayout.7041f03d` | 写死 | 请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。 | 说明 | [SiteLayout.tsx:126](../../apps/web/src/pages/book/SiteLayout.tsx#L126) |
+| `SiteLayout.282c9af8` | 写死 | 刷新页面 | 按钮 | [SiteLayout.tsx:130](../../apps/web/src/pages/book/SiteLayout.tsx#L130) |
+| `SiteLayout.d060a2cc` | 写死 | 打开页面 | 文字 | [SiteLayout.tsx:171](../../apps/web/src/pages/book/SiteLayout.tsx#L171) |
+| `SiteLayout.6df16a83` | 写死 | 官网暂未开放预订，请稍后再来。 | 提示 | [SiteLayout.tsx:184](../../apps/web/src/pages/book/SiteLayout.tsx#L184) |
+| `SiteLayout.ab7376b6` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。 | 提示 | [SiteLayout.tsx:185](../../apps/web/src/pages/book/SiteLayout.tsx#L185) |
+| `SiteLayout.2b196432` | 写死 | 操作太频繁了，请稍后再试。 | 提示 | [SiteLayout.tsx:186](../../apps/web/src/pages/book/SiteLayout.tsx#L186) |
+| `SiteLayout.37509fa2` | 写死 | 操作太频繁了，请 {…}后再试。 | 提示 | [SiteLayout.tsx:186](../../apps/web/src/pages/book/SiteLayout.tsx#L186) |
+| `SiteLayout.43c1dcf8` | 写死 | {…} 分钟 | 提示 | [SiteLayout.tsx:186](../../apps/web/src/pages/book/SiteLayout.tsx#L186) |
+| `SiteLayout.b44ed1e6` | 写死 | {retryAfterSeconds} 秒 | 提示 | [SiteLayout.tsx:186](../../apps/web/src/pages/book/SiteLayout.tsx#L186) |
 
 ## 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）
 
@@ -763,187 +763,187 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `OrderSections.c463ca2c` | 写死 | 机场 | 名称 | [OrderSections.tsx:94](../../apps/web/src/pages/book/OrderSections.tsx#L94) |
-| `OrderSections.1144d4fe` | 写死 | 这张订单现在不能付款了（可能已超过付款期限），订单状态马上会更新。 | 文字 | [OrderSections.tsx:117](../../apps/web/src/pages/book/OrderSections.tsx#L117) |
-| `OrderSections.a265b86c` | 写死 | 上次付款没有完成，请重新付款。 | 提示 | [OrderSections.tsx:119](../../apps/web/src/pages/book/OrderSections.tsx#L119) |
-| `OrderSections.3ee11aa4` | 写死 | 付款服务连接失败，这次付款可能没有提交。请检查网络后再点「付款」；同一张订单不会被扣两次。 | 文字 | [OrderSections.tsx:120](../../apps/web/src/pages/book/OrderSections.tsx#L120) |
-| `OrderSections.89215c41` | 写死 | 银行正在处理这笔付款，处理完订单会自动确认（通常几分钟内），页面会自动更新，请不要重复付款。 | 文字 | [OrderSections.tsx:123](../../apps/web/src/pages/book/OrderSections.tsx#L123) |
-| `OrderSections.fdea7a40` | 写死 | 付款成功，等待确认。订单通常几秒钟内确认，页面会自动更新，请不要重复付款。 | 文字 | [OrderSections.tsx:123](../../apps/web/src/pages/book/OrderSections.tsx#L123) |
-| `OrderSections.ccc3a38c` | 写死 | {head}确认比平时慢：您可以先关掉页面，稍后再打开这个链接查看；有疑问请联系客服。 | 文字 | [OrderSections.tsx:124](../../apps/web/src/pages/book/OrderSections.tsx#L124) |
-| `OrderSections.af35b579` | 写死 | 上次付款没有成功：{lastError} | 文字 | [OrderSections.tsx:218](../../apps/web/src/pages/book/OrderSections.tsx#L218) |
-| `OrderSections.94702b70` | 写死 | 付款组件加载失败，请检查网络后点「重新加载」。 | 文字 | [OrderSections.tsx:225](../../apps/web/src/pages/book/OrderSections.tsx#L225) |
-| `OrderSections.ce282679` | 写死 | 准备付款 | 文字 | [OrderSections.tsx:225](../../apps/web/src/pages/book/OrderSections.tsx#L225) |
-| `OrderSections.47ca8719` | 写死 | 付款没有完成。请稍后再试；多次失败请联系客服。 | 文字 | [OrderSections.tsx:283](../../apps/web/src/pages/book/OrderSections.tsx#L283) |
-| `OrderSections.56072186` | 写死 | 付款没有成功：{message} | 文字 | [OrderSections.tsx:283](../../apps/web/src/pages/book/OrderSections.tsx#L283) |
-| `OrderSections.bd72dc54` | 写死 | 请在当地时间 {due} 前付款，过时订单会自动取消。付款信息由 Stripe 处理，本站不保存卡号。 | 正文 | [OrderSections.tsx:297](../../apps/web/src/pages/book/OrderSections.tsx#L297) |
-| `OrderSections.35e165df` | 写死 | 正在加载付款组件 | 名称 | [OrderSections.tsx:301](../../apps/web/src/pages/book/OrderSections.tsx#L301) |
-| `OrderSections.a03e2791` | 写死 | 重新加载 | 按钮 | [OrderSections.tsx:302](../../apps/web/src/pages/book/OrderSections.tsx#L302) |
-| `OrderSections.fb9ac376` | 写死 | 确认付款 | 读屏说明 | [OrderSections.tsx:305](../../apps/web/src/pages/book/OrderSections.tsx#L305)、311 行 |
-| `OrderSections.d3d3f0e0` | 写死 | 确认付款 {…}？ | 正文 | [OrderSections.tsx:306](../../apps/web/src/pages/book/OrderSections.tsx#L306) |
-| `OrderSections.c4bc0138` | 写死 | 如果银行要求验证，会弹出银行的验证窗口，请按提示完成。 | 正文 | [OrderSections.tsx:307](../../apps/web/src/pages/book/OrderSections.tsx#L307) |
-| `OrderSections.6de825e1` | 写死 | 正在付款 | 文字 | [OrderSections.tsx:309](../../apps/web/src/pages/book/OrderSections.tsx#L309) |
-| `OrderSections.8e32606c` | 写死 | 返回 | 按钮 | [OrderSections.tsx:314](../../apps/web/src/pages/book/OrderSections.tsx#L314) |
-| `OrderSections.3e4c8896` | 写死 | 正在检查 | 文字 | [OrderSections.tsx:319](../../apps/web/src/pages/book/OrderSections.tsx#L319) |
-| `OrderSections.ddd43d4a` | 写死 | 付款 {…} | 按钮 | [OrderSections.tsx:320](../../apps/web/src/pages/book/OrderSections.tsx#L320) |
-| `OrderSections.1a7dee4c` | 写死 | 付款 | 标题 | [OrderSections.tsx:352](../../apps/web/src/pages/book/OrderSections.tsx#L352) |
-| `OrderSections.e7f4081c` | 写死 | 正在读取付款方式 | 名称 | [OrderSections.tsx:354](../../apps/web/src/pages/book/OrderSections.tsx#L354) |
-| `OrderSections.5a24acfd` | 写死 | 付款暂未开放：订单已为您保留到当地时间 {due}，到时没有付款会自动取消。付款开放后可以回到这个页面付款。 | 提示 | [OrderSections.tsx:357](../../apps/web/src/pages/book/OrderSections.tsx#L357) |
-| `OrderSections.4f9d24bd` | 写死 | 点对点 | 名称 | [OrderSections.tsx:372](../../apps/web/src/pages/book/OrderSections.tsx#L372) |
-| `OrderSections.3bc1336c` | 写死 | 包车 | 名称 | [OrderSections.tsx:373](../../apps/web/src/pages/book/OrderSections.tsx#L373) |
-| `OrderSections.7b8191a1` | 写死 | 下车地点 | 名称 | [OrderSections.tsx:373](../../apps/web/src/pages/book/OrderSections.tsx#L373) |
-| `OrderSections.b7336892` | 写死 | 上车地点 | 名称 | [OrderSections.tsx:373](../../apps/web/src/pages/book/OrderSections.tsx#L373) |
-| `OrderSections.2f5b77f5` | 写死 | 送机 | 名称 | [OrderSections.tsx:375](../../apps/web/src/pages/book/OrderSections.tsx#L375) |
-| `OrderSections.4bafdfdc` | 写死 | 接机 | 名称 | [OrderSections.tsx:375](../../apps/web/src/pages/book/OrderSections.tsx#L375) |
-| `OrderSections.008cef32` | 写死 | 行程 | 标题 | [OrderSections.tsx:386](../../apps/web/src/pages/book/OrderSections.tsx#L386) |
-| `OrderSections.4c188bdf` | 写死 | 经停点 | 名称 | [OrderSections.tsx:395](../../apps/web/src/pages/book/OrderSections.tsx#L395) |
-| `OrderSections.ecc98ba4` | 写死 | 包车行程 | 名称 | [OrderSections.tsx:396](../../apps/web/src/pages/book/OrderSections.tsx#L396) |
-| `OrderSections.87bc42c6` | 写死 | {…}（{…}当地时间） | 正文 | [OrderSections.tsx:401](../../apps/web/src/pages/book/OrderSections.tsx#L401) |
-| `OrderSections.0b0e3ce3` | 写死 | 航班号 | 名称 | [OrderSections.tsx:403](../../apps/web/src/pages/book/OrderSections.tsx#L403)、821、970 行 |
-| `OrderSections.f1a4c66e` | 写死 | 车型 | 名称 | [OrderSections.tsx:415](../../apps/web/src/pages/book/OrderSections.tsx#L415) |
-| `OrderSections.031dde21` | 写死 | 乘客 / 行李 | 名称 | [OrderSections.tsx:417](../../apps/web/src/pages/book/OrderSections.tsx#L417) |
-| `OrderSections.d23d41b9` | 写死 | {passengers} 人 / {luggage} 件 | 正文 | [OrderSections.tsx:418](../../apps/web/src/pages/book/OrderSections.tsx#L418) |
-| `OrderSections.5502f689` | 写死 | 预订人 | 名称 | [OrderSections.tsx:421](../../apps/web/src/pages/book/OrderSections.tsx#L421) |
-| `OrderSections.e62a0bac` | 写死 | 乘车人 | 名称 | [OrderSections.tsx:421](../../apps/web/src/pages/book/OrderSections.tsx#L421)、426 行 |
-| `OrderSections.04682a49` | 写死 | 乘车人手机号 | 名称 | [OrderSections.tsx:422](../../apps/web/src/pages/book/OrderSections.tsx#L422) |
-| `OrderSections.b58a31b9` | 写死 | 预订人手机号 | 名称 | [OrderSections.tsx:422](../../apps/web/src/pages/book/OrderSections.tsx#L422) |
-| `OrderSections.374031e9` | 写死 | 预订人邮箱 | 名称 | [OrderSections.tsx:423](../../apps/web/src/pages/book/OrderSections.tsx#L423) |
-| `OrderSections.6154dc2f` | 写死 | 乘车人邮箱 | 名称 | [OrderSections.tsx:423](../../apps/web/src/pages/book/OrderSections.tsx#L423) |
-| `OrderSections.6e56b055` | 写死 | 乘车人电话 / WhatsApp | 名称 | [OrderSections.tsx:427](../../apps/web/src/pages/book/OrderSections.tsx#L427) |
-| `OrderSections.afa4cce7` | 写死 | 举牌姓名 | 名称 | [OrderSections.tsx:428](../../apps/web/src/pages/book/OrderSections.tsx#L428) |
-| `OrderSections.22414b25` | 写死 | 备注 | 名称 | [OrderSections.tsx:429](../../apps/web/src/pages/book/OrderSections.tsx#L429)、821 行 |
-| `OrderSections.a9c7a311` | 写死 | 总价 | 名称 | [OrderSections.tsx:430](../../apps/web/src/pages/book/OrderSections.tsx#L430) |
-| `OrderSections.a1ea889f` | 写死 | 公里数 | 名称 | [OrderSections.tsx:436](../../apps/web/src/pages/book/OrderSections.tsx#L436) |
-| `OrderSections.c404e4c6` | 写死 | 费用说明 | 名称 | [OrderSections.tsx:437](../../apps/web/src/pages/book/OrderSections.tsx#L437) |
-| `OrderSections.664515ac` | 写死 | 免费等待 | 名称 | [OrderSections.tsx:438](../../apps/web/src/pages/book/OrderSections.tsx#L438) |
-| `OrderSections.95e87b03` | 写死 | 服务方 | 名称 | [OrderSections.tsx:439](../../apps/web/src/pages/book/OrderSections.tsx#L439) |
-| `OrderSections.cf518019` | 写死 | 订单进度 | 标题 | [OrderSections.tsx:447](../../apps/web/src/pages/book/OrderSections.tsx#L447) |
-| `OrderSections.30c6c4a4` | 写死 | 司机和车辆 | 标题 | [OrderSections.tsx:465](../../apps/web/src/pages/book/OrderSections.tsx#L465) |
-| `OrderSections.be2a4160` | 写死 | 司机 | 名称 | [OrderSections.tsx:469](../../apps/web/src/pages/book/OrderSections.tsx#L469) |
-| `OrderSections.78ae6bfa` | 写死 | 用车前 24 小时显示 | 正文 | [OrderSections.tsx:470](../../apps/web/src/pages/book/OrderSections.tsx#L470) |
-| `OrderSections.ab8c72ec` | 写死 | 司机电话 | 名称 | [OrderSections.tsx:470](../../apps/web/src/pages/book/OrderSections.tsx#L470) |
-| `OrderSections.8202a1ed` | 写死 | 车辆 | 名称 | [OrderSections.tsx:474](../../apps/web/src/pages/book/OrderSections.tsx#L474) |
-| `OrderSections.a7b806f5` | 写死 | 已确认落地，司机会按这个时间开始免费等待。 | 文字 | [OrderSections.tsx:497](../../apps/web/src/pages/book/OrderSections.tsx#L497) |
-| `OrderSections.40ccd5b6` | 写死 | 确认落地 | 文字 | [OrderSections.tsx:500](../../apps/web/src/pages/book/OrderSections.tsx#L500) |
-| `OrderSections.b51ba341` | 写死 | 离航班计划到达还早，落地后再点「我已落地」。 | 文字 | [OrderSections.tsx:500](../../apps/web/src/pages/book/OrderSections.tsx#L500) |
-| `OrderSections.604a07c0` | 写死 | 航班落地 | 标题 | [OrderSections.tsx:507](../../apps/web/src/pages/book/OrderSections.tsx#L507) |
-| `OrderSections.25654b8a` | 写死 | 计划到达：当地时间 {…} | 正文 | [OrderSections.tsx:509](../../apps/web/src/pages/book/OrderSections.tsx#L509) |
-| `OrderSections.874fdc09` | 写死 | 您已确认落地：当地时间 {…}。 | 正文 | [OrderSections.tsx:512](../../apps/web/src/pages/book/OrderSections.tsx#L512) |
-| `OrderSections.c5a32b70` | 写死 | 付款后，航班落地时可以在这里点「我已落地」。 | 正文 | [OrderSections.tsx:515](../../apps/web/src/pages/book/OrderSections.tsx#L515) |
-| `OrderSections.c21d7aab` | 写死 | 航班落地后请点「我已落地」，司机按这个时间开始免费等待。当地时间 {…} 起可以点。 | 正文 | [OrderSections.tsx:516](../../apps/web/src/pages/book/OrderSections.tsx#L516) |
-| `OrderSections.f10ffebd` | 写死 | 确认已落地 | 读屏说明 | [OrderSections.tsx:519](../../apps/web/src/pages/book/OrderSections.tsx#L519)、524 行 |
-| `OrderSections.9e9c55c5` | 写死 | 确认您的航班已经落地？时间按现在记录，提交后不能修改。 | 正文 | [OrderSections.tsx:520](../../apps/web/src/pages/book/OrderSections.tsx#L520) |
-| `OrderSections.efed6212` | 写死 | 正在提交 | 文字 | [OrderSections.tsx:522](../../apps/web/src/pages/book/OrderSections.tsx#L522)、617、1029 行 |
-| `OrderSections.f0aaed77` | 写死 | 还没有 | 按钮 | [OrderSections.tsx:527](../../apps/web/src/pages/book/OrderSections.tsx#L527) |
-| `OrderSections.8ebf57b0` | 写死 | 落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。 | 正文 | [OrderSections.tsx:532](../../apps/web/src/pages/book/OrderSections.tsx#L532) |
-| `OrderSections.75dd3eb9` | 写死 | 我已落地 | 按钮 | [OrderSections.tsx:536](../../apps/web/src/pages/book/OrderSections.tsx#L536) |
-| `OrderSections.16381122` | 写死 | 请写一下为什么有异议，如「司机没有等那么久」 | 提示 | [OrderSections.tsx:546](../../apps/web/src/pages/book/OrderSections.tsx#L546) |
-| `OrderSections.186e9e61` | 写死 | 异议已提交，这一项先不扣款，平台审核后会通知您。 | 文字 | [OrderSections.tsx:566](../../apps/web/src/pages/book/OrderSections.tsx#L566) |
-| `OrderSections.edac9183` | 写死 | 提交异议 | 文字 | [OrderSections.tsx:569](../../apps/web/src/pages/book/OrderSections.tsx#L569)、619 行 |
-| `OrderSections.657dcb72` | 写死 | 如果有异议，请在当地时间 {…} 前提出；没有异议到时会从下单时保存的银行卡扣款。 | 正文 | [OrderSections.tsx:582](../../apps/web/src/pages/book/OrderSections.tsx#L582) |
-| `OrderSections.7d07f280` | 写死 | 异议的理由 | 表单标签 | [OrderSections.tsx:590](../../apps/web/src/pages/book/OrderSections.tsx#L590) |
-| `OrderSections.70b533bb` | 写死 | 写清楚哪里不对，平台审核时会看。 | 正文 | [OrderSections.tsx:614](../../apps/web/src/pages/book/OrderSections.tsx#L614) |
-| `OrderSections.a3a2fe3f` | 写死 | 取消 | 按钮 | [OrderSections.tsx:622](../../apps/web/src/pages/book/OrderSections.tsx#L622)、1075 行 |
-| `OrderSections.f1213030` | 写死 | 提异议 | 按钮 | [OrderSections.tsx:628](../../apps/web/src/pages/book/OrderSections.tsx#L628) |
-| `OrderSections.c7ebc1ae` | 写死 | 服务后的费用 | 标题 | [OrderSections.tsx:637](../../apps/web/src/pages/book/OrderSections.tsx#L637) |
-| `OrderSections.1a1a95a3` | 写死 | 服务结束后，司机报了下面的费用（附凭证）。提交后 48 小时内可以提异议；有异议的先不扣款，由平台审核。 | 正文 | [OrderSections.tsx:638](../../apps/web/src/pages/book/OrderSections.tsx#L638) |
-| `OrderSections.88f4e335` | 写死 | 上车地址不能为空 | 提示 | [OrderSections.tsx:715](../../apps/web/src/pages/book/OrderSections.tsx#L715) |
-| `OrderSections.cc8dc91c` | 写死 | 下车地址不能为空 | 提示 | [OrderSections.tsx:719](../../apps/web/src/pages/book/OrderSections.tsx#L719) |
-| `OrderSections.0b1e1cb5` | 写死 | 人数填 1 以上的整数 | 提示 | [OrderSections.tsx:724](../../apps/web/src/pages/book/OrderSections.tsx#L724)、766、812 行 |
-| `OrderSections.6e8fd00e` | 写死 | 行李填 0 以上的整数 | 提示 | [OrderSections.tsx:728](../../apps/web/src/pages/book/OrderSections.tsx#L728)、767、813 行 |
-| `OrderSections.5ea5d4ea` | 写死 | 用车日期和时间写得不对 | 提示 | [OrderSections.tsx:733](../../apps/web/src/pages/book/OrderSections.tsx#L733) |
-| `OrderSections.6ea687d9` | 写死 | 请填写乘车人姓名 | 文字 | [OrderSections.tsx:754](../../apps/web/src/pages/book/OrderSections.tsx#L754)、805 行 |
-| `OrderSections.38874190` | 写死 | 请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000 | 文字 | [OrderSections.tsx:755](../../apps/web/src/pages/book/OrderSections.tsx#L755)、806 行 |
-| `OrderSections.a5c08609` | 写死 | 请填写正确的邮箱，如 name@example.com | 文字 | [OrderSections.tsx:756](../../apps/web/src/pages/book/OrderSections.tsx#L756)、807 行 |
-| `OrderSections.397abae2` | 写死 | 接机要填航班号，司机按航班落地时间等候 | 文字 | [OrderSections.tsx:758](../../apps/web/src/pages/book/OrderSections.tsx#L758)、808 行 |
-| `OrderSections.338379dd` | 写死 | 航班号的格式不对，如 NH211、MU523 | 文字 | [OrderSections.tsx:759](../../apps/web/src/pages/book/OrderSections.tsx#L759)、808 行 |
-| `OrderSections.346fda68` | 写死 | 请填写上车的地址或酒店名 | 文字 | [OrderSections.tsx:764](../../apps/web/src/pages/book/OrderSections.tsx#L764) |
-| `OrderSections.bb03d278` | 写死 | 请填写下车的地址或酒店名 | 文字 | [OrderSections.tsx:764](../../apps/web/src/pages/book/OrderSections.tsx#L764) |
-| `OrderSections.ead0fba5` | 写死 | 请选择日期 | 文字 | [OrderSections.tsx:769](../../apps/web/src/pages/book/OrderSections.tsx#L769) |
-| `OrderSections.e18bd36a` | 写死 | 请选择时间 | 文字 | [OrderSections.tsx:770](../../apps/web/src/pages/book/OrderSections.tsx#L770)、811 行 |
-| `OrderSections.1cd2d37b` | 写死 | 这个时间在当地不存在（夏令时调整），请换一个时间 | 文字 | [OrderSections.tsx:772](../../apps/web/src/pages/book/OrderSections.tsx#L772) |
-| `OrderSections.ca0d5f1c` | 写死 | 这个时间已经过了，请选一个以后的时间 | 文字 | [OrderSections.tsx:773](../../apps/web/src/pages/book/OrderSections.tsx#L773)、920 行 |
-| `OrderSections.17636b62` | 写死 | 太长了 | 文字 | [OrderSections.tsx:795](../../apps/web/src/pages/book/OrderSections.tsx#L795) |
-| `OrderSections.5e9aed90` | 写死 | 格式不对 | 文字 | [OrderSections.tsx:795](../../apps/web/src/pages/book/OrderSections.tsx#L795) |
-| `OrderSections.b2b444b3` | 写死 | 必填 | 文字 | [OrderSections.tsx:795](../../apps/web/src/pages/book/OrderSections.tsx#L795) |
-| `OrderSections.606e3f9d` | 写死 | 请填写{place}的地址或酒店名 | 提示 | [OrderSections.tsx:803](../../apps/web/src/pages/book/OrderSections.tsx#L803) |
-| `OrderSections.e6fd1a60` | 写死 | 地址太长了，最多 {addressMax} 个字，写酒店名或主要地址就可以 | 文字 | [OrderSections.tsx:803](../../apps/web/src/pages/book/OrderSections.tsx#L803) |
-| `OrderSections.b0c9f479` | 写死 | 姓名太长了，最多 {nameMax} 个字 | 文字 | [OrderSections.tsx:805](../../apps/web/src/pages/book/OrderSections.tsx#L805) |
-| `OrderSections.d4d8503b` | 写死 | 请填写带国家码的手机号，如 +81 90-1234-5678 | 提示 | [OrderSections.tsx:806](../../apps/web/src/pages/book/OrderSections.tsx#L806) |
-| `OrderSections.72faacfa` | 写死 | 请填写邮箱，如 name@example.com | 提示 | [OrderSections.tsx:807](../../apps/web/src/pages/book/OrderSections.tsx#L807) |
-| `OrderSections.9335f538` | 写死 | 邮箱太长了，最多 {emailMax} 个字符 | 文字 | [OrderSections.tsx:807](../../apps/web/src/pages/book/OrderSections.tsx#L807) |
-| `OrderSections.43f17569` | 写死 | 上车 | 文字 | [OrderSections.tsx:809](../../apps/web/src/pages/book/OrderSections.tsx#L809) |
-| `OrderSections.e91c65a3` | 写死 | 下车 | 文字 | [OrderSections.tsx:810](../../apps/web/src/pages/book/OrderSections.tsx#L810) |
-| `OrderSections.90831b97` | 写死 | 用车日期和时间写得不对，请重新选择 | 提示 | [OrderSections.tsx:811](../../apps/web/src/pages/book/OrderSections.tsx#L811) |
-| `OrderSections.13d395f0` | 写死 | 请填写人数 | 提示 | [OrderSections.tsx:812](../../apps/web/src/pages/book/OrderSections.tsx#L812) |
-| `OrderSections.53a00927` | 写死 | 备注太长了，最多 {notesMax} 个字，请删短一些 | 文字 | [OrderSections.tsx:814](../../apps/web/src/pages/book/OrderSections.tsx#L814) |
-| `OrderSections.4aae38d7` | 写死 | {…}没有通过检查，请检查后再提交 | 文字 | [OrderSections.tsx:818](../../apps/web/src/pages/book/OrderSections.tsx#L818) |
-| `OrderSections.14e3d53b` | 写死 | 手机号 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.1742c048` | 写死 | 人数 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821)、1001 行 |
-| `OrderSections.2bc3ad1a` | 写死 | 下车地址 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.3ce491b0` | 写死 | 上车地址 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.61302c23` | 写死 | 行李 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.8711ed6f` | 写死 | 航班类型 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.8e4cc590` | 写死 | 时间 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.e5294fb5` | 写死 | 邮箱 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821)、969 行 |
-| `OrderSections.e5585719` | 写死 | 日期 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.f61f02e7` | 写死 | 姓名 | 名称 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
-| `OrderSections.b28fa59a` | 写死 | 有几项没有填好，请看标红的地方。 | 文字 | [OrderSections.tsx:839](../../apps/web/src/pages/book/OrderSections.tsx#L839) |
-| `OrderSections.ae70f997` | 写死 | 没有改动。 | 文字 | [OrderSections.tsx:897](../../apps/web/src/pages/book/OrderSections.tsx#L897)、913 行 |
-| `OrderSections.4d22c637` | 写死 | 已修改。 | 文字 | [OrderSections.tsx:909](../../apps/web/src/pages/book/OrderSections.tsx#L909) |
-| `OrderSections.53bf1de2` | 写死 | 正在补收差价，稍后查看结果。 | 文字 | [OrderSections.tsx:909](../../apps/web/src/pages/book/OrderSections.tsx#L909) |
-| `OrderSections.e3d4ad75` | 写死 | 修改已提交，等服务方确认。确认之前原预约仍然有效，结果会发邮件告诉您，也会显示在这里。{…} | 文字 | [OrderSections.tsx:909](../../apps/web/src/pages/book/OrderSections.tsx#L909) |
-| `OrderSections.e9599a7c` | 写死 | 姓名、电话、邮箱、备注的修改已直接生效。 | 文字 | [OrderSections.tsx:909](../../apps/web/src/pages/book/OrderSections.tsx#L909) |
-| `OrderSections.837bc7bd` | 写死 | 订单刚刚有了变化，请刷新页面后再改一次。 | 文字 | [OrderSections.tsx:914](../../apps/web/src/pages/book/OrderSections.tsx#L914) |
-| `OrderSections.394dcf39` | 写死 | 上一次的修改还在等服务方确认。姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改，其他内容要等这次有结果。 | 文字 | [OrderSections.tsx:915](../../apps/web/src/pages/book/OrderSections.tsx#L915) |
-| `OrderSections.35b10142` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [OrderSections.tsx:929](../../apps/web/src/pages/book/OrderSections.tsx#L929) |
-| `OrderSections.d0fe4aff` | 写死 | 有几项没有通过检查，请看标红的地方。 | 文字 | [OrderSections.tsx:929](../../apps/web/src/pages/book/OrderSections.tsx#L929) |
-| `OrderSections.98977fe0` | 写死 | 改期后价格变高，补差价没有扣款成功，订单没有修改。可以换一个时间，或取消后重新预订。 | 文字 | [OrderSections.tsx:930](../../apps/web/src/pages/book/OrderSections.tsx#L930) |
-| `OrderSections.dca10002` | 写死 | 修改订单 | 文字 | [OrderSections.tsx:931](../../apps/web/src/pages/book/OrderSections.tsx#L931)、938、963 行 |
-| `OrderSections.2e159256` | 写死 | 修改待确认：服务方确认之前，原预约仍然有效，用车时间和其他内容都不变。姓名、电话、邮箱随时可以改，备注在免费取消期内可以改，其他内容要等这次有结果。 | 提示 | [OrderSections.tsx:940](../../apps/web/src/pages/book/OrderSections.tsx#L940) |
-| `OrderSections.05121723` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以按取消政策在下面取消。 | 提示 | [OrderSections.tsx:941](../../apps/web/src/pages/book/OrderSections.tsx#L941) |
-| `OrderSections.4924d700` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。 | 提示 | [OrderSections.tsx:941](../../apps/web/src/pages/book/OrderSections.tsx#L941) |
-| `OrderSections.c0c898ca` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以在下面免费取消。 | 提示 | [OrderSections.tsx:941](../../apps/web/src/pages/book/OrderSections.tsx#L941) |
-| `OrderSections.383473c3` | 写死 | 退还 | 正文 | [OrderSections.tsx:950](../../apps/web/src/pages/book/OrderSections.tsx#L950) |
-| `OrderSections.6e5ab0d2` | 写死 | 补收 | 正文 | [OrderSections.tsx:950](../../apps/web/src/pages/book/OrderSections.tsx#L950) |
-| `OrderSections.8348db0e` | 写死 | 乘车人、航班号随时可以改 | 正文 | [OrderSections.tsx:960](../../apps/web/src/pages/book/OrderSections.tsx#L960) |
-| `OrderSections.a00589ca` | 写死 | 乘车人随时可以改 | 正文 | [OrderSections.tsx:960](../../apps/web/src/pages/book/OrderSections.tsx#L960) |
-| `OrderSections.f71ed544` | 写死 | {…}；地址、备注、人数行李和用车时间在免费取消期内可以改，改时间会按新时间重新计价（多退少补）。换车型请取消后重新预订。 | 正文 | [OrderSections.tsx:960](../../apps/web/src/pages/book/OrderSections.tsx#L960) |
-| `OrderSections.49a502f4` | 写死 | 乘车人姓名 | 名称 | [OrderSections.tsx:967](../../apps/web/src/pages/book/OrderSections.tsx#L967) |
-| `OrderSections.7df9ce0a` | 写死 | 手机号（含国家码） | 名称 | [OrderSections.tsx:968](../../apps/web/src/pages/book/OrderSections.tsx#L968) |
-| `OrderSections.b411d21f` | 写死 | 以 + 和国家码开头，如 +81 90-1234-5678 | 说明 | [OrderSections.tsx:968](../../apps/web/src/pages/book/OrderSections.tsx#L968) |
-| `OrderSections.24c160de` | 写死 | 如 NH211 | 说明 | [OrderSections.tsx:970](../../apps/web/src/pages/book/OrderSections.tsx#L970) |
-| `OrderSections.fa26c2be` | 写死 | 航班号（选填） | 名称 | [OrderSections.tsx:970](../../apps/web/src/pages/book/OrderSections.tsx#L970) |
-| `OrderSections.ed3a33cf` | 写死 | 行李（件） | 名称 | [OrderSections.tsx:1002](../../apps/web/src/pages/book/OrderSections.tsx#L1002) |
-| `OrderSections.9d438737` | 写死 | 备注（选填） | 表单标签 | [OrderSections.tsx:1007](../../apps/web/src/pages/book/OrderSections.tsx#L1007) |
-| `OrderSections.519a0f29` | 写死 | 最多 {notesMax} 字 | 正文 | [OrderSections.tsx:1025](../../apps/web/src/pages/book/OrderSections.tsx#L1025) |
-| `OrderSections.df615def` | 写死 | 提交修改 | 按钮 | [OrderSections.tsx:1031](../../apps/web/src/pages/book/OrderSections.tsx#L1031) |
-| `OrderSections.90ef4cc4` | 写死 | 不改了 | 按钮 | [OrderSections.tsx:1043](../../apps/web/src/pages/book/OrderSections.tsx#L1043) |
-| `OrderSections.73c57f43` | 写死 | 订单还没有付款，取消不收任何费用。 | 文字 | [OrderSections.tsx:1057](../../apps/web/src/pages/book/OrderSections.tsx#L1057) |
-| `OrderSections.dad027b2` | 写死 | 按取消政策，现在取消免费，全额退还 {…}，原路退回银行卡。 | 文字 | [OrderSections.tsx:1059](../../apps/web/src/pages/book/OrderSections.tsx#L1059) |
-| `OrderSections.35fdff9d` | 写死 | 按取消政策，现在取消不退款（取消费 {…}）。 | 文字 | [OrderSections.tsx:1061](../../apps/web/src/pages/book/OrderSections.tsx#L1061) |
-| `OrderSections.715af313` | 写死 | 按取消政策，现在取消扣 {…}，退还 {…}，原路退回银行卡。 | 文字 | [OrderSections.tsx:1062](../../apps/web/src/pages/book/OrderSections.tsx#L1062) |
-| `OrderSections.18f9e8a9` | 写死 | 退款遇到问题，平台财务会处理并联系您 | 提示 | [OrderSections.tsx:1065](../../apps/web/src/pages/book/OrderSections.tsx#L1065) |
-| `OrderSections.adb63e25` | 写死 | 已退款 | 文字 | [OrderSections.tsx:1065](../../apps/web/src/pages/book/OrderSections.tsx#L1065) |
-| `OrderSections.c4c988b7` | 写死 | 退款处理中（几天内到账） | 文字 | [OrderSections.tsx:1065](../../apps/web/src/pages/book/OrderSections.tsx#L1065) |
-| `OrderSections.3e33e70d` | 写死 | 取消原因 | 名称 | [OrderSections.tsx:1078](../../apps/web/src/pages/book/OrderSections.tsx#L1078) |
-| `OrderSections.79c4567e` | 写死 | 已取消 | 正文 | [OrderSections.tsx:1078](../../apps/web/src/pages/book/OrderSections.tsx#L1078) |
-| `OrderSections.5c538672` | 写死 | 取消费 | 名称 | [OrderSections.tsx:1079](../../apps/web/src/pages/book/OrderSections.tsx#L1079) |
-| `OrderSections.a6a14e10` | 写死 | 退款 | 名称 | [OrderSections.tsx:1080](../../apps/web/src/pages/book/OrderSections.tsx#L1080) |
-| `OrderSections.ed63f28d` | 写死 | 这张订单现在不能在网上取消了，请联系客服。 | 文字 | [OrderSections.tsx:1093](../../apps/web/src/pages/book/OrderSections.tsx#L1093) |
-| `OrderSections.b3b7cc10` | 写死 | 计算退款 | 文字 | [OrderSections.tsx:1096](../../apps/web/src/pages/book/OrderSections.tsx#L1096) |
-| `OrderSections.fd1e8db7` | 写死 | 订单已取消。 | 文字 | [OrderSections.tsx:1108](../../apps/web/src/pages/book/OrderSections.tsx#L1108) |
-| `OrderSections.5c1c0e63` | 写死 | 取消订单 | 文字 | [OrderSections.tsx:1111](../../apps/web/src/pages/book/OrderSections.tsx#L1111)、1118、1125 行 |
-| `OrderSections.485c8d84` | 写死 | 取消政策：{…}（按订单总价计算）。 | 正文 | [OrderSections.tsx:1120](../../apps/web/src/pages/book/OrderSections.tsx#L1120) |
-| `OrderSections.f31998ec` | 写死 | 正在计算 | 文字 | [OrderSections.tsx:1123](../../apps/web/src/pages/book/OrderSections.tsx#L1123) |
-| `OrderSections.96f89822` | 写死 | 修改没有被确认，免费取消 | 按钮 | [OrderSections.tsx:1129](../../apps/web/src/pages/book/OrderSections.tsx#L1129) |
-| `OrderSections.a44c0768` | 写死 | 确认取消订单 | 读屏说明 | [OrderSections.tsx:1133](../../apps/web/src/pages/book/OrderSections.tsx#L1133)、1139 行 |
-| `OrderSections.3a33f659` | 写死 | 取消后不能恢复，要用车需要重新预订。 | 正文 | [OrderSections.tsx:1135](../../apps/web/src/pages/book/OrderSections.tsx#L1135) |
-| `OrderSections.fedab93d` | 写死 | 正在取消 | 文字 | [OrderSections.tsx:1137](../../apps/web/src/pages/book/OrderSections.tsx#L1137) |
-| `OrderSections.c7644ce6` | 写死 | 不取消了 | 按钮 | [OrderSections.tsx:1142](../../apps/web/src/pages/book/OrderSections.tsx#L1142) |
-| `OrderSections.2031d2bf` | 写死 | 需要帮助 | 标题 | [OrderSections.tsx:1159](../../apps/web/src/pages/book/OrderSections.tsx#L1159) |
-| `OrderSections.42b6366d` | 写死 | 对订单有疑问、找不到司机，或者要改网上改不了的内容，请打电话给客服。 | 正文 | [OrderSections.tsx:1160](../../apps/web/src/pages/book/OrderSections.tsx#L1160) |
-| `OrderSections.b5d8f462` | 写死 | 打电话给客服 {phone} | 链接 | [OrderSections.tsx:1163](../../apps/web/src/pages/book/OrderSections.tsx#L1163) |
-| `OrderSections.1a00e9d3` | 写死 | 联系时请提供订单号 {order\_no}。 | 正文 | [OrderSections.tsx:1166](../../apps/web/src/pages/book/OrderSections.tsx#L1166) |
+| `OrderSections.c463ca2c` | 写死 | 机场 | 名称 | [OrderSections.tsx:96](../../apps/web/src/pages/book/OrderSections.tsx#L96) |
+| `OrderSections.1144d4fe` | 写死 | 这张订单现在不能付款了（可能已超过付款期限），订单状态马上会更新。 | 文字 | [OrderSections.tsx:119](../../apps/web/src/pages/book/OrderSections.tsx#L119) |
+| `OrderSections.a265b86c` | 写死 | 上次付款没有完成，请重新付款。 | 提示 | [OrderSections.tsx:121](../../apps/web/src/pages/book/OrderSections.tsx#L121) |
+| `OrderSections.3ee11aa4` | 写死 | 付款服务连接失败，这次付款可能没有提交。请检查网络后再点「付款」；同一张订单不会被扣两次。 | 文字 | [OrderSections.tsx:122](../../apps/web/src/pages/book/OrderSections.tsx#L122) |
+| `OrderSections.89215c41` | 写死 | 银行正在处理这笔付款，处理完订单会自动确认（通常几分钟内），页面会自动更新，请不要重复付款。 | 文字 | [OrderSections.tsx:125](../../apps/web/src/pages/book/OrderSections.tsx#L125) |
+| `OrderSections.fdea7a40` | 写死 | 付款成功，等待确认。订单通常几秒钟内确认，页面会自动更新，请不要重复付款。 | 文字 | [OrderSections.tsx:125](../../apps/web/src/pages/book/OrderSections.tsx#L125) |
+| `OrderSections.ccc3a38c` | 写死 | {head}确认比平时慢：您可以先关掉页面，稍后再打开这个链接查看；有疑问请联系客服。 | 文字 | [OrderSections.tsx:126](../../apps/web/src/pages/book/OrderSections.tsx#L126) |
+| `OrderSections.af35b579` | 写死 | 上次付款没有成功：{lastError} | 文字 | [OrderSections.tsx:221](../../apps/web/src/pages/book/OrderSections.tsx#L221) |
+| `OrderSections.94702b70` | 写死 | 付款组件加载失败，请检查网络后点「重新加载」。 | 文字 | [OrderSections.tsx:228](../../apps/web/src/pages/book/OrderSections.tsx#L228) |
+| `OrderSections.ce282679` | 写死 | 准备付款 | 文字 | [OrderSections.tsx:228](../../apps/web/src/pages/book/OrderSections.tsx#L228) |
+| `OrderSections.47ca8719` | 写死 | 付款没有完成。请稍后再试；多次失败请联系客服。 | 文字 | [OrderSections.tsx:286](../../apps/web/src/pages/book/OrderSections.tsx#L286) |
+| `OrderSections.56072186` | 写死 | 付款没有成功：{message} | 文字 | [OrderSections.tsx:286](../../apps/web/src/pages/book/OrderSections.tsx#L286) |
+| `OrderSections.bd72dc54` | 写死 | 请在当地时间 {due} 前付款，过时订单会自动取消。付款信息由 Stripe 处理，本站不保存卡号。 | 正文 | [OrderSections.tsx:300](../../apps/web/src/pages/book/OrderSections.tsx#L300) |
+| `OrderSections.35e165df` | 写死 | 正在加载付款组件 | 名称 | [OrderSections.tsx:304](../../apps/web/src/pages/book/OrderSections.tsx#L304) |
+| `OrderSections.a03e2791` | 写死 | 重新加载 | 按钮 | [OrderSections.tsx:305](../../apps/web/src/pages/book/OrderSections.tsx#L305) |
+| `OrderSections.fb9ac376` | 写死 | 确认付款 | 读屏说明 | [OrderSections.tsx:308](../../apps/web/src/pages/book/OrderSections.tsx#L308)、314 行 |
+| `OrderSections.d3d3f0e0` | 写死 | 确认付款 {…}？ | 正文 | [OrderSections.tsx:309](../../apps/web/src/pages/book/OrderSections.tsx#L309) |
+| `OrderSections.c4bc0138` | 写死 | 如果银行要求验证，会弹出银行的验证窗口，请按提示完成。 | 正文 | [OrderSections.tsx:310](../../apps/web/src/pages/book/OrderSections.tsx#L310) |
+| `OrderSections.6de825e1` | 写死 | 正在付款 | 文字 | [OrderSections.tsx:312](../../apps/web/src/pages/book/OrderSections.tsx#L312) |
+| `OrderSections.8e32606c` | 写死 | 返回 | 按钮 | [OrderSections.tsx:317](../../apps/web/src/pages/book/OrderSections.tsx#L317) |
+| `OrderSections.3e4c8896` | 写死 | 正在检查 | 文字 | [OrderSections.tsx:322](../../apps/web/src/pages/book/OrderSections.tsx#L322) |
+| `OrderSections.ddd43d4a` | 写死 | 付款 {…} | 按钮 | [OrderSections.tsx:323](../../apps/web/src/pages/book/OrderSections.tsx#L323) |
+| `OrderSections.1a7dee4c` | 写死 | 付款 | 标题 | [OrderSections.tsx:355](../../apps/web/src/pages/book/OrderSections.tsx#L355) |
+| `OrderSections.e7f4081c` | 写死 | 正在读取付款方式 | 名称 | [OrderSections.tsx:357](../../apps/web/src/pages/book/OrderSections.tsx#L357) |
+| `OrderSections.5a24acfd` | 写死 | 付款暂未开放：订单已为您保留到当地时间 {due}，到时没有付款会自动取消。付款开放后可以回到这个页面付款。 | 提示 | [OrderSections.tsx:360](../../apps/web/src/pages/book/OrderSections.tsx#L360) |
+| `OrderSections.4f9d24bd` | 写死 | 点对点 | 名称 | [OrderSections.tsx:375](../../apps/web/src/pages/book/OrderSections.tsx#L375) |
+| `OrderSections.3bc1336c` | 写死 | 包车 | 名称 | [OrderSections.tsx:376](../../apps/web/src/pages/book/OrderSections.tsx#L376) |
+| `OrderSections.7b8191a1` | 写死 | 下车地点 | 名称 | [OrderSections.tsx:376](../../apps/web/src/pages/book/OrderSections.tsx#L376) |
+| `OrderSections.b7336892` | 写死 | 上车地点 | 名称 | [OrderSections.tsx:376](../../apps/web/src/pages/book/OrderSections.tsx#L376) |
+| `OrderSections.2f5b77f5` | 写死 | 送机 | 名称 | [OrderSections.tsx:378](../../apps/web/src/pages/book/OrderSections.tsx#L378) |
+| `OrderSections.4bafdfdc` | 写死 | 接机 | 名称 | [OrderSections.tsx:378](../../apps/web/src/pages/book/OrderSections.tsx#L378) |
+| `OrderSections.008cef32` | 写死 | 行程 | 标题 | [OrderSections.tsx:389](../../apps/web/src/pages/book/OrderSections.tsx#L389) |
+| `OrderSections.4c188bdf` | 写死 | 经停点 | 名称 | [OrderSections.tsx:398](../../apps/web/src/pages/book/OrderSections.tsx#L398) |
+| `OrderSections.ecc98ba4` | 写死 | 包车行程 | 名称 | [OrderSections.tsx:399](../../apps/web/src/pages/book/OrderSections.tsx#L399) |
+| `OrderSections.87bc42c6` | 写死 | {…}（{…}当地时间） | 正文 | [OrderSections.tsx:404](../../apps/web/src/pages/book/OrderSections.tsx#L404) |
+| `OrderSections.0b0e3ce3` | 写死 | 航班号 | 名称 | [OrderSections.tsx:406](../../apps/web/src/pages/book/OrderSections.tsx#L406)、824、973 行 |
+| `OrderSections.f1a4c66e` | 写死 | 车型 | 名称 | [OrderSections.tsx:418](../../apps/web/src/pages/book/OrderSections.tsx#L418) |
+| `OrderSections.031dde21` | 写死 | 乘客 / 行李 | 名称 | [OrderSections.tsx:420](../../apps/web/src/pages/book/OrderSections.tsx#L420) |
+| `OrderSections.d23d41b9` | 写死 | {passengers} 人 / {luggage} 件 | 正文 | [OrderSections.tsx:421](../../apps/web/src/pages/book/OrderSections.tsx#L421) |
+| `OrderSections.5502f689` | 写死 | 预订人 | 名称 | [OrderSections.tsx:424](../../apps/web/src/pages/book/OrderSections.tsx#L424) |
+| `OrderSections.e62a0bac` | 写死 | 乘车人 | 名称 | [OrderSections.tsx:424](../../apps/web/src/pages/book/OrderSections.tsx#L424)、429 行 |
+| `OrderSections.04682a49` | 写死 | 乘车人手机号 | 名称 | [OrderSections.tsx:425](../../apps/web/src/pages/book/OrderSections.tsx#L425) |
+| `OrderSections.b58a31b9` | 写死 | 预订人手机号 | 名称 | [OrderSections.tsx:425](../../apps/web/src/pages/book/OrderSections.tsx#L425) |
+| `OrderSections.374031e9` | 写死 | 预订人邮箱 | 名称 | [OrderSections.tsx:426](../../apps/web/src/pages/book/OrderSections.tsx#L426) |
+| `OrderSections.6154dc2f` | 写死 | 乘车人邮箱 | 名称 | [OrderSections.tsx:426](../../apps/web/src/pages/book/OrderSections.tsx#L426) |
+| `OrderSections.6e56b055` | 写死 | 乘车人电话 / WhatsApp | 名称 | [OrderSections.tsx:430](../../apps/web/src/pages/book/OrderSections.tsx#L430) |
+| `OrderSections.afa4cce7` | 写死 | 举牌姓名 | 名称 | [OrderSections.tsx:431](../../apps/web/src/pages/book/OrderSections.tsx#L431) |
+| `OrderSections.22414b25` | 写死 | 备注 | 名称 | [OrderSections.tsx:432](../../apps/web/src/pages/book/OrderSections.tsx#L432)、824 行 |
+| `OrderSections.a9c7a311` | 写死 | 总价 | 名称 | [OrderSections.tsx:433](../../apps/web/src/pages/book/OrderSections.tsx#L433) |
+| `OrderSections.a1ea889f` | 写死 | 公里数 | 名称 | [OrderSections.tsx:439](../../apps/web/src/pages/book/OrderSections.tsx#L439) |
+| `OrderSections.c404e4c6` | 写死 | 费用说明 | 名称 | [OrderSections.tsx:440](../../apps/web/src/pages/book/OrderSections.tsx#L440) |
+| `OrderSections.664515ac` | 写死 | 免费等待 | 名称 | [OrderSections.tsx:441](../../apps/web/src/pages/book/OrderSections.tsx#L441) |
+| `OrderSections.95e87b03` | 写死 | 服务方 | 名称 | [OrderSections.tsx:442](../../apps/web/src/pages/book/OrderSections.tsx#L442) |
+| `OrderSections.cf518019` | 写死 | 订单进度 | 标题 | [OrderSections.tsx:450](../../apps/web/src/pages/book/OrderSections.tsx#L450) |
+| `OrderSections.30c6c4a4` | 写死 | 司机和车辆 | 标题 | [OrderSections.tsx:468](../../apps/web/src/pages/book/OrderSections.tsx#L468) |
+| `OrderSections.be2a4160` | 写死 | 司机 | 名称 | [OrderSections.tsx:472](../../apps/web/src/pages/book/OrderSections.tsx#L472) |
+| `OrderSections.78ae6bfa` | 写死 | 用车前 24 小时显示 | 正文 | [OrderSections.tsx:473](../../apps/web/src/pages/book/OrderSections.tsx#L473) |
+| `OrderSections.ab8c72ec` | 写死 | 司机电话 | 名称 | [OrderSections.tsx:473](../../apps/web/src/pages/book/OrderSections.tsx#L473) |
+| `OrderSections.8202a1ed` | 写死 | 车辆 | 名称 | [OrderSections.tsx:477](../../apps/web/src/pages/book/OrderSections.tsx#L477) |
+| `OrderSections.a7b806f5` | 写死 | 已确认落地，司机会按这个时间开始免费等待。 | 文字 | [OrderSections.tsx:500](../../apps/web/src/pages/book/OrderSections.tsx#L500) |
+| `OrderSections.40ccd5b6` | 写死 | 确认落地 | 文字 | [OrderSections.tsx:503](../../apps/web/src/pages/book/OrderSections.tsx#L503) |
+| `OrderSections.b51ba341` | 写死 | 离航班计划到达还早，落地后再点「我已落地」。 | 文字 | [OrderSections.tsx:503](../../apps/web/src/pages/book/OrderSections.tsx#L503) |
+| `OrderSections.604a07c0` | 写死 | 航班落地 | 标题 | [OrderSections.tsx:510](../../apps/web/src/pages/book/OrderSections.tsx#L510) |
+| `OrderSections.25654b8a` | 写死 | 计划到达：当地时间 {…} | 正文 | [OrderSections.tsx:512](../../apps/web/src/pages/book/OrderSections.tsx#L512) |
+| `OrderSections.874fdc09` | 写死 | 您已确认落地：当地时间 {…}。 | 正文 | [OrderSections.tsx:515](../../apps/web/src/pages/book/OrderSections.tsx#L515) |
+| `OrderSections.c5a32b70` | 写死 | 付款后，航班落地时可以在这里点「我已落地」。 | 正文 | [OrderSections.tsx:518](../../apps/web/src/pages/book/OrderSections.tsx#L518) |
+| `OrderSections.c21d7aab` | 写死 | 航班落地后请点「我已落地」，司机按这个时间开始免费等待。当地时间 {…} 起可以点。 | 正文 | [OrderSections.tsx:519](../../apps/web/src/pages/book/OrderSections.tsx#L519) |
+| `OrderSections.f10ffebd` | 写死 | 确认已落地 | 读屏说明 | [OrderSections.tsx:522](../../apps/web/src/pages/book/OrderSections.tsx#L522)、527 行 |
+| `OrderSections.9e9c55c5` | 写死 | 确认您的航班已经落地？时间按现在记录，提交后不能修改。 | 正文 | [OrderSections.tsx:523](../../apps/web/src/pages/book/OrderSections.tsx#L523) |
+| `OrderSections.efed6212` | 写死 | 正在提交 | 文字 | [OrderSections.tsx:525](../../apps/web/src/pages/book/OrderSections.tsx#L525)、620、1032 行 |
+| `OrderSections.f0aaed77` | 写死 | 还没有 | 按钮 | [OrderSections.tsx:530](../../apps/web/src/pages/book/OrderSections.tsx#L530) |
+| `OrderSections.8ebf57b0` | 写死 | 落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。 | 正文 | [OrderSections.tsx:535](../../apps/web/src/pages/book/OrderSections.tsx#L535) |
+| `OrderSections.75dd3eb9` | 写死 | 我已落地 | 按钮 | [OrderSections.tsx:539](../../apps/web/src/pages/book/OrderSections.tsx#L539) |
+| `OrderSections.16381122` | 写死 | 请写一下为什么有异议，如「司机没有等那么久」 | 提示 | [OrderSections.tsx:549](../../apps/web/src/pages/book/OrderSections.tsx#L549) |
+| `OrderSections.186e9e61` | 写死 | 异议已提交，这一项先不扣款，平台审核后会通知您。 | 文字 | [OrderSections.tsx:569](../../apps/web/src/pages/book/OrderSections.tsx#L569) |
+| `OrderSections.edac9183` | 写死 | 提交异议 | 文字 | [OrderSections.tsx:572](../../apps/web/src/pages/book/OrderSections.tsx#L572)、622 行 |
+| `OrderSections.657dcb72` | 写死 | 如果有异议，请在当地时间 {…} 前提出；没有异议到时会从下单时保存的银行卡扣款。 | 正文 | [OrderSections.tsx:585](../../apps/web/src/pages/book/OrderSections.tsx#L585) |
+| `OrderSections.7d07f280` | 写死 | 异议的理由 | 表单标签 | [OrderSections.tsx:593](../../apps/web/src/pages/book/OrderSections.tsx#L593) |
+| `OrderSections.70b533bb` | 写死 | 写清楚哪里不对，平台审核时会看。 | 正文 | [OrderSections.tsx:617](../../apps/web/src/pages/book/OrderSections.tsx#L617) |
+| `OrderSections.a3a2fe3f` | 写死 | 取消 | 按钮 | [OrderSections.tsx:625](../../apps/web/src/pages/book/OrderSections.tsx#L625)、1078 行 |
+| `OrderSections.f1213030` | 写死 | 提异议 | 按钮 | [OrderSections.tsx:631](../../apps/web/src/pages/book/OrderSections.tsx#L631) |
+| `OrderSections.c7ebc1ae` | 写死 | 服务后的费用 | 标题 | [OrderSections.tsx:640](../../apps/web/src/pages/book/OrderSections.tsx#L640) |
+| `OrderSections.1a1a95a3` | 写死 | 服务结束后，司机报了下面的费用（附凭证）。提交后 48 小时内可以提异议；有异议的先不扣款，由平台审核。 | 正文 | [OrderSections.tsx:641](../../apps/web/src/pages/book/OrderSections.tsx#L641) |
+| `OrderSections.88f4e335` | 写死 | 上车地址不能为空 | 提示 | [OrderSections.tsx:718](../../apps/web/src/pages/book/OrderSections.tsx#L718) |
+| `OrderSections.cc8dc91c` | 写死 | 下车地址不能为空 | 提示 | [OrderSections.tsx:722](../../apps/web/src/pages/book/OrderSections.tsx#L722) |
+| `OrderSections.0b1e1cb5` | 写死 | 人数填 1 以上的整数 | 提示 | [OrderSections.tsx:727](../../apps/web/src/pages/book/OrderSections.tsx#L727)、769、815 行 |
+| `OrderSections.6e8fd00e` | 写死 | 行李填 0 以上的整数 | 提示 | [OrderSections.tsx:731](../../apps/web/src/pages/book/OrderSections.tsx#L731)、770、816 行 |
+| `OrderSections.5ea5d4ea` | 写死 | 用车日期和时间写得不对 | 提示 | [OrderSections.tsx:736](../../apps/web/src/pages/book/OrderSections.tsx#L736) |
+| `OrderSections.6ea687d9` | 写死 | 请填写乘车人姓名 | 文字 | [OrderSections.tsx:757](../../apps/web/src/pages/book/OrderSections.tsx#L757)、808 行 |
+| `OrderSections.38874190` | 写死 | 请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000 | 文字 | [OrderSections.tsx:758](../../apps/web/src/pages/book/OrderSections.tsx#L758)、809 行 |
+| `OrderSections.a5c08609` | 写死 | 请填写正确的邮箱，如 name@example.com | 文字 | [OrderSections.tsx:759](../../apps/web/src/pages/book/OrderSections.tsx#L759)、810 行 |
+| `OrderSections.397abae2` | 写死 | 接机要填航班号，司机按航班落地时间等候 | 文字 | [OrderSections.tsx:761](../../apps/web/src/pages/book/OrderSections.tsx#L761)、811 行 |
+| `OrderSections.338379dd` | 写死 | 航班号的格式不对，如 NH211、MU523 | 文字 | [OrderSections.tsx:762](../../apps/web/src/pages/book/OrderSections.tsx#L762)、811 行 |
+| `OrderSections.346fda68` | 写死 | 请填写上车的地址或酒店名 | 文字 | [OrderSections.tsx:767](../../apps/web/src/pages/book/OrderSections.tsx#L767) |
+| `OrderSections.bb03d278` | 写死 | 请填写下车的地址或酒店名 | 文字 | [OrderSections.tsx:767](../../apps/web/src/pages/book/OrderSections.tsx#L767) |
+| `OrderSections.ead0fba5` | 写死 | 请选择日期 | 文字 | [OrderSections.tsx:772](../../apps/web/src/pages/book/OrderSections.tsx#L772) |
+| `OrderSections.e18bd36a` | 写死 | 请选择时间 | 文字 | [OrderSections.tsx:773](../../apps/web/src/pages/book/OrderSections.tsx#L773)、814 行 |
+| `OrderSections.1cd2d37b` | 写死 | 这个时间在当地不存在（夏令时调整），请换一个时间 | 文字 | [OrderSections.tsx:775](../../apps/web/src/pages/book/OrderSections.tsx#L775) |
+| `OrderSections.ca0d5f1c` | 写死 | 这个时间已经过了，请选一个以后的时间 | 文字 | [OrderSections.tsx:776](../../apps/web/src/pages/book/OrderSections.tsx#L776)、923 行 |
+| `OrderSections.17636b62` | 写死 | 太长了 | 文字 | [OrderSections.tsx:798](../../apps/web/src/pages/book/OrderSections.tsx#L798) |
+| `OrderSections.5e9aed90` | 写死 | 格式不对 | 文字 | [OrderSections.tsx:798](../../apps/web/src/pages/book/OrderSections.tsx#L798) |
+| `OrderSections.b2b444b3` | 写死 | 必填 | 文字 | [OrderSections.tsx:798](../../apps/web/src/pages/book/OrderSections.tsx#L798) |
+| `OrderSections.606e3f9d` | 写死 | 请填写{place}的地址或酒店名 | 提示 | [OrderSections.tsx:806](../../apps/web/src/pages/book/OrderSections.tsx#L806) |
+| `OrderSections.e6fd1a60` | 写死 | 地址太长了，最多 {addressMax} 个字，写酒店名或主要地址就可以 | 文字 | [OrderSections.tsx:806](../../apps/web/src/pages/book/OrderSections.tsx#L806) |
+| `OrderSections.b0c9f479` | 写死 | 姓名太长了，最多 {nameMax} 个字 | 文字 | [OrderSections.tsx:808](../../apps/web/src/pages/book/OrderSections.tsx#L808) |
+| `OrderSections.d4d8503b` | 写死 | 请填写带国家码的手机号，如 +81 90-1234-5678 | 提示 | [OrderSections.tsx:809](../../apps/web/src/pages/book/OrderSections.tsx#L809) |
+| `OrderSections.72faacfa` | 写死 | 请填写邮箱，如 name@example.com | 提示 | [OrderSections.tsx:810](../../apps/web/src/pages/book/OrderSections.tsx#L810) |
+| `OrderSections.9335f538` | 写死 | 邮箱太长了，最多 {emailMax} 个字符 | 文字 | [OrderSections.tsx:810](../../apps/web/src/pages/book/OrderSections.tsx#L810) |
+| `OrderSections.43f17569` | 写死 | 上车 | 文字 | [OrderSections.tsx:812](../../apps/web/src/pages/book/OrderSections.tsx#L812) |
+| `OrderSections.e91c65a3` | 写死 | 下车 | 文字 | [OrderSections.tsx:813](../../apps/web/src/pages/book/OrderSections.tsx#L813) |
+| `OrderSections.90831b97` | 写死 | 用车日期和时间写得不对，请重新选择 | 提示 | [OrderSections.tsx:814](../../apps/web/src/pages/book/OrderSections.tsx#L814) |
+| `OrderSections.13d395f0` | 写死 | 请填写人数 | 提示 | [OrderSections.tsx:815](../../apps/web/src/pages/book/OrderSections.tsx#L815) |
+| `OrderSections.53a00927` | 写死 | 备注太长了，最多 {notesMax} 个字，请删短一些 | 文字 | [OrderSections.tsx:817](../../apps/web/src/pages/book/OrderSections.tsx#L817) |
+| `OrderSections.4aae38d7` | 写死 | {…}没有通过检查，请检查后再提交 | 文字 | [OrderSections.tsx:821](../../apps/web/src/pages/book/OrderSections.tsx#L821) |
+| `OrderSections.14e3d53b` | 写死 | 手机号 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.1742c048` | 写死 | 人数 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824)、1004 行 |
+| `OrderSections.2bc3ad1a` | 写死 | 下车地址 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.3ce491b0` | 写死 | 上车地址 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.61302c23` | 写死 | 行李 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.8711ed6f` | 写死 | 航班类型 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.8e4cc590` | 写死 | 时间 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.e5294fb5` | 写死 | 邮箱 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824)、972 行 |
+| `OrderSections.e5585719` | 写死 | 日期 | 文字 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.f61f02e7` | 写死 | 姓名 | 名称 | [OrderSections.tsx:824](../../apps/web/src/pages/book/OrderSections.tsx#L824) |
+| `OrderSections.b28fa59a` | 写死 | 有几项没有填好，请看标红的地方。 | 文字 | [OrderSections.tsx:842](../../apps/web/src/pages/book/OrderSections.tsx#L842) |
+| `OrderSections.ae70f997` | 写死 | 没有改动。 | 文字 | [OrderSections.tsx:900](../../apps/web/src/pages/book/OrderSections.tsx#L900)、916 行 |
+| `OrderSections.4d22c637` | 写死 | 已修改。 | 文字 | [OrderSections.tsx:912](../../apps/web/src/pages/book/OrderSections.tsx#L912) |
+| `OrderSections.53bf1de2` | 写死 | 正在补收差价，稍后查看结果。 | 文字 | [OrderSections.tsx:912](../../apps/web/src/pages/book/OrderSections.tsx#L912) |
+| `OrderSections.e3d4ad75` | 写死 | 修改已提交，等服务方确认。确认之前原预约仍然有效，结果会发邮件告诉您，也会显示在这里。{…} | 文字 | [OrderSections.tsx:912](../../apps/web/src/pages/book/OrderSections.tsx#L912) |
+| `OrderSections.e9599a7c` | 写死 | 姓名、电话、邮箱、备注的修改已直接生效。 | 文字 | [OrderSections.tsx:912](../../apps/web/src/pages/book/OrderSections.tsx#L912) |
+| `OrderSections.837bc7bd` | 写死 | 订单刚刚有了变化，请刷新页面后再改一次。 | 文字 | [OrderSections.tsx:917](../../apps/web/src/pages/book/OrderSections.tsx#L917) |
+| `OrderSections.394dcf39` | 写死 | 上一次的修改还在等服务方确认。姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改，其他内容要等这次有结果。 | 文字 | [OrderSections.tsx:918](../../apps/web/src/pages/book/OrderSections.tsx#L918) |
+| `OrderSections.35b10142` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [OrderSections.tsx:932](../../apps/web/src/pages/book/OrderSections.tsx#L932) |
+| `OrderSections.d0fe4aff` | 写死 | 有几项没有通过检查，请看标红的地方。 | 文字 | [OrderSections.tsx:932](../../apps/web/src/pages/book/OrderSections.tsx#L932) |
+| `OrderSections.98977fe0` | 写死 | 改期后价格变高，补差价没有扣款成功，订单没有修改。可以换一个时间，或取消后重新预订。 | 文字 | [OrderSections.tsx:933](../../apps/web/src/pages/book/OrderSections.tsx#L933) |
+| `OrderSections.dca10002` | 写死 | 修改订单 | 文字 | [OrderSections.tsx:934](../../apps/web/src/pages/book/OrderSections.tsx#L934)、941、966 行 |
+| `OrderSections.2e159256` | 写死 | 修改待确认：服务方确认之前，原预约仍然有效，用车时间和其他内容都不变。姓名、电话、邮箱随时可以改，备注在免费取消期内可以改，其他内容要等这次有结果。 | 提示 | [OrderSections.tsx:943](../../apps/web/src/pages/book/OrderSections.tsx#L943) |
+| `OrderSections.05121723` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以按取消政策在下面取消。 | 提示 | [OrderSections.tsx:944](../../apps/web/src/pages/book/OrderSections.tsx#L944) |
+| `OrderSections.4924d700` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。 | 提示 | [OrderSections.tsx:944](../../apps/web/src/pages/book/OrderSections.tsx#L944) |
+| `OrderSections.c0c898ca` | 写死 | 您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以在下面免费取消。 | 提示 | [OrderSections.tsx:944](../../apps/web/src/pages/book/OrderSections.tsx#L944) |
+| `OrderSections.383473c3` | 写死 | 退还 | 正文 | [OrderSections.tsx:953](../../apps/web/src/pages/book/OrderSections.tsx#L953) |
+| `OrderSections.6e5ab0d2` | 写死 | 补收 | 正文 | [OrderSections.tsx:953](../../apps/web/src/pages/book/OrderSections.tsx#L953) |
+| `OrderSections.8348db0e` | 写死 | 乘车人、航班号随时可以改 | 正文 | [OrderSections.tsx:963](../../apps/web/src/pages/book/OrderSections.tsx#L963) |
+| `OrderSections.a00589ca` | 写死 | 乘车人随时可以改 | 正文 | [OrderSections.tsx:963](../../apps/web/src/pages/book/OrderSections.tsx#L963) |
+| `OrderSections.f71ed544` | 写死 | {…}；地址、备注、人数行李和用车时间在免费取消期内可以改，改时间会按新时间重新计价（多退少补）。换车型请取消后重新预订。 | 正文 | [OrderSections.tsx:963](../../apps/web/src/pages/book/OrderSections.tsx#L963) |
+| `OrderSections.49a502f4` | 写死 | 乘车人姓名 | 名称 | [OrderSections.tsx:970](../../apps/web/src/pages/book/OrderSections.tsx#L970) |
+| `OrderSections.7df9ce0a` | 写死 | 手机号（含国家码） | 名称 | [OrderSections.tsx:971](../../apps/web/src/pages/book/OrderSections.tsx#L971) |
+| `OrderSections.b411d21f` | 写死 | 以 + 和国家码开头，如 +81 90-1234-5678 | 说明 | [OrderSections.tsx:971](../../apps/web/src/pages/book/OrderSections.tsx#L971) |
+| `OrderSections.24c160de` | 写死 | 如 NH211 | 说明 | [OrderSections.tsx:973](../../apps/web/src/pages/book/OrderSections.tsx#L973) |
+| `OrderSections.fa26c2be` | 写死 | 航班号（选填） | 名称 | [OrderSections.tsx:973](../../apps/web/src/pages/book/OrderSections.tsx#L973) |
+| `OrderSections.ed3a33cf` | 写死 | 行李（件） | 名称 | [OrderSections.tsx:1005](../../apps/web/src/pages/book/OrderSections.tsx#L1005) |
+| `OrderSections.9d438737` | 写死 | 备注（选填） | 表单标签 | [OrderSections.tsx:1010](../../apps/web/src/pages/book/OrderSections.tsx#L1010) |
+| `OrderSections.519a0f29` | 写死 | 最多 {notesMax} 字 | 正文 | [OrderSections.tsx:1028](../../apps/web/src/pages/book/OrderSections.tsx#L1028) |
+| `OrderSections.df615def` | 写死 | 提交修改 | 按钮 | [OrderSections.tsx:1034](../../apps/web/src/pages/book/OrderSections.tsx#L1034) |
+| `OrderSections.90ef4cc4` | 写死 | 不改了 | 按钮 | [OrderSections.tsx:1046](../../apps/web/src/pages/book/OrderSections.tsx#L1046) |
+| `OrderSections.73c57f43` | 写死 | 订单还没有付款，取消不收任何费用。 | 文字 | [OrderSections.tsx:1060](../../apps/web/src/pages/book/OrderSections.tsx#L1060) |
+| `OrderSections.dad027b2` | 写死 | 按取消政策，现在取消免费，全额退还 {…}，原路退回银行卡。 | 文字 | [OrderSections.tsx:1062](../../apps/web/src/pages/book/OrderSections.tsx#L1062) |
+| `OrderSections.35fdff9d` | 写死 | 按取消政策，现在取消不退款（取消费 {…}）。 | 文字 | [OrderSections.tsx:1064](../../apps/web/src/pages/book/OrderSections.tsx#L1064) |
+| `OrderSections.715af313` | 写死 | 按取消政策，现在取消扣 {…}，退还 {…}，原路退回银行卡。 | 文字 | [OrderSections.tsx:1065](../../apps/web/src/pages/book/OrderSections.tsx#L1065) |
+| `OrderSections.18f9e8a9` | 写死 | 退款遇到问题，平台财务会处理并联系您 | 提示 | [OrderSections.tsx:1068](../../apps/web/src/pages/book/OrderSections.tsx#L1068) |
+| `OrderSections.adb63e25` | 写死 | 已退款 | 文字 | [OrderSections.tsx:1068](../../apps/web/src/pages/book/OrderSections.tsx#L1068) |
+| `OrderSections.c4c988b7` | 写死 | 退款处理中（几天内到账） | 文字 | [OrderSections.tsx:1068](../../apps/web/src/pages/book/OrderSections.tsx#L1068) |
+| `OrderSections.3e33e70d` | 写死 | 取消原因 | 名称 | [OrderSections.tsx:1081](../../apps/web/src/pages/book/OrderSections.tsx#L1081) |
+| `OrderSections.79c4567e` | 写死 | 已取消 | 正文 | [OrderSections.tsx:1081](../../apps/web/src/pages/book/OrderSections.tsx#L1081) |
+| `OrderSections.5c538672` | 写死 | 取消费 | 名称 | [OrderSections.tsx:1082](../../apps/web/src/pages/book/OrderSections.tsx#L1082) |
+| `OrderSections.a6a14e10` | 写死 | 退款 | 名称 | [OrderSections.tsx:1083](../../apps/web/src/pages/book/OrderSections.tsx#L1083) |
+| `OrderSections.ed63f28d` | 写死 | 这张订单现在不能在网上取消了，请联系客服。 | 文字 | [OrderSections.tsx:1096](../../apps/web/src/pages/book/OrderSections.tsx#L1096) |
+| `OrderSections.b3b7cc10` | 写死 | 计算退款 | 文字 | [OrderSections.tsx:1099](../../apps/web/src/pages/book/OrderSections.tsx#L1099) |
+| `OrderSections.fd1e8db7` | 写死 | 订单已取消。 | 文字 | [OrderSections.tsx:1111](../../apps/web/src/pages/book/OrderSections.tsx#L1111) |
+| `OrderSections.5c1c0e63` | 写死 | 取消订单 | 文字 | [OrderSections.tsx:1114](../../apps/web/src/pages/book/OrderSections.tsx#L1114)、1121、1128 行 |
+| `OrderSections.485c8d84` | 写死 | 取消政策：{…}（按订单总价计算）。 | 正文 | [OrderSections.tsx:1123](../../apps/web/src/pages/book/OrderSections.tsx#L1123) |
+| `OrderSections.f31998ec` | 写死 | 正在计算 | 文字 | [OrderSections.tsx:1126](../../apps/web/src/pages/book/OrderSections.tsx#L1126) |
+| `OrderSections.96f89822` | 写死 | 修改没有被确认，免费取消 | 按钮 | [OrderSections.tsx:1132](../../apps/web/src/pages/book/OrderSections.tsx#L1132) |
+| `OrderSections.a44c0768` | 写死 | 确认取消订单 | 读屏说明 | [OrderSections.tsx:1136](../../apps/web/src/pages/book/OrderSections.tsx#L1136)、1142 行 |
+| `OrderSections.3a33f659` | 写死 | 取消后不能恢复，要用车需要重新预订。 | 正文 | [OrderSections.tsx:1138](../../apps/web/src/pages/book/OrderSections.tsx#L1138) |
+| `OrderSections.fedab93d` | 写死 | 正在取消 | 文字 | [OrderSections.tsx:1140](../../apps/web/src/pages/book/OrderSections.tsx#L1140) |
+| `OrderSections.c7644ce6` | 写死 | 不取消了 | 按钮 | [OrderSections.tsx:1145](../../apps/web/src/pages/book/OrderSections.tsx#L1145) |
+| `OrderSections.2031d2bf` | 写死 | 需要帮助 | 标题 | [OrderSections.tsx:1162](../../apps/web/src/pages/book/OrderSections.tsx#L1162) |
+| `OrderSections.42b6366d` | 写死 | 对订单有疑问、找不到司机，或者要改网上改不了的内容，请打电话给客服。 | 正文 | [OrderSections.tsx:1163](../../apps/web/src/pages/book/OrderSections.tsx#L1163) |
+| `OrderSections.b5d8f462` | 写死 | 打电话给客服 {phone} | 链接 | [OrderSections.tsx:1166](../../apps/web/src/pages/book/OrderSections.tsx#L1166) |
+| `OrderSections.1a00e9d3` | 写死 | 联系时请提供订单号 {order\_no}。 | 正文 | [OrderSections.tsx:1169](../../apps/web/src/pages/book/OrderSections.tsx#L1169) |
 
 ## 多个页面共用：新预订页的一个地址框（PlaceField.tsx）
 

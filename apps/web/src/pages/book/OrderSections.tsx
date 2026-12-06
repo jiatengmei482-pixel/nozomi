@@ -35,6 +35,8 @@ import { displayName } from "../../lib/master-display.ts";
 import { CHANGE_FIELD_NAMES, extraTypeName } from "../../lib/order-money-display.ts";
 import { type PaymentMount, usePaymentDriver } from "../../lib/payment-driver.ts";
 import { forgetPaymentReturn, intentIdOf, rememberPaymentReturn } from "../../lib/payment-return.ts";
+import { STRIPE_LOCALE_OF } from "../../lib/guest-lang.ts";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import {
   ADDRESS_LABELS,
   GUEST_CANCEL_REASON_NAMES,
@@ -127,7 +129,7 @@ function submittedText(outcome: "succeeded" | "processing", slow: boolean): stri
 /**
  * 付款进 iframe（M9E-19，ADR 0095 第七节）时嵌入订单页和主站不同的几处；主站不传，行为不变。
  * - `returnUrl`：少数整页跳去银行验证时回到哪儿（主站是 `/book/order`；嵌入页是 `/embed/book/order?…`，要带 key、host 才过得了 frame-check）；
- * - `locale`：Stripe 表单的语言（主站中文；嵌入页按嵌入页语言）；
+ * - `locale`：Stripe 表单的语言（主站按主站的界面语言，M11-04；嵌入页按嵌入页语言）；
  * - `onModal`：确认付款（可能弹出银行的 3D 验证窗口）前后通知——嵌入页据此告诉宿主把 iframe 摆进可视范围（`modal{open}`）。
  */
 export interface PaymentEmbedding {
@@ -138,6 +140,7 @@ export interface PaymentEmbedding {
 
 function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling, embedding }: { token: string; order: SiteOrder; initial: SitePayment | null; returnFailed: boolean; onRefresh(): void; polling: PaymentPolling; embedding: PaymentEmbedding | null }) {
   const driver = usePaymentDriver();
+  const lang = useGuestLang();
   const container = useRef<HTMLDivElement>(null);
   const mounted = useRef<PaymentMount | null>(null);
   const intentId = useRef<string | null>(null);
@@ -198,7 +201,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
       }
       if (container.current === null) return;
       intentId.current = intentIdOf(payment.client_secret);
-      const mount = await driver.mount(container.current, { publishableKey: payment.publishable_key, clientSecret: payment.client_secret, ...(embedding === null ? {} : { locale: embedding.locale }) });
+      const mount = await driver.mount(container.current, { publishableKey: payment.publishable_key, clientSecret: payment.client_secret, locale: embedding === null ? STRIPE_LOCALE_OF[lang] : embedding.locale });
       if (!alive) {
         mount.destroy();
         return;
@@ -229,7 +232,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
       mounted.current?.destroy();
       mounted.current = null;
     };
-  }, [driver, token, initial, returnFailed, round]);
+  }, [driver, token, initial, returnFailed, round, lang]);
 
   // 付款提交后：马上刷新一次，之后定时刷新，直到平台收到通知、订单不再是待付款（这个区块随之消失，定时器跟着停）
   useEffect(() => {

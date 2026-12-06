@@ -14,6 +14,16 @@
 
 export type GuestLang = "zh" | "ja" | "en";
 
+/** 客人界面支持的全部语言（开不开放看下面的 `GUEST_UI_LANGUAGES`）；加一种语言先加在这里 */
+export const GUEST_LANGS: readonly GuestLang[] = ["zh", "ja", "en"];
+
+/** BCP 47 语言标签取主语言：zh*（含 zh-TW、zh-HK，界面是简体）→ zh、ja* → ja、en* → en；别的语言、空、写法不对为 null（ADR 0109、0113） */
+export function primaryLang(tag: unknown): GuestLang | null {
+  if (typeof tag !== "string") return null;
+  const primary = tag.trim().toLowerCase().split(/[-_]/)[0] ?? "";
+  return GUEST_LANGS.includes(primary as GuestLang) ? (primary as GuestLang) : null;
+}
+
 /** 现在开放给客人的界面语言（业主 2026-11-25：嵌入入口和嵌入页外层跟随宿主页，三种都开放） */
 export const GUEST_UI_LANGUAGES: readonly GuestLang[] = ["zh", "ja", "en"];
 

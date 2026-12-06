@@ -72,56 +72,56 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `widget-core.pending.waypointLimit` | 已走 key | 最多 {MAX\_WAYPOINTS} 个经停点，更多请联系客服定制。 | 文字 | [widget-core.ts:192](../../apps/web/src/embed/widget-core.ts#L192) |
-| `widget-core.021f1cd7` | 写死 | 上车地点 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.32e116b8` | 写死 | 经停点 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.6738382d` | 写死 | 停留时长 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.6c8116fd` | 写死 | 区间 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.7a8306f9` | 写死 | 删除经停点 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.88bb8748` | 写死 | 下车地点 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.89ecbde1` | 写死 | 包车 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.95b00c8e` | 写死 | 用车日期和时间 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.95f43ba0` | 写死 | 出发地 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.bc8ab1ba` | 写死 | 目的地 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.f2f80a6b` | 写死 | 添加经停点 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
-| `widget-core.4ceb14cc` | 写死 | 乘客 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.4e1b77bf` | 写死 | 行李 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.70de32cd` | 写死 | 查询价格 | 按钮 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.7aef77bd` | 写死 | 只填地点，不要填姓名、电话。 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.dc2ee299` | 写死 | 日期 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.eb23c635` | 写死 | 时间 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.f1de26c1` | 写死 | 正在跳转… | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
-| `widget-core.1f041113` | 写死 | 请选择停留时长 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.62ab48ed` | 写死 | 取不到这个地点的位置，请重新选一个 | 提示 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.72acf493` | 写死 | 正在查找… | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.786046d2` | 写死 | 正在取位置… | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.9edeb8a7` | 写死 | 请选择日期 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.ab543c19` | 写死 | 请从候选里选一个地点 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.cb0409ec` | 写死 | 没有找到，换个说法试试 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.ff6ec94c` | 写死 | 请选择时间 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
-| `widget-core.510b9596` | 写死 | 预订组件暂时无法使用。请稍后刷新，或直接到主站预订。 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
-| `widget-core.58606d52` | 写死 | 到主站预订 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
-| `widget-core.22d7462d` | 写死 | 这个网站暂时不能直接预订，请到主站预订。 | 文字 | [widget-core.ts:204](../../apps/web/src/embed/widget-core.ts#L204) |
-| `widget-core.7a38bbba` | 写死 | 暂时无法查询，请稍后再试或直接到主站预订。 | 文字 | [widget-core.ts:204](../../apps/web/src/embed/widget-core.ts#L204) |
-| `widget-core.85a20cbe` | 写死 | 暂时连不上，请稍后再试或直接到主站预订。 | 文字 | [widget-core.ts:204](../../apps/web/src/embed/widget-core.ts#L204) |
-| `widget-core.af047c4b` | 写死 | 操作太频繁，请稍等一分钟再试。 | 文字 | [widget-core.ts:204](../../apps/web/src/embed/widget-core.ts#L204) |
-| `widget-core.e90c7a1c` | 写死 | 有几项填得不对，请检查后再试。 | 提示 | [widget-core.ts:204](../../apps/web/src/embed/widget-core.ts#L204) |
-| `widget-core.434c3666` | 写死 | 用车类型 | 文字 | [widget-core.ts:205](../../apps/web/src/embed/widget-core.ts#L205) |
-| `widget-core.6c4fbfe1` | 写死 | 不填经停点时，到预订页选包车时长。 | 说明 | [widget-core.ts:205](../../apps/web/src/embed/widget-core.ts#L205) |
-| `widget-core.744c9502` | 写死 | 分钟 | 文字 | [widget-core.ts:205](../../apps/web/src/embed/widget-core.ts#L205) |
-| `widget-core.7b3cdacb` | 写死 | 的候选 | 文字 | [widget-core.ts:205](../../apps/web/src/embed/widget-core.ts#L205) |
-| `widget-core.04dacd8d` | 写死 | 完成 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.0acb2416` | 写死 | 增加行李 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.262eca43` | 写死 | 人数和行李 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.28eaa377` | 写死 | 交换起点和终点 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.878402d3` | 写死 | 增加乘客 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.94027b62` | 写死 | 减少乘客 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.9b0d2ccc` | 写死 | 地址、机场、酒店等 | 输入框占位 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.e7c14c4b` | 写死 | 减少行李 | 文字 | [widget-core.ts:206](../../apps/web/src/embed/widget-core.ts#L206) |
-| `widget-core.2658f1e7` | 写死 | {passengers} 人 · {luggage} 件 | 说明 | [widget-core.ts:235](../../apps/web/src/embed/widget-core.ts#L235) |
-| `widget-core.e06cb7fd` | 写死 | {passengers}名 · {luggage}個 | 说明 | [widget-core.ts:235](../../apps/web/src/embed/widget-core.ts#L235) |
-| `widget-core.5db797d4` | 写死 | {passengers} 位乘客 · {luggage} 件行李 | 说明 | [widget-core.ts:236](../../apps/web/src/embed/widget-core.ts#L236) |
-| `widget-core.9f088014` | 写死 | {passengers}名 · 荷物{luggage}個 | 说明 | [widget-core.ts:237](../../apps/web/src/embed/widget-core.ts#L237) |
+| `widget-core.pending.waypointLimit` | 已走 key | 最多 {MAX\_WAYPOINTS} 个经停点，更多请联系客服定制。 | 文字 | [widget-core.ts:189](../../apps/web/src/embed/widget-core.ts#L189) |
+| `widget-core.021f1cd7` | 写死 | 上车地点 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.32e116b8` | 写死 | 经停点 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.6738382d` | 写死 | 停留时长 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.6c8116fd` | 写死 | 区间 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.7a8306f9` | 写死 | 删除经停点 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.88bb8748` | 写死 | 下车地点 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.89ecbde1` | 写死 | 包车 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.95b00c8e` | 写死 | 用车日期和时间 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.95f43ba0` | 写死 | 出发地 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.bc8ab1ba` | 写死 | 目的地 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.f2f80a6b` | 写死 | 添加经停点 | 文字 | [widget-core.ts:197](../../apps/web/src/embed/widget-core.ts#L197) |
+| `widget-core.4ceb14cc` | 写死 | 乘客 | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.4e1b77bf` | 写死 | 行李 | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.70de32cd` | 写死 | 查询价格 | 按钮 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.7aef77bd` | 写死 | 只填地点，不要填姓名、电话。 | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.dc2ee299` | 写死 | 日期 | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.eb23c635` | 写死 | 时间 | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.f1de26c1` | 写死 | 正在跳转… | 文字 | [widget-core.ts:198](../../apps/web/src/embed/widget-core.ts#L198) |
+| `widget-core.1f041113` | 写死 | 请选择停留时长 | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.62ab48ed` | 写死 | 取不到这个地点的位置，请重新选一个 | 提示 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.72acf493` | 写死 | 正在查找… | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.786046d2` | 写死 | 正在取位置… | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.9edeb8a7` | 写死 | 请选择日期 | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.ab543c19` | 写死 | 请从候选里选一个地点 | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.cb0409ec` | 写死 | 没有找到，换个说法试试 | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.ff6ec94c` | 写死 | 请选择时间 | 文字 | [widget-core.ts:199](../../apps/web/src/embed/widget-core.ts#L199) |
+| `widget-core.510b9596` | 写死 | 预订组件暂时无法使用。请稍后刷新，或直接到主站预订。 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
+| `widget-core.58606d52` | 写死 | 到主站预订 | 文字 | [widget-core.ts:200](../../apps/web/src/embed/widget-core.ts#L200) |
+| `widget-core.22d7462d` | 写死 | 这个网站暂时不能直接预订，请到主站预订。 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
+| `widget-core.7a38bbba` | 写死 | 暂时无法查询，请稍后再试或直接到主站预订。 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
+| `widget-core.85a20cbe` | 写死 | 暂时连不上，请稍后再试或直接到主站预订。 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
+| `widget-core.af047c4b` | 写死 | 操作太频繁，请稍等一分钟再试。 | 文字 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
+| `widget-core.e90c7a1c` | 写死 | 有几项填得不对，请检查后再试。 | 提示 | [widget-core.ts:201](../../apps/web/src/embed/widget-core.ts#L201) |
+| `widget-core.434c3666` | 写死 | 用车类型 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
+| `widget-core.6c4fbfe1` | 写死 | 不填经停点时，到预订页选包车时长。 | 说明 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
+| `widget-core.744c9502` | 写死 | 分钟 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
+| `widget-core.7b3cdacb` | 写死 | 的候选 | 文字 | [widget-core.ts:202](../../apps/web/src/embed/widget-core.ts#L202) |
+| `widget-core.04dacd8d` | 写死 | 完成 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.0acb2416` | 写死 | 增加行李 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.262eca43` | 写死 | 人数和行李 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.28eaa377` | 写死 | 交换起点和终点 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.878402d3` | 写死 | 增加乘客 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.94027b62` | 写死 | 减少乘客 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.9b0d2ccc` | 写死 | 地址、机场、酒店等 | 输入框占位 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.e7c14c4b` | 写死 | 减少行李 | 文字 | [widget-core.ts:203](../../apps/web/src/embed/widget-core.ts#L203) |
+| `widget-core.2658f1e7` | 写死 | {passengers} 人 · {luggage} 件 | 说明 | [widget-core.ts:232](../../apps/web/src/embed/widget-core.ts#L232) |
+| `widget-core.e06cb7fd` | 写死 | {passengers}名 · {luggage}個 | 说明 | [widget-core.ts:232](../../apps/web/src/embed/widget-core.ts#L232) |
+| `widget-core.5db797d4` | 写死 | {passengers} 位乘客 · {luggage} 件行李 | 说明 | [widget-core.ts:233](../../apps/web/src/embed/widget-core.ts#L233) |
+| `widget-core.9f088014` | 写死 | {passengers}名 · 荷物{luggage}個 | 说明 | [widget-core.ts:234](../../apps/web/src/embed/widget-core.ts#L234) |
 
 ## 嵌入组件脚本的大小预算（widget-size.ts）
 

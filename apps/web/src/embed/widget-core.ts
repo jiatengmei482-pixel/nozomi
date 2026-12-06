@@ -4,10 +4,11 @@
  */
 
 import { CHARTER_ITINERARY_LIMITS } from "@nozomi/domain/charter-itinerary-limits";
+import { GUEST_LANGS, primaryLang } from "@nozomi/domain/guest-ui-language";
 
 export type WidgetLang = "zh" | "ja" | "en";
 export type WidgetService = "transfer" | "charter";
-export const WIDGET_LANGS: readonly WidgetLang[] = ["zh", "ja", "en"];
+export const WIDGET_LANGS: readonly WidgetLang[] = GUEST_LANGS;
 export const WIDGET_SERVICES: readonly WidgetService[] = ["transfer", "charter"];
 /** 经停点最多几个：和报价接口同一个常量（M9P-10，只受路径接口上限）；单独引这个没有依赖的文件，不把整个 domain 打进组件脚本 */
 export const MAX_WAYPOINTS = CHARTER_ITINERARY_LIMITS.maxWaypoints;
@@ -35,12 +36,8 @@ export interface InitOptions {
 }
 
 
-/** BCP 47 语言标签取主语言：zh*（含 zh-TW、zh-HK，界面是简体）→ zh、ja* → ja、en* → en；别的语言、空、写法不对为 null */
-export function primaryLang(tag: unknown): WidgetLang | null {
-  if (typeof tag !== "string") return null;
-  const primary = tag.trim().toLowerCase().split(/[-_]/)[0] ?? "";
-  return WIDGET_LANGS.includes(primary as WidgetLang) ? (primary as WidgetLang) : null;
-}
+/** BCP 47 语言标签取主语言（主站也用，放在 domain 的 guest-ui-language.ts，M11-04） */
+export { primaryLang };
 
 /** 都判断不出（或宿主页、浏览器是 ko、fr 等不支持的语言）时用英文：合作网站的客人多是外国游客，英文最通用（ADR 0109） */
 export const FALLBACK_LANG: WidgetLang = "en";
@@ -206,7 +203,7 @@ export const TEXTS: Readonly<Record<WidgetLang, Texts>> = {
     placeholder: "地址、机场、酒店等", swap: "交换起点和终点", guests: "人数和行李", decPassengers: "减少乘客", incPassengers: "增加乘客", decLuggage: "减少行李", incLuggage: "增加行李", done: "完成",
   },
   ja: {
-    transfer: "片道送迎", charter: "時間貸し", transferSub: "送迎を予約", charterSub: "専用チャーターを確認", when: "乗車日時", from: "出発地", to: "目的地", pickup: "乗車地", dropoff: "降車地", waypoint: "経由地", stay: "滞在時間", addWaypoint: "経由地を追加", removeWaypoint: "経由地を削除",
+    transfer: "片道送迎", charter: "時間貸し", transferSub: "送迎を予約", charterSub: "専用チャーターを確認", when: "乗車日時", from: "出発地", to: "目的地", pickup: "乗車場所", dropoff: "降車場所", waypoint: "経由地", stay: "滞在時間", addWaypoint: "経由地を追加", removeWaypoint: "経由地を削除",
     date: "日付", time: "時刻", passengers: "人数", luggage: "荷物", submit: "料金を見る", submitting: "移動しています…", placeOnly: "場所のみ入力してください（氏名・電話番号は不要です）。",
     pickPlace: "候補から場所を選んでください", pickStay: "滞在時間を選んでください", pickDate: "日付を選んでください", pickTime: "時刻を選んでください", noMatch: "見つかりませんでした。別の言葉でお試しください", searching: "検索しています…", locating: "位置を確認しています…", locateFailed: "この場所の位置を取得できませんでした。もう一度選んでください",
     unavailable: "予約フォームは現在ご利用いただけません。しばらくしてから再読み込みするか、本サイトでご予約ください。", goToSite: "本サイトで予約",

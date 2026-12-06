@@ -8,6 +8,7 @@ import { AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OV
 import type { CancelTier } from "../api/order-money.ts";
 import type { SiteCategory, SiteDirection, SiteOrder, SiteQuote, SiteUnavailableReason } from "../api/site.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
+import type { GuestLang } from "./guest-lang.ts";
 
 /** 预订页（M8-05 起是 M8-03 的四步新流程，ADR 0069 A5） */
 export const SITE_HOME_PATH = "/book";
@@ -308,26 +309,40 @@ export function guestCancelPolicyText(tiers: readonly CancelTier[]): string {
     .join("；");
 }
 
-const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] as const;
-
 /**
- * 客人看的日期时间（F8）：城市当地的 `YYYY-MM-DDTHH:mm` 写成「10月26日（周一）17:45」；不在当地今年的带上年份「2027年1月3日（周日）09:00」。
- * 「当地时间」由调用处写在前面或后面。
+ * 客人看的日期时间按界面语言写（M11-04，ADR 0113）。`{y}` 年、`{m}` 月（数字）、`{mon}` 月（英文缩写）、`{d}` 日、`{w}` 星期、`{t}` 时:分。
+ * 中文「10月26日（周一）17:45」，日文「10月26日(月) 17:45」，英文「Mon, Oct 26, 17:45」；不在当地今年的带上年份。
  */
-export function guestLocalText(local: string, timeZone: string, now: Date): string {
+export const GUEST_DATE_TEXTS: Readonly<Record<GuestLang, { thisYear: string; otherYear: string; weekdays: readonly string[] }>> = {
+  zh: { thisYear: "{m}月{d}日（{w}）{t}", otherYear: "{y}年{m}月{d}日（{w}）{t}", weekdays: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] },
+  ja: { thisYear: "{m}月{d}日({w}) {t}", otherYear: "{y}年{m}月{d}日({w}) {t}", weekdays: ["日", "月", "火", "水", "木", "金", "土"] },
+  en: { thisYear: "{w}, {mon} {d}, {t}", otherYear: "{w}, {mon} {d}, {y}, {t}", weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+};
+const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
+/** 客人看的日期时间（F8）：城市当地的 `YYYY-MM-DDTHH:mm` 按 `GUEST_DATE_TEXTS` 写。「当地时间」由调用处写在前面或后面。 */
+export function guestLocalText(local: string, timeZone: string, now: Date, lang: GuestLang = "zh"): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(local);
   if (match === null) return local;
   const [, year = "", month = "", day = "", time = ""] = match;
-  const weekday = WEEKDAYS[new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay()] as string;
-  const thisYear = localDateTimeIn(timeZone, now).slice(0, 4);
-  return `${year === thisYear ? "" : `${year}年`}${Number(month)}月${Number(day)}日（${weekday}）${time}`;
+  const formats = GUEST_DATE_TEXTS[lang];
+  const values: Readonly<Record<string, string>> = {
+    y: year,
+    m: String(Number(month)),
+    mon: EN_MONTHS[Number(month) - 1] ?? month,
+    d: String(Number(day)),
+    w: formats.weekdays[new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay()] ?? "",
+    t: time,
+  };
+  const template = year === localDateTimeIn(timeZone, now).slice(0, 4) ? formats.thisYear : formats.otherYear;
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
 }
 
 /** 某个时刻在城市当地的客人说法（见 guestLocalText）；没有时刻时写「—」。 */
-export function guestInstantText(iso: string | null, timeZone: string, now: Date): string {
+export function guestInstantText(iso: string | null, timeZone: string, now: Date, lang: GuestLang = "zh"): string {
   if (iso === null) return "—";
   const at = new Date(iso);
-  return Number.isNaN(at.getTime()) ? "—" : guestLocalText(localDateTimeIn(timeZone, at), timeZone, now);
+  return Number.isNaN(at.getTime()) ? "—" : guestLocalText(localDateTimeIn(timeZone, at), timeZone, now, lang);
 }
 
 /** 十进制金额字符串按数值比较（不经浮点）：小数位补齐后当整数比。 */

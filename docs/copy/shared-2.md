@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1922 条：写死 1599 条，已走 key 323 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1922 条：写死 1597 条，已走 key 325 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -526,114 +526,114 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `site-display.0d2150d6` | 写死 | {zh}：先通知您，48 小时内可以在订单页提异议。 | 说明 | [site-display.ts:24](../../apps/web/src/lib/site-display.ts#L24)、27 行 |
-| `site-display.8fba9221` | 写死 | 下车地址或酒店名 | 文字 | [site-display.ts:91](../../apps/web/src/lib/site-display.ts#L91) |
-| `site-display.b7533643` | 写死 | 上车地址或酒店名 | 文字 | [site-display.ts:91](../../apps/web/src/lib/site-display.ts#L91) |
-| `site-display.46f757aa` | 写死 | 航班计划到达时间（当地） | 文字 | [site-display.ts:96](../../apps/web/src/lib/site-display.ts#L96) |
-| `site-display.a04423a5` | 写死 | 航班计划到达 | 文字 | [site-display.ts:96](../../apps/web/src/lib/site-display.ts#L96) |
-| `site-display.d7ef9966` | 写死 | 航班到达日期（当地） | 文字 | [site-display.ts:96](../../apps/web/src/lib/site-display.ts#L96) |
-| `site-display.1da9770c` | 写死 | 上车时间（当地） | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
-| `site-display.7889aab0` | 写死 | 用车日期（当地） | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
-| `site-display.9c7f0e8c` | 写死 | 上车时间 | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
-| `site-display.e1bc6789` | 写死 | 不限时 | 文字 | [site-display.ts:122](../../apps/web/src/lib/site-display.ts#L122) |
-| `site-display.cf55a7b6` | 写死 | 不另计免费等待（从约定的开始时间起计入包车时长） | 文字 | [site-display.ts:124](../../apps/web/src/lib/site-display.ts#L124) |
-| `site-display.0dbe44c0` | 写死 | 从约定的上车时间起算 | 文字 | [site-display.ts:125](../../apps/web/src/lib/site-display.ts#L125) |
-| `site-display.38bd6d10` | 写死 | {minutes} 分钟（{…}） | 文字 | [site-display.ts:125](../../apps/web/src/lib/site-display.ts#L125) |
-| `site-display.91a820d7` | 写死 | 从航班落地起算 | 文字 | [site-display.ts:125](../../apps/web/src/lib/site-display.ts#L125) |
-| `site-display.92a8f68d` | 写死 | {hours} 小时，含 {…} 公里 | 文字 | [site-display.ts:130](../../apps/web/src/lib/site-display.ts#L130) |
-| `site-display.9c3e955a` | 写死 | {hours} 小时 | 文字 | [site-display.ts:130](../../apps/web/src/lib/site-display.ts#L130) |
-| `site-display.4feac32b` | 写死 | 待付款 | 名称 | [site-display.ts:146](../../apps/web/src/lib/site-display.ts#L146) |
-| `site-display.f1318fc1` | 写死 | 已确认 | 名称 | [site-display.ts:147](../../apps/web/src/lib/site-display.ts#L147) |
-| `site-display.83e4c0e8` | 写死 | 已派车 | 名称 | [site-display.ts:148](../../apps/web/src/lib/site-display.ts#L148) |
-| `site-display.0b849b1c` | 写死 | 司机已出发 | 名称 | [site-display.ts:149](../../apps/web/src/lib/site-display.ts#L149)、166 行 |
-| `site-display.4c7b3efd` | 写死 | 司机已到达 | 名称 | [site-display.ts:150](../../apps/web/src/lib/site-display.ts#L150) |
-| `site-display.87e6df72` | 写死 | 服务中 | 名称 | [site-display.ts:151](../../apps/web/src/lib/site-display.ts#L151) |
-| `site-display.01a4551c` | 写死 | 已完成 | 名称 | [site-display.ts:152](../../apps/web/src/lib/site-display.ts#L152) |
-| `site-display.099a65df` | 写死 | 司机报告未接到您（审核中） | 名称 | [site-display.ts:153](../../apps/web/src/lib/site-display.ts#L153) |
-| `site-display.c70df6b0` | 写死 | 未接到乘客 | 名称 | [site-display.ts:154](../../apps/web/src/lib/site-display.ts#L154) |
-| `site-display.c3754310` | 写死 | 已取消 | 名称 | [site-display.ts:155](../../apps/web/src/lib/site-display.ts#L155) |
-| `site-display.d0d8a1cb` | 写死 | 正在为您重新安排车辆 | 名称 | [site-display.ts:156](../../apps/web/src/lib/site-display.ts#L156)、173 行 |
-| `site-display.ab21fe3e` | 写死 | 已为您重新安排车辆 | 名称 | [site-display.ts:158](../../apps/web/src/lib/site-display.ts#L158)、174 行 |
-| `site-display.01e8eaf7` | 写死 | 已下单，等待付款 | 文字 | [site-display.ts:163](../../apps/web/src/lib/site-display.ts#L163) |
-| `site-display.d1b06cd7` | 写死 | 付款成功，订单已确认 | 文字 | [site-display.ts:164](../../apps/web/src/lib/site-display.ts#L164) |
-| `site-display.4f9ac17b` | 写死 | 已安排司机和车辆 | 文字 | [site-display.ts:165](../../apps/web/src/lib/site-display.ts#L165) |
-| `site-display.639c3a60` | 写死 | 司机已到达上车点 | 文字 | [site-display.ts:167](../../apps/web/src/lib/site-display.ts#L167) |
-| `site-display.32f4456c` | 写死 | 已上车 | 文字 | [site-display.ts:168](../../apps/web/src/lib/site-display.ts#L168) |
-| `site-display.2592906d` | 写死 | 服务完成 | 文字 | [site-display.ts:169](../../apps/web/src/lib/site-display.ts#L169) |
-| `site-display.22584916` | 写死 | 司机报告未接到您，平台审核中 | 文字 | [site-display.ts:170](../../apps/web/src/lib/site-display.ts#L170) |
-| `site-display.ec584fc5` | 写死 | 审核结果：未接到乘客 | 文字 | [site-display.ts:171](../../apps/web/src/lib/site-display.ts#L171) |
-| `site-display.dff330ad` | 写死 | 订单已取消 | 文字 | [site-display.ts:172](../../apps/web/src/lib/site-display.ts#L172) |
-| `site-display.551e59e6` | 写死 | 超过付款期限没有付款，系统自动取消 | 文字 | [site-display.ts:183](../../apps/web/src/lib/site-display.ts#L183) |
-| `site-display.6e3ec0f5` | 写死 | 付款被取消 | 文字 | [site-display.ts:184](../../apps/web/src/lib/site-display.ts#L184) |
-| `site-display.486120c4` | 写死 | 您取消了订单 | 文字 | [site-display.ts:185](../../apps/web/src/lib/site-display.ts#L185) |
-| `site-display.7f3ef3b4` | 写死 | 改期没有被确认，免费取消 | 文字 | [site-display.ts:186](../../apps/web/src/lib/site-display.ts#L186) |
-| `site-display.21951f79` | 写死 | 航班取消，免费取消 | 文字 | [site-display.ts:187](../../apps/web/src/lib/site-display.ts#L187) |
-| `site-display.64a0fae1` | 写死 | 不可抗力，免费取消 | 文字 | [site-display.ts:188](../../apps/web/src/lib/site-display.ts#L188) |
-| `site-display.5edfed8b` | 写死 | 服务方原因，免费取消 | 文字 | [site-display.ts:189](../../apps/web/src/lib/site-display.ts#L189) |
-| `site-display.ae23cfc4` | 写死 | 平台原因，免费取消 | 文字 | [site-display.ts:190](../../apps/web/src/lib/site-display.ts#L190) |
-| `site-display.50280218` | 写死 | 这里暂时没有这种服务可预订，请换一种服务或换一个城市。 | 文字 | [site-display.ts:195](../../apps/web/src/lib/site-display.ts#L195) |
-| `site-display.1fc15955` | 写死 | 这个地址不在服务范围内，请换一个更靠近市区的地址。 | 文字 | [site-display.ts:196](../../apps/web/src/lib/site-display.ts#L196) |
-| `site-display.4a6d5c05` | 写死 | 包车请填写下车地点。 | 提示 | [site-display.ts:197](../../apps/web/src/lib/site-display.ts#L197) |
-| `site-display.55a62932` | 写死 | 有途经景点暂时没有在线报价，请联系客服人工报价，或去掉这个景点再试。 | 文字 | [site-display.ts:198](../../apps/web/src/lib/site-display.ts#L198) |
-| `site-display.6d456377` | 写死 | 所选的套餐时长太短，请选更长的套餐。 | 文字 | [site-display.ts:199](../../apps/web/src/lib/site-display.ts#L199) |
-| `site-display.7d107038` | 写死 | 该行程超出司机单日法定工作时长，无法在线预订。请缩减行程，或联系客服安排分两天用车。 | 文字 | [site-display.ts:201](../../apps/web/src/lib/site-display.ts#L201) |
-| `site-display.75959f57` | 写死 | 离用车时间太近了，请选晚一些的时间。 | 说明 | [site-display.ts:202](../../apps/web/src/lib/site-display.ts#L202) |
-| `site-display.a135836d` | 写死 | 这一天已经订满了，请换一天。 | 文字 | [site-display.ts:203](../../apps/web/src/lib/site-display.ts#L203) |
-| `site-display.aee092f0` | 写死 | 这个时间不在服务时间内，请换一个时间。 | 文字 | [site-display.ts:204](../../apps/web/src/lib/site-display.ts#L204) |
-| `site-display.8cc1c28c` | 写死 | 用车时间已经过了，请选一个以后的时间。 | 文字 | [site-display.ts:205](../../apps/web/src/lib/site-display.ts#L205) |
-| `site-display.3b4d331b` | 写死 | 人数或行李超出了车辆能坐下的数量，请减少人数或行李。 | 文字 | [site-display.ts:206](../../apps/web/src/lib/site-display.ts#L206) |
-| `site-display.a88abc55` | 写死 | 所选的附加服务暂不提供。 | 文字 | [site-display.ts:207](../../apps/web/src/lib/site-display.ts#L207) |
-| `site-display.4460c35b` | 写死 | 所选的司机语言暂不提供。 | 文字 | [site-display.ts:208](../../apps/web/src/lib/site-display.ts#L208) |
-| `site-display.44c7c529` | 写死 | 这两个地点之间没有可行驶的路线，请换一个地址。 | 文字 | [site-display.ts:209](../../apps/web/src/lib/site-display.ts#L209) |
-| `site-display.545dbcef` | 写死 | 暂时算不出这段路程的价格，请稍后再试，或改订包车。 | 文字 | [site-display.ts:210](../../apps/web/src/lib/site-display.ts#L210) |
-| `site-display.0e5e5706` | 写死 | 这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。 | 文字 | [site-display.ts:212](../../apps/web/src/lib/site-display.ts#L212) |
-| `site-display.de317daa` | 写死 | 可提异议 | 名称 | [site-display.ts:266](../../apps/web/src/lib/site-display.ts#L266) |
-| `site-display.05dbc1e0` | 写死 | 平台审核中 | 名称 | [site-display.ts:267](../../apps/web/src/lib/site-display.ts#L267) |
-| `site-display.d0a62858` | 写死 | 已提异议，平台审核中 | 名称 | [site-display.ts:268](../../apps/web/src/lib/site-display.ts#L268) |
-| `site-display.3741d94d` | 写死 | 审核通过，等待扣款 | 名称 | [site-display.ts:269](../../apps/web/src/lib/site-display.ts#L269) |
-| `site-display.008940ab` | 写死 | 扣款中 | 名称 | [site-display.ts:270](../../apps/web/src/lib/site-display.ts#L270) |
-| `site-display.0e904f78` | 写死 | 已扣款 | 名称 | [site-display.ts:271](../../apps/web/src/lib/site-display.ts#L271) |
-| `site-display.e1722f2a` | 写死 | 扣款没有成功，平台会联系您 | 名称 | [site-display.ts:272](../../apps/web/src/lib/site-display.ts#L272) |
-| `site-display.38fcf349` | 写死 | 不收取 | 名称 | [site-display.ts:273](../../apps/web/src/lib/site-display.ts#L273) |
-| `site-display.c6e9f210` | 写死 | 已撤回 | 名称 | [site-display.ts:274](../../apps/web/src/lib/site-display.ts#L274) |
-| `site-display.3c3cb51b` | 写死 | 正在补收差价 | 名称 | [site-display.ts:279](../../apps/web/src/lib/site-display.ts#L279) |
-| `site-display.60b30f5f` | 写死 | 修改待确认 | 名称 | [site-display.ts:280](../../apps/web/src/lib/site-display.ts#L280) |
-| `site-display.400ae68f` | 写死 | 服务方正在协调 | 名称 | [site-display.ts:281](../../apps/web/src/lib/site-display.ts#L281) |
-| `site-display.909d309f` | 写死 | 已修改 | 名称 | [site-display.ts:282](../../apps/web/src/lib/site-display.ts#L282) |
-| `site-display.2be73284` | 写死 | 没有被接受，原预约不变 | 名称 | [site-display.ts:283](../../apps/web/src/lib/site-display.ts#L283) |
-| `site-display.5b41434d` | 写死 | 超时没有确认，原预约不变 | 名称 | [site-display.ts:284](../../apps/web/src/lib/site-display.ts#L284) |
-| `site-display.8e596d21` | 写死 | 没有改成 | 名称 | [site-display.ts:285](../../apps/web/src/lib/site-display.ts#L285) |
-| `site-display.1fde6aca` | 写死 | 已作废 | 名称 | [site-display.ts:286](../../apps/web/src/lib/site-display.ts#L286) |
-| `site-display.2a95f1a3` | 写死 | {min\_hours\_before}–{upper} 小时内取消 | 文字 | [site-display.ts:304](../../apps/web/src/lib/site-display.ts#L304) |
-| `site-display.9d7ed734` | 写死 | 用车前 {min\_hours\_before} 小时以上取消 | 文字 | [site-display.ts:304](../../apps/web/src/lib/site-display.ts#L304) |
-| `site-display.d1effeaf` | 写死 | {upper} 小时内取消 | 文字 | [site-display.ts:304](../../apps/web/src/lib/site-display.ts#L304) |
-| `site-display.e8e56520` | 写死 | 任何时候取消 | 文字 | [site-display.ts:304](../../apps/web/src/lib/site-display.ts#L304) |
-| `site-display.125e3bb6` | 写死 | 收 {…} | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
-| `site-display.8a6b8426` | 写死 | 收全额 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
-| `site-display.b3768152` | 写死 | 免费 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
-| `site-display.017a1587` | 写死 | 周三 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.125f5735` | 写死 | 周二 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.95640f0e` | 写死 | 周五 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.ca8aff66` | 写死 | 周四 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.cdbbdac1` | 写死 | 周六 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.e00024a3` | 写死 | 周一 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.f49ea301` | 写死 | 周日 | 文字 | [site-display.ts:311](../../apps/web/src/lib/site-display.ts#L311) |
-| `site-display.99c2ce32` | 写死 | {…}{…}月{…}日（{weekday}）{time} | 文字 | [site-display.ts:323](../../apps/web/src/lib/site-display.ts#L323) |
-| `site-display.d5d5e6bf` | 写死 | {year}年 | 文字 | [site-display.ts:323](../../apps/web/src/lib/site-display.ts#L323) |
-| `site-display.4c248719` | 写死 | 投诉服务 | 文字 | [site-display.ts:369](../../apps/web/src/lib/site-display.ts#L369) |
-| `site-display.a6a6dac0` | 写死 | 其他问题 | 文字 | [site-display.ts:369](../../apps/web/src/lib/site-display.ts#L369) |
-| `site-display.d93ca0d8` | 写死 | 修改订单 | 文字 | [site-display.ts:369](../../apps/web/src/lib/site-display.ts#L369) |
-| `site-display.f032b4e5` | 写死 | 失物招领 | 文字 | [site-display.ts:369](../../apps/web/src/lib/site-display.ts#L369) |
-| `site-display.864fe989` | 写死 | 司机迟到、没举牌、车况或态度不好、车型不对等，服务结束后 14 天内可以投诉 | 文字 | [site-display.ts:371](../../apps/web/src/lib/site-display.ts#L371) |
-| `site-display.3989488b` | 写死 | 网上改不了的内容（时间、地址以外的） | 文字 | [site-display.ts:372](../../apps/web/src/lib/site-display.ts#L372) |
-| `site-display.4ad31495` | 写死 | 东西落在车上了：写清楚是什么、坐的哪一程 | 文字 | [site-display.ts:373](../../apps/web/src/lib/site-display.ts#L373) |
-| `site-display.c8437113` | 写死 | 别的问题 | 文字 | [site-display.ts:374](../../apps/web/src/lib/site-display.ts#L374) |
-| `site-display.3713ec02` | 写死 | 已有结果 | 名称 | [site-display.ts:379](../../apps/web/src/lib/site-display.ts#L379) |
-| `site-display.3a0adc6d` | 写死 | 已结束 | 名称 | [site-display.ts:380](../../apps/web/src/lib/site-display.ts#L380) |
-| `site-display.1c8303c5` | 写死 | 处理中 | 名称 | [site-display.ts:381](../../apps/web/src/lib/site-display.ts#L381) |
-| `site-display.4fb16a6b` | 写死 | 投诉成立，平台按赔付标准给您补偿 | 文字 | [site-display.ts:387](../../apps/web/src/lib/site-display.ts#L387) |
-| `site-display.97059e34` | 写死 | 经核实投诉不成立 | 文字 | [site-display.ts:387](../../apps/web/src/lib/site-display.ts#L387) |
-| `site-display.ab110e5e` | 写死 | 已处理 | 文字 | [site-display.ts:388](../../apps/web/src/lib/site-display.ts#L388) |
+| `site-display.0d2150d6` | 写死 | {zh}：先通知您，48 小时内可以在订单页提异议。 | 说明 | [site-display.ts:25](../../apps/web/src/lib/site-display.ts#L25)、28 行 |
+| `site-display.8fba9221` | 写死 | 下车地址或酒店名 | 文字 | [site-display.ts:92](../../apps/web/src/lib/site-display.ts#L92) |
+| `site-display.b7533643` | 写死 | 上车地址或酒店名 | 文字 | [site-display.ts:92](../../apps/web/src/lib/site-display.ts#L92) |
+| `site-display.46f757aa` | 写死 | 航班计划到达时间（当地） | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
+| `site-display.a04423a5` | 写死 | 航班计划到达 | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
+| `site-display.d7ef9966` | 写死 | 航班到达日期（当地） | 文字 | [site-display.ts:97](../../apps/web/src/lib/site-display.ts#L97) |
+| `site-display.1da9770c` | 写死 | 上车时间（当地） | 文字 | [site-display.ts:98](../../apps/web/src/lib/site-display.ts#L98) |
+| `site-display.7889aab0` | 写死 | 用车日期（当地） | 文字 | [site-display.ts:98](../../apps/web/src/lib/site-display.ts#L98) |
+| `site-display.9c7f0e8c` | 写死 | 上车时间 | 文字 | [site-display.ts:98](../../apps/web/src/lib/site-display.ts#L98) |
+| `site-display.e1bc6789` | 写死 | 不限时 | 文字 | [site-display.ts:123](../../apps/web/src/lib/site-display.ts#L123) |
+| `site-display.cf55a7b6` | 写死 | 不另计免费等待（从约定的开始时间起计入包车时长） | 文字 | [site-display.ts:125](../../apps/web/src/lib/site-display.ts#L125) |
+| `site-display.0dbe44c0` | 写死 | 从约定的上车时间起算 | 文字 | [site-display.ts:126](../../apps/web/src/lib/site-display.ts#L126) |
+| `site-display.38bd6d10` | 写死 | {minutes} 分钟（{…}） | 文字 | [site-display.ts:126](../../apps/web/src/lib/site-display.ts#L126) |
+| `site-display.91a820d7` | 写死 | 从航班落地起算 | 文字 | [site-display.ts:126](../../apps/web/src/lib/site-display.ts#L126) |
+| `site-display.92a8f68d` | 写死 | {hours} 小时，含 {…} 公里 | 文字 | [site-display.ts:131](../../apps/web/src/lib/site-display.ts#L131) |
+| `site-display.9c3e955a` | 写死 | {hours} 小时 | 文字 | [site-display.ts:131](../../apps/web/src/lib/site-display.ts#L131) |
+| `site-display.4feac32b` | 写死 | 待付款 | 名称 | [site-display.ts:147](../../apps/web/src/lib/site-display.ts#L147) |
+| `site-display.f1318fc1` | 写死 | 已确认 | 名称 | [site-display.ts:148](../../apps/web/src/lib/site-display.ts#L148) |
+| `site-display.83e4c0e8` | 写死 | 已派车 | 名称 | [site-display.ts:149](../../apps/web/src/lib/site-display.ts#L149) |
+| `site-display.0b849b1c` | 写死 | 司机已出发 | 名称 | [site-display.ts:150](../../apps/web/src/lib/site-display.ts#L150)、167 行 |
+| `site-display.4c7b3efd` | 写死 | 司机已到达 | 名称 | [site-display.ts:151](../../apps/web/src/lib/site-display.ts#L151) |
+| `site-display.87e6df72` | 写死 | 服务中 | 名称 | [site-display.ts:152](../../apps/web/src/lib/site-display.ts#L152) |
+| `site-display.01a4551c` | 写死 | 已完成 | 名称 | [site-display.ts:153](../../apps/web/src/lib/site-display.ts#L153) |
+| `site-display.099a65df` | 写死 | 司机报告未接到您（审核中） | 名称 | [site-display.ts:154](../../apps/web/src/lib/site-display.ts#L154) |
+| `site-display.c70df6b0` | 写死 | 未接到乘客 | 名称 | [site-display.ts:155](../../apps/web/src/lib/site-display.ts#L155) |
+| `site-display.c3754310` | 写死 | 已取消 | 名称 | [site-display.ts:156](../../apps/web/src/lib/site-display.ts#L156) |
+| `site-display.d0d8a1cb` | 写死 | 正在为您重新安排车辆 | 名称 | [site-display.ts:157](../../apps/web/src/lib/site-display.ts#L157)、174 行 |
+| `site-display.ab21fe3e` | 写死 | 已为您重新安排车辆 | 名称 | [site-display.ts:159](../../apps/web/src/lib/site-display.ts#L159)、175 行 |
+| `site-display.01e8eaf7` | 写死 | 已下单，等待付款 | 文字 | [site-display.ts:164](../../apps/web/src/lib/site-display.ts#L164) |
+| `site-display.d1b06cd7` | 写死 | 付款成功，订单已确认 | 文字 | [site-display.ts:165](../../apps/web/src/lib/site-display.ts#L165) |
+| `site-display.4f9ac17b` | 写死 | 已安排司机和车辆 | 文字 | [site-display.ts:166](../../apps/web/src/lib/site-display.ts#L166) |
+| `site-display.639c3a60` | 写死 | 司机已到达上车点 | 文字 | [site-display.ts:168](../../apps/web/src/lib/site-display.ts#L168) |
+| `site-display.32f4456c` | 写死 | 已上车 | 文字 | [site-display.ts:169](../../apps/web/src/lib/site-display.ts#L169) |
+| `site-display.2592906d` | 写死 | 服务完成 | 文字 | [site-display.ts:170](../../apps/web/src/lib/site-display.ts#L170) |
+| `site-display.22584916` | 写死 | 司机报告未接到您，平台审核中 | 文字 | [site-display.ts:171](../../apps/web/src/lib/site-display.ts#L171) |
+| `site-display.ec584fc5` | 写死 | 审核结果：未接到乘客 | 文字 | [site-display.ts:172](../../apps/web/src/lib/site-display.ts#L172) |
+| `site-display.dff330ad` | 写死 | 订单已取消 | 文字 | [site-display.ts:173](../../apps/web/src/lib/site-display.ts#L173) |
+| `site-display.551e59e6` | 写死 | 超过付款期限没有付款，系统自动取消 | 文字 | [site-display.ts:184](../../apps/web/src/lib/site-display.ts#L184) |
+| `site-display.6e3ec0f5` | 写死 | 付款被取消 | 文字 | [site-display.ts:185](../../apps/web/src/lib/site-display.ts#L185) |
+| `site-display.486120c4` | 写死 | 您取消了订单 | 文字 | [site-display.ts:186](../../apps/web/src/lib/site-display.ts#L186) |
+| `site-display.7f3ef3b4` | 写死 | 改期没有被确认，免费取消 | 文字 | [site-display.ts:187](../../apps/web/src/lib/site-display.ts#L187) |
+| `site-display.21951f79` | 写死 | 航班取消，免费取消 | 文字 | [site-display.ts:188](../../apps/web/src/lib/site-display.ts#L188) |
+| `site-display.64a0fae1` | 写死 | 不可抗力，免费取消 | 文字 | [site-display.ts:189](../../apps/web/src/lib/site-display.ts#L189) |
+| `site-display.5edfed8b` | 写死 | 服务方原因，免费取消 | 文字 | [site-display.ts:190](../../apps/web/src/lib/site-display.ts#L190) |
+| `site-display.ae23cfc4` | 写死 | 平台原因，免费取消 | 文字 | [site-display.ts:191](../../apps/web/src/lib/site-display.ts#L191) |
+| `site-display.50280218` | 写死 | 这里暂时没有这种服务可预订，请换一种服务或换一个城市。 | 文字 | [site-display.ts:196](../../apps/web/src/lib/site-display.ts#L196) |
+| `site-display.1fc15955` | 写死 | 这个地址不在服务范围内，请换一个更靠近市区的地址。 | 文字 | [site-display.ts:197](../../apps/web/src/lib/site-display.ts#L197) |
+| `site-display.4a6d5c05` | 写死 | 包车请填写下车地点。 | 提示 | [site-display.ts:198](../../apps/web/src/lib/site-display.ts#L198) |
+| `site-display.55a62932` | 写死 | 有途经景点暂时没有在线报价，请联系客服人工报价，或去掉这个景点再试。 | 文字 | [site-display.ts:199](../../apps/web/src/lib/site-display.ts#L199) |
+| `site-display.6d456377` | 写死 | 所选的套餐时长太短，请选更长的套餐。 | 文字 | [site-display.ts:200](../../apps/web/src/lib/site-display.ts#L200) |
+| `site-display.7d107038` | 写死 | 该行程超出司机单日法定工作时长，无法在线预订。请缩减行程，或联系客服安排分两天用车。 | 文字 | [site-display.ts:202](../../apps/web/src/lib/site-display.ts#L202) |
+| `site-display.75959f57` | 写死 | 离用车时间太近了，请选晚一些的时间。 | 说明 | [site-display.ts:203](../../apps/web/src/lib/site-display.ts#L203) |
+| `site-display.a135836d` | 写死 | 这一天已经订满了，请换一天。 | 文字 | [site-display.ts:204](../../apps/web/src/lib/site-display.ts#L204) |
+| `site-display.aee092f0` | 写死 | 这个时间不在服务时间内，请换一个时间。 | 文字 | [site-display.ts:205](../../apps/web/src/lib/site-display.ts#L205) |
+| `site-display.8cc1c28c` | 写死 | 用车时间已经过了，请选一个以后的时间。 | 文字 | [site-display.ts:206](../../apps/web/src/lib/site-display.ts#L206) |
+| `site-display.3b4d331b` | 写死 | 人数或行李超出了车辆能坐下的数量，请减少人数或行李。 | 文字 | [site-display.ts:207](../../apps/web/src/lib/site-display.ts#L207) |
+| `site-display.a88abc55` | 写死 | 所选的附加服务暂不提供。 | 文字 | [site-display.ts:208](../../apps/web/src/lib/site-display.ts#L208) |
+| `site-display.4460c35b` | 写死 | 所选的司机语言暂不提供。 | 文字 | [site-display.ts:209](../../apps/web/src/lib/site-display.ts#L209) |
+| `site-display.44c7c529` | 写死 | 这两个地点之间没有可行驶的路线，请换一个地址。 | 文字 | [site-display.ts:210](../../apps/web/src/lib/site-display.ts#L210) |
+| `site-display.545dbcef` | 写死 | 暂时算不出这段路程的价格，请稍后再试，或改订包车。 | 文字 | [site-display.ts:211](../../apps/web/src/lib/site-display.ts#L211) |
+| `site-display.0e5e5706` | 写死 | 这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。 | 文字 | [site-display.ts:213](../../apps/web/src/lib/site-display.ts#L213) |
+| `site-display.de317daa` | 写死 | 可提异议 | 名称 | [site-display.ts:267](../../apps/web/src/lib/site-display.ts#L267) |
+| `site-display.05dbc1e0` | 写死 | 平台审核中 | 名称 | [site-display.ts:268](../../apps/web/src/lib/site-display.ts#L268) |
+| `site-display.d0a62858` | 写死 | 已提异议，平台审核中 | 名称 | [site-display.ts:269](../../apps/web/src/lib/site-display.ts#L269) |
+| `site-display.3741d94d` | 写死 | 审核通过，等待扣款 | 名称 | [site-display.ts:270](../../apps/web/src/lib/site-display.ts#L270) |
+| `site-display.008940ab` | 写死 | 扣款中 | 名称 | [site-display.ts:271](../../apps/web/src/lib/site-display.ts#L271) |
+| `site-display.0e904f78` | 写死 | 已扣款 | 名称 | [site-display.ts:272](../../apps/web/src/lib/site-display.ts#L272) |
+| `site-display.e1722f2a` | 写死 | 扣款没有成功，平台会联系您 | 名称 | [site-display.ts:273](../../apps/web/src/lib/site-display.ts#L273) |
+| `site-display.38fcf349` | 写死 | 不收取 | 名称 | [site-display.ts:274](../../apps/web/src/lib/site-display.ts#L274) |
+| `site-display.c6e9f210` | 写死 | 已撤回 | 名称 | [site-display.ts:275](../../apps/web/src/lib/site-display.ts#L275) |
+| `site-display.3c3cb51b` | 写死 | 正在补收差价 | 名称 | [site-display.ts:280](../../apps/web/src/lib/site-display.ts#L280) |
+| `site-display.60b30f5f` | 写死 | 修改待确认 | 名称 | [site-display.ts:281](../../apps/web/src/lib/site-display.ts#L281) |
+| `site-display.400ae68f` | 写死 | 服务方正在协调 | 名称 | [site-display.ts:282](../../apps/web/src/lib/site-display.ts#L282) |
+| `site-display.909d309f` | 写死 | 已修改 | 名称 | [site-display.ts:283](../../apps/web/src/lib/site-display.ts#L283) |
+| `site-display.2be73284` | 写死 | 没有被接受，原预约不变 | 名称 | [site-display.ts:284](../../apps/web/src/lib/site-display.ts#L284) |
+| `site-display.5b41434d` | 写死 | 超时没有确认，原预约不变 | 名称 | [site-display.ts:285](../../apps/web/src/lib/site-display.ts#L285) |
+| `site-display.8e596d21` | 写死 | 没有改成 | 名称 | [site-display.ts:286](../../apps/web/src/lib/site-display.ts#L286) |
+| `site-display.1fde6aca` | 写死 | 已作废 | 名称 | [site-display.ts:287](../../apps/web/src/lib/site-display.ts#L287) |
+| `site-display.2a95f1a3` | 写死 | {min\_hours\_before}–{upper} 小时内取消 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
+| `site-display.9d7ed734` | 写死 | 用车前 {min\_hours\_before} 小时以上取消 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
+| `site-display.d1effeaf` | 写死 | {upper} 小时内取消 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
+| `site-display.e8e56520` | 写死 | 任何时候取消 | 文字 | [site-display.ts:305](../../apps/web/src/lib/site-display.ts#L305) |
+| `site-display.125e3bb6` | 写死 | 收 {…} | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.8a6b8426` | 写死 | 收全额 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.b3768152` | 写死 | 免费 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.017a1587` | 写死 | 周三 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.125f5735` | 写死 | 周二 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.95640f0e` | 写死 | 周五 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.ca8aff66` | 写死 | 周四 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.cdbbdac1` | 写死 | 周六 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.e00024a3` | 写死 | 周一 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.f49ea301` | 写死 | 周日 | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.guestDate.otherYear` | 已走 key | {y}年{m}月{d}日（{w}）{t} | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.guestDate.thisYear` | 已走 key | {m}月{d}日（{w}）{t} | 文字 | [site-display.ts:317](../../apps/web/src/lib/site-display.ts#L317) |
+| `site-display.4c248719` | 写死 | 投诉服务 | 文字 | [site-display.ts:384](../../apps/web/src/lib/site-display.ts#L384) |
+| `site-display.a6a6dac0` | 写死 | 其他问题 | 文字 | [site-display.ts:384](../../apps/web/src/lib/site-display.ts#L384) |
+| `site-display.d93ca0d8` | 写死 | 修改订单 | 文字 | [site-display.ts:384](../../apps/web/src/lib/site-display.ts#L384) |
+| `site-display.f032b4e5` | 写死 | 失物招领 | 文字 | [site-display.ts:384](../../apps/web/src/lib/site-display.ts#L384) |
+| `site-display.864fe989` | 写死 | 司机迟到、没举牌、车况或态度不好、车型不对等，服务结束后 14 天内可以投诉 | 文字 | [site-display.ts:386](../../apps/web/src/lib/site-display.ts#L386) |
+| `site-display.3989488b` | 写死 | 网上改不了的内容（时间、地址以外的） | 文字 | [site-display.ts:387](../../apps/web/src/lib/site-display.ts#L387) |
+| `site-display.4ad31495` | 写死 | 东西落在车上了：写清楚是什么、坐的哪一程 | 文字 | [site-display.ts:388](../../apps/web/src/lib/site-display.ts#L388) |
+| `site-display.c8437113` | 写死 | 别的问题 | 文字 | [site-display.ts:389](../../apps/web/src/lib/site-display.ts#L389) |
+| `site-display.3713ec02` | 写死 | 已有结果 | 名称 | [site-display.ts:394](../../apps/web/src/lib/site-display.ts#L394) |
+| `site-display.3a0adc6d` | 写死 | 已结束 | 名称 | [site-display.ts:395](../../apps/web/src/lib/site-display.ts#L395) |
+| `site-display.1c8303c5` | 写死 | 处理中 | 名称 | [site-display.ts:396](../../apps/web/src/lib/site-display.ts#L396) |
+| `site-display.4fb16a6b` | 写死 | 投诉成立，平台按赔付标准给您补偿 | 文字 | [site-display.ts:402](../../apps/web/src/lib/site-display.ts#L402) |
+| `site-display.97059e34` | 写死 | 经核实投诉不成立 | 文字 | [site-display.ts:402](../../apps/web/src/lib/site-display.ts#L402) |
+| `site-display.ab110e5e` | 写死 | 已处理 | 文字 | [site-display.ts:403](../../apps/web/src/lib/site-display.ts#L403) |
 
 ## Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）
 

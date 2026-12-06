@@ -43,6 +43,7 @@ flowchart LR
 新页面、新提示、新邮件 / 通知模板的固定文案一律放进文案表，组件和模板只按 key 取，不写死中文。
 
 - **文案表就是 key 机制**（不另建框架）：照 `apps/web/src/lib/checkout-texts.ts` 的写法——文件名以 `-texts.ts` / `-copy.ts` 结尾；中文表必填，日文、英文表可以先空着，取不到时退回中文；带参数的用 `{名字}` 占位，由同一文件里的取文案函数替换。一个页面或一块功能一个表，放在 `apps/web/src/lib/`（共用）或页面目录旁边。
+- **客人看到的文案表**（M11-04，ADR 0113）还要登记到 `apps/web/src/lib/guest-texts.ts` 的 `GUEST_TEXT_TABLES`（测试检查日英和中文对得上）；补了译文要运行 `pnpm copy:translations`，含日文的 PR 描述附上 `pnpm copy:translations --new-ja origin/main` 的输出，监工审完日文再合并。词表见 `docs/copy/glossary.md`。
 - 后端的邮件 / 通知模板已经是表（`packages/domain/src/notifications.ts`），新模板照样加进表里；接口错误信息不在此列。
 - 已有写死的文案不强求一次改完，改到哪个文件就把那个文件里新增的文案放进表；主站已有的日文、英文文案原样保留，不删、不改。
 - `pnpm copy:export` 按这个约定统计「已走 key」和「写死」（`docs/copy/README.md`「怎么算已走 key」）。
