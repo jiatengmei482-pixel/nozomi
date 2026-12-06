@@ -4,6 +4,7 @@
  * 图下面按同一编号列出地名，读屏和图出不来时都能看到全程。
  */
 import { ITINERARY_MAP_RULES } from "@nozomi/domain";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { tripCopy } from "../../../lib/trip-texts.ts";
 import { ItineraryMap } from "../new/ItineraryMap.tsx";
 
@@ -14,13 +15,14 @@ export interface TripMapPoint {
 }
 
 export function TripDayMap({ dayNumber, points, headingLevel = "h3" }: { dayNumber: number; points: readonly TripMapPoint[]; headingLevel?: "h3" | "h4" }) {
+  const lang = useGuestLang();
   if (points.length < 2) return null;
   const Heading = headingLevel;
   const chain = points.map((point, index) => `${index + 1} ${point.name}`).join(" → ");
   return (
-    <figure className="trip-map" aria-label={tripCopy("mapFigure", { n: dayNumber })}>
-      <Heading className="trip-map__title">{tripCopy("day", { n: dayNumber })}</Heading>
-      {points.length <= ITINERARY_MAP_RULES.maxPoints && <ItineraryMap points={points.map((point) => ({ lat: point.lat, lng: point.lng }))} alt={tripCopy("mapAlt", { n: dayNumber, chain })} />}
+    <figure className="trip-map" aria-label={tripCopy("mapFigure", { n: dayNumber }, lang)}>
+      <Heading className="trip-map__title">{tripCopy("day", { n: dayNumber }, lang)}</Heading>
+      {points.length <= ITINERARY_MAP_RULES.maxPoints && <ItineraryMap points={points.map((point) => ({ lat: point.lat, lng: point.lng }))} alt={tripCopy("mapAlt", { n: dayNumber, chain }, lang)} />}
       <ol className="trip-map__list">
         {points.map((point, index) => (
           <li key={`${index}-${point.lat}-${point.lng}`} className="trip-map__item">

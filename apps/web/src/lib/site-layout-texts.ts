@@ -1,12 +1,12 @@
 /**
- * 主站外框（`pages/book/SiteLayout.tsx`）的固定文案（M11-04，ADR 0113）：顶栏、页脚的读屏名字，崩溃兜底页，客人看到的出错说法（`siteFailureText`）。
- * 写法同 `checkout-texts.ts`（只从 `guest-texts.ts` 取类型：它登记各表，运行时互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `siteLayoutCopy` 替换。中文逐字同原来写在组件里的。
+ * 主站外框（`pages/book/SiteLayout.tsx`）的固定文案（M11-04，ADR 0113）：顶栏、页脚的读屏名字，崩溃兜底页，客人看到的出错说法（`siteFailureText`），行程报价页懒加载时的读屏说明（`App.tsx`）。
+ * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `siteLayoutCopy` 替换。中文逐字同原来写在组件里的。
  *
  * 出错说法：中文照旧走后台同一个 `failureText`（接口给的中文说明原样显示）；日文、英文不显示接口的中文原文（ADR 0113 第四节），
  * 按 `networkFailed`、`requestRejected`、`serverFailed` 三种说（这三条的中文只给译者对照，页面上中文仍是 `failureText` 的说法）。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type SiteLayoutTextKey =
   | "brandService"
@@ -25,7 +25,8 @@ export type SiteLayoutTextKey =
   | "throttled"
   | "networkFailed"
   | "requestRejected"
-  | "serverFailed";
+  | "serverFailed"
+  | "tripLoading";
 
 export const SITE_LAYOUT_TEXTS: LangTexts<SiteLayoutTextKey> = {
   zh: {
@@ -46,6 +47,7 @@ export const SITE_LAYOUT_TEXTS: LangTexts<SiteLayoutTextKey> = {
     networkFailed: "网络连接失败，请检查网络后重试。",
     requestRejected: "提交的内容不符合要求，请检查后重试。",
     serverFailed: "系统暂时无法处理，请稍后再试。",
+    tripLoading: "正在打开行程报价页",
   },
   ja: {
     brandService: "配車",
@@ -65,6 +67,7 @@ export const SITE_LAYOUT_TEXTS: LangTexts<SiteLayoutTextKey> = {
     networkFailed: "通信に失敗しました。通信状況をご確認のうえ、もう一度お試しください。",
     requestRejected: "入力内容を受け付けられませんでした。内容をご確認のうえ、もう一度お試しください。",
     serverFailed: "ただいまシステムで処理できません。しばらくしてからもう一度お試しください。",
+    tripLoading: "行程見積もりページを開いています",
   },
   en: {
     brandService: "Rides",
@@ -84,6 +87,7 @@ export const SITE_LAYOUT_TEXTS: LangTexts<SiteLayoutTextKey> = {
     networkFailed: "Network connection failed. Please check your connection and try again.",
     requestRejected: "We couldn't accept what was submitted. Please check it and try again.",
     serverFailed: "The system can't handle this right now. Please try again later.",
+    tripLoading: "Opening the trip quote page",
   },
 };
 

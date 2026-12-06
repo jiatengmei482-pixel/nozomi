@@ -6,6 +6,7 @@
  */
 import { MANUAL_QUOTE_RULES } from "@nozomi/domain";
 import type { SiteTripItinerary, SiteTripPlanKind } from "../api/site.ts";
+import type { GuestLang } from "./guest-lang.ts";
 import type { ManualQuoteTripDraft } from "./manual-quote-form.ts";
 import { type TripFormDraft, tripDraftOf, tripPlaceName } from "./trip-form.ts";
 import type { TripLabels } from "./trip-labels-store.ts";
@@ -17,28 +18,28 @@ export interface TripManualQuoteLink {
   labels: string[][];
 }
 
-/** 后端每个地名单行、长度 ≤300（按 UTF-16 算，zod 的 max）、不能空：空白（含换行）压成一个空格，按整字截，不切断 emoji */
-export function tripLabelText(name: string): string {
+/** 后端每个地名单行、长度 ≤300（按 UTF-16 算，zod 的 max）、不能空：空白（含换行）压成一个空格，按整字截，不切断 emoji；空的按界面语言 `lang` 写「地图上选的位置」 */
+export function tripLabelText(name: string, lang: GuestLang = "zh"): string {
   let out = "";
   for (const char of name.replace(/\s+/gu, " ").trim()) {
     if (out.length + char.length > MANUAL_QUOTE_RULES.maxPlaceName) break;
     out += char;
   }
-  return out === "" ? tripCopy("manual.unnamedPlace") : out;
+  return out === "" ? tripCopy("manual.unnamedPlace", {}, lang) : out;
 }
 
-/** 每天每个点的地名，和行程单 `days[].items[]` 一一对应（空闲日为空数组） */
-export function tripLabelsFor(itinerary: SiteTripItinerary, labels: TripLabels | null): string[][] {
-  return itinerary.days.map((day, d) => day.items.map((_, i) => tripLabelText(tripPlaceName(itinerary, labels, d, i))));
+/** 每天每个点的地名，和行程单 `days[].items[]` 一一对应（空闲日为空数组）；没存地名的写坐标，说法按界面语言 `lang` */
+export function tripLabelsFor(itinerary: SiteTripItinerary, labels: TripLabels | null, lang: GuestLang = "zh"): string[][] {
+  return itinerary.days.map((day, d) => day.items.map((_, i) => tripLabelText(tripPlaceName(itinerary, labels, d, i, lang), lang)));
 }
 
-/** 第一天的行程，填人工报价申请的 `trip`；第一天缺上车点或时间（页面不会这样发）时为 null */
-export function tripManualQuoteDraft(itinerary: SiteTripItinerary, labels: TripLabels | null): ManualQuoteTripDraft | null {
+/** 第一天的行程，填人工报价申请的 `trip`（没存地名的点按界面语言 `lang` 写坐标）；第一天缺上车点或时间（页面不会这样发）时为 null */
+export function tripManualQuoteDraft(itinerary: SiteTripItinerary, labels: TripLabels | null, lang: GuestLang = "zh"): ManualQuoteTripDraft | null {
   const first = itinerary.days[0];
   // 只认行程单里真写了的终点：没有终点项（只有过夜点）的第一天不拿过夜点当下车点
   const lastKind = first?.items[first.items.length - 1]?.kind;
   const hasEnd = first !== undefined && first.items.length > 1 && (lastKind === "end" || lastKind === "depart_flight");
-  const form = tripDraftOf(itinerary, labels);
+  const form = tripDraftOf(itinerary, labels, lang);
   const day = form.days[0];
   if (day === undefined || day.idle || day.start === null || day.time === "" || form.date === "") return null;
   const stops = day.stops.flatMap((stop) => (stop.point === null ? [] : [{ name: stop.point.name, lat: stop.point.lat, lng: stop.point.lng, stayMinutes: Number(stop.stay) || 0 }]));

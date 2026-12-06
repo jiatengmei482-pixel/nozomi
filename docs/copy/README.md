@@ -3,7 +3,7 @@
 由 `pnpm copy:export` 从代码自动生成（M11-02），**不要手改**；代码里的文案改了，重新运行一次即可。
 用 `pnpm copy:export --check` 可以检查这里是不是最新的。
 
-共 12828 条：**写死 11760 条**（直接写在页面代码里，没走 i18n key），已走 key 1068 条。
+共 13264 条：**写死 11406 条**（直接写在页面代码里，没走 i18n key），已走 key 1858 条。
 
 - 用 Excel 看：下载 [copy.csv](copy.csv)，可以按「区域」「页面」「状态」筛选。
 - 在 GitHub 上看：点下面的区域，按页面分组，位置可以点开直接看代码。
@@ -12,16 +12,16 @@
 
 | 区域 | 条数 | 写死 | 已走 key |
 | --- | ---: | ---: | ---: |
-| [官网（客人预订）](site.md) | 588 | 352 | 236 |
+| [官网（客人预订）](site.md) | 1282 | 94 | 1188 |
 | [嵌入预订（合作网站上的组件和嵌入页）](embed.md) | 92 | 64 | 28 |
 | [司机页](driver.md) | 69 | 69 | 0 |
 | [登录和账号（两个后台共用）](account.md) | 98 | 98 | 0 |
 | [供应商后台](tenant.md) | 3293 | 3293 | 0 |
 | [运营后台](platform.md) | 3984 | 3963 | 21 |
-| [前端公共组件和共用文案](shared.md) | 2198 | 1490 | 708 |
+| [前端公共组件和共用文案](shared.md) | 1939 | 1394 | 545 |
 | [邮件和通知模板](mail.md) | 197 | 186 | 11 |
 | [后端返回的提示（接口错误等）](api.md) | 1470 | 1450 | 20 |
-| [前后端共用的业务说法（domain 包）](domain.md) | 839 | 795 | 44 |
+| [前后端共用的业务说法（domain 包）](domain.md) | 840 | 795 | 45 |
 
 ## 每一列的意思
 
@@ -66,7 +66,6 @@ CSS 类名、网址、错误码这类不含中文的字符串（页面文字和�
 | [packages/domain/src/price-sheet.ts](../../packages/domain/src/price-sheet.ts) | 229 |
 | [apps/web/src/pages/products/prices/PriceRulesTab.tsx](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx) | 203 |
 | [apps/web/src/pages/products/prices/AdjustRuleForm.tsx](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx) | 182 |
-| [apps/web/src/pages/book/OrderSections.tsx](../../apps/web/src/pages/book/OrderSections.tsx) | 181 |
 | [apps/web/src/pages/platform/ChannelSections.tsx](../../apps/web/src/pages/platform/ChannelSections.tsx) | 178 |
 | [apps/web/src/pages/platform/PlatformOrderPages.tsx](../../apps/web/src/pages/platform/PlatformOrderPages.tsx) | 178 |
 | [apps/web/src/pages/platform/TicketDetailPage.tsx](../../apps/web/src/pages/platform/TicketDetailPage.tsx) | 176 |
@@ -92,3 +91,4 @@ CSS 类名、网址、错误码这类不含中文的字符串（页面文字和�
 | [apps/api/src/services/products.ts](../../apps/api/src/services/products.ts) | 100 |
 | [apps/web/src/lib/onboarding-display.ts](../../apps/web/src/lib/onboarding-display.ts) | 97 |
 | [apps/web/src/pages/products/prices/CalendarTab.tsx](../../apps/web/src/pages/products/prices/CalendarTab.tsx) | 96 |
+| [apps/web/src/pages/platform/StaffPages.tsx](../../apps/web/src/pages/platform/StaffPages.tsx) | 93 |

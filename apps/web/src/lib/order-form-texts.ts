@@ -1,11 +1,11 @@
 /**
  * 预订页的表单规则里客人看到的固定文案（M11-04，ADR 0113）：「怎么联系你」的校验和说明（`site-order-form.ts`）、
  * 报不出价时留联系方式（`manual-quote-form.ts`）、预订草稿（`booking-draft.ts`）。
- * 写法同 `checkout-texts.ts`（只从 `guest-texts.ts` 取类型：它登记各表，运行时互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `orderFormCopy` 替换。
+ * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `orderFormCopy` 替换。
  * 中文逐字同原来写在各文件里的。`fieldRejected` 只在日文、英文用（中文照旧显示接口给的说明），中文一列给译者对照。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type OrderFormTextKey =
   | "messagingWechat"

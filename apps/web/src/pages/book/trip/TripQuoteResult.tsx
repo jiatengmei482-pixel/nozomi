@@ -20,12 +20,14 @@ import { Alert } from "../../../components/Alert.tsx";
 import { Button } from "../../../components/Button.tsx";
 import { SITE_HOME_PATH } from "../../../lib/site-display.ts";
 import { moneyText } from "../../../lib/dispatch-display.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
 import { displayName } from "../../../lib/master-display.ts";
 import { TRIP_BOOK_SEARCH, TRIP_BOOK_STATE, type TripBookable, tripBookHandoff, tripBookableSegment, tripOrderQuoteBody } from "../../../lib/trip-book.ts";
 import { tripFailureOf } from "../../../lib/trip-form.ts";
 import type { TripLabels } from "../../../lib/trip-labels-store.ts";
 import { tripLabelsFor, tripManualQuoteDraft } from "../../../lib/trip-manual.ts";
-import { type TripTextKey, tripCopy, tripReasonKey } from "../../../lib/trip-texts.ts";
+import { type TripTextKey, tripCopy, tripMonthDay, tripReasonKey } from "../../../lib/trip-texts.ts";
 import { ManualQuoteBlock } from "../ManualQuote.tsx";
 
 export interface TripQuoteResultProps {
@@ -41,16 +43,10 @@ export interface TripQuoteResultProps {
   onEditTrip?: (() => void) | null;
 }
 
-const planName = (kind: SiteTripPlanKind): string => tripCopy(kind === "one_car" ? "plan.one_car" : "plan.daily_best");
+const planName = (kind: SiteTripPlanKind, lang: GuestLang): string => tripCopy(kind === "one_car" ? "plan.one_car" : "plan.daily_best", {}, lang);
 
 /** `YYYY-MM-DDTHH:MM…` → `HH:MM`；没有为 null */
 const clock = (local: string | null): string | null => (local !== null && local.length >= 16 ? local.slice(11, 16) : null);
-
-/** `YYYY-MM-DD` → `M 月 D 日` */
-const dayDate = (date: string): string => {
-  const [, month, day] = date.split("-");
-  return month !== undefined && day !== undefined ? `${Number(month)} 月 ${Number(day)} 日` : date;
-};
 
 /** 段类型 → 文案键：新增段类型时这里编译不过，提醒补文案 */
 const SEGMENT_KEYS: Readonly<Record<SiteTripSegmentType, TripTextKey>> = {
@@ -68,14 +64,14 @@ const WARNING_KEYS: Readonly<Record<SiteTripWarningCode, readonly [TripTextKey, 
   WORK_HOURS_HARD_LIMIT: ["warning.WORK_HOURS_HARD_LIMIT", "warning.WORK_HOURS_HARD_LIMITWhole"],
 };
 
-function segmentName(segment: SiteTripSegment): string {
-  if (segment.type === "charter" && segment.package_hours !== null) return tripCopy("segment.charterHours", { hours: segment.package_hours });
-  return tripCopy(SEGMENT_KEYS[segment.type]);
+function segmentName(segment: SiteTripSegment, lang: GuestLang): string {
+  if (segment.type === "charter" && segment.package_hours !== null) return tripCopy("segment.charterHours", { hours: segment.package_hours }, lang);
+  return tripCopy(SEGMENT_KEYS[segment.type], {}, lang);
 }
 
-function warningText(code: SiteTripWarningCode, dayIndex: number | null): string {
+function warningText(code: SiteTripWarningCode, dayIndex: number | null, lang: GuestLang): string {
   const [day, whole] = WARNING_KEYS[code];
-  return dayIndex === null ? tripCopy(whole) : tripCopy(day, { n: dayIndex + 1 });
+  return dayIndex === null ? tripCopy(whole, {}, lang) : tripCopy(day, { n: dayIndex + 1 }, lang);
 }
 
 /**
@@ -85,27 +81,28 @@ function warningText(code: SiteTripWarningCode, dayIndex: number | null): string
  * 价格变了、这一车型报不出时的「转人工报价」也用它（`cta` 换文案）。P1b（一次付款多张子订单）上线后多段方案改为直接下单。
  */
 function PlanManualBooking({ trip, plan, labels, supportWhatsapp, cta = "bookManual" }: { trip: SiteTrip; plan: SiteTripPlan; labels: TripLabels | null; supportWhatsapp: string | null; cta?: "bookManual" | "manual.cta" }) {
+  const lang = useGuestLang();
   const [open, setOpen] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   // 按钮点了就没了：焦点移到表单的第一个框
   useEffect(() => {
     if (open) formRef.current?.querySelector<HTMLInputElement>("input")?.focus();
   }, [open]);
-  const draft = tripManualQuoteDraft(trip.itinerary, labels);
-  if (draft === null) return <p className="site-muted">{tripCopy("manual.noTrip")}</p>;
+  const draft = tripManualQuoteDraft(trip.itinerary, labels, lang);
+  if (draft === null) return <p className="site-muted">{tripCopy("manual.noTrip", {}, lang)}</p>;
   if (open) {
     return (
       <div ref={formRef} className="trip-plan__manual">
-        <ManualQuoteBlock trip={draft} supportWhatsapp={supportWhatsapp} headingLevel="h4" tripLink={{ tripId: trip.trip_id, planKind: plan.kind, labels: tripLabelsFor(trip.itinerary, labels) }} />
+        <ManualQuoteBlock trip={draft} supportWhatsapp={supportWhatsapp} headingLevel="h4" tripLink={{ tripId: trip.trip_id, planKind: plan.kind, labels: tripLabelsFor(trip.itinerary, labels, lang) }} />
       </div>
     );
   }
   return (
     <div className="trip-plan__book">
       <Button variant={cta === "bookManual" ? "primary" : "secondary"} size="lg" onClick={() => setOpen(true)}>
-        {tripCopy(cta)}
+        {tripCopy(cta, {}, lang)}
       </Button>
-      {cta === "bookManual" && <p className="site-muted">{tripCopy("bookManual.hint")}</p>}
+      {cta === "bookManual" && <p className="site-muted">{tripCopy("bookManual.hint", {}, lang)}</p>}
     </div>
   );
 }
@@ -113,21 +110,21 @@ function PlanManualBooking({ trip, plan, labels, supportWhatsapp, cta = "bookMan
 /** 「预订这个方案」没成：要重新报价（价格变了、过期、方案不在了；`manual` 时另给转人工）、退回客服确认（后端说不是单段）、别的出错 */
 type BookProblem = { kind: "requote"; text: string; manual: boolean } | { kind: "manual"; text: string } | { kind: "failed"; text: string; gone: boolean };
 
-function bookProblemOf(err: unknown): BookProblem {
+function bookProblemOf(err: unknown, lang: GuestLang): BookProblem {
   if (err instanceof ApiError) {
     if (err.code === "TRIP_PRICE_CHANGED") {
       // 这一车型这次报不出、条件已对不上（机场停用等）：重新报价也可能报不出，另给转人工
       const reason = err.details["reason"];
       const manual = reason === "NO_OFFER" || reason === "CONDITIONS_CHANGED";
-      return { kind: "requote", text: tripCopy(manual ? "book.priceChangedManual" : "book.priceChanged"), manual };
+      return { kind: "requote", text: tripCopy(manual ? "book.priceChangedManual" : "book.priceChanged", {}, lang), manual };
     }
-    if (err.code === "TRIP_PLAN_EXPIRED") return { kind: "requote", text: tripCopy("expired"), manual: false };
-    if (err.code === "TRIP_PLAN_NOT_FOUND") return { kind: "requote", text: tripCopy("book.planGone"), manual: false };
-    if (err.code === "TRIP_PLAN_NOT_SINGLE_SEGMENT") return { kind: "manual", text: tripCopy("book.notSingle") };
+    if (err.code === "TRIP_PLAN_EXPIRED") return { kind: "requote", text: tripCopy("expired", {}, lang), manual: false };
+    if (err.code === "TRIP_PLAN_NOT_FOUND") return { kind: "requote", text: tripCopy("book.planGone", {}, lang), manual: false };
+    if (err.code === "TRIP_PLAN_NOT_SINGLE_SEGMENT") return { kind: "manual", text: tripCopy("book.notSingle", {}, lang) };
   }
   // 太频繁、断网、行程单过期等：同报价的说法
-  const failure = tripFailureOf(err, "book");
-  return { kind: "failed", text: `${tripCopy("book.failed")}：${failure.text}`, gone: failure.gone };
+  const failure = tripFailureOf(err, "book", lang);
+  return { kind: "failed", text: tripCopy("failureLine", { title: tripCopy("book.failed", {}, lang), text: failure.text }, lang), gone: failure.gone };
 }
 
 interface PlanActionProps {
@@ -143,6 +140,7 @@ interface PlanActionProps {
 /** 单段方案「预订这个方案」：转成普通报价后带进 `/book` 第 3 步（乘客信息），之后走现有下单、付款 */
 function PlanBooking({ trip, plan, bookable, labels, supportWhatsapp, onQuote, quoting, onEditTrip }: PlanActionProps & { bookable: TripBookable }) {
   const navigate = useNavigate();
+  const lang = useGuestLang();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<BookProblem | null>(null);
   const problemRef = useRef<HTMLDivElement>(null);
@@ -166,12 +164,12 @@ function PlanBooking({ trip, plan, bookable, labels, supportWhatsapp, onQuote, q
     setBusy(true);
     setProblem(null);
     try {
-      const order = await createSiteTripOrderQuote(trip.trip_id, plan.plan_id, tripOrderQuoteBody(trip, bookable, labels));
+      const order = await createSiteTripOrderQuote(trip.trip_id, plan.plan_id, tripOrderQuoteBody(trip, bookable, labels, lang));
       if (!alive.current) return;
-      const handoff = tripBookHandoff(trip, bookable, labels, order);
+      const handoff = tripBookHandoff(trip, bookable, labels, order, lang);
       if (handoff === null) {
         setBusy(false);
-        setProblem({ kind: "manual", text: tripCopy("book.notSingle") });
+        setProblem({ kind: "manual", text: tripCopy("book.notSingle", {}, lang) });
         return;
       }
       // 带着报价进预订页 /book：放在路由 state（不写 sessionStorage / localStorage，但留在浏览器这条历史记录里，含地名）；浏览器后退回到这里的方案对比
@@ -179,7 +177,7 @@ function PlanBooking({ trip, plan, bookable, labels, supportWhatsapp, onQuote, q
     } catch (err) {
       if (!alive.current) return;
       setBusy(false);
-      setProblem(bookProblemOf(err));
+      setProblem(bookProblemOf(err, lang));
     }
   };
 
@@ -187,10 +185,10 @@ function PlanBooking({ trip, plan, bookable, labels, supportWhatsapp, onQuote, q
     <div className="trip-plan__actions">
       {problem?.kind !== "manual" && (
         <div className="trip-plan__book">
-          <Button variant="primary" size="lg" loading={busy} loadingText={tripCopy("book.busy")} onClick={() => void book()}>
-            {tripCopy("book")}
+          <Button variant="primary" size="lg" loading={busy} loadingText={tripCopy("book.busy", {}, lang)} onClick={() => void book()}>
+            {tripCopy("book", {}, lang)}
           </Button>
-          <p className="site-muted">{tripCopy("book.hint")}</p>
+          <p className="site-muted">{tripCopy("book.hint", {}, lang)}</p>
         </div>
       )}
       <div role="alert" ref={problemRef} tabIndex={-1}>
@@ -199,14 +197,14 @@ function PlanBooking({ trip, plan, bookable, labels, supportWhatsapp, onQuote, q
       {problem?.kind === "failed" && problem.gone && onEditTrip !== null && (
         <div className="trip-plan__book">
           <Button size="lg" onClick={onEditTrip}>
-            {tripCopy("editTrip")}
+            {tripCopy("editTrip", {}, lang)}
           </Button>
         </div>
       )}
       {problem?.kind === "requote" && (
         <div className="trip-plan__book">
-          <Button size="lg" loading={quoting} loadingText={tripCopy("quoting")} onClick={onQuote}>
-            {tripCopy("requote")}
+          <Button size="lg" loading={quoting} loadingText={tripCopy("quoting", {}, lang)} onClick={onQuote}>
+            {tripCopy("requote", {}, lang)}
           </Button>
         </div>
       )}
@@ -227,30 +225,31 @@ function PlanActions(props: PlanActionProps) {
 
 function PlanCard({ plan, ...actions }: Omit<PlanActionProps, "plan"> & { plan: SiteTripPlan }) {
   const titleId = useId();
-  const name = planName(plan.kind);
-  const group = plan.vehicle_group === null ? null : displayName(plan.vehicle_group.name);
+  const lang = useGuestLang();
+  const name = planName(plan.kind, lang);
+  const group = plan.vehicle_group === null ? null : displayName(plan.vehicle_group.name, lang);
   return (
     <li className={plan.recommended ? "trip-plan trip-plan--recommended" : "trip-plan"} data-plan-kind={plan.kind} aria-labelledby={titleId}>
       <div className="trip-plan__head">
         <h3 id={titleId} className="book-new__subtitle trip-plan__name">
           {name}
         </h3>
-        {plan.recommended && <span className="trip-plan__badge">{tripCopy("recommended")}</span>}
+        {plan.recommended && <span className="trip-plan__badge">{tripCopy("recommended", {}, lang)}</span>}
       </div>
       {group !== null && (
         <p className="site-muted trip-plan__vehicle" lang={group.lang}>
-          {tripCopy("vehicleGroup", { name: group.text })}
+          {tripCopy("vehicleGroup", { name: group.text }, lang)}
         </p>
       )}
       <p className="trip-plan__total">
-        <span className="trip-plan__total-label">{tripCopy("total")}</span>
+        <span className="trip-plan__total-label">{tripCopy("total", {}, lang)}</span>
         <span className="trip-plan__amount">{moneyText(plan.total)}</span>
       </p>
-      {plan.expired && <p className="trip-plan__expired">{tripCopy("expired")}</p>}
-      <ol className="trip-plan__days" aria-label={tripCopy("dayListOf", { plan: name })}>
+      {plan.expired && <p className="trip-plan__expired">{tripCopy("expired", {}, lang)}</p>}
+      <ol className="trip-plan__days" aria-label={tripCopy("dayListOf", { plan: name }, lang)}>
         {plan.days.map((day) => (
           <li key={day.day_index} className="trip-plan__day" data-day-index={day.day_index}>
-            <h4 className="trip-plan__day-title">{tripCopy("dayHeading", { n: day.day_index + 1, date: dayDate(day.date) })}</h4>
+            <h4 className="trip-plan__day-title">{tripCopy("dayHeading", { n: day.day_index + 1, date: tripMonthDay(day.date, lang) }, lang)}</h4>
             <ul className="trip-plan__lines">
               {day.segments.map((segment) => {
                 const start = clock(segment.start_local);
@@ -258,16 +257,16 @@ function PlanCard({ plan, ...actions }: Omit<PlanActionProps, "plan"> & { plan: 
                 return (
                   <li key={segment.segment_id} className="trip-plan__line" data-segment-type={segment.type}>
                     <span className="trip-plan__line-name">
-                      {segmentName(segment)}
-                      {start !== null && end !== null && <span className="site-muted trip-plan__line-time">{tripCopy("segmentTime", { start, end })}</span>}
-                      {segment.other_vehicle && <span className="trip-plan__line-note">{tripCopy("otherVehicle")}</span>}
+                      {segmentName(segment, lang)}
+                      {start !== null && end !== null && <span className="site-muted trip-plan__line-time">{tripCopy("segmentTime", { start, end }, lang)}</span>}
+                      {segment.other_vehicle && <span className="trip-plan__line-note">{tripCopy("otherVehicle", {}, lang)}</span>}
                     </span>
                     {segment.amount !== null && <span className="trip-plan__line-amount">{moneyText(segment.amount)}</span>}
                   </li>
                 );
               })}
               {day.fees.map((fee, index) => {
-                const label = displayName(fee.label);
+                const label = displayName(fee.label, lang);
                 return (
                   <li key={`fee-${fee.type}-${index}`} className="trip-plan__line trip-plan__line--fee" data-fee-type={fee.type}>
                     <span className="trip-plan__line-name" lang={label.lang}>
@@ -283,10 +282,10 @@ function PlanCard({ plan, ...actions }: Omit<PlanActionProps, "plan"> & { plan: 
       </ol>
       {plan.fees.length > 0 && (
         <div className="trip-plan__fees">
-          <h4 className="trip-plan__day-title">{tripCopy("planFees")}</h4>
+          <h4 className="trip-plan__day-title">{tripCopy("planFees", {}, lang)}</h4>
           <ul className="trip-plan__lines">
             {plan.fees.map((fee, index) => {
-              const label = displayName(fee.label);
+              const label = displayName(fee.label, lang);
               return (
                 <li key={`plan-fee-${fee.type}-${index}`} className="trip-plan__line trip-plan__line--fee" data-fee-type={fee.type}>
                   <span className="trip-plan__line-name" lang={label.lang}>
@@ -303,7 +302,7 @@ function PlanCard({ plan, ...actions }: Omit<PlanActionProps, "plan"> & { plan: 
         <ul className="trip-plan__warnings">
           {plan.warnings.map((warning, index) => (
             <li key={`${warning.code}-${warning.day_index ?? "all"}-${index}`} data-warning={warning.code}>
-              {warningText(warning.code, warning.day_index)}
+              {warningText(warning.code, warning.day_index, lang)}
             </li>
           ))}
         </ul>
@@ -314,27 +313,28 @@ function PlanCard({ plan, ...actions }: Omit<PlanActionProps, "plan"> & { plan: 
 }
 
 function ManualQuoteSection({ trip, supportWhatsapp, labels }: { trip: SiteTrip; supportWhatsapp: string | null; labels: TripLabels | null }) {
+  const lang = useGuestLang();
   const [open, setOpen] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   // 点了「转人工报价」按钮就没了，焦点移到这块的标题，读屏接着读表单
   useEffect(() => {
     if (open) titleRef.current?.focus();
   }, [open]);
-  const draft = tripManualQuoteDraft(trip.itinerary, labels);
+  const draft = tripManualQuoteDraft(trip.itinerary, labels, lang);
   return (
     <section className="trip-manual" aria-labelledby="trip-manual-title">
       <h3 id="trip-manual-title" ref={titleRef} tabIndex={-1} className="book-new__subtitle">
-        {tripCopy("manual.title")}
+        {tripCopy("manual.title", {}, lang)}
       </h3>
       {/* 表单展开后它自己有说明，这句就不重复了 */}
-      {!open && <p className="site-muted">{draft === null ? tripCopy("manual.noTrip") : tripCopy("manual.cardHint")}</p>}
+      {!open && <p className="site-muted">{draft === null ? tripCopy("manual.noTrip", {}, lang) : tripCopy("manual.cardHint", {}, lang)}</p>}
       {draft !== null &&
         (open ? (
-          <ManualQuoteBlock trip={draft} supportWhatsapp={supportWhatsapp} headingLevel="h4" tripLink={{ tripId: trip.trip_id, planKind: null, labels: tripLabelsFor(trip.itinerary, labels) }} />
+          <ManualQuoteBlock trip={draft} supportWhatsapp={supportWhatsapp} headingLevel="h4" tripLink={{ tripId: trip.trip_id, planKind: null, labels: tripLabelsFor(trip.itinerary, labels, lang) }} />
         ) : (
           <div>
             <Button variant="primary" size="lg" onClick={() => setOpen(true)}>
-              {tripCopy("manual.cta")}
+              {tripCopy("manual.cta", {}, lang)}
             </Button>
           </div>
         ))}
@@ -343,8 +343,9 @@ function ManualQuoteSection({ trip, supportWhatsapp, labels }: { trip: SiteTrip;
 }
 
 export function TripQuoteResult({ trip, onQuote, quoting, supportWhatsapp = null, labels = null, onEditTrip = null }: TripQuoteResultProps) {
+  const lang = useGuestLang();
   const quoteButton = (label: string) => (
-    <Button variant="primary" size="lg" loading={quoting} loadingText={tripCopy("quoting")} onClick={onQuote}>
+    <Button variant="primary" size="lg" loading={quoting} loadingText={tripCopy("quoting", {}, lang)} onClick={onQuote}>
       {label}
     </Button>
   );
@@ -355,37 +356,37 @@ export function TripQuoteResult({ trip, onQuote, quoting, supportWhatsapp = null
     <div className="trip-result" data-trip-result="plans">
       {notQuoted && (
         <div className="book-new__notice" role="status">
-          <p>{tripCopy("notQuoted")}</p>
-          {quoteButton(tripCopy("quote"))}
+          <p>{tripCopy("notQuoted", {}, lang)}</p>
+          {quoteButton(tripCopy("quote", {}, lang))}
         </div>
       )}
       {trip.manual_quote_suggested && <ManualQuoteSection trip={trip} supportWhatsapp={supportWhatsapp} labels={labels} />}
       {trip.plans.length > 0 && (
-        <ul className={trip.plans.length > 1 ? "trip-plans trip-plans--compare" : "trip-plans"} aria-label={trip.plans.length > 1 ? tripCopy("compare") : tripCopy("resultSection")}>
+        <ul className={trip.plans.length > 1 ? "trip-plans trip-plans--compare" : "trip-plans"} aria-label={trip.plans.length > 1 ? tripCopy("compare", {}, lang) : tripCopy("resultSection", {}, lang)}>
           {trip.plans.map((plan) => (
             <PlanCard key={plan.plan_id} plan={plan} trip={trip} labels={labels} supportWhatsapp={supportWhatsapp} onQuote={onQuote} quoting={quoting} onEditTrip={onEditTrip} />
           ))}
         </ul>
       )}
-      {expired && quoteButton(tripCopy("requote"))}
+      {expired && quoteButton(tripCopy("requote", {}, lang))}
       {trip.degraded && (
         <p className="site-muted" role="note">
-          {tripCopy("degraded")}
+          {tripCopy("degraded", {}, lang)}
         </p>
       )}
       {trip.unquoted.length > 0 && (
         <section className="trip-unquoted" aria-labelledby="trip-unquoted-title">
           <h3 id="trip-unquoted-title" className="book-new__subtitle">
-            {tripCopy("unquotedTitle")}
+            {tripCopy("unquotedTitle", {}, lang)}
           </h3>
           <ul className="trip-unquoted__list">
             {trip.unquoted.map((entry, index) => {
-              const plan = planName(entry.plan_kind);
-              const which = entry.day_index === null ? tripCopy("unquotedWhole", { plan }) : tripCopy("unquotedDay", { plan, n: entry.day_index + 1 });
+              const plan = planName(entry.plan_kind, lang);
+              const which = entry.day_index === null ? tripCopy("unquotedWhole", { plan }, lang) : tripCopy("unquotedDay", { plan, n: entry.day_index + 1 }, lang);
               return (
                 <li key={`${entry.plan_kind}-${entry.day_index ?? "all"}-${index}`} className="trip-unquoted__item" data-reason={entry.reason}>
                   <span className="trip-unquoted__plan">{which}</span>
-                  <span>{tripCopy("unquoted", { reason: tripCopy(tripReasonKey(entry.reason)) })}</span>
+                  <span>{tripCopy("unquoted", { reason: tripCopy(tripReasonKey(entry.reason), {}, lang) }, lang)}</span>
                 </li>
               );
             })}

@@ -10,11 +10,12 @@
  * 地名只在浏览器里：建好行程单后按行程单编号存起来（`trip-labels-store.ts`；第 2 步和以后的转人工报价要显示 / 带上地名），存不了时只是显示不了地名。
  */
 import { TRIP_LIMITS, addDays } from "@nozomi/domain";
-import { ApiError } from "../api/client.ts";
+import { ApiError, NetworkError } from "../api/client.ts";
 import type { SiteTripDay, SiteTripItem, SiteTripItinerary, SiteTripPlace } from "../api/site.ts";
 import { type TripPoint, pointName } from "./book-new.ts";
 import type { GuestLang } from "./guest-lang.ts";
 import { failureText } from "./failure.ts";
+import { siteLayoutCopy } from "./site-layout-texts.ts";
 import type { TripLabels } from "./trip-labels-store.ts";
 import { tripCopy } from "./trip-texts.ts";
 
@@ -120,25 +121,25 @@ export interface TripFormErrors {
 
 const placeKey = (point: TripPoint): string => `${point.lat.toFixed(6)},${point.lng.toFixed(6)}`;
 
-/** 点「查看报价」前的检查（和服务端 `tripItineraryIssues` 同一套规则里客人能填错的那些）；没问题时 `days` 为空对象、没有别的键 */
-export function validateTripDraft(draft: TripFormDraft): TripFormErrors {
+/** 点「查看报价」前的检查（和服务端 `tripItineraryIssues` 同一套规则里客人能填错的那些）；没问题时 `days` 为空对象、没有别的键。说法按界面语言 `lang`（不传是中文） */
+export function validateTripDraft(draft: TripFormDraft, lang: GuestLang = "zh"): TripFormErrors {
   const errors: TripFormErrors = { days: {} };
-  if (!isDate(draft.date)) errors.date = tripCopy("error.date");
+  if (!isDate(draft.date)) errors.date = tripCopy("error.date", {}, lang);
   const places = new Set<string>();
   draft.days.forEach((day, index) => {
     const found: TripDayErrors = {};
     if (day.idle) {
-      if (index === 0) found.idle = tripCopy("error.firstDayIdle");
-      else if (index === draft.days.length - 1) found.idle = tripCopy("error.lastDayIdle");
+      if (index === 0) found.idle = tripCopy("error.firstDayIdle", {}, lang);
+      else if (index === draft.days.length - 1) found.idle = tripCopy("error.lastDayIdle", {}, lang);
     } else {
-      if (!isTime(day.time)) found.time = tripCopy("error.time");
-      if (day.start === null) found.start = tripCopy("error.start");
-      if (day.end === null) found.end = tripCopy("error.end");
+      if (!isTime(day.time)) found.time = tripCopy("error.time", {}, lang);
+      if (day.start === null) found.start = tripCopy("error.start", {}, lang);
+      if (day.end === null) found.end = tripCopy("error.end", {}, lang);
       const stops: Record<string, { point?: string; stay?: string }> = {};
       for (const stop of day.stops) {
         const problem: { point?: string; stay?: string } = {};
-        if (stop.point === null) problem.point = tripCopy("error.stopPlace");
-        if (stop.stay === "" || !TRIP_STAY_OPTIONS.includes(Number(stop.stay))) problem.stay = tripCopy("error.stay");
+        if (stop.point === null) problem.point = tripCopy("error.stopPlace", {}, lang);
+        if (stop.stay === "" || !TRIP_STAY_OPTIONS.includes(Number(stop.stay))) problem.stay = tripCopy("error.stay", {}, lang);
         if (problem.point !== undefined || problem.stay !== undefined) stops[stop.key] = problem;
       }
       if (Object.keys(stops).length > 0) found.stops = stops;
@@ -146,7 +147,7 @@ export function validateTripDraft(draft: TripFormDraft): TripFormErrors {
     }
     if (Object.keys(found).length > 0) errors.days[day.key] = found;
   });
-  if (places.size > TRIP_LIMITS.maxDistinctPlaces) errors.general = tripCopy("error.tooManyPlaces", { max: TRIP_LIMITS.maxDistinctPlaces });
+  if (places.size > TRIP_LIMITS.maxDistinctPlaces) errors.general = tripCopy("error.tooManyPlaces", { max: TRIP_LIMITS.maxDistinctPlaces }, lang);
   return errors;
 }
 
@@ -189,7 +190,7 @@ export function tripPlaceName(itinerary: SiteTripItinerary, labels: TripLabels |
   const saved = labels?.days[day]?.[item];
   if (saved !== undefined && saved !== "") return saved;
   const place = itinerary.days[day]?.items[item]?.place;
-  if (place === undefined || "placeId" in place) return tripCopy("stop", { n: day + 1, m: item + 1 });
+  if (place === undefined || "placeId" in place) return tripCopy("stop", { n: day + 1, m: item + 1 }, lang);
   return pointName(place.lat, place.lng, lang);
 }
 
@@ -262,18 +263,28 @@ export interface TripFailure {
 
 const ACTION_KEYS = { create: "action.create", quote: "action.quote", read: "action.read", book: "action.book" } as const;
 
-/** 建行程单、报价、读行程单、预订（下单出口，M9T-10）出错时的说法：太复杂、找不到、太频繁单独说，其余同官网 */
-export function tripFailureOf(err: unknown, action: "create" | "quote" | "read" | "book"): TripFailure {
+/**
+ * 建行程单、报价、读行程单、预订（下单出口，M9T-10）出错时的说法：太复杂、找不到、太频繁单独说，其余同官网（`siteFailureText`）：
+ * 中文同后台；日文、英文不显示接口返回的中文说明（ADR 0113 第四节），按网络、请求被拒、服务器出错三种说。
+ */
+export function tripFailureOf(err: unknown, action: "create" | "quote" | "read" | "book", lang: GuestLang = "zh"): TripFailure {
   if (err instanceof ApiError) {
-    if (err.code === "TRIP_TOO_COMPLEX") return { text: tripCopy("failure.tooComplex"), manual: true, gone: false };
-    if (err.code === "TRIP_NOT_FOUND") return { text: tripCopy("failure.notFound"), manual: false, gone: true };
-    if (err.code === "SITE_NOT_OPEN") return { text: tripCopy("notOpenText"), manual: false, gone: false };
+    if (err.code === "TRIP_TOO_COMPLEX") return { text: tripCopy("failure.tooComplex", {}, lang), manual: true, gone: false };
+    if (err.code === "TRIP_NOT_FOUND") return { text: tripCopy("failure.notFound", {}, lang), manual: false, gone: true };
+    if (err.code === "SITE_NOT_OPEN") return { text: tripCopy("notOpenText", {}, lang), manual: false, gone: false };
     if (err.status === 429) {
       const seconds = err.retryAfterSeconds;
-      const text = seconds === null || seconds <= 0 ? tripCopy("failure.rateLimited") : seconds < 60 ? tripCopy("failure.rateLimitedSeconds", { n: seconds }) : tripCopy("failure.rateLimitedMinutes", { n: Math.ceil(seconds / 60) });
+      const text = seconds === null || seconds <= 0 ? tripCopy("failure.rateLimited", {}, lang) : seconds < 60 ? tripCopy("failure.rateLimitedSeconds", { n: seconds }, lang) : tripCopy("failure.rateLimitedMinutes", { n: Math.ceil(seconds / 60) }, lang);
       return { text, manual: false, gone: false };
     }
-    if (err.code === "VALIDATION_FAILED") return { text: tripCopy("error.invalid"), manual: false, gone: false };
+    if (err.code === "VALIDATION_FAILED") return { text: tripCopy("error.invalid", {}, lang), manual: false, gone: false };
   }
-  return { text: failureText(err, tripCopy(ACTION_KEYS[action])), manual: false, gone: false };
+  return { text: otherFailureText(err, action, lang), manual: false, gone: false };
+}
+
+function otherFailureText(err: unknown, action: "create" | "quote" | "read" | "book", lang: GuestLang): string {
+  if (lang === "zh") return failureText(err, tripCopy(ACTION_KEYS[action]));
+  if (err instanceof NetworkError) return siteLayoutCopy("networkFailed", lang);
+  if (err instanceof ApiError && err.status < 500) return siteLayoutCopy("requestRejected", lang);
+  return siteLayoutCopy("serverFailed", lang);
 }

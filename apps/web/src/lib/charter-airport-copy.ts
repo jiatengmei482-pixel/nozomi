@@ -4,7 +4,7 @@
  */
 import type { SitePriceBreakdownItem } from "../api/site.ts";
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 const ZH = {
   "charter.scenario.airportStart": "{airport}接机 + {hours} 小时包车",

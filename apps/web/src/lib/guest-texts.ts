@@ -10,6 +10,10 @@
  */
 import { MANUAL_QUOTE_TEXTS, MEETING_GUIDE_TEXTS, PRICE_NOTE_TEXTS } from "@nozomi/domain";
 import { BOOK_FORM_TEXTS } from "../pages/book/book-form-texts.ts";
+import { FEEDBACK_TEXTS } from "../pages/book/feedback-texts.ts";
+import { ORDER_PAGE_TEXTS } from "../pages/book/order-page-texts.ts";
+import { ORDER_SECTIONS_TEXTS } from "../pages/book/order-sections-texts.ts";
+import { LEGAL_PAGE_TEXTS } from "../pages/legal/legal-page-texts.ts";
 import { BOOK_PAGE_TEXTS } from "../pages/book/new/book-page-texts.ts";
 import { BOOK_PARTS_TEXTS } from "../pages/book/new/book-parts-texts.ts";
 import { PLACE_FIELD_TEXTS } from "../pages/book/new/place-field-texts.ts";
@@ -17,11 +21,14 @@ import { EMBED_TEXTS } from "../pages/embed/embed-texts.ts";
 import { BOOK_DISPLAY_TEXTS } from "./book-display-texts.ts";
 import { CHARTER_AIRPORT_TEXTS } from "./charter-airport-copy.ts";
 import { CHECKOUT_TEXTS } from "./checkout-texts.ts";
+import { COPY_TEXT_TEXTS } from "./copy-text-texts.ts";
 import { GUEST_UI_TEXTS } from "./guest-ui-texts.ts";
 import { ITINERARY_DISPLAY_TEXTS } from "./itinerary-display-texts.ts";
 import { ITINERARY_TEXTS } from "./itinerary-texts.ts";
 import type { LangTexts } from "./lang-text.ts";
+import { ORDER_DISPLAY_TEXTS } from "./order-display-texts.ts";
 import { ORDER_FORM_TEXTS } from "./order-form-texts.ts";
+import { PAYMENT_ERROR_TEXTS } from "./payment-error-texts.ts";
 import { SITE_LAYOUT_TEXTS } from "./site-layout-texts.ts";
 import { STEP_BAR_TEXTS } from "./step-bar-texts.ts";
 import { TRIP_TEXTS } from "./trip-texts.ts";
@@ -69,7 +76,7 @@ export function tableIssues(table: GuestTextTable): string[] {
 }
 
 /**
- * 客人文案表：嵌入页外层（M9E-16）、主站预订四步（M11-04 第 3 个 PR）、行程报价页、集合指引。
+ * 客人文案表：嵌入页外层（M9E-16）、主站预订四步（M11-04 第 3 个 PR）、订单页 / 付款 / 法律页外框 / 行程报价页（第 4 个 PR）、集合指引。
  * `charterAirport` 只有客人看到的 `charter.*`、`book.*` 补了日英，后台用的 key 照旧只有中文，所以不算补完。
  */
 export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
@@ -89,6 +96,13 @@ export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
   { name: "charterAirport", file: "apps/web/src/lib/charter-airport-copy.ts", texts: CHARTER_AIRPORT_TEXTS, complete: false },
   { name: "priceNote", file: "packages/domain/src/price-note-texts.ts", texts: PRICE_NOTE_TEXTS as LangTexts<string>, complete: true },
   { name: "manualQuote", file: "packages/domain/src/manual-quote-texts.ts", texts: MANUAL_QUOTE_TEXTS as LangTexts<string>, complete: true },
-  { name: "trip", file: "apps/web/src/lib/trip-texts.ts", texts: TRIP_TEXTS as LangTexts<string>, complete: false },
-  { name: "meetingGuide", file: "packages/domain/src/meeting-guide-texts.ts", texts: MEETING_GUIDE_TEXTS as LangTexts<string>, complete: false },
+  { name: "orderPage", file: "apps/web/src/pages/book/order-page-texts.ts", texts: ORDER_PAGE_TEXTS, complete: true },
+  { name: "orderSections", file: "apps/web/src/pages/book/order-sections-texts.ts", texts: ORDER_SECTIONS_TEXTS, complete: true },
+  { name: "orderDisplay", file: "apps/web/src/lib/order-display-texts.ts", texts: ORDER_DISPLAY_TEXTS, complete: true },
+  { name: "paymentError", file: "apps/web/src/lib/payment-error-texts.ts", texts: PAYMENT_ERROR_TEXTS, complete: true },
+  { name: "feedback", file: "apps/web/src/pages/book/feedback-texts.ts", texts: FEEDBACK_TEXTS, complete: true },
+  { name: "legalPage", file: "apps/web/src/pages/legal/legal-page-texts.ts", texts: LEGAL_PAGE_TEXTS, complete: true },
+  { name: "copyText", file: "apps/web/src/lib/copy-text-texts.ts", texts: COPY_TEXT_TEXTS, complete: true },
+  { name: "trip", file: "apps/web/src/lib/trip-texts.ts", texts: TRIP_TEXTS, complete: true },
+  { name: "meetingGuide", file: "packages/domain/src/meeting-guide-texts.ts", texts: MEETING_GUIDE_TEXTS as LangTexts<string>, complete: true },
 ];

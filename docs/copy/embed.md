@@ -4,21 +4,42 @@
 
 ## 页面
 
-- [嵌入预订页（合作网站里的预订页）](#嵌入预订页合作网站里的预订页)（3 条）
+- [嵌入预订页（合作网站里的预订页）](#嵌入预订页合作网站里的预订页)（25 条）
 - [嵌入组件脚本（合作网站页面上的询价框）](#嵌入组件脚本合作网站页面上的询价框)（16 条）
 - [多个页面共用：嵌入组件的纯逻辑（widget-core.ts）](#多个页面共用嵌入组件的纯逻辑widget-corets)（50 条）
 - [嵌入组件脚本的大小预算（widget-size.ts）](#嵌入组件脚本的大小预算widget-sizets)（1 条）
-- [多个页面共用：嵌入预订页自己那一层（embed-texts.ts）](#多个页面共用嵌入预订页自己那一层embed-textsts)（22 条）
 
 ## 嵌入预订页（合作网站里的预订页）
 
-文件：`apps/web/src/pages/embed/EmbedApp.tsx`、`apps/web/src/pages/embed/EmbedBookPage.tsx`
+文件：`apps/web/src/pages/embed/EmbedApp.tsx`、`apps/web/src/pages/embed/EmbedBookPage.tsx`、`apps/web/src/pages/embed/embed-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `EmbedApp.383753fe` | 写死 | 这个页面不能在合作网站里显示，请在新窗口打开。 | 正文 | [EmbedApp.tsx:24](../../apps/web/src/pages/embed/EmbedApp.tsx#L24) |
 | `EmbedApp.769150f4` | 写死 | 在新窗口打开 | 链接 | [EmbedApp.tsx:26](../../apps/web/src/pages/embed/EmbedApp.tsx#L26) |
 | `EmbedBookPage.96e8de30` | 写死 | 法律文案 | 名称 | [EmbedBookPage.tsx:44](../../apps/web/src/pages/embed/EmbedBookPage.tsx#L44) |
+| `embed.title` | 已走 key | NOZOMI 用车预订 | 标题 | [embed-texts.ts:35](../../apps/web/src/pages/embed/embed-texts.ts#L35) |
+| `embed.loading` | 已走 key | 正在读取预订内容… | 文字 | [embed-texts.ts:36](../../apps/web/src/pages/embed/embed-texts.ts#L36) |
+| `embed.seller` | 已走 key | 本预订由 NOZOMI 提供并收款。 | 文字 | [embed-texts.ts:37](../../apps/web/src/pages/embed/embed-texts.ts#L37) |
+| `embed.expired` | 已走 key | 这次查询已过期，请在上方重新查询。 | 文字 | [embed-texts.ts:38](../../apps/web/src/pages/embed/embed-texts.ts#L38) |
+| `embed.failed` | 已走 key | 预订内容暂时无法加载，请稍后刷新，或到主站预订。 | 提示 | [embed-texts.ts:39](../../apps/web/src/pages/embed/embed-texts.ts#L39) |
+| `embed.topLevel` | 已走 key | 请在合作网站上预订，或到 NOZOMI 主站预订。 | 文字 | [embed-texts.ts:40](../../apps/web/src/pages/embed/embed-texts.ts#L40) |
+| `embed.goToSite` | 已走 key | 到 NOZOMI 主站预订 | 文字 | [embed-texts.ts:41](../../apps/web/src/pages/embed/embed-texts.ts#L41) |
+| `embed.badAddress` | 已走 key | 预订页的地址不完整，请回到合作网站重新打开。 | 文字 | [embed-texts.ts:42](../../apps/web/src/pages/embed/embed-texts.ts#L42) |
+| `embed.orderPlaced` | 已走 key | 订单已提交，还没有付款。 | 文字 | [embed-texts.ts:43](../../apps/web/src/pages/embed/embed-texts.ts#L43) |
+| `embed.orderPending` | 已走 key | 请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。 | 文字 | [embed-texts.ts:44](../../apps/web/src/pages/embed/embed-texts.ts#L44) |
+| `embed.payInNewWindow` | 已走 key | 在新窗口打开订单页付款 | 文字 | [embed-texts.ts:45](../../apps/web/src/pages/embed/embed-texts.ts#L45) |
+| `embed.payHint` | 已走 key | 付款表单打不开时，可以 | 说明 | [embed-texts.ts:46](../../apps/web/src/pages/embed/embed-texts.ts#L46) |
+| `embed.payLoadFailed` | 已走 key | 付款组件加载失败，请检查网络后重试。 | 提示 | [embed-texts.ts:47](../../apps/web/src/pages/embed/embed-texts.ts#L47) |
+| `embed.openOrder` | 已走 key | 在新窗口打开订单页 | 文字 | [embed-texts.ts:48](../../apps/web/src/pages/embed/embed-texts.ts#L48) |
+| `embed.manageNote` | 已走 key | 取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。 | 说明 | [embed-texts.ts:49](../../apps/web/src/pages/embed/embed-texts.ts#L49) |
+| `embed.paid` | 已走 key | 付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。 | 文字 | [embed-texts.ts:50](../../apps/web/src/pages/embed/embed-texts.ts#L50) |
+| `embed.cancelled` | 已走 key | 这张订单已取消。 | 文字 | [embed-texts.ts:51](../../apps/web/src/pages/embed/embed-texts.ts#L51) |
+| `embed.orderMissing` | 已走 key | 这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。 | 文字 | [embed-texts.ts:52](../../apps/web/src/pages/embed/embed-texts.ts#L52) |
+| `embed.lookup` | 已走 key | 到主站查订单 | 文字 | [embed-texts.ts:53](../../apps/web/src/pages/embed/embed-texts.ts#L53) |
+| `embed.orderFailed` | 已走 key | 订单暂时无法加载，请稍后重试。 | 提示 | [embed-texts.ts:54](../../apps/web/src/pages/embed/embed-texts.ts#L54) |
+| `embed.retry` | 已走 key | 重试 | 文字 | [embed-texts.ts:55](../../apps/web/src/pages/embed/embed-texts.ts#L55) |
+| `embed.orderNo` | 已走 key | 订单号 | 文字 | [embed-texts.ts:56](../../apps/web/src/pages/embed/embed-texts.ts#L56) |
 
 ## 嵌入组件脚本（合作网站页面上的询价框）
 
@@ -109,34 +130,3 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `widget-size.3a91541b` | 写死 | 嵌入组件脚本 gzip 后 {size} 字节，超过预算 {budget} 字节 | 文字 | [widget-size.ts:10](../../apps/web/src/embed/widget-size.ts#L10) |
-
-## 多个页面共用：嵌入预订页自己那一层（embed-texts.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/pages/embed/embed-texts.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `embed.title` | 已走 key | NOZOMI 用车预订 | 标题 | [embed-texts.ts:35](../../apps/web/src/pages/embed/embed-texts.ts#L35) |
-| `embed.loading` | 已走 key | 正在读取预订内容… | 文字 | [embed-texts.ts:36](../../apps/web/src/pages/embed/embed-texts.ts#L36) |
-| `embed.seller` | 已走 key | 本预订由 NOZOMI 提供并收款。 | 文字 | [embed-texts.ts:37](../../apps/web/src/pages/embed/embed-texts.ts#L37) |
-| `embed.expired` | 已走 key | 这次查询已过期，请在上方重新查询。 | 文字 | [embed-texts.ts:38](../../apps/web/src/pages/embed/embed-texts.ts#L38) |
-| `embed.failed` | 已走 key | 预订内容暂时无法加载，请稍后刷新，或到主站预订。 | 提示 | [embed-texts.ts:39](../../apps/web/src/pages/embed/embed-texts.ts#L39) |
-| `embed.topLevel` | 已走 key | 请在合作网站上预订，或到 NOZOMI 主站预订。 | 文字 | [embed-texts.ts:40](../../apps/web/src/pages/embed/embed-texts.ts#L40) |
-| `embed.goToSite` | 已走 key | 到 NOZOMI 主站预订 | 文字 | [embed-texts.ts:41](../../apps/web/src/pages/embed/embed-texts.ts#L41) |
-| `embed.badAddress` | 已走 key | 预订页的地址不完整，请回到合作网站重新打开。 | 文字 | [embed-texts.ts:42](../../apps/web/src/pages/embed/embed-texts.ts#L42) |
-| `embed.orderPlaced` | 已走 key | 订单已提交，还没有付款。 | 文字 | [embed-texts.ts:43](../../apps/web/src/pages/embed/embed-texts.ts#L43) |
-| `embed.orderPending` | 已走 key | 请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。 | 文字 | [embed-texts.ts:44](../../apps/web/src/pages/embed/embed-texts.ts#L44) |
-| `embed.payInNewWindow` | 已走 key | 在新窗口打开订单页付款 | 文字 | [embed-texts.ts:45](../../apps/web/src/pages/embed/embed-texts.ts#L45) |
-| `embed.payHint` | 已走 key | 付款表单打不开时，可以 | 说明 | [embed-texts.ts:46](../../apps/web/src/pages/embed/embed-texts.ts#L46) |
-| `embed.payLoadFailed` | 已走 key | 付款组件加载失败，请检查网络后重试。 | 提示 | [embed-texts.ts:47](../../apps/web/src/pages/embed/embed-texts.ts#L47) |
-| `embed.openOrder` | 已走 key | 在新窗口打开订单页 | 文字 | [embed-texts.ts:48](../../apps/web/src/pages/embed/embed-texts.ts#L48) |
-| `embed.manageNote` | 已走 key | 取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。 | 说明 | [embed-texts.ts:49](../../apps/web/src/pages/embed/embed-texts.ts#L49) |
-| `embed.paid` | 已走 key | 付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。 | 文字 | [embed-texts.ts:50](../../apps/web/src/pages/embed/embed-texts.ts#L50) |
-| `embed.cancelled` | 已走 key | 这张订单已取消。 | 文字 | [embed-texts.ts:51](../../apps/web/src/pages/embed/embed-texts.ts#L51) |
-| `embed.orderMissing` | 已走 key | 这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。 | 文字 | [embed-texts.ts:52](../../apps/web/src/pages/embed/embed-texts.ts#L52) |
-| `embed.lookup` | 已走 key | 到主站查订单 | 文字 | [embed-texts.ts:53](../../apps/web/src/pages/embed/embed-texts.ts#L53) |
-| `embed.orderFailed` | 已走 key | 订单暂时无法加载，请稍后重试。 | 提示 | [embed-texts.ts:54](../../apps/web/src/pages/embed/embed-texts.ts#L54) |
-| `embed.retry` | 已走 key | 重试 | 文字 | [embed-texts.ts:55](../../apps/web/src/pages/embed/embed-texts.ts#L55) |
-| `embed.orderNo` | 已走 key | 订单号 | 文字 | [embed-texts.ts:56](../../apps/web/src/pages/embed/embed-texts.ts#L56) |

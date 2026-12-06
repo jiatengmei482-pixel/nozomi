@@ -2,11 +2,11 @@
  * 客人在 `/book` 看到的共用小组件的固定文案（M11-04，ADR 0113）：新标签页打开的读屏说明（`NewTabLink`、`WhatsappLink`、`ExternalLink`）、
  * 全屏选择页的「取消」（`FullScreenSheet`）、顶栏的主题切换（`ThemeSwitcher`）、包车行程列表（`TripStops`）、数据来源署名（`Attribution`，机构名不翻）、三份法律文案的链接名（`legal-display.ts`）。
  * 这些组件后台也用：后台没有语言上下文，`useGuestLang()` 是中文，和以前一样。
- * 写法同 `checkout-texts.ts`（只从 `guest-texts.ts` 取类型：它登记各表，运行时互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
+ * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
  * 法律文案的链接名原来就是日文（M9E-24，「中文」一列照旧是日文），英文另起。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type GuestUiTextKey =
   | "newTab"

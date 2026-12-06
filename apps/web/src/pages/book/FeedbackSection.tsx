@@ -14,46 +14,50 @@ import { Skeleton } from "../../components/States.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { moneyText } from "../../lib/dispatch-display.ts";
-import { GUEST_TICKET_TYPE_HINTS, GUEST_TICKET_TYPE_NAMES, guestInstantText, guestTicketBadge, guestTicketOutcome } from "../../lib/site-display.ts";
+import type { GuestLang } from "../../lib/guest-lang.ts";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
+import { guestInstantText, guestTicketBadge, guestTicketOutcome, guestTicketTypeHint, guestTicketTypeName } from "../../lib/site-display.ts";
 import { siteFailureText } from "./SiteLayout.tsx";
+import { feedbackCopy } from "./feedback-texts.ts";
 
 const SUBJECT_MAX = 200;
 const DESCRIPTION_MAX = 4000;
 const isZero = (amount: string): boolean => /^0+(\.0+)?$/.test(amount);
 
-/** 提交后告诉客人多久会有答复（工单的时效：首次响应 2 小时，用车当天 15 分钟；一般 3 个工作日内处理完）。 */
-export const FEEDBACK_SUBMITTED_TEXT = "已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。";
+function errorText(err: unknown, lang: GuestLang): string {
+  if (err instanceof ApiError && err.code === "COMPLAINT_WINDOW_CLOSED") return feedbackCopy("windowClosed", lang);
+  if (err instanceof ApiError && err.code === "TICKET_LIMIT_REACHED") return feedbackCopy("limitReached", lang);
+  return siteFailureText(err, feedbackCopy("submit", lang), lang);
+}
 
-function errorText(err: unknown): string {
-  if (err instanceof ApiError && err.code === "COMPLAINT_WINDOW_CLOSED") return "已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。";
-  if (err instanceof ApiError && err.code === "TICKET_LIMIT_REACHED") return "这张订单的反馈次数已达上限，请直接联系客服。";
-  return siteFailureText(err, "提交");
+/** 赔付的一句话：补偿多少，其中退回银行卡多少、平台另付多少（工单的时效和赔付标准见 ADR 0034）。 */
+function compensationText(c: NonNullable<SiteTicket["compensation"]>, lang: GuestLang): string {
+  return [
+    feedbackCopy("compensation", lang, { amount: moneyText(c.compensation) }),
+    isZero(c.refund.amount) ? "" : feedbackCopy("compensationRefund", lang, { amount: moneyText(c.refund) }),
+    isZero(c.other_payout.amount) ? "" : feedbackCopy(c.payout_status === "paid" ? "compensationPayoutPaid" : "compensationPayoutPending", lang, { amount: moneyText(c.other_payout) }),
+    feedbackCopy("compensationEnd", lang),
+  ].join("");
 }
 
 function TicketItem({ ticket, timeZone }: { ticket: SiteTicket; timeZone: string }) {
-  const outcome = guestTicketOutcome(ticket.type, ticket.outcome);
+  const lang = useGuestLang();
+  const outcome = guestTicketOutcome(ticket.type, ticket.outcome, lang);
   const c = ticket.compensation;
   return (
     <li className="site-charge">
       <div className="site-charge__head">
-        <span className="site-charge__name">{`${GUEST_TICKET_TYPE_NAMES[ticket.type] ?? "反馈"}：${ticket.subject}`}</span>
-        <StatusBadge {...guestTicketBadge(ticket.status)} />
+        <span className="site-charge__name">{feedbackCopy("itemName", lang, { type: guestTicketTypeName(ticket.type, lang) ?? feedbackCopy("typeFallback", lang), subject: ticket.subject })}</span>
+        <StatusBadge {...guestTicketBadge(ticket.status, lang)} />
       </div>
-      <p className="site-muted">{`编号 ${ticket.ticket_no} · 提交于 ${guestInstantText(ticket.created_at, timeZone, new Date())}`}</p>
+      <p className="site-muted">{feedbackCopy("itemMeta", lang, { ticketNo: ticket.ticket_no, time: guestInstantText(ticket.created_at, timeZone, new Date(), lang) })}</p>
       {outcome !== null && <p>{outcome}</p>}
-      {c !== null && (
-        <p>
-          {`补偿 ${moneyText(c.compensation)}`}
-          {!isZero(c.refund.amount) && `，其中 ${moneyText(c.refund)} 原路退回您的银行卡`}
-          {!isZero(c.other_payout.amount) && `，${moneyText(c.other_payout)} 由平台另行支付${c.payout_status === "paid" ? "（已支付）" : "（处理中）"}`}
-          。
-        </p>
-      )}
+      {c !== null && <p>{compensationText(c, lang)}</p>}
       {ticket.replies.length > 0 && (
-        <ol className="site-replies" aria-label={`平台对「${ticket.subject}」的回复`}>
+        <ol className="site-replies" aria-label={feedbackCopy("repliesLabel", lang, { subject: ticket.subject })}>
           {ticket.replies.map((reply, index) => (
             <li key={`${reply.created_at}-${index}`} className="site-reply">
-              <span className="site-muted">{`平台的回复 · ${guestInstantText(reply.created_at, timeZone, new Date())}`}</span>
+              <span className="site-muted">{feedbackCopy("replyMeta", lang, { time: guestInstantText(reply.created_at, timeZone, new Date(), lang) })}</span>
               <p className="site-reply__body">{reply.body}</p>
             </li>
           ))}
@@ -64,6 +68,7 @@ function TicketItem({ ticket, timeZone }: { ticket: SiteTicket; timeZone: string
 }
 
 export function FeedbackSection({ token, order }: { token: string; order: Pick<SiteOrder, "id" | "timezone" | "status" | "confirmed_at"> }) {
+  const lang = useGuestLang();
   const [tickets, setTickets] = useState<SiteTicket[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -92,24 +97,24 @@ export function FeedbackSection({ token, order }: { token: string; order: Pick<S
     event.preventDefault();
     if (busy) return;
     const found: typeof errors = {};
-    if (type === null) found.type = "请选择是哪类问题";
-    if (subject.trim() === "") found.subject = "请用一句话写是什么问题";
-    if (description.trim() === "") found.description = "请写清楚经过，方便平台核实";
+    if (type === null) found.type = feedbackCopy("typeRequired", lang);
+    if (subject.trim() === "") found.subject = feedbackCopy("subjectRequired", lang);
+    if (description.trim() === "") found.description = feedbackCopy("descriptionRequired", lang);
     setErrors(found);
     if (Object.keys(found).length > 0 || type === null) return;
     setBusy(true);
     setNotice(null);
     try {
-      const { ticket } = await createSiteTicket(token, { type, subject: subject.trim(), description: description.trim(), language: "zh" });
+      const { ticket } = await createSiteTicket(token, { type, subject: subject.trim(), description: description.trim(), language: lang });
       setOpen(false);
       setType(null);
       setSubject("");
       setDescription("");
-      setNotice({ kind: "success", text: `${FEEDBACK_SUBMITTED_TEXT}（编号 ${ticket.ticket_no}）` });
+      setNotice({ kind: "success", text: feedbackCopy("submitted", lang, { ticketNo: ticket.ticket_no }) });
       setTickets((current) => [...(current ?? []), ticket]);
       opener.current?.focus();
     } catch (err) {
-      setNotice({ kind: "danger", text: errorText(err) });
+      setNotice({ kind: "danger", text: errorText(err, lang) });
     } finally {
       setBusy(false);
     }
@@ -120,20 +125,20 @@ export function FeedbackSection({ token, order }: { token: string; order: Pick<S
   return (
     <section className="site-section" aria-labelledby="site-feedback-title">
       <h2 id="site-feedback-title" className="site-section__title">
-        投诉和反馈
+        {feedbackCopy("title", lang)}
       </h2>
-      <p className="site-muted">对这次用车不满意、东西落在车上，或者有别的问题，可以在这里告诉平台。平台核实后会在这里答复；投诉成立的按统一的赔付标准补偿。</p>
-      {tickets === null && !loadFailed && <Skeleton lines={["medium"]} label="正在读取已提交的反馈" />}
+      <p className="site-muted">{feedbackCopy("intro", lang)}</p>
+      {tickets === null && !loadFailed && <Skeleton lines={["medium"]} label={feedbackCopy("loading", lang)} />}
       {loadFailed && (
         <p className="site-muted">
-          已提交的反馈加载失败，请刷新重试。
+          {feedbackCopy("loadFailed", lang)}
           <Button variant="text" onClick={load}>
-            重试
+            {feedbackCopy("retry", lang)}
           </Button>
         </p>
       )}
       {tickets !== null && tickets.length > 0 && (
-        <ul className="site-charges" aria-label="已提交的反馈">
+        <ul className="site-charges" aria-label={feedbackCopy("listLabel", lang)}>
           {tickets.map((ticket) => (
             <TicketItem key={ticket.id} ticket={ticket} timeZone={order.timezone} />
           ))}
@@ -142,11 +147,11 @@ export function FeedbackSection({ token, order }: { token: string; order: Pick<S
       <AlertSlot notice={notice} />
       {open ? (
         <form className="site-form" noValidate onSubmit={(event) => void submit(event)}>
-          <RadioGroup legend="是哪类问题" name="site-feedback-type" required value={type} options={SITE_TICKET_TYPES.map((value) => ({ value, label: GUEST_TICKET_TYPE_NAMES[value] ?? value, hint: GUEST_TICKET_TYPE_HINTS[value] ?? "" }))} errors={errors.type ? [errors.type] : []} onChange={(value) => setType(value)} />
-          <TextField label="一句话说明" size="lg" required maxLength={SUBJECT_MAX} value={subject} errors={errors.subject ? [errors.subject] : []} onChange={(event) => setSubject(event.target.value)} hint="如「司机迟到了 30 分钟」" />
+          <RadioGroup legend={feedbackCopy("typeLegend", lang)} name="site-feedback-type" required value={type} options={SITE_TICKET_TYPES.map((value) => ({ value, label: guestTicketTypeName(value, lang) ?? value, hint: guestTicketTypeHint(value, lang) ?? "" }))} errors={errors.type ? [errors.type] : []} onChange={(value) => setType(value)} />
+          <TextField label={feedbackCopy("subjectLabel", lang)} size="lg" required maxLength={SUBJECT_MAX} value={subject} errors={errors.subject ? [errors.subject] : []} onChange={(event) => setSubject(event.target.value)} hint={feedbackCopy("subjectHint", lang)} />
           <div className="field">
             <label className="field__label" htmlFor="site-feedback-description">
-              经过
+              {feedbackCopy("descriptionLabel", lang)}
             </label>
             <textarea
               id="site-feedback-description"
@@ -169,15 +174,15 @@ export function FeedbackSection({ token, order }: { token: string; order: Pick<S
               </p>
             )}
             <p className="field__hint" id="site-feedback-description-hint">
-              什么时间、在哪里、发生了什么。平台会联系司机和服务方核实。
+              {feedbackCopy("descriptionHint", lang)}
             </p>
           </div>
           <div className="site-actions site-actions--inline">
-            <Button type="submit" variant="primary" size="lg" loading={busy} loadingText="正在提交">
-              提交
+            <Button type="submit" variant="primary" size="lg" loading={busy} loadingText={feedbackCopy("submitting", lang)}>
+              {feedbackCopy("submit", lang)}
             </Button>
             <Button size="lg" disabled={busy} onClick={() => setOpen(false)}>
-              取消
+              {feedbackCopy("cancel", lang)}
             </Button>
           </div>
         </form>
@@ -191,7 +196,7 @@ export function FeedbackSection({ token, order }: { token: string; order: Pick<S
               setNotice(null);
             }}
           >
-            提交投诉或反馈
+            {feedbackCopy("open", lang)}
           </Button>
         </div>
       )}

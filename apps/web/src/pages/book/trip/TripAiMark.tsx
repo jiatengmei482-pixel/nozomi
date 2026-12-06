@@ -8,6 +8,7 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button } from "../../../components/Button.tsx";
 import type { TripPoint } from "../../../lib/book-new.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import type { TripAiCandidate } from "../../../lib/trip-ai.ts";
 import { tripCopy } from "../../../lib/trip-texts.ts";
 
@@ -15,6 +16,7 @@ export type TripAiCellState = "filled" | "missing";
 
 export function TripAiCell({ state, candidates, onPick, children }: { state: TripAiCellState | null; candidates?: readonly TripAiCandidate[]; onPick?(point: TripPoint): void; children: ReactNode }) {
   const id = useId();
+  const lang = useGuestLang();
   const wrapper = useRef<HTMLDivElement>(null);
   /** 选了候选：候选列表收起后焦点回到这一格的地点框（不掉到页面开头） */
   const [picked, setPicked] = useState(0);
@@ -26,12 +28,12 @@ export function TripAiCell({ state, candidates, onPick, children }: { state: Tri
   const marked = state !== null || (candidates !== undefined && candidates.length > 0);
   return (
     <div ref={wrapper} className={marked ? `trip-ai-cell trip-ai-cell--marked${state === null ? "" : ` trip-ai-cell--${state}`}` : "trip-ai-cell"}>
-      {state !== null && <span className="trip-ai-cell__badge">{tripCopy(state === "filled" ? "ai.filled" : "ai.missing")}</span>}
+      {state !== null && <span className="trip-ai-cell__badge">{tripCopy(state === "filled" ? "ai.filled" : "ai.missing", {}, lang)}</span>}
       {children}
       {candidates !== undefined && candidates.length > 0 && onPick !== undefined && (
         <div className="trip-ai-cell__candidates" role="group" aria-labelledby={`${id}-pick`}>
           <p id={`${id}-pick`} className="trip-ai-cell__pick">
-            {tripCopy("ai.pickOne")}
+            {tripCopy("ai.pickOne", {}, lang)}
           </p>
           <ul>
             {candidates.map((candidate) => (

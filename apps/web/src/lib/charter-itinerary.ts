@@ -19,6 +19,7 @@ import { type ItineraryDisplayTextKey, itineraryDisplayCopy } from "./itinerary-
 import { kmText as roundedKmText } from "./distance.ts";
 import { moneyText } from "./dispatch-display.ts";
 import { itineraryCopy } from "./itinerary-texts.ts";
+import { orderDisplayCopy } from "./order-display-texts.ts";
 import { displayName } from "./master-display.ts";
 
 /** 订单上的一个经停点（M9W-01）：名称、坐标、停留分钟 */
@@ -204,10 +205,10 @@ export function itineraryText(route: SiteItineraryRoute | null | undefined, pack
   return packageHours === null ? text : itineraryDisplayCopy("itineraryPackage", lang, { text, hours: packageHours });
 }
 
-/** 订单上锁定的量（M9W-01）：「全程约 254 公里，预计 7 小时 30 分（含停留）」；没有为 null */
-export function orderItineraryText(itinerary: OrderItinerary | null | undefined): string | null {
+/** 订单上锁定的量（M9W-01）：「全程约 254 公里，预计 7 小时 30 分（含停留）」；没有为 null。客人订单页按界面语言（M11-04，文字在 `order-display-texts.ts`） */
+export function orderItineraryText(itinerary: OrderItinerary | null | undefined, lang: GuestLang = "zh"): string | null {
   if (itinerary === null || itinerary === undefined) return null;
-  return `全程约 ${kmText(itinerary.route_meters)}，预计 ${durationText(itinerary.route_minutes)}（含停留）`;
+  return orderDisplayCopy("orderItinerary", lang, { km: kmText(itinerary.route_meters, lang), duration: durationText(itinerary.route_minutes, lang) });
 }
 
 /**

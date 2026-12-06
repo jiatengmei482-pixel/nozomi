@@ -35,6 +35,8 @@ import { TENANT_NOTIFICATIONS_PATH } from "./lib/notification-display.ts";
 import { TenantNotificationsPage } from "./pages/notifications/NotificationPages.tsx";
 import { DEDUCTIONS_PATH, RESCUE_OFFERS_PATH } from "./lib/rescue-display.ts";
 import { DeductionsPage, RescueOffersPage } from "./pages/rescues/TenantRescuePages.tsx";
+import { useGuestLang } from "./lib/guest-lang-context.tsx";
+import { siteLayoutCopy } from "./lib/site-layout-texts.ts";
 import { SITE_HOME_PATH, SITE_LEGACY_BOOKING_PATHS, SITE_ORDER_PATH, SITE_TRIP_PATH } from "./lib/site-display.ts";
 import { BookNewPage } from "./pages/book/new/BookNewPage.tsx";
 import { LegacyBookingRedirect } from "./pages/book/LegacyBookingRedirect.tsx";
@@ -109,6 +111,12 @@ function portalRoutes(portal: Portal) {
   );
 }
 
+/** 行程报价页的代码还在加载时（M11-04：读屏说明按界面语言） */
+function TripPageLoading() {
+  const lang = useGuestLang();
+  return <Skeleton lines={["long", "control", "control", "control"]} label={siteLayoutCopy("tripLoading", lang)} />;
+}
+
 export function App() {
   return (
     <ToastProvider>
@@ -126,7 +134,7 @@ export function App() {
           <Route
             path={SITE_TRIP_PATH}
             element={
-              <Suspense fallback={<Skeleton lines={["long", "control", "control", "control"]} label="正在打开行程报价页" />}>
+              <Suspense fallback={<TripPageLoading />}>
                 <TripNewPage />
               </Suspense>
             }

@@ -17,8 +17,10 @@ import { ApiError } from "../api/client.ts";
 import type { SiteTripParsePlace, SiteTripParsePoint, SiteTripParseResult } from "../api/site.ts";
 import { addressText } from "./address-text.ts";
 import { TRAVELLER_LIMITS, type TripPoint } from "./book-new.ts";
+import { hoursMinutesText } from "./charter-itinerary.ts";
+import type { GuestLang } from "./guest-lang.ts";
 import { MAX_TRIP_DAYS, MAX_TRIP_STOPS, TRIP_STAY_OPTIONS, type TripDayDraft, type TripFormDraft, type TripStopDraft, initialTripDraft, newTripDay, newTripStop } from "./trip-form.ts";
-import { type TripTextKey, tripCopy } from "./trip-texts.ts";
+import { type TripTextKey, tripCopy, tripMonthDay } from "./trip-texts.ts";
 
 /** ADR 0104 第三节：最多 500 字（按 Unicode 码点数，去掉首尾空白后） */
 export const TRIP_AI_MAX_CHARS = 500;
@@ -95,50 +97,36 @@ function placeOf(place: SiteTripParsePlace | null | undefined): PlaceResult {
 
 const FLIGHT = /^[A-Z0-9]{2}\d{1,4}$/;
 
-function unusedText(code: string, value: unknown): string | null {
-  if (code === "FLIGHT_NUMBER") return typeof value === "string" && FLIGHT.test(value) ? tripCopy("ai.unused.FLIGHT_NUMBER", { value }) : null;
+function unusedText(code: string, value: unknown, lang: GuestLang): string | null {
+  if (code === "FLIGHT_NUMBER") return typeof value === "string" && FLIGHT.test(value) ? tripCopy("ai.unused.FLIGHT_NUMBER", { value }, lang) : null;
   if (code === "CHARTER_HOURS") {
     const hours = typeof value === "number" ? value : typeof value === "string" ? Number(value) : Number.NaN;
-    return Number.isInteger(hours) && hours >= 1 && hours <= 24 ? tripCopy("ai.unused.CHARTER_HOURS", { value: hours }) : null;
+    return Number.isInteger(hours) && hours >= 1 && hours <= 24 ? tripCopy("ai.unused.CHARTER_HOURS", { value: hours }, lang) : null;
   }
   const key = `ai.unused.${code}`;
-  return tripCopy((["VEHICLE_TYPE", "DRIVER_LANGUAGE", "CHILD_SEAT", "OTHER_REQUEST"].includes(code) ? key : "ai.unused.other") as TripTextKey);
+  return tripCopy((["VEHICLE_TYPE", "DRIVER_LANGUAGE", "CHILD_SEAT", "OTHER_REQUEST"].includes(code) ? key : "ai.unused.other") as TripTextKey, {}, lang);
 }
 
 const SCOPE_CODES = ["BUS", "ACCESSIBLE_VEHICLE", "OVERSEAS", "OTHER"];
 
-/** 字段路径（`date`、`days[0].time`、`days[1].stops[0].stay_minutes`）→ 给客人看的说法；认不出为 null */
-export function tripAiFieldText(field: string, party: { passengers: number; luggage: number }): string | null {
-  if (field === "date") return tripCopy("ai.field.date");
-  if (field === "passengers") return tripCopy("ai.field.passengers", { n: party.passengers });
-  if (field === "luggage") return tripCopy("ai.field.luggage", { n: party.luggage });
+/** 字段路径（`date`、`days[0].time`、`days[1].stops[0].stay_minutes`）→ 给客人看的说法（按界面语言 `lang`，不传是中文）；认不出为 null */
+export function tripAiFieldText(field: string, party: { passengers: number; luggage: number }, lang: GuestLang = "zh"): string | null {
+  if (field === "date") return tripCopy("ai.field.date", {}, lang);
+  if (field === "passengers") return tripCopy("ai.field.passengers", { n: party.passengers }, lang);
+  if (field === "luggage") return tripCopy("ai.field.luggage", { n: party.luggage }, lang);
   const day = /^days\[(\d+)\]\.(time|start|end)$/.exec(field);
-  if (day !== null) return tripCopy(`ai.field.${day[2] as "time" | "start" | "end"}`, { n: Number(day[1]) + 1 });
+  if (day !== null) return tripCopy(`ai.field.${day[2] as "time" | "start" | "end"}`, { n: Number(day[1]) + 1 }, lang);
   const stop = /^days\[(\d+)\]\.stops\[(\d+)\](\.stay_minutes)?$/.exec(field);
-  if (stop !== null) return tripCopy(stop[3] === undefined ? "ai.field.stop" : "ai.field.stay", { n: Number(stop[1]) + 1, m: Number(stop[2]) + 1 });
+  if (stop !== null) return tripCopy(stop[3] === undefined ? "ai.field.stop" : "ai.field.stay", { n: Number(stop[1]) + 1, m: Number(stop[2]) + 1 }, lang);
   return null;
 }
 
-/** 2026-11-25 → 11 月 25 日（摘要里「请确认」用） */
-function dateText(value: string): string {
-  const [, month, day] = value.split("-");
-  return `${Number(month)} 月 ${Number(day)} 日`;
-}
-
-/** 60 → 1 小时、90 → 1 小时 30 分钟、30 → 30 分钟（默认停留那一句用） */
-function stayText(minutes: number): string {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (hours === 0) return `${rest} 分钟`;
-  return rest === 0 ? `${hours} 小时` : `${hours} 小时 ${rest} 分钟`;
-}
-
-/** 解析应答 → 表单草稿、标记、摘要 */
-export function tripAiFillOf(result: SiteTripParseResult): TripAiFill {
+/** 解析应答 → 表单草稿、标记、摘要（摘要按界面语言 `lang`，不传是中文）。日期写成「11 月 25 日」，默认停留写成「1 小时 30 分钟」 */
+export function tripAiFillOf(result: SiteTripParseResult, lang: GuestLang = "zh"): TripAiFill {
   const source = result.draft;
   const days = Array.isArray(source.days) ? source.days : [];
-  if (days.length === 0 || days.every((day) => day.idle)) return { kind: "failed", text: tripCopy("ai.notATrip") };
-  if (days.length > MAX_TRIP_DAYS || days.some((day) => !day.idle && (day.stops?.length ?? 0) > MAX_TRIP_STOPS)) return { kind: "failed", text: tripCopy("ai.tooLong") };
+  if (days.length === 0 || days.every((day) => day.idle)) return { kind: "failed", text: tripCopy("ai.notATrip", {}, lang) };
+  if (days.length > MAX_TRIP_DAYS || days.some((day) => !day.idle && (day.stops?.length ?? 0) > MAX_TRIP_STOPS)) return { kind: "failed", text: tripCopy("ai.tooLong", {}, lang) };
 
   const defaults = initialTripDraft();
   const marks: TripAiMarks = { filled: [], missing: [], candidates: {}, notFound: {}, vague: [] };
@@ -157,7 +145,7 @@ export function tripAiFillOf(result: SiteTripParseResult): TripAiFill {
       return;
     }
     marks.missing.push(cell);
-    const text = tripAiFieldText(field, party);
+    const text = tripAiFieldText(field, party, lang);
     if (text !== null) missing.push(text);
   };
   note("date", date !== "", "date");
@@ -188,8 +176,8 @@ export function tripAiFillOf(result: SiteTripParseResult): TripAiFill {
       else {
         marks.missing.push(`${draft.key}.stay`);
         // 给了但不在档上：丢掉，请客人自己选；没给：请补填
-        if (typeof minutes === "number") confirm.push(tripCopy("ai.assume.stay", { n: d + 1, m: s + 1 }));
-        else missing.push(tripCopy("ai.field.stay", { n: d + 1, m: s + 1 }));
+        if (typeof minutes === "number") confirm.push(tripCopy("ai.assume.stay", { n: d + 1, m: s + 1 }, lang));
+        else missing.push(tripCopy("ai.field.stay", { n: d + 1, m: s + 1 }, lang));
       }
       return { ...draft, point, stay: onGrid ? String(minutes) : "" };
     });
@@ -200,15 +188,15 @@ export function tripAiFillOf(result: SiteTripParseResult): TripAiFill {
   const stayDefaults = new Set<string>();
   for (const assumption of result.assumptions ?? []) {
     if ((assumption.code === "DATE_FROM_RELATIVE" || assumption.code === "DATE_YEAR_INFERRED") && isDate(assumption.value) && assumption.value === date) {
-      confirm.push(tripCopy(`ai.assume.${assumption.code}`, { value: dateText(assumption.value) }));
+      confirm.push(tripCopy(`ai.assume.${assumption.code}`, { value: tripMonthDay(assumption.value, lang) }, lang));
       continue;
     }
     // 停留不在 30 分钟档上（服务端已把它变成 null）：和本地检查同一句，请客人自己选
     const offGrid = assumption.code === "STAY_OFF_GRID" ? /^days\[(\d+)\]\.stops\[(\d+)\]/.exec(assumption.field ?? "") : null;
     if (offGrid !== null) {
-      const text = tripCopy("ai.assume.stay", { n: Number(offGrid[1]) + 1, m: Number(offGrid[2]) + 1 });
+      const text = tripCopy("ai.assume.stay", { n: Number(offGrid[1]) + 1, m: Number(offGrid[2]) + 1 }, lang);
       confirm.push(text);
-      const stopText = tripCopy("ai.field.stay", { n: Number(offGrid[1]) + 1, m: Number(offGrid[2]) + 1 });
+      const stopText = tripCopy("ai.field.stay", { n: Number(offGrid[1]) + 1, m: Number(offGrid[2]) + 1 }, lang);
       const at = missing.indexOf(stopText);
       if (at >= 0) missing.splice(at, 1);
       continue;
@@ -228,28 +216,28 @@ export function tripAiFillOf(result: SiteTripParseResult): TripAiFill {
       if (draftStop !== undefined && draftStop.stay !== "") stayDefaults.add(draftStop.stay);
       continue;
     }
-    const field = assumption.field === undefined ? null : tripAiFieldText(assumption.field, party);
-    confirm.push(tripCopy("ai.assume.other", { field: field ?? tripCopy("ai.field.other") }));
+    const field = assumption.field === undefined ? null : tripAiFieldText(assumption.field, party, lang);
+    confirm.push(tripCopy("ai.assume.other", { field: field ?? tripCopy("ai.field.other", {}, lang) }, lang));
   }
 
-  if (stayDefaults.size === 1) confirm.push(tripCopy("ai.assume.STAY_DEFAULT", { value: stayText(Number([...stayDefaults][0])) }));
-  else if (stayDefaults.size > 1) confirm.push(tripCopy("ai.assume.STAY_DEFAULT_MIXED"));
+  if (stayDefaults.size === 1) confirm.push(tripCopy("ai.assume.STAY_DEFAULT", { value: hoursMinutesText(Number([...stayDefaults][0]), lang) }, lang));
+  else if (stayDefaults.size > 1) confirm.push(tripCopy("ai.assume.STAY_DEFAULT_MIXED", {}, lang));
 
   const unused: string[] = [];
   for (const item of result.unused ?? []) {
-    const text = unusedText(item.code, item.value);
+    const text = unusedText(item.code, item.value, lang);
     if (text !== null && !unused.includes(text)) unused.push(text);
   }
 
   const scopes = [...new Set((result.out_of_scope ?? []).map((item) => (SCOPE_CODES.includes(item.code) ? item.code : "OTHER")))];
-  const outOfScope = scopes.length === 0 ? null : tripCopy("ai.outOfScope", { what: scopes.map((code) => tripCopy(`ai.scope.${code}` as TripTextKey)).join("、") });
+  const outOfScope = scopes.length === 0 ? null : tripCopy("ai.outOfScope", { what: scopes.map((code) => tripCopy(`ai.scope.${code}` as TripTextKey, {}, lang)).join(tripCopy("listSeparator", {}, lang)) }, lang);
 
   return {
     kind: "filled",
     draft: { date, passengers, luggage, days: formDays },
     marks,
     summary: { missing: [...new Set(missing)], confirm: [...new Set(confirm)], unused, outOfScope },
-    headline: tripCopy("ai.summary", { days: formDays.length }),
+    headline: tripCopy("ai.summary", { days: formDays.length }, lang),
   };
 }
 
@@ -266,19 +254,19 @@ export interface TripAiFailure {
   hide: boolean;
 }
 
-/** 解析失败时的说法（ADR 0104 第三节失败表）；表单都不动，客人照常手填 */
-export function tripAiFailureOf(err: unknown): TripAiFailure {
+/** 解析失败时的说法（ADR 0104 第三节失败表，按界面语言 `lang`，不传是中文）；表单都不动，客人照常手填 */
+export function tripAiFailureOf(err: unknown, lang: GuestLang = "zh"): TripAiFailure {
   if (err instanceof ApiError) {
-    if (err.code === "AI_NOT_CONFIGURED") return { text: tripCopy("ai.failed"), hide: true };
-    if (err.code === "AI_DAILY_LIMIT") return { text: tripCopy("ai.dailyLimit"), hide: false };
-    if (err.code === "NOT_A_TRIP") return { text: tripCopy("ai.notATrip"), hide: false };
-    if (err.code === "TRIP_TOO_LONG") return { text: tripCopy("ai.tooLong"), hide: false };
-    if (err.code === "VALIDATION_FAILED") return { text: tripCopy("ai.tooManyChars", { max: TRIP_AI_MAX_CHARS }), hide: false };
+    if (err.code === "AI_NOT_CONFIGURED") return { text: tripCopy("ai.failed", {}, lang), hide: true };
+    if (err.code === "AI_DAILY_LIMIT") return { text: tripCopy("ai.dailyLimit", {}, lang), hide: false };
+    if (err.code === "NOT_A_TRIP") return { text: tripCopy("ai.notATrip", {}, lang), hide: false };
+    if (err.code === "TRIP_TOO_LONG") return { text: tripCopy("ai.tooLong", {}, lang), hide: false };
+    if (err.code === "VALIDATION_FAILED") return { text: tripCopy("ai.tooManyChars", { max: TRIP_AI_MAX_CHARS }, lang), hide: false };
     if (err.status === 429) {
       const seconds = err.retryAfterSeconds;
-      const text = seconds === null || seconds <= 0 ? tripCopy("ai.rateLimited") : seconds < 60 ? tripCopy("ai.rateLimitedSeconds", { n: seconds }) : tripCopy("ai.rateLimitedMinutes", { n: Math.ceil(seconds / 60) });
+      const text = seconds === null || seconds <= 0 ? tripCopy("ai.rateLimited", {}, lang) : seconds < 60 ? tripCopy("ai.rateLimitedSeconds", { n: seconds }, lang) : tripCopy("ai.rateLimitedMinutes", { n: Math.ceil(seconds / 60) }, lang);
       return { text, hide: false };
     }
   }
-  return { text: tripCopy("ai.failed"), hide: false };
+  return { text: tripCopy("ai.failed", {}, lang), hide: false };
 }

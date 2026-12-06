@@ -12,6 +12,7 @@
 import type { SiteByPointsResult, SiteCity, SiteQuoteResult, SiteQuotedCity, SiteTrip, SiteTripOrderQuote, SiteTripPlan, SiteTripSegment } from "../api/site.ts";
 import type { BookTab, TripPoint } from "./book-new.ts";
 import { STAY_OPTIONS } from "./charter-itinerary.ts";
+import type { GuestLang } from "./guest-lang.ts";
 import { tripPlaceName } from "./trip-form.ts";
 import type { TripLabels } from "./trip-labels-store.ts";
 import { tripCopy } from "./trip-texts.ts";
@@ -60,48 +61,48 @@ export function tripBookableSegment(trip: SiteTrip, plan: SiteTripPlan): TripBoo
   return middle.length === 0 ? only : null;
 }
 
-/** 地名压成一行、按整字截到 200 个字以内；空的写「地图上选的位置」 */
-function nameText(name: string): string {
+/** 地名压成一行、按整字截到 200 个字以内；空的按界面语言写「地图上选的位置」 */
+function nameText(name: string, lang: GuestLang): string {
   let out = "";
   for (const char of name.replace(/\s+/gu, " ").trim()) {
     if (out.length + char.length > NAME_MAX) break;
     out += char;
   }
-  return out === "" ? tripCopy("manual.unnamedPlace") : out;
+  return out === "" ? tripCopy("manual.unnamedPlace", {}, lang) : out;
 }
 
-const pointAt = (trip: SiteTrip, labels: TripLabels | null, day: number, index: number): TripPoint | null => {
+const pointAt = (trip: SiteTrip, labels: TripLabels | null, day: number, index: number, lang: GuestLang): TripPoint | null => {
   const item = trip.itinerary.days[day]?.items[index];
   if (item === undefined) return null;
   const place = item.place;
   if ("placeId" in place) return null;
   const airport = item.kind === "arrive_flight" || item.kind === "depart_flight";
-  return { name: nameText(tripPlaceName(trip.itinerary, labels, day, index)), lat: place.lat, lng: place.lng, kind: airport ? "airport" : null };
+  return { name: nameText(tripPlaceName(trip.itinerary, labels, day, index, lang), lang), lat: place.lat, lng: place.lng, kind: airport ? "airport" : null };
 };
 
-/** 包车这一段的经停点（这一天的中间地点）；接送机、点对点为空数组 */
-export function tripBookWaypoints(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null): TripBookWaypoint[] {
+/** 包车这一段的经停点（这一天的中间地点）；接送机、点对点为空数组。没存地名的点按界面语言 `lang` 写坐标（不传是中文） */
+export function tripBookWaypoints(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null, lang: GuestLang = "zh"): TripBookWaypoint[] {
   if (bookable.segment.type !== "charter") return [];
   const items = trip.itinerary.days[bookable.dayIndex]?.items ?? [];
   return items.slice(1, -1).flatMap((item, i) => {
-    const point = pointAt(trip, labels, bookable.dayIndex, i + 1);
+    const point = pointAt(trip, labels, bookable.dayIndex, i + 1, lang);
     return point === null ? [] : [{ name: point.name, lat: point.lat, lng: point.lng, stay_minutes: item.stayMinutes ?? 0 }];
   });
 }
 
 /** `POST …/order-quote` 的请求体：包车带经停点的地名（个数和经停点一样多），别的段型不带 */
-export function tripOrderQuoteBody(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null): { waypoint_names?: string[] } {
+export function tripOrderQuoteBody(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null, lang: GuestLang = "zh"): { waypoint_names?: string[] } {
   if (bookable.segment.type !== "charter") return {};
-  return { waypoint_names: tripBookWaypoints(trip, bookable, labels).map((stop) => stop.name) };
+  return { waypoint_names: tripBookWaypoints(trip, bookable, labels, lang).map((stop) => stop.name) };
 }
 
 /** 拿到普通报价后带去 `/book` 的内容；这一天缺上下车点（页面不会这样发）时为 null */
-export function tripBookHandoff(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null, order: SiteTripOrderQuote): TripBookHandoff | null {
+export function tripBookHandoff(trip: SiteTrip, bookable: TripBookable, labels: TripLabels | null, order: SiteTripOrderQuote, lang: GuestLang = "zh"): TripBookHandoff | null {
   const count = trip.itinerary.days[bookable.dayIndex]?.items.length ?? 0;
-  const from = pointAt(trip, labels, bookable.dayIndex, 0);
-  const to = pointAt(trip, labels, bookable.dayIndex, count - 1);
+  const from = pointAt(trip, labels, bookable.dayIndex, 0, lang);
+  const to = pointAt(trip, labels, bookable.dayIndex, count - 1, lang);
   if (from === null || to === null || count < 2) return null;
-  return { order, from, to, waypoints: tripBookWaypoints(trip, bookable, labels) };
+  return { order, from, to, waypoints: tripBookWaypoints(trip, bookable, labels, lang) };
 }
 
 // ---------- `/book` 一侧 ----------

@@ -5,7 +5,7 @@
  * 只从 `guest-texts.ts` 取类型：那边登记时要引用这张表，运行时互相引用会在加载顺序上出错。
  */
 import type { GuestLang } from "../../lib/guest-lang.ts";
-import type { LangTexts } from "../../lib/guest-texts.ts";
+import type { LangTexts } from "../../lib/lang-text.ts";
 
 export type BookFormTextKey =
   // 地图选点

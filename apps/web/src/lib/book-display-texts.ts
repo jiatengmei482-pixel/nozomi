@@ -2,12 +2,12 @@
  * 预订页（`/book`）的小规则里客人看到的固定文案（M11-04，ADR 0113）：`book-new.ts`（标签、步骤、接机提示、报不出价、路线摘要、参考价）、
  * `site-display.ts` 里预订页用到的（地址栏、用车时间栏、免费等待、包车套餐、报不出价的原因、包车超出部分）、
  * `free-wait-display.ts` 里航班类型那一栏、`site-display.ts` 的取消政策（`guestCancelPolicyText`）。
- * 写法同 `checkout-texts.ts`（只从 `guest-texts.ts` 取类型：它登记各表，运行时互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `bookDisplayCopy` 替换。
+ * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `bookDisplayCopy` 替换。
  * 中文逐字同原来写在各文件里的。
  */
 import type { SiteUnavailableReason } from "../api/site.ts";
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type BookDisplayTextKey =
   | "travellers"
