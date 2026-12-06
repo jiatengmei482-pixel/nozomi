@@ -7,7 +7,8 @@
  */
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router";
-import { type GuestLang, HTML_LANG, SITE_LANG, SITE_LANG_STORAGE_KEY, isGuestLang, langFromSearch, pickSiteLang } from "./guest-lang.ts";
+import { type GuestLang, HTML_LANG, SITE_LANG, isGuestLang, langFromSearch, pickSiteLang } from "./guest-lang.ts";
+import { loadSiteLang, saveSiteLang } from "./site-lang-store.ts";
 
 interface GuestLangValue {
   lang: GuestLang;
@@ -31,24 +32,6 @@ export function GuestLangProvider({ lang, children }: { lang: GuestLang; childre
   return <GuestLangContext.Provider value={value}>{children}</GuestLangContext.Provider>;
 }
 
-/** 读写浏览器里记住的语言；浏览器不让用存储（隐私模式等）时当没有，不报错 */
-export const SITE_LANG_STORAGE = {
-  read(): string | null {
-    try {
-      return globalThis.localStorage?.getItem(SITE_LANG_STORAGE_KEY) ?? null;
-    } catch {
-      return null;
-    }
-  },
-  write(lang: GuestLang): void {
-    try {
-      globalThis.localStorage?.setItem(SITE_LANG_STORAGE_KEY, lang);
-    } catch {
-      // 存不了就只在这一页生效
-    }
-  },
-};
-
 function browserLanguages(): readonly string[] {
   if (typeof navigator === "undefined") return [];
   return navigator.languages?.length ? navigator.languages : navigator.language ? [navigator.language] : [];
@@ -58,12 +41,12 @@ function browserLanguages(): readonly string[] {
 export function SiteLangRoot({ children }: { children: ReactNode }) {
   const { search } = useLocation();
   const fromUrl = langFromSearch(search);
-  const [chosen, setChosen] = useState<string | null>(() => SITE_LANG_STORAGE.read());
+  const [chosen, setChosen] = useState<string | null>(() => loadSiteLang());
   const lang = pickSiteLang({ url: fromUrl, stored: chosen, browser: browserLanguages(), open: SITE_LANG.open });
 
   useEffect(() => {
     if (isGuestLang(fromUrl) && fromUrl !== chosen) {
-      SITE_LANG_STORAGE.write(fromUrl);
+      saveSiteLang(fromUrl);
       setChosen(fromUrl);
     }
   }, [fromUrl, chosen]);
@@ -78,7 +61,7 @@ export function SiteLangRoot({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const choose = useCallback((next: GuestLang) => {
-    SITE_LANG_STORAGE.write(next);
+    saveSiteLang(next);
     setChosen(next);
   }, []);
   const value = useMemo<GuestLangValue>(() => ({ lang, choose }), [lang, choose]);

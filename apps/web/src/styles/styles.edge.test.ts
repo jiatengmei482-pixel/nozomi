@@ -174,6 +174,8 @@ const HOST_DRAFT_STORE = "embed/host-draft-store.ts";
 const EMBED_ORDER_STORE = "embed/embed-order-store.ts";
 /** 多日行程报价页的地名暂存（M9T-09，ADR 0101 第十三节）：行程单里只有坐标，地名按行程单编号存在本标签页 */
 const TRIP_LABELS_STORE = "lib/trip-labels-store.ts";
+/** 主站记住客人选的界面语言（M11-04，ADR 0113）：只有一个键，值是语言代码 */
+const SITE_LANG_STORE = "lib/site-lang-store.ts";
 /** 嵌入预订流程的 postMessage（M9E-16，ADR 0095 第六节）：宿主页一侧（组件脚本）和 iframe 里的嵌入页各一处，targetOrigin 都不是 "*" */
 const POST_MESSAGE_SENDERS: Readonly<Record<string, string>> = { "embed/widget-booking.ts": "this.origin", "pages/embed/EmbedFrame.tsx": "host",
   // 官网选点的谷歌地图小页面（M10-01 第 2 处）：同源 iframe，targetOrigin 是本站自己
@@ -187,7 +189,7 @@ const WHATSAPP_LINK_COMPONENT = "components/WhatsappLink.tsx";
 test("令牌不进 localStorage、不进 Cookie、不进网址：只有主题用 localStorage，登录状态只用 sessionStorage", () => {
   for (const { name, text: withComments } of sources) {
     const text = stripComments(withComments);
-    if (/\blocalStorage\b/.test(text)) assert.equal(name, "theme/theme.ts", `${name} 用了 localStorage`);
+    if (/\blocalStorage\b/.test(text)) assert.ok(name === "theme/theme.ts" || name === SITE_LANG_STORE, `${name} 用了 localStorage`);
     // 例外两个：区域编辑页的草稿（lib/area-draft.ts，负责人批准的最小放行）；付款时被带去银行验证再回来要取回订单令牌（lib/payment-return.ts，ADR 0046）。
     // 下面各有一条核对它们只碰自己的键
     if (/\bsessionStorage\b/.test(text)) assert.ok(name === "auth/session-store.ts" || name === AREA_DRAFT_STORE || name === PAYMENT_RETURN_STORE || name === HOST_DRAFT_STORE || name === EMBED_ORDER_STORE || name === TRIP_LABELS_STORE, `${name} 用了 sessionStorage`);
@@ -276,6 +278,18 @@ test("多日行程报价页的地名暂存（M9T-09）只用自己的一个键�
     const used = stripComments(code);
     if (/\b(saveTripLabels|loadTripLabels)\(/.test(used) && name !== TRIP_LABELS_STORE) assert.equal(name, "pages/book/trip/TripNewPage.tsx", `${name} 用了行程报价页的地名暂存`);
   }
+});
+
+test("主站界面语言的存储（M11-04）：localStorage 里只碰 nozomi.site.lang 这一个键，只读、写，存的是语言代码", () => {
+  const store = sources.find((source) => source.name === SITE_LANG_STORE);
+  assert.ok(store, `找不到 ${SITE_LANG_STORE}`);
+  const text = stripComments(store.text);
+  const keys = [...text.matchAll(/["'`](nozomi\.[^"'`$]*)/g)].map((match) => match[1]);
+  assert.deepEqual(keys, ["nozomi.site.lang"], "这个文件里只能有这一个键");
+  assert.equal((text.match(/localStorage\?\.(getItem|setItem)\(SITE_LANG_STORAGE_KEY/g) ?? []).length, 2, "读、写都只针对这个键");
+  assert.equal((text.match(/localStorage/g) ?? []).length, 2);
+  assert.match(text, /saveSiteLang\(lang: GuestLang\)/, "只存语言代码");
+  assert.doesNotMatch(text, /sessionStorage|session-store|postMessage|removeItem|clear\(/);
 });
 
 test("postMessage（M9E-16）：只有宿主页一侧和嵌入页各一处，targetOrigin 是核对过的 origin，从不用 \"*\"", () => {

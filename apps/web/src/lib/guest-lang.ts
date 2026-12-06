@@ -15,9 +15,6 @@ export { GUEST_LANGS, type GuestLang };
 /** 地址参数名：`/book?lang=ja`、邮件里的订单链接也用它 */
 export const SITE_LANG_PARAM = "lang";
 
-/** 浏览器里记住客人选的语言（localStorage 的键） */
-export const SITE_LANG_STORAGE_KEY = "nozomi.site.lang";
-
 /** 语言切换和浏览器语言识别的开关：业务代码只读；M11-04（五）打开，测试里可以临时换 */
 export const SITE_LANG: { open: boolean } = { open: false };
 
