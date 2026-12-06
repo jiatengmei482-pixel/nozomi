@@ -203,7 +203,7 @@ export const TEXTS: Readonly<Record<WidgetLang, Texts>> = {
     placeholder: "地址、机场、酒店等", swap: "交换起点和终点", guests: "人数和行李", decPassengers: "减少乘客", incPassengers: "增加乘客", decLuggage: "减少行李", incLuggage: "增加行李", done: "完成",
   },
   ja: {
-    transfer: "片道送迎", charter: "時間貸し", transferSub: "送迎を予約", charterSub: "専用チャーターを確認", when: "乗車日時", from: "出発地", to: "目的地", pickup: "乗車地", dropoff: "降車地", waypoint: "経由地", stay: "滞在時間", addWaypoint: "経由地を追加", removeWaypoint: "経由地を削除",
+    transfer: "片道送迎", charter: "時間貸し", transferSub: "送迎を予約", charterSub: "専用チャーターを確認", when: "乗車日時", from: "出発地", to: "目的地", pickup: "乗車場所", dropoff: "降車場所", waypoint: "経由地", stay: "滞在時間", addWaypoint: "経由地を追加", removeWaypoint: "経由地を削除",
     date: "日付", time: "時刻", passengers: "人数", luggage: "荷物", submit: "料金を見る", submitting: "移動しています…", placeOnly: "場所のみ入力してください（氏名・電話番号は不要です）。",
     pickPlace: "候補から場所を選んでください", pickStay: "滞在時間を選んでください", pickDate: "日付を選んでください", pickTime: "時刻を選んでください", noMatch: "見つかりませんでした。別の言葉でお試しください", searching: "検索しています…", locating: "位置を確認しています…", locateFailed: "この場所の位置を取得できませんでした。もう一度選んでください",
     unavailable: "予約フォームは現在ご利用いただけません。しばらくしてから再読み込みするか、本サイトでご予約ください。", goToSite: "本サイトで予約",

@@ -7,20 +7,20 @@ embed,apps/web/src/pages/embed/embed-texts.ts,failed,预订内容暂时无法加
 embed,apps/web/src/pages/embed/embed-texts.ts,topLevel,请在合作网站上预订，或到 NOZOMI 主站预订。,提携サイト、または NOZOMI 本サイトでご予約ください。,Please book on our partner's site or on the NOZOMI site.
 embed,apps/web/src/pages/embed/embed-texts.ts,goToSite,到 NOZOMI 主站预订,NOZOMI 本サイトで予約,Book on the NOZOMI site
 embed,apps/web/src/pages/embed/embed-texts.ts,badAddress,预订页的地址不完整，请回到合作网站重新打开。,予約ページのアドレスが不完全です。提携サイトからもう一度開いてください。,This booking page address is incomplete. Please open it again from our partner's site.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderPlaced,订单已提交，还没有付款。,ご注文を受け付けました。お支払いはまだです。,Your order has been placed but not paid yet.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderPending,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,下のフォームにカード情報を入力してお支払いください。30 分以内にお支払いがない場合、ご注文は自動でキャンセルされます。,Please pay by card in the form below. Unpaid orders are cancelled after 30 minutes.
-embed,apps/web/src/pages/embed/embed-texts.ts,payInNewWindow,在新窗口打开订单页付款,新しいウィンドウで注文ページを開いて支払う,Open the order page in a new window to pay
+embed,apps/web/src/pages/embed/embed-texts.ts,orderPlaced,订单已提交，还没有付款。,ご予約を受け付けました。お支払いはまだです。,Your order has been placed but not paid yet.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderPending,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,下のフォームにカード情報を入力してお支払いください。30 分以内にお支払いがない場合、ご予約は自動でキャンセルされます。,Please pay by card in the form below. Unpaid orders are cancelled after 30 minutes.
+embed,apps/web/src/pages/embed/embed-texts.ts,payInNewWindow,在新窗口打开订单页付款,新しいウィンドウで予約ページを開いて支払う,Open the order page in a new window to pay
 embed,apps/web/src/pages/embed/embed-texts.ts,payHint,付款表单打不开时，可以,お支払いフォームが表示されない場合は：,If the payment form does not load:
 embed,apps/web/src/pages/embed/embed-texts.ts,payLoadFailed,付款组件加载失败，请检查网络后重试。,お支払いフォームを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。,The payment form could not be loaded. Please check your connection and try again.
-embed,apps/web/src/pages/embed/embed-texts.ts,openOrder,在新窗口打开订单页,新しいウィンドウで注文ページを開く,Open the order page in a new window
-embed,apps/web/src/pages/embed/embed-texts.ts,manageNote,取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。,キャンセル・変更は新しいウィンドウで注文ページを開いて行ってください。注文ページのリンクはメールでもお送りします。,"To cancel or change the order, open the order page in a new window. We also email you the link."
-embed,apps/web/src/pages/embed/embed-texts.ts,paid,付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。,お支払いを受け付けました。ご注文が確定するとメールでお知らせします。配車後は注文ページでドライバーと車両をご確認いただけます。,Your payment has been submitted. We'll email you once the order is confirmed; driver and vehicle details appear on the order page after dispatch.
-embed,apps/web/src/pages/embed/embed-texts.ts,cancelled,这张订单已取消。,このご注文はキャンセルされました。,This order has been cancelled.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderMissing,这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。,先ほどのご注文をここで表示できません。メールのリンク、または本サイトの「注文照会」からご確認ください。,"We can't show that order here any more. Please use the link in your email, or look it up on our site."
-embed,apps/web/src/pages/embed/embed-texts.ts,lookup,到主站查订单,本サイトで注文を照会,Look up your order
-embed,apps/web/src/pages/embed/embed-texts.ts,orderFailed,订单暂时无法加载，请稍后重试。,ご注文を読み込めませんでした。しばらくしてからもう一度お試しください。,We can't load your order right now. Please try again later.
+embed,apps/web/src/pages/embed/embed-texts.ts,openOrder,在新窗口打开订单页,新しいウィンドウで予約ページを開く,Open the order page in a new window
+embed,apps/web/src/pages/embed/embed-texts.ts,manageNote,取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。,キャンセル・変更は新しいウィンドウで予約ページを開いて行ってください。予約ページのリンクはメールでもお送りします。,"To cancel or change the order, open the order page in a new window. We also email you the link."
+embed,apps/web/src/pages/embed/embed-texts.ts,paid,付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。,お支払いを受け付けました。ご予約が確定するとメールでお知らせします。配車後は予約ページでドライバーと車両をご確認いただけます。,Your payment has been submitted. We'll email you once the order is confirmed; driver and vehicle details appear on the order page after dispatch.
+embed,apps/web/src/pages/embed/embed-texts.ts,cancelled,这张订单已取消。,このご予約はキャンセルされました。,This order has been cancelled.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderMissing,这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。,先ほどのご予約をここで表示できません。メールのリンク、または本サイトの「予約の確認」からご確認ください。,"We can't show that order here any more. Please use the link in your email, or look it up on our site."
+embed,apps/web/src/pages/embed/embed-texts.ts,lookup,到主站查订单,本サイトで予約を確認,Look up your order
+embed,apps/web/src/pages/embed/embed-texts.ts,orderFailed,订单暂时无法加载，请稍后重试。,ご予約を読み込めませんでした。しばらくしてからもう一度お試しください。,We can't load your order right now. Please try again later.
 embed,apps/web/src/pages/embed/embed-texts.ts,retry,重试,再試行,Retry
-embed,apps/web/src/pages/embed/embed-texts.ts,orderNo,订单号,注文番号,Order no.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderNo,订单号,予約番号,Order no.
 checkout,apps/web/src/lib/checkout-texts.ts,tripTitle,行程,,
 checkout,apps/web/src/lib/checkout-texts.ts,vehicle,车型,,
 checkout,apps/web/src/lib/checkout-texts.ts,passengerTitle,乘客信息,,
@@ -396,5 +396,6 @@ trip,apps/web/src/lib/trip-texts.ts,reason.OUTSIDE_SERVICE_TIME,用车时间不�
 trip,apps/web/src/lib/trip-texts.ts,reason.WAYPOINT_NOT_PRICED,途经的地点暂时无法在线报价,,
 trip,apps/web/src/lib/trip-texts.ts,reason.ADDON_NOT_OFFERED,所选的附加服务暂时不能提供,,
 trip,apps/web/src/lib/trip-texts.ts,reason.other,暂时没有合适的车,,
-meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,,
-meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,,
+meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,待ち合わせ場所,Meeting point
+meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,乗り場,Pickup point
+meetingGuide,packages/domain/src/meeting-guide-texts.ts,placeLine,{place}：,{place}：,{place}: 
