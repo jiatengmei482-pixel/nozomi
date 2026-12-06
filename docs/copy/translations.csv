@@ -52,6 +52,10 @@ guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLabel,切换主题,表示テー�
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeSystem,跟随系统,システム設定に合わせる,Match system
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLight,亮色,ライト,Light
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeDark,暗色,ダーク,Dark
+guestUi,apps/web/src/lib/guest-ui-texts.ts,langLabel,语言：{name},言語：{name},Language: {name}
+guestUi,apps/web/src/lib/guest-ui-texts.ts,langZh,中文,中文,中文
+guestUi,apps/web/src/lib/guest-ui-texts.ts,langJa,日本語,日本語,日本語
+guestUi,apps/web/src/lib/guest-ui-texts.ts,langEn,English,English,English
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripPickup,接机,空港お迎え,Airport pickup
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripDropoff,送机,空港お送り,Airport drop-off
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripPointToPoint,点对点,地点間送迎,Point-to-point

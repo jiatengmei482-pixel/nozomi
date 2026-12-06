@@ -5,8 +5,8 @@
  * ① 地址里的 `?lang=`（只认 zh / ja / en，写错的忽略）；② 客人上次选的（存在浏览器里）；
  * ③ 浏览器语言（`zh-TW`、`zh-HK` 也归中文，同 ADR 0109 的 `primaryLang`）；④ 都没有或都是别的语言（韩文、泰文……）→ 英文。
  *
- * 语言切换露出之前（`SITE_LANG.open` 为 false，M11-04（五）即 7 个 PR 的最后一个打开）：只认 ①②，其余一律中文——译文还没补完，
- * 不能让日文、英文浏览器的客人自动看到半中半外的页面；测试站可以用 `?lang=ja` 预览。
+ * `SITE_LANG.open`：M11-04 第 7 个 PR 打开（顶栏右上角出现语言切换、按浏览器语言自动选）。关掉时只认 ①②，其余一律中文，
+ * 顶栏也不出语言切换——要临时收回外文版时改这一处。
  */
 import { GUEST_LANGS, type GuestLang, guestUiLanguage, primaryLang } from "@nozomi/domain/guest-ui-language";
 
@@ -15,8 +15,8 @@ export { GUEST_LANGS, type GuestLang };
 /** 地址参数名：`/book?lang=ja`、邮件里的订单链接也用它 */
 export const SITE_LANG_PARAM = "lang";
 
-/** 语言切换和浏览器语言识别的开关：业务代码只读；M11-04（五）打开，测试里可以临时换 */
-export const SITE_LANG: { open: boolean } = { open: false };
+/** 语言切换和浏览器语言识别的开关：业务代码只读；M11-04 第 7 个 PR 打开，测试里可以临时换 */
+export const SITE_LANG: { open: boolean } = { open: true };
 
 /** 都判断不出时的语言（语言切换打开后）：中 / 日 / 英以外的客人读英文比读中文容易（业主 2026-12-06） */
 export const SITE_FALLBACK_LANG: GuestLang = "en";

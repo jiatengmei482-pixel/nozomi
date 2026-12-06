@@ -1261,13 +1261,14 @@ test("参考价：按浏览器语言推断币种、可以手动换；可用时�
   });
   await toReview(actor);
   const review = screen.getByRole("region", { name: "核对订单" });
-  await waitFor(() => assert.ok(calls.some((call) => call.path.startsWith("/site/v1/fx/reference"))));
-  assertAbsent(within(review).queryByText(/≈/));
-  await actor.selectOptions(within(review).getByLabelText("参考币种"), "CNY");
+  await waitFor(() => assert.ok(calls.some((call) => call.path === "/site/v1/fx/reference?to=CNY")));
+  assert.equal((within(review).getByLabelText("参考币种") as HTMLSelectElement).value, "CNY", "测试浏览器是 zh-CN（test/register.mjs）→ 人民币");
   await waitFor(() => assert.match(review.textContent ?? "", /≈ 899.67 CNY/));
   assert.ok(within(review).getByText("按当前汇率换算，仅供参考，实际以支付金额为准"));
   await actor.selectOptions(within(review).getByLabelText("参考币种"), "KRW");
   await waitFor(() => assertAbsent(within(review).queryByText(/≈/)));
+  await actor.selectOptions(within(review).getByLabelText("参考币种"), "CNY");
+  await waitFor(() => assert.match(review.textContent ?? "", /≈ 899.67 CNY/));
 });
 
 const ROUTE_TILES: MapTiles = { url_template: "http://127.0.0.1:1/{z}/{x}/{y}.png", dark_url_template: null, min_zoom: 3, max_zoom: 19, tile_size: 256, referrer_policy: "strict-origin", attribution: [{ text: "© OpenStreetMap", href: "https://www.openstreetmap.org/copyright" }] };

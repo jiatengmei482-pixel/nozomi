@@ -229,13 +229,13 @@ test("F7：订单页的取消政策是客人的说法；扣全额时确认框写
 
 // ───────────── F10、F11 顶栏 ─────────────
 
-test("F10、F11：顶栏 DOM 顺序是品牌、主题切换、入口；当前页的入口标 aria-current（预订页 /book、从旧地址 /book/new、/book/checkout 转过来的也是「预订用车」）", async () => {
+test("F10、F11：顶栏 DOM 顺序是品牌、语言和主题切换（M11-04）、入口；当前页的入口标 aria-current（预订页 /book、从旧地址 /book/new、/book/checkout 转过来的也是「预订用车」）", async () => {
   open("/book", bookingRoutes);
   await screen.findByRole("heading", { level: 1, name: "预订用车" });
   const header = document.querySelector(".site__header") as HTMLElement;
   assert.deepEqual([...header.children].map((child) => child.className), ["site__brand", "site__theme", "site__nav"]);
   const focusable = [...header.querySelectorAll<HTMLElement>("a, button")].map((element) => element.getAttribute("aria-label") ?? element.textContent);
-  assert.deepEqual(focusable, ["NOZOMI 用车", "切换主题", "预订用车", "查订单"], "Tab 顺序：品牌 → 主题 → 入口");
+  assert.deepEqual(focusable, ["NOZOMI 用车", "语言：中文", "切换主题", "预订用车", "查订单"], "Tab 顺序：品牌 → 语言 → 主题 → 入口");
   const nav = screen.getByRole("navigation", { name: "官网" });
   assert.equal(within(nav).getByRole("link", { name: "预订用车" }).getAttribute("aria-current"), "page");
   assert.equal(within(nav).getByRole("link", { name: "查订单" }).getAttribute("aria-current"), null);

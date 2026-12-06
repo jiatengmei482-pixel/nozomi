@@ -3,6 +3,7 @@
  * 全屏选择页的「取消」（`FullScreenSheet`）、顶栏的主题切换（`ThemeSwitcher`）、包车行程列表（`TripStops`）、数据来源署名（`Attribution`，机构名不翻）、三份法律文案的链接名（`legal-display.ts`）。
  * 这些组件后台也用：后台没有语言上下文，`useGuestLang()` 是中文，和以前一样。
  * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
+ * 顶栏的语言切换（`LanguageSwitcher`，M11-04）：语言名用各自的写法（中文 / 日本語 / English），三种界面都一样。
  * 法律文案的链接名原来就是日文（M9E-24，「中文」一列照旧是日文），英文另起。
  */
 import type { GuestLang } from "./guest-lang.ts";
@@ -21,7 +22,11 @@ export type GuestUiTextKey =
   | "themeLabel"
   | "themeSystem"
   | "themeLight"
-  | "themeDark";
+  | "themeDark"
+  | "langLabel"
+  | "langZh"
+  | "langJa"
+  | "langEn";
 
 export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
   zh: {
@@ -38,6 +43,10 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     themeSystem: "跟随系统",
     themeLight: "亮色",
     themeDark: "暗色",
+    langLabel: "语言：{name}",
+    langZh: "中文",
+    langJa: "日本語",
+    langEn: "English",
   },
   ja: {
     newTab: "（新しいタブで開きます）",
@@ -53,6 +62,10 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     themeSystem: "システム設定に合わせる",
     themeLight: "ライト",
     themeDark: "ダーク",
+    langLabel: "言語：{name}",
+    langZh: "中文",
+    langJa: "日本語",
+    langEn: "English",
   },
   en: {
     newTab: " (opens in a new tab)",
@@ -68,6 +81,10 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     themeSystem: "Match system",
     themeLight: "Light",
     themeDark: "Dark",
+    langLabel: "Language: {name}",
+    langZh: "中文",
+    langJa: "日本語",
+    langEn: "English",
   },
 };
 

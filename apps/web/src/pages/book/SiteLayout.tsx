@@ -13,11 +13,12 @@ import { Button } from "../../components/Button.tsx";
 import { LegalLinks } from "../../components/LegalLinks.tsx";
 import { StateBlock } from "../../components/States.tsx";
 import { failureText } from "../../lib/failure.ts";
-import type { GuestLang } from "../../lib/guest-lang.ts";
+import { type GuestLang, SITE_LANG } from "../../lib/guest-lang.ts";
 import { SiteLangRoot, useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { SITE_HOME_PATH, SITE_ORDER_PATH } from "../../lib/site-display.ts";
 import { siteLayoutCopy } from "../../lib/site-layout-texts.ts";
 import { ThemeSwitcher } from "../../theme/ThemeSwitcher.tsx";
+import { LanguageSwitcher } from "./LanguageSwitcher.tsx";
 
 /** 顶栏的入口：当前页是哪一个（F11）。预订页（四步都在 `/book`）是「预订用车」，订单页和查订单都算「查订单」。 */
 function navCurrent(pathname: string, target: string): "page" | undefined {
@@ -66,7 +67,7 @@ function useSitePageWidth(): SitePageWidth {
 }
 
 /**
- * 顶栏：DOM 顺序是品牌、主题切换、入口（F10）。品牌和主题切换在第一行两端（品牌色带上，M6-05），入口在色带下面的第二行；
+ * 顶栏：DOM 顺序是品牌、语言切换和主题切换（M11-04）、入口（F10）。品牌和两个切换在第一行两端（品牌色带上，M6-05），入口在色带下面的第二行；
  * 各宽度都是这样排，Tab 顺序和看到的顺序一致。品牌链接的可读名字仍是「NOZOMI 用车」（标志对读屏隐藏）。
  */
 export function SiteLayout({ children, attribution = true }: { children: ReactNode; attribution?: boolean }) {
@@ -80,6 +81,7 @@ export function SiteLayout({ children, attribution = true }: { children: ReactNo
           <Brand tone="on-brand" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
         </Link>
         <div className="site__theme">
+          {SITE_LANG.open && <LanguageSwitcher />}
           <ThemeSwitcher />
         </div>
         <nav className="site__nav" aria-label={siteLayoutCopy("navLabel", lang)}>
