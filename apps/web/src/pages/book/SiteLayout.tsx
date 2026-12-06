@@ -3,9 +3,9 @@
  * 单栏、内容最宽 `layout-reading-max-width`、居中；顶部是品牌、主题切换和两个入口；底部是三份法律文案的链接（M9E-24）和数据来源的署名
  * （页面上有城市、机场的名称：GeoNames CC BY 4.0、OurAirports 公有领域；`attribution={false}` 的页面不写署名，法律文案的链接总在）。
  */
-import { Component, type ReactNode, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { Component, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, Outlet, useLocation } from "react-router";
-import { ApiError } from "../../api/client.ts";
+import { ApiError, NetworkError } from "../../api/client.ts";
 import { SITE_PAGE_WIDTHS, type SiteConfig, type SitePageWidth, getSiteConfig } from "../../api/site.ts";
 import { Attributions, placeSources } from "../../components/Attribution.tsx";
 import { Brand } from "../../components/Brand.tsx";
@@ -13,8 +13,10 @@ import { Button } from "../../components/Button.tsx";
 import { LegalLinks } from "../../components/LegalLinks.tsx";
 import { StateBlock } from "../../components/States.tsx";
 import { failureText } from "../../lib/failure.ts";
-import { SiteLangRoot } from "../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../lib/guest-lang.ts";
+import { SiteLangRoot, useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { SITE_HOME_PATH, SITE_ORDER_PATH } from "../../lib/site-display.ts";
+import { siteLayoutCopy } from "../../lib/site-layout-texts.ts";
 import { ThemeSwitcher } from "../../theme/ThemeSwitcher.tsx";
 
 /** 顶栏的入口：当前页是哪一个（F11）。预订页（四步都在 `/book`）是「预订用车」，订单页和查订单都算「查订单」。 */
@@ -70,27 +72,28 @@ function useSitePageWidth(): SitePageWidth {
 export function SiteLayout({ children, attribution = true }: { children: ReactNode; attribution?: boolean }) {
   const { pathname } = useLocation();
   const width = useSitePageWidth();
+  const lang = useGuestLang();
   return (
     <div className="site" data-width={width}>
       <header className="site__header">
         <Link to={SITE_HOME_PATH} className="site__brand">
-          <Brand tone="on-brand" /> <span className="site__brand-service">用车</span>
+          <Brand tone="on-brand" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
         </Link>
         <div className="site__theme">
           <ThemeSwitcher />
         </div>
-        <nav className="site__nav" aria-label="官网">
+        <nav className="site__nav" aria-label={siteLayoutCopy("navLabel", lang)}>
           <Link to={SITE_HOME_PATH} className="site__nav-link" aria-current={navCurrent(pathname, SITE_HOME_PATH)}>
-            预订用车
+            {siteLayoutCopy("navBook", lang)}
           </Link>
           <Link to={SITE_ORDER_PATH} className="site__nav-link" aria-current={navCurrent(pathname, SITE_ORDER_PATH)}>
-            查订单
+            {siteLayoutCopy("navOrder", lang)}
           </Link>
         </nav>
       </header>
       <main className="site__main">{children}</main>
       <footer className="site__footer">
-        <nav className="site__legal" aria-label="法律文案">
+        <nav className="site__legal" aria-label={siteLayoutCopy("legalLabel", lang)}>
           <LegalLinks />
         </nav>
         {attribution && <Attributions sources={placeSources(true)} />}
@@ -118,21 +121,27 @@ class SiteCrashBoundary extends Component<{ locationKey: string; children: React
 
   override render(): ReactNode {
     if (!this.state.failed) return this.props.children;
-    return (
-      <SiteLayout attribution={false}>
-        <StateBlock
-          headingLevel="h1"
-          title="页面出了点问题"
-          description="请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。"
-          action={
-            <Button variant="primary" size="lg" onClick={() => window.location.reload()}>
-              刷新页面
-            </Button>
-          }
-        />
-      </SiteLayout>
-    );
+    return <SiteCrashPage />;
   }
+}
+
+/** 兜底页本身（函数组件，才能取界面语言） */
+function SiteCrashPage() {
+  const lang = useGuestLang();
+  return (
+    <SiteLayout attribution={false}>
+      <StateBlock
+        headingLevel="h1"
+        title={siteLayoutCopy("crashTitle", lang)}
+        description={siteLayoutCopy("crashDescription", lang)}
+        action={
+          <Button variant="primary" size="lg" onClick={() => window.location.reload()}>
+            {siteLayoutCopy("crashReload", lang)}
+          </Button>
+        }
+      />
+    </SiteLayout>
+  );
 }
 
 /**
@@ -154,6 +163,10 @@ export type ConfigState = { kind: "loading" } | { kind: "failed"; message: strin
 
 /** 官网的配置（开没开、币种、付款）：每个页面进来取一次。 */
 export function useSiteConfig(): { state: ConfigState; reload(): void } {
+  // 出错说法按界面语言写；换语言不重新读配置
+  const lang = useGuestLang();
+  const langRef = useRef(lang);
+  langRef.current = lang;
   const [state, setState] = useState<ConfigState>(() => {
     // 这个页面自己读配置（页面宽度也从这里来），外壳不用再读一次
     widthRequested = true;
@@ -168,7 +181,7 @@ export function useSiteConfig(): { state: ConfigState; reload(): void } {
         rememberSitePageWidth(config.page_width);
         if (alive) setState({ kind: "ready", config });
       },
-      (err: unknown) => alive && setState({ kind: "failed", message: siteFailureText(err, "打开页面") }),
+      (err: unknown) => alive && setState({ kind: "failed", message: siteFailureText(err, siteLayoutCopy("actionOpenPage", "zh"), langRef.current) }),
     );
     return () => {
       alive = false;
@@ -178,12 +191,22 @@ export function useSiteConfig(): { state: ConfigState; reload(): void } {
   return { state, reload };
 }
 
-/** 官网的出错说法：官网没开、链接失效、限速单独说明，其余同后台。 */
-export function siteFailureText(err: unknown, action: string): string {
+/**
+ * 官网的出错说法：官网没开、链接失效、限速单独说明，其余中文同后台（`action` 是中文的「正在做的事」）。
+ * 日文、英文不显示接口返回的中文说明（ADR 0113 第四节）：按网络、请求被拒、服务器出错三种说。
+ */
+export function siteFailureText(err: unknown, action: string, lang: GuestLang = "zh"): string {
   if (err instanceof ApiError) {
-    if (err.code === "SITE_NOT_OPEN") return "官网暂未开放预订，请稍后再来。";
-    if (err.code === "ORDER_LINK_INVALID") return "订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。";
-    if (err.status === 429) return err.retryAfterSeconds !== null && err.retryAfterSeconds > 0 ? `操作太频繁了，请 ${err.retryAfterSeconds < 60 ? `${err.retryAfterSeconds} 秒` : `${Math.ceil(err.retryAfterSeconds / 60)} 分钟`}后再试。` : "操作太频繁了，请稍后再试。";
+    if (err.code === "SITE_NOT_OPEN") return siteLayoutCopy("siteNotOpen", lang);
+    if (err.code === "ORDER_LINK_INVALID") return siteLayoutCopy("orderLinkInvalid", lang);
+    if (err.status === 429) {
+      const seconds = err.retryAfterSeconds;
+      if (seconds === null || seconds <= 0) return siteLayoutCopy("throttled", lang);
+      return seconds < 60 ? siteLayoutCopy("throttledSeconds", lang, { seconds }) : siteLayoutCopy("throttledMinutes", lang, { minutes: Math.ceil(seconds / 60) });
+    }
   }
-  return failureText(err, action);
+  if (lang === "zh") return failureText(err, action);
+  if (err instanceof NetworkError) return siteLayoutCopy("networkFailed", lang);
+  if (err instanceof ApiError && err.status < 500) return siteLayoutCopy("requestRejected", lang);
+  return siteLayoutCopy("serverFailed", lang);
 }

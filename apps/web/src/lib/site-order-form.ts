@@ -1,12 +1,20 @@
 /**
  * 官网下单表单的规则（M3-05 起在旧下单页；M8-04 抽出来给新预订页「怎么联系你」用，M8-05 删掉旧下单页后只有预订页用）：
  * 字段、前端校验、后端校验结果对回字段、拼 `POST /site/v1/orders` 的请求体、下单失败的说法。规则本身没有改。
+ * 客人看到的说法在 `order-form-texts.ts`，按界面语言取（M11-04，ADR 0113）；`lang` 不传是中文。
  */
 import { type FlightKind, type MessagingApp, isFlightNo, isInternationalPhone } from "@nozomi/domain";
 import { ApiError } from "../api/client.ts";
 import type { SiteOrderRequest } from "../api/site.ts";
+import type { GuestLang } from "./guest-lang.ts";
+import { orderFormCopy } from "./order-form-texts.ts";
 
-export const MESSAGING_NAMES: Readonly<Record<MessagingApp, string>> = { whatsapp: "WhatsApp", line: "LINE", wechat: "微信", kakaotalk: "KakaoTalk" };
+export const MESSAGING_NAMES: Readonly<Record<MessagingApp, string>> = { whatsapp: "WhatsApp", line: "LINE", wechat: orderFormCopy("messagingWechat", "zh"), kakaotalk: "KakaoTalk" };
+
+/** 即时通讯工具的名字按界面语言（只有微信要翻） */
+export function messagingName(app: MessagingApp, lang: GuestLang = "zh"): string {
+  return app === "wechat" ? orderFormCopy("messagingWechat", lang) : MESSAGING_NAMES[app];
+}
 
 export interface OrderForm {
   name: string;
@@ -63,26 +71,30 @@ export const RIDER_SERVER_PATHS: Readonly<Record<string, RiderField>> = {
 const ADDRESS_FIELDS = { pickup: "pickupAddress", dropoff: "dropoffAddress" } as const;
 
 /** 同意保存银行卡的那一句和说明（第五轮决策 ⑤）。 */
-export const CONSENT_TEXT = "同意保存这次付款用的银行卡，用于服务后产生的费用（如超时等候）";
-export const CONSENT_HELP = "服务后的费用会先通知您，48 小时内可以在订单页提异议；没有异议才会扣款。";
+export const CONSENT_TEXT = orderFormCopy("consent", "zh");
+export const CONSENT_HELP = orderFormCopy("consentHelp", "zh");
 
-export const FIELD_HINTS = {
-  phone: "以 + 和国家码开头，如 +81 90-1234-5678。司机和客服用它联系您",
-  email: "订单链接会发到这个邮箱；链接丢了，可以在「查订单」用订单号和这个邮箱重新发",
-  arrivalFlight: "如 NH211。航班延误时司机按实际落地时间等候",
-} as const;
+export type FieldHintKey = "phone" | "email" | "arrivalFlight";
+const FIELD_HINT_KEYS = { phone: "hintPhone", email: "hintEmail", arrivalFlight: "hintArrivalFlight" } as const;
 
-export function validateOrderForm(form: OrderForm, trip: OrderTrip): OrderErrors {
+/** 几栏下面的说明，按界面语言 */
+export function fieldHint(field: FieldHintKey, lang: GuestLang = "zh"): string {
+  return orderFormCopy(FIELD_HINT_KEYS[field], lang);
+}
+
+export const FIELD_HINTS: Readonly<Record<FieldHintKey, string>> = { phone: fieldHint("phone"), email: fieldHint("email"), arrivalFlight: fieldHint("arrivalFlight") };
+
+export function validateOrderForm(form: OrderForm, trip: OrderTrip, lang: GuestLang = "zh"): OrderErrors {
   const errors: OrderErrors = {};
-  if (form.name.trim() === "") errors.name = "请填写乘车人姓名";
-  if (!isInternationalPhone(form.phone.trim())) errors.phone = "请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "请填写正确的邮箱，订单确认和查看链接会发到这里";
-  if (trip.arrival && form.flightNo.trim() === "") errors.flightNo = "接机要填航班号，司机按航班落地时间等候";
-  if (trip.transfer && form.flightNo.trim() !== "" && !isFlightNo(form.flightNo)) errors.flightNo = "航班号的格式不对，如 NH211、MU523";
-  if (trip.arrival && form.flightKind === "") errors.flightKind = "请选择国际航班还是国内航班：国际航班免费等待更久";
-  for (const end of trip.ends) if (form[ADDRESS_FIELDS[end]].trim() === "") errors[ADDRESS_FIELDS[end]] = end === "pickup" ? "请填写上车的地址或酒店名" : "请填写下车的地址或酒店名";
-  if (form.messagingApp !== "" && form.messagingHandle.trim() === "") errors.messagingHandle = "已选择即时通讯工具，请填写账号";
-  if (!form.consent) errors.consent = "需要同意保存支付方式才能下单";
+  if (form.name.trim() === "") errors.name = orderFormCopy("errName", lang);
+  if (!isInternationalPhone(form.phone.trim())) errors.phone = orderFormCopy("errPhone", lang);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = orderFormCopy("errEmail", lang);
+  if (trip.arrival && form.flightNo.trim() === "") errors.flightNo = orderFormCopy("errFlightRequired", lang);
+  if (trip.transfer && form.flightNo.trim() !== "" && !isFlightNo(form.flightNo)) errors.flightNo = orderFormCopy("errFlightFormat", lang);
+  if (trip.arrival && form.flightKind === "") errors.flightKind = orderFormCopy("errFlightKind", lang);
+  for (const end of trip.ends) if (form[ADDRESS_FIELDS[end]].trim() === "") errors[ADDRESS_FIELDS[end]] = orderFormCopy(end === "pickup" ? "errPickupAddress" : "errDropoffAddress", lang);
+  if (form.messagingApp !== "" && form.messagingHandle.trim() === "") errors.messagingHandle = orderFormCopy("errMessagingHandle", lang);
+  if (!form.consent) errors.consent = orderFormCopy("errConsent", lang);
   return errors;
 }
 
@@ -104,24 +116,25 @@ export function orderRequestOf(quoteId: string, form: OrderForm, trip: OrderTrip
   };
 }
 
-/** 下单失败怎么说：报价不能用了（要重新查价）、字段没过后端校验（对回字段）、其他。 */
+/** 下单失败怎么说：报价不能用了（要重新查价）、字段没过后端校验（对回字段）、其他。日文、英文不显示接口给的中文说明，字段下面写 `fieldRejected`（ADR 0113）。 */
 export type OrderFailure = { kind: "expired"; text: string } | { kind: "fields"; errors: OrderErrors; riderErrors: Partial<Record<RiderField, string>>; text: string } | { kind: "other"; retrySafe: boolean };
 
-export function orderFailureOf(err: unknown): OrderFailure {
+export function orderFailureOf(err: unknown, lang: GuestLang = "zh"): OrderFailure {
   if (err instanceof ApiError && (err.code === "QUOTE_EXPIRED" || err.code === "QUOTE_ALREADY_ORDERED" || err.code === "QUOTE_NO_LONGER_AVAILABLE" || err.code === "SOLD_OUT")) {
-    return { kind: "expired", text: err.code === "QUOTE_EXPIRED" ? "报价已经过了 30 分钟的有效期，请重新查询价格。" : err.code === "QUOTE_ALREADY_ORDERED" ? "这个报价已经下过单了。要再订一辆，请重新查询价格。" : "这辆车刚刚被订完或暂停预订了，请重新查询价格。" };
+    return { kind: "expired", text: orderFormCopy(err.code === "QUOTE_EXPIRED" ? "quoteExpired" : err.code === "QUOTE_ALREADY_ORDERED" ? "quoteOrdered" : "quoteGone", lang) };
   }
   if (err instanceof ApiError && err.code === "VALIDATION_FAILED") {
     const issues = Array.isArray(err.details["issues"]) ? (err.details["issues"] as { path?: string; message?: string }[]) : [];
     const mapped: OrderErrors = {};
     const riders: Partial<Record<RiderField, string>> = {};
+    const shown = (message: string): string => (lang === "zh" ? message : orderFormCopy("fieldRejected", lang));
     for (const issue of issues) {
       const field = SERVER_PATHS[issue.path ?? ""];
-      if (field !== undefined && issue.message) mapped[field] = issue.message;
+      if (field !== undefined && issue.message) mapped[field] = shown(issue.message);
       const rider = RIDER_SERVER_PATHS[issue.path ?? ""];
-      if (rider !== undefined && issue.message) riders[rider] = issue.message;
+      if (rider !== undefined && issue.message) riders[rider] = shown(issue.message);
     }
-    return { kind: "fields", errors: mapped, riderErrors: riders, text: Object.keys(mapped).length + Object.keys(riders).length > 0 ? "有几项没有通过检查，请看标红的地方。" : "提交的内容不符合要求，请检查后重试。" };
+    return { kind: "fields", errors: mapped, riderErrors: riders, text: orderFormCopy(Object.keys(mapped).length + Object.keys(riders).length > 0 ? "fieldsMarked" : "invalid", lang) };
   }
   return { kind: "other", retrySafe: err instanceof ApiError && err.status >= 500 };
 }

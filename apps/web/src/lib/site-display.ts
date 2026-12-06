@@ -1,10 +1,12 @@
 /**
  * 官网（M3-05，ADR 0032）页面上的说法和小规则：客人看到的订单状态、报不出价的原因、「我已落地」什么时候能点、
  * 订单页地址里的令牌、城市当地的日期时间。文案用客人的说法（「付款」「用车时间」），不出现「供应商」「结算价」。
+ * 预订页用到的说法按界面语言取（M11-04，ADR 0113，文字在 `book-display-texts.ts`）；`lang` 不传是中文，中文常量照旧导出。
  */
 import type { FreeWaitBasis } from "../api/dispatch.ts";
+import { BOOK_DISPLAY_TEXTS, type BookDisplayTextKey, bookDisplayCopy } from "./book-display-texts.ts";
 import { FREE_WAIT_TEXTS, dispatchedFreeWaitNote } from "./free-wait-display.ts";
-import { AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OVERAGE_TEXTS, CHARTER_OVERAGE_TEXTS, type ExtraChargeStatus, LANDING_RULES, type OrderChangeStatus, type OrderStatus, type PricingBasis, addDays, charterAllInclusiveFor, fixedPriceFeeNote, includedKmNote, isCurrencyCode, parseMajor, pricingBasisFeeNote, pricingBasisNote } from "@nozomi/domain";
+import { AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OVERAGE_TEXTS, areaSurchargeNote, CHARTER_OVERAGE_TEXTS, type ExtraChargeStatus, LANDING_RULES, type OrderChangeStatus, type OrderStatus, type PricingBasis, addDays, charterAllInclusiveFor, fixedPriceFeeNote, includedKmNote, isCurrencyCode, parseMajor, pricingBasisFeeNote, pricingBasisNote } from "@nozomi/domain";
 import type { CancelTier } from "../api/order-money.ts";
 import type { SiteCategory, SiteDirection, SiteOrder, SiteQuote, SiteUnavailableReason } from "../api/site.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
@@ -21,21 +23,28 @@ export const SITE_ORDER_PATH = "/book/order";
 /** 多日行程报价页（M9T-09，ADR 0101 第十三节）：验收通过前不在任何导航里放入口，只能直接打开地址 */
 export const SITE_TRIP_PATH = "/book/trip";
 
-/** 包车超出套餐的部分怎么收（M8-09：包车一口价全含之后，只有超出套餐的时长和公里另收）。 */
-export const CHARTER_OVERAGE_NOTE = `${CHARTER_OVERAGE_TEXTS.zh}：先通知您，48 小时内可以在订单页提异议。`;
+/**
+ * 包车超出套餐的部分怎么收（M8-09：包车一口价全含之后，只有超出套餐的时长和公里另收）。
+ * 按行程计价（`itinerary`，M9W-05，ADR 0089；M9P-04 改）：超公里已按预计行程算进价格，用时超出套餐或当天超出预计的部分另收。
+ */
+export function charterOverageNote(itinerary: boolean, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy("overageNote", lang, { overage: (itinerary ? CHARTER_ITINERARY_OVERAGE_TEXTS : CHARTER_OVERAGE_TEXTS)[lang] });
+}
 
-/** 包车按行程计价（M9W-05，ADR 0089；M9P-04 改）：超公里已按预计行程算进价格，用时超出套餐或当天超出预计的部分另收。不按行程计价的包车照旧用 `CHARTER_OVERAGE_NOTE` */
-export const CHARTER_ITINERARY_OVERAGE_NOTE = `${CHARTER_ITINERARY_OVERAGE_TEXTS.zh}：先通知您，48 小时内可以在订单页提异议。`;
+export const CHARTER_OVERAGE_NOTE = charterOverageNote(false);
+
+/** 包车按行程计价的那一句（中文）。不按行程计价的包车照旧用 `CHARTER_OVERAGE_NOTE` */
+export const CHARTER_ITINERARY_OVERAGE_NOTE = charterOverageNote(true);
 
 /**
  * 订单页的「费用说明」（ADR 0070）：接送机、点对点写含所有费用；按里程计价（`pricing_basis = distance_only`）的不是一口价，
  * 换成 domain `pricingBasisFeeNote` 的说法（M6-08）；包车按下单时间——分界后下的写含所有费用、超出套餐另收，
  * 分界前下的是按「高速、停车另收」报的价，不写（返回 null）。按行程计价的包车写超公里已算进价格、用时超出套餐或当天超出预计的部分另收（M9W-05，M9P-04 改）。
  */
-export function orderFeeNote(order: Pick<SiteOrder, "category" | "created_at"> & { pricing_basis?: PricingBasis | undefined; itinerary?: SiteOrder["itinerary"] | undefined }): string | null {
-  if (order.category !== "charter") return pricingBasisFeeNote(order.pricing_basis) ?? fixedPriceFeeNote("transfer");
+export function orderFeeNote(order: Pick<SiteOrder, "category" | "created_at"> & { pricing_basis?: PricingBasis | undefined; itinerary?: SiteOrder["itinerary"] | undefined }, lang: GuestLang = "zh"): string | null {
+  if (order.category !== "charter") return pricingBasisFeeNote(order.pricing_basis, lang) ?? fixedPriceFeeNote("transfer", lang);
   // 按行程计价的包车（订单上有锁定的 itinerary，M9W-05）：超公里已算进价格，用时超出套餐或当天超出预计的部分另收（M9P-04 改）
-  return charterAllInclusiveFor(new Date(order.created_at)) ? fixedPriceFeeNote("charter", "zh", { itinerary: order.itinerary != null }) : null;
+  return charterAllInclusiveFor(new Date(order.created_at)) ? fixedPriceFeeNote("charter", lang, { itinerary: order.itinerary != null }) : null;
 }
 
 /** 一单要客人写哪几端的地址：接送机只写机场之外的那一端；点对点、包车两端（包车的下车点 M8-19 起必填，ADR 0073）。 */
@@ -52,15 +61,16 @@ export function orderAddressEnds(order: Pick<SiteOrder, "category" | "direction"
 
 /** 报价含区域加价时的说明（ADR 0073 第四部分；规范 site-booking-v2.md 10.2）：只说已含，不写金额、不写是哪个区域。车型卡、车费、订单页「总价」下面和确认邮件同一来源（domain）。 */
 export const AREA_SURCHARGE_NOTE = DOMAIN_AREA_SURCHARGE_NOTE;
+export { areaSurchargeNote };
 
 /**
  * 总价下面那一句计价说明（M8-30b，ADR 0080 第三部分）：包车含区域加价 →「含区域加价」；接送机、点对点按 `pricing_basis`
  * →「含里程费」/「按里程计价」（文字取 domain `pricingBasisNote`）；一口价、旧接口没有这一项 → null（不出现）。
  * 只说方式，不写计程的单价和金额（钱已含在总价里）。车型卡、右侧栏、核对页、订单页同一个函数。
  */
-export function sitePriceBasisNote(price: { includes_area_surcharge?: boolean; pricing_basis?: PricingBasis }): string | null {
-  if (price.includes_area_surcharge === true) return AREA_SURCHARGE_NOTE;
-  return pricingBasisNote(price.pricing_basis);
+export function sitePriceBasisNote(price: { includes_area_surcharge?: boolean; pricing_basis?: PricingBasis }, lang: GuestLang = "zh"): string | null {
+  if (price.includes_area_surcharge === true) return areaSurchargeNote(lang);
+  return pricingBasisNote(price.pricing_basis, lang);
 }
 
 /** 报价、订单上的含公里数（对外价）：`over_km_per_km` 是 `{ amount, currency }` 的十进制写法 */
@@ -75,7 +85,7 @@ export interface SiteDistance {
  * 含公里数那一句（M8-13，规范 site-booking-v2.md 10.3）：车型卡、右侧栏「车费」下面、订单页「公里数」都用这一句，和确认邮件同一个 domain 函数。
  * 没设含公里数（null / 旧接口没有这一项）返回 null；币种不认识、金额写法不对时也不写（不猜）。
  */
-export function siteDistanceNote(distance: SiteDistance | null | undefined): string | null {
+export function siteDistanceNote(distance: SiteDistance | null | undefined, lang: GuestLang = "zh"): string | null {
   if (distance === null || distance === undefined) return null;
   const { currency, amount } = distance.over_km_per_km;
   if (!isCurrencyCode(currency)) return null;
@@ -85,17 +95,21 @@ export function siteDistanceNote(distance: SiteDistance | null | undefined): str
   } catch {
     return null;
   }
-  return includedKmNote({ includedKm: distance.included_km, routeMeters: distance.route_meters, overKm: distance.over_km, overKmPerKmMinor: perKm, currency });
+  return includedKmNote({ includedKm: distance.included_km, routeMeters: distance.route_meters, overKm: distance.over_km, overKmPerKmMinor: perKm, currency }, lang);
 }
 
 /** 地址那一栏的名字：接送机、点对点都按上车 / 下车说。 */
-export const ADDRESS_LABELS: Readonly<Record<"pickup" | "dropoff", string>> = { pickup: "上车地址或酒店名", dropoff: "下车地址或酒店名" };
+export function addressLabel(end: "pickup" | "dropoff", lang: GuestLang = "zh"): string {
+  return bookDisplayCopy(end === "pickup" ? "addressPickup" : "addressDropoff", lang);
+}
+
+export const ADDRESS_LABELS: Readonly<Record<"pickup" | "dropoff", string>> = { pickup: addressLabel("pickup"), dropoff: addressLabel("dropoff") };
 
 /** 用车时间那两栏的名字：接机填的是航班的计划到达时间。 */
-export function serviceTimeLabels(category: SiteCategory, direction: SiteDirection | null): { date: string; time: string; fact: string } {
+export function serviceTimeLabels(category: SiteCategory, direction: SiteDirection | null, lang: GuestLang = "zh"): { date: string; time: string; fact: string } {
   return category === "airport_transfer" && direction === "pickup"
-    ? { date: "航班到达日期（当地）", time: "航班计划到达时间（当地）", fact: "航班计划到达" }
-    : { date: "用车日期（当地）", time: "上车时间（当地）", fact: "上车时间" };
+    ? { date: bookDisplayCopy("timeArrivalDate", lang), time: bookDisplayCopy("timeArrivalTime", lang), fact: bookDisplayCopy("timeArrivalFact", lang) }
+    : { date: bookDisplayCopy("timeDate", lang), time: bookDisplayCopy("timeTime", lang), fact: bookDisplayCopy("timeFact", lang) };
 }
 
 /**
@@ -119,16 +133,16 @@ export function orderFreeWaitText(order: { status: string; free_wait_minutes: nu
 }
 
 /** 免费等待从什么时候算：只有接机从航班落地算。 */
-export function freeWaitText(minutes: number | null, category: SiteCategory, direction: SiteDirection | null): string {
-  if (minutes === null) return "不限时";
+export function freeWaitText(minutes: number | null, category: SiteCategory, direction: SiteDirection | null, lang: GuestLang = "zh"): string {
+  if (minutes === null) return bookDisplayCopy("freeWaitUnlimited", lang);
   // 包车的免费等待是 0：从约定的开始时间起就计入包车时长（需求「免费等待与 no-show」表）
-  if (category === "charter" && minutes === 0) return "不另计免费等待（从约定的开始时间起计入包车时长）";
-  return `${minutes} 分钟（${category === "airport_transfer" && direction === "pickup" ? "从航班落地起算" : "从约定的上车时间起算"}）`;
+  if (category === "charter" && minutes === 0) return bookDisplayCopy("freeWaitCharter", lang);
+  return bookDisplayCopy(category === "airport_transfer" && direction === "pickup" ? "freeWaitFromLanding" : "freeWaitFromPickup", lang, { minutes });
 }
 
 /** 包车套餐的说法：`8 小时，含 150 公里`；公里数不知道时只说时长。 */
-export function packageText(hours: number, km: number | null): string {
-  return km === null ? `${hours} 小时` : `${hours} 小时，含 ${countText(km)} 公里`;
+export function packageText(hours: number, km: number | null, lang: GuestLang = "zh"): string {
+  return km === null ? bookDisplayCopy("packageHours", lang, { hours }) : bookDisplayCopy("packageHoursKm", lang, { hours, km: countText(km) });
 }
 
 /** 订单页的地址：令牌在 `#` 后面，不会发给服务器、不进访问日志。 */
@@ -191,27 +205,18 @@ export const GUEST_CANCEL_REASON_NAMES: Readonly<Record<string, string>> = {
   PLATFORM_FAULT: "平台原因，免费取消",
 };
 
-/** 报不出价的原因：告诉客人可以怎么改。 */
-export const UNAVAILABLE_REASON_TEXT: Readonly<Record<SiteUnavailableReason, string>> = {
-  NO_PRODUCT: "这里暂时没有这种服务可预订，请换一种服务或换一个城市。",
-  OUT_OF_SERVICE_AREA: "这个地址不在服务范围内，请换一个更靠近市区的地址。",
-  DROPOFF_REQUIRED: "包车请填写下车地点。",
-  WAYPOINT_NOT_PRICED: "有途经景点暂时没有在线报价，请联系客服人工报价，或去掉这个景点再试。",
-  PACKAGE_TOO_SHORT: "所选的套餐时长太短，请选更长的套餐。",
-  // 和超限提醒同一套文案（M9P-10，需求 charter-airport-packages-2026-11-14.md 第四节第 3 条）
-  ITINERARY_TOO_LONG: "该行程超出司机单日法定工作时长，无法在线预订。请缩减行程，或联系客服安排分两天用车。",
-  LEAD_TIME_TOO_SHORT: "离用车时间太近了，请选晚一些的时间。",
-  SOLD_OUT: "这一天已经订满了，请换一天。",
-  OUTSIDE_SERVICE_TIME: "这个时间不在服务时间内，请换一个时间。",
-  SERVICE_TIME_PASSED: "用车时间已经过了，请选一个以后的时间。",
-  CAPACITY_EXCEEDED: "人数或行李超出了车辆能坐下的数量，请减少人数或行李。",
-  ADDON_NOT_OFFERED: "所选的附加服务暂不提供。",
-  DRIVER_LANGUAGE_NOT_OFFERED: "所选的司机语言暂不提供。",
-  NO_ROUTE: "这两个地点之间没有可行驶的路线，请换一个地址。",
-  TEMPORARILY_UNAVAILABLE: "暂时算不出这段路程的价格，请稍后再试，或改订包车。",
-  // 其他原因（供应商没设价、停用、价格超限……）：多半不是时间的问题，不让客人去换时间（M9W-10）；真的和时间有关的各有各的原因
-  NOT_AVAILABLE: "这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。",
-};
+/** 报不出价的原因：告诉客人可以怎么改（按界面语言）。行程超出单日工作时长那一条和超限提醒同一套文案（M9P-10，需求 charter-airport-packages-2026-11-14.md 第四节第 3 条）；
+ * 其他原因（供应商没设价、停用、价格超限……）`NOT_AVAILABLE` 多半不是时间的问题，不让客人去换时间（M9W-10）。 */
+export function unavailableReasonText(reason: SiteUnavailableReason, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy(`reason.${reason}` as BookDisplayTextKey, lang);
+}
+
+/** 中文的同一份（以前的写法） */
+export const UNAVAILABLE_REASON_TEXT: Readonly<Record<SiteUnavailableReason, string>> = Object.fromEntries(
+  Object.keys(BOOK_DISPLAY_TEXTS.zh)
+    .filter((key) => key.startsWith("reason."))
+    .map((key) => [key.slice("reason.".length), unavailableReasonText(key.slice("reason.".length) as SiteUnavailableReason)]),
+) as Record<SiteUnavailableReason, string>;
 
 const GUEST_LANDING_STATUSES: ReadonlySet<OrderStatus> = new Set(["confirmed", "assigned", "departed", "arrived"]);
 
@@ -297,16 +302,24 @@ function percentOfBp(bp: number): string {
 /**
  * 客人看的取消政策（pages/site-booking.md 第 11 节 F7）：不用 ≥ < 符号、不说「扣 100%」。
  * 「用车前 48 小时以上取消免费；24–48 小时内取消收 50%；24 小时内取消收全额」。每档是「离用车不少于 N 小时」，后一档的上限是前一档的下限。
+ * 按界面语言（`lang`，M11-04；说法在 `book-display-texts.ts`），不传是中文。
  */
-export function guestCancelPolicyText(tiers: readonly CancelTier[]): string {
+export function guestCancelPolicyText(tiers: readonly CancelTier[], lang: GuestLang = "zh"): string {
   return tiers
     .map((tier, index) => {
       const upper = index === 0 ? null : (tiers[index - 1] as CancelTier).min_hours_before;
-      const when = upper === null ? (tier.min_hours_before === 0 ? "任何时候取消" : `用车前 ${tier.min_hours_before} 小时以上取消`) : tier.min_hours_before === 0 ? `${upper} 小时内取消` : `${tier.min_hours_before}–${upper} 小时内取消`;
-      const fee = tier.fee_bp === 0 ? "免费" : tier.fee_bp >= 10_000 ? "收全额" : `收 ${percentOfBp(tier.fee_bp)}`;
-      return `${when}${fee}`;
+      const when =
+        upper === null
+          ? tier.min_hours_before === 0
+            ? bookDisplayCopy("cancelAnyTime", lang)
+            : bookDisplayCopy("cancelBefore", lang, { hours: tier.min_hours_before })
+          : tier.min_hours_before === 0
+            ? bookDisplayCopy("cancelWithin", lang, { hours: upper })
+            : bookDisplayCopy("cancelBetween", lang, { from: tier.min_hours_before, to: upper });
+      const fee = tier.fee_bp === 0 ? bookDisplayCopy("cancelFree", lang) : tier.fee_bp >= 10_000 ? bookDisplayCopy("cancelFull", lang) : bookDisplayCopy("cancelPercent", lang, { percent: percentOfBp(tier.fee_bp) });
+      return bookDisplayCopy("cancelTier", lang, { when, fee });
     })
-    .join("；");
+    .join(bookDisplayCopy("cancelSeparator", lang));
 }
 
 /**

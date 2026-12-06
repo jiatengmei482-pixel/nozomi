@@ -14,8 +14,9 @@ import { Button } from "../../components/Button.tsx";
 import { Icon } from "../../components/Icon.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { WhatsappLink } from "../../components/WhatsappLink.tsx";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import {
-  MANUAL_QUOTE_TEXTS,
+  manualQuoteCopy,
   type ManualQuoteContact,
   type ManualQuoteErrors,
   type ManualQuoteTripDraft,
@@ -28,13 +29,15 @@ import {
 } from "../../lib/manual-quote-form.ts";
 import type { TripManualQuoteLink } from "../../lib/trip-manual.ts";
 import { siteFailureText } from "./SiteLayout.tsx";
+import { bookFormCopy } from "./book-form-texts.ts";
 
 /** 「通过 WhatsApp 联系我们」：没有设置客服号码时什么都不显示。 */
 export function WhatsappButton({ supportWhatsapp, trip }: { supportWhatsapp: string | null; trip: ManualQuoteTripDraft }) {
+  const lang = useGuestLang();
   if (supportWhatsapp === null || supportWhatsapp === "") return null;
   return (
-    <WhatsappLink digits={supportWhatsapp} text={supportWhatsappMessage(trip)} className="button button--secondary button--lg manual-quote__whatsapp" icon="message">
-      <span>通过 WhatsApp 联系我们</span>
+    <WhatsappLink digits={supportWhatsapp} text={supportWhatsappMessage(trip, lang)} className="button button--secondary button--lg manual-quote__whatsapp" icon="message">
+      <span>{bookFormCopy("whatsapp", lang)}</span>
     </WhatsappLink>
   );
 }
@@ -44,6 +47,7 @@ export function WhatsappButton({ supportWhatsapp, trip }: { supportWhatsapp: str
  */
 export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", tripLink }: { trip: ManualQuoteTripDraft; supportWhatsapp: string | null; headingLevel?: "h2" | "h3" | "h4"; tripLink?: TripManualQuoteLink }) {
   const titleId = useId();
+  const lang = useGuestLang();
   const [contact, setContact] = useState<ManualQuoteContact>(emptyManualQuoteContact);
   const [errors, setErrors] = useState<ManualQuoteErrors>({});
   const [problem, setProblem] = useState<string | null>(null);
@@ -52,7 +56,7 @@ export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", t
   const emailRef = useRef<HTMLInputElement>(null);
   const whatsappRef = useRef<HTMLInputElement>(null);
   const Heading = headingLevel;
-  const missing = missingTripParts(trip);
+  const missing = missingTripParts(trip, lang);
 
   const update = (changes: Partial<ManualQuoteContact>): void => {
     setContact((value) => ({ ...value, ...changes }));
@@ -60,7 +64,7 @@ export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", t
       const next = { ...value };
       for (const key of Object.keys(changes)) delete next[key as keyof ManualQuoteErrors];
       // 填了任何一项，「至少填一项」那条也一起收起
-      if (next.email === MANUAL_QUOTE_TEXTS.required) delete next.email;
+      if (next.email === manualQuoteCopy("required", lang)) delete next.email;
       return next;
     });
   };
@@ -69,10 +73,10 @@ export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", t
     event.preventDefault();
     if (busy) return;
     if (missing.length > 0) {
-      setProblem(`请先在上面选好${missing.join("、")}，再提交。`);
+      setProblem(bookFormCopy("missing", lang, { parts: missing.join(bookFormCopy("listSeparator", lang)) }));
       return;
     }
-    const found = validateManualQuoteContact(contact);
+    const found = validateManualQuoteContact(contact, lang);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       setProblem(null);
@@ -88,13 +92,15 @@ export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", t
       await submitSiteManualQuote(body);
       setDone(true);
     } catch (err) {
-      const fields = manualQuoteFieldErrors(err);
+      const fields = manualQuoteFieldErrors(err, lang);
       if (fields !== null) {
         setErrors(fields);
         (fields.email !== undefined ? emailRef.current : whatsappRef.current)?.focus();
       } else {
         const whatsapp = supportWhatsapp !== null && supportWhatsapp !== "";
-        setProblem(`${siteFailureText(err, "提交")}${whatsapp ? "也可以点下面的「通过 WhatsApp 联系我们」。" : ""}`);
+        // 「正在做的事」只在中文的说法里用
+        const failure = siteFailureText(err, bookFormCopy("submit", "zh"), lang);
+        setProblem(whatsapp ? bookFormCopy("failureWhatsapp", lang, { failure }) : failure);
       }
     } finally {
       setBusy(false);
@@ -104,32 +110,32 @@ export function ManualQuoteBlock({ trip, supportWhatsapp, headingLevel = "h3", t
   return (
     <section className="manual-quote" aria-labelledby={titleId}>
       <Heading id={titleId} className="manual-quote__title">
-        请客服人工报价
+        {bookFormCopy("title", lang)}
       </Heading>
       {done ? (
         <p className="manual-quote__done" role="status">
           <Icon name="check-circle" />
-          <span>{MANUAL_QUOTE_TEXTS.success}</span>
+          <span>{manualQuoteCopy("success", lang)}</span>
         </p>
       ) : (
         <form className="manual-quote__form" noValidate onSubmit={(event) => void submit(event)}>
-          <p className="site-muted">留下邮箱或 WhatsApp（至少一项），客服核对行程后联系您报价。行程会自动带上，不用再填。</p>
+          <p className="site-muted">{bookFormCopy("intro", lang)}</p>
           <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
           <div className="site-form__row">
-            <TextField ref={emailRef} label="邮箱" size="lg" type="email" autoComplete="email" inputMode="email" spellCheck={false} maxLength={400} value={contact.email} errors={errors.email ? [errors.email] : []} onChange={(event) => update({ email: event.target.value })} />
-            <TextField ref={whatsappRef} label="WhatsApp" size="lg" type="tel" autoComplete="tel" inputMode="tel" maxLength={60} value={contact.whatsapp} errors={errors.whatsapp ? [errors.whatsapp] : []} hint={MANUAL_QUOTE_TEXTS.whatsappHint} onChange={(event) => update({ whatsapp: event.target.value })} />
+            <TextField ref={emailRef} label={bookFormCopy("email", lang)} size="lg" type="email" autoComplete="email" inputMode="email" spellCheck={false} maxLength={400} value={contact.email} errors={errors.email ? [errors.email] : []} onChange={(event) => update({ email: event.target.value })} />
+            <TextField ref={whatsappRef} label="WhatsApp" size="lg" type="tel" autoComplete="tel" inputMode="tel" maxLength={60} value={contact.whatsapp} errors={errors.whatsapp ? [errors.whatsapp] : []} hint={manualQuoteCopy("whatsappHint", lang)} onChange={(event) => update({ whatsapp: event.target.value })} />
           </div>
           <div className="manual-quote__trap" aria-hidden="true">
             <label>
-              网站（请留空）
+              {bookFormCopy("trap", lang)}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(event) => setContact((value) => ({ ...value, website: event.target.value }))} />
             </label>
           </div>
           <div className="manual-quote__actions">
-            <Button type="submit" variant="primary" size="lg" loading={busy} loadingText="正在提交">
-              提交
+            <Button type="submit" variant="primary" size="lg" loading={busy} loadingText={bookFormCopy("submitting", lang)}>
+              {bookFormCopy("submit", lang)}
             </Button>
-            <p className="manual-quote__consent">{MANUAL_QUOTE_TEXTS.consent}</p>
+            <p className="manual-quote__consent">{manualQuoteCopy("consent", lang)}</p>
           </div>
         </form>
       )}

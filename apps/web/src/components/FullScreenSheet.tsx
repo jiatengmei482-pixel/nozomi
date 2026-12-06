@@ -8,6 +8,8 @@
  * 新预订页在手机触屏上用它选地址、日期、时间（`useFullScreenPickers`）。
  */
 import { type ReactNode, type RefObject, useId, useLayoutEffect, useRef } from "react";
+import { useGuestLang } from "../lib/guest-lang-context.tsx";
+import { guestUiCopy } from "../lib/guest-ui-texts.ts";
 import { Button } from "./Button.tsx";
 
 export interface FullScreenSheetProps {
@@ -24,6 +26,7 @@ export interface FullScreenSheetProps {
 export function FullScreenSheet({ open, title, onClose, children, footer, returnFocusRef }: FullScreenSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const lang = useGuestLang();
   /** 是不是我们自己在关：自己关时 dialog 的 close 事件不再回调 onClose */
   const openRef = useRef(open);
   openRef.current = open;
@@ -58,7 +61,7 @@ export function FullScreenSheet({ open, title, onClose, children, footer, return
           {title}
         </h2>
         <Button variant="text" onClick={onClose}>
-          取消
+          {guestUiCopy("cancel", lang)}
         </Button>
       </div>
       <div className="sheet__body">{children}</div>

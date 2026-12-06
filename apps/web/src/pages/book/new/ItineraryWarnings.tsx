@@ -4,6 +4,7 @@
  */
 import type { SiteQuote } from "../../../api/site.ts";
 import type { SiteItineraryRoute } from "../../../lib/charter-itinerary.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { itineraryWarningLines } from "../../../lib/itinerary-warnings.ts";
 
 export interface ItineraryWarningsProps {
@@ -14,7 +15,8 @@ export interface ItineraryWarningsProps {
 }
 
 export function ItineraryWarnings({ quote, route, points }: ItineraryWarningsProps) {
-  const lines = itineraryWarningLines(quote, route, points);
+  const lang = useGuestLang();
+  const lines = itineraryWarningLines(quote, route, points, lang);
   if (lines.length === 0) return null;
   return (
     <div className="book-new__notice" role="status" data-testid="itinerary-warnings">

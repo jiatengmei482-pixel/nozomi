@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1922 条：写死 1597 条，已走 key 325 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2198 条：写死 1490 条，已走 key 708 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -10,19 +10,17 @@
 - [登录相关接口的客户端（client.ts）](#登录相关接口的客户端clientts)（1 条）
 - [账号信息（AccountLoadFailed.tsx）](#账号信息accountloadfailedtsx)（3 条）
 - [后台框架（AppShell.tsx）](#后台框架appshelltsx)（63 条）
-- [公开数据源的署名（Attribution.tsx）](#公开数据源的署名attributiontsx)（7 条）
+- [公开数据源的署名（Attribution.tsx）](#公开数据源的署名attributiontsx)（3 条）
 - [NOZOMI 品牌标识（Brand.tsx）](#nozomi-品牌标识brandtsx)（1 条）
 - [组合框（Combobox.tsx）](#组合框comboboxtsx)（3 条）
 - [表格（DataTable.tsx）](#表格datatabletsx)（12 条）
 - [对话框（Dialog.tsx）](#对话框dialogtsx)（1 条）
 - [入口卡片（EntryCard.tsx）](#入口卡片entrycardtsx)（1 条）
 - [整个页面出错（ErrorBoundary.tsx）](#整个页面出错errorboundarytsx)（3 条）
-- [站外链接（ExternalLink.tsx）](#站外链接externallinktsx)（1 条）
 - [筛选条（FilterBar.tsx）](#筛选条filterbartsx)（6 条）
 - [表单里除了普通输入框以外的字段部件（FormFields.tsx）](#表单里除了普通输入框以外的字段部件formfieldstsx)（10 条）
 - [两步验证的几块界面（MfaParts.tsx）](#两步验证的几块界面mfapartstsx)（16 条）
 - [月历与日期范围选择（MonthGrid.tsx）](#月历与日期范围选择monthgridtsx)（15 条）
-- [在新标签页打开的站内链接（NewTabLink.tsx）](#在新标签页打开的站内链接newtablinktsx)（1 条）
 - [「写一段说明再提交」的对话框（NoteDialog.tsx）](#写一段说明再提交的对话框notedialogtsx)（4 条）
 - [订单详情里的「附加服务」一项（OrderAddons.tsx）](#订单详情里的附加服务一项orderaddonstsx)（4 条）
 - [订单详情「行程」卡片里的「用的价格」「计价方式」「公里数」「…（OrderAreaPriceItems.tsx）](#订单详情行程卡片里的用的价格计价方式公里数orderareapriceitemstsx)（5 条）
@@ -32,9 +30,8 @@
 - [步骤导航（StepNav.tsx）](#步骤导航stepnavtsx)（2 条）
 - [输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）](#输入框--标签--帮助说明--出错文字textfieldtsx)（3 条）
 - [Toast.tsx](#toasttsx)（1 条）
-- [包车行程（TripStops.tsx）](#包车行程tripstopstsx)（4 条）
+- [包车行程（TripStops.tsx）](#包车行程tripstopstsx)（2 条）
 - [车型标识的 4 项（VehicleLabelFacts.tsx）](#车型标识的-4-项vehiclelabelfactstsx)（1 条）
-- [去 WhatsApp 的链接（WhatsappLink.tsx）](#去-whatsapp-的链接whatsapplinktsx)（1 条）
 - [调价规则的表单模型和读回的话（adjust-form.ts）](#调价规则的表单模型和读回的话adjust-formts)（52 条）
 - [金额输入框里的字 → 一个干净的十进制写法（amount-input.ts）](#金额输入框里的字--一个干净的十进制写法amount-inputts)（6 条）
 - [区域地图（area-overview.ts）](#区域地图area-overviewts)（16 条）
@@ -42,29 +39,29 @@
 - [包车「区域加价」块的表格模型（area-surcharge.ts）](#包车区域加价块的表格模型area-surchargets)（33 条）
 - [收款账户和银行转账文件在页面上的说法（bank-file-display.ts）](#收款账户和银行转账文件在页面上的说法bank-file-displayts)（12 条）
 - [账单和付款批次在页面上的说法（billing-display.ts）](#账单和付款批次在页面上的说法billing-displayts)（22 条）
-- [预订页（book-new.ts）](#预订页book-newts)（20 条）
+- [预订页（book-display-texts.ts）](#预订页book-display-textsts)（61 条）
+- [预订页（book-new.ts）](#预订页book-newts)（1 条）
 - [渠道、加价规则、双人复核在页面上的写法（channel-display.ts）](#渠道加价规则双人复核在页面上的写法channel-displayts)（160 条）
 - [包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）](#包车机场开始--机场结束套餐的固定文案charter-airport-copyts)（106 条）
-- [包车经停点和按行程计价（charter-itinerary.ts）](#包车经停点和按行程计价charter-itineraryts)（37 条）
+- [包车经停点和按行程计价（charter-itinerary.ts）](#包车经停点和按行程计价charter-itineraryts)（1 条）
 - [包车三层区域的价格页模型（charter-layers.ts）](#包车三层区域的价格页模型charter-layersts)（32 条）
+- [第 4 步「核对并付款」和下单后进付款（checkout-texts.ts）](#第-4-步核对并付款和下单后进付款checkout-textsts)（9 条）
 - [派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）](#派车司机-h5webhook-页面上的显示dispatch-displayts)（45 条）
 - [distance.ts](#distancets)（2 条）
 - [把一次失败的请求变成给用户看的话（failure.ts）](#把一次失败的请求变成给用户看的话failurets)（5 条）
-- [免费等待按航班定（free-wait-display.ts）](#免费等待按航班定free-wait-displayts)（24 条）
+- [免费等待按航班定（free-wait-display.ts）](#免费等待按航班定free-wait-displayts)（21 条）
 - [运营后台「功能区域」（functional-area-texts.ts）](#运营后台功能区域functional-area-textsts)（59 条）
 - [汇率页、首页的显示规则（fx-display.ts）](#汇率页首页的显示规则fx-displayts)（35 条）
+- [客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）](#客人在-book-看到的共用小组件的固定文案guest-ui-textsts)（13 条）
 - [库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）](#库存日历每一格的话改一天和批量设置的表单导入页的文字inventory-formts)（74 条）
+- [包车行程在预订页上的说法（itinerary-display-texts.ts）](#包车行程在预订页上的说法itinerary-display-textsts)（43 条）
 - [包车行程地图和编号（itinerary-texts.ts）](#包车行程地图和编号itinerary-textsts)（54 条）
-- [官网的三份法律文案页面（legal-display.ts）](#官网的三份法律文案页面legal-displayts)（3 条）
 - [主数据各种值在界面上的写法（master-display.ts）](#主数据各种值在界面上的写法master-displayts)（29 条）
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
 - [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（80 条）
 - [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（37 条）
 - [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
 - [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
-- [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
-- [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（74 条）
-- [付款组件的接入点（payment-driver.ts）](#付款组件的接入点payment-driverts)（4 条）
 
 ## 路由表（App.tsx）
 
@@ -176,13 +173,9 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `Attribution.70663dd4` | 写死 | GeoNames | 链接 | [Attribution.tsx:12](../../apps/web/src/components/Attribution.tsx#L12) |
-| `Attribution.8d679fa8` | 写死 | （geonames.org）， | 正文 | [Attribution.tsx:12](../../apps/web/src/components/Attribution.tsx#L12) |
-| `Attribution.adbdeeba` | 写死 | CC BY 4.0 | 链接 | [Attribution.tsx:12](../../apps/web/src/components/Attribution.tsx#L12) |
-| `Attribution.e39de720` | 写死 | 城市数据和机场的中文、日文名称来自 | 正文 | [Attribution.tsx:12](../../apps/web/src/components/Attribution.tsx#L12) |
+| `Attribution.70663dd4` | 写死 | GeoNames | 链接 | [Attribution.tsx:14](../../apps/web/src/components/Attribution.tsx#L14) |
+| `Attribution.adbdeeba` | 写死 | CC BY 4.0 | 链接 | [Attribution.tsx:15](../../apps/web/src/components/Attribution.tsx#L15) |
 | `Attribution.7cd7ff21` | 写死 | OurAirports | 链接 | [Attribution.tsx:16](../../apps/web/src/components/Attribution.tsx#L16) |
-| `Attribution.95deadcd` | 写死 | （ourairports.com），公有领域 | 正文 | [Attribution.tsx:16](../../apps/web/src/components/Attribution.tsx#L16) |
-| `Attribution.c22798c5` | 写死 | 机场数据来自 | 正文 | [Attribution.tsx:16](../../apps/web/src/components/Attribution.tsx#L16) |
 
 ## NOZOMI 品牌标识（Brand.tsx）
 
@@ -256,16 +249,6 @@
 | `ErrorBoundary.6a679327` | 写死 | 页面出了点问题 | 标题 | [ErrorBoundary.tsx:19](../../apps/web/src/components/ErrorBoundary.tsx#L19) |
 | `ErrorBoundary.0b313a9f` | 写死 | 请刷新重试。如果一直这样，请联系管理员。 | 说明 | [ErrorBoundary.tsx:20](../../apps/web/src/components/ErrorBoundary.tsx#L20) |
 | `ErrorBoundary.ac27ee6a` | 写死 | 刷新页面 | 按钮 | [ErrorBoundary.tsx:24](../../apps/web/src/components/ErrorBoundary.tsx#L24) |
-
-## 站外链接（ExternalLink.tsx）
-
-用在：供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑；官网（客人预订） · 官网外框（页头、页脚、出错页）；运营后台 · 主数据 · 地点；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 报价试算；运营后台 · 渠道
-
-文件：`apps/web/src/components/ExternalLink.tsx`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `ExternalLink.359d4f02` | 写死 | （在新标签页打开） | 正文 | [ExternalLink.tsx:14](../../apps/web/src/components/ExternalLink.tsx#L14) |
 
 ## 筛选条（FilterBar.tsx）
 
@@ -350,16 +333,6 @@
 | `MonthGrid.c6328e7e` | 写死 | 周五 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
 | `MonthGrid.dc8fab92` | 写死 | 周日 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
 
-## 在新标签页打开的站内链接（NewTabLink.tsx）
-
-用在：供应商后台 · 商品编辑；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 商品（只读查看）；运营后台 · 官网设置
-
-文件：`apps/web/src/components/NewTabLink.tsx`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `NewTabLink.129b7811` | 写死 | （在新标签页打开） | 正文 | [NewTabLink.tsx:19](../../apps/web/src/components/NewTabLink.tsx#L19) |
-
 ## 「写一段说明再提交」的对话框（NoteDialog.tsx）
 
 用在：供应商后台 · 账单；运营后台 · 共享区域去重；运营后台 · 工单详情；运营后台 · 异常队列；运营后台 · 收款账户审核和银行文件；运营后台 · 财务结算（账单、付款批次）
@@ -423,7 +396,7 @@
 
 ## 状态徽标（StatusBadge.tsx）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/components/StatusBadge.tsx`
 
@@ -483,10 +456,8 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TripStops.d02ecd79` | 写死 | 行程 | 文字 | [TripStops.tsx:24](../../apps/web/src/components/TripStops.tsx#L24) |
-| `TripStops.7bf2b0aa` | 写死 | 停留 {…} | 正文 | [TripStops.tsx:37](../../apps/web/src/components/TripStops.tsx#L37) |
-| `TripStops.73257f8a` | 写死 | 经停点 | 正文 | [TripStops.tsx:63](../../apps/web/src/components/TripStops.tsx#L63) |
-| `TripStops.c9f5da04` | 写死 | 包车行程 | 名称 | [TripStops.tsx:65](../../apps/web/src/components/TripStops.tsx#L65) |
+| `TripStops.73257f8a` | 写死 | 经停点 | 正文 | [TripStops.tsx:67](../../apps/web/src/components/TripStops.tsx#L67) |
+| `TripStops.c9f5da04` | 写死 | 包车行程 | 名称 | [TripStops.tsx:69](../../apps/web/src/components/TripStops.tsx#L69) |
 
 ## 车型标识的 4 项（VehicleLabelFacts.tsx）
 
@@ -496,17 +467,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:47](../../apps/web/src/components/VehicleLabelFacts.tsx#L47) |
-
-## 去 WhatsApp 的链接（WhatsappLink.tsx）
-
-用在：官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）；运营后台 · 人工报价；运营后台 · 官网设置
-
-文件：`apps/web/src/components/WhatsappLink.tsx`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `WhatsappLink.2792beb5` | 写死 | （在新标签页打开） | 正文 | [WhatsappLink.tsx:19](../../apps/web/src/components/WhatsappLink.tsx#L19) |
+| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:53](../../apps/web/src/components/VehicleLabelFacts.tsx#L53) |
 
 ## 调价规则的表单模型和读回的话（adjust-form.ts）
 
@@ -731,34 +692,85 @@
 | `billing-display.a4512393` | 写死 | 上期账单 {…}（{…}） | 文字 | [billing-display.ts:80](../../apps/web/src/lib/billing-display.ts#L80) |
 | `billing-display.a21d29cd` | 写死 | {…} 年 {…} 月 | 文字 | [billing-display.ts:87](../../apps/web/src/lib/billing-display.ts#L87) |
 
+## 预订页（book-display-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/book-display-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `book-display.travellers` | 已走 key | {passengers} 人 · {luggage} 件 | 文字 | [book-display-texts.ts:62](../../apps/web/src/lib/book-display-texts.ts#L62) |
+| `book-display.tabTransfer` | 已走 key | 区间 | 文字 | [book-display-texts.ts:63](../../apps/web/src/lib/book-display-texts.ts#L63) |
+| `book-display.tabCharter` | 已走 key | 包车 | 文字 | [book-display-texts.ts:64](../../apps/web/src/lib/book-display-texts.ts#L64) |
+| `book-display.step1` | 已走 key | 行程 | 文字 | [book-display-texts.ts:65](../../apps/web/src/lib/book-display-texts.ts#L65) |
+| `book-display.step2` | 已走 key | 车型和价格 | 文字 | [book-display-texts.ts:66](../../apps/web/src/lib/book-display-texts.ts#L66) |
+| `book-display.step3` | 已走 key | 乘客信息 | 文字 | [book-display-texts.ts:67](../../apps/web/src/lib/book-display-texts.ts#L67) |
+| `book-display.step4` | 已走 key | 核对并付款 | 文字 | [book-display-texts.ts:68](../../apps/web/src/lib/book-display-texts.ts#L68) |
+| `book-display.arrivalMinutes` | 已走 key | 已识别为接机：司机按航班落地时间等候，落地后免费等待 {minutes} 分钟 | 文字 | [book-display-texts.ts:69](../../apps/web/src/lib/book-display-texts.ts#L69) |
+| `book-display.arrivalRange` | 已走 key | 已识别为接机：司机按航班落地时间等候，落地后免费等待：国际线最长 {international} 分钟、国内线最长 {domestic} 分钟 | 文字 | [book-display-texts.ts:70](../../apps/web/src/lib/book-display-texts.ts#L70) |
+| `book-display.arrivalUnlimited` | 已走 key | 已识别为接机：司机按航班落地时间等候，不限时免费等待 | 文字 | [book-display-texts.ts:71](../../apps/web/src/lib/book-display-texts.ts#L71) |
+| `book-display.flightInternational` | 已走 key | 国际航班 | 文字 | [book-display-texts.ts:72](../../apps/web/src/lib/book-display-texts.ts#L72) |
+| `book-display.flightDomestic` | 已走 key | 国内航班 | 文字 | [book-display-texts.ts:73](../../apps/web/src/lib/book-display-texts.ts#L73) |
+| `book-display.pointName` | 已走 key | 地图上选的位置（{lat}, {lng}） | 名称 | [book-display-texts.ts:74](../../apps/web/src/lib/book-display-texts.ts#L74) |
+| `book-display.newLeadTime` | 已走 key | 时间太近，请选更晚的时间或联系客服 | 说明 | [book-display-texts.ts:75](../../apps/web/src/lib/book-display-texts.ts#L75) |
+| `book-display.newCapacity` | 已走 key | 人数或行李超过所有车型，可以分两辆车预订或联系客服 | 文字 | [book-display-texts.ts:76](../../apps/web/src/lib/book-display-texts.ts#L76) |
+| `book-display.newNoOnline` | 已走 key | 这个地址暂时没有在线报价，请联系客服 | 文字 | [book-display-texts.ts:77](../../apps/web/src/lib/book-display-texts.ts#L77) |
+| `book-display.routeSummary` | 已走 key | 约 {minutes} 分钟 · {km} 公里 | 说明 | [book-display-texts.ts:78](../../apps/web/src/lib/book-display-texts.ts#L78) |
+| `book-display.fxNote` | 已走 key | 按当前汇率换算，仅供参考，实际以支付金额为准 | 说明 | [book-display-texts.ts:79](../../apps/web/src/lib/book-display-texts.ts#L79) |
+| `book-display.addressPickup` | 已走 key | 上车地址或酒店名 | 文字 | [book-display-texts.ts:80](../../apps/web/src/lib/book-display-texts.ts#L80) |
+| `book-display.addressDropoff` | 已走 key | 下车地址或酒店名 | 文字 | [book-display-texts.ts:81](../../apps/web/src/lib/book-display-texts.ts#L81) |
+| `book-display.timeArrivalDate` | 已走 key | 航班到达日期（当地） | 文字 | [book-display-texts.ts:82](../../apps/web/src/lib/book-display-texts.ts#L82) |
+| `book-display.timeArrivalTime` | 已走 key | 航班计划到达时间（当地） | 文字 | [book-display-texts.ts:83](../../apps/web/src/lib/book-display-texts.ts#L83) |
+| `book-display.timeArrivalFact` | 已走 key | 航班计划到达 | 文字 | [book-display-texts.ts:84](../../apps/web/src/lib/book-display-texts.ts#L84) |
+| `book-display.timeDate` | 已走 key | 用车日期（当地） | 文字 | [book-display-texts.ts:85](../../apps/web/src/lib/book-display-texts.ts#L85) |
+| `book-display.timeTime` | 已走 key | 上车时间（当地） | 文字 | [book-display-texts.ts:86](../../apps/web/src/lib/book-display-texts.ts#L86) |
+| `book-display.timeFact` | 已走 key | 上车时间 | 文字 | [book-display-texts.ts:87](../../apps/web/src/lib/book-display-texts.ts#L87) |
+| `book-display.freeWaitUnlimited` | 已走 key | 不限时 | 文字 | [book-display-texts.ts:88](../../apps/web/src/lib/book-display-texts.ts#L88) |
+| `book-display.freeWaitCharter` | 已走 key | 不另计免费等待（从约定的开始时间起计入包车时长） | 文字 | [book-display-texts.ts:89](../../apps/web/src/lib/book-display-texts.ts#L89) |
+| `book-display.freeWaitFromLanding` | 已走 key | {minutes} 分钟（从航班落地起算） | 文字 | [book-display-texts.ts:90](../../apps/web/src/lib/book-display-texts.ts#L90) |
+| `book-display.freeWaitFromPickup` | 已走 key | {minutes} 分钟（从约定的上车时间起算） | 文字 | [book-display-texts.ts:91](../../apps/web/src/lib/book-display-texts.ts#L91) |
+| `book-display.packageHours` | 已走 key | {hours} 小时 | 文字 | [book-display-texts.ts:92](../../apps/web/src/lib/book-display-texts.ts#L92) |
+| `book-display.packageHoursKm` | 已走 key | {hours} 小时，含 {km} 公里 | 文字 | [book-display-texts.ts:93](../../apps/web/src/lib/book-display-texts.ts#L93) |
+| `book-display.overageNote` | 已走 key | {overage}：先通知您，48 小时内可以在订单页提异议。 | 说明 | [book-display-texts.ts:94](../../apps/web/src/lib/book-display-texts.ts#L94) |
+| `book-display.flightKindLegend` | 已走 key | 航班类型 | 标题 | [book-display-texts.ts:95](../../apps/web/src/lib/book-display-texts.ts#L95) |
+| `book-display.flightKindHint` | 已走 key | 按航班定免费等待：国际航班等得更久 | 说明 | [book-display-texts.ts:96](../../apps/web/src/lib/book-display-texts.ts#L96) |
+| `book-display.flightKindOption` | 已走 key | 落地后免费等待 {minutes} 分钟 | 文字 | [book-display-texts.ts:97](../../apps/web/src/lib/book-display-texts.ts#L97) |
+| `book-display.cancelAnyTime` | 已走 key | 任何时候取消 | 文字 | [book-display-texts.ts:98](../../apps/web/src/lib/book-display-texts.ts#L98) |
+| `book-display.cancelBefore` | 已走 key | 用车前 {hours} 小时以上取消 | 文字 | [book-display-texts.ts:99](../../apps/web/src/lib/book-display-texts.ts#L99) |
+| `book-display.cancelWithin` | 已走 key | {hours} 小时内取消 | 文字 | [book-display-texts.ts:100](../../apps/web/src/lib/book-display-texts.ts#L100) |
+| `book-display.cancelBetween` | 已走 key | {from}–{to} 小时内取消 | 文字 | [book-display-texts.ts:101](../../apps/web/src/lib/book-display-texts.ts#L101) |
+| `book-display.cancelFree` | 已走 key | 免费 | 文字 | [book-display-texts.ts:102](../../apps/web/src/lib/book-display-texts.ts#L102) |
+| `book-display.cancelFull` | 已走 key | 收全额 | 文字 | [book-display-texts.ts:103](../../apps/web/src/lib/book-display-texts.ts#L103) |
+| `book-display.cancelPercent` | 已走 key | 收 {percent} | 文字 | [book-display-texts.ts:104](../../apps/web/src/lib/book-display-texts.ts#L104) |
+| `book-display.cancelTier` | 已走 key | {when}{fee} | 文字 | [book-display-texts.ts:105](../../apps/web/src/lib/book-display-texts.ts#L105) |
+| `book-display.cancelSeparator` | 已走 key | ； | 文字 | [book-display-texts.ts:106](../../apps/web/src/lib/book-display-texts.ts#L106) |
+| `book-display.reason.NO_PRODUCT` | 已走 key | 这里暂时没有这种服务可预订，请换一种服务或换一个城市。 | 文字 | [book-display-texts.ts:107](../../apps/web/src/lib/book-display-texts.ts#L107) |
+| `book-display.reason.OUT_OF_SERVICE_AREA` | 已走 key | 这个地址不在服务范围内，请换一个更靠近市区的地址。 | 文字 | [book-display-texts.ts:108](../../apps/web/src/lib/book-display-texts.ts#L108) |
+| `book-display.reason.DROPOFF_REQUIRED` | 已走 key | 包车请填写下车地点。 | 提示 | [book-display-texts.ts:109](../../apps/web/src/lib/book-display-texts.ts#L109) |
+| `book-display.reason.WAYPOINT_NOT_PRICED` | 已走 key | 有途经景点暂时没有在线报价，请联系客服人工报价，或去掉这个景点再试。 | 文字 | [book-display-texts.ts:110](../../apps/web/src/lib/book-display-texts.ts#L110) |
+| `book-display.reason.PACKAGE_TOO_SHORT` | 已走 key | 所选的套餐时长太短，请选更长的套餐。 | 文字 | [book-display-texts.ts:111](../../apps/web/src/lib/book-display-texts.ts#L111) |
+| `book-display.reason.ITINERARY_TOO_LONG` | 已走 key | 该行程超出司机单日法定工作时长，无法在线预订。请缩减行程，或联系客服安排分两天用车。 | 文字 | [book-display-texts.ts:112](../../apps/web/src/lib/book-display-texts.ts#L112) |
+| `book-display.reason.LEAD_TIME_TOO_SHORT` | 已走 key | 离用车时间太近了，请选晚一些的时间。 | 说明 | [book-display-texts.ts:113](../../apps/web/src/lib/book-display-texts.ts#L113) |
+| `book-display.reason.SOLD_OUT` | 已走 key | 这一天已经订满了，请换一天。 | 文字 | [book-display-texts.ts:114](../../apps/web/src/lib/book-display-texts.ts#L114) |
+| `book-display.reason.OUTSIDE_SERVICE_TIME` | 已走 key | 这个时间不在服务时间内，请换一个时间。 | 文字 | [book-display-texts.ts:115](../../apps/web/src/lib/book-display-texts.ts#L115) |
+| `book-display.reason.SERVICE_TIME_PASSED` | 已走 key | 用车时间已经过了，请选一个以后的时间。 | 文字 | [book-display-texts.ts:116](../../apps/web/src/lib/book-display-texts.ts#L116) |
+| `book-display.reason.CAPACITY_EXCEEDED` | 已走 key | 人数或行李超出了车辆能坐下的数量，请减少人数或行李。 | 文字 | [book-display-texts.ts:117](../../apps/web/src/lib/book-display-texts.ts#L117) |
+| `book-display.reason.ADDON_NOT_OFFERED` | 已走 key | 所选的附加服务暂不提供。 | 文字 | [book-display-texts.ts:118](../../apps/web/src/lib/book-display-texts.ts#L118) |
+| `book-display.reason.DRIVER_LANGUAGE_NOT_OFFERED` | 已走 key | 所选的司机语言暂不提供。 | 文字 | [book-display-texts.ts:119](../../apps/web/src/lib/book-display-texts.ts#L119) |
+| `book-display.reason.NO_ROUTE` | 已走 key | 这两个地点之间没有可行驶的路线，请换一个地址。 | 文字 | [book-display-texts.ts:120](../../apps/web/src/lib/book-display-texts.ts#L120) |
+| `book-display.reason.TEMPORARILY_UNAVAILABLE` | 已走 key | 暂时算不出这段路程的价格，请稍后再试，或改订包车。 | 文字 | [book-display-texts.ts:121](../../apps/web/src/lib/book-display-texts.ts#L121) |
+| `book-display.reason.NOT_AVAILABLE` | 已走 key | 这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。 | 文字 | [book-display-texts.ts:122](../../apps/web/src/lib/book-display-texts.ts#L122) |
+
 ## 预订页（book-new.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/book-new.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `book-new.64f0d6f6` | 写死 | {passengers} 人 · {luggage} 件 | 文字 | [book-new.ts:18](../../apps/web/src/lib/book-new.ts#L18) |
-| `book-new.583d1c61` | 写死 | 区间 | 文字 | [book-new.ts:113](../../apps/web/src/lib/book-new.ts#L113)、115 行 |
-| `book-new.81f86f45` | 写死 | 包车 | 文字 | [book-new.ts:113](../../apps/web/src/lib/book-new.ts#L113)、116 行 |
-| `book-new.2d65aff7` | 写死 | 乘客信息 | 文字 | [book-new.ts:157](../../apps/web/src/lib/book-new.ts#L157) |
-| `book-new.33a3e259` | 写死 | 车型和价格 | 文字 | [book-new.ts:157](../../apps/web/src/lib/book-new.ts#L157) |
-| `book-new.c079645e` | 写死 | 行程 | 文字 | [book-new.ts:157](../../apps/web/src/lib/book-new.ts#L157) |
-| `book-new.c952ef84` | 写死 | 核对并付款 | 文字 | [book-new.ts:157](../../apps/web/src/lib/book-new.ts#L157) |
-| `book-new.0645ecbb` | 写死 | 已识别为接机：司机按航班落地时间等候，落地后免费等待 {minutes} 分钟 | 说明 | [book-new.ts:191](../../apps/web/src/lib/book-new.ts#L191) |
-| `book-new.e5adf0d7` | 写死 | 已识别为接机：司机按航班落地时间等候，落地后免费等待：国际线最长 {international} 分钟、国内线最长 {domestic} 分钟 | 说明 | [book-new.ts:192](../../apps/web/src/lib/book-new.ts#L192) |
-| `book-new.950c24a7` | 写死 | 已识别为接机：司机按航班落地时间等候，不限时免费等待 | 说明 | [book-new.ts:193](../../apps/web/src/lib/book-new.ts#L193) |
-| `book-new.539d020d` | 写死 | 国际航班 | 文字 | [book-new.ts:196](../../apps/web/src/lib/book-new.ts#L196) |
-| `book-new.e703f414` | 写死 | 国内航班 | 文字 | [book-new.ts:196](../../apps/web/src/lib/book-new.ts#L196) |
-| `book-new.07f469b7` | 写死 | 航班号：{flight} | 说明 | [book-new.ts:210](../../apps/web/src/lib/book-new.ts#L210) |
-| `book-new.68eb6678` | 写死 | 地图上选的位置（{…}, {…}） | 名称 | [book-new.ts:241](../../apps/web/src/lib/book-new.ts#L241) |
-| `book-new.8bc16ef7` | 写死 | 时间太近，请选更晚的时间或联系客服 | 说明 | [book-new.ts:248](../../apps/web/src/lib/book-new.ts#L248) |
-| `book-new.fe1cef53` | 写死 | 人数或行李超过所有车型，可以分两辆车预订或联系客服 | 文字 | [book-new.ts:249](../../apps/web/src/lib/book-new.ts#L249) |
-| `book-new.2857e373` | 写死 | 这个地址暂时没有在线报价，请联系客服 | 文字 | [book-new.ts:250](../../apps/web/src/lib/book-new.ts#L250)、251 行 |
-| `book-new.c7978a68` | 写死 | 约 {…} 分钟 · {km} 公里 | 说明 | [book-new.ts:342](../../apps/web/src/lib/book-new.ts#L342) |
-| `book-new.c76289f0` | 写死 | 约 {…} 分钟 · {…} 公里 | 说明 | [book-new.ts:350](../../apps/web/src/lib/book-new.ts#L350) |
-| `book-new.ad2c7072` | 写死 | 按当前汇率换算，仅供参考，实际以支付金额为准 | 说明 | [book-new.ts:395](../../apps/web/src/lib/book-new.ts#L395) |
+| `book-new.07f469b7` | 写死 | 航班号：{flight} | 说明 | [book-new.ts:227](../../apps/web/src/lib/book-new.ts#L227) |
 
 ## 渠道、加价规则、双人复核在页面上的写法（channel-display.ts）
 
@@ -931,164 +943,128 @@
 
 ## 包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/charter-airport-copy.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `charter.scenario.airportStart` | 已走 key | {airport}接机 + {hours} 小时包车 | 文字 | [charter-airport-copy.ts:8](../../apps/web/src/lib/charter-airport-copy.ts#L8) |
-| `charter.scenario.airportEnd` | 已走 key | {hours} 小时包车 + {airport}送机 | 文字 | [charter-airport-copy.ts:9](../../apps/web/src/lib/charter-airport-copy.ts#L9) |
-| `book.charter.quickAirportStart` | 已走 key | 机场接机开始 | 文字 | [charter-airport-copy.ts:10](../../apps/web/src/lib/charter-airport-copy.ts#L10) |
-| `book.charter.quickAirportEnd` | 已走 key | 机场送机结束 | 文字 | [charter-airport-copy.ts:11](../../apps/web/src/lib/charter-airport-copy.ts#L11) |
-| `book.charter.searchAirportHint` | 已走 key | 在上面的「{label}」里输入机场名称或地址（任何语言都可以，如 成田机场、Narita Airport、羽田第 3 ターミナル），选中后自动识别机场和航站楼 | 说明 | [charter-airport-copy.ts:12](../../apps/web/src/lib/charter-airport-copy.ts#L12) |
-| `book.charter.matchingAirport` | 已走 key | 正在识别机场… | 文字 | [charter-airport-copy.ts:13](../../apps/web/src/lib/charter-airport-copy.ts#L13) |
-| `book.charter.recognized` | 已走 key | 已识别：{place} | 文字 | [charter-airport-copy.ts:14](../../apps/web/src/lib/charter-airport-copy.ts#L14) |
-| `book.charter.noAirport` | 已走 key | 没有认出这是哪个机场。可以照常询价（价格按这个地点算），也可以换一个地点 | 文字 | [charter-airport-copy.ts:15](../../apps/web/src/lib/charter-airport-copy.ts#L15) |
-| `book.charter.matchFailed` | 已走 key | 机场识别暂时用不了，可以照常询价（价格按这个地点算） | 提示 | [charter-airport-copy.ts:16](../../apps/web/src/lib/charter-airport-copy.ts#L16) |
-| `book.charter.anyTerminal` | 已走 key | 不指定航站楼 | 文字 | [charter-airport-copy.ts:17](../../apps/web/src/lib/charter-airport-copy.ts#L17) |
-| `book.charter.terminalOptional` | 已走 key | 航站楼，选填 | 文字 | [charter-airport-copy.ts:18](../../apps/web/src/lib/charter-airport-copy.ts#L18) |
-| `book.charter.terminalFreeHint` | 已走 key | 这个机场没有登记航站楼，知道的话写上（如 第 1 航站楼），不知道可以空着 | 说明 | [charter-airport-copy.ts:19](../../apps/web/src/lib/charter-airport-copy.ts#L19) |
-| `book.charter.terminalFromName` | 已走 key | 已按选中地点的名称填上航站楼，不对可以改 | 名称 | [charter-airport-copy.ts:20](../../apps/web/src/lib/charter-airport-copy.ts#L20) |
-| `book.charter.quickExit` | 已走 key | 改填其他地点 | 文字 | [charter-airport-copy.ts:21](../../apps/web/src/lib/charter-airport-copy.ts#L21) |
-| `book.notes.flightHint` | 已走 key | 如需司机知道航班号，请填在这里 | 说明 | [charter-airport-copy.ts:22](../../apps/web/src/lib/charter-airport-copy.ts#L22) |
-| `book.charter.airportTimingHint` | 已走 key | 包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服 | 说明 | [charter-airport-copy.ts:23](../../apps/web/src/lib/charter-airport-copy.ts#L23) |
-| `order.charterScenario.airportStart` | 已走 key | {airport}接机 | 文字 | [charter-airport-copy.ts:24](../../apps/web/src/lib/charter-airport-copy.ts#L24) |
-| `order.charterScenario.airportEnd` | 已走 key | {airport}送机 | 文字 | [charter-airport-copy.ts:25](../../apps/web/src/lib/charter-airport-copy.ts#L25) |
-| `order.charterScenario.own` | 已走 key | 单独定价，已含{end}加价 | 文字 | [charter-airport-copy.ts:26](../../apps/web/src/lib/charter-airport-copy.ts#L26) |
-| `order.charterScenario.inherit` | 已走 key | 继承普通套餐价 | 文字 | [charter-airport-copy.ts:27](../../apps/web/src/lib/charter-airport-copy.ts#L27) |
-| `order.charterScenario.line` | 已走 key | 机场套餐：{what}（{how}） | 文字 | [charter-airport-copy.ts:28](../../apps/web/src/lib/charter-airport-copy.ts#L28) |
-| `order.charterScenario.endPickup` | 已走 key | 上车 | 文字 | [charter-airport-copy.ts:29](../../apps/web/src/lib/charter-airport-copy.ts#L29) |
-| `order.charterScenario.endDropoff` | 已走 key | 下车 | 文字 | [charter-airport-copy.ts:30](../../apps/web/src/lib/charter-airport-copy.ts#L30) |
-| `order.charterScenario.included` | 已走 key | 含在机场套餐里，不另加 | 文字 | [charter-airport-copy.ts:31](../../apps/web/src/lib/charter-airport-copy.ts#L31) |
-| `tenant.charterAirport.title` | 已走 key | 机场套餐 | 标题 | [charter-airport-copy.ts:33](../../apps/web/src/lib/charter-airport-copy.ts#L33) |
-| `tenant.charterAirport.lead` | 已走 key | 上车点在这里绑定的机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；价格页第四张表「机场套餐价」可以按机场单独定价。机场区域只用来判断上下车点在不在机场，要整块落在本商品的服务区域或上下车加价区域里。 | 说明 | [charter-airport-copy.ts:34](../../apps/web/src/lib/charter-airport-copy.ts#L34) |
-| `tenant.charterAirport.leadPlatform` | 已走 key | 上车点在这些机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；机场套餐价见价格页第四张表。 | 说明 | [charter-airport-copy.ts:35](../../apps/web/src/lib/charter-airport-copy.ts#L35) |
-| `tenant.charterAirport.notMigrated` | 已走 key | 迁移三层区域后可用 | 文字 | [charter-airport-copy.ts:36](../../apps/web/src/lib/charter-airport-copy.ts#L36) |
-| `tenant.charterAirport.group.airportStart` | 已走 key | 机场开始（机场接机开始） | 文字 | [charter-airport-copy.ts:37](../../apps/web/src/lib/charter-airport-copy.ts#L37) |
-| `tenant.charterAirport.group.airportEnd` | 已走 key | 机场结束（机场送机结束） | 文字 | [charter-airport-copy.ts:38](../../apps/web/src/lib/charter-airport-copy.ts#L38) |
-| `tenant.charterAirport.scenario` | 已走 key | 场景 | 文字 | [charter-airport-copy.ts:39](../../apps/web/src/lib/charter-airport-copy.ts#L39) |
-| `tenant.charterAirport.status` | 已走 key | 状态 | 文字 | [charter-airport-copy.ts:40](../../apps/web/src/lib/charter-airport-copy.ts#L40) |
-| `tenant.charterAirport.scenario.airportStart` | 已走 key | 机场开始 | 文字 | [charter-airport-copy.ts:41](../../apps/web/src/lib/charter-airport-copy.ts#L41) |
-| `tenant.charterAirport.scenario.airportEnd` | 已走 key | 机场结束 | 文字 | [charter-airport-copy.ts:42](../../apps/web/src/lib/charter-airport-copy.ts#L42) |
-| `tenant.charterAirport.airport` | 已走 key | 机场 | 文字 | [charter-airport-copy.ts:43](../../apps/web/src/lib/charter-airport-copy.ts#L43) |
-| `tenant.charterAirport.area` | 已走 key | 机场区域 | 文字 | [charter-airport-copy.ts:44](../../apps/web/src/lib/charter-airport-copy.ts#L44) |
-| `tenant.charterAirport.shortName` | 已走 key | 中文简称（选填） | 名称 | [charter-airport-copy.ts:45](../../apps/web/src/lib/charter-airport-copy.ts#L45) |
-| `tenant.charterAirport.shortNameHint` | 已走 key | 前台名称里的机场名，如「成田机场」；不填用主数据的中文名，最多 {max} 字 | 说明 | [charter-airport-copy.ts:46](../../apps/web/src/lib/charter-airport-copy.ts#L46) |
-| `tenant.charterAirport.pickAirport` | 已走 key | 选择机场 | 文字 | [charter-airport-copy.ts:47](../../apps/web/src/lib/charter-airport-copy.ts#L47) |
-| `tenant.charterAirport.pickArea` | 已走 key | 选择机场区域 | 文字 | [charter-airport-copy.ts:48](../../apps/web/src/lib/charter-airport-copy.ts#L48) |
-| `tenant.charterAirport.disabledOption` | 已走 key | {name}（已停用） | 文字 | [charter-airport-copy.ts:49](../../apps/web/src/lib/charter-airport-copy.ts#L49) |
-| `tenant.charterAirport.add` | 已走 key | 添加机场 | 文字 | [charter-airport-copy.ts:50](../../apps/web/src/lib/charter-airport-copy.ts#L50) |
-| `tenant.charterAirport.remove` | 已走 key | 删除 | 文字 | [charter-airport-copy.ts:51](../../apps/web/src/lib/charter-airport-copy.ts#L51) |
-| `tenant.charterAirport.removeLabel` | 已走 key | 删除{group}第 {index} 个机场 | 名称 | [charter-airport-copy.ts:52](../../apps/web/src/lib/charter-airport-copy.ts#L52) |
-| `tenant.charterAirport.rowLabel` | 已走 key | {group}第 {index} 个机场的{field} | 名称 | [charter-airport-copy.ts:53](../../apps/web/src/lib/charter-airport-copy.ts#L53) |
-| `tenant.charterAirport.save` | 已走 key | 保存机场套餐 | 文字 | [charter-airport-copy.ts:54](../../apps/web/src/lib/charter-airport-copy.ts#L54) |
-| `tenant.charterAirport.saved` | 已走 key | 机场套餐已保存 | 文字 | [charter-airport-copy.ts:55](../../apps/web/src/lib/charter-airport-copy.ts#L55) |
-| `tenant.charterAirport.unsaved` | 已走 key | 机场套餐有未保存的修改 | 文字 | [charter-airport-copy.ts:56](../../apps/web/src/lib/charter-airport-copy.ts#L56) |
-| `tenant.charterAirport.empty` | 已走 key | 还没有绑定机场 | 空状态 | [charter-airport-copy.ts:57](../../apps/web/src/lib/charter-airport-copy.ts#L57) |
-| `tenant.charterAirport.ineffective` | 已走 key | 机场区域或机场已停用，报价时这条不生效 | 文字 | [charter-airport-copy.ts:58](../../apps/web/src/lib/charter-airport-copy.ts#L58) |
-| `tenant.charterAirport.loadFailed` | 已走 key | 机场套餐没有加载出来 | 提示 | [charter-airport-copy.ts:59](../../apps/web/src/lib/charter-airport-copy.ts#L59) |
-| `tenant.charterAirport.retry` | 已走 key | 重试 | 文字 | [charter-airport-copy.ts:60](../../apps/web/src/lib/charter-airport-copy.ts#L60) |
-| `tenant.charterAirport.reload` | 已走 key | 重新读取 | 文字 | [charter-airport-copy.ts:61](../../apps/web/src/lib/charter-airport-copy.ts#L61) |
-| `tenant.charterAirport.required.airport` | 已走 key | 请选择机场 | 文字 | [charter-airport-copy.ts:62](../../apps/web/src/lib/charter-airport-copy.ts#L62) |
-| `tenant.charterAirport.required.area` | 已走 key | 请选择机场区域 | 文字 | [charter-airport-copy.ts:63](../../apps/web/src/lib/charter-airport-copy.ts#L63) |
-| `tenant.charterAirport.shortNameTooLong` | 已走 key | 中文简称最多 {max} 字 | 文字 | [charter-airport-copy.ts:64](../../apps/web/src/lib/charter-airport-copy.ts#L64) |
-| `tenant.charterAirport.tooMany` | 已走 key | 一个场景最多绑 {max} 个机场 | 文字 | [charter-airport-copy.ts:65](../../apps/web/src/lib/charter-airport-copy.ts#L65) |
-| `tenant.charterAirport.duplicateAirport` | 已走 key | 同一场景里这个机场绑了两次 | 文字 | [charter-airport-copy.ts:66](../../apps/web/src/lib/charter-airport-copy.ts#L66) |
-| `tenant.charterAirport.duplicateArea` | 已走 key | 同一场景里一个机场区域只能绑一个机场 | 文字 | [charter-airport-copy.ts:67](../../apps/web/src/lib/charter-airport-copy.ts#L67) |
-| `tenant.charterAirport.notSaved` | 已走 key | 没有保存。 | 文字 | [charter-airport-copy.ts:68](../../apps/web/src/lib/charter-airport-copy.ts#L68) |
-| `tenant.charterAirport.fixBelow` | 已走 key | 有 {count} 处要改，见下面标红的地方。 | 文字 | [charter-airport-copy.ts:69](../../apps/web/src/lib/charter-airport-copy.ts#L69) |
-| `tenant.charterAirport.versionConflict` | 已走 key | 别人刚改过这个商品，请点「重新读取」后再保存。 | 文字 | [charter-airport-copy.ts:70](../../apps/web/src/lib/charter-airport-copy.ts#L70) |
-| `tenant.charterAirport.pricesExist` | 已走 key | 解绑的机场还有机场套餐价，请先在价格页删掉这些机场的机场套餐价，再解绑。 | 文字 | [charter-airport-copy.ts:71](../../apps/web/src/lib/charter-airport-copy.ts#L71) |
-| `tenant.charterAirport.layoutNotMigrated` | 已走 key | 这个商品还没有迁移到三层区域，不能设机场套餐。 | 文字 | [charter-airport-copy.ts:72](../../apps/web/src/lib/charter-airport-copy.ts#L72) |
-| `tenant.charterAirport.platformEmpty` | 已走 key | 没有绑定机场 | 空状态 | [charter-airport-copy.ts:73](../../apps/web/src/lib/charter-airport-copy.ts#L73) |
-| `tenant.charterAirport.prices.title` | 已走 key | 机场套餐价 | 标题 | [charter-airport-copy.ts:75](../../apps/web/src/lib/charter-airport-copy.ts#L75) |
-| `tenant.charterAirport.prices.lead` | 已走 key | 按场景 × 机场 × 车型组填，列是套餐时长。填了的格是单独价：替换普通套餐价，免掉这一端的上 / 下车加价；空格 = 继承（普通套餐价 + 这一端的加价），灰字是继承后的价。单独价高于继承价的格标黄。含公里、超公里、超时单价不填 = 同普通套餐。 | 说明 | [charter-airport-copy.ts:76](../../apps/web/src/lib/charter-airport-copy.ts#L76) |
-| `tenant.charterAirport.prices.import` | 已走 key | 也可以用价格表导入：「机场场景」一列填「机场开始 / 机场结束」的行就是机场套餐价。 | 文字 | [charter-airport-copy.ts:77](../../apps/web/src/lib/charter-airport-copy.ts#L77) |
-| `tenant.charterAirport.prices.noBindings` | 已走 key | 还没有绑定机场。先在「① 基础信息」的「机场套餐」里绑定机场，再回来填机场套餐价。 | 文字 | [charter-airport-copy.ts:78](../../apps/web/src/lib/charter-airport-copy.ts#L78) |
-| `tenant.charterAirport.prices.noPackages` | 已走 key | 还没有套餐时长：先在上面「套餐价」里加套餐。 | 文字 | [charter-airport-copy.ts:79](../../apps/web/src/lib/charter-airport-copy.ts#L79) |
-| `tenant.charterAirport.prices.loadFailed` | 已走 key | 机场套餐价要用的机场绑定没有加载出来 | 提示 | [charter-airport-copy.ts:80](../../apps/web/src/lib/charter-airport-copy.ts#L80) |
-| `tenant.charterAirport.prices.groupHeader` | 已走 key | 车型组 | 文字 | [charter-airport-copy.ts:81](../../apps/web/src/lib/charter-airport-copy.ts#L81) |
-| `tenant.charterAirport.prices.hoursHeader` | 已走 key | {hours} 小时（{currency}） | 文字 | [charter-airport-copy.ts:82](../../apps/web/src/lib/charter-airport-copy.ts#L82) |
-| `tenant.charterAirport.prices.rowLabel` | 已走 key | {title} · {scenario} · {airport} · {group} · {hours} 小时 | 名称 | [charter-airport-copy.ts:83](../../apps/web/src/lib/charter-airport-copy.ts#L83) |
-| `tenant.charterAirport.prices.groupRow` | 已走 key | {scenario} · {airport}（机场区域：{area}） | 文字 | [charter-airport-copy.ts:84](../../apps/web/src/lib/charter-airport-copy.ts#L84) |
-| `tenant.charterAirport.prices.cellLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的单独价 | 名称 | [charter-airport-copy.ts:85](../../apps/web/src/lib/charter-airport-copy.ts#L85) |
-| `tenant.charterAirport.prices.unitLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的{field} | 名称 | [charter-airport-copy.ts:86](../../apps/web/src/lib/charter-airport-copy.ts#L86) |
-| `tenant.charterAirport.prices.inherit` | 已走 key | 继承：{parts} | 文字 | [charter-airport-copy.ts:87](../../apps/web/src/lib/charter-airport-copy.ts#L87) |
-| `tenant.charterAirport.prices.inheritTotal` | 已走 key | 继承 {amount} | 文字 | [charter-airport-copy.ts:88](../../apps/web/src/lib/charter-airport-copy.ts#L88) |
-| `tenant.charterAirport.prices.part.normal` | 已走 key | 普通 {amount} | 文字 | [charter-airport-copy.ts:89](../../apps/web/src/lib/charter-airport-copy.ts#L89) |
-| `tenant.charterAirport.prices.part.pickup` | 已走 key | 上车加价 {amount} | 文字 | [charter-airport-copy.ts:90](../../apps/web/src/lib/charter-airport-copy.ts#L90) |
-| `tenant.charterAirport.prices.part.dropoff` | 已走 key | 下车加价 {amount} | 文字 | [charter-airport-copy.ts:91](../../apps/web/src/lib/charter-airport-copy.ts#L91) |
-| `tenant.charterAirport.prices.inheritUnknown` | 已走 key | 继承：{reason} | 文字 | [charter-airport-copy.ts:92](../../apps/web/src/lib/charter-airport-copy.ts#L92) |
-| `tenant.charterAirport.prices.reason.noNormal` | 已走 key | 这个时长没有普通套餐价，空着报不出 | 文字 | [charter-airport-copy.ts:93](../../apps/web/src/lib/charter-airport-copy.ts#L93) |
-| `tenant.charterAirport.prices.reason.noLocation` | 已走 key | 机场位置或区域图形没有取到，算不出继承价 | 文字 | [charter-airport-copy.ts:94](../../apps/web/src/lib/charter-airport-copy.ts#L94) |
-| `tenant.charterAirport.prices.reason.noSurcharge` | 已走 key | 这一端没有能用的上 / 下车加价，空着报不出 | 文字 | [charter-airport-copy.ts:95](../../apps/web/src/lib/charter-airport-copy.ts#L95) |
-| `tenant.charterAirport.prices.higher` | 已走 key | 高于继承价 {amount} | 文字 | [charter-airport-copy.ts:96](../../apps/web/src/lib/charter-airport-copy.ts#L96) |
-| `tenant.charterAirport.prices.units` | 已走 key | 单价 | 文字 | [charter-airport-copy.ts:97](../../apps/web/src/lib/charter-airport-copy.ts#L97) |
-| `tenant.charterAirport.prices.unitsOpen` | 已走 key | 展开单价：{label} | 文字 | [charter-airport-copy.ts:98](../../apps/web/src/lib/charter-airport-copy.ts#L98) |
-| `tenant.charterAirport.prices.unitsHint` | 已走 key | 不填 = 同普通套餐 | 说明 | [charter-airport-copy.ts:99](../../apps/web/src/lib/charter-airport-copy.ts#L99) |
-| `tenant.charterAirport.prices.field.price` | 已走 key | 单独价 | 文字 | [charter-airport-copy.ts:100](../../apps/web/src/lib/charter-airport-copy.ts#L100) |
-| `tenant.charterAirport.prices.field.km` | 已走 key | 含公里 | 文字 | [charter-airport-copy.ts:101](../../apps/web/src/lib/charter-airport-copy.ts#L101) |
-| `tenant.charterAirport.prices.field.overKm` | 已走 key | 超公里每公里 | 文字 | [charter-airport-copy.ts:102](../../apps/web/src/lib/charter-airport-copy.ts#L102) |
-| `tenant.charterAirport.prices.field.overtime` | 已走 key | 超时每小时 | 文字 | [charter-airport-copy.ts:103](../../apps/web/src/lib/charter-airport-copy.ts#L103) |
-| `tenant.charterAirport.prices.priceRequired` | 已走 key | 填了单价就要填单独价（单价只在单独定价时有用） | 提示 | [charter-airport-copy.ts:104](../../apps/web/src/lib/charter-airport-copy.ts#L104) |
-| `tenant.charterAirport.prices.kmInvalid` | 已走 key | 含公里请填 1–{max} 的整数 | 提示 | [charter-airport-copy.ts:105](../../apps/web/src/lib/charter-airport-copy.ts#L105) |
-| `tenant.charterAirport.prices.otherSegments` | 已走 key | 另有 {count} 段其他日期的价格，用价格表导入导出修改 | 文字 | [charter-airport-copy.ts:106](../../apps/web/src/lib/charter-airport-copy.ts#L106) |
-| `tenant.charterAirport.prices.unsaved` | 已走 key | 改过，未保存 | 文字 | [charter-airport-copy.ts:107](../../apps/web/src/lib/charter-airport-copy.ts#L107) |
-| `tenant.charterAirport.prices.deleted` | 已走 key | 将删除，改回继承 | 文字 | [charter-airport-copy.ts:108](../../apps/web/src/lib/charter-airport-copy.ts#L108) |
-| `tenant.charterAirport.prices.enabled` | 已走 key | 启用 | 文字 | [charter-airport-copy.ts:109](../../apps/web/src/lib/charter-airport-copy.ts#L109) |
-| `tenant.charterAirport.prices.disabled` | 已走 key | 已停用 | 文字 | [charter-airport-copy.ts:110](../../apps/web/src/lib/charter-airport-copy.ts#L110) |
-| `tenant.charterAirport.prices.upcoming` | 已走 key | {date} 起生效 | 文字 | [charter-airport-copy.ts:111](../../apps/web/src/lib/charter-airport-copy.ts#L111) |
-| `tenant.charterAirport.prices.expired` | 已走 key | 已过期 | 文字 | [charter-airport-copy.ts:112](../../apps/web/src/lib/charter-airport-copy.ts#L112) |
-| `tenant.charterAirport.prices.expiring` | 已走 key | {date} 到期 | 文字 | [charter-airport-copy.ts:113](../../apps/web/src/lib/charter-airport-copy.ts#L113) |
-| `tenant.charterAirport.prices.overlap` | 已走 key | 和这一格别的日期的价格重叠 | 文字 | [charter-airport-copy.ts:114](../../apps/web/src/lib/charter-airport-copy.ts#L114) |
-| `tenant.charterAirport.prices.ineffective` | 已走 key | 绑定已停用，报价时不生效 | 文字 | [charter-airport-copy.ts:115](../../apps/web/src/lib/charter-airport-copy.ts#L115) |
+| `charter.scenario.airportStart` | 已走 key | {airport}接机 + {hours} 小时包车 | 文字 | [charter-airport-copy.ts:10](../../apps/web/src/lib/charter-airport-copy.ts#L10) |
+| `charter.scenario.airportEnd` | 已走 key | {hours} 小时包车 + {airport}送机 | 文字 | [charter-airport-copy.ts:11](../../apps/web/src/lib/charter-airport-copy.ts#L11) |
+| `book.charter.quickAirportStart` | 已走 key | 机场接机开始 | 文字 | [charter-airport-copy.ts:12](../../apps/web/src/lib/charter-airport-copy.ts#L12) |
+| `book.charter.quickAirportEnd` | 已走 key | 机场送机结束 | 文字 | [charter-airport-copy.ts:13](../../apps/web/src/lib/charter-airport-copy.ts#L13) |
+| `book.charter.searchAirportHint` | 已走 key | 在上面的「{label}」里输入机场名称或地址（任何语言都可以，如 成田机场、Narita Airport、羽田第 3 ターミナル），选中后自动识别机场和航站楼 | 说明 | [charter-airport-copy.ts:14](../../apps/web/src/lib/charter-airport-copy.ts#L14) |
+| `book.charter.matchingAirport` | 已走 key | 正在识别机场… | 文字 | [charter-airport-copy.ts:15](../../apps/web/src/lib/charter-airport-copy.ts#L15) |
+| `book.charter.recognized` | 已走 key | 已识别：{place} | 文字 | [charter-airport-copy.ts:16](../../apps/web/src/lib/charter-airport-copy.ts#L16) |
+| `book.charter.noAirport` | 已走 key | 没有认出这是哪个机场。可以照常询价（价格按这个地点算），也可以换一个地点 | 文字 | [charter-airport-copy.ts:17](../../apps/web/src/lib/charter-airport-copy.ts#L17) |
+| `book.charter.matchFailed` | 已走 key | 机场识别暂时用不了，可以照常询价（价格按这个地点算） | 提示 | [charter-airport-copy.ts:18](../../apps/web/src/lib/charter-airport-copy.ts#L18) |
+| `book.charter.anyTerminal` | 已走 key | 不指定航站楼 | 文字 | [charter-airport-copy.ts:19](../../apps/web/src/lib/charter-airport-copy.ts#L19) |
+| `book.charter.terminalOptional` | 已走 key | 航站楼，选填 | 文字 | [charter-airport-copy.ts:20](../../apps/web/src/lib/charter-airport-copy.ts#L20) |
+| `book.charter.terminalFreeHint` | 已走 key | 这个机场没有登记航站楼，知道的话写上（如 第 1 航站楼），不知道可以空着 | 说明 | [charter-airport-copy.ts:21](../../apps/web/src/lib/charter-airport-copy.ts#L21) |
+| `book.charter.terminalFromName` | 已走 key | 已按选中地点的名称填上航站楼，不对可以改 | 名称 | [charter-airport-copy.ts:22](../../apps/web/src/lib/charter-airport-copy.ts#L22) |
+| `book.charter.quickExit` | 已走 key | 改填其他地点 | 文字 | [charter-airport-copy.ts:23](../../apps/web/src/lib/charter-airport-copy.ts#L23) |
+| `book.notes.flightHint` | 已走 key | 如需司机知道航班号，请填在这里 | 说明 | [charter-airport-copy.ts:24](../../apps/web/src/lib/charter-airport-copy.ts#L24) |
+| `book.charter.airportTimingHint` | 已走 key | 包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服 | 说明 | [charter-airport-copy.ts:25](../../apps/web/src/lib/charter-airport-copy.ts#L25) |
+| `order.charterScenario.airportStart` | 已走 key | {airport}接机 | 文字 | [charter-airport-copy.ts:26](../../apps/web/src/lib/charter-airport-copy.ts#L26) |
+| `order.charterScenario.airportEnd` | 已走 key | {airport}送机 | 文字 | [charter-airport-copy.ts:27](../../apps/web/src/lib/charter-airport-copy.ts#L27) |
+| `order.charterScenario.own` | 已走 key | 单独定价，已含{end}加价 | 文字 | [charter-airport-copy.ts:28](../../apps/web/src/lib/charter-airport-copy.ts#L28) |
+| `order.charterScenario.inherit` | 已走 key | 继承普通套餐价 | 文字 | [charter-airport-copy.ts:29](../../apps/web/src/lib/charter-airport-copy.ts#L29) |
+| `order.charterScenario.line` | 已走 key | 机场套餐：{what}（{how}） | 文字 | [charter-airport-copy.ts:30](../../apps/web/src/lib/charter-airport-copy.ts#L30) |
+| `order.charterScenario.endPickup` | 已走 key | 上车 | 文字 | [charter-airport-copy.ts:31](../../apps/web/src/lib/charter-airport-copy.ts#L31) |
+| `order.charterScenario.endDropoff` | 已走 key | 下车 | 文字 | [charter-airport-copy.ts:32](../../apps/web/src/lib/charter-airport-copy.ts#L32) |
+| `order.charterScenario.included` | 已走 key | 含在机场套餐里，不另加 | 文字 | [charter-airport-copy.ts:33](../../apps/web/src/lib/charter-airport-copy.ts#L33) |
+| `tenant.charterAirport.title` | 已走 key | 机场套餐 | 标题 | [charter-airport-copy.ts:35](../../apps/web/src/lib/charter-airport-copy.ts#L35) |
+| `tenant.charterAirport.lead` | 已走 key | 上车点在这里绑定的机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；价格页第四张表「机场套餐价」可以按机场单独定价。机场区域只用来判断上下车点在不在机场，要整块落在本商品的服务区域或上下车加价区域里。 | 说明 | [charter-airport-copy.ts:36](../../apps/web/src/lib/charter-airport-copy.ts#L36) |
+| `tenant.charterAirport.leadPlatform` | 已走 key | 上车点在这些机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；机场套餐价见价格页第四张表。 | 说明 | [charter-airport-copy.ts:37](../../apps/web/src/lib/charter-airport-copy.ts#L37) |
+| `tenant.charterAirport.notMigrated` | 已走 key | 迁移三层区域后可用 | 文字 | [charter-airport-copy.ts:38](../../apps/web/src/lib/charter-airport-copy.ts#L38) |
+| `tenant.charterAirport.group.airportStart` | 已走 key | 机场开始（机场接机开始） | 文字 | [charter-airport-copy.ts:39](../../apps/web/src/lib/charter-airport-copy.ts#L39) |
+| `tenant.charterAirport.group.airportEnd` | 已走 key | 机场结束（机场送机结束） | 文字 | [charter-airport-copy.ts:40](../../apps/web/src/lib/charter-airport-copy.ts#L40) |
+| `tenant.charterAirport.scenario` | 已走 key | 场景 | 文字 | [charter-airport-copy.ts:41](../../apps/web/src/lib/charter-airport-copy.ts#L41) |
+| `tenant.charterAirport.status` | 已走 key | 状态 | 文字 | [charter-airport-copy.ts:42](../../apps/web/src/lib/charter-airport-copy.ts#L42) |
+| `tenant.charterAirport.scenario.airportStart` | 已走 key | 机场开始 | 文字 | [charter-airport-copy.ts:43](../../apps/web/src/lib/charter-airport-copy.ts#L43) |
+| `tenant.charterAirport.scenario.airportEnd` | 已走 key | 机场结束 | 文字 | [charter-airport-copy.ts:44](../../apps/web/src/lib/charter-airport-copy.ts#L44) |
+| `tenant.charterAirport.airport` | 已走 key | 机场 | 文字 | [charter-airport-copy.ts:45](../../apps/web/src/lib/charter-airport-copy.ts#L45) |
+| `tenant.charterAirport.area` | 已走 key | 机场区域 | 文字 | [charter-airport-copy.ts:46](../../apps/web/src/lib/charter-airport-copy.ts#L46) |
+| `tenant.charterAirport.shortName` | 已走 key | 中文简称（选填） | 名称 | [charter-airport-copy.ts:47](../../apps/web/src/lib/charter-airport-copy.ts#L47) |
+| `tenant.charterAirport.shortNameHint` | 已走 key | 前台名称里的机场名，如「成田机场」；不填用主数据的中文名，最多 {max} 字 | 说明 | [charter-airport-copy.ts:48](../../apps/web/src/lib/charter-airport-copy.ts#L48) |
+| `tenant.charterAirport.pickAirport` | 已走 key | 选择机场 | 文字 | [charter-airport-copy.ts:49](../../apps/web/src/lib/charter-airport-copy.ts#L49) |
+| `tenant.charterAirport.pickArea` | 已走 key | 选择机场区域 | 文字 | [charter-airport-copy.ts:50](../../apps/web/src/lib/charter-airport-copy.ts#L50) |
+| `tenant.charterAirport.disabledOption` | 已走 key | {name}（已停用） | 文字 | [charter-airport-copy.ts:51](../../apps/web/src/lib/charter-airport-copy.ts#L51) |
+| `tenant.charterAirport.add` | 已走 key | 添加机场 | 文字 | [charter-airport-copy.ts:52](../../apps/web/src/lib/charter-airport-copy.ts#L52) |
+| `tenant.charterAirport.remove` | 已走 key | 删除 | 文字 | [charter-airport-copy.ts:53](../../apps/web/src/lib/charter-airport-copy.ts#L53) |
+| `tenant.charterAirport.removeLabel` | 已走 key | 删除{group}第 {index} 个机场 | 名称 | [charter-airport-copy.ts:54](../../apps/web/src/lib/charter-airport-copy.ts#L54) |
+| `tenant.charterAirport.rowLabel` | 已走 key | {group}第 {index} 个机场的{field} | 名称 | [charter-airport-copy.ts:55](../../apps/web/src/lib/charter-airport-copy.ts#L55) |
+| `tenant.charterAirport.save` | 已走 key | 保存机场套餐 | 文字 | [charter-airport-copy.ts:56](../../apps/web/src/lib/charter-airport-copy.ts#L56) |
+| `tenant.charterAirport.saved` | 已走 key | 机场套餐已保存 | 文字 | [charter-airport-copy.ts:57](../../apps/web/src/lib/charter-airport-copy.ts#L57) |
+| `tenant.charterAirport.unsaved` | 已走 key | 机场套餐有未保存的修改 | 文字 | [charter-airport-copy.ts:58](../../apps/web/src/lib/charter-airport-copy.ts#L58) |
+| `tenant.charterAirport.empty` | 已走 key | 还没有绑定机场 | 空状态 | [charter-airport-copy.ts:59](../../apps/web/src/lib/charter-airport-copy.ts#L59) |
+| `tenant.charterAirport.ineffective` | 已走 key | 机场区域或机场已停用，报价时这条不生效 | 文字 | [charter-airport-copy.ts:60](../../apps/web/src/lib/charter-airport-copy.ts#L60) |
+| `tenant.charterAirport.loadFailed` | 已走 key | 机场套餐没有加载出来 | 提示 | [charter-airport-copy.ts:61](../../apps/web/src/lib/charter-airport-copy.ts#L61) |
+| `tenant.charterAirport.retry` | 已走 key | 重试 | 文字 | [charter-airport-copy.ts:62](../../apps/web/src/lib/charter-airport-copy.ts#L62) |
+| `tenant.charterAirport.reload` | 已走 key | 重新读取 | 文字 | [charter-airport-copy.ts:63](../../apps/web/src/lib/charter-airport-copy.ts#L63) |
+| `tenant.charterAirport.required.airport` | 已走 key | 请选择机场 | 文字 | [charter-airport-copy.ts:64](../../apps/web/src/lib/charter-airport-copy.ts#L64) |
+| `tenant.charterAirport.required.area` | 已走 key | 请选择机场区域 | 文字 | [charter-airport-copy.ts:65](../../apps/web/src/lib/charter-airport-copy.ts#L65) |
+| `tenant.charterAirport.shortNameTooLong` | 已走 key | 中文简称最多 {max} 字 | 文字 | [charter-airport-copy.ts:66](../../apps/web/src/lib/charter-airport-copy.ts#L66) |
+| `tenant.charterAirport.tooMany` | 已走 key | 一个场景最多绑 {max} 个机场 | 文字 | [charter-airport-copy.ts:67](../../apps/web/src/lib/charter-airport-copy.ts#L67) |
+| `tenant.charterAirport.duplicateAirport` | 已走 key | 同一场景里这个机场绑了两次 | 文字 | [charter-airport-copy.ts:68](../../apps/web/src/lib/charter-airport-copy.ts#L68) |
+| `tenant.charterAirport.duplicateArea` | 已走 key | 同一场景里一个机场区域只能绑一个机场 | 文字 | [charter-airport-copy.ts:69](../../apps/web/src/lib/charter-airport-copy.ts#L69) |
+| `tenant.charterAirport.notSaved` | 已走 key | 没有保存。 | 文字 | [charter-airport-copy.ts:70](../../apps/web/src/lib/charter-airport-copy.ts#L70) |
+| `tenant.charterAirport.fixBelow` | 已走 key | 有 {count} 处要改，见下面标红的地方。 | 文字 | [charter-airport-copy.ts:71](../../apps/web/src/lib/charter-airport-copy.ts#L71) |
+| `tenant.charterAirport.versionConflict` | 已走 key | 别人刚改过这个商品，请点「重新读取」后再保存。 | 文字 | [charter-airport-copy.ts:72](../../apps/web/src/lib/charter-airport-copy.ts#L72) |
+| `tenant.charterAirport.pricesExist` | 已走 key | 解绑的机场还有机场套餐价，请先在价格页删掉这些机场的机场套餐价，再解绑。 | 文字 | [charter-airport-copy.ts:73](../../apps/web/src/lib/charter-airport-copy.ts#L73) |
+| `tenant.charterAirport.layoutNotMigrated` | 已走 key | 这个商品还没有迁移到三层区域，不能设机场套餐。 | 文字 | [charter-airport-copy.ts:74](../../apps/web/src/lib/charter-airport-copy.ts#L74) |
+| `tenant.charterAirport.platformEmpty` | 已走 key | 没有绑定机场 | 空状态 | [charter-airport-copy.ts:75](../../apps/web/src/lib/charter-airport-copy.ts#L75) |
+| `tenant.charterAirport.prices.title` | 已走 key | 机场套餐价 | 标题 | [charter-airport-copy.ts:77](../../apps/web/src/lib/charter-airport-copy.ts#L77) |
+| `tenant.charterAirport.prices.lead` | 已走 key | 按场景 × 机场 × 车型组填，列是套餐时长。填了的格是单独价：替换普通套餐价，免掉这一端的上 / 下车加价；空格 = 继承（普通套餐价 + 这一端的加价），灰字是继承后的价。单独价高于继承价的格标黄。含公里、超公里、超时单价不填 = 同普通套餐。 | 说明 | [charter-airport-copy.ts:78](../../apps/web/src/lib/charter-airport-copy.ts#L78) |
+| `tenant.charterAirport.prices.import` | 已走 key | 也可以用价格表导入：「机场场景」一列填「机场开始 / 机场结束」的行就是机场套餐价。 | 文字 | [charter-airport-copy.ts:79](../../apps/web/src/lib/charter-airport-copy.ts#L79) |
+| `tenant.charterAirport.prices.noBindings` | 已走 key | 还没有绑定机场。先在「① 基础信息」的「机场套餐」里绑定机场，再回来填机场套餐价。 | 文字 | [charter-airport-copy.ts:80](../../apps/web/src/lib/charter-airport-copy.ts#L80) |
+| `tenant.charterAirport.prices.noPackages` | 已走 key | 还没有套餐时长：先在上面「套餐价」里加套餐。 | 文字 | [charter-airport-copy.ts:81](../../apps/web/src/lib/charter-airport-copy.ts#L81) |
+| `tenant.charterAirport.prices.loadFailed` | 已走 key | 机场套餐价要用的机场绑定没有加载出来 | 提示 | [charter-airport-copy.ts:82](../../apps/web/src/lib/charter-airport-copy.ts#L82) |
+| `tenant.charterAirport.prices.groupHeader` | 已走 key | 车型组 | 文字 | [charter-airport-copy.ts:83](../../apps/web/src/lib/charter-airport-copy.ts#L83) |
+| `tenant.charterAirport.prices.hoursHeader` | 已走 key | {hours} 小时（{currency}） | 文字 | [charter-airport-copy.ts:84](../../apps/web/src/lib/charter-airport-copy.ts#L84) |
+| `tenant.charterAirport.prices.rowLabel` | 已走 key | {title} · {scenario} · {airport} · {group} · {hours} 小时 | 名称 | [charter-airport-copy.ts:85](../../apps/web/src/lib/charter-airport-copy.ts#L85) |
+| `tenant.charterAirport.prices.groupRow` | 已走 key | {scenario} · {airport}（机场区域：{area}） | 文字 | [charter-airport-copy.ts:86](../../apps/web/src/lib/charter-airport-copy.ts#L86) |
+| `tenant.charterAirport.prices.cellLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的单独价 | 名称 | [charter-airport-copy.ts:87](../../apps/web/src/lib/charter-airport-copy.ts#L87) |
+| `tenant.charterAirport.prices.unitLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的{field} | 名称 | [charter-airport-copy.ts:88](../../apps/web/src/lib/charter-airport-copy.ts#L88) |
+| `tenant.charterAirport.prices.inherit` | 已走 key | 继承：{parts} | 文字 | [charter-airport-copy.ts:89](../../apps/web/src/lib/charter-airport-copy.ts#L89) |
+| `tenant.charterAirport.prices.inheritTotal` | 已走 key | 继承 {amount} | 文字 | [charter-airport-copy.ts:90](../../apps/web/src/lib/charter-airport-copy.ts#L90) |
+| `tenant.charterAirport.prices.part.normal` | 已走 key | 普通 {amount} | 文字 | [charter-airport-copy.ts:91](../../apps/web/src/lib/charter-airport-copy.ts#L91) |
+| `tenant.charterAirport.prices.part.pickup` | 已走 key | 上车加价 {amount} | 文字 | [charter-airport-copy.ts:92](../../apps/web/src/lib/charter-airport-copy.ts#L92) |
+| `tenant.charterAirport.prices.part.dropoff` | 已走 key | 下车加价 {amount} | 文字 | [charter-airport-copy.ts:93](../../apps/web/src/lib/charter-airport-copy.ts#L93) |
+| `tenant.charterAirport.prices.inheritUnknown` | 已走 key | 继承：{reason} | 文字 | [charter-airport-copy.ts:94](../../apps/web/src/lib/charter-airport-copy.ts#L94) |
+| `tenant.charterAirport.prices.reason.noNormal` | 已走 key | 这个时长没有普通套餐价，空着报不出 | 文字 | [charter-airport-copy.ts:95](../../apps/web/src/lib/charter-airport-copy.ts#L95) |
+| `tenant.charterAirport.prices.reason.noLocation` | 已走 key | 机场位置或区域图形没有取到，算不出继承价 | 文字 | [charter-airport-copy.ts:96](../../apps/web/src/lib/charter-airport-copy.ts#L96) |
+| `tenant.charterAirport.prices.reason.noSurcharge` | 已走 key | 这一端没有能用的上 / 下车加价，空着报不出 | 文字 | [charter-airport-copy.ts:97](../../apps/web/src/lib/charter-airport-copy.ts#L97) |
+| `tenant.charterAirport.prices.higher` | 已走 key | 高于继承价 {amount} | 文字 | [charter-airport-copy.ts:98](../../apps/web/src/lib/charter-airport-copy.ts#L98) |
+| `tenant.charterAirport.prices.units` | 已走 key | 单价 | 文字 | [charter-airport-copy.ts:99](../../apps/web/src/lib/charter-airport-copy.ts#L99) |
+| `tenant.charterAirport.prices.unitsOpen` | 已走 key | 展开单价：{label} | 文字 | [charter-airport-copy.ts:100](../../apps/web/src/lib/charter-airport-copy.ts#L100) |
+| `tenant.charterAirport.prices.unitsHint` | 已走 key | 不填 = 同普通套餐 | 说明 | [charter-airport-copy.ts:101](../../apps/web/src/lib/charter-airport-copy.ts#L101) |
+| `tenant.charterAirport.prices.field.price` | 已走 key | 单独价 | 文字 | [charter-airport-copy.ts:102](../../apps/web/src/lib/charter-airport-copy.ts#L102) |
+| `tenant.charterAirport.prices.field.km` | 已走 key | 含公里 | 文字 | [charter-airport-copy.ts:103](../../apps/web/src/lib/charter-airport-copy.ts#L103) |
+| `tenant.charterAirport.prices.field.overKm` | 已走 key | 超公里每公里 | 文字 | [charter-airport-copy.ts:104](../../apps/web/src/lib/charter-airport-copy.ts#L104) |
+| `tenant.charterAirport.prices.field.overtime` | 已走 key | 超时每小时 | 文字 | [charter-airport-copy.ts:105](../../apps/web/src/lib/charter-airport-copy.ts#L105) |
+| `tenant.charterAirport.prices.priceRequired` | 已走 key | 填了单价就要填单独价（单价只在单独定价时有用） | 提示 | [charter-airport-copy.ts:106](../../apps/web/src/lib/charter-airport-copy.ts#L106) |
+| `tenant.charterAirport.prices.kmInvalid` | 已走 key | 含公里请填 1–{max} 的整数 | 提示 | [charter-airport-copy.ts:107](../../apps/web/src/lib/charter-airport-copy.ts#L107) |
+| `tenant.charterAirport.prices.otherSegments` | 已走 key | 另有 {count} 段其他日期的价格，用价格表导入导出修改 | 文字 | [charter-airport-copy.ts:108](../../apps/web/src/lib/charter-airport-copy.ts#L108) |
+| `tenant.charterAirport.prices.unsaved` | 已走 key | 改过，未保存 | 文字 | [charter-airport-copy.ts:109](../../apps/web/src/lib/charter-airport-copy.ts#L109) |
+| `tenant.charterAirport.prices.deleted` | 已走 key | 将删除，改回继承 | 文字 | [charter-airport-copy.ts:110](../../apps/web/src/lib/charter-airport-copy.ts#L110) |
+| `tenant.charterAirport.prices.enabled` | 已走 key | 启用 | 文字 | [charter-airport-copy.ts:111](../../apps/web/src/lib/charter-airport-copy.ts#L111) |
+| `tenant.charterAirport.prices.disabled` | 已走 key | 已停用 | 文字 | [charter-airport-copy.ts:112](../../apps/web/src/lib/charter-airport-copy.ts#L112) |
+| `tenant.charterAirport.prices.upcoming` | 已走 key | {date} 起生效 | 文字 | [charter-airport-copy.ts:113](../../apps/web/src/lib/charter-airport-copy.ts#L113) |
+| `tenant.charterAirport.prices.expired` | 已走 key | 已过期 | 文字 | [charter-airport-copy.ts:114](../../apps/web/src/lib/charter-airport-copy.ts#L114) |
+| `tenant.charterAirport.prices.expiring` | 已走 key | {date} 到期 | 文字 | [charter-airport-copy.ts:115](../../apps/web/src/lib/charter-airport-copy.ts#L115) |
+| `tenant.charterAirport.prices.overlap` | 已走 key | 和这一格别的日期的价格重叠 | 文字 | [charter-airport-copy.ts:116](../../apps/web/src/lib/charter-airport-copy.ts#L116) |
+| `tenant.charterAirport.prices.ineffective` | 已走 key | 绑定已停用，报价时不生效 | 文字 | [charter-airport-copy.ts:117](../../apps/web/src/lib/charter-airport-copy.ts#L117) |
 
 ## 包车经停点和按行程计价（charter-itinerary.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/charter-itinerary.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `charter-itinerary.effb082f` | 写死 | 价格按您填的经停点计算；当天临时去其他区域或超出预计可能会加收。 | 说明 | [charter-itinerary.ts:36](../../apps/web/src/lib/charter-itinerary.ts#L36) |
-| `charter-itinerary.2c71536f` | 写死 | {rest} 分钟 | 文字 | [charter-itinerary.ts:64](../../apps/web/src/lib/charter-itinerary.ts#L64)、84 行 |
-| `charter-itinerary.0b85d658` | 写死 | {hours} 小时 | 文字 | [charter-itinerary.ts:65](../../apps/web/src/lib/charter-itinerary.ts#L65)、85 行 |
-| `charter-itinerary.df5e171b` | 写死 | {hours} 小时 {rest} 分钟 | 文字 | [charter-itinerary.ts:65](../../apps/web/src/lib/charter-itinerary.ts#L65) |
-| `charter-itinerary.6374708f` | 写死 | （含缓冲） | 文字 | [charter-itinerary.ts:76](../../apps/web/src/lib/charter-itinerary.ts#L76) |
-| `charter-itinerary.e57ebd8b` | 写死 | 预计用时 {…}{…} | 文字 | [charter-itinerary.ts:76](../../apps/web/src/lib/charter-itinerary.ts#L76) |
-| `charter-itinerary.2fbf6dd9` | 写死 | {text}，超过套餐时长，超出部分服务后按实际收取 | 文字 | [charter-itinerary.ts:77](../../apps/web/src/lib/charter-itinerary.ts#L77) |
-| `charter-itinerary.011f3ac7` | 写死 | {hours} 小时 {rest} 分 | 文字 | [charter-itinerary.ts:85](../../apps/web/src/lib/charter-itinerary.ts#L85) |
-| `charter-itinerary.3eebbf4b` | 写死 | 请选择第 {…} 个经停点，或删除这一行 | 文字 | [charter-itinerary.ts:95](../../apps/web/src/lib/charter-itinerary.ts#L95) |
-| `charter-itinerary.5ba33dd8` | 写死 | 请选择停留时长 | 文字 | [charter-itinerary.ts:96](../../apps/web/src/lib/charter-itinerary.ts#L96) |
-| `charter-itinerary.af61e6aa` | 写死 | 自动（{own} 小时） | 名称 | [charter-itinerary.ts:158](../../apps/web/src/lib/charter-itinerary.ts#L158) |
-| `charter-itinerary.8c68105d` | 写死 | 自动（{low} 小时） | 名称 | [charter-itinerary.ts:164](../../apps/web/src/lib/charter-itinerary.ts#L164) |
-| `charter-itinerary.c8f6d108` | 写死 | 自动（按车型 {low}–{high} 小时） | 名称 | [charter-itinerary.ts:164](../../apps/web/src/lib/charter-itinerary.ts#L164) |
-| `charter-itinerary.cd65c6f8` | 写死 | {…} 公里 | 文字 | [charter-itinerary.ts:181](../../apps/web/src/lib/charter-itinerary.ts#L181) |
-| `charter-itinerary.5010a909` | 写死 | （行驶 {…} + 停留 {…}） | 文字 | [charter-itinerary.ts:195](../../apps/web/src/lib/charter-itinerary.ts#L195) |
-| `charter-itinerary.0833d293` | 写死 | 按行程预计 {…}{parts}，全程约 {…}{…} | 文字 | [charter-itinerary.ts:196](../../apps/web/src/lib/charter-itinerary.ts#L196) |
-| `charter-itinerary.8eb0dfe1` | 写死 | ，套餐 {packageHours} 小时 | 文字 | [charter-itinerary.ts:196](../../apps/web/src/lib/charter-itinerary.ts#L196) |
-| `charter-itinerary.e03c35c3` | 写死 | 全程约 {…}，预计 {…}（含停留） | 文字 | [charter-itinerary.ts:202](../../apps/web/src/lib/charter-itinerary.ts#L202) |
-| `charter-itinerary.5cd0844b` | 写死 | 有一段 | 文字 | [charter-itinerary.ts:214](../../apps/web/src/lib/charter-itinerary.ts#L214) |
-| `charter-itinerary.eaaa5e27` | 写死 | {where}路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。 | 提示 | [charter-itinerary.ts:215](../../apps/web/src/lib/charter-itinerary.ts#L215) |
-| `charter-itinerary.7083b9d3` | 写死 | 上车加价 | 文字 | [charter-itinerary.ts:227](../../apps/web/src/lib/charter-itinerary.ts#L227) |
-| `charter-itinerary.b9589c19` | 写死 | 下车加价 | 文字 | [charter-itinerary.ts:228](../../apps/web/src/lib/charter-itinerary.ts#L228) |
-| `charter-itinerary.850c1f0f` | 写死 | 行程加价 | 文字 | [charter-itinerary.ts:229](../../apps/web/src/lib/charter-itinerary.ts#L229) |
-| `charter-itinerary.8555f0f0` | 写死 | 超公里费 | 文字 | [charter-itinerary.ts:230](../../apps/web/src/lib/charter-itinerary.ts#L230) |
-| `charter-itinerary.775eef59` | 写死 | 超时费 | 文字 | [charter-itinerary.ts:231](../../apps/web/src/lib/charter-itinerary.ts#L231) |
-| `charter-itinerary.4e1f8373` | 写死 | 调价 | 文字 | [charter-itinerary.ts:232](../../apps/web/src/lib/charter-itinerary.ts#L232) |
-| `charter-itinerary.ea33a6b1` | 写死 | 其他费用（加急、夜间、附加服务等） | 文字 | [charter-itinerary.ts:233](../../apps/web/src/lib/charter-itinerary.ts#L233) |
-| `charter-itinerary.4145f2ee` | 写死 | 包车套餐 {packageHours} 小时 | 文字 | [charter-itinerary.ts:287](../../apps/web/src/lib/charter-itinerary.ts#L287) |
-| `charter-itinerary.cce751e3` | 写死 | 基础价 | 文字 | [charter-itinerary.ts:287](../../apps/web/src/lib/charter-itinerary.ts#L287) |
-| `charter-itinerary.f20e5eb8` | 写死 | 下车点 | 文字 | [charter-itinerary.ts:290](../../apps/web/src/lib/charter-itinerary.ts#L290) |
-| `charter-itinerary.46c1894d` | 写死 | 其他费用 | 文字 | [charter-itinerary.ts:292](../../apps/web/src/lib/charter-itinerary.ts#L292) |
-| `charter-itinerary.00974e63` | 写死 | 有经停点暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。 | 文字 | [charter-itinerary.ts:372](../../apps/web/src/lib/charter-itinerary.ts#L372) |
-| `charter-itinerary.34e28860` | 写死 | {…}暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。 | 文字 | [charter-itinerary.ts:373](../../apps/web/src/lib/charter-itinerary.ts#L373) |
-| `charter-itinerary.41b16e16` | 写死 | ，选 {chosenHours} 小时订不了 | 文字 | [charter-itinerary.ts:394](../../apps/web/src/lib/charter-itinerary.ts#L394) |
-| `charter-itinerary.996007df` | 写死 | 有 {count} 个车型 | 文字 | [charter-itinerary.ts:394](../../apps/web/src/lib/charter-itinerary.ts#L394) |
-| `charter-itinerary.d4e5a6d6` | 写死 | 有一个车型 | 文字 | [charter-itinerary.ts:394](../../apps/web/src/lib/charter-itinerary.ts#L394) |
-| `charter-itinerary.df14c3aa` | 写死 | {…}最短 {hours} 小时{…}。 | 文字 | [charter-itinerary.ts:394](../../apps/web/src/lib/charter-itinerary.ts#L394) |
+| `charter-itinerary.e03c35c3` | 写死 | 全程约 {…}，预计 {…}（含停留） | 文字 | [charter-itinerary.ts:210](../../apps/web/src/lib/charter-itinerary.ts#L210) |
 
 ## 包车三层区域的价格页模型（charter-layers.ts）
 
@@ -1131,9 +1107,27 @@
 | `charter-layers.3b6df015` | 写死 | 行程加价的区域 | 文字 | [charter-layers.ts:311](../../apps/web/src/lib/charter-layers.ts#L311) |
 | `charter-layers.8d1610e7` | 写死 | 「{a}」和「{b}」{area}：同一个商品的{where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分 | 文字 | [charter-layers.ts:312](../../apps/web/src/lib/charter-layers.ts#L312) |
 
+## 第 4 步「核对并付款」和下单后进付款（checkout-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/checkout-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `checkout.tripTitle` | 已走 key | 行程 | 标题 | [checkout-texts.ts:24](../../apps/web/src/lib/checkout-texts.ts#L24) |
+| `checkout.vehicle` | 已走 key | 车型 | 文字 | [checkout-texts.ts:25](../../apps/web/src/lib/checkout-texts.ts#L25) |
+| `checkout.passengerTitle` | 已走 key | 乘客信息 | 标题 | [checkout-texts.ts:26](../../apps/web/src/lib/checkout-texts.ts#L26) |
+| `checkout.priceTitle` | 已走 key | 价格和总价 | 标题 | [checkout-texts.ts:27](../../apps/web/src/lib/checkout-texts.ts#L27) |
+| `checkout.termsTitle` | 已走 key | 取消政策和注意事项 | 标题 | [checkout-texts.ts:28](../../apps/web/src/lib/checkout-texts.ts#L28) |
+| `checkout.payDueNote` | 已走 key | 点「去付款」后订单即提交，请在 30 分钟内完成付款，超时订单会自动取消。 | 说明 | [checkout-texts.ts:29](../../apps/web/src/lib/checkout-texts.ts#L29) |
+| `checkout.cardNote` | 已走 key | 付款信息由 Stripe 处理，本站不保存卡号。 | 说明 | [checkout-texts.ts:30](../../apps/web/src/lib/checkout-texts.ts#L30) |
+| `checkout.payTitle` | 已走 key | 付款 | 标题 | [checkout-texts.ts:31](../../apps/web/src/lib/checkout-texts.ts#L31) |
+| `checkout.back` | 已走 key | 上一步 | 文字 | [checkout-texts.ts:32](../../apps/web/src/lib/checkout-texts.ts#L32) |
+
 ## 派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/dispatch-display.ts`
 
@@ -1187,7 +1181,7 @@
 
 ## distance.ts
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/distance.ts`
 
@@ -1212,36 +1206,33 @@
 
 ## 免费等待按航班定（free-wait-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/free-wait-display.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `free-wait-display.freeWait.minutes.1` | 已走 key | 不限时 | 文字 | [free-wait-display.ts:13](../../apps/web/src/lib/free-wait-display.ts#L13) |
-| `free-wait-display.freeWait.minutes.2` | 已走 key | {minutes} 分钟 | 文字 | [free-wait-display.ts:13](../../apps/web/src/lib/free-wait-display.ts#L13) |
-| `free-wait-display.freeWait.previewDispatched` | 已走 key | 已派车：同意后免费等待不变（{current}） | 文字 | [free-wait-display.ts:14](../../apps/web/src/lib/free-wait-display.ts#L14) |
-| `free-wait-display.freeWait.previewUnchanged` | 已走 key | 同意后免费等待不变（{current}） | 文字 | [free-wait-display.ts:15](../../apps/web/src/lib/free-wait-display.ts#L15) |
-| `free-wait-display.freeWait.previewChange` | 已走 key | 同意后免费等待 {from} → {to} | 文字 | [free-wait-display.ts:16](../../apps/web/src/lib/free-wait-display.ts#L16) |
-| `free-wait-display.freeWait.dispatchedNote` | 已走 key | 按派单时{kind}锁定 {minutes} 分钟 | 说明 | [free-wait-display.ts:17](../../apps/web/src/lib/free-wait-display.ts#L17) |
-| `free-wait-display.freeWait.dispatchedKind.domestic` | 已走 key | 的国内航班 | 文字 | [free-wait-display.ts:18](../../apps/web/src/lib/free-wait-display.ts#L18) |
-| `free-wait-display.freeWait.dispatchedKind.international` | 已走 key | 的国际航班 | 文字 | [free-wait-display.ts:18](../../apps/web/src/lib/free-wait-display.ts#L18) |
-| `free-wait-display.freeWait.dispatchedKind.unconfirmed` | 已走 key | 航班类型未确认（按国内线） | 文字 | [free-wait-display.ts:18](../../apps/web/src/lib/free-wait-display.ts#L18) |
-| `free-wait-display.freeWait.basisKind.domestic` | 已走 key | 国内航班 | 文字 | [free-wait-display.ts:19](../../apps/web/src/lib/free-wait-display.ts#L19) |
-| `free-wait-display.freeWait.basisKind.international` | 已走 key | 国际航班 | 文字 | [free-wait-display.ts:19](../../apps/web/src/lib/free-wait-display.ts#L19) |
-| `free-wait-display.freeWait.basisKind.unconfirmed` | 已走 key | 航班类型未确认，按国内线 | 文字 | [free-wait-display.ts:19](../../apps/web/src/lib/free-wait-display.ts#L19) |
-| `free-wait-display.freeWait.basisRaised` | 已走 key | ；{base}，按平台规定补到 {minutes} 分钟 | 文字 | [free-wait-display.ts:20](../../apps/web/src/lib/free-wait-display.ts#L20) |
-| `free-wait-display.freeWait.basisFixed` | 已走 key | ；机场接机按平台统一标准，{base}不适用 | 文字 | [free-wait-display.ts:21](../../apps/web/src/lib/free-wait-display.ts#L21) |
-| `free-wait-display.freeWait.baseNotSet` | 已走 key | 商品没设 | 文字 | [free-wait-display.ts:22](../../apps/web/src/lib/free-wait-display.ts#L22) |
-| `free-wait-display.freeWait.baseSet` | 已走 key | 商品设 {minutes} 分钟 | 文字 | [free-wait-display.ts:23](../../apps/web/src/lib/free-wait-display.ts#L23) |
-| `free-wait-display.freeWait.flightKindLegend` | 已走 key | 航班类型 | 标题 | [free-wait-display.ts:24](../../apps/web/src/lib/free-wait-display.ts#L24) |
-| `free-wait-display.freeWait.flightKindHint` | 已走 key | 按航班定免费等待：国际航班等得更久 | 说明 | [free-wait-display.ts:25](../../apps/web/src/lib/free-wait-display.ts#L25) |
-| `free-wait-display.freeWait.flightKindDispatched` | 已走 key | 已派车，免费等待不再变化 | 文字 | [free-wait-display.ts:26](../../apps/web/src/lib/free-wait-display.ts#L26) |
-| `free-wait-display.freeWait.flightKindOption` | 已走 key | 落地后免费等待 {minutes} 分钟 | 文字 | [free-wait-display.ts:27](../../apps/web/src/lib/free-wait-display.ts#L27) |
-| `free-wait-display.freeWait.airportFixedValue` | 已走 key | 国际航班 90 分钟、国内航班 60 分钟 | 文字 | [free-wait-display.ts:28](../../apps/web/src/lib/free-wait-display.ts#L28) |
-| `free-wait-display.freeWait.airportFixedTag` | 已走 key | 平台统一 · 不能修改 | 文字 | [free-wait-display.ts:29](../../apps/web/src/lib/free-wait-display.ts#L29) |
-| `free-wait-display.freeWait.airportFixedHint` | 已走 key | 机场接机的免费等待按客人的航班由平台统一定（所有机场、所有供应商相同），从航班落地起算{…} | 说明 | [free-wait-display.ts:30](../../apps/web/src/lib/free-wait-display.ts#L30) |
-| `free-wait-display.freeWait.p2pFlightHint` | 已走 key | 如 NH211。清空表示不是从机场接人，免费等待回到商品的设置 | 说明 | [free-wait-display.ts:31](../../apps/web/src/lib/free-wait-display.ts#L31) |
+| `free-wait-display.freeWait.minutes.1` | 已走 key | 不限时 | 文字 | [free-wait-display.ts:16](../../apps/web/src/lib/free-wait-display.ts#L16) |
+| `free-wait-display.freeWait.minutes.2` | 已走 key | {minutes} 分钟 | 文字 | [free-wait-display.ts:16](../../apps/web/src/lib/free-wait-display.ts#L16) |
+| `free-wait-display.freeWait.previewDispatched` | 已走 key | 已派车：同意后免费等待不变（{current}） | 文字 | [free-wait-display.ts:17](../../apps/web/src/lib/free-wait-display.ts#L17) |
+| `free-wait-display.freeWait.previewUnchanged` | 已走 key | 同意后免费等待不变（{current}） | 文字 | [free-wait-display.ts:18](../../apps/web/src/lib/free-wait-display.ts#L18) |
+| `free-wait-display.freeWait.previewChange` | 已走 key | 同意后免费等待 {from} → {to} | 文字 | [free-wait-display.ts:19](../../apps/web/src/lib/free-wait-display.ts#L19) |
+| `free-wait-display.freeWait.dispatchedNote` | 已走 key | 按派单时{kind}锁定 {minutes} 分钟 | 说明 | [free-wait-display.ts:20](../../apps/web/src/lib/free-wait-display.ts#L20) |
+| `free-wait-display.freeWait.dispatchedKind.domestic` | 已走 key | 的国内航班 | 文字 | [free-wait-display.ts:21](../../apps/web/src/lib/free-wait-display.ts#L21) |
+| `free-wait-display.freeWait.dispatchedKind.international` | 已走 key | 的国际航班 | 文字 | [free-wait-display.ts:21](../../apps/web/src/lib/free-wait-display.ts#L21) |
+| `free-wait-display.freeWait.dispatchedKind.unconfirmed` | 已走 key | 航班类型未确认（按国内线） | 文字 | [free-wait-display.ts:21](../../apps/web/src/lib/free-wait-display.ts#L21) |
+| `free-wait-display.freeWait.basisKind.domestic` | 已走 key | 国内航班 | 文字 | [free-wait-display.ts:22](../../apps/web/src/lib/free-wait-display.ts#L22) |
+| `free-wait-display.freeWait.basisKind.international` | 已走 key | 国际航班 | 文字 | [free-wait-display.ts:22](../../apps/web/src/lib/free-wait-display.ts#L22) |
+| `free-wait-display.freeWait.basisKind.unconfirmed` | 已走 key | 航班类型未确认，按国内线 | 文字 | [free-wait-display.ts:22](../../apps/web/src/lib/free-wait-display.ts#L22) |
+| `free-wait-display.freeWait.basisRaised` | 已走 key | ；{base}，按平台规定补到 {minutes} 分钟 | 文字 | [free-wait-display.ts:23](../../apps/web/src/lib/free-wait-display.ts#L23) |
+| `free-wait-display.freeWait.basisFixed` | 已走 key | ；机场接机按平台统一标准，{base}不适用 | 文字 | [free-wait-display.ts:24](../../apps/web/src/lib/free-wait-display.ts#L24) |
+| `free-wait-display.freeWait.baseNotSet` | 已走 key | 商品没设 | 文字 | [free-wait-display.ts:25](../../apps/web/src/lib/free-wait-display.ts#L25) |
+| `free-wait-display.freeWait.baseSet` | 已走 key | 商品设 {minutes} 分钟 | 文字 | [free-wait-display.ts:26](../../apps/web/src/lib/free-wait-display.ts#L26) |
+| `free-wait-display.freeWait.flightKindDispatched` | 已走 key | 已派车，免费等待不再变化 | 文字 | [free-wait-display.ts:29](../../apps/web/src/lib/free-wait-display.ts#L29) |
+| `free-wait-display.freeWait.airportFixedValue` | 已走 key | 国际航班 90 分钟、国内航班 60 分钟 | 文字 | [free-wait-display.ts:31](../../apps/web/src/lib/free-wait-display.ts#L31) |
+| `free-wait-display.freeWait.airportFixedTag` | 已走 key | 平台统一 · 不能修改 | 文字 | [free-wait-display.ts:32](../../apps/web/src/lib/free-wait-display.ts#L32) |
+| `free-wait-display.freeWait.airportFixedHint` | 已走 key | 机场接机的免费等待按客人的航班由平台统一定（所有机场、所有供应商相同），从航班落地起算{…} | 说明 | [free-wait-display.ts:33](../../apps/web/src/lib/free-wait-display.ts#L33) |
+| `free-wait-display.freeWait.p2pFlightHint` | 已走 key | 如 NH211。清空表示不是从机场接人，免费等待回到商品的设置 | 说明 | [free-wait-display.ts:34](../../apps/web/src/lib/free-wait-display.ts#L34) |
 
 ## 运营后台「功能区域」（functional-area-texts.ts）
 
@@ -1355,6 +1346,28 @@
 | `fx-display.6ceb421b` | 写死 | 上一次拉取中途断了 | 文字 | [fx-display.ts:141](../../apps/web/src/lib/fx-display.ts#L141) |
 | `fx-display.78772123` | 写死 | 原因见汇率页的「最近的拉取记录」 | 提示 | [fx-display.ts:143](../../apps/web/src/lib/fx-display.ts#L143) |
 
+## 客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/guest-ui-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `guest-ui.newTab` | 已走 key | （在新标签页打开） | 文字 | [guest-ui-texts.ts:28](../../apps/web/src/lib/guest-ui-texts.ts#L28) |
+| `guest-ui.cancel` | 已走 key | 取消 | 按钮 | [guest-ui-texts.ts:29](../../apps/web/src/lib/guest-ui-texts.ts#L29) |
+| `guest-ui.tripLabel` | 已走 key | 行程 | 名称 | [guest-ui-texts.ts:30](../../apps/web/src/lib/guest-ui-texts.ts#L30) |
+| `guest-ui.stay` | 已走 key | 停留 {duration} | 文字 | [guest-ui-texts.ts:31](../../apps/web/src/lib/guest-ui-texts.ts#L31) |
+| `guest-ui.attributionGeonames` | 已走 key | 城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license} | 文字 | [guest-ui-texts.ts:32](../../apps/web/src/lib/guest-ui-texts.ts#L32) |
+| `guest-ui.attributionOurairports` | 已走 key | 机场数据来自 {ourairports}（ourairports.com），公有领域 | 文字 | [guest-ui-texts.ts:33](../../apps/web/src/lib/guest-ui-texts.ts#L33) |
+| `guest-ui.legalTokushoho` | 已走 key | 特定商取引法に基づく表記 | 文字 | [guest-ui-texts.ts:34](../../apps/web/src/lib/guest-ui-texts.ts#L34) |
+| `guest-ui.legalCancellation` | 已走 key | キャンセルポリシー | 文字 | [guest-ui-texts.ts:35](../../apps/web/src/lib/guest-ui-texts.ts#L35) |
+| `guest-ui.legalPrivacy` | 已走 key | プライバシーポリシー | 文字 | [guest-ui-texts.ts:36](../../apps/web/src/lib/guest-ui-texts.ts#L36) |
+| `guest-ui.themeLabel` | 已走 key | 切换主题 | 名称 | [guest-ui-texts.ts:37](../../apps/web/src/lib/guest-ui-texts.ts#L37) |
+| `guest-ui.themeSystem` | 已走 key | 跟随系统 | 文字 | [guest-ui-texts.ts:38](../../apps/web/src/lib/guest-ui-texts.ts#L38) |
+| `guest-ui.themeLight` | 已走 key | 亮色 | 文字 | [guest-ui-texts.ts:39](../../apps/web/src/lib/guest-ui-texts.ts#L39) |
+| `guest-ui.themeDark` | 已走 key | 暗色 | 文字 | [guest-ui-texts.ts:40](../../apps/web/src/lib/guest-ui-texts.ts#L40) |
+
 ## 库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）
 
 用在：供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -1438,84 +1451,124 @@
 | `inventory-form.aaca58fb` | 写死 | 不能改成 {…} | 文字 | [inventory-form.ts:292](../../apps/web/src/lib/inventory-form.ts#L292) |
 | `inventory-form.eedd8347` | 写死 | 不能清除 | 文字 | [inventory-form.ts:292](../../apps/web/src/lib/inventory-form.ts#L292) |
 
+## 包车行程在预订页上的说法（itinerary-display-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/itinerary-display-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `itinerary-display.note` | 已走 key | 价格按您填的经停点计算；当天临时去其他区域或超出预计可能会加收。 | 说明 | [itinerary-display-texts.ts:57](../../apps/web/src/lib/itinerary-display-texts.ts#L57) |
+| `itinerary-display.minutes` | 已走 key | {minutes} 分钟 | 文字 | [itinerary-display-texts.ts:58](../../apps/web/src/lib/itinerary-display-texts.ts#L58) |
+| `itinerary-display.hours` | 已走 key | {hours} 小时 | 文字 | [itinerary-display-texts.ts:59](../../apps/web/src/lib/itinerary-display-texts.ts#L59) |
+| `itinerary-display.hoursMinutes` | 已走 key | {hours} 小时 {minutes} 分 | 文字 | [itinerary-display-texts.ts:60](../../apps/web/src/lib/itinerary-display-texts.ts#L60) |
+| `itinerary-display.hoursMinutesLong` | 已走 key | {hours} 小时 {minutes} 分钟 | 文字 | [itinerary-display-texts.ts:61](../../apps/web/src/lib/itinerary-display-texts.ts#L61) |
+| `itinerary-display.estimate` | 已走 key | 预计用时 {duration} | 文字 | [itinerary-display-texts.ts:62](../../apps/web/src/lib/itinerary-display-texts.ts#L62) |
+| `itinerary-display.estimateBuffer` | 已走 key | 预计用时 {duration}（含缓冲） | 文字 | [itinerary-display-texts.ts:63](../../apps/web/src/lib/itinerary-display-texts.ts#L63) |
+| `itinerary-display.estimateOver` | 已走 key | {estimate}，超过套餐时长，超出部分服务后按实际收取 | 文字 | [itinerary-display-texts.ts:64](../../apps/web/src/lib/itinerary-display-texts.ts#L64) |
+| `itinerary-display.pointRequired` | 已走 key | 请选择第 {n} 个经停点，或删除这一行 | 提示 | [itinerary-display-texts.ts:65](../../apps/web/src/lib/itinerary-display-texts.ts#L65) |
+| `itinerary-display.stayRequired` | 已走 key | 请选择停留时长 | 提示 | [itinerary-display-texts.ts:66](../../apps/web/src/lib/itinerary-display-texts.ts#L66) |
+| `itinerary-display.autoHours` | 已走 key | 自动（{hours} 小时） | 文字 | [itinerary-display-texts.ts:67](../../apps/web/src/lib/itinerary-display-texts.ts#L67) |
+| `itinerary-display.autoRange` | 已走 key | 自动（按车型 {low}–{high} 小时） | 文字 | [itinerary-display-texts.ts:68](../../apps/web/src/lib/itinerary-display-texts.ts#L68) |
+| `itinerary-display.km` | 已走 key | {km} 公里 | 文字 | [itinerary-display-texts.ts:69](../../apps/web/src/lib/itinerary-display-texts.ts#L69) |
+| `itinerary-display.itinerary` | 已走 key | 按行程预计 {total}，全程约 {km} | 文字 | [itinerary-display-texts.ts:70](../../apps/web/src/lib/itinerary-display-texts.ts#L70) |
+| `itinerary-display.itineraryParts` | 已走 key | 按行程预计 {total}（行驶 {drive} + 停留 {stay}），全程约 {km} | 文字 | [itinerary-display-texts.ts:71](../../apps/web/src/lib/itinerary-display-texts.ts#L71) |
+| `itinerary-display.itineraryPackage` | 已走 key | {text}，套餐 {hours} 小时 | 文字 | [itinerary-display-texts.ts:72](../../apps/web/src/lib/itinerary-display-texts.ts#L72) |
+| `itinerary-display.routeFailure` | 已走 key | {where}路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。 | 提示 | [itinerary-display-texts.ts:73](../../apps/web/src/lib/itinerary-display-texts.ts#L73) |
+| `itinerary-display.routeFailureUnknown` | 已走 key | 有一段路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。 | 提示 | [itinerary-display-texts.ts:74](../../apps/web/src/lib/itinerary-display-texts.ts#L74) |
+| `itinerary-display.kind.pickup` | 已走 key | 上车加价 | 文字 | [itinerary-display-texts.ts:75](../../apps/web/src/lib/itinerary-display-texts.ts#L75) |
+| `itinerary-display.kind.dropoff` | 已走 key | 下车加价 | 文字 | [itinerary-display-texts.ts:76](../../apps/web/src/lib/itinerary-display-texts.ts#L76) |
+| `itinerary-display.kind.waypoint` | 已走 key | 行程加价 | 文字 | [itinerary-display-texts.ts:77](../../apps/web/src/lib/itinerary-display-texts.ts#L77) |
+| `itinerary-display.kind.over_km` | 已走 key | 超公里费 | 文字 | [itinerary-display-texts.ts:78](../../apps/web/src/lib/itinerary-display-texts.ts#L78) |
+| `itinerary-display.kind.overtime` | 已走 key | 超时费 | 文字 | [itinerary-display-texts.ts:79](../../apps/web/src/lib/itinerary-display-texts.ts#L79) |
+| `itinerary-display.kind.adjust` | 已走 key | 调价 | 文字 | [itinerary-display-texts.ts:80](../../apps/web/src/lib/itinerary-display-texts.ts#L80) |
+| `itinerary-display.kind.other` | 已走 key | 其他费用（加急、夜间、附加服务等） | 文字 | [itinerary-display-texts.ts:81](../../apps/web/src/lib/itinerary-display-texts.ts#L81) |
+| `itinerary-display.kindFallback` | 已走 key | 其他费用 | 文字 | [itinerary-display-texts.ts:82](../../apps/web/src/lib/itinerary-display-texts.ts#L82) |
+| `itinerary-display.basePrice` | 已走 key | 基础价 | 文字 | [itinerary-display-texts.ts:83](../../apps/web/src/lib/itinerary-display-texts.ts#L83) |
+| `itinerary-display.basePackage` | 已走 key | 包车套餐 {hours} 小时 | 文字 | [itinerary-display-texts.ts:84](../../apps/web/src/lib/itinerary-display-texts.ts#L84) |
+| `itinerary-display.whereDropoff` | 已走 key | 下车点 | 文字 | [itinerary-display-texts.ts:85](../../apps/web/src/lib/itinerary-display-texts.ts#L85) |
+| `itinerary-display.labelDetail` | 已走 key | {label}（{detail}） | 名称 | [itinerary-display-texts.ts:86](../../apps/web/src/lib/itinerary-display-texts.ts#L86) |
+| `itinerary-display.detailSeparator` | 已走 key | ， | 文字 | [itinerary-display-texts.ts:87](../../apps/web/src/lib/itinerary-display-texts.ts#L87) |
+| `itinerary-display.listSeparator` | 已走 key | 、 | 文字 | [itinerary-display-texts.ts:88](../../apps/web/src/lib/itinerary-display-texts.ts#L88) |
+| `itinerary-display.waypointUnpriced` | 已走 key | {stops}暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。 | 文字 | [itinerary-display-texts.ts:89](../../apps/web/src/lib/itinerary-display-texts.ts#L89) |
+| `itinerary-display.waypointUnpricedAny` | 已走 key | 有经停点暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。 | 文字 | [itinerary-display-texts.ts:90](../../apps/web/src/lib/itinerary-display-texts.ts#L90) |
+| `itinerary-display.minOne` | 已走 key | 有一个车型最短 {hours} 小时。 | 文字 | [itinerary-display-texts.ts:91](../../apps/web/src/lib/itinerary-display-texts.ts#L91) |
+| `itinerary-display.minMany` | 已走 key | 有 {count} 个车型最短 {hours} 小时。 | 文字 | [itinerary-display-texts.ts:92](../../apps/web/src/lib/itinerary-display-texts.ts#L92) |
+| `itinerary-display.minOneChosen` | 已走 key | 有一个车型最短 {hours} 小时，选 {chosen} 小时订不了。 | 文字 | [itinerary-display-texts.ts:93](../../apps/web/src/lib/itinerary-display-texts.ts#L93) |
+| `itinerary-display.minManyChosen` | 已走 key | 有 {count} 个车型最短 {hours} 小时，选 {chosen} 小时订不了。 | 文字 | [itinerary-display-texts.ts:94](../../apps/web/src/lib/itinerary-display-texts.ts#L94) |
+| `itinerary-display.longDuration` | 已走 key | 您的行程预计用时 {duration}，已超出司机单日法定工作时长的建议范围。建议适当缩减行程或减少经停点，让旅途更轻松舒适。 | 文字 | [itinerary-display-texts.ts:95](../../apps/web/src/lib/itinerary-display-texts.ts#L95) |
+| `itinerary-display.longDistance` | 已走 key | 您的行程全程约 {km} 公里，超出单日包车的建议距离，将产生较多超公里费。建议适当缩减行程或减少经停点，让旅途更轻松舒适。 | 文字 | [itinerary-display-texts.ts:96](../../apps/web/src/lib/itinerary-display-texts.ts#L96) |
+| `itinerary-display.longestByTime` | 已走 key | 耗时最长的一段：{from} → {to}，行驶约 {duration}。 | 文字 | [itinerary-display-texts.ts:97](../../apps/web/src/lib/itinerary-display-texts.ts#L97) |
+| `itinerary-display.longestByDistance` | 已走 key | 距离最长的一段：{from} → {to}，约 {km} 公里。 | 文字 | [itinerary-display-texts.ts:98](../../apps/web/src/lib/itinerary-display-texts.ts#L98) |
+| `itinerary-display.waypointLimit` | 已走 key | 最多 {max} 个经停点，更多请联系客服定制。 | 文字 | [itinerary-display-texts.ts:99](../../apps/web/src/lib/itinerary-display-texts.ts#L99) |
+
 ## 包车行程地图和编号（itinerary-texts.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/itinerary-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `itinerary.pickup` | 已走 key | 上车 | 文字 | [itinerary-texts.ts:65](../../apps/web/src/lib/itinerary-texts.ts#L65) |
-| `itinerary.stop` | 已走 key | 经停 | 文字 | [itinerary-texts.ts:66](../../apps/web/src/lib/itinerary-texts.ts#L66) |
-| `itinerary.dropoff` | 已走 key | 下车 | 文字 | [itinerary-texts.ts:67](../../apps/web/src/lib/itinerary-texts.ts#L67) |
-| `itinerary.routeTitle` | 已走 key | 行程路线 | 标题 | [itinerary-texts.ts:68](../../apps/web/src/lib/itinerary-texts.ts#L68) |
-| `itinerary.listOnly` | 已走 key | 经停较多，仅显示列表 | 文字 | [itinerary-texts.ts:69](../../apps/web/src/lib/itinerary-texts.ts#L69) |
-| `itinerary.updating` | 已走 key | 路线更新中 | 文字 | [itinerary-texts.ts:70](../../apps/web/src/lib/itinerary-texts.ts#L70) |
-| `itinerary.mapAlt` | 已走 key | 路线图：{chain} | 文字 | [itinerary-texts.ts:71](../../apps/web/src/lib/itinerary-texts.ts#L71) |
-| `itinerary.mapAltTotal` | 已走 key | 路线图：{chain}，约 {duration} · {km} | 文字 | [itinerary-texts.ts:72](../../apps/web/src/lib/itinerary-texts.ts#L72) |
-| `itinerary.drive` | 已走 key | 行驶约 {duration} | 文字 | [itinerary-texts.ts:73](../../apps/web/src/lib/itinerary-texts.ts#L73) |
-| `itinerary.driveKm` | 已走 key | 行驶约 {duration} · {km} | 文字 | [itinerary-texts.ts:74](../../apps/web/src/lib/itinerary-texts.ts#L74) |
-| `itinerary.breakdownStops` | 已走 key | {numbers} · 经停 | 文字 | [itinerary-texts.ts:75](../../apps/web/src/lib/itinerary-texts.ts#L75) |
-| `itinerary.unavailableStop` | 已走 key | {number} 号点「{name}」 | 文字 | [itinerary-texts.ts:76](../../apps/web/src/lib/itinerary-texts.ts#L76) |
-| `itinerary.legFailure` | 已走 key | 第 {leg} 段（{from}「{fromName}」→ {to}「{toName}」） | 提示 | [itinerary-texts.ts:77](../../apps/web/src/lib/itinerary-texts.ts#L77) |
-| `itinerary.areaStops` | 已走 key | 经停（{numbers} 号点） | 文字 | [itinerary-texts.ts:78](../../apps/web/src/lib/itinerary-texts.ts#L78) |
-| `itinerary.navigateTo` | 已走 key | 导航到 {number} 号点 | 文字 | [itinerary-texts.ts:79](../../apps/web/src/lib/itinerary-texts.ts#L79) |
-| `itinerary.suggestTitle` | 已走 key | 建议顺序，可省 {saved} | 标题 | [itinerary-texts.ts:80](../../apps/web/src/lib/itinerary-texts.ts#L80) |
-| `itinerary.suggestTitleSame` | 已走 key | 建议顺序，可省 {saved}，价格不变 | 标题 | [itinerary-texts.ts:81](../../apps/web/src/lib/itinerary-texts.ts#L81) |
-| `itinerary.suggestTooLong` | 已走 key | 当前顺序超过在线下单时长，按建议顺序约 {duration}，可以在线下单 | 文字 | [itinerary-texts.ts:82](../../apps/web/src/lib/itinerary-texts.ts#L82) |
-| `itinerary.suggestPending` | 已走 key | 建议顺序：计算中… | 文字 | [itinerary-texts.ts:83](../../apps/web/src/lib/itinerary-texts.ts#L83) |
-| `itinerary.suggestCurrent` | 已走 key | 当前顺序 | 文字 | [itinerary-texts.ts:84](../../apps/web/src/lib/itinerary-texts.ts#L84) |
-| `itinerary.suggestSuggested` | 已走 key | 建议顺序 | 文字 | [itinerary-texts.ts:85](../../apps/web/src/lib/itinerary-texts.ts#L85) |
-| `itinerary.suggestAdopt` | 已走 key | 采用建议顺序 | 文字 | [itinerary-texts.ts:86](../../apps/web/src/lib/itinerary-texts.ts#L86) |
-| `itinerary.suggestKeep` | 已走 key | 保持我的顺序 | 文字 | [itinerary-texts.ts:87](../../apps/web/src/lib/itinerary-texts.ts#L87) |
-| `itinerary.suggestRecomputing` | 已走 key | 正在按最新行程重算建议… | 文字 | [itinerary-texts.ts:88](../../apps/web/src/lib/itinerary-texts.ts#L88) |
-| `itinerary.suggestRestore` | 已走 key | 恢复原来的顺序 | 文字 | [itinerary-texts.ts:89](../../apps/web/src/lib/itinerary-texts.ts#L89) |
-| `itinerary.suggestAdopted` | 已走 key | 已按建议顺序排列：{chain} | 文字 | [itinerary-texts.ts:90](../../apps/web/src/lib/itinerary-texts.ts#L90) |
-| `itinerary.suggestRestored` | 已走 key | 已恢复原来的顺序 | 文字 | [itinerary-texts.ts:91](../../apps/web/src/lib/itinerary-texts.ts#L91) |
-| `itinerary.suggestPriceUpdated` | 已走 key | 价格已更新：{vehicle} {price} | 文字 | [itinerary-texts.ts:92](../../apps/web/src/lib/itinerary-texts.ts#L92) |
-| `itinerary.suggestPrice` | 已走 key | {vehicle} {price} | 文字 | [itinerary-texts.ts:93](../../apps/web/src/lib/itinerary-texts.ts#L93) |
-| `itinerary.suggestRegion` | 已走 key | 经停顺序建议 | 文字 | [itinerary-texts.ts:94](../../apps/web/src/lib/itinerary-texts.ts#L94) |
-| `itinerary.optimizeTitle` | 已走 key | 经停顺序建议（谷歌地图） | 标题 | [itinerary-texts.ts:95](../../apps/web/src/lib/itinerary-texts.ts#L95) |
-| `itinerary.optimizeIntro` | 已走 key | 包车客人填 2 个以上经停时，用谷歌地图算更省路程的顺序（按调用次数计费，比路线预估贵一倍）。同一组经停 24 小时内不再调用；次数按东京时间每天 0 点重新计。 | 说明 | [itinerary-texts.ts:96](../../apps/web/src/lib/itinerary-texts.ts#L96) |
-| `itinerary.optimizeCalls` | 已走 key | 今天的调用（{day}） | 文字 | [itinerary-texts.ts:97](../../apps/web/src/lib/itinerary-texts.ts#L97) |
-| `itinerary.optimizeLimit` | 已走 key | {calls} / {limit} 次（含重试） | 文字 | [itinerary-texts.ts:98](../../apps/web/src/lib/itinerary-texts.ts#L98) |
-| `itinerary.optimizeRefused` | 已走 key | 今天被上限挡下 | 文字 | [itinerary-texts.ts:99](../../apps/web/src/lib/itinerary-texts.ts#L99) |
-| `itinerary.rulesSuggestLegend` | 已走 key | 经停顺序建议 | 标题 | [itinerary-texts.ts:100](../../apps/web/src/lib/itinerary-texts.ts#L100) |
-| `itinerary.rulesSuggestLabel` | 已走 key | 提示更省路程的经停顺序 | 名称 | [itinerary-texts.ts:101](../../apps/web/src/lib/itinerary-texts.ts#L101) |
-| `itinerary.rulesSuggestHint` | 已走 key | 客人填 2 个以上经停时，提示更省路程的顺序，并给出按建议顺序的价格。关了只是这个商品不显示建议价，客人自己排的任何顺序照常报价。默认开。 | 说明 | [itinerary-texts.ts:102](../../apps/web/src/lib/itinerary-texts.ts#L102) |
-| `itinerary.arriveByLabel` | 已走 key | 经停点 {number} 指定到达时间（选填） | 名称 | [itinerary-texts.ts:103](../../apps/web/src/lib/itinerary-texts.ts#L103) |
-| `itinerary.arriveByNextDay` | 已走 key | 次日 {time} | 文字 | [itinerary-texts.ts:104](../../apps/web/src/lib/itinerary-texts.ts#L104) |
-| `itinerary.arriveByLaterDay` | 已走 key | 第 {day} 天 {time} | 文字 | [itinerary-texts.ts:105](../../apps/web/src/lib/itinerary-texts.ts#L105) |
-| `itinerary.arriveByFormat` | 已走 key | 请按 HH:MM 填写到达时间，或清空 | 文字 | [itinerary-texts.ts:106](../../apps/web/src/lib/itinerary-texts.ts#L106) |
-| `itinerary.arriveByDeadline` | 已走 key | 须在 {time} 前到达 | 文字 | [itinerary-texts.ts:107](../../apps/web/src/lib/itinerary-texts.ts#L107) |
-| `itinerary.arriveByLocked` | 已走 key | {name}，须在 {time} 前到达，已锁定，不参与建议顺序，只能用上移 / 下移调整 | 文字 | [itinerary-texts.ts:108](../../apps/web/src/lib/itinerary-texts.ts#L108) |
-| `itinerary.arriveByLockedIcon` | 已走 key | 已锁定 | 文字 | [itinerary-texts.ts:109](../../apps/web/src/lib/itinerary-texts.ts#L109) |
-| `itinerary.arriveByLate` | 已走 key | 预计 {eta} 到，晚于指定的 {time} | 文字 | [itinerary-texts.ts:110](../../apps/web/src/lib/itinerary-texts.ts#L110) |
-| `itinerary.arriveByLateStop` | 已走 key | {name}：预计 {eta} 到，晚于指定的 {time} | 文字 | [itinerary-texts.ts:111](../../apps/web/src/lib/itinerary-texts.ts#L111) |
-| `itinerary.arriveByLateAdjust` | 已走 key | 预计 {eta} 到，晚于指定的 {time}，来不及。请把上车时间提前到 {start} 或更早，或减少前面的经停、缩短停留 | 文字 | [itinerary-texts.ts:112](../../apps/web/src/lib/itinerary-texts.ts#L112) |
-| `itinerary.timeDepart` | 已走 key | {time} 出发 | 文字 | [itinerary-texts.ts:113](../../apps/web/src/lib/itinerary-texts.ts#L113) |
-| `itinerary.timeArrive` | 已走 key | 预计 {time} 到 | 文字 | [itinerary-texts.ts:114](../../apps/web/src/lib/itinerary-texts.ts#L114) |
-| `itinerary.timeArriveDepart` | 已走 key | 预计 {arrive} 到 · {depart} 出发 | 文字 | [itinerary-texts.ts:115](../../apps/web/src/lib/itinerary-texts.ts#L115) |
-| `itinerary.arriveByFieldHint` | 已走 key | 填了指定到达时间的经停会锁定位置，不参与建议顺序。 | 说明 | [itinerary-texts.ts:116](../../apps/web/src/lib/itinerary-texts.ts#L116) |
-| `itinerary.overKmLine` | 已走 key | 超公里：全程 {route} 公里，套餐含 {packageKm} 公里，超出 {over} 公里 × 每公里 {perKm} = {fee}{note} | 文字 | [itinerary-texts.ts:117](../../apps/web/src/lib/itinerary-texts.ts#L117) |
-| `itinerary.overKmByMeter` | 已走 key | （按米计，四舍五入） | 文字 | [itinerary-texts.ts:118](../../apps/web/src/lib/itinerary-texts.ts#L118) |
-
-## 官网的三份法律文案页面（legal-display.ts）
-
-用在：官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 官网设置
-
-文件：`apps/web/src/lib/legal-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `legal-display.56085304` | 写死 | 特定商取引法に基づく表記 | 标题 | [legal-display.ts:16](../../apps/web/src/lib/legal-display.ts#L16) |
-| `legal-display.8975856b` | 写死 | キャンセルポリシー | 标题 | [legal-display.ts:17](../../apps/web/src/lib/legal-display.ts#L17) |
-| `legal-display.88dcb1f7` | 写死 | プライバシーポリシー | 标题 | [legal-display.ts:18](../../apps/web/src/lib/legal-display.ts#L18) |
+| `itinerary.pickup` | 已走 key | 上车 | 文字 | [itinerary-texts.ts:68](../../apps/web/src/lib/itinerary-texts.ts#L68) |
+| `itinerary.stop` | 已走 key | 经停 | 文字 | [itinerary-texts.ts:69](../../apps/web/src/lib/itinerary-texts.ts#L69) |
+| `itinerary.dropoff` | 已走 key | 下车 | 文字 | [itinerary-texts.ts:70](../../apps/web/src/lib/itinerary-texts.ts#L70) |
+| `itinerary.routeTitle` | 已走 key | 行程路线 | 标题 | [itinerary-texts.ts:71](../../apps/web/src/lib/itinerary-texts.ts#L71) |
+| `itinerary.listOnly` | 已走 key | 经停较多，仅显示列表 | 文字 | [itinerary-texts.ts:72](../../apps/web/src/lib/itinerary-texts.ts#L72) |
+| `itinerary.updating` | 已走 key | 路线更新中 | 文字 | [itinerary-texts.ts:73](../../apps/web/src/lib/itinerary-texts.ts#L73) |
+| `itinerary.mapAlt` | 已走 key | 路线图：{chain} | 文字 | [itinerary-texts.ts:74](../../apps/web/src/lib/itinerary-texts.ts#L74) |
+| `itinerary.mapAltTotal` | 已走 key | 路线图：{chain}，约 {duration} · {km} | 文字 | [itinerary-texts.ts:75](../../apps/web/src/lib/itinerary-texts.ts#L75) |
+| `itinerary.drive` | 已走 key | 行驶约 {duration} | 文字 | [itinerary-texts.ts:76](../../apps/web/src/lib/itinerary-texts.ts#L76) |
+| `itinerary.driveKm` | 已走 key | 行驶约 {duration} · {km} | 文字 | [itinerary-texts.ts:77](../../apps/web/src/lib/itinerary-texts.ts#L77) |
+| `itinerary.breakdownStops` | 已走 key | {numbers} · 经停 | 文字 | [itinerary-texts.ts:78](../../apps/web/src/lib/itinerary-texts.ts#L78) |
+| `itinerary.unavailableStop` | 已走 key | {number} 号点「{name}」 | 文字 | [itinerary-texts.ts:79](../../apps/web/src/lib/itinerary-texts.ts#L79) |
+| `itinerary.legFailure` | 已走 key | 第 {leg} 段（{from}「{fromName}」→ {to}「{toName}」） | 提示 | [itinerary-texts.ts:80](../../apps/web/src/lib/itinerary-texts.ts#L80) |
+| `itinerary.areaStops` | 已走 key | 经停（{numbers} 号点） | 文字 | [itinerary-texts.ts:81](../../apps/web/src/lib/itinerary-texts.ts#L81) |
+| `itinerary.navigateTo` | 已走 key | 导航到 {number} 号点 | 文字 | [itinerary-texts.ts:82](../../apps/web/src/lib/itinerary-texts.ts#L82) |
+| `itinerary.suggestTitle` | 已走 key | 建议顺序，可省 {saved} | 标题 | [itinerary-texts.ts:83](../../apps/web/src/lib/itinerary-texts.ts#L83) |
+| `itinerary.suggestTitleSame` | 已走 key | 建议顺序，可省 {saved}，价格不变 | 标题 | [itinerary-texts.ts:84](../../apps/web/src/lib/itinerary-texts.ts#L84) |
+| `itinerary.suggestTooLong` | 已走 key | 当前顺序超过在线下单时长，按建议顺序约 {duration}，可以在线下单 | 文字 | [itinerary-texts.ts:85](../../apps/web/src/lib/itinerary-texts.ts#L85) |
+| `itinerary.suggestPending` | 已走 key | 建议顺序：计算中… | 文字 | [itinerary-texts.ts:86](../../apps/web/src/lib/itinerary-texts.ts#L86) |
+| `itinerary.suggestCurrent` | 已走 key | 当前顺序 | 文字 | [itinerary-texts.ts:87](../../apps/web/src/lib/itinerary-texts.ts#L87) |
+| `itinerary.suggestSuggested` | 已走 key | 建议顺序 | 文字 | [itinerary-texts.ts:88](../../apps/web/src/lib/itinerary-texts.ts#L88) |
+| `itinerary.suggestAdopt` | 已走 key | 采用建议顺序 | 文字 | [itinerary-texts.ts:89](../../apps/web/src/lib/itinerary-texts.ts#L89) |
+| `itinerary.suggestKeep` | 已走 key | 保持我的顺序 | 文字 | [itinerary-texts.ts:90](../../apps/web/src/lib/itinerary-texts.ts#L90) |
+| `itinerary.suggestRecomputing` | 已走 key | 正在按最新行程重算建议… | 文字 | [itinerary-texts.ts:91](../../apps/web/src/lib/itinerary-texts.ts#L91) |
+| `itinerary.suggestRestore` | 已走 key | 恢复原来的顺序 | 文字 | [itinerary-texts.ts:92](../../apps/web/src/lib/itinerary-texts.ts#L92) |
+| `itinerary.suggestAdopted` | 已走 key | 已按建议顺序排列：{chain} | 文字 | [itinerary-texts.ts:93](../../apps/web/src/lib/itinerary-texts.ts#L93) |
+| `itinerary.suggestRestored` | 已走 key | 已恢复原来的顺序 | 文字 | [itinerary-texts.ts:94](../../apps/web/src/lib/itinerary-texts.ts#L94) |
+| `itinerary.suggestPriceUpdated` | 已走 key | 价格已更新：{vehicle} {price} | 文字 | [itinerary-texts.ts:95](../../apps/web/src/lib/itinerary-texts.ts#L95) |
+| `itinerary.suggestPrice` | 已走 key | {vehicle} {price} | 文字 | [itinerary-texts.ts:96](../../apps/web/src/lib/itinerary-texts.ts#L96) |
+| `itinerary.suggestRegion` | 已走 key | 经停顺序建议 | 文字 | [itinerary-texts.ts:97](../../apps/web/src/lib/itinerary-texts.ts#L97) |
+| `itinerary.optimizeTitle` | 已走 key | 经停顺序建议（谷歌地图） | 标题 | [itinerary-texts.ts:98](../../apps/web/src/lib/itinerary-texts.ts#L98) |
+| `itinerary.optimizeIntro` | 已走 key | 包车客人填 2 个以上经停时，用谷歌地图算更省路程的顺序（按调用次数计费，比路线预估贵一倍）。同一组经停 24 小时内不再调用；次数按东京时间每天 0 点重新计。 | 说明 | [itinerary-texts.ts:99](../../apps/web/src/lib/itinerary-texts.ts#L99) |
+| `itinerary.optimizeCalls` | 已走 key | 今天的调用（{day}） | 文字 | [itinerary-texts.ts:100](../../apps/web/src/lib/itinerary-texts.ts#L100) |
+| `itinerary.optimizeLimit` | 已走 key | {calls} / {limit} 次（含重试） | 文字 | [itinerary-texts.ts:101](../../apps/web/src/lib/itinerary-texts.ts#L101) |
+| `itinerary.optimizeRefused` | 已走 key | 今天被上限挡下 | 文字 | [itinerary-texts.ts:102](../../apps/web/src/lib/itinerary-texts.ts#L102) |
+| `itinerary.rulesSuggestLegend` | 已走 key | 经停顺序建议 | 标题 | [itinerary-texts.ts:103](../../apps/web/src/lib/itinerary-texts.ts#L103) |
+| `itinerary.rulesSuggestLabel` | 已走 key | 提示更省路程的经停顺序 | 名称 | [itinerary-texts.ts:104](../../apps/web/src/lib/itinerary-texts.ts#L104) |
+| `itinerary.rulesSuggestHint` | 已走 key | 客人填 2 个以上经停时，提示更省路程的顺序，并给出按建议顺序的价格。关了只是这个商品不显示建议价，客人自己排的任何顺序照常报价。默认开。 | 说明 | [itinerary-texts.ts:105](../../apps/web/src/lib/itinerary-texts.ts#L105) |
+| `itinerary.arriveByLabel` | 已走 key | 经停点 {number} 指定到达时间（选填） | 名称 | [itinerary-texts.ts:106](../../apps/web/src/lib/itinerary-texts.ts#L106) |
+| `itinerary.arriveByNextDay` | 已走 key | 次日 {time} | 文字 | [itinerary-texts.ts:107](../../apps/web/src/lib/itinerary-texts.ts#L107) |
+| `itinerary.arriveByLaterDay` | 已走 key | 第 {day} 天 {time} | 文字 | [itinerary-texts.ts:108](../../apps/web/src/lib/itinerary-texts.ts#L108) |
+| `itinerary.arriveByFormat` | 已走 key | 请按 HH:MM 填写到达时间，或清空 | 文字 | [itinerary-texts.ts:109](../../apps/web/src/lib/itinerary-texts.ts#L109) |
+| `itinerary.arriveByDeadline` | 已走 key | 须在 {time} 前到达 | 文字 | [itinerary-texts.ts:110](../../apps/web/src/lib/itinerary-texts.ts#L110) |
+| `itinerary.arriveByLocked` | 已走 key | {name}，须在 {time} 前到达，已锁定，不参与建议顺序，只能用上移 / 下移调整 | 文字 | [itinerary-texts.ts:111](../../apps/web/src/lib/itinerary-texts.ts#L111) |
+| `itinerary.arriveByLockedIcon` | 已走 key | 已锁定 | 文字 | [itinerary-texts.ts:112](../../apps/web/src/lib/itinerary-texts.ts#L112) |
+| `itinerary.arriveByLate` | 已走 key | 预计 {eta} 到，晚于指定的 {time} | 文字 | [itinerary-texts.ts:113](../../apps/web/src/lib/itinerary-texts.ts#L113) |
+| `itinerary.arriveByLateStop` | 已走 key | {name}：预计 {eta} 到，晚于指定的 {time} | 文字 | [itinerary-texts.ts:114](../../apps/web/src/lib/itinerary-texts.ts#L114) |
+| `itinerary.arriveByLateAdjust` | 已走 key | 预计 {eta} 到，晚于指定的 {time}，来不及。请把上车时间提前到 {start} 或更早，或减少前面的经停、缩短停留 | 文字 | [itinerary-texts.ts:115](../../apps/web/src/lib/itinerary-texts.ts#L115) |
+| `itinerary.timeDepart` | 已走 key | {time} 出发 | 文字 | [itinerary-texts.ts:116](../../apps/web/src/lib/itinerary-texts.ts#L116) |
+| `itinerary.timeArrive` | 已走 key | 预计 {time} 到 | 文字 | [itinerary-texts.ts:117](../../apps/web/src/lib/itinerary-texts.ts#L117) |
+| `itinerary.timeArriveDepart` | 已走 key | 预计 {arrive} 到 · {depart} 出发 | 文字 | [itinerary-texts.ts:118](../../apps/web/src/lib/itinerary-texts.ts#L118) |
+| `itinerary.arriveByFieldHint` | 已走 key | 填了指定到达时间的经停会锁定位置，不参与建议顺序。 | 说明 | [itinerary-texts.ts:119](../../apps/web/src/lib/itinerary-texts.ts#L119) |
+| `itinerary.overKmLine` | 已走 key | 超公里：全程 {route} 公里，套餐含 {packageKm} 公里，超出 {over} 公里 × 每公里 {perKm} = {fee}{note} | 文字 | [itinerary-texts.ts:120](../../apps/web/src/lib/itinerary-texts.ts#L120) |
+| `itinerary.overKmByMeter` | 已走 key | （按米计，四舍五入） | 文字 | [itinerary-texts.ts:121](../../apps/web/src/lib/itinerary-texts.ts#L121) |
 
 ## 主数据各种值在界面上的写法（master-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/master-display.ts`
 
@@ -1525,31 +1578,31 @@
 | `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:25](../../apps/web/src/lib/master-display.ts#L25) |
 | `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:26](../../apps/web/src/lib/master-display.ts#L26) |
 | `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
-| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:56](../../apps/web/src/lib/master-display.ts#L56) |
-| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:57](../../apps/web/src/lib/master-display.ts#L57) |
-| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:106](../../apps/web/src/lib/master-display.ts#L106) |
-| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:106](../../apps/web/src/lib/master-display.ts#L106) |
-| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:106](../../apps/web/src/lib/master-display.ts#L106) |
-| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:106](../../apps/web/src/lib/master-display.ts#L106) |
-| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:106](../../apps/web/src/lib/master-display.ts#L106) |
-| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:107](../../apps/web/src/lib/master-display.ts#L107) |
-| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:107](../../apps/web/src/lib/master-display.ts#L107) |
-| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:107](../../apps/web/src/lib/master-display.ts#L107) |
-| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:108](../../apps/web/src/lib/master-display.ts#L108) |
-| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:108](../../apps/web/src/lib/master-display.ts#L108) |
-| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:109](../../apps/web/src/lib/master-display.ts#L109) |
-| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:109](../../apps/web/src/lib/master-display.ts#L109) |
-| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:109](../../apps/web/src/lib/master-display.ts#L109) |
-| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:110](../../apps/web/src/lib/master-display.ts#L110) |
-| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:110](../../apps/web/src/lib/master-display.ts#L110) |
-| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:110](../../apps/web/src/lib/master-display.ts#L110) |
-| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:110](../../apps/web/src/lib/master-display.ts#L110) |
-| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
-| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:113](../../apps/web/src/lib/master-display.ts#L113) |
-| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
-| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
-| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:171](../../apps/web/src/lib/master-display.ts#L171) |
-| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:173](../../apps/web/src/lib/master-display.ts#L173) |
+| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:61](../../apps/web/src/lib/master-display.ts#L61) |
+| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:62](../../apps/web/src/lib/master-display.ts#L62) |
+| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
+| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
+| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
+| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
+| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
+| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
+| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
+| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
+| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:113](../../apps/web/src/lib/master-display.ts#L113) |
+| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:113](../../apps/web/src/lib/master-display.ts#L113) |
+| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
+| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
+| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
+| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
+| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
+| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
+| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
+| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:117](../../apps/web/src/lib/master-display.ts#L117) |
+| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:118](../../apps/web/src/lib/master-display.ts#L118) |
+| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:119](../../apps/web/src/lib/master-display.ts#L119) |
+| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:120](../../apps/web/src/lib/master-display.ts#L120) |
+| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:176](../../apps/web/src/lib/master-display.ts#L176) |
+| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:178](../../apps/web/src/lib/master-display.ts#L178) |
 
 ## 两步验证的文案（mfa-display.ts）
 
@@ -1817,7 +1870,7 @@
 
 ## 订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/order-area-price-display.ts`
 
@@ -1841,161 +1894,3 @@
 | `order-area-price-display.b3df0780` | 写死 | 未超出套餐时长 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
 | `order-area-price-display.e09552b8` | 写死 | 预计用时（含缓冲）{…}， | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
 | `order-area-price-display.fadf9511` | 写死 | 超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…} | 文字 | [order-area-price-display.ts:236](../../apps/web/src/lib/order-area-price-display.ts#L236) |
-
-## 订单中心（order-center-display.ts）
-
-用在：供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页；运营后台 · 人工报价；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/order-center-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `order-center-display.28020208` | 写死 | 已超时 | 名称 | [order-center-display.ts:105](../../apps/web/src/lib/order-center-display.ts#L105) |
-| `order-center-display.b903fc32` | 写死 | 人工处理完 | 文字 | [order-center-display.ts:107](../../apps/web/src/lib/order-center-display.ts#L107) |
-| `order-center-display.c57c361c` | 写死 | 条件已解除（系统关闭） | 文字 | [order-center-display.ts:107](../../apps/web/src/lib/order-center-display.ts#L107) |
-| `order-center-display.69a03116` | 写死 | 取消后才付到钱 | 按钮 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.6c6642a6` | 写死 | 退款失败 | 提示 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.a495df15` | 写死 | 客人拒付 | 文字 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.f2c70f03` | 写死 | 事后加收扣款失败 | 提示 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.2f07a42c` | 写死 | 工单赔付 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.680910d1` | 写死 | 取消 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.f9a72806` | 写死 | 改期退差价 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.0b5d3512` | 写死 | 改期补差价 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.9ada6773` | 写死 | 事后加收 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.e4de012a` | 写死 | 下单付款 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.4e65cb1e` | 写死 | 派车截止 | 文字 | [order-center-display.ts:124](../../apps/web/src/lib/order-center-display.ts#L124) |
-| `order-center-display.4e199186` | 写死 | 司机应到 | 文字 | [order-center-display.ts:127](../../apps/web/src/lib/order-center-display.ts#L127) |
-| `order-center-display.4f3f725c` | 写死 | 客人报告司机没到 | 文字 | [order-center-display.ts:128](../../apps/web/src/lib/order-center-display.ts#L128) |
-| `order-center-display.819859e2` | 写死 | 用车时间 | 文字 | [order-center-display.ts:132](../../apps/web/src/lib/order-center-display.ts#L132)、156 行 |
-| `order-center-display.c42a8dbd` | 写死 | 推送的事件 | 文字 | [order-center-display.ts:135](../../apps/web/src/lib/order-center-display.ts#L135) |
-| `order-center-display.af61ca4a` | 写死 | 最后一次失败 | 文字 | [order-center-display.ts:136](../../apps/web/src/lib/order-center-display.ts#L136) |
-| `order-center-display.1f342135` | 写死 | 对方的应答 | 文字 | [order-center-display.ts:137](../../apps/web/src/lib/order-center-display.ts#L137) |
-| `order-center-display.337c1aa2` | 写死 | 供应商提交 no-show | 文字 | [order-center-display.ts:140](../../apps/web/src/lib/order-center-display.ts#L140) |
-| `order-center-display.f717b8cd` | 写死 | 加收类型 | 文字 | [order-center-display.ts:143](../../apps/web/src/lib/order-center-display.ts#L143) |
-| `order-center-display.75a3f85c` | 写死 | 转人工的原因 | 文字 | [order-center-display.ts:144](../../apps/web/src/lib/order-center-display.ts#L144) |
-| `order-center-display.5afcdc28` | 写死 | 客人异议期到 | 文字 | [order-center-display.ts:145](../../apps/web/src/lib/order-center-display.ts#L145) |
-| `order-center-display.53d91f88` | 写死 | 原因 | 文字 | [order-center-display.ts:148](../../apps/web/src/lib/order-center-display.ts#L148) |
-| `order-center-display.f42e20c7` | 写死 | 退款用途 | 文字 | [order-center-display.ts:149](../../apps/web/src/lib/order-center-display.ts#L149) |
-| `order-center-display.d2510542` | 写死 | 收款 | 文字 | [order-center-display.ts:150](../../apps/web/src/lib/order-center-display.ts#L150) |
-| `order-center-display.07ba1505` | 写死 | 金额 | 文字 | [order-center-display.ts:151](../../apps/web/src/lib/order-center-display.ts#L151) |
-| `order-center-display.5dfd81ff` | 写死 | 已退 | 文字 | [order-center-display.ts:152](../../apps/web/src/lib/order-center-display.ts#L152) |
-| `order-center-display.e0c813d5` | 写死 | 救援情形 | 文字 | [order-center-display.ts:155](../../apps/web/src/lib/order-center-display.ts#L155) |
-| `order-center-display.e288667b` | 写死 | 你 | 文字 | [order-center-display.ts:165](../../apps/web/src/lib/order-center-display.ts#L165)、237 行 |
-| `order-center-display.d7ffc32a` | 写死 | （已停用的同事） | 文字 | [order-center-display.ts:166](../../apps/web/src/lib/order-center-display.ts#L166) |
-| `order-center-display.7017a51f` | 写死 | 供应商 | 文字 | [order-center-display.ts:173](../../apps/web/src/lib/order-center-display.ts#L173)、197、199、224 行 |
-| `order-center-display.76419952` | 写死 | 租户 | 文字 | [order-center-display.ts:173](../../apps/web/src/lib/order-center-display.ts#L173) |
-| `order-center-display.2f8e8a53` | 写死 | 等供应商回复 | 名称 | [order-center-display.ts:178](../../apps/web/src/lib/order-center-display.ts#L178) |
-| `order-center-display.1c34b49a` | 写死 | 系统 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、230 行 |
-| `order-center-display.206698be` | 写死 | 渠道 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、226 行 |
-| `order-center-display.8b8db200` | 写死 | 客人 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、228 行 |
-| `order-center-display.990d7f03` | 写死 | 客服 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197) |
-| `order-center-display.571c561c` | 写死 | 平台 | 文字 | [order-center-display.ts:199](../../apps/web/src/lib/order-center-display.ts#L199)、222 行 |
-| `order-center-display.5fc5152a` | 写死 | 驳回（按未履约处理） | 名称 | [order-center-display.ts:204](../../apps/web/src/lib/order-center-display.ts#L204) |
-| `order-center-display.faaaf88b` | 写死 | 通过（客人未出现） | 名称 | [order-center-display.ts:204](../../apps/web/src/lib/order-center-display.ts#L204) |
-| `order-center-display.b1fd3f52` | 写死 | 成立 | 名称 | [order-center-display.ts:205](../../apps/web/src/lib/order-center-display.ts#L205) |
-| `order-center-display.bc304548` | 写死 | 不成立 | 名称 | [order-center-display.ts:206](../../apps/web/src/lib/order-center-display.ts#L206) |
-| `order-center-display.582c00dc` | 写死 | 已处理 | 名称 | [order-center-display.ts:207](../../apps/web/src/lib/order-center-display.ts#L207) |
-| `order-center-display.e7736389` | 写死 | 通过 | 名称 | [order-center-display.ts:208](../../apps/web/src/lib/order-center-display.ts#L208) |
-| `order-center-display.3e7bba26` | 写死 | 待财务另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.753e6fcd` | 写死 | 不用另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.f4a00c8b` | 写死 | 已另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.2da2b5d0` | 写死 | 平台员工 | 文字 | [order-center-display.ts:222](../../apps/web/src/lib/order-center-display.ts#L222) |
-| `order-center-display.9f49836f` | 写死 | 你们 | 文字 | [order-center-display.ts:224](../../apps/web/src/lib/order-center-display.ts#L224) |
-| `order-center-display.b04fb95e` | 写死 | （同事） | 名称 | [order-center-display.ts:238](../../apps/web/src/lib/order-center-display.ts#L238) |
-| `order-center-display.6d50e5ad` | 写死 | （已超时） | 文字 | [order-center-display.ts:244](../../apps/web/src/lib/order-center-display.ts#L244) |
-
-## 取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）
-
-用在：供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/order-money-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `order-money-display.3d386e54` | 写死 | 包车 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.4f3a0131` | 写死 | 接送机 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.d4a33ffa` | 写死 | 点对点 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.572ea3a2` | 写死 | 扣 {…} | 文字 | [order-money-display.ts:39](../../apps/web/src/lib/order-money-display.ts#L39) |
-| `order-money-display.d4eb74ec` | 写死 | 免费 | 文字 | [order-money-display.ts:39](../../apps/web/src/lib/order-money-display.ts#L39) |
-| `order-money-display.0959ff13` | 写死 | 用车前 ≥ {min\_hours\_before} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.2d9a593f` | 写死 | {min\_hours\_before}–{upper} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.6f9d571b` | 写死 | &lt; {upper} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.a5b1cc1b` | 写死 | 任何时候 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.24fd9dac` | 写死 | 改派 | 文字 | [order-money-display.ts:62](../../apps/web/src/lib/order-money-display.ts#L62) |
-| `order-money-display.bf4b5c67` | 写死 | 改单 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
-| `order-money-display.2e5e89f9` | 写死 | 客人申请修改 | 文字 | [order-money-display.ts:64](../../apps/web/src/lib/order-money-display.ts#L64) |
-| `order-money-display.e8400a15` | 写死 | 修改调整中 | 文字 | [order-money-display.ts:65](../../apps/web/src/lib/order-money-display.ts#L65) |
-| `order-money-display.181827e7` | 写死 | 修改被拒绝 | 文字 | [order-money-display.ts:66](../../apps/web/src/lib/order-money-display.ts#L66) |
-| `order-money-display.f49cefff` | 写死 | 修改没有确认 | 文字 | [order-money-display.ts:67](../../apps/web/src/lib/order-money-display.ts#L67) |
-| `order-money-display.1893fcbf` | 写死 | 审核通过 | 文字 | [order-money-display.ts:68](../../apps/web/src/lib/order-money-display.ts#L68) |
-| `order-money-display.1aa94b36` | 写死 | 发起救援 | 文字 | [order-money-display.ts:69](../../apps/web/src/lib/order-money-display.ts#L69) |
-| `order-money-display.69d8abef` | 写死 | 转给救援供应商 | 文字 | [order-money-display.ts:70](../../apps/web/src/lib/order-money-display.ts#L70) |
-| `order-money-display.37eef5b7` | 写死 | 救援接单 | 文字 | [order-money-display.ts:71](../../apps/web/src/lib/order-money-display.ts#L71) |
-| `order-money-display.9c51dee9` | 写死 | 客人报告司机未到 | 文字 | [order-money-display.ts:72](../../apps/web/src/lib/order-money-display.ts#L72) |
-| `order-money-display.f71f903a` | 写死 | 客人对加收提异议 | 文字 | [order-money-display.ts:73](../../apps/web/src/lib/order-money-display.ts#L73) |
-| `order-money-display.c9bc73c9` | 写死 | 还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。 | 文字 | [order-money-display.ts:77](../../apps/web/src/lib/order-money-display.ts#L77) |
-| `order-money-display.89b2e753` | 写死 | 还没有状态变化的记录。 | 文字 | [order-money-display.ts:80](../../apps/web/src/lib/order-money-display.ts#L80) |
-| `order-money-display.cf3ae3f4` | 写死 | 客人取消了订单 | 提示 | [order-money-display.ts:92](../../apps/web/src/lib/order-money-display.ts#L92) |
-| `order-money-display.bb67509e` | 写死 | 正在建付款 | 文字 | [order-money-display.ts:101](../../apps/web/src/lib/order-money-display.ts#L101) |
-| `order-money-display.1e606310` | 写死 | 等客人付款 | 文字 | [order-money-display.ts:102](../../apps/web/src/lib/order-money-display.ts#L102) |
-| `order-money-display.3743b00e` | 写死 | 付款处理中 | 文字 | [order-money-display.ts:103](../../apps/web/src/lib/order-money-display.ts#L103) |
-| `order-money-display.43629250` | 写死 | 已付款 | 文字 | [order-money-display.ts:104](../../apps/web/src/lib/order-money-display.ts#L104) |
-| `order-money-display.aa99e28a` | 写死 | 已作废（没有付款） | 文字 | [order-money-display.ts:105](../../apps/web/src/lib/order-money-display.ts#L105) |
-| `order-money-display.2b765973` | 写死 | 扣款失败 | 提示 | [order-money-display.ts:106](../../apps/web/src/lib/order-money-display.ts#L106)、149 行 |
-| `order-money-display.9bc45dc3` | 写死 | 补差价中 | 名称 | [order-money-display.ts:114](../../apps/web/src/lib/order-money-display.ts#L114) |
-| `order-money-display.655672ba` | 写死 | 修改待确认 | 名称 | [order-money-display.ts:115](../../apps/web/src/lib/order-money-display.ts#L115) |
-| `order-money-display.8ccd9c48` | 写死 | 调整中 | 名称 | [order-money-display.ts:116](../../apps/web/src/lib/order-money-display.ts#L116) |
-| `order-money-display.4298f1a1` | 写死 | 已生效 | 名称 | [order-money-display.ts:117](../../apps/web/src/lib/order-money-display.ts#L117) |
-| `order-money-display.4aa55b6e` | 写死 | 已拒绝 | 名称 | [order-money-display.ts:118](../../apps/web/src/lib/order-money-display.ts#L118) |
-| `order-money-display.af26098a` | 写死 | 超时没确认 | 名称 | [order-money-display.ts:119](../../apps/web/src/lib/order-money-display.ts#L119) |
-| `order-money-display.95bcab28` | 写死 | 差价没扣到 | 名称 | [order-money-display.ts:120](../../apps/web/src/lib/order-money-display.ts#L120) |
-| `order-money-display.b12e9fe6` | 写死 | 已作废 | 名称 | [order-money-display.ts:121](../../apps/web/src/lib/order-money-display.ts#L121) |
-| `order-money-display.9bbbc8d4` | 写死 | 客人申请修改，等你处理 | 文字 | [order-money-display.ts:126](../../apps/web/src/lib/order-money-display.ts#L126) |
-| `order-money-display.d47500cf` | 写死 | 客人改了联系信息，已生效 | 文字 | [order-money-display.ts:127](../../apps/web/src/lib/order-money-display.ts#L127) |
-| `order-money-display.f576427f` | 写死 | 修改已生效 | 文字 | [order-money-display.ts:128](../../apps/web/src/lib/order-money-display.ts#L128) |
-| `order-money-display.daf48ea1` | 写死 | 修改没有通过（超时或平台代为拒绝） | 文字 | [order-money-display.ts:129](../../apps/web/src/lib/order-money-display.ts#L129) |
-| `order-money-display.ab2e8623` | 写死 | 订单已取消 | 文字 | [order-money-display.ts:130](../../apps/web/src/lib/order-money-display.ts#L130) |
-| `order-money-display.d4a453dd` | 写死 | 订单进入救援改派 | 文字 | [order-money-display.ts:131](../../apps/web/src/lib/order-money-display.ts#L131) |
-| `order-money-display.d14cda0c` | 写死 | 需调整司机：{driver\_name} 没有邮箱，系统通知不到，请马上联系他。 | 文字 | [order-money-display.ts:137](../../apps/web/src/lib/order-money-display.ts#L137) |
-| `order-money-display.80e720dc` | 写死 | 需调整司机：你们设置了手动发送，系统没有给 {driver\_name} 发邮件，请马上联系他。 | 文字 | [order-money-display.ts:138](../../apps/web/src/lib/order-money-display.ts#L138) |
-| `order-money-display.80e8cde8` | 写死 | 需调整司机：系统已发邮件给 {driver\_name}，请确认他已经知道。 | 文字 | [order-money-display.ts:139](../../apps/web/src/lib/order-money-display.ts#L139) |
-| `order-money-display.ac94679e` | 写死 | 异议期内 | 名称 | [order-money-display.ts:143](../../apps/web/src/lib/order-money-display.ts#L143) |
-| `order-money-display.7d3ae224` | 写死 | 待平台审核 | 名称 | [order-money-display.ts:144](../../apps/web/src/lib/order-money-display.ts#L144) |
-| `order-money-display.3ce19fa7` | 写死 | 客人有异议 | 名称 | [order-money-display.ts:145](../../apps/web/src/lib/order-money-display.ts#L145) |
-| `order-money-display.031bb4df` | 写死 | 等扣款 | 名称 | [order-money-display.ts:146](../../apps/web/src/lib/order-money-display.ts#L146) |
-| `order-money-display.83cd4c9a` | 写死 | 扣款中 | 名称 | [order-money-display.ts:147](../../apps/web/src/lib/order-money-display.ts#L147) |
-| `order-money-display.db2c1c1d` | 写死 | 已扣款 | 名称 | [order-money-display.ts:148](../../apps/web/src/lib/order-money-display.ts#L148) |
-| `order-money-display.6b8e768d` | 写死 | 已驳回 | 名称 | [order-money-display.ts:150](../../apps/web/src/lib/order-money-display.ts#L150) |
-| `order-money-display.b072f360` | 写死 | 已撤回 | 名称 | [order-money-display.ts:151](../../apps/web/src/lib/order-money-display.ts#L151) |
-| `order-money-display.4b3c69fd` | 写死 | 等着发 | 名称 | [order-money-display.ts:155](../../apps/web/src/lib/order-money-display.ts#L155) |
-| `order-money-display.24ca5573` | 写死 | 处理中 | 名称 | [order-money-display.ts:156](../../apps/web/src/lib/order-money-display.ts#L156) |
-| `order-money-display.ebe735bd` | 写死 | 已退 | 名称 | [order-money-display.ts:157](../../apps/web/src/lib/order-money-display.ts#L157) |
-| `order-money-display.b8c46cc8` | 写死 | 失败 | 名称 | [order-money-display.ts:158](../../apps/web/src/lib/order-money-display.ts#L158) |
-| `order-money-display.8029b075` | 写死 | 客人提了异议 | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.e651eb19` | 写死 | 没有凭证 | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.fdb57ff6` | 写死 | 超过对外价 50% | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.746a7d93` | 写死 | 乘客 | 文字 | [order-money-display.ts:182](../../apps/web/src/lib/order-money-display.ts#L182) |
-| `order-money-display.f62d813f` | 写死 | 航班号 | 文字 | [order-money-display.ts:183](../../apps/web/src/lib/order-money-display.ts#L183) |
-| `order-money-display.15e44e63` | 写死 | 航班类型 | 文字 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
-| `order-money-display.dbcc475a` | 写死 | 即时通讯 | 文字 | [order-money-display.ts:185](../../apps/web/src/lib/order-money-display.ts#L185) |
-| `order-money-display.2cde1f2b` | 写死 | 备注 | 说明 | [order-money-display.ts:186](../../apps/web/src/lib/order-money-display.ts#L186) |
-| `order-money-display.bb011796` | 写死 | 上车点地址 | 文字 | [order-money-display.ts:187](../../apps/web/src/lib/order-money-display.ts#L187) |
-| `order-money-display.b2559e1a` | 写死 | 下车点地址 | 文字 | [order-money-display.ts:188](../../apps/web/src/lib/order-money-display.ts#L188) |
-| `order-money-display.d55b1004` | 写死 | 用车时间 | 文字 | [order-money-display.ts:189](../../apps/web/src/lib/order-money-display.ts#L189) |
-| `order-money-display.495c1779` | 写死 | 人数 | 文字 | [order-money-display.ts:190](../../apps/web/src/lib/order-money-display.ts#L190) |
-| `order-money-display.184c6b62` | 写死 | 行李 | 文字 | [order-money-display.ts:191](../../apps/web/src/lib/order-money-display.ts#L191) |
-| `order-money-display.317d9e19` | 写死 | 国际航班 | 文字 | [order-money-display.ts:202](../../apps/web/src/lib/order-money-display.ts#L202) |
-| `order-money-display.f7f8c380` | 写死 | 国内航班 | 文字 | [order-money-display.ts:202](../../apps/web/src/lib/order-money-display.ts#L202) |
-
-## 付款组件的接入点（payment-driver.ts）
-
-用在：官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-
-文件：`apps/web/src/lib/payment-driver.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `payment-driver.e6c6c3cb` | 写死 | 地址里还有订单令牌 | 错误提示 | [payment-driver.ts:209](../../apps/web/src/lib/payment-driver.ts#L209) |
-| `payment-driver.673c3899` | 写死 | Stripe.js 没有加载出来 | 错误提示 | [payment-driver.ts:214](../../apps/web/src/lib/payment-driver.ts#L214) |
-| `payment-driver.3f0070eb` | 写死 | 查不到这笔付款 | 错误提示 | [payment-driver.ts:218](../../apps/web/src/lib/payment-driver.ts#L218) |
-| `payment-driver.45c8cf1d` | 写死 | 付款表单没有加载出来 | 错误提示 | [payment-driver.ts:229](../../apps/web/src/lib/payment-driver.ts#L229) |

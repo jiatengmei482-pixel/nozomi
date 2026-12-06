@@ -5,18 +5,21 @@
  */
 import { whatsappChatUrl } from "@nozomi/domain";
 import type { ReactNode } from "react";
+import { useGuestLang } from "../lib/guest-lang-context.tsx";
+import { guestUiCopy } from "../lib/guest-ui-texts.ts";
 import { Icon, type IconName } from "./Icon.tsx";
 
 const DIGITS = /^[1-9]\d{7,14}$/;
 
 export function WhatsappLink({ digits, text, className = "link", icon, children }: { digits: string; text: string; className?: string; icon?: IconName; children: ReactNode }) {
+  const lang = useGuestLang();
   if (!DIGITS.test(digits)) return <span>{children}</span>;
   return (
     <a className={className} href={whatsappChatUrl(digits, text)} target="_blank" rel="noopener noreferrer">
       {icon !== undefined && <Icon name={icon} />}
       {children}
       {icon === undefined && <Icon name="external" />}
-      <span className="visually-hidden">（在新标签页打开）</span>
+      <span className="visually-hidden">{guestUiCopy("newTab", lang)}</span>
     </a>
   );
 }

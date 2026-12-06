@@ -12,9 +12,12 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { type SiteAirportAt, type SiteAirportScenario, findSiteAirportAt } from "../../../api/site.ts";
 import { charterAirportText } from "../../../lib/charter-airport-copy.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
 import type { TripPoint } from "../../../lib/book-new.ts";
 import { displayName } from "../../../lib/master-display.ts";
 import { type NameTerminal, registeredTerminalNumber, replaceTerminalInName, terminalFromName } from "../../../lib/terminal-from-name.ts";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 export type AirportQuickMode = SiteAirportScenario | null;
 
@@ -22,24 +25,25 @@ type Airport = NonNullable<SiteAirportAt["airport"]>;
 type Terminal = Airport["terminals"][number];
 
 /** 主数据名称的显示文字；一种语言都没有时是空字符串（`displayName` 这时给的是占位的「—」） */
-const nameText = (name: Airport["name"]): string => (Object.values(name ?? {}).some((text) => typeof text === "string" && text.trim() !== "") ? displayName(name).text : "");
+const nameText = (name: Airport["name"], lang?: GuestLang): string => (Object.values(name ?? {}).some((text) => typeof text === "string" && text.trim() !== "") ? displayName(name, lang).text : "");
 
-/** 机场的显示名（中文，没有按日文、英文；都没有用编码） */
-export const airportName = (airport: Airport): string => nameText(airport.name) || airport.code;
+/** 机场的显示名（按界面语言，没有时按中文、再按别的语言；都没有用编码） */
+export const airportName = (airport: Airport, lang?: GuestLang): string => nameText(airport.name, lang) || airport.code;
 
 /** 一个航站楼选成上车 / 下车点：名称写「成田机场 第 1 航站楼」（航站楼和机场同名、或没有名称时只写机场名），坐标是航站楼的，类型是机场 */
-export function terminalPoint(airportLabel: string, terminal: Terminal): TripPoint {
-  const terminalName = nameText(terminal.name);
+export function terminalPoint(airportLabel: string, terminal: Terminal, lang?: GuestLang): TripPoint {
+  const terminalName = nameText(terminal.name, lang);
   return { name: terminalName === airportLabel || terminalName === "" ? airportLabel : `${airportLabel} ${terminalName}`, lat: terminal.location.lat, lng: terminal.location.lng, kind: "airport" };
 }
 
 /** 两个快捷入口按钮 */
 export function AirportQuickButtons({ mode, onMode }: { mode: AirportQuickMode; onMode(mode: AirportQuickMode): void }) {
+  const lang = useGuestLang();
   return (
-    <div className="book-new__airport-quick" role="group" aria-label={`${charterAirportText("book.charter.quickAirportStart")} / ${charterAirportText("book.charter.quickAirportEnd")}`}>
+    <div className="book-new__airport-quick" role="group" aria-label={`${charterAirportText("book.charter.quickAirportStart", {}, lang)} / ${charterAirportText("book.charter.quickAirportEnd", {}, lang)}`}>
       {(["airport_start", "airport_end"] as const).map((scenario) => (
         <Button key={scenario} size="sm" variant="secondary" aria-pressed={mode === scenario} onClick={() => onMode(mode === scenario ? null : scenario)}>
-          {charterAirportText(scenario === "airport_start" ? "book.charter.quickAirportStart" : "book.charter.quickAirportEnd")}
+          {charterAirportText(scenario === "airport_start" ? "book.charter.quickAirportStart" : "book.charter.quickAirportEnd", {}, lang)}
         </Button>
       ))}
     </div>
@@ -56,6 +60,7 @@ type Lookup = { state: "idle" } | { state: "loading" } | { state: "failed" } | {
  */
 export function AirportMatch({ scenario, label, value, onChange, onExit }: { scenario: SiteAirportScenario; label: string; value: TripPoint | null; onChange(point: TripPoint): void; onExit(): void }) {
   const id = useId();
+  const lang = useGuestLang();
   // 客人在地址搜索里选的那个地点（选航站楼、填航站楼都从它出发）；这里交出去的最后一个地点不算客人选的
   const [base, setBase] = useState<TripPoint | null>(value);
   const emitted = useRef<TripPoint | null>(null);
@@ -113,13 +118,13 @@ export function AirportMatch({ scenario, label, value, onChange, onExit }: { sce
     if (matches.length !== 1) return;
     setTerminalId(matches[0]!.id);
     setPrefilled(found);
-    emit(terminalPoint(airportName(airport), matches[0]!));
+    emit(terminalPoint(airportName(airport, lang), matches[0]!, lang));
   }
 
-  const timing = scenario === "airport_start" ? <p className="field__hint">{charterAirportText("book.charter.airportTimingHint")}</p> : null;
+  const timing = scenario === "airport_start" ? <p className="field__hint">{charterAirportText("book.charter.airportTimingHint", {}, lang)}</p> : null;
   const exit = (
     <Button variant="text" size="sm" onClick={onExit}>
-      {charterAirportText("book.charter.quickExit")}
+      {charterAirportText("book.charter.quickExit", {}, lang)}
     </Button>
   );
   const terminalSelectId = `${id}-terminal`;
@@ -127,20 +132,20 @@ export function AirportMatch({ scenario, label, value, onChange, onExit }: { sce
 
   let status: string;
   let picker: ReactNode = null;
-  if (base === null) status = charterAirportText("book.charter.searchAirportHint", { label });
-  else if (lookup.state === "loading" || lookup.state === "idle") status = charterAirportText("book.charter.matchingAirport");
-  else if (lookup.state === "failed" || lookup.result.airport === null) status = charterAirportText(lookup.state === "failed" ? "book.charter.matchFailed" : "book.charter.noAirport");
+  if (base === null) status = charterAirportText("book.charter.searchAirportHint", { label }, lang);
+  else if (lookup.state === "loading" || lookup.state === "idle") status = charterAirportText("book.charter.matchingAirport", {}, lang);
+  else if (lookup.state === "failed" || lookup.result.airport === null) status = charterAirportText(lookup.state === "failed" ? "book.charter.matchFailed" : "book.charter.noAirport", {}, lang);
   else {
     const airport = lookup.result.airport;
     const recognized = airport.terminals.find((terminal) => terminal.id === lookup.result.terminalId) ?? null;
-    if (recognized !== null) status = charterAirportText("book.charter.recognized", { place: terminalPoint(airportName(airport), recognized).name });
+    if (recognized !== null) status = charterAirportText("book.charter.recognized", { place: terminalPoint(airportName(airport, lang), recognized, lang).name }, lang);
     else {
-      status = charterAirportText("book.charter.recognized", { place: airportName(airport) });
+      status = charterAirportText("book.charter.recognized", { place: airportName(airport, lang) }, lang);
       picker =
         airport.terminals.length > 0 ? (
           <>
             <label className="field__label" htmlFor={terminalSelectId}>
-              {label}（{charterAirportText("book.charter.terminalOptional")}）
+              {bookPartsCopy("labelWithNote", lang, { label, note: charterAirportText("book.charter.terminalOptional", {}, lang) })}
             </label>
             <select
               id={terminalSelectId}
@@ -149,22 +154,22 @@ export function AirportMatch({ scenario, label, value, onChange, onExit }: { sce
               onChange={(event) => {
                 setTerminalId(event.target.value);
                 const terminal = airport.terminals.find((entry) => entry.id === event.target.value);
-                emit(terminal === undefined ? base : terminalPoint(airportName(airport), terminal));
+                emit(terminal === undefined ? base : terminalPoint(airportName(airport, lang), terminal, lang));
               }}
             >
-              <option value="">{charterAirportText("book.charter.anyTerminal")}</option>
+              <option value="">{charterAirportText("book.charter.anyTerminal", {}, lang)}</option>
               {airport.terminals.map((terminal) => (
                 <option key={terminal.id} value={terminal.id}>
-                  {terminalPoint(airportName(airport), terminal).name}
+                  {terminalPoint(airportName(airport, lang), terminal, lang).name}
                 </option>
               ))}
             </select>
-            {prefilled !== null && terminalId !== "" ? <p className="field__hint">{charterAirportText("book.charter.terminalFromName")}</p> : null}
+            {prefilled !== null && terminalId !== "" ? <p className="field__hint">{charterAirportText("book.charter.terminalFromName", {}, lang)}</p> : null}
           </>
         ) : (
           <>
             <label className="field__label" htmlFor={terminalTextId}>
-              {label}（{charterAirportText("book.charter.terminalOptional")}）
+              {bookPartsCopy("labelWithNote", lang, { label, note: charterAirportText("book.charter.terminalOptional", {}, lang) })}
             </label>
             <input
               id={terminalTextId}
@@ -181,7 +186,7 @@ export function AirportMatch({ scenario, label, value, onChange, onExit }: { sce
               }}
             />
             <p id={`${terminalTextId}-hint`} className="field__hint">
-              {charterAirportText(prefilled !== null && terminalText === prefilled.text ? "book.charter.terminalFromName" : "book.charter.terminalFreeHint")}
+              {charterAirportText(prefilled !== null && terminalText === prefilled.text ? "book.charter.terminalFromName" : "book.charter.terminalFreeHint", {}, lang)}
             </p>
           </>
         );

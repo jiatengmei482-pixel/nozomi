@@ -8,14 +8,28 @@ import type { NavigateFunction } from "react-router";
 import type { HostViewportSource } from "../../../embed/frame-bar.ts";
 import { type BookingDraft, type SiteLink, type SiteOrderEnvelope, type SitePayment, getSiteBookingDraft } from "../../../api/site.ts";
 import type { BookStep } from "../../../lib/book-new.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { siteOrderUrl } from "../../../lib/site-display.ts";
 import { SiteLayout } from "../SiteLayout.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 /** 下单接口的应答（`createSiteOrder`） */
 export type PlacedOrder = SiteOrderEnvelope & { payment: SitePayment | null; link: SiteLink };
 
+/** 主站的页面外壳：顶栏、页脚、页面标题和一句说明（按界面语言） */
+function MainBookingFrame({ children }: { children: ReactNode }) {
+  const lang = useGuestLang();
+  return (
+    <SiteLayout>
+      <h1 className="site__title">{bookPartsCopy("heading", lang)}</h1>
+      <p className="site-muted">{bookPartsCopy("lead", lang)}</p>
+      {children}
+    </SiteLayout>
+  );
+}
+
 export interface BookingShell {
-  /** 浏览器标签页的标题 */
+  /** 浏览器标签页的标题（主站是中文那一份；按语言的见 `bookPartsCopy("pageTitle", lang)`） */
   title: string;
   /** 页面外壳：主站是 SiteLayout（顶栏、页脚）+ 页面标题；嵌入页没有顶栏页脚，标题和卖方说明在嵌入页自己那一层 */
   frame(body: ReactNode): ReactNode;
@@ -37,14 +51,8 @@ export interface BookingShell {
 }
 
 export const MAIN_BOOKING_SHELL: BookingShell = {
-  title: "预订用车 · NOZOMI 用车",
-  frame: (body) => (
-    <SiteLayout>
-      <h1 className="site__title">预订用车</h1>
-      <p className="site-muted">输入出发地和目的地，马上看到所有车型的一口价</p>
-      {body}
-    </SiteLayout>
-  ),
+  title: bookPartsCopy("pageTitle", "zh"),
+  frame: (body) => <MainBookingFrame>{body}</MainBookingFrame>,
   mapsKey: (configured) => configured,
   // 主站不带 key、host：请求和以前一样；主站自己的草稿来源由服务端按草稿记，这里总是带上编号
   readDraft: (id) => getSiteBookingDraft(id).then(({ draft }) => ({ draft, sourceMatches: true })),

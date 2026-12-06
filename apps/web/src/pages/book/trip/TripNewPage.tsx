@@ -49,6 +49,8 @@ import {
   tripStepOf,
   validateTripDraft,
 } from "../../../lib/trip-form.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
 import { type TripAiMarks, type TripAiSummary, tripDraftBlank } from "../../../lib/trip-ai.ts";
 import { loadTripLabels, saveTripLabels } from "../../../lib/trip-labels-store.ts";
 import { tripFormManualQuoteDraft } from "../../../lib/trip-manual.ts";
@@ -96,16 +98,17 @@ const STEPS: readonly { step: TripStep; name: string }[] = [
 ];
 
 /** 行程单里每天的点 → 地图上的点（名称取存的地名，没有时写坐标） */
-function itineraryMapDays(trip: SiteTrip): { dayNumber: number; points: TripMapPoint[] }[] {
+function itineraryMapDays(trip: SiteTrip, lang: GuestLang): { dayNumber: number; points: TripMapPoint[] }[] {
   const labels = loadTripLabels(trip.trip_id);
   return trip.itinerary.days.map((day, d) => ({
     dayNumber: d + 1,
-    points: day.items.flatMap((item, i) => ("placeId" in item.place ? [] : [{ name: tripPlaceName(trip.itinerary, labels, d, i), lat: item.place.lat, lng: item.place.lng }])),
+    points: day.items.flatMap((item, i) => ("placeId" in item.place ? [] : [{ name: tripPlaceName(trip.itinerary, labels, d, i, lang), lat: item.place.lat, lng: item.place.lng }])),
   }));
 }
 
 export function TripNewPage() {
   useDocumentTitle(tripCopy("documentTitle"));
+  const lang = useGuestLang();
   const location = useLocation();
   const navigate = useNavigate();
   // 手机和平板（≤ 1023px）单栏、底部按钮条；电脑两栏
@@ -321,7 +324,7 @@ export function TripNewPage() {
     const current = viewRef.current;
     const known = current.kind === "ready" || current.kind === "failed" ? current : null;
     if (!touched.current && known?.trip !== undefined) {
-      setDraft(tripDraftOf(known.trip.itinerary, loadTripLabels(known.tripId)));
+      setDraft(tripDraftOf(known.trip.itinerary, loadTripLabels(known.tripId), lang));
       touched.current = true;
     }
     goStep(1, null);
@@ -464,7 +467,7 @@ export function TripNewPage() {
     const resultTrip = (view.kind === "ready" || view.kind === "failed") && view.tripId === urlTrip ? (view.trip ?? null) : null;
     const draftMapDays = draft.days.map((day, index) => ({ dayNumber: index + 1, points: chosenPoints(day) }));
     const mapDays: { dayNumber: number; points: TripMapPoint[] }[] =
-      step === 1 ? draftMapDays : resultTrip !== null ? itineraryMapDays(resultTrip) : urlTrip !== null && urlTrip === draftTrip.current ? draftMapDays : [];
+      step === 1 ? draftMapDays : resultTrip !== null ? itineraryMapDays(resultTrip, lang) : urlTrip !== null && urlTrip === draftTrip.current ? draftMapDays : [];
     const shownMaps = mapDays.filter((day) => day.points.length >= 2);
 
     let result;

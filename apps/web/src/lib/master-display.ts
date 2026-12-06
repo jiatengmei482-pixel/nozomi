@@ -34,9 +34,14 @@ export interface DisplayText {
   lang: string;
 }
 
-/** 显示名：按 中文 → 英语 → 日语 → 韩语 取第一个有内容的。 */
-export function displayName(name: LocalizedText | null | undefined): DisplayText {
-  for (const key of DISPLAY_ORDER) {
+/**
+ * 显示名：按 中文 → 英语 → 日语 → 韩语 取第一个有内容的。
+ * 给了 `lang`（客人页面的界面语言，M11-04）时先取这种语言，没有再按上面的顺序（先中文、再任意一种；同 ADR 0068 车型组名称的取值规则）；
+ * 返回的 `lang` 是实际取到的那种语言。后台不传。
+ */
+export function displayName(name: LocalizedText | null | undefined, lang?: "zh" | "ja" | "en"): DisplayText {
+  const order = lang === undefined ? DISPLAY_ORDER : [lang, ...DISPLAY_ORDER.filter((key) => key !== lang)];
+  for (const key of order) {
     const text = name?.[key];
     if (text !== undefined && hasVisibleText(text)) return { text, lang: HTML_LANG[key] };
   }

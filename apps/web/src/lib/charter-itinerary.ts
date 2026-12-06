@@ -7,12 +7,15 @@
  * - 经停点报不出价（`WAYPOINT_NOT_PRICED`）时指出是哪个经停点。
  * 编号（M9P-20，ADR 0096 第二节第 3 小节）：上车 = 1、经停依次、下车 = 最后，和行程地图的标记同一个函数（domain 的 `stopNumbers`）；
  * 接口里的经停序号（stopSeq，从 1 起）一律经 `displayStopNumber` 换成显示编号（= stopSeq + 1）。
+ * 客人看到的说法按界面语言取（`lang`，M11-04；文字在 `itinerary-display-texts.ts`）；不传是中文，订单页、后台、司机页照旧。
  */
 import { scenarioPackageLabel } from "./charter-airport-copy.ts";
 import { CHARTER_ITINERARY_LIMITS, ITINERARY_MAP_RULES, displayStopNumber, isArriveByTime, isCurrencyCode, legStopNumbers, parseMajor, stopNumbers } from "@nozomi/domain";
 import type { SiteMoney, SiteOrder, SitePriceBreakdownItem, SiteQuote, SiteQuoteResult } from "../api/site.ts";
 import { arriveByDeadlineText, draftArriveBy } from "./arrive-by-display.ts";
 import type { TripPoint } from "./book-new.ts";
+import type { GuestLang } from "./guest-lang.ts";
+import { type ItineraryDisplayTextKey, itineraryDisplayCopy } from "./itinerary-display-texts.ts";
 import { kmText as roundedKmText } from "./distance.ts";
 import { moneyText } from "./dispatch-display.ts";
 import { itineraryCopy } from "./itinerary-texts.ts";
@@ -33,7 +36,11 @@ export const STAY_MAX_MINUTES = 480;
 export const STAY_OPTIONS: readonly number[] = Array.from({ length: STAY_MAX_MINUTES / STAY_STEP_MINUTES }, (_, index) => (index + 1) * STAY_STEP_MINUTES);
 
 /** 按行程计价时给客人的提示（车型卡、右侧栏、核对页） */
-export const ITINERARY_NOTE = "价格按您填的经停点计算；当天临时去其他区域或超出预计可能会加收。";
+export function itineraryNote(lang: GuestLang = "zh"): string {
+  return itineraryDisplayCopy("note", lang);
+}
+
+export const ITINERARY_NOTE = itineraryNote();
 
 /**
  * 页面上的一个经停点：`key` 只在页面里用（排序时跟着走）；`stay` 是下拉的值（分钟数的字符串，没选为空）；
@@ -58,11 +65,11 @@ export function waypointLocked(entry: Pick<WaypointDraft, "arriveBy">): boolean 
 }
 
 /** 「4 小时 12 分钟」「5 小时」「45 分钟」：价格明细里的预计用时（ADR 0091 第一节，不四舍五入到小时） */
-export function hoursMinutesText(minutes: number): string {
+export function hoursMinutesText(minutes: number, lang: GuestLang = "zh"): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  if (hours === 0) return `${rest} 分钟`;
-  return rest === 0 ? `${hours} 小时` : `${hours} 小时 ${rest} 分钟`;
+  if (hours === 0) return itineraryDisplayCopy("minutes", lang, { minutes: rest });
+  return rest === 0 ? itineraryDisplayCopy("hours", lang, { hours }) : itineraryDisplayCopy("hoursMinutesLong", lang, { hours, minutes: rest });
 }
 
 /**
@@ -70,31 +77,31 @@ export function hoursMinutesText(minutes: number): string {
  * 预计用时比套餐长（只有最长一档可选）时接着说超出部分服务后收（ADR 0091 业主确认第 1 条；接口没有对外的超时单价，先不写单价）。
  * 不是按行程计价的报价（没有 `estimated_minutes`）为 null。
  */
-export function estimatedTimeText(quote: Pick<SiteQuote, "estimated_minutes" | "includes_buffer">, packageHours: number | null): string | null {
+export function estimatedTimeText(quote: Pick<SiteQuote, "estimated_minutes" | "includes_buffer">, packageHours: number | null, lang: GuestLang = "zh"): string | null {
   const minutes = quote.estimated_minutes;
   if (typeof minutes !== "number") return null;
-  const text = `预计用时 ${hoursMinutesText(minutes)}${quote.includes_buffer === true ? "（含缓冲）" : ""}`;
-  return packageHours !== null && minutes > packageHours * 60 ? `${text}，超过套餐时长，超出部分服务后按实际收取` : text;
+  const text = itineraryDisplayCopy(quote.includes_buffer === true ? "estimateBuffer" : "estimate", lang, { duration: hoursMinutesText(minutes, lang) });
+  return packageHours !== null && minutes > packageHours * 60 ? itineraryDisplayCopy("estimateOver", lang, { estimate: text }) : text;
 }
 
 /** 「30 分钟」「1 小时」「1 小时 30 分」 */
-export function durationText(minutes: number): string {
+export function durationText(minutes: number, lang: GuestLang = "zh"): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  if (hours === 0) return `${rest} 分钟`;
-  return rest === 0 ? `${hours} 小时` : `${hours} 小时 ${rest} 分`;
+  if (hours === 0) return itineraryDisplayCopy("minutes", lang, { minutes: rest });
+  return rest === 0 ? itineraryDisplayCopy("hours", lang, { hours }) : itineraryDisplayCopy("hoursMinutes", lang, { hours, minutes: rest });
 }
 
 export type WaypointErrors = Record<string, { point?: string; stay?: string; arriveBy?: string }>;
 
 /** 每个经停点：地点要从候选里选，停留时长要选（30 分钟一档）；指定到达时间选填，填了要是 HH:MM。没有问题时是空对象。 */
-export function waypointErrors(list: readonly WaypointDraft[]): WaypointErrors {
+export function waypointErrors(list: readonly WaypointDraft[], lang: GuestLang = "zh"): WaypointErrors {
   const errors: WaypointErrors = {};
   list.forEach((entry, index) => {
     const found: { point?: string; stay?: string; arriveBy?: string } = {};
-    if (entry.point === null) found.point = `请选择第 ${index + 1} 个经停点，或删除这一行`;
-    if (!STAY_OPTIONS.includes(Number(entry.stay)) || entry.stay === "") found.stay = "请选择停留时长";
-    if (entry.arriveBy !== undefined && entry.arriveBy !== "" && !isArriveByTime(entry.arriveBy)) found.arriveBy = itineraryCopy("arriveByFormat");
+    if (entry.point === null) found.point = itineraryDisplayCopy("pointRequired", lang, { n: index + 1 });
+    if (!STAY_OPTIONS.includes(Number(entry.stay)) || entry.stay === "") found.stay = itineraryDisplayCopy("stayRequired", lang);
+    if (entry.arriveBy !== undefined && entry.arriveBy !== "" && !isArriveByTime(entry.arriveBy)) found.arriveBy = itineraryCopy("arriveByFormat", {}, lang);
     if (found.point !== undefined || found.stay !== undefined || found.arriveBy !== undefined) errors[entry.key] = found;
   });
   return errors;
@@ -153,15 +160,15 @@ export interface AutoPackageChoice {
  * 所以按客人选的车型写它自己的档，只列比它长的；还没选车型时，各车型一样就写这一档，不一样就写「自动（按车型 4–5 小时）」，
  * 只列比最长的那一档还长的（选了哪个都不会短于任何车型的预计用时）。`autoByVehicle` 是这段行程各车型的自动档；一个都不知道时为 null。
  */
-export function autoPackageChoice(autoByVehicle: Readonly<Record<string, number>>, selectedId: string | null, shownIds: readonly string[]): AutoPackageChoice | null {
+export function autoPackageChoice(autoByVehicle: Readonly<Record<string, number>>, selectedId: string | null, shownIds: readonly string[], lang: GuestLang = "zh"): AutoPackageChoice | null {
   const own = selectedId === null ? undefined : autoByVehicle[selectedId];
-  if (own !== undefined) return { label: `自动（${own} 小时）`, floor: own };
+  if (own !== undefined) return { label: itineraryDisplayCopy("autoHours", lang, { hours: own }), floor: own };
   const known = shownIds.flatMap((id) => (autoByVehicle[id] === undefined ? [] : [autoByVehicle[id] as number]));
   const hours = known.length > 0 ? known : Object.values(autoByVehicle);
   if (hours.length === 0) return null;
   const low = Math.min(...hours);
   const high = Math.max(...hours);
-  return { label: low === high ? `自动（${low} 小时）` : `自动（按车型 ${low}–${high} 小时）`, floor: high };
+  return { label: low === high ? itineraryDisplayCopy("autoHours", lang, { hours: low }) : itineraryDisplayCopy("autoRange", lang, { low, high }), floor: high };
 }
 
 /**
@@ -177,8 +184,8 @@ export function upgradePackageHours(available: readonly number[], autoHours: num
  * 米 → 「约」的口径「54.3 公里」（M9W-09）：**四舍五入**到 0.1 公里（50 米进位），整数不带 .0，带千分位（`lib/distance.ts`，04 第 2 节）。
  * 包车按行程计价的超公里按米计（ADR 0018、0089），不按整公里向上取，所以「约」取最近的值（265,722 米 → 265.7），和后台算式里的精确数 265.722 一致。
  */
-export function kmText(meters: number): string {
-  return `${roundedKmText(Math.max(0, Math.trunc(meters)))} 公里`;
+export function kmText(meters: number, lang: GuestLang = "zh"): string {
+  return itineraryDisplayCopy("km", lang, { km: roundedKmText(Math.max(0, Math.trunc(meters))) });
 }
 
 /** 米 → 精确的公里数（不带单位，M9W-09，后台超公里算式用）：按米精确到 0.001 公里，去掉末尾的 0，带千分位（65,722 → 65.722）；和按米算的金额对得上。 */
@@ -190,10 +197,11 @@ export function exactKmText(meters: number): string {
 }
 
 /** 「按行程预计 7 小时 30 分（行驶 4 小时 + 停留 3 小时 30 分），全程约 254 公里，套餐 8 小时」；没有路线时 null。时长、全程只用服务器算的数 */
-export function itineraryText(route: SiteItineraryRoute | null | undefined, packageHours: number | null): string | null {
+export function itineraryText(route: SiteItineraryRoute | null | undefined, packageHours: number | null, lang: GuestLang = "zh"): string | null {
   if (route === null || route === undefined) return null;
-  const parts = route.stay_minutes > 0 ? `（行驶 ${durationText(route.drive_minutes)} + 停留 ${durationText(route.stay_minutes)}）` : "";
-  return `按行程预计 ${durationText(route.total_minutes)}${parts}，全程约 ${kmText(route.total_meters)}${packageHours === null ? "" : `，套餐 ${packageHours} 小时`}`;
+  const params = { total: durationText(route.total_minutes, lang), km: kmText(route.total_meters, lang), drive: durationText(route.drive_minutes, lang), stay: durationText(route.stay_minutes, lang) };
+  const text = itineraryDisplayCopy(route.stay_minutes > 0 ? "itineraryParts" : "itinerary", lang, params);
+  return packageHours === null ? text : itineraryDisplayCopy("itineraryPackage", lang, { text, hours: packageHours });
 }
 
 /** 订单上锁定的量（M9W-01）：「全程约 254 公里，预计 7 小时 30 分（含停留）」；没有为 null */
@@ -206,13 +214,13 @@ export function orderItineraryText(itinerary: OrderItinerary | null | undefined)
  * 按行程计价有一段路线算不出来（422 `ITINERARY_ROUTE_UNAVAILABLE`，`details.leg` 从 1 起）：说清是哪两个点之间，请客人联系客服或调整经停点。
  * `points` 是上车、经停 1…N、下车的名称。
  */
-export function itineraryRouteFailureText(leg: unknown, points: readonly string[]): string {
+export function itineraryRouteFailureText(leg: unknown, points: readonly string[], lang: GuestLang = "zh"): string {
   const index = typeof leg === "number" && Number.isInteger(leg) && leg >= 1 ? leg : null;
   const from = index === null ? undefined : points[index - 1];
   const to = index === null ? undefined : points[index];
   const numbers = index === null ? null : legStopNumbers(index);
-  const where = from !== undefined && to !== undefined && numbers !== null ? itineraryCopy("legFailure", { leg: index as number, from: numbers[0], fromName: from, to: numbers[1], toName: to }) : "有一段";
-  return `${where}路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。`;
+  if (from === undefined || to === undefined || numbers === null) return itineraryDisplayCopy("routeFailureUnknown", lang);
+  return itineraryDisplayCopy("routeFailure", lang, { where: itineraryCopy("legFailure", { leg: index as number, from: numbers[0], fromName: from, to: numbers[1], toName: to }, lang) });
 }
 
 export interface BreakdownLine {
@@ -223,15 +231,11 @@ export interface BreakdownLine {
   note?: string;
 }
 
-const KIND_LABELS: Readonly<Record<string, string>> = {
-  pickup: "上车加价",
-  dropoff: "下车加价",
-  waypoint: "行程加价",
-  over_km: "超公里费",
-  overtime: "超时费",
-  adjust: "调价",
-  other: "其他费用（加急、夜间、附加服务等）",
-};
+const KIND_LABELS: ReadonlySet<string> = new Set(["pickup", "dropoff", "waypoint", "over_km", "overtime", "adjust", "other"]);
+
+function kindLabel(kind: string, lang: GuestLang): string {
+  return KIND_LABELS.has(kind) ? itineraryDisplayCopy(`kind.${kind}` as ItineraryDisplayTextKey, lang) : itineraryDisplayCopy("kindFallback", lang);
+}
 
 /** 没超出（金额为 0）时不列的项目：超公里费、超时费（M8-43） */
 const HIDDEN_WHEN_ZERO: ReadonlySet<string> = new Set(["over_km", "overtime"]);
@@ -246,8 +250,8 @@ function minorOf(money: SiteMoney): number | null {
 }
 
 /** 明细里的经停（M9P-20）：「3 · 经停」「2、3 · 经停」，编号 = stopSeq + 1，和行程列表、地图一致 */
-function seqText(seqs: readonly number[]): string {
-  return itineraryCopy("breakdownStops", { numbers: seqs.filter((seq) => Number.isInteger(seq) && seq >= 1).map(displayStopNumber).join("、") });
+function seqText(seqs: readonly number[], lang: GuestLang): string {
+  return itineraryCopy("breakdownStops", { numbers: seqs.filter((seq) => Number.isInteger(seq) && seq >= 1).map(displayStopNumber).join(itineraryDisplayCopy("listSeparator", lang)) }, lang);
 }
 
 /** 明细的先后（ADR 0093 第二节「明细逐项」）：套餐、上车加价、下车加价、行程加价（按第几个经停，下车点那一条最后）、超公里费、超时费、调价、其他 */
@@ -265,7 +269,7 @@ function displayOrder(items: readonly SitePriceBreakdownItem[]): { item: SitePri
  * 金额为 0 的超公里费、超时费不列（M8-43：没超出时客人不用看到「超公里费 0 JPY」）；先按全部项目核对总价再去掉，0 不影响各项之和。
  * 其他项目（包括金额为 0 的）照旧列出。
  */
-export function breakdownLines(quote: Pick<SiteQuote, "price" | "price_breakdown"> & Partial<Pick<SiteQuote, "estimated_minutes" | "includes_buffer">>, packageHours: number | null): BreakdownLine[] | null {
+export function breakdownLines(quote: Pick<SiteQuote, "price" | "price_breakdown"> & Partial<Pick<SiteQuote, "estimated_minutes" | "includes_buffer">>, packageHours: number | null, lang: GuestLang = "zh"): BreakdownLine[] | null {
   const items: readonly SitePriceBreakdownItem[] | undefined = quote.price_breakdown;
   if (items === undefined || items.length === 0) return null;
   const total = minorOf(quote.price.total);
@@ -278,18 +282,19 @@ export function breakdownLines(quote: Pick<SiteQuote, "price" | "price_breakdown
     sum += minor;
   }
   if (sum !== total) return null;
-  const estimate = estimatedTimeText({ estimated_minutes: quote.estimated_minutes ?? null, includes_buffer: quote.includes_buffer ?? null }, packageHours);
+  const estimate = estimatedTimeText({ estimated_minutes: quote.estimated_minutes ?? null, includes_buffer: quote.includes_buffer ?? null }, packageHours, lang);
   const lines: BreakdownLine[] = [];
   for (const { item, index } of displayOrder(items)) {
     if (HIDDEN_WHEN_ZERO.has(item.kind) && minorOf(item.amount) === 0) continue;
     let label: string;
     // 机场开始 / 机场结束（ADR 0098）：套餐行显示场景名，如「成田机场接机 + 5 小时包车」
-    if (item.kind === "base") label = packageHours === null ? "基础价" : item.scenario !== undefined ? scenarioPackageLabel(item.scenario, packageHours) : `包车套餐 ${packageHours} 小时`;
+    if (item.kind === "base") label = packageHours === null ? itineraryDisplayCopy("basePrice", lang) : item.scenario !== undefined ? scenarioPackageLabel(item.scenario, packageHours, lang) : itineraryDisplayCopy("basePackage", lang, { hours: packageHours });
     else {
-      const name = item.area_name === null ? null : displayName(item.area_name).text;
-      const where = item.kind !== "waypoint" ? null : item.from_dropoff === true ? "下车点" : item.stop_seqs !== null && item.stop_seqs.length > 0 ? seqText(item.stop_seqs) : null;
+      const name = item.area_name === null ? null : displayName(item.area_name, lang).text;
+      const where = item.kind !== "waypoint" ? null : item.from_dropoff === true ? itineraryDisplayCopy("whereDropoff", lang) : item.stop_seqs !== null && item.stop_seqs.length > 0 ? seqText(item.stop_seqs, lang) : null;
       const detail = [name, where].filter((part): part is string => part !== null);
-      label = `${KIND_LABELS[item.kind] ?? "其他费用"}${detail.length > 0 ? `（${detail.join("，")}）` : ""}`;
+      const kind = kindLabel(item.kind, lang);
+      label = detail.length > 0 ? itineraryDisplayCopy("labelDetail", lang, { label: kind, detail: detail.join(itineraryDisplayCopy("detailSeparator", lang)) }) : kind;
     }
     lines.push({ key: `${item.kind}-${index}`, label, amount: moneyText(item.amount), ...(item.kind === "base" && estimate !== null ? { note: estimate } : {}) });
   }
@@ -315,27 +320,28 @@ export interface ScheduleRow {
   deadline: string | null;
 }
 
-const KIND_NAMES: Readonly<Record<ScheduleRow["kind"], string>> = { pickup: itineraryCopy("pickup"), stop: itineraryCopy("stop"), dropoff: itineraryCopy("dropoff") };
+
 
 /**
  * 上车 → 经停 → 下车，编号来自 domain 的 `stopNumbers`（地图标记同一个函数）。
  * `legs` 按顺序是每一段的行驶分钟和米数（报价应答的 `itinerary_route.legs`，有路线时才有；段数对不上时不写）。
  */
-export function scheduleRows(pickup: string, dropoff: string | null, stops: readonly { name: string; stay_minutes: number; arrive_by?: unknown }[], legs: readonly { minutes: number; meters?: number }[] | null = null): ScheduleRow[] {
+export function scheduleRows(pickup: string, dropoff: string | null, stops: readonly { name: string; stay_minutes: number; arrive_by?: unknown }[], legs: readonly { minutes: number; meters?: number }[] | null = null, lang: GuestLang = "zh"): ScheduleRow[] {
   const usable = legs !== null && legs.length === stops.length + (dropoff === null ? 0 : 1) ? legs : null;
   const points: { name: string; stay: number | null; deadline: string | null }[] = [
     { name: pickup, stay: null, deadline: null },
-    ...stops.map((stop) => ({ name: stop.name, stay: stop.stay_minutes, deadline: arriveByDeadlineText(stop.arrive_by) })),
+    ...stops.map((stop) => ({ name: stop.name, stay: stop.stay_minutes, deadline: arriveByDeadlineText(stop.arrive_by, lang) })),
     ...(dropoff === null ? [] : [{ name: dropoff, stay: null, deadline: null }]),
   ];
   return stopNumbers(points, { hasDropoff: dropoff !== null }).map(({ number, kind, stopSeq, point }) => {
     const leg = number === 1 ? undefined : usable?.[number - 2];
+    const kindName = itineraryCopy(kind, {}, lang);
     return {
       key: kind === "stop" ? `stop-${(stopSeq as number) - 1}` : kind,
       kind,
       number,
-      label: `${number} ${KIND_NAMES[kind]}`,
-      kindName: KIND_NAMES[kind],
+      label: `${number} ${kindName}`,
+      kindName,
       name: point.name,
       stayMinutes: point.stay,
       driveMinutes: leg?.minutes ?? null,
@@ -360,17 +366,17 @@ interface LatLngLike {
 }
 
 /** 行程地图的替代文字（ADR 0096 第二节第 3 小节）：「路线图：1 新宿 → 2 河口湖 → 3 新宿，约 6 小时 10 分 · 312 公里」；没有路线时只写各点。 */
-export function itineraryMapAlt(rows: readonly ScheduleRow[], route: Pick<SiteItineraryRoute, "total_minutes" | "total_meters"> | null | undefined): string {
+export function itineraryMapAlt(rows: readonly ScheduleRow[], route: Pick<SiteItineraryRoute, "total_minutes" | "total_meters"> | null | undefined, lang: GuestLang = "zh"): string {
   const chain = rows.map((row) => `${row.number} ${row.name}`).join(" → ");
-  return route === null || route === undefined ? itineraryCopy("mapAlt", { chain }) : itineraryCopy("mapAltTotal", { chain, duration: durationText(route.total_minutes), km: kmText(route.total_meters) });
+  return route === null || route === undefined ? itineraryCopy("mapAlt", { chain }, lang) : itineraryCopy("mapAltTotal", { chain, duration: durationText(route.total_minutes, lang), km: kmText(route.total_meters, lang) }, lang);
 }
 
 /** 经停点报不出价（`WAYPOINT_NOT_PRICED`）：「第 2 个经停点「河口湖」暂时没有在线报价……」；没有这个原因时空数组 */
-export function waypointUnavailableTexts(unavailable: SiteQuoteResult["unavailable"], stops: readonly { name: string }[]): string[] {
+export function waypointUnavailableTexts(unavailable: SiteQuoteResult["unavailable"], stops: readonly { name: string }[], lang: GuestLang = "zh"): string[] {
   const seqs = [...new Set(unavailable.filter((entry) => entry.reasons.includes("WAYPOINT_NOT_PRICED")).flatMap((entry) => entry.waypoint_stop_seqs ?? []))].sort((a, b) => a - b);
-  const named = seqs.filter((seq) => stops[seq - 1] !== undefined).map((seq) => itineraryCopy("unavailableStop", { number: displayStopNumber(seq), name: (stops[seq - 1] as { name: string }).name }));
-  if (named.length === 0) return unavailable.some((entry) => entry.reasons.includes("WAYPOINT_NOT_PRICED")) ? ["有经停点暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。"] : [];
-  return [`${named.join("、")}暂时没有在线报价，请联系客服人工报价，或去掉这个经停点再试。`];
+  const named = seqs.filter((seq) => stops[seq - 1] !== undefined).map((seq) => itineraryCopy("unavailableStop", { number: displayStopNumber(seq), name: (stops[seq - 1] as { name: string }).name }, lang));
+  if (named.length === 0) return unavailable.some((entry) => entry.reasons.includes("WAYPOINT_NOT_PRICED")) ? [itineraryDisplayCopy("waypointUnpricedAny", lang)] : [];
+  return [itineraryDisplayCopy("waypointUnpriced", lang, { stops: named.join(itineraryDisplayCopy("listSeparator", lang)) })];
 }
 
 /** 所选时长低于某些车型的最低套餐（M9P-04，ADR 0093 第四节第 7 条）：那些车型最短几小时、几个车型 */
@@ -384,12 +390,17 @@ export interface MinPackageHint {
  * 不填经停点、客人自选的时长比商品的最低套餐短：报不出的车型原因是 `PACKAGE_TOO_SHORT`，带着 `min_package_hours`。
  * 按最短时长分组，「有一个车型最短 5 小时」/「有 2 个车型最短 5 小时」（ADR 0093 写的「这个车型最短 X 小时」；报不出的车型应答里没有名称，所以写个数），页面配「改选 5 小时」按钮；只列比所选时长长的。没有这种情况时空数组
  */
-export function minPackageHints(unavailable: SiteQuoteResult["unavailable"], chosenHours: number | null): MinPackageHint[] {
+export function minPackageHints(unavailable: SiteQuoteResult["unavailable"], chosenHours: number | null, lang: GuestLang = "zh"): MinPackageHint[] {
   const counts = new Map<number, number>();
   for (const entry of unavailable) {
     const hours = entry.min_package_hours;
     if (!entry.reasons.includes("PACKAGE_TOO_SHORT") || typeof hours !== "number" || (chosenHours !== null && hours <= chosenHours)) continue;
     counts.set(hours, (counts.get(hours) ?? 0) + 1);
   }
-  return [...counts.entries()].sort(([a], [b]) => a - b).map(([hours, count]) => ({ hours, count, text: `${count === 1 ? "有一个车型" : `有 ${count} 个车型`}最短 ${hours} 小时${chosenHours === null ? "" : `，选 ${chosenHours} 小时订不了`}。` }));
+  return [...counts.entries()].sort(([a], [b]) => a - b).map(([hours, count]) => ({ hours, count, text: minPackageText(count, hours, chosenHours, lang) }));
+}
+
+function minPackageText(count: number, hours: number, chosen: number | null, lang: GuestLang): string {
+  const key: ItineraryDisplayTextKey = chosen === null ? (count === 1 ? "minOne" : "minMany") : count === 1 ? "minOneChosen" : "minManyChosen";
+  return itineraryDisplayCopy(key, lang, { count, hours, ...(chosen === null ? {} : { chosen }) });
 }

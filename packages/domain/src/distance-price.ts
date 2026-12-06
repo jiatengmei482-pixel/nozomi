@@ -8,7 +8,9 @@
  * 检查函数只返回路径和原因代码，不返回句子（同 pricing.ts）。
  */
 import type { FixedPriceLanguage } from "./fixed-price-includes.ts";
+import type { GuestLang } from "./guest-ui-language.ts";
 import type { ServiceCategory } from "./master-data.ts";
+import { type PriceNoteTextKey, priceNoteCopy } from "./price-note-texts.ts";
 import { type PriceIssue, type PriceRuleStatus, PRICE_LIMITS, dateRangesOverlap, priceRuleCoversDate } from "./pricing.ts";
 import { isLocalDate } from "./service-time.ts";
 
@@ -75,13 +77,16 @@ export type PricingBasis = (typeof PRICING_BASES)[number];
 /** 客人看到的标注（业主 2026-11-11 定的说法）；一口价没有标注 */
 export const PRICING_BASIS_NOTES: Readonly<Record<PricingBasis, string | null>> = {
   one_price: null,
-  one_price_outside_km: "含里程费",
-  distance_only: "按里程计价",
+  one_price_outside_km: priceNoteCopy("basisOutsideKm", "zh"),
+  distance_only: priceNoteCopy("basisDistanceOnly", "zh"),
 };
 
-/** 客人看到的标注：一口价为 null（包车的区域加价另用 `AREA_SURCHARGE_NOTE`） */
-export function pricingBasisNote(basis: PricingBasis | null | undefined): string | null {
-  return basis === undefined || basis === null ? null : PRICING_BASIS_NOTES[basis];
+const PRICING_BASIS_NOTE_KEYS: Readonly<Record<PricingBasis, PriceNoteTextKey | null>> = { one_price: null, one_price_outside_km: "basisOutsideKm", distance_only: "basisDistanceOnly" };
+
+/** 客人看到的标注：一口价为 null（包车的区域加价另用 `AREA_SURCHARGE_NOTE`）；`lang` 是客人界面语言（M11-04），邮件不传、照旧中文 */
+export function pricingBasisNote(basis: PricingBasis | null | undefined, lang: GuestLang = "zh"): string | null {
+  const key = basis === undefined || basis === null ? null : PRICING_BASIS_NOTE_KEYS[basis];
+  return key === null ? null : priceNoteCopy(key, lang);
 }
 
 /**

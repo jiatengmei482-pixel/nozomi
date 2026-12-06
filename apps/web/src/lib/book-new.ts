@@ -2,10 +2,13 @@
  * 预订页（`/book`，M8-03 起的新流程，M8-05 换下旧页；ADR 0069 A3 和「修正版 v2」；规范 docs/design/pages/site-booking-v2.md）的小规则：
  * 链接参数、报不出价的说法、车型列表默认显示几个、乘客 / 行李栏的写法、车内俯视示意图的排布。
  * 价格、报价、下单逻辑都不在这里：报价走 `POST /site/v1/quotes/by-points`（包车走 `POST /site/v1/quotes`），只负责显示。
+ * 客人看到的说法在 `book-display-texts.ts`，按界面语言取（M11-04，ADR 0113）；`lang` 不传是中文，中文常量照旧导出。
  */
 import { type CityCandidate, type CurrencyCode, type FlightKind, type FreeWait, type LatLng, arrivalFreeWaitRange, formatMajor, lockArrivalFreeWait, isCurrencyCode, minorDigits, parseMajor, rateToFraction, roundFractionHalfAwayFromZero, routeKmText, serviceCityOf } from "@nozomi/domain";
 import { SITE_ROUTE_MAP_LIMITS, type SiteCity, type SitePlaceKind, type SiteUnavailableReason } from "../api/site.ts";
-import { UNAVAILABLE_REASON_TEXT } from "./site-display.ts";
+import { type BookDisplayTextKey, bookDisplayCopy } from "./book-display-texts.ts";
+import type { GuestLang } from "./guest-lang.ts";
+import { unavailableReasonText } from "./site-display.ts";
 
 /** 乘客、行李的上下限（和询价接口一致）。 */
 export const TRAVELLER_LIMITS = { passengers: { min: 1, max: 60 }, luggage: { min: 0, max: 60 } } as const;
@@ -14,8 +17,8 @@ export const TRAVELLER_LIMITS = { passengers: { min: 1, max: 60 }, luggage: { mi
 export const VISIBLE_VEHICLES = { wide: 4, narrow: 3 } as const;
 
 /** 「乘客 / 行李」合并栏里的写法：`2 人 · 2 件`。 */
-export function travellersText(passengers: number, luggage: number): string {
-  return `${passengers} 人 · ${luggage} 件`;
+export function travellersText(passengers: number, luggage: number, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy("travellers", lang, { passengers, luggage });
 }
 
 // ---- 链接参数（ADR 0069 A3）：from / to / date / time / pax / bags，打开即报价；不合法的只是不预填 ----
@@ -106,14 +109,20 @@ export function parseBookingLink(search: string): BookingLink {
 /**
  * 第 1 步顶部的两个标签（M8-33，ADR 0081）：区间、包车。客人不再选「接送机还是点对点」：
  * 区间按两个坐标报价，系统按上下车点有没有机场自动判断（有机场按接送机处理：航班号、免费等待、举牌；没有按点对点）。
- * 说法：中文「区间」、日文「区間」、英文 Transfer（`BOOK_TAB_I18N`，多语言上线时用，M7-07）。
+ * 说法按词表（docs/copy/glossary.md，监工 2026-12-06）：区间「地点間送迎 / Point-to-point」、包车「貸切 / Charter」，按界面语言取 `bookTabName`。
  */
 export type BookTab = "transfer" | "charter";
 export const BOOK_TABS: readonly BookTab[] = ["transfer", "charter"];
-export const BOOK_TAB_NAMES: Readonly<Record<BookTab, string>> = { transfer: "区间", charter: "包车" };
+const BOOK_TAB_KEYS: Readonly<Record<BookTab, BookDisplayTextKey>> = { transfer: "tabTransfer", charter: "tabCharter" };
+
+export function bookTabName(tab: BookTab, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy(BOOK_TAB_KEYS[tab], lang);
+}
+
+export const BOOK_TAB_NAMES: Readonly<Record<BookTab, string>> = { transfer: bookTabName("transfer"), charter: bookTabName("charter") };
 export const BOOK_TAB_I18N: Readonly<Record<BookTab, { zh: string; ja: string; en: string }>> = {
-  transfer: { zh: "区间", ja: "区間", en: "Transfer" },
-  charter: { zh: "包车", ja: "貸切", en: "Charter" },
+  transfer: { zh: bookTabName("transfer", "zh"), ja: bookTabName("transfer", "ja"), en: bookTabName("transfer", "en") },
+  charter: { zh: bookTabName("charter", "zh"), ja: bookTabName("charter", "ja"), en: bookTabName("charter", "en") },
 };
 
 /** 这个城市能订这个标签的服务：区间看接送机或点对点，包车看包车（和第 1 步顶部标签的判断一样）。 */
@@ -153,8 +162,12 @@ export function bookTabOf(value: string | null): BookTab | null {
   return null;
 }
 
-/** 四步的名称（步骤条、网址 `?step=N`）。 */
-export const BOOK_STEPS = ["行程", "车型和价格", "乘客信息", "核对并付款"] as const;
+/** 四步的名称（步骤条、网址 `?step=N`），按界面语言。 */
+export function bookStepNames(lang: GuestLang = "zh"): readonly [string, string, string, string] {
+  return [bookDisplayCopy("step1", lang), bookDisplayCopy("step2", lang), bookDisplayCopy("step3", lang), bookDisplayCopy("step4", lang)];
+}
+
+export const BOOK_STEPS: readonly [string, string, string, string] = bookStepNames();
 export type BookStep = 1 | 2 | 3 | 4;
 
 /** 网址里的 `?step=N`：1–4 以外、没给都是第 1 步。 */
@@ -187,13 +200,17 @@ export function arrivalFreeWait(quoted: { free_wait_minutes: number | null } | n
 }
 
 /** 接机提示（第 1 步）那一句。 */
-export function arrivalHintText(wait: ArrivalFreeWait): string {
-  if (wait.kind === "minutes") return `已识别为接机：司机按航班落地时间等候，落地后免费等待 ${wait.minutes} 分钟`;
-  if (wait.kind === "range") return `已识别为接机：司机按航班落地时间等候，落地后免费等待：国际线最长 ${wait.international} 分钟、国内线最长 ${wait.domestic} 分钟`;
-  return "已识别为接机：司机按航班落地时间等候，不限时免费等待";
+export function arrivalHintText(wait: ArrivalFreeWait, lang: GuestLang = "zh"): string {
+  if (wait.kind === "minutes") return bookDisplayCopy("arrivalMinutes", lang, { minutes: wait.minutes });
+  if (wait.kind === "range") return bookDisplayCopy("arrivalRange", lang, { international: wait.international, domestic: wait.domestic });
+  return bookDisplayCopy("arrivalUnlimited", lang);
 }
 
-export const FLIGHT_KIND_NAMES: Readonly<Record<FlightKind, string>> = { international: "国际航班", domestic: "国内航班" };
+export function flightKindName(kind: FlightKind, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy(kind === "international" ? "flightInternational" : "flightDomestic", lang);
+}
+
+export const FLIGHT_KIND_NAMES: Readonly<Record<FlightKind, string>> = { international: flightKindName("international"), domestic: flightKindName("domestic") };
 
 /** 举牌姓名、乘车人姓名和电话的长度上限（M8-27 定，M8-32 起作为订单的正式字段单独提交，ADR 0082）。 */
 export const SIGN_NAME_MAX = 60;
@@ -237,24 +254,30 @@ export function suggestionNames(from: TripPoint | null, to: TripPoint | null): {
 }
 
 /** 地图上选的、链接里只有坐标的点没有名称时写什么。 */
-export function pointName(lat: number, lng: number): string {
-  return `地图上选的位置（${lat.toFixed(5)}, ${lng.toFixed(5)}）`;
+export function pointName(lat: number, lng: number, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy("pointName", lang, { lat: lat.toFixed(5), lng: lng.toFixed(5) });
 }
 
 // ---- 报不出价（ADR 0069 A3）：按原因给说法，不显示内部代码 ----
 
 /** 新预订页的说法：时间太近、人数太多、地址不在服务范围这三种按方案写；没有商品也当作「这个地址暂时没有在线报价」；其余沿用询价页的说法。 */
-const NEW_REASON_TEXT: Partial<Record<SiteUnavailableReason, string>> = {
-  LEAD_TIME_TOO_SHORT: "时间太近，请选更晚的时间或联系客服",
-  CAPACITY_EXCEEDED: "人数或行李超过所有车型，可以分两辆车预订或联系客服",
-  OUT_OF_SERVICE_AREA: "这个地址暂时没有在线报价，请联系客服",
-  NO_PRODUCT: "这个地址暂时没有在线报价，请联系客服",
+const NEW_REASON_KEYS: Partial<Record<SiteUnavailableReason, BookDisplayTextKey>> = {
+  LEAD_TIME_TOO_SHORT: "newLeadTime",
+  CAPACITY_EXCEEDED: "newCapacity",
+  OUT_OF_SERVICE_AREA: "newNoOnline",
+  NO_PRODUCT: "newNoOnline",
 };
 
-/** 报不出价的说法（去重，按出现的先后）；有一条提到「联系客服」时 `support` 为 true（页面给出客服电话）。 */
-export function rejectionTexts(reasons: readonly SiteUnavailableReason[]): { texts: string[]; support: boolean } {
-  const texts = [...new Set((reasons.length > 0 ? reasons : (["NOT_AVAILABLE"] as const)).map((reason) => NEW_REASON_TEXT[reason] ?? UNAVAILABLE_REASON_TEXT[reason]))];
-  return { texts, support: texts.some((text) => text.includes("联系客服")) };
+/** 一个原因在新预订页的说法 */
+function newReasonText(reason: SiteUnavailableReason, lang: GuestLang): string {
+  const key = NEW_REASON_KEYS[reason];
+  return key === undefined ? unavailableReasonText(reason, lang) : bookDisplayCopy(key, lang);
+}
+
+/** 报不出价的说法（去重，按出现的先后）；有一条提到「联系客服」时 `support` 为 true（页面给出客服电话；按中文说法判断，各语言一样）。 */
+export function rejectionTexts(reasons: readonly SiteUnavailableReason[], lang: GuestLang = "zh"): { texts: string[]; support: boolean } {
+  const unique = [...new Map((reasons.length > 0 ? reasons : (["NOT_AVAILABLE"] as const)).map((reason) => [newReasonText(reason, "zh"), reason] as const)).values()];
+  return { texts: unique.map((reason) => newReasonText(reason, lang)), support: unique.some((reason) => newReasonText(reason, "zh").includes("联系客服")) };
 }
 
 // ---- 车内俯视示意图（ADR 0069「车内俯视示意图」）：按最多乘客 N、最多行李 M 自动排 ----
@@ -337,17 +360,17 @@ export function seatPlan(passengers: number, luggage: number): SeatPlan {
 // ---- 右侧栏（M8-04）：路线、附加服务差额、参考价 ----
 
 /** 「约 52 分钟 · 63.4 公里」：分钟取整，公里保留一位小数（整数不带 .0）。 */
-export function routeSummaryText(minutes: number, meters: number): string {
+export function routeSummaryText(minutes: number, meters: number, lang: GuestLang = "zh"): string {
   const km = (Math.round(meters / 100) / 10).toFixed(1).replace(/\.0$/, "");
-  return `约 ${Math.max(1, Math.round(minutes))} 分钟 · ${km} 公里`;
+  return bookDisplayCopy("routeSummary", lang, { minutes: Math.max(1, Math.round(minutes)), km });
 }
 
 /**
  * 选了含公里数的车型时（M8-13，规范 site-booking-v2.md 10.3）：公里数用报价锁定的路线米数、和「公里数」那句同一个取整（domain `routeKmText`，向上取整到 0.1 公里），
  * 两处数字不会不一样。
  */
-export function lockedRouteSummaryText(minutes: number, lockedMeters: number): string {
-  return `约 ${Math.max(1, Math.round(minutes))} 分钟 · ${routeKmText(lockedMeters)} 公里`;
+export function lockedRouteSummaryText(minutes: number, lockedMeters: number, lang: GuestLang = "zh"): string {
+  return bookDisplayCopy("routeSummary", lang, { minutes: Math.max(1, Math.round(minutes)), km: routeKmText(lockedMeters) });
 }
 
 /**
@@ -391,8 +414,12 @@ export function referenceMoney(total: { amount: string; currency: string }, refe
   return { amount: formatMajor(Number(minor), reference.to), currency: reference.to };
 }
 
-/** 参考价下面的小字（ADR 0069 B16 中文原文）。 */
-export const FX_REFERENCE_NOTE = "按当前汇率换算，仅供参考，实际以支付金额为准";
+/** 参考价下面的小字（ADR 0069 B16 中文原文），按界面语言 */
+export function fxReferenceNote(lang: GuestLang = "zh"): string {
+  return bookDisplayCopy("fxNote", lang);
+}
+
+export const FX_REFERENCE_NOTE = fxReferenceNote();
 
 const REGION_CURRENCY: Readonly<Record<string, CurrencyCode>> = { CN: "CNY", HK: "HKD", MO: "HKD", TW: "TWD", KR: "KRW", JP: "JPY", US: "USD", TH: "THB", SG: "SGD" };
 const LANGUAGE_CURRENCY: Readonly<Record<string, CurrencyCode>> = { zh: "CNY", ja: "JPY", ko: "KRW", th: "THB", en: "USD" };

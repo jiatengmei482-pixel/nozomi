@@ -13,6 +13,7 @@ import { TRIP_LIMITS, addDays } from "@nozomi/domain";
 import { ApiError } from "../api/client.ts";
 import type { SiteTripDay, SiteTripItem, SiteTripItinerary, SiteTripPlace } from "../api/site.ts";
 import { type TripPoint, pointName } from "./book-new.ts";
+import type { GuestLang } from "./guest-lang.ts";
 import { failureText } from "./failure.ts";
 import type { TripLabels } from "./trip-labels-store.ts";
 import { tripCopy } from "./trip-texts.ts";
@@ -183,23 +184,23 @@ export function tripLabelsOf(draft: TripFormDraft): TripLabels {
   return { v: 1, days: draft.days.map((day) => chosenPoints(day).map((point) => point.name)) };
 }
 
-/** 行程单里第 day 天第 item 个点的显示名：有存的地名用地名，否则写坐标 */
-export function tripPlaceName(itinerary: SiteTripItinerary, labels: TripLabels | null, day: number, item: number): string {
+/** 行程单里第 day 天第 item 个点的显示名：有存的地名用地名，否则写坐标（坐标那句按界面语言 `lang`，不传是中文） */
+export function tripPlaceName(itinerary: SiteTripItinerary, labels: TripLabels | null, day: number, item: number, lang: GuestLang = "zh"): string {
   const saved = labels?.days[day]?.[item];
   if (saved !== undefined && saved !== "") return saved;
   const place = itinerary.days[day]?.items[item]?.place;
   if (place === undefined || "placeId" in place) return tripCopy("stop", { n: day + 1, m: item + 1 });
-  return pointName(place.lat, place.lng);
+  return pointName(place.lat, place.lng, lang);
 }
 
 /**
  * 读回来的行程单 → 页面上的表单（刷新到第 2 步后点「修改行程」时用）：地名取存的，没有时写坐标；平台地点编号（页面不会发）还原不了，那一格留空。
  */
-export function tripDraftOf(itinerary: SiteTripItinerary, labels: TripLabels | null): TripFormDraft {
+export function tripDraftOf(itinerary: SiteTripItinerary, labels: TripLabels | null, lang: GuestLang = "zh"): TripFormDraft {
   const pointAt = (day: number, index: number, airport: boolean): TripPoint | null => {
     const place = itinerary.days[day]?.items[index]?.place;
     if (place === undefined || "placeId" in place) return null;
-    return { name: tripPlaceName(itinerary, labels, day, index), lat: place.lat, lng: place.lng, kind: airport ? "airport" : null };
+    return { name: tripPlaceName(itinerary, labels, day, index, lang), lat: place.lat, lng: place.lng, kind: airport ? "airport" : null };
   };
   const days = itinerary.days.map((day, d): TripDayDraft => {
     const lodgingProvided = day.driverLodgingProvided === true;
@@ -209,7 +210,7 @@ export function tripDraftOf(itinerary: SiteTripItinerary, labels: TripLabels | n
     const lastItem = day.items[lastIndex] as SiteTripItem;
     const hasEnd = lastIndex > 0 && (lastItem.kind === "end" || lastItem.kind === "depart_flight");
     const middle = day.items.slice(1, hasEnd ? lastIndex : undefined);
-    const end = hasEnd ? pointAt(d, lastIndex, lastItem.kind === "depart_flight") : day.nightAt === undefined || day.nightAt === null ? null : { name: pointName(day.nightAt.lat, day.nightAt.lng), lat: day.nightAt.lat, lng: day.nightAt.lng, kind: null };
+    const end = hasEnd ? pointAt(d, lastIndex, lastItem.kind === "depart_flight") : day.nightAt === undefined || day.nightAt === null ? null : { name: pointName(day.nightAt.lat, day.nightAt.lng, lang), lat: day.nightAt.lat, lng: day.nightAt.lng, kind: null };
     return {
       ...newTripDay(),
       time: first.time ?? "",

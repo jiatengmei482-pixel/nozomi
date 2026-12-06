@@ -11,6 +11,14 @@ test("显示名按 中文 → 英语 → 日语 → 韩语 取第一个有内容
   assert.deepEqual(displayName(null), { text: "—", lang: "zh-Hans" });
 });
 
+test("客人页面按界面语言取显示名（M11-04）：要的语言有就用它，没有先中文、再按 英语 → 日语 → 韩语；lang 标实际取到的", () => {
+  assert.deepEqual(displayName({ ja: "東京", zh: "东京", en: "Tokyo" }, "ja"), { text: "東京", lang: "ja" });
+  assert.deepEqual(displayName({ ja: "東京", zh: "东京", en: "Tokyo" }, "en"), { text: "Tokyo", lang: "en" });
+  assert.deepEqual(displayName({ zh: "东京", en: "Tokyo" }, "ja"), { text: "东京", lang: "zh-Hans" });
+  assert.deepEqual(displayName({ ko: "도쿄", en: "Tokyo", ja: " " }, "ja"), { text: "Tokyo", lang: "en" });
+  assert.deepEqual(displayName(null, "en"), { text: "—", lang: "zh-Hans" });
+});
+
 test("其余语言的名称：不含显示名本身", () => {
   assert.deepEqual(otherNames({ ja: "東京", zh: "东京", en: "Tokyo" }), [{ text: "Tokyo", lang: "en" }, { text: "東京", lang: "ja" }]);
   assert.deepEqual(otherNames({ en: "Tokyo" }), []);

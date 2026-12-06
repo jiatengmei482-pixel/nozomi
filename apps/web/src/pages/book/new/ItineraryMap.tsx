@@ -12,6 +12,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type SitePoint, siteItineraryMapUrl, siteMapRetryAfterSeconds } from "../../../api/site.ts";
 import { routeMapSize } from "../../../lib/book-new.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { itineraryCopy } from "../../../lib/itinerary-texts.ts";
 import { useColorScheme } from "../../../theme/use-color-scheme.ts";
 
@@ -45,6 +46,7 @@ export function itineraryMapSize(width: number, height: number, devicePixelRatio
 
 export function ItineraryMap({ points, alt }: Props) {
   const scheme = useColorScheme();
+  const lang = useGuestLang();
   const frameRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<Size | null>(null);
   /** 现在想要的那张图（点、主题、尺寸都算进去）；第一次立即要，之后等停下来 */
@@ -150,7 +152,7 @@ export function ItineraryMap({ points, alt }: Props) {
         )}
         {shown !== null && updating && (
           <div className="itinerary-map__updating" role="status">
-            {itineraryCopy("updating")}
+            {itineraryCopy("updating", {}, lang)}
           </div>
         )}
       </div>

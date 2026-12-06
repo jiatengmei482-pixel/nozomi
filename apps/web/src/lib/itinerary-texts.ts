@@ -1,9 +1,12 @@
 /**
- * 包车行程地图和编号（M9P-20，ADR 0096）新增的固定文案，按键取（负责人 2026-11-15 定：新功能先只做中文，文案一律走键，不写死在组件里，M11-01）。
- * 写法同嵌入页的 `EMBED_TEXTS`（按语言一张表）：中文必填；日文、英文暂时留空，取不到时退回中文，以后补译只改这里。
+ * 包车行程地图和编号（M9P-20，ADR 0096）新增的固定文案，按键取（负责人 2026-11-15 定：文案一律走键，不写死在组件里，M11-01）。
+ * 写法同嵌入页的 `EMBED_TEXTS`（按语言一张表）：中文必填，日文、英文已补齐（M11-04）；取不到时退回中文。
  * `{名字}` 是占位，由 `itineraryCopy` 按参数替换。
  */
-export type ItineraryLang = "zh" | "ja" | "en";
+import type { GuestLang } from "./guest-lang.ts";
+import type { LangTexts } from "./guest-texts.ts";
+
+export type ItineraryLang = GuestLang;
 
 export type ItineraryTextKey =
   | "pickup"
@@ -118,7 +121,121 @@ const ZH: Readonly<Record<ItineraryTextKey, string>> = {
   overKmByMeter: "（按米计，四舍五入）",
 };
 
-export const ITINERARY_TEXTS: Readonly<Record<ItineraryLang, Partial<Record<ItineraryTextKey, string>>>> = { zh: ZH, ja: {}, en: {} };
+export const ITINERARY_TEXTS: LangTexts<ItineraryTextKey> = {
+  zh: ZH,
+  ja: {
+    pickup: "乗車",
+    stop: "経由",
+    dropoff: "降車",
+    routeTitle: "行程ルート",
+    listOnly: "経由地が多いため、リストのみ表示しています",
+    updating: "ルートを更新中",
+    mapAlt: "ルート図：{chain}",
+    mapAltTotal: "ルート図：{chain}、約 {duration}・{km}",
+    drive: "走行 約 {duration}",
+    driveKm: "走行 約 {duration}・{km}",
+    breakdownStops: "{numbers}・経由地",
+    unavailableStop: "{number} 番の地点「{name}」",
+    legFailure: "第 {leg} 区間（{from}「{fromName}」→ {to}「{toName}」）",
+    areaStops: "経由地（{numbers} 番の地点）",
+    navigateTo: "{number} 番の地点へナビ",
+    suggestTitle: "おすすめの順番で {saved} 短縮できます",
+    suggestTitleSame: "おすすめの順番で {saved} 短縮できます（料金は変わりません）",
+    suggestTooLong: "現在の順番ではオンライン予約できる時間を超えています。おすすめの順番なら約 {duration} で、オンラインで予約できます",
+    suggestPending: "おすすめの順番：計算中…",
+    suggestCurrent: "現在の順番",
+    suggestSuggested: "おすすめの順番",
+    suggestAdopt: "おすすめの順番にする",
+    suggestKeep: "自分の順番のままにする",
+    suggestRecomputing: "最新の行程でおすすめを再計算しています…",
+    suggestRestore: "元の順番に戻す",
+    suggestAdopted: "おすすめの順番に並べ替えました：{chain}",
+    suggestRestored: "元の順番に戻しました",
+    suggestPriceUpdated: "料金を更新しました：{vehicle} {price}",
+    suggestPrice: "{vehicle} {price}",
+    suggestRegion: "経由地の順番のおすすめ",
+    optimizeTitle: "経由地の順番のおすすめ（Google マップ）",
+    optimizeIntro: "貸切のお客様が経由地を 2 か所以上入力したとき、Google マップで移動距離の短い順番を計算します（呼び出し回数で課金され、ルート概算の 2 倍の料金です）。同じ経由地の組み合わせは 24 時間以内に再び呼び出しません。回数は東京時間の毎日 0 時にリセットされます。",
+    optimizeCalls: "本日の呼び出し（{day}）",
+    optimizeLimit: "{calls} / {limit} 回（再試行を含む）",
+    optimizeRefused: "本日、上限で拒否された回数",
+    rulesSuggestLegend: "経由地の順番のおすすめ",
+    rulesSuggestLabel: "移動距離の短い経由地の順番を表示する",
+    rulesSuggestHint: "お客様が経由地を 2 か所以上入力したとき、移動距離の短い順番と、その順番での料金を表示します。オフにしても、この商品でおすすめの料金を表示しないだけで、お客様が並べたどの順番でも通常どおり見積もります。初期値はオンです。",
+    arriveByLabel: "経由地 {number} の到着指定時刻（任意）",
+    arriveByNextDay: "翌日 {time}",
+    arriveByLaterDay: "{day} 日目 {time}",
+    arriveByFormat: "到着時刻は HH:MM で入力するか、空欄にしてください",
+    arriveByDeadline: "{time} までに到着",
+    arriveByLocked: "{name}、{time} までに到着。固定済みのため、おすすめの順番には含めません。「上へ」「下へ」でのみ移動できます",
+    arriveByLockedIcon: "固定済み",
+    arriveByLate: "到着予定 {eta}、指定の {time} より遅れます",
+    arriveByLateStop: "{name}：到着予定 {eta}、指定の {time} より遅れます",
+    arriveByLateAdjust: "到着予定 {eta}、指定の {time} に間に合いません。乗車時刻を {start} 以前に早めるか、手前の経由地を減らすか、滞在時間を短くしてください",
+    timeDepart: "{time} 出発",
+    timeArrive: "{time} 到着予定",
+    timeArriveDepart: "{arrive} 到着予定・{depart} 出発",
+    arriveByFieldHint: "到着指定時刻を入力した経由地は位置が固定され、おすすめの順番には含めません。",
+    overKmLine: "距離超過：全行程 {route} km、プラン込み {packageKm} km、超過 {over} km × 1 km あたり {perKm} = {fee}{note}",
+    overKmByMeter: "（メートル単位で計算、四捨五入）",
+  },
+  en: {
+    pickup: "Pickup",
+    stop: "Stop",
+    dropoff: "Drop-off",
+    routeTitle: "Route",
+    listOnly: "Many stops: showing the list only",
+    updating: "Updating route",
+    mapAlt: "Route map: {chain}",
+    mapAltTotal: "Route map: {chain}, about {duration} · {km}",
+    drive: "About {duration} drive",
+    driveKm: "About {duration} drive · {km}",
+    breakdownStops: "{numbers} · stops",
+    unavailableStop: "Point {number} “{name}”",
+    legFailure: "Leg {leg} ({from} “{fromName}” → {to} “{toName}”)",
+    areaStops: "Stops (points {numbers})",
+    navigateTo: "Navigate to point {number}",
+    suggestTitle: "Suggested order saves {saved}",
+    suggestTitleSame: "Suggested order saves {saved} at the same price",
+    suggestTooLong: "The current order is longer than we can book online. The suggested order takes about {duration} and can be booked online",
+    suggestPending: "Suggested order: calculating…",
+    suggestCurrent: "Current order",
+    suggestSuggested: "Suggested order",
+    suggestAdopt: "Use suggested order",
+    suggestKeep: "Keep my order",
+    suggestRecomputing: "Recalculating for your latest trip…",
+    suggestRestore: "Restore original order",
+    suggestAdopted: "Reordered as suggested: {chain}",
+    suggestRestored: "Original order restored",
+    suggestPriceUpdated: "Price updated: {vehicle} {price}",
+    suggestPrice: "{vehicle} {price}",
+    suggestRegion: "Suggested stop order",
+    optimizeTitle: "Suggested stop order (Google Maps)",
+    optimizeIntro: "When a charter guest enters 2 or more stops, Google Maps works out a shorter order (billed per call, twice the cost of a route estimate). The same set of stops is not sent again within 24 hours. The count resets daily at 0:00 Tokyo time.",
+    optimizeCalls: "Calls today ({day})",
+    optimizeLimit: "{calls} / {limit} (including retries)",
+    optimizeRefused: "Refused by today's limit",
+    rulesSuggestLegend: "Suggested stop order",
+    rulesSuggestLabel: "Suggest a shorter stop order",
+    rulesSuggestHint: "When a guest enters 2 or more stops, show a shorter order and its price. Turning this off only hides the suggested price for this product; any order the guest chooses is still quoted as usual. On by default.",
+    arriveByLabel: "Stop {number} arrive-by time (optional)",
+    arriveByNextDay: "{time} next day",
+    arriveByLaterDay: "{time} on day {day}",
+    arriveByFormat: "Enter the arrival time as HH:MM, or leave it blank",
+    arriveByDeadline: "Arrive by {time}",
+    arriveByLocked: "{name}, arrive by {time}. Locked: not included in the suggested order; move it only with Move up / Move down",
+    arriveByLockedIcon: "Locked",
+    arriveByLate: "Expected at {eta}, later than the requested {time}",
+    arriveByLateStop: "{name}: expected at {eta}, later than the requested {time}",
+    arriveByLateAdjust: "Expected at {eta}, too late for the requested {time}. Please move the pickup time to {start} or earlier, or remove earlier stops or shorten stays",
+    timeDepart: "Depart {time}",
+    timeArrive: "Arrive about {time}",
+    timeArriveDepart: "Arrive about {arrive} · depart {depart}",
+    arriveByFieldHint: "Stops with an arrive-by time are locked in place and not included in the suggested order.",
+    overKmLine: "Extra distance: {route} km in total, {packageKm} km included, {over} km over × {perKm} per km = {fee}{note}",
+    overKmByMeter: " (by the metre, rounded)",
+  },
+};
 
 /** 按键取文案，替换 `{占位}`；这个语言没有译文时用中文。 */
 export function itineraryCopy(key: ItineraryTextKey, params: Readonly<Record<string, string | number>> = {}, lang: ItineraryLang = "zh"): string {

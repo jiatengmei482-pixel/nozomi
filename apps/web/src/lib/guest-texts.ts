@@ -8,27 +8,25 @@
  *
  * 加一种语言：`GuestLang` 加一项、各表加一列，页面代码不改。
  */
-import { MEETING_GUIDE_TEXTS } from "@nozomi/domain";
+import { MANUAL_QUOTE_TEXTS, MEETING_GUIDE_TEXTS, PRICE_NOTE_TEXTS } from "@nozomi/domain";
+import { BOOK_FORM_TEXTS } from "../pages/book/book-form-texts.ts";
+import { BOOK_PAGE_TEXTS } from "../pages/book/new/book-page-texts.ts";
+import { BOOK_PARTS_TEXTS } from "../pages/book/new/book-parts-texts.ts";
+import { PLACE_FIELD_TEXTS } from "../pages/book/new/place-field-texts.ts";
 import { EMBED_TEXTS } from "../pages/embed/embed-texts.ts";
-import { CHARTER_AIRPORT_COPY } from "./charter-airport-copy.ts";
+import { BOOK_DISPLAY_TEXTS } from "./book-display-texts.ts";
+import { CHARTER_AIRPORT_TEXTS } from "./charter-airport-copy.ts";
 import { CHECKOUT_TEXTS } from "./checkout-texts.ts";
-import type { GuestLang } from "./guest-lang.ts";
+import { GUEST_UI_TEXTS } from "./guest-ui-texts.ts";
+import { ITINERARY_DISPLAY_TEXTS } from "./itinerary-display-texts.ts";
 import { ITINERARY_TEXTS } from "./itinerary-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
+import { ORDER_FORM_TEXTS } from "./order-form-texts.ts";
+import { SITE_LAYOUT_TEXTS } from "./site-layout-texts.ts";
 import { STEP_BAR_TEXTS } from "./step-bar-texts.ts";
 import { TRIP_TEXTS } from "./trip-texts.ts";
 
-/** 一张按语言分的文案表：中文全有，日文、英文可以先缺 */
-export interface LangTexts<K extends string> {
-  zh: Readonly<Record<K, string>>;
-  ja: Readonly<Partial<Record<K, string>>>;
-  en: Readonly<Partial<Record<K, string>>>;
-}
-
-/** 按语言取一条文案，替换 `{名字}` 占位；这种语言没有这一条时用中文 */
-export function langText<K extends string>(texts: LangTexts<K>, key: K, lang: GuestLang, params: Readonly<Record<string, string | number>> = {}): string {
-  const template = texts[lang][key] || texts.zh[key];
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
-}
+export { type LangTexts, langText } from "./lang-text.ts";
 
 export interface GuestTextTable {
   /** 导出、报错时用的名字（一般是 key 的前缀） */
@@ -70,15 +68,27 @@ export function tableIssues(table: GuestTextTable): string[] {
   return issues;
 }
 
-/** 包车机场套餐的表还是只有中文的平铺写法（M9P-22），先按「日文、英文都没有」登记，补译时改成按语言分 */
-const CHARTER_AIRPORT_TEXTS: LangTexts<string> = { zh: CHARTER_AIRPORT_COPY, ja: {}, en: {} };
-
+/**
+ * 客人文案表：嵌入页外层（M9E-16）、主站预订四步（M11-04 第 3 个 PR）、行程报价页、集合指引。
+ * `charterAirport` 只有客人看到的 `charter.*`、`book.*` 补了日英，后台用的 key 照旧只有中文，所以不算补完。
+ */
 export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
   { name: "embed", file: "apps/web/src/pages/embed/embed-texts.ts", texts: EMBED_TEXTS, complete: true },
-  { name: "checkout", file: "apps/web/src/lib/checkout-texts.ts", texts: CHECKOUT_TEXTS as LangTexts<string>, complete: false },
-  { name: "stepBar", file: "apps/web/src/lib/step-bar-texts.ts", texts: STEP_BAR_TEXTS as LangTexts<string>, complete: false },
-  { name: "itinerary", file: "apps/web/src/lib/itinerary-texts.ts", texts: ITINERARY_TEXTS as LangTexts<string>, complete: false },
+  { name: "siteLayout", file: "apps/web/src/lib/site-layout-texts.ts", texts: SITE_LAYOUT_TEXTS, complete: true },
+  { name: "guestUi", file: "apps/web/src/lib/guest-ui-texts.ts", texts: GUEST_UI_TEXTS, complete: true },
+  { name: "bookPage", file: "apps/web/src/pages/book/new/book-page-texts.ts", texts: BOOK_PAGE_TEXTS, complete: true },
+  { name: "bookParts", file: "apps/web/src/pages/book/new/book-parts-texts.ts", texts: BOOK_PARTS_TEXTS, complete: true },
+  { name: "placeField", file: "apps/web/src/pages/book/new/place-field-texts.ts", texts: PLACE_FIELD_TEXTS, complete: true },
+  { name: "bookForm", file: "apps/web/src/pages/book/book-form-texts.ts", texts: BOOK_FORM_TEXTS, complete: true },
+  { name: "bookDisplay", file: "apps/web/src/lib/book-display-texts.ts", texts: BOOK_DISPLAY_TEXTS, complete: true },
+  { name: "orderForm", file: "apps/web/src/lib/order-form-texts.ts", texts: ORDER_FORM_TEXTS, complete: true },
+  { name: "checkout", file: "apps/web/src/lib/checkout-texts.ts", texts: CHECKOUT_TEXTS, complete: true },
+  { name: "stepBar", file: "apps/web/src/lib/step-bar-texts.ts", texts: STEP_BAR_TEXTS, complete: true },
+  { name: "itinerary", file: "apps/web/src/lib/itinerary-texts.ts", texts: ITINERARY_TEXTS, complete: true },
+  { name: "itineraryDisplay", file: "apps/web/src/lib/itinerary-display-texts.ts", texts: ITINERARY_DISPLAY_TEXTS, complete: true },
   { name: "charterAirport", file: "apps/web/src/lib/charter-airport-copy.ts", texts: CHARTER_AIRPORT_TEXTS, complete: false },
+  { name: "priceNote", file: "packages/domain/src/price-note-texts.ts", texts: PRICE_NOTE_TEXTS as LangTexts<string>, complete: true },
+  { name: "manualQuote", file: "packages/domain/src/manual-quote-texts.ts", texts: MANUAL_QUOTE_TEXTS as LangTexts<string>, complete: true },
   { name: "trip", file: "apps/web/src/lib/trip-texts.ts", texts: TRIP_TEXTS as LangTexts<string>, complete: false },
   { name: "meetingGuide", file: "packages/domain/src/meeting-guide-texts.ts", texts: MEETING_GUIDE_TEXTS as LangTexts<string>, complete: false },
 ];

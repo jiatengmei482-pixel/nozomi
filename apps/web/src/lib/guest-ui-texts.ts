@@ -1,0 +1,82 @@
+/**
+ * 客人在 `/book` 看到的共用小组件的固定文案（M11-04，ADR 0113）：新标签页打开的读屏说明（`NewTabLink`、`WhatsappLink`、`ExternalLink`）、
+ * 全屏选择页的「取消」（`FullScreenSheet`）、顶栏的主题切换（`ThemeSwitcher`）、包车行程列表（`TripStops`）、数据来源署名（`Attribution`，机构名不翻）、三份法律文案的链接名（`legal-display.ts`）。
+ * 这些组件后台也用：后台没有语言上下文，`useGuestLang()` 是中文，和以前一样。
+ * 写法同 `checkout-texts.ts`（只从 `guest-texts.ts` 取类型：它登记各表，运行时互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
+ * 法律文案的链接名原来就是日文（M9E-24，「中文」一列照旧是日文），英文另起。
+ */
+import type { GuestLang } from "./guest-lang.ts";
+import type { LangTexts } from "./guest-texts.ts";
+
+export type GuestUiTextKey =
+  | "newTab"
+  | "cancel"
+  | "tripLabel"
+  | "stay"
+  | "attributionGeonames"
+  | "attributionOurairports"
+  | "legalTokushoho"
+  | "legalCancellation"
+  | "legalPrivacy"
+  | "themeLabel"
+  | "themeSystem"
+  | "themeLight"
+  | "themeDark";
+
+export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
+  zh: {
+    newTab: "（在新标签页打开）",
+    cancel: "取消",
+    tripLabel: "行程",
+    stay: "停留 {duration}",
+    attributionGeonames: "城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license}",
+    attributionOurairports: "机场数据来自 {ourairports}（ourairports.com），公有领域",
+    legalTokushoho: "特定商取引法に基づく表記",
+    legalCancellation: "キャンセルポリシー",
+    legalPrivacy: "プライバシーポリシー",
+    themeLabel: "切换主题",
+    themeSystem: "跟随系统",
+    themeLight: "亮色",
+    themeDark: "暗色",
+  },
+  ja: {
+    newTab: "（新しいタブで開きます）",
+    cancel: "キャンセル",
+    tripLabel: "行程",
+    stay: "滞在 {duration}",
+    attributionGeonames: "都市データと空港の中国語・日本語名称の出典：{geonames}（geonames.org）、{license}",
+    attributionOurairports: "空港データの出典：{ourairports}（ourairports.com）、パブリックドメイン",
+    legalTokushoho: "特定商取引法に基づく表記",
+    legalCancellation: "キャンセルポリシー",
+    legalPrivacy: "プライバシーポリシー",
+    themeLabel: "表示テーマを切り替える",
+    themeSystem: "システム設定に合わせる",
+    themeLight: "ライト",
+    themeDark: "ダーク",
+  },
+  en: {
+    newTab: " (opens in a new tab)",
+    cancel: "Cancel",
+    tripLabel: "Itinerary",
+    stay: "Stay {duration}",
+    attributionGeonames: "City data and Chinese / Japanese airport names from {geonames} (geonames.org), {license}",
+    attributionOurairports: "Airport data from {ourairports} (ourairports.com), public domain",
+    legalTokushoho: "Legal notice (Specified Commercial Transactions Act)",
+    legalCancellation: "Cancellation policy",
+    legalPrivacy: "Privacy policy",
+    themeLabel: "Change theme",
+    themeSystem: "Match system",
+    themeLight: "Light",
+    themeDark: "Dark",
+  },
+};
+
+export function guestUiCopy(key: GuestUiTextKey, lang: GuestLang, params: Readonly<Record<string, string | number>> = {}): string {
+  const template = GUEST_UI_TEXTS[lang][key] || GUEST_UI_TEXTS.zh[key];
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
+}
+
+/** 带链接的句子按占位切开：`{名字}` 处换成调用方给的元素，其余是文字（`Attribution` 用，句中链接的位置各语言不同） */
+export function splitTemplate(template: string): ({ text: string } | { slot: string })[] {
+  return template.split(/(\{\w+\})/).filter((part) => part !== "").map((part) => (/^\{\w+\}$/.test(part) ? { slot: part.slice(1, -1) } : { text: part }));
+}

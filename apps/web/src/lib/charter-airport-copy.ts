@@ -1,10 +1,12 @@
 /**
- * 包车机场开始 / 机场结束套餐的固定文案（M9P-22，ADR 0098 第三节第 5 小节）。按 M11-01：新文案只做中文、走 i18n key；
- * M11-01 的公用 i18n 模块还没合并（#258），先在这里放一份只含中文的同名 key 表，M11 时并入公用模块（key 不变）。
+ * 包车机场开始 / 机场结束套餐的固定文案（M9P-22，ADR 0098 第三节第 5 小节）。按语言分（M11-04，ADR 0113）：中文全有；
+ * 客人看到的（`charter.*`、`book.*`）补了日文、英文，后台的（`order.*`、`tenant.*`）只有中文，取不到时退回中文。
  */
 import type { SitePriceBreakdownItem } from "../api/site.ts";
+import type { GuestLang } from "./guest-lang.ts";
+import type { LangTexts } from "./guest-texts.ts";
 
-export const CHARTER_AIRPORT_COPY = {
+const ZH = {
   "charter.scenario.airportStart": "{airport}接机 + {hours} 小时包车",
   "charter.scenario.airportEnd": "{hours} 小时包车 + {airport}送机",
   "book.charter.quickAirportStart": "机场接机开始",
@@ -115,18 +117,62 @@ export const CHARTER_AIRPORT_COPY = {
   "tenant.charterAirport.prices.ineffective": "绑定已停用，报价时不生效",
 } as const;
 
-export type CharterAirportCopyKey = keyof typeof CHARTER_AIRPORT_COPY;
+export type CharterAirportCopyKey = keyof typeof ZH;
 
-/** 按 key 取文案，`{name}` 换成给的值 */
-export function charterAirportText(key: CharterAirportCopyKey, vars: Readonly<Record<string, string | number>> = {}): string {
-  return CHARTER_AIRPORT_COPY[key].replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+/** 中文那一份（后台、司机页只用中文） */
+export const CHARTER_AIRPORT_COPY: Readonly<Record<CharterAirportCopyKey, string>> = ZH;
+
+export const CHARTER_AIRPORT_TEXTS: LangTexts<CharterAirportCopyKey> = {
+  zh: ZH,
+  ja: {
+    "charter.scenario.airportStart": "{airport}お迎え + {hours} 時間貸切",
+    "charter.scenario.airportEnd": "{hours} 時間貸切 + {airport}お送り",
+    "book.charter.quickAirportStart": "空港お迎えから開始",
+    "book.charter.quickAirportEnd": "空港お送りで終了",
+    "book.charter.searchAirportHint": "上の「{label}」に空港名または住所を入力してください（どの言語でも可。例：成田空港、Narita Airport、羽田第 3 ターミナル）。選ぶと空港とターミナルを自動で判別します",
+    "book.charter.matchingAirport": "空港を判別しています…",
+    "book.charter.recognized": "判別結果：{place}",
+    "book.charter.noAirport": "どの空港か判別できませんでした。このまま料金を確認できます（料金はこの地点で計算します）。別の地点に変えることもできます",
+    "book.charter.matchFailed": "空港の判別は現在ご利用いただけません。このまま料金を確認できます（料金はこの地点で計算します）",
+    "book.charter.anyTerminal": "ターミナルを指定しない",
+    "book.charter.terminalOptional": "ターミナル・任意",
+    "book.charter.terminalFreeHint": "この空港にはターミナルが登録されていません。わかる場合は入力してください（例：第 1 ターミナル）。わからなければ空欄で構いません",
+    "book.charter.terminalFromName": "選んだ地点の名前からターミナルを入力しました。違う場合は変更してください",
+    "book.charter.quickExit": "別の地点を入力する",
+    "book.notes.flightHint": "ドライバーに便名を伝えたい場合は、ここに入力してください",
+    "book.charter.airportTimingHint": "貸切は予約した乗車時刻から計時が始まり、無料待機はありません。乗車時刻は便の到着から 60〜90 分後をおすすめします（国内線は約 60 分、国際線は約 90 分。入国手続きと荷物の受け取りの時間を見込んでいます）。遅延のおそれがある場合は余裕を持たせるか、ご予約前にカスタマーサポートへご連絡ください",
+  },
+  en: {
+    "charter.scenario.airportStart": "{airport} pickup + {hours}-hour charter",
+    "charter.scenario.airportEnd": "{hours}-hour charter + {airport} drop-off",
+    "book.charter.quickAirportStart": "Start with airport pickup",
+    "book.charter.quickAirportEnd": "End with airport drop-off",
+    "book.charter.searchAirportHint": "Enter the airport name or address in “{label}” above (any language, e.g. Narita Airport, 成田机场, 羽田第 3 ターミナル). Once you pick a place, we recognise the airport and terminal automatically",
+    "book.charter.matchingAirport": "Recognising the airport…",
+    "book.charter.recognized": "Recognised: {place}",
+    "book.charter.noAirport": "We couldn't tell which airport this is. You can still check prices (based on this location) or choose another place",
+    "book.charter.matchFailed": "Airport recognition is unavailable right now. You can still check prices (based on this location)",
+    "book.charter.anyTerminal": "Any terminal",
+    "book.charter.terminalOptional": "terminal, optional",
+    "book.charter.terminalFreeHint": "No terminals are registered for this airport. Enter it if you know it (e.g. Terminal 1), or leave it blank",
+    "book.charter.terminalFromName": "We filled in the terminal from the place name. Change it if it's wrong",
+    "book.charter.quickExit": "Enter another place",
+    "book.notes.flightHint": "If you'd like the driver to know your flight number, enter it here",
+    "book.charter.airportTimingHint": "The charter starts at the booked pickup time, with no free waiting time. We recommend a pickup time 60–90 minutes after landing (about 60 minutes for domestic flights and 90 for international, to allow for immigration and baggage). If your flight may be delayed, allow more time or contact customer support before ordering",
+  },
+};
+
+/** 按 key 取文案，`{name}` 换成给的值；这种语言没有这一条时用中文 */
+export function charterAirportText(key: CharterAirportCopyKey, vars: Readonly<Record<string, string | number>> = {}, lang: GuestLang = "zh"): string {
+  const template = CHARTER_AIRPORT_TEXTS[lang][key] || ZH[key];
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
 }
 
 type Scenario = NonNullable<SitePriceBreakdownItem["scenario"]>;
 
 /** 套餐行的场景名：「成田机场接机 + 5 小时包车」「5 小时包车 + 羽田机场送机」（官网明细、司机页共用） */
-export function scenarioPackageLabel(scenario: Pick<Scenario, "kind" | "airport_name">, hours: number): string {
-  return charterAirportText(scenario.kind === "airport_start" ? "charter.scenario.airportStart" : "charter.scenario.airportEnd", { airport: scenario.airport_name, hours });
+export function scenarioPackageLabel(scenario: Pick<Scenario, "kind" | "airport_name">, hours: number, lang: GuestLang = "zh"): string {
+  return charterAirportText(scenario.kind === "airport_start" ? "charter.scenario.airportStart" : "charter.scenario.airportEnd", { airport: scenario.airport_name, hours }, lang);
 }
 
 /** 这一份报价匹配到的机场场景（套餐那一项带的）；没有为 null */

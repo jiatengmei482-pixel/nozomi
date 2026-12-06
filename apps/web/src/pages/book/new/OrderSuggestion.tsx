@@ -13,6 +13,7 @@ import { type SiteMoney, type SiteOrderSuggestion, type SitePoint, type SiteQuot
 import { Button } from "../../../components/Button.tsx";
 import { Icon } from "../../../components/Icon.tsx";
 import { moneyText } from "../../../lib/dispatch-display.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { itineraryCopy } from "../../../lib/itinerary-texts.ts";
 import { type LiveSuggestion, draftRequestKey, orderChain, stopSetKey, suggestionTitle } from "../../../lib/order-suggestion.ts";
 import { SitePrice } from "../SitePrice.tsx";
@@ -108,16 +109,17 @@ interface BlockProps {
 
 export function OrderSuggestionBlock(props: BlockProps) {
   const { suggestion, live } = props;
+  const lang = useGuestLang();
   const [side, setSide] = useState<"current" | "suggested">("current");
-  const title = suggestionTitle(live, suggestion);
+  const title = suggestionTitle(live, suggestion, lang);
   const column = (which: "current" | "suggested") => {
     const current = which === "current";
     const names = current ? props.currentNames : props.suggestedNames;
     const price = current ? props.currentPrice : props.suggestedPrice;
     return (
       <div className="order-suggestion__column" key={which}>
-        <h4 className="order-suggestion__label">{itineraryCopy(current ? "suggestCurrent" : "suggestSuggested")}</h4>
-        <ItineraryMap points={current ? props.currentPoints : props.suggestedPoints} alt={itineraryCopy("mapAlt", { chain: orderChain(names) })} />
+        <h4 className="order-suggestion__label">{itineraryCopy(current ? "suggestCurrent" : "suggestSuggested", {}, lang)}</h4>
+        <ItineraryMap points={current ? props.currentPoints : props.suggestedPoints} alt={itineraryCopy("mapAlt", { chain: orderChain(names) }, lang)} />
         <p className="order-suggestion__chain">{orderChain(names)}</p>
         {!current && (props.suggestedLate ?? []).length > 0 && (
           <ul className="order-suggestion__late">
@@ -139,10 +141,10 @@ export function OrderSuggestionBlock(props: BlockProps) {
       </h4>
       {props.compact ? (
         <>
-          <div className="order-suggestion__switch" role="group" aria-label={itineraryCopy("suggestRegion")}>
+          <div className="order-suggestion__switch" role="group" aria-label={itineraryCopy("suggestRegion", {}, lang)}>
             {(["current", "suggested"] as const).map((which) => (
               <button key={which} type="button" className="order-suggestion__tab" aria-pressed={side === which} onClick={() => setSide(which)}>
-                {itineraryCopy(which === "current" ? "suggestCurrent" : "suggestSuggested")}
+                {itineraryCopy(which === "current" ? "suggestCurrent" : "suggestSuggested", {}, lang)}
               </button>
             ))}
           </div>
@@ -156,10 +158,10 @@ export function OrderSuggestionBlock(props: BlockProps) {
       )}
       <div className="order-suggestion__actions">
         <Button variant="primary" disabled={live.pending || props.recomputing} onClick={props.onAdopt}>
-          {props.recomputing ? itineraryCopy("suggestRecomputing") : itineraryCopy("suggestAdopt")}
+          {itineraryCopy(props.recomputing ? "suggestRecomputing" : "suggestAdopt", {}, lang)}
         </Button>
         <Button variant="secondary" onClick={props.onKeep}>
-          {itineraryCopy("suggestKeep")}
+          {itineraryCopy("suggestKeep", {}, lang)}
         </Button>
       </div>
     </section>
