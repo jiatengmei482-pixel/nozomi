@@ -467,7 +467,7 @@ export const ORDER_SECTIONS_TEXTS: LangTexts<OrderSectionsTextKey> = {
     confirmLandedQuestion: "フライトは着陸しましたか？現在の時刻で記録され、送信後は変更できません。",
     submitting: "送信中",
     notYet: "まだです",
-    landingHint: "着陸したら押してください。ドライバーがこの時刻から無料待機を開始し、まもなくお出になることがわかります。",
+    landingHint: "着陸したら押してください。ドライバーはこの時刻から無料待機を始め、まもなくお客様が出てこられることを把握できます。",
     landed: "着陸しました",
     disputeReasonMissing: "異議の理由をご記入ください（例：「ドライバーはそれほど待っていない」）",
     disputeSent: "異議を受け付けました。この項目の請求はいったん保留し、当サイトで確認後にお知らせします。",

@@ -726,7 +726,7 @@ orderSections,apps/web/src/pages/book/order-sections-texts.ts,confirmLanded,确�
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,confirmLandedQuestion,确认您的航班已经落地？时间按现在记录，提交后不能修改。,フライトは着陸しましたか？現在の時刻で記録され、送信後は変更できません。,Has your flight landed? The current time will be recorded and can't be changed after submitting.
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,submitting,正在提交,送信中,Submitting
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,notYet,还没有,まだです,Not yet
-orderSections,apps/web/src/pages/book/order-sections-texts.ts,landingHint,落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。,着陸したら押してください。ドライバーがこの時刻から無料待機を開始し、まもなくお出になることがわかります。,"Tap once you land: your driver's free waiting time starts then, and they'll know you're on your way out."
+orderSections,apps/web/src/pages/book/order-sections-texts.ts,landingHint,落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。,着陸したら押してください。ドライバーはこの時刻から無料待機を始め、まもなくお客様が出てこられることを把握できます。,"Tap once you land: your driver's free waiting time starts then, and they'll know you're on your way out."
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,landed,我已落地,着陸しました,I've landed
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,disputeReasonMissing,请写一下为什么有异议，如「司机没有等那么久」,異議の理由をご記入ください（例：「ドライバーはそれほど待っていない」）,"Please tell us why you disagree, e.g. “The driver didn't wait that long”"
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,disputeSent,异议已提交，这一项先不扣款，平台审核后会通知您。,異議を受け付けました。この項目の請求はいったん保留し、当サイトで確認後にお知らせします。,Dispute submitted. This item won't be charged for now; we'll let you know after our review.
