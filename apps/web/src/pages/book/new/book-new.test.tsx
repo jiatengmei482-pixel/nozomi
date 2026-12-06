@@ -243,6 +243,7 @@ test("地址框：不到 2 个字不查；停顿后带会话令牌查；平台�
   const details = calls.find((call) => call.path.includes("/places/details"));
   assert.ok(session !== null && session.length >= 16);
   assert.equal(new URL(details?.path ?? "", "http://x").searchParams.get("session"), session, "取坐标和输入即提示同一个会话令牌");
+  assert.deepEqual([new URL(asked[0]?.path ?? "", "http://x").searchParams.get("lang"), new URL(details?.path ?? "", "http://x").searchParams.get("lang")], ["zh", "zh"], "带上页面语言（M11-06），主站默认中文");
   assert.equal((screen.getByRole("combobox", { name: "目的地" }) as HTMLInputElement).value, "京王广场酒店（东京都新宿区西新宿 2-2-1）");
   await pickPlace(actor, "目的地", "京王广场", /京王广场酒店/);
   const sessions = calls.filter((call) => call.path.includes("autocomplete")).map((call) => new URL(call.path, "http://x").searchParams.get("session"));

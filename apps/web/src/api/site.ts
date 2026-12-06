@@ -4,6 +4,7 @@
  * 类型与 `apps/api/openapi.yaml` 对账（site.contract.test.ts）。
  */
 import type { ExtraChargeStatus, ExtraChargeType, FlightKind, LocalizedText, MessagingApp, OrderChangeStatus, OrderStatus, PricingBasis } from "@nozomi/domain";
+import type { GuestLang } from "@nozomi/domain/guest-ui-language";
 import { apiRequest, apiStatus } from "./client.ts";
 import type { FreeWaitBasis } from "./dispatch.ts";
 import type { MapTiles } from "./areas.ts";
@@ -691,18 +692,22 @@ export function getSiteBookingDraft(id: string, claim?: { key: string; host: str
   return apiRequest("GET", `${SITE_BASE}/booking-drafts/${encodeURIComponent(id)}${query}`);
 }
 
-/** 输入即提示：一次「输入 → 选中」用同一个 `session`（如 `crypto.randomUUID()`）。 */
-export function autocompleteSitePlaces(query: string, session: string): Promise<SitePlaceSuggestionResult> {
-  return apiRequest("GET", `${SITE_BASE}/places/autocomplete?q=${encodeURIComponent(query)}&session=${encodeURIComponent(session)}`);
+/**
+ * 输入即提示：一次「输入 → 选中」用同一个 `session`（如 `crypto.randomUUID()`）。
+ * `lang` 是页面语言（M11-06，ADR 0108、0113）：输入文字看不出语言时按它请求谷歌；不传时服务端按中文。
+ */
+export function autocompleteSitePlaces(query: string, session: string, lang: GuestLang = "zh"): Promise<SitePlaceSuggestionResult> {
+  return apiRequest("GET", `${SITE_BASE}/places/autocomplete?q=${encodeURIComponent(query)}&session=${encodeURIComponent(session)}&lang=${lang}`);
 }
 
-/** 输入即提示选中的谷歌地点的坐标和类型（同一个 `session`）。 */
-export function getSitePlaceDetails(id: string, session: string): Promise<SitePlaceDetailsResult> {
-  return apiRequest("GET", `${SITE_BASE}/places/details?id=${encodeURIComponent(id)}&session=${encodeURIComponent(session)}`);
+/** 输入即提示选中的谷歌地点的坐标和类型（同一个 `session`；`lang` 同上）。 */
+export function getSitePlaceDetails(id: string, session: string, lang: GuestLang = "zh"): Promise<SitePlaceDetailsResult> {
+  return apiRequest("GET", `${SITE_BASE}/places/details?id=${encodeURIComponent(id)}&session=${encodeURIComponent(session)}&lang=${lang}`);
 }
 
-export function reverseSitePlace(cityId: string, point: { lat: number; lng: number }): Promise<SiteReverseResult> {
-  return apiRequest("GET", `${SITE_BASE}/places/reverse?city_id=${encodeURIComponent(cityId)}&lat=${point.lat}&lng=${point.lng}`);
+/** 地图选点反查地址：按页面语言返回（M11-06：日文页面填日文地址） */
+export function reverseSitePlace(cityId: string, point: { lat: number; lng: number }, lang: GuestLang = "zh"): Promise<SiteReverseResult> {
+  return apiRequest("GET", `${SITE_BASE}/places/reverse?city_id=${encodeURIComponent(cityId)}&lat=${point.lat}&lng=${point.lng}&lang=${lang}`);
 }
 
 export function createSiteQuotes(body: SiteQuoteRequest): Promise<SiteQuoteResult> {
