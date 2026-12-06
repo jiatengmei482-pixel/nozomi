@@ -51,9 +51,10 @@ function open(mapsKey: string | null, entry = "/book"): ApiCall[] {
   return calls;
 }
 
-async function openMap(label: string): Promise<{ group: HTMLElement; frame: HTMLIFrameElement }> {
-  const group = await screen.findByRole("group", { name: `${label}的地图` }, SLOW);
-  await userEvent.setup().click(within(group).getByRole("button", { name: "在地图上选点" }));
+/** 打开一个地址框的地图；`group`、`button` 是地图那一组和「在地图上选点」按钮的名称（日文页面传日文的） */
+async function openMap(label: string, names: { group?: string | RegExp; button?: string } = {}): Promise<{ group: HTMLElement; frame: HTMLIFrameElement }> {
+  const group = (await screen.findAllByRole("group", { name: names.group ?? `${label}的地图` }, SLOW))[0]!;
+  await userEvent.setup().click(within(group).getByRole("button", { name: names.button ?? "在地图上选点" }));
   const frame = (await waitFor(() => {
     const found = group.querySelector("iframe");
     assert.ok(found);
@@ -94,15 +95,16 @@ test("配了密钥：打开的是谷歌地图小页面（带密钥和城市中�
 test("页面语言（M11-06）：日文页面的地址提示、地图选点反查都带 lang=ja，服务端按日文返回", async () => {
   wideScreen();
   const calls = open(KEY, "/book?lang=ja");
-  const from = await screen.findByRole("combobox", { name: "出发地" }, SLOW);
-  await userEvent.setup().type(from, "shinjuku");
+  // 地址框的标签由页面给（随页面翻译），这里只认第一个地址框和日文的「…の地図」「地図で地点を選ぶ」
+  const [from] = await screen.findAllByRole("combobox", {}, SLOW);
+  await userEvent.setup().type(from!, "shinjuku");
   const asked = await waitFor(() => {
     const found = calls.find((call) => call.path.startsWith("/site/v1/places/autocomplete"));
     assert.ok(found);
     return new URL(found.path, "http://localhost").searchParams;
   }, SLOW);
   assert.equal(asked.get("lang"), "ja");
-  const { frame } = await openMap("出发地");
+  const { frame } = await openMap("", { group: /の地図$/, button: "地図で地点を選ぶ" });
   fromFrame(frame, { source: "nozomi-map", type: "ready" });
   fromFrame(frame, { source: "nozomi-map", type: "pick", lat: 35.6896, lng: 139.6917 });
   const reverse = await waitFor(() => {

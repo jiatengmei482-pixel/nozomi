@@ -9,6 +9,8 @@
 import type { ArriveBy } from "./arrive-by.ts";
 import { CHARTER_ITINERARY_LIMITS } from "./charter-itinerary-limits.ts";
 import type { ServiceCategory } from "./master-data.ts";
+import type { GuestLang } from "./guest-ui-language.ts";
+import { type ManualQuoteTextKey, manualQuoteCopy } from "./manual-quote-texts.ts";
 import { viewLinkLookupEmail } from "./view-link.ts";
 
 export const MANUAL_QUOTE_STATUSES = ["new", "following", "quoted", "converted", "closed"] as const;
@@ -147,21 +149,21 @@ export function manualQuotePurgeCutoffs(now: Date): { finishedBefore: Date; crea
   return { finishedBefore: new Date(now.getTime() - MANUAL_QUOTE_RULES.retentionDaysAfterFinish * day), createdBefore: new Date(now.getTime() - MANUAL_QUOTE_RULES.retentionDaysMax * day) };
 }
 
-const CATEGORY_WORDS: Readonly<Record<ServiceCategory, string>> = { airport_transfer: "接送机", point_to_point: "点对点", charter: "包车" };
+const CATEGORY_KEYS: Readonly<Record<ServiceCategory, ManualQuoteTextKey>> = { airport_transfer: "categoryAirport", point_to_point: "categoryP2p", charter: "categoryCharter" };
 
 /**
  * 「通过 WhatsApp 联系我们」预先写好的一句话：用车类型、上车 → 下车、用车时间、人数（包车加时长）。
  * 只有行程要点——客人还没留任何个人信息，这里也不放。地点名称太长时截短，整句不超过 500 字。
+ * 官网按界面语言写（`lang`，M11-04；说法在 `manual-quote-texts.ts`）；不传是中文。
  */
-export function manualQuoteWhatsappText(trip: Pick<ManualQuoteTrip, "category" | "serviceLocal" | "passengers" | "packageHours"> & { pickup: { name: string }; dropoff: { name: string } | null }): string {
+export function manualQuoteWhatsappText(trip: Pick<ManualQuoteTrip, "category" | "serviceLocal" | "passengers" | "packageHours"> & { pickup: { name: string }; dropoff: { name: string } | null }, lang: GuestLang = "zh"): string {
   const clip = (name: string): string => {
     const clean = name.replace(/\s+/gu, " ").trim();
     return [...clean].length > 80 ? `${[...clean].slice(0, 79).join("")}…` : clean;
   };
   const route = trip.dropoff === null ? clip(trip.pickup.name) : `${clip(trip.pickup.name)} → ${clip(trip.dropoff.name)}`;
-  const hours = trip.category === "charter" && trip.packageHours !== null ? ` ${trip.packageHours} 小时` : "";
-  const when = trip.serviceLocal.replace("T", " ");
-  return `您好，我想咨询用车报价：${CATEGORY_WORDS[trip.category]}${hours}，${route}，${when}，${trip.passengers} 人。`;
+  const params = { category: manualQuoteCopy(CATEGORY_KEYS[trip.category], lang), route, when: trip.serviceLocal.replace("T", " "), passengers: trip.passengers };
+  return trip.category === "charter" && trip.packageHours !== null ? manualQuoteCopy("whatsappHours", lang, { ...params, hours: trip.packageHours }) : manualQuoteCopy("whatsapp", lang, params);
 }
 
 /** wa.me 链接：号码是 `whatsappDigits` 规范化过的纯数字。 */

@@ -16,6 +16,7 @@ import { type CityCandidate, normalizePlaceQuery, placeQueryIssue, serviceCityOf
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { ApiError } from "../../../api/client.ts";
 import { type SitePlaceSuggestion, autocompleteSitePlaces, getSitePlaceDetails, reverseSitePlace } from "../../../api/site.ts";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
 import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { Button } from "../../../components/Button.tsx";
 import { GoogleMapsAttribution } from "../../../components/GoogleMapsAttribution.tsx";
@@ -26,12 +27,7 @@ import type { LatLngValue } from "../../../lib/lat-lng.ts";
 import { GoogleMapPicker } from "../GoogleMapPicker.tsx";
 import { FullScreenSheet } from "../../../components/FullScreenSheet.tsx";
 import { PickerTrigger, useFullScreenPickers } from "./full-screen.tsx";
-
-/**
- * 这个地址今天调谷歌的额度用完了（M8-45，应答带 `unavailable_reason: "IP_DAILY_LIMIT"`）：输入即提示（含手机全屏选择页、经停点）都用这一句开头。
- * 和「输入太快了」（每分钟限流 429）、「暂时用不了」（谷歌出错、全站上限）分开说。
- */
-const PLACES_DAILY_LIMIT_TEXT = "地址提示暂时不可用";
+import { placeFieldCopy } from "./place-field-texts.ts";
 
 /** 停顿多久再查（毫秒）：每输入一个字都查会白花钱。 */
 export const AUTOCOMPLETE_DEBOUNCE_MS = 300;
@@ -48,14 +44,12 @@ export function newSessionToken(): string {
 }
 
 /** 候选的第二行：平台的机场、车站写种类；谷歌的写地址。 */
-function suggestionDetail(item: SitePlaceSuggestion): string {
-  if (item.source === "platform") return item.kind === "airport" ? "机场" : "车站";
+function suggestionDetail(item: SitePlaceSuggestion, lang: GuestLang): string {
+  if (item.source === "platform") return placeFieldCopy(item.kind === "airport" ? "kindAirport" : "kindStation", lang);
   return item.address;
 }
 
 type Status = { kind: "idle" } | { kind: "short" } | { kind: "loading" } | { kind: "results" } | { kind: "empty" } | { kind: "notice"; text: string; warning: boolean };
-
-const FALLBACK_MAP = "也可以在地图上选点。";
 
 export interface PlaceFieldProps {
   label: string;
@@ -100,6 +94,8 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
   const round = useRef(0);
   /** 页面语言：地址提示、取坐标、地图选点反查都带上（M11-06） */
   const lang = useGuestLang();
+  /** 后面接一句「也可以在地图上选点」（能地图选点时） */
+  const orMap = (text: string): string => (canMap ? placeFieldCopy("withMap", lang, { text }) : text);
   /** 最新的字段值：地图选点的反查回来时，看字段是不是还是那次选点（M8-42） */
   const latestValue = useRef(value);
   latestValue.current = value;
@@ -174,12 +170,12 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
           setActive(found.items.length > 0 ? 0 : -1);
           setOpen(found.items.length > 0);
           if (!found.available) {
-            // 这个地址今天调谷歌的额度用完了（M8-45）和谷歌暂时用不了分开说；平台的机场、车站照常列在下面
+            // 这个地址今天调谷歌的额度用完了（M8-45，`IP_DAILY_LIMIT`）和谷歌暂时用不了（谷歌出错、全站上限）分开说；平台的机场、车站照常列在下面
             const daily = found.unavailable_reason === "IP_DAILY_LIMIT";
-            const head = daily ? PLACES_DAILY_LIMIT_TEXT : "地址提示暂时用不了";
-            const text = found.items.length > 0
-              ? `${head}，下面只有平台的机场和车站${!canMap ? "。" : `${daily ? "；" : "。"}${FALLBACK_MAP}`}`
-              : `${head}。${canMap ? "请在地图上选点，或" : "请"}输入机场、车站的名称。`;
+            let text: string;
+            if (found.items.length > 0) text = daily ? placeFieldCopy(canMap ? "dailyPlatformMap" : "dailyPlatform", lang) : orMap(placeFieldCopy("downPlatform", lang));
+            else if (daily) text = placeFieldCopy(canMap ? "dailyNoneMap" : "dailyNone", lang);
+            else text = placeFieldCopy(canMap ? "downNoneMap" : "downNone", lang);
             setStatus({ kind: "notice", warning: true, text });
           }
           else setStatus(found.items.length > 0 ? { kind: "results" } : { kind: "empty" });
@@ -189,7 +185,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
           setItems([]);
           setOpen(false);
           const busy = err instanceof ApiError && err.status === 429;
-          setStatus({ kind: "notice", warning: true, text: `${busy ? "输入太快了，请稍等几秒再输入。" : "地址提示暂时用不了。"}${canMap ? FALLBACK_MAP : ""}` });
+          setStatus({ kind: "notice", warning: true, text: orMap(placeFieldCopy(busy ? "tooFast" : "down", lang)) });
         },
       );
     }, AUTOCOMPLETE_DEBOUNCE_MS);
@@ -216,8 +212,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
       if (mine !== round.current) return;
       session.current = newSessionToken();
       if (found.place === null) {
-        const head = found.unavailable_reason === "IP_DAILY_LIMIT" ? `${PLACES_DAILY_LIMIT_TEXT}，没有取到这个地点的位置，请选平台的机场、车站。` : "没有取到这个地点的位置，请换一个候选。";
-        setStatus({ kind: "notice", warning: true, text: `${head}${canMap ? FALLBACK_MAP : ""}` });
+        setStatus({ kind: "notice", warning: true, text: orMap(placeFieldCopy(found.unavailable_reason === "IP_DAILY_LIMIT" ? "detailsDaily" : "detailsNone", lang)) });
         return;
       }
       setStatus({ kind: "idle" });
@@ -227,14 +222,14 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
     } catch {
       if (mine !== round.current) return;
       session.current = newSessionToken();
-      setStatus({ kind: "notice", warning: true, text: `没有取到这个地点的位置，请稍后再选一次。${canMap ? FALLBACK_MAP : ""}` });
+      setStatus({ kind: "notice", warning: true, text: orMap(placeFieldCopy("detailsFailed", lang)) });
     }
   };
 
   const pickOnMap = async (point: LatLngValue): Promise<void> => {
     const mine = ++round.current;
     setOpen(false);
-    const fallback = pointName(point.lat, point.lng);
+    const fallback = pointName(point.lat, point.lng, lang);
     setText(fallback);
     const picked: TripPoint = { name: fallback, lat: point.lat, lng: point.lng, kind: null };
     change(picked);
@@ -243,7 +238,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
     if (fullScreen) setItems([]);
     const city = serviceCityOf(point, cities);
     if (city === null) {
-      setStatus({ kind: "notice", warning: false, text: "已选好地图上的位置。" });
+      setStatus({ kind: "notice", warning: false, text: placeFieldCopy("mapPicked", lang) });
       return;
     }
     setStatus({ kind: "loading" });
@@ -257,17 +252,17 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
       if (!stillPicked()) return;
       const quiet = mine !== round.current;
       if (found.address === null) {
-        if (!quiet) setStatus({ kind: "notice", warning: false, text: "已选好地图上的位置。" });
+        if (!quiet) setStatus({ kind: "notice", warning: false, text: placeFieldCopy("mapPicked", lang) });
         return;
       }
       const name = addressText(found.address, null);
       change({ name, lat: point.lat, lng: point.lng, kind: null });
       if (quiet) return;
       setText(name);
-      setStatus({ kind: "notice", warning: false, text: "已填入这个位置的地址。" });
+      setStatus({ kind: "notice", warning: false, text: placeFieldCopy("mapFilled", lang) });
     } catch {
       if (mine !== round.current) return;
-      setStatus({ kind: "notice", warning: false, text: "已选好地图上的位置。" });
+      setStatus({ kind: "notice", warning: false, text: placeFieldCopy("mapPicked", lang) });
     }
   };
 
@@ -295,10 +290,10 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
   };
 
   let statusText = "";
-  if (status.kind === "short") statusText = "请至少输入 2 个字，如酒店名、地址或机场";
-  else if (status.kind === "loading") statusText = "正在查找…";
-  else if (status.kind === "results") statusText = `找到 ${items.length} 个地点，用 ↑↓ 选择、回车确认。`;
-  else if (status.kind === "empty") statusText = `没有找到。请换个说法（如酒店的英文名、地址）。${canMap ? FALLBACK_MAP : ""}`;
+  if (status.kind === "short") statusText = placeFieldCopy("short", lang);
+  else if (status.kind === "loading") statusText = placeFieldCopy("loading", lang);
+  else if (status.kind === "results") statusText = placeFieldCopy("results", lang, { count: items.length });
+  else if (status.kind === "empty") statusText = orMap(placeFieldCopy("empty", lang));
   else if (status.kind === "notice") statusText = status.text;
   const warning = status.kind === "notice" && status.warning;
   const describedBy = [error !== undefined ? errorId : null, info !== undefined ? infoId : null, hint !== undefined ? hintId : null, statusText !== "" ? statusId : null].filter(Boolean).join(" ");
@@ -344,12 +339,12 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
         />
         {/* 弹出面板：候选列表 + 谷歌署名（M9E-06：署名在 listbox 外、固定在面板底部） */}
         <div className={fullScreen ? "place-field__panel place-field__panel--sheet" : "combobox__panel place-field__panel"} hidden={items.length === 0 || (!open && !fullScreen)} onPointerDown={(event) => event.preventDefault()}>
-          <ul id={listId} role="listbox" aria-label={`${label}的候选`} className="place-field__list">
+          <ul id={listId} role="listbox" aria-label={placeFieldCopy("listLabel", lang, { label })} className="place-field__list">
             {items.map((item, index) => (
               <li key={`${item.source}-${item.id}`} role="presentation">
                 <div id={`${id}-option-${index}`} role="option" aria-selected={index === active} className={index === active ? "combobox__option combobox__option--active place-field__option" : "combobox__option place-field__option"} onPointerMove={() => setActive(index)} onClick={() => void choose(item)}>
                   <span className="combobox__option-label">{item.name}</span>
-                  {suggestionDetail(item) !== "" && <span className="place-field__detail">{suggestionDetail(item)}</span>}
+                  {suggestionDetail(item, lang) !== "" && <span className="place-field__detail">{suggestionDetail(item, lang)}</span>}
                 </div>
               </li>
             ))}
@@ -366,13 +361,13 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
   const map = mapUnavailable ? (
     <p className="site-address__status site-address__status--warning" role="status">
       <Icon name="alert-triangle" />
-      地图加载不出来（可能是网络原因）。请用上面的搜索找到地址；门牌、楼层等可以写在下单时的「给司机的备注」里。
+      {placeFieldCopy("mapUnavailable", lang)}
     </p>
   ) : mapsKey !== null && mapCenter !== null && (
-    <div className="site-address__map" role="group" aria-label={`${label}的地图`}>
+    <div className="site-address__map" role="group" aria-label={placeFieldCopy("mapGroup", lang, { label })}>
       <Button className="site-address__map-toggle" aria-expanded={mapOpen} aria-controls={mapId} onClick={() => setMapOpen((current) => !current)}>
         <Icon name="map" />
-        {mapOpen ? "收起地图" : "在地图上选点"}
+        {placeFieldCopy(mapOpen ? "mapClose" : "mapOpen", lang)}
       </Button>
       <div id={mapId} hidden={!mapOpen}>
         {mapOpen && (
@@ -413,7 +408,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
     return (
       <div className="place-field">
         <div className="field">
-          <PickerTrigger label={label} text={value?.name ?? ""} placeholder="点按输入地址" wrap {...(pageDescribedBy !== "" ? { describedBy: pageDescribedBy } : {})} buttonRef={triggerRef} onOpen={() => setSheetOpen(true)} />
+          <PickerTrigger label={label} text={value?.name ?? ""} placeholder={placeFieldCopy("placeholder", lang)} wrap {...(pageDescribedBy !== "" ? { describedBy: pageDescribedBy } : {})} buttonRef={triggerRef} onOpen={() => setSheetOpen(true)} />
           {notes}
         </div>
         <FullScreenSheet open={sheetOpen} title={label} returnFocusRef={triggerRef} onClose={resetSheet}>

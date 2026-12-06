@@ -52,9 +52,9 @@ import { Icon } from "../../../components/Icon.tsx";
 import { Skeleton, StateBlock } from "../../../components/States.tsx";
 import { TextField } from "../../../components/TextField.tsx";
 import {
-  BOOK_STEPS,
+  bookStepNames,
   BOOK_TABS,
-  BOOK_TAB_NAMES,
+  bookTabName,
   type BookStep,
   type BookTab,
   type BookingLink,
@@ -62,7 +62,7 @@ import {
   SIGN_NAME_MAX,
   type TripPoint,
   VISIBLE_VEHICLES,
-  FLIGHT_KIND_NAMES,
+  flightKindName,
   arrivalFreeWait,
   arrivalHintText,
   bookStepOf,
@@ -81,17 +81,17 @@ import {
 } from "../../../lib/book-new.ts";
 import { formatInZone, moneyText } from "../../../lib/dispatch-display.ts";
 import { displayName } from "../../../lib/master-display.ts";
-import { CHARTER_ITINERARY_OVERAGE_NOTE, CHARTER_OVERAGE_NOTE, UNAVAILABLE_REASON_TEXT, addressEnds, defaultServiceDate, guestCancelPolicyText, guestLocalText, newIdempotencyKey, quotesByTotal, siteDistanceNote, sitePriceBasisNote } from "../../../lib/site-display.ts";
-import { FIELD_HINTS, MESSAGING_NAMES, type OrderErrors, type OrderForm, type OrderTrip, orderFailureOf, orderRequestOf, validateOrderForm } from "../../../lib/site-order-form.ts";
+import { addressEnds, charterOverageNote, defaultServiceDate, guestCancelPolicyText, guestLocalText, newIdempotencyKey, quotesByTotal, siteDistanceNote, sitePriceBasisNote, unavailableReasonText } from "../../../lib/site-display.ts";
+import { type OrderErrors, fieldHint, messagingName, type OrderForm, type OrderTrip, orderFailureOf, orderRequestOf, validateOrderForm } from "../../../lib/site-order-form.ts";
 import { useDocumentTitle } from "../../../lib/use-document-title.ts";
 import { MANUAL_QUOTE_CHARTER_HOURS, type ManualQuoteTripDraft } from "../../../lib/manual-quote-form.ts";
 import { ItineraryWarnings } from "./ItineraryWarnings.tsx";
-import { ITINERARY_NOTE, type WaypointDraft, newWaypoint, autoPackageChoice, autoPackageHoursByVehicle, breakdownLines, upgradePackageHours, durationText, itineraryMapAlt, itineraryMapPoints, itineraryPackageHours, itineraryRouteFailureText, itineraryText, minPackageHints, scheduleRows, waypointErrors, waypointUnavailableTexts, waypointsBody } from "../../../lib/charter-itinerary.ts";
+import { type WaypointDraft, itineraryNote, newWaypoint, autoPackageChoice, autoPackageHoursByVehicle, breakdownLines, upgradePackageHours, durationText, itineraryMapAlt, itineraryMapPoints, itineraryPackageHours, itineraryRouteFailureText, itineraryText, minPackageHints, scheduleRows, waypointErrors, waypointUnavailableTexts, waypointsBody } from "../../../lib/charter-itinerary.ts";
 import { TripStops } from "../../../components/TripStops.tsx";
 import { itineraryCopy } from "../../../lib/itinerary-texts.ts";
 import { type LiveSuggestion, liveSuggestion, orderChain, stopSetKey, suggestionQuoteExpired, suggestionTitle } from "../../../lib/order-suggestion.ts";
 import { arrivalLateTexts, arriveByDeadlineText, stopTimeTexts, suggestedLateTexts } from "../../../lib/arrive-by-display.ts";
-import { ADDRESS_ONLY_HINT, DRAFT_EXPIRED_TEXT, DRAFT_FAILED_TEXT, draftReadyToQuote, draftTrip } from "../../../lib/booking-draft.ts";
+import { draftReadyToQuote, draftTrip } from "../../../lib/booking-draft.ts";
 import { ManualQuoteBlock } from "../ManualQuote.tsx";
 import { type TripBookSeed, tripBookCity, tripBookHandoffOf, tripBookOutcome, tripBookSeedOf } from "../../../lib/trip-book.ts";
 import { siteFailureText, useSiteConfig } from "../SiteLayout.tsx";
@@ -103,13 +103,18 @@ import { OrderSuggestionBlock, type SuggestionBasis, useOrderSuggestion } from "
 import { PlaceField } from "./PlaceField.tsx";
 import { PriceBreakdown } from "./PriceBreakdown.tsx";
 import { WaypointsField } from "./WaypointsField.tsx";
-import { useBookingShell } from "./booking-shell.tsx";
+import { MAIN_BOOKING_SHELL, useBookingShell } from "./booking-shell.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
+import { orderFormCopy } from "../../../lib/order-form-texts.ts";
 import { FlightKindField } from "../FlightKindField.tsx";
 import { PickerTextField } from "./full-screen.tsx";
 import { TravellersField } from "./TravellersField.tsx";
 import { VehicleList } from "./VehicleList.tsx";
 import { STEP_BAR_REASON_ID, StepActionBar, useCompactScreen, useViewportFitCover } from "./StepActionBar.tsx";
 import { stepBarCopy, vehicleStepReason } from "../../../lib/step-bar-texts.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
+import { bookPageCopy } from "./book-page-texts.ts";
 
 /** 填齐后停顿多久再报价（毫秒）：连点 − + 时只报最后一次。 */
 export const QUOTE_DEBOUNCE_MS = 400;
@@ -164,7 +169,7 @@ type AddonQuoteState = { kind: "loading"; key: string } | { kind: "ready"; key: 
 type Load<T> = { kind: "loading" } | { kind: "failed"; message: string } | { kind: "ready"; items: T };
 type Errors = Partial<Record<"from" | "to" | "date" | "time" | "packageHours" | "waypoints", string>>;
 
-const TRIP_TYPE_NAMES = { pickup: "接机", dropoff: "送机", point_to_point: "点对点" } as const;
+const TRIP_TYPE_KEYS = { pickup: "tripPickup", dropoff: "tripDropoff", point_to_point: "tripPointToPoint" } as const;
 
 const sameEnds = (a: TripPoint | null, b: TripPoint | null): string => JSON.stringify([a?.lat, a?.lng, b?.lat, b?.lng]);
 
@@ -228,27 +233,35 @@ type LinkResolution = { kind: "point"; point: TripPoint } | { kind: "missing"; c
  * 链接里的一端 → 地点：坐标直接用；编码按编码取一次平台地点（`GET /site/v1/places/by-code`，只在渠道授权的城市里、不调谷歌），
  * 每个编码只调一次（M8-04 验收问题 1：原来逐城市读常用地点，一次打开几十上百个请求，触发官网限速）。
  */
-async function resolveLinkEnd(link: LinkEnd | null): Promise<LinkResolution> {
+async function resolveLinkEnd(link: LinkEnd | null, lang: GuestLang): Promise<LinkResolution> {
   if (link === null) return null;
-  if (link.kind === "point") return { kind: "point", point: { name: link.name ?? pointName(link.lat, link.lng), lat: link.lat, lng: link.lng, kind: null } };
+  if (link.kind === "point") return { kind: "point", point: { name: link.name ?? pointName(link.lat, link.lng, lang), lat: link.lat, lng: link.lng, kind: null } };
   try {
     const place = await getSitePlaceByCode(link.code);
-    return { kind: "point", point: { name: displayName(place.name).text, lat: place.location.lat, lng: place.location.lng, kind: place.type === "airport" ? "airport" : "other" } };
+    return { kind: "point", point: { name: displayName(place.name, lang).text, lat: place.location.lat, lng: place.location.lng, kind: place.type === "airport" ? "airport" : "other" } };
   } catch (err) {
     return err instanceof ApiError && err.status === 404 ? { kind: "missing", code: link.code } : { kind: "failed", code: link.code };
   }
 }
 
 /** 链接里的地点没有预填时的说法（包车的两端叫上车地点、下车地点）。 */
-function linkNotice(ends: LinkResolution[], mode: BookMode): string | null {
-  const missing = ends.filter((end) => end?.kind === "missing").map((end) => `「${(end as { code: string }).code}」`);
-  const failed = ends.filter((end) => end?.kind === "failed").map((end) => `「${(end as { code: string }).code}」`);
-  if (missing.length > 0) {
+function linkNotice(ends: LinkResolution[], mode: BookMode, lang: GuestLang): string | null {
+  const codesOf = (kind: "missing" | "failed"): string =>
+    ends
+      .filter((end) => end?.kind === kind)
+      .map((end) => bookPageCopy("linkCode", lang, { code: (end as { code: string }).code }))
+      .join(bookPageCopy("listSeparator", lang));
+  const missing = codesOf("missing");
+  const failed = codesOf("failed");
+  if (missing !== "") {
     // 只提没找到的那一端（[出发地, 目的地]）
-    const which = (mode === "charter" ? ["上车地点", "下车地点"] : ["出发地", "目的地"]).filter((_, index) => ends[index]?.kind === "missing").join("和");
-    return `链接里的地点${missing.join("、")}没有找到，请在下面重新选择${which}。`;
+    const which = (mode === "charter" ? (["pointPickup", "pointDropoff"] as const) : (["pointFrom", "pointTo"] as const))
+      .filter((_, index) => ends[index]?.kind === "missing")
+      .map((key) => bookPageCopy(key, lang))
+      .join(bookPageCopy("andSeparator", lang));
+    return bookPageCopy("linkMissing", lang, { codes: missing, which });
   }
-  if (failed.length > 0) return `链接里的地点${failed.join("、")}暂时无法读取，请稍后刷新页面，或在下面直接选择。`;
+  if (failed !== "") return bookPageCopy("linkFailed", lang, { codes: failed });
   return null;
 }
 
@@ -266,23 +279,24 @@ function tripSeedDraft(seed: TripBookSeed): TripDraft {
  * 第 1 步「下一步」前的检查（航班号在第 3 步查）。`charterCity`：包车上下车点匹配到的城市；null = 没匹配到；undefined = 还在查（或还没选齐两端）。
  * 还在查时不拦：查完以后时长没选的，「能到哪一步」会把页面退回第 1 步（和以前读城市套餐时一样）。
  */
-function validate(draft: TripDraft, charterCity: SiteQuotedCity | null | undefined): Errors {
+function validate(draft: TripDraft, charterCity: SiteQuotedCity | null | undefined, lang: GuestLang): Errors {
   const errors: Errors = {};
-  if (draft.from === null) errors.from = draft.mode === "charter" ? "请从候选里选上车地点" : "请从候选里选出发地";
-  else if (draft.mode === "charter" && draft.to !== null && charterCity === null) errors.from = "这个地址暂时没有在线报价，请联系客服";
-  if (draft.to === null) errors.to = draft.mode === "charter" ? "请选择下车地点" : "请从候选里选目的地";
-  if (draft.mode === "charter" && charterCity !== null && charterCity !== undefined && draft.waypoints.length === 0 && draft.packageHours === "") errors.packageHours = "请选择包车时长";
-  if (draft.mode === "charter" && Object.keys(waypointErrors(draft.waypoints)).length > 0) errors.waypoints = "请把经停点填完整";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)) errors.date = "请选择日期";
-  if (!/^\d{2}:\d{2}$/.test(draft.time)) errors.time = "请选择时间";
+  if (draft.from === null) errors.from = bookPageCopy(draft.mode === "charter" ? "errFromCharter" : "errFrom", lang);
+  else if (draft.mode === "charter" && draft.to !== null && charterCity === null) errors.from = bookPageCopy("noOnlineQuote", lang);
+  if (draft.to === null) errors.to = bookPageCopy(draft.mode === "charter" ? "errToCharter" : "errTo", lang);
+  if (draft.mode === "charter" && charterCity !== null && charterCity !== undefined && draft.waypoints.length === 0 && draft.packageHours === "") errors.packageHours = bookPageCopy("errPackageHours", lang);
+  if (draft.mode === "charter" && Object.keys(waypointErrors(draft.waypoints)).length > 0) errors.waypoints = bookPageCopy("errWaypoints", lang);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)) errors.date = bookPageCopy("errDate", lang);
+  if (!/^\d{2}:\d{2}$/.test(draft.time)) errors.time = bookPageCopy("errTime", lang);
   return errors;
 }
 
 function SupportPhone({ phone }: { phone: string | null }) {
+  const lang = useGuestLang();
   if (phone === null) return null;
   return (
     <p>
-      客服电话：
+      {bookPageCopy("supportPhone", lang)}
       <a className="link" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
         {phone}
       </a>
@@ -292,7 +306,9 @@ function SupportPhone({ phone }: { phone: string | null }) {
 
 export function BookNewPage() {
   const shell = useBookingShell();
-  useDocumentTitle(shell.title);
+  const lang = useGuestLang();
+  // 主站的标题按界面语言；嵌入页的标题由嵌入页给，不动
+  useDocumentTitle(shell.title === MAIN_BOOKING_SHELL.title ? bookPartsCopy("pageTitle", lang) : shell.title);
   const location = useLocation();
   const link = useMemo(() => parseBookingLink(location.search), []);
   /** 从行程报价页「预订这个方案」进来（M9T-10）：路由 state 里的单段方案报价；没有为 null */
@@ -373,7 +389,7 @@ export function BookNewPage() {
     setCities({ kind: "loading" });
     listSiteCities().then(
       ({ items }) => alive && setCities({ kind: "ready", items }),
-      (err: unknown) => alive && setCities({ kind: "failed", message: siteFailureText(err, "读取城市") }),
+      (err: unknown) => alive && setCities({ kind: "failed", message: siteFailureText(err, bookPageCopy("actionReadCities", lang), lang) }),
     );
     return () => {
       alive = false;
@@ -420,7 +436,7 @@ export function BookNewPage() {
           const gone = err instanceof ApiError && err.status === 404;
           // 读不出来（429、网络）不代表草稿无效：编号照样带给询价，服务端核对，无效就忽略（M9E-12 审查）
           if (!gone) setDraftSource(link.draft);
-          setNotice({ kind: "warning", text: gone ? DRAFT_EXPIRED_TEXT : DRAFT_FAILED_TEXT });
+          setNotice({ kind: "warning", text: orderFormCopy(gone ? "draftExpired" : "draftFailed", lang) });
         },
       );
       return () => {
@@ -428,15 +444,15 @@ export function BookNewPage() {
       };
     }
     // 带了草稿编号但写法不对（M8-47）：和草稿过期一样说一句，其余参数照旧预填
-    if (link.badDraft) setNotice({ kind: "warning", text: DRAFT_EXPIRED_TEXT });
+    if (link.badDraft) setNotice({ kind: "warning", text: orderFormCopy("draftExpired", lang) });
     if (link.from === null && link.to === null) return;
-    void Promise.all([resolveLinkEnd(link.from), resolveLinkEnd(link.to)]).then(([fromEnd, toEnd]) => {
+    void Promise.all([resolveLinkEnd(link.from, lang), resolveLinkEnd(link.to, lang)]).then(([fromEnd, toEnd]) => {
       if (!alive) return;
       setLinkPending(false);
       const from = fromEnd?.kind === "point" ? fromEnd.point : null;
       const to = toEnd?.kind === "point" ? toEnd.point : null;
       setDraft((current) => ({ ...current, from: current.from ?? from, to: current.to ?? to }));
-      const text = linkNotice([fromEnd, toEnd], link.mode === "charter" ? "charter" : "transfer");
+      const text = linkNotice([fromEnd, toEnd], link.mode === "charter" ? "charter" : "transfer", lang);
       if (text !== null) setNotice({ kind: "warning", text });
       else if (from !== null && to !== null && link.date !== null && link.time !== null && new URLSearchParams(latestSearch.current).get("step") === null) goStep(2, true);
     });
@@ -471,7 +487,7 @@ export function BookNewPage() {
         draftHours.current = null;
         if (wanted !== null && hours.includes(Number(wanted)) && new URLSearchParams(latestSearch.current).get("step") === null) goStep(2, true);
       },
-      (err: unknown) => alive && setCharterMatch({ key, load: { kind: "failed", message: siteFailureText(err, "读取包车时长") } }),
+      (err: unknown) => alive && setCharterMatch({ key, load: { kind: "failed", message: siteFailureText(err, bookPageCopy("actionReadCharterHours", lang), lang) } }),
     );
     return () => {
       alive = false;
@@ -535,8 +551,8 @@ export function BookNewPage() {
           const scope = err instanceof ApiError && err.code === "CHANNEL_SCOPE_DENIED";
           // 按行程计价有一段路线算不出来（M9W-01）：和报不出价一样转人工，说清是哪一段
           const routeFailed = err instanceof ApiError && err.code === "ITINERARY_ROUTE_UNAVAILABLE";
-          const points = [draft.from?.name ?? "上车地点", ...draft.waypoints.map((entry, index) => entry.point?.name ?? `第 ${index + 1} 个经停点`), draft.to?.name ?? "下车地点"];
-          setQuote({ kind: "failed", key: current.key, scope: scope || routeFailed, message: scope ? "这个地址暂时没有在线报价，请联系客服" : routeFailed ? itineraryRouteFailureText(err.details["leg"], points) : siteFailureText(err, "查询价格") });
+          const points = [draft.from?.name ?? bookPageCopy("pointPickup", lang), ...draft.waypoints.map((entry, index) => entry.point?.name ?? bookPageCopy("waypointNth", lang, { n: index + 1 })), draft.to?.name ?? bookPageCopy("pointDropoff", lang)];
+          setQuote({ kind: "failed", key: current.key, scope: scope || routeFailed, message: scope ? bookPageCopy("noOnlineQuote", lang) : routeFailed ? itineraryRouteFailureText(err.details["leg"], points, lang) : siteFailureText(err, bookPageCopy("actionQuote", lang), lang) });
         },
       );
     }, QUOTE_DEBOUNCE_MS);
@@ -582,7 +598,7 @@ export function BookNewPage() {
   const freeWait = arrivalWait === null ? (quotedForWait?.free_wait_minutes ?? null) : arrivalWait.kind === "minutes" ? arrivalWait.minutes : null;
   const freeWaitRange = arrivalWait?.kind === "range" ? { international: arrivalWait.international, domestic: arrivalWait.domestic } : null;
   const timezone = outcome?.mode === "charter" ? outcome.city.timezone : (outcome?.result.city?.timezone ?? dateCity?.timezone ?? "Asia/Tokyo");
-  const cityName = outcome?.mode === "charter" ? displayName(outcome.city.name).text : outcome?.result.city ? displayName(outcome.result.city.name).text : null;
+  const cityName = outcome?.mode === "charter" ? displayName(outcome.city.name, lang).text : outcome?.result.city ? displayName(outcome.result.city.name, lang).text : null;
   // 包车按行程计价（M9W-02）：有经停点时套餐由服务端按行程选，明细、时间表按这一次报价
   const itinerary = draft.mode === "charter" && draft.waypoints.length > 0;
   const stops = itinerary ? (waypointsBody(draft.waypoints, draft.time) ?? []) : [];
@@ -597,19 +613,19 @@ export function BookNewPage() {
   }, [quotedAutoKey, itineraryKey]);
   const autoByVehicle = { ...(lastAuto !== null && lastAuto.key === itineraryKey ? lastAuto.byVehicle : {}), ...quotedAuto };
   // 下拉的默认项「自动（N 小时）」按客人选的车型（还没选时按列出的车型），只列比它长的档
-  const autoChoice = itinerary ? autoPackageChoice(autoByVehicle, selectedId, quotes.map((entry) => entry.vehicle_group.id)) : null;
+  const autoChoice = itinerary ? autoPackageChoice(autoByVehicle, selectedId, quotes.map((entry) => entry.vehicle_group.id), lang) : null;
   // 已经升到的档在换了车型以后可能不再比自动档长：照样列着（下拉不能显示一个不在选项里的值），客人可以选回「自动」
   const upgradeOptions = itinerary && packageLoad?.kind === "ready" && autoChoice !== null ? [...new Set([...upgradePackageHours(packageLoad.items, autoChoice.floor), ...(upgradeHours === "" ? [] : [Number(upgradeHours)])])].sort((a, b) => a - b) : [];
-  const itinerarySummary = itinerary && charterResult !== null ? itineraryText(charterResult.itinerary_route, itineraryPackage) : null;
-  const schedule = itinerary && draft.from !== null ? scheduleRows(draft.from.name, draft.to?.name ?? null, stops, charterResult?.itinerary_route?.legs ?? null) : null;
+  const itinerarySummary = itinerary && charterResult !== null ? itineraryText(charterResult.itinerary_route, itineraryPackage, lang) : null;
+  const schedule = itinerary && draft.from !== null ? scheduleRows(draft.from.name, draft.to?.name ?? null, stops, charterResult?.itinerary_route?.legs ?? null, lang) : null;
   // 包车行程地图和列表（M9P-20，ADR 0096）：编号 1 = 上车、经停依次、最后 = 下车；没有经停时只有上车、下车两行
   const plainLegsKey = draft.mode === "charter" && !itinerary && draft.from !== null && draft.to !== null && charterResult !== null ? `${draft.from.lat},${draft.from.lng};${draft.to.lat},${draft.to.lng}` : null;
-  const charterRows = schedule ?? (draft.mode === "charter" && draft.from !== null && draft.to !== null ? scheduleRows(draft.from.name, draft.to.name, [], plainLegs !== null && plainLegs.key === plainLegsKey ? plainLegs.legs : null) : null);
+  const charterRows = schedule ?? (draft.mode === "charter" && draft.from !== null && draft.to !== null ? scheduleRows(draft.from.name, draft.to.name, [], plainLegs !== null && plainLegs.key === plainLegsKey ? plainLegs.legs : null, lang) : null);
   const charterMapPoints = charterRows !== null && draft.from !== null && draft.to !== null ? itineraryMapPoints(draft.from, stops, draft.to) : null;
   // 指定到达时间（M9P-20 P3）：按当前顺序的报价路线算预计几点到，晚于指定时间时在那一行提示（只提示、不拦截）；每站占用按选中（或最便宜）的那张卡片
   const serviceLocal = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) && /^\d{2}:\d{2}$/.test(draft.time) ? `${draft.date}T${draft.time}` : null;
   const occupancy = (selected ?? quotes[0] ?? null)?.stop_occupancy_minutes ?? 0;
-  const lateTexts = itinerary && serviceLocal !== null && stops.length === draft.waypoints.length ? arrivalLateTexts({ serviceLocal, stops, legs: charterResult?.itinerary_route?.legs ?? null, stopOccupancyMinutes: occupancy }) : [];
+  const lateTexts = itinerary && serviceLocal !== null && stops.length === draft.waypoints.length ? arrivalLateTexts({ serviceLocal, stops, legs: charterResult?.itinerary_route?.legs ?? null, stopOccupancyMinutes: occupancy }, lang) : [];
   const lateByWaypoint: Record<string, string> = Object.fromEntries(
     draft.waypoints.flatMap((entry, index) => {
       const text = lateTexts[index];
@@ -619,7 +635,7 @@ export function BookNewPage() {
   const lateByRow: Record<string, string> = Object.fromEntries(lateTexts.flatMap((text, index) => (text === null ? [] : [[`stop-${index}`, text] as const])));
   // 时间表每站的预计时刻（业主 2026-11-17）：和上面同一套算法、同一份路线
   const timeLegs = itinerary ? (charterResult?.itinerary_route?.legs ?? null) : plainLegs !== null && plainLegs.key === plainLegsKey ? plainLegs.legs : null;
-  const timesByRow = serviceLocal !== null && charterRows !== null && stops.length === (itinerary ? draft.waypoints.length : 0) ? stopTimeTexts({ serviceLocal, stops, legs: timeLegs, stopOccupancyMinutes: occupancy }) : {};
+  const timesByRow = serviceLocal !== null && charterRows !== null && stops.length === (itinerary ? draft.waypoints.length : 0) ? stopTimeTexts({ serviceLocal, stops, legs: timeLegs, stopOccupancyMinutes: occupancy }, lang) : {};
 
   // 经停顺序建议块（M9P-20 P2，ADR 0096 第三节第 5 小节、第四节）：拖动后按新的当前报价重算，不调接口
   const suggestionData = orderSuggestion.suggestion;
@@ -640,7 +656,7 @@ export function BookNewPage() {
     if (upgradeHours !== "" && movedKey !== null) setUpgrade({ key: movedKey, hours: upgradeHours });
     setDraft(nextDraft);
     const names = [draft.from?.name ?? "", ...reordered.map((entry) => entry.point?.name ?? ""), draft.to?.name ?? ""];
-    orderNotice.current = itineraryCopy("suggestAdopted", { chain: orderChain(names) });
+    orderNotice.current = itineraryCopy("suggestAdopted", { chain: orderChain(names) }, lang);
     setSuggestionNotice(orderNotice.current);
     focusItinerary.current = true;
   };
@@ -654,7 +670,7 @@ export function BookNewPage() {
     if (adoptedFrom.upgradeHours !== "" && restoredKey !== null) setUpgrade({ key: restoredKey, hours: adoptedFrom.upgradeHours });
     setDraft(restoredDraft);
     // 和采用一样：价格出来后接在这一句后面播（原顺序的报价常常已在缓存里、立刻就出来，分开播的话这一句来不及读就被换掉）
-    orderNotice.current = itineraryCopy("suggestRestored");
+    orderNotice.current = itineraryCopy("suggestRestored", {}, lang);
     setSuggestionNotice(orderNotice.current);
     focusItinerary.current = true;
   };
@@ -664,7 +680,7 @@ export function BookNewPage() {
   useEffect(() => {
     if (announceKey === null || announcedFor.current === announceKey || suggestionData === null || !live.visible) return;
     announcedFor.current = announceKey;
-    setSuggestionNotice(suggestionTitle(live, suggestionData));
+    setSuggestionNotice(suggestionTitle(live, suggestionData, lang));
   });
   const restoreShown = adoptedFrom !== null && suggestBody !== null && adoptedFrom.stopKey === stopSetKey(suggestBody);
   const suggestionBlock =
@@ -692,7 +708,7 @@ export function BookNewPage() {
           const ordered = suggestionData.order.flatMap((ref) => byRef.get(ref) ?? []);
           const groupId = selected?.vehicle_group.id ?? quotes[0]?.vehicle_group.id;
           const suggestedOccupancy = suggestionData.quote_result.quotes.find((entry) => entry.vehicle_group.id === groupId)?.stop_occupancy_minutes ?? occupancy;
-          return ordered.length === stops.length ? suggestedLateTexts({ serviceLocal, stops: ordered, legs: suggestionData.itinerary_route.legs, stopOccupancyMinutes: suggestedOccupancy }) : [];
+          return ordered.length === stops.length ? suggestedLateTexts({ serviceLocal, stops: ordered, legs: suggestionData.itinerary_route.legs, stopOccupancyMinutes: suggestedOccupancy }, lang) : [];
         })()}
         compact={!wide}
         onAdopt={adoptSuggestion}
@@ -704,7 +720,7 @@ export function BookNewPage() {
       {suggestionBlock}
       {restoreShown && (
         <Button variant="text" onClick={restoreOrder}>
-          {itineraryCopy("suggestRestore")}
+          {itineraryCopy("suggestRestore", {}, lang)}
         </Button>
       )}
     </>
@@ -721,7 +737,7 @@ export function BookNewPage() {
     // 价格稳定下来就清掉，不管这次播不播（同价时不播，留着会接到以后拖动后的播报上）
     orderNotice.current = null;
     if (before === null || before.stopKey !== settledPrice.stopKey || before.groupId !== settledPrice.groupId || before.order === settledPrice.order || before.amount === settledPrice.amount) return;
-    const priceText = itineraryCopy("suggestPriceUpdated", { vehicle: displayName(announcedQuote.vehicle_group.name).text, price: moneyText(announcedQuote.price.total) });
+    const priceText = itineraryCopy("suggestPriceUpdated", { vehicle: displayName(announcedQuote.vehicle_group.name, lang).text, price: moneyText(announcedQuote.price.total) }, lang);
     setSuggestionNotice(pendingNotice === null ? priceText : `${pendingNotice} ${priceText}`);
   }, [settledPrice?.stopKey, settledPrice?.order, settledPrice?.groupId, settledPrice?.amount]);
   // 没有经停、按自选时长报价时报价不估路线：每段的时长和公里取地图折线那次调用的量（ADR 0096 第二节第 3 小节）；取不到就不写这一行
@@ -765,7 +781,7 @@ export function BookNewPage() {
     const timer = setTimeout(() => {
       run.run().then(
         (found) => alive && setAddonQuote({ kind: "ready", key: run.key, quote: found.result.quotes.find((entry) => entry.vehicle_group.id === selectedGroupId) ?? null }),
-        (err: unknown) => alive && setAddonQuote({ kind: "failed", key: run.key, message: siteFailureText(err, "计算附加服务") }),
+        (err: unknown) => alive && setAddonQuote({ kind: "failed", key: run.key, message: siteFailureText(err, bookPageCopy("actionAddons", lang), lang) }),
       );
     }, QUOTE_DEBOUNCE_MS);
     return () => {
@@ -830,9 +846,9 @@ export function BookNewPage() {
 
   /** 第 3 步的检查（不含第 4 步的「同意保存银行卡」） */
   const contactIssues = (): OrderErrors => {
-    const found = validateOrderForm(orderForm(), orderTrip);
+    const found = validateOrderForm(orderForm(), orderTrip, lang);
     delete found.consent;
-    if (found.notes === undefined && orderForm().notes.length > ORDER_FIELD_LIMITS.notesMax) found.notes = `${p2pFallback && !arrival ? "航班号和备注加起来" : "备注"}最多 ${ORDER_FIELD_LIMITS.notesMax} 个字，请删短一些。`;
+    if (found.notes === undefined && orderForm().notes.length > ORDER_FIELD_LIMITS.notesMax) found.notes = bookPageCopy(p2pFallback && !arrival ? "notesFlightTooLong" : "notesTooLong", lang, { max: ORDER_FIELD_LIMITS.notesMax });
     return found;
   };
 
@@ -840,9 +856,9 @@ export function BookNewPage() {
   const riderIssues = (): Partial<Record<"riderName" | "riderPhone", string>> => {
     if (!contact.forOther) return {};
     return {
-      ...(contact.riderName.trim() === "" ? { riderName: "请填写乘车人姓名" } : {}),
+      ...(contact.riderName.trim() === "" ? { riderName: bookPageCopy("riderNameRequired", lang) } : {}),
       // 和后端同一条规则（isInternationalPhone）：本地号码在这一步就拦下，不要到付款时才被退回
-      ...(!isInternationalPhone(contact.riderPhone) ? { riderPhone: "请填写乘车人的电话或 WhatsApp 号码，以 + 和国家码开头，如 +81 90-1234-5678" } : {}),
+      ...(!isInternationalPhone(contact.riderPhone) ? { riderPhone: bookPageCopy("riderPhoneRequired", lang) } : {}),
     };
   };
 
@@ -853,7 +869,7 @@ export function BookNewPage() {
     setContactErrors(found);
     setRiderErrors(riders);
     if (Object.keys(found).length > 0 || Object.keys(riders).length > 0) {
-      setContactNotice({ kind: "danger", text: "有几项没有填好，请看标红的地方。" });
+      setContactNotice({ kind: "danger", text: bookPageCopy("fixFields", lang) });
       return;
     }
     setContactNotice(null);
@@ -869,12 +885,12 @@ export function BookNewPage() {
         kind: "danger",
         text:
           selected === null
-            ? "请先选择车型。"
+            ? bookPageCopy("chooseVehicleFirst", lang)
             : pricedState.kind === "unavailable"
-              ? "这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。"
+              ? bookPageCopy("addonUnavailable", lang)
               : pricedState.kind === "failed"
                 ? pricedState.message
-                : "价格还在计算，请稍等再点「去付款」。",
+                : bookPageCopy("stillPricing", lang),
       });
       return;
     }
@@ -883,13 +899,13 @@ export function BookNewPage() {
       setContactErrors(issues);
       setRiderErrors(riderIssues());
       setContactConfirmed(false);
-      setContactNotice({ kind: "danger", text: "有几项没有填好，请看标红的地方。" });
+      setContactNotice({ kind: "danger", text: bookPageCopy("fixFields", lang) });
       goStep(3);
       return;
     }
     if (!contact.consent) {
-      setContactErrors({ consent: "需要同意保存支付方式才能下单" });
-      setContactNotice({ kind: "danger", text: "请先勾选同意保存银行卡，再点「去付款」。" });
+      setContactErrors({ consent: bookPageCopy("consentError", lang) });
+      setContactNotice({ kind: "danger", text: bookPageCopy("consentNotice", lang) });
       return;
     }
     setContactErrors({});
@@ -900,7 +916,7 @@ export function BookNewPage() {
       const created = await createSiteOrder(orderRequestOf(priced.quote_id, orderForm(), orderTrip), orderKey.current);
       shell.placed(created, navigate);
     } catch (err) {
-      const failure = orderFailureOf(err);
+      const failure = orderFailureOf(err, lang);
       if (failure.kind === "expired") {
         setExpired(true);
         setContactNotice({ kind: "warning", text: failure.text });
@@ -914,7 +930,7 @@ export function BookNewPage() {
           goStep(3);
         }
       } else {
-        setContactNotice({ kind: "danger", text: `${siteFailureText(err, "提交订单")}${failure.retrySafe ? "再点一次「去付款」不会重复下单。" : ""}` });
+        setContactNotice({ kind: "danger", text: failure.retrySafe ? bookPageCopy("submitFailedRetrySafe", lang, { failure: siteFailureText(err, bookPageCopy("actionSubmitOrder", lang), lang) }) : siteFailureText(err, bookPageCopy("actionSubmitOrder", lang), lang) });
       }
     } finally {
       setBusy(false);
@@ -971,11 +987,11 @@ export function BookNewPage() {
   }, [focusInvalid]);
 
   const showVehicles = (): void => {
-    const found = validate(draft, charterCity);
+    const found = validate(draft, charterCity, lang);
     setErrors(found);
     if (found.waypoints !== undefined) setWaypointCheck(true);
     if (Object.keys(found).length > 0) {
-      setNotice({ kind: "danger", text: "有几项没有填好，请看标红的地方。" });
+      setNotice({ kind: "danger", text: bookPageCopy("fixFields", lang) });
       setFocusInvalid((value) => value + 1);
       return;
     }
@@ -1010,7 +1026,7 @@ export function BookNewPage() {
   const manualOnly = charterNoOnline || (current?.kind === "failed" && current.scope) || (current?.kind === "ready" && quotes.length === 0);
 
   // 现在显示第几步：网址要的那一步，但不超过已经能到的那一步（还没填好的步骤从网址、前进键打开时停在能到的最后一步）
-  const tripReady = cities.kind === "ready" && Object.keys(validate(draft, charterCity)).length === 0;
+  const tripReady = cities.kind === "ready" && Object.keys(validate(draft, charterCity, lang)).length === 0;
   const reachable: BookStep = !tripReady ? 1 : selectedId === null || manualOnly ? 2 : !contactConfirmed ? 3 : 4;
   const step = Math.min(urlStep, reachable) as BookStep;
   // 网址要的步骤还到不了（从网址、前进键打开；或报价变了车型没了）：网址改成能到的那一步，不在后面自己跳过去
@@ -1056,15 +1072,15 @@ export function BookNewPage() {
 
   let body;
   if (config.kind === "loading" || (open && cities.kind === "loading")) {
-    body = <Skeleton lines={["long", "control", "control", "control", "control"]} label="正在打开预订页" />;
+    body = <Skeleton lines={["long", "control", "control", "control", "control"]} label={bookPageCopy("loadingPage", lang)} />;
   } else if (config.kind === "failed") {
-    body = <StateBlock title="页面没有打开" description={config.message} action={<Button size="lg" onClick={reloadConfig}>重试</Button>} />;
+    body = <StateBlock title={bookPageCopy("pageFailed", lang)} description={config.message} action={<Button size="lg" onClick={reloadConfig}>{bookPageCopy("retry", lang)}</Button>} />;
   } else if (!config.config.open) {
-    body = <StateBlock tone="neutral" title="暂未开放预订" description="官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。" />;
+    body = <StateBlock tone="neutral" title={bookPageCopy("notOpenTitle", lang)} description={bookPageCopy("notOpenBody", lang)} />;
   } else if (cities.kind === "failed") {
-    body = <StateBlock title="城市列表加载失败，请刷新重试" description={cities.message} action={<Button size="lg" onClick={() => setRound((value) => value + 1)}>重试</Button>} />;
+    body = <StateBlock title={bookPageCopy("citiesFailed", lang)} description={cities.message} action={<Button size="lg" onClick={() => setRound((value) => value + 1)}>{bookPageCopy("retry", lang)}</Button>} />;
   } else if (cityList.length === 0) {
-    body = <StateBlock tone="neutral" title="暂时没有可预订的城市" description="现在还没有可以在线预订用车的城市，请稍后再来。" />;
+    body = <StateBlock tone="neutral" title={bookPageCopy("noCitiesTitle", lang)} description={bookPageCopy("noCitiesBody", lang)} />;
   } else {
     const mapsKey = shell.mapsKey(config.config.maps_browser_key ?? null);
     const centers: CityCandidate[] = cityList.map((city) => ({ id: city.id, center: city.center }));
@@ -1074,15 +1090,16 @@ export function BookNewPage() {
     // 区间：城市能订接送机或点对点就有；包车：能订包车
     const tabs = BOOK_TABS.filter((tab) => cityList.some((city) => cityOffersTab(city, tab)));
     const charter = draft.mode === "charter";
-    const timeLabel = arrival ? "航班落地时间（当地）" : charter ? "上车时间（当地）" : "用车时间（当地）";
-    const tripName = charter ? (itinerary ? (itineraryPackage !== null ? `包车 ${itineraryPackage} 小时（按行程）` : "包车（按行程）") : draft.packageHours !== "" ? `包车 ${draft.packageHours} 小时` : "包车") : tripType !== null ? TRIP_TYPE_NAMES[tripType] : BOOK_TAB_NAMES[draft.tab];
-    const whenText = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) && /^\d{2}:\d{2}$/.test(draft.time) ? `${guestLocalText(`${draft.date}T${draft.time}`, timezone, new Date())}${arrival ? " 落地" : ""}` : null;
-    const vehicleName = selected === null ? null : displayName(selected.vehicle_group.name);
-    const kmNote = selected === null ? null : siteDistanceNote(selected.distance);
+    const timeLabel = bookPageCopy(arrival ? "timeArrival" : charter ? "timeCharter" : "timeTransfer", lang);
+    const tripName = charter ? (itinerary ? (itineraryPackage !== null ? bookPageCopy("charterItineraryHours", lang, { hours: itineraryPackage }) : bookPageCopy("charterItinerary", lang)) : draft.packageHours !== "" ? bookPageCopy("charterHours", lang, { hours: draft.packageHours }) : bookPageCopy("charter", lang)) : tripType !== null ? bookPageCopy(TRIP_TYPE_KEYS[tripType], lang) : bookTabName(draft.tab, lang);
+    const localWhen = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) && /^\d{2}:\d{2}$/.test(draft.time) ? guestLocalText(`${draft.date}T${draft.time}`, timezone, new Date(), lang) : null;
+    const whenText = localWhen !== null && arrival ? bookPageCopy("whenLanding", lang, { time: localWhen }) : localWhen;
+    const vehicleName = selected === null ? null : displayName(selected.vehicle_group.name, lang);
+    const kmNote = selected === null ? null : siteDistanceNote(selected.distance, lang);
 
     const stepper = (
-      <ol className="book-steps" aria-label="预订步骤">
-        {BOOK_STEPS.map((name, index) => {
+      <ol className="book-steps" aria-label={bookPageCopy("stepsLabel", lang)}>
+        {bookStepNames(lang).map((name, index) => {
           const number = (index + 1) as BookStep;
           const label = (
             <>
@@ -1095,11 +1112,11 @@ export function BookNewPage() {
           return (
             <li key={name} className={number === step ? "book-steps__item book-steps__item--current" : number < step ? "book-steps__item book-steps__item--done" : "book-steps__item"} aria-current={number === step ? "step" : undefined}>
               {number < step ? (
-                <button type="button" className="book-steps__link" aria-label={`第 ${number} 步：${name}（已完成，回到这一步）`} onClick={() => goStep(number)}>
+                <button type="button" className="book-steps__link" aria-label={bookPageCopy("stepDone", lang, { number, name })} onClick={() => goStep(number)}>
                   {label}
                 </button>
               ) : (
-                <span className="book-steps__link" aria-label={`第 ${number} 步：${name}${number === step ? "（当前）" : ""}`}>
+                <span className="book-steps__link" aria-label={bookPageCopy(number === step ? "stepCurrent" : "stepTodo", lang, { number, name })}>
                   {label}
                 </span>
               )}
@@ -1112,16 +1129,16 @@ export function BookNewPage() {
     const tripSection = (
       <section aria-labelledby="book-trip-title" className="site-section book-new__trip" ref={tripSectionRef}>
         <h2 id="book-trip-title" ref={tripHeading} tabIndex={-1} className="site-section__title">
-          您的行程
+          {bookPageCopy("tripTitle", lang)}
         </h2>
         <AlertSlot notice={notice} />
         {tabs.length > 1 && (
           <fieldset className={`book-mode book-mode--${tabs.length}`}>
-            <legend className="visually-hidden">用车类型</legend>
+            <legend className="visually-hidden">{bookPageCopy("tripType", lang)}</legend>
             {tabs.map((tab) => (
               <label key={tab} className={draft.tab === tab ? "book-mode__option book-mode__option--checked" : "book-mode__option"}>
                 <input type="radio" name="book-mode" className="book-mode__input" checked={draft.tab === tab} onChange={() => chooseTab(tab)} />
-                {BOOK_TAB_NAMES[tab]}
+                {bookTabName(tab, lang)}
               </label>
             ))}
           </fieldset>
@@ -1134,21 +1151,21 @@ export function BookNewPage() {
         )}
         <PlaceField
           key={`from-${draft.mode}-${airportMode === "airport_start" ? "airport" : "place"}`}
-          label={charter ? "上车地点" : "出发地"}
+          label={bookPageCopy(charter ? "pointPickup" : "pointFrom", lang)}
           value={draft.from}
           onChange={(from) => update({ from })}
           {...(errors.from !== undefined ? { error: errors.from } : {})}
-          hint={ADDRESS_ONLY_HINT}
+          hint={orderFormCopy("addressOnly", lang)}
           mapsKey={mapsKey}
           mapCenter={centerOf(draft.to)}
           cities={centers}
         />
-        {charter && airportMode === "airport_start" && <AirportMatch scenario="airport_start" label="上车地点" value={draft.from} onChange={(from) => update({ from })} onExit={() => switchAirportMode(null)} />}
+        {charter && airportMode === "airport_start" && <AirportMatch scenario="airport_start" label={bookPageCopy("pointPickup", lang)} value={draft.from} onChange={(from) => update({ from })} onExit={() => switchAirportMode(null)} />}
         {charter && (
           <WaypointsField
             value={draft.waypoints}
             onChange={(waypoints) => update({ waypoints })}
-            errors={waypointCheck ? waypointErrors(draft.waypoints) : {}}
+            errors={waypointCheck ? waypointErrors(draft.waypoints, lang) : {}}
               mapsKey={mapsKey}
             mapCenter={centerOf(draft.from)}
             cities={centers}
@@ -1158,59 +1175,59 @@ export function BookNewPage() {
         )}
         <PlaceField
           key={`to-${draft.mode}-${airportMode === "airport_end" ? "airport" : "place"}`}
-          label={charter ? "下车地点" : "目的地"}
+          label={bookPageCopy(charter ? "pointDropoff" : "pointTo", lang)}
           value={draft.to}
           onChange={(to) => update({ to })}
           {...(errors.to !== undefined ? { error: errors.to } : {})}
-          hint={charter ? ["包车结束时在哪里下车，价格按上车和下车地点算。", ADDRESS_ONLY_HINT] : ADDRESS_ONLY_HINT}
-          {...(charter && legacyCharterLink && draft.to === null ? { info: "请选择下车地点，包车现在按上车和下车地点报价。" } : {})}
+          hint={charter ? [bookPageCopy("dropoffHint", lang), orderFormCopy("addressOnly", lang)] : orderFormCopy("addressOnly", lang)}
+          {...(charter && legacyCharterLink && draft.to === null ? { info: bookPageCopy("legacyDropoffInfo", lang) } : {})}
           mapsKey={mapsKey}
           mapCenter={centerOf(draft.from)}
           cities={centers}
         />
-        {charter && airportMode === "airport_end" && <AirportMatch scenario="airport_end" label="下车地点" value={draft.to} onChange={(to) => update({ to })} onExit={() => switchAirportMode(null)} />}
+        {charter && airportMode === "airport_end" && <AirportMatch scenario="airport_end" label={bookPageCopy("pointDropoff", lang)} value={draft.to} onChange={(to) => update({ to })} onExit={() => switchAirportMode(null)} />}
         {charter && charterCity === null && (
           <div className="book-new__notice" role="status">
-            <p>这个地址暂时没有在线报价，请联系客服</p>
+            <p>{bookPageCopy("noOnlineQuote", lang)}</p>
             <SupportPhone phone={supportPhone} />
           </div>
         )}
         {charter && charterCity !== null && packageLoad?.kind === "ready" && packageLoad.items.length === 0 && (
           <div className="book-new__notice" role="status">
-            <p>这段行程的包车还没有可以在线预订的套餐，请联系客服</p>
+            <p>{bookPageCopy("noPackages", lang)}</p>
             <SupportPhone phone={supportPhone} />
           </div>
         )}
         {charterNoOnline && (
           <SelectField
-            label="包车时长"
-            placeholder="请选择大概的时长"
+            label={bookPageCopy("packageHours", lang)}
+            placeholder={bookPageCopy("manualHoursPlaceholder", lang)}
             value={draft.packageHours}
-            options={MANUAL_QUOTE_CHARTER_HOURS.map((hours) => ({ value: String(hours), label: `${hours} 小时` }))}
-            hint="没有在线报价时，选一个大概的时长，客服报价时会和您确认"
+            options={MANUAL_QUOTE_CHARTER_HOURS.map((hours) => ({ value: String(hours), label: bookPageCopy("hoursOption", lang, { hours }) }))}
+            hint={bookPageCopy("manualHoursHint", lang)}
             onChange={(packageHours) => update({ packageHours })}
           />
         )}
         {charter && charterCity !== null && charterCity !== undefined && !charterNoOnline && itinerary && (
           <div className="book-itinerary" role="status">
             <p>
-              <strong>包车时长：按行程自动选套餐</strong>
+              <strong>{bookPageCopy("itineraryAutoTitle", lang)}</strong>
             </p>
-            <p className="site-muted">{itinerarySummary ?? "有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。"}</p>
+            <p className="site-muted">{itinerarySummary ?? bookPageCopy("itineraryAutoBody", lang)}</p>
           </div>
         )}
         {/* 有经停点时也能手动升到更长的套餐（M9P-03，规格步骤 3）：默认「自动（N 小时）」，只列比它长的档，不能选短于预计用时的；改了重新报价 */}
         {charter && charterCity !== null && charterCity !== undefined && !charterNoOnline && itinerary && autoChoice !== null && itineraryKey !== null && (upgradeOptions.length > 0 || upgradeHours !== "") && (
           <SelectField
-            label="包车时长"
+            label={bookPageCopy("packageHours", lang)}
             placeholder={autoChoice.label}
             value={upgradeHours}
-            options={upgradeOptions.map((hours) => ({ value: String(hours), label: `${hours} 小时` }))}
-            hint="想多留些时间可以选更长的套餐；不能选比预计用时短的"
+            options={upgradeOptions.map((hours) => ({ value: String(hours), label: bookPageCopy("hoursOption", lang, { hours }) }))}
+            hint={bookPageCopy("upgradeHint", lang)}
             onChange={(hours) => setUpgrade({ key: itineraryKey, hours })}
           />
         )}
-        {charter && packageLoad?.kind === "failed" && <StateBlock headingLevel="h3" title="包车时长加载失败，请刷新重试" description={packageLoad.message} action={<Button size="lg" onClick={() => setCharterRetry((value) => value + 1)}>重试</Button>} />}
+        {charter && packageLoad?.kind === "failed" && <StateBlock headingLevel="h3" title={bookPageCopy("packagesFailed", lang)} description={packageLoad.message} action={<Button size="lg" onClick={() => setCharterRetry((value) => value + 1)}>{bookPageCopy("retry", lang)}</Button>} />}
         {charter &&
           draft.from !== null &&
           charterCity !== null &&
@@ -1218,25 +1235,25 @@ export function BookNewPage() {
           !itinerary &&
           packageLoad?.kind !== "failed" && (
             <SelectField
-              label="包车时长"
+              label={bookPageCopy("packageHours", lang)}
               required
-              placeholder={charterKey === null ? "先选上车、下车地点" : packageLoad?.kind === "ready" ? "请选择时长" : "正在读取"}
+              placeholder={bookPageCopy(charterKey === null ? "pickEndsFirst" : packageLoad?.kind === "ready" ? "chooseHours" : "loadingShort", lang)}
               value={draft.packageHours}
-              options={(packageLoad?.kind === "ready" ? packageLoad.items : []).map((hours) => ({ value: String(hours), label: `${hours} 小时` }))}
+              options={(packageLoad?.kind === "ready" ? packageLoad.items : []).map((hours) => ({ value: String(hours), label: bookPageCopy("hoursOption", lang, { hours }) }))}
               errors={errors.packageHours ? [errors.packageHours] : []}
-              hint="超出套餐的时长和公里服务后按实际收取"
+              hint={bookPageCopy("overageHint", lang)}
               onChange={(packageHours) => update({ packageHours })}
             />
           )}
         <div className="site-form__row">
           {/* 手机触屏上日期、时间也是全屏选择页（M8-37），电脑上是输入框 */}
-          <PickerTextField label="日期（当地）" type="date" value={draft.date} errors={errors.date ? [errors.date] : []} onValue={(date) => update({ date })} />
-          <PickerTextField label={timeLabel} type="time" value={draft.time} errors={errors.time ? [errors.time] : []} {...(cityName !== null ? { hint: `${cityName}的当地时间` } : {})} onValue={(time) => update({ time })} />
+          <PickerTextField label={bookPageCopy("dateLabel", lang)} type="date" value={draft.date} errors={errors.date ? [errors.date] : []} onValue={(date) => update({ date })} />
+          <PickerTextField label={timeLabel} type="time" value={draft.time} errors={errors.time ? [errors.time] : []} {...(cityName !== null ? { hint: bookPageCopy("localTimeHint", lang, { city: cityName }) } : {})} onValue={(time) => update({ time })} />
         </div>
         {arrival && (
           <p className="book-new__arrival" role="status">
             <Icon name="info" />
-            <span>{arrivalHintText(arrivalWait ?? { kind: "unlimited" })}</span>
+            <span>{arrivalHintText(arrivalWait ?? { kind: "unlimited" }, lang)}</span>
           </p>
         )}
         <TravellersField passengers={draft.passengers} luggage={draft.luggage} onChange={(value) => update(value)} />
@@ -1247,7 +1264,7 @@ export function BookNewPage() {
             frame={shell.hostViewport}
             primary={
               <Button variant="primary" size="lg" block={!wide} onClick={showVehicles}>
-                下一步：选择车型
+                {bookPageCopy("nextVehicles", lang)}
               </Button>
             }
           />
@@ -1256,7 +1273,7 @@ export function BookNewPage() {
     );
 
     // 不填经停点、选的时长比某些车型的最低套餐短（M9P-04，ADR 0093 第四节第 7 条）：写那些车型最短几小时，给「改选 X 小时」（只给这段行程能订的档）
-    const minHints = charter && !itinerary && draft.packageHours !== "" ? minPackageHints(outcome?.result.unavailable ?? [], Number(draft.packageHours)) : [];
+    const minHints = charter && !itinerary && draft.packageHours !== "" ? minPackageHints(outcome?.result.unavailable ?? [], Number(draft.packageHours), lang) : [];
     const minHintBlock = minHints.length > 0 && (
       <div className="book-new__notice" role="status">
         {minHints.map((hint) => (
@@ -1264,7 +1281,7 @@ export function BookNewPage() {
             <p>{hint.text}</p>
             {packageLoad?.kind === "ready" && packageLoad.items.includes(hint.hours) && (
               <Button size="sm" onClick={() => update({ packageHours: String(hint.hours) })}>
-                {`改选 ${hint.hours} 小时`}
+                {bookPageCopy("changeToHours", lang, { hours: hint.hours })}
               </Button>
             )}
           </div>
@@ -1274,16 +1291,16 @@ export function BookNewPage() {
 
     let vehicles;
     if (current === null) {
-      vehicles = <p className="site-muted">{charter ? "选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。" : "填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。"}</p>;
+      vehicles = <p className="site-muted">{bookPageCopy(charter ? "vehiclesEmptyCharter" : "vehiclesEmpty", lang)}</p>;
     } else if (current.kind === "loading") {
-      vehicles = <Skeleton lines={["long", "medium", "long", "medium"]} label="正在查询价格" />;
+      vehicles = <Skeleton lines={["long", "medium", "long", "medium"]} label={bookPageCopy("quoting", lang)} />;
     } else if (current.kind === "failed") {
       vehicles = (
         <StateBlock
           headingLevel="h3"
-          title={current.scope ? "没有在线报价" : "价格查询失败，请重试"}
+          title={bookPageCopy(current.scope ? "noOnlineTitle" : "quoteFailedTitle", lang)}
           description={current.message}
-          action={current.scope ? <SupportPhone phone={supportPhone} /> : <Button size="lg" onClick={() => setQuoteRound((value) => value + 1)}>重试</Button>}
+          action={current.scope ? <SupportPhone phone={supportPhone} /> : <Button size="lg" onClick={() => setQuoteRound((value) => value + 1)}>{bookPageCopy("retry", lang)}</Button>}
         />
       );
       if (current.scope) {
@@ -1296,16 +1313,16 @@ export function BookNewPage() {
       }
     } else if (quotes.length === 0) {
       const unavailable = outcome?.result.unavailable ?? [];
-      const rejected = rejectionTexts(unavailable.flatMap((entry) => entry.reasons));
+      const rejected = rejectionTexts(unavailable.flatMap((entry) => entry.reasons), lang);
       // 经停点报不出价（M9W-02）：指出是第几个经停点，代替笼统的那一句
-      const stopTexts = itinerary ? waypointUnavailableTexts(unavailable, stops) : [];
-      const texts = stopTexts.length > 0 ? [...stopTexts, ...rejected.texts.filter((text) => text !== UNAVAILABLE_REASON_TEXT.WAYPOINT_NOT_PRICED)] : rejected.texts;
+      const stopTexts = itinerary ? waypointUnavailableTexts(unavailable, stops, lang) : [];
+      const texts = stopTexts.length > 0 ? [...stopTexts, ...rejected.texts.filter((text) => text !== unavailableReasonText("WAYPOINT_NOT_PRICED", lang))] : rejected.texts;
       const support = rejected.support || stopTexts.length > 0;
       vehicles = (
         <>
           {itinerary && suggestionExtras}
           <div className="book-new__rejected" role="status">
-            <h3 className="book-new__subtitle">没有可预订的车</h3>
+            <h3 className="book-new__subtitle">{bookPageCopy("noVehicles", lang)}</h3>
             <ul className="site-reasons">
               {texts.map((text) => (
                 <li key={text}>{text}</li>
@@ -1321,31 +1338,31 @@ export function BookNewPage() {
       const expires = quotes.map((entry) => entry.expires_at).sort()[0] ?? null;
       // M8-40：按里程计价的不是一口价——选中的车是按里程计价的，或还没选、列表里有按里程计价的，就换说法（这句对一口价也成立）
       const basis = (selected === null ? quotes.some((entry) => entry.pricing_basis === "distance_only") : selected.pricing_basis === "distance_only") ? "distance_only" : null;
-      const includes = fixedPriceIncludes({ service: charter ? "charter" : "transfer", arrival, freeWaitMinutes: freeWait, freeWaitRange, meetAndGreet: false, pricingBasis: basis });
+      const includes = fixedPriceIncludes({ service: charter ? "charter" : "transfer", arrival, freeWaitMinutes: freeWait, freeWaitRange, meetAndGreet: false, pricingBasis: basis }, lang);
       vehicles = (
         <>
           <p className="site-muted">
-            按价格从低到高 · 座位不足的已隐藏。报价 30 分钟内有效（到当地时间 {formatInZone(expires, timezone).slice(11)}），过了请重新查询。
+            {bookPageCopy("vehiclesNote", lang, { time: formatInZone(expires, timezone).slice(11) })}
           </p>
           {minHintBlock}
           {charter && charterRows !== null && (
             <section aria-labelledby="book-itinerary-title" className="book-itinerary">
               <h3 id="book-itinerary-title" ref={itineraryHeading} tabIndex={-1} className="book-new__subtitle">
-                {itinerary ? "行程时间表" : itineraryCopy("routeTitle")}
+                {itinerary ? bookPageCopy("scheduleTitle", lang) : itineraryCopy("routeTitle", {}, lang)}
               </h3>
               {itinerarySummary !== null && <p>{itinerarySummary}</p>}
               {itinerary && suggestionExtras}
-              {charterMapPoints !== null && <ItineraryMap points={charterMapPoints} alt={itineraryMapAlt(charterRows, charterResult?.itinerary_route)} />}
+              {charterMapPoints !== null && <ItineraryMap points={charterMapPoints} alt={itineraryMapAlt(charterRows, charterResult?.itinerary_route, lang)} />}
               {/* 超过 12 个点（ADR 0099）：不请求地图，只显示列表 */}
-              {charterMapPoints === null && draft.from !== null && draft.to !== null && <p className="site-muted">{itineraryCopy("listOnly")}</p>}
+              {charterMapPoints === null && draft.from !== null && draft.to !== null && <p className="site-muted">{itineraryCopy("listOnly", {}, lang)}</p>}
               <TripStops rows={charterRows} late={lateByRow} times={timesByRow} />
               {/* 超过 12 小时 / 360 公里的提醒（M9P-10，ADR 0099）：只在有经停点、按行程计价时 */}
               {itinerary && <ItineraryWarnings quote={selected ?? quotes[0] ?? null} route={charterResult?.itinerary_route} points={[draft.from?.name ?? "", ...stops.map((stop) => stop.name), draft.to?.name ?? ""]} />}
-              {itinerary && <p className="price-breakdown__note">{ITINERARY_NOTE}</p>}
+              {itinerary && <p className="price-breakdown__note">{itineraryNote(lang)}</p>}
             </section>
           )}
           <VehicleList
-            {...(charter ? { breakdownOf: (entry: SiteQuote) => breakdownLines(entry, itineraryPackageHours(entry)) } : {})}
+            {...(charter ? { breakdownOf: (entry: SiteQuote) => breakdownLines(entry, itineraryPackageHours(entry), lang) } : {})}
             key={current.key}
             quotes={quotes}
             limit={wide ? VISIBLE_VEHICLES.wide : VISIBLE_VEHICLES.narrow}
@@ -1358,7 +1375,7 @@ export function BookNewPage() {
           {selected !== null && <AddonsBlock options={selected.available_addons} quantities={addonQuantities} onChange={(id, quantity) => setAddonQuantities((value) => ({ ...value, [id]: quantity }))} />}
           <section aria-labelledby="book-includes-title" className="book-includes">
             <h3 id="book-includes-title" className="book-new__subtitle">
-              {fixedPriceIncludesTitle(basis)}
+              {fixedPriceIncludesTitle(basis, lang)}
             </h3>
             <ul className="book-includes__list">
               {includes.map((item) => (
@@ -1369,7 +1386,7 @@ export function BookNewPage() {
               ))}
             </ul>
             {/* 按行程计价（报价带 itinerary_route，M9W-05）：超公里已算进价格，用时超出套餐另收（M9P-04 改）；不按行程计价的包车照旧 */}
-            {charter && <p className="site-muted">{charterResult?.itinerary_route != null ? CHARTER_ITINERARY_OVERAGE_NOTE : CHARTER_OVERAGE_NOTE}</p>}
+            {charter && <p className="site-muted">{charterOverageNote(charterResult?.itinerary_route != null, lang)}</p>}
           </section>
         </>
       );
@@ -1377,11 +1394,11 @@ export function BookNewPage() {
 
     // 第 2 步「下一步」点不了时的原因（M9E-32）：灰着、写出原因，不隐藏
     const vehicleReasonKey = vehicleStepReason({ selected: selected !== null, manualOnly, quote: current === null ? "none" : current.kind });
-    const vehicleReason = vehicleReasonKey === null ? null : stepBarCopy(vehicleReasonKey);
+    const vehicleReason = vehicleReasonKey === null ? null : stepBarCopy(vehicleReasonKey, lang);
     const vehicleSection = (
       <section aria-labelledby="book-vehicles-title" className="site-section book-new__vehicles">
         <h2 id="book-vehicles-title" ref={vehiclesHeading} tabIndex={-1} className="site-section__title">
-          选择车型
+          {bookPageCopy("vehiclesTitle", lang)}
         </h2>
         {/* 播报区常驻（不随车型区的骨架屏卸掉），否则重新询价后读屏读不到「已恢复原来的顺序」「价格已更新」 */}
         <p className="visually-hidden" role="status" aria-live="polite">
@@ -1396,20 +1413,20 @@ export function BookNewPage() {
             ? {
                 summary: (
                   <>
-                    <span lang={vehicleName.lang}>{vehicleName.text}</span> · {fixedPriceLabel(selected.pricing_basis)} <SitePrice text={moneyText(selected.price.total)} size="sm" />
+                    <span lang={vehicleName.lang}>{vehicleName.text}</span> · {fixedPriceLabel(selected.pricing_basis, lang)} <SitePrice text={moneyText(selected.price.total)} size="sm" />
                   </>
                 ),
               }
             : {})}
           back={
             <Button size="lg" onClick={() => goStep(1)}>
-              上一步
+              {bookPageCopy("back", lang)}
             </Button>
           }
           primary={
             !manualOnly && (
               <Button variant="primary" size="lg" disabled={selected === null} aria-describedby={vehicleReason !== null ? STEP_BAR_REASON_ID : undefined} onClick={() => goStep(3)}>
-                下一步：填写乘客信息
+                {bookPageCopy("nextContact", lang)}
               </Button>
             )
           }
@@ -1420,20 +1437,20 @@ export function BookNewPage() {
     const flightFields = arrival && (
       <div className="site-form__row">
         <TextField
-          label="航班号"
+          label={bookPageCopy("flightNo", lang)}
           size="lg"
           required
           autoCapitalize="characters"
           value={draft.flightNo}
           errors={contactErrors.flightNo ? [contactErrors.flightNo] : []}
-          hint={FIELD_HINTS.arrivalFlight}
+          hint={fieldHint("arrivalFlight", lang)}
           onChange={(event) => {
             setDraft((value) => ({ ...value, flightNo: event.target.value }));
             orderKey.current = null;
             setContactErrors(({ flightNo: _, ...rest }) => rest);
           }}
         />
-        <TextField label="举牌姓名（选填）" size="lg" maxLength={SIGN_NAME_MAX} value={signName} hint="司机在到达口举的牌子上写的名字，如 ZHANG SAN" onChange={(event) => updateContact({ signName: event.target.value, signEdited: true })} />
+        <TextField label={bookPageCopy("signNameOptional", lang)} size="lg" maxLength={SIGN_NAME_MAX} value={signName} hint={bookPageCopy("signNameHint", lang)} onChange={(event) => updateContact({ signName: event.target.value, signEdited: true })} />
       </div>
     );
     const flightKindField = arrival && (
@@ -1469,19 +1486,19 @@ export function BookNewPage() {
             </>
           ),
         } : {})}
-        {...(charter && priced !== null && quoteScenario(priced) !== null ? { notesHint: charterAirportText("book.notes.flightHint") } : {})}
+        {...(charter && priced !== null && quoteScenario(priced) !== null ? { notesHint: charterAirportText("book.notes.flightHint", {}, lang) } : {})}
         actions={
           <StepActionBar
             compact={compact}
             frame={shell.hostViewport}
             back={
               <Button size="lg" onClick={() => goStep(2)}>
-                上一步
+                {bookPageCopy("back", lang)}
               </Button>
             }
             primary={
               <Button type="submit" variant="primary" size="lg">
-                下一步：核对订单
+                {bookPageCopy("nextReview", lang)}
               </Button>
             }
           />
@@ -1492,23 +1509,26 @@ export function BookNewPage() {
     const tripFacts = (
       <dl className="book-summary__facts">
         <div className="site-facts__item">
-          <dt>用车类型</dt>
+          <dt>{bookPageCopy("tripType", lang)}</dt>
           <dd>{tripName}</dd>
         </div>
         <div className="site-facts__item">
-          <dt>{charter ? "上车地点" : "出发地"}</dt>
+          <dt>{bookPageCopy(charter ? "pointPickup" : "pointFrom", lang)}</dt>
           <dd>{draft.from?.name ?? "—"}</dd>
         </div>
         {charter && schedule !== null && (
           <div className="site-facts__item">
-            <dt>经停点</dt>
+            <dt>{bookPageCopy("waypoints", lang)}</dt>
             <dd>
               <ol className="book-summary__stops">
                 {stops.map((stop, index) => (
                   <li key={`${index}-${stop.name}`}>
                     {/* 编号同行程列表和地图（M9P-20）：上车 = 1，经停从 2 起 */}
-                    {displayStopNumber(index + 1)} {stop.name}（停留 {durationText(stop.stay_minutes)}
-                    {arriveByDeadlineText(stop.arrive_by) === null ? "" : `，${arriveByDeadlineText(stop.arrive_by)}`}）
+                    {(() => {
+                      const deadline = arriveByDeadlineText(stop.arrive_by, lang);
+                      const line = { number: displayStopNumber(index + 1), name: stop.name, stay: durationText(stop.stay_minutes, lang) };
+                      return deadline === null ? bookPageCopy("stopLine", lang, line) : bookPageCopy("stopLineDeadline", lang, { ...line, deadline });
+                    })()}
                   </li>
                 ))}
               </ol>
@@ -1516,22 +1536,22 @@ export function BookNewPage() {
           </div>
         )}
         <div className="site-facts__item">
-          <dt>{charter ? "下车地点" : "目的地"}</dt>
+          <dt>{bookPageCopy(charter ? "pointDropoff" : "pointTo", lang)}</dt>
           <dd>{draft.to?.name ?? "—"}</dd>
         </div>
         {charter && itinerarySummary !== null && (
           <div className="site-facts__item">
-            <dt>行程时长</dt>
+            <dt>{bookPageCopy("durationLabel", lang)}</dt>
             <dd>{itinerarySummary}</dd>
           </div>
         )}
         <div className="site-facts__item">
-          <dt>{arrival ? "航班落地（当地时间）" : "用车时间（当地时间）"}</dt>
+          <dt>{bookPageCopy(arrival ? "whenArrivalLabel" : "whenLabel", lang)}</dt>
           <dd>{whenText ?? "—"}</dd>
         </div>
         <div className="site-facts__item">
-          <dt>乘客 / 行李</dt>
-          <dd>{travellersText(draft.passengers, draft.luggage)}</dd>
+          <dt>{bookPageCopy("travellersLabel", lang)}</dt>
+          <dd>{travellersText(draft.passengers, draft.luggage, lang)}</dd>
         </div>
       </dl>
     );
@@ -1539,60 +1559,60 @@ export function BookNewPage() {
     const passengerFacts = (
       <dl className="book-summary__facts">
         <div className="site-facts__item">
-          <dt>{contact.forOther ? "预订人" : "乘车人"}</dt>
+          <dt>{bookPageCopy(contact.forOther ? "booker" : "rider", lang)}</dt>
           <dd>{contact.name.trim()}</dd>
         </div>
         <div className="site-facts__item">
-          <dt>邮箱</dt>
+          <dt>{bookPageCopy("email", lang)}</dt>
           <dd className="book-summary__wrap">{contact.email.trim()}</dd>
         </div>
         <div className="site-facts__item">
-          <dt>手机号</dt>
+          <dt>{bookPageCopy("phone", lang)}</dt>
           <dd>{contact.phone.trim()}</dd>
         </div>
         {arrival && (
           <>
             <div className="site-facts__item">
-              <dt>航班号</dt>
+              <dt>{bookPageCopy("flightNo", lang)}</dt>
               <dd>{draft.flightNo.trim().toUpperCase()}</dd>
             </div>
             <div className="site-facts__item">
-              <dt>航班类型</dt>
-              <dd>{draft.flightKind === "" ? "—" : FLIGHT_KIND_NAMES[draft.flightKind]}</dd>
+              <dt>{bookPageCopy("flightKind", lang)}</dt>
+              <dd>{draft.flightKind === "" ? "—" : flightKindName(draft.flightKind, lang)}</dd>
             </div>
             <div className="site-facts__item">
-              <dt>免费等待</dt>
-              <dd>{freeWait === null ? "不限时" : `航班落地后 ${freeWait} 分钟`}</dd>
+              <dt>{bookPageCopy("freeWait", lang)}</dt>
+              <dd>{freeWait === null ? bookPageCopy("freeWaitUnlimited", lang) : bookPageCopy("freeWaitMinutes", lang, { minutes: freeWait })}</dd>
             </div>
           </>
         )}
         {contact.forOther && (
           <>
             <div className="site-facts__item">
-              <dt>乘车人</dt>
+              <dt>{bookPageCopy("rider", lang)}</dt>
               <dd>{contact.riderName.trim()}</dd>
             </div>
             <div className="site-facts__item">
-              <dt>乘车人电话 / WhatsApp</dt>
+              <dt>{bookPageCopy("riderPhone", lang)}</dt>
               <dd>{contact.riderPhone.trim()}</dd>
             </div>
           </>
         )}
         {arrival && signName.trim() !== "" && (
           <div className="site-facts__item">
-            <dt>举牌姓名</dt>
+            <dt>{bookPageCopy("signName", lang)}</dt>
             <dd>{signName.trim()}</dd>
           </div>
         )}
         {contact.messagingApp !== "" && (
           <div className="site-facts__item">
-            <dt>{MESSAGING_NAMES[contact.messagingApp]}</dt>
+            <dt>{messagingName(contact.messagingApp, lang)}</dt>
             <dd>{contact.messagingHandle.trim()}</dd>
           </div>
         )}
         {contact.notes.trim() !== "" && (
           <div className="site-facts__item">
-            <dt>给司机的备注</dt>
+            <dt>{bookPageCopy("notes", lang)}</dt>
             <dd className="book-summary__wrap">{contact.notes.trim()}</dd>
           </div>
         )}
@@ -1601,23 +1621,23 @@ export function BookNewPage() {
 
     /** 包车（M9W-02；M9P-04 起不填经停点也给）：下单用的那一次报价的对外价明细；按行程计价时另有提示，明细对不上总价时只有提示 */
     const pricedForBreakdown = priced ?? (addonList.length === 0 ? selected : null);
-    const priceLines = charter && pricedForBreakdown !== null ? breakdownLines(pricedForBreakdown, itineraryPackageHours(pricedForBreakdown)) : null;
+    const priceLines = charter && pricedForBreakdown !== null ? breakdownLines(pricedForBreakdown, itineraryPackageHours(pricedForBreakdown), lang) : null;
     const itineraryPrice = charter && pricedForBreakdown !== null && (itinerary || priceLines !== null) && <PriceBreakdown lines={priceLines} total={moneyText(pricedForBreakdown.price.total)} note={itinerary} />;
 
     /** 侧栏里的车型和一个价格（第 2 步选了车型就出现）：合计（加了附加服务是带附加服务的那一次），下面含公里数、计价说明（含区域加价 / 含里程费 / 按里程计价） */
     const sidePrice = selected !== null && vehicleName !== null && (
       <div className="book-summary__block">
-        <h3 className="book-new__subtitle">车型和价格</h3>
+        <h3 className="book-new__subtitle">{bookPageCopy("vehiclePriceTitle", lang)}</h3>
         <p className="book-summary__vehicle-name" lang={vehicleName.lang}>
           {vehicleName.text}
         </p>
         <p className="book-summary__price">
           {pricedState.kind === "ready" && <SitePrice text={moneyText(pricedState.total)} size="lg" />}
-          {pricedState.kind === "loading" && <span className="site-muted">正在重新计算…</span>}
-          {pricedState.kind === "unavailable" && <span>这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。</span>}
+          {pricedState.kind === "loading" && <span className="site-muted">{bookPageCopy("recalculating", lang)}</span>}
+          {pricedState.kind === "unavailable" && <span>{bookPageCopy("addonUnavailable", lang)}</span>}
           {pricedState.kind === "failed" && <span>{pricedState.message}</span>}
         </p>
-        {sitePriceBasisNote(selected) !== null && <p className="book-summary__note">{sitePriceBasisNote(selected)}</p>}
+        {sitePriceBasisNote(selected, lang) !== null && <p className="book-summary__note">{sitePriceBasisNote(selected, lang)}</p>}
         {kmNote !== null && <p className="book-summary__note">{kmNote}</p>}
         {itineraryPrice}
       </div>
@@ -1629,26 +1649,26 @@ export function BookNewPage() {
     const summaryContent = (
       <>
         {(wide || step !== 4) && routeBlock}
-        {step === 1 && <p className="site-muted">每确认一步，这里会加上那一步的内容。</p>}
+        {step === 1 && <p className="site-muted">{bookPageCopy("summaryHint", lang)}</p>}
         {step > 1 && (
           <div className="book-summary__block">
-            <h3 className="book-new__subtitle">行程</h3>
+            <h3 className="book-new__subtitle">{bookPageCopy("summaryTrip", lang)}</h3>
             {tripFacts}
           </div>
         )}
         {step > 1 && sidePrice}
         {step > 3 && (
           <div className="book-summary__block">
-            <h3 className="book-new__subtitle">乘客信息</h3>
+            <h3 className="book-new__subtitle">{bookPageCopy("summaryPassenger", lang)}</h3>
             {passengerFacts}
           </div>
         )}
       </>
     );
 
-    const editLink = (to: BookStep, what: string): ReactNode => (
-      <Button variant="text" className="book-review__edit" aria-label={`修改${what}`} onClick={() => goStep(to)}>
-        修改
+    const editLink = (to: BookStep, label: "editTrip" | "editVehicle" | "editPassenger"): ReactNode => (
+      <Button variant="text" className="book-review__edit" aria-label={bookPageCopy(label, lang)} onClick={() => goStep(to)}>
+        {bookPageCopy("edit", lang)}
       </Button>
     );
 
@@ -1656,76 +1676,76 @@ export function BookNewPage() {
     // ③ 取消政策和注意事项 → ④ 最下面是同意保存银行卡和「去付款」（手机上也一样），按钮下面不再放需要客人往下看的内容（「上一步」放在核对页标题旁）。
     // 地图：包车的行程图放在这里（右侧栏没有）；接送的路线图在电脑宽时已在右侧栏（和核对内容并排），手机上固定放这里（第 4 步摘要条里不再放这张图）
     const reviewMap =
-      charter && charterRows !== null && charterMapPoints !== null ? <ItineraryMap points={charterMapPoints} alt={itineraryMapAlt(charterRows, charterResult?.itinerary_route)} /> : !charter && !wide ? routeBlock : null;
+      charter && charterRows !== null && charterMapPoints !== null ? <ItineraryMap points={charterMapPoints} alt={itineraryMapAlt(charterRows, charterResult?.itinerary_route, lang)} /> : !charter && !wide ? routeBlock : null;
     const reviewSection = (
       <section aria-labelledby="book-review-title" className="site-section book-new__review">
         <div className="book-review__top">
           <h2 id="book-review-title" ref={reviewHeading} tabIndex={-1} className="site-section__title">
-            核对订单
+            {bookPageCopy("reviewTitle", lang)}
           </h2>
           {/* 手机上「上一步」在底部按钮条左边（M9E-32），标题旁不再放一个 */}
           {!compact && (
             <Button variant="text" className="book-review__back" onClick={() => goStep(3)}>
-              {checkoutCopy("back")}
+              {checkoutCopy("back", {}, lang)}
             </Button>
           )}
         </div>
         <section className="book-review__block" aria-labelledby="book-review-trip">
           <div className="book-review__head">
             <h3 id="book-review-trip" className="book-new__subtitle">
-              {checkoutCopy("tripTitle")}
+              {checkoutCopy("tripTitle", {}, lang)}
             </h3>
-            {editLink(1, "行程")}
+            {editLink(1, "editTrip")}
           </div>
           {reviewMap}
           {tripFacts}
           <div className="book-review__head">
             <p className="book-review__vehicle">
-              <span className="book-review__label">{checkoutCopy("vehicle")}：</span>
+              <span className="book-review__label">{bookPageCopy("labelWithColon", lang, { label: checkoutCopy("vehicle", {}, lang) })}</span>
               {selected === null || vehicleName === null ? "—" : <span lang={vehicleName.lang}>{vehicleName.text}</span>}
             </p>
-            {editLink(2, "车型和价格")}
+            {editLink(2, "editVehicle")}
           </div>
         </section>
         <section className="book-review__block" aria-labelledby="book-review-passenger">
           <div className="book-review__head">
             <h3 id="book-review-passenger" className="book-new__subtitle">
-              {checkoutCopy("passengerTitle")}
+              {checkoutCopy("passengerTitle", {}, lang)}
             </h3>
-            {editLink(3, "乘客信息")}
+            {editLink(3, "editPassenger")}
           </div>
           {passengerFacts}
         </section>
         <section className="book-review__block" aria-labelledby="book-review-price">
           <div className="book-review__head">
             <h3 id="book-review-price" className="book-new__subtitle">
-              {checkoutCopy("priceTitle")}
+              {checkoutCopy("priceTitle", {}, lang)}
             </h3>
           </div>
           {selected === null || vehicleName === null ? (
-            <p>{current?.kind === "loading" ? "正在重新查询价格…" : "选的车型现在无法在线报价，请点「修改」重新选择车型。"}</p>
+            <p>{bookPageCopy(current?.kind === "loading" ? "reviewRequoting" : "reviewNoQuote", lang)}</p>
           ) : (
             <>
-              <PriceBlock fare={selected.price.total} basisNote={sitePriceBasisNote(selected)} kmNote={kmNote} priced={pricedState} currency={guestCurrency} onCurrency={(code) => setGuestCurrency(code as CurrencyCode)} reference={reference !== null && reference.to === guestCurrency ? reference : null} />
+              <PriceBlock fare={selected.price.total} basisNote={sitePriceBasisNote(selected, lang)} kmNote={kmNote} priced={pricedState} currency={guestCurrency} onCurrency={(code) => setGuestCurrency(code as CurrencyCode)} reference={reference !== null && reference.to === guestCurrency ? reference : null} />
               {itineraryPrice}
             </>
           )}
         </section>
         <section className="book-review__block" aria-labelledby="book-review-cancel">
           <h3 id="book-review-cancel" className="book-new__subtitle">
-            {checkoutCopy("termsTitle")}
+            {checkoutCopy("termsTitle", {}, lang)}
           </h3>
-          {selected !== null && <p>{guestCancelPolicyText((priced ?? selected).cancel_policy.tiers)}</p>}
+          {selected !== null && <p>{guestCancelPolicyText((priced ?? selected).cancel_policy.tiers, lang)}</p>}
           <ul className="book-review__notes">
-            <li>{checkoutCopy("payDueNote")}</li>
-            <li>{checkoutCopy("cardNote")}</li>
+            <li>{checkoutCopy("payDueNote", {}, lang)}</li>
+            <li>{checkoutCopy("cardNote", {}, lang)}</li>
           </ul>
         </section>
         <form id={CONTACT_FORM_ID} className="site-form book-review__pay" noValidate onSubmit={(event) => void submitOrder(event)}>
           <AlertSlot notice={contactNotice} />
           <ConsentField checked={contact.consent} error={contactErrors.consent} onChange={(consent) => updateContact({ consent })} />
           {/* 三份法律文案（M9E-24）：下单前可以看，新标签页打开（不离开正在核对的这一页；嵌入页里也是去主站的地址） */}
-          <LegalLinks newTab label="法律文案" />
+          <LegalLinks newTab label={bookPageCopy("legalLabel", lang)} />
           {/* 手机上「去付款」在底部按钮条里（用 form 属性提交这张表单），同意保存银行卡仍在页面最下面（条的上方） */}
           <PayBlock busy={busy} expired={expired} onRequote={requote} button={!compact} />
         </form>
@@ -1735,7 +1755,7 @@ export function BookNewPage() {
             frame={shell.hostViewport}
             back={
               <Button size="lg" onClick={() => goStep(3)}>
-                {checkoutCopy("back")}
+                {checkoutCopy("back", {}, lang)}
               </Button>
             }
             primary={<PayButton busy={busy} expired={expired} onRequote={requote} />}
@@ -1752,7 +1772,7 @@ export function BookNewPage() {
         <button type="button" className="book-summary-bar__toggle" aria-expanded={summaryOpen} aria-controls="book-summary-panel" onClick={() => setSummaryOpen((value) => !value)}>
           <span className="book-summary-bar__head">
             <span className="book-summary-bar__title" id="book-summary-title">
-              行程摘要
+              {bookPageCopy("summaryTitle", lang)}
             </span>
             {step > 1 && selected !== null && pricedState.kind === "ready" && <span className="book-summary-bar__price">{moneyText(pricedState.total)}</span>}
           </span>
@@ -1773,13 +1793,13 @@ export function BookNewPage() {
                 )}
               </>
             ) : (
-              "还没有确认的内容"
+              bookPageCopy("summaryNothing", lang)
             )}
           </span>
           <Icon name="chevron-down" className={summaryOpen ? "book-summary-bar__arrow book-summary-bar__arrow--open" : "book-summary-bar__arrow"} />
         </button>
         {summaryOpen && (
-          <div id="book-summary-panel" className="book-summary-bar__panel book-summary" role="region" aria-label="行程摘要" tabIndex={0}>
+          <div id="book-summary-panel" className="book-summary-bar__panel book-summary" role="region" aria-label={bookPageCopy("summaryTitle", lang)} tabIndex={0}>
             {summaryContent}
           </div>
         )}
@@ -1800,7 +1820,7 @@ export function BookNewPage() {
           <aside className="book-new__aside" aria-labelledby="book-summary-title">
             <section className="site-section book-summary">
               <h2 id="book-summary-title" className="site-section__title">
-                行程摘要
+                {bookPageCopy("summaryTitle", lang)}
               </h2>
               {summaryContent}
             </section>

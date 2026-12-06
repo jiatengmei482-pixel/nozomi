@@ -10,20 +10,23 @@ import type { SiteQuote } from "../../../api/site.ts";
 import { Button } from "../../../components/Button.tsx";
 import { VehicleLabelItems } from "../../../components/VehicleLabelFacts.tsx";
 import { moneyText } from "../../../lib/dispatch-display.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { displayName } from "../../../lib/master-display.ts";
 import { packageText, siteDistanceNote, sitePriceBasisNote } from "../../../lib/site-display.ts";
 import { SitePrice } from "../SitePrice.tsx";
 import type { BreakdownLine } from "../../../lib/charter-itinerary.ts";
 import { PriceBreakdown } from "./PriceBreakdown.tsx";
 import { SeatMap } from "./SeatMap.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 /** `breakdown`：包车按行程计价时的对外价明细（M9W-02）；不按行程计价时没有这一项，卡片和以前一样 */
 function VehicleCard({ quote, selected, onSelect, breakdown }: { quote: SiteQuote; selected: boolean; onSelect(): void; breakdown?: readonly BreakdownLine[] | null }) {
+  const lang = useGuestLang();
   const group = quote.vehicle_group;
-  const name = displayName(group.name);
+  const name = displayName(group.name, lang);
   const label = vehicleLabel(group);
-  const kmNote = siteDistanceNote(quote.distance);
-  const basisNote = sitePriceBasisNote(quote);
+  const kmNote = siteDistanceNote(quote.distance, lang);
+  const basisNote = sitePriceBasisNote(quote, lang);
   return (
     <li className={selected ? "book-vehicle book-vehicle--selected" : "book-vehicle"}>
       <div className="book-vehicle__head">
@@ -39,20 +42,20 @@ function VehicleCard({ quote, selected, onSelect, breakdown }: { quote: SiteQuot
       <dl className="site-facts book-vehicle__facts">
         {quote.package !== null && (
           <div className="site-facts__item">
-            <dt>包车套餐</dt>
-            <dd>{packageText(quote.package.hours, quote.package.km)}</dd>
+            <dt>{bookPartsCopy("charterPackage", lang)}</dt>
+            <dd>{packageText(quote.package.hours, quote.package.km, lang)}</dd>
           </div>
         )}
         <VehicleLabelItems group={group} itemClassName="site-facts__item" luggageBasis />
         {kmNote !== null && (
           <div className="site-facts__item site-facts__item--wide">
-            <dt>公里数</dt>
+            <dt>{bookPartsCopy("kmLabel", lang)}</dt>
             <dd>{kmNote}</dd>
           </div>
         )}
       </dl>
       <Button variant={selected ? "secondary" : "primary"} size="lg" block aria-pressed={selected} data-vehicle-choose="" onClick={onSelect}>
-        {selected ? "已选择" : "选择"}
+        {bookPartsCopy(selected ? "chosen" : "choose", lang)}
         <span className="visually-hidden">{name.text}</span>
       </Button>
       {selected && label.maxPassengers !== null && <SeatMap passengers={label.maxPassengers} luggage={label.maxLuggage ?? 0} name={name.text} />}
@@ -61,6 +64,7 @@ function VehicleCard({ quote, selected, onSelect, breakdown }: { quote: SiteQuot
 }
 
 export function VehicleList({ quotes, limit, selectedId, onSelect, breakdownOf }: { quotes: readonly SiteQuote[]; limit: number; selectedId: string | null; onSelect(quote: SiteQuote): void; breakdownOf?: (quote: SiteQuote) => readonly BreakdownLine[] | null }) {
+  const lang = useGuestLang();
   const [showAll, setShowAll] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
   const revealed = useRef(false);
@@ -88,7 +92,7 @@ export function VehicleList({ quotes, limit, selectedId, onSelect, breakdownOf }
             setShowAll(true);
           }}
         >
-          显示全部 {quotes.length} 个车型 ▾
+          {bookPartsCopy("showAll", lang, { count: quotes.length })}
         </Button>
       )}
     </>

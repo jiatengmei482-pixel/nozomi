@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 839 条：写死 806 条，已走 key 33 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 839 条：写死 795 条，已走 key 44 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -13,7 +13,7 @@
 - [客人赔付表（compensation.ts）](#客人赔付表compensationts)（7 条）
 - [CSV 解析（csv.ts）](#csv-解析csvts)（3 条）
 - [派车（dispatch.ts）](#派车dispatchts)（15 条）
-- [计程价（distance-price.ts）](#计程价distance-pricets)（3 条）
+- [计程价（distance-price.ts）](#计程价distance-pricets)（1 条）
 - [订单异常队列（exceptions.ts）](#订单异常队列exceptionsts)（23 条）
 - [服务后加收（extra-charges.ts）](#服务后加收extra-chargests)（7 条）
 - [「一口价包含」清单（fixed-price-includes.ts）](#一口价包含清单fixed-price-includests)（13 条）
@@ -23,10 +23,11 @@
 - [地理计算（geo.ts）](#地理计算geots)（6 条）
 - [机场的中文名、日文名从 GeoNames 导入（geonames-airports.ts）](#机场的中文名日文名从-geonames-导入geonames-airportsts)（13 条）
 - [城市主数据的公开数据源（geonames.ts）](#城市主数据的公开数据源geonamests)（21 条）
-- [含公里数和区域加价的说法（included-km.ts）](#含公里数和区域加价的说法included-kmts)（10 条）
+- [含公里数和区域加价的说法（included-km.ts）](#含公里数和区域加价的说法included-kmts)（6 条）
 - [库存（inventory.ts）](#库存inventoryts)（2 条）
 - [官网和嵌入页的三份法律文案（legal-pages.ts）](#官网和嵌入页的三份法律文案legal-pagests)（33 条）
-- [人工报价申请（manual-quote.ts）](#人工报价申请manual-quotets)（10 条）
+- [「通过 WhatsApp 联系我们」预先写好的那一句（manual-quote-texts.ts）](#通过-whatsapp-联系我们预先写好的那一句manual-quote-textsts)（5 条）
+- [人工报价申请（manual-quote.ts）](#人工报价申请manual-quotets)（5 条）
 - [平台主数据的规则（master-data.ts）](#平台主数据的规则master-datats)（38 条）
 - [接机订单的集合地点、乘车处（meeting-guide-texts.ts）](#接机订单的集合地点乘车处meeting-guide-textsts)（2 条）
 - [订单与付款（orders.ts）](#订单与付款ordersts)（12 条）
@@ -36,6 +37,7 @@
 - [机场 / 航站楼的地址、集合地点说明（place-content-texts.ts）](#机场--航站楼的地址集合地点说明place-content-textsts)（13 条）
 - [地点名称的匹配规则（place-match.ts）](#地点名称的匹配规则place-matchts)（15 条）
 - [价格表导入第 1 阶段（price-import.ts）](#价格表导入第-1-阶段price-importts)（53 条）
+- [客人看到的计价说明（price-note-texts.ts）](#客人看到的计价说明price-note-textsts)（6 条）
 - [价格表导入第 0 阶段（price-sheet.ts）](#价格表导入第-0-阶段price-sheetts)（229 条）
 - [价格规则与调价规则（pricing.ts）](#价格规则与调价规则pricingts)（11 条）
 - [乘客信息打码（privacy.ts）](#乘客信息打码privacyts)（6 条）
@@ -242,9 +244,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `distance-price.984e061e` | 写死 | 含里程费 | 文字 | [distance-price.ts:78](../../packages/domain/src/distance-price.ts#L78) |
-| `distance-price.1f17fb96` | 写死 | 按里程计价 | 文字 | [distance-price.ts:79](../../packages/domain/src/distance-price.ts#L79) |
-| `distance-price.11f80d18` | 写死 | 车费已含高速费、停车费等，无需另付 | 文字 | [distance-price.ts:93](../../packages/domain/src/distance-price.ts#L93) |
+| `distance-price.11f80d18` | 写死 | 车费已含高速费、停车费等，无需另付 | 文字 | [distance-price.ts:98](../../packages/domain/src/distance-price.ts#L98) |
 
 ## 订单异常队列（exceptions.ts）
 
@@ -438,16 +438,12 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `included-km.f019f795` | 写死 | 含 {…} 公里，本次路线约 {…} 公里， | 文字 | [included-km.ts:59](../../packages/domain/src/included-km.ts#L59) |
-| `included-km.4121c92e` | 写死 | {head}在含的公里数以内 | 说明 | [included-km.ts:60](../../packages/domain/src/included-km.ts#L60)、71 行 |
-| `included-km.cae82a4f` | 写死 | {head}超出的公里不另收 | 说明 | [included-km.ts:61](../../packages/domain/src/included-km.ts#L61) |
-| `included-km.e3a6c113` | 写死 | {head}超出 {…} 公里 × {…}（已含在一口价里） | 说明 | [included-km.ts:62](../../packages/domain/src/included-km.ts#L62) |
-| `included-km.5960f0de` | 写死 | 含 {…} 公里 · 路线约 {…} 公里（报价时）·  | 文字 | [included-km.ts:70](../../packages/domain/src/included-km.ts#L70) |
-| `included-km.f81443c4` | 写死 | {head}超出 {…} 公里 | 说明 | [included-km.ts:71](../../packages/domain/src/included-km.ts#L71) |
-| `included-km.5e5398de` | 写死 | {summary}，不另收 | 说明 | [included-km.ts:78](../../packages/domain/src/included-km.ts#L78) |
-| `included-km.4ae09c5d` | 写死 | 路线 {…} 米 | 文字 | [included-km.ts:83](../../packages/domain/src/included-km.ts#L83) |
-| `included-km.70207740` | 写死 | 含区域加价，已算在这个价格里 | 说明 | [included-km.ts:87](../../packages/domain/src/included-km.ts#L87) |
-| `included-km.6a572f82` | 写死 | （含区域加价） | 说明 | [included-km.ts:88](../../packages/domain/src/included-km.ts#L88) |
+| `included-km.5960f0de` | 写死 | 含 {…} 公里 · 路线约 {…} 公里（报价时）·  | 文字 | [included-km.ts:72](../../packages/domain/src/included-km.ts#L72) |
+| `included-km.4121c92e` | 写死 | {head}在含的公里数以内 | 说明 | [included-km.ts:73](../../packages/domain/src/included-km.ts#L73) |
+| `included-km.f81443c4` | 写死 | {head}超出 {…} 公里 | 说明 | [included-km.ts:73](../../packages/domain/src/included-km.ts#L73) |
+| `included-km.5e5398de` | 写死 | {summary}，不另收 | 说明 | [included-km.ts:80](../../packages/domain/src/included-km.ts#L80) |
+| `included-km.4ae09c5d` | 写死 | 路线 {…} 米 | 文字 | [included-km.ts:85](../../packages/domain/src/included-km.ts#L85) |
+| `included-km.6a572f82` | 写死 | （含区域加价） | 说明 | [included-km.ts:95](../../packages/domain/src/included-km.ts#L95) |
 
 ## 库存（inventory.ts）
 
@@ -498,22 +494,29 @@
 | `legal-pages.ea87828a` | 写死 | 全車種 | 名称 | [legal-pages.ts:233](../../packages/domain/src/legal-pages.ts#L233) |
 | `legal-pages.9ada6ac3` | 写死 | {…}{…}とします | 说明 | [legal-pages.ts:235](../../packages/domain/src/legal-pages.ts#L235) |
 
+## 「通过 WhatsApp 联系我们」预先写好的那一句（manual-quote-texts.ts）
+
+文件：`packages/domain/src/manual-quote-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `manual-quote.whatsapp` | 已走 key | 您好，我想咨询用车报价：{category}，{route}，{when}，{passengers} 人。 | 文字 | [manual-quote-texts.ts:11](../../packages/domain/src/manual-quote-texts.ts#L11) |
+| `manual-quote.whatsappHours` | 已走 key | 您好，我想咨询用车报价：{category} {hours} 小时，{route}，{when}，{passengers} 人。 | 文字 | [manual-quote-texts.ts:12](../../packages/domain/src/manual-quote-texts.ts#L12) |
+| `manual-quote.categoryAirport` | 已走 key | 接送机 | 文字 | [manual-quote-texts.ts:13](../../packages/domain/src/manual-quote-texts.ts#L13) |
+| `manual-quote.categoryP2p` | 已走 key | 点对点 | 文字 | [manual-quote-texts.ts:14](../../packages/domain/src/manual-quote-texts.ts#L14) |
+| `manual-quote.categoryCharter` | 已走 key | 包车 | 文字 | [manual-quote-texts.ts:15](../../packages/domain/src/manual-quote-texts.ts#L15) |
+
 ## 人工报价申请（manual-quote.ts）
 
 文件：`packages/domain/src/manual-quote.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `manual-quote.f2e50b03` | 写死 | 新 | 文字 | [manual-quote.ts:18](../../packages/domain/src/manual-quote.ts#L18) |
-| `manual-quote.7430c0ef` | 写死 | 跟进中 | 文字 | [manual-quote.ts:19](../../packages/domain/src/manual-quote.ts#L19) |
-| `manual-quote.25c23dc4` | 写死 | 已报价 | 文字 | [manual-quote.ts:20](../../packages/domain/src/manual-quote.ts#L20) |
-| `manual-quote.cb2f6c19` | 写死 | 已转订单 | 文字 | [manual-quote.ts:21](../../packages/domain/src/manual-quote.ts#L21) |
-| `manual-quote.3543463d` | 写死 | 关闭 | 文字 | [manual-quote.ts:22](../../packages/domain/src/manual-quote.ts#L22) |
-| `manual-quote.41bd6e55` | 写死 | 包车 | 文字 | [manual-quote.ts:150](../../packages/domain/src/manual-quote.ts#L150) |
-| `manual-quote.c6883a5b` | 写死 | 点对点 | 文字 | [manual-quote.ts:150](../../packages/domain/src/manual-quote.ts#L150) |
-| `manual-quote.edf543d7` | 写死 | 接送机 | 文字 | [manual-quote.ts:150](../../packages/domain/src/manual-quote.ts#L150) |
-| `manual-quote.86ca75ef` | 写死 |  {packageHours} 小时 | 文字 | [manual-quote.ts:162](../../packages/domain/src/manual-quote.ts#L162) |
-| `manual-quote.87e55a1e` | 写死 | 您好，我想咨询用车报价：{…}{hours}，{route}，{when}，{passengers} 人。 | 文字 | [manual-quote.ts:164](../../packages/domain/src/manual-quote.ts#L164) |
+| `manual-quote.f2e50b03` | 写死 | 新 | 文字 | [manual-quote.ts:20](../../packages/domain/src/manual-quote.ts#L20) |
+| `manual-quote.7430c0ef` | 写死 | 跟进中 | 文字 | [manual-quote.ts:21](../../packages/domain/src/manual-quote.ts#L21) |
+| `manual-quote.25c23dc4` | 写死 | 已报价 | 文字 | [manual-quote.ts:22](../../packages/domain/src/manual-quote.ts#L22) |
+| `manual-quote.cb2f6c19` | 写死 | 已转订单 | 文字 | [manual-quote.ts:23](../../packages/domain/src/manual-quote.ts#L23) |
+| `manual-quote.3543463d` | 写死 | 关闭 | 文字 | [manual-quote.ts:24](../../packages/domain/src/manual-quote.ts#L24) |
 
 ## 平台主数据的规则（master-data.ts）
 
@@ -735,6 +738,19 @@
 | `price-import.c47f3429` | 写死 | 平台主数据里没有这个车型组，要由平台先建 | 文字 | [price-import.ts:819](../../packages/domain/src/price-import.ts#L819) |
 | `price-import.c3b97f76` | 写死 | 车型组是停用的 | 文字 | [price-import.ts:823](../../packages/domain/src/price-import.ts#L823) |
 | `price-import.58d1dc4e` | 写死 | 车型组没有「{passengers} 人 / {luggage} 件」这个组合 | 文字 | [price-import.ts:829](../../packages/domain/src/price-import.ts#L829) |
+
+## 客人看到的计价说明（price-note-texts.ts）
+
+文件：`packages/domain/src/price-note-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `price-note.kmWithin` | 已走 key | 含 {included} 公里，本次路线约 {route} 公里，在含的公里数以内 | 文字 | [price-note-texts.ts:12](../../packages/domain/src/price-note-texts.ts#L12) |
+| `price-note.kmFree` | 已走 key | 含 {included} 公里，本次路线约 {route} 公里，超出的公里不另收 | 文字 | [price-note-texts.ts:13](../../packages/domain/src/price-note-texts.ts#L13) |
+| `price-note.kmOver` | 已走 key | 含 {included} 公里，本次路线约 {route} 公里，超出 {over} 公里 × {perKm}（已含在一口价里） | 文字 | [price-note-texts.ts:14](../../packages/domain/src/price-note-texts.ts#L14) |
+| `price-note.basisOutsideKm` | 已走 key | 含里程费 | 文字 | [price-note-texts.ts:15](../../packages/domain/src/price-note-texts.ts#L15) |
+| `price-note.basisDistanceOnly` | 已走 key | 按里程计价 | 文字 | [price-note-texts.ts:16](../../packages/domain/src/price-note-texts.ts#L16) |
+| `price-note.areaSurcharge` | 已走 key | 含区域加价，已算在这个价格里 | 文字 | [price-note-texts.ts:17](../../packages/domain/src/price-note-texts.ts#L17) |
 
 ## 价格表导入第 0 阶段（price-sheet.ts）
 

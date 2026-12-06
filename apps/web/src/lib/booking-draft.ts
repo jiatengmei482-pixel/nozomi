@@ -6,6 +6,7 @@
 import type { BookingDraft } from "../api/site.ts";
 import type { BookTab, TripPoint } from "./book-new.ts";
 import { STAY_OPTIONS, type WaypointDraft, newWaypoint } from "./charter-itinerary.ts";
+import { orderFormCopy } from "./order-form-texts.ts";
 
 export interface DraftTrip {
   tab: BookTab;
@@ -45,8 +46,11 @@ export function draftReadyToQuote(trip: DraftTrip): boolean {
   return trip.tab === "transfer" || trip.waypoints.length > 0 || trip.packageHours !== "";
 }
 
-/** 地址框的提示：地点名称是自由文本，只填地点（ADR 0090） */
-export const ADDRESS_ONLY_HINT = "只填地点，不要填姓名、电话。";
-/** 草稿过期、不存在，或链接里的编号写法不对（M8-47）：都说链接失效了，请客人在下面重新填 */
-export const DRAFT_EXPIRED_TEXT = "预订链接已过期或无效，请在下面重新填写行程。";
-export const DRAFT_FAILED_TEXT = "没能读取预订信息，请重新填写，或稍后刷新页面。";
+/**
+ * 地址框的提示：地点名称是自由文本，只填地点（ADR 0090）。按界面语言取 `orderFormCopy("addressOnly", lang)`（M11-04，`order-form-texts.ts`）；
+ * 草稿过期、不存在，或链接里的编号写法不对（M8-47）：都说链接失效了，请客人在下面重新填（`draftExpired`）；读不出来（`draftFailed`）。
+ * 下面三个常量是中文的同一份。
+ */
+export const ADDRESS_ONLY_HINT = orderFormCopy("addressOnly", "zh");
+export const DRAFT_EXPIRED_TEXT = orderFormCopy("draftExpired", "zh");
+export const DRAFT_FAILED_TEXT = orderFormCopy("draftFailed", "zh");

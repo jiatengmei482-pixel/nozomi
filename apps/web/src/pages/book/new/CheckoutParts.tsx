@@ -14,11 +14,15 @@ import { Button } from "../../../components/Button.tsx";
 import { SelectField } from "../../../components/FormFields.tsx";
 import { Icon } from "../../../components/Icon.tsx";
 import { TextField } from "../../../components/TextField.tsx";
-import { ADDON_QUANTITY, FX_REFERENCE_NOTE, RIDER_NAME_MAX, RIDER_PHONE_MAX, type TripPoint, lockedRouteSummaryText, referenceMoney, routeSummaryText } from "../../../lib/book-new.ts";
+import { ADDON_QUANTITY, RIDER_NAME_MAX, RIDER_PHONE_MAX, type TripPoint, fxReferenceNote, lockedRouteSummaryText, referenceMoney, routeSummaryText } from "../../../lib/book-new.ts";
 import { moneyText } from "../../../lib/dispatch-display.ts";
+import { checkoutCopy } from "../../../lib/checkout-texts.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { displayName } from "../../../lib/master-display.ts";
-import { CONSENT_HELP, CONSENT_TEXT, FIELD_HINTS, MESSAGING_NAMES, type OrderErrors } from "../../../lib/site-order-form.ts";
+import { orderFormCopy } from "../../../lib/order-form-texts.ts";
+import { type OrderErrors, fieldHint, messagingName } from "../../../lib/site-order-form.ts";
 import { SitePrice } from "../SitePrice.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 import { RoutePicture } from "./StaticRouteMap.tsx";
 import { Stepper } from "./TravellersField.tsx";
 
@@ -29,12 +33,13 @@ export const CONTACT_FORM_ID = "book-contact-form";
  * 不在非谷歌的底图上画谷歌的路线（M10-01）；取不到路线（null）整块不显示。
  */
 export function RouteBlock({ route, from, to, lockedMeters = null }: { route: SiteRoutePreview | null; from: TripPoint; to: TripPoint; lockedMeters?: number | null }) {
+  const lang = useGuestLang();
   if (route === null) return null;
   // 选了含公里数的车型（M8-13，规范 10.3）：公里数用报价锁定的路线、同一个取整（向上到 0.1 公里），和「公里数」那句话的 D 一样
-  const text = lockedMeters === null ? routeSummaryText(route.minutes, route.meters) : lockedRouteSummaryText(route.minutes, lockedMeters);
+  const text = lockedMeters === null ? routeSummaryText(route.minutes, route.meters, lang) : lockedRouteSummaryText(route.minutes, lockedMeters, lang);
   return (
     <div className="book-summary__block">
-      <RoutePicture from={from} to={to} label={`路线图：${from.name} → ${to.name}，${text}`} />
+      <RoutePicture from={from} to={to} label={bookPartsCopy("routeMapAlt", lang, { from: from.name, to: to.name, summary: text })} />
       <p className="book-summary__route">
         <Icon name="clock" />
         <span>{text}</span>
@@ -45,14 +50,15 @@ export function RouteBlock({ route, from, to, lockedMeters = null }: { route: Si
 
 /** 附加服务（选填）：每项 − 0 +；按单计的最多 1 个。 */
 export function AddonsBlock({ options, quantities, onChange }: { options: readonly SiteAddonOption[]; quantities: Readonly<Record<string, number>>; onChange(id: string, quantity: number): void }) {
+  const lang = useGuestLang();
   if (options.length === 0) return null;
   return (
     <section className="book-summary__block book-addons" aria-labelledby="book-addons-title">
       <h3 id="book-addons-title" className="book-new__subtitle">
-        附加服务（选填）
+        {bookPartsCopy("addonsTitle", lang)}
       </h3>
       {options.map((option) => {
-        const name = displayName(option.name);
+        const name = displayName(option.name, lang);
         return <Stepper key={option.id} label={name.text} value={quantities[option.id] ?? 0} min={0} max={option.charge_unit === "per_order" ? ADDON_QUANTITY.perOrderMax : ADDON_QUANTITY.max} onChange={(quantity) => onChange(option.id, quantity)} />;
       })}
     </section>
@@ -81,12 +87,13 @@ export function PriceBlock({
   /** 含公里数那一句（M8-13，规范 10.3）：车费下面一行；没设为 null */
   kmNote?: string | null;
 }) {
+  const lang = useGuestLang();
   const approx = priced.kind === "ready" && reference !== null && reference.to !== priced.total.currency ? referenceMoney(priced.total, reference) : null;
   return (
     <div className="book-summary__block">
       <dl className="book-prices">
         <div className="book-prices__row">
-          <dt>车费</dt>
+          <dt>{bookPartsCopy("fare", lang)}</dt>
           <dd>
             {moneyText(fare)}
             {basisNote !== null && <span className="book-prices__surcharge">{basisNote}</span>}
@@ -94,22 +101,22 @@ export function PriceBlock({
         </div>
         {kmNote !== null && (
           <div className="book-prices__row book-prices__row--note">
-            <dt className="visually-hidden">公里数</dt>
+            <dt className="visually-hidden">{bookPartsCopy("kmLabel", lang)}</dt>
             <dd>{kmNote}</dd>
           </div>
         )}
         {priced.kind === "ready" && priced.difference !== null && (
           <div className="book-prices__row">
-            <dt>附加服务（合计差额）</dt>
+            <dt>{bookPartsCopy("addonsDifference", lang)}</dt>
             <dd>+{moneyText(priced.difference)}</dd>
           </div>
         )}
         <div className="book-prices__row book-prices__row--total">
-          <dt>合计</dt>
+          <dt>{bookPartsCopy("total", lang)}</dt>
           <dd>
             {priced.kind === "ready" && <SitePrice text={moneyText(priced.total)} size="lg" />}
-            {priced.kind === "loading" && <span className="site-muted">正在重新计算…</span>}
-            {priced.kind === "unavailable" && <span>这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。</span>}
+            {priced.kind === "loading" && <span className="site-muted">{bookPartsCopy("recalculating", lang)}</span>}
+            {priced.kind === "unavailable" && <span>{bookPartsCopy("addonsUnavailable", lang)}</span>}
             {priced.kind === "failed" && <span>{priced.message}</span>}
           </dd>
         </div>
@@ -117,23 +124,24 @@ export function PriceBlock({
       {approx !== null && (
         <p className="book-prices__approx">
           ≈ {moneyText(approx)}
-          <span className="book-prices__note">{FX_REFERENCE_NOTE}</span>
+          <span className="book-prices__note">{fxReferenceNote(lang)}</span>
         </p>
       )}
-      <SelectField label="参考币种" value={currency} options={FX_CURRENCIES.map((code) => ({ value: code, label: code }))} hint="只影响参考价，实际按订单币种付款" onChange={onCurrency} />
+      <SelectField label={bookPartsCopy("fxCurrency", lang)} value={currency} options={FX_CURRENCIES.map((code) => ({ value: code, label: code }))} hint={bookPartsCopy("fxHint", lang)} onChange={onCurrency} />
     </div>
   );
 }
 
 /** 「去付款 →」（用 form 属性提交第 4 步的表单）；报价过期时换成「重新查询价格」。电脑在页面最下面，手机在底部按钮条里（M9E-32） */
 export function PayButton({ busy, expired, onRequote, block = false }: { busy: boolean; expired: boolean; onRequote(): void; block?: boolean }) {
+  const lang = useGuestLang();
   return expired ? (
     <Button variant="primary" size="lg" block={block} onClick={onRequote}>
-      重新查询价格
+      {bookPartsCopy("requote", lang)}
     </Button>
   ) : (
-    <Button type="submit" form={CONTACT_FORM_ID} variant="primary" size="lg" block={block} loading={busy} loadingText="正在提交">
-      去付款 →
+    <Button type="submit" form={CONTACT_FORM_ID} variant="primary" size="lg" block={block} loading={busy} loadingText={bookPartsCopy("submitting", lang)}>
+      {bookPartsCopy("goPay", lang)}
     </Button>
   );
 }
@@ -141,13 +149,14 @@ export function PayButton({ busy, expired, onRequote, block = false }: { busy: b
 /** 支付方式和去付款；`button` 为 false（手机，按钮在底部按钮条里）时只写支付方式。 */
 export function PayBlock({ busy, expired, onRequote, button = true }: { busy: boolean; expired: boolean; onRequote(): void; button?: boolean }) {
   // 按钮放在最后（业主验收意见 2026-11-16）：支付方式写在按钮上面，按钮下面不再有内容
+  const lang = useGuestLang();
   return (
     <div className="book-summary__block book-pay">
       <p className="book-pay__methods">
-        <span>支付方式：</span>
+        <span>{bookPartsCopy("payMethods", lang)}</span>
         <span className="book-pay__method">
           <Icon name="credit-card" />
-          银行卡
+          {bookPartsCopy("card", lang)}
         </span>
       </p>
       {button && <PayButton busy={busy} expired={expired} onRequote={onRequote} block />}
@@ -205,45 +214,46 @@ export function ContactSection({
   /** 备注框下面的提示（包车机场场景：「如需司机知道航班号，请填在这里」，ADR 0098 第三节第 6 小节） */
   notesHint?: string;
 }) {
+  const lang = useGuestLang();
   return (
     <section aria-labelledby="book-contact-title" className="site-section book-new__contact">
       <h2 id="book-contact-title" className="site-section__title" tabIndex={-1} ref={headingRef}>
-        乘客信息
+        {checkoutCopy("passengerTitle", {}, lang)}
       </h2>
       <form className="site-form" noValidate onSubmit={onSubmit}>
         <AlertSlot notice={notice} />
         <fieldset className="book-mode">
-          <legend className="visually-hidden">为谁预订</legend>
+          <legend className="visually-hidden">{bookPartsCopy("bookFor", lang)}</legend>
           {([false, true] as const).map((forOther) => (
             <label key={String(forOther)} className={form.forOther === forOther ? "book-mode__option book-mode__option--checked" : "book-mode__option"}>
               <input type="radio" name="book-for" className="book-mode__input" checked={form.forOther === forOther} onChange={() => onChange({ forOther })} />
-              {forOther ? "为他人预订" : "为自己预订"}
+              {bookPartsCopy(forOther ? "forOther" : "forSelf", lang)}
             </label>
           ))}
         </fieldset>
-        <TextField label={form.forOther ? "预订人姓名" : "乘车人姓名"} size="lg" required autoComplete="name" value={form.name} errors={errors.name ? [errors.name] : []} onChange={(event) => onChange({ name: event.target.value })} />
-        <TextField label="邮箱" size="lg" required type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} value={form.email} errors={errors.email ? [errors.email] : []} hint={FIELD_HINTS.email} onChange={(event) => onChange({ email: event.target.value })} />
-        <TextField label="手机号（含国家码）" size="lg" required type="tel" autoComplete="tel" inputMode="tel" value={form.phone} errors={errors.phone ? [errors.phone] : []} hint={FIELD_HINTS.phone} onChange={(event) => onChange({ phone: event.target.value })} />
+        <TextField label={bookPartsCopy(form.forOther ? "bookerName" : "riderName", lang)} size="lg" required autoComplete="name" value={form.name} errors={errors.name ? [errors.name] : []} onChange={(event) => onChange({ name: event.target.value })} />
+        <TextField label={bookPartsCopy("email", lang)} size="lg" required type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} value={form.email} errors={errors.email ? [errors.email] : []} hint={fieldHint("email", lang)} onChange={(event) => onChange({ email: event.target.value })} />
+        <TextField label={bookPartsCopy("phone", lang)} size="lg" required type="tel" autoComplete="tel" inputMode="tel" value={form.phone} errors={errors.phone ? [errors.phone] : []} hint={fieldHint("phone", lang)} onChange={(event) => onChange({ phone: event.target.value })} />
         {form.forOther && (
           <div className="site-form__row">
-            <TextField label="乘车人姓名" size="lg" required maxLength={RIDER_NAME_MAX} value={form.riderName} errors={riderErrors.riderName ? [riderErrors.riderName] : []} hint="确认邮件仍发给上面的预订人" onChange={(event) => onChange({ riderName: event.target.value })} />
-            <TextField label="乘车人电话 / WhatsApp" size="lg" required type="tel" inputMode="tel" maxLength={RIDER_PHONE_MAX} value={form.riderPhone} errors={riderErrors.riderPhone ? [riderErrors.riderPhone] : []} hint="司机当天联系乘车人用，如 +81 90-1234-5678" onChange={(event) => onChange({ riderPhone: event.target.value })} />
+            <TextField label={bookPartsCopy("riderName", lang)} size="lg" required maxLength={RIDER_NAME_MAX} value={form.riderName} errors={riderErrors.riderName ? [riderErrors.riderName] : []} hint={bookPartsCopy("riderNameHint", lang)} onChange={(event) => onChange({ riderName: event.target.value })} />
+            <TextField label={bookPartsCopy("riderPhone", lang)} size="lg" required type="tel" inputMode="tel" maxLength={RIDER_PHONE_MAX} value={form.riderPhone} errors={riderErrors.riderPhone ? [riderErrors.riderPhone] : []} hint={bookPartsCopy("riderPhoneHint", lang)} onChange={(event) => onChange({ riderPhone: event.target.value })} />
           </div>
         )}
         {extra}
         <div className="site-form__row">
           <SelectField<MessagingApp | "">
-            label="微信 / LINE / WhatsApp（选填）"
-            placeholder="不填"
+            label={bookPartsCopy("messagingApp", lang)}
+            placeholder={bookPartsCopy("messagingNone", lang)}
             value={form.messagingApp}
-            options={MESSAGING_APPS.map((app) => ({ value: app, label: MESSAGING_NAMES[app] }))}
+            options={MESSAGING_APPS.map((app) => ({ value: app, label: messagingName(app, lang) }))}
             onChange={(messagingApp) => onChange({ messagingApp })}
           />
-          <TextField label="即时通讯账号" size="lg" disabled={form.messagingApp === ""} value={form.messagingHandle} errors={errors.messagingHandle ? [errors.messagingHandle] : []} onChange={(event) => onChange({ messagingHandle: event.target.value })} />
+          <TextField label={bookPartsCopy("messagingHandle", lang)} size="lg" disabled={form.messagingApp === ""} value={form.messagingHandle} errors={errors.messagingHandle ? [errors.messagingHandle] : []} onChange={(event) => onChange({ messagingHandle: event.target.value })} />
         </div>
         <div className="field">
           <label className="field__label" htmlFor="book-notes">
-            给司机的备注（选填）
+            {bookPartsCopy("notes", lang)}
           </label>
           <textarea id="book-notes" className="input textarea" rows={3} maxLength={ORDER_FIELD_LIMITS.notesMax} value={form.notes} aria-invalid={errors.notes ? true : undefined} aria-describedby={[errors.notes ? "book-notes-error" : null, notesHint !== undefined ? "book-notes-hint" : null].filter((id) => id !== null).join(" ") || undefined} onChange={(event) => onChange({ notes: event.target.value })} />
           {notesHint !== undefined && (
@@ -266,14 +276,15 @@ export function ContactSection({
 
 /** 第 4 步付款前：同意保存银行卡（文字和说明同旧下单页）。 */
 export function ConsentField({ checked, error, onChange }: { checked: boolean; error: string | undefined; onChange(checked: boolean): void }) {
+  const lang = useGuestLang();
   return (
     <div className="field">
       <label className="choice site-consent">
         <input type="checkbox" checked={checked} aria-invalid={error !== undefined ? true : undefined} aria-describedby={error !== undefined ? "book-consent-error book-consent-help" : "book-consent-help"} onChange={(event) => onChange(event.target.checked)} />
-        <span className="choice__text">{CONSENT_TEXT}</span>
+        <span className="choice__text">{orderFormCopy("consent", lang)}</span>
       </label>
       <p className="field__hint" id="book-consent-help">
-        {CONSENT_HELP}
+        {orderFormCopy("consentHelp", lang)}
       </p>
       {error !== undefined && (
         <p className="field__error" id="book-consent-error">

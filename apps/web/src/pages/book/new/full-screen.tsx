@@ -8,6 +8,8 @@ import { Button } from "../../../components/Button.tsx";
 import { FullScreenSheet } from "../../../components/FullScreenSheet.tsx";
 import { Icon } from "../../../components/Icon.tsx";
 import { TextField } from "../../../components/TextField.tsx";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 export const FULL_SCREEN_PICKER_QUERY = "(pointer: coarse) and (max-width: 767.98px)";
 const COARSE = "(pointer: coarse)";
@@ -88,6 +90,7 @@ export interface PickerTextFieldProps {
  */
 export function PickerTextField({ label, type, value, errors, hint, onValue }: PickerTextFieldProps) {
   const fullScreen = useFullScreenPickers();
+  const lang = useGuestLang();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(value);
   const errorId = useId();
@@ -102,7 +105,7 @@ export function PickerTextField({ label, type, value, errors, hint, onValue }: P
       <PickerTrigger
         label={label}
         text={value}
-        placeholder={type === "date" ? "点按选择日期" : "点按选择时间"}
+        placeholder={bookPartsCopy(type === "date" ? "pickDate" : "pickTime", lang)}
         {...(describedBy !== "" ? { describedBy } : {})}
         buttonRef={triggerRef}
         onOpen={() => {
@@ -141,7 +144,7 @@ export function PickerTextField({ label, type, value, errors, hint, onValue }: P
               setOpen(false);
             }}
           >
-            确定
+            {bookPartsCopy("confirm", lang)}
           </Button>
         }
       >

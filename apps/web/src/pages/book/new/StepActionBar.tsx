@@ -15,6 +15,7 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type HostViewportSource, frameBarShift } from "../../../embed/frame-bar.ts";
 import { clearMeasuredLength, setMeasuredOffset, useMeasuredHeight } from "../../../lib/measured-length.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { stepBarCopy } from "../../../lib/step-bar-texts.ts";
 
 /** 单栏宽度：≤ 1023px（手机 + 平板，业主 2026-11-17：平板也用底部按钮条）。电脑两栏仍是 ≥ 1024px */
@@ -81,6 +82,7 @@ export interface StepActionBarProps {
 }
 
 export function StepActionBar({ compact, frame, back, primary, reason = null, summary }: StepActionBarProps) {
+  const lang = useGuestLang();
   const slotRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const mode = !compact ? "inline" : frame === undefined ? "fixed" : "frame";
@@ -160,7 +162,7 @@ export function StepActionBar({ compact, frame, back, primary, reason = null, su
   }
   return (
     <div ref={slotRef} className={`step-bar-slot step-bar-slot--${mode}`}>
-      <div ref={attachBar} className="step-bar" role="group" aria-label={stepBarCopy("label")}>
+      <div ref={attachBar} className="step-bar" role="group" aria-label={stepBarCopy("label", lang)}>
         {summary != null && summary !== false && <p className="step-bar__summary">{summary}</p>}
         {reasonLine}
         <div className="step-bar__buttons">

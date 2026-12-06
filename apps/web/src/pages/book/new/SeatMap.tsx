@@ -5,10 +5,17 @@
  */
 import { VEHICLE_LABEL_TEXTS } from "@nozomi/domain";
 import { seatPlan } from "../../../lib/book-new.ts";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 /** 图下第一行的文字（不含图例的色块）。 */
-export function seatMapCaption(passengers: number, luggage: number): { seats: string; bags: string; note: string } {
-  return { seats: `乘客座位 ${passengers} 个`, bags: `行李 ${luggage} 件（${VEHICLE_LABEL_TEXTS.zh.luggageBasis}）`, note: "人数少时空座位也可以放行李" };
+export function seatMapCaption(passengers: number, luggage: number, lang: GuestLang = "zh"): { seats: string; bags: string; note: string } {
+  return {
+    seats: bookPartsCopy("seats", lang, { count: passengers }),
+    bags: bookPartsCopy("bags", lang, { count: luggage, basis: VEHICLE_LABEL_TEXTS[lang].luggageBasis }),
+    note: bookPartsCopy("seatNote", lang),
+  };
 }
 
 function Swatch({ kind }: { kind: "seat" | "bag" }) {
@@ -20,17 +27,18 @@ function Swatch({ kind }: { kind: "seat" | "bag" }) {
 }
 
 export function SeatMap({ passengers, luggage, name }: { passengers: number; luggage: number; name: string }) {
+  const lang = useGuestLang();
   const plan = seatPlan(passengers, luggage);
-  const caption = seatMapCaption(passengers, luggage);
+  const caption = seatMapCaption(passengers, luggage, lang);
   const { body, driver } = plan;
   return (
     <figure className="seat-map">
-      <svg className="seat-map__image" viewBox={`0 0 ${plan.width} ${plan.height}`} width={plan.width} height={plan.height} role="img" aria-label={`${name}的车内示意图：${caption.seats}，${caption.bags}`}>
+      <svg className="seat-map__image" viewBox={`0 0 ${plan.width} ${plan.height}`} width={plan.width} height={plan.height} role="img" aria-label={bookPartsCopy("seatMapAlt", lang, { name, seats: caption.seats, bags: caption.bags })}>
         <rect className="seat-map__body" x={body.x} y={body.y} width={body.width} height={body.height} rx="24" />
         <line className="seat-map__glass" x1={body.x + 8} y1={plan.glassY} x2={body.x + body.width - 8} y2={plan.glassY} />
         <rect className="seat-map__driver" x={driver.x} y={driver.y} width={driver.width} height={driver.height} rx="6" />
         <text className="seat-map__driver-label" x={driver.x + driver.width / 2} y={driver.y + driver.height / 2} textAnchor="middle" dominantBaseline="central">
-          司机
+          {bookPartsCopy("driver", lang)}
         </text>
         {plan.seats.map((seat) => (
           <g key={`seat-${seat.number}`}>
@@ -65,7 +73,7 @@ export function SeatMap({ passengers, luggage, name }: { passengers: number; lug
           {" · "}
           {caption.note}
         </span>
-        <span className="seat-map__note">示意图</span>
+        <span className="seat-map__note">{bookPartsCopy("diagram", lang)}</span>
       </figcaption>
     </figure>
   );

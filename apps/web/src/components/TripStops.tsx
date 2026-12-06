@@ -5,14 +5,17 @@
  * 没有经停点的订单不用它（页面照旧只写上车、下车地点）。
  * 指定到达时间（M9P-20 P3）：经停行写「须在 14:00 前到达」；运营 / 供应商订单详情没有逐段时长（订单接口还没有 itinerary.legs，ADR 0096 P1 遗留），不标预计晚到。
  */
+import { useGuestLang } from "../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../lib/guest-lang.ts";
+import { guestUiCopy } from "../lib/guest-ui-texts.ts";
 import { itineraryCopy } from "../lib/itinerary-texts.ts";
 import { Icon } from "./Icon.tsx";
 import { type OrderItinerary, type ScheduleRow, durationText, kmText, orderItineraryText, scheduleRows } from "../lib/charter-itinerary.ts";
 
 /** 「行驶约 35 分钟 · 28.4 公里」；没有米数时只写时长 */
-function driveText(row: ScheduleRow): string {
-  const duration = durationText(row.driveMinutes ?? 0);
-  return row.driveMeters === null ? itineraryCopy("drive", { duration }) : itineraryCopy("driveKm", { duration, km: kmText(row.driveMeters) });
+function driveText(row: ScheduleRow, lang: GuestLang): string {
+  const duration = durationText(row.driveMinutes ?? 0, lang);
+  return row.driveMeters === null ? itineraryCopy("drive", { duration }, lang) : itineraryCopy("driveKm", { duration, km: kmText(row.driveMeters, lang) }, lang);
 }
 
 /**
@@ -21,12 +24,13 @@ function driveText(row: ScheduleRow): string {
  * `times`：按行的 `key` 给的预计时刻（「09:00 出发」「预计 10:15 到 · 11:15 出发」「预计 18:00 到」，业主 2026-11-17；官网下单页按当前报价算）。
  * 晚到的那一行整行标红（`trip-stops__item--late`）。
  */
-export function TripStops({ rows, label = "行程", late = {}, times = {} }: { rows: readonly ScheduleRow[]; label?: string; late?: Readonly<Record<string, string>>; times?: Readonly<Record<string, string>> }) {
+export function TripStops({ rows, label, late = {}, times = {} }: { rows: readonly ScheduleRow[]; label?: string; late?: Readonly<Record<string, string>>; times?: Readonly<Record<string, string>> }) {
+  const lang = useGuestLang();
   return (
-    <ol className="trip-stops" aria-label={label}>
+    <ol className="trip-stops" aria-label={label ?? guestUiCopy("tripLabel", lang)}>
       {rows.map((row) => (
         <li key={row.key} className={`trip-stops__item trip-stops__item--${row.kind}${late[row.key] !== undefined ? " trip-stops__item--late" : ""}`}>
-          {row.driveMinutes !== null && <span className="trip-stops__drive">{driveText(row)}</span>}
+          {row.driveMinutes !== null && <span className="trip-stops__drive">{driveText(row, lang)}</span>}
           <span className="trip-stops__line">
             <span className="trip-stops__label">
               <span className="trip-stops__number">{row.number}</span> {row.kindName}
@@ -34,7 +38,7 @@ export function TripStops({ rows, label = "行程", late = {}, times = {} }: { r
             <span className="trip-stops__name">{row.name}</span>
           </span>
           {times[row.key] !== undefined && <span className="trip-stops__time">{times[row.key]}</span>}
-          {row.stayMinutes !== null && <span className="trip-stops__stay">停留 {durationText(row.stayMinutes)}</span>}
+          {row.stayMinutes !== null && <span className="trip-stops__stay">{guestUiCopy("stay", lang, { duration: durationText(row.stayMinutes, lang) })}</span>}
           {row.deadline !== null && <span className="trip-stops__deadline">{row.deadline}</span>}
           {late[row.key] !== undefined && (
             <span className="trip-stops__late">

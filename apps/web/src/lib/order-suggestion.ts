@@ -3,12 +3,14 @@
  * - 什么时候调接口：经停点集合（不看顺序）或其他询价字段（请求键）变了才调；只换顺序不调；
  * - 拖动后建议块跟着重算（不调接口）：用新的当前路线和建议路线比省多少（和服务器同一个判断函数）、按车型对应比价格；
  *   排成了建议顺序、省得不够、建议价更贵、当前报价还没回来（显示「计算中」）、路线取不到时各自怎么显示；
- * - 标题文案（新文案走键，M11-01）。
+ * - 标题文案（新文案走键，M11-01；预订页按界面语言传 `lang`，M11-04）。
  */
 import { type CurrencyCode, formatMajor, isCurrencyCode, judgeSuggestion, parseMajor, routeCoordinateText, suggestionRequestKey } from "@nozomi/domain";
 import type { SiteMoney, SiteOrderSuggestion, SiteQuote, SiteQuoteRequest, SiteQuoteResult } from "../api/site.ts";
 import { durationText, kmText } from "./charter-itinerary.ts";
 import { moneyText } from "./dispatch-display.ts";
+import type { GuestLang } from "./guest-lang.ts";
+import { itineraryDisplayCopy } from "./itinerary-display-texts.ts";
 import { itineraryCopy } from "./itinerary-texts.ts";
 
 const pointText = (point: { lat: number; lng: number }): string => `${routeCoordinateText(point.lat)},${routeCoordinateText(point.lng)}`;
@@ -125,13 +127,13 @@ export function liveSuggestion(input: LiveInput): LiveSuggestion {
 }
 
 /** 建议块的标题：「建议顺序，可省 12.3 公里、18 分钟、2,200 JPY」/「……，价格不变」/ 当前顺序超长时「……按建议顺序约 X，可以在线下单」/「计算中」。 */
-export function suggestionTitle(live: Extract<LiveSuggestion, { visible: true }>, suggestion: SiteOrderSuggestion): string {
-  if (live.pending) return itineraryCopy("suggestPending");
-  if (live.tooLong) return itineraryCopy("suggestTooLong", { duration: durationText(suggestion.itinerary_route.total_minutes) });
-  const parts = [...(live.savedMeters > 0 ? [kmText(live.savedMeters)] : []), ...(live.savedMinutes > 0 ? [durationText(live.savedMinutes)] : [])];
+export function suggestionTitle(live: Extract<LiveSuggestion, { visible: true }>, suggestion: SiteOrderSuggestion, lang: GuestLang = "zh"): string {
+  if (live.pending) return itineraryCopy("suggestPending", {}, lang);
+  if (live.tooLong) return itineraryCopy("suggestTooLong", { duration: durationText(suggestion.itinerary_route.total_minutes, lang) }, lang);
+  const parts = [...(live.savedMeters > 0 ? [kmText(live.savedMeters, lang)] : []), ...(live.savedMinutes > 0 ? [durationText(live.savedMinutes, lang)] : [])];
   if (live.yen.kind === "saved") parts.push(moneyText(live.yen.amount));
-  const saved = parts.join("、");
-  return live.yen.kind === "same" ? itineraryCopy("suggestTitleSame", { saved }) : itineraryCopy("suggestTitle", { saved });
+  const saved = parts.join(itineraryDisplayCopy("listSeparator", lang));
+  return live.yen.kind === "same" ? itineraryCopy("suggestTitleSame", { saved }, lang) : itineraryCopy("suggestTitle", { saved }, lang);
 }
 
 /** 一种顺序写成一行：「1 新宿 → 2 横滨 → 3 箱根 → 4 新宿」 */

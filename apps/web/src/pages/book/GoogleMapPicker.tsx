@@ -10,8 +10,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../components/Button.tsx";
 import { Icon } from "../../components/Icon.tsx";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { roundLatLng } from "../../lib/lat-lng.ts";
 import type { LatLngValue } from "../../lib/lat-lng.ts";
+import { bookFormCopy } from "./book-form-texts.ts";
 
 export const MAPS_PICKER_SRC = "/maps/picker.html";
 /** 打开后多久还没出地图就算用不了（大陆网络下谷歌的脚本常常既不成功也不报错，只能靠超时） */
@@ -40,6 +42,7 @@ export function mapsPickerUrl(apiKey: string, center: LatLngValue, point: LatLng
 }
 
 export function GoogleMapPicker({ apiKey, center, point, word, onPick, onUnavailable }: GoogleMapPickerProps) {
+  const lang = useGuestLang();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const latest = useRef({ onPick, onUnavailable });
@@ -91,12 +94,12 @@ export function GoogleMapPicker({ apiKey, center, point, word, onPick, onUnavail
   return (
     <div className="site-map">
       <div className="site-map__frame">
-        <iframe ref={frameRef} className="site-map__canvas site-map__canvas--google" src={src} title={`地图：点一下选${word}位置，或拖动标记；也可以用方向键移动地图，再按地图下面的「选地图中间这个位置」`} referrerPolicy="strict-origin" />
-        {!ready && <p className="site-map__loading">地图加载中…</p>}
+        <iframe ref={frameRef} className="site-map__canvas site-map__canvas--google" src={src} title={bookFormCopy("mapTitle", lang, { word })} referrerPolicy="strict-origin" />
+        {!ready && <p className="site-map__loading">{bookFormCopy("mapLoading", lang)}</p>}
       </div>
       <Button size="lg" disabled={!ready} onClick={() => send({ type: "pick-center" })}>
         <Icon name="target" />
-        选地图中间这个位置
+        {bookFormCopy("mapPickCenter", lang)}
       </Button>
     </div>
   );

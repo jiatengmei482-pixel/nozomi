@@ -11,20 +11,20 @@
  *   「河口湖，须在 14:00 前到达，已锁定，不参与建议顺序，只能用上移 / 下移调整」；按当前顺序预计晚到时在这一行提示（只提示、不拦截）。
  */
 import type { CityCandidate } from "@nozomi/domain";
-import { ADDRESS_ONLY_HINT } from "../../../lib/booking-draft.ts";
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
 import { Button, IconButton } from "../../../components/Button.tsx";
 import { SelectField } from "../../../components/FormFields.tsx";
 import { Icon } from "../../../components/Icon.tsx";
 import { TextField } from "../../../components/TextField.tsx";
 import { draftArriveBy, lockedDescription, nextDayHint } from "../../../lib/arrive-by-display.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { itineraryCopy } from "../../../lib/itinerary-texts.ts";
+import { orderFormCopy } from "../../../lib/order-form-texts.ts";
 import { MAX_WAYPOINTS, STAY_OPTIONS, type WaypointDraft, type WaypointErrors, durationText, moveWaypoint, moveWaypointTo, newWaypoint } from "../../../lib/charter-itinerary.ts";
 import { waypointLimitText } from "../../../lib/itinerary-warnings.ts";
 import type { LatLngValue } from "../../../lib/lat-lng.ts";
 import { PlaceField } from "./PlaceField.tsx";
-
-const STAY_CHOICES = STAY_OPTIONS.map((minutes) => ({ value: String(minutes), label: durationText(minutes) }));
+import { bookPartsCopy } from "./book-parts-texts.ts";
 
 /** 触屏长按多久才开始拖（毫秒） */
 export const DRAG_HOLD_MS = 300;
@@ -44,18 +44,20 @@ export interface WaypointsFieldProps {
 }
 
 export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCenter, cities, startTime = "", late = {} }: WaypointsFieldProps) {
+  const lang = useGuestLang();
+  const stayChoices = STAY_OPTIONS.map((minutes) => ({ value: String(minutes), label: durationText(minutes, lang) }));
   const [announce, setAnnounce] = useState("");
   const listRef = useRef<HTMLOListElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
   const full = value.length >= MAX_WAYPOINTS;
-  const nameOf = (entry: WaypointDraft, index: number): string => entry.point?.name ?? `第 ${index + 1} 个经停点`;
+  const nameOf = (entry: WaypointDraft, index: number): string => entry.point?.name ?? bookPartsCopy("waypointNth", lang, { number: index + 1 });
 
   const move = (index: number, delta: -1 | 1): void => {
     const target = index + delta;
     const moved = value[index];
     if (moved === undefined || target < 0 || target >= value.length) return;
     onChange(moveWaypoint(value, index, delta));
-    setAnnounce(`${moved.point?.name ?? "这个经停点"} 现在排第 ${target + 1}，共 ${value.length} 个`);
+    setAnnounce(bookPartsCopy("waypointMoved", lang, { name: moved.point?.name ?? bookPartsCopy("thisWaypoint", lang), position: target + 1, count: value.length }));
     requestAnimationFrame(() => {
       const row = listRef.current?.querySelector<HTMLElement>(`[data-waypoint="${moved.key}"]`);
       const wanted = row?.querySelector<HTMLButtonElement>(delta === -1 ? '[data-move="up"]' : '[data-move="down"]');
@@ -67,7 +69,7 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
     const removed = value[index];
     if (removed === undefined) return;
     onChange(value.filter((entry) => entry.key !== removed.key));
-    setAnnounce(`已删除${removed.point === null ? `第 ${index + 1} 个经停点` : `经停点「${removed.point.name}」`}`);
+    setAnnounce(removed.point === null ? bookPartsCopy("waypointRemovedNth", lang, { number: index + 1 }) : bookPartsCopy("waypointRemovedNamed", lang, { name: removed.point.name }));
     requestAnimationFrame(() => {
       const rows = [...(listRef.current?.querySelectorAll<HTMLElement>("[data-waypoint]") ?? [])];
       const row = rows[Math.min(index, rows.length - 1)];
@@ -120,13 +122,13 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
     const moved = value[drag.from];
     if (moved === undefined || drag.from === drag.to) return;
     onChange(moveWaypointTo(value, drag.from, drag.to));
-    setAnnounce(`${moved.point?.name ?? "这个经停点"} 现在排第 ${drag.to + 1}，共 ${value.length} 个`);
+    setAnnounce(bookPartsCopy("waypointMoved", lang, { name: moved.point?.name ?? bookPartsCopy("thisWaypoint", lang), position: drag.to + 1, count: value.length }));
   };
 
   return (
     <fieldset className="field fieldset picked book-waypoints">
-      <legend className="field__label">经停点（选填）</legend>
-      <p className="field__hint">按顺序填想去的景点和每处大概停留多久，最多 {MAX_WAYPOINTS} 个；价格按经停点所在区域和行程总时长计算。{itineraryCopy("arriveByFieldHint")}</p>
+      <legend className="field__label">{bookPartsCopy("waypointsLegend", lang)}</legend>
+      <p className="field__hint">{bookPartsCopy("twoSentences", lang, { first: bookPartsCopy("waypointsHint", lang, { max: MAX_WAYPOINTS }), second: itineraryCopy("arriveByFieldHint", {}, lang) })}</p>
       {value.length > 0 && (
         <ol className="picked__list" ref={listRef}>
           {value.map((entry, index) => {
@@ -135,7 +137,7 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
             const arriveBy = draftArriveBy(entry.arriveBy, startTime);
             const lockedId = `${entry.key}-locked`;
             const describedBy = arriveBy === null ? undefined : lockedId;
-            const nextDay = nextDayHint(entry.arriveBy, startTime);
+            const nextDay = nextDayHint(entry.arriveBy, startTime, lang);
             return (
               <li
                 key={entry.key}
@@ -153,26 +155,26 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
                 </span>
                 <div className="picked__main book-waypoint__fields">
                   <PlaceField
-                    label={`经停点 ${index + 1}`}
+                    label={bookPartsCopy("waypointLabel", lang, { number: index + 1 })}
                     value={entry.point}
                     onChange={(point) => update(entry.key, { point })}
                     {...(rowErrors.point !== undefined ? { error: rowErrors.point } : {})}
-                    hint={ADDRESS_ONLY_HINT}
+                    hint={orderFormCopy("addressOnly", lang)}
                     mapsKey={mapsKey}
                     mapCenter={entry.point ?? mapCenter}
                     cities={cities}
                   />
                   <SelectField
-                    label={`经停点 ${index + 1} 停留时长`}
+                    label={bookPartsCopy("stayLabel", lang, { number: index + 1 })}
                     required
-                    placeholder="停留多久"
+                    placeholder={bookPartsCopy("stayPlaceholder", lang)}
                     value={entry.stay}
-                    options={STAY_CHOICES}
+                    options={stayChoices}
                     errors={rowErrors.stay !== undefined ? [rowErrors.stay] : []}
                     onChange={(stay) => update(entry.key, { stay })}
                   />
                   <TextField
-                    label={itineraryCopy("arriveByLabel", { number: index + 1 })}
+                    label={itineraryCopy("arriveByLabel", { number: index + 1 }, lang)}
                     type="time"
                     className="book-waypoint__arrive"
                     value={entry.arriveBy ?? ""}
@@ -192,17 +194,17 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
                       <Icon name="menu" />
                     </span>
                   ) : (
-                    <span className="picked__lock" aria-hidden="true" data-locked="" title={itineraryCopy("arriveByLockedIcon")}>
+                    <span className="picked__lock" aria-hidden="true" data-locked="" title={itineraryCopy("arriveByLockedIcon", {}, lang)}>
                       <Icon name="lock" />
                     </span>
                   )}
-                  <IconButton icon="arrow-up" label={`把 ${name} 上移`} data-move="up" aria-describedby={describedBy} disabled={index === 0} onClick={() => move(index, -1)} />
-                  <IconButton icon="arrow-down" label={`把 ${name} 下移`} data-move="down" aria-describedby={describedBy} disabled={index === value.length - 1} onClick={() => move(index, 1)} />
-                  <IconButton icon="x" label={`删除 ${name}`} data-remove="" aria-describedby={describedBy} onClick={() => remove(index)} />
+                  <IconButton icon="arrow-up" label={bookPartsCopy("moveUp", lang, { name })} data-move="up" aria-describedby={describedBy} disabled={index === 0} onClick={() => move(index, -1)} />
+                  <IconButton icon="arrow-down" label={bookPartsCopy("moveDown", lang, { name })} data-move="down" aria-describedby={describedBy} disabled={index === value.length - 1} onClick={() => move(index, 1)} />
+                  <IconButton icon="x" label={bookPartsCopy("remove", lang, { name })} data-remove="" aria-describedby={describedBy} onClick={() => remove(index)} />
                 </span>
                 {arriveBy !== null && (
                   <span className="visually-hidden" id={lockedId}>
-                    {lockedDescription(name, arriveBy)}
+                    {lockedDescription(name, arriveBy, lang)}
                   </span>
                 )}
               </li>
@@ -213,9 +215,9 @@ export function WaypointsField({ value, onChange, errors, mapsKey = null, mapCen
       <div className="book-waypoints__add">
         <Button size="sm" ref={addRef} disabled={full} onClick={add}>
           <Icon name="plus" />
-          添加经停点
+          {bookPartsCopy("addWaypoint", lang)}
         </Button>
-        {full && <span className="field__hint">{waypointLimitText()}</span>}
+        {full && <span className="field__hint">{waypointLimitText(lang)}</span>}
       </div>
       <p className="visually-hidden" role="status">
         {announce}

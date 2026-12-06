@@ -4,10 +4,13 @@
  */
 import { type FlightKind, type FreeWait, isFlightArrival, lockArrivalFreeWait, relockAllowed } from "@nozomi/domain";
 import type { FreeWaitBasis } from "../api/dispatch.ts";
+import { bookDisplayCopy } from "./book-display-texts.ts";
+import type { GuestLang } from "./guest-lang.ts";
 
 /**
  * 这一块新加的页面文字，按键集中在这里（业主 2026-11-15，M11-01：新功能先只做中文，文字走键、不写死在组件里）。
  * 等 M11-01 的多语言框架上线后整张表搬过去；日文、英文以后再补。
+ * 客人在预订页看到的航班类型那一栏（`flightKindLegend`、`flightKindHint`、`flightKindOption`）已按界面语言放进 `book-display-texts.ts`（M11-04），用 `flightKindCopy` 取。
  */
 export const FREE_WAIT_TEXTS = {
   minutes: (minutes: number | null): string => (minutes === null ? "不限时" : `${minutes} 分钟`),
@@ -21,15 +24,20 @@ export const FREE_WAIT_TEXTS = {
   basisFixed: (base: string): string => `；机场接机按平台统一标准，${base}不适用`,
   baseNotSet: "商品没设",
   baseSet: (minutes: number): string => `商品设 ${minutes} 分钟`,
-  flightKindLegend: "航班类型",
-  flightKindHint: "按航班定免费等待：国际航班等得更久",
+  flightKindLegend: bookDisplayCopy("flightKindLegend", "zh"),
+  flightKindHint: bookDisplayCopy("flightKindHint", "zh"),
   flightKindDispatched: "已派车，免费等待不再变化",
-  flightKindOption: (minutes: number): string => `落地后免费等待 ${minutes} 分钟`,
+  flightKindOption: (minutes: number): string => bookDisplayCopy("flightKindOption", "zh", { minutes }),
   airportFixedValue: "国际航班 90 分钟、国内航班 60 分钟",
   airportFixedTag: "平台统一 · 不能修改",
   airportFixedHint: (onPlatform: boolean): string => `机场接机的免费等待按客人的航班由平台统一定（所有机场、所有供应商相同），从航班落地起算${onPlatform ? "；供应商以前在这里设的分钟数不再用于机场接机。" : "，这里不用设置；以前设的分钟数不再用于机场接机。"}`,
   p2pFlightHint: "如 NH211。清空表示不是从机场接人，免费等待回到商品的设置",
 } as const;
+
+/** 预订页航班类型那一栏（客人看），按界面语言 */
+export function flightKindCopy(key: "flightKindLegend" | "flightKindHint" | "flightKindOption", lang: GuestLang = "zh", params: Readonly<Record<string, string | number>> = {}): string {
+  return bookDisplayCopy(key, lang, params);
+}
 
 interface ArrivalOrderShape {
   status: string;
