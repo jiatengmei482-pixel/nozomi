@@ -442,7 +442,7 @@ export const ORDER_SECTIONS_TEXTS: LangTexts<OrderSectionsTextKey> = {
     bookerEmail: "ご予約者のメールアドレス",
     riderEmail: "ご乗車の方のメールアドレス",
     riderPhoneWhatsapp: "ご乗車の方の電話番号 / WhatsApp",
-    signName: "ネームボードのお名前",
+    signName: "ネームボードに表示するお名前",
     notes: "備考",
     total: "合計金額",
     distance: "距離",

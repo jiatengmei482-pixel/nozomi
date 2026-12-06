@@ -701,7 +701,7 @@ orderSections,apps/web/src/pages/book/order-sections-texts.ts,riderPhone,乘车�
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,bookerEmail,预订人邮箱,ご予約者のメールアドレス,Booker's email
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,riderEmail,乘车人邮箱,ご乗車の方のメールアドレス,Passenger's email
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,riderPhoneWhatsapp,乘车人电话 / WhatsApp,ご乗車の方の電話番号 / WhatsApp,Passenger's phone / WhatsApp
-orderSections,apps/web/src/pages/book/order-sections-texts.ts,signName,举牌姓名,ネームボードのお名前,Name on the sign
+orderSections,apps/web/src/pages/book/order-sections-texts.ts,signName,举牌姓名,ネームボードに表示するお名前,Name on the sign
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,notes,备注,備考,Notes
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,total,总价,合計金額,Total
 orderSections,apps/web/src/pages/book/order-sections-texts.ts,distance,公里数,距離,Distance
