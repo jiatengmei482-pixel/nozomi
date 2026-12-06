@@ -98,9 +98,9 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
   const canMap = mapsKey !== null && !mapUnavailable;
   const session = useRef(newSessionToken());
   const round = useRef(0);
-  /** 最新的字段值：地图选点的反查回来时，看字段是不是还是那次选点（M8-42） */
   /** 页面语言：地址提示、取坐标、地图选点反查都带上（M11-06） */
   const lang = useGuestLang();
+  /** 最新的字段值：地图选点的反查回来时，看字段是不是还是那次选点（M8-42） */
   const latestValue = useRef(value);
   latestValue.current = value;
   const change = (next: TripPoint | null): void => {
