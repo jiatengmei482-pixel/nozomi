@@ -143,7 +143,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,vehiclesTitle,选择车�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,back,上一步,戻る,Back
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextContact,下一步：填写乘客信息,次へ：乗客情報を入力,Next: Enter passenger details
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,flightNo,航班号,便名,Flight number
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signNameOptional,举牌姓名（选填）,ネームボードの名前（任意）,Name on sign (optional)
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signNameOptional,举牌姓名（选填）,ネームボードに表示するお名前（任意）,Name on sign (optional)
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signNameHint,司机在到达口举的牌子上写的名字，如 ZHANG SAN,到着口でドライバーが掲げるボードに書く名前です（例：ZHANG SAN）,"The name the driver shows on the sign at arrivals, e.g. ZHANG SAN"
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextReview,下一步：核对订单,次へ：ご予約内容の確認,Next: Review your order
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,waypoints,经停点,経由地,Stops
@@ -162,7 +162,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,freeWait,免费等待,�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,freeWaitUnlimited,不限时,時間制限なし,No time limit
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,freeWaitMinutes,航班落地后 {minutes} 分钟,便の到着後 {minutes} 分,{minutes} minutes after landing
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,riderPhone,乘车人电话 / WhatsApp,ご乗車の方の電話 / WhatsApp,Passenger phone / WhatsApp
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signName,举牌姓名,ネームボードの名前,Name on sign
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signName,举牌姓名,ネームボードに表示するお名前,Name on sign
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notes,给司机的备注,ドライバーへの備考,Notes for the driver
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,vehiclePriceTitle,车型和价格,車種と料金,Vehicle and price
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,recalculating,正在重新计算…,再計算しています…,Recalculating…
