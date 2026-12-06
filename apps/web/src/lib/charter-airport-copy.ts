@@ -140,7 +140,7 @@ export const CHARTER_AIRPORT_TEXTS: LangTexts<CharterAirportCopyKey> = {
     "book.charter.terminalFromName": "選んだ地点の名前からターミナルを入力しました。違う場合は変更してください",
     "book.charter.quickExit": "別の地点を入力する",
     "book.notes.flightHint": "ドライバーに便名を伝えたい場合は、ここに入力してください",
-    "book.charter.airportTimingHint": "貸切は予約した乗車時刻から計時が始まり、無料待機はありません。乗車時刻は便の到着から 60〜90 分後をおすすめします（国内線は約 60 分、国際線は約 90 分。入国手続きと荷物の受け取りの時間を見込んでいます）。遅延のおそれがある場合は余裕を持たせるか、ご注文前にカスタマーサポートへご連絡ください",
+    "book.charter.airportTimingHint": "貸切は予約した乗車時刻から計時が始まり、無料待機はありません。乗車時刻は便の到着から 60〜90 分後をおすすめします（国内線は約 60 分、国際線は約 90 分。入国手続きと荷物の受け取りの時間を見込んでいます）。遅延のおそれがある場合は余裕を持たせるか、ご予約前にカスタマーサポートへご連絡ください",
   },
   en: {
     "charter.scenario.airportStart": "{airport} pickup + {hours}-hour charter",

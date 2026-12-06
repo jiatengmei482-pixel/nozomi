@@ -7,31 +7,31 @@ embed,apps/web/src/pages/embed/embed-texts.ts,failed,预订内容暂时无法加
 embed,apps/web/src/pages/embed/embed-texts.ts,topLevel,请在合作网站上预订，或到 NOZOMI 主站预订。,提携サイト、または NOZOMI 本サイトでご予約ください。,Please book on our partner's site or on the NOZOMI site.
 embed,apps/web/src/pages/embed/embed-texts.ts,goToSite,到 NOZOMI 主站预订,NOZOMI 本サイトで予約,Book on the NOZOMI site
 embed,apps/web/src/pages/embed/embed-texts.ts,badAddress,预订页的地址不完整，请回到合作网站重新打开。,予約ページのアドレスが不完全です。提携サイトからもう一度開いてください。,This booking page address is incomplete. Please open it again from our partner's site.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderPlaced,订单已提交，还没有付款。,ご注文を受け付けました。お支払いはまだです。,Your order has been placed but not paid yet.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderPending,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,下のフォームにカード情報を入力してお支払いください。30 分以内にお支払いがない場合、ご注文は自動でキャンセルされます。,Please pay by card in the form below. Unpaid orders are cancelled after 30 minutes.
-embed,apps/web/src/pages/embed/embed-texts.ts,payInNewWindow,在新窗口打开订单页付款,新しいウィンドウで注文ページを開いて支払う,Open the order page in a new window to pay
+embed,apps/web/src/pages/embed/embed-texts.ts,orderPlaced,订单已提交，还没有付款。,ご予約を受け付けました。お支払いはまだです。,Your order has been placed but not paid yet.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderPending,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,下のフォームにカード情報を入力してお支払いください。30 分以内にお支払いがない場合、ご予約は自動でキャンセルされます。,Please pay by card in the form below. Unpaid orders are cancelled after 30 minutes.
+embed,apps/web/src/pages/embed/embed-texts.ts,payInNewWindow,在新窗口打开订单页付款,新しいウィンドウで予約ページを開いて支払う,Open the order page in a new window to pay
 embed,apps/web/src/pages/embed/embed-texts.ts,payHint,付款表单打不开时，可以,お支払いフォームが表示されない場合は：,If the payment form does not load:
 embed,apps/web/src/pages/embed/embed-texts.ts,payLoadFailed,付款组件加载失败，请检查网络后重试。,お支払いフォームを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。,The payment form could not be loaded. Please check your connection and try again.
-embed,apps/web/src/pages/embed/embed-texts.ts,openOrder,在新窗口打开订单页,新しいウィンドウで注文ページを開く,Open the order page in a new window
-embed,apps/web/src/pages/embed/embed-texts.ts,manageNote,取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。,キャンセル・変更は新しいウィンドウで注文ページを開いて行ってください。注文ページのリンクはメールでもお送りします。,"To cancel or change the order, open the order page in a new window. We also email you the link."
-embed,apps/web/src/pages/embed/embed-texts.ts,paid,付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。,お支払いを受け付けました。ご注文が確定するとメールでお知らせします。配車後は注文ページでドライバーと車両をご確認いただけます。,Your payment has been submitted. We'll email you once the order is confirmed; driver and vehicle details appear on the order page after dispatch.
-embed,apps/web/src/pages/embed/embed-texts.ts,cancelled,这张订单已取消。,このご注文はキャンセルされました。,This order has been cancelled.
-embed,apps/web/src/pages/embed/embed-texts.ts,orderMissing,这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。,先ほどのご注文をここで表示できません。メールのリンク、または本サイトの「注文照会」からご確認ください。,"We can't show that order here any more. Please use the link in your email, or look it up on our site."
-embed,apps/web/src/pages/embed/embed-texts.ts,lookup,到主站查订单,本サイトで注文を照会,Look up your order
-embed,apps/web/src/pages/embed/embed-texts.ts,orderFailed,订单暂时无法加载，请稍后重试。,ご注文を読み込めませんでした。しばらくしてからもう一度お試しください。,We can't load your order right now. Please try again later.
+embed,apps/web/src/pages/embed/embed-texts.ts,openOrder,在新窗口打开订单页,新しいウィンドウで予約ページを開く,Open the order page in a new window
+embed,apps/web/src/pages/embed/embed-texts.ts,manageNote,取消、修改订单请在新窗口打开订单页操作。订单链接也会发到您的邮箱。,キャンセル・変更は新しいウィンドウで予約ページを開いて行ってください。予約ページのリンクはメールでもお送りします。,"To cancel or change the order, open the order page in a new window. We also email you the link."
+embed,apps/web/src/pages/embed/embed-texts.ts,paid,付款已提交。订单确认后会发邮件通知您，派车后可以在订单页看到司机和车辆。,お支払いを受け付けました。ご予約が確定するとメールでお知らせします。配車後は予約ページでドライバーと車両をご確認いただけます。,Your payment has been submitted. We'll email you once the order is confirmed; driver and vehicle details appear on the order page after dispatch.
+embed,apps/web/src/pages/embed/embed-texts.ts,cancelled,这张订单已取消。,このご予約はキャンセルされました。,This order has been cancelled.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderMissing,这里找不到刚才的订单了。请用邮件里的链接，或到主站「查订单」找回。,先ほどのご予約をここで表示できません。メールのリンク、または本サイトの「予約の確認」からご確認ください。,"We can't show that order here any more. Please use the link in your email, or look it up on our site."
+embed,apps/web/src/pages/embed/embed-texts.ts,lookup,到主站查订单,本サイトで予約を確認,Look up your order
+embed,apps/web/src/pages/embed/embed-texts.ts,orderFailed,订单暂时无法加载，请稍后重试。,ご予約を読み込めませんでした。しばらくしてからもう一度お試しください。,We can't load your order right now. Please try again later.
 embed,apps/web/src/pages/embed/embed-texts.ts,retry,重试,再試行,Retry
-embed,apps/web/src/pages/embed/embed-texts.ts,orderNo,订单号,注文番号,Order no.
+embed,apps/web/src/pages/embed/embed-texts.ts,orderNo,订单号,予約番号,Order no.
 siteLayout,apps/web/src/lib/site-layout-texts.ts,brandService,用车,配車,Rides
 siteLayout,apps/web/src/lib/site-layout-texts.ts,navLabel,官网,サイトメニュー,Site menu
 siteLayout,apps/web/src/lib/site-layout-texts.ts,navBook,预订用车,配車を予約,Book a ride
-siteLayout,apps/web/src/lib/site-layout-texts.ts,navOrder,查订单,注文照会,Look up your order
+siteLayout,apps/web/src/lib/site-layout-texts.ts,navOrder,查订单,予約の確認,Look up your order
 siteLayout,apps/web/src/lib/site-layout-texts.ts,legalLabel,法律文案,法的表示,Legal
 siteLayout,apps/web/src/lib/site-layout-texts.ts,crashTitle,页面出了点问题,ページに問題が発生しました,Something went wrong on this page
-siteLayout,apps/web/src/lib/site-layout-texts.ts,crashDescription,请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。,再読み込みしてもう一度お試しください。ご注文には影響ありません。「注文照会」からいつでもご確認いただけます。,Please refresh and try again. Your order is not affected; you can always find it under “Look up your order”.
+siteLayout,apps/web/src/lib/site-layout-texts.ts,crashDescription,请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。,再読み込みしてもう一度お試しください。ご予約には影響ありません。「予約の確認」からいつでもご確認いただけます。,Please refresh and try again. Your order is not affected; you can always find it under “Look up your order”.
 siteLayout,apps/web/src/lib/site-layout-texts.ts,crashReload,刷新页面,再読み込み,Refresh page
 siteLayout,apps/web/src/lib/site-layout-texts.ts,actionOpenPage,打开页面,ページを開く,open the page
 siteLayout,apps/web/src/lib/site-layout-texts.ts,siteNotOpen,官网暂未开放预订，请稍后再来。,現在、本サイトでの予約受付を停止しています。しばらくしてからもう一度お越しください。,Online booking is not open yet. Please come back later.
-siteLayout,apps/web/src/lib/site-layout-texts.ts,orderLinkInvalid,订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。,注文ページのリンクが無効か、有効期限が切れています。「注文照会」で注文番号とご注文時のメールアドレスを入力すると、新しいリンクをメールでお送りします。,This order link is invalid or has expired. Enter your order no. and booking email under “Look up your order” and we'll email you a new link.
+siteLayout,apps/web/src/lib/site-layout-texts.ts,orderLinkInvalid,订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。,予約ページのリンクが無効か、有効期限が切れています。「予約の確認」で予約番号とご予約時のメールアドレスを入力すると、新しいリンクをメールでお送りします。,This order link is invalid or has expired. Enter your order no. and booking email under “Look up your order” and we'll email you a new link.
 siteLayout,apps/web/src/lib/site-layout-texts.ts,throttledSeconds,操作太频繁了，请 {seconds} 秒后再试。,操作が多すぎます。{seconds} 秒後にもう一度お試しください。,Too many attempts. Please try again in {seconds} seconds.
 siteLayout,apps/web/src/lib/site-layout-texts.ts,throttledMinutes,操作太频繁了，请 {minutes} 分钟后再试。,操作が多すぎます。{minutes} 分後にもう一度お試しください。,Too many attempts. Please try again in {minutes} minutes.
 siteLayout,apps/web/src/lib/site-layout-texts.ts,throttled,操作太频繁了，请稍后再试。,操作が多すぎます。しばらくしてからもう一度お試しください。,Too many attempts. Please try again later.
@@ -54,8 +54,8 @@ guestUi,apps/web/src/lib/guest-ui-texts.ts,themeDark,暗色,ダーク,Dark
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripPickup,接机,空港お迎え,Airport pickup
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripDropoff,送机,空港お送り,Airport drop-off
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripPointToPoint,点对点,地点間送迎,Point-to-point
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointPickup,上车地点,乗車地,Pickup location
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointDropoff,下车地点,降車地,Drop-off location
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointPickup,上车地点,乗車場所,Pickup location
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointDropoff,下车地点,降車場所,Drop-off location
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointFrom,出发地,出発地,Origin
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pointTo,目的地,目的地,Destination
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,linkCode,「{code}」,「{code}」,"""{code}"""
@@ -63,10 +63,10 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,listSeparator,、,、,",
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,andSeparator,和,と, and 
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,linkMissing,链接里的地点{codes}没有找到，请在下面重新选择{which}。,リンクの地点{codes}が見つかりませんでした。下で{which}を選び直してください。,We couldn't find the place {codes} from the link. Please choose again below: {which}.
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,linkFailed,链接里的地点{codes}暂时无法读取，请稍后刷新页面，或在下面直接选择。,リンクの地点{codes}を読み込めませんでした。しばらくしてからページを再読み込みするか、下で直接選んでください。,"We couldn't load the place {codes} from the link right now. Please refresh the page later, or choose below."
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errFromCharter,请从候选里选上车地点,候補から乗車地を選んでください,Choose a pickup location from the suggestions
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errFromCharter,请从候选里选上车地点,候補から乗車場所を選んでください,Choose a pickup location from the suggestions
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errFrom,请从候选里选出发地,候補から出発地を選んでください,Choose an origin from the suggestions
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,noOnlineQuote,这个地址暂时没有在线报价，请联系客服,この住所はまだオンライン見積もりに対応していません。カスタマーサポートにお問い合わせください,Online pricing isn't available for this address yet. Please contact customer support
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errToCharter,请选择下车地点,降車地を選んでください,Choose a drop-off location
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errToCharter,请选择下车地点,降車場所を選んでください,Choose a drop-off location
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errTo,请从候选里选目的地,候補から目的地を選んでください,Choose a destination from the suggestions
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errPackageHours,请选择包车时长,貸切時間を選んでください,Choose a charter duration
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,errWaypoints,请把经停点填完整,経由地をすべて入力してください,Complete all stops
@@ -77,7 +77,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionReadCities,读取�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionReadCharterHours,读取包车时长,貸切時間の読み込み,load charter durations
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionQuote,查询价格,料金の照会,check prices
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionAddons,计算附加服务,オプション料金の計算,price the extras
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionSubmitOrder,提交订单,ご注文の送信,submit your order
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,actionSubmitOrder,提交订单,ご予約の送信,submit your order
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,waypointNth,第 {n} 个经停点,{n} 番目の経由地,Stop {n}
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notesTooLong,备注最多 {max} 个字，请删短一些。,備考は {max} 文字以内で入力してください。,Notes can be up to {max} characters. Please shorten them.
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notesFlightTooLong,航班号和备注加起来最多 {max} 个字，请删短一些。,便名と備考は合わせて {max} 文字以内で入力してください。,Flight number and notes together can be up to {max} characters. Please shorten them.
@@ -87,14 +87,14 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,fixFields,有几项没�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,chooseVehicleFirst,请先选择车型。,先に車種を選んでください。,Choose a vehicle first.
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,addonUnavailable,这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。,この車種には、選んだオプションを現在追加できません。オプションを減らすか、別の車種を選んでください。,This vehicle can't take the selected extras right now. Remove some extras or choose another vehicle.
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,stillPricing,价格还在计算，请稍等再点「去付款」。,料金を計算中です。少し待ってから「お支払いへ」を押してください。,"The price is still being calculated. Please wait a moment, then select ""Go to payment""."
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,consentError,需要同意保存支付方式才能下单,ご注文には、お支払い方法の保存への同意が必要です,You need to agree to save your payment method to place the order
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,consentError,需要同意保存支付方式才能下单,ご予約には、お支払い方法の保存への同意が必要です,You need to agree to save your payment method to place the order
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,consentNotice,请先勾选同意保存银行卡，再点「去付款」。,カードの保存に同意するにチェックを入れてから、「お支払いへ」を押してください。,"Tick the box to agree to save your card, then select ""Go to payment""."
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,submitFailedRetrySafe,{failure}再点一次「去付款」不会重复下单。,{failure}もう一度「お支払いへ」を押しても、注文が重複することはありません。,"{failure} Selecting ""Go to payment"" again won't place a duplicate order."
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,submitFailedRetrySafe,{failure}再点一次「去付款」不会重复下单。,{failure}もう一度「お支払いへ」を押しても、予約が重複することはありません。,"{failure} Selecting ""Go to payment"" again won't place a duplicate order."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,loadingPage,正在打开预订页,予約ページを開いています,Opening the booking page
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pageFailed,页面没有打开,ページを開けませんでした,The page couldn't be opened
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,retry,重试,再試行,Try again
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notOpenTitle,暂未开放预订,予約受付はまだ始まっていません,Booking isn't open yet
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notOpenBody,官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。,公式サイトのオンライン予約はまだ始まっていません。しばらくしてから再度お越しください。すでにご注文済みの方は、上の「注文照会」からご注文を確認できます。,"Online booking isn't open yet. Please come back later. If you've already booked, use ""Look up your order"" above to view it."
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,notOpenBody,官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。,公式サイトのオンライン予約はまだ始まっていません。しばらくしてから再度お越しください。すでにご予約済みの方は、上の「予約の確認」からご予約を確認できます。,"Online booking isn't open yet. Please come back later. If you've already booked, use ""Look up your order"" above to view it."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,citiesFailed,城市列表加载失败，请刷新重试,都市一覧を読み込めませんでした。再読み込みしてもう一度お試しください,Couldn't load the city list. Please refresh and try again
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,noCitiesTitle,暂时没有可预订的城市,予約できる都市はまだありません,No cities available for booking yet
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,noCitiesBody,现在还没有可以在线预订用车的城市，请稍后再来。,オンラインで配車を予約できる都市はまだありません。しばらくしてから再度お越しください。,There are no cities available for online booking yet. Please come back later.
@@ -112,8 +112,8 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,stepCurrent,第 {number}
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,stepTodo,第 {number} 步：{name},ステップ {number}：{name},Step {number}: {name}
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripTitle,您的行程,ご旅程,Your trip
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,tripType,用车类型,ご利用の種類,Ride type
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,dropoffHint,包车结束时在哪里下车，价格按上车和下车地点算。,貸切の終了時に降車する場所です。料金は乗車地と降車地で計算します。,Where the charter ends. The price is based on the pickup and drop-off locations.
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,legacyDropoffInfo,请选择下车地点，包车现在按上车和下车地点报价。,降車地を選んでください。貸切の料金は乗車地と降車地でお見積もりします。,Choose a drop-off location. Charter prices are now based on the pickup and drop-off locations.
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,dropoffHint,包车结束时在哪里下车，价格按上车和下车地点算。,貸切の終了時に降車する場所です。料金は乗車場所と降車場所で計算します。,Where the charter ends. The price is based on the pickup and drop-off locations.
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,legacyDropoffInfo,请选择下车地点，包车现在按上车和下车地点报价。,降車場所を選んでください。貸切の料金は乗車場所と降車場所でお見積もりします。,Choose a drop-off location. Charter prices are now based on the pickup and drop-off locations.
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,noPackages,这段行程的包车还没有可以在线预订的套餐，请联系客服,この旅程でオンライン予約できる貸切プランはまだありません。カスタマーサポートにお問い合わせください,No charter package for this trip can be booked online yet. Please contact customer support
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,packageHours,包车时长,貸切時間,Charter duration
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,manualHoursPlaceholder,请选择大概的时长,おおよその時間を選んでください,Choose an approximate duration
@@ -123,7 +123,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,itineraryAutoTitle,包�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,itineraryAutoBody,有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。,経由地がある場合は、各区間の走行時間と滞在時間から合計時間を計算し、合うプランを自動で選びます。,"With stops, we add up the driving and stay time of each leg and pick a suitable package automatically."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,upgradeHint,想多留些时间可以选更长的套餐；不能选比预计用时短的,余裕を持たせたい場合は長いプランを選べます。予想所要時間より短いプランは選べません,Choose a longer package if you want more time. You can't choose one shorter than the estimated time
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,packagesFailed,包车时长加载失败，请刷新重试,貸切時間を読み込めませんでした。再読み込みしてもう一度お試しください,Couldn't load charter durations. Please refresh and try again
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pickEndsFirst,先选上车、下车地点,先に乗車地と降車地を選んでください,Choose pickup and drop-off locations first
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,pickEndsFirst,先选上车、下车地点,先に乗車場所と降車場所を選んでください,Choose pickup and drop-off locations first
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,chooseHours,请选择时长,時間を選んでください,Choose a duration
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,loadingShort,正在读取,読み込み中,Loading
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,overageHint,超出套餐的时长和公里服务后按实际收取,プランを超えた時間と距離は、ご利用後に実績で精算します,Time and distance beyond the package are charged at actual usage after the ride
@@ -131,7 +131,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,dateLabel,日期（当�
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,localTimeHint,{city}的当地时间,{city}の現地時間,Local time in {city}
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextVehicles,下一步：选择车型,次へ：車種を選ぶ,Next: Choose a vehicle
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,changeToHours,改选 {hours} 小时,{hours} 時間に変更,Change to {hours} hours
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,vehiclesEmptyCharter,选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。,乗車地、降車地、貸切時間、日付と時刻を選ぶと、ご利用いただける車種と料金がここに表示されます。,"Once you choose the pickup and drop-off locations, charter duration, date and time, available vehicles and prices will appear here."
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,vehiclesEmptyCharter,选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。,乗車場所、降車場所、貸切時間、日付と時刻を選ぶと、ご利用いただける車種と料金がここに表示されます。,"Once you choose the pickup and drop-off locations, charter duration, date and time, available vehicles and prices will appear here."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,vehiclesEmpty,填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。,出発地、目的地、日付と時刻を入力すると、ご利用いただける車種と確定料金がここに表示されます。,"Once you fill in the origin, destination, date and time, available vehicles and fixed prices will appear here."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,quoting,正在查询价格,料金を照会しています,Checking prices
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,noOnlineTitle,没有在线报价,オンライン見積もりがありません,No online price
@@ -145,7 +145,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextContact,下一步：
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,flightNo,航班号,便名,Flight number
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signNameOptional,举牌姓名（选填）,ネームボードの名前（任意）,Name on sign (optional)
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,signNameHint,司机在到达口举的牌子上写的名字，如 ZHANG SAN,到着口でドライバーが掲げるボードに書く名前です（例：ZHANG SAN）,"The name the driver shows on the sign at arrivals, e.g. ZHANG SAN"
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextReview,下一步：核对订单,次へ：ご注文の確認,Next: Review your order
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,nextReview,下一步：核对订单,次へ：ご予約内容の確認,Next: Review your order
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,waypoints,经停点,経由地,Stops
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,stopLine,{number} {name}（停留 {stay}）,{number} {name}（滞在 {stay}）,{number} {name} (stay {stay})
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,stopLineDeadline,{number} {name}（停留 {stay}，{deadline}）,{number} {name}（滞在 {stay}、{deadline}）,"{number} {name} (stay {stay}, {deadline})"
@@ -173,7 +173,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,edit,修改,変更,Edit
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,editTrip,修改行程,旅程を変更,Edit trip
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,editVehicle,修改车型和价格,車種と料金を変更,Edit vehicle and price
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,editPassenger,修改乘客信息,乗客情報を変更,Edit passenger details
-bookPage,apps/web/src/pages/book/new/book-page-texts.ts,reviewTitle,核对订单,ご注文の確認,Review your order
+bookPage,apps/web/src/pages/book/new/book-page-texts.ts,reviewTitle,核对订单,ご予約内容の確認,Review your order
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,reviewRequoting,正在重新查询价格…,料金を再照会しています…,Checking the price again…
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,reviewNoQuote,选的车型现在无法在线报价，请点「修改」重新选择车型。,選んだ車種は現在オンラインで見積もりできません。「変更」を押して車種を選び直してください。,"The vehicle you chose can't be priced online right now. Select ""Edit"" to choose another vehicle."
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,legalLabel,法律文案,規約・ポリシー,Legal
@@ -194,7 +194,7 @@ bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,total,合计,合計,To
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,recalculating,正在重新计算…,再計算しています…,Recalculating…
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,addonsUnavailable,这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。,この車種では選択したオプションを現在追加できません。オプションを減らすか、別の車種をお選びください。,The selected extras aren't available for this vehicle right now. Please remove some extras or choose another vehicle.
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,fxCurrency,参考币种,参考通貨,Reference currency
-bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,fxHint,只影响参考价，实际按订单币种付款,参考料金の表示のみに使います。お支払いはご注文の通貨で行います,Only changes the reference price; you pay in the order currency
+bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,fxHint,只影响参考价，实际按订单币种付款,参考料金の表示のみに使います。お支払いはご予約の通貨で行います,Only changes the reference price; you pay in the order currency
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,requote,重新查询价格,料金を再検索,Check prices again
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,submitting,正在提交,送信しています,Submitting
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,goPay,去付款 →,お支払いへ →,Go to payment →
@@ -269,7 +269,7 @@ placeField,apps/web/src/pages/book/new/place-field-texts.ts,loading,正在查找
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,results,找到 {count} 个地点，用 ↑↓ 选择、回车确认。,{count} 件の地点が見つかりました。↑↓ で選び、Enter で確定します。,{count} places found. Use ↑↓ to choose and Enter to confirm.
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,empty,没有找到。请换个说法（如酒店的英文名、地址）。,見つかりませんでした。別の言い方（ホテルの英語名、住所など）でお試しください。,No results. Try different words (such as the hotel's English name or the address).
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,listLabel,{label}的候选,{label}の候補,Suggestions for {label}
-placeField,apps/web/src/pages/book/new/place-field-texts.ts,mapUnavailable,地图加载不出来（可能是网络原因）。请用上面的搜索找到地址；门牌、楼层等可以写在下单时的「给司机的备注」里。,地図を読み込めませんでした（通信状況による可能性があります）。上の検索で住所を探してください。番地や階数などは、ご注文時の「ドライバーへの備考」に書けます。,"The map couldn't load (possibly a network issue). Please find the address with the search above; you can add the building number, floor and so on in “Notes for the driver” when you order."
+placeField,apps/web/src/pages/book/new/place-field-texts.ts,mapUnavailable,地图加载不出来（可能是网络原因）。请用上面的搜索找到地址；门牌、楼层等可以写在下单时的「给司机的备注」里。,地図を読み込めませんでした（通信状況による可能性があります）。上の検索で住所を探してください。番地や階数などは、ご予約時の「ドライバーへの備考」に書けます。,"The map couldn't load (possibly a network issue). Please find the address with the search above; you can add the building number, floor and so on in “Notes for the driver” when you order."
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,mapGroup,{label}的地图,{label}の地図,Map for {label}
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,mapClose,收起地图,地図を閉じる,Hide map
 placeField,apps/web/src/pages/book/new/place-field-texts.ts,mapOpen,在地图上选点,地図で地点を選ぶ,Pick on the map
@@ -305,8 +305,8 @@ bookDisplay,apps/web/src/lib/book-display-texts.ts,newCapacity,人数或行李�
 bookDisplay,apps/web/src/lib/book-display-texts.ts,newNoOnline,这个地址暂时没有在线报价，请联系客服,この住所は現在オンラインで料金を出せません。カスタマーサポートにご連絡ください,No online price for this address yet. Please contact customer support
 bookDisplay,apps/web/src/lib/book-display-texts.ts,routeSummary,约 {minutes} 分钟 · {km} 公里,約 {minutes} 分 · {km} km,About {minutes} min · {km} km
 bookDisplay,apps/web/src/lib/book-display-texts.ts,fxNote,按当前汇率换算，仅供参考，实际以支付金额为准,現在の為替レートで換算した参考額です。実際のお支払い額が優先されます,Converted at the current exchange rate for reference only; the amount actually charged applies
-bookDisplay,apps/web/src/lib/book-display-texts.ts,addressPickup,上车地址或酒店名,乗車地の住所またはホテル名,Pickup address or hotel name
-bookDisplay,apps/web/src/lib/book-display-texts.ts,addressDropoff,下车地址或酒店名,降車地の住所またはホテル名,Drop-off address or hotel name
+bookDisplay,apps/web/src/lib/book-display-texts.ts,addressPickup,上车地址或酒店名,乗車場所の住所またはホテル名,Pickup address or hotel name
+bookDisplay,apps/web/src/lib/book-display-texts.ts,addressDropoff,下车地址或酒店名,降車場所の住所またはホテル名,Drop-off address or hotel name
 bookDisplay,apps/web/src/lib/book-display-texts.ts,timeArrivalDate,航班到达日期（当地）,便の到着日（現地）,Flight arrival date (local time)
 bookDisplay,apps/web/src/lib/book-display-texts.ts,timeArrivalTime,航班计划到达时间（当地）,便の到着予定時刻（現地）,Scheduled arrival time (local time)
 bookDisplay,apps/web/src/lib/book-display-texts.ts,timeArrivalFact,航班计划到达,便の到着予定,Scheduled arrival
@@ -319,7 +319,7 @@ bookDisplay,apps/web/src/lib/book-display-texts.ts,freeWaitFromLanding,{minutes}
 bookDisplay,apps/web/src/lib/book-display-texts.ts,freeWaitFromPickup,{minutes} 分钟（从约定的上车时间起算）,{minutes} 分（約束の乗車時刻から）,{minutes} min (from the agreed pickup time)
 bookDisplay,apps/web/src/lib/book-display-texts.ts,packageHours,{hours} 小时,{hours} 時間,{hours} h
 bookDisplay,apps/web/src/lib/book-display-texts.ts,packageHoursKm,{hours} 小时，含 {km} 公里,{hours} 時間・{km} km 込み,"{hours} h, {km} km included"
-bookDisplay,apps/web/src/lib/book-display-texts.ts,overageNote,{overage}：先通知您，48 小时内可以在订单页提异议。,{overage}。事前にお知らせし、48 時間以内であれば注文ページで異議を申し立てられます。,{overage}. We'll notify you first; you can dispute it on the order page within 48 hours.
+bookDisplay,apps/web/src/lib/book-display-texts.ts,overageNote,{overage}：先通知您，48 小时内可以在订单页提异议。,{overage}。事前にお知らせし、48 時間以内であれば予約ページで異議を申し立てられます。,{overage}. We'll notify you first; you can dispute it on the order page within 48 hours.
 bookDisplay,apps/web/src/lib/book-display-texts.ts,flightKindLegend,航班类型,便の種類,Flight type
 bookDisplay,apps/web/src/lib/book-display-texts.ts,flightKindHint,按航班定免费等待：国际航班等得更久,無料待機は便によって決まります。国際線のほうが長くお待ちします,Free waiting time depends on the flight: longer for international flights
 bookDisplay,apps/web/src/lib/book-display-texts.ts,flightKindOption,落地后免费等待 {minutes} 分钟,着陸後 {minutes} 分間の無料待機,{minutes} minutes of free waiting after landing
@@ -334,7 +334,7 @@ bookDisplay,apps/web/src/lib/book-display-texts.ts,cancelTier,{when}{fee},{when}
 bookDisplay,apps/web/src/lib/book-display-texts.ts,cancelSeparator,；, / ,; 
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.NO_PRODUCT,这里暂时没有这种服务可预订，请换一种服务或换一个城市。,このエリアでは現在このサービスを予約できません。別のサービスか別の都市をお選びください。,This service can't be booked here right now. Please choose another service or city.
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.OUT_OF_SERVICE_AREA,这个地址不在服务范围内，请换一个更靠近市区的地址。,この住所はサービスエリア外です。市街地に近い住所をお選びください。,This address is outside our service area. Please choose an address closer to the city.
-bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.DROPOFF_REQUIRED,包车请填写下车地点。,貸切の場合は降車地を入力してください。,Please enter a drop-off location for a charter.
+bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.DROPOFF_REQUIRED,包车请填写下车地点。,貸切の場合は降車場所を入力してください。,Please enter a drop-off location for a charter.
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.WAYPOINT_NOT_PRICED,有途经景点暂时没有在线报价，请联系客服人工报价，或去掉这个景点再试。,経由地の中にオンラインで料金を出せない場所があります。カスタマーサポートに見積もりをご依頼いただくか、その経由地を外してもう一度お試しください。,"One of the stops can't be priced online. Please ask customer support for a quote, or remove that stop and try again."
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.PACKAGE_TOO_SHORT,所选的套餐时长太短，请选更长的套餐。,選んだ貸切時間が短すぎます。もっと長いプランをお選びください。,The selected package is too short. Please choose a longer one.
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.ITINERARY_TOO_LONG,该行程超出司机单日法定工作时长，无法在线预订。请缩减行程，或联系客服安排分两天用车。,この行程はドライバーの 1 日の法定労働時間を超えるため、オンラインで予約できません。行程を短くするか、カスタマーサポートに 2 日に分けた手配をご相談ください。,"This itinerary exceeds the driver's legal working hours for one day and can't be booked online. Please shorten it, or contact customer support to split it over two days."
@@ -350,22 +350,22 @@ bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.TEMPORARILY_UNAVAILABL
 bookDisplay,apps/web/src/lib/book-display-texts.ts,reason.NOT_AVAILABLE,这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。,この行程は現在オンラインで料金を出せません。カスタマーサポートに見積もりをご依頼いただくか、行程を変えてもう一度お試しください。,"This trip can't be priced online right now. Please ask customer support for a quote, or adjust the trip and try again."
 orderForm,apps/web/src/lib/order-form-texts.ts,messagingWechat,微信,WeChat,WeChat
 orderForm,apps/web/src/lib/order-form-texts.ts,consent,同意保存这次付款用的银行卡，用于服务后产生的费用（如超时等候）,今回のお支払いに使うカードを保存し、サービス後に発生する料金（超過待機など）の支払いに使うことに同意します,I agree to save the card used for this payment for charges after the service (such as extra waiting time)
-orderForm,apps/web/src/lib/order-form-texts.ts,consentHelp,服务后的费用会先通知您，48 小时内可以在订单页提异议；没有异议才会扣款。,サービス後の料金は事前にお知らせします。48 時間以内であれば注文ページで異議を申し立てられ、異議がない場合のみ請求します。,We'll notify you of any charges after the service first. You can dispute them on the order page within 48 hours; we only charge if there's no dispute.
+orderForm,apps/web/src/lib/order-form-texts.ts,consentHelp,服务后的费用会先通知您，48 小时内可以在订单页提异议；没有异议才会扣款。,サービス後の料金は事前にお知らせします。48 時間以内であれば予約ページで異議を申し立てられ、異議がない場合のみ請求します。,We'll notify you of any charges after the service first. You can dispute them on the order page within 48 hours; we only charge if there's no dispute.
 orderForm,apps/web/src/lib/order-form-texts.ts,hintPhone,以 + 和国家码开头，如 +81 90-1234-5678。司机和客服用它联系您,'+ と国番号から入力してください（例：+81 90-1234-5678）。ドライバーとカスタマーサポートからの連絡に使います,"Start with + and the country code, e.g. +81 90-1234-5678. The driver and customer support use it to contact you"
-orderForm,apps/web/src/lib/order-form-texts.ts,hintEmail,订单链接会发到这个邮箱；链接丢了，可以在「查订单」用订单号和这个邮箱重新发,注文ページのリンクをこのメールアドレスにお送りします。リンクをなくした場合は「注文照会」で注文番号とこのメールアドレスから再送できます,"We'll send the order link to this email. If you lose it, request it again under “Look up your order” with your order no. and this email"
+orderForm,apps/web/src/lib/order-form-texts.ts,hintEmail,订单链接会发到这个邮箱；链接丢了，可以在「查订单」用订单号和这个邮箱重新发,予約ページのリンクをこのメールアドレスにお送りします。リンクをなくした場合は「予約の確認」で予約番号とこのメールアドレスから再送できます,"We'll send the order link to this email. If you lose it, request it again under “Look up your order” with your order no. and this email"
 orderForm,apps/web/src/lib/order-form-texts.ts,hintArrivalFlight,如 NH211。航班延误时司机按实际落地时间等候,例：NH211。便が遅れた場合、ドライバーは実際の到着時刻に合わせてお待ちします,"e.g. NH211. If your flight is delayed, the driver waits based on the actual landing time"
 orderForm,apps/web/src/lib/order-form-texts.ts,errName,请填写乘车人姓名,ご乗車の方のお名前を入力してください,Please enter the passenger's name
 orderForm,apps/web/src/lib/order-form-texts.ts,errPhone,请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000,国番号付きの電話番号を入力してください（例：+81 90-1234-5678、+86 138 0000 0000）,"Please enter a mobile number with the country code, e.g. +81 90-1234-5678 or +86 138 0000 0000"
-orderForm,apps/web/src/lib/order-form-texts.ts,errEmail,请填写正确的邮箱，订单确认和查看链接会发到这里,正しいメールアドレスを入力してください。注文の確認と注文ページのリンクをお送りします,Please enter a valid email. We'll send the order confirmation and link here
+orderForm,apps/web/src/lib/order-form-texts.ts,errEmail,请填写正确的邮箱，订单确认和查看链接会发到这里,正しいメールアドレスを入力してください。予約確認メールと予約ページのリンクをお送りします,Please enter a valid email. We'll send the order confirmation and link here
 orderForm,apps/web/src/lib/order-form-texts.ts,errFlightRequired,接机要填航班号，司机按航班落地时间等候,空港お迎えには便名が必要です。ドライバーは便の到着時刻に合わせてお待ちします,Airport pickups need a flight number; the driver waits based on the landing time
 orderForm,apps/web/src/lib/order-form-texts.ts,errFlightFormat,航班号的格式不对，如 NH211、MU523,便名の形式が正しくありません（例：NH211、MU523）,"The flight number format is not valid, e.g. NH211 or MU523"
 orderForm,apps/web/src/lib/order-form-texts.ts,errFlightKind,请选择国际航班还是国内航班：国际航班免费等待更久,国際線か国内線かを選んでください。国際線のほうが無料待機が長くなります,Please choose an international or domestic flight: international flights get longer free waiting time
-orderForm,apps/web/src/lib/order-form-texts.ts,errPickupAddress,请填写上车的地址或酒店名,乗車地の住所またはホテル名を入力してください,Please enter the pickup address or hotel name
-orderForm,apps/web/src/lib/order-form-texts.ts,errDropoffAddress,请填写下车的地址或酒店名,降車地の住所またはホテル名を入力してください,Please enter the drop-off address or hotel name
+orderForm,apps/web/src/lib/order-form-texts.ts,errPickupAddress,请填写上车的地址或酒店名,乗車場所の住所またはホテル名を入力してください,Please enter the pickup address or hotel name
+orderForm,apps/web/src/lib/order-form-texts.ts,errDropoffAddress,请填写下车的地址或酒店名,降車場所の住所またはホテル名を入力してください,Please enter the drop-off address or hotel name
 orderForm,apps/web/src/lib/order-form-texts.ts,errMessagingHandle,已选择即时通讯工具，请填写账号,メッセージアプリを選んだ場合は、アカウントを入力してください,You chose a messaging app; please enter your account
-orderForm,apps/web/src/lib/order-form-texts.ts,errConsent,需要同意保存支付方式才能下单,ご注文には、お支払い方法の保存への同意が必要です,You need to agree to save the payment method to place the order
+orderForm,apps/web/src/lib/order-form-texts.ts,errConsent,需要同意保存支付方式才能下单,ご予約には、お支払い方法の保存への同意が必要です,You need to agree to save the payment method to place the order
 orderForm,apps/web/src/lib/order-form-texts.ts,quoteExpired,报价已经过了 30 分钟的有效期，请重新查询价格。,料金の有効期限（30 分）が切れました。もう一度料金を検索してください。,This price was valid for 30 minutes and has expired. Please search for prices again.
-orderForm,apps/web/src/lib/order-form-texts.ts,quoteOrdered,这个报价已经下过单了。要再订一辆，请重新查询价格。,この料金ではすでにご注文済みです。もう 1 台ご予約の場合は、もう一度料金を検索してください。,"This price has already been booked. To book another car, please search for prices again."
+orderForm,apps/web/src/lib/order-form-texts.ts,quoteOrdered,这个报价已经下过单了。要再订一辆，请重新查询价格。,この料金ではすでにご予約済みです。もう 1 台ご予約の場合は、もう一度料金を検索してください。,"This price has already been booked. To book another car, please search for prices again."
 orderForm,apps/web/src/lib/order-form-texts.ts,quoteGone,这辆车刚刚被订完或暂停预订了，请重新查询价格。,この車両はたった今予約で埋まったか、受付を停止しました。もう一度料金を検索してください。,This car has just been fully booked or paused. Please search for prices again.
 orderForm,apps/web/src/lib/order-form-texts.ts,fieldsMarked,有几项没有通过检查，请看标红的地方。,確認が必要な項目があります。赤く表示された箇所をご確認ください。,Some fields need attention. Please check the ones marked in red.
 orderForm,apps/web/src/lib/order-form-texts.ts,invalid,提交的内容不符合要求，请检查后重试。,入力内容を受け付けられませんでした。内容をご確認のうえ、もう一度お試しください。,We couldn't accept what was submitted. Please check it and try again.
@@ -376,7 +376,7 @@ orderForm,apps/web/src/lib/order-form-texts.ts,mqWhatsapp,WhatsApp 号码请以 
 orderForm,apps/web/src/lib/order-form-texts.ts,mqWhatsappHint,以 + 和国家码开头，如日本 +81、中国 +86；可以有空格,'+ と国番号から入力してください（例：日本 +81、中国 +86）。スペースを入れても構いません,"Start with + and the country code, e.g. Japan +81, China +86; spaces are fine"
 orderForm,apps/web/src/lib/order-form-texts.ts,mqConsent,提交即同意客服通过您留下的方式联系您,送信すると、ご入力いただいた連絡先にカスタマーサポートから連絡することに同意したものとみなします,"By submitting, you agree that customer support may contact you using the details you left"
 orderForm,apps/web/src/lib/order-form-texts.ts,mqSuccess,已收到。客服会通过您留下的邮箱或 WhatsApp 联系您报价，请留意消息。,受け付けました。ご入力いただいたメールアドレスか WhatsApp にカスタマーサポートから料金をご連絡しますので、メッセージをご確認ください。,Received. Customer support will send you a price by the email or WhatsApp you left; please watch for our message.
-orderForm,apps/web/src/lib/order-form-texts.ts,missingPickup,上车地点,乗車地,Pickup location
+orderForm,apps/web/src/lib/order-form-texts.ts,missingPickup,上车地点,乗車場所,Pickup location
 orderForm,apps/web/src/lib/order-form-texts.ts,missingFrom,出发地,出発地,Departure
 orderForm,apps/web/src/lib/order-form-texts.ts,missingTo,目的地,目的地,Destination
 orderForm,apps/web/src/lib/order-form-texts.ts,missingHours,包车时长,貸切時間,Charter hours
@@ -390,7 +390,7 @@ checkout,apps/web/src/lib/checkout-texts.ts,vehicle,车型,車種,Vehicle
 checkout,apps/web/src/lib/checkout-texts.ts,passengerTitle,乘客信息,ご乗車の方の情報,Passenger details
 checkout,apps/web/src/lib/checkout-texts.ts,priceTitle,价格和总价,料金と合計,Price and total
 checkout,apps/web/src/lib/checkout-texts.ts,termsTitle,取消政策和注意事项,キャンセルポリシーと注意事項,Cancellation policy and notes
-checkout,apps/web/src/lib/checkout-texts.ts,payDueNote,点「去付款」后订单即提交，请在 30 分钟内完成付款，超时订单会自动取消。,「お支払いへ」を押すとご注文が送信されます。30 分以内にお支払いを完了してください。時間を過ぎたご注文は自動でキャンセルされます。,"Your order is placed when you tap “Go to payment”. Please complete payment within 30 minutes, or the order will be cancelled automatically."
+checkout,apps/web/src/lib/checkout-texts.ts,payDueNote,点「去付款」后订单即提交，请在 30 分钟内完成付款，超时订单会自动取消。,「お支払いへ」を押すとご予約が送信されます。30 分以内にお支払いを完了してください。時間を過ぎたご予約は自動でキャンセルされます。,"Your order is placed when you tap “Go to payment”. Please complete payment within 30 minutes, or the order will be cancelled automatically."
 checkout,apps/web/src/lib/checkout-texts.ts,cardNote,付款信息由 Stripe 处理，本站不保存卡号。,お支払い情報は Stripe が処理します。当サイトはカード番号を保存しません。,Payment details are handled by Stripe. We don't store your card number.
 checkout,apps/web/src/lib/checkout-texts.ts,payTitle,付款,お支払い,Payment
 checkout,apps/web/src/lib/checkout-texts.ts,back,上一步,戻る,Back
@@ -470,8 +470,8 @@ itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,itineraryParts,按�
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,itineraryPackage,{text}，套餐 {hours} 小时,{text}、パッケージ {hours} 時間,{text}; package {hours} h
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,routeFailure,{where}路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。,{where}のルートを現在計算できないため、オンラインで料金を出せません。カスタマーサポートに見積もりをご依頼いただくか、経由地を変えてもう一度お試しください。,"We can't calculate the route for {where} right now, so there's no online price. Please ask customer support for a quote, or adjust the stops and try again."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,routeFailureUnknown,有一段路线暂时算不出来，没有在线报价。请联系客服人工报价，或调整经停点再试。,一部の区間のルートを現在計算できないため、オンラインで料金を出せません。カスタマーサポートに見積もりをご依頼いただくか、経由地を変えてもう一度お試しください。,"We can't calculate the route for one leg right now, so there's no online price. Please ask customer support for a quote, or adjust the stops and try again."
-itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.pickup,上车加价,乗車地の加算料金,Pickup surcharge
-itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.dropoff,下车加价,降車地の加算料金,Drop-off surcharge
+itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.pickup,上车加价,乗車場所の加算料金,Pickup surcharge
+itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.dropoff,下车加价,降車場所の加算料金,Drop-off surcharge
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.waypoint,行程加价,行程の加算料金,Itinerary surcharge
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.over_km,超公里费,距離超過料金,Extra distance
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.overtime,超时费,時間超過料金,Extra time
@@ -480,7 +480,7 @@ itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kind.other,其他�
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,kindFallback,其他费用,その他の料金,Other charges
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,basePrice,基础价,基本料金,Base fare
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,basePackage,包车套餐 {hours} 小时,貸切パッケージ {hours} 時間,Charter package {hours} h
-itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,whereDropoff,下车点,降車地,drop-off
+itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,whereDropoff,下车点,降車場所,drop-off
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,labelDetail,{label}（{detail}）,{label}（{detail}）,{label} ({detail})
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,detailSeparator,，,、,", "
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,listSeparator,、,、,", "
@@ -510,7 +510,7 @@ charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.terminalFre
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.terminalFromName,已按选中地点的名称填上航站楼，不对可以改,選んだ地点の名前からターミナルを入力しました。違う場合は変更してください,We filled in the terminal from the place name. Change it if it's wrong
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.quickExit,改填其他地点,別の地点を入力する,Enter another place
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.notes.flightHint,如需司机知道航班号，请填在这里,ドライバーに便名を伝えたい場合は、ここに入力してください,"If you'd like the driver to know your flight number, enter it here"
-charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.airportTimingHint,包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服,貸切は予約した乗車時刻から計時が始まり、無料待機はありません。乗車時刻は便の到着から 60〜90 分後をおすすめします（国内線は約 60 分、国際線は約 90 分。入国手続きと荷物の受け取りの時間を見込んでいます）。遅延のおそれがある場合は余裕を持たせるか、ご注文前にカスタマーサポートへご連絡ください,"The charter starts at the booked pickup time, with no free waiting time. We recommend a pickup time 60–90 minutes after landing (about 60 minutes for domestic flights and 90 for international, to allow for immigration and baggage). If your flight may be delayed, allow more time or contact customer support before ordering"
+charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.airportTimingHint,包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服,貸切は予約した乗車時刻から計時が始まり、無料待機はありません。乗車時刻は便の到着から 60〜90 分後をおすすめします（国内線は約 60 分、国際線は約 90 分。入国手続きと荷物の受け取りの時間を見込んでいます）。遅延のおそれがある場合は余裕を持たせるか、ご予約前にカスタマーサポートへご連絡ください,"The charter starts at the booked pickup time, with no free waiting time. We recommend a pickup time 60–90 minutes after landing (about 60 minutes for domestic flights and 90 for international, to allow for immigration and baggage). If your flight may be delayed, allow more time or contact customer support before ordering"
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,order.charterScenario.airportStart,{airport}接机,,
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,order.charterScenario.airportEnd,{airport}送机,,
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,order.charterScenario.own,单独定价，已含{end}加价,,

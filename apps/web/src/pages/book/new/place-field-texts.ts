@@ -91,7 +91,7 @@ export const PLACE_FIELD_TEXTS: LangTexts<PlaceFieldTextKey> = {
     results: "{count} 件の地点が見つかりました。↑↓ で選び、Enter で確定します。",
     empty: "見つかりませんでした。別の言い方（ホテルの英語名、住所など）でお試しください。",
     listLabel: "{label}の候補",
-    mapUnavailable: "地図を読み込めませんでした（通信状況による可能性があります）。上の検索で住所を探してください。番地や階数などは、ご注文時の「ドライバーへの備考」に書けます。",
+    mapUnavailable: "地図を読み込めませんでした（通信状況による可能性があります）。上の検索で住所を探してください。番地や階数などは、ご予約時の「ドライバーへの備考」に書けます。",
     mapGroup: "{label}の地図",
     mapClose: "地図を閉じる",
     mapOpen: "地図で地点を選ぶ",

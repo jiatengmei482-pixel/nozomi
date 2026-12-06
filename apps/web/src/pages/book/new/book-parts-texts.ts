@@ -174,7 +174,7 @@ export const BOOK_PARTS_TEXTS: LangTexts<BookPartsTextKey> = {
     recalculating: "再計算しています…",
     addonsUnavailable: "この車種では選択したオプションを現在追加できません。オプションを減らすか、別の車種をお選びください。",
     fxCurrency: "参考通貨",
-    fxHint: "参考料金の表示のみに使います。お支払いはご注文の通貨で行います",
+    fxHint: "参考料金の表示のみに使います。お支払いはご予約の通貨で行います",
     requote: "料金を再検索",
     submitting: "送信しています",
     goPay: "お支払いへ →",

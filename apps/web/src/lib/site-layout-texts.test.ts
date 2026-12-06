@@ -9,7 +9,7 @@ import { SITE_LAYOUT_TEXTS, siteLayoutCopy } from "./site-layout-texts.ts";
 test("中文每个键都有；日文、英文已补齐，占位和中文一致", () => {
   assert.deepEqual(tableIssues({ name: "siteLayout", file: "apps/web/src/lib/site-layout-texts.ts", texts: SITE_LAYOUT_TEXTS, complete: true }), []);
   assert.equal(siteLayoutCopy("navOrder", "zh"), "查订单");
-  assert.equal(siteLayoutCopy("navOrder", "ja"), "注文照会");
+  assert.equal(siteLayoutCopy("navOrder", "ja"), "予約の確認");
   assert.equal(siteLayoutCopy("navOrder", "en"), "Look up your order");
 });
 

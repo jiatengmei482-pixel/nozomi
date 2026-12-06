@@ -40,7 +40,7 @@ export const CHECKOUT_TEXTS: LangTexts<CheckoutTextKey> = {
     passengerTitle: "ご乗車の方の情報",
     priceTitle: "料金と合計",
     termsTitle: "キャンセルポリシーと注意事項",
-    payDueNote: "「お支払いへ」を押すとご注文が送信されます。30 分以内にお支払いを完了してください。時間を過ぎたご注文は自動でキャンセルされます。",
+    payDueNote: "「お支払いへ」を押すとご予約が送信されます。30 分以内にお支払いを完了してください。時間を過ぎたご予約は自動でキャンセルされます。",
     cardNote: "お支払い情報は Stripe が処理します。当サイトはカード番号を保存しません。",
     payTitle: "お支払い",
     back: "戻る",
