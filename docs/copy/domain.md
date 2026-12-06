@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 848 条：写死 795 条，已走 key 53 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 910 条：写死 801 条，已走 key 109 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -23,7 +23,9 @@
 - [地理计算（geo.ts）](#地理计算geots)（6 条）
 - [机场的中文名、日文名从 GeoNames 导入（geonames-airports.ts）](#机场的中文名日文名从-geonames-导入geonames-airportsts)（13 条）
 - [城市主数据的公开数据源（geonames.ts）](#城市主数据的公开数据源geonamests)（21 条）
-- [含公里数和区域加价的说法（included-km.ts）](#含公里数和区域加价的说法included-kmts)（6 条）
+- [客人看的日期时间按界面语言写（guest-date-texts.ts）](#客人看的日期时间按界面语言写guest-date-textsts)（9 条）
+- [发给客人的邮件（guest-mail-texts.ts）](#发给客人的邮件guest-mail-textsts)（54 条）
+- [含公里数和区域加价的说法（included-km.ts）](#含公里数和区域加价的说法included-kmts)（5 条）
 - [库存（inventory.ts）](#库存inventoryts)（2 条）
 - [官网和嵌入页的三份法律文案（legal-pages.ts）](#官网和嵌入页的三份法律文案legal-pagests)（33 条）
 - [「通过 WhatsApp 联系我们」预先写好的那一句（manual-quote-texts.ts）](#通过-whatsapp-联系我们预先写好的那一句manual-quote-textsts)（5 条）
@@ -432,18 +434,94 @@
 | `geonames.4f1dfee9` | 写死 | 后台已经有一个看起来相同的城市 {code}（名称相同或相距不到 5 公里），没有合并也没有重复创建 | 提示 | [geonames.ts:374](../../packages/domain/src/geonames.ts#L374) |
 | `geonames.cebd841a` | 写死 | 数据源里这个城市的国家由 {countryCode} 变成了 {countryCode}，没有自动修改 | 提示 | [geonames.ts:381](../../packages/domain/src/geonames.ts#L381) |
 
+## 客人看的日期时间按界面语言写（guest-date-texts.ts）
+
+文件：`packages/domain/src/guest-date-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `guest-date-texts.082bb505` | 写死 | 周三 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.522ed6ca` | 写死 | 周一 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.920d927c` | 写死 | 周二 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.92415322` | 写死 | 周五 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.cd7d1843` | 写死 | 周四 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.d2948673` | 写死 | 周日 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date-texts.e23b7e64` | 写死 | 周六 | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date.otherYear` | 已走 key | {y}年{m}月{d}日（{w}）{t} | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+| `guest-date.thisYear` | 已走 key | {m}月{d}日（{w}）{t} | 文字 | [guest-date-texts.ts:10](../../packages/domain/src/guest-date-texts.ts#L10) |
+
+## 发给客人的邮件（guest-mail-texts.ts）
+
+文件：`packages/domain/src/guest-mail-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `mail.order.confirmed.subject` | 已走 key | 【NOZOMI】预订已确认：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:21](../../packages/domain/src/guest-mail-texts.ts#L21) |
+| `mail.order.confirmed.body` | 已走 key | {{passenger\_name}}，您好：<br><br>我们已收到您的付款，订单已确认。<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br>集合地点：{{meeting\_point\_note}}<br>乘车处：{{pickup\_point\_note}}<br>已付金额：{{paid\_amount}}{{area\_surcharge\_note}}{{pricing\_basis\_note}}<br>公里数：{{distance\_note}}<br>费用说明：{{fee\_note}}<br><br>派好司机后我们会再发邮件告诉您司机信息。<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:22](../../packages/domain/src/guest-mail-texts.ts#L22) |
+| `mail.order.assigned.subject` | 已走 key | 【NOZOMI】司机信息：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:23](../../packages/domain/src/guest-mail-texts.ts#L23) |
+| `mail.order.assigned.body` | 已走 key | {{passenger\_name}}，您好：<br><br>您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br>集合地点：{{meeting\_point\_note}}<br>乘车处：{{pickup\_point\_note}}<br>司机：{{driver\_name}}<br>电话：{{driver\_phone}}<br>车牌：{{vehicle\_plate}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:24](../../packages/domain/src/guest-mail-texts.ts#L24) |
+| `mail.order.service_reminder.subject` | 已走 key | 【NOZOMI】用车提醒：{{service\_time}}（{{order\_no}}） | 邮件主题 | [guest-mail-texts.ts:25](../../packages/domain/src/guest-mail-texts.ts#L25) |
+| `mail.order.service_reminder.body` | 已走 key | {{passenger\_name}}，您好：<br><br>您的用车时间快到了，{{service\_reminder\_note}}。<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br>集合地点：{{meeting\_point\_note}}<br>乘车处：{{pickup\_point\_note}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:26](../../packages/domain/src/guest-mail-texts.ts#L26) |
+| `mail.order.driver_arrived.subject` | 已走 key | 【NOZOMI】司机已到达：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:27](../../packages/domain/src/guest-mail-texts.ts#L27) |
+| `mail.order.driver_arrived.body` | 已走 key | {{passenger\_name}}，您好：<br><br>司机已经到达上车点。<br><br>司机：{{driver\_name}}<br>电话：{{driver\_phone}}<br>车牌：{{vehicle\_plate}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:28](../../packages/domain/src/guest-mail-texts.ts#L28) |
+| `mail.order.changed.subject` | 已走 key | 【NOZOMI】订单已修改：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:29](../../packages/domain/src/guest-mail-texts.ts#L29) |
+| `mail.order.changed.body` | 已走 key | {{passenger\_name}}，您好：<br><br>您的订单修改已生效，改动的内容：{{changed\_fields}}。<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:30](../../packages/domain/src/guest-mail-texts.ts#L30) |
+| `mail.order.change_declined.subject` | 已走 key | 【NOZOMI】修改没有成功：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:31](../../packages/domain/src/guest-mail-texts.ts#L31) |
+| `mail.order.change_declined.body` | 已走 key | {{passenger\_name}}，您好：<br><br>很抱歉，您申请的修改（{{changed\_fields}}）{{change\_decline\_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change\_decline\_advice}}<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:32](../../packages/domain/src/guest-mail-texts.ts#L32) |
+| `mail.order.cancelled.subject` | 已走 key | 【NOZOMI】订单已取消：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:33](../../packages/domain/src/guest-mail-texts.ts#L33) |
+| `mail.order.cancelled.body` | 已走 key | {{passenger\_name}}，您好：<br><br>您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。<br><br>订单号：{{order\_no}}<br>用车时间：{{service\_time}}（当地时间）<br>行程：{{route}}<br>车型：{{vehicle\_group}}<br>同级车型：{{vehicle\_similar}}<br>最多乘客：{{vehicle\_max\_persons}}，最多行李：{{vehicle\_max\_luggage}}<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:34](../../packages/domain/src/guest-mail-texts.ts#L34) |
+| `mail.extra_charge.submitted.subject` | 已走 key | 【NOZOMI】服务后费用待确认：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:35](../../packages/domain/src/guest-mail-texts.ts#L35) |
+| `mail.extra_charge.submitted.body` | 已走 key | {{passenger\_name}}，您好：<br><br>服务方提交了一项服务后费用。<br><br>项目：{{extra\_charge\_type}}<br>金额：{{extra\_charge\_amount}}<br><br>如有异议，请在 {{dispute\_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:36](../../packages/domain/src/guest-mail-texts.ts#L36) |
+| `mail.order.view_link.subject` | 已走 key | 【NOZOMI】您的订单链接：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:37](../../packages/domain/src/guest-mail-texts.ts#L37) |
+| `mail.order.view_link.body` | 已走 key | 您好：<br><br>这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order\_no}}：<br><br>{{view\_url}}<br><br>这个链接只属于您的这张订单，请不要转发给别人。以前收到的链接仍然可以使用。<br><br>如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:38](../../packages/domain/src/guest-mail-texts.ts#L38) |
+| `mail.ticket.guest_reply.subject` | 已走 key | 【NOZOMI】您的问题有新回复：{{order\_no}} | 邮件主题 | [guest-mail-texts.ts:39](../../packages/domain/src/guest-mail-texts.ts#L39) |
+| `mail.ticket.guest_reply.body` | 已走 key | {{passenger\_name}}，您好：<br><br>客服回复了您关于订单 {{order\_no}} 的问题，请到订单页查看。<br><br>查看和管理订单：<br>{{view\_url}}<br>这个链接只属于您的这张订单，请不要转发给别人。<br><br>NOZOMI 用车 | 邮件正文 | [guest-mail-texts.ts:40](../../packages/domain/src/guest-mail-texts.ts#L40) |
+| `mailNote.routeJoin` | 已走 key | ： | 文字 | [guest-mail-texts.ts:138](../../packages/domain/src/guest-mail-texts.ts#L138) |
+| `mailNote.charterHours` | 已走 key | 包车 {hours} 小时 | 文字 | [guest-mail-texts.ts:139](../../packages/domain/src/guest-mail-texts.ts#L139) |
+| `mailNote.seeOrder` | 已走 key | 见订单 | 文字 | [guest-mail-texts.ts:141](../../packages/domain/src/guest-mail-texts.ts#L141) |
+| `mailNote.listJoin` | 已走 key | 、 | 文字 | [guest-mail-texts.ts:143](../../packages/domain/src/guest-mail-texts.ts#L143) |
+| `mailNote.changedFieldsFallback` | 已走 key | 订单信息 | 文字 | [guest-mail-texts.ts:144](../../packages/domain/src/guest-mail-texts.ts#L144) |
+| `mailNote.changeField.passenger` | 已走 key | 乘客信息 | 文字 | [guest-mail-texts.ts:146](../../packages/domain/src/guest-mail-texts.ts#L146) |
+| `mailNote.changeField.flight_no` | 已走 key | 航班号 | 文字 | [guest-mail-texts.ts:147](../../packages/domain/src/guest-mail-texts.ts#L147) |
+| `mailNote.changeField.flight_kind` | 已走 key | 航班类型 | 文字 | [guest-mail-texts.ts:148](../../packages/domain/src/guest-mail-texts.ts#L148) |
+| `mailNote.changeField.messaging` | 已走 key | 即时通讯 | 文字 | [guest-mail-texts.ts:149](../../packages/domain/src/guest-mail-texts.ts#L149) |
+| `mailNote.changeField.notes` | 已走 key | 备注 | 说明 | [guest-mail-texts.ts:150](../../packages/domain/src/guest-mail-texts.ts#L150) |
+| `mailNote.changeField.pickup_address` | 已走 key | 上车地址 | 文字 | [guest-mail-texts.ts:151](../../packages/domain/src/guest-mail-texts.ts#L151) |
+| `mailNote.changeField.dropoff_address` | 已走 key | 下车地址 | 文字 | [guest-mail-texts.ts:152](../../packages/domain/src/guest-mail-texts.ts#L152) |
+| `mailNote.changeField.service_time` | 已走 key | 用车时间 | 文字 | [guest-mail-texts.ts:153](../../packages/domain/src/guest-mail-texts.ts#L153) |
+| `mailNote.changeField.passengers` | 已走 key | 人数 | 文字 | [guest-mail-texts.ts:154](../../packages/domain/src/guest-mail-texts.ts#L154) |
+| `mailNote.changeField.luggage` | 已走 key | 行李数 | 文字 | [guest-mail-texts.ts:155](../../packages/domain/src/guest-mail-texts.ts#L155) |
+| `mailNote.declineReason.default` | 已走 key | 没有得到确认 | 文字 | [guest-mail-texts.ts:157](../../packages/domain/src/guest-mail-texts.ts#L157) |
+| `mailNote.declineReason.payment_failed` | 已走 key | 因为用保存的支付方式补差价没有成功，没有生效 | 提示 | [guest-mail-texts.ts:158](../../packages/domain/src/guest-mail-texts.ts#L158) |
+| `mailNote.declineAdvice.free_cancel` | 已走 key | 您也可以在订单页免费取消后重新下单。 | 按钮 | [guest-mail-texts.ts:160](../../packages/domain/src/guest-mail-texts.ts#L160) |
+| `mailNote.declineAdvice.policy` | 已走 key | 如不再需要用车，可以按取消政策在订单页取消。 | 文字 | [guest-mail-texts.ts:161](../../packages/domain/src/guest-mail-texts.ts#L161) |
+| `mailNote.declineAdvice.rescue` | 已走 key | 我们正在为您安排新的服务方，订单继续有效。 | 文字 | [guest-mail-texts.ts:162](../../packages/domain/src/guest-mail-texts.ts#L162) |
+| `mailNote.declineAdvice.started` | 已走 key | 服务已经开始，如有问题请联系客服。 | 文字 | [guest-mail-texts.ts:163](../../packages/domain/src/guest-mail-texts.ts#L163) |
+| `mailNote.declineAdvice.payment_failed` | 已走 key | 如不再需要用车，可以按取消政策在订单页取消。 | 提示 | [guest-mail-texts.ts:164](../../packages/domain/src/guest-mail-texts.ts#L164) |
+| `mailNote.reminder.arrivals` | 已走 key | 司机会按航班落地时间在到达口等候 | 文字 | [guest-mail-texts.ts:166](../../packages/domain/src/guest-mail-texts.ts#L166) |
+| `mailNote.reminder.onTime` | 已走 key | 请按时到达上车点 | 文字 | [guest-mail-texts.ts:167](../../packages/domain/src/guest-mail-texts.ts#L167) |
+| `mailNote.extraType.charter_overtime` | 已走 key | 包车超时 | 文字 | [guest-mail-texts.ts:169](../../packages/domain/src/guest-mail-texts.ts#L169) |
+| `mailNote.extraType.charter_over_km` | 已走 key | 包车超公里 | 文字 | [guest-mail-texts.ts:170](../../packages/domain/src/guest-mail-texts.ts#L170) |
+| `mailNote.extraType.waiting` | 已走 key | 付费等待 | 文字 | [guest-mail-texts.ts:171](../../packages/domain/src/guest-mail-texts.ts#L171) |
+| `mailNote.extraType.extra_stop` | 已走 key | 现场加停靠点 | 文字 | [guest-mail-texts.ts:172](../../packages/domain/src/guest-mail-texts.ts#L172) |
+| `mailNote.extraType.extra_addon` | 已走 key | 现场加附加服务 | 文字 | [guest-mail-texts.ts:173](../../packages/domain/src/guest-mail-texts.ts#L173) |
+| `mailNote.extraType.toll` | 已走 key | 高速费（凭票实报） | 文字 | [guest-mail-texts.ts:174](../../packages/domain/src/guest-mail-texts.ts#L174) |
+| `mailNote.extraType.parking` | 已走 key | 停车费（凭票实报） | 文字 | [guest-mail-texts.ts:175](../../packages/domain/src/guest-mail-texts.ts#L175) |
+| `mailNote.areaSurcharge` | 已走 key | （含区域加价） | 文字 | [guest-mail-texts.ts:177](../../packages/domain/src/guest-mail-texts.ts#L177) |
+| `mailNote.pricingBasis` | 已走 key | （{basis}） | 文字 | [guest-mail-texts.ts:179](../../packages/domain/src/guest-mail-texts.ts#L179) |
+| `mailNote.meetingJoin` | 已走 key | ； | 文字 | [guest-mail-texts.ts:181](../../packages/domain/src/guest-mail-texts.ts#L181) |
+
 ## 含公里数和区域加价的说法（included-km.ts）
 
 文件：`packages/domain/src/included-km.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `included-km.5960f0de` | 写死 | 含 {…} 公里 · 路线约 {…} 公里（报价时）·  | 文字 | [included-km.ts:72](../../packages/domain/src/included-km.ts#L72) |
-| `included-km.4121c92e` | 写死 | {head}在含的公里数以内 | 说明 | [included-km.ts:73](../../packages/domain/src/included-km.ts#L73) |
-| `included-km.f81443c4` | 写死 | {head}超出 {…} 公里 | 说明 | [included-km.ts:73](../../packages/domain/src/included-km.ts#L73) |
-| `included-km.5e5398de` | 写死 | {summary}，不另收 | 说明 | [included-km.ts:80](../../packages/domain/src/included-km.ts#L80) |
-| `included-km.4ae09c5d` | 写死 | 路线 {…} 米 | 文字 | [included-km.ts:85](../../packages/domain/src/included-km.ts#L85) |
-| `included-km.6a572f82` | 写死 | （含区域加价） | 说明 | [included-km.ts:95](../../packages/domain/src/included-km.ts#L95) |
+| `included-km.5960f0de` | 写死 | 含 {…} 公里 · 路线约 {…} 公里（报价时）·  | 文字 | [included-km.ts:73](../../packages/domain/src/included-km.ts#L73) |
+| `included-km.4121c92e` | 写死 | {head}在含的公里数以内 | 说明 | [included-km.ts:74](../../packages/domain/src/included-km.ts#L74) |
+| `included-km.f81443c4` | 写死 | {head}超出 {…} 公里 | 说明 | [included-km.ts:74](../../packages/domain/src/included-km.ts#L74) |
+| `included-km.5e5398de` | 写死 | {summary}，不另收 | 说明 | [included-km.ts:81](../../packages/domain/src/included-km.ts#L81) |
+| `included-km.4ae09c5d` | 写死 | 路线 {…} 米 | 文字 | [included-km.ts:86](../../packages/domain/src/included-km.ts#L86) |
 
 ## 库存（inventory.ts）
 

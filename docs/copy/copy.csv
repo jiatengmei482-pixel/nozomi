@@ -2643,7 +2643,6 @@
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.47544321,写死,通知模板 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,172,
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c506be38,写死,通知模板,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,176 177 192,
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.62f59b1d,写死,语言,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,184,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.8236e2fc,写死,简体中文,文字,NotificationTemplatesPage(),apps/web/src/pages/notifications/NotificationPages.tsx,184,
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1dc3aea4,写死,通道,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,185,
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9efd0922,写死,邮件,文字,NotificationTemplatesPage(),apps/web/src/pages/notifications/NotificationPages.tsx,185,
 供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b55879f7,写死,主题,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,186,
@@ -10167,6 +10166,7 @@
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.3ed4e3c4,写死,（不在免费等待内）,文字,text,apps/web/src/lib/no-show-evidence.ts,144,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4017873f,写死,即时通讯,文字,text,apps/web/src/lib/no-show-evidence.ts,144,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6813e606,写死,打电话,文字,text,apps/web/src/lib/no-show-evidence.ts,144,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,通知中心页面上的显示（notification-display.ts）,notification-display.notificationLocale,已走 key,简体中文,文字,NOTIFICATION_LOCALE_TEXTS,apps/web/src/lib/notification-display.ts,25,供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5b36d6f5,写死,申请中,文字,applying,apps/web/src/lib/onboarding-display.ts,10,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9813f8b5,写死,审核中,文字,reviewing,apps/web/src/lib/onboarding-display.ts,11 77 100,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3fb17163,写死,已签约,文字,signed,apps/web/src/lib/onboarding-display.ts,12,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
@@ -10876,15 +10876,6 @@
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.fd720179,写死,最多 {…} 个字,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.400556ea,写死,有重复的内容,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b6b40d97,写死,这一项不符合要求，请检查后重试,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,官网（site-display.ts）,site-display.017a1587,写死,周三,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.125f5735,写死,周二,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.95640f0e,写死,周五,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.ca8aff66,写死,周四,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.cdbbdac1,写死,周六,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.e00024a3,写死,周一,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.f49ea301,写死,周日,文字,weekdays,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.guestDate.otherYear,已走 key,{y}年{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,官网（site-display.ts）,site-display.guestDate.thisYear,已走 key,{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,apps/web/src/lib/site-display.ts,306,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
 前端公共组件和共用文案,Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）,stripe-js.659ad8de,写死,Stripe.js 没有加载出来,文字,super(),apps/web/src/lib/stripe-js.ts,67,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.4a478b10,写死,{rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.831c767b,写死,{hours} 小时 {rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
@@ -10926,229 +10917,141 @@
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.e74c586f,写死,你正在登录 NOZOMI {…}，验证码是：,文字,text,packages/domain/src/email-login.ts,62,
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.a6297047,写死,验证码 {…} 分钟内有效，只能用一次。请不要告诉任何人，NOZOMI 的工作人员也不会向你索取。,文字,text,packages/domain/src/email-login.ts,66,
 邮件和通知模板,邮箱验证码登录的规则（email-login.ts）,email-login.35185a0e,写死,如果不是你本人操作，请忽略这封邮件，你的账号不受影响。,文字,text,packages/domain/src/email-login.ts,67,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3eb38d34,写死,平台员工,文字,staff,packages/domain/src/notifications.ts,16,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7d81313a,写死,供应商,文字,tenant,packages/domain/src/notifications.ts,16,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7e74bf5c,写死,司机,文字,driver,packages/domain/src/notifications.ts,16,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ae304e12,写死,客人,文字,guest,packages/domain/src/notifications.ts,16,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e7779d8f,写死,订单确认,文字,order.confirmed,packages/domain/src/notifications.ts,62,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c0636e38,写死,司机信息,文字,order.assigned,packages/domain/src/notifications.ts,63,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fbe6dd51,写死,司机链接,文字,order.driver_link,packages/domain/src/notifications.ts,64,
-邮件和通知模板,通知中心（notifications.ts）,notifications.24b9ece3,写死,司机：客人申请修改,文字,order.driver_change_pending,packages/domain/src/notifications.ts,65,
-邮件和通知模板,通知中心（notifications.ts）,notifications.82155968,写死,司机：任务有更新,文字,order.driver_changed,packages/domain/src/notifications.ts,66,
-邮件和通知模板,通知中心（notifications.ts）,notifications.079817a4,写死,司机：修改没有通过,文字,order.driver_change_declined,packages/domain/src/notifications.ts,67,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b7c9e2d6,写死,司机：任务取消,文字,order.driver_cancelled,packages/domain/src/notifications.ts,68,
-邮件和通知模板,通知中心（notifications.ts）,notifications.abfc2509,写死,用车提醒,文字,order.service_reminder,packages/domain/src/notifications.ts,69,
-邮件和通知模板,通知中心（notifications.ts）,notifications.282b1912,写死,司机已到达,文字,order.driver_arrived,packages/domain/src/notifications.ts,70,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7256dda8,写死,订单修改,文字,order.changed,packages/domain/src/notifications.ts,71,
-邮件和通知模板,通知中心（notifications.ts）,notifications.81cb744b,写死,修改待确认,文字,order.change_pending,packages/domain/src/notifications.ts,72,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0dea2e7f,写死,修改未通过,文字,order.change_declined,packages/domain/src/notifications.ts,73,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c5146cae,写死,订单取消,文字,order.cancelled,packages/domain/src/notifications.ts,74,
-邮件和通知模板,通知中心（notifications.ts）,notifications.cab7b0d8,写死,服务后费用,文字,extra_charge.submitted,packages/domain/src/notifications.ts,75,
-邮件和通知模板,通知中心（notifications.ts）,notifications.77f361ec,写死,工单回复,文字,ticket.guest_reply,packages/domain/src/notifications.ts,76,
-邮件和通知模板,通知中心（notifications.ts）,notifications.dcd0b9e5,写死,订单链接,文字,order.view_link,packages/domain/src/notifications.ts,77,
-邮件和通知模板,通知中心（notifications.ts）,notifications.250b50bc,写死,救援新订单,文字,order.rescue_assigned,packages/domain/src/notifications.ts,78,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d808a56d,写死,进入救援改派,文字,order.rescue_started,packages/domain/src/notifications.ts,79,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2c219f07,写死,超时未派车,文字,order.dispatch_overdue,packages/domain/src/notifications.ts,80,
-邮件和通知模板,通知中心（notifications.ts）,notifications.edfae6d5,写死,司机未出发,文字,order.departure_overdue,packages/domain/src/notifications.ts,81,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bb8793f9,写死,工单待回复,文字,ticket.reply_requested,packages/domain/src/notifications.ts,82,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4d1052e0,写死,资质快到期,文字,tenant.document_expiring,packages/domain/src/notifications.ts,83,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4eef66f2,写死,资质已到期,文字,tenant.document_expired,packages/domain/src/notifications.ts,84,
-邮件和通知模板,通知中心（notifications.ts）,notifications.55b85be0,写死,进入观察期,文字,tenant.observation_started,packages/domain/src/notifications.ts,85,
-邮件和通知模板,通知中心（notifications.ts）,notifications.862ae2d9,写死,供应商状态变化,文字,tenant.status_changed,packages/domain/src/notifications.ts,86,
-邮件和通知模板,通知中心（notifications.ts）,notifications.659ede4b,写死,供应商改了企业信息,文字,tenant.profile_updated,packages/domain/src/notifications.ts,87,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7decb245,写死,供应商申请修改资料,文字,tenant.profile_change_submitted,packages/domain/src/notifications.ts,88,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a3f0b40b,写死,资料修改已生效,文字,tenant.profile_change_approved,packages/domain/src/notifications.ts,89 205,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0e461e13,写死,资料修改被驳回,文字,tenant.profile_change_rejected,packages/domain/src/notifications.ts,90,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3e797664,写死,收款账户已提交,文字,payout_account.submitted,packages/domain/src/notifications.ts,91,
-邮件和通知模板,通知中心（notifications.ts）,notifications.183ad8b7,写死,收款账户已生效,文字,payout_account.approved,packages/domain/src/notifications.ts,92,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3a1d32d9,写死,收款账户被驳回,文字,payout_account.rejected,packages/domain/src/notifications.ts,93,
-邮件和通知模板,通知中心（notifications.ts）,notifications.8961b48b,写死,新的异常,文字,exception.opened,packages/domain/src/notifications.ts,94,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a71e89d5,写死,汇率告警,文字,fx.alert,packages/domain/src/notifications.ts,95,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d8127997,写死,官网找回告警,文字,site.lookup_ceiling,packages/domain/src/notifications.ts,96,
-邮件和通知模板,通知中心（notifications.ts）,notifications.23e281a7,写死,失败,提示,failed,packages/domain/src/notifications.ts,103,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3ba8b4cd,写死,正在发送,文字,sending,packages/domain/src/notifications.ts,103,
-邮件和通知模板,通知中心（notifications.ts）,notifications.73a17aed,写死,已发送,文字,sent,packages/domain/src/notifications.ts,103,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d4faab5b,写死,等待发送,文字,pending,packages/domain/src/notifications.ts,103,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f69821b7,写死,已过期,文字,expired,packages/domain/src/notifications.ts,103,
-邮件和通知模板,通知中心（notifications.ts）,notifications.367b38d0,写死,"
-
-查看和管理订单：
-{{view_url}}
-这个链接只属于您的这张订单，请不要转发给别人。
-
-NOZOMI 用车",文字,GUEST_FOOTER,packages/domain/src/notifications.ts,157,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1edd4672,写死,"订单号：{{order_no}}
-用车时间：{{service_time}}（当地时间）
-行程：{{route}}
-车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,TRIP,packages/domain/src/notifications.ts,161,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3eb38d34,写死,平台员工,文字,staff,packages/domain/src/notifications.ts,17,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7d81313a,写死,供应商,文字,tenant,packages/domain/src/notifications.ts,17,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7e74bf5c,写死,司机,文字,driver,packages/domain/src/notifications.ts,17,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ae304e12,写死,客人,文字,guest,packages/domain/src/notifications.ts,17,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e7779d8f,写死,订单确认,文字,order.confirmed,packages/domain/src/notifications.ts,63,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c0636e38,写死,司机信息,文字,order.assigned,packages/domain/src/notifications.ts,64,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fbe6dd51,写死,司机链接,文字,order.driver_link,packages/domain/src/notifications.ts,65,
+邮件和通知模板,通知中心（notifications.ts）,notifications.24b9ece3,写死,司机：客人申请修改,文字,order.driver_change_pending,packages/domain/src/notifications.ts,66,
+邮件和通知模板,通知中心（notifications.ts）,notifications.82155968,写死,司机：任务有更新,文字,order.driver_changed,packages/domain/src/notifications.ts,67,
+邮件和通知模板,通知中心（notifications.ts）,notifications.079817a4,写死,司机：修改没有通过,文字,order.driver_change_declined,packages/domain/src/notifications.ts,68,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b7c9e2d6,写死,司机：任务取消,文字,order.driver_cancelled,packages/domain/src/notifications.ts,69,
+邮件和通知模板,通知中心（notifications.ts）,notifications.abfc2509,写死,用车提醒,文字,order.service_reminder,packages/domain/src/notifications.ts,70,
+邮件和通知模板,通知中心（notifications.ts）,notifications.282b1912,写死,司机已到达,文字,order.driver_arrived,packages/domain/src/notifications.ts,71,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7256dda8,写死,订单修改,文字,order.changed,packages/domain/src/notifications.ts,72,
+邮件和通知模板,通知中心（notifications.ts）,notifications.81cb744b,写死,修改待确认,文字,order.change_pending,packages/domain/src/notifications.ts,73,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0dea2e7f,写死,修改未通过,文字,order.change_declined,packages/domain/src/notifications.ts,74,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c5146cae,写死,订单取消,文字,order.cancelled,packages/domain/src/notifications.ts,75,
+邮件和通知模板,通知中心（notifications.ts）,notifications.cab7b0d8,写死,服务后费用,文字,extra_charge.submitted,packages/domain/src/notifications.ts,76,
+邮件和通知模板,通知中心（notifications.ts）,notifications.77f361ec,写死,工单回复,文字,ticket.guest_reply,packages/domain/src/notifications.ts,77,
+邮件和通知模板,通知中心（notifications.ts）,notifications.dcd0b9e5,写死,订单链接,文字,order.view_link,packages/domain/src/notifications.ts,78,
+邮件和通知模板,通知中心（notifications.ts）,notifications.250b50bc,写死,救援新订单,文字,order.rescue_assigned,packages/domain/src/notifications.ts,79,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d808a56d,写死,进入救援改派,文字,order.rescue_started,packages/domain/src/notifications.ts,80,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2c219f07,写死,超时未派车,文字,order.dispatch_overdue,packages/domain/src/notifications.ts,81,
+邮件和通知模板,通知中心（notifications.ts）,notifications.edfae6d5,写死,司机未出发,文字,order.departure_overdue,packages/domain/src/notifications.ts,82,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bb8793f9,写死,工单待回复,文字,ticket.reply_requested,packages/domain/src/notifications.ts,83,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4d1052e0,写死,资质快到期,文字,tenant.document_expiring,packages/domain/src/notifications.ts,84,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4eef66f2,写死,资质已到期,文字,tenant.document_expired,packages/domain/src/notifications.ts,85,
+邮件和通知模板,通知中心（notifications.ts）,notifications.55b85be0,写死,进入观察期,文字,tenant.observation_started,packages/domain/src/notifications.ts,86,
+邮件和通知模板,通知中心（notifications.ts）,notifications.862ae2d9,写死,供应商状态变化,文字,tenant.status_changed,packages/domain/src/notifications.ts,87,
+邮件和通知模板,通知中心（notifications.ts）,notifications.659ede4b,写死,供应商改了企业信息,文字,tenant.profile_updated,packages/domain/src/notifications.ts,88,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7decb245,写死,供应商申请修改资料,文字,tenant.profile_change_submitted,packages/domain/src/notifications.ts,89,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a3f0b40b,写死,资料修改已生效,文字,tenant.profile_change_approved,packages/domain/src/notifications.ts,90 207,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0e461e13,写死,资料修改被驳回,文字,tenant.profile_change_rejected,packages/domain/src/notifications.ts,91,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3e797664,写死,收款账户已提交,文字,payout_account.submitted,packages/domain/src/notifications.ts,92,
+邮件和通知模板,通知中心（notifications.ts）,notifications.183ad8b7,写死,收款账户已生效,文字,payout_account.approved,packages/domain/src/notifications.ts,93,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3a1d32d9,写死,收款账户被驳回,文字,payout_account.rejected,packages/domain/src/notifications.ts,94,
+邮件和通知模板,通知中心（notifications.ts）,notifications.8961b48b,写死,新的异常,文字,exception.opened,packages/domain/src/notifications.ts,95,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a71e89d5,写死,汇率告警,文字,fx.alert,packages/domain/src/notifications.ts,96,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d8127997,写死,官网找回告警,文字,site.lookup_ceiling,packages/domain/src/notifications.ts,97,
+邮件和通知模板,通知中心（notifications.ts）,notifications.23e281a7,写死,失败,提示,failed,packages/domain/src/notifications.ts,104,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3ba8b4cd,写死,正在发送,文字,sending,packages/domain/src/notifications.ts,104,
+邮件和通知模板,通知中心（notifications.ts）,notifications.73a17aed,写死,已发送,文字,sent,packages/domain/src/notifications.ts,104,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d4faab5b,写死,等待发送,文字,pending,packages/domain/src/notifications.ts,104,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f69821b7,写死,已过期,文字,expired,packages/domain/src/notifications.ts,104,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c4f2491c,写死,"订单号：{{order_no}}
 用车时间：{{service_time}}（当地时间）
 行程：{{route}}
 车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}
-人数：{{passengers}}",文字,TENANT_TRIP,packages/domain/src/notifications.ts,164,
+人数：{{passengers}}",文字,TENANT_TRIP,packages/domain/src/notifications.ts,178,
 邮件和通知模板,通知中心（notifications.ts）,notifications.5f3182b5,写死,"
 
 到后台处理：
 {{order_url}}
 
-NOZOMI 平台",文字,TENANT_FOOTER,packages/domain/src/notifications.ts,165,
+NOZOMI 平台",文字,TENANT_FOOTER,packages/domain/src/notifications.ts,179,
 邮件和通知模板,通知中心（notifications.ts）,notifications.188df130,写死,"订单号：{{order_no}}
 用车时间：{{service_time}}（当地时间）
 行程：{{trip_summary}}
-车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,DRIVER_TRIP,packages/domain/src/notifications.ts,166,
+车型：{{vehicle_group}}{VEHICLE_LABEL_LINES}",文字,DRIVER_TRIP,packages/domain/src/notifications.ts,180,
 邮件和通知模板,通知中心（notifications.ts）,notifications.6df81c66,写死,"
 
-NOZOMI 用车",文字,DRIVER_FOOTER,packages/domain/src/notifications.ts,167,
+NOZOMI 用车",文字,DRIVER_FOOTER,packages/domain/src/notifications.ts,181,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e6a6f90b,写死,"
 
 到后台查看：
 {{console_url}}
 
-NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,168,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1f1d74d4,写死,【NOZOMI】预订已确认：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,174,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f5b90e91,写死,"{{passenger_name}}，您好：
-
-我们已收到您的付款，订单已确认。
-
-{TRIP}{MEETING_LINES}
-已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
-公里数：{{distance_note}}
-费用说明：{{fee_note}}
-
-派好司机后我们会再发邮件告诉您司机信息。{GUEST_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""guest"")",packages/domain/src/notifications.ts,174,
-邮件和通知模板,通知中心（notifications.ts）,notifications.26172236,写死,【NOZOMI】司机信息：{{order_no}},邮件主题,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,175,
-邮件和通知模板,通知中心（notifications.ts）,notifications.be72517d,写死,"{{passenger_name}}，您好：
-
-您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
-
-{TRIP}{MEETING_LINES}
-司机：{{driver_name}}
-电话：{{driver_phone}}
-车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.assigned"",""guest"")",packages/domain/src/notifications.ts,175,
-邮件和通知模板,通知中心（notifications.ts）,notifications.35656711,写死,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,176,
-邮件和通知模板,通知中心（notifications.ts）,notifications.cd79c7fa,写死,"{{passenger_name}}，您好：
-
-您的用车时间快到了，{{service_reminder_note}}。
-
-{TRIP}{MEETING_LINES}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.service_reminder"",""guest"")",packages/domain/src/notifications.ts,176,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1d4af1bc,写死,"{{passenger_name}}，您好：
-
-司机已经到达上车点。
-
-司机：{{driver_name}}
-电话：{{driver_phone}}
-车牌：{{vehicle_plate}}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,177,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2ee009c6,写死,【NOZOMI】司机已到达：{{order_no}},邮件主题,"zhEmail(""order.driver_arrived"",""guest"")",packages/domain/src/notifications.ts,177,
-邮件和通知模板,通知中心（notifications.ts）,notifications.12595293,写死,"{{passenger_name}}，您好：
-
-您的订单修改已生效，改动的内容：{{changed_fields}}。
-
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,178,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6f0d0b03,写死,【NOZOMI】订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""guest"")",packages/domain/src/notifications.ts,178,
-邮件和通知模板,通知中心（notifications.ts）,notifications.9e496cb5,写死,"{{passenger_name}}，您好：
-
-很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
-
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,179,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a6fa17df,写死,【NOZOMI】修改没有成功：{{order_no}},邮件主题,"zhEmail(""order.change_declined"",""guest"")",packages/domain/src/notifications.ts,179,
-邮件和通知模板,通知中心（notifications.ts）,notifications.15b0d0ec,写死,【NOZOMI】订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,180,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d2e3a034,写死,"{{passenger_name}}，您好：
-
-您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
-
-{TRIP}{GUEST_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""guest"")",packages/domain/src/notifications.ts,180,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2e055e47,写死,"{{passenger_name}}，您好：
-
-服务方提交了一项服务后费用。
-
-项目：{{extra_charge_type}}
-金额：{{extra_charge_amount}}
-
-如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。{GUEST_FOOTER}",邮件正文,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,181,
-邮件和通知模板,通知中心（notifications.ts）,notifications.420fa00c,写死,【NOZOMI】服务后费用待确认：{{order_no}},邮件主题,"zhEmail(""extra_charge.submitted"",""guest"")",packages/domain/src/notifications.ts,181,
-邮件和通知模板,通知中心（notifications.ts）,notifications.74fb06be,写死,【NOZOMI】您的订单链接：{{order_no}},邮件主题,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,186,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a815f407,写死,"您好：
-
-这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
-
-{{view_url}}
-
-这个链接只属于您的这张订单，请不要转发给别人。以前收到的链接仍然可以使用。
-
-如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
-
-NOZOMI 用车",邮件正文,"zhEmail(""order.view_link"",""guest"")",packages/domain/src/notifications.ts,187,
-邮件和通知模板,通知中心（notifications.ts）,notifications.58d15c50,写死,"{{passenger_name}}，您好：
-
-客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。{GUEST_FOOTER}",邮件正文,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,189,
-邮件和通知模板,通知中心（notifications.ts）,notifications.5cf4b347,写死,【NOZOMI】您的问题有新回复：{{order_no}},邮件主题,"zhEmail(""ticket.guest_reply"",""guest"")",packages/domain/src/notifications.ts,189,
+NOZOMI 平台",文字,COMPANY_FOOTER,packages/domain/src/notifications.ts,182,
 邮件和通知模板,通知中心（notifications.ts）,notifications.28b6dd78,写死,"你有一张新订单，请在派车截止时间前派好司机和车辆。
 
 {TENANT_TRIP}
 派车截止：{{dispatch_due_at}}（东京时间）
-{{charter_price_note}}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,191,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fe99d677,写死,新订单：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,191,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6990c83d,写死,救援新订单：{{order_no}},邮件主题,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,192,
+{{charter_price_note}}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,193,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fe99d677,写死,新订单：{{order_no}},邮件主题,"zhEmail(""order.confirmed"",""tenant"")",packages/domain/src/notifications.ts,193,
+邮件和通知模板,通知中心（notifications.ts）,notifications.6990c83d,写死,救援新订单：{{order_no}},邮件主题,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,194,
 邮件和通知模板,通知中心（notifications.ts）,notifications.d134c95a,写死,"这张救援单已经转给你，请尽快派好司机和车辆。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,192,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_assigned"",""tenant"")",packages/domain/src/notifications.ts,194,
 邮件和通知模板,通知中心（notifications.ts）,notifications.03578f2d,写死,"这张订单有修改，已经生效，改动的内容：{{changed_fields}}。{{free_wait_change}}
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,193,
-邮件和通知模板,通知中心（notifications.ts）,notifications.67a332bc,写死,订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,193,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,195,
+邮件和通知模板,通知中心（notifications.ts）,notifications.67a332bc,写死,订单已修改：{{order_no}},邮件主题,"zhEmail(""order.changed"",""tenant"")",packages/domain/src/notifications.ts,195,
 邮件和通知模板,通知中心（notifications.ts）,notifications.77b8681a,写死,"客人申请修改订单（{{changed_fields}}），确认前原预约仍然有效。
 {{driver_notice}}
 
 请在 {{confirm_due_at}}（东京时间）之前到后台同意或拒绝；正在换司机或协调的，可以先标记「调整中」。超时没有结论的，修改不生效，客人可能免费取消。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,194,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ad578cf9,写死,修改待确认：{{order_no}},邮件主题,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,194,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d3171e33,写死,订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,195,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,196,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ad578cf9,写死,修改待确认：{{order_no}},邮件主题,"zhEmail(""order.change_pending"",""tenant"")",packages/domain/src/notifications.ts,196,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d3171e33,写死,订单已取消：{{order_no}},邮件主题,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,197,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e93b5757,写死,"这张订单已取消，不用再安排。
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,195,
-邮件和通知模板,通知中心（notifications.ts）,notifications.18486171,写死,订单进入救援改派：{{order_no}},邮件主题,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,196,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.cancelled"",""tenant"")",packages/domain/src/notifications.ts,197,
+邮件和通知模板,通知中心（notifications.ts）,notifications.18486171,写死,订单进入救援改派：{{order_no}},邮件主题,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,198,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c1e0dedf,写死,"这张订单已进入救援改派，平台在安排别的供应商，你不用再安排。
 {{driver_notice}}
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,196,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.rescue_started"",""tenant"")",packages/domain/src/notifications.ts,198,
 邮件和通知模板,通知中心（notifications.ts）,notifications.120aaaca,写死,"这张订单已过派车截止时间，还没有派司机和车辆，请马上处理。用车前 6 小时仍未派车会进入救援改派，并按规则扣违约金。
 
 {TENANT_TRIP}
-派车截止：{{dispatch_due_at}}（东京时间）{TENANT_FOOTER}",邮件正文,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,197,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d39bd00b,写死,超时未派车：{{order_no}},邮件主题,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,197,
-邮件和通知模板,通知中心（notifications.ts）,notifications.05ac7fe6,写死,司机还没有出发：{{order_no}},邮件主题,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,198,
+派车截止：{{dispatch_due_at}}（东京时间）{TENANT_FOOTER}",邮件正文,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,199,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d39bd00b,写死,超时未派车：{{order_no}},邮件主题,"zhEmail(""order.dispatch_overdue"",""tenant"")",packages/domain/src/notifications.ts,199,
+邮件和通知模板,通知中心（notifications.ts）,notifications.05ac7fe6,写死,司机还没有出发：{{order_no}},邮件主题,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,200,
 邮件和通知模板,通知中心（notifications.ts）,notifications.c610dff5,写死,"离用车不到 1 小时，司机还没有点「已出发」，请马上确认。
 
-{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,198,
-邮件和通知模板,通知中心（notifications.ts）,notifications.87dfd631,写死,工单待回复：{{ticket_no}},邮件主题,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,199,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bfe434ad,写死,平台在工单 {{ticket_no}} 里征求你的意见，请在 24 小时内回复并上传证据。{COMPANY_FOOTER},邮件正文,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,199,
-邮件和通知模板,通知中心（notifications.ts）,notifications.16c2477d,写死,你的「{{document_type}}」将在 {{expires_on}} 到期（还有 {{days_left}} 天），请尽快上传新的证件。到期后供应商会被自动暂停。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,200,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bce4cdb8,写死,资质快到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,200,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4ba1233b,写死,资质已到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,201,
-邮件和通知模板,通知中心（notifications.ts）,notifications.eb08dd5c,写死,你的「{{document_type}}」已在 {{expires_on}} 到期，请尽快上传新的证件。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,201,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2316960a,写死,进入观察期，请整改,邮件主题,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,202,
-邮件和通知模板,通知中心（notifications.ts）,notifications.75fc4df9,写死,你的账号已进入观察期，原因：{{reasons}}。观察期内排序会受影响，请尽快整改。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,202,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2d3b1b4a,写死,你的供应商状态已变为「{{tenant_status}}」。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,203,
-邮件和通知模板,通知中心（notifications.ts）,notifications.9debd794,写死,供应商状态变化：{{tenant_status}},邮件主题,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,203,
+{TENANT_TRIP}{TENANT_FOOTER}",邮件正文,"zhEmail(""order.departure_overdue"",""tenant"")",packages/domain/src/notifications.ts,200,
+邮件和通知模板,通知中心（notifications.ts）,notifications.87dfd631,写死,工单待回复：{{ticket_no}},邮件主题,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,201,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bfe434ad,写死,平台在工单 {{ticket_no}} 里征求你的意见，请在 24 小时内回复并上传证据。{COMPANY_FOOTER},邮件正文,"zhEmail(""ticket.reply_requested"",""tenant"")",packages/domain/src/notifications.ts,201,
+邮件和通知模板,通知中心（notifications.ts）,notifications.16c2477d,写死,你的「{{document_type}}」将在 {{expires_on}} 到期（还有 {{days_left}} 天），请尽快上传新的证件。到期后供应商会被自动暂停。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,202,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bce4cdb8,写死,资质快到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expiring"",""tenant"")",packages/domain/src/notifications.ts,202,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4ba1233b,写死,资质已到期：{{document_type}},邮件主题,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,203,
+邮件和通知模板,通知中心（notifications.ts）,notifications.eb08dd5c,写死,你的「{{document_type}}」已在 {{expires_on}} 到期，请尽快上传新的证件。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.document_expired"",""tenant"")",packages/domain/src/notifications.ts,203,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2316960a,写死,进入观察期，请整改,邮件主题,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,204,
+邮件和通知模板,通知中心（notifications.ts）,notifications.75fc4df9,写死,你的账号已进入观察期，原因：{{reasons}}。观察期内排序会受影响，请尽快整改。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.observation_started"",""tenant"")",packages/domain/src/notifications.ts,204,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2d3b1b4a,写死,你的供应商状态已变为「{{tenant_status}}」。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,205,
+邮件和通知模板,通知中心（notifications.ts）,notifications.9debd794,写死,供应商状态变化：{{tenant_status}},邮件主题,"zhEmail(""tenant.status_changed"",""tenant"")",packages/domain/src/notifications.ts,205,
 邮件和通知模板,通知中心（notifications.ts）,notifications.6f30d250,写死,"你们申请修改的{{changed_fields}}已通过平台审核，现在起按新的内容显示和使用。
 
-如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""tenant.profile_change_approved"",""tenant"")",packages/domain/src/notifications.ts,205,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c5070e0c,写死,资料修改没有通过,邮件主题,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,206,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f32452ce,写死,你们申请修改的{{changed_fields}}没有通过平台审核，原因：{{reject_reason}}。原来的内容照常使用；核对后可以重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,206,
-邮件和通知模板,通知中心（notifications.ts）,notifications.55ae45a9,写死,收款账户变更已提交：{{payout_currency}},邮件主题,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,209,
+如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""tenant.profile_change_approved"",""tenant"")",packages/domain/src/notifications.ts,207,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c5070e0c,写死,资料修改没有通过,邮件主题,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,208,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f32452ce,写死,你们申请修改的{{changed_fields}}没有通过平台审核，原因：{{reject_reason}}。原来的内容照常使用；核对后可以重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_rejected"",""tenant"")",packages/domain/src/notifications.ts,208,
+邮件和通知模板,通知中心（notifications.ts）,notifications.55ae45a9,写死,收款账户变更已提交：{{payout_currency}},邮件主题,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,211,
 邮件和通知模板,通知中心（notifications.ts）,notifications.b2eaea39,写死,"你们提交了新的 {{payout_currency}} 收款账户（账号 {{payout_account}}），平台审核通过后生效，批准之前现在的账户继续有效。
 
-如果不是你们提交的，请马上联系平台，并修改管理员密码。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,209,
+如果不是你们提交的，请马上联系平台，并修改管理员密码。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.submitted"",""tenant"")",packages/domain/src/notifications.ts,211,
 邮件和通知模板,通知中心（notifications.ts）,notifications.10dec67b,写死,"你们的 {{payout_currency}} 收款账户（账号 {{payout_account}}）已通过审核，之后的转账付到这个账户。
 
-如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,210,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bdfd2667,写死,收款账户已生效：{{payout_currency}},邮件主题,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,210,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2bdfea49,写死,你们提交的 {{payout_currency}} 收款账户（账号 {{payout_account}}）没有通过审核，原因：{{reject_reason}}。请核对后重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,211,
-邮件和通知模板,通知中心（notifications.ts）,notifications.6da220bd,写死,收款账户被驳回：{{payout_currency}},邮件主题,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,211,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bd6e378d,写死,用车任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,217,
+如果不是你们提交的，请马上联系平台。{COMPANY_FOOTER}",邮件正文,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,212,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bdfd2667,写死,收款账户已生效：{{payout_currency}},邮件主题,"zhEmail(""payout_account.approved"",""tenant"")",packages/domain/src/notifications.ts,212,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2bdfea49,写死,你们提交的 {{payout_currency}} 收款账户（账号 {{payout_account}}）没有通过审核，原因：{{reject_reason}}。请核对后重新提交。{COMPANY_FOOTER},邮件正文,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,213,
+邮件和通知模板,通知中心（notifications.ts）,notifications.6da220bd,写死,收款账户被驳回：{{payout_currency}},邮件主题,"zhEmail(""payout_account.rejected"",""tenant"")",packages/domain/src/notifications.ts,213,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bd6e378d,写死,用车任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,219,
 邮件和通知模板,通知中心（notifications.ts）,notifications.5419184b,写死,"{{driver_name}}，您好：
 
 调度给您安排了一张用车任务，请打开下面的链接查看详情，并在行程中回传出发、到达、接到客人、完成。
@@ -11161,13 +11064,13 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.view_link"",""guest"")",packages/do
 请不要转发这封邮件：这个链接能看到客人信息，只给您本人使用。
 链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。
 
-NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,218,
+NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages/domain/src/notifications.ts,220,
 邮件和通知模板,通知中心（notifications.ts）,notifications.01b9265f,写死,"{{driver_name}}，您好：
 
 客人申请修改下面这张任务（{{changed_fields}}），调度正在确认。确认之前请按原任务执行，有变化调度会再通知您。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,222,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1967cbeb,写死,客人申请修改任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,222,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,224,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1967cbeb,写死,客人申请修改任务：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_pending"",""driver"")",packages/domain/src/notifications.ts,224,
 邮件和通知模板,通知中心（notifications.ts）,notifications.e42b15f2,写死,"{{driver_name}}，您好：
 
 这张任务有更新（{{changed_fields}}），请打开下面的链接查看最新内容，以链接里的为准。
@@ -11178,81 +11081,73 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 {{driver_link_url}}
 
 请不要转发这封邮件：这个链接能看到客人信息，只给您本人使用。
-链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,223,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fa37fb77,写死,任务有更新：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,223,
-邮件和通知模板,通知中心（notifications.ts）,notifications.646528a1,写死,客人的修改没有通过：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,224,
+链接到 {{link_expires_at}}（当地时间）失效；改派或调度重新生成后也会失效，打不开时请联系调度。{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,225,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fa37fb77,写死,任务有更新：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_changed"",""driver"")",packages/domain/src/notifications.ts,225,
+邮件和通知模板,通知中心（notifications.ts）,notifications.646528a1,写死,客人的修改没有通过：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,226,
 邮件和通知模板,通知中心（notifications.ts）,notifications.8df3136a,写死,"{{driver_name}}，您好：
 
 客人申请的修改（{{changed_fields}}）没有通过，请继续按原任务执行。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,224,
-邮件和通知模板,通知中心（notifications.ts）,notifications.002afb71,写死,任务已取消：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,225,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_change_declined"",""driver"")",packages/domain/src/notifications.ts,226,
+邮件和通知模板,通知中心（notifications.ts）,notifications.002afb71,写死,任务已取消：{{service_time}}（{{order_no}}）,邮件主题,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,227,
 邮件和通知模板,通知中心（notifications.ts）,notifications.9c4f744e,写死,"{{driver_name}}，您好：
 
 这张任务已取消或已转给别的供应商，您不用再去了。如已在路上，请联系调度。
 
-{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,225,
+{DRIVER_TRIP}{DRIVER_FOOTER}",邮件正文,"zhEmail(""order.driver_cancelled"",""driver"")",packages/domain/src/notifications.ts,227,
 邮件和通知模板,通知中心（notifications.ts）,notifications.3e3cc11b,写死,"异常队列新增一条，请处理。
 
 类型：{{exception_type}}
-订单号：{{order_no}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,227,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f8fcb207,写死,新的异常：{{exception_type}}（{{order_no}}）,邮件主题,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,227,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a63ddf2a,写死,汇率告警：{{alert_kind}},邮件主题,"zhEmail(""fx.alert"",""staff"")",packages/domain/src/notifications.ts,228,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4cdcdca4,写死,供应商改了企业信息：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,230,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d3e20d9b,写死,供应商「{{tenant_name}}」在供应商后台直接改了：{{changed_fields}}。改动已经生效，改之前和改之后的内容见审计日志。如果对方没有事先打过招呼，请和供应商确认。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,230,
-邮件和通知模板,通知中心（notifications.ts）,notifications.226c649e,写死,供应商「{{tenant_name}}」申请修改：{{changed_fields}}。请按营业执照、登记簿核对后，在供应商详情里发起复核（另一位同事批准后生效）或驳回。审核期间原来的内容照常使用。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,231,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ef39d644,写死,供应商申请修改资料：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,231,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3eabd9be,写死,官网找回订单告警,邮件主题,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,232,
+订单号：{{order_no}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,229,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f8fcb207,写死,新的异常：{{exception_type}}（{{order_no}}）,邮件主题,"zhEmail(""exception.opened"",""staff"")",packages/domain/src/notifications.ts,229,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a63ddf2a,写死,汇率告警：{{alert_kind}},邮件主题,"zhEmail(""fx.alert"",""staff"")",packages/domain/src/notifications.ts,230,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4cdcdca4,写死,供应商改了企业信息：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,232,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d3e20d9b,写死,供应商「{{tenant_name}}」在供应商后台直接改了：{{changed_fields}}。改动已经生效，改之前和改之后的内容见审计日志。如果对方没有事先打过招呼，请和供应商确认。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_updated"",""staff"")",packages/domain/src/notifications.ts,232,
+邮件和通知模板,通知中心（notifications.ts）,notifications.226c649e,写死,供应商「{{tenant_name}}」申请修改：{{changed_fields}}。请按营业执照、登记簿核对后，在供应商详情里发起复核（另一位同事批准后生效）或驳回。审核期间原来的内容照常使用。{COMPANY_FOOTER},邮件正文,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,233,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ef39d644,写死,供应商申请修改资料：{{tenant_name}},邮件主题,"zhEmail(""tenant.profile_change_submitted"",""staff"")",packages/domain/src/notifications.ts,233,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3eabd9be,写死,官网找回订单告警,邮件主题,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,234,
 邮件和通知模板,通知中心（notifications.ts）,notifications.db47d8ee,写死,"官网找回订单：同一个订单号 24 小时内失败满 100 次，接下来连对上的联系方式也会被挡，请留意是否有人在猜。
 
-{{detail}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,232,
-邮件和通知模板,通知中心（notifications.ts）,notifications.10fd0582,写死,司机会按航班落地时间在到达口等候,说明,serviceReminderNote(),packages/domain/src/notifications.ts,240,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e6d5c010,写死,请按时到达上车点,说明,serviceReminderNote(),packages/domain/src/notifications.ts,240,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b9b40456,写死,乘客信息,文字,passenger,packages/domain/src/notifications.ts,435,
-邮件和通知模板,通知中心（notifications.ts）,notifications.d18d668f,写死,航班号,文字,flight_no,packages/domain/src/notifications.ts,436,
-邮件和通知模板,通知中心（notifications.ts）,notifications.9d7254a1,写死,航班类型,文字,flight_kind,packages/domain/src/notifications.ts,437,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a31f4618,写死,即时通讯,文字,messaging,packages/domain/src/notifications.ts,438,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1eaf0c28,写死,备注,说明,notes,packages/domain/src/notifications.ts,439,
-邮件和通知模板,通知中心（notifications.ts）,notifications.c002c248,写死,上车地址,文字,pickup_address,packages/domain/src/notifications.ts,440,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e8d36bf2,写死,下车地址,文字,dropoff_address,packages/domain/src/notifications.ts,441,
-邮件和通知模板,通知中心（notifications.ts）,notifications.db2f4af6,写死,用车时间,文字,service_time,packages/domain/src/notifications.ts,442,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f1e13776,写死,人数,文字,passengers,packages/domain/src/notifications.ts,443,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a869a677,写死,行李数,文字,luggage,packages/domain/src/notifications.ts,444,
-邮件和通知模板,通知中心（notifications.ts）,notifications.1e5365fd,写死,您也可以在订单页免费取消后重新下单。,按钮,free_cancel,packages/domain/src/notifications.ts,449,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4df83649,写死,如不再需要用车，可以按取消政策在订单页取消。,文字,policy,packages/domain/src/notifications.ts,450 453,
-邮件和通知模板,通知中心（notifications.ts）,notifications.de6a5a65,写死,我们正在为您安排新的服务方，订单继续有效。,文字,rescue,packages/domain/src/notifications.ts,451,
-邮件和通知模板,通知中心（notifications.ts）,notifications.254a80f0,写死,服务已经开始，如有问题请联系客服。,文字,started,packages/domain/src/notifications.ts,452,
-邮件和通知模板,通知中心（notifications.ts）,notifications.dd119d2e,写死,因为用保存的支付方式补差价没有成功，没有生效,提示,changeDeclineReason(),packages/domain/src/notifications.ts,458,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e673c36d,写死,没有得到确认,提示,changeDeclineReason(),packages/domain/src/notifications.ts,458,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f9dcd583,写死,这张单还没有派司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,469,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2f66d2ed,写死,你们设置了手动发送,提示,reason,packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a654e760,写死,这位司机没有邮箱,提示,reason,packages/domain/src/notifications.ts,470,
-邮件和通知模板,通知中心（notifications.ts）,notifications.ca06fba1,写死,系统没有给司机发邮件（{reason}），请马上联系司机。,文字,tell,packages/domain/src/notifications.ts,471,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e1a04063,写死,已派司机 {driverName}，需调整司机：确认前司机按原任务执行。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,472,
-邮件和通知模板,通知中心（notifications.ts）,notifications.fc493de9,写死,系统已发邮件告诉司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,472,
-邮件和通知模板,通知中心（notifications.ts）,notifications.240c7526,写死,已派司机 {driverName}。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
-邮件和通知模板,通知中心（notifications.ts）,notifications.3343a43c,写死,系统已把最新信息发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
-邮件和通知模板,通知中心（notifications.ts）,notifications.94a1f051,写死,已派司机 {driverName}，需调整司机：请确认司机和车辆还合适。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
-邮件和通知模板,通知中心（notifications.ts）,notifications.b455a34c,写死,系统已把最新任务发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,473,
-邮件和通知模板,通知中心（notifications.ts）,notifications.91d35455,写死,已派司机 {driverName}，需调整司机：司机不用再去了。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,474,
-邮件和通知模板,通知中心（notifications.ts）,notifications.bda4f761,写死,系统已发邮件告诉司机，请确认他已经知道。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,474,
-邮件和通知模板,通知中心（notifications.ts）,notifications.49286a26,写死,评分低于观察线,文字,score_below_threshold,packages/domain/src/notifications.ts,477,
-邮件和通知模板,通知中心（notifications.ts）,notifications.78d1e4ba,写死,司机未到,文字,driver_no_show,packages/domain/src/notifications.ts,477,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f0dcec13,写死,邮件发送还没有配置，配好后自动发送,文字,NOT_CONFIGURED,packages/domain/src/notifications.ts,524,
-邮件和通知模板,通知中心（notifications.ts）,notifications.4d843896,写死,在免打扰时段里，时段结束后发送,文字,QUIET_HOURS,packages/domain/src/notifications.ts,525,
-邮件和通知模板,通知中心（notifications.ts）,notifications.97c2b05e,写死,过了有效期，不再发送,文字,EXPIRED,packages/domain/src/notifications.ts,526,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2ded2576,写死,订单情况变了，再发只会误导，不再发送,文字,ORDER_STATE_CHANGED,packages/domain/src/notifications.ts,527,
-邮件和通知模板,通知中心（notifications.ts）,notifications.e66567b1,写死,发送途中服务中断，不知道发出去了没有；可能已发出，重试前请先确认,文字,OUTCOME_UNKNOWN,packages/domain/src/notifications.ts,528,
-邮件和通知模板,通知中心（notifications.ts）,notifications.0e5eaa52,写死,邮件内容生成失败（程序问题）,提示,RENDER_FAILED,packages/domain/src/notifications.ts,529,
-邮件和通知模板,通知中心（notifications.ts）,notifications.2b53e409,写死,乘客信息解不开，没有发送；不会自动重试，请联系技术,提示,PASSENGER_DECRYPT_FAILED,packages/domain/src/notifications.ts,530,
-邮件和通知模板,通知中心（notifications.ts）,notifications.7b5c40e5,写死,收件人地址或邮件内容不合格,提示,MESSAGE_INVALID,packages/domain/src/notifications.ts,531,
-邮件和通知模板,通知中心（notifications.ts）,notifications.a0165115,写死,准备或发送邮件时出错，系统会自动重试；一直不好请联系技术,文字,UNEXPECTED,packages/domain/src/notifications.ts,532,
-邮件和通知模板,通知中心（notifications.ts）,notifications.850d8d23,写死,这封信排队期间链接已被作废（改派、吊销或重新生成），不再发送,文字,DRIVER_LINK_REVOKED,packages/domain/src/notifications.ts,533,
-邮件和通知模板,通知中心（notifications.ts）,notifications.888da01e,写死,这张单后来又发起了一次发送，只发最新的,文字,DRIVER_LINK_SUPERSEDED,packages/domain/src/notifications.ts,534,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f11238b6,写死,供应商已改成手动发送，不再发送,文字,DRIVER_LINK_MANUAL,packages/domain/src/notifications.ts,535,
-邮件和通知模板,通知中心（notifications.ts）,notifications.f7c5221e,写死,司机已经没有邮箱，不再发送,文字,DRIVER_EMAIL_MISSING,packages/domain/src/notifications.ts,536,
-邮件和通知模板,通知中心（notifications.ts）,notifications.887a1eb2,写死,司机已停用，不再发送,文字,DRIVER_DISABLED,packages/domain/src/notifications.ts,537,
-邮件和通知模板,通知中心（notifications.ts）,notifications.aea4bc7a,写死,这次修改已经有结论，不再发送,文字,CHANGE_DECIDED,packages/domain/src/notifications.ts,538,
+{{detail}}{COMPANY_FOOTER}",邮件正文,"zhEmail(""site.lookup_ceiling"",""staff"")",packages/domain/src/notifications.ts,234,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b9b40456,写死,乘客信息,文字,passenger,packages/domain/src/notifications.ts,440,
+邮件和通知模板,通知中心（notifications.ts）,notifications.d18d668f,写死,航班号,文字,flight_no,packages/domain/src/notifications.ts,441,
+邮件和通知模板,通知中心（notifications.ts）,notifications.9d7254a1,写死,航班类型,文字,flight_kind,packages/domain/src/notifications.ts,442,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a31f4618,写死,即时通讯,文字,messaging,packages/domain/src/notifications.ts,443,
+邮件和通知模板,通知中心（notifications.ts）,notifications.1eaf0c28,写死,备注,说明,notes,packages/domain/src/notifications.ts,444,
+邮件和通知模板,通知中心（notifications.ts）,notifications.c002c248,写死,上车地址,文字,pickup_address,packages/domain/src/notifications.ts,445,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e8d36bf2,写死,下车地址,文字,dropoff_address,packages/domain/src/notifications.ts,446,
+邮件和通知模板,通知中心（notifications.ts）,notifications.db2f4af6,写死,用车时间,文字,service_time,packages/domain/src/notifications.ts,447,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f1e13776,写死,人数,文字,passengers,packages/domain/src/notifications.ts,448,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a869a677,写死,行李数,文字,luggage,packages/domain/src/notifications.ts,449,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f9dcd583,写死,这张单还没有派司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,490,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2f66d2ed,写死,你们设置了手动发送,提示,reason,packages/domain/src/notifications.ts,491,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a654e760,写死,这位司机没有邮箱,提示,reason,packages/domain/src/notifications.ts,491,
+邮件和通知模板,通知中心（notifications.ts）,notifications.ca06fba1,写死,系统没有给司机发邮件（{reason}），请马上联系司机。,文字,tell,packages/domain/src/notifications.ts,492,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e1a04063,写死,已派司机 {driverName}，需调整司机：确认前司机按原任务执行。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,493,
+邮件和通知模板,通知中心（notifications.ts）,notifications.fc493de9,写死,系统已发邮件告诉司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,493,
+邮件和通知模板,通知中心（notifications.ts）,notifications.240c7526,写死,已派司机 {driverName}。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,494,
+邮件和通知模板,通知中心（notifications.ts）,notifications.3343a43c,写死,系统已把最新信息发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,494,
+邮件和通知模板,通知中心（notifications.ts）,notifications.94a1f051,写死,已派司机 {driverName}，需调整司机：请确认司机和车辆还合适。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,494,
+邮件和通知模板,通知中心（notifications.ts）,notifications.b455a34c,写死,系统已把最新任务发给司机。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,494,
+邮件和通知模板,通知中心（notifications.ts）,notifications.91d35455,写死,已派司机 {driverName}，需调整司机：司机不用再去了。{…},文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,495,
+邮件和通知模板,通知中心（notifications.ts）,notifications.bda4f761,写死,系统已发邮件告诉司机，请确认他已经知道。,文字,tenantDriverNoticeText(),packages/domain/src/notifications.ts,495,
+邮件和通知模板,通知中心（notifications.ts）,notifications.49286a26,写死,评分低于观察线,文字,score_below_threshold,packages/domain/src/notifications.ts,498,
+邮件和通知模板,通知中心（notifications.ts）,notifications.78d1e4ba,写死,司机未到,文字,driver_no_show,packages/domain/src/notifications.ts,498,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f0dcec13,写死,邮件发送还没有配置，配好后自动发送,文字,NOT_CONFIGURED,packages/domain/src/notifications.ts,545,
+邮件和通知模板,通知中心（notifications.ts）,notifications.4d843896,写死,在免打扰时段里，时段结束后发送,文字,QUIET_HOURS,packages/domain/src/notifications.ts,546,
+邮件和通知模板,通知中心（notifications.ts）,notifications.97c2b05e,写死,过了有效期，不再发送,文字,EXPIRED,packages/domain/src/notifications.ts,547,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2ded2576,写死,订单情况变了，再发只会误导，不再发送,文字,ORDER_STATE_CHANGED,packages/domain/src/notifications.ts,548,
+邮件和通知模板,通知中心（notifications.ts）,notifications.e66567b1,写死,发送途中服务中断，不知道发出去了没有；可能已发出，重试前请先确认,文字,OUTCOME_UNKNOWN,packages/domain/src/notifications.ts,549,
+邮件和通知模板,通知中心（notifications.ts）,notifications.0e5eaa52,写死,邮件内容生成失败（程序问题）,提示,RENDER_FAILED,packages/domain/src/notifications.ts,550,
+邮件和通知模板,通知中心（notifications.ts）,notifications.2b53e409,写死,乘客信息解不开，没有发送；不会自动重试，请联系技术,提示,PASSENGER_DECRYPT_FAILED,packages/domain/src/notifications.ts,551,
+邮件和通知模板,通知中心（notifications.ts）,notifications.7b5c40e5,写死,收件人地址或邮件内容不合格,提示,MESSAGE_INVALID,packages/domain/src/notifications.ts,552,
+邮件和通知模板,通知中心（notifications.ts）,notifications.a0165115,写死,准备或发送邮件时出错，系统会自动重试；一直不好请联系技术,文字,UNEXPECTED,packages/domain/src/notifications.ts,553,
+邮件和通知模板,通知中心（notifications.ts）,notifications.850d8d23,写死,这封信排队期间链接已被作废（改派、吊销或重新生成），不再发送,文字,DRIVER_LINK_REVOKED,packages/domain/src/notifications.ts,554,
+邮件和通知模板,通知中心（notifications.ts）,notifications.888da01e,写死,这张单后来又发起了一次发送，只发最新的,文字,DRIVER_LINK_SUPERSEDED,packages/domain/src/notifications.ts,555,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f11238b6,写死,供应商已改成手动发送，不再发送,文字,DRIVER_LINK_MANUAL,packages/domain/src/notifications.ts,556,
+邮件和通知模板,通知中心（notifications.ts）,notifications.f7c5221e,写死,司机已经没有邮箱，不再发送,文字,DRIVER_EMAIL_MISSING,packages/domain/src/notifications.ts,557,
+邮件和通知模板,通知中心（notifications.ts）,notifications.887a1eb2,写死,司机已停用，不再发送,文字,DRIVER_DISABLED,packages/domain/src/notifications.ts,558,
+邮件和通知模板,通知中心（notifications.ts）,notifications.aea4bc7a,写死,这次修改已经有结论，不再发送,文字,CHANGE_DECIDED,packages/domain/src/notifications.ts,559,
 后端返回的提示（接口错误等）,构建 Fastify 应用（app.ts）,app.43e7e2d4,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/app.ts,241,
 后端返回的提示（接口错误等）,统一的错误返回格式（errors.ts）,errors.bcfe624c,写死,请求格式不正确,提示,message,apps/api/src/errors.ts,34,
 后端返回的提示（接口错误等）,统一的错误返回格式（errors.ts）,errors.7f58c9ec,写死,接口不存在,提示,message,apps/api/src/errors.ts,35,
@@ -11475,24 +11370,24 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,site.ts,site.6f4c597f,写死,会话标识是 8–64 个字母、数字、- 或 _,文字,z.string().regex(),apps/api/src/routes/site.ts,337,
 后端返回的提示（接口错误等）,site.ts,site.16f7968b,写死,关键字太长了，最多 100 个字,提示,message,apps/api/src/routes/site.ts,348,
 后端返回的提示（接口错误等）,site.ts,site.3df3a9db,写死,请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址,提示,message,apps/api/src/routes/site.ts,348,
-后端返回的提示（接口错误等）,site.ts,site.38d6c94e,写死,不是报价编号的格式,文字,z.string().regex(),apps/api/src/routes/site.ts,369,
-后端返回的提示（接口错误等）,site.ts,site.0671dc46,写死,订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/site.ts,392,
-后端返回的提示（接口错误等）,site.ts,site.63e91981,写死,请填写下单时的邮箱,提示,message,apps/api/src/routes/site.ts,395,
-后端返回的提示（接口错误等）,site.ts,site.578a1937,写死,"写成 纬度,经度，如 35.6812,139.7671",文字,z.string().max(64).regex(),apps/api/src/routes/site.ts,452,
-后端返回的提示（接口错误等）,site.ts,site.30637564,写死,纬度在 -90 到 90、经度在 -180 到 180 之间,文字,"z.string().max(64).regex(/^-?\d{1,3}(\.\d+)?(e-\d{1,3})?,-?\d{1,3}(\.\d+)?(e-\d{",apps/api/src/routes/site.ts,457,
-后端返回的提示（接口错误等）,site.ts,site.21f3f33d,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/routes/site.ts,504,
-后端返回的提示（接口错误等）,site.ts,site.1fdb30e7,写死,订单,错误提示,notFound(),apps/api/src/routes/site.ts,562,
-后端返回的提示（接口错误等）,site.ts,site.02341d59,写死,城市,文字,resourceId(),apps/api/src/routes/site.ts,607 613 673,
-后端返回的提示（接口错误等）,site.ts,site.733457b5,写死,地点编码只能是 1 到 32 位字母、数字和连字符,提示,message,apps/api/src/routes/site.ts,682,
-后端返回的提示（接口错误等）,site.ts,site.3a266ac3,写死,请给出经度,提示,message,apps/api/src/routes/site.ts,726,
-后端返回的提示（接口错误等）,site.ts,site.7fe8ec3c,写死,请给出纬度,提示,message,apps/api/src/routes/site.ts,726,
-后端返回的提示（接口错误等）,site.ts,site.aa5b5edd,写死,请给出 {name},提示,message,apps/api/src/routes/site.ts,747 774,
-后端返回的提示（接口错误等）,site.ts,site.bc3a3615,写死,请给出 p,提示,message,apps/api/src/routes/site.ts,793,
-后端返回的提示（接口错误等）,site.ts,site.85f7ee30,写死,请先询价，再申请建议顺序,错误提示,"AppError(""SUGGESTION_NEEDS_QUOTE"")",apps/api/src/routes/site.ts,808,
-后端返回的提示（接口错误等）,site.ts,site.6ca5e32d,写死,只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样,提示,message,apps/api/src/routes/site.ts,811,
-后端返回的提示（接口错误等）,site.ts,site.d06e827a,写死,只有按行程计价的包车能申请建议顺序,提示,message,apps/api/src/routes/site.ts,814,
-后端返回的提示（接口错误等）,site.ts,site.cc955b57,写死,必填,提示,message,apps/api/src/routes/site.ts,855,
-后端返回的提示（接口错误等）,site.ts,site.015d49ae,写死,加收,文字,resourceId(),apps/api/src/routes/site.ts,981,
+后端返回的提示（接口错误等）,site.ts,site.38d6c94e,写死,不是报价编号的格式,文字,z.string().regex(),apps/api/src/routes/site.ts,371,
+后端返回的提示（接口错误等）,site.ts,site.0671dc46,写死,订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/site.ts,396,
+后端返回的提示（接口错误等）,site.ts,site.63e91981,写死,请填写下单时的邮箱,提示,message,apps/api/src/routes/site.ts,399,
+后端返回的提示（接口错误等）,site.ts,site.578a1937,写死,"写成 纬度,经度，如 35.6812,139.7671",文字,z.string().max(64).regex(),apps/api/src/routes/site.ts,456,
+后端返回的提示（接口错误等）,site.ts,site.30637564,写死,纬度在 -90 到 90、经度在 -180 到 180 之间,文字,"z.string().max(64).regex(/^-?\d{1,3}(\.\d+)?(e-\d{1,3})?,-?\d{1,3}(\.\d+)?(e-\d{",apps/api/src/routes/site.ts,461,
+后端返回的提示（接口错误等）,site.ts,site.21f3f33d,写死,接口不存在,文字,"errorBody(""NOT_FOUND"")",apps/api/src/routes/site.ts,508,
+后端返回的提示（接口错误等）,site.ts,site.1fdb30e7,写死,订单,错误提示,notFound(),apps/api/src/routes/site.ts,566,
+后端返回的提示（接口错误等）,site.ts,site.02341d59,写死,城市,文字,resourceId(),apps/api/src/routes/site.ts,611 617 677,
+后端返回的提示（接口错误等）,site.ts,site.733457b5,写死,地点编码只能是 1 到 32 位字母、数字和连字符,提示,message,apps/api/src/routes/site.ts,686,
+后端返回的提示（接口错误等）,site.ts,site.3a266ac3,写死,请给出经度,提示,message,apps/api/src/routes/site.ts,730,
+后端返回的提示（接口错误等）,site.ts,site.7fe8ec3c,写死,请给出纬度,提示,message,apps/api/src/routes/site.ts,730,
+后端返回的提示（接口错误等）,site.ts,site.aa5b5edd,写死,请给出 {name},提示,message,apps/api/src/routes/site.ts,751 778,
+后端返回的提示（接口错误等）,site.ts,site.bc3a3615,写死,请给出 p,提示,message,apps/api/src/routes/site.ts,797,
+后端返回的提示（接口错误等）,site.ts,site.85f7ee30,写死,请先询价，再申请建议顺序,错误提示,"AppError(""SUGGESTION_NEEDS_QUOTE"")",apps/api/src/routes/site.ts,812,
+后端返回的提示（接口错误等）,site.ts,site.6ca5e32d,写死,只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样,提示,message,apps/api/src/routes/site.ts,815,
+后端返回的提示（接口错误等）,site.ts,site.d06e827a,写死,只有按行程计价的包车能申请建议顺序,提示,message,apps/api/src/routes/site.ts,818,
+后端返回的提示（接口错误等）,site.ts,site.cc955b57,写死,必填,提示,message,apps/api/src/routes/site.ts,859,
+后端返回的提示（接口错误等）,site.ts,site.015d49ae,写死,加收,文字,resourceId(),apps/api/src/routes/site.ts,986,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.f7147a35,写死,两位国家代码，如 JP,文字,z.string().trim().toUpperCase().regex(),apps/api/src/routes/tenant-onboarding.ts,76,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.2bd9c1bd,写死,文件,文字,resourceId(),apps/api/src/routes/tenant-onboarding.ts,322 390,
 后端返回的提示（接口错误等）,供应商入驻的接口（tenant-onboarding.ts）,tenant-onboarding.228cee57,写死,供应商,错误提示,notFound(),apps/api/src/routes/tenant-onboarding.ts,361 369 375 380 384 390 395 413 426 434 441 448 455 462,
@@ -12145,29 +12040,26 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.391f22da,写死,这个地点已经有所属城市；要换城市请用修改接口,提示,message,apps/api/src/services/master-data.ts,672,
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.db79ce9c,写死,这个车型组,文字,"assertNoPublishedProducts(""vehicle_group"")",apps/api/src/services/master-data.ts,776,
 后端返回的提示（接口错误等）,平台主数据的业务流程（master-data.ts）,master-data.99fbd6c4,写死,这个附加服务,文字,"assertNoPublishedProducts(""addon"")",apps/api/src/services/master-data.ts,819,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4b2a598f,写死,邮件发送还没有配置，配好后自动发送,提示,NOT_CONFIGURED_MESSAGE,apps/api/src/services/notification-jobs.ts,136,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.3a27b703,写死,测试环境的验收单：只给 {QA_ACCEPTANCE_MAIL_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看,提示,ACCEPTANCE_SUPPRESSED_MESSAGE,apps/api/src/services/notification-jobs.ts,139,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4231139b,写死,包车 {packageHours} 小时,文字,route,apps/api/src/services/notification-jobs.ts,193,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9f48d156,写死,见订单,文字,route,apps/api/src/services/notification-jobs.ts,193 194,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.0c1d3ad4,写死,{before} → {after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1e74ee43,写死,{after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.723ff9a4,写死,不限时,文字,change,apps/api/src/services/notification-jobs.ts,229,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9285e611,写死,{before} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,229,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.7cc5ab0f,写死,免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。,文字,freeWaitChangeText(),apps/api/src/services/notification-jobs.ts,230,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d1558dd6,写死,订单信息,文字,changedFieldsText(),apps/api/src/services/notification-jobs.ts,233,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fd94507,写死,（见供应商详情）,名称,tenant_name,apps/api/src/services/notification-jobs.ts,305,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1086cccd,写死,企业信息,文字,changed_fields,apps/api/src/services/notification-jobs.ts,306,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a028e366,写死,请到异常队列查看,文字,exception_type,apps/api/src/services/notification-jobs.ts,311,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d57be254,写死,见汇率中心的拉取记录,文字,detail,apps/api/src/services/notification-jobs.ts,315,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.fa9188bd,写死,汇率源缺币种，这批整批拒收，继续用上一批,文字,alert_kind,apps/api/src/services/notification-jobs.ts,315,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.677e6ca0,写死,汇率变动超过 3%，已挂起，等待人工确认,文字,alert_kind,apps/api/src/services/notification-jobs.ts,319,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.c0b35d82,写死,汇率超过 48 小时没有更新，已暂停跨币种报价,文字,alert_kind,apps/api/src/services/notification-jobs.ts,319,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.64aa19b0,写死,涉及币种：{…},文字,detail,apps/api/src/services/notification-jobs.ts,320,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fb2d01e,写死,最后一次更新时间见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,320,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.cfaad56f,写死,最后一次更新：{…},文字,detail,apps/api/src/services/notification-jobs.ts,320,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d811a069,写死,见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,320,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a89b8a54,写死,订单号：{orderNo},文字,detail,apps/api/src/services/notification-jobs.ts,324,
-后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.ef675876,写死,这个订单号不存在：有人可能在猜订单号。,文字,detail,apps/api/src/services/notification-jobs.ts,324,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.4b2a598f,写死,邮件发送还没有配置，配好后自动发送,提示,NOT_CONFIGURED_MESSAGE,apps/api/src/services/notification-jobs.ts,143,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.3a27b703,写死,测试环境的验收单：只给 {QA_ACCEPTANCE_MAIL_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看,提示,ACCEPTANCE_SUPPRESSED_MESSAGE,apps/api/src/services/notification-jobs.ts,146,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.0c1d3ad4,写死,{before} → {after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,250,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1e74ee43,写死,{after} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,250,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.723ff9a4,写死,不限时,文字,change,apps/api/src/services/notification-jobs.ts,250,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9285e611,写死,{before} 分钟,文字,change,apps/api/src/services/notification-jobs.ts,250,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.7cc5ab0f,写死,免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。,文字,freeWaitChangeText(),apps/api/src/services/notification-jobs.ts,251,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fd94507,写死,（见供应商详情）,名称,tenant_name,apps/api/src/services/notification-jobs.ts,328,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.1086cccd,写死,企业信息,文字,changed_fields,apps/api/src/services/notification-jobs.ts,329,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a028e366,写死,请到异常队列查看,文字,exception_type,apps/api/src/services/notification-jobs.ts,334,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d57be254,写死,见汇率中心的拉取记录,文字,detail,apps/api/src/services/notification-jobs.ts,338,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.fa9188bd,写死,汇率源缺币种，这批整批拒收，继续用上一批,文字,alert_kind,apps/api/src/services/notification-jobs.ts,338,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.677e6ca0,写死,汇率变动超过 3%，已挂起，等待人工确认,文字,alert_kind,apps/api/src/services/notification-jobs.ts,342,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.c0b35d82,写死,汇率超过 48 小时没有更新，已暂停跨币种报价,文字,alert_kind,apps/api/src/services/notification-jobs.ts,342,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.64aa19b0,写死,涉及币种：{…},文字,detail,apps/api/src/services/notification-jobs.ts,343,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.9fb2d01e,写死,最后一次更新时间见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,343,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.cfaad56f,写死,最后一次更新：{…},文字,detail,apps/api/src/services/notification-jobs.ts,343,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.d811a069,写死,见汇率中心,文字,detail,apps/api/src/services/notification-jobs.ts,343,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.a89b8a54,写死,订单号：{orderNo},文字,detail,apps/api/src/services/notification-jobs.ts,347,
+后端返回的提示（接口错误等）,通知中心的后台任务（notification-jobs.ts）,notification-jobs.ef675876,写死,这个订单号不存在：有人可能在猜订单号。,文字,detail,apps/api/src/services/notification-jobs.ts,347,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.cc4f08ea,写死,邮件发送还没有配置，请超级管理员在「系统设置 → 系统状态」填写；配好后等待中的通知会自动发送,错误提示,"AppError(""MAIL_NOT_CONFIGURED"")",apps/api/src/services/notifications.ts,59,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.e9c9bb10,写死,通知,错误提示,notFound(),apps/api/src/services/notifications.ts,63 66,
 后端返回的提示（接口错误等）,通知中心的接口层业务（notifications.ts）,notifications.7af2efb6,写死,这条通知现在不能重试：只有失败的、过了有效期的可以,错误提示,"AppError(""NOTIFICATION_NOT_RETRYABLE"")",apps/api/src/services/notifications.ts,68,
@@ -12219,28 +12111,28 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,包车经停顺序建议（order-suggestion.ts）,order-suggestion.9d34aaf7,写死,个数和经停点一样、不重复,提示,message,apps/api/src/services/order-suggestion.ts,132,
 后端返回的提示（接口错误等）,供应商后台的待办和角标（order-todos.ts）,order-todos.407703e9,写死,待办,错误提示,notFound(),apps/api/src/services/order-todos.ts,70,
 后端返回的提示（接口错误等）,供应商后台的待办和角标（order-todos.ts）,order-todos.d6776bec,写死,这条要同意或拒绝，不能只标记知道了,错误提示,"AppError(""TODO_NEEDS_DECISION"")",apps/api/src/services/order-todos.ts,71,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.45fe2782,写死,请超级管理员在运营后台「系统设置 → 系统状态 → 第三方密钥」填写 Stripe 的三个密钥,说明,PAYMENT_SETUP_HINT,apps/api/src/services/orders.ts,107,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.80fca552,写死,支付未配置（Stripe 还没有配置），现在不能下单。{PAYMENT_SETUP_HINT},错误提示,"AppError(""PAYMENT_NOT_CONFIGURED"")",apps/api/src/services/orders.ts,111,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.68b4feea,写死,验收单只能用 Stripe 测试模式收款：现在生效的 Stripe 密钥不是测试密钥（sk_test_ / pk_test_），不能下验收单、不能建付款,错误提示,"AppError(""ACCEPTANCE_REQUIRES_TEST_PAYMENTS"")",apps/api/src/services/orders.ts,126,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.eed42f16,写死,验收单的客人邮箱只能是 …@example.com 或 {QA_ACCEPTANCE_MAIL_RECIPIENT},提示,message,apps/api/src/services/orders.ts,134,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.dc0167b5,写死,，请稍后用同一个 Idempotency-Key 重试（不会重复下单）,文字,retry,apps/api/src/services/orders.ts,141,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.1966816a,写死,收款服务出错，付款还没有建好{retry},错误提示,AppError(),apps/api/src/services/orders.ts,142,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.a44944d8,写死,必填,提示,REQUIRED,apps/api/src/services/orders.ts,146,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.9308d26d,写死,这一单不填这一项,文字,NOT_APPLICABLE,apps/api/src/services/orders.ts,147,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.b71544bc,写死,电话要写成带国家码的国际格式，如 +81 90-1234-5678,提示,INVALID_PHONE,apps/api/src/services/orders.ts,148,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.958777af,写死,航班号的格式不对，如 NH211,提示,INVALID_FLIGHT_NO,apps/api/src/services/orders.ts,149,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.96b6c28b,写死,太长了,文字,TOO_LONG,apps/api/src/services/orders.ts,150,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.031c2daf,写死,格式不对,提示,INVALID_FORMAT,apps/api/src/services/orders.ts,151,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bb046a01,写死,客人要勾选同意保存支付方式（用于服务后的超时、超公里等费用）才能下单,提示,CONSENT_REQUIRED,apps/api/src/services/orders.ts,152,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.102ccb5c,写死,这个报价的车已经不能预订了，请重新询价,错误提示,"AppError(""QUOTE_NO_LONGER_AVAILABLE"")",apps/api/src/services/orders.ts,212,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bbff9b96,写死,这一天已经订满了，请重新询价,错误提示,"AppError(""SOLD_OUT"")",apps/api/src/services/orders.ts,216,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.e891dc6a,写死,这一天的加急名额已经用完了，请重新询价,错误提示,"AppError(""SOLD_OUT"")",apps/api/src/services/orders.ts,216,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.ba13b15e,写死,报价不存在,提示,message,apps/api/src/services/orders.ts,233,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.c3dce8f0,写死,这个报价已经下过单了，一个报价只能下一单；要再订一辆请重新询价,错误提示,"AppError(""QUOTE_ALREADY_ORDERED"")",apps/api/src/services/orders.ts,243,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.9c453b88,写死,订单,错误提示,notFound(),apps/api/src/services/orders.ts,466 524,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bad169e8,写死,这一单不是接机，不需要确认落地,错误提示,"AppError(""LANDING_NOT_APPLICABLE"")",apps/api/src/services/orders.ts,525,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.1fb6b42c,写死,订单当前的状态不允许这个操作,错误提示,"AppError(""ORDER_STATE_INVALID"")",apps/api/src/services/orders.ts,526,
-后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.05fc7919,写死,离计划到达还早，落地后再点「我已落地」,错误提示,"AppError(""LANDING_TOO_EARLY"")",apps/api/src/services/orders.ts,528,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.45fe2782,写死,请超级管理员在运营后台「系统设置 → 系统状态 → 第三方密钥」填写 Stripe 的三个密钥,说明,PAYMENT_SETUP_HINT,apps/api/src/services/orders.ts,108,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.80fca552,写死,支付未配置（Stripe 还没有配置），现在不能下单。{PAYMENT_SETUP_HINT},错误提示,"AppError(""PAYMENT_NOT_CONFIGURED"")",apps/api/src/services/orders.ts,112,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.68b4feea,写死,验收单只能用 Stripe 测试模式收款：现在生效的 Stripe 密钥不是测试密钥（sk_test_ / pk_test_），不能下验收单、不能建付款,错误提示,"AppError(""ACCEPTANCE_REQUIRES_TEST_PAYMENTS"")",apps/api/src/services/orders.ts,127,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.eed42f16,写死,验收单的客人邮箱只能是 …@example.com 或 {QA_ACCEPTANCE_MAIL_RECIPIENT},提示,message,apps/api/src/services/orders.ts,135,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.dc0167b5,写死,，请稍后用同一个 Idempotency-Key 重试（不会重复下单）,文字,retry,apps/api/src/services/orders.ts,142,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.1966816a,写死,收款服务出错，付款还没有建好{retry},错误提示,AppError(),apps/api/src/services/orders.ts,143,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.a44944d8,写死,必填,提示,REQUIRED,apps/api/src/services/orders.ts,147,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.9308d26d,写死,这一单不填这一项,文字,NOT_APPLICABLE,apps/api/src/services/orders.ts,148,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.b71544bc,写死,电话要写成带国家码的国际格式，如 +81 90-1234-5678,提示,INVALID_PHONE,apps/api/src/services/orders.ts,149,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.958777af,写死,航班号的格式不对，如 NH211,提示,INVALID_FLIGHT_NO,apps/api/src/services/orders.ts,150,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.96b6c28b,写死,太长了,文字,TOO_LONG,apps/api/src/services/orders.ts,151,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.031c2daf,写死,格式不对,提示,INVALID_FORMAT,apps/api/src/services/orders.ts,152,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bb046a01,写死,客人要勾选同意保存支付方式（用于服务后的超时、超公里等费用）才能下单,提示,CONSENT_REQUIRED,apps/api/src/services/orders.ts,153,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.102ccb5c,写死,这个报价的车已经不能预订了，请重新询价,错误提示,"AppError(""QUOTE_NO_LONGER_AVAILABLE"")",apps/api/src/services/orders.ts,218,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bbff9b96,写死,这一天已经订满了，请重新询价,错误提示,"AppError(""SOLD_OUT"")",apps/api/src/services/orders.ts,222,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.e891dc6a,写死,这一天的加急名额已经用完了，请重新询价,错误提示,"AppError(""SOLD_OUT"")",apps/api/src/services/orders.ts,222,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.ba13b15e,写死,报价不存在,提示,message,apps/api/src/services/orders.ts,239,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.c3dce8f0,写死,这个报价已经下过单了，一个报价只能下一单；要再订一辆请重新询价,错误提示,"AppError(""QUOTE_ALREADY_ORDERED"")",apps/api/src/services/orders.ts,249,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.9c453b88,写死,订单,错误提示,notFound(),apps/api/src/services/orders.ts,473 531,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.bad169e8,写死,这一单不是接机，不需要确认落地,错误提示,"AppError(""LANDING_NOT_APPLICABLE"")",apps/api/src/services/orders.ts,532,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.1fb6b42c,写死,订单当前的状态不允许这个操作,错误提示,"AppError(""ORDER_STATE_INVALID"")",apps/api/src/services/orders.ts,533,
+后端返回的提示（接口错误等）,下单与付款（orders.ts）,orders.05fc7919,写死,离计划到达还早，落地后再点「我已落地」,错误提示,"AppError(""LANDING_TOO_EARLY"")",apps/api/src/services/orders.ts,535,
 后端返回的提示（接口错误等）,运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）,passenger-email-review.94722ec5,写死,这张单已经有一次改乘客邮箱在等审核，请先处理那一条（批准、驳回或撤回）,错误提示,"AppError(""PASSENGER_EMAIL_REVIEW_PENDING"")",apps/api/src/services/passenger-email-review.ts,44,
 后端返回的提示（接口错误等）,运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）,passenger-email-review.74ed634f,写死,把订单 {orderNo} 的乘客邮箱改成 {emailMasked},说明,summary,apps/api/src/services/passenger-email-review.ts,62,
 后端返回的提示（接口错误等）,运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）,passenger-email-review.b50c2840,写死,{message}；请驳回,错误提示,"AppError(""APPROVAL_STALE"")",apps/api/src/services/passenger-email-review.ts,97,
@@ -12690,11 +12582,11 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,AI 行程报价 P1 的编排接口（trips.ts）,trips.814dfe50,写死,一天至少要两个点（或写当晚过夜点）,提示,issueMessage(),apps/api/src/services/trips.ts,805,
 后端返回的提示（接口错误等）,AI 行程报价 P1 的编排接口（trips.ts）,trips.02556507,写死,重复,提示,issueMessage(),apps/api/src/services/trips.ts,807,
 后端返回的提示（接口错误等）,AI 行程报价 P1 的编排接口（trips.ts）,trips.03332f42,写死,格式不对,提示,issueMessage(),apps/api/src/services/trips.ts,809,
-后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.0e88fb4b,写死,订单,错误提示,notFound(),apps/api/src/services/view-link-resend.ts,62 94 142,
-后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.3e7bac9f,写死,这张单已经有一条「发到新邮箱」在等审核，请先处理那一条,错误提示,"AppError(""VIEW_LINK_REVIEW_PENDING"")",apps/api/src/services/view-link-resend.ts,98,
-后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.10c2c15e,写死,把订单 {orderNo} 的链接发到核实后的新邮箱 {emailMasked},说明,summary,apps/api/src/services/view-link-resend.ts,115,
-后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.1a453dac,写死,这条重发已经有结论了；请驳回,错误提示,"AppError(""APPROVAL_STALE"")",apps/api/src/services/view-link-resend.ts,140,
-后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.45b9a2ca,写死,{…}；请驳回,错误提示,"AppError(""APPROVAL_STALE"")",apps/api/src/services/view-link-resend.ts,144,
+后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.0e88fb4b,写死,订单,错误提示,notFound(),apps/api/src/services/view-link-resend.ts,63 95 143,
+后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.3e7bac9f,写死,这张单已经有一条「发到新邮箱」在等审核，请先处理那一条,错误提示,"AppError(""VIEW_LINK_REVIEW_PENDING"")",apps/api/src/services/view-link-resend.ts,99,
+后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.10c2c15e,写死,把订单 {orderNo} 的链接发到核实后的新邮箱 {emailMasked},说明,summary,apps/api/src/services/view-link-resend.ts,116,
+后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.1a453dac,写死,这条重发已经有结论了；请驳回,错误提示,"AppError(""APPROVAL_STALE"")",apps/api/src/services/view-link-resend.ts,141,
+后端返回的提示（接口错误等）,运营核实后把官网订单链接发给客人（view-link-resend.ts）,view-link-resend.45b9a2ca,写死,{…}；请驳回,错误提示,"AppError(""APPROVAL_STALE"")",apps/api/src/services/view-link-resend.ts,145,
 后端返回的提示（接口错误等）,请求参数校验（validation.ts）,validation.acb0442a,写死,类型不正确,提示,message,apps/api/src/validation.ts,18,
 后端返回的提示（接口错误等）,请求参数校验（validation.ts）,validation.bfa79fc6,写死,必填,提示,message,apps/api/src/validation.ts,18,
 后端返回的提示（接口错误等）,请求参数校验（validation.ts）,validation.80e2cd47,写死,只能是：{…},提示,message,apps/api/src/validation.ts,20 30 32,
@@ -12970,12 +12862,221 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 前后端共用的业务说法（domain 包）,城市主数据的公开数据源（geonames.ts）,geonames.85f00751,写死,这个编码已被库里另一个城市使用，没有覆盖,提示,reason,packages/domain/src/geonames.ts,366,
 前后端共用的业务说法（domain 包）,城市主数据的公开数据源（geonames.ts）,geonames.4f1dfee9,写死,后台已经有一个看起来相同的城市 {code}（名称相同或相距不到 5 公里），没有合并也没有重复创建,提示,reason,packages/domain/src/geonames.ts,374,
 前后端共用的业务说法（domain 包）,城市主数据的公开数据源（geonames.ts）,geonames.cebd841a,写死,数据源里这个城市的国家由 {countryCode} 变成了 {countryCode}，没有自动修改,提示,reason,packages/domain/src/geonames.ts,381,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.5960f0de,写死,含 {…} 公里 · 路线约 {…} 公里（报价时）· ,文字,head,packages/domain/src/included-km.ts,72,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.4121c92e,写死,{head}在含的公里数以内,说明,includedKmSummary(),packages/domain/src/included-km.ts,73,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.f81443c4,写死,{head}超出 {…} 公里,说明,includedKmSummary(),packages/domain/src/included-km.ts,73,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.5e5398de,写死,{summary}，不另收,说明,tenantIncludedKmSummary(),packages/domain/src/included-km.ts,80,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.4ae09c5d,写死,路线 {…} 米,文字,routeMetersText(),packages/domain/src/included-km.ts,85,
-前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.6a572f82,写死,（含区域加价）,说明,AREA_SURCHARGE_MAIL_NOTE,packages/domain/src/included-km.ts,95,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.082bb505,写死,周三,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.522ed6ca,写死,周一,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.920d927c,写死,周二,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.92415322,写死,周五,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.cd7d1843,写死,周四,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.d2948673,写死,周日,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.e23b7e64,写死,周六,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date.otherYear,已走 key,{y}年{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date.thisYear,已走 key,{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,packages/domain/src/guest-date-texts.ts,10,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.confirmed.subject,已走 key,【NOZOMI】预订已确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,21,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.confirmed.body,已走 key,"{{passenger_name}}，您好：
+
+我们已收到您的付款，订单已确认。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
+公里数：{{distance_note}}
+费用说明：{{fee_note}}
+
+派好司机后我们会再发邮件告诉您司机信息。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,22,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.assigned.subject,已走 key,【NOZOMI】司机信息：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,23,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.assigned.body,已走 key,"{{passenger_name}}，您好：
+
+您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+司机：{{driver_name}}
+电话：{{driver_phone}}
+车牌：{{vehicle_plate}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,24,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.service_reminder.subject,已走 key,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,25,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.service_reminder.body,已走 key,"{{passenger_name}}，您好：
+
+您的用车时间快到了，{{service_reminder_note}}。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,26,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.driver_arrived.subject,已走 key,【NOZOMI】司机已到达：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,27,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.driver_arrived.body,已走 key,"{{passenger_name}}，您好：
+
+司机已经到达上车点。
+
+司机：{{driver_name}}
+电话：{{driver_phone}}
+车牌：{{vehicle_plate}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,28,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.changed.subject,已走 key,【NOZOMI】订单已修改：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,29,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.changed.body,已走 key,"{{passenger_name}}，您好：
+
+您的订单修改已生效，改动的内容：{{changed_fields}}。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,30,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.change_declined.subject,已走 key,【NOZOMI】修改没有成功：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,31,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.change_declined.body,已走 key,"{{passenger_name}}，您好：
+
+很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,32,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.cancelled.subject,已走 key,【NOZOMI】订单已取消：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,33,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.cancelled.body,已走 key,"{{passenger_name}}，您好：
+
+您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,34,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.extra_charge.submitted.subject,已走 key,【NOZOMI】服务后费用待确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,35,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.extra_charge.submitted.body,已走 key,"{{passenger_name}}，您好：
+
+服务方提交了一项服务后费用。
+
+项目：{{extra_charge_type}}
+金额：{{extra_charge_amount}}
+
+如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,36,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.view_link.subject,已走 key,【NOZOMI】您的订单链接：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,37,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.view_link.body,已走 key,"您好：
+
+这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
+
+{{view_url}}
+
+这个链接只属于您的这张订单，请不要转发给别人。以前收到的链接仍然可以使用。
+
+如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,38,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.ticket.guest_reply.subject,已走 key,【NOZOMI】您的问题有新回复：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,39,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.ticket.guest_reply.body,已走 key,"{{passenger_name}}，您好：
+
+客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,40,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.routeJoin,已走 key,：,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,138,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.charterHours,已走 key,包车 {hours} 小时,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,139,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.seeOrder,已走 key,见订单,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,141,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.listJoin,已走 key,、,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,143,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changedFieldsFallback,已走 key,订单信息,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,144,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.passenger,已走 key,乘客信息,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,146,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.flight_no,已走 key,航班号,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,147,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.flight_kind,已走 key,航班类型,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,148,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.messaging,已走 key,即时通讯,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,149,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.notes,已走 key,备注,说明,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,150,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.pickup_address,已走 key,上车地址,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,151,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.dropoff_address,已走 key,下车地址,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,152,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.service_time,已走 key,用车时间,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,153,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.passengers,已走 key,人数,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,154,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.changeField.luggage,已走 key,行李数,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,155,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineReason.default,已走 key,没有得到确认,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,157,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineReason.payment_failed,已走 key,因为用保存的支付方式补差价没有成功，没有生效,提示,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,158,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineAdvice.free_cancel,已走 key,您也可以在订单页免费取消后重新下单。,按钮,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,160,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineAdvice.policy,已走 key,如不再需要用车，可以按取消政策在订单页取消。,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,161,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineAdvice.rescue,已走 key,我们正在为您安排新的服务方，订单继续有效。,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,162,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineAdvice.started,已走 key,服务已经开始，如有问题请联系客服。,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,163,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.declineAdvice.payment_failed,已走 key,如不再需要用车，可以按取消政策在订单页取消。,提示,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,164,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.reminder.arrivals,已走 key,司机会按航班落地时间在到达口等候,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,166,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.reminder.onTime,已走 key,请按时到达上车点,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,167,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.charter_overtime,已走 key,包车超时,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,169,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.charter_over_km,已走 key,包车超公里,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,170,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.waiting,已走 key,付费等待,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,171,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.extra_stop,已走 key,现场加停靠点,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,172,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.extra_addon,已走 key,现场加附加服务,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,173,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.toll,已走 key,高速费（凭票实报）,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,174,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.extraType.parking,已走 key,停车费（凭票实报）,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,175,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.areaSurcharge,已走 key,（含区域加价）,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,177,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.pricingBasis,已走 key,（{basis}）,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,179,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.meetingJoin,已走 key,；,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,181,
+前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.5960f0de,写死,含 {…} 公里 · 路线约 {…} 公里（报价时）· ,文字,head,packages/domain/src/included-km.ts,73,
+前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.4121c92e,写死,{head}在含的公里数以内,说明,includedKmSummary(),packages/domain/src/included-km.ts,74,
+前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.f81443c4,写死,{head}超出 {…} 公里,说明,includedKmSummary(),packages/domain/src/included-km.ts,74,
+前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.5e5398de,写死,{summary}，不另收,说明,tenantIncludedKmSummary(),packages/domain/src/included-km.ts,81,
+前后端共用的业务说法（domain 包）,含公里数和区域加价的说法（included-km.ts）,included-km.4ae09c5d,写死,路线 {…} 米,文字,routeMetersText(),packages/domain/src/included-km.ts,86,
 前后端共用的业务说法（domain 包）,库存（inventory.ts）,inventory.70894f3a,写死,不限量,文字,unlimited,packages/domain/src/inventory.ts,15,
 前后端共用的业务说法（domain 包）,库存（inventory.ts）,inventory.c99eaea1,写死,限量,文字,limited,packages/domain/src/inventory.ts,15,
 前后端共用的业务说法（domain 包）,官网和嵌入页的三份法律文案（legal-pages.ts）,legal-pages.370eed6d,写死,特定商取引法表記「販売事業者」、プライバシーポリシー开头,文字,usedIn,packages/domain/src/legal-pages.ts,41,

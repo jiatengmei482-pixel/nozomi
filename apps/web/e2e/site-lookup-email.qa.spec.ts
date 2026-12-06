@@ -68,7 +68,7 @@ async function mailsTo(email: string): Promise<string[]> {
   return stats.messages.filter((message) => message.to.includes(email)).map((message) => decodedMailText(message.data));
 }
 
-const tokenIn = (text: string): string | undefined => /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1];
+const tokenIn = (text: string): string | undefined => /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1];
 
 /** 经真实接口邀请一位平台员工并设好密码。 */
 async function inviteStaff(request: APIRequestContext, role: string, name: string): Promise<{ email: string; password: string }> {

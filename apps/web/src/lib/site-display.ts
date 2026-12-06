@@ -7,7 +7,7 @@ import type { FreeWaitBasis } from "../api/dispatch.ts";
 import { BOOK_DISPLAY_TEXTS, type BookDisplayTextKey, bookDisplayCopy } from "./book-display-texts.ts";
 import { dispatchedFreeWaitNote } from "./free-wait-display.ts";
 import { type OrderDisplayTextKey, orderDisplayCopy } from "./order-display-texts.ts";
-import { AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OVERAGE_TEXTS, areaSurchargeNote, CHARTER_OVERAGE_TEXTS, type ExtraChargeStatus, LANDING_RULES, type OrderChangeStatus, type OrderStatus, type PricingBasis, addDays, charterAllInclusiveFor, fixedPriceFeeNote, includedKmNote, isCurrencyCode, parseMajor, pricingBasisFeeNote, pricingBasisNote } from "@nozomi/domain";
+import { GUEST_DATE_TEXTS, guestDateText, AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OVERAGE_TEXTS, areaSurchargeNote, CHARTER_OVERAGE_TEXTS, type ExtraChargeStatus, LANDING_RULES, type OrderChangeStatus, type OrderStatus, type PricingBasis, addDays, charterAllInclusiveFor, fixedPriceFeeNote, includedKmNote, isCurrencyCode, parseMajor, pricingBasisFeeNote, pricingBasisNote } from "@nozomi/domain";
 import type { CancelTier } from "../api/order-money.ts";
 import type { SiteCategory, SiteDirection, SiteOrder, SiteQuote, SiteUnavailableReason } from "../api/site.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
@@ -299,32 +299,16 @@ export function guestCancelPolicyText(tiers: readonly CancelTier[], lang: GuestL
 }
 
 /**
- * 客人看的日期时间按界面语言写（M11-04，ADR 0113）。`{y}` 年、`{m}` 月（数字）、`{mon}` 月（英文缩写）、`{d}` 日、`{w}` 星期、`{t}` 时:分。
+ * 客人看的日期时间按界面语言写（M11-04，ADR 0113）：写法表 `GUEST_DATE_TEXTS` 在 domain（`guest-date-texts.ts`），客人邮件用同一份。
  * 中文「10月26日（周一）17:45」，日文「10月26日(月) 17:45」，英文「Mon, Oct 26, 17:45」；不在当地今年的带上年份。
  */
-export const GUEST_DATE_TEXTS: Readonly<Record<GuestLang, { thisYear: string; otherYear: string; weekdays: readonly string[] }>> = {
-  zh: { thisYear: "{m}月{d}日（{w}）{t}", otherYear: "{y}年{m}月{d}日（{w}）{t}", weekdays: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] },
-  ja: { thisYear: "{m}月{d}日({w}) {t}", otherYear: "{y}年{m}月{d}日({w}) {t}", weekdays: ["日", "月", "火", "水", "木", "金", "土"] },
-  en: { thisYear: "{w}, {mon} {d}, {t}", otherYear: "{w}, {mon} {d}, {y}, {t}", weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
-};
-const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+export { GUEST_DATE_TEXTS };
 
 /** 客人看的日期时间（F8）：城市当地的 `YYYY-MM-DDTHH:mm` 按 `GUEST_DATE_TEXTS` 写。「当地时间」由调用处写在前面或后面。 */
 export function guestLocalText(local: string, timeZone: string, now: Date, lang: GuestLang = "zh"): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(local);
+  const match = /^(\d{4})-\d{2}-\d{2}T\d{2}:\d{2}/.exec(local);
   if (match === null) return local;
-  const [, year = "", month = "", day = "", time = ""] = match;
-  const formats = GUEST_DATE_TEXTS[lang];
-  const values: Readonly<Record<string, string>> = {
-    y: year,
-    m: String(Number(month)),
-    mon: EN_MONTHS[Number(month) - 1] ?? month,
-    d: String(Number(day)),
-    w: formats.weekdays[new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay()] ?? "",
-    t: time,
-  };
-  const template = year === localDateTimeIn(timeZone, now).slice(0, 4) ? formats.thisYear : formats.otherYear;
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+  return guestDateText(local, lang, match[1] !== localDateTimeIn(timeZone, now).slice(0, 4));
 }
 
 /** 某个时刻在城市当地的客人说法（见 guestLocalText）；没有时刻时写「—」。 */

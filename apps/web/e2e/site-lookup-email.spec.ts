@@ -105,7 +105,7 @@ test("查订单 → 假 SMTP 收到 → 打开邮件里的链接看到订单；�
   expect(text).toContain(placed.orderNo);
   expect(text).toContain("以前收到的链接仍然可以使用");
   for (const secret of ["虚构乘客", "+81 90-0000-1111", "虚构市虚构路一号", "20,000", "JPY"]) expect(text.includes(secret), `邮件里不该有 ${secret}`).toBe(false);
-  const token = /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1];
+  const token = /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1];
   expect(token, "邮件里有订单链接").toBeTruthy();
 
   // 页面：亮暗两色、320 宽

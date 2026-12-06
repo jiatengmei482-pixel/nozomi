@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1470 条：写死 1450 条，已走 key 20 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1467 条：写死 1447 条，已走 key 20 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -83,7 +83,7 @@
 - [内部发信接口（mail.ts）](#内部发信接口mailts)（2 条）
 - [人工报价申请（manual-quotes.ts）](#人工报价申请manual-quotests)（7 条）
 - [平台主数据的业务流程（master-data.ts）](#平台主数据的业务流程master-datats)（26 条）
-- [通知中心的后台任务（notification-jobs.ts）](#通知中心的后台任务notification-jobsts)（23 条）
+- [通知中心的后台任务（notification-jobs.ts）](#通知中心的后台任务notification-jobsts)（20 条）
 - [通知中心的接口层业务（notifications.ts）](#通知中心的接口层业务notificationsts)（6 条）
 - [改单（order-changes.ts）](#改单order-changests)（25 条）
 - [订单的退款和离线扣款（order-money.ts）](#订单的退款和离线扣款order-moneyts)（9 条）
@@ -590,24 +590,24 @@
 | `site.6f4c597f` | 写死 | 会话标识是 8–64 个字母、数字、- 或 \_ | 文字 | [site.ts:337](../../apps/api/src/routes/site.ts#L337) |
 | `site.16f7968b` | 写死 | 关键字太长了，最多 100 个字 | 提示 | [site.ts:348](../../apps/api/src/routes/site.ts#L348) |
 | `site.3df3a9db` | 写死 | 请至少输入 2 个字（字母、数字、汉字或假名），如酒店名、地址 | 提示 | [site.ts:348](../../apps/api/src/routes/site.ts#L348) |
-| `site.38d6c94e` | 写死 | 不是报价编号的格式 | 文字 | [site.ts:369](../../apps/api/src/routes/site.ts#L369) |
-| `site.0671dc46` | 写死 | 订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34 | 文字 | [site.ts:392](../../apps/api/src/routes/site.ts#L392) |
-| `site.63e91981` | 写死 | 请填写下单时的邮箱 | 提示 | [site.ts:395](../../apps/api/src/routes/site.ts#L395) |
-| `site.578a1937` | 写死 | 写成 纬度,经度，如 35.6812,139.7671 | 文字 | [site.ts:452](../../apps/api/src/routes/site.ts#L452) |
-| `site.30637564` | 写死 | 纬度在 -90 到 90、经度在 -180 到 180 之间 | 文字 | [site.ts:457](../../apps/api/src/routes/site.ts#L457) |
-| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:504](../../apps/api/src/routes/site.ts#L504) |
-| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:562](../../apps/api/src/routes/site.ts#L562) |
-| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:607](../../apps/api/src/routes/site.ts#L607)、613、673 行 |
-| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:682](../../apps/api/src/routes/site.ts#L682) |
-| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:726](../../apps/api/src/routes/site.ts#L726) |
-| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:726](../../apps/api/src/routes/site.ts#L726) |
-| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:747](../../apps/api/src/routes/site.ts#L747)、774 行 |
-| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:793](../../apps/api/src/routes/site.ts#L793) |
-| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:808](../../apps/api/src/routes/site.ts#L808) |
-| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:811](../../apps/api/src/routes/site.ts#L811) |
-| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:814](../../apps/api/src/routes/site.ts#L814) |
-| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:855](../../apps/api/src/routes/site.ts#L855) |
-| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:981](../../apps/api/src/routes/site.ts#L981) |
+| `site.38d6c94e` | 写死 | 不是报价编号的格式 | 文字 | [site.ts:371](../../apps/api/src/routes/site.ts#L371) |
+| `site.0671dc46` | 写死 | 订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34 | 文字 | [site.ts:396](../../apps/api/src/routes/site.ts#L396) |
+| `site.63e91981` | 写死 | 请填写下单时的邮箱 | 提示 | [site.ts:399](../../apps/api/src/routes/site.ts#L399) |
+| `site.578a1937` | 写死 | 写成 纬度,经度，如 35.6812,139.7671 | 文字 | [site.ts:456](../../apps/api/src/routes/site.ts#L456) |
+| `site.30637564` | 写死 | 纬度在 -90 到 90、经度在 -180 到 180 之间 | 文字 | [site.ts:461](../../apps/api/src/routes/site.ts#L461) |
+| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:508](../../apps/api/src/routes/site.ts#L508) |
+| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:566](../../apps/api/src/routes/site.ts#L566) |
+| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:611](../../apps/api/src/routes/site.ts#L611)、617、677 行 |
+| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:686](../../apps/api/src/routes/site.ts#L686) |
+| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:730](../../apps/api/src/routes/site.ts#L730) |
+| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:730](../../apps/api/src/routes/site.ts#L730) |
+| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:751](../../apps/api/src/routes/site.ts#L751)、778 行 |
+| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:797](../../apps/api/src/routes/site.ts#L797) |
+| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:812](../../apps/api/src/routes/site.ts#L812) |
+| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:815](../../apps/api/src/routes/site.ts#L815) |
+| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:818](../../apps/api/src/routes/site.ts#L818) |
+| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:859](../../apps/api/src/routes/site.ts#L859) |
+| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:986](../../apps/api/src/routes/site.ts#L986) |
 
 ## 供应商入驻的接口（tenant-onboarding.ts）
 
@@ -1574,29 +1574,26 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `notification-jobs.4b2a598f` | 写死 | 邮件发送还没有配置，配好后自动发送 | 提示 | [notification-jobs.ts:136](../../apps/api/src/services/notification-jobs.ts#L136) |
-| `notification-jobs.3a27b703` | 写死 | 测试环境的验收单：只给 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看 | 提示 | [notification-jobs.ts:139](../../apps/api/src/services/notification-jobs.ts#L139) |
-| `notification-jobs.4231139b` | 写死 | 包车 {packageHours} 小时 | 文字 | [notification-jobs.ts:193](../../apps/api/src/services/notification-jobs.ts#L193) |
-| `notification-jobs.9f48d156` | 写死 | 见订单 | 文字 | [notification-jobs.ts:193](../../apps/api/src/services/notification-jobs.ts#L193)、194 行 |
-| `notification-jobs.0c1d3ad4` | 写死 | {before} → {after} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
-| `notification-jobs.1e74ee43` | 写死 | {after} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
-| `notification-jobs.723ff9a4` | 写死 | 不限时 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
-| `notification-jobs.9285e611` | 写死 | {before} 分钟 | 文字 | [notification-jobs.ts:229](../../apps/api/src/services/notification-jobs.ts#L229) |
-| `notification-jobs.7cc5ab0f` | 写死 | 免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。 | 文字 | [notification-jobs.ts:230](../../apps/api/src/services/notification-jobs.ts#L230) |
-| `notification-jobs.d1558dd6` | 写死 | 订单信息 | 文字 | [notification-jobs.ts:233](../../apps/api/src/services/notification-jobs.ts#L233) |
-| `notification-jobs.9fd94507` | 写死 | （见供应商详情） | 名称 | [notification-jobs.ts:305](../../apps/api/src/services/notification-jobs.ts#L305) |
-| `notification-jobs.1086cccd` | 写死 | 企业信息 | 文字 | [notification-jobs.ts:306](../../apps/api/src/services/notification-jobs.ts#L306) |
-| `notification-jobs.a028e366` | 写死 | 请到异常队列查看 | 文字 | [notification-jobs.ts:311](../../apps/api/src/services/notification-jobs.ts#L311) |
-| `notification-jobs.d57be254` | 写死 | 见汇率中心的拉取记录 | 文字 | [notification-jobs.ts:315](../../apps/api/src/services/notification-jobs.ts#L315) |
-| `notification-jobs.fa9188bd` | 写死 | 汇率源缺币种，这批整批拒收，继续用上一批 | 文字 | [notification-jobs.ts:315](../../apps/api/src/services/notification-jobs.ts#L315) |
-| `notification-jobs.677e6ca0` | 写死 | 汇率变动超过 3%，已挂起，等待人工确认 | 文字 | [notification-jobs.ts:319](../../apps/api/src/services/notification-jobs.ts#L319) |
-| `notification-jobs.c0b35d82` | 写死 | 汇率超过 48 小时没有更新，已暂停跨币种报价 | 文字 | [notification-jobs.ts:319](../../apps/api/src/services/notification-jobs.ts#L319) |
-| `notification-jobs.64aa19b0` | 写死 | 涉及币种：{…} | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
-| `notification-jobs.9fb2d01e` | 写死 | 最后一次更新时间见汇率中心 | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
-| `notification-jobs.cfaad56f` | 写死 | 最后一次更新：{…} | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
-| `notification-jobs.d811a069` | 写死 | 见汇率中心 | 文字 | [notification-jobs.ts:320](../../apps/api/src/services/notification-jobs.ts#L320) |
-| `notification-jobs.a89b8a54` | 写死 | 订单号：{orderNo} | 文字 | [notification-jobs.ts:324](../../apps/api/src/services/notification-jobs.ts#L324) |
-| `notification-jobs.ef675876` | 写死 | 这个订单号不存在：有人可能在猜订单号。 | 文字 | [notification-jobs.ts:324](../../apps/api/src/services/notification-jobs.ts#L324) |
+| `notification-jobs.4b2a598f` | 写死 | 邮件发送还没有配置，配好后自动发送 | 提示 | [notification-jobs.ts:143](../../apps/api/src/services/notification-jobs.ts#L143) |
+| `notification-jobs.3a27b703` | 写死 | 测试环境的验收单：只给 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} 发信，这一封没有发出，内容可在发送记录里查看 | 提示 | [notification-jobs.ts:146](../../apps/api/src/services/notification-jobs.ts#L146) |
+| `notification-jobs.0c1d3ad4` | 写死 | {before} → {after} 分钟 | 文字 | [notification-jobs.ts:250](../../apps/api/src/services/notification-jobs.ts#L250) |
+| `notification-jobs.1e74ee43` | 写死 | {after} 分钟 | 文字 | [notification-jobs.ts:250](../../apps/api/src/services/notification-jobs.ts#L250) |
+| `notification-jobs.723ff9a4` | 写死 | 不限时 | 文字 | [notification-jobs.ts:250](../../apps/api/src/services/notification-jobs.ts#L250) |
+| `notification-jobs.9285e611` | 写死 | {before} 分钟 | 文字 | [notification-jobs.ts:250](../../apps/api/src/services/notification-jobs.ts#L250) |
+| `notification-jobs.7cc5ab0f` | 写死 | 免费等待 {change}（按客人的航班重新锁定，请按新的时长安排司机等候）。 | 文字 | [notification-jobs.ts:251](../../apps/api/src/services/notification-jobs.ts#L251) |
+| `notification-jobs.9fd94507` | 写死 | （见供应商详情） | 名称 | [notification-jobs.ts:328](../../apps/api/src/services/notification-jobs.ts#L328) |
+| `notification-jobs.1086cccd` | 写死 | 企业信息 | 文字 | [notification-jobs.ts:329](../../apps/api/src/services/notification-jobs.ts#L329) |
+| `notification-jobs.a028e366` | 写死 | 请到异常队列查看 | 文字 | [notification-jobs.ts:334](../../apps/api/src/services/notification-jobs.ts#L334) |
+| `notification-jobs.d57be254` | 写死 | 见汇率中心的拉取记录 | 文字 | [notification-jobs.ts:338](../../apps/api/src/services/notification-jobs.ts#L338) |
+| `notification-jobs.fa9188bd` | 写死 | 汇率源缺币种，这批整批拒收，继续用上一批 | 文字 | [notification-jobs.ts:338](../../apps/api/src/services/notification-jobs.ts#L338) |
+| `notification-jobs.677e6ca0` | 写死 | 汇率变动超过 3%，已挂起，等待人工确认 | 文字 | [notification-jobs.ts:342](../../apps/api/src/services/notification-jobs.ts#L342) |
+| `notification-jobs.c0b35d82` | 写死 | 汇率超过 48 小时没有更新，已暂停跨币种报价 | 文字 | [notification-jobs.ts:342](../../apps/api/src/services/notification-jobs.ts#L342) |
+| `notification-jobs.64aa19b0` | 写死 | 涉及币种：{…} | 文字 | [notification-jobs.ts:343](../../apps/api/src/services/notification-jobs.ts#L343) |
+| `notification-jobs.9fb2d01e` | 写死 | 最后一次更新时间见汇率中心 | 文字 | [notification-jobs.ts:343](../../apps/api/src/services/notification-jobs.ts#L343) |
+| `notification-jobs.cfaad56f` | 写死 | 最后一次更新：{…} | 文字 | [notification-jobs.ts:343](../../apps/api/src/services/notification-jobs.ts#L343) |
+| `notification-jobs.d811a069` | 写死 | 见汇率中心 | 文字 | [notification-jobs.ts:343](../../apps/api/src/services/notification-jobs.ts#L343) |
+| `notification-jobs.a89b8a54` | 写死 | 订单号：{orderNo} | 文字 | [notification-jobs.ts:347](../../apps/api/src/services/notification-jobs.ts#L347) |
+| `notification-jobs.ef675876` | 写死 | 这个订单号不存在：有人可能在猜订单号。 | 文字 | [notification-jobs.ts:347](../../apps/api/src/services/notification-jobs.ts#L347) |
 
 ## 通知中心的接口层业务（notifications.ts）
 
@@ -1697,28 +1694,28 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `orders.45fe2782` | 写死 | 请超级管理员在运营后台「系统设置 → 系统状态 → 第三方密钥」填写 Stripe 的三个密钥 | 说明 | [orders.ts:107](../../apps/api/src/services/orders.ts#L107) |
-| `orders.80fca552` | 写死 | 支付未配置（Stripe 还没有配置），现在不能下单。{PAYMENT\_SETUP\_HINT} | 错误提示 | [orders.ts:111](../../apps/api/src/services/orders.ts#L111) |
-| `orders.68b4feea` | 写死 | 验收单只能用 Stripe 测试模式收款：现在生效的 Stripe 密钥不是测试密钥（sk\_test\_ / pk\_test\_），不能下验收单、不能建付款 | 错误提示 | [orders.ts:126](../../apps/api/src/services/orders.ts#L126) |
-| `orders.eed42f16` | 写死 | 验收单的客人邮箱只能是 …@example.com 或 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} | 提示 | [orders.ts:134](../../apps/api/src/services/orders.ts#L134) |
-| `orders.dc0167b5` | 写死 | ，请稍后用同一个 Idempotency-Key 重试（不会重复下单） | 文字 | [orders.ts:141](../../apps/api/src/services/orders.ts#L141) |
-| `orders.1966816a` | 写死 | 收款服务出错，付款还没有建好{retry} | 错误提示 | [orders.ts:142](../../apps/api/src/services/orders.ts#L142) |
-| `orders.a44944d8` | 写死 | 必填 | 提示 | [orders.ts:146](../../apps/api/src/services/orders.ts#L146) |
-| `orders.9308d26d` | 写死 | 这一单不填这一项 | 文字 | [orders.ts:147](../../apps/api/src/services/orders.ts#L147) |
-| `orders.b71544bc` | 写死 | 电话要写成带国家码的国际格式，如 +81 90-1234-5678 | 提示 | [orders.ts:148](../../apps/api/src/services/orders.ts#L148) |
-| `orders.958777af` | 写死 | 航班号的格式不对，如 NH211 | 提示 | [orders.ts:149](../../apps/api/src/services/orders.ts#L149) |
-| `orders.96b6c28b` | 写死 | 太长了 | 文字 | [orders.ts:150](../../apps/api/src/services/orders.ts#L150) |
-| `orders.031c2daf` | 写死 | 格式不对 | 提示 | [orders.ts:151](../../apps/api/src/services/orders.ts#L151) |
-| `orders.bb046a01` | 写死 | 客人要勾选同意保存支付方式（用于服务后的超时、超公里等费用）才能下单 | 提示 | [orders.ts:152](../../apps/api/src/services/orders.ts#L152) |
-| `orders.102ccb5c` | 写死 | 这个报价的车已经不能预订了，请重新询价 | 错误提示 | [orders.ts:212](../../apps/api/src/services/orders.ts#L212) |
-| `orders.bbff9b96` | 写死 | 这一天已经订满了，请重新询价 | 错误提示 | [orders.ts:216](../../apps/api/src/services/orders.ts#L216) |
-| `orders.e891dc6a` | 写死 | 这一天的加急名额已经用完了，请重新询价 | 错误提示 | [orders.ts:216](../../apps/api/src/services/orders.ts#L216) |
-| `orders.ba13b15e` | 写死 | 报价不存在 | 提示 | [orders.ts:233](../../apps/api/src/services/orders.ts#L233) |
-| `orders.c3dce8f0` | 写死 | 这个报价已经下过单了，一个报价只能下一单；要再订一辆请重新询价 | 错误提示 | [orders.ts:243](../../apps/api/src/services/orders.ts#L243) |
-| `orders.9c453b88` | 写死 | 订单 | 错误提示 | [orders.ts:466](../../apps/api/src/services/orders.ts#L466)、524 行 |
-| `orders.bad169e8` | 写死 | 这一单不是接机，不需要确认落地 | 错误提示 | [orders.ts:525](../../apps/api/src/services/orders.ts#L525) |
-| `orders.1fb6b42c` | 写死 | 订单当前的状态不允许这个操作 | 错误提示 | [orders.ts:526](../../apps/api/src/services/orders.ts#L526) |
-| `orders.05fc7919` | 写死 | 离计划到达还早，落地后再点「我已落地」 | 错误提示 | [orders.ts:528](../../apps/api/src/services/orders.ts#L528) |
+| `orders.45fe2782` | 写死 | 请超级管理员在运营后台「系统设置 → 系统状态 → 第三方密钥」填写 Stripe 的三个密钥 | 说明 | [orders.ts:108](../../apps/api/src/services/orders.ts#L108) |
+| `orders.80fca552` | 写死 | 支付未配置（Stripe 还没有配置），现在不能下单。{PAYMENT\_SETUP\_HINT} | 错误提示 | [orders.ts:112](../../apps/api/src/services/orders.ts#L112) |
+| `orders.68b4feea` | 写死 | 验收单只能用 Stripe 测试模式收款：现在生效的 Stripe 密钥不是测试密钥（sk\_test\_ / pk\_test\_），不能下验收单、不能建付款 | 错误提示 | [orders.ts:127](../../apps/api/src/services/orders.ts#L127) |
+| `orders.eed42f16` | 写死 | 验收单的客人邮箱只能是 …@example.com 或 {QA\_ACCEPTANCE\_MAIL\_RECIPIENT} | 提示 | [orders.ts:135](../../apps/api/src/services/orders.ts#L135) |
+| `orders.dc0167b5` | 写死 | ，请稍后用同一个 Idempotency-Key 重试（不会重复下单） | 文字 | [orders.ts:142](../../apps/api/src/services/orders.ts#L142) |
+| `orders.1966816a` | 写死 | 收款服务出错，付款还没有建好{retry} | 错误提示 | [orders.ts:143](../../apps/api/src/services/orders.ts#L143) |
+| `orders.a44944d8` | 写死 | 必填 | 提示 | [orders.ts:147](../../apps/api/src/services/orders.ts#L147) |
+| `orders.9308d26d` | 写死 | 这一单不填这一项 | 文字 | [orders.ts:148](../../apps/api/src/services/orders.ts#L148) |
+| `orders.b71544bc` | 写死 | 电话要写成带国家码的国际格式，如 +81 90-1234-5678 | 提示 | [orders.ts:149](../../apps/api/src/services/orders.ts#L149) |
+| `orders.958777af` | 写死 | 航班号的格式不对，如 NH211 | 提示 | [orders.ts:150](../../apps/api/src/services/orders.ts#L150) |
+| `orders.96b6c28b` | 写死 | 太长了 | 文字 | [orders.ts:151](../../apps/api/src/services/orders.ts#L151) |
+| `orders.031c2daf` | 写死 | 格式不对 | 提示 | [orders.ts:152](../../apps/api/src/services/orders.ts#L152) |
+| `orders.bb046a01` | 写死 | 客人要勾选同意保存支付方式（用于服务后的超时、超公里等费用）才能下单 | 提示 | [orders.ts:153](../../apps/api/src/services/orders.ts#L153) |
+| `orders.102ccb5c` | 写死 | 这个报价的车已经不能预订了，请重新询价 | 错误提示 | [orders.ts:218](../../apps/api/src/services/orders.ts#L218) |
+| `orders.bbff9b96` | 写死 | 这一天已经订满了，请重新询价 | 错误提示 | [orders.ts:222](../../apps/api/src/services/orders.ts#L222) |
+| `orders.e891dc6a` | 写死 | 这一天的加急名额已经用完了，请重新询价 | 错误提示 | [orders.ts:222](../../apps/api/src/services/orders.ts#L222) |
+| `orders.ba13b15e` | 写死 | 报价不存在 | 提示 | [orders.ts:239](../../apps/api/src/services/orders.ts#L239) |
+| `orders.c3dce8f0` | 写死 | 这个报价已经下过单了，一个报价只能下一单；要再订一辆请重新询价 | 错误提示 | [orders.ts:249](../../apps/api/src/services/orders.ts#L249) |
+| `orders.9c453b88` | 写死 | 订单 | 错误提示 | [orders.ts:473](../../apps/api/src/services/orders.ts#L473)、531 行 |
+| `orders.bad169e8` | 写死 | 这一单不是接机，不需要确认落地 | 错误提示 | [orders.ts:532](../../apps/api/src/services/orders.ts#L532) |
+| `orders.1fb6b42c` | 写死 | 订单当前的状态不允许这个操作 | 错误提示 | [orders.ts:533](../../apps/api/src/services/orders.ts#L533) |
+| `orders.05fc7919` | 写死 | 离计划到达还早，落地后再点「我已落地」 | 错误提示 | [orders.ts:535](../../apps/api/src/services/orders.ts#L535) |
 
 ## 运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）
 
@@ -2385,11 +2382,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `view-link-resend.0e88fb4b` | 写死 | 订单 | 错误提示 | [view-link-resend.ts:62](../../apps/api/src/services/view-link-resend.ts#L62)、94、142 行 |
-| `view-link-resend.3e7bac9f` | 写死 | 这张单已经有一条「发到新邮箱」在等审核，请先处理那一条 | 错误提示 | [view-link-resend.ts:98](../../apps/api/src/services/view-link-resend.ts#L98) |
-| `view-link-resend.10c2c15e` | 写死 | 把订单 {orderNo} 的链接发到核实后的新邮箱 {emailMasked} | 说明 | [view-link-resend.ts:115](../../apps/api/src/services/view-link-resend.ts#L115) |
-| `view-link-resend.1a453dac` | 写死 | 这条重发已经有结论了；请驳回 | 错误提示 | [view-link-resend.ts:140](../../apps/api/src/services/view-link-resend.ts#L140) |
-| `view-link-resend.45b9a2ca` | 写死 | {…}；请驳回 | 错误提示 | [view-link-resend.ts:144](../../apps/api/src/services/view-link-resend.ts#L144) |
+| `view-link-resend.0e88fb4b` | 写死 | 订单 | 错误提示 | [view-link-resend.ts:63](../../apps/api/src/services/view-link-resend.ts#L63)、95、143 行 |
+| `view-link-resend.3e7bac9f` | 写死 | 这张单已经有一条「发到新邮箱」在等审核，请先处理那一条 | 错误提示 | [view-link-resend.ts:99](../../apps/api/src/services/view-link-resend.ts#L99) |
+| `view-link-resend.10c2c15e` | 写死 | 把订单 {orderNo} 的链接发到核实后的新邮箱 {emailMasked} | 说明 | [view-link-resend.ts:116](../../apps/api/src/services/view-link-resend.ts#L116) |
+| `view-link-resend.1a453dac` | 写死 | 这条重发已经有结论了；请驳回 | 错误提示 | [view-link-resend.ts:141](../../apps/api/src/services/view-link-resend.ts#L141) |
+| `view-link-resend.45b9a2ca` | 写死 | {…}；请驳回 | 错误提示 | [view-link-resend.ts:145](../../apps/api/src/services/view-link-resend.ts#L145) |
 
 ## 请求参数校验（validation.ts）
 

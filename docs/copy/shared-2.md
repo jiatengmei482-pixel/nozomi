@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1939 条：写死 1394 条，已走 key 545 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1931 条：写死 1387 条，已走 key 544 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -21,7 +21,6 @@
 - [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（32 条）
 - [点对点「线路价」（route-prices.ts）](#点对点线路价route-pricests)（29 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
-- [官网（site-display.ts）](#官网site-displayts)（9 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
 - [主题（theme.ts）](#主题themets)（3 条）
@@ -701,24 +700,6 @@
 | `service-rules-form.fd720179` | 写死 | 最多 {…} 个字 | 文字 | [service-rules-form.ts:394](../../apps/web/src/lib/service-rules-form.ts#L394) |
 | `service-rules-form.400556ea` | 写死 | 有重复的内容 | 文字 | [service-rules-form.ts:396](../../apps/web/src/lib/service-rules-form.ts#L396) |
 | `service-rules-form.b6b40d97` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [service-rules-form.ts:398](../../apps/web/src/lib/service-rules-form.ts#L398) |
-
-## 官网（site-display.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/site-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `site-display.017a1587` | 写死 | 周三 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.125f5735` | 写死 | 周二 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.95640f0e` | 写死 | 周五 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.ca8aff66` | 写死 | 周四 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.cdbbdac1` | 写死 | 周六 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.e00024a3` | 写死 | 周一 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.f49ea301` | 写死 | 周日 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.guestDate.otherYear` | 已走 key | {y}年{m}月{d}日（{w}）{t} | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
-| `site-display.guestDate.thisYear` | 已走 key | {m}月{d}日（{w}）{t} | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
 
 ## Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）
 

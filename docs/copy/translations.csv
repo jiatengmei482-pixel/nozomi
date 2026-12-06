@@ -1200,3 +1200,496 @@ trip,apps/web/src/lib/trip-texts.ts,reason.other,暂时没有合适的车,現在
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,待ち合わせ場所,Meeting point
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,乗り場,Pickup point
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,placeLine,{place}：,{place}：,{place}: 
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.subject,【NOZOMI】预订已确认：{{order_no}},【NOZOMI】ご予約が確定しました：{{order_no}},[NOZOMI] Booking confirmed: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.body,"{{passenger_name}}，您好：
+
+我们已收到您的付款，订单已确认。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
+公里数：{{distance_note}}
+费用说明：{{fee_note}}
+
+派好司机后我们会再发邮件告诉您司机信息。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+お支払いを確認し、ご予約が確定しました。
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+待ち合わせ場所：{{meeting_point_note}}
+乗り場：{{pickup_point_note}}
+お支払い金額：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
+距離：{{distance_note}}
+料金について：{{fee_note}}
+
+ドライバーが決まりましたら、改めてメールでお知らせします。
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+We have received your payment and your order is confirmed.
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+Meeting point: {{meeting_point_note}}
+Pickup point: {{pickup_point_note}}
+Amount paid: {{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}
+Distance: {{distance_note}}
+About the price: {{fee_note}}
+
+We will email you the driver details once a driver is assigned.
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.subject,【NOZOMI】司机信息：{{order_no}},【NOZOMI】ドライバーのご案内：{{order_no}},[NOZOMI] Your driver: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.body,"{{passenger_name}}，您好：
+
+您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+司机：{{driver_name}}
+电话：{{driver_phone}}
+车牌：{{vehicle_plate}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+ご予約のドライバーが決まりました。以前にドライバーのご案内をお送りしている場合は、このメールの内容をご確認ください。
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+待ち合わせ場所：{{meeting_point_note}}
+乗り場：{{pickup_point_note}}
+ドライバー：{{driver_name}}
+電話番号：{{driver_phone}}
+車両ナンバー：{{vehicle_plate}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+A driver has been assigned to your order. If you received driver details before, please use the details in this email.
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+Meeting point: {{meeting_point_note}}
+Pickup point: {{pickup_point_note}}
+Driver: {{driver_name}}
+Phone: {{driver_phone}}
+License plate: {{vehicle_plate}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.subject,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,【NOZOMI】ご利用日時のお知らせ：{{service_time}}（{{order_no}}）,[NOZOMI] Ride reminder: {{service_time}} ({{order_no}})
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.body,"{{passenger_name}}，您好：
+
+您的用车时间快到了，{{service_reminder_note}}。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+集合地点：{{meeting_point_note}}
+乘车处：{{pickup_point_note}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+まもなくご利用日時です。{{service_reminder_note}}。
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+待ち合わせ場所：{{meeting_point_note}}
+乗り場：{{pickup_point_note}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Your ride is coming up soon. {{service_reminder_note}}.
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+Meeting point: {{meeting_point_note}}
+Pickup point: {{pickup_point_note}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.subject,【NOZOMI】司机已到达：{{order_no}},【NOZOMI】ドライバーが到着しました：{{order_no}},[NOZOMI] Your driver has arrived: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.body,"{{passenger_name}}，您好：
+
+司机已经到达上车点。
+
+司机：{{driver_name}}
+电话：{{driver_phone}}
+车牌：{{vehicle_plate}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+ドライバーが乗車場所に到着しました。
+
+ドライバー：{{driver_name}}
+電話番号：{{driver_phone}}
+車両ナンバー：{{vehicle_plate}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Your driver has arrived at the pickup location.
+
+Driver: {{driver_name}}
+Phone: {{driver_phone}}
+License plate: {{vehicle_plate}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.subject,【NOZOMI】订单已修改：{{order_no}},【NOZOMI】ご予約を変更しました：{{order_no}},[NOZOMI] Order updated: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.body,"{{passenger_name}}，您好：
+
+您的订单修改已生效，改动的内容：{{changed_fields}}。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+ご予約の変更が反映されました。変更した項目：{{changed_fields}}。
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Your order change has taken effect. Changed: {{changed_fields}}.
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.subject,【NOZOMI】修改没有成功：{{order_no}},【NOZOMI】ご予約を変更できませんでした：{{order_no}},[NOZOMI] Your change was not made: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.body,"{{passenger_name}}，您好：
+
+很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+申し訳ございません。ご依頼の変更（{{changed_fields}}）は{{change_decline_reason}}。ご予約は元のご予約のとおりです。変更時に差額をお支払いいただいた場合は、同じお支払い方法に返金します。{{change_decline_advice}}
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Sorry, your requested change ({{changed_fields}}) {{change_decline_reason}}, so your order stays as originally booked. If you paid a price difference for the change, it will be refunded to your original payment method. {{change_decline_advice}}
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.subject,【NOZOMI】订单已取消：{{order_no}},【NOZOMI】ご予約をキャンセルしました：{{order_no}},[NOZOMI] Order cancelled: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.body,"{{passenger_name}}，您好：
+
+您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
+
+订单号：{{order_no}}
+用车时间：{{service_time}}（当地时间）
+行程：{{route}}
+车型：{{vehicle_group}}
+同级车型：{{vehicle_similar}}
+最多乘客：{{vehicle_max_persons}}，最多行李：{{vehicle_max_luggage}}
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+ご予約はキャンセルされました。返金がある場合は、キャンセルポリシーに沿って元のお支払い方法に返金します。金額はご予約ページでご確認いただけます。
+
+予約番号：{{order_no}}
+ご利用日時：{{service_time}}（現地時間）
+行程：{{route}}
+車種：{{vehicle_group}}
+同等クラスの車種：{{vehicle_similar}}
+最大乗車人数：{{vehicle_max_persons}}、最大荷物数：{{vehicle_max_luggage}}
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Your order has been cancelled. Any refund will go back to your original payment method under the cancellation policy. You can see the amount on your order page.
+
+Order no.: {{order_no}}
+Pickup time: {{service_time}} (local time)
+Route: {{route}}
+Vehicle: {{vehicle_group}}
+Similar models: {{vehicle_similar}}
+Max passengers: {{vehicle_max_persons}}, Max luggage: {{vehicle_max_luggage}}
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.subject,【NOZOMI】服务后费用待确认：{{order_no}},【NOZOMI】ご利用後の追加料金のご確認：{{order_no}},[NOZOMI] Additional charge to review: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.body,"{{passenger_name}}，您好：
+
+服务方提交了一项服务后费用。
+
+项目：{{extra_charge_type}}
+金额：{{extra_charge_amount}}
+
+如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+運行会社から、ご利用後の追加料金が提出されました。
+
+項目：{{extra_charge_type}}
+金額：{{extra_charge_amount}}
+
+異議がある場合は、{{dispute_until}}（現地時間）までにご予約ページからお申し出ください。お申し出がない場合は、期限後に保存済みのお支払い方法に請求します。
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+The operator has submitted an additional charge for your ride.
+
+Item: {{extra_charge_type}}
+Amount: {{extra_charge_amount}}
+
+If you disagree, please let us know on your order page before {{dispute_until}} (local time). Otherwise, it will be charged to your saved payment method at that time.
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.subject,【NOZOMI】您的订单链接：{{order_no}},【NOZOMI】ご予約ページのリンク：{{order_no}},[NOZOMI] Your order link: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.body,"您好：
+
+这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
+
+{{view_url}}
+
+这个链接只属于您的这张订单，请不要转发给别人。以前收到的链接仍然可以使用。
+
+如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
+
+NOZOMI 用车","ご依頼いただいた NOZOMI のご予約ページのリンクをお送りします（サイトの「予約の確認」、またはカスタマーサポートへのお問い合わせでご依頼いただいたものです）。下のリンクから、ご予約 {{order_no}} の確認・変更ができます。
+
+{{view_url}}
+
+このリンクはお客様のご予約専用です。他の方に転送しないでください。以前お送りしたリンクも引き続きご利用いただけます。
+
+お心当たりがない場合は、このメールを無視してください。このリンクがなければ、他の方がご予約を見ることはできません。
+
+NOZOMI","Hello,
+
+Here is the NOZOMI order link you requested (via ""Look up your order"" on our website or through customer support). Use the link below to view and manage order {{order_no}}:
+
+{{view_url}}
+
+This link is for your order only. Please do not forward it to anyone. Links you received before still work.
+
+If you did not request this, you can ignore this email. Without this link, no one else can see your order.
+
+NOZOMI"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.subject,【NOZOMI】您的问题有新回复：{{order_no}},【NOZOMI】お問い合わせに返信しました：{{order_no}},[NOZOMI] New reply to your question: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.body,"{{passenger_name}}，您好：
+
+客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。
+
+查看和管理订单：
+{{view_url}}
+这个链接只属于您的这张订单，请不要转发给别人。
+
+NOZOMI 用车","{{passenger_name}} 様
+
+ご予約 {{order_no}} についてのお問い合わせに、カスタマーサポートから返信しました。ご予約ページでご確認ください。
+
+ご予約内容の確認・変更：
+{{view_url}}
+このリンクはお客様のご予約専用です。他の方に転送しないでください。
+
+NOZOMI","Hello {{passenger_name}},
+
+Customer support has replied to your question about order {{order_no}}. Please check your order page.
+
+View and manage your order:
+{{view_url}}
+This link is for your order only. Please do not forward it to anyone.
+
+NOZOMI"
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.routeJoin,：,：,: 
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.charterHours,包车 {hours} 小时,貸切 {hours}時間,"Charter, {hours} hours"
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.seeOrder,见订单,ご予約ページをご確認ください,See your order page
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.listJoin,、,、,", "
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changedFieldsFallback,订单信息,ご予約内容,order details
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.passenger,乘客信息,ご乗車の方,Passenger
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.flight_no,航班号,便名,Flight number
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.flight_kind,航班类型,フライト種別,Flight type
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.messaging,即时通讯,メッセージアプリ,Messaging app
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.notes,备注,備考,Notes
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.pickup_address,上车地址,乗車場所の住所,Pickup address
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.dropoff_address,下车地址,降車場所の住所,Drop-off address
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.service_time,用车时间,ご利用日時,Pickup time
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.passengers,人数,人数,Passengers
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.changeField.luggage,行李数,荷物,Luggage
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineReason.default,没有得到确认,確認が取れなかったため、反映されませんでした,was not confirmed
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineReason.payment_failed,因为用保存的支付方式补差价没有成功，没有生效,保存済みのお支払い方法で差額をお支払いいただけなかったため、反映されませんでした,did not take effect because the price difference could not be charged to your saved payment method
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineAdvice.free_cancel,您也可以在订单页免费取消后重新下单。,ご予約ページから無料でキャンセルし、改めてご予約いただくこともできます。,You can also cancel free of charge on your order page and book again.
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineAdvice.policy,如不再需要用车，可以按取消政策在订单页取消。,ご利用にならない場合は、キャンセルポリシーに沿ってご予約ページからキャンセルできます。,"If you no longer need the ride, you can cancel on your order page under the cancellation policy."
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineAdvice.rescue,我们正在为您安排新的服务方，订单继续有效。,現在、新しい運行会社を手配しています。ご予約は引き続き有効です。,We are arranging a new operator for you; your order remains valid.
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineAdvice.started,服务已经开始，如有问题请联系客服。,サービスはすでに始まっています。お困りの場合はカスタマーサポートにご連絡ください。,"The service has already started. If you have any problems, please contact customer support."
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.declineAdvice.payment_failed,如不再需要用车，可以按取消政策在订单页取消。,ご利用にならない場合は、キャンセルポリシーに沿ってご予約ページからキャンセルできます。,"If you no longer need the ride, you can cancel on your order page under the cancellation policy."
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.reminder.arrivals,司机会按航班落地时间在到达口等候,ドライバーは便の到着時刻に合わせて到着口でお待ちします,Your driver will wait for you at the arrivals exit based on your flight's landing time
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.reminder.onTime,请按时到达上车点,時間どおりに乗車場所へお越しください,Please be at the pickup location on time
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.charter_overtime,包车超时,貸切の時間超過,Charter overtime
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.charter_over_km,包车超公里,貸切の距離超過,Charter extra distance
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.waiting,付费等待,有料待機,Paid waiting
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.extra_stop,现场加停靠点,当日追加の立ち寄り,Extra stop on the day
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.extra_addon,现场加附加服务,当日追加のオプション,Extra added on the day
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.toll,高速费（凭票实报）,高速料金（領収書による実費）,"Tolls (actual, with receipt)"
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.extraType.parking,停车费（凭票实报）,駐車料金（領収書による実費）,"Parking (actual, with receipt)"
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.areaSurcharge,（含区域加价）,（エリア加算料金込み）, (includes an area surcharge)
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.pricingBasis,（{basis}）,（{basis}）, ({basis})
+guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.meetingJoin,；,／,; 

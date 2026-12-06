@@ -126,7 +126,7 @@ async function drain(): Promise<void> {
   smtp.reset();
 }
 const mailsTo = (email: string): string[] => smtp.messages.filter((message) => message.to.some((to: string) => to.toLowerCase() === email.toLowerCase())).map((message) => decodedMailText(message.data));
-const tokenIn = (text: string): string | null => /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
+const tokenIn = (text: string): string | null => /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
 /** 和隐私任务（repos/passenger-retention.ts）同样的写法把一张单脱敏：占位、清密文和盲索引。 */
 const anonymize = (orderId: string) =>
   api.db.owner.query("update orders set passenger = $2::jsonb, passenger_anonymized_at = now(), passenger_enc = null, passenger_email_bidx = null, passenger_phone_bidx = null, passenger_name_bidx = null where id = $1", [orderId, JSON.stringify(ANONYMIZED_PASSENGER)]);

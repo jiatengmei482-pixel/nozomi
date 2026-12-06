@@ -913,7 +913,7 @@ export function BookNewPage() {
     orderKey.current ??= newIdempotencyKey();
     setBusy(true);
     try {
-      const created = await createSiteOrder(orderRequestOf(priced.quote_id, orderForm(), orderTrip), orderKey.current);
+      const created = await createSiteOrder(orderRequestOf(priced.quote_id, orderForm(), orderTrip, lang), orderKey.current);
       shell.placed(created, navigate);
     } catch (err) {
       const failure = orderFailureOf(err, lang);

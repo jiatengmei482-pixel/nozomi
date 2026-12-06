@@ -6,6 +6,10 @@
  * 乘车处只给已核实的（`confirmedPickupPoint`）；集合地点和已核实的乘车处都没有的航站楼不列。
  */
 import { confirmedPickupPoint, type LocalizedText, type MeetingPoint, type PickupPointState } from "./master-data.ts";
+import { guestMailNote } from "./guest-mail-texts.ts";
+import type { GuestLang } from "./guest-ui-language.ts";
+import { meetingGuideCopy } from "./meeting-guide-texts.ts";
+import { pickLocalized } from "./vehicle-label.ts";
 
 export interface MeetingGuidePlace extends PickupPointState {
   code: string;
@@ -34,21 +38,20 @@ export function meetingGuide(airport: MeetingGuidePlace, terminals: readonly Mee
   return [entry(airport, false), ...sorted.map((place) => entry(place, true))].filter((item) => item.meetingPoint !== null || item.pickupPoint !== null);
 }
 
-const zhText = (text: MeetingPoint): string => text.zh ?? text.ja ?? text.en ?? "";
-const zhName = (entry: MeetingGuideEntry): string => entry.name.zh ?? entry.name.ja ?? entry.name.en ?? entry.code;
-
 /**
- * 客人邮件里的两行（中文模板）：`meeting_point_note`「集合地点」、`pickup_point_note`「乘车处」。
- * 有不止一条时每条前面写航站楼（或机场）名称，用「；」隔开；没有的为空（那一行整行不出现）。
+ * 客人邮件里的两行：`meeting_point_note`「集合地点」、`pickup_point_note`「乘车处」，按客人语言（M11-04，默认中文）。
+ * 说明和航站楼名称按 `pickLocalized` 取（要的语言 → 中文 → 英文 → 日文，同订单页 `displayName`）。
+ * 有不止一条时每条前面写航站楼（或机场）名称（`meetingGuideCopy("placeLine")`），用 `mailNote.meetingJoin` 隔开（中文「；」）；没有的为空（那一行整行不出现）。
  */
-export function meetingGuideMailNotes(entries: readonly MeetingGuideEntry[]): { meeting_point_note: string; pickup_point_note: string } {
+export function meetingGuideMailNotes(entries: readonly MeetingGuideEntry[], lang: GuestLang = "zh"): { meeting_point_note: string; pickup_point_note: string } {
   const named = entries.length > 1;
-  const join = (pick: (entry: MeetingGuideEntry) => MeetingPoint | null): string =>
+  const pick = (text: LocalizedText, fallback: string): string => pickLocalized(text, lang)?.text ?? fallback;
+  const join = (field: (entry: MeetingGuideEntry) => MeetingPoint | null): string =>
     entries
       .flatMap((entry) => {
-        const text = pick(entry);
-        return text === null ? [] : [`${named ? `${zhName(entry)}：` : ""}${zhText(text)}`];
+        const text = field(entry);
+        return text === null ? [] : [`${named ? meetingGuideCopy("placeLine", lang, { place: pick(entry.name, entry.code) }) : ""}${pick(text, "")}`];
       })
-      .join("；");
+      .join(guestMailNote("mailNote.meetingJoin", lang));
   return { meeting_point_note: join((entry) => entry.meetingPoint), pickup_point_note: join((entry) => entry.pickupPoint) };
 }

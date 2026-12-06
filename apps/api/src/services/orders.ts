@@ -46,6 +46,7 @@ import {
   type SiteAudience,
   qaAcceptanceGuestEmailAllowed,
   type TenantStatus,
+  type GuestLang,
   tenantBids,
   tenantDayStart,
   vehicleLevel,
@@ -156,6 +157,11 @@ export interface SalesOrderInput {
   quoteId: string;
   idempotencyKey: string;
   details: OrderDetailsInput;
+  /**
+   * 客人下单时的界面语言（M11-04，ADR 0113 第 5 节）：只有官网下单接口给；OTA（`/sales/v1`）不给，按中文。
+   * 不进幂等键的请求摘要：同一个键换了语言再提交，仍返回第一次建的那张单（语言照第一次的）。
+   */
+  guestLang?: GuestLang;
 }
 
 export interface SalesOrderPayment {
@@ -343,6 +349,7 @@ async function placeOrder(ctx: AppContext, principal: SalesPrincipal, input: Sal
       paymentDueAt: paymentDeadline(now),
       createdAt: now,
       cancelPolicy,
+      guestLang: input.guestLang ?? "zh",
       isAcceptance: acceptance,
     });
     await insertOrderEvent(db, { tenantId: winner.tenantId, id: orderId }, { fromStatus: null, toStatus: "pending_payment", actor: "channel", reason: null, occurredAt: now });

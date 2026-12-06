@@ -38,7 +38,7 @@ test("没有这些数的单（旧单、接送机）：已付金额一行和以�
 });
 
 test("只有客人的确认邮件用这两个变量；不在供应商白名单里；主题里不能用", () => {
-  const users = (name: string): string[] => NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes(name)).map((target) => `${target.event}/${target.audience}`);
+  const users = (name: string): string[] => [...new Set(NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes(name)).map((target) => `${target.event}/${target.audience}`))];
   assert.deepEqual(users("area_surcharge_note"), ["order.confirmed/guest"]);
   assert.deepEqual(users("distance_note"), ["order.confirmed/guest"]);
   for (const name of ["area_surcharge_note", "distance_note"]) assert.ok(!(TENANT_VARIABLES as readonly string[]).includes(name), name);
@@ -57,7 +57,7 @@ test("M8-30c：计价方式接在已付金额后面——「（含里程费）�
     assert.match(mail.text, new RegExp(`\\n已付金额：JPY 99,000${suffix}\\n费用说明：`));
   }
   assert.match(guestConfirmed({ area_surcharge_note: "", distance_note: "", pricing_basis_note: "" }).text, /\n已付金额：JPY 99,000\n费用说明：/);
-  const users = NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes("pricing_basis_note")).map((target) => `${target.event}/${target.audience}`);
+  const users = [...new Set(NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes("pricing_basis_note")).map((target) => `${target.event}/${target.audience}`))];
   assert.deepEqual(users, ["order.confirmed/guest"]);
   assert.ok(!(TENANT_VARIABLES as readonly string[]).includes("pricing_basis_note"));
   assert.ok((OPTIONAL_SUFFIX_VARIABLES as readonly string[]).includes("pricing_basis_note"));

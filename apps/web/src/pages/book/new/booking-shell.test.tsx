@@ -103,5 +103,6 @@ test("主站模式的请求与重构前逐字相同：读草稿不带 key / host
     sign_name: null,
     passenger_name: null,
     passenger_phone: null,
+    lang: "zh",
   });
 });

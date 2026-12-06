@@ -301,6 +301,8 @@ export interface SiteOrderRequest {
   sign_name: string | null;
   passenger_name: string | null;
   passenger_phone: string | null;
+  /** 下单时的页面语言（M11-04，ADR 0113 第 5 节）：客人邮件按它发；嵌入页没有语言上下文时是 zh */
+  lang?: GuestLang;
 }
 
 export interface SiteOrderPoint {
@@ -544,7 +546,7 @@ export const SITE_TRIP_END_FIELDS: readonly (keyof SiteTripEnd)[] = ["name", "la
 export const SITE_BY_POINTS_RESULT_FIELDS: readonly (keyof SiteByPointsResult)[] = ["trip_type", "airport", "fallback_category", "city", "currency", "quotes", "unavailable", "expires_at", "route"];
 export const SITE_QUOTE_REQUEST_FIELDS: readonly (keyof SiteQuoteRequest)[] = ["category", "city_id", "airport_id", "direction", "address", "pickup", "dropoff", "waypoints", "itinerary_pricing", "package_hours", "service_local", "passengers", "luggage", "addons", "pickup_name", "dropoff_name", "draft_id"];
 export const SITE_FX_REFERENCE_FIELDS: readonly (keyof SiteFxReference)[] = ["available", "from", "to", "rate", "as_of", "reason"];
-export const SITE_ORDER_REQUEST_FIELDS: readonly (keyof SiteOrderRequest)[] = ["quote_id", "passenger", "flight_no", "flight_kind", "pickup_address", "dropoff_address", "messaging", "notes", "save_payment_method", "sign_name", "passenger_name", "passenger_phone"];
+export const SITE_ORDER_REQUEST_FIELDS: readonly (keyof SiteOrderRequest)[] = ["quote_id", "passenger", "flight_no", "flight_kind", "pickup_address", "dropoff_address", "messaging", "notes", "save_payment_method", "sign_name", "passenger_name", "passenger_phone", "lang"];
 
 const guest = (token: string) => ({ token });
 

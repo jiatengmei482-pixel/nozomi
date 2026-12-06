@@ -17,6 +17,8 @@ export * from "./vehicle-label.ts";
 export * from "./fixed-price-includes.ts";
 export * from "./included-km.ts";
 export * from "./price-note-texts.ts";
+export * from "./guest-mail-texts.ts";
+export * from "./guest-date-texts.ts";
 export * from "./distance-price.ts";
 export * from "./csv.ts";
 export * from "./ourairports.ts";

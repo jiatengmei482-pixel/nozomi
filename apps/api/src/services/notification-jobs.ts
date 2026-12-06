@@ -12,7 +12,6 @@
  * 日志只写通知编号、事件、订单编号、错误码：**不写邮箱、令牌、主题、正文**。查看链接的令牌只在内存里（库里只有哈希）。
  */
 import {
-  AREA_SURCHARGE_MAIL_NOTE,
   pricingBasisFeeNote,
   pricingBasisNote,
   includedKmNote,
@@ -29,9 +28,9 @@ import {
   type LocalizedText,
   type NotificationAudience,
   type NotificationEvent,
-  CHANGE_DECLINE_ADVICE,
+  changeDeclineAdviceText,
   changeDeclineReason,
-  ORDER_CHANGE_FIELD_NAMES,
+  changedFieldsMailText,
   OBSERVATION_REASON_NAMES,
   TENANT_DRIVER_NOTICE_EVENTS,
   changeFieldsNeedConfirmation,
@@ -44,6 +43,13 @@ import {
   type TenantStatus,
   findNotificationTemplate,
   formatMajor,
+  type GuestLang,
+  guestDateText,
+  guestMailNote,
+  guestNotificationLocale,
+  isNotificationLocale,
+  notificationLocaleLang,
+  pickLocalized,
   grantCan,
   instantToLocal,
   isNotificationEvent,
@@ -131,7 +137,8 @@ const REMINDER_WINDOW_MS = 24 * 60 * 60_000;
 export const NOTIFICATION_LEASE_MS = 60_000;
 /** 一条事件展开出错几次就不再处理 */
 const EXPAND_MAX_ATTEMPTS = 3;
-const LOCALE = "zh-CN";
+/** 供应商、司机、平台员工的邮件只有中文；客人的按订单的客人语言（`guestNotificationLocale`，M11-04） */
+const ZH_LOCALE = "zh-CN";
 const CHANNEL = "email";
 const NOT_CONFIGURED_MESSAGE = "邮件发送还没有配置，配好后自动发送";
 /** 验收单被压下的那一封（M8-26，ADR 0078）的错误码和说明：不能重试（`notificationRetryable` 只放行 EXPIRED） */
@@ -160,6 +167,7 @@ const STAFF_RULES: Partial<Record<NotificationEvent, { action: PlatformAction } 
 
 interface Target {
   audience: NotificationAudience;
+  locale: string;
   recipient: string;
   tenantId: string | null;
   orderNo: string | null;
@@ -176,23 +184,32 @@ function dateOf(value: unknown): Date | null {
 
 const dbCodeOf = (err: unknown): string | null => (typeof err === "object" && err !== null && typeof (err as { code?: unknown }).code === "string" ? (err as { code: string }).code : null);
 const nameOf = (name: LocalizedText | null | undefined, fallback: string): string => name?.zh ?? name?.en ?? name?.ja ?? name?.ko ?? fallback;
+/** 客人邮件里的地名、车型组名按客人语言取（同 `pickLocalized`：要的语言 → 中文 → 英文 → 日文）；中文照旧用 `nameOf` */
+const localName = (name: LocalizedText | null | undefined, fallback: string, lang: GuestLang): string => (lang === "zh" ? nameOf(name, fallback) : name == null ? fallback : (pickLocalized(name, lang)?.text ?? fallback));
+/**
+ * 邮件里的当地时间：中文照旧「2026-10-26 17:45」；日文、英文按 `GUEST_DATE_TEXTS` 的带年份写法（「2026年10月26日(月) 17:45」「Mon, Oct 26, 2026, 17:45」，M11-04）。
+ * 邮件可能隔很久才翻出来看，一律写年份。
+ */
+const localTimeText = (local: string, lang: GuestLang): string => (lang === "zh" ? clockText(local) : guestDateText(local, lang, true));
 const clockText = (local: string): string => local.replace("T", " ");
 const tokyoText = (at: Date): string => clockText(instantToLocal(at, TENANT_RULES.timeZone).dateTime);
 const moneyText = (minor: number, currency: string): string => `${currency} ${formatMajor(minor, currency as CurrencyCode)}`;
 
-async function tripVariables(db: Db, order: Order): Promise<{ service_time: string; route: string; vehicle_group: string } & ReturnType<typeof vehicleLabelMailVariables>> {
+/** 行程变量。`lang`：客人邮件按订单的客人语言（M11-04）；供应商邮件不传（中文） */
+async function tripVariables(db: Db, order: Order, lang: GuestLang = "zh"): Promise<{ service_time: string; route: string; vehicle_group: string } & ReturnType<typeof vehicleLabelMailVariables>> {
   const names = await findOrderNames(db, { cityId: order.cityId, placeId: order.placeId, vehicleGroupId: order.vehicleGroupId });
-  const place = names.place === null ? null : nameOf(names.place.name, names.place.code);
+  const place = names.place === null ? null : localName(names.place.name, names.place.code, lang);
   const pickup = order.pickup?.address ?? null;
   const dropoff = order.dropoff?.address ?? null;
   const ends = order.direction === "pickup" ? [place, dropoff] : order.direction === "dropoff" ? [pickup, place] : [pickup, dropoff];
   const route = ends.filter((end): end is string => end !== null && end !== "").join(" → ");
-  const city = names.city === null ? "" : nameOf(names.city.name, names.city.code);
+  const city = names.city === null ? "" : localName(names.city.name, names.city.code, lang);
+  const seeOrder = guestMailNote("mailNote.seeOrder", lang);
   return {
-    service_time: clockText(order.serviceLocal),
-    route: [city, route, order.packageHours === null ? "" : `包车 ${order.packageHours} 小时`].filter((part) => part !== "").join("：") || "见订单",
-    vehicle_group: names.vehicleGroup === null ? "见订单" : nameOf(names.vehicleGroup.name, names.vehicleGroup.code),
-    ...vehicleMailVariables(names.vehicleGroup),
+    service_time: localTimeText(order.serviceLocal, lang),
+    route: [city, route, order.packageHours === null ? "" : guestMailNote("mailNote.charterHours", lang, { hours: order.packageHours })].filter((part) => part !== "").join(guestMailNote("mailNote.routeJoin", lang)) || seeOrder,
+    vehicle_group: names.vehicleGroup === null ? seeOrder : localName(names.vehicleGroup.name, names.vehicleGroup.code, lang),
+    ...vehicleMailVariables(names.vehicleGroup, lang),
   };
 }
 
@@ -200,21 +217,25 @@ async function tripVariables(db: Db, order: Order): Promise<{ service_time: stri
  * 客人邮件的「费用说明」（ADR 0070）：和新预订页同一份清单；分界前下的包车单是按「高速、停车另收」报的价，不写（那一行整行不出现）。
  * 按里程计价（`distance_only`，ADR 0080）的不是一口价，用 `pricingBasisFeeNote` 的说法（M8-40，和官网订单页 `orderFeeNote` 一样）。
  */
-function guestFeeNote(order: Order): string {
-  if (order.category !== "charter") return pricingBasisFeeNote(orderPricingBasis(order)) ?? fixedPriceFeeNote("transfer");
+function guestFeeNote(order: Order, lang: GuestLang): string {
+  if (order.category !== "charter") return pricingBasisFeeNote(orderPricingBasis(order), lang) ?? fixedPriceFeeNote("transfer", lang);
   // 包车按行程计价（M9W-05，ADR 0089）：超公里已算进价格，用时超出套餐或当天超出预计的部分另收（M9P-04 改）
-  return charterAllInclusiveFor(order.createdAt) ? fixedPriceFeeNote("charter", "zh", { itinerary: order.settlement.itinerary !== undefined }) : "";
+  return charterAllInclusiveFor(order.createdAt) ? fixedPriceFeeNote("charter", lang, { itinerary: order.settlement.itinerary !== undefined }) : "";
 }
 
 /**
  * 客人确认邮件里的价格说明（M8-13，ADR 0073 第四部分；规范 site-booking-v2.md 10.5）：已付金额后面的「（含区域加价）」、「公里数」一行，
  * 和官网订单页同一个函数、同一个数（订单上锁定的，每公里用对外价）。没有的为空（`area_surcharge_note` 那一截不出现，`distance_note` 整行不出现）。
  */
-function guestPriceNotes(order: Order, sale: OrderSale): { area_surcharge_note: string; distance_note: string; pricing_basis_note: string } {
+function guestPriceNotes(order: Order, sale: OrderSale, lang: GuestLang): { area_surcharge_note: string; distance_note: string; pricing_basis_note: string } {
   const distance = orderSellDistance(order, sale);
   // 计价方式（M8-30c，ADR 0080）：「（含里程费）」/「（按里程计价）」，文字用 pricingBasisNote；一口价为空。不写计程的单价和金额
-  const basis = pricingBasisNote(orderPricingBasis(order));
-  return { area_surcharge_note: orderIncludesAreaSurcharge(order) ? AREA_SURCHARGE_MAIL_NOTE : "", distance_note: distance === null ? "" : includedKmNote(distance), pricing_basis_note: basis === null ? "" : `（${basis}）` };
+  const basis = pricingBasisNote(orderPricingBasis(order), lang);
+  return {
+    area_surcharge_note: orderIncludesAreaSurcharge(order) ? guestMailNote("mailNote.areaSurcharge", lang) : "",
+    distance_note: distance === null ? "" : includedKmNote(distance, lang),
+    pricing_basis_note: basis === null ? "" : guestMailNote("mailNote.pricingBasis", lang, { basis }),
+  };
 }
 
 /**
@@ -230,30 +251,32 @@ function freeWaitChangeText(value: unknown): string {
   return `免费等待 ${change}（按客人的航班重新锁定，请按新的时长安排司机等候）。`;
 }
 
-const changedFieldsText = (fields: unknown): string => (Array.isArray(fields) && fields.length > 0 ? fields.map((field) => ORDER_CHANGE_FIELD_NAMES[String(field)] ?? String(field)).join("、") : "订单信息");
 
 /** 客人邮件里写集合地点、乘车处的三封（M12-06）：订单确认、司机信息、用车提醒 */
 const MEETING_GUIDE_EVENTS: readonly string[] = ["order.confirmed", "order.assigned", "order.service_reminder"];
 
-/** 客人邮件的变量。这里可以读对外价（客人自己付的钱）。 */
-async function guestVariables(db: Db, event: StoredNotificationEvent, order: Order): Promise<NotificationVariables> {
+/**
+ * 客人邮件的变量。这里可以读对外价（客人自己付的钱）。`lang` 是这条通知记录的模板语言对应的客人语言（M11-04，ADR 0113 第 5 节）：
+ * 文字的值按它取，金额写法三种语言一样。
+ */
+async function guestVariables(db: Db, event: StoredNotificationEvent, order: Order, lang: GuestLang): Promise<NotificationVariables> {
   const sale = (await findSale(db, order.id)) as OrderSale;
-  const base: Record<string, string> = { order_no: order.orderNo, passenger_name: order.passenger.name, paid_amount: moneyText(sale.sellMinor, sale.currency), changed_fields: changedFieldsText(event.data["fields"]), fee_note: guestFeeNote(order), ...guestPriceNotes(order, sale), ...(await tripVariables(db, order)) };
+  const base: Record<string, string> = { order_no: order.orderNo, passenger_name: order.passenger.name, paid_amount: moneyText(sale.sellMinor, sale.currency), changed_fields: changedFieldsMailText(event.data["fields"], lang), fee_note: guestFeeNote(order, lang), ...guestPriceNotes(order, sale, lang), ...(await tripVariables(db, order, lang)) };
   if ((event.event === "order.assigned" || event.event === "order.driver_arrived") && order.dispatch.driverId !== null && order.dispatch.vehicleId !== null) {
     const driver = await findDriver(db, order.tenantId, order.dispatch.driverId);
     const vehicle = await findVehicle(db, order.tenantId, order.dispatch.vehicleId);
     if (driver !== null && vehicle !== null) Object.assign(base, { driver_name: driver.name, driver_phone: driver.phone, vehicle_plate: vehicle.plate });
   }
   if (event.event === "order.change_declined") {
-    base["change_decline_advice"] = CHANGE_DECLINE_ADVICE[String(event.data["advice"])] ?? (CHANGE_DECLINE_ADVICE["policy"] as string);
-    base["change_decline_reason"] = changeDeclineReason(String(event.data["advice"]));
+    base["change_decline_advice"] = changeDeclineAdviceText(String(event.data["advice"]), lang);
+    base["change_decline_reason"] = changeDeclineReason(String(event.data["advice"]), lang);
   }
-  if (event.event === "order.service_reminder") base["service_reminder_note"] = serviceReminderNote(order);
-  if (MEETING_GUIDE_EVENTS.includes(event.event)) Object.assign(base, meetingGuideMailNotes(await orderMeetingGuide(db, order)));
+  if (event.event === "order.service_reminder") base["service_reminder_note"] = serviceReminderNote(order, lang);
+  if (MEETING_GUIDE_EVENTS.includes(event.event)) Object.assign(base, meetingGuideMailNotes(await orderMeetingGuide(db, order), lang));
   if (event.event === "extra_charge.submitted") {
     const charge = await findExtraChargeForPlatform(db, order.id, String(event.data["charge_id"]));
     // 邮件写「当地时间」：按订单所在城市的时区，不是供应商后台用的东京时间
-    if (charge !== null) Object.assign(base, { extra_charge_type: EXTRA_CHARGE_TYPE_NAMES[charge.type as ExtraChargeType], extra_charge_amount: moneyText(customerAmountOf(charge, sale), sale.currency), dispute_until: clockText(instantToLocal(charge.disputeUntil, order.timezone).dateTime) });
+    if (charge !== null) Object.assign(base, { extra_charge_type: lang === "zh" ? EXTRA_CHARGE_TYPE_NAMES[charge.type as ExtraChargeType] : guestMailNote(`mailNote.extraType.${charge.type as ExtraChargeType}`, lang), extra_charge_amount: moneyText(customerAmountOf(charge, sale), sale.currency), dispute_until: localTimeText(instantToLocal(charge.disputeUntil, order.timezone).dateTime, lang) });
   }
   return base;
 }
@@ -270,7 +293,7 @@ async function tenantVariables(ctx: AppContext, db: Db, event: StoredNotificatio
       order_no: order.orderNo,
       passengers: String(order.passengers),
       order_url: `${ctx.config.publicBaseUrl}/orders/${order.id}`,
-      changed_fields: changedFieldsText(data["fields"]),
+      changed_fields: changedFieldsMailText(data["fields"]),
       free_wait_change: freeWaitChangeText(data["free_wait_minutes"]),
       charter_price_note: order.category === "charter" && charterAllInclusiveFor(order.createdAt) ? CHARTER_SUPPLIER_PRICE_NOTE : "",
       ...(order.dispatch.dueAt === null ? {} : { dispatch_due_at: tokyoText(order.dispatch.dueAt) }),
@@ -420,7 +443,7 @@ export class NotificationJobs {
     if (typeof event.data["dispute_until"] === "string" && dateOf(event.data["dispute_until"]) === null) throw new Error("事件的 dispute_until 不是时间");
     const expiresAt = notificationExpiresAt(event.event, { occurredAt: event.occurredAt, serviceAt: order?.serviceAt ?? null, disputeUntil: dateOf(event.data["dispute_until"]), confirmDueAt: dateOf(event.data["confirm_due_at"]) });
     for (const target of targets) {
-      await insertNotification(db, { eventId: event.id, tenantId: target.tenantId, event: event.event, audience: target.audience, locale: LOCALE, channel: CHANNEL, recipient: target.recipient, orderId: event.orderId, orderNo: target.orderNo, expiresAt, now });
+      await insertNotification(db, { eventId: event.id, tenantId: target.tenantId, event: event.event, audience: target.audience, locale: target.locale, channel: CHANNEL, recipient: target.recipient, orderId: event.orderId, orderNo: target.orderNo, expiresAt, now });
     }
   }
 
@@ -435,12 +458,13 @@ export class NotificationJobs {
         if (current.passengerAnonymizedAt !== null) return [];
         const email = current.passenger.email.trim();
         // tenant_id 记事件那一家（数据库保证发送记录和事件是同一家）；救援后这单换了供应商，发送时看的是现在的行
-        return email === "" || event.tenantId === null ? [] : [{ audience, recipient: email, tenantId: event.tenantId, orderNo: current.orderNo }];
+        // 模板语言按订单记下的客人语言（M11-04，ADR 0113 第 5 节）：官网下单时的页面语言，OTA 等其他渠道是中文；记在发送记录上，重试沿用
+        return email === "" || event.tenantId === null ? [] : [{ audience, locale: guestNotificationLocale(current.guestLang), recipient: email, tenantId: event.tenantId, orderNo: current.orderNo }];
       }
       case "tenant": {
         if (event.tenantId === null) return [];
         const emails = event.event.startsWith("payout_account.") || event.event.startsWith("tenant.profile_change_") ? await tenantAdminRecipients(db, event.tenantId) : await tenantRecipients(db, event.tenantId);
-        return emails.map((recipient) => ({ audience, recipient, tenantId: event.tenantId, orderNo: order?.orderNo ?? null }));
+        return emails.map((recipient) => ({ audience, locale: ZH_LOCALE, recipient, tenantId: event.tenantId, orderNo: order?.orderNo ?? null }));
       }
       case "staff":
         return this.staffTargets(db, event, order);
@@ -449,7 +473,7 @@ export class NotificationJobs {
         const driverId = event.data["driver_id"];
         if (event.tenantId === null || typeof driverId !== "string") return [];
         const email = (await findDriver(db, event.tenantId, driverId))?.email?.trim() ?? "";
-        return email === "" ? [] : [{ audience, recipient: email, tenantId: event.tenantId, orderNo: order?.orderNo ?? null }];
+        return email === "" ? [] : [{ audience, locale: ZH_LOCALE, recipient: email, tenantId: event.tenantId, orderNo: order?.orderNo ?? null }];
       }
     }
   }
@@ -467,7 +491,7 @@ export class NotificationJobs {
         return order !== null && scopeAllowsCity(grant.scope, order.cityId) && (sale === null || scopeAllowsChannel(grant.scope, sale.channelId));
       })
       .map(({ email }) => email);
-    return uniqueRecipients(recipients).map((recipient) => ({ audience: "staff" as const, recipient, tenantId: null, orderNo: order?.orderNo ?? null }));
+    return uniqueRecipients(recipients).map((recipient) => ({ audience: "staff" as const, locale: ZH_LOCALE, recipient, tenantId: null, orderNo: order?.orderNo ?? null }));
   }
 
   /** 用车前 24 小时的提醒：扫出该提醒的单，入发件箱（同一个用车时刻只有一条）。 */
@@ -594,14 +618,17 @@ export class NotificationJobs {
         if (until !== null) return { kind: "hold", until };
       }
     }
-    const template = findNotificationTemplate(notification.event, notification.audience, notification.locale as "zh-CN", notification.channel as "email");
+    // 按这条记录的模板语言取（M11-04）：重试、手动重发沿用展开时定下的语言
+    if (!isNotificationLocale(notification.locale)) return { kind: "render_failed" };
+    const template = findNotificationTemplate(notification.event, notification.audience, notification.locale, notification.channel as "email");
     if (template === null) return { kind: "render_failed" };
     const variables: Record<string, string | undefined> = { ...(await this.variablesOf(db, notification, event, order)) };
     if (templateNeedsViewLink(template)) {
       if (order === null) return { kind: "render_failed" };
       const link = newSiteLink(order.serviceAt, now);
       await insertSiteOrderLink(db, { orderId: order.id, tokenHash: link.tokenHash, issuedVia: "email", createdAt: now, expiresAt: link.expiresAt });
-      variables["view_url"] = `${this.ctx.config.publicBaseUrl}/book/order#${link.token}`;
+      // 订单页带上邮件的语言（M11-04，ADR 0113 第 5 节）：中文也带 lang=zh，打开时和邮件同一种语言；令牌在 # 后面（不进服务器日志）
+      variables["view_url"] = `${this.ctx.config.publicBaseUrl}/book/order?lang=${notificationLocaleLang(notification.locale)}#${link.token}`;
     }
     const rendered = renderNotification(template, variables);
     if (rendered === null) return { kind: "render_failed" };
@@ -611,7 +638,9 @@ export class NotificationJobs {
     const verifiedRecipient = notification.event === "order.view_link" && event.data["target"] === "new_email";
     const to = notification.audience === "guest" && order !== null && !verifiedRecipient ? order.passenger.email.trim() : notification.recipient;
     if (to !== notification.recipient) await updateRecipient(db, notification, to);
-    return { kind: "message", message: { to, subject: rendered.subject, text: rendered.text } };
+    // HTML 版的 <html lang> 跟模板语言（ADR 0067 留的位置，M11-04）；中文照旧不给（zh-Hans）
+    const lang = notificationLocaleLang(notification.locale);
+    return { kind: "message", message: { to, subject: rendered.subject, text: rendered.text, ...(lang === "zh" ? {} : { lang }) } };
   }
 
   /**
@@ -633,7 +662,7 @@ export class NotificationJobs {
   private async variablesOf(db: Db, notification: Notification, event: StoredNotificationEvent, order: Order | null): Promise<NotificationVariables> {
     switch (notification.audience) {
       case "guest":
-        return order === null ? {} : guestVariables(db, event, order);
+        return order === null ? {} : guestVariables(db, event, order, notificationLocaleLang(notification.locale));
       case "tenant":
         return tenantVariables(this.ctx, db, event, order);
       case "staff":

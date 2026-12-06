@@ -98,7 +98,8 @@ export function validateOrderForm(form: OrderForm, trip: OrderTrip, lang: GuestL
   return errors;
 }
 
-export function orderRequestOf(quoteId: string, form: OrderForm, trip: OrderTrip): SiteOrderRequest {
+/** `lang`：页面语言（M11-04，ADR 0113 第 5 节），订单记下它，客人邮件按它发 */
+export function orderRequestOf(quoteId: string, form: OrderForm, trip: OrderTrip, lang: GuestLang = "zh"): SiteOrderRequest {
   return {
     quote_id: quoteId,
     passenger: { name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim() },
@@ -113,6 +114,7 @@ export function orderRequestOf(quoteId: string, form: OrderForm, trip: OrderTrip
     sign_name: blankToNull(form.rider?.signName),
     passenger_name: blankToNull(form.rider?.name),
     passenger_phone: blankToNull(form.rider?.phone),
+    lang,
   };
 }
 

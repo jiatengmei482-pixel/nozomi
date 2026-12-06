@@ -126,7 +126,7 @@ test("官网付款后：客人收到确认邮件，链接打得开；令牌不�
   assert.ok(mail, "客人没收到邮件");
   const text = bodyOf(mail);
   assert.match(text, new RegExp(order.orderNo));
-  const url = /http[^\s]*\/book\/order#(nzo_[A-Za-z0-9_-]+)/.exec(text);
+  const url = /http[^\s]*\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]+)/.exec(text);
   assert.ok(url, text);
   const token = url[1] as string;
   assert.notEqual(token, order.token, "邮件里的链接是新生成的，不复用页面上的");

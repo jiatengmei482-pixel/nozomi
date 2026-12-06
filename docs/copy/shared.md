@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1939 条：写死 1394 条，已走 key 545 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1931 条：写死 1387 条，已走 key 544 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -58,6 +58,7 @@
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
 - [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（80 条）
 - [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（37 条）
+- [通知中心页面上的显示（notification-display.ts）](#通知中心页面上的显示notification-displayts)（1 条）
 - [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
 - [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
 - [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
@@ -1732,6 +1733,16 @@
 | `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
 | `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
 | `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
+
+## 通知中心页面上的显示（notification-display.ts）
+
+用在：供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
+
+文件：`apps/web/src/lib/notification-display.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:25](../../apps/web/src/lib/notification-display.ts#L25) |
 
 ## 供应商入驻（onboarding-display.ts）
 

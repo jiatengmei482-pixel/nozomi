@@ -8,7 +8,8 @@ import { parseTimeOfDay, instantToLocal, MINUTES_PER_DAY } from "./service-time.
 import { VEHICLE_LABEL_TEXTS } from "./vehicle-label.ts";
 import type { ServiceCategory } from "./master-data.ts";
 import type { TripDirection } from "./pricing.ts";
-import { meetingGuideCopy } from "./meeting-guide-texts.ts";
+import { GUEST_MAIL_EVENTS, GUEST_MAIL_NOTE_TEXTS, type GuestMailEvent, type GuestMailNoteKey, guestMailCopy, guestMailNote } from "./guest-mail-texts.ts";
+import type { GuestLang } from "./guest-ui-language.ts";
 
 export const NOTIFICATION_AUDIENCES = ["guest", "tenant", "staff", "driver"] as const;
 export type NotificationAudience = (typeof NOTIFICATION_AUDIENCES)[number];
@@ -102,8 +103,25 @@ export type NotificationStatus = (typeof NOTIFICATION_STATUSES)[number];
 /** 界面上的叫法。「已发送」只表示邮件服务器已接收（ADR 0049「不做」：没有已送达）。 */
 export const NOTIFICATION_STATUS_NAMES: Readonly<Record<NotificationStatus, string>> = { pending: "等待发送", sending: "正在发送", sent: "已发送", failed: "失败", expired: "已过期" };
 
-export const NOTIFICATION_LOCALES = ["zh-CN"] as const;
+/** 模板语言。只有发给客人的模板有 `ja`、`en`（M11-04，ADR 0113 第 5 节）；供应商、司机、平台员工只有 `zh-CN` */
+export const NOTIFICATION_LOCALES = ["zh-CN", "ja", "en"] as const;
 export type NotificationLocale = (typeof NOTIFICATION_LOCALES)[number];
+
+const LOCALE_OF_LANG: Readonly<Record<GuestLang, NotificationLocale>> = { zh: "zh-CN", ja: "ja", en: "en" };
+
+/** 订单记下的客人语言 → 客人邮件的模板语言（zh → zh-CN） */
+export function guestNotificationLocale(lang: GuestLang): NotificationLocale {
+  return LOCALE_OF_LANG[lang];
+}
+
+/** 模板语言 → 客人语言（变量按它取）；不认识的按中文 */
+export function notificationLocaleLang(locale: string): GuestLang {
+  return locale === "ja" || locale === "en" ? locale : "zh";
+}
+
+export function isNotificationLocale(value: string): value is NotificationLocale {
+  return (NOTIFICATION_LOCALES as readonly string[]).includes(value);
+}
 export const NOTIFICATION_CHANNELS = ["email"] as const;
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 
@@ -154,13 +172,9 @@ export interface NotificationTemplate {
   body: string;
 }
 
-const GUEST_FOOTER = "\n\n查看和管理订单：\n{{view_url}}\n这个链接只属于您的这张订单，请不要转发给别人。\n\nNOZOMI 用车";
 const VEHICLE_TEXTS = VEHICLE_LABEL_TEXTS.zh;
 /** 「车型」下面的车型标识（M7-04，ADR 0068）：同级车型说明一行、最多乘客 / 行李一行；值为空时整行不出现。代表车型就是同级说明的第一个，不单列。 */
 const VEHICLE_LABEL_LINES = `\n${VEHICLE_TEXTS.similar}：{{vehicle_similar}}\n${VEHICLE_TEXTS.maxPassengers}：{{vehicle_max_persons}}，${VEHICLE_TEXTS.maxLuggage}：{{vehicle_max_luggage}}`;
-const TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{route}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}`;
-/** 接机的集合地点、已核实的乘车处（M12-06，`meetingGuideMailNotes`）：不是接机、没登记时整行不出现。只放在确认、司机信息、用车提醒三封里 */
-const MEETING_LINES = `\n${meetingGuideCopy("meetingPoint")}：{{meeting_point_note}}\n${meetingGuideCopy("pickupPoint")}：{{pickup_point_note}}`;
 const TENANT_TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{route}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}\n人数：{{passengers}}`;
 const TENANT_FOOTER = "\n\n到后台处理：\n{{order_url}}\n\nNOZOMI 平台";
 const DRIVER_TRIP = `订单号：{{order_no}}\n用车时间：{{service_time}}（当地时间）\n行程：{{trip_summary}}\n车型：{{vehicle_group}}${VEHICLE_LABEL_LINES}`;
@@ -168,25 +182,13 @@ const DRIVER_FOOTER = "\n\nNOZOMI 用车";
 const COMPANY_FOOTER = "\n\n到后台查看：\n{{console_url}}\n\nNOZOMI 平台";
 
 const zhEmail = (event: NotificationEvent, audience: NotificationAudience, subject: string, body: string): NotificationTemplate => ({ event, audience, locale: "zh-CN", channel: "email", subject, body });
+/** 客人模板按语言取文案表（M11-04，ADR 0113 第 5 节） */
+const guestEmail = (event: GuestMailEvent, lang: GuestLang): NotificationTemplate => ({ event, audience: "guest", locale: LOCALE_OF_LANG[lang], channel: "email", subject: guestMailCopy(`mail.${event}.subject`, lang), body: guestMailCopy(`mail.${event}.body`, lang) });
 
-/** 全部模板。加语言 = 在这里加常量（ADR 0049「模板」）。 */
+/** 全部模板。加语言 = 在这里加常量（ADR 0049「模板」）；客人模板的日文、英文见 `guest-mail-texts.ts`（M11-04）。 */
 export const NOTIFICATION_TEMPLATES: readonly NotificationTemplate[] = [
-  zhEmail("order.confirmed", "guest", "【NOZOMI】预订已确认：{{order_no}}", `{{passenger_name}}，您好：\n\n我们已收到您的付款，订单已确认。\n\n${TRIP}${MEETING_LINES}\n已付金额：{{paid_amount}}{{area_surcharge_note}}{{pricing_basis_note}}\n公里数：{{distance_note}}\n费用说明：{{fee_note}}\n\n派好司机后我们会再发邮件告诉您司机信息。${GUEST_FOOTER}`),
-  zhEmail("order.assigned", "guest", "【NOZOMI】司机信息：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。\n\n${TRIP}${MEETING_LINES}\n司机：{{driver_name}}\n电话：{{driver_phone}}\n车牌：{{vehicle_plate}}${GUEST_FOOTER}`),
-  zhEmail("order.service_reminder", "guest", "【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）", `{{passenger_name}}，您好：\n\n您的用车时间快到了，{{service_reminder_note}}。\n\n${TRIP}${MEETING_LINES}${GUEST_FOOTER}`),
-  zhEmail("order.driver_arrived", "guest", "【NOZOMI】司机已到达：{{order_no}}", `{{passenger_name}}，您好：\n\n司机已经到达上车点。\n\n司机：{{driver_name}}\n电话：{{driver_phone}}\n车牌：{{vehicle_plate}}${GUEST_FOOTER}`),
-  zhEmail("order.changed", "guest", "【NOZOMI】订单已修改：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单修改已生效，改动的内容：{{changed_fields}}。\n\n${TRIP}${GUEST_FOOTER}`),
-  zhEmail("order.change_declined", "guest", "【NOZOMI】修改没有成功：{{order_no}}", `{{passenger_name}}，您好：\n\n很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}\n\n${TRIP}${GUEST_FOOTER}`),
-  zhEmail("order.cancelled", "guest", "【NOZOMI】订单已取消：{{order_no}}", `{{passenger_name}}，您好：\n\n您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。\n\n${TRIP}${GUEST_FOOTER}`),
-  zhEmail("extra_charge.submitted", "guest", "【NOZOMI】服务后费用待确认：{{order_no}}", `{{passenger_name}}，您好：\n\n服务方提交了一项服务后费用。\n\n项目：{{extra_charge_type}}\n金额：{{extra_charge_amount}}\n\n如有异议，请在 {{dispute_until}}（当地时间）之前在订单页提出；没有异议的，到时会从您保存的支付方式中扣款。${GUEST_FOOTER}`),
-  // 官网查订单、运营核实后重发（ADR 0061）：只有订单号和链接，没有姓名、行程、金额——收件人可能只是被人填了这个邮箱
-  zhEmail(
-    "order.view_link",
-    "guest",
-    "【NOZOMI】您的订单链接：{{order_no}}",
-    "您好：\n\n这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：\n\n{{view_url}}\n\n这个链接只属于您的这张订单，请不要转发给别人。以前收到的链接仍然可以使用。\n\n如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。\n\nNOZOMI 用车",
-  ),
-  zhEmail("ticket.guest_reply", "guest", "【NOZOMI】您的问题有新回复：{{order_no}}", `{{passenger_name}}，您好：\n\n客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。${GUEST_FOOTER}`),
+  // 客人的 10 个模板（三种语言）在 `guest-mail-texts.ts`：确认邮件写集合地点、乘车处（M12-06，接机且登记了才有那两行）；订单链接（ADR 0061）只有订单号和链接
+  ...GUEST_MAIL_EVENTS.flatMap((event) => (["zh", "ja", "en"] as const).map((lang) => guestEmail(event, lang))),
 
   zhEmail("order.confirmed", "tenant", "新订单：{{order_no}}", `你有一张新订单，请在派车截止时间前派好司机和车辆。\n\n${TENANT_TRIP}\n派车截止：{{dispatch_due_at}}（东京时间）\n{{charter_price_note}}${TENANT_FOOTER}`),
   zhEmail("order.rescue_assigned", "tenant", "救援新订单：{{order_no}}", `这张救援单已经转给你，请尽快派好司机和车辆。\n\n${TENANT_TRIP}${TENANT_FOOTER}`),
@@ -234,10 +236,10 @@ export const NOTIFICATION_TEMPLATES: readonly NotificationTemplate[] = [
 
 /**
  * 客人「用车提醒」正文里那一句（M11-03）：接机单（接送机 + 接机方向）是司机按航班落地时间在到达口等，客人不用「按时到达上车点」；
- * 其余（送机、点对点、包车）照旧请客人按时到上车点。
+ * 其余（送机、点对点、包车）照旧请客人按时到上车点。按客人语言（M11-04）。
  */
-export function serviceReminderNote(trip: { category: ServiceCategory; direction: TripDirection | null }): string {
-  return trip.category === "airport_transfer" && trip.direction === "pickup" ? "司机会按航班落地时间在到达口等候" : "请按时到达上车点";
+export function serviceReminderNote(trip: { category: ServiceCategory; direction: TripDirection | null }, lang: GuestLang = "zh"): string {
+  return guestMailNote(trip.category === "airport_transfer" && trip.direction === "pickup" ? "mailNote.reminder.arrivals" : "mailNote.reminder.onTime", lang);
 }
 
 export function findNotificationTemplate(event: NotificationEvent, audience: NotificationAudience, locale: NotificationLocale, channel: NotificationChannel): NotificationTemplate | null {
@@ -275,6 +277,7 @@ const oneLine = (value: string): string => value.replace(CONTROL_CHARS, " ").tri
 /**
  * 渲染：一次替换（变量值里的 `{{x}}` 不会被再次替换），只认这个接收方白名单里的变量。缺变量返回 null（不发半截邮件）；
  * 例外是 `OPTIONAL_LINE_VARIABLES`：为空时正文里那一行整行不出现；`OPTIONAL_SUFFIX_VARIABLES`：为空时替换成空字符串、那一行照常（主题里用了这两类照样算缺）。
+ * 接在后面的变量只去掉末尾的空白，开头的空格保留（英文「 (includes …)」，M11-04）。
  * 主题和正文里的变量都把换行、行分隔符等控制字符规整成空格：主题防邮件头注入，正文防客人填的内容伪造段落（如在发给供应商的邮件里伪造「平台通知」）。
  */
 export function renderNotification(template: NotificationTemplate, variables: NotificationVariables): { subject: string; text: string } | null {
@@ -288,7 +291,9 @@ export function renderNotification(template: NotificationTemplate, variables: No
   // 可省略的变量为空：正文里含它的行整行去掉（不留空标签）
   const lineDropped = (line: string): boolean => [...line.matchAll(PLACEHOLDER)].some((match) => isOptionalLine(match[1] as string) && blank(match[1] as string));
   const body = template.body.split("\n").filter((line) => !lineDropped(line)).join("\n");
-  const fill = (text: string): string => text.replace(PLACEHOLDER, (_, name: string) => oneLine(variables[name] ?? ""));
+  // 接在后面的那一截保留开头的空格：英文的「 (includes an area surcharge)」要和前面的金额隔开（M11-04）；中文的值开头没有空格，不受影响
+  const value = (name: string): string => (isOptionalSuffix(name) && !blank(name) ? (variables[name] as string).replace(CONTROL_CHARS, " ").trimEnd() : oneLine(variables[name] ?? ""));
+  const fill = (text: string): string => text.replace(PLACEHOLDER, (_, name: string) => value(name));
   return { subject: fill(template.subject).slice(0, 200), text: fill(body) };
 }
 
@@ -444,18 +449,34 @@ export const ORDER_CHANGE_FIELD_NAMES: Readonly<Record<string, string>> = {
   luggage: "行李数",
 };
 
-/** 被拒、超时、作废后告诉客人接下来能做什么（只说符合实际的那句，ADR 0060）。 */
-export const CHANGE_DECLINE_ADVICE: Readonly<Record<string, string>> = {
-  free_cancel: "您也可以在订单页免费取消后重新下单。",
-  policy: "如不再需要用车，可以按取消政策在订单页取消。",
-  rescue: "我们正在为您安排新的服务方，订单继续有效。",
-  started: "服务已经开始，如有问题请联系客服。",
-  payment_failed: "如不再需要用车，可以按取消政策在订单页取消。",
-};
+/**
+ * 邮件里「改了哪些项目」：事件里的字段名 → 说法，按语言（M11-04；中文和 `ORDER_CHANGE_FIELD_NAMES` 逐字相同）；不认识的写原值，没有字段写「订单信息」。
+ * 供应商邮件不传语言（中文）。
+ */
+export function changedFieldsMailText(fields: unknown, lang: GuestLang = "zh"): string {
+  if (!Array.isArray(fields) || fields.length === 0) return guestMailNote("mailNote.changedFieldsFallback", lang);
+  const name = (field: string): string => {
+    const key = `mailNote.changeField.${field}`;
+    return Object.hasOwn(GUEST_MAIL_NOTE_TEXTS.zh, key) ? guestMailNote(key as GuestMailNoteKey, lang) : field;
+  };
+  return fields.map((field) => name(String(field))).join(guestMailNote("mailNote.listJoin", lang));
+}
 
-/** 没通过的原因（结果邮件那一句）：后台补差价被拒的不能说「没有得到确认」。 */
-export function changeDeclineReason(advice: string): string {
-  return advice === "payment_failed" ? "因为用保存的支付方式补差价没有成功，没有生效" : "没有得到确认";
+const DECLINE_ADVICES = ["free_cancel", "policy", "rescue", "started", "payment_failed"] as const;
+type DeclineAdvice = (typeof DECLINE_ADVICES)[number];
+
+/** 被拒、超时、作废后告诉客人接下来能做什么（只说符合实际的那句，ADR 0060）。中文；按语言取用 `changeDeclineAdviceText` */
+export const CHANGE_DECLINE_ADVICE: Readonly<Record<string, string>> = Object.fromEntries(DECLINE_ADVICES.map((advice) => [advice, guestMailNote(`mailNote.declineAdvice.${advice}`)]));
+
+/** 接下来能做什么，按客人语言（M11-04）；不认识的按「按取消政策取消」那句 */
+export function changeDeclineAdviceText(advice: string, lang: GuestLang = "zh"): string {
+  const known: DeclineAdvice = (DECLINE_ADVICES as readonly string[]).includes(advice) ? (advice as DeclineAdvice) : "policy";
+  return guestMailNote(`mailNote.declineAdvice.${known}`, lang);
+}
+
+/** 没通过的原因（结果邮件那一句）：后台补差价被拒的不能说「没有得到确认」。按客人语言（M11-04） */
+export function changeDeclineReason(advice: string, lang: GuestLang = "zh"): string {
+  return guestMailNote(advice === "payment_failed" ? "mailNote.declineReason.payment_failed" : "mailNote.declineReason.default", lang);
 }
 
 /** 事件里的这几种，供应商邮件要说明司机那边的情况。 */
