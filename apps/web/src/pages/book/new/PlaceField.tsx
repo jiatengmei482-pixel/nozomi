@@ -16,6 +16,7 @@ import { type CityCandidate, normalizePlaceQuery, placeQueryIssue, serviceCityOf
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { ApiError } from "../../../api/client.ts";
 import { type SitePlaceSuggestion, autocompleteSitePlaces, getSitePlaceDetails, reverseSitePlace } from "../../../api/site.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { Button } from "../../../components/Button.tsx";
 import { GoogleMapsAttribution } from "../../../components/GoogleMapsAttribution.tsx";
 import { Icon } from "../../../components/Icon.tsx";
@@ -97,6 +98,8 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
   const canMap = mapsKey !== null && !mapUnavailable;
   const session = useRef(newSessionToken());
   const round = useRef(0);
+  /** 页面语言：地址提示、取坐标、地图选点反查都带上（M11-06） */
+  const lang = useGuestLang();
   /** 最新的字段值：地图选点的反查回来时，看字段是不是还是那次选点（M8-42） */
   const latestValue = useRef(value);
   latestValue.current = value;
@@ -164,7 +167,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
     }
     timer.current = setTimeout(() => {
       setStatus({ kind: "loading" });
-      autocompleteSitePlaces(normalized, session.current).then(
+      autocompleteSitePlaces(normalized, session.current, lang).then(
         (found) => {
           if (mine !== round.current) return;
           setItems(found.items);
@@ -209,7 +212,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
     }
     setStatus({ kind: "loading" });
     try {
-      const found = await getSitePlaceDetails(item.id, session.current);
+      const found = await getSitePlaceDetails(item.id, session.current, lang);
       if (mine !== round.current) return;
       session.current = newSessionToken();
       if (found.place === null) {
@@ -250,7 +253,7 @@ export function PlaceField({ label, value, onChange, error, hint, info, mapsKey 
       return mounted.current && current !== null && current.name === picked.name && current.lat === picked.lat && current.lng === picked.lng && current.kind === null;
     };
     try {
-      const found = await reverseSitePlace(city.id, point);
+      const found = await reverseSitePlace(city.id, point, lang);
       if (!stillPicked()) return;
       const quiet = mine !== round.current;
       if (found.address === null) {

@@ -31,7 +31,7 @@ const KEY = `AIzaSy${"k".repeat(33)}`;
 const TILES: MapTiles = { url_template: "http://127.0.0.1:1/{z}/{x}/{y}.png", dark_url_template: null, min_zoom: 3, max_zoom: 19, tile_size: 256, referrer_policy: "strict-origin", attribution: [{ text: "© OpenStreetMap", href: "https://www.openstreetmap.org/copyright" }] };
 const TOKYO: SiteCity = { id: "22222222-2222-4222-8222-222222222222", code: "CTY-JP-G13NKZ", name: { zh: "东京" }, timezone: "Asia/Tokyo", country_code: "JP", center: { lat: 35.6895, lng: 139.6917 }, categories: ["airport_transfer", "point_to_point", "charter"] };
 
-function open(mapsKey: string | null): ApiCall[] {
+function open(mapsKey: string | null, entry = "/book"): ApiCall[] {
   const config: SiteConfig = { open: true, currency: "JPY", payments: null, support_phone: null, support_whatsapp: null, address_search: true, page_width: "standard", maps_browser_key: mapsKey, map_tiles: TILES };
   const calls = stubApiWith((call) => {
     const path = call.url.pathname;
@@ -44,7 +44,7 @@ function open(mapsKey: string | null): ApiCall[] {
     return null;
   });
   render(
-    <MemoryRouter initialEntries={["/book"]}>
+    <MemoryRouter initialEntries={[entry]}>
       <App />
     </MemoryRouter>,
   );
@@ -87,7 +87,30 @@ test("配了密钥：打开的是谷歌地图小页面（带密钥和城市中�
     return new URL(found.path, "http://localhost").searchParams;
   }, SLOW);
   assert.deepEqual([reverse.get("city_id"), Number(reverse.get("lat")), Number(reverse.get("lng"))], [TOKYO.id, 35.689612, 139.691712]);
+  assert.equal(reverse.get("lang"), "zh", "主站默认中文");
   assert.equal(((await screen.findByDisplayValue("东京都新宿区西新宿 2-8-1", undefined, SLOW)) as HTMLInputElement).value, "东京都新宿区西新宿 2-8-1");
+});
+
+test("页面语言（M11-06）：日文页面的地址提示、地图选点反查都带 lang=ja，服务端按日文返回", async () => {
+  wideScreen();
+  const calls = open(KEY, "/book?lang=ja");
+  const from = await screen.findByRole("combobox", { name: "出发地" }, SLOW);
+  await userEvent.setup().type(from, "shinjuku");
+  const asked = await waitFor(() => {
+    const found = calls.find((call) => call.path.startsWith("/site/v1/places/autocomplete"));
+    assert.ok(found);
+    return new URL(found.path, "http://localhost").searchParams;
+  }, SLOW);
+  assert.equal(asked.get("lang"), "ja");
+  const { frame } = await openMap("出发地");
+  fromFrame(frame, { source: "nozomi-map", type: "ready" });
+  fromFrame(frame, { source: "nozomi-map", type: "pick", lat: 35.6896, lng: 139.6917 });
+  const reverse = await waitFor(() => {
+    const found = calls.find((call) => call.path.startsWith("/site/v1/places/reverse"));
+    assert.ok(found);
+    return new URL(found.path, "http://localhost").searchParams;
+  }, SLOW);
+  assert.equal(reverse.get("lang"), "ja");
 });
 
 test("别的来源、别的窗口、格式不对的消息一概不理", async () => {

@@ -953,32 +953,32 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PlaceField.08fffc39` | 写死 | 地址提示暂时不可用 | 文字 | [PlaceField.tsx:33](../../apps/web/src/pages/book/new/PlaceField.tsx#L33) |
-| `PlaceField.53ffb5ec` | 写死 | 车站 | 文字 | [PlaceField.tsx:51](../../apps/web/src/pages/book/new/PlaceField.tsx#L51) |
-| `PlaceField.c00e886a` | 写死 | 机场 | 文字 | [PlaceField.tsx:51](../../apps/web/src/pages/book/new/PlaceField.tsx#L51) |
-| `PlaceField.5b6ec7a2` | 写死 | 也可以在地图上选点。 | 文字 | [PlaceField.tsx:57](../../apps/web/src/pages/book/new/PlaceField.tsx#L57) |
-| `PlaceField.329919e4` | 写死 | 地址提示暂时用不了 | 文字 | [PlaceField.tsx:176](../../apps/web/src/pages/book/new/PlaceField.tsx#L176) |
-| `PlaceField.5cf47b46` | 写死 | {head}，下面只有平台的机场和车站{…} | 文字 | [PlaceField.tsx:178](../../apps/web/src/pages/book/new/PlaceField.tsx#L178) |
-| `PlaceField.35330cef` | 写死 | {head}。{…}输入机场、车站的名称。 | 文字 | [PlaceField.tsx:179](../../apps/web/src/pages/book/new/PlaceField.tsx#L179) |
-| `PlaceField.6f380d23` | 写死 | 请 | 文字 | [PlaceField.tsx:179](../../apps/web/src/pages/book/new/PlaceField.tsx#L179) |
-| `PlaceField.7cde6385` | 写死 | 请在地图上选点，或 | 文字 | [PlaceField.tsx:179](../../apps/web/src/pages/book/new/PlaceField.tsx#L179) |
-| `PlaceField.88e17cc3` | 写死 | 地址提示暂时用不了。 | 文字 | [PlaceField.tsx:189](../../apps/web/src/pages/book/new/PlaceField.tsx#L189) |
-| `PlaceField.be6f8886` | 写死 | 输入太快了，请稍等几秒再输入。 | 文字 | [PlaceField.tsx:189](../../apps/web/src/pages/book/new/PlaceField.tsx#L189) |
-| `PlaceField.05a93f14` | 写死 | {PLACES\_DAILY\_LIMIT\_TEXT}，没有取到这个地点的位置，请选平台的机场、车站。 | 文字 | [PlaceField.tsx:216](../../apps/web/src/pages/book/new/PlaceField.tsx#L216) |
-| `PlaceField.9bb319a9` | 写死 | 没有取到这个地点的位置，请换一个候选。 | 文字 | [PlaceField.tsx:216](../../apps/web/src/pages/book/new/PlaceField.tsx#L216) |
-| `PlaceField.5be4fe4c` | 写死 | 没有取到这个地点的位置，请稍后再选一次。{…} | 文字 | [PlaceField.tsx:227](../../apps/web/src/pages/book/new/PlaceField.tsx#L227) |
-| `PlaceField.a4c81089` | 写死 | 已选好地图上的位置。 | 文字 | [PlaceField.tsx:243](../../apps/web/src/pages/book/new/PlaceField.tsx#L243)、257、267 行 |
-| `PlaceField.406d4d0a` | 写死 | 已填入这个位置的地址。 | 文字 | [PlaceField.tsx:264](../../apps/web/src/pages/book/new/PlaceField.tsx#L264) |
-| `PlaceField.f02bd7f9` | 写死 | 请至少输入 2 个字，如酒店名、地址或机场 | 文字 | [PlaceField.tsx:295](../../apps/web/src/pages/book/new/PlaceField.tsx#L295) |
-| `PlaceField.4c6234bf` | 写死 | 正在查找… | 文字 | [PlaceField.tsx:296](../../apps/web/src/pages/book/new/PlaceField.tsx#L296) |
-| `PlaceField.08d7028f` | 写死 | 找到 {length} 个地点，用 ↑↓ 选择、回车确认。 | 文字 | [PlaceField.tsx:297](../../apps/web/src/pages/book/new/PlaceField.tsx#L297) |
-| `PlaceField.35c9d3de` | 写死 | 没有找到。请换个说法（如酒店的英文名、地址）。{…} | 文字 | [PlaceField.tsx:298](../../apps/web/src/pages/book/new/PlaceField.tsx#L298) |
-| `PlaceField.1a115143` | 写死 | {label}的候选 | 读屏说明 | [PlaceField.tsx:344](../../apps/web/src/pages/book/new/PlaceField.tsx#L344) |
-| `PlaceField.dace264d` | 写死 | 地图加载不出来（可能是网络原因）。请用上面的搜索找到地址；门牌、楼层等可以写在下单时的「给司机的备注」里。 | 正文 | [PlaceField.tsx:366](../../apps/web/src/pages/book/new/PlaceField.tsx#L366) |
-| `PlaceField.faffd893` | 写死 | {label}的地图 | 读屏说明 | [PlaceField.tsx:369](../../apps/web/src/pages/book/new/PlaceField.tsx#L369) |
-| `PlaceField.9c77f1b0` | 写死 | 在地图上选点 | 按钮 | [PlaceField.tsx:372](../../apps/web/src/pages/book/new/PlaceField.tsx#L372) |
-| `PlaceField.ed43cbb1` | 写死 | 收起地图 | 按钮 | [PlaceField.tsx:372](../../apps/web/src/pages/book/new/PlaceField.tsx#L372) |
-| `PlaceField.2deee099` | 写死 | 点按输入地址 | 输入框占位 | [PlaceField.tsx:413](../../apps/web/src/pages/book/new/PlaceField.tsx#L413) |
+| `PlaceField.08fffc39` | 写死 | 地址提示暂时不可用 | 文字 | [PlaceField.tsx:34](../../apps/web/src/pages/book/new/PlaceField.tsx#L34) |
+| `PlaceField.53ffb5ec` | 写死 | 车站 | 文字 | [PlaceField.tsx:52](../../apps/web/src/pages/book/new/PlaceField.tsx#L52) |
+| `PlaceField.c00e886a` | 写死 | 机场 | 文字 | [PlaceField.tsx:52](../../apps/web/src/pages/book/new/PlaceField.tsx#L52) |
+| `PlaceField.5b6ec7a2` | 写死 | 也可以在地图上选点。 | 文字 | [PlaceField.tsx:58](../../apps/web/src/pages/book/new/PlaceField.tsx#L58) |
+| `PlaceField.329919e4` | 写死 | 地址提示暂时用不了 | 文字 | [PlaceField.tsx:179](../../apps/web/src/pages/book/new/PlaceField.tsx#L179) |
+| `PlaceField.5cf47b46` | 写死 | {head}，下面只有平台的机场和车站{…} | 文字 | [PlaceField.tsx:181](../../apps/web/src/pages/book/new/PlaceField.tsx#L181) |
+| `PlaceField.35330cef` | 写死 | {head}。{…}输入机场、车站的名称。 | 文字 | [PlaceField.tsx:182](../../apps/web/src/pages/book/new/PlaceField.tsx#L182) |
+| `PlaceField.6f380d23` | 写死 | 请 | 文字 | [PlaceField.tsx:182](../../apps/web/src/pages/book/new/PlaceField.tsx#L182) |
+| `PlaceField.7cde6385` | 写死 | 请在地图上选点，或 | 文字 | [PlaceField.tsx:182](../../apps/web/src/pages/book/new/PlaceField.tsx#L182) |
+| `PlaceField.88e17cc3` | 写死 | 地址提示暂时用不了。 | 文字 | [PlaceField.tsx:192](../../apps/web/src/pages/book/new/PlaceField.tsx#L192) |
+| `PlaceField.be6f8886` | 写死 | 输入太快了，请稍等几秒再输入。 | 文字 | [PlaceField.tsx:192](../../apps/web/src/pages/book/new/PlaceField.tsx#L192) |
+| `PlaceField.05a93f14` | 写死 | {PLACES\_DAILY\_LIMIT\_TEXT}，没有取到这个地点的位置，请选平台的机场、车站。 | 文字 | [PlaceField.tsx:219](../../apps/web/src/pages/book/new/PlaceField.tsx#L219) |
+| `PlaceField.9bb319a9` | 写死 | 没有取到这个地点的位置，请换一个候选。 | 文字 | [PlaceField.tsx:219](../../apps/web/src/pages/book/new/PlaceField.tsx#L219) |
+| `PlaceField.5be4fe4c` | 写死 | 没有取到这个地点的位置，请稍后再选一次。{…} | 文字 | [PlaceField.tsx:230](../../apps/web/src/pages/book/new/PlaceField.tsx#L230) |
+| `PlaceField.a4c81089` | 写死 | 已选好地图上的位置。 | 文字 | [PlaceField.tsx:246](../../apps/web/src/pages/book/new/PlaceField.tsx#L246)、260、270 行 |
+| `PlaceField.406d4d0a` | 写死 | 已填入这个位置的地址。 | 文字 | [PlaceField.tsx:267](../../apps/web/src/pages/book/new/PlaceField.tsx#L267) |
+| `PlaceField.f02bd7f9` | 写死 | 请至少输入 2 个字，如酒店名、地址或机场 | 文字 | [PlaceField.tsx:298](../../apps/web/src/pages/book/new/PlaceField.tsx#L298) |
+| `PlaceField.4c6234bf` | 写死 | 正在查找… | 文字 | [PlaceField.tsx:299](../../apps/web/src/pages/book/new/PlaceField.tsx#L299) |
+| `PlaceField.08d7028f` | 写死 | 找到 {length} 个地点，用 ↑↓ 选择、回车确认。 | 文字 | [PlaceField.tsx:300](../../apps/web/src/pages/book/new/PlaceField.tsx#L300) |
+| `PlaceField.35c9d3de` | 写死 | 没有找到。请换个说法（如酒店的英文名、地址）。{…} | 文字 | [PlaceField.tsx:301](../../apps/web/src/pages/book/new/PlaceField.tsx#L301) |
+| `PlaceField.1a115143` | 写死 | {label}的候选 | 读屏说明 | [PlaceField.tsx:347](../../apps/web/src/pages/book/new/PlaceField.tsx#L347) |
+| `PlaceField.dace264d` | 写死 | 地图加载不出来（可能是网络原因）。请用上面的搜索找到地址；门牌、楼层等可以写在下单时的「给司机的备注」里。 | 正文 | [PlaceField.tsx:369](../../apps/web/src/pages/book/new/PlaceField.tsx#L369) |
+| `PlaceField.faffd893` | 写死 | {label}的地图 | 读屏说明 | [PlaceField.tsx:372](../../apps/web/src/pages/book/new/PlaceField.tsx#L372) |
+| `PlaceField.9c77f1b0` | 写死 | 在地图上选点 | 按钮 | [PlaceField.tsx:375](../../apps/web/src/pages/book/new/PlaceField.tsx#L375) |
+| `PlaceField.ed43cbb1` | 写死 | 收起地图 | 按钮 | [PlaceField.tsx:375](../../apps/web/src/pages/book/new/PlaceField.tsx#L375) |
+| `PlaceField.2deee099` | 写死 | 点按输入地址 | 输入框占位 | [PlaceField.tsx:416](../../apps/web/src/pages/book/new/PlaceField.tsx#L416) |
 
 ## 多个页面共用：包车的对外价明细（PriceBreakdown.tsx）
 
