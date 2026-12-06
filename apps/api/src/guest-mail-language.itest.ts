@@ -3,6 +3,7 @@
  * - 官网下单带 `lang`：ja / en 记进 `orders.guest_lang`，不带是 zh，别的值 400；
  * - 日文、英文订单付款后的客人确认邮件：发送记录的 locale 是 ja / en，主题正文是那种语言，链接带 `?lang=`、打得开，HTML 版标 lang；
  *   同一单给供应商的仍是中文（zh-CN）；查订单重发的订单链接也按订单的语言；
+ * - 日文订单嵌进句子的变量（改动项目、修改没成功的原因和建议、用车提醒说明）也是日文、接得上句子；
  * - OTA（/sales/v1）下的单是 zh、不收 `lang`；以前的单（迁移前插的行没有这一列的值）按默认值是 zh；库的检查约束只认三种；供应商改不了这一列。
  */
 import { after, before, beforeEach, test } from "node:test";
@@ -167,6 +168,44 @@ test("日文订单：付款后客人确认邮件的记录 locale 是 ja、主题
   assert.match(subjectOf(tenantMail), /^新订单：/);
   assert.match(decodedMailText(tenantMail.data), /你有一张新订单/);
   assert.equal(htmlLangOf(tenantMail), "zh-Hans");
+});
+
+test("日文订单：嵌进句子的变量（改动的项目、修改没成功的原因和建议、用车提醒的说明）是日文、接得上句子、没有「。。」", async () => {
+  const email = `guest.ja.vars.${randomUUID().slice(0, 6)}@example.com`;
+  const created = await placed(email, "ja");
+  await payFor(created.id);
+  await site.app.notificationJobs.tick();
+  const tenantId = (await api.db.owner.query("select tenant_id from orders where id = $1", [created.id])).rows[0].tenant_id as string;
+  const events: Array<[string, Record<string, unknown>]> = [
+    ["order.changed", { fields: ["flight_no", "passengers"] }],
+    ["order.change_declined", { fields: ["service_time"], advice: "policy" }],
+    ["order.change_declined", { fields: ["luggage"], advice: "payment_failed" }],
+    ["order.service_reminder", {}],
+  ];
+  const texts: string[] = [];
+  for (const [event, data] of events) {
+    smtp.reset();
+    if (event === "order.service_reminder") {
+      // 用车提醒走真实的扫描：把用车时间挪到 23 小时后（同 notifications.itest.ts 的提醒用例）
+      const serviceAt = (await api.db.owner.query<{ service_at: Date }>("select service_at from orders where id = $1", [created.id])).rows[0]!.service_at;
+      const hoursLeft = (serviceAt.getTime() - api.clock.now().getTime()) / HOUR;
+      await api.db.owner.query("update orders set service_at = service_at - make_interval(secs => $2::double precision), confirmed_at = confirmed_at - interval '30 days' where id = $1", [created.id, (hoursLeft - 23) * 3600]);
+      assert.ok((await site.app.notificationJobs.sweepReminders()) >= 1);
+    } else {
+      await api.db.owner.query("insert into notification_events (tenant_id, event, order_id, dedupe_key, data, occurred_at) values ($1, $2, $3, $4, $5, $6)", [tenantId, event, created.id, `ja-vars:${randomUUID()}`, JSON.stringify(data), api.clock.now()]);
+    }
+    await site.app.notificationJobs.tick();
+    const mail = mailTo(email);
+    assert.ok(mail, `${event} 没发给客人`);
+    const text = decodedMailText(mail.data).replace(/\r\n/g, "\n");
+    assert.doesNotMatch(text, /。。|订单|用车|司机|修改|没有|确认|航班|行李/, `${event} 里有中文或「。。」：\n${text}`);
+    texts.push(text);
+  }
+  const [changed, declinedPolicy, declinedPayment, reminder] = texts as [string, string, string, string];
+  assert.match(changed, /\n\nご予約の変更が反映されました。変更した項目：便名、人数。\n\n/);
+  assert.match(declinedPolicy, /\n\n申し訳ございません。ご依頼の変更（ご利用日時）は確認が取れなかったため、反映されませんでした。ご予約は元のご予約のとおりです。変更時に差額をお支払いいただいた場合は、同じお支払い方法に返金します。ご利用にならない場合は、キャンセルポリシーに沿ってご予約ページからキャンセルできます。\n\n/);
+  assert.match(declinedPayment, /\n\n申し訳ございません。ご依頼の変更（荷物）は保存済みのお支払い方法で差額をお支払いいただけなかったため、反映されませんでした。ご予約は元のご予約のとおりです。/);
+  assert.match(reminder, /\n\nまもなくご利用日時です。ドライバーは便の到着時刻に合わせて到着口でお待ちします。\n\n/);
 });
 
 test("英文订单：确认邮件是英文，链接带 lang=en；查订单重发的订单链接邮件也是英文", async () => {
