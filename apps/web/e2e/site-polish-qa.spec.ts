@@ -124,7 +124,7 @@ async function headerBoxes(page: Page): Promise<{ brand: Box; theme: Box; nav: B
   return { brand, theme, nav };
 }
 
-test("F10：顶栏各宽度都是两行（M6-05：第一行品牌色带上品牌和主题切换，第二行入口）；从左到右、从上到下的顺序都和 Tab 顺序（品牌 → 主题 → 入口）一致", async ({ page }) => {
+test("F10：顶栏各宽度都是两行（M6-05：第一行品牌色带上品牌和语言、主题切换，第二行入口）；从左到右、从上到下的顺序都和 Tab 顺序（品牌 → 语言 → 主题 → 入口）一致", async ({ page }) => {
   await page.goto("/book");
   await expect(page.getByRole("heading", { level: 1, name: "预订用车" })).toBeVisible();
 
@@ -142,15 +142,15 @@ test("F10：顶栏各宽度都是两行（M6-05：第一行品牌色带上品牌
     expect(nav.x + nav.width, `${width}：入口不超出视口`).toBeLessThanOrEqual(width);
   }
 
-  // Tab 顺序：从页面开头按 Tab，依次是品牌、主题、两个入口
+  // Tab 顺序：从页面开头按 Tab，依次是品牌、语言切换（M11-04）、主题、两个入口
   await page.setViewportSize({ width: 320, height: 640 });
   await page.locator("body").focus();
   const order: string[] = [];
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 5; index += 1) {
     await page.keyboard.press("Tab");
     order.push(await page.evaluate(() => (document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? "").trim()));
   }
-  expect(order).toEqual(["NOZOMI 用车", "切换主题", "预订用车", "查订单"]);
+  expect(order).toEqual(["NOZOMI 用车", "语言：中文", "切换主题", "预订用车", "查订单"]);
   await expectNoOverflow(page, "预订页");
   await expectAccessibleNarrowAndWide(page, "预订页");
 });
