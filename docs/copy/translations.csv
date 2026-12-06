@@ -396,6 +396,5 @@ trip,apps/web/src/lib/trip-texts.ts,reason.OUTSIDE_SERVICE_TIME,用车时间不�
 trip,apps/web/src/lib/trip-texts.ts,reason.WAYPOINT_NOT_PRICED,途经的地点暂时无法在线报价,,
 trip,apps/web/src/lib/trip-texts.ts,reason.ADDON_NOT_OFFERED,所选的附加服务暂时不能提供,,
 trip,apps/web/src/lib/trip-texts.ts,reason.other,暂时没有合适的车,,
-meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,待ち合わせ場所,Meeting point
-meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,乗り場,Pickup point
-meetingGuide,packages/domain/src/meeting-guide-texts.ts,placeLine,{place}：,{place}：,{place}: 
+meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,,
+meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,,
