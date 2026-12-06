@@ -21,9 +21,9 @@ M11-04 起客人看到的文案按这张词表翻译（ADR 0113）。词表由�
 | 同级车型 | 同等クラスの車種 | Similar models | ADR 0068 |
 | 最多乘客 | 最大乗車人数 | Max passengers | ADR 0068 |
 | 最多行李 | 最大荷物数 | Max luggage | ADR 0068 |
-| 订单 | ご予約 | Booking | 客人看到的「订单」 |
-| 订单号 | 予約番号 | Booking number | |
-| 查订单 | 予約の確認 | Find my booking | 顶栏入口 |
+| 订单 | ご注文 / 注文 | Order | 同嵌入页已上线的说法（#397） |
+| 订单号 | 注文番号 | Order no. | 同上 |
+| 查订单 | 注文照会 | Look up your order | 顶栏入口；同上 |
 | 预订用车 | 配車を予約 | Book a ride | 顶栏入口 |
 | 付款 | お支払い | Payment / Pay | 区块标题 / 按钮 |
 | 取消 | キャンセル | Cancel | |
