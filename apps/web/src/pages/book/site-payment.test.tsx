@@ -7,7 +7,7 @@
  */
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "../../App.tsx";
@@ -512,4 +512,26 @@ test("Stripe.js 的加载：只插一次 js.stripe.com/v3 的 <script>；加载�
   assert.equal(await loadStripeJs(append), factory, "已经加载过就直接用");
   assert.equal(appended.length, 4);
   delete host.Stripe;
+});
+
+test("主站界面语言（M11-04）：地址带 ?lang=ja 时 Stripe 表单用日文、<html lang> 写 ja，并记下这次的语言；离开主站换回原来的 lang", async () => {
+  const stripe = fakeStripeJs();
+  const before = document.documentElement.lang;
+  openOrderPage(stripe, () => "pending_payment", { entry: { pathname: "/book/order", search: "?lang=ja", hash: `#${TOKEN}` } });
+  await screen.findByRole("button", { name: "付款 21,780 JPY" });
+  assert.deepEqual(stripe.calls.stripe, [{ publishableKey: "pk_test_abc", locale: "ja" }]);
+  assert.equal(stripe.calls.elements[0]?.locale, "ja");
+  assert.equal(document.documentElement.lang, "ja");
+  assert.equal(localStorage.getItem("nozomi.site.lang"), "ja");
+  cleanup();
+  assert.equal(document.documentElement.lang, before);
+});
+
+test("主站界面语言（M11-04）：上次选过英文、地址不带 lang 时用英文；语言切换露出前不看浏览器语言", async () => {
+  localStorage.setItem("nozomi.site.lang", "en");
+  const stripe = fakeStripeJs();
+  openOrderPage(stripe);
+  await screen.findByRole("button", { name: "付款 21,780 JPY" });
+  assert.deepEqual(stripe.calls.stripe, [{ publishableKey: "pk_test_abc", locale: "en" }]);
+  assert.equal(document.documentElement.lang, "en");
 });

@@ -13,6 +13,7 @@ import { Button } from "../../components/Button.tsx";
 import { LegalLinks } from "../../components/LegalLinks.tsx";
 import { StateBlock } from "../../components/States.tsx";
 import { failureText } from "../../lib/failure.ts";
+import { SiteLangRoot } from "../../lib/guest-lang-context.tsx";
 import { SITE_HOME_PATH, SITE_ORDER_PATH } from "../../lib/site-display.ts";
 import { ThemeSwitcher } from "../../theme/ThemeSwitcher.tsx";
 
@@ -134,13 +135,18 @@ class SiteCrashBoundary extends Component<{ locationKey: string; children: React
   }
 }
 
-/** 官网路由的外层：每次导航（点顶栏入口，即使地址和现在一样）都会离开兜底页，不会一直停在那里。 */
+/**
+ * 官网路由的外层：每次导航（点顶栏入口，即使地址和现在一样）都会离开兜底页，不会一直停在那里。
+ * 界面语言（M11-04，ADR 0113）也在这一层定下，兜底页和各页面都用同一种。
+ */
 export function SiteErrorBoundary() {
   const { key } = useLocation();
   return (
-    <SiteCrashBoundary locationKey={key}>
-      <Outlet />
-    </SiteCrashBoundary>
+    <SiteLangRoot>
+      <SiteCrashBoundary locationKey={key}>
+        <Outlet />
+      </SiteCrashBoundary>
+    </SiteLangRoot>
   );
 }
 

@@ -4,10 +4,11 @@
  */
 
 import { CHARTER_ITINERARY_LIMITS } from "@nozomi/domain/charter-itinerary-limits";
+import { GUEST_LANGS, primaryLang } from "@nozomi/domain/guest-ui-language";
 
 export type WidgetLang = "zh" | "ja" | "en";
 export type WidgetService = "transfer" | "charter";
-export const WIDGET_LANGS: readonly WidgetLang[] = ["zh", "ja", "en"];
+export const WIDGET_LANGS: readonly WidgetLang[] = GUEST_LANGS;
 export const WIDGET_SERVICES: readonly WidgetService[] = ["transfer", "charter"];
 /** 经停点最多几个：和报价接口同一个常量（M9P-10，只受路径接口上限）；单独引这个没有依赖的文件，不把整个 domain 打进组件脚本 */
 export const MAX_WAYPOINTS = CHARTER_ITINERARY_LIMITS.maxWaypoints;
@@ -35,12 +36,8 @@ export interface InitOptions {
 }
 
 
-/** BCP 47 语言标签取主语言：zh*（含 zh-TW、zh-HK，界面是简体）→ zh、ja* → ja、en* → en；别的语言、空、写法不对为 null */
-export function primaryLang(tag: unknown): WidgetLang | null {
-  if (typeof tag !== "string") return null;
-  const primary = tag.trim().toLowerCase().split(/[-_]/)[0] ?? "";
-  return WIDGET_LANGS.includes(primary as WidgetLang) ? (primary as WidgetLang) : null;
-}
+/** BCP 47 语言标签取主语言（主站也用，放在 domain 的 guest-ui-language.ts，M11-04） */
+export { primaryLang };
 
 /** 都判断不出（或宿主页、浏览器是 ko、fr 等不支持的语言）时用英文：合作网站的客人多是外国游客，英文最通用（ADR 0109） */
 export const FALLBACK_LANG: WidgetLang = "en";

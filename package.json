@@ -39,7 +39,8 @@
     "config:check": "node packages/config/src/cli.ts",
     "roadmap:check": "node scripts/check-roadmap.mjs",
     "progress:build": "node scripts/build-progress.mjs",
-    "copy:export": "node scripts/copy-export/cli.ts"
+    "copy:export": "node scripts/copy-export/cli.ts",
+    "copy:translations": "node apps/web/build/copy-translations-cli.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

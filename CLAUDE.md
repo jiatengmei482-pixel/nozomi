@@ -60,6 +60,7 @@ pnpm test:e2e          # 端到端测试（Playwright）；第一次先运行 pn
 pnpm config:check      # 看当前环境哪些账号已配置
 pnpm progress:build    # 本地生成进度页到 site/index.html
 pnpm copy:export       # 导出全部固定文案清单到 docs/copy/（给业主定稿用，M11-02）；--check 只检查是不是最新
+pnpm copy:translations # 导出客人文案三语对照到 docs/copy/translations.csv（M11-04）；--new-ja origin/main 列出新增日文贴进 PR 描述
 ```
 
 ## 一个任务的完整流程

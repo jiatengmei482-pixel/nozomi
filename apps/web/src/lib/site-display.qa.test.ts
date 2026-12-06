@@ -123,3 +123,14 @@ test("F1 冲突时的先后：待付款压过一切；「我已落地」能点�
   assert.equal(primaryOrderSection({ status: "confirmed", landing: edge, extra_charges: [] } satisfies Primary, now), "landing");
   assert.equal(primaryOrderSection({ status: "confirmed", landing: edge, extra_charges: [] } satisfies Primary, new Date(now.getTime() - 1)), "trip");
 });
+
+test("客人日期按界面语言写（M11-04）：日文「10月26日(月) 17:45」、英文「Mon, Oct 26, 17:45」，不在今年的带年份", () => {
+  const now = new Date("2026-10-01T00:00:00.000Z");
+  assert.equal(guestLocalText("2026-10-26T17:45", "Asia/Tokyo", now, "ja"), "10月26日(月) 17:45");
+  assert.equal(guestLocalText("2026-10-26T17:45", "Asia/Tokyo", now, "en"), "Mon, Oct 26, 17:45");
+  assert.equal(guestLocalText("2027-01-03T09:00", "Asia/Tokyo", now, "ja"), "2027年1月3日(日) 09:00");
+  assert.equal(guestLocalText("2027-01-03T09:00", "Asia/Tokyo", now, "en"), "Sun, Jan 3, 2027, 09:00");
+  assert.equal(guestLocalText("2027-01-03T09:00", "Asia/Tokyo", now, "zh"), "2027年1月3日（周日）09:00");
+  assert.equal(guestInstantText("2026-10-26T14:59:00.000Z", "Asia/Tokyo", now, "en"), "Mon, Oct 26, 23:59");
+  assert.equal(guestInstantText(null, "Asia/Tokyo", now, "ja"), "—");
+});
