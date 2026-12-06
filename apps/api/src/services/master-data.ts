@@ -723,7 +723,7 @@ export interface VehicleGroupInput {
   grade: VehicleGrade;
   seats: number;
   name: LocalizedText;
-  sampleModels: string[];
+  sampleModels: LocalizedText[];
   power: VehiclePower;
   combos: VehicleCombo[];
 }

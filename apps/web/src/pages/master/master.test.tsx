@@ -45,7 +45,7 @@ const airport = (id: string, code: string, name: string): Place => ({
 });
 const hnd = airport(HND_ID, "HND", "Tokyo Haneda International Airport");
 const kix = airport(KIX_ID, "KIX", "Kansai International Airport");
-const group: VehicleGroup = { id: GROUP_ID, code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务七座" }, sample_models: ["丰田埃尔法"], power: "fuel", combos: [{ passengers: 6, luggage: 4 }], status: "active", version: 2, ...stamps };
+const group: VehicleGroup = { id: GROUP_ID, code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务七座" }, sample_models: [{ zh: "丰田埃尔法" }], power: "fuel", combos: [{ passengers: 6, luggage: 4 }], status: "active", version: 2, ...stamps };
 const counts = (active: number, disabled: number) => ({ total: active + disabled, active, disabled });
 const summary = (waiting: number): DashboardSummary => ({
   tenants: { total: 4, active: 3, suspended: 1, bidding: 3, by_status: {} },
@@ -219,7 +219,7 @@ test("列表的各种状态：加载中、没有数据（有无新增权限）�
   const row = (await screen.findByRole("link", { name: "VG-BIZ-7" })).closest("tr") as HTMLElement;
   assert.ok(within(row).getByText("商务"));
   assert.ok(within(row).getByText("6 人 4 件"));
-  assert.ok(within(row).getByText("丰田埃尔法 or similar"), "列表多一列「同级车型」（ADR 0068）");
+  assert.ok([...row.querySelectorAll("td")].some((cell) => cell.textContent === "丰田埃尔法 or similar"), "列表多一列「同级车型」（ADR 0068；M11-05 起车型名按中文取）");
   resetBrowser();
 
   open("/platform/master/cities", "master_data", (call) => (call.url.searchParams.get("limit") === "50" ? apiError(403, "FORBIDDEN", "没有权限") : null));
@@ -602,6 +602,36 @@ test("新增车型组：等级和座位数填了自动给出编码，手工改�
   assert.equal((screen.getByLabelText("名称 中文") as HTMLInputElement).value, "", "继续新增：清空");
   assert.equal((screen.getByLabelText("商务") as HTMLInputElement).checked, true, "继续新增：保留等级");
   assert.ok(screen.getByRole("heading", { level: 1, name: "新增车型组" }));
+});
+
+test("新增车型组（M11-05）：代表车型每一项分中文、日文、English 填；预览按中文；只填一种的只发那一种，超过 100 个字写明哪种语言", async () => {
+  const calls = open("/platform/master/vehicle-groups/new", "master_data", (call) => (call.method === "POST" ? json(201, group) : null));
+  const user = userEvent.setup();
+  await screen.findByRole("heading", { level: 1, name: "新增车型组" });
+  await user.click(screen.getByLabelText("商务"));
+  await user.type(screen.getByLabelText(/^座位数/), "7");
+  await user.type(screen.getByLabelText("名称 中文"), "商务七座");
+  await user.click(screen.getByLabelText("燃油"));
+  await user.type(screen.getByLabelText("第 1 个组合的人数"), "6");
+  await user.type(screen.getByLabelText("第 1 个组合的行李数"), "4");
+  await user.click(screen.getByRole("button", { name: "添加代表车型" }));
+  assertFocused(screen.getByRole("textbox", { name: "第 1 个代表车型 中文" }));
+  await user.type(screen.getByRole("textbox", { name: "第 1 个代表车型 中文" }), "丰田埃尔法");
+  await user.type(screen.getByRole("textbox", { name: "第 1 个代表车型 日文" }), "トヨタ・アルファード");
+  await user.type(screen.getByRole("textbox", { name: "第 1 个代表车型 English" }), "Toyota Alphard");
+  assert.equal(screen.getByRole("textbox", { name: "第 1 个代表车型 日文" }).getAttribute("lang"), "ja");
+  await user.click(screen.getByRole("button", { name: "添加代表车型" }));
+  await user.type(screen.getByRole("textbox", { name: "第 2 个代表车型 English" }), "x".repeat(101));
+  const preview = document.querySelector('[data-field="labelPreview"]');
+  assert.deepEqual([...(preview?.querySelectorAll("dt, dd") ?? [])].slice(0, 4).map((node) => node.textContent), ["代表车型", "丰田埃尔法", "同级车型", `丰田埃尔法, ${"x".repeat(101)} or similar`], "预览按中文，没有中文的用别的语言");
+  await user.click(screen.getByRole("button", { name: "保存" }));
+  assert.ok(screen.getByText("English最多 100 个字"));
+  assert.equal(written(calls).length, 0);
+  await user.clear(screen.getByRole("textbox", { name: "第 2 个代表车型 English" }));
+  await user.type(screen.getByRole("textbox", { name: "第 2 个代表车型 English" }), "Toyota Vellfire");
+  await user.click(screen.getByRole("button", { name: "保存" }));
+  await waitFor(() => assert.equal(written(calls).length, 1));
+  assert.deepEqual((written(calls)[0]?.body as Record<string, unknown>)["sample_models"], [{ zh: "丰田埃尔法", ja: "トヨタ・アルファード", en: "Toyota Alphard" }, { en: "Toyota Vellfire" }]);
 });
 
 test("导入的机场的编辑页：有数据来源（中文、日文名称来自 GeoNames）；改了英语名立即提示不再随导入更新；有航站楼小表格", async () => {

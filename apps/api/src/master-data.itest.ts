@@ -415,7 +415,7 @@ test("导入的机场：没有城市所以是停用的，指定城市后才能�
   assert.deepEqual(logs[3].after, { lng: 130.4444, source_overridden: true });
 });
 
-const BIZ7 = { code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务 7 座", ja: "ビジネス 7 人乗り" }, sample_models: ["丰田埃尔法"], power: "fuel", combos: [{ passengers: 6, luggage: 2 }, { passengers: 4, luggage: 4 }] };
+const BIZ7 = { code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务 7 座", ja: "ビジネス 7 人乗り" }, sample_models: [{ zh: "丰田埃尔法" }], power: "fuel", combos: [{ passengers: 6, luggage: 2 }, { passengers: 4, luggage: 4 }] };
 
 test("车型组：新增、校验、修改（编码、等级、座位数不能改）、停用启用，都有审计", async () => {
   const group = await created("vehicle-groups", BIZ7);
@@ -458,8 +458,45 @@ test("车型组：新增、校验、修改（编码、等级、座位数不能�
   const logs = await audit("vehicle_group", group.id);
   assert.deepEqual(logs.map((log) => log.action), ["create", "update", "disable", "enable"]);
   assert.deepEqual(logs[0].after, { ...BIZ7, status: "active" });
-  assert.deepEqual(logs[1].before, { power: "fuel", combos: BIZ7.combos, sample_models: ["丰田埃尔法"] });
+  assert.deepEqual(logs[1].before, { power: "fuel", combos: BIZ7.combos, sample_models: [{ zh: "丰田埃尔法" }] });
   assert.deepEqual(logs[1].after, { power: "ev", combos: [{ passengers: 6, luggage: 3 }], sample_models: [] });
+});
+
+test("车型组的代表车型多语言（M11-05）：多语言写法原样存；旧写法的字符串按文字归语言后存；返回一律是多语言写法；校验报错带语言路径", async () => {
+  const body = { ...BIZ7, code: "VG-BIZML-7", sample_models: [{ zh: " 丰田埃尔法 ", ja: "トヨタ・アルファード", en: "Toyota Alphard" }, "日産セレナ", "丰田威尔法", "Toyota Noah / Voxy"] };
+  const group = await created("vehicle-groups", body);
+  const expected = [{ zh: "丰田埃尔法", ja: "トヨタ・アルファード", en: "Toyota Alphard" }, { ja: "日産セレナ" }, { zh: "丰田威尔法" }, { en: "Toyota Noah / Voxy" }];
+  assert.deepEqual(group.sample_models, expected);
+  assert.deepEqual((await get(`vehicle-groups/${group.id}`)).body.sample_models, expected);
+  const stored = (await api.db.owner.query("select sample_models from vehicle_groups where id = $1", [group.id])).rows[0].sample_models;
+  assert.deepEqual(stored, expected, "库里存的也是多语言写法");
+
+  const same = await patch(`vehicle-groups/${group.id}`, 1, { sample_models: [{ en: "Toyota Alphard", zh: "丰田埃尔法", ja: "トヨタ・アルファード" }, "日産セレナ", { zh: "丰田威尔法" }, "Toyota Noah / Voxy"] });
+  assert.deepEqual([same.status, same.body.version], [200, 1], "旧写法和多语言写法说的是同一组车型，不算修改");
+  const changed = await patch(`vehicle-groups/${group.id}`, 1, { sample_models: [{ ko: "토요타 알파드", en: "Toyota Alphard" }] });
+  assert.deepEqual([changed.status, changed.body.sample_models, changed.body.version], [200, [{ ko: "토요타 알파드", en: "Toyota Alphard" }], 2]);
+  const tenantView = await api.call("GET", `/tenant/v1/master/vehicle-groups/${group.id}`, { token: (await api.tenantWithAdmin(root, "某车队", "admin@m1105.test")).adminToken });
+  assert.equal(tenantView.status, 200, tenantView.text);
+  assert.deepEqual(tenantView.body.sample_models, [{ ko: "토요타 알파드", en: "Toyota Alphard" }], "租户只读接口也是多语言写法");
+
+  const cases: [string, unknown, string][] = [
+    ["空对象", [{}], "/sample_models/0"],
+    ["不认识的语言", [{ fr: "Alphard" }], "/sample_models/0/fr"],
+    ["某种语言只有空白", [{ zh: "丰田埃尔法", ja: "  " }], "/sample_models/0/ja"],
+    ["某种语言只有零宽空格", [{ en: "\u200b" }], "/sample_models/0/en"],
+    ["某种语言超过 100 个字", [{ en: "x".repeat(101) }], "/sample_models/0/en"],
+    ["值不是文字", [{ en: 7 }], "/sample_models/0/en"],
+    ["一项是数组", [["Toyota"]], "/sample_models/0"],
+    ["不是列表", "Toyota Alphard", "/sample_models"],
+    ["11 项", Array.from({ length: 11 }, (_, index) => ({ en: `Model ${index}` })), "/sample_models"],
+  ];
+  for (const [label, models, path] of cases) {
+    const res = await post("vehicle-groups", { ...BIZ7, code: "VG-BIZY-7", sample_models: models });
+    assert.equal(res.status, 400, `${label}：${res.text}`);
+    assert.equal(res.body.error.code, "VALIDATION_FAILED", label);
+    assert.deepEqual(issuePaths(res), [path], `${label}：${res.text}`);
+  }
+  assert.equal((await post("vehicle-groups", { ...BIZ7, code: "VG-BIZY-7", sample_models: [{ en: "x".repeat(100) }] })).status, 201, "100 个字可以");
 });
 
 const CHILD_SEAT = { code: "ADD-CHILD_SEAT", categories: ["charter", "airport_transfer"], charge_unit: "per_item", name: { zh: "儿童座椅", en: "Child seat" }, description: { zh: "适合 1 到 4 岁" } };

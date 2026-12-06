@@ -120,7 +120,7 @@ const envelope = (current: SiteOrder): SiteOrderEnvelope => ({
   names: {
     city: { code: "CTY-JP-TYO", name: CITY_NAME },
     place: { code: "NRT", name: AIRPORT_NAME, type: "airport" },
-    vehicle_group: { code: "VG-T1", name: GROUP_NAME, seats: 7, sample_models: ["Toyota Noah"], combos: [{ passengers: 6, luggage: 4 }] },
+    vehicle_group: { code: "VG-T1", name: GROUP_NAME, seats: 7, sample_models: [{ en: "Toyota Noah" }], combos: [{ passengers: 6, luggage: 4 }] },
   },
   meeting_guide: [
     { code: "NRT-T1", name: { zh: "第1航站楼", ja: "第1ターミナル", en: "Terminal 1" }, terminal: true, meeting_point: { zh: "到达大厅出口", ja: "到着ロビー出口", en: "Arrivals hall exit" }, pickup_point: null },

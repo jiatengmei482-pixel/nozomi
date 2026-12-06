@@ -11,7 +11,7 @@ import type { TenantOrderRescue } from "./rescues.ts";
 import type { MeetingGuideEntry } from "./site.ts";
 import type { OrderItinerary, OrderWaypoint } from "../lib/charter-itinerary.ts";
 import type { OrderAreaSurchargeView, OrderDistanceView, OrderItineraryMoneyView, OrderMileageView, OrderPricingRoute } from "../lib/order-area-price-display.ts";
-import type { DriverLinkEmailState, DriverStatus, LocalizedText, OrderStatus, PlateType, PricingBasis, TenantWebhookEvent, VehicleStatus } from "@nozomi/domain";
+import type { DriverLinkEmailState, DriverStatus, LocalizedText, OrderStatus, PlateType, PricingBasis, SampleModel, TenantWebhookEvent, VehicleStatus } from "@nozomi/domain";
 import { query, TENANT_BASE } from "./areas.ts";
 import { apiDownload, apiRequest, apiUpload } from "./client.ts";
 import { PLATFORM_BASE } from "./platform.ts";
@@ -266,7 +266,7 @@ export interface OrderVehicleGroup {
   code: string;
   name: LocalizedText;
   seats: number;
-  sample_models: string[];
+  sample_models: SampleModel[];
   combos: { passengers: number; luggage: number }[];
 }
 

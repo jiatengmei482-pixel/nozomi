@@ -43,7 +43,7 @@ const airport = (n: number): Place => ({
   version: 1,
   ...stamps,
 });
-const group: VehicleGroup = { id: GROUP_ID, code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务七座" }, sample_models: ["丰田埃尔法"], power: "fuel", combos: [{ passengers: 6, luggage: 4 }], status: "active", version: 2, ...stamps };
+const group: VehicleGroup = { id: GROUP_ID, code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务七座" }, sample_models: [{ zh: "丰田埃尔法" }], power: "fuel", combos: [{ passengers: 6, luggage: 4 }], status: "active", version: 2, ...stamps };
 const counts = (active: number, disabled: number) => ({ total: active + disabled, active, disabled });
 const emptySummary: DashboardSummary = {
   tenants: { total: 0, active: 0, suspended: 0, bidding: 0, by_status: {} },
@@ -310,21 +310,32 @@ test("表单保存被拒：创建后不能改的字段（FIELD_LOCKED）按字�
   assert.doesNotMatch(main().textContent ?? "", /FIELD_LOCKED|PRECONDITION|428|409|internal_flag|String must/);
 });
 
-test("【缺陷】编辑车型组：后端拒绝了「代表车型」（例如只有看不见的字符）时，页面上没有任何出错文字，只是焦点动了一下", async () => {
-  const calls = editGroup(() => apiError(400, "VALIDATION_FAILED", "请求参数校验未通过", { location: "body", issues: [{ path: "/sample_models/1", message: "不能只有空白或不可见字符" }] }));
+test("【缺陷】编辑车型组：后端拒绝了「代表车型」的某种语言时，页面上有出错文字（M11-05 起按语言填，路径带语言）", async () => {
+  const calls = editGroup(() => apiError(400, "VALIDATION_FAILED", "请求参数校验未通过", { location: "body", issues: [{ path: "/sample_models/1/ja", message: "不能只有空白或不可见字符" }] }));
   const user = userEvent.setup();
   await screen.findByLabelText("名称 中文");
   await user.click(screen.getByRole("button", { name: /添加代表车型/ }));
-  // 零宽空格：前端当成有内容发出去，后端按「只有不可见字符」拒绝
-  await user.type(screen.getByRole("textbox", { name: "第 2 个代表车型" }), "​");
+  await user.type(screen.getByRole("textbox", { name: "第 2 个代表车型 日文" }), "アルファード");
   await user.click(screen.getByRole("button", { name: "保存" }));
   await waitFor(() => assert.equal(written(calls).length, 1));
-  assert.deepEqual(written(calls)[0]?.body, { sample_models: ["丰田埃尔法", "​"] });
+  assert.deepEqual(written(calls)[0]?.body, { sample_models: [{ zh: "丰田埃尔法" }, { ja: "アルファード" }] });
   // master-data.md 第 8 节：位置能对上字段的，显示在那个字段下；对不上的，表单顶部提示。两者至少有一个
   await waitFor(() => {
     const shown = main().textContent ?? "";
     assert.ok(/不能只有空白或不可见字符|提交的内容不符合要求，请检查后重试/.test(shown), "保存被拒绝了，页面上应该有一句话说明");
   });
+});
+
+test("编辑车型组（M11-05）：代表车型只填了看不见的字符的行不发出去，没有改动就不保存代表车型", async () => {
+  const calls = editGroup(() => json(200, group));
+  const user = userEvent.setup();
+  await screen.findByLabelText("名称 中文");
+  await user.click(screen.getByRole("button", { name: /添加代表车型/ }));
+  await user.type(screen.getByRole("textbox", { name: "第 2 个代表车型 中文" }), "\u200b");
+  await user.type(screen.getByRole("textbox", { name: "名称 英语" }), "Business");
+  await user.click(screen.getByRole("button", { name: "保存" }));
+  await waitFor(() => assert.equal(written(calls).length, 1));
+  assert.equal((written(calls)[0]?.body as Record<string, unknown>)["sample_models"], undefined);
 });
 
 test("【缺陷】别人先改了（VERSION_CONFLICT）之后点「载入最新内容」，这次载入失败（断网）时没有任何反应，也没有提示", async () => {

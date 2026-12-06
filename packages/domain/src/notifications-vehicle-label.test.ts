@@ -5,7 +5,7 @@ import { renderMailHtml } from "./mail-html.ts";
 import { GUEST_VARIABLES, DRIVER_VARIABLES, NOTIFICATION_TEMPLATES, OPTIONAL_LINE_VARIABLES, TENANT_FORBIDDEN_PATTERN, TENANT_VARIABLES, type NotificationTemplate, findNotificationTemplate, renderNotification, templatePlaceholders } from "./notifications.ts";
 import { vehicleLabelMailVariables } from "./vehicle-label.ts";
 
-const GROUP = { sample_models: ["Toyota Noah / Voxy", "Nissan Serena"], combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] };
+const GROUP = { sample_models: [{ en: "Toyota Noah / Voxy" }, { en: "Nissan Serena" }], combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] };
 
 function template(event: NotificationTemplate["event"], audience: NotificationTemplate["audience"]): NotificationTemplate {
   const found = findNotificationTemplate(event, audience, "zh-CN", "email");
@@ -17,8 +17,10 @@ const fill = (target: NotificationTemplate, overrides: Record<string, string>): 
 
 test("邮件变量：同级车型说明、最多乘客、最多行李按 VEHICLE_LABEL_TEXTS 的写法；没填代表车型、找不到车型组时为空字符串", () => {
   assert.deepEqual(vehicleLabelMailVariables(GROUP), { vehicle_similar: "Toyota Noah / Voxy, Nissan Serena or similar", vehicle_max_persons: "6 人", vehicle_max_luggage: "5 件" });
-  assert.deepEqual(vehicleLabelMailVariables({ sample_models: [" ", ""], combos: GROUP.combos }), { vehicle_similar: "", vehicle_max_persons: "6 人", vehicle_max_luggage: "5 件" });
+  assert.deepEqual(vehicleLabelMailVariables({ sample_models: [{ en: " " }, { zh: "" }], combos: GROUP.combos }), { vehicle_similar: "", vehicle_max_persons: "6 人", vehicle_max_luggage: "5 件" });
   assert.deepEqual(vehicleLabelMailVariables(null), { vehicle_similar: "", vehicle_max_persons: "", vehicle_max_luggage: "" });
+  const multi = { sample_models: [{ zh: "丰田埃尔法", ja: "アルファード", en: "Toyota Alphard" }, { ja: "日産セレナ" }], combos: GROUP.combos };
+  assert.equal(vehicleLabelMailVariables(multi).vehicle_similar, "丰田埃尔法, 日産セレナ or similar", "车型名取中文，没有中文的回落别的语言（M11-05）");
 });
 
 test("凡是有「车型：{{vehicle_group}}」的模板（客人、供应商、司机），下面紧跟同级车型一行、最多乘客 / 行李一行；三类接收方的白名单都有这三个变量", () => {

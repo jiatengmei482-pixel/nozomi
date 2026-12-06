@@ -1,6 +1,6 @@
 # 运营后台（第 2 / 3 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3984 条：写死 3963 条，已走 key 21 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3987 条：写死 3960 条，已走 key 27 条。列的意思见 [README](README.md)。
 
 本区域分 3 份：[第 1 份](platform.md) · 第 2 份 · [第 3 份](platform-3.md)
 
@@ -20,7 +20,7 @@
 - [主数据编辑（共用表单）](#主数据编辑共用表单)（55 条）
 - [主数据 · 城市](#主数据--城市)（27 条）
 - [主数据 · 地点](#主数据--地点)（116 条）
-- [主数据 · 车型组和附加服务](#主数据--车型组和附加服务)（57 条）
+- [主数据 · 车型组和附加服务](#主数据--车型组和附加服务)（60 条）
 - [处理导入的机场](#处理导入的机场)（75 条）
 - [共享区域去重](#共享区域去重)（59 条）
 - [汇率](#汇率)（142 条）
@@ -1108,68 +1108,68 @@
 | `MasterList.58f1e614` | 写死 | 主数据 | 名称 | [MasterList.tsx:228](../../apps/web/src/pages/master/MasterList.tsx#L228) |
 | `MasterList.cb4498d6` | 写死 | 按编码或名称搜索 | 名称 | [MasterList.tsx:231](../../apps/web/src/pages/master/MasterList.tsx#L231) |
 | `MasterList.0fea67fb` | 写死 | {title}列表 | 名称 | [MasterList.tsx:236](../../apps/web/src/pages/master/MasterList.tsx#L236) |
-| `lists.86d5ab53` | 写死 | 国家 | 名称 | [lists.tsx:44](../../apps/web/src/pages/master/lists.tsx#L44)、58、164、181 行 |
-| `lists.e9562345` | 写死 | 全部 | 名称 | [lists.tsx:44](../../apps/web/src/pages/master/lists.tsx#L44)、123、129 行 |
-| `lists.4c471a33` | 写死 | 城市 | 标题 | [lists.tsx:53](../../apps/web/src/pages/master/lists.tsx#L53)、54 行 |
-| `lists.2c7febf3` | 写死 | 这个城市 | 文字 | [lists.tsx:55](../../apps/web/src/pages/master/lists.tsx#L55) |
-| `lists.d66e5e15` | 写死 | 时区 | 文字 | [lists.tsx:59](../../apps/web/src/pages/master/lists.tsx#L59) |
-| `lists.7795bdda` | 写死 | 还没有城市 | 标题 | [lists.tsx:64](../../apps/web/src/pages/master/lists.tsx#L64) |
-| `lists.8d87cfdd` | 写死 | 先新增城市，才能新增地点、给导入的机场指定城市。 | 说明 | [lists.tsx:64](../../apps/web/src/pages/master/lists.tsx#L64) |
-| `lists.c4092d1d` | 写死 | 这个城市下还有 {…} 个启用中的地点，请先停用它们，再回来停用城市。 | 文字 | [lists.tsx:67](../../apps/web/src/pages/master/lists.tsx#L67) |
-| `lists.2bd48b07` | 写死 | 查看这些地点 | 名称 | [lists.tsx:68](../../apps/web/src/pages/master/lists.tsx#L68) |
-| `lists.tab.airport.empty.description` | 已走 key | 机场由技术人员用导入命令从 OurAirports 批量导入；数据源里没有的，可以在这里手工新增。 | 说明 | [lists.tsx:75](../../apps/web/src/pages/master/lists.tsx#L75) |
-| `lists.tab.airport.empty.title` | 已走 key | 还没有机场 | 标题 | [lists.tsx:75](../../apps/web/src/pages/master/lists.tsx#L75) |
-| `lists.tab.station.empty.description` | 已走 key | 新增车站后，可以在车站的编辑页里给它添加出口。 | 说明 | [lists.tsx:76](../../apps/web/src/pages/master/lists.tsx#L76) |
-| `lists.tab.station.empty.title` | 已走 key | 还没有车站 | 标题 | [lists.tsx:76](../../apps/web/src/pages/master/lists.tsx#L76) |
-| `lists.tab.poi.empty.description` | 已走 key | 地标是酒店、景点、港口、商场这类常用的上下车地点。 | 说明 | [lists.tsx:77](../../apps/web/src/pages/master/lists.tsx#L77) |
-| `lists.tab.poi.empty.title` | 已走 key | 还没有地标 | 标题 | [lists.tsx:77](../../apps/web/src/pages/master/lists.tsx#L77) |
-| `lists.60153e39` | 写死 | 地点类型 | 读屏说明 | [lists.tsx:101](../../apps/web/src/pages/master/lists.tsx#L101) |
-| `lists.d7b71a2d` | 写死 | 所属城市 | 名称 | [lists.tsx:123](../../apps/web/src/pages/master/lists.tsx#L123)、163、180、185 行 |
-| `lists.314a5f81` | 写死 | 等级 | 名称 | [lists.tsx:129](../../apps/web/src/pages/master/lists.tsx#L129)、258 行 |
-| `lists.8df15315` | 写死 | 待指定城市 | 名称 | [lists.tsx:133](../../apps/web/src/pages/master/lists.tsx#L133)、159 行 |
-| `lists.a079e1e4` | 写死 | 城市已停用 | 名称 | [lists.tsx:139](../../apps/web/src/pages/master/lists.tsx#L139) |
-| `lists.db772fdb` | 写死 | 国际 / 国内 | 文字 | [lists.tsx:165](../../apps/web/src/pages/master/lists.tsx#L165) |
-| `lists.a1fcb2a6` | 写死 | 来源 | 文字 | [lists.tsx:168](../../apps/web/src/pages/master/lists.tsx#L168) |
-| `lists.ab1263ab` | 写死 | 手工录入 | 正文 | [lists.tsx:171](../../apps/web/src/pages/master/lists.tsx#L171) |
-| `lists.b7fcbf67` | 写死 | 已改过 | 正文 | [lists.tsx:172](../../apps/web/src/pages/master/lists.tsx#L172) |
-| `lists.bdd42b0b` | 写死 | 车站类型 | 文字 | [lists.tsx:179](../../apps/web/src/pages/master/lists.tsx#L179) |
-| `lists.90f25504` | 写死 | 地标类型 | 文字 | [lists.tsx:184](../../apps/web/src/pages/master/lists.tsx#L184) |
-| `lists.2329e309` | 写死 | 地址 | 文字 | [lists.tsx:186](../../apps/web/src/pages/master/lists.tsx#L186) |
-| `lists.2de34cac` | 写死 | 包车覆盖检查 | 文字 | [lists.tsx:187](../../apps/web/src/pages/master/lists.tsx#L187) |
-| `lists.c7dabe70` | 写死 | 已放进 | 正文 | [lists.tsx:187](../../apps/web/src/pages/master/lists.tsx#L187) |
-| `lists.2d20a511` | 写死 | 地点 | 标题 | [lists.tsx:192](../../apps/web/src/pages/master/lists.tsx#L192) |
-| `lists.fdec0461` | 写死 | 这个{objectName} | 文字 | [lists.tsx:194](../../apps/web/src/pages/master/lists.tsx#L194) |
-| `lists.dc50647d` | 写死 | 有 {…} 个导入的机场还没有指定城市。 | 正文 | [lists.tsx:212](../../apps/web/src/pages/master/lists.tsx#L212) |
-| `lists.ff31d85b` | 写死 | 指定城市后才能启用，供应商才能选到它们。 | 正文 | [lists.tsx:213](../../apps/web/src/pages/master/lists.tsx#L213) |
-| `lists.a7545a49` | 写死 | 去处理 | 按钮 | [lists.tsx:218](../../apps/web/src/pages/master/lists.tsx#L218) |
-| `lists.9cd99ca6` | 写死 | 只看这些 | 按钮 | [lists.tsx:222](../../apps/web/src/pages/master/lists.tsx#L222) |
-| `lists.c120d1df` | 写死 | 正在查看城市「{text}」下启用中的地点。车站、地标请切换页签查看。 | 提示 | [lists.tsx:228](../../apps/web/src/pages/master/lists.tsx#L228) |
-| `lists.3617324f` | 写死 | 指定城市 | 名称 | [lists.tsx:232](../../apps/web/src/pages/master/lists.tsx#L232) |
-| `lists.41dcbf57` | 写死 | 航站楼 | 文字 | [lists.tsx:234](../../apps/web/src/pages/master/lists.tsx#L234) |
-| `lists.6d9a2fd9` | 写死 | 出口 | 文字 | [lists.tsx:234](../../apps/web/src/pages/master/lists.tsx#L234) |
-| `lists.5ed21dd9` | 写死 | 去看{child} | 名称 | [lists.tsx:235](../../apps/web/src/pages/master/lists.tsx#L235) |
-| `lists.8fbb08a7` | 写死 | 这个{…}下还有 {…} 个启用中的{child}，请先停用它们。 | 文字 | [lists.tsx:235](../../apps/web/src/pages/master/lists.tsx#L235) |
-| `lists.85ffd84b` | 写死 | {label}还没有指定所属城市，不能启用。 | 文字 | [lists.tsx:239](../../apps/web/src/pages/master/lists.tsx#L239) |
-| `lists.b8ba7bee` | 写死 | 去指定城市 | 名称 | [lists.tsx:239](../../apps/web/src/pages/master/lists.tsx#L239) |
-| `lists.b412e21b` | 写死 | 去看这个城市 | 名称 | [lists.tsx:240](../../apps/web/src/pages/master/lists.tsx#L240) |
-| `lists.eff6545f` | 写死 | {label}所属的城市「{text}」已停用，不能启用。请先启用这个城市。 | 文字 | [lists.tsx:240](../../apps/web/src/pages/master/lists.tsx#L240) |
-| `lists.12ed0db2` | 写死 | 去看上级 | 名称 | [lists.tsx:241](../../apps/web/src/pages/master/lists.tsx#L241) |
-| `lists.e37f90e3` | 写死 | {label}的上级「{code} {text}」已停用，不能启用。请先启用上级。 | 文字 | [lists.tsx:241](../../apps/web/src/pages/master/lists.tsx#L241) |
-| `lists.d5daeef7` | 写死 | 车型组 | 标题 | [lists.tsx:253](../../apps/web/src/pages/master/lists.tsx#L253)、254 行 |
-| `lists.4a2aa8ee` | 写死 | 这个车型组 | 文字 | [lists.tsx:255](../../apps/web/src/pages/master/lists.tsx#L255) |
-| `lists.217c244f` | 写死 | 座位数 | 文字 | [lists.tsx:259](../../apps/web/src/pages/master/lists.tsx#L259) |
-| `lists.ee33fdef` | 写死 | 动力 | 文字 | [lists.tsx:260](../../apps/web/src/pages/master/lists.tsx#L260) |
-| `lists.54604d83` | 写死 | 人数 / 行李数 | 文字 | [lists.tsx:263](../../apps/web/src/pages/master/lists.tsx#L263) |
-| `lists.55e5d11a` | 写死 | {passengers} 人 {luggage} 件 | 正文 | [lists.tsx:267](../../apps/web/src/pages/master/lists.tsx#L267) |
-| `lists.4a3991dd` | 写死 | 同级车型 | 文字 | [lists.tsx:273](../../apps/web/src/pages/master/lists.tsx#L273) |
-| `lists.62832f2d` | 写死 | 还没有车型组 | 标题 | [lists.tsx:278](../../apps/web/src/pages/master/lists.tsx#L278) |
-| `lists.c1f4821d` | 写死 | 报价、库存和订单都按车型组来，不按具体的车。 | 说明 | [lists.tsx:278](../../apps/web/src/pages/master/lists.tsx#L278) |
-| `lists.1166db45` | 写死 | 附加服务 | 标题 | [lists.tsx:286](../../apps/web/src/pages/master/lists.tsx#L286)、287 行 |
-| `lists.653c7bf8` | 写死 | 这项附加服务 | 文字 | [lists.tsx:288](../../apps/web/src/pages/master/lists.tsx#L288) |
-| `lists.a82230c5` | 写死 | 适用品类 | 文字 | [lists.tsx:293](../../apps/web/src/pages/master/lists.tsx#L293) |
-| `lists.a68b4b67` | 写死 | 计费方式 | 文字 | [lists.tsx:306](../../apps/web/src/pages/master/lists.tsx#L306) |
-| `lists.d1bab397` | 写死 | 这里维护附加服务的目录。单价不在这里，由各供应商在自己的商品里设置。 | 说明 | [lists.tsx:308](../../apps/web/src/pages/master/lists.tsx#L308) |
-| `lists.e07774cc` | 写死 | 还没有附加服务 | 标题 | [lists.tsx:308](../../apps/web/src/pages/master/lists.tsx#L308) |
+| `lists.86d5ab53` | 写死 | 国家 | 名称 | [lists.tsx:45](../../apps/web/src/pages/master/lists.tsx#L45)、59、165、182 行 |
+| `lists.e9562345` | 写死 | 全部 | 名称 | [lists.tsx:45](../../apps/web/src/pages/master/lists.tsx#L45)、124、130 行 |
+| `lists.4c471a33` | 写死 | 城市 | 标题 | [lists.tsx:54](../../apps/web/src/pages/master/lists.tsx#L54)、55 行 |
+| `lists.2c7febf3` | 写死 | 这个城市 | 文字 | [lists.tsx:56](../../apps/web/src/pages/master/lists.tsx#L56) |
+| `lists.d66e5e15` | 写死 | 时区 | 文字 | [lists.tsx:60](../../apps/web/src/pages/master/lists.tsx#L60) |
+| `lists.7795bdda` | 写死 | 还没有城市 | 标题 | [lists.tsx:65](../../apps/web/src/pages/master/lists.tsx#L65) |
+| `lists.8d87cfdd` | 写死 | 先新增城市，才能新增地点、给导入的机场指定城市。 | 说明 | [lists.tsx:65](../../apps/web/src/pages/master/lists.tsx#L65) |
+| `lists.c4092d1d` | 写死 | 这个城市下还有 {…} 个启用中的地点，请先停用它们，再回来停用城市。 | 文字 | [lists.tsx:68](../../apps/web/src/pages/master/lists.tsx#L68) |
+| `lists.2bd48b07` | 写死 | 查看这些地点 | 名称 | [lists.tsx:69](../../apps/web/src/pages/master/lists.tsx#L69) |
+| `lists.tab.airport.empty.description` | 已走 key | 机场由技术人员用导入命令从 OurAirports 批量导入；数据源里没有的，可以在这里手工新增。 | 说明 | [lists.tsx:76](../../apps/web/src/pages/master/lists.tsx#L76) |
+| `lists.tab.airport.empty.title` | 已走 key | 还没有机场 | 标题 | [lists.tsx:76](../../apps/web/src/pages/master/lists.tsx#L76) |
+| `lists.tab.station.empty.description` | 已走 key | 新增车站后，可以在车站的编辑页里给它添加出口。 | 说明 | [lists.tsx:77](../../apps/web/src/pages/master/lists.tsx#L77) |
+| `lists.tab.station.empty.title` | 已走 key | 还没有车站 | 标题 | [lists.tsx:77](../../apps/web/src/pages/master/lists.tsx#L77) |
+| `lists.tab.poi.empty.description` | 已走 key | 地标是酒店、景点、港口、商场这类常用的上下车地点。 | 说明 | [lists.tsx:78](../../apps/web/src/pages/master/lists.tsx#L78) |
+| `lists.tab.poi.empty.title` | 已走 key | 还没有地标 | 标题 | [lists.tsx:78](../../apps/web/src/pages/master/lists.tsx#L78) |
+| `lists.60153e39` | 写死 | 地点类型 | 读屏说明 | [lists.tsx:102](../../apps/web/src/pages/master/lists.tsx#L102) |
+| `lists.d7b71a2d` | 写死 | 所属城市 | 名称 | [lists.tsx:124](../../apps/web/src/pages/master/lists.tsx#L124)、164、181、186 行 |
+| `lists.314a5f81` | 写死 | 等级 | 名称 | [lists.tsx:130](../../apps/web/src/pages/master/lists.tsx#L130)、259 行 |
+| `lists.8df15315` | 写死 | 待指定城市 | 名称 | [lists.tsx:134](../../apps/web/src/pages/master/lists.tsx#L134)、160 行 |
+| `lists.a079e1e4` | 写死 | 城市已停用 | 名称 | [lists.tsx:140](../../apps/web/src/pages/master/lists.tsx#L140) |
+| `lists.db772fdb` | 写死 | 国际 / 国内 | 文字 | [lists.tsx:166](../../apps/web/src/pages/master/lists.tsx#L166) |
+| `lists.a1fcb2a6` | 写死 | 来源 | 文字 | [lists.tsx:169](../../apps/web/src/pages/master/lists.tsx#L169) |
+| `lists.ab1263ab` | 写死 | 手工录入 | 正文 | [lists.tsx:172](../../apps/web/src/pages/master/lists.tsx#L172) |
+| `lists.b7fcbf67` | 写死 | 已改过 | 正文 | [lists.tsx:173](../../apps/web/src/pages/master/lists.tsx#L173) |
+| `lists.bdd42b0b` | 写死 | 车站类型 | 文字 | [lists.tsx:180](../../apps/web/src/pages/master/lists.tsx#L180) |
+| `lists.90f25504` | 写死 | 地标类型 | 文字 | [lists.tsx:185](../../apps/web/src/pages/master/lists.tsx#L185) |
+| `lists.2329e309` | 写死 | 地址 | 文字 | [lists.tsx:187](../../apps/web/src/pages/master/lists.tsx#L187) |
+| `lists.2de34cac` | 写死 | 包车覆盖检查 | 文字 | [lists.tsx:188](../../apps/web/src/pages/master/lists.tsx#L188) |
+| `lists.c7dabe70` | 写死 | 已放进 | 正文 | [lists.tsx:188](../../apps/web/src/pages/master/lists.tsx#L188) |
+| `lists.2d20a511` | 写死 | 地点 | 标题 | [lists.tsx:193](../../apps/web/src/pages/master/lists.tsx#L193) |
+| `lists.fdec0461` | 写死 | 这个{objectName} | 文字 | [lists.tsx:195](../../apps/web/src/pages/master/lists.tsx#L195) |
+| `lists.dc50647d` | 写死 | 有 {…} 个导入的机场还没有指定城市。 | 正文 | [lists.tsx:213](../../apps/web/src/pages/master/lists.tsx#L213) |
+| `lists.ff31d85b` | 写死 | 指定城市后才能启用，供应商才能选到它们。 | 正文 | [lists.tsx:214](../../apps/web/src/pages/master/lists.tsx#L214) |
+| `lists.a7545a49` | 写死 | 去处理 | 按钮 | [lists.tsx:219](../../apps/web/src/pages/master/lists.tsx#L219) |
+| `lists.9cd99ca6` | 写死 | 只看这些 | 按钮 | [lists.tsx:223](../../apps/web/src/pages/master/lists.tsx#L223) |
+| `lists.c120d1df` | 写死 | 正在查看城市「{text}」下启用中的地点。车站、地标请切换页签查看。 | 提示 | [lists.tsx:229](../../apps/web/src/pages/master/lists.tsx#L229) |
+| `lists.3617324f` | 写死 | 指定城市 | 名称 | [lists.tsx:233](../../apps/web/src/pages/master/lists.tsx#L233) |
+| `lists.41dcbf57` | 写死 | 航站楼 | 文字 | [lists.tsx:235](../../apps/web/src/pages/master/lists.tsx#L235) |
+| `lists.6d9a2fd9` | 写死 | 出口 | 文字 | [lists.tsx:235](../../apps/web/src/pages/master/lists.tsx#L235) |
+| `lists.5ed21dd9` | 写死 | 去看{child} | 名称 | [lists.tsx:236](../../apps/web/src/pages/master/lists.tsx#L236) |
+| `lists.8fbb08a7` | 写死 | 这个{…}下还有 {…} 个启用中的{child}，请先停用它们。 | 文字 | [lists.tsx:236](../../apps/web/src/pages/master/lists.tsx#L236) |
+| `lists.85ffd84b` | 写死 | {label}还没有指定所属城市，不能启用。 | 文字 | [lists.tsx:240](../../apps/web/src/pages/master/lists.tsx#L240) |
+| `lists.b8ba7bee` | 写死 | 去指定城市 | 名称 | [lists.tsx:240](../../apps/web/src/pages/master/lists.tsx#L240) |
+| `lists.b412e21b` | 写死 | 去看这个城市 | 名称 | [lists.tsx:241](../../apps/web/src/pages/master/lists.tsx#L241) |
+| `lists.eff6545f` | 写死 | {label}所属的城市「{text}」已停用，不能启用。请先启用这个城市。 | 文字 | [lists.tsx:241](../../apps/web/src/pages/master/lists.tsx#L241) |
+| `lists.12ed0db2` | 写死 | 去看上级 | 名称 | [lists.tsx:242](../../apps/web/src/pages/master/lists.tsx#L242) |
+| `lists.e37f90e3` | 写死 | {label}的上级「{code} {text}」已停用，不能启用。请先启用上级。 | 文字 | [lists.tsx:242](../../apps/web/src/pages/master/lists.tsx#L242) |
+| `lists.d5daeef7` | 写死 | 车型组 | 标题 | [lists.tsx:254](../../apps/web/src/pages/master/lists.tsx#L254)、255 行 |
+| `lists.4a2aa8ee` | 写死 | 这个车型组 | 文字 | [lists.tsx:256](../../apps/web/src/pages/master/lists.tsx#L256) |
+| `lists.217c244f` | 写死 | 座位数 | 文字 | [lists.tsx:260](../../apps/web/src/pages/master/lists.tsx#L260) |
+| `lists.ee33fdef` | 写死 | 动力 | 文字 | [lists.tsx:261](../../apps/web/src/pages/master/lists.tsx#L261) |
+| `lists.54604d83` | 写死 | 人数 / 行李数 | 文字 | [lists.tsx:264](../../apps/web/src/pages/master/lists.tsx#L264) |
+| `lists.55e5d11a` | 写死 | {passengers} 人 {luggage} 件 | 正文 | [lists.tsx:268](../../apps/web/src/pages/master/lists.tsx#L268) |
+| `lists.4a3991dd` | 写死 | 同级车型 | 文字 | [lists.tsx:274](../../apps/web/src/pages/master/lists.tsx#L274) |
+| `lists.62832f2d` | 写死 | 还没有车型组 | 标题 | [lists.tsx:279](../../apps/web/src/pages/master/lists.tsx#L279) |
+| `lists.c1f4821d` | 写死 | 报价、库存和订单都按车型组来，不按具体的车。 | 说明 | [lists.tsx:279](../../apps/web/src/pages/master/lists.tsx#L279) |
+| `lists.1166db45` | 写死 | 附加服务 | 标题 | [lists.tsx:287](../../apps/web/src/pages/master/lists.tsx#L287)、288 行 |
+| `lists.653c7bf8` | 写死 | 这项附加服务 | 文字 | [lists.tsx:289](../../apps/web/src/pages/master/lists.tsx#L289) |
+| `lists.a82230c5` | 写死 | 适用品类 | 文字 | [lists.tsx:294](../../apps/web/src/pages/master/lists.tsx#L294) |
+| `lists.a68b4b67` | 写死 | 计费方式 | 文字 | [lists.tsx:307](../../apps/web/src/pages/master/lists.tsx#L307) |
+| `lists.d1bab397` | 写死 | 这里维护附加服务的目录。单价不在这里，由各供应商在自己的商品里设置。 | 说明 | [lists.tsx:309](../../apps/web/src/pages/master/lists.tsx#L309) |
+| `lists.e07774cc` | 写死 | 还没有附加服务 | 标题 | [lists.tsx:309](../../apps/web/src/pages/master/lists.tsx#L309) |
 
 ## 主数据编辑（共用表单）
 
@@ -1392,67 +1392,70 @@
 
 ## 主数据 · 车型组和附加服务
 
-文件：`apps/web/src/pages/master/OtherForms.tsx`
+文件：`apps/web/src/lib/vehicle-group-texts.ts`、`apps/web/src/pages/master/OtherForms.tsx`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `OtherForms.80a147dd` | 写死 | 名称 | 文字 | [OtherForms.tsx:69](../../apps/web/src/pages/master/OtherForms.tsx#L69)、140、208、308、317、348 行 |
-| `OtherForms.53dcc9f2` | 写死 | 请选择等级 | 文字 | [OtherForms.tsx:72](../../apps/web/src/pages/master/OtherForms.tsx#L72) |
-| `OtherForms.f3bd9bed` | 写死 | 座位数要填 1 到 {MAX\_VEHICLE\_SEATS} 的整数 | 文字 | [OtherForms.tsx:73](../../apps/web/src/pages/master/OtherForms.tsx#L73) |
-| `OtherForms.6ccb7169` | 写死 | 请输入编码 | 文字 | [OtherForms.tsx:74](../../apps/web/src/pages/master/OtherForms.tsx#L74)、310 行 |
-| `OtherForms.d338f2a4` | 写死 | 编码格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7 | 文字 | [OtherForms.tsx:77](../../apps/web/src/pages/master/OtherForms.tsx#L77)、83 行 |
-| `OtherForms.77840cf0` | 写死 | 编码末尾的数字 {…} 和座位数 {seats} 不一致 | 文字 | [OtherForms.tsx:78](../../apps/web/src/pages/master/OtherForms.tsx#L78) |
-| `OtherForms.79f06a47` | 写死 | 编码里的 {…} 是「{…}」的缩写，和所选等级「{…}」不一致。「{…}」的缩写是 {…} | 文字 | [OtherForms.tsx:82](../../apps/web/src/pages/master/OtherForms.tsx#L82) |
-| `OtherForms.9bb372ec` | 写死 | 请选择动力 | 文字 | [OtherForms.tsx:87](../../apps/web/src/pages/master/OtherForms.tsx#L87) |
-| `OtherForms.53820751` | 写死 | 至少要有一个组合 | 文字 | [OtherForms.tsx:88](../../apps/web/src/pages/master/OtherForms.tsx#L88) |
-| `OtherForms.ac5b7de5` | 写死 | 人数要填不小于 1 的整数 | 文字 | [OtherForms.tsx:95](../../apps/web/src/pages/master/OtherForms.tsx#L95) |
-| `OtherForms.1fb9a83e` | 写死 | 人数不能超过座位数（{seats} 座） | 文字 | [OtherForms.tsx:96](../../apps/web/src/pages/master/OtherForms.tsx#L96) |
-| `OtherForms.b9aa68d0` | 写死 | 行李数要填 0 到 {MAX\_LUGGAGE} 的整数 | 文字 | [OtherForms.tsx:97](../../apps/web/src/pages/master/OtherForms.tsx#L97) |
-| `OtherForms.0e2952b7` | 写死 | 和第 {…} 个组合重复 | 文字 | [OtherForms.tsx:100](../../apps/web/src/pages/master/OtherForms.tsx#L100) |
-| `OtherForms.50d80ced` | 写死 | 代表车型最多 {SAMPLE\_MODEL\_MAX\_LENGTH} 个字 | 文字 | [OtherForms.tsx:105](../../apps/web/src/pages/master/OtherForms.tsx#L105) |
-| `OtherForms.2e2d1916` | 写死 | 车型组 | 名称 | [OtherForms.tsx:124](../../apps/web/src/pages/master/OtherForms.tsx#L124)、125、284 行 |
-| `OtherForms.5e052d54` | 写死 | 人数 / 行李数组合 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、217 行 |
-| `OtherForms.91f6f4e4` | 写死 | 等级 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、175、183 行 |
-| `OtherForms.c0d25103` | 写死 | 编码 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、317 行 |
-| `OtherForms.cc3ac7d4` | 写死 | 代表车型 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、254 行 |
-| `OtherForms.edbeb516` | 写死 | 座位数 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、190 行 |
-| `OtherForms.ee4f8d59` | 写死 | 动力 | 文字 | [OtherForms.tsx:140](../../apps/web/src/pages/master/OtherForms.tsx#L140)、211 行 |
-| `OtherForms.440a4736` | 写死 | 创建后不能修改。要换{what}，请新增一个车型组，再停用这个。 | 说明 | [OtherForms.tsx:164](../../apps/web/src/pages/master/OtherForms.tsx#L164) |
-| `OtherForms.41025075` | 写死 | 基本信息 | 标题 | [OtherForms.tsx:172](../../apps/web/src/pages/master/OtherForms.tsx#L172)、334 行 |
-| `OtherForms.c388f0bb` | 写死 | {seats} 座 | 正文 | [OtherForms.tsx:190](../../apps/web/src/pages/master/OtherForms.tsx#L190) |
-| `OtherForms.62ec73f6` | 写死 | 座位数（座） | 名称 | [OtherForms.tsx:192](../../apps/web/src/pages/master/OtherForms.tsx#L192) |
-| `OtherForms.54d8249f` | 写死 | VG-BIZ-7 | 输入框占位 | [OtherForms.tsx:200](../../apps/web/src/pages/master/OtherForms.tsx#L200) |
-| `OtherForms.a8333394` | 写死 | 格式：VG-等级-座位数。等级缩写：经济 ECO、舒适 CMF、商务 BIZ、豪华 LUX；同等级有多个车型组时可以在缩写后加字母或数字区分，例如 VG-BIZEV-7。创建后不能修改。 | 说明 | [OtherForms.tsx:201](../../apps/web/src/pages/master/OtherForms.tsx#L201) |
-| `OtherForms.55bb730a` | 写死 | 至少填一种语言。 | 说明 | [OtherForms.tsx:208](../../apps/web/src/pages/master/OtherForms.tsx#L208)、348 行 |
-| `OtherForms.ebe728a5` | 写死 | 载客 | 标题 | [OtherForms.tsx:214](../../apps/web/src/pages/master/OtherForms.tsx#L214) |
-| `OtherForms.b8a0d440` | 写死 | 组合 | 名称 | [OtherForms.tsx:218](../../apps/web/src/pages/master/OtherForms.tsx#L218) |
-| `OtherForms.a498501f` | 写死 | 供应商给商品选车型组时，要从这里选一个组合。人数不能超过座位数。 | 说明 | [OtherForms.tsx:228](../../apps/web/src/pages/master/OtherForms.tsx#L228) |
-| `OtherForms.85f9146d` | 写死 | {passengers} 人 {luggage} 件 | 正文 | [OtherForms.tsx:235](../../apps/web/src/pages/master/OtherForms.tsx#L235) |
-| `OtherForms.1a5fb8c5` | 写死 | 第 {…} 个组合的人数 | 读屏说明 | [OtherForms.tsx:239](../../apps/web/src/pages/master/OtherForms.tsx#L239) |
-| `OtherForms.ce6d57cb` | 写死 | 人 | 正文 | [OtherForms.tsx:240](../../apps/web/src/pages/master/OtherForms.tsx#L240) |
-| `OtherForms.73c468a4` | 写死 | 第 {…} 个组合的行李数 | 读屏说明 | [OtherForms.tsx:243](../../apps/web/src/pages/master/OtherForms.tsx#L243) |
-| `OtherForms.cff584dd` | 写死 | 件 | 正文 | [OtherForms.tsx:244](../../apps/web/src/pages/master/OtherForms.tsx#L244) |
-| `OtherForms.437f75ac` | 写死 | 代表车型（选填） | 标题 | [OtherForms.tsx:253](../../apps/web/src/pages/master/OtherForms.tsx#L253) |
-| `OtherForms.bd085559` | 写死 | 写当地实际在跑的具体品牌车型。第一个是「代表车型」；全部连起来就是给客人看的「同级车型」说明（X, Y or similar），见下面的预览。 | 说明 | [OtherForms.tsx:261](../../apps/web/src/pages/master/OtherForms.tsx#L261) |
-| `OtherForms.9d730a6a` | 写死 | 第 {…} 个代表车型 | 读屏说明 | [OtherForms.tsx:269](../../apps/web/src/pages/master/OtherForms.tsx#L269) |
-| `OtherForms.ca0fb2dd` | 写死 | 客人看到的车型标识 | 标题 | [OtherForms.tsx:276](../../apps/web/src/pages/master/OtherForms.tsx#L276) |
-| `OtherForms.ec5e4c2c` | 写死 | 填好组合和代表车型后，这里显示客人在官网、订单页、邮件里看到的 4 项。 | 正文 | [OtherForms.tsx:278](../../apps/web/src/pages/master/OtherForms.tsx#L278) |
-| `OtherForms.2476594b` | 写死 | 这个车型组 | 文字 | [OtherForms.tsx:284](../../apps/web/src/pages/master/OtherForms.tsx#L284) |
-| `OtherForms.300228cb` | 写死 | 附加服务 | 名称 | [OtherForms.tsx:301](../../apps/web/src/pages/master/OtherForms.tsx#L301)、302、377 行 |
-| `OtherForms.08c1567e` | 写死 | 说明 | 文字 | [OtherForms.tsx:308](../../apps/web/src/pages/master/OtherForms.tsx#L308)、317 行 |
-| `OtherForms.9b4deb79` | 写死 | 编码格式应为 ADD-代码，代码以大写字母开头，只用大写字母、数字、下划线，例如 ADD-CHILD\_SEAT | 文字 | [OtherForms.tsx:311](../../apps/web/src/pages/master/OtherForms.tsx#L311) |
-| `OtherForms.27dcc0b8` | 写死 | 请至少选择一个品类 | 文字 | [OtherForms.tsx:313](../../apps/web/src/pages/master/OtherForms.tsx#L313) |
-| `OtherForms.caaa6407` | 写死 | 请选择计费方式 | 文字 | [OtherForms.tsx:314](../../apps/web/src/pages/master/OtherForms.tsx#L314) |
-| `OtherForms.2bf71375` | 写死 | 计费方式 | 文字 | [OtherForms.tsx:317](../../apps/web/src/pages/master/OtherForms.tsx#L317)、360 行 |
-| `OtherForms.c5b4fe63` | 写死 | 适用品类 | 文字 | [OtherForms.tsx:317](../../apps/web/src/pages/master/OtherForms.tsx#L317)、356 行 |
-| `OtherForms.1361683f` | 写死 | ADD-CHILD\_SEAT | 输入框占位 | [OtherForms.tsx:340](../../apps/web/src/pages/master/OtherForms.tsx#L340) |
-| `OtherForms.4312e293` | 写死 | 格式：ADD-代码。代码以大写字母开头，只用大写字母、数字和下划线，最多 40 位。创建后不能修改。 | 说明 | [OtherForms.tsx:341](../../apps/web/src/pages/master/OtherForms.tsx#L341) |
-| `OtherForms.2585a395` | 写死 | 说明（选填） | 标题 | [OtherForms.tsx:351](../../apps/web/src/pages/master/OtherForms.tsx#L351) |
-| `OtherForms.a3aef680` | 写死 | 给客人看的说明：这项服务包含什么、有什么限制。 | 说明 | [OtherForms.tsx:351](../../apps/web/src/pages/master/OtherForms.tsx#L351) |
-| `OtherForms.d0aa2bb9` | 写死 | 适用范围与计费 | 标题 | [OtherForms.tsx:354](../../apps/web/src/pages/master/OtherForms.tsx#L354) |
-| `OtherForms.b2a214cc` | 写死 | 只有勾选的品类的商品可以提供这项服务。 | 说明 | [OtherForms.tsx:356](../../apps/web/src/pages/master/OtherForms.tsx#L356) |
-| `OtherForms.2eb630d1` | 写死 | 单价不在这里设置，由各供应商在自己的商品里定价。 | 说明 | [OtherForms.tsx:368](../../apps/web/src/pages/master/OtherForms.tsx#L368) |
-| `OtherForms.abde7ce1` | 写死 | 这项附加服务 | 文字 | [OtherForms.tsx:377](../../apps/web/src/pages/master/OtherForms.tsx#L377) |
+| `vehicle-group.languageZh` | 已走 key | 中文 | 文字 | [vehicle-group-texts.ts:8](../../apps/web/src/lib/vehicle-group-texts.ts#L8) |
+| `vehicle-group.languageJa` | 已走 key | 日文 | 文字 | [vehicle-group-texts.ts:9](../../apps/web/src/lib/vehicle-group-texts.ts#L9) |
+| `vehicle-group.languageEn` | 已走 key | English | 文字 | [vehicle-group-texts.ts:10](../../apps/web/src/lib/vehicle-group-texts.ts#L10) |
+| `vehicle-group.modelInput` | 已走 key | 第 {n} 个代表车型 {language} | 文字 | [vehicle-group-texts.ts:11](../../apps/web/src/lib/vehicle-group-texts.ts#L11) |
+| `vehicle-group.modelTooLong` | 已走 key | {language}最多 {max} 个字 | 文字 | [vehicle-group-texts.ts:12](../../apps/web/src/lib/vehicle-group-texts.ts#L12) |
+| `vehicle-group.modelsHint` | 已走 key | 写当地实际在跑的具体品牌车型，中文、日文、English 至少填一种；车型名本来就是英文写法的只填 English 即可。第一个是「代表车型」；全部连起来就是给客人看的「同级车型」说明（X, Y or similar）。客人页面按界面语言取，没有这种语言时用中文，再用填了的任意一种；下面的预览按中文。 | 说明 | [vehicle-group-texts.ts:14](../../apps/web/src/lib/vehicle-group-texts.ts#L14) |
+| `OtherForms.80a147dd` | 写死 | 名称 | 文字 | [OtherForms.tsx:77](../../apps/web/src/pages/master/OtherForms.tsx#L77)、150、219、337、346、377 行 |
+| `OtherForms.53dcc9f2` | 写死 | 请选择等级 | 文字 | [OtherForms.tsx:80](../../apps/web/src/pages/master/OtherForms.tsx#L80) |
+| `OtherForms.f3bd9bed` | 写死 | 座位数要填 1 到 {MAX\_VEHICLE\_SEATS} 的整数 | 文字 | [OtherForms.tsx:81](../../apps/web/src/pages/master/OtherForms.tsx#L81) |
+| `OtherForms.6ccb7169` | 写死 | 请输入编码 | 文字 | [OtherForms.tsx:82](../../apps/web/src/pages/master/OtherForms.tsx#L82)、339 行 |
+| `OtherForms.d338f2a4` | 写死 | 编码格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7 | 文字 | [OtherForms.tsx:85](../../apps/web/src/pages/master/OtherForms.tsx#L85)、91 行 |
+| `OtherForms.77840cf0` | 写死 | 编码末尾的数字 {…} 和座位数 {seats} 不一致 | 文字 | [OtherForms.tsx:86](../../apps/web/src/pages/master/OtherForms.tsx#L86) |
+| `OtherForms.79f06a47` | 写死 | 编码里的 {…} 是「{…}」的缩写，和所选等级「{…}」不一致。「{…}」的缩写是 {…} | 文字 | [OtherForms.tsx:90](../../apps/web/src/pages/master/OtherForms.tsx#L90) |
+| `OtherForms.9bb372ec` | 写死 | 请选择动力 | 文字 | [OtherForms.tsx:95](../../apps/web/src/pages/master/OtherForms.tsx#L95) |
+| `OtherForms.53820751` | 写死 | 至少要有一个组合 | 文字 | [OtherForms.tsx:96](../../apps/web/src/pages/master/OtherForms.tsx#L96) |
+| `OtherForms.ac5b7de5` | 写死 | 人数要填不小于 1 的整数 | 文字 | [OtherForms.tsx:103](../../apps/web/src/pages/master/OtherForms.tsx#L103) |
+| `OtherForms.1fb9a83e` | 写死 | 人数不能超过座位数（{seats} 座） | 文字 | [OtherForms.tsx:104](../../apps/web/src/pages/master/OtherForms.tsx#L104) |
+| `OtherForms.b9aa68d0` | 写死 | 行李数要填 0 到 {MAX\_LUGGAGE} 的整数 | 文字 | [OtherForms.tsx:105](../../apps/web/src/pages/master/OtherForms.tsx#L105) |
+| `OtherForms.0e2952b7` | 写死 | 和第 {…} 个组合重复 | 文字 | [OtherForms.tsx:108](../../apps/web/src/pages/master/OtherForms.tsx#L108) |
+| `OtherForms.2e2d1916` | 写死 | 车型组 | 名称 | [OtherForms.tsx:134](../../apps/web/src/pages/master/OtherForms.tsx#L134)、135、313 行 |
+| `OtherForms.5e052d54` | 写死 | 人数 / 行李数组合 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、228 行 |
+| `OtherForms.91f6f4e4` | 写死 | 等级 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、186、194 行 |
+| `OtherForms.c0d25103` | 写死 | 编码 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、346 行 |
+| `OtherForms.cc3ac7d4` | 写死 | 代表车型 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、265 行 |
+| `OtherForms.edbeb516` | 写死 | 座位数 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、201 行 |
+| `OtherForms.ee4f8d59` | 写死 | 动力 | 文字 | [OtherForms.tsx:150](../../apps/web/src/pages/master/OtherForms.tsx#L150)、222 行 |
+| `OtherForms.440a4736` | 写死 | 创建后不能修改。要换{what}，请新增一个车型组，再停用这个。 | 说明 | [OtherForms.tsx:175](../../apps/web/src/pages/master/OtherForms.tsx#L175) |
+| `OtherForms.41025075` | 写死 | 基本信息 | 标题 | [OtherForms.tsx:183](../../apps/web/src/pages/master/OtherForms.tsx#L183)、363 行 |
+| `OtherForms.c388f0bb` | 写死 | {seats} 座 | 正文 | [OtherForms.tsx:201](../../apps/web/src/pages/master/OtherForms.tsx#L201) |
+| `OtherForms.62ec73f6` | 写死 | 座位数（座） | 名称 | [OtherForms.tsx:203](../../apps/web/src/pages/master/OtherForms.tsx#L203) |
+| `OtherForms.54d8249f` | 写死 | VG-BIZ-7 | 输入框占位 | [OtherForms.tsx:211](../../apps/web/src/pages/master/OtherForms.tsx#L211) |
+| `OtherForms.a8333394` | 写死 | 格式：VG-等级-座位数。等级缩写：经济 ECO、舒适 CMF、商务 BIZ、豪华 LUX；同等级有多个车型组时可以在缩写后加字母或数字区分，例如 VG-BIZEV-7。创建后不能修改。 | 说明 | [OtherForms.tsx:212](../../apps/web/src/pages/master/OtherForms.tsx#L212) |
+| `OtherForms.55bb730a` | 写死 | 至少填一种语言。 | 说明 | [OtherForms.tsx:219](../../apps/web/src/pages/master/OtherForms.tsx#L219)、377 行 |
+| `OtherForms.ebe728a5` | 写死 | 载客 | 标题 | [OtherForms.tsx:225](../../apps/web/src/pages/master/OtherForms.tsx#L225) |
+| `OtherForms.b8a0d440` | 写死 | 组合 | 名称 | [OtherForms.tsx:229](../../apps/web/src/pages/master/OtherForms.tsx#L229) |
+| `OtherForms.a498501f` | 写死 | 供应商给商品选车型组时，要从这里选一个组合。人数不能超过座位数。 | 说明 | [OtherForms.tsx:239](../../apps/web/src/pages/master/OtherForms.tsx#L239) |
+| `OtherForms.85f9146d` | 写死 | {passengers} 人 {luggage} 件 | 正文 | [OtherForms.tsx:246](../../apps/web/src/pages/master/OtherForms.tsx#L246) |
+| `OtherForms.1a5fb8c5` | 写死 | 第 {…} 个组合的人数 | 读屏说明 | [OtherForms.tsx:250](../../apps/web/src/pages/master/OtherForms.tsx#L250) |
+| `OtherForms.ce6d57cb` | 写死 | 人 | 正文 | [OtherForms.tsx:251](../../apps/web/src/pages/master/OtherForms.tsx#L251) |
+| `OtherForms.73c468a4` | 写死 | 第 {…} 个组合的行李数 | 读屏说明 | [OtherForms.tsx:254](../../apps/web/src/pages/master/OtherForms.tsx#L254) |
+| `OtherForms.cff584dd` | 写死 | 件 | 正文 | [OtherForms.tsx:255](../../apps/web/src/pages/master/OtherForms.tsx#L255) |
+| `OtherForms.437f75ac` | 写死 | 代表车型（选填） | 标题 | [OtherForms.tsx:264](../../apps/web/src/pages/master/OtherForms.tsx#L264) |
+| `OtherForms.ca0fb2dd` | 写死 | 客人看到的车型标识 | 标题 | [OtherForms.tsx:305](../../apps/web/src/pages/master/OtherForms.tsx#L305) |
+| `OtherForms.ec5e4c2c` | 写死 | 填好组合和代表车型后，这里显示客人在官网、订单页、邮件里看到的 4 项。 | 正文 | [OtherForms.tsx:307](../../apps/web/src/pages/master/OtherForms.tsx#L307) |
+| `OtherForms.2476594b` | 写死 | 这个车型组 | 文字 | [OtherForms.tsx:313](../../apps/web/src/pages/master/OtherForms.tsx#L313) |
+| `OtherForms.300228cb` | 写死 | 附加服务 | 名称 | [OtherForms.tsx:330](../../apps/web/src/pages/master/OtherForms.tsx#L330)、331、406 行 |
+| `OtherForms.08c1567e` | 写死 | 说明 | 文字 | [OtherForms.tsx:337](../../apps/web/src/pages/master/OtherForms.tsx#L337)、346 行 |
+| `OtherForms.9b4deb79` | 写死 | 编码格式应为 ADD-代码，代码以大写字母开头，只用大写字母、数字、下划线，例如 ADD-CHILD\_SEAT | 文字 | [OtherForms.tsx:340](../../apps/web/src/pages/master/OtherForms.tsx#L340) |
+| `OtherForms.27dcc0b8` | 写死 | 请至少选择一个品类 | 文字 | [OtherForms.tsx:342](../../apps/web/src/pages/master/OtherForms.tsx#L342) |
+| `OtherForms.caaa6407` | 写死 | 请选择计费方式 | 文字 | [OtherForms.tsx:343](../../apps/web/src/pages/master/OtherForms.tsx#L343) |
+| `OtherForms.2bf71375` | 写死 | 计费方式 | 文字 | [OtherForms.tsx:346](../../apps/web/src/pages/master/OtherForms.tsx#L346)、389 行 |
+| `OtherForms.c5b4fe63` | 写死 | 适用品类 | 文字 | [OtherForms.tsx:346](../../apps/web/src/pages/master/OtherForms.tsx#L346)、385 行 |
+| `OtherForms.1361683f` | 写死 | ADD-CHILD\_SEAT | 输入框占位 | [OtherForms.tsx:369](../../apps/web/src/pages/master/OtherForms.tsx#L369) |
+| `OtherForms.4312e293` | 写死 | 格式：ADD-代码。代码以大写字母开头，只用大写字母、数字和下划线，最多 40 位。创建后不能修改。 | 说明 | [OtherForms.tsx:370](../../apps/web/src/pages/master/OtherForms.tsx#L370) |
+| `OtherForms.2585a395` | 写死 | 说明（选填） | 标题 | [OtherForms.tsx:380](../../apps/web/src/pages/master/OtherForms.tsx#L380) |
+| `OtherForms.a3aef680` | 写死 | 给客人看的说明：这项服务包含什么、有什么限制。 | 说明 | [OtherForms.tsx:380](../../apps/web/src/pages/master/OtherForms.tsx#L380) |
+| `OtherForms.d0aa2bb9` | 写死 | 适用范围与计费 | 标题 | [OtherForms.tsx:383](../../apps/web/src/pages/master/OtherForms.tsx#L383) |
+| `OtherForms.b2a214cc` | 写死 | 只有勾选的品类的商品可以提供这项服务。 | 说明 | [OtherForms.tsx:385](../../apps/web/src/pages/master/OtherForms.tsx#L385) |
+| `OtherForms.2eb630d1` | 写死 | 单价不在这里设置，由各供应商在自己的商品里定价。 | 说明 | [OtherForms.tsx:397](../../apps/web/src/pages/master/OtherForms.tsx#L397) |
+| `OtherForms.abde7ce1` | 写死 | 这项附加服务 | 文字 | [OtherForms.tsx:406](../../apps/web/src/pages/master/OtherForms.tsx#L406) |
 
 ## 处理导入的机场
 

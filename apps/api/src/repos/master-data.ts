@@ -92,7 +92,7 @@ export interface VehicleGroup extends Versioned {
   grade: VehicleGrade;
   seats: number;
   name: LocalizedText;
-  sampleModels: string[];
+  sampleModels: LocalizedText[];
   power: VehiclePower;
   combos: VehicleCombo[];
 }
@@ -350,13 +350,13 @@ export async function findPlaceRefs(db: Db, ids: readonly string[]): Promise<(Ma
  */
 export interface OrderVehicleGroupRef extends MasterRef {
   seats: number;
-  sampleModels: string[];
+  sampleModels: LocalizedText[];
   combos: { passengers: number; luggage: number }[];
 }
 
 export async function findOrderVehicleGroup(db: Db, id: string): Promise<OrderVehicleGroupRef | null> {
   const row = (
-    await db.query<{ id: string; code: string; name: LocalizedText; seats: number; sample_models: string[]; combos: { passengers: number; luggage: number }[] }>(
+    await db.query<{ id: string; code: string; name: LocalizedText; seats: number; sample_models: LocalizedText[]; combos: { passengers: number; luggage: number }[] }>(
       "select id, code, name, seats, sample_models, combos from vehicle_groups where id = $1",
       [id],
     )

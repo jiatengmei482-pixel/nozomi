@@ -486,10 +486,10 @@ test("各表单的上限值前后端一致：前端放行的最大值后端都�
   await page.getByLabel("第 2 个组合的人数").fill("1");
   await page.getByLabel("第 2 个组合的行李数").fill("0");
   await page.getByRole("button", { name: "添加代表车型" }).click();
-  await page.getByRole("textbox", { name: "第 1 个代表车型" }).fill("型".repeat(100));
+  await page.getByRole("textbox", { name: "第 1 个代表车型 中文" }).fill("型".repeat(100));
   await save(new RegExp(`已新增车型组「大巴${tag}」`));
-  const group = (await getJson<{ items: { seats: number; combos: unknown; sample_models: string[] }[] }>(request, `${MASTER}/vehicle-groups?code=VG-${tag}-60`)).items[0];
-  expect([group?.seats, group?.combos, group?.sample_models[0]?.length]).toEqual([60, [{ passengers: 60, luggage: 99 }, { passengers: 1, luggage: 0 }], 100]);
+  const group = (await getJson<{ items: { seats: number; combos: unknown; sample_models: Record<string, string>[] }[] }>(request, `${MASTER}/vehicle-groups?code=VG-${tag}-60`)).items[0];
+  expect([group?.seats, group?.combos, group?.sample_models[0]?.["zh"]?.length]).toEqual([60, [{ passengers: 60, luggage: 99 }, { passengers: 1, luggage: 0 }], 100]);
 
   // 车型组超限：61 座、人数超过座位数、行李 100、重复的组合
   await page.goto("/platform/master/vehicle-groups/new");

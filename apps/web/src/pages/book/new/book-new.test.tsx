@@ -58,7 +58,7 @@ function quoteOf(index: number, changes: { passengers?: number; luggage?: number
       name: { zh: `车型${index}` },
       grade: "economy",
       seats: 7,
-      sample_models: ["Toyota Noah", "Toyota Voxy"],
+      sample_models: [{ en: "Toyota Noah" }, { en: "Toyota Voxy" }],
       combos: [{ passengers: changes.passengers ?? 6, luggage: changes.luggage ?? 4 }],
     },
     package: changes.package ?? null,

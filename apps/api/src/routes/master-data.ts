@@ -32,7 +32,9 @@ import {
   VEHICLE_GRADES,
   VEHICLE_POWERS,
   hasVisibleText,
+  normalizeSampleModels,
   placeContentText,
+  sampleModelsIssues,
   confirmedPickupPoint,
 } from "@nozomi/domain";
 import { bearerToken } from "../auth/token.ts";
@@ -164,7 +166,16 @@ const placePatchSchema = z.object({
 });
 
 const comboSchema = z.object({ passengers: z.number().int().min(1).max(MAX_VEHICLE_SEATS), luggage: z.number().int().min(0).max(1000) });
-const sampleModelsSchema = z.array(visibleText(100)).max(10);
+/**
+ * 代表车型（M11-05，ADR 0068「M11-05 实现」）：每项是多语言写法 `{ zh?, ja?, en?, ko? }`；兼容旧写法，一项是字符串时按文字归到一种语言再存。
+ * 校验规则在 @nozomi/domain 的 `sampleModelsIssues`，路径相对这个字段（如 `/sample_models/0/ja`）。
+ */
+const sampleModelsSchema = z
+  .unknown()
+  .superRefine((value, ctx) => {
+    for (const issue of sampleModelsIssues(value, { acceptText: true })) ctx.addIssue({ code: z.ZodIssueCode.custom, path: issue.path, message: issue.message });
+  })
+  .transform((value) => normalizeSampleModels(value as (string | LocalizedText)[]));
 const combosSchema = z.array(comboSchema).max(MAX_VEHICLE_COMBOS);
 
 const vehicleGroupSchema = z.object({

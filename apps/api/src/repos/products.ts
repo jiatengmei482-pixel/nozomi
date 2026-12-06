@@ -322,7 +322,7 @@ export interface ProductVehicleGroup {
   name: LocalizedText;
   grade: VehicleGrade;
   seats: number;
-  sampleModels: string[];
+  sampleModels: LocalizedText[];
   status: MasterDataStatus;
   combos: VehicleCombo[];
 }

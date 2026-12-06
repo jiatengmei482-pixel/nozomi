@@ -42,7 +42,7 @@ function quoteOf(index: number, amount: number, breakdown?: SiteQuote["price_bre
     service_date: "2030-11-20",
     urgent: false,
     includes_area_surcharge: breakdown !== undefined && breakdown.length > 1,
-    vehicle_group: { id: `33333333-3333-4333-8333-33333333330${index}`, code: `VG-T${index}`, name: { zh: `车型${index}` }, grade: "economy", seats: 7, sample_models: ["Toyota Noah"], combos: [{ passengers: 6, luggage: 4 }] },
+    vehicle_group: { id: `33333333-3333-4333-8333-33333333330${index}`, code: `VG-T${index}`, name: { zh: `车型${index}` }, grade: "economy", seats: 7, sample_models: [{ en: "Toyota Noah" }], combos: [{ passengers: 6, luggage: 4 }] },
     package: { hours: 10, km: 200 },
     price: { total: { amount: String(amount), currency: "JPY" }, fx: null },
     ...(breakdown !== undefined ? { price_breakdown: breakdown } : {}),

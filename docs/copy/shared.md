@@ -452,13 +452,13 @@
 
 ## 车型标识的 4 项（VehicleLabelFacts.tsx）
 
-用在：供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 订单（列表、详情）
+用在：供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 订单（列表、详情）
 
 文件：`apps/web/src/components/VehicleLabelFacts.tsx`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:53](../../apps/web/src/components/VehicleLabelFacts.tsx#L53) |
+| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:80](../../apps/web/src/components/VehicleLabelFacts.tsx#L80) |
 
 ## 调价规则的表单模型和读回的话（adjust-form.ts）
 
@@ -1545,35 +1545,35 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `master-display.7dd41fc5` | 写死 | 中文 | 名称 | [master-display.ts:24](../../apps/web/src/lib/master-display.ts#L24) |
-| `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:25](../../apps/web/src/lib/master-display.ts#L25) |
-| `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:26](../../apps/web/src/lib/master-display.ts#L26) |
-| `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
-| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:61](../../apps/web/src/lib/master-display.ts#L61) |
-| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:62](../../apps/web/src/lib/master-display.ts#L62) |
-| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
-| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
-| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
-| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
-| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:111](../../apps/web/src/lib/master-display.ts#L111) |
-| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
-| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
-| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:112](../../apps/web/src/lib/master-display.ts#L112) |
-| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:113](../../apps/web/src/lib/master-display.ts#L113) |
-| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:113](../../apps/web/src/lib/master-display.ts#L113) |
-| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
-| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
-| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:114](../../apps/web/src/lib/master-display.ts#L114) |
-| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
-| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
-| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
-| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:115](../../apps/web/src/lib/master-display.ts#L115) |
-| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:117](../../apps/web/src/lib/master-display.ts#L117) |
-| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:118](../../apps/web/src/lib/master-display.ts#L118) |
-| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:119](../../apps/web/src/lib/master-display.ts#L119) |
-| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:120](../../apps/web/src/lib/master-display.ts#L120) |
-| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:176](../../apps/web/src/lib/master-display.ts#L176) |
-| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:178](../../apps/web/src/lib/master-display.ts#L178) |
+| `master-display.7dd41fc5` | 写死 | 中文 | 名称 | [master-display.ts:25](../../apps/web/src/lib/master-display.ts#L25) |
+| `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:26](../../apps/web/src/lib/master-display.ts#L26) |
+| `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
+| `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:28](../../apps/web/src/lib/master-display.ts#L28) |
+| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:75](../../apps/web/src/lib/master-display.ts#L75) |
+| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:76](../../apps/web/src/lib/master-display.ts#L76) |
+| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
+| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
+| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
+| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
+| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
+| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
+| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
+| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
+| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:127](../../apps/web/src/lib/master-display.ts#L127) |
+| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:127](../../apps/web/src/lib/master-display.ts#L127) |
+| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
+| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
+| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
+| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
+| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
+| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
+| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
+| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
+| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
+| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:190](../../apps/web/src/lib/master-display.ts#L190) |
+| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:192](../../apps/web/src/lib/master-display.ts#L192) |
 
 ## 两步验证的文案（mfa-display.ts）
 

@@ -21,7 +21,9 @@ let pay: FakePaymentProvider;
 let site: SiteApi;
 let order: { id: string; token: string };
 
+/** 旧写法（字符串）写进去，按文字归语言后存成多语言写法（M11-05） */
 const MODELS = ["Toyota Noah / Voxy", "Nissan Serena"];
+const STORED = [{ en: "Toyota Noah / Voxy" }, { en: "Nissan Serena" }];
 const COMBOS = [{ passengers: 6, luggage: 4 }];
 
 async function patchGroup(body: Record<string, unknown>): Promise<any> {
@@ -80,24 +82,36 @@ async function groupsSeen(): Promise<{ site: any; tenant: any; platform: any }> 
 test("三个订单接口都带车型组的代表车型和组合，值等于车型组当前的值；按 domain 的定义能算出 4 项标识", async () => {
   const seen = await groupsSeen();
   const name = { zh: "商务 7 座" };
-  assert.deepEqual(seen.site, { code: "VG-BIZ-7", name, seats: 7, sample_models: MODELS, combos: COMBOS }, "官网：只加字段，原有的 code、name、seats 不变");
-  for (const side of [seen.tenant, seen.platform]) assert.deepEqual(side, { id: m.ids.biz7, code: "VG-BIZ-7", name, seats: 7, sample_models: MODELS, combos: COMBOS });
+  assert.deepEqual(seen.site, { code: "VG-BIZ-7", name, seats: 7, sample_models: STORED, combos: COMBOS }, "官网：只加字段，原有的 code、name、seats 不变");
+  for (const side of [seen.tenant, seen.platform]) assert.deepEqual(side, { id: m.ids.biz7, code: "VG-BIZ-7", name, seats: 7, sample_models: STORED, combos: COMBOS });
   for (const side of [seen.site, seen.tenant, seen.platform]) {
-    assert.deepEqual(vehicleLabel(side), { representative: "Toyota Noah / Voxy", similar: "Toyota Noah / Voxy, Nissan Serena or similar", maxPassengers: 6, maxLuggage: 4 });
+    const label = vehicleLabel(side);
+    assert.deepEqual([label.representative, label.similar, label.maxPassengers, label.maxLuggage], [{ text: "Toyota Noah / Voxy", language: "en" }, "Toyota Noah / Voxy, Nissan Serena or similar", 6, 4]);
   }
 });
 
 test("后台改了车型组的代表车型和组合，三个订单接口跟着变（不做快照）；清空代表车型时是空列表", async () => {
-  const models = ["Toyota Alphard", "Toyota Vellfire"];
+  const models = [{ zh: "丰田埃尔法", ja: "トヨタ・アルファード", en: "Toyota Alphard" }, { en: "Toyota Vellfire" }];
   const combos = [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }];
   await patchGroup({ sample_models: models, combos });
   const changed = await groupsSeen();
   for (const side of [changed.site, changed.tenant, changed.platform]) assert.deepEqual([side.sample_models, side.combos], [models, combos]);
+  assert.deepEqual(vehicleLabel(changed.site, "ja").representative, { text: "トヨタ・アルファード", language: "ja" }, "官网按客人语言取（M11-05）");
 
   await patchGroup({ sample_models: [] });
   const cleared = await groupsSeen();
   for (const side of [cleared.site, cleared.tenant, cleared.platform]) assert.deepEqual([side.sample_models, side.combos], [[], combos]);
   await patchGroup({ sample_models: MODELS, combos: COMBOS });
+});
+
+test("官网报价（SiteQuote.vehicle_group）的代表车型也是多语言写法（M11-05），按 openapi.yaml 核对", async () => {
+  api.clock.advance(1_000);
+  const quotes = await site.call("POST", "/site/v1/quotes", { body: { city_id: m.ids.tokyo, airport_id: m.ids.narita, direction: "pickup", address: { lng: 139.7, lat: 35.6 }, service_local: "2026-10-20T10:00", passengers: 2, luggage: 1 } });
+  assertMatchesOpenApi("POST", "/site/v1/quotes", quotes);
+  assert.equal(quotes.status, 200, quotes.text);
+  const quote = quotes.body.quotes.find((q: any) => q.vehicle_group.id === m.ids.biz7);
+  assert.ok(quote, quotes.text);
+  assert.deepEqual(quote.vehicle_group.sample_models, STORED);
 });
 
 test("供应商 A 读不到供应商 B 的订单（也就看不到它的车型组）；供应商后台的详情里仍然没有对外价和加价比例", async () => {

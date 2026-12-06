@@ -7571,68 +7571,68 @@
 运营后台,主数据列表（城市、地点、车型组、附加服务）,MasterList.58f1e614,写死,主数据,名称,label,apps/web/src/pages/master/MasterList.tsx,228,
 运营后台,主数据列表（城市、地点、车型组、附加服务）,MasterList.cb4498d6,写死,按编码或名称搜索,名称,label,apps/web/src/pages/master/MasterList.tsx,231,
 运营后台,主数据列表（城市、地点、车型组、附加服务）,MasterList.0fea67fb,写死,{title}列表,名称,label,apps/web/src/pages/master/MasterList.tsx,236,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.86d5ab53,写死,国家,名称,label,apps/web/src/pages/master/lists.tsx,44 58 164 181,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e9562345,写死,全部,名称,clearLabel,apps/web/src/pages/master/lists.tsx,44 123 129,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4c471a33,写死,城市,标题,title,apps/web/src/pages/master/lists.tsx,53 54,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2c7febf3,写死,这个城市,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,55,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d66e5e15,写死,时区,文字,header,apps/web/src/pages/master/lists.tsx,59,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.7795bdda,写死,还没有城市,标题,title,apps/web/src/pages/master/lists.tsx,64,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8d87cfdd,写死,先新增城市，才能新增地点、给导入的机场指定城市。,说明,description,apps/web/src/pages/master/lists.tsx,64,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c4092d1d,写死,这个城市下还有 {…} 个启用中的地点，请先停用它们，再回来停用城市。,文字,text,apps/web/src/pages/master/lists.tsx,67,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2bd48b07,写死,查看这些地点,名称,label,apps/web/src/pages/master/lists.tsx,68,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.airport.empty.description,已走 key,机场由技术人员用导入命令从 OurAirports 批量导入；数据源里没有的，可以在这里手工新增。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,75,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.airport.empty.title,已走 key,还没有机场,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,75,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.station.empty.description,已走 key,新增车站后，可以在车站的编辑页里给它添加出口。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,76,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.station.empty.title,已走 key,还没有车站,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,76,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.poi.empty.description,已走 key,地标是酒店、景点、港口、商场这类常用的上下车地点。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,77,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.poi.empty.title,已走 key,还没有地标,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,77,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.60153e39,写死,地点类型,读屏说明,aria-label,apps/web/src/pages/master/lists.tsx,101,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d7b71a2d,写死,所属城市,名称,label,apps/web/src/pages/master/lists.tsx,123 163 180 185,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.314a5f81,写死,等级,名称,label,apps/web/src/pages/master/lists.tsx,129 258,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8df15315,写死,待指定城市,名称,label,apps/web/src/pages/master/lists.tsx,133 159,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a079e1e4,写死,城市已停用,名称,label,apps/web/src/pages/master/lists.tsx,139,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.db772fdb,写死,国际 / 国内,文字,header,apps/web/src/pages/master/lists.tsx,165,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a1fcb2a6,写死,来源,文字,header,apps/web/src/pages/master/lists.tsx,168,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ab1263ab,写死,手工录入,正文,<span>,apps/web/src/pages/master/lists.tsx,171,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b7fcbf67,写死,已改过,正文,<span>,apps/web/src/pages/master/lists.tsx,172,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.bdd42b0b,写死,车站类型,文字,header,apps/web/src/pages/master/lists.tsx,179,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.90f25504,写死,地标类型,文字,header,apps/web/src/pages/master/lists.tsx,184,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2329e309,写死,地址,文字,header,apps/web/src/pages/master/lists.tsx,186,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2de34cac,写死,包车覆盖检查,文字,header,apps/web/src/pages/master/lists.tsx,187,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c7dabe70,写死,已放进,正文,<span>,apps/web/src/pages/master/lists.tsx,187,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2d20a511,写死,地点,标题,title,apps/web/src/pages/master/lists.tsx,192,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.fdec0461,写死,这个{objectName},文字,objectPhrase,apps/web/src/pages/master/lists.tsx,194,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.dc50647d,写死,有 {…} 个导入的机场还没有指定城市。,正文,<strong>,apps/web/src/pages/master/lists.tsx,212,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ff31d85b,写死,指定城市后才能启用，供应商才能选到它们。,正文,<span>,apps/web/src/pages/master/lists.tsx,213,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a7545a49,写死,去处理,按钮,<LinkButton>,apps/web/src/pages/master/lists.tsx,218,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.9cd99ca6,写死,只看这些,按钮,<LinkButton>,apps/web/src/pages/master/lists.tsx,222,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c120d1df,写死,正在查看城市「{text}」下启用中的地点。车站、地标请切换页签查看。,提示,<Alert>,apps/web/src/pages/master/lists.tsx,228,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.3617324f,写死,指定城市,名称,label,apps/web/src/pages/master/lists.tsx,232,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.41dcbf57,写死,航站楼,文字,child,apps/web/src/pages/master/lists.tsx,234,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.6d9a2fd9,写死,出口,文字,child,apps/web/src/pages/master/lists.tsx,234,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.5ed21dd9,写死,去看{child},名称,label,apps/web/src/pages/master/lists.tsx,235,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8fbb08a7,写死,这个{…}下还有 {…} 个启用中的{child}，请先停用它们。,文字,text,apps/web/src/pages/master/lists.tsx,235,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.85ffd84b,写死,{label}还没有指定所属城市，不能启用。,文字,text,apps/web/src/pages/master/lists.tsx,239,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b8ba7bee,写死,去指定城市,名称,label,apps/web/src/pages/master/lists.tsx,239,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b412e21b,写死,去看这个城市,名称,label,apps/web/src/pages/master/lists.tsx,240,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.eff6545f,写死,{label}所属的城市「{text}」已停用，不能启用。请先启用这个城市。,文字,text,apps/web/src/pages/master/lists.tsx,240,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.12ed0db2,写死,去看上级,名称,label,apps/web/src/pages/master/lists.tsx,241,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e37f90e3,写死,{label}的上级「{code} {text}」已停用，不能启用。请先启用上级。,文字,text,apps/web/src/pages/master/lists.tsx,241,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d5daeef7,写死,车型组,标题,title,apps/web/src/pages/master/lists.tsx,253 254,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4a2aa8ee,写死,这个车型组,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,255,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.217c244f,写死,座位数,文字,header,apps/web/src/pages/master/lists.tsx,259,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ee33fdef,写死,动力,文字,header,apps/web/src/pages/master/lists.tsx,260,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.54604d83,写死,人数 / 行李数,文字,header,apps/web/src/pages/master/lists.tsx,263,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.55e5d11a,写死,{passengers} 人 {luggage} 件,正文,<span>,apps/web/src/pages/master/lists.tsx,267,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4a3991dd,写死,同级车型,文字,header,apps/web/src/pages/master/lists.tsx,273,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.62832f2d,写死,还没有车型组,标题,title,apps/web/src/pages/master/lists.tsx,278,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c1f4821d,写死,报价、库存和订单都按车型组来，不按具体的车。,说明,description,apps/web/src/pages/master/lists.tsx,278,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.1166db45,写死,附加服务,标题,title,apps/web/src/pages/master/lists.tsx,286 287,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.653c7bf8,写死,这项附加服务,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,288,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a82230c5,写死,适用品类,文字,header,apps/web/src/pages/master/lists.tsx,293,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a68b4b67,写死,计费方式,文字,header,apps/web/src/pages/master/lists.tsx,306,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d1bab397,写死,这里维护附加服务的目录。单价不在这里，由各供应商在自己的商品里设置。,说明,description,apps/web/src/pages/master/lists.tsx,308,
-运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e07774cc,写死,还没有附加服务,标题,title,apps/web/src/pages/master/lists.tsx,308,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.86d5ab53,写死,国家,名称,label,apps/web/src/pages/master/lists.tsx,45 59 165 182,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e9562345,写死,全部,名称,clearLabel,apps/web/src/pages/master/lists.tsx,45 124 130,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4c471a33,写死,城市,标题,title,apps/web/src/pages/master/lists.tsx,54 55,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2c7febf3,写死,这个城市,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,56,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d66e5e15,写死,时区,文字,header,apps/web/src/pages/master/lists.tsx,60,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.7795bdda,写死,还没有城市,标题,title,apps/web/src/pages/master/lists.tsx,65,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8d87cfdd,写死,先新增城市，才能新增地点、给导入的机场指定城市。,说明,description,apps/web/src/pages/master/lists.tsx,65,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c4092d1d,写死,这个城市下还有 {…} 个启用中的地点，请先停用它们，再回来停用城市。,文字,text,apps/web/src/pages/master/lists.tsx,68,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2bd48b07,写死,查看这些地点,名称,label,apps/web/src/pages/master/lists.tsx,69,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.airport.empty.description,已走 key,机场由技术人员用导入命令从 OurAirports 批量导入；数据源里没有的，可以在这里手工新增。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,76,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.airport.empty.title,已走 key,还没有机场,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,76,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.station.empty.description,已走 key,新增车站后，可以在车站的编辑页里给它添加出口。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,77,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.station.empty.title,已走 key,还没有车站,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,77,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.poi.empty.description,已走 key,地标是酒店、景点、港口、商场这类常用的上下车地点。,说明,TAB_COPY,apps/web/src/pages/master/lists.tsx,78,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.tab.poi.empty.title,已走 key,还没有地标,标题,TAB_COPY,apps/web/src/pages/master/lists.tsx,78,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.60153e39,写死,地点类型,读屏说明,aria-label,apps/web/src/pages/master/lists.tsx,102,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d7b71a2d,写死,所属城市,名称,label,apps/web/src/pages/master/lists.tsx,124 164 181 186,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.314a5f81,写死,等级,名称,label,apps/web/src/pages/master/lists.tsx,130 259,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8df15315,写死,待指定城市,名称,label,apps/web/src/pages/master/lists.tsx,134 160,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a079e1e4,写死,城市已停用,名称,label,apps/web/src/pages/master/lists.tsx,140,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.db772fdb,写死,国际 / 国内,文字,header,apps/web/src/pages/master/lists.tsx,166,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a1fcb2a6,写死,来源,文字,header,apps/web/src/pages/master/lists.tsx,169,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ab1263ab,写死,手工录入,正文,<span>,apps/web/src/pages/master/lists.tsx,172,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b7fcbf67,写死,已改过,正文,<span>,apps/web/src/pages/master/lists.tsx,173,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.bdd42b0b,写死,车站类型,文字,header,apps/web/src/pages/master/lists.tsx,180,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.90f25504,写死,地标类型,文字,header,apps/web/src/pages/master/lists.tsx,185,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2329e309,写死,地址,文字,header,apps/web/src/pages/master/lists.tsx,187,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2de34cac,写死,包车覆盖检查,文字,header,apps/web/src/pages/master/lists.tsx,188,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c7dabe70,写死,已放进,正文,<span>,apps/web/src/pages/master/lists.tsx,188,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.2d20a511,写死,地点,标题,title,apps/web/src/pages/master/lists.tsx,193,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.fdec0461,写死,这个{objectName},文字,objectPhrase,apps/web/src/pages/master/lists.tsx,195,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.dc50647d,写死,有 {…} 个导入的机场还没有指定城市。,正文,<strong>,apps/web/src/pages/master/lists.tsx,213,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ff31d85b,写死,指定城市后才能启用，供应商才能选到它们。,正文,<span>,apps/web/src/pages/master/lists.tsx,214,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a7545a49,写死,去处理,按钮,<LinkButton>,apps/web/src/pages/master/lists.tsx,219,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.9cd99ca6,写死,只看这些,按钮,<LinkButton>,apps/web/src/pages/master/lists.tsx,223,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c120d1df,写死,正在查看城市「{text}」下启用中的地点。车站、地标请切换页签查看。,提示,<Alert>,apps/web/src/pages/master/lists.tsx,229,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.3617324f,写死,指定城市,名称,label,apps/web/src/pages/master/lists.tsx,233,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.41dcbf57,写死,航站楼,文字,child,apps/web/src/pages/master/lists.tsx,235,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.6d9a2fd9,写死,出口,文字,child,apps/web/src/pages/master/lists.tsx,235,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.5ed21dd9,写死,去看{child},名称,label,apps/web/src/pages/master/lists.tsx,236,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.8fbb08a7,写死,这个{…}下还有 {…} 个启用中的{child}，请先停用它们。,文字,text,apps/web/src/pages/master/lists.tsx,236,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.85ffd84b,写死,{label}还没有指定所属城市，不能启用。,文字,text,apps/web/src/pages/master/lists.tsx,240,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b8ba7bee,写死,去指定城市,名称,label,apps/web/src/pages/master/lists.tsx,240,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.b412e21b,写死,去看这个城市,名称,label,apps/web/src/pages/master/lists.tsx,241,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.eff6545f,写死,{label}所属的城市「{text}」已停用，不能启用。请先启用这个城市。,文字,text,apps/web/src/pages/master/lists.tsx,241,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.12ed0db2,写死,去看上级,名称,label,apps/web/src/pages/master/lists.tsx,242,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e37f90e3,写死,{label}的上级「{code} {text}」已停用，不能启用。请先启用上级。,文字,text,apps/web/src/pages/master/lists.tsx,242,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d5daeef7,写死,车型组,标题,title,apps/web/src/pages/master/lists.tsx,254 255,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4a2aa8ee,写死,这个车型组,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,256,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.217c244f,写死,座位数,文字,header,apps/web/src/pages/master/lists.tsx,260,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.ee33fdef,写死,动力,文字,header,apps/web/src/pages/master/lists.tsx,261,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.54604d83,写死,人数 / 行李数,文字,header,apps/web/src/pages/master/lists.tsx,264,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.55e5d11a,写死,{passengers} 人 {luggage} 件,正文,<span>,apps/web/src/pages/master/lists.tsx,268,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.4a3991dd,写死,同级车型,文字,header,apps/web/src/pages/master/lists.tsx,274,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.62832f2d,写死,还没有车型组,标题,title,apps/web/src/pages/master/lists.tsx,279,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.c1f4821d,写死,报价、库存和订单都按车型组来，不按具体的车。,说明,description,apps/web/src/pages/master/lists.tsx,279,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.1166db45,写死,附加服务,标题,title,apps/web/src/pages/master/lists.tsx,287 288,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.653c7bf8,写死,这项附加服务,文字,objectPhrase,apps/web/src/pages/master/lists.tsx,289,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a82230c5,写死,适用品类,文字,header,apps/web/src/pages/master/lists.tsx,294,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.a68b4b67,写死,计费方式,文字,header,apps/web/src/pages/master/lists.tsx,307,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.d1bab397,写死,这里维护附加服务的目录。单价不在这里，由各供应商在自己的商品里设置。,说明,description,apps/web/src/pages/master/lists.tsx,309,
+运营后台,主数据列表（城市、地点、车型组、附加服务）,lists.e07774cc,写死,还没有附加服务,标题,title,apps/web/src/pages/master/lists.tsx,309,
 运营后台,主数据编辑（共用表单）,MasterForm.3a077f2d,写死,上级,文字,parent_id,apps/web/src/pages/master/MasterForm.tsx,94,
 运营后台,主数据编辑（共用表单）,MasterForm.7bc92c3d,写死,国家,文字,country_code,apps/web/src/pages/master/MasterForm.tsx,94,
 运营后台,主数据编辑（共用表单）,MasterForm.8536661b,写死,编码,文字,code,apps/web/src/pages/master/MasterForm.tsx,94,
@@ -7831,63 +7831,66 @@
 运营后台,主数据 · 地点,place.pickupPointConfirmedYes,已走 key,已核实，供应商和客人看得到,文字,ZH,apps/web/src/pages/master/place-texts.ts,37,
 运营后台,主数据 · 地点,place.pickupPointConfirmedNo,已走 key,待确认，只在运营后台显示,文字,ZH,apps/web/src/pages/master/place-texts.ts,38,
 运营后台,主数据 · 地点,place.pickupPointConfirmedEmpty,已走 key,还没有填车辆乘车处，不能勾「已核实」,空状态,ZH,apps/web/src/pages/master/place-texts.ts,39,
-运营后台,主数据 · 车型组和附加服务,OtherForms.80a147dd,写死,名称,文字,"localizedErrors(""name"")",apps/web/src/pages/master/OtherForms.tsx,69 140 208 308 317 348,
-运营后台,主数据 · 车型组和附加服务,OtherForms.53dcc9f2,写死,请选择等级,文字,,apps/web/src/pages/master/OtherForms.tsx,72,
-运营后台,主数据 · 车型组和附加服务,OtherForms.f3bd9bed,写死,座位数要填 1 到 {MAX_VEHICLE_SEATS} 的整数,文字,,apps/web/src/pages/master/OtherForms.tsx,73,
-运营后台,主数据 · 车型组和附加服务,OtherForms.6ccb7169,写死,请输入编码,文字,,apps/web/src/pages/master/OtherForms.tsx,74 310,
-运营后台,主数据 · 车型组和附加服务,OtherForms.d338f2a4,写死,编码格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7,文字,,apps/web/src/pages/master/OtherForms.tsx,77 83,
-运营后台,主数据 · 车型组和附加服务,OtherForms.77840cf0,写死,编码末尾的数字 {…} 和座位数 {seats} 不一致,文字,,apps/web/src/pages/master/OtherForms.tsx,78,
-运营后台,主数据 · 车型组和附加服务,OtherForms.79f06a47,写死,编码里的 {…} 是「{…}」的缩写，和所选等级「{…}」不一致。「{…}」的缩写是 {…},文字,,apps/web/src/pages/master/OtherForms.tsx,82,
-运营后台,主数据 · 车型组和附加服务,OtherForms.9bb372ec,写死,请选择动力,文字,,apps/web/src/pages/master/OtherForms.tsx,87,
-运营后台,主数据 · 车型组和附加服务,OtherForms.53820751,写死,至少要有一个组合,文字,,apps/web/src/pages/master/OtherForms.tsx,88,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ac5b7de5,写死,人数要填不小于 1 的整数,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,95,
-运营后台,主数据 · 车型组和附加服务,OtherForms.1fb9a83e,写死,人数不能超过座位数（{seats} 座）,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,96,
-运营后台,主数据 · 车型组和附加服务,OtherForms.b9aa68d0,写死,行李数要填 0 到 {MAX_LUGGAGE} 的整数,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,97,
-运营后台,主数据 · 车型组和附加服务,OtherForms.0e2952b7,写死,和第 {…} 个组合重复,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,100,
-运营后台,主数据 · 车型组和附加服务,OtherForms.50d80ced,写死,代表车型最多 {SAMPLE_MODEL_MAX_LENGTH} 个字,文字,,apps/web/src/pages/master/OtherForms.tsx,105,
-运营后台,主数据 · 车型组和附加服务,OtherForms.2e2d1916,写死,车型组,名称,moduleName,apps/web/src/pages/master/OtherForms.tsx,124 125 284,
-运营后台,主数据 · 车型组和附加服务,OtherForms.5e052d54,写死,人数 / 行李数组合,文字,combos,apps/web/src/pages/master/OtherForms.tsx,140 217,
-运营后台,主数据 · 车型组和附加服务,OtherForms.91f6f4e4,写死,等级,文字,grade,apps/web/src/pages/master/OtherForms.tsx,140 175 183,
-运营后台,主数据 · 车型组和附加服务,OtherForms.c0d25103,写死,编码,文字,code,apps/web/src/pages/master/OtherForms.tsx,140 317,
-运营后台,主数据 · 车型组和附加服务,OtherForms.cc3ac7d4,写死,代表车型,文字,models,apps/web/src/pages/master/OtherForms.tsx,140 254,
-运营后台,主数据 · 车型组和附加服务,OtherForms.edbeb516,写死,座位数,文字,seats,apps/web/src/pages/master/OtherForms.tsx,140 190,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ee4f8d59,写死,动力,文字,power,apps/web/src/pages/master/OtherForms.tsx,140 211,
-运营后台,主数据 · 车型组和附加服务,OtherForms.440a4736,写死,创建后不能修改。要换{what}，请新增一个车型组，再停用这个。,说明,lockedHint(),apps/web/src/pages/master/OtherForms.tsx,164,
-运营后台,主数据 · 车型组和附加服务,OtherForms.41025075,写死,基本信息,标题,title,apps/web/src/pages/master/OtherForms.tsx,172 334,
-运营后台,主数据 · 车型组和附加服务,OtherForms.c388f0bb,写死,{seats} 座,正文,<StaticField>,apps/web/src/pages/master/OtherForms.tsx,190,
-运营后台,主数据 · 车型组和附加服务,OtherForms.62ec73f6,写死,座位数（座）,名称,label,apps/web/src/pages/master/OtherForms.tsx,192,
-运营后台,主数据 · 车型组和附加服务,OtherForms.54d8249f,写死,VG-BIZ-7,输入框占位,placeholder,apps/web/src/pages/master/OtherForms.tsx,200,
-运营后台,主数据 · 车型组和附加服务,OtherForms.a8333394,写死,格式：VG-等级-座位数。等级缩写：经济 ECO、舒适 CMF、商务 BIZ、豪华 LUX；同等级有多个车型组时可以在缩写后加字母或数字区分，例如 VG-BIZEV-7。创建后不能修改。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,201,
-运营后台,主数据 · 车型组和附加服务,OtherForms.55bb730a,写死,至少填一种语言。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,208 348,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ebe728a5,写死,载客,标题,title,apps/web/src/pages/master/OtherForms.tsx,214,
-运营后台,主数据 · 车型组和附加服务,OtherForms.b8a0d440,写死,组合,名称,itemName,apps/web/src/pages/master/OtherForms.tsx,218,
-运营后台,主数据 · 车型组和附加服务,OtherForms.a498501f,写死,供应商给商品选车型组时，要从这里选一个组合。人数不能超过座位数。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,228,
-运营后台,主数据 · 车型组和附加服务,OtherForms.85f9146d,写死,{passengers} 人 {luggage} 件,正文,<p>,apps/web/src/pages/master/OtherForms.tsx,235,
-运营后台,主数据 · 车型组和附加服务,OtherForms.1a5fb8c5,写死,第 {…} 个组合的人数,读屏说明,aria-label,apps/web/src/pages/master/OtherForms.tsx,239,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ce6d57cb,写死,人,正文,<span>,apps/web/src/pages/master/OtherForms.tsx,240,
-运营后台,主数据 · 车型组和附加服务,OtherForms.73c468a4,写死,第 {…} 个组合的行李数,读屏说明,aria-label,apps/web/src/pages/master/OtherForms.tsx,243,
-运营后台,主数据 · 车型组和附加服务,OtherForms.cff584dd,写死,件,正文,<span>,apps/web/src/pages/master/OtherForms.tsx,244,
-运营后台,主数据 · 车型组和附加服务,OtherForms.437f75ac,写死,代表车型（选填）,标题,legend,apps/web/src/pages/master/OtherForms.tsx,253,
-运营后台,主数据 · 车型组和附加服务,OtherForms.bd085559,写死,"写当地实际在跑的具体品牌车型。第一个是「代表车型」；全部连起来就是给客人看的「同级车型」说明（X, Y or similar），见下面的预览。",说明,hint,apps/web/src/pages/master/OtherForms.tsx,261,
-运营后台,主数据 · 车型组和附加服务,OtherForms.9d730a6a,写死,第 {…} 个代表车型,读屏说明,aria-label,apps/web/src/pages/master/OtherForms.tsx,269,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ca0fb2dd,写死,客人看到的车型标识,标题,title,apps/web/src/pages/master/OtherForms.tsx,276,
-运营后台,主数据 · 车型组和附加服务,OtherForms.ec5e4c2c,写死,填好组合和代表车型后，这里显示客人在官网、订单页、邮件里看到的 4 项。,正文,<p>,apps/web/src/pages/master/OtherForms.tsx,278,
-运营后台,主数据 · 车型组和附加服务,OtherForms.2476594b,写死,这个车型组,文字,,apps/web/src/pages/master/OtherForms.tsx,284,
-运营后台,主数据 · 车型组和附加服务,OtherForms.300228cb,写死,附加服务,名称,moduleName,apps/web/src/pages/master/OtherForms.tsx,301 302 377,
-运营后台,主数据 · 车型组和附加服务,OtherForms.08c1567e,写死,说明,文字,"localizedErrors(""description"")",apps/web/src/pages/master/OtherForms.tsx,308 317,
-运营后台,主数据 · 车型组和附加服务,OtherForms.9b4deb79,写死,编码格式应为 ADD-代码，代码以大写字母开头，只用大写字母、数字、下划线，例如 ADD-CHILD_SEAT,文字,,apps/web/src/pages/master/OtherForms.tsx,311,
-运营后台,主数据 · 车型组和附加服务,OtherForms.27dcc0b8,写死,请至少选择一个品类,文字,,apps/web/src/pages/master/OtherForms.tsx,313,
-运营后台,主数据 · 车型组和附加服务,OtherForms.caaa6407,写死,请选择计费方式,文字,,apps/web/src/pages/master/OtherForms.tsx,314,
-运营后台,主数据 · 车型组和附加服务,OtherForms.2bf71375,写死,计费方式,文字,chargeUnit,apps/web/src/pages/master/OtherForms.tsx,317 360,
-运营后台,主数据 · 车型组和附加服务,OtherForms.c5b4fe63,写死,适用品类,文字,categories,apps/web/src/pages/master/OtherForms.tsx,317 356,
-运营后台,主数据 · 车型组和附加服务,OtherForms.1361683f,写死,ADD-CHILD_SEAT,输入框占位,placeholder,apps/web/src/pages/master/OtherForms.tsx,340,
-运营后台,主数据 · 车型组和附加服务,OtherForms.4312e293,写死,格式：ADD-代码。代码以大写字母开头，只用大写字母、数字和下划线，最多 40 位。创建后不能修改。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,341,
-运营后台,主数据 · 车型组和附加服务,OtherForms.2585a395,写死,说明（选填）,标题,legend,apps/web/src/pages/master/OtherForms.tsx,351,
-运营后台,主数据 · 车型组和附加服务,OtherForms.a3aef680,写死,给客人看的说明：这项服务包含什么、有什么限制。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,351,
-运营后台,主数据 · 车型组和附加服务,OtherForms.d0aa2bb9,写死,适用范围与计费,标题,title,apps/web/src/pages/master/OtherForms.tsx,354,
-运营后台,主数据 · 车型组和附加服务,OtherForms.b2a214cc,写死,只有勾选的品类的商品可以提供这项服务。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,356,
-运营后台,主数据 · 车型组和附加服务,OtherForms.2eb630d1,写死,单价不在这里设置，由各供应商在自己的商品里定价。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,368,
-运营后台,主数据 · 车型组和附加服务,OtherForms.abde7ce1,写死,这项附加服务,文字,,apps/web/src/pages/master/OtherForms.tsx,377,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.languageZh,已走 key,中文,文字,ZH,apps/web/src/lib/vehicle-group-texts.ts,8,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.languageJa,已走 key,日文,文字,ZH,apps/web/src/lib/vehicle-group-texts.ts,9,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.languageEn,已走 key,English,文字,ZH,apps/web/src/lib/vehicle-group-texts.ts,10,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.modelInput,已走 key,第 {n} 个代表车型 {language},文字,ZH,apps/web/src/lib/vehicle-group-texts.ts,11,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.modelTooLong,已走 key,{language}最多 {max} 个字,文字,ZH,apps/web/src/lib/vehicle-group-texts.ts,12,
+运营后台,主数据 · 车型组和附加服务,vehicle-group.modelsHint,已走 key,"写当地实际在跑的具体品牌车型，中文、日文、English 至少填一种；车型名本来就是英文写法的只填 English 即可。第一个是「代表车型」；全部连起来就是给客人看的「同级车型」说明（X, Y or similar）。客人页面按界面语言取，没有这种语言时用中文，再用填了的任意一种；下面的预览按中文。",说明,ZH,apps/web/src/lib/vehicle-group-texts.ts,14,
+运营后台,主数据 · 车型组和附加服务,OtherForms.80a147dd,写死,名称,文字,"localizedErrors(""name"")",apps/web/src/pages/master/OtherForms.tsx,77 150 219 337 346 377,
+运营后台,主数据 · 车型组和附加服务,OtherForms.53dcc9f2,写死,请选择等级,文字,,apps/web/src/pages/master/OtherForms.tsx,80,
+运营后台,主数据 · 车型组和附加服务,OtherForms.f3bd9bed,写死,座位数要填 1 到 {MAX_VEHICLE_SEATS} 的整数,文字,,apps/web/src/pages/master/OtherForms.tsx,81,
+运营后台,主数据 · 车型组和附加服务,OtherForms.6ccb7169,写死,请输入编码,文字,,apps/web/src/pages/master/OtherForms.tsx,82 339,
+运营后台,主数据 · 车型组和附加服务,OtherForms.d338f2a4,写死,编码格式应为 VG-等级-座位数，等级是 2 到 8 位大写字母或数字，例如 VG-BIZ-7,文字,,apps/web/src/pages/master/OtherForms.tsx,85 91,
+运营后台,主数据 · 车型组和附加服务,OtherForms.77840cf0,写死,编码末尾的数字 {…} 和座位数 {seats} 不一致,文字,,apps/web/src/pages/master/OtherForms.tsx,86,
+运营后台,主数据 · 车型组和附加服务,OtherForms.79f06a47,写死,编码里的 {…} 是「{…}」的缩写，和所选等级「{…}」不一致。「{…}」的缩写是 {…},文字,,apps/web/src/pages/master/OtherForms.tsx,90,
+运营后台,主数据 · 车型组和附加服务,OtherForms.9bb372ec,写死,请选择动力,文字,,apps/web/src/pages/master/OtherForms.tsx,95,
+运营后台,主数据 · 车型组和附加服务,OtherForms.53820751,写死,至少要有一个组合,文字,,apps/web/src/pages/master/OtherForms.tsx,96,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ac5b7de5,写死,人数要填不小于 1 的整数,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,103,
+运营后台,主数据 · 车型组和附加服务,OtherForms.1fb9a83e,写死,人数不能超过座位数（{seats} 座）,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,104,
+运营后台,主数据 · 车型组和附加服务,OtherForms.b9aa68d0,写死,行李数要填 0 到 {MAX_LUGGAGE} 的整数,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,105,
+运营后台,主数据 · 车型组和附加服务,OtherForms.0e2952b7,写死,和第 {…} 个组合重复,文字,messages.push(),apps/web/src/pages/master/OtherForms.tsx,108,
+运营后台,主数据 · 车型组和附加服务,OtherForms.2e2d1916,写死,车型组,名称,moduleName,apps/web/src/pages/master/OtherForms.tsx,134 135 313,
+运营后台,主数据 · 车型组和附加服务,OtherForms.5e052d54,写死,人数 / 行李数组合,文字,combos,apps/web/src/pages/master/OtherForms.tsx,150 228,
+运营后台,主数据 · 车型组和附加服务,OtherForms.91f6f4e4,写死,等级,文字,grade,apps/web/src/pages/master/OtherForms.tsx,150 186 194,
+运营后台,主数据 · 车型组和附加服务,OtherForms.c0d25103,写死,编码,文字,code,apps/web/src/pages/master/OtherForms.tsx,150 346,
+运营后台,主数据 · 车型组和附加服务,OtherForms.cc3ac7d4,写死,代表车型,文字,models,apps/web/src/pages/master/OtherForms.tsx,150 265,
+运营后台,主数据 · 车型组和附加服务,OtherForms.edbeb516,写死,座位数,文字,seats,apps/web/src/pages/master/OtherForms.tsx,150 201,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ee4f8d59,写死,动力,文字,power,apps/web/src/pages/master/OtherForms.tsx,150 222,
+运营后台,主数据 · 车型组和附加服务,OtherForms.440a4736,写死,创建后不能修改。要换{what}，请新增一个车型组，再停用这个。,说明,lockedHint(),apps/web/src/pages/master/OtherForms.tsx,175,
+运营后台,主数据 · 车型组和附加服务,OtherForms.41025075,写死,基本信息,标题,title,apps/web/src/pages/master/OtherForms.tsx,183 363,
+运营后台,主数据 · 车型组和附加服务,OtherForms.c388f0bb,写死,{seats} 座,正文,<StaticField>,apps/web/src/pages/master/OtherForms.tsx,201,
+运营后台,主数据 · 车型组和附加服务,OtherForms.62ec73f6,写死,座位数（座）,名称,label,apps/web/src/pages/master/OtherForms.tsx,203,
+运营后台,主数据 · 车型组和附加服务,OtherForms.54d8249f,写死,VG-BIZ-7,输入框占位,placeholder,apps/web/src/pages/master/OtherForms.tsx,211,
+运营后台,主数据 · 车型组和附加服务,OtherForms.a8333394,写死,格式：VG-等级-座位数。等级缩写：经济 ECO、舒适 CMF、商务 BIZ、豪华 LUX；同等级有多个车型组时可以在缩写后加字母或数字区分，例如 VG-BIZEV-7。创建后不能修改。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,212,
+运营后台,主数据 · 车型组和附加服务,OtherForms.55bb730a,写死,至少填一种语言。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,219 377,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ebe728a5,写死,载客,标题,title,apps/web/src/pages/master/OtherForms.tsx,225,
+运营后台,主数据 · 车型组和附加服务,OtherForms.b8a0d440,写死,组合,名称,itemName,apps/web/src/pages/master/OtherForms.tsx,229,
+运营后台,主数据 · 车型组和附加服务,OtherForms.a498501f,写死,供应商给商品选车型组时，要从这里选一个组合。人数不能超过座位数。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,239,
+运营后台,主数据 · 车型组和附加服务,OtherForms.85f9146d,写死,{passengers} 人 {luggage} 件,正文,<p>,apps/web/src/pages/master/OtherForms.tsx,246,
+运营后台,主数据 · 车型组和附加服务,OtherForms.1a5fb8c5,写死,第 {…} 个组合的人数,读屏说明,aria-label,apps/web/src/pages/master/OtherForms.tsx,250,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ce6d57cb,写死,人,正文,<span>,apps/web/src/pages/master/OtherForms.tsx,251,
+运营后台,主数据 · 车型组和附加服务,OtherForms.73c468a4,写死,第 {…} 个组合的行李数,读屏说明,aria-label,apps/web/src/pages/master/OtherForms.tsx,254,
+运营后台,主数据 · 车型组和附加服务,OtherForms.cff584dd,写死,件,正文,<span>,apps/web/src/pages/master/OtherForms.tsx,255,
+运营后台,主数据 · 车型组和附加服务,OtherForms.437f75ac,写死,代表车型（选填）,标题,legend,apps/web/src/pages/master/OtherForms.tsx,264,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ca0fb2dd,写死,客人看到的车型标识,标题,title,apps/web/src/pages/master/OtherForms.tsx,305,
+运营后台,主数据 · 车型组和附加服务,OtherForms.ec5e4c2c,写死,填好组合和代表车型后，这里显示客人在官网、订单页、邮件里看到的 4 项。,正文,<p>,apps/web/src/pages/master/OtherForms.tsx,307,
+运营后台,主数据 · 车型组和附加服务,OtherForms.2476594b,写死,这个车型组,文字,,apps/web/src/pages/master/OtherForms.tsx,313,
+运营后台,主数据 · 车型组和附加服务,OtherForms.300228cb,写死,附加服务,名称,moduleName,apps/web/src/pages/master/OtherForms.tsx,330 331 406,
+运营后台,主数据 · 车型组和附加服务,OtherForms.08c1567e,写死,说明,文字,"localizedErrors(""description"")",apps/web/src/pages/master/OtherForms.tsx,337 346,
+运营后台,主数据 · 车型组和附加服务,OtherForms.9b4deb79,写死,编码格式应为 ADD-代码，代码以大写字母开头，只用大写字母、数字、下划线，例如 ADD-CHILD_SEAT,文字,,apps/web/src/pages/master/OtherForms.tsx,340,
+运营后台,主数据 · 车型组和附加服务,OtherForms.27dcc0b8,写死,请至少选择一个品类,文字,,apps/web/src/pages/master/OtherForms.tsx,342,
+运营后台,主数据 · 车型组和附加服务,OtherForms.caaa6407,写死,请选择计费方式,文字,,apps/web/src/pages/master/OtherForms.tsx,343,
+运营后台,主数据 · 车型组和附加服务,OtherForms.2bf71375,写死,计费方式,文字,chargeUnit,apps/web/src/pages/master/OtherForms.tsx,346 389,
+运营后台,主数据 · 车型组和附加服务,OtherForms.c5b4fe63,写死,适用品类,文字,categories,apps/web/src/pages/master/OtherForms.tsx,346 385,
+运营后台,主数据 · 车型组和附加服务,OtherForms.1361683f,写死,ADD-CHILD_SEAT,输入框占位,placeholder,apps/web/src/pages/master/OtherForms.tsx,369,
+运营后台,主数据 · 车型组和附加服务,OtherForms.4312e293,写死,格式：ADD-代码。代码以大写字母开头，只用大写字母、数字和下划线，最多 40 位。创建后不能修改。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,370,
+运营后台,主数据 · 车型组和附加服务,OtherForms.2585a395,写死,说明（选填）,标题,legend,apps/web/src/pages/master/OtherForms.tsx,380,
+运营后台,主数据 · 车型组和附加服务,OtherForms.a3aef680,写死,给客人看的说明：这项服务包含什么、有什么限制。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,380,
+运营后台,主数据 · 车型组和附加服务,OtherForms.d0aa2bb9,写死,适用范围与计费,标题,title,apps/web/src/pages/master/OtherForms.tsx,383,
+运营后台,主数据 · 车型组和附加服务,OtherForms.b2a214cc,写死,只有勾选的品类的商品可以提供这项服务。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,385,
+运营后台,主数据 · 车型组和附加服务,OtherForms.2eb630d1,写死,单价不在这里设置，由各供应商在自己的商品里定价。,说明,hint,apps/web/src/pages/master/OtherForms.tsx,397,
+运营后台,主数据 · 车型组和附加服务,OtherForms.abde7ce1,写死,这项附加服务,文字,,apps/web/src/pages/master/OtherForms.tsx,406,
 运营后台,处理导入的机场,PendingAirportsPage.fed7309d,写死,不填,名称,label,apps/web/src/pages/master/PendingAirportsPage.tsx,38,
 运营后台,处理导入的机场,PendingAirportsPage.46f5c1d8,写死,这个编码已经被使用，请换一个,文字,code,apps/web/src/pages/master/PendingAirportsPage.tsx,107,
 运营后台,处理导入的机场,PendingAirportsPage.cd3c8b80,写死,这一项不符合要求，请检查后重试,文字,,apps/web/src/pages/master/PendingAirportsPage.tsx,114,
@@ -9133,7 +9136,7 @@
 前端公共组件和共用文案,Toast.tsx,Toast.ec4c8907,写死,关闭提示,读屏说明,aria-label,apps/web/src/components/Toast.tsx,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 53 个页面
 前端公共组件和共用文案,包车行程（TripStops.tsx）,TripStops.73257f8a,写死,经停点,正文,<dt>,apps/web/src/components/TripStops.tsx,67,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,包车行程（TripStops.tsx）,TripStops.c9f5da04,写死,包车行程,名称,label,apps/web/src/components/TripStops.tsx,69,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,车型标识的 4 项（VehicleLabelFacts.tsx）,VehicleLabelFacts.e02dbf60,写死,车型,正文,<dt>,apps/web/src/components/VehicleLabelFacts.tsx,53,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 主数据 · 车型组和附加服务 等 6 个页面
+前端公共组件和共用文案,车型标识的 4 项（VehicleLabelFacts.tsx）,VehicleLabelFacts.e02dbf60,写死,车型,正文,<dt>,apps/web/src/components/VehicleLabelFacts.tsx,80,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 主数据 · 车型组和附加服务 等 7 个页面
 前端公共组件和共用文案,调价规则的表单模型和读回的话（adjust-form.ts）,adjust-form.2f16ee82,写死,周三,文字,WEEKDAY_NAMES,apps/web/src/lib/adjust-form.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,调价规则的表单模型和读回的话（adjust-form.ts）,adjust-form.35c65991,写死,周一,文字,WEEKDAY_NAMES,apps/web/src/lib/adjust-form.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,调价规则的表单模型和读回的话（adjust-form.ts）,adjust-form.4e0e49ea,写死,周五,文字,WEEKDAY_NAMES,apps/web/src/lib/adjust-form.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
@@ -10004,35 +10007,35 @@
 前端公共组件和共用文案,包车行程地图和编号（itinerary-texts.ts）,itinerary.arriveByFieldHint,已走 key,填了指定到达时间的经停会锁定位置，不参与建议顺序。,说明,ZH,apps/web/src/lib/itinerary-texts.ts,119,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
 前端公共组件和共用文案,包车行程地图和编号（itinerary-texts.ts）,itinerary.overKmLine,已走 key,超公里：全程 {route} 公里，套餐含 {packageKm} 公里，超出 {over} 公里 × 每公里 {perKm} = {fee}{note},文字,ZH,apps/web/src/lib/itinerary-texts.ts,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
 前端公共组件和共用文案,包车行程地图和编号（itinerary-texts.ts）,itinerary.overKmByMeter,已走 key,（按米计，四舍五入）,文字,ZH,apps/web/src/lib/itinerary-texts.ts,121,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.7dd41fc5,写死,中文,名称,label,apps/web/src/lib/master-display.ts,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.70e9ef0b,写死,日语,名称,label,apps/web/src/lib/master-display.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.f835a065,写死,英语,名称,label,apps/web/src/lib/master-display.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.0bfbaa07,写死,韩语,名称,label,apps/web/src/lib/master-display.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dabe6eaa,写死,启用,名称,label,apps/web/src/lib/master-display.ts,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.cdc4807e,写死,已停用,名称,label,apps/web/src/lib/master-display.ts,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.5484a98c,写死,车站,文字,station,apps/web/src/lib/master-display.ts,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.6e184a92,写死,出口,文字,exit,apps/web/src/lib/master-display.ts,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.c19bf469,写死,机场,文字,airport,apps/web/src/lib/master-display.ts,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.da32d373,写死,地标,文字,poi,apps/web/src/lib/master-display.ts,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ec9f0917,写死,航站楼,文字,terminal,apps/web/src/lib/master-display.ts,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.02a72fc5,写死,国际,文字,international,apps/web/src/lib/master-display.ts,112,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.0d7bd247,写死,国际和国内,文字,mixed,apps/web/src/lib/master-display.ts,112,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.a88b9440,写死,国内,文字,domestic,apps/web/src/lib/master-display.ts,112,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.68dfbf4d,写死,电动,文字,ev,apps/web/src/lib/master-display.ts,113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.aa38388c,写死,燃油,文字,fuel,apps/web/src/lib/master-display.ts,113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.17939b03,写死,接送机,文字,airport_transfer,apps/web/src/lib/master-display.ts,114,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.17cce1d5,写死,点对点,文字,point_to_point,apps/web/src/lib/master-display.ts,114,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.234c0ca1,写死,包车,文字,charter,apps/web/src/lib/master-display.ts,114,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.2c66fbd9,写死,按时长,文字,per_duration,apps/web/src/lib/master-display.ts,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.396969fd,写死,按个,文字,per_item,apps/web/src/lib/master-display.ts,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.4cecc991,写死,按人,文字,per_person,apps/web/src/lib/master-display.ts,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.9606e945,写死,按次,文字,per_order,apps/web/src/lib/master-display.ts,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dd9e5639,写死,每个订单收一次,文字,per_order,apps/web/src/lib/master-display.ts,117,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.9d7cf241,写死,按数量收，例如每个座椅,文字,per_item,apps/web/src/lib/master-display.ts,118,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dc29f913,写死,按乘客人数收,文字,per_person,apps/web/src/lib/master-display.ts,119,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.476b72cd,写死,按服务时长收,文字,per_duration,apps/web/src/lib/master-display.ts,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.e2dff6c5,写死,没有名称或三字代码里带「{query}」的接送点。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,176,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ba3dc59c,写死,没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,178,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.7dd41fc5,写死,中文,名称,label,apps/web/src/lib/master-display.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.70e9ef0b,写死,日语,名称,label,apps/web/src/lib/master-display.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.f835a065,写死,英语,名称,label,apps/web/src/lib/master-display.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.0bfbaa07,写死,韩语,名称,label,apps/web/src/lib/master-display.ts,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dabe6eaa,写死,启用,名称,label,apps/web/src/lib/master-display.ts,75,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.cdc4807e,写死,已停用,名称,label,apps/web/src/lib/master-display.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.5484a98c,写死,车站,文字,station,apps/web/src/lib/master-display.ts,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.6e184a92,写死,出口,文字,exit,apps/web/src/lib/master-display.ts,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.c19bf469,写死,机场,文字,airport,apps/web/src/lib/master-display.ts,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.da32d373,写死,地标,文字,poi,apps/web/src/lib/master-display.ts,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ec9f0917,写死,航站楼,文字,terminal,apps/web/src/lib/master-display.ts,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.02a72fc5,写死,国际,文字,international,apps/web/src/lib/master-display.ts,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.0d7bd247,写死,国际和国内,文字,mixed,apps/web/src/lib/master-display.ts,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.a88b9440,写死,国内,文字,domestic,apps/web/src/lib/master-display.ts,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.68dfbf4d,写死,电动,文字,ev,apps/web/src/lib/master-display.ts,127,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.aa38388c,写死,燃油,文字,fuel,apps/web/src/lib/master-display.ts,127,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.17939b03,写死,接送机,文字,airport_transfer,apps/web/src/lib/master-display.ts,128,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.17cce1d5,写死,点对点,文字,point_to_point,apps/web/src/lib/master-display.ts,128,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.234c0ca1,写死,包车,文字,charter,apps/web/src/lib/master-display.ts,128,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.2c66fbd9,写死,按时长,文字,per_duration,apps/web/src/lib/master-display.ts,129,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.396969fd,写死,按个,文字,per_item,apps/web/src/lib/master-display.ts,129,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.4cecc991,写死,按人,文字,per_person,apps/web/src/lib/master-display.ts,129,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.9606e945,写死,按次,文字,per_order,apps/web/src/lib/master-display.ts,129,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dd9e5639,写死,每个订单收一次,文字,per_order,apps/web/src/lib/master-display.ts,131,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.9d7cf241,写死,按数量收，例如每个座椅,文字,per_item,apps/web/src/lib/master-display.ts,132,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dc29f913,写死,按乘客人数收,文字,per_person,apps/web/src/lib/master-display.ts,133,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.476b72cd,写死,按服务时长收,文字,per_duration,apps/web/src/lib/master-display.ts,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.e2dff6c5,写死,没有名称或三字代码里带「{query}」的接送点。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,190,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ba3dc59c,写死,没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,192,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.d9a7f74a,写死,请输入验证器上显示的 6 位数字,文字,codeProblem(),apps/web/src/lib/mfa-display.ts,13,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.ece5d222,写死,恢复码是 16 个字母和数字（可以不带连字符）,文字,recoveryCodeProblem(),apps/web/src/lib/mfa-display.ts,17,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.a348d5fa,写死,动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,27,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
@@ -11339,11 +11342,11 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,人工报价申请和官网设置（manual-quotes.ts）,manual-quotes.ec602a39,写死,请填写带国家码的号码，例如 +81 90 1234 5678（8–15 位数字，国家码不以 0 开头）,提示,message,apps/api/src/routes/manual-quotes.ts,171,
 后端返回的提示（接口错误等）,人工报价申请和官网设置（manual-quotes.ts）,manual-quotes.83b00e97,写死,谷歌地图密钥是 AIza 开头、共 39 位的一串字母数字，请从谷歌后台整串复制,提示,message,apps/api/src/routes/manual-quotes.ts,186,
 后端返回的提示（接口错误等）,人工报价申请和官网设置（manual-quotes.ts）,manual-quotes.2e0fbcf6,写死,人工报价申请,文字,resourceId(),apps/api/src/routes/manual-quotes.ts,306 311 320,
-后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3d88c341,写死,只支持这些语言：{…},说明,LANGUAGE_HINT,apps/api/src/routes/master-data.ts,76,
-后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.83ee57aa,写死,不能只有空白或不可见字符,文字,z.string().trim().min(1).max(maxLength).refine(),apps/api/src/routes/master-data.ts,80,
-后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3b55045e,写死,至少填写一种语言的名称,文字,localized(200).refine(),apps/api/src/routes/master-data.ts,92,
-后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.eb334bb5,写死,只能是这些类型：{…}；多个用逗号分隔,文字,z.string().max(100).refine(),apps/api/src/routes/master-data.ts,221,
-后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3c3040ac,写死,必须是两位大写字母的国家码,文字,z.string().regex(),apps/api/src/routes/master-data.ts,228 461,
+后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3d88c341,写死,只支持这些语言：{…},说明,LANGUAGE_HINT,apps/api/src/routes/master-data.ts,78,
+后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.83ee57aa,写死,不能只有空白或不可见字符,文字,z.string().trim().min(1).max(maxLength).refine(),apps/api/src/routes/master-data.ts,82,
+后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3b55045e,写死,至少填写一种语言的名称,文字,localized(200).refine(),apps/api/src/routes/master-data.ts,94,
+后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.eb334bb5,写死,只能是这些类型：{…}；多个用逗号分隔,文字,z.string().max(100).refine(),apps/api/src/routes/master-data.ts,232,
+后端返回的提示（接口错误等）,平台主数据的接口（master-data.ts）,master-data.3c3040ac,写死,必须是两位大写字母的国家码,文字,z.string().regex(),apps/api/src/routes/master-data.ts,239 472,
 后端返回的提示（接口错误等）,运营后台下拉框的主数据选项（master-options.ts）,master-options.cd5fed64,写死,只能是这些类型：{…}；多个用逗号分隔,文字,z.string().max(100).refine(),apps/api/src/routes/master-options.ts,41,
 后端返回的提示（接口错误等）,通知中心（notifications.ts）,notifications.1794793c,写死,通知,文字,resourceId(),apps/api/src/routes/notifications.ts,53 61,
 后端返回的提示（接口错误等）,取消、改单、事后加收、取消政策的接口（order-actions.ts）,order-actions.b41f9829,写死,已经过了确认期限，这次修改按没确认处理,错误提示,"AppError(""CHANGE_CONFIRMATION_EXPIRED"")",apps/api/src/routes/order-actions.ts,169,
@@ -13537,13 +13540,21 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 前后端共用的业务说法（domain 包）,「未覆盖需求」（uncovered-demand.ts）,uncovered-demand.e134b930,写死,不在任何供应商的运营区域里,文字,OUTSIDE_OPERATING,packages/domain/src/uncovered-demand.ts,19,
 前后端共用的业务说法（domain 包）,「未覆盖需求」（uncovered-demand.ts）,uncovered-demand.52ff9add,写死,在运营区域里，但没有报价区域,文字,NO_PRICING_AREA,packages/domain/src/uncovered-demand.ts,20,
 前后端共用的业务说法（domain 包）,「未覆盖需求」（uncovered-demand.ts）,uncovered-demand.1bcd3696,写死,其他原因,文字,OTHER,packages/domain/src/uncovered-demand.ts,21,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.luggage,已走 key,{count} 件,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.luggageBasis,已走 key,行李按 28 寸行李箱计,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.maxLuggage,已走 key,最多行李,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.maxPassengers,已走 key,最多乘客,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.passengers,已走 key,{count} 人,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.representative,已走 key,代表车型,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
-前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.similar,已走 key,同级车型,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,54,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.notList,已走 key,要填一个列表,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,92,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.tooMany,已走 key,最多 {n} 个代表车型,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,93,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.notLocalized,已走 key,"每个代表车型要按语言填写，如 {""zh"": ""丰田埃尔法""}",文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,94,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.unknownLanguage,已走 key,只支持这些语言：{languages},文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,95,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.notText,已走 key,要填文字,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,96,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.blank,已走 key,不能只有空白或不可见字符,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,97,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.tooLong,已走 key,最多 {n} 个字,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,98,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.sampleModelIssue.noLanguage,已走 key,至少填写一种语言的车型名,文字,SAMPLE_MODEL_ISSUE_TEXTS,packages/domain/src/vehicle-label.ts,99,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.luggage,已走 key,{count} 件,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.luggageBasis,已走 key,行李按 28 寸行李箱计,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.maxLuggage,已走 key,最多行李,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.maxPassengers,已走 key,最多乘客,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.passengers,已走 key,{count} 人,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.representative,已走 key,代表车型,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
+前后端共用的业务说法（domain 包）,车型标识（vehicle-label.ts）,vehicle-label.similar,已走 key,同级车型,文字,VEHICLE_LABEL_TEXTS,packages/domain/src/vehicle-label.ts,192,
 前后端共用的业务说法（domain 包）,官网订单链接发到下单邮箱（view-link.ts）,view-link.8cbe905d,写死,回拨下单时留的电话，本人确认,文字,callback_phone,packages/domain/src/view-link.ts,66,
 前后端共用的业务说法（domain 包）,官网订单链接发到下单邮箱（view-link.ts）,view-link.edc08a02,写死,客人用下单邮箱来信,文字,email_from_order_address,packages/domain/src/view-link.ts,67,
 前后端共用的业务说法（domain 包）,官网订单链接发到下单邮箱（view-link.ts）,view-link.e1c51304,写死,核对订单细节（行程、用车时间、人数、航班号）,文字,order_details,packages/domain/src/view-link.ts,68,

@@ -2,7 +2,7 @@
  * 供应商后台：子品牌、商品（基础信息、服务规则、商品详情）、上架检查、上下架。
  * 类型手写，与 `apps/api/openapi.yaml` 对账（`products.contract.test.ts`）。金额都是子品牌币种的最小货币单位整数。
  */
-import type { AreaBizType, FlightScope, LocalizedText, MasterDataStatus, NightChargeUnit, PlaceType, ProductStatus, ServiceCategory, VehicleCombo, VehicleGrade } from "@nozomi/domain";
+import type { AreaBizType, FlightScope, LocalizedText, MasterDataStatus, NightChargeUnit, PlaceType, ProductStatus, SampleModel, ServiceCategory, VehicleCombo, VehicleGrade } from "@nozomi/domain";
 import { AREAS_PATH, type AreaSummary, TENANT_BASE, listAll, query } from "./areas.ts";
 import { ApiError, apiRequest } from "./client.ts";
 import type { Addon, MasterPage, Place, VehicleGroup } from "./master.ts";
@@ -94,7 +94,7 @@ export interface ProductVehicleGroup {
   name: LocalizedText;
   grade: VehicleGrade;
   seats: number;
-  sample_models: string[];
+  sample_models: SampleModel[];
   combos: VehicleCombo[];
   status: MasterDataStatus;
 }

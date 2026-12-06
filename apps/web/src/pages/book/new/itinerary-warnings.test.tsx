@@ -31,7 +31,7 @@ function quoteOf(index: number, amount: number, warnings: SiteItineraryWarning[]
     service_date: "2030-11-20",
     urgent: false,
     includes_area_surcharge: false,
-    vehicle_group: { id: `33333333-3333-4333-8333-33333333330${index}`, code: `VG-T${index}`, name: { zh: `车型${index}` }, grade: "economy", seats: 7, sample_models: ["Toyota Noah"], combos: [{ passengers: 6, luggage: 4 }] },
+    vehicle_group: { id: `33333333-3333-4333-8333-33333333330${index}`, code: `VG-T${index}`, name: { zh: `车型${index}` }, grade: "economy", seats: 7, sample_models: [{ en: "Toyota Noah" }], combos: [{ passengers: 6, luggage: 4 }] },
     package: { hours: 12, km: 360 },
     price: { total: { amount: String(amount), currency: "JPY" }, fx: null },
     price_breakdown: [{ kind: "base", amount: { amount: String(amount), currency: "JPY" }, area_name: null, stop_seqs: null }],
