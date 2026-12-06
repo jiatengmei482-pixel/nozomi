@@ -4,16 +4,18 @@
  * 整理完焦点移到这里（`tabIndex=-1`），读屏从摘要开始读。文案由 `lib/trip-ai.ts` 按代码从 `trip-texts.ts` 拼好。
  */
 import { type ReactNode, type Ref, useId } from "react";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import type { TripAiSummary } from "../../../lib/trip-ai.ts";
 import { tripCopy } from "../../../lib/trip-texts.ts";
 
 export function TripAiSummaryBlock({ headline, summary, manual, ref }: { headline: string; summary: TripAiSummary; /** 有「不在报价范围」时放在那一句下面的转人工入口 */ manual?: ReactNode; ref?: Ref<HTMLDivElement> }) {
   const id = useId();
+  const lang = useGuestLang();
   const groups: { key: string; title: string; items: string[] }[] = [
-    { key: "missing", title: tripCopy("ai.summaryMissing"), items: summary.missing },
-    { key: "confirm", title: tripCopy("ai.summaryConfirm"), items: summary.confirm },
-    { key: "unused", title: tripCopy("ai.summaryUnused"), items: summary.unused },
-    { key: "scope", title: tripCopy("ai.summaryOutOfScope"), items: summary.outOfScope === null ? [] : [summary.outOfScope] },
+    { key: "missing", title: tripCopy("ai.summaryMissing", {}, lang), items: summary.missing },
+    { key: "confirm", title: tripCopy("ai.summaryConfirm", {}, lang), items: summary.confirm },
+    { key: "unused", title: tripCopy("ai.summaryUnused", {}, lang), items: summary.unused },
+    { key: "scope", title: tripCopy("ai.summaryOutOfScope", {}, lang), items: summary.outOfScope === null ? [] : [summary.outOfScope] },
   ];
   return (
     <div ref={ref} tabIndex={-1} className="trip-ai-summary" role="region" aria-labelledby={`${id}-headline`}>

@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 839 条：写死 795 条，已走 key 44 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 840 条：写死 795 条，已走 key 45 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -29,7 +29,7 @@
 - [「通过 WhatsApp 联系我们」预先写好的那一句（manual-quote-texts.ts）](#通过-whatsapp-联系我们预先写好的那一句manual-quote-textsts)（5 条）
 - [人工报价申请（manual-quote.ts）](#人工报价申请manual-quotets)（5 条）
 - [平台主数据的规则（master-data.ts）](#平台主数据的规则master-datats)（38 条）
-- [接机订单的集合地点、乘车处（meeting-guide-texts.ts）](#接机订单的集合地点乘车处meeting-guide-textsts)（2 条）
+- [接机订单的集合地点、乘车处（meeting-guide-texts.ts）](#接机订单的集合地点乘车处meeting-guide-textsts)（3 条）
 - [订单与付款（orders.ts）](#订单与付款ordersts)（12 条）
 - [机场主数据的公开数据源（ourairports.ts）](#机场主数据的公开数据源ourairportsts)（18 条）
 - [运营「代客人改单」改乘客邮箱要双人复核（passenger-email-review.ts）](#运营代客人改单改乘客邮箱要双人复核passenger-email-reviewts)（2 条）
@@ -569,8 +569,9 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `meeting-guide.meetingPoint` | 已走 key | 集合地点 | 文字 | [meeting-guide-texts.ts:10](../../packages/domain/src/meeting-guide-texts.ts#L10) |
-| `meeting-guide.pickupPoint` | 已走 key | 乘车处 | 文字 | [meeting-guide-texts.ts:11](../../packages/domain/src/meeting-guide-texts.ts#L11) |
+| `meeting-guide.meetingPoint` | 已走 key | 集合地点 | 文字 | [meeting-guide-texts.ts:13](../../packages/domain/src/meeting-guide-texts.ts#L13) |
+| `meeting-guide.pickupPoint` | 已走 key | 乘车处 | 文字 | [meeting-guide-texts.ts:14](../../packages/domain/src/meeting-guide-texts.ts#L14) |
+| `meeting-guide.placeLine` | 已走 key | {place}： | 文字 | [meeting-guide-texts.ts:16](../../packages/domain/src/meeting-guide-texts.ts#L16) |
 
 ## 订单与付款（orders.ts）
 

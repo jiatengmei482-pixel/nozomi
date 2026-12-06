@@ -1,11 +1,12 @@
 /**
  * 官网（M3-05，ADR 0032）页面上的说法和小规则：客人看到的订单状态、报不出价的原因、「我已落地」什么时候能点、
  * 订单页地址里的令牌、城市当地的日期时间。文案用客人的说法（「付款」「用车时间」），不出现「供应商」「结算价」。
- * 预订页用到的说法按界面语言取（M11-04，ADR 0113，文字在 `book-display-texts.ts`）；`lang` 不传是中文，中文常量照旧导出。
+ * 预订页、订单页用到的说法按界面语言取（M11-04，ADR 0113，文字在 `book-display-texts.ts`、`order-display-texts.ts`）；`lang` 不传是中文，中文常量照旧导出。
  */
 import type { FreeWaitBasis } from "../api/dispatch.ts";
 import { BOOK_DISPLAY_TEXTS, type BookDisplayTextKey, bookDisplayCopy } from "./book-display-texts.ts";
-import { FREE_WAIT_TEXTS, dispatchedFreeWaitNote } from "./free-wait-display.ts";
+import { dispatchedFreeWaitNote } from "./free-wait-display.ts";
+import { type OrderDisplayTextKey, orderDisplayCopy } from "./order-display-texts.ts";
 import { AREA_SURCHARGE_NOTE as DOMAIN_AREA_SURCHARGE_NOTE, CHARTER_ITINERARY_OVERAGE_TEXTS, areaSurchargeNote, CHARTER_OVERAGE_TEXTS, type ExtraChargeStatus, LANDING_RULES, type OrderChangeStatus, type OrderStatus, type PricingBasis, addDays, charterAllInclusiveFor, fixedPriceFeeNote, includedKmNote, isCurrencyCode, parseMajor, pricingBasisFeeNote, pricingBasisNote } from "@nozomi/domain";
 import type { CancelTier } from "../api/order-money.ts";
 import type { SiteCategory, SiteDirection, SiteOrder, SiteQuote, SiteUnavailableReason } from "../api/site.ts";
@@ -116,20 +117,20 @@ export function serviceTimeLabels(category: SiteCategory, direction: SiteDirecti
  * 订单上的免费等待（订单页、供应商、司机）：最终锁定的分钟数；按航班锁定的接机后面注明按哪种航班（M9E-28）——
  * 航班类型未确认时注明「航班类型未确认，按国内线」。
  */
-export function orderFreeWaitNote(basis: { flight_kind: "international" | "domestic" | null } | null | undefined): string | null {
+export function orderFreeWaitNote(basis: { flight_kind: "international" | "domestic" | null } | null | undefined, lang: GuestLang = "zh"): string | null {
   if (basis === null || basis === undefined) return null;
-  return FREE_WAIT_TEXTS.basisKind[basis.flight_kind ?? "unconfirmed"];
+  return orderDisplayCopy(`freeWaitBasis.${basis.flight_kind ?? "unconfirmed"}`, lang);
 }
 
 /**
  * 订单页的免费等待一项：分钟数和起算点，按航班锁定的接机再注明航班类型（M9E-28）；派了司机以后写「按派单时的 X 航班锁定 N 分钟」
  * （2026-11-15 按推荐，审查建议 6：派单后客人改了航班类型，免费等待不变，不能让客人以为按新选的算）。
  */
-export function orderFreeWaitText(order: { status: string; free_wait_minutes: number | null; category: SiteCategory; direction: SiteDirection | null; driver?: unknown; free_wait_basis?: FreeWaitBasis | null }): string {
-  const text = freeWaitText(order.free_wait_minutes, order.category, order.direction);
+export function orderFreeWaitText(order: { status: string; free_wait_minutes: number | null; category: SiteCategory; direction: SiteDirection | null; driver?: unknown; free_wait_basis?: FreeWaitBasis | null }, lang: GuestLang = "zh"): string {
+  const text = freeWaitText(order.free_wait_minutes, order.category, order.direction, lang);
   const dispatched = !(order.status === "pending_payment" || order.status === "confirmed") || (order.driver ?? null) !== null;
-  const note = dispatchedFreeWaitNote({ ...order, dispatched }) ?? orderFreeWaitNote(order.free_wait_basis);
-  return note === null ? text : `${text} · ${note}`;
+  const note = dispatchedFreeWaitNote({ ...order, dispatched }, lang) ?? orderFreeWaitNote(order.free_wait_basis, lang);
+  return note === null ? text : orderDisplayCopy("freeWaitWithNote", lang, { text, note });
 }
 
 /** 免费等待从什么时候算：只有接机从航班落地算。 */
@@ -156,54 +157,36 @@ export function siteTokenFromHash(hash: string): string | null {
   return /^nzo_[A-Za-z0-9_-]{43}$/.test(token) ? token : null;
 }
 
-/** 客人看到的订单状态：状态 = 颜色 + 文字；要客人去做事的（待付款）是提示色。 */
-export const GUEST_STATUS_BADGES: Readonly<Record<OrderStatus, BadgeSpec>> = {
-  pending_payment: { tone: "warning", label: "待付款" },
-  confirmed: { tone: "success", label: "已确认" },
-  assigned: { tone: "info", label: "已派车" },
-  departed: { tone: "info", label: "司机已出发" },
-  arrived: { tone: "info", label: "司机已到达" },
-  in_service: { tone: "info", label: "服务中" },
-  completed: { tone: "success", label: "已完成" },
-  no_show_claimed: { tone: "warning", label: "司机报告未接到您（审核中）" },
-  no_show: { tone: "neutral", label: "未接到乘客" },
-  cancelled: { tone: "neutral", label: "已取消" },
-  rescue_pending: { tone: "warning", label: "正在为您重新安排车辆" },
-  // 原供应商那一行转给救援供应商后的状态；客人看的是当前那一行，一般看不到它，兜底写成已重新安排
-  rescued: { tone: "info", label: "已为您重新安排车辆" },
-};
+const GUEST_STATUS_TONES: Readonly<Record<OrderStatus, BadgeSpec["tone"]>> = { pending_payment: "warning", confirmed: "success", assigned: "info", departed: "info", arrived: "info", in_service: "info", completed: "success", no_show_claimed: "warning", no_show: "neutral", cancelled: "neutral", rescue_pending: "warning", rescued: "info" };
 
-/** 时间线上每一步的说法。 */
-export const TIMELINE_NAMES: Readonly<Record<OrderStatus, string>> = {
-  pending_payment: "已下单，等待付款",
-  confirmed: "付款成功，订单已确认",
-  assigned: "已安排司机和车辆",
-  departed: "司机已出发",
-  arrived: "司机已到达上车点",
-  in_service: "已上车",
-  completed: "服务完成",
-  no_show_claimed: "司机报告未接到您，平台审核中",
-  no_show: "审核结果：未接到乘客",
-  cancelled: "订单已取消",
-  rescue_pending: "正在为您重新安排车辆",
-  rescued: "已为您重新安排车辆",
-};
+/** 客人看到的订单状态：状态 = 颜色 + 文字；要客人去做事的（待付款）是提示色。按界面语言；原供应商那一行转给救援供应商后的状态（rescued）客人一般看不到，兜底写成已重新安排。 */
+export function guestStatusBadge(status: OrderStatus, lang: GuestLang = "zh"): BadgeSpec {
+  return { tone: GUEST_STATUS_TONES[status], label: orderDisplayCopy(`status.${status}`, lang) };
+}
+
+/** 中文的同一份（嵌入页、以前的写法） */
+export const GUEST_STATUS_BADGES: Readonly<Record<OrderStatus, BadgeSpec>> = Object.fromEntries(Object.keys(GUEST_STATUS_TONES).map((status) => [status, guestStatusBadge(status as OrderStatus)])) as Record<OrderStatus, BadgeSpec>;
+
+/** 时间线上每一步的说法（按界面语言）。 */
+export function timelineName(status: OrderStatus, lang: GuestLang = "zh"): string {
+  return orderDisplayCopy(`timeline.${status}`, lang);
+}
+
+export const TIMELINE_NAMES: Readonly<Record<OrderStatus, string>> = Object.fromEntries(Object.keys(GUEST_STATUS_TONES).map((status) => [status, timelineName(status as OrderStatus)])) as Record<OrderStatus, string>;
 
 /** 客人看到的进度只有状态真的变了的那些行：改乘客信息等会写一条状态没变的流水（已确认 → 已确认），不能显示成又确认了一次。 */
 export function visibleTimeline<T extends { from_status: string | null; to_status: string }>(timeline: readonly T[]): T[] {
   return timeline.filter((entry) => entry.from_status !== entry.to_status);
 }
 
-export const GUEST_CANCEL_REASON_NAMES: Readonly<Record<string, string>> = {
-  PAYMENT_TIMEOUT: "超过付款期限没有付款，系统自动取消",
-  PAYMENT_CANCELED: "付款被取消",
-  GUEST_REQUEST: "您取消了订单",
-  CHANGE_NOT_CONFIRMED: "改期没有被确认，免费取消",
-  FLIGHT_CANCELLED: "航班取消，免费取消",
-  FORCE_MAJEURE: "不可抗力，免费取消",
-  SUPPLIER_FAULT: "服务方原因，免费取消",
-  PLATFORM_FAULT: "平台原因，免费取消",
-};
+const GUEST_CANCEL_REASONS = ["PAYMENT_TIMEOUT", "PAYMENT_CANCELED", "GUEST_REQUEST", "CHANGE_NOT_CONFIRMED", "FLIGHT_CANCELLED", "FORCE_MAJEURE", "SUPPLIER_FAULT", "PLATFORM_FAULT"] as const;
+
+/** 客人看到的取消原因（按界面语言）；不认识的原因为 null */
+export function guestCancelReasonName(reason: string | null, lang: GuestLang = "zh"): string | null {
+  return (GUEST_CANCEL_REASONS as readonly (string | null)[]).includes(reason) ? orderDisplayCopy(`cancelReason.${reason}` as OrderDisplayTextKey, lang) : null;
+}
+
+export const GUEST_CANCEL_REASON_NAMES: Readonly<Record<string, string>> = Object.fromEntries(GUEST_CANCEL_REASONS.map((reason) => [reason, orderDisplayCopy(`cancelReason.${reason}`)]));
 
 /** 报不出价的原因：告诉客人可以怎么改（按界面语言）。行程超出单日工作时长那一条和超限提醒同一套文案（M9P-10，需求 charter-airport-packages-2026-11-14.md 第四节第 3 条）；
  * 其他原因（供应商没设价、停用、价格超限……）`NOT_AVAILABLE` 多半不是时间的问题，不让客人去换时间（M9W-10）。 */
@@ -267,30 +250,23 @@ export function newIdempotencyKey(): string {
   return crypto.randomUUID();
 }
 
-/** 客人看到的事后加收状态。 */
-export const GUEST_EXTRA_STATUS_BADGES: Readonly<Record<ExtraChargeStatus, BadgeSpec>> = {
-  in_window: { tone: "warning", label: "可提异议" },
-  review: { tone: "info", label: "平台审核中" },
-  disputed: { tone: "info", label: "已提异议，平台审核中" },
-  approved: { tone: "info", label: "审核通过，等待扣款" },
-  charging: { tone: "info", label: "扣款中" },
-  charged: { tone: "neutral", label: "已扣款" },
-  charge_failed: { tone: "danger", label: "扣款没有成功，平台会联系您" },
-  rejected: { tone: "success", label: "不收取" },
-  withdrawn: { tone: "neutral", label: "已撤回" },
-};
+const GUEST_EXTRA_STATUS_TONES: Readonly<Record<ExtraChargeStatus, BadgeSpec["tone"]>> = { in_window: "warning", review: "info", disputed: "info", approved: "info", charging: "info", charged: "neutral", charge_failed: "danger", rejected: "success", withdrawn: "neutral" };
 
-/** 客人看到的改单状态。 */
-export const GUEST_CHANGE_STATUS_BADGES: Readonly<Record<OrderChangeStatus, BadgeSpec>> = {
-  awaiting_payment: { tone: "info", label: "正在补收差价" },
-  pending_confirmation: { tone: "warning", label: "修改待确认" },
-  adjusting: { tone: "info", label: "服务方正在协调" },
-  applied: { tone: "success", label: "已修改" },
-  rejected: { tone: "neutral", label: "没有被接受，原预约不变" },
-  expired: { tone: "neutral", label: "超时没有确认，原预约不变" },
-  failed: { tone: "danger", label: "没有改成" },
-  cancelled: { tone: "neutral", label: "已作废" },
-};
+/** 客人看到的事后加收状态（按界面语言）。 */
+export function guestExtraStatusBadge(status: ExtraChargeStatus, lang: GuestLang = "zh"): BadgeSpec {
+  return { tone: GUEST_EXTRA_STATUS_TONES[status], label: orderDisplayCopy(`extraStatus.${status}`, lang) };
+}
+
+export const GUEST_EXTRA_STATUS_BADGES: Readonly<Record<ExtraChargeStatus, BadgeSpec>> = Object.fromEntries(Object.keys(GUEST_EXTRA_STATUS_TONES).map((status) => [status, guestExtraStatusBadge(status as ExtraChargeStatus)])) as Record<ExtraChargeStatus, BadgeSpec>;
+
+const GUEST_CHANGE_STATUS_TONES: Readonly<Record<OrderChangeStatus, BadgeSpec["tone"]>> = { awaiting_payment: "info", pending_confirmation: "warning", adjusting: "info", applied: "success", rejected: "neutral", expired: "neutral", failed: "danger", cancelled: "neutral" };
+
+/** 客人看到的改单状态（按界面语言）。 */
+export function guestChangeStatusBadge(status: OrderChangeStatus, lang: GuestLang = "zh"): BadgeSpec {
+  return { tone: GUEST_CHANGE_STATUS_TONES[status], label: orderDisplayCopy(`changeStatus.${status}`, lang) };
+}
+
+export const GUEST_CHANGE_STATUS_BADGES: Readonly<Record<OrderChangeStatus, BadgeSpec>> = Object.fromEntries(Object.keys(GUEST_CHANGE_STATUS_TONES).map((status) => [status, guestChangeStatusBadge(status as OrderChangeStatus)])) as Record<OrderChangeStatus, BadgeSpec>;
 
 /** 基点写成百分数（只用于显示，整数运算）：`5000` → `50%`，`1250` → `12.5%`。 */
 function percentOfBp(bp: number): string {
@@ -393,25 +369,32 @@ export function orderSectionSequence(primary: OrderSectionKey): OrderSectionKey[
 
 // ---- 投诉和反馈（M4-03） ----
 
-/** 客人能提的几类，用客人的说法。 */
-export const GUEST_TICKET_TYPE_NAMES: Readonly<Record<string, string>> = { complaint: "投诉服务", order_change: "修改订单", lost_and_found: "失物招领", other: "其他问题" };
-export const GUEST_TICKET_TYPE_HINTS: Readonly<Record<string, string>> = {
-  complaint: "司机迟到、没举牌、车况或态度不好、车型不对等，服务结束后 14 天内可以投诉",
-  order_change: "网上改不了的内容（时间、地址以外的）",
-  lost_and_found: "东西落在车上了：写清楚是什么、坐的哪一程",
-  other: "别的问题",
-};
+const GUEST_TICKET_TYPES = ["complaint", "order_change", "lost_and_found", "other"] as const;
+const knownTicketType = (type: string): type is (typeof GUEST_TICKET_TYPES)[number] => (GUEST_TICKET_TYPES as readonly string[]).includes(type);
+
+/** 客人能提的几类，用客人的说法（按界面语言）；不认识的类型为 null。 */
+export function guestTicketTypeName(type: string, lang: GuestLang = "zh"): string | null {
+  return knownTicketType(type) ? orderDisplayCopy(`ticketType.${type}`, lang) : null;
+}
+
+/** 每一类下面的说明（按界面语言）；不认识的类型为 null。 */
+export function guestTicketTypeHint(type: string, lang: GuestLang = "zh"): string | null {
+  return knownTicketType(type) ? orderDisplayCopy(`ticketHint.${type}`, lang) : null;
+}
+
+export const GUEST_TICKET_TYPE_NAMES: Readonly<Record<string, string>> = Object.fromEntries(GUEST_TICKET_TYPES.map((type) => [type, orderDisplayCopy(`ticketType.${type}`)]));
+export const GUEST_TICKET_TYPE_HINTS: Readonly<Record<string, string>> = Object.fromEntries(GUEST_TICKET_TYPES.map((type) => [type, orderDisplayCopy(`ticketHint.${type}`)]));
 
 /** 客人看到的处理状态：没有结论的都是「处理中」，有结论的「已有结果」，关闭的「已结束」。 */
-export function guestTicketBadge(status: string): BadgeSpec {
-  if (status === "decided") return { tone: "success", label: "已有结果" };
-  if (status === "closed") return { tone: "neutral", label: "已结束" };
-  return { tone: "info", label: "处理中" };
+export function guestTicketBadge(status: string, lang: GuestLang = "zh"): BadgeSpec {
+  if (status === "decided") return { tone: "success", label: orderDisplayCopy("ticketDecided", lang) };
+  if (status === "closed") return { tone: "neutral", label: orderDisplayCopy("ticketClosed", lang) };
+  return { tone: "info", label: orderDisplayCopy("ticketOpen", lang) };
 }
 
 /** 结论的客人说法。 */
-export function guestTicketOutcome(type: string, outcome: string | null): string | null {
+export function guestTicketOutcome(type: string, outcome: string | null, lang: GuestLang = "zh"): string | null {
   if (outcome === null) return null;
-  if (type === "complaint") return outcome === "upheld" ? "投诉成立，平台按赔付标准给您补偿" : outcome === "rejected" ? "经核实投诉不成立" : null;
-  return outcome === "resolved" ? "已处理" : null;
+  if (type === "complaint") return outcome === "upheld" ? orderDisplayCopy("ticketUpheld", lang) : outcome === "rejected" ? orderDisplayCopy("ticketRejected", lang) : null;
+  return outcome === "resolved" ? orderDisplayCopy("ticketResolved", lang) : null;
 }

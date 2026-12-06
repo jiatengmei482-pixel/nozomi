@@ -3,7 +3,7 @@
  * 写法同 `checkout-texts.ts`：中文必填，日文、英文已补齐（M11-04）；取不到时退回中文。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type StepBarLang = GuestLang;
 

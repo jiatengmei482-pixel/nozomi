@@ -20,51 +20,49 @@ import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { forgetPaymentReturn, hasPaymentReturnParams, paymentReturnParams, takePaymentReturn } from "../../lib/payment-return.ts";
 import { stripeJsInPage } from "../../lib/stripe-js.ts";
-import { GUEST_STATUS_BADGES, type OrderSectionKey, SITE_ORDER_PATH, orderSectionSequence, primaryOrderSection, siteOrderUrl, siteTokenFromHash } from "../../lib/site-display.ts";
+import { type OrderSectionKey, SITE_ORDER_PATH, orderSectionSequence, primaryOrderSection, guestStatusBadge, siteOrderUrl, siteTokenFromHash } from "../../lib/site-display.ts";
+import type { GuestLang } from "../../lib/guest-lang.ts";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { useCopyText } from "../../lib/use-copy-text.tsx";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { CancelSection, ChangeSection, DriverSection, ExtraChargesSection, HelpSection, LandingSection, PaymentSection, TimelineSection, TripSection } from "./OrderSections.tsx";
 import { SiteLayout, siteFailureText, useSiteConfig } from "./SiteLayout.tsx";
 import { FeedbackSection } from "./FeedbackSection.tsx";
+import { orderPageCopy } from "./order-page-texts.ts";
 
 /** 查订单被限速（同一个订单号、邮箱一小时只能发几次）：告诉客人等多久，也可以联系客服。 */
-export function lookupThrottledText(retryAfterSeconds: number | null): string {
-  if (retryAfterSeconds === null || retryAfterSeconds <= 0) return "尝试次数过多，请稍后再试，或联系客服。";
-  const wait = retryAfterSeconds < 60 ? `${retryAfterSeconds} 秒` : retryAfterSeconds < 3600 ? `${Math.ceil(retryAfterSeconds / 60)} 分钟` : `${Math.ceil(retryAfterSeconds / 3600)} 小时`;
-  return `尝试次数过多，请 ${wait}后再试，或联系客服。`;
+export function lookupThrottledText(retryAfterSeconds: number | null, lang: GuestLang = "zh"): string {
+  if (retryAfterSeconds === null || retryAfterSeconds <= 0) return orderPageCopy("throttled", lang);
+  if (retryAfterSeconds < 60) return orderPageCopy("throttledSeconds", lang, { count: retryAfterSeconds });
+  return retryAfterSeconds < 3600 ? orderPageCopy("throttledMinutes", lang, { count: Math.ceil(retryAfterSeconds / 60) }) : orderPageCopy("throttledHours", lang, { count: Math.ceil(retryAfterSeconds / 3600) });
 }
 
-/** 从银行验证页回来却取不回令牌（换了标签页或浏览器、存储被清）：付款结果以 Stripe 通知平台为准，客人让我们把订单链接发到邮箱就能看到。 */
-const RETURN_LOST_TEXT = "付款结果已交给银行处理。这个页面没能自动打开您的订单：请在下面填订单号和下单邮箱，我们会把订单链接发到您的邮箱，打开后可以看到付款结果；请不要重复付款。";
-/**
- * 同上，但地址上写着付款失败。这里没有令牌、查不了订单，「失败」只是地址上的说法，所以写「银行返回的结果」，真正的状态让客人到订单页看；
+/*
+ * 从银行验证页回来却取不回令牌（换了标签页或浏览器、存储被清）：付款结果以 Stripe 通知平台为准，客人让我们把订单链接发到邮箱就能看到（`returnLost`）。
+ * 地址上写着付款失败时（`returnFailedLost`）：这里没有令牌、查不了订单，「失败」只是地址上的说法，所以写「银行返回的结果」，真正的状态让客人到订单页看；
  * 那里只有还没付成才会显示付款表单，不会诱导重复付款。
+ * 后端说邮件暂时无法发送（邮件服务没配置，`mailUnavailable`）：和订单无关，直接请客人联系客服。
  */
-const RETURN_FAILED_LOST_TEXT = "银行返回的结果是这次付款没有成功。这个页面没能自动打开您的订单：请在下面填订单号和下单邮箱，我们会把订单链接发到您的邮箱。订单页会显示最新的付款状态，还是待付款的话可以在那里重新付款。找不到订单号请联系客服。";
 
 /** 提交之后一律显示这一句（ADR 0061）：不说明订单号存不存在、邮箱对不对。 */
-export const LOOKUP_SENT_TEXT = "如信息匹配，链接已发送到下单邮箱。请查收邮件（也看看垃圾邮件），打开邮件里的链接查看订单。";
+export const LOOKUP_SENT_TEXT = orderPageCopy("lookupSent", "zh");
 
 /** 链接失效时一起说明：脱敏后这单的链接全部作废（ADR 0055）。 */
-export const EXPIRED_LINK_HINT = "已结束超过 180 天的订单，链接和联系方式可能已按隐私规则清除，收不到新链接，需要帮助请联系客服。";
+export const EXPIRED_LINK_HINT = orderPageCopy("expiredHint", "zh");
 
-const EXPIRED_LINK_TEXT = "订单链接无效或已过期。请填订单号和下单邮箱，我们会把新的订单链接发到您的邮箱。";
-
-/** 后端说邮件暂时无法发送（邮件服务没配置）：和订单无关，直接请客人联系客服。 */
-const MAIL_UNAVAILABLE_TEXT = "邮件暂时无法发送，请联系客服找回订单。";
-
-function lookupFailureText(err: unknown): string {
-  if (err instanceof ApiError && err.status === 429) return lookupThrottledText(err.retryAfterSeconds);
-  if (err instanceof ApiError && err.code === "ORDER_LINK_EMAIL_UNAVAILABLE") return MAIL_UNAVAILABLE_TEXT;
-  return siteFailureText(err, "发送订单链接");
+function lookupFailureText(err: unknown, lang: GuestLang): string {
+  if (err instanceof ApiError && err.status === 429) return lookupThrottledText(err.retryAfterSeconds, lang);
+  if (err instanceof ApiError && err.code === "ORDER_LINK_EMAIL_UNAVAILABLE") return orderPageCopy("mailUnavailable", lang);
+  return siteFailureText(err, orderPageCopy("actionSendLink", lang), lang);
 }
 
 function LookupForm({ expired, paymentReturnLost = null }: { expired: boolean; paymentReturnLost?: "failed" | "unknown" | null }) {
+  const lang = useGuestLang();
   const [orderNo, setOrderNo] = useState("");
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<{ orderNo?: string; email?: string }>({});
   const [notice, setNotice] = useState<Notice | null>(
-    paymentReturnLost !== null ? { kind: "warning", text: paymentReturnLost === "failed" ? RETURN_FAILED_LOST_TEXT : RETURN_LOST_TEXT } : expired ? { kind: "warning", text: EXPIRED_LINK_TEXT } : null,
+    paymentReturnLost !== null ? { kind: "warning", text: orderPageCopy(paymentReturnLost === "failed" ? "returnFailedLost" : "returnLost", lang) } : expired ? { kind: "warning", text: orderPageCopy("expiredLink", lang) } : null,
   );
   const [busy, setBusy] = useState(false);
 
@@ -75,17 +73,17 @@ function LookupForm({ expired, paymentReturnLost = null }: { expired: boolean; p
     // 全角（日文 / 中文输入法常见）先转半角，和后端同一个口径（NFKC）
     const given = email.normalize("NFKC").trim();
     const found: typeof errors = {};
-    if (!/^NZ\d{8}[0-9A-Z]{8}$/.test(no)) found.orderNo = "订单号是 NZ 开头的 18 位，如 NZ20261026AB12CD34";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(given)) found.email = given !== "" && !given.includes("@") ? "请填写下单时的邮箱。只留了手机号的，请联系客服" : "请填写下单时的邮箱";
+    if (!/^NZ\d{8}[0-9A-Z]{8}$/.test(no)) found.orderNo = orderPageCopy("errOrderNo", lang);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(given)) found.email = orderPageCopy(given !== "" && !given.includes("@") ? "errEmailPhoneOnly" : "errEmail", lang);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     setBusy(true);
     setNotice(null);
     try {
       await requestSiteOrderLink(no, given);
-      setNotice({ kind: "success", text: LOOKUP_SENT_TEXT });
+      setNotice({ kind: "success", text: orderPageCopy("lookupSent", lang) });
     } catch (err) {
-      setNotice({ kind: "danger", text: lookupFailureText(err) });
+      setNotice({ kind: "danger", text: lookupFailureText(err, lang) });
     } finally {
       setBusy(false);
     }
@@ -94,12 +92,12 @@ function LookupForm({ expired, paymentReturnLost = null }: { expired: boolean; p
   return (
     <form className="site-form site-section" noValidate onSubmit={(event) => void submit(event)}>
       <AlertSlot notice={notice} />
-      {expired && <p className="field__hint">{EXPIRED_LINK_HINT}</p>}
-      <TextField label="订单号" size="lg" required autoCapitalize="characters" autoComplete="off" spellCheck={false} hint="NZ 开头的 18 位，在下单成功页和订单邮件里" value={orderNo} errors={errors.orderNo ? [errors.orderNo] : []} onChange={(event) => setOrderNo(event.target.value)} />
-      <TextField label="下单时的邮箱" size="lg" required type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} errors={errors.email ? [errors.email] : []} onChange={(event) => setEmail(event.target.value)} />
+      {expired && <p className="field__hint">{orderPageCopy("expiredHint", lang)}</p>}
+      <TextField label={orderPageCopy("orderNoLabel", lang)} size="lg" required autoCapitalize="characters" autoComplete="off" spellCheck={false} hint={orderPageCopy("orderNoHint", lang)} value={orderNo} errors={errors.orderNo ? [errors.orderNo] : []} onChange={(event) => setOrderNo(event.target.value)} />
+      <TextField label={orderPageCopy("emailLabel", lang)} size="lg" required type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} errors={errors.email ? [errors.email] : []} onChange={(event) => setEmail(event.target.value)} />
       <div className="site-actions">
-        <Button type="submit" variant="primary" size="lg" block loading={busy} loadingText="正在发送">
-          发送订单链接
+        <Button type="submit" variant="primary" size="lg" block loading={busy} loadingText={orderPageCopy("sending", lang)}>
+          {orderPageCopy("sendLink", lang)}
         </Button>
       </div>
     </form>
@@ -108,34 +106,36 @@ function LookupForm({ expired, paymentReturnLost = null }: { expired: boolean; p
 
 /** 收不到邮件的客人：只留了手机号、邮箱填错、邮件一直没到。客服电话登记了才显示号码（`SITE_SUPPORT_PHONE` 可能为空）。 */
 export function LookupHelp({ phone }: { phone: string | null }) {
+  const lang = useGuestLang();
   const number = phone === null || phone.trim() === "" ? null : phone.trim();
   return (
     <section className="site-section" aria-labelledby="site-lookup-help-title">
       <h2 id="site-lookup-help-title" className="site-section__title">
-        收不到邮件？
+        {orderPageCopy("helpTitle", lang)}
       </h2>
-      <p>下单时只留了手机号、邮箱填错了，或者过了十几分钟还没收到邮件，请联系客服。客服核实是您本人后，会把订单链接发给您。</p>
+      <p>{orderPageCopy("helpBody", lang)}</p>
       {number !== null && (
         <div className="site-actions site-actions--inline">
           <a className="button button--secondary button--lg" href={`tel:${number.replace(/[^+\d]/g, "")}`}>
-            打电话给客服 {number}
+            {orderPageCopy("callSupport", lang, { phone: number })}
           </a>
         </div>
       )}
-      <p className="site-muted">联系时请提供订单号，并准备好下单时的电话、用车时间等信息，方便核实。</p>
+      <p className="site-muted">{orderPageCopy("helpNote", lang)}</p>
     </section>
   );
 }
 
 /** 刚下单时的链接和「复制链接」按钮（F5：带文字的按钮，复制不了时给手动复制的框）。 */
 function ShareLink({ url }: { url: string }) {
+  const lang = useGuestLang();
   const { copy, dialog } = useCopyText();
   return (
     <p className="site-share">
       <span className="site-share__url">{url}</span>
       <Button onClick={() => copy(url)}>
         <Icon name="copy" />
-        复制链接
+        {orderPageCopy("copyLink", lang)}
       </Button>
       {dialog}
     </p>
@@ -144,13 +144,14 @@ function ShareLink({ url }: { url: string }) {
 
 /** 地址栏里没有令牌时（ADR 0046）：地址栏复制不到这张单的链接，告诉客人，并给一个能复制的按钮。 */
 function HiddenLinkNote({ url }: { url: string }) {
+  const lang = useGuestLang();
   const { copy, dialog } = useCopyText();
   return (
     <p className="site-share">
-      <span className="site-muted">为保护您的订单，付款时地址栏不显示订单链接。要保存或转发这张单，请用这个按钮。</span>
+      <span className="site-muted">{orderPageCopy("hiddenLinkNote", lang)}</span>
       <Button onClick={() => copy(url)}>
         <Icon name="copy" />
-        复制订单链接
+        {orderPageCopy("copyOrderLink", lang)}
       </Button>
       {dialog}
     </p>
@@ -162,22 +163,24 @@ type Loaded = { kind: "loading" } | { kind: "invalid" } | { kind: "failed"; mess
 type Arrival = { placed?: boolean; payment?: SitePayment | null; paymentReturnLost?: "failed" | "unknown"; paymentReturnFailed?: boolean; orderToken?: string };
 
 function OrderLoading() {
-  useDocumentTitle("查订单 · NOZOMI 用车");
+  const lang = useGuestLang();
+  useDocumentTitle(orderPageCopy("titleLookup", lang));
   return (
     <SiteLayout attribution={false}>
-      <h1 className="site__title">订单</h1>
-      <Skeleton lines={["medium", "long", "long", "control"]} label="正在读取订单" />
+      <h1 className="site__title">{orderPageCopy("orderHeading", lang)}</h1>
+      <Skeleton lines={["medium", "long", "long", "control"]} label={orderPageCopy("loadingOrder", lang)} />
     </SiteLayout>
   );
 }
 
 function LookupPage({ formKey, expired, paymentReturnLost }: { formKey: string; expired: boolean; paymentReturnLost: "failed" | "unknown" | null }) {
-  useDocumentTitle("查订单 · NOZOMI 用车");
+  const lang = useGuestLang();
+  useDocumentTitle(orderPageCopy("titleLookup", lang));
   const { state: config } = useSiteConfig();
   return (
     <SiteLayout attribution={false}>
-      <h1 className="site__title">查订单</h1>
-      <p className="site-muted">输入订单号和下单时填的邮箱，我们会把订单链接发到这个邮箱。打开链接就能查看订单、付款、取消或修改。</p>
+      <h1 className="site__title">{orderPageCopy("lookupHeading", lang)}</h1>
+      <p className="site-muted">{orderPageCopy("lookupIntro", lang)}</p>
       <LookupForm key={formKey} expired={expired} paymentReturnLost={paymentReturnLost} />
       <LookupHelp phone={config.kind === "ready" ? config.config.support_phone : null} />
     </SiteLayout>
@@ -229,6 +232,7 @@ export function OrderPage() {
 /** 一个令牌对应的订单页。只能通过 `key={token}` 挂载：这里的状态全部属于这个令牌。 */
 function OrderView({ token, hashToken, heldToken, arrival }: { token: string; hashToken: string | null; heldToken: string | null; arrival: Arrival | null }) {
   const navigate = useNavigate();
+  const lang = useGuestLang();
   const { state: config } = useSiteConfig();
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
   const [round, setRound] = useState(0);
@@ -238,7 +242,7 @@ function OrderView({ token, hashToken, heldToken, arrival }: { token: string; ha
   // 客人在排第一的区块里刚做完事（点了「我已落地」、提了异议）：这次看页面时它留在原位，结果提示不会跟着区块跑到下面去
   const [pinned, setPinned] = useState<OrderSectionKey | null>(null);
   const orderNo = loaded.kind === "ready" ? loaded.envelope.order.order_no : null;
-  useDocumentTitle(orderNo === null ? "查订单 · NOZOMI 用车" : `订单 ${orderNo} · NOZOMI 用车`);
+  useDocumentTitle(orderNo === null ? orderPageCopy("titleLookup", lang) : orderPageCopy("titleOrder", lang, { orderNo }));
 
   const pendingOrder = loaded.kind === "ready" && loaded.envelope.order.status === "pending_payment";
   // 这个页面会挂 Stripe 表单：待付款、并且配了 Stripe
@@ -270,13 +274,13 @@ function OrderView({ token, hashToken, heldToken, arrival }: { token: string; ha
       (err: unknown) => {
         if (!alive) return;
         if (err instanceof ApiError && err.status === 401) setLoaded({ kind: "invalid" });
-        else setLoaded({ kind: "failed", message: siteFailureText(err, "读取订单") });
+        else setLoaded({ kind: "failed", message: siteFailureText(err, orderPageCopy("actionReadOrder", lang), lang) });
       },
     );
     return () => {
       alive = false;
     };
-  }, [token, round]);
+  }, [token, round, lang]);
 
   const refresh = useCallback(() => setRound((value) => value + 1), []);
   const replace = useCallback((envelope: SiteOrderEnvelope) => setLoaded({ kind: "ready", envelope }), []);
@@ -290,8 +294,8 @@ function OrderView({ token, hashToken, heldToken, arrival }: { token: string; ha
   if (loaded.kind === "failed") {
     return (
       <SiteLayout attribution={false}>
-        <h1 className="site__title">订单</h1>
-        <StateBlock title="订单加载失败，请刷新重试" description={loaded.message} action={<Button size="lg" onClick={refresh}>重试</Button>} />
+        <h1 className="site__title">{orderPageCopy("orderHeading", lang)}</h1>
+        <StateBlock title={orderPageCopy("loadFailedTitle", lang)} description={loaded.message} action={<Button size="lg" onClick={refresh}>{orderPageCopy("retry", lang)}</Button>} />
       </SiteLayout>
     );
   }
@@ -320,15 +324,15 @@ function OrderView({ token, hashToken, heldToken, arrival }: { token: string; ha
   return (
     <SiteLayout>
       <div className="site-order__head">
-        <h1 className="site__title site-order__no">订单 {order.order_no}</h1>
-        <StatusBadge {...GUEST_STATUS_BADGES[order.status]} />
+        <h1 className="site__title site-order__no">{orderPageCopy("orderNoHeading", lang, { orderNo: order.order_no })}</h1>
+        <StatusBadge {...guestStatusBadge(order.status, lang)} />
       </div>
-      <div role="status">{justPaid && <Alert kind="success">付款成功，订单已确认。派车后这里会显示司机和车辆。</Alert>}</div>
+      <div role="status">{justPaid && <Alert kind="success">{orderPageCopy("justPaid", lang)}</Alert>}</div>
       {/* 刚下单（业主验收意见 2026-11-16）：直接进付款，付款区块紧跟在订单号下面，保存链接的提示放到付款下面 */}
       {placedPending && <Fragment key={`${order.id}-payment-first`}>{sections.payment}</Fragment>}
       {arrival?.placed === true && (
         <Alert kind="success">
-          <p>{hashToken === null ? "订单已提交。请复制下面的链接保存，之后凭这个链接查看订单；链接丢了，可以在「查订单」填订单号和邮箱，我们会把链接发到您的邮箱。" : "订单已提交。请收藏这个页面，之后凭这个链接查看订单；链接丢了，可以在「查订单」填订单号和邮箱，我们会把链接发到您的邮箱。"}</p>
+          <p>{orderPageCopy(hashToken === null ? "placedCopyLink" : "placedBookmark", lang)}</p>
           <ShareLink url={shareUrl} />
         </Alert>
       )}
@@ -337,7 +341,7 @@ function OrderView({ token, hashToken, heldToken, arrival }: { token: string; ha
       {typeof loaded.envelope.return_url === "string" && order.status !== "pending_payment" && (
         <p className="site-order__return">
           <a className="link" href={loaded.envelope.return_url} rel="noopener noreferrer">
-            返回原网站
+            {orderPageCopy("backToSite", lang)}
           </a>
         </p>
       )}

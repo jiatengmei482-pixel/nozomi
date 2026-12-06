@@ -5,7 +5,7 @@
  * 只从 `guest-texts.ts` 取类型：那边登记时要引用这张表，运行时互相引用会在加载顺序上出错。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type CheckoutLang = GuestLang;
 

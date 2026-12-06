@@ -32,18 +32,17 @@ import { TextField } from "../../components/TextField.tsx";
 import { VehicleLabelItems } from "../../components/VehicleLabelFacts.tsx";
 import { moneyText } from "../../lib/dispatch-display.ts";
 import { displayName } from "../../lib/master-display.ts";
-import { CHANGE_FIELD_NAMES, extraTypeName } from "../../lib/order-money-display.ts";
+import { changeFieldName, extraTypeName } from "../../lib/order-money-display.ts";
 import { type PaymentMount, usePaymentDriver } from "../../lib/payment-driver.ts";
 import { forgetPaymentReturn, intentIdOf, rememberPaymentReturn } from "../../lib/payment-return.ts";
-import { STRIPE_LOCALE_OF } from "../../lib/guest-lang.ts";
+import { type GuestLang, STRIPE_LOCALE_OF } from "../../lib/guest-lang.ts";
 import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import {
-  ADDRESS_LABELS,
-  GUEST_CANCEL_REASON_NAMES,
-  GUEST_CHANGE_STATUS_BADGES,
-  GUEST_EXTRA_STATUS_BADGES,
   SITE_ORDER_PATH,
-  TIMELINE_NAMES,
+  addressLabel,
+  guestCancelReasonName,
+  guestChangeStatusBadge,
+  guestExtraStatusBadge,
   orderFreeWaitText,
   guestCancelPolicyText,
   guestInstantText,
@@ -56,10 +55,11 @@ import {
   serviceTimeLabels,
   siteDistanceNote,
   sitePriceBasisNote,
+  timelineName,
   visibleTimeline,
 } from "../../lib/site-display.ts";
 import { FlightKindField } from "./FlightKindField.tsx";
-import { FREE_WAIT_TEXTS, productFreeWait } from "../../lib/free-wait-display.ts";
+import { productFreeWait } from "../../lib/free-wait-display.ts";
 import { siteFailureText } from "./SiteLayout.tsx";
 import { SitePrice } from "./SitePrice.tsx";
 import { PriceBreakdown } from "./new/PriceBreakdown.tsx";
@@ -68,6 +68,7 @@ import { breakdownLines, orderItineraryText } from "../../lib/charter-itinerary.
 import { MeetingGuideText } from "../../components/MeetingGuideText.tsx";
 import { meetingGuideLines } from "../../lib/meeting-guide.ts";
 import { meetingGuideCopy } from "@nozomi/domain";
+import { type OrderSectionsTextKey, orderSectionsCopy } from "./order-sections-texts.ts";
 
 type Changed = (envelope: SiteOrderEnvelope) => void;
 
@@ -91,9 +92,9 @@ function Fact({ label, total = false, children }: { label: string; total?: boole
   );
 }
 
-/** 客人看的当地时间（F8）：「10月26日（周一）17:45」，不在今年的带年份。 */
-const local = (order: Pick<SiteOrder, "timezone">, iso: string | null): string => guestInstantText(iso, order.timezone, new Date());
-const placeName = (names: SiteOrderNames): string => (names.place === null ? "机场" : `${displayName(names.place.name).text}（${names.place.code}）`);
+/** 客人看的当地时间（F8）：「10月26日（周一）17:45」，不在今年的带年份；按界面语言写。 */
+const local = (order: Pick<SiteOrder, "timezone">, iso: string | null, lang: GuestLang): string => guestInstantText(iso, order.timezone, new Date(), lang);
+const placeName = (names: SiteOrderNames, lang: GuestLang): string => (names.place === null ? orderSectionsCopy("airportFallback", lang) : orderSectionsCopy("placeWithCode", lang, { name: displayName(names.place.name, lang).text, code: names.place.code }));
 
 // ---- 付款 ----
 
@@ -116,14 +117,9 @@ type PanelState =
   /** 付款已提交，等平台确认 */
   | { kind: "submitted"; outcome: "succeeded" | "processing" };
 
-const CANNOT_PAY_TEXT = "这张订单现在不能付款了（可能已超过付款期限），订单状态马上会更新。";
-/** 从银行回来、地址说失败、Stripe 也确实在等客人重新付款，却没写原因（如客人关掉了银行页面）。 */
-const RETURN_FAILED_TEXT = "上次付款没有完成，请重新付款。";
-const NETWORK_TEXT = "付款服务连接失败，这次付款可能没有提交。请检查网络后再点「付款」；同一张订单不会被扣两次。";
-
-function submittedText(outcome: "succeeded" | "processing", slow: boolean): string {
-  const head = outcome === "succeeded" ? "付款成功，等待确认。订单通常几秒钟内确认，页面会自动更新，请不要重复付款。" : "银行正在处理这笔付款，处理完订单会自动确认（通常几分钟内），页面会自动更新，请不要重复付款。";
-  return slow ? `${head}确认比平时慢：您可以先关掉页面，稍后再打开这个链接查看；有疑问请联系客服。` : head;
+function submittedText(outcome: "succeeded" | "processing", slow: boolean, lang: GuestLang): string {
+  const head = orderSectionsCopy(outcome === "succeeded" ? "submittedSucceeded" : "submittedProcessing", lang);
+  return slow ? orderSectionsCopy("submittedSlow", lang, { head }) : head;
 }
 
 /**
@@ -154,7 +150,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
   const [slow, setSlow] = useState(false);
   const refresh = useRef(onRefresh);
   refresh.current = onRefresh;
-  const due = local(order, order.payment_due_at);
+  const due = local(order, order.payment_due_at, lang);
   const submitted = state.kind === "submitted" ? state.outcome : null;
 
   const settle = (outcome: "succeeded" | "processing"): void => {
@@ -170,7 +166,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
     mounted.current = null;
     setConfirming(false);
     setState({ kind: "ended" });
-    setNotice({ kind: "warning", text: CANNOT_PAY_TEXT });
+    setNotice({ kind: "warning", text: orderSectionsCopy("cannotPay", lang) });
     refresh.current();
   };
 
@@ -201,7 +197,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
       }
       if (container.current === null) return;
       intentId.current = intentIdOf(payment.client_secret);
-      const mount = await driver.mount(container.current, { publishableKey: payment.publishable_key, clientSecret: payment.client_secret, locale: embedding === null ? STRIPE_LOCALE_OF[lang] : embedding.locale });
+      const mount = await driver.mount(container.current, { publishableKey: payment.publishable_key, clientSecret: payment.client_secret, ...(embedding === null ? { locale: STRIPE_LOCALE_OF[lang], lang } : { locale: embedding.locale }) });
       if (!alive) {
         mount.destroy();
         return;
@@ -218,14 +214,14 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
       }
       mounted.current = mount;
       setState({ kind: "ready" });
-      if (mount.lastError !== null) setNotice({ kind: "danger", text: `上次付款没有成功：${mount.lastError}` });
-      // 地址上的「失败」不单独算数：Stripe 查到确实还在等客人付款才提示
-      else if (returnFailed && mount.awaitingPaymentMethod) setNotice({ kind: "danger", text: RETURN_FAILED_TEXT });
+      if (mount.lastError !== null) setNotice({ kind: "danger", text: orderSectionsCopy("lastFailed", lang, { message: mount.lastError }) });
+      // 地址上的「失败」不单独算数：Stripe 查到确实还在等客人付款才提示（从银行回来却没写原因，如客人关掉了银行页面）
+      else if (returnFailed && mount.awaitingPaymentMethod) setNotice({ kind: "danger", text: orderSectionsCopy("returnFailed", lang) });
     };
     load().catch((err: unknown) => {
       if (!alive) return;
       setState({ kind: "failed" });
-      setNotice({ kind: "danger", text: err instanceof ApiError ? siteFailureText(err, "准备付款") : "付款组件加载失败，请检查网络后点「重新加载」。" });
+      setNotice({ kind: "danger", text: err instanceof ApiError ? siteFailureText(err, orderSectionsCopy("actionPreparePayment", lang), lang) : orderSectionsCopy("paymentLoadFailed", lang) });
     });
     return () => {
       alive = false;
@@ -283,7 +279,7 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
         return;
       }
       setConfirming(false);
-      showFailure(outcome.kind === "declined" ? `付款没有成功：${outcome.message}` : outcome.kind === "network" ? NETWORK_TEXT : "付款没有完成。请稍后再试；多次失败请联系客服。");
+      showFailure(outcome.kind === "declined" ? orderSectionsCopy("declined", lang, { message: outcome.message }) : orderSectionsCopy(outcome.kind === "network" ? "network" : "payFailed", lang));
     } catch (err) {
       embedding?.onModal(false);
       throw err;
@@ -293,34 +289,34 @@ function PaymentPanel({ token, order, initial, returnFailed, onRefresh, polling,
   };
 
   // 提交后的提示和出错提示用同一个播报位置（一开始就在页面里），读屏能读出状态的变化
-  const shown: Notice | null = state.kind === "submitted" ? { kind: state.outcome === "succeeded" ? "success" : "info", text: submittedText(state.outcome, slow) } : notice;
+  const shown: Notice | null = state.kind === "submitted" ? { kind: state.outcome === "succeeded" ? "success" : "info", text: submittedText(state.outcome, slow, lang) } : notice;
   return (
     <>
       {(state.kind === "loading" || state.kind === "ready" || state.kind === "failed") && (
-        <p className="site-muted">请在当地时间 {due} 前付款，过时订单会自动取消。付款信息由 Stripe 处理，本站不保存卡号。</p>
+        <p className="site-muted">{orderSectionsCopy("payDue", lang, { due })}</p>
       )}
       <AlertSlot notice={shown} focusRef={noticeSlot} />
       {state.kind !== "submitted" && <div ref={container} className="site-payment" aria-busy={state.kind === "loading"} />}
-      {state.kind === "loading" && <Skeleton lines={["control", "control"]} label="正在加载付款组件" />}
-      {state.kind === "failed" && <Button size="lg" onClick={() => setRound((value) => value + 1)}>重新加载</Button>}
+      {state.kind === "loading" && <Skeleton lines={["control", "control"]} label={orderSectionsCopy("loadingPayment", lang)} />}
+      {state.kind === "failed" && <Button size="lg" onClick={() => setRound((value) => value + 1)}>{orderSectionsCopy("reload", lang)}</Button>}
       {state.kind === "ready" &&
         (confirming ? (
-          <div className="site-confirm" role="group" aria-label="确认付款">
-            <p>确认付款 {moneyText(order.price.total)}？</p>
-            <p className="site-muted">如果银行要求验证，会弹出银行的验证窗口，请按提示完成。</p>
+          <div className="site-confirm" role="group" aria-label={orderSectionsCopy("confirmPay", lang)}>
+            <p>{orderSectionsCopy("confirmPayQuestion", lang, { amount: moneyText(order.price.total) })}</p>
+            <p className="site-muted">{orderSectionsCopy("bankVerify", lang)}</p>
             <div className="site-actions site-actions--inline">
-              <Button variant="primary" size="lg" loading={busy} loadingText="正在付款" onClick={() => void pay()}>
-                确认付款
+              <Button variant="primary" size="lg" loading={busy} loadingText={orderSectionsCopy("paying", lang)} onClick={() => void pay()}>
+                {orderSectionsCopy("confirmPay", lang)}
               </Button>
               <Button size="lg" disabled={busy} onClick={() => setConfirming(false)}>
-                返回
+                {orderSectionsCopy("back", lang)}
               </Button>
             </div>
           </div>
         ) : (
           <div className="site-actions">
-            <Button variant="primary" size="lg" block loading={busy} loadingText="正在检查" onClick={() => void askToPay()}>
-              付款 {moneyText(order.price.total)}
+            <Button variant="primary" size="lg" block loading={busy} loadingText={orderSectionsCopy("checking", lang)} onClick={() => void askToPay()}>
+              {orderSectionsCopy("payAmount", lang, { amount: moneyText(order.price.total) })}
             </Button>
           </div>
         ))}
@@ -350,15 +346,14 @@ export function PaymentSection({
   /** 嵌入订单页（M9E-19）才传；主站不传 */
   embedding?: PaymentEmbedding | null;
 }) {
-  const due = local(order, order.payment_due_at);
+  const lang = useGuestLang();
+  const due = local(order, order.payment_due_at, lang);
   return (
-    <Section id="site-payment-title" title="付款">
+    <Section id="site-payment-title" title={orderSectionsCopy("paymentTitle", lang)}>
       {configPayments === undefined ? (
-        <Skeleton lines={["control"]} label="正在读取付款方式" />
+        <Skeleton lines={["control"]} label={orderSectionsCopy("loadingPaymentConfig", lang)} />
       ) : configPayments === null ? (
-        <Alert kind="warning">
-          付款暂未开放：订单已为您保留到当地时间 {due}，到时没有付款会自动取消。付款开放后可以回到这个页面付款。
-        </Alert>
+        <Alert kind="warning">{orderSectionsCopy("paymentClosed", lang, { due })}</Alert>
       ) : (
         <PaymentPanel token={token} order={order} initial={initial} returnFailed={returnFailed} onRefresh={onRefresh} polling={polling} embedding={embedding} />
       )}
@@ -369,91 +364,100 @@ export function PaymentSection({
 // ---- 行程、时间线、司机 ----
 
 /** 行程那一行：接机 / 送机写机场和地址，点对点写两端，包车写套餐、上车点和下车点（M8-19 之前的单没有下车点，不写这一项）。 */
-function routeFacts(order: SiteOrder, names: SiteOrderNames): { label: string; text: string }[] {
+function routeFacts(order: SiteOrder, names: SiteOrderNames, lang: GuestLang): { label: string; text: string }[] {
   const pickupAddress = order.pickup?.address ?? "—";
   const dropoffAddress = order.dropoff?.address ?? "—";
-  if (order.category === "point_to_point") return [{ label: "点对点", text: `${pickupAddress} → ${dropoffAddress}` }];
-  if (order.category === "charter") return [{ label: "包车", text: order.package_hours === null ? "—" : packageText(order.package_hours, null) }, { label: "上车地点", text: pickupAddress }, ...(order.dropoff !== null ? [{ label: "下车地点", text: dropoffAddress }] : [])];
-  const airport = placeName(names);
-  return order.direction === "pickup" ? [{ label: "接机", text: `${airport} → ${dropoffAddress}` }] : [{ label: "送机", text: `${pickupAddress} → ${airport}` }];
+  if (order.category === "point_to_point") return [{ label: orderSectionsCopy("routePointToPoint", lang), text: `${pickupAddress} → ${dropoffAddress}` }];
+  if (order.category === "charter") {
+    return [
+      { label: orderSectionsCopy("routeCharter", lang), text: order.package_hours === null ? "—" : packageText(order.package_hours, null, lang) },
+      { label: orderSectionsCopy("routePickupPlace", lang), text: pickupAddress },
+      ...(order.dropoff !== null ? [{ label: orderSectionsCopy("routeDropoffPlace", lang), text: dropoffAddress }] : []),
+    ];
+  }
+  const airport = placeName(names, lang);
+  return order.direction === "pickup" ? [{ label: orderSectionsCopy("routeAirportPickup", lang), text: `${airport} → ${dropoffAddress}` }] : [{ label: orderSectionsCopy("routeAirportDropoff", lang), text: `${pickupAddress} → ${airport}` }];
 }
 
 export function TripSection({ order, names, breakdown = null, guide = [] }: { order: SiteOrder; names: SiteOrderNames; breakdown?: SitePriceBreakdownItem[] | null; guide?: readonly MeetingGuideEntry[] }) {
-  const meetingLines = meetingGuideLines(guide, "meeting_point");
-  const pickupLines = meetingGuideLines(guide, "pickup_point");
-  const group = names.vehicle_group === null ? null : displayName(names.vehicle_group.name);
+  const lang = useGuestLang();
+  const meetingLines = meetingGuideLines(guide, "meeting_point", lang);
+  const pickupLines = meetingGuideLines(guide, "pickup_point", lang);
+  const group = names.vehicle_group === null ? null : displayName(names.vehicle_group.name, lang);
   // M8-13（规范 site-booking-v2.md 10.2、10.3）：订单上锁定的「含区域加价」「公里数」；旧单没有这些数，显示不变
-  const kmNote = siteDistanceNote(order.distance);
+  const kmNote = siteDistanceNote(order.distance, lang);
+  const basisNote = sitePriceBasisNote(order, lang);
+  const feeNote = orderFeeNote(order, lang);
+  const itinerary = orderItineraryText(order.itinerary, lang);
+  const cityName = names.city === null ? null : displayName(names.city.name, lang).text;
+  const serviceTime = guestLocalText(order.service_local, order.timezone, new Date(), lang);
   const forOther = order.rider != null && order.rider.name !== null;
   return (
-    <Section id="site-trip-title" title="行程">
+    <Section id="site-trip-title" title={orderSectionsCopy("tripTitle", lang)}>
       <dl className="site-facts">
-        {routeFacts(order, names).map((fact) => (
+        {routeFacts(order, names, lang).map((fact) => (
           <Fact key={fact.label} label={fact.label}>
             {fact.text}
           </Fact>
         ))}
         {/* 包车经停点（M9W-03）：上车 → 经停 1…N（停留）→ 下车；没有经停点的单不出这一项 */}
         {order.waypoints != null && order.waypoints.length > 0 && (
-          <Fact label="经停点">
-            <TripStops rows={orderStopRows(order) ?? []} label="包车行程" />
-            {orderItineraryText(order.itinerary) !== null && <span className="trip-stops__summary">{orderItineraryText(order.itinerary)}</span>}
+          <Fact label={orderSectionsCopy("stops", lang)}>
+            <TripStops rows={orderStopRows(order, lang) ?? []} label={orderSectionsCopy("charterTrip", lang)} />
+            {itinerary !== null && <span className="trip-stops__summary">{itinerary}</span>}
           </Fact>
         )}
-        <Fact label={serviceTimeLabels(order.category, order.direction).fact}>
-          {guestLocalText(order.service_local, order.timezone, new Date())}（{names.city === null ? "" : displayName(names.city.name).text}当地时间）
-        </Fact>
-        {order.flight_no !== null && <Fact label="航班号">{order.flight_no}</Fact>}
+        <Fact label={serviceTimeLabels(order.category, order.direction, lang).fact}>{cityName === null ? orderSectionsCopy("serviceLocal", lang, { time: serviceTime }) : orderSectionsCopy("serviceLocalCity", lang, { time: serviceTime, city: cityName })}</Fact>
+        {order.flight_no !== null && <Fact label={orderSectionsCopy("flightNo", lang)}>{order.flight_no}</Fact>}
         {/* 接机去哪里找司机、在哪里上车（M12-06）：订单只记到机场，多航站楼的每条写航站楼；没有的不出这一项 */}
         {meetingLines.length > 0 && (
-          <Fact label={meetingGuideCopy("meetingPoint")}>
+          <Fact label={meetingGuideCopy("meetingPoint", lang)}>
             <MeetingGuideText lines={meetingLines} />
           </Fact>
         )}
         {pickupLines.length > 0 && (
-          <Fact label={meetingGuideCopy("pickupPoint")}>
+          <Fact label={meetingGuideCopy("pickupPoint", lang)}>
             <MeetingGuideText lines={pickupLines} />
           </Fact>
         )}
-        <Fact label="车型">{group === null ? "—" : <span lang={group.lang}>{group.text}</span>}</Fact>
+        <Fact label={orderSectionsCopy("vehicle", lang)}>{group === null ? "—" : <span lang={group.lang}>{group.text}</span>}</Fact>
         {names.vehicle_group !== null && <VehicleLabelItems group={names.vehicle_group} itemClassName="site-facts__item" />}
-        <Fact label="乘客 / 行李">
-          {order.passengers} 人 / {order.luggage} 件
-        </Fact>
+        <Fact label={orderSectionsCopy("paxLuggage", lang)}>{orderSectionsCopy("paxLuggageValue", lang, { passengers: order.passengers, luggage: order.luggage })}</Fact>
         {/* 为他人预订（M8-32）：联系人是预订人，乘车人单独一项；为自己预订时联系人就是乘车人 */}
-        <Fact label={forOther ? "预订人" : "乘车人"}>{order.passenger.name}</Fact>
-        <Fact label={forOther ? "预订人手机号" : "乘车人手机号"}>{order.passenger.phone}</Fact>
-        <Fact label={forOther ? "预订人邮箱" : "乘车人邮箱"}>
+        <Fact label={orderSectionsCopy(forOther ? "booker" : "rider", lang)}>{order.passenger.name}</Fact>
+        <Fact label={orderSectionsCopy(forOther ? "bookerPhone" : "riderPhone", lang)}>{order.passenger.phone}</Fact>
+        <Fact label={orderSectionsCopy(forOther ? "bookerEmail" : "riderEmail", lang)}>
           <span className="site-break">{order.passenger.email}</span>
         </Fact>
-        {forOther && <Fact label="乘车人">{order.rider?.name}</Fact>}
-        {forOther && <Fact label="乘车人电话 / WhatsApp">{order.rider?.phone}</Fact>}
-        {order.rider?.sign_name != null && <Fact label="举牌姓名">{order.rider.sign_name}</Fact>}
-        {order.notes !== null && <Fact label="备注">{order.notes}</Fact>}
-        <Fact label="总价" total>
+        {forOther && <Fact label={orderSectionsCopy("rider", lang)}>{order.rider?.name}</Fact>}
+        {forOther && <Fact label={orderSectionsCopy("riderPhoneWhatsapp", lang)}>{order.rider?.phone}</Fact>}
+        {order.rider?.sign_name != null && <Fact label={orderSectionsCopy("signName", lang)}>{order.rider.sign_name}</Fact>}
+        {order.notes !== null && <Fact label={orderSectionsCopy("notes", lang)}>{order.notes}</Fact>}
+        <Fact label={orderSectionsCopy("total", lang)} total>
           <SitePrice text={moneyText(order.price.total)} size="lg" />
-          {sitePriceBasisNote(order) !== null && <span className="site-facts__note">{sitePriceBasisNote(order)}</span>}
+          {basisNote !== null && <span className="site-facts__note">{basisNote}</span>}
           {/* 包车按行程计价（M9W-04）：下单时那份对外价明细；各项之和对不上总价、旧单没有明细时只显示总价和提示 */}
-          {((order.waypoints != null && order.waypoints.length > 0) || breakdown !== null) && <PriceBreakdown lines={breakdown === null ? null : breakdownLines({ price: order.price, price_breakdown: breakdown }, order.package_hours)} />}
+          {((order.waypoints != null && order.waypoints.length > 0) || breakdown !== null) && <PriceBreakdown lines={breakdown === null ? null : breakdownLines({ price: order.price, price_breakdown: breakdown }, order.package_hours, lang)} />}
         </Fact>
-        {kmNote !== null && <Fact label="公里数">{kmNote}</Fact>}
-        {orderFeeNote(order) !== null && <Fact label="费用说明">{orderFeeNote(order)}</Fact>}
-        <Fact label="免费等待">{orderFreeWaitText(order)}</Fact>
-        {order.winning_tenant !== null && <Fact label="服务方">{order.winning_tenant.name}</Fact>}
+        {kmNote !== null && <Fact label={orderSectionsCopy("distance", lang)}>{kmNote}</Fact>}
+        {feeNote !== null && <Fact label={orderSectionsCopy("feeNote", lang)}>{feeNote}</Fact>}
+        <Fact label={orderSectionsCopy("freeWait", lang)}>{orderFreeWaitText(order, lang)}</Fact>
+        {order.winning_tenant !== null && <Fact label={orderSectionsCopy("operator", lang)}>{order.winning_tenant.name}</Fact>}
       </dl>
     </Section>
   );
 }
 
 export function TimelineSection({ order, timeline }: { order: SiteOrder; timeline: SiteTimelineEntry[] }) {
+  const lang = useGuestLang();
   return (
-    <Section id="site-timeline-title" title="订单进度">
+    <Section id="site-timeline-title" title={orderSectionsCopy("timelineTitle", lang)}>
       <ol className="site-timeline">
         {visibleTimeline(timeline).map((entry, index) => (
           <li key={`${entry.occurred_at}-${index}`} className="site-timeline__item">
-            <span className="site-timeline__text">{entry.to_status === "cancelled" && entry.reason !== null ? (GUEST_CANCEL_REASON_NAMES[entry.reason] ?? TIMELINE_NAMES.cancelled) : TIMELINE_NAMES[entry.to_status]}</span>
+            <span className="site-timeline__text">{entry.to_status === "cancelled" && entry.reason !== null ? (guestCancelReasonName(entry.reason, lang) ?? timelineName("cancelled", lang)) : timelineName(entry.to_status, lang)}</span>
             <time className="site-muted" dateTime={entry.occurred_at}>
-              {local(order, entry.occurred_at)}
+              {local(order, entry.occurred_at, lang)}
             </time>
           </li>
         ))}
@@ -463,18 +467,19 @@ export function TimelineSection({ order, timeline }: { order: SiteOrder; timelin
 }
 
 export function DriverSection({ order }: { order: SiteOrder }) {
+  const lang = useGuestLang();
   if (order.driver === null && order.vehicle === null) return null;
   return (
-    <Section id="site-driver-title" title="司机和车辆">
+    <Section id="site-driver-title" title={orderSectionsCopy("driverTitle", lang)}>
       <dl className="site-facts">
         {order.driver !== null && (
           <>
-            <Fact label="司机">{order.driver.name}</Fact>
-            <Fact label="司机电话">{order.driver.phone ?? "用车前 24 小时显示"}</Fact>
+            <Fact label={orderSectionsCopy("driver", lang)}>{order.driver.name}</Fact>
+            <Fact label={orderSectionsCopy("driverPhone", lang)}>{order.driver.phone ?? orderSectionsCopy("driverPhoneLater", lang)}</Fact>
           </>
         )}
         {order.vehicle !== null && (
-          <Fact label="车辆">{[order.vehicle.plate, order.vehicle.model, order.vehicle.color].filter((part) => part !== null && part !== "").join(" · ")}</Fact>
+          <Fact label={orderSectionsCopy("vehicleFact", lang)}>{[order.vehicle.plate, order.vehicle.model, order.vehicle.color].filter((part) => part !== null && part !== "").join(" · ")}</Fact>
         )}
       </dl>
     </Section>
@@ -484,6 +489,7 @@ export function DriverSection({ order }: { order: SiteOrder }) {
 // ---- 我已落地 ----
 
 export function LandingSection({ token, order, onChanged }: { token: string; order: SiteOrder; onChanged: Changed }) {
+  const lang = useGuestLang();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -497,45 +503,41 @@ export function LandingSection({ token, order, onChanged }: { token: string; ord
     try {
       const envelope = await reportSiteLanded(token);
       setConfirming(false);
-      setNotice({ kind: "success", text: "已确认落地，司机会按这个时间开始免费等待。" });
+      setNotice({ kind: "success", text: orderSectionsCopy("landedOk", lang) });
       onChanged(envelope);
     } catch (err) {
-      setNotice({ kind: "danger", text: err instanceof ApiError && err.code === "LANDING_TOO_EARLY" ? "离航班计划到达还早，落地后再点「我已落地」。" : siteFailureText(err, "确认落地") });
+      setNotice({ kind: "danger", text: err instanceof ApiError && err.code === "LANDING_TOO_EARLY" ? orderSectionsCopy("landingTooEarly", lang) : siteFailureText(err, orderSectionsCopy("actionLanded", lang), lang) });
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <Section id="site-landing-title" title="航班落地">
+    <Section id="site-landing-title" title={orderSectionsCopy("landingTitle", lang)}>
       <AlertSlot notice={notice} />
-      <p>计划到达：当地时间 {local(order, order.landing.scheduled_at)}</p>
-      {availability.kind === "reported" && (
-        <p className="site-landing__done">
-          您已确认落地：当地时间 {local(order, availability.at)}。
-        </p>
-      )}
-      {availability.kind === "unpaid" && <p className="site-muted">付款后，航班落地时可以在这里点「我已落地」。</p>}
-      {availability.kind === "too_early" && <p className="site-muted">航班落地后请点「我已落地」，司机按这个时间开始免费等待。当地时间 {local(order, availability.opensAt.toISOString())} 起可以点。</p>}
+      <p>{orderSectionsCopy("landingScheduled", lang, { time: local(order, order.landing.scheduled_at, lang) })}</p>
+      {availability.kind === "reported" && <p className="site-landing__done">{orderSectionsCopy("landingReported", lang, { time: local(order, availability.at, lang) })}</p>}
+      {availability.kind === "unpaid" && <p className="site-muted">{orderSectionsCopy("landingUnpaid", lang)}</p>}
+      {availability.kind === "too_early" && <p className="site-muted">{orderSectionsCopy("landingTooEarlyHint", lang, { time: local(order, availability.opensAt.toISOString(), lang) })}</p>}
       {availability.kind === "open" &&
         (confirming ? (
-          <div className="site-confirm" role="group" aria-label="确认已落地">
-            <p>确认您的航班已经落地？时间按现在记录，提交后不能修改。</p>
+          <div className="site-confirm" role="group" aria-label={orderSectionsCopy("confirmLanded", lang)}>
+            <p>{orderSectionsCopy("confirmLandedQuestion", lang)}</p>
             <div className="site-actions site-actions--inline">
-              <Button variant="primary" size="lg" loading={busy} loadingText="正在提交" onClick={() => void report()}>
-                确认已落地
+              <Button variant="primary" size="lg" loading={busy} loadingText={orderSectionsCopy("submitting", lang)} onClick={() => void report()}>
+                {orderSectionsCopy("confirmLanded", lang)}
               </Button>
               <Button size="lg" disabled={busy} onClick={() => setConfirming(false)}>
-                还没有
+                {orderSectionsCopy("notYet", lang)}
               </Button>
             </div>
           </div>
         ) : (
           <>
-            <p className="site-muted">落地后点一下，司机会按这个时间开始免费等待，并知道您快出来了。</p>
+            <p className="site-muted">{orderSectionsCopy("landingHint", lang)}</p>
             <div className="site-actions">
               <Button variant="primary" size="lg" block onClick={() => setConfirming(true)}>
-                我已落地
+                {orderSectionsCopy("landed", lang)}
               </Button>
             </div>
           </>
@@ -546,9 +548,8 @@ export function LandingSection({ token, order, onChanged }: { token: string; ord
 
 // ---- 事后加收 ----
 
-const DISPUTE_REASON_MISSING = "请写一下为什么有异议，如「司机没有等那么久」";
-
 function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; order: SiteOrder; charge: SiteOrder["extra_charges"][number]; onChanged: Changed }) {
+  const lang = useGuestLang();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -558,7 +559,7 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
     event.preventDefault();
     if (busy) return;
     if (reason.trim() === "") {
-      setError(DISPUTE_REASON_MISSING);
+      setError(orderSectionsCopy("disputeReasonMissing", lang));
       return;
     }
     setError(null);
@@ -566,10 +567,10 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
     try {
       const envelope = await disputeSiteExtraCharge(token, charge.id, reason.trim());
       setOpen(false);
-      setNotice({ kind: "success", text: "异议已提交，这一项先不扣款，平台审核后会通知您。" });
+      setNotice({ kind: "success", text: orderSectionsCopy("disputeSent", lang) });
       onChanged(envelope);
     } catch (err) {
-      setNotice({ kind: "danger", text: siteFailureText(err, "提交异议") });
+      setNotice({ kind: "danger", text: siteFailureText(err, orderSectionsCopy("actionDispute", lang), lang) });
     } finally {
       setBusy(false);
     }
@@ -577,19 +578,19 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
   return (
     <li className="site-charge">
       <div className="site-charge__head">
-        <span className="site-charge__name">{extraTypeName(charge.type as ExtraChargeType)}</span>
+        <span className="site-charge__name">{extraTypeName(charge.type as ExtraChargeType, lang)}</span>
         <span className="site-charge__amount">{moneyText(charge.amount)}</span>
-        <StatusBadge {...GUEST_EXTRA_STATUS_BADGES[charge.status]} />
+        <StatusBadge {...guestExtraStatusBadge(charge.status, lang)} />
       </div>
       {charge.description !== null && <p>{charge.description}</p>}
-      {charge.dispute_open && <p className="site-muted">如果有异议，请在当地时间 {local(order, charge.dispute_until)} 前提出；没有异议到时会从下单时保存的银行卡扣款。</p>}
+      {charge.dispute_open && <p className="site-muted">{orderSectionsCopy("disputeDeadline", lang, { time: local(order, charge.dispute_until, lang) })}</p>}
       <AlertSlot notice={notice} />
       {charge.dispute_open &&
         (open ? (
           <form className="site-form" noValidate onSubmit={(event) => void submit(event)}>
             <div className="field">
               <label className="field__label" htmlFor={`site-dispute-${charge.id}`}>
-                异议的理由
+                {orderSectionsCopy("disputeReason", lang)}
               </label>
               <textarea
                 id={`site-dispute-${charge.id}`}
@@ -603,7 +604,7 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
                 onChange={(event) => {
                   setReason(event.target.value);
                   // 出错后实时重新校验（2.3）
-                  if (error !== null) setError(event.target.value.trim() === "" ? DISPUTE_REASON_MISSING : null);
+                  if (error !== null) setError(event.target.value.trim() === "" ? orderSectionsCopy("disputeReasonMissing", lang) : null);
                 }}
               />
               {error !== null && (
@@ -613,21 +614,21 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
                 </p>
               )}
               <p className="field__hint" id={`site-dispute-${charge.id}-hint`}>
-                写清楚哪里不对，平台审核时会看。
+                {orderSectionsCopy("disputeHint", lang)}
               </p>
             </div>
             <div className="site-actions site-actions--inline">
-              <Button type="submit" variant="primary" size="lg" loading={busy} loadingText="正在提交">
-                提交异议
+              <Button type="submit" variant="primary" size="lg" loading={busy} loadingText={orderSectionsCopy("submitting", lang)}>
+                {orderSectionsCopy("submitDispute", lang)}
               </Button>
               <Button size="lg" disabled={busy} onClick={() => setOpen(false)}>
-                取消
+                {orderSectionsCopy("cancel", lang)}
               </Button>
             </div>
           </form>
         ) : (
           <Button size="lg" onClick={() => setOpen(true)}>
-            提异议
+            {orderSectionsCopy("raiseDispute", lang)}
           </Button>
         ))}
     </li>
@@ -635,10 +636,11 @@ function ExtraChargeItem({ token, order, charge, onChanged }: { token: string; o
 }
 
 export function ExtraChargesSection({ token, order, onChanged }: { token: string; order: SiteOrder; onChanged: Changed }) {
+  const lang = useGuestLang();
   if (order.extra_charges.length === 0) return null;
   return (
-    <Section id="site-charges-title" title="服务后的费用">
-      <p className="site-muted">服务结束后，司机报了下面的费用（附凭证）。提交后 48 小时内可以提异议；有异议的先不扣款，由平台审核。</p>
+    <Section id="site-charges-title" title={orderSectionsCopy("chargesTitle", lang)}>
+      <p className="site-muted">{orderSectionsCopy("chargesIntro", lang)}</p>
       <ul className="site-charges">
         {order.extra_charges.map((charge) => (
           <ExtraChargeItem key={charge.id} token={token} order={order} charge={charge} onChanged={onChanged} />
@@ -706,7 +708,7 @@ function quotedOf(order: SiteOrder): { free_wait_minutes: number | null } | null
 const dispatched = (order: SiteOrder): boolean => !(order.status === "pending_payment" || order.status === "confirmed") || order.driver !== null;
 
 /** 只给改了的字段（ADR 0029：只给要改的）。比较前按后端同样的规则规范化：后端认为没改的，这里也不提交。 */
-export function changeRequestOf(order: SiteOrder, form: ChangeForm): SiteChangeRequest | { error: string } {
+export function changeRequestOf(order: SiteOrder, form: ChangeForm, lang: GuestLang = "zh"): SiteChangeRequest | { error: string } {
   const before = formOf(order);
   const body: SiteChangeRequest = {};
   if (passengerKey(form) !== passengerKey(before)) body.passenger = { name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim() };
@@ -715,25 +717,25 @@ export function changeRequestOf(order: SiteOrder, form: ChangeForm): SiteChangeR
   if (flightArrival(order) && form.flightNo.trim() !== "" && form.flightKind !== "" && form.flightKind !== before.flightKind) body.flight_kind = form.flightKind;
   const ends = orderAddressEnds(order);
   if (ends.includes("pickup") && form.pickupAddress.trim() !== before.pickupAddress) {
-    if (form.pickupAddress.trim() === "") return { error: "上车地址不能为空" };
+    if (form.pickupAddress.trim() === "") return { error: orderSectionsCopy("errPickupEmpty", lang) };
     body.pickup_address = form.pickupAddress.trim();
   }
   if (ends.includes("dropoff") && form.dropoffAddress.trim() !== before.dropoffAddress) {
-    if (form.dropoffAddress.trim() === "") return { error: "下车地址不能为空" };
+    if (form.dropoffAddress.trim() === "") return { error: orderSectionsCopy("errDropoffEmpty", lang) };
     body.dropoff_address = form.dropoffAddress.trim();
   }
   if (form.notes.trim() !== before.notes) body.notes = form.notes.trim() === "" ? null : form.notes.trim();
   if (form.passengers !== before.passengers) {
-    if (!/^\d+$/.test(form.passengers) || Number(form.passengers) < 1) return { error: "人数填 1 以上的整数" };
+    if (!/^\d+$/.test(form.passengers) || Number(form.passengers) < 1) return { error: orderSectionsCopy("errPassengers", lang) };
     body.passengers = Number(form.passengers);
   }
   if (form.luggage !== before.luggage) {
-    if (!/^\d+$/.test(form.luggage)) return { error: "行李填 0 以上的整数" };
+    if (!/^\d+$/.test(form.luggage)) return { error: orderSectionsCopy("errLuggage", lang) };
     body.luggage = Number(form.luggage);
   }
   if (form.date !== before.date || form.time !== before.time) {
     const at = localDateTimeToInstant(`${form.date}T${form.time}`, order.timezone);
-    if (at === null) return { error: "用车日期和时间写得不对" };
+    if (at === null) return { error: orderSectionsCopy("errDateTime", lang) };
     body.service_time = at.toISOString();
   }
   return body;
@@ -749,31 +751,32 @@ export type ChangeErrors = Partial<Record<ChangeField, string>>;
  * 修改订单的字段级校验（F12，同 2.3 的规则）：只查客人改过的字段——没改的照原样，不因为旧数据挡住别的修改。
  * 说法和下单页、询价页一致。
  */
-export function validateChange(order: SiteOrder, form: ChangeForm, now: Date): ChangeErrors {
+export function validateChange(order: SiteOrder, form: ChangeForm, now: Date, lang: GuestLang = "zh"): ChangeErrors {
+  const copy = (key: OrderSectionsTextKey): string => orderSectionsCopy(key, lang);
   const before = formOf(order);
   const arrival = order.category === "airport_transfer" && order.direction === "pickup";
   const changed = (field: keyof ChangeForm): boolean => form[field] !== before[field];
   const errors: ChangeErrors = {};
-  if (changed("name") && form.name.trim() === "") errors.name = "请填写乘车人姓名";
-  if (changed("phone") && !isInternationalPhone(form.phone.trim())) errors.phone = "请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000";
-  if (changed("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "请填写正确的邮箱，如 name@example.com";
+  if (changed("name") && form.name.trim() === "") errors.name = copy("errName");
+  if (changed("phone") && !isInternationalPhone(form.phone.trim())) errors.phone = copy("errPhone");
+  if (changed("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = copy("errEmail");
   if (takesFlight(order) && changed("flightNo")) {
-    if (arrival && form.flightNo.trim() === "") errors.flightNo = "接机要填航班号，司机按航班落地时间等候";
-    else if (form.flightNo.trim() !== "" && !isFlightNo(form.flightNo)) errors.flightNo = "航班号的格式不对，如 NH211、MU523";
+    if (arrival && form.flightNo.trim() === "") errors.flightNo = copy("errFlightRequired");
+    else if (form.flightNo.trim() !== "" && !isFlightNo(form.flightNo)) errors.flightNo = copy("errFlightFormat");
   }
   // 只查这一单有的地址（接送机是机场之外的那一端，点对点两端，包车上车点和下车点——旧单没有下车点）
   for (const end of orderAddressEnds(order)) {
     const field = ADDRESS_FIELDS[end];
-    if (changed(field) && form[field].trim() === "") errors[field] = end === "pickup" ? "请填写上车的地址或酒店名" : "请填写下车的地址或酒店名";
+    if (changed(field) && form[field].trim() === "") errors[field] = copy(end === "pickup" ? "errPickupAddress" : "errDropoffAddress");
   }
-  if (changed("passengers") && (!/^\d+$/.test(form.passengers.trim()) || Number(form.passengers) < 1)) errors.passengers = "人数填 1 以上的整数";
-  if (changed("luggage") && !/^\d+$/.test(form.luggage.trim())) errors.luggage = "行李填 0 以上的整数";
+  if (changed("passengers") && (!/^\d+$/.test(form.passengers.trim()) || Number(form.passengers) < 1)) errors.passengers = copy("errPassengers");
+  if (changed("luggage") && !/^\d+$/.test(form.luggage.trim())) errors.luggage = copy("errLuggage");
   if (changed("date") || changed("time")) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date)) errors.date = "请选择日期";
-    if (!/^\d{2}:\d{2}$/.test(form.time)) errors.time = "请选择时间";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date)) errors.date = copy("errDate");
+    if (!/^\d{2}:\d{2}$/.test(form.time)) errors.time = copy("errTime");
     else if (errors.date === undefined) {
-      if (localDateTimeToInstant(`${form.date}T${form.time}`, order.timezone) === null) errors.time = "这个时间在当地不存在（夏令时调整），请换一个时间";
-      else if (`${form.date}T${form.time}` <= localDateTimeIn(order.timezone, now)) errors.time = "这个时间已经过了，请选一个以后的时间";
+      if (localDateTimeToInstant(`${form.date}T${form.time}`, order.timezone) === null) errors.time = copy("errTimeMissing");
+      else if (`${form.date}T${form.time}` <= localDateTimeIn(order.timezone, now)) errors.time = copy("errTimePassed");
     }
   }
   return errors;
@@ -799,29 +802,29 @@ const TERSE_SERVER_MESSAGES: ReadonlySet<string> = new Set(["必填", "太长了
 
 /**
  * 后端的字段错误换成客人能看懂、写清正确写法的说法（2.3）：按字段和 reason 给；后端给的已经是完整说法（如电话、航班号的格式）时照用。
+ * 日文、英文不显示后端的中文说明（ADR 0113 第四节），只按 reason 给，对不上的说这一项没通过检查。
  */
-export function guestChangeIssueText(field: ChangeField, issue: { reason?: string; message?: string }): string {
+export function guestChangeIssueText(field: ChangeField, issue: { reason?: string; message?: string }, lang: GuestLang = "zh"): string {
   const message = issue.message ?? "";
-  if (message !== "" && !TERSE_SERVER_MESSAGES.has(message)) return message;
-  const address = (place: string) => ({ REQUIRED: `请填写${place}的地址或酒店名`, TOO_LONG: `地址太长了，最多 ${ORDER_FIELD_LIMITS.addressMax} 个字，写酒店名或主要地址就可以` });
+  if (lang === "zh" && message !== "" && !TERSE_SERVER_MESSAGES.has(message)) return message;
+  const copy = (key: OrderSectionsTextKey, params: Readonly<Record<string, string | number>> = {}): string => orderSectionsCopy(key, lang, params);
+  const address = (required: OrderSectionsTextKey) => ({ REQUIRED: copy(required), TOO_LONG: copy("errAddressTooLong", { max: ORDER_FIELD_LIMITS.addressMax }) });
   const byReason: Partial<Record<ChangeField, Partial<Record<string, string>>>> = {
-    name: { REQUIRED: "请填写乘车人姓名", TOO_LONG: `姓名太长了，最多 ${ORDER_FIELD_LIMITS.nameMax} 个字` },
-    phone: { REQUIRED: "请填写带国家码的手机号，如 +81 90-1234-5678", INVALID_FORMAT: "请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000" },
-    email: { REQUIRED: "请填写邮箱，如 name@example.com", INVALID_FORMAT: "请填写正确的邮箱，如 name@example.com", TOO_LONG: `邮箱太长了，最多 ${ORDER_FIELD_LIMITS.emailMax} 个字符` },
-    flightNo: { REQUIRED: "接机要填航班号，司机按航班落地时间等候", INVALID_FORMAT: "航班号的格式不对，如 NH211、MU523" },
-    pickupAddress: address("上车"),
-    dropoffAddress: address("下车"),
-    time: { REQUIRED: "请选择时间", INVALID_FORMAT: "用车日期和时间写得不对，请重新选择" },
-    passengers: { REQUIRED: "请填写人数", INVALID_FORMAT: "人数填 1 以上的整数" },
-    luggage: { INVALID_FORMAT: "行李填 0 以上的整数" },
-    notes: { TOO_LONG: `备注太长了，最多 ${ORDER_FIELD_LIMITS.notesMax} 个字，请删短一些` },
+    name: { REQUIRED: copy("errName"), TOO_LONG: copy("errNameTooLong", { max: ORDER_FIELD_LIMITS.nameMax }) },
+    phone: { REQUIRED: copy("errPhoneRequired"), INVALID_FORMAT: copy("errPhone") },
+    email: { REQUIRED: copy("errEmailRequired"), INVALID_FORMAT: copy("errEmail"), TOO_LONG: copy("errEmailTooLong", { max: ORDER_FIELD_LIMITS.emailMax }) },
+    flightNo: { REQUIRED: copy("errFlightRequired"), INVALID_FORMAT: copy("errFlightFormat") },
+    pickupAddress: address("errPickupAddress"),
+    dropoffAddress: address("errDropoffAddress"),
+    time: { REQUIRED: copy("errTime"), INVALID_FORMAT: copy("errTimeInvalid") },
+    passengers: { REQUIRED: copy("errPassengersRequired"), INVALID_FORMAT: copy("errPassengers") },
+    luggage: { INVALID_FORMAT: copy("errLuggage") },
+    notes: { TOO_LONG: copy("errNotesTooLong", { max: ORDER_FIELD_LIMITS.notesMax }) },
   };
   const text = issue.reason === undefined ? undefined : byReason[field]?.[issue.reason];
   if (text !== undefined) return text;
-  return `${CHANGE_FIELD_LABELS[field]}没有通过检查，请检查后再提交`;
+  return copy("errFieldGeneric", { field: copy(`label.${field}`) });
 }
-
-const CHANGE_FIELD_LABELS: Readonly<Record<ChangeField, string>> = { name: "姓名", phone: "手机号", email: "邮箱", flightNo: "航班号", flightKind: "航班类型", pickupAddress: "上车地址", dropoffAddress: "下车地址", date: "日期", time: "时间", passengers: "人数", luggage: "行李", notes: "备注" };
 
 /** 客人改了表单里的哪些项，各自对应哪个字段的后端错误要清掉（改日期也清掉标在时间下的用车时间错误）。 */
 const CLEARS: Readonly<Record<keyof ChangeForm, readonly ChangeField[]>> = {
@@ -839,9 +842,8 @@ const CLEARS: Readonly<Record<keyof ChangeForm, readonly ChangeField[]>> = {
   time: ["time"],
 };
 
-const FORM_INCOMPLETE = "有几项没有填好，请看标红的地方。";
-
 export function ChangeSection({ token, order, onChanged }: { token: string; order: SiteOrder; onChanged: Changed }) {
+  const lang = useGuestLang();
   const [form, setForm] = useState<ChangeForm | null>(null);
   const [errors, setErrors] = useState<ChangeErrors>({});
   // 后端标在字段下的错误：客人改了那一项才清掉，改别的项不动（前端校验管不到后端的判断，如邮箱域名不存在）
@@ -858,13 +860,13 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
   if (!CHANGEABLE.has(order.status) && shown.length === 0) return null;
   const transfer = order.category === "airport_transfer";
   const arrival = transfer && order.direction === "pickup";
-  const labels = serviceTimeLabels(order.category, order.direction);
+  const labels = serviceTimeLabels(order.category, order.direction, lang);
   const set = (changes: Partial<ChangeForm>): void => {
     if (form === null) return;
     const next = { ...form, ...changes };
     setForm(next);
     // 提交过一次以后，改一项就重新校验（2.3「出错后该字段实时重新校验」）
-    if (attempted) setErrors(validateChange(order, next, new Date()));
+    if (attempted) setErrors(validateChange(order, next, new Date(), lang));
     const cleared = (Object.keys(changes) as (keyof ChangeForm)[]).flatMap((key) => CLEARS[key]);
     setServerErrors((current) => Object.fromEntries(Object.entries(current).filter(([field]) => !cleared.includes(field as ChangeField))));
   };
@@ -883,21 +885,21 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
   const submit = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     if (form === null || busy) return;
-    const found = validateChange(order, form, new Date());
+    const found = validateChange(order, form, new Date(), lang);
     setAttempted(true);
     setErrors(found);
     setServerErrors({});
     if (Object.keys(found).length > 0) {
-      setNotice({ kind: "danger", text: FORM_INCOMPLETE });
+      setNotice({ kind: "danger", text: orderSectionsCopy("formIncomplete", lang) });
       return;
     }
-    const body = changeRequestOf(order, form);
+    const body = changeRequestOf(order, form, lang);
     if ("error" in body) {
       setNotice({ kind: "danger", text: body.error });
       return;
     }
     if (Object.keys(body).length === 0) {
-      setNotice({ kind: "info", text: "没有改动。" });
+      setNotice({ kind: "info", text: orderSectionsCopy("noChange", lang) });
       return;
     }
     setBusy(true);
@@ -909,49 +911,47 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
       setForm(null);
       setNotice({
         kind: status === "applied" ? "success" : "info",
-        text: status === "applied" ? "已修改。" : status === "pending_confirmation" ? `修改已提交，等服务方确认。确认之前原预约仍然有效，结果会发邮件告诉您，也会显示在这里。${contactChanged ? "姓名、电话、邮箱、备注的修改已直接生效。" : ""}` : "正在补收差价，稍后查看结果。",
+        text: orderSectionsCopy(status === "applied" ? "changeApplied" : status === "pending_confirmation" ? (contactChanged ? "changePendingContact" : "changePending") : "changeCharging", lang),
       });
       onChanged(result);
     } catch (err) {
-      if (err instanceof ApiError && err.code === "NO_CHANGE") setNotice({ kind: "info", text: "没有改动。" });
-      else if (err instanceof ApiError && err.code === "VERSION_CONFLICT") setNotice({ kind: "warning", text: "订单刚刚有了变化，请刷新页面后再改一次。" });
-      else if (err instanceof ApiError && err.code === "CHANGE_IN_PROGRESS") setNotice({ kind: "warning", text: "上一次的修改还在等服务方确认。姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改，其他内容要等这次有结果。" });
+      if (err instanceof ApiError && err.code === "NO_CHANGE") setNotice({ kind: "info", text: orderSectionsCopy("noChange", lang) });
+      else if (err instanceof ApiError && err.code === "VERSION_CONFLICT") setNotice({ kind: "warning", text: orderSectionsCopy("versionConflict", lang) });
+      else if (err instanceof ApiError && err.code === "CHANGE_IN_PROGRESS") setNotice({ kind: "warning", text: orderSectionsCopy("changeInProgress", lang) });
       else if (err instanceof ApiError && err.code === "VALIDATION_FAILED") {
         const mapped: ChangeErrors = {};
         if (err.details["reason"] === "SERVICE_TIME_PASSED") {
           // 提交途中用车时间刚好过去（后端 422）
-          mapped.time = "这个时间已经过了，请选一个以后的时间";
+          mapped.time = orderSectionsCopy("errTimePassed", lang);
         } else {
           const issues = Array.isArray(err.details["issues"]) ? (err.details["issues"] as { path?: string; reason?: string; message?: string }[]) : [];
           for (const issue of issues) {
             const field = CHANGE_SERVER_PATHS[issue.path ?? ""];
-            if (field !== undefined) mapped[field] = guestChangeIssueText(field, issue);
+            if (field !== undefined) mapped[field] = guestChangeIssueText(field, issue, lang);
           }
         }
         setServerErrors(mapped);
-        setNotice({ kind: "danger", text: Object.keys(mapped).length > 0 ? "有几项没有通过检查，请看标红的地方。" : "提交的内容不符合要求，请检查后重试。" });
-      } else if (err instanceof ApiError && err.code === "CHANGE_PAYMENT_DECLINED") setNotice({ kind: "danger", text: "改期后价格变高，补差价没有扣款成功，订单没有修改。可以换一个时间，或取消后重新预订。" });
-      else setNotice({ kind: "danger", text: siteFailureText(err, "修改订单") });
+        setNotice({ kind: "danger", text: orderSectionsCopy(Object.keys(mapped).length > 0 ? "serverFieldsFailed" : "serverRejected", lang) });
+      } else if (err instanceof ApiError && err.code === "CHANGE_PAYMENT_DECLINED") setNotice({ kind: "danger", text: orderSectionsCopy("changeDeclined", lang) });
+      else setNotice({ kind: "danger", text: siteFailureText(err, orderSectionsCopy("actionChange", lang), lang) });
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <Section id="site-change-title" title="修改订单">
+    <Section id="site-change-title" title={orderSectionsCopy("changeTitle", lang)}>
       <AlertSlot notice={notice} />
-      {pendingChange && <Alert kind="warning">修改待确认：服务方确认之前，原预约仍然有效，用车时间和其他内容都不变。姓名、电话、邮箱随时可以改，备注在免费取消期内可以改，其他内容要等这次有结果。</Alert>}
-      {!pendingChange && lastDeclined && <Alert kind="info">{order.free_cancel_available ? "您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以在下面免费取消。" : (CANCELLABLE_STATUSES as readonly string[]).includes(order.status) ? "您的修改没有通过，原预约不变，补过的差价会原路退回。如果不想继续用车，可以按取消政策在下面取消。" : "您的修改没有通过，原预约不变，补过的差价会原路退回。"}</Alert>}
+      {pendingChange && <Alert kind="warning">{orderSectionsCopy("pendingChangeAlert", lang)}</Alert>}
+      {!pendingChange && lastDeclined && <Alert kind="info">{orderSectionsCopy(order.free_cancel_available ? "declinedFreeCancel" : (CANCELLABLE_STATUSES as readonly string[]).includes(order.status) ? "declinedPolicyCancel" : "declinedPlain", lang)}</Alert>}
       {shown.length > 0 && (
         <ul className="site-changes">
           {shown.map((change) => (
             <li key={change.id} className="site-changes__item">
-              <span>{change.fields.map((field) => CHANGE_FIELD_NAMES[field] ?? field).join("、")}</span>
-              <StatusBadge {...GUEST_CHANGE_STATUS_BADGES[change.status]} />
+              <span>{change.fields.map((field) => changeFieldName(field, lang)).join(orderSectionsCopy("fieldSeparator", lang))}</span>
+              <StatusBadge {...guestChangeStatusBadge(change.status, lang)} />
               {change.price_difference !== null && change.price_difference.kind !== "none" && (
-                <span className="site-muted">
-                  {change.price_difference.kind === "charge" ? "补收" : "退还"} {moneyText(change.price_difference.amount)}
-                </span>
+                <span className="site-muted">{orderSectionsCopy(change.price_difference.kind === "charge" ? "priceCharge" : "priceRefund", lang, { amount: moneyText(change.price_difference.amount) })}</span>
               )}
             </li>
           ))}
@@ -960,17 +960,17 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
       {CHANGEABLE.has(order.status) &&
         (form === null ? (
           <>
-            <p className="site-muted">{takesFlight(order) ? "乘车人、航班号随时可以改" : "乘车人随时可以改"}；地址、备注、人数行李和用车时间在免费取消期内可以改，改时间会按新时间重新计价（多退少补）。换车型请取消后重新预订。</p>
+            <p className="site-muted">{orderSectionsCopy(takesFlight(order) ? "changeIntroFlight" : "changeIntro", lang)}</p>
             <Button size="lg" onClick={openForm}>
-              修改订单
+              {orderSectionsCopy("openChange", lang)}
             </Button>
           </>
         ) : (
           <form className="site-form" noValidate onSubmit={(event) => void submit(event)}>
-            <TextField label="乘车人姓名" size="lg" required autoComplete="name" maxLength={ORDER_FIELD_LIMITS.nameMax} value={form.name} errors={fieldErrors("name")} onChange={(event) => set({ name: event.target.value })} />
-            <TextField label="手机号（含国家码）" size="lg" required type="tel" inputMode="tel" autoComplete="tel" hint="以 + 和国家码开头，如 +81 90-1234-5678" value={form.phone} errors={fieldErrors("phone")} onChange={(event) => set({ phone: event.target.value })} />
-            <TextField label="邮箱" size="lg" required type="email" inputMode="email" autoCapitalize="none" spellCheck={false} autoComplete="email" value={form.email} errors={fieldErrors("email")} onChange={(event) => set({ email: event.target.value })} />
-            {takesFlight(order) && <TextField label={arrival ? "航班号" : "航班号（选填）"} size="lg" required={arrival} autoCapitalize="characters" hint={p2pArrival(order) ? FREE_WAIT_TEXTS.p2pFlightHint : "如 NH211"} value={form.flightNo} errors={fieldErrors("flightNo")} onChange={(event) => set({ flightNo: event.target.value })} />}
+            <TextField label={orderSectionsCopy("riderName", lang)} size="lg" required autoComplete="name" maxLength={ORDER_FIELD_LIMITS.nameMax} value={form.name} errors={fieldErrors("name")} onChange={(event) => set({ name: event.target.value })} />
+            <TextField label={orderSectionsCopy("phoneLabel", lang)} size="lg" required type="tel" inputMode="tel" autoComplete="tel" hint={orderSectionsCopy("phoneHint", lang)} value={form.phone} errors={fieldErrors("phone")} onChange={(event) => set({ phone: event.target.value })} />
+            <TextField label={orderSectionsCopy("emailLabel", lang)} size="lg" required type="email" inputMode="email" autoCapitalize="none" spellCheck={false} autoComplete="email" value={form.email} errors={fieldErrors("email")} onChange={(event) => set({ email: event.target.value })} />
+            {takesFlight(order) && <TextField label={orderSectionsCopy(arrival ? "flightLabel" : "flightOptional", lang)} size="lg" required={arrival} autoCapitalize="characters" hint={orderSectionsCopy(p2pArrival(order) ? "p2pFlightHint" : "flightHint", lang)} value={form.flightNo} errors={fieldErrors("flightNo")} onChange={(event) => set({ flightNo: event.target.value })} />}
             {flightArrival(order) && form.flightNo.trim() !== "" && (
               <FlightKindField
                 name="change-flight-kind"
@@ -978,7 +978,7 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
                 quoted={quotedOf(order)}
                 errors={fieldErrors("flightKind")}
                 onChange={(flightKind) => set({ flightKind })}
-                {...(dispatched(order) ? { hint: FREE_WAIT_TEXTS.flightKindDispatched } : {})}
+                {...(dispatched(order) ? { hint: orderSectionsCopy("flightKindDispatched", lang) } : {})}
               />
             )}
             {orderAddressEnds(order).map((end) => {
@@ -986,7 +986,7 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
               return (
                 <TextField
                   key={end}
-                  label={ADDRESS_LABELS[end]}
+                  label={addressLabel(end, lang)}
                   size="lg"
                   required
                   maxLength={ORDER_FIELD_LIMITS.addressMax}
@@ -1001,12 +1001,12 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
               <TextField label={labels.time} size="lg" type="time" required value={form.time} errors={fieldErrors("time")} onChange={(event) => set({ time: event.target.value })} />
             </div>
             <div className="site-form__row">
-              <TextField label="人数" size="lg" type="number" inputMode="numeric" min={1} required value={form.passengers} errors={fieldErrors("passengers")} onChange={(event) => set({ passengers: event.target.value })} />
-              <TextField label="行李（件）" size="lg" type="number" inputMode="numeric" min={0} value={form.luggage} errors={fieldErrors("luggage")} onChange={(event) => set({ luggage: event.target.value })} />
+              <TextField label={orderSectionsCopy("passengersLabel", lang)} size="lg" type="number" inputMode="numeric" min={1} required value={form.passengers} errors={fieldErrors("passengers")} onChange={(event) => set({ passengers: event.target.value })} />
+              <TextField label={orderSectionsCopy("luggageLabel", lang)} size="lg" type="number" inputMode="numeric" min={0} value={form.luggage} errors={fieldErrors("luggage")} onChange={(event) => set({ luggage: event.target.value })} />
             </div>
             <div className="field">
               <label className="field__label" htmlFor="site-change-notes">
-                备注（选填）
+                {orderSectionsCopy("notesLabel", lang)}
               </label>
               <textarea
                 id="site-change-notes"
@@ -1025,12 +1025,12 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
                 </p>
               ))}
               <p className="field__hint" id="site-change-notes-hint">
-                最多 {ORDER_FIELD_LIMITS.notesMax} 字
+                {orderSectionsCopy("notesMax", lang, { max: ORDER_FIELD_LIMITS.notesMax })}
               </p>
             </div>
             <div className="site-actions site-actions--inline">
-              <Button type="submit" variant="primary" size="lg" loading={busy} loadingText="正在提交">
-                提交修改
+              <Button type="submit" variant="primary" size="lg" loading={busy} loadingText={orderSectionsCopy("submitting", lang)}>
+                {orderSectionsCopy("submitChange", lang)}
               </Button>
               <Button
                 size="lg"
@@ -1042,7 +1042,7 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
                   setNotice(null);
                 }}
               >
-                不改了
+                {orderSectionsCopy("keepUnchanged", lang)}
               </Button>
             </div>
           </form>
@@ -1056,18 +1056,26 @@ export function ChangeSection({ token, order, onChanged }: { token: string; orde
 /** 能取消的状态：待付款的也能取消（不收费）。 */
 const CANCELLABLE = new Set<SiteOrder["status"]>(["pending_payment", ...CHANGEABLE]);
 
-function feeLine(fee: SiteCancelFee): string {
-  if (fee.stage === "unpaid") return "订单还没有付款，取消不收任何费用。";
+function feeLine(fee: SiteCancelFee, lang: GuestLang): string {
+  if (fee.stage === "unpaid") return orderSectionsCopy("feeUnpaid", lang);
   if (fee.fee === undefined || fee.refund === undefined) return "";
-  if (fee.fee_bp === 0) return `按取消政策，现在取消免费，全额退还 ${moneyText(fee.refund)}，原路退回银行卡。`;
+  if (fee.fee_bp === 0) return orderSectionsCopy("feeFree", lang, { refund: moneyText(fee.refund) });
   // 扣全额时不写「退还 0 JPY」（F7）
-  if (/^0(\.0+)?$/.test(fee.refund.amount)) return `按取消政策，现在取消不退款（取消费 ${moneyText(fee.fee)}）。`;
-  return `按取消政策，现在取消扣 ${moneyText(fee.fee)}，退还 ${moneyText(fee.refund)}，原路退回银行卡。`;
+  if (/^0(\.0+)?$/.test(fee.refund.amount)) return orderSectionsCopy("feeNoRefund", lang, { fee: moneyText(fee.fee) });
+  return orderSectionsCopy("feeSome", lang, { fee: moneyText(fee.fee), refund: moneyText(fee.refund) });
 }
 
-const REFUND_STATUS_TEXT: Readonly<Record<string, string>> = { pending: "退款处理中（几天内到账）", succeeded: "已退款", failed: "退款遇到问题，平台财务会处理并联系您" };
+const REFUND_STATUSES = new Set(["pending", "succeeded", "failed"]);
+
+function refundText(cancellation: NonNullable<SiteOrder["cancellation"]>, lang: GuestLang): string {
+  const amount = moneyText(cancellation.refund);
+  const status = cancellation.refund_status;
+  if (status === null) return amount;
+  return orderSectionsCopy("refundWithStatus", lang, { amount, status: REFUND_STATUSES.has(status) ? orderSectionsCopy(`refund.${status}` as OrderSectionsTextKey, lang) : "" });
+}
 
 export function CancelSection({ token, order, onChanged }: { token: string; order: SiteOrder; onChanged: Changed }) {
+  const lang = useGuestLang();
   const [fee, setFee] = useState<{ reason: SiteCancelReason; quote: SiteCancelFee } | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -1075,12 +1083,12 @@ export function CancelSection({ token, order, onChanged }: { token: string; orde
   if (order.status === "cancelled") {
     const cancellation = order.cancellation;
     return (
-      <Section id="site-cancel-title" title="取消">
+      <Section id="site-cancel-title" title={orderSectionsCopy("cancelledTitle", lang)}>
         <AlertSlot notice={notice} />
         <dl className="site-facts">
-          <Fact label="取消原因">{GUEST_CANCEL_REASON_NAMES[order.cancel_reason ?? ""] ?? "已取消"}</Fact>
-          {cancellation !== null && cancellation.fee !== null && <Fact label="取消费">{moneyText(cancellation.fee)}</Fact>}
-          {cancellation !== null && <Fact label="退款">{`${moneyText(cancellation.refund)}${cancellation.refund_status === null ? "" : `（${REFUND_STATUS_TEXT[cancellation.refund_status] ?? ""}）`}`}</Fact>}
+          <Fact label={orderSectionsCopy("cancelReason", lang)}>{guestCancelReasonName(order.cancel_reason, lang) ?? orderSectionsCopy("cancelledFallback", lang)}</Fact>
+          {cancellation !== null && cancellation.fee !== null && <Fact label={orderSectionsCopy("cancelFee", lang)}>{moneyText(cancellation.fee)}</Fact>}
+          {cancellation !== null && <Fact label={orderSectionsCopy("refundFact", lang)}>{refundText(cancellation, lang)}</Fact>}
         </dl>
       </Section>
     );
@@ -1093,10 +1101,10 @@ export function CancelSection({ token, order, onChanged }: { token: string; orde
     setNotice(null);
     try {
       const quote = await getSiteCancelFee(token, reason);
-      if (!quote.cancellable) setNotice({ kind: "warning", text: "这张订单现在不能在网上取消了，请联系客服。" });
+      if (!quote.cancellable) setNotice({ kind: "warning", text: orderSectionsCopy("notCancellableOnline", lang) });
       else setFee({ reason, quote });
     } catch (err) {
-      setNotice({ kind: "danger", text: siteFailureText(err, "计算退款") });
+      setNotice({ kind: "danger", text: siteFailureText(err, orderSectionsCopy("actionCancelFee", lang), lang) });
     } finally {
       setBusy(false);
     }
@@ -1108,40 +1116,40 @@ export function CancelSection({ token, order, onChanged }: { token: string; orde
     try {
       const envelope = await cancelSiteOrder(token, fee.reason);
       setFee(null);
-      setNotice({ kind: "success", text: "订单已取消。" });
+      setNotice({ kind: "success", text: orderSectionsCopy("cancelDone", lang) });
       onChanged(envelope);
     } catch (err) {
-      setNotice({ kind: "danger", text: siteFailureText(err, "取消订单") });
+      setNotice({ kind: "danger", text: siteFailureText(err, orderSectionsCopy("actionCancel", lang), lang) });
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <Section id="site-cancel-title" title="取消订单">
+    <Section id="site-cancel-title" title={orderSectionsCopy("cancelTitle", lang)}>
       <AlertSlot notice={notice} />
-      {order.cancel_policy !== null && <p>取消政策：{guestCancelPolicyText(order.cancel_policy.tiers)}（按订单总价计算）。</p>}
+      {order.cancel_policy !== null && <p>{orderSectionsCopy("cancelPolicy", lang, { policy: guestCancelPolicyText(order.cancel_policy.tiers, lang) })}</p>}
       {fee === null ? (
         <div className="site-actions site-actions--inline">
-          <Button size="lg" loading={busy} loadingText="正在计算" onClick={() => void preview("GUEST_REQUEST")}>
-            取消订单
+          <Button size="lg" loading={busy} loadingText={orderSectionsCopy("calculating", lang)} onClick={() => void preview("GUEST_REQUEST")}>
+            {orderSectionsCopy("cancelOrder", lang)}
           </Button>
           {order.free_cancel_available && (
             <Button size="lg" disabled={busy} onClick={() => void preview("CHANGE_NOT_CONFIRMED")}>
-              修改没有被确认，免费取消
+              {orderSectionsCopy("freeCancelChange", lang)}
             </Button>
           )}
         </div>
       ) : (
-        <div className="site-confirm" role="group" aria-label="确认取消订单">
-          <p>{feeLine(fee.quote)}</p>
-          <p>取消后不能恢复，要用车需要重新预订。</p>
+        <div className="site-confirm" role="group" aria-label={orderSectionsCopy("confirmCancel", lang)}>
+          <p>{feeLine(fee.quote, lang)}</p>
+          <p>{orderSectionsCopy("cancelIrreversible", lang)}</p>
           <div className="site-actions site-actions--inline">
-            <Button variant="danger" size="lg" loading={busy} loadingText="正在取消" onClick={() => void cancel()}>
-              确认取消订单
+            <Button variant="danger" size="lg" loading={busy} loadingText={orderSectionsCopy("cancelling", lang)} onClick={() => void cancel()}>
+              {orderSectionsCopy("confirmCancel", lang)}
             </Button>
             <Button size="lg" disabled={busy} onClick={() => setFee(null)}>
-              不取消了
+              {orderSectionsCopy("keepOrder", lang)}
             </Button>
           </div>
         </div>
@@ -1157,16 +1165,17 @@ export function CancelSection({ token, order, onChanged }: { token: string; orde
  * 也不放不能用的链接或按钮。号码原样显示，`tel:` 链接里只留 + 和数字。
  */
 export function HelpSection({ order, phone }: { order: Pick<SiteOrder, "order_no">; phone: string | null }) {
+  const lang = useGuestLang();
   if (phone === null || phone.trim() === "") return null;
   return (
-    <Section id="site-help-title" title="需要帮助">
-      <p>对订单有疑问、找不到司机，或者要改网上改不了的内容，请打电话给客服。</p>
+    <Section id="site-help-title" title={orderSectionsCopy("helpTitle", lang)}>
+      <p>{orderSectionsCopy("helpBody", lang)}</p>
       <div className="site-actions site-actions--inline">
         <a className="button button--secondary button--lg" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
-          打电话给客服 {phone}
+          {orderSectionsCopy("callSupport", lang, { phone })}
         </a>
       </div>
-      <p className="site-muted">联系时请提供订单号 {order.order_no}。</p>
+      <p className="site-muted">{orderSectionsCopy("helpOrderNo", lang, { orderNo: order.order_no })}</p>
     </Section>
   );
 }

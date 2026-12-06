@@ -51,10 +51,10 @@ export function TripStops({ rows, label, late = {}, times = {} }: { rows: readon
   );
 }
 
-/** 订单上的经停点 → 行程的各行（上车、经停、下车的名称用订单上的地址） */
-export function orderStopRows(order: { pickup: { address: string } | null; dropoff: { address: string } | null; waypoints?: readonly { name: string; stay_minutes: number; arrive_by?: unknown }[] | null | undefined }): ScheduleRow[] | null {
+/** 订单上的经停点 → 行程的各行（上车、经停、下车的名称用订单上的地址）；客人订单页按界面语言传 `lang` */
+export function orderStopRows(order: { pickup: { address: string } | null; dropoff: { address: string } | null; waypoints?: readonly { name: string; stay_minutes: number; arrive_by?: unknown }[] | null | undefined }, lang: GuestLang = "zh"): ScheduleRow[] | null {
   if (order.waypoints === null || order.waypoints === undefined || order.waypoints.length === 0) return null;
-  return scheduleRows(order.pickup?.address ?? "—", order.dropoff === null ? null : order.dropoff.address, order.waypoints);
+  return scheduleRows(order.pickup?.address ?? "—", order.dropoff === null ? null : order.dropoff.address, order.waypoints, null, lang);
 }
 
 /** 运营、供应商订单详情「行程」卡片里的「经停点」一项（`details` 列表的一行）；没有经停点时不出 */

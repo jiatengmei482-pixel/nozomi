@@ -21,6 +21,8 @@ import {
 import type { CancelTier, OrderTodo } from "../api/order-money.ts";
 import { tidyAmountText } from "./amount-input.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
+import type { GuestLang } from "./guest-lang.ts";
+import { type OrderDisplayTextKey, orderDisplayCopy } from "./order-display-texts.ts";
 
 export const POLICY_PAGE_PATH = "/platform/cancellation-policy";
 export const PLATFORM_ORDER_LIST_PATH = "/platform/orders";
@@ -158,8 +160,9 @@ export const REFUND_STATUS_BADGES: Readonly<Record<RefundStatus, BadgeSpec>> = {
   failed: { tone: "danger", label: "失败" },
 };
 
-export function extraTypeName(type: ExtraChargeType): string {
-  return EXTRA_CHARGE_TYPE_NAMES[type];
+/** 加收类型的名字。客人订单页按界面语言（M11-04，文字在 `order-display-texts.ts`）；后台不传 `lang`，照旧用 domain 的中文名。 */
+export function extraTypeName(type: ExtraChargeType, lang: GuestLang = "zh"): string {
+  return lang === "zh" ? EXTRA_CHARGE_TYPE_NAMES[type] : orderDisplayCopy(`extraType.${type}`, lang);
 }
 
 export const REVIEW_REASON_NAMES: Readonly<Record<string, string>> = { OVER_THRESHOLD: "超过对外价 50%", NO_EVIDENCE: "没有凭证", DISPUTED: "客人提了异议" };
@@ -177,19 +180,15 @@ export function receiptTypesOffered(types: readonly ExtraChargeType[]): boolean 
   return types.some((type) => extraChargeNeedsReceipt(type));
 }
 
-/** 改单里改了的字段的名字。 */
-export const CHANGE_FIELD_NAMES: Readonly<Record<string, string>> = {
-  passenger: "乘客",
-  flight_no: "航班号",
-  flight_kind: "航班类型",
-  messaging: "即时通讯",
-  notes: "备注",
-  pickup_address: "上车点地址",
-  dropoff_address: "下车点地址",
-  service_time: "用车时间",
-  passengers: "人数",
-  luggage: "行李",
-};
+const CHANGE_FIELDS = ["passenger", "flight_no", "flight_kind", "messaging", "notes", "pickup_address", "dropoff_address", "service_time", "passengers", "luggage"] as const;
+
+/** 改单里改了的字段的名字（客人订单页按界面语言，M11-04）；不认识的字段原样返回。 */
+export function changeFieldName(field: string, lang: GuestLang = "zh"): string {
+  return (CHANGE_FIELDS as readonly string[]).includes(field) ? orderDisplayCopy(`changeField.${field}` as OrderDisplayTextKey, lang) : field;
+}
+
+/** 中文的同一份（后台、司机页） */
+export const CHANGE_FIELD_NAMES: Readonly<Record<string, string>> = Object.fromEntries(CHANGE_FIELDS.map((field) => [field, changeFieldName(field)]));
 
 /** 改单里一个字段的值写成文字（改前改后对比用）。 */
 export function changeValueText(field: string, value: unknown, timeZone: string): string {

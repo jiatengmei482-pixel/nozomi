@@ -1,16 +1,15 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2198 条：写死 1490 条，已走 key 708 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1939 条：写死 1394 条，已走 key 545 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
 ## 页面
 
-- [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
-- [预订页的表单规则里客人看到的固定文案（order-form-texts.ts）](#预订页的表单规则里客人看到的固定文案order-form-textsts)（37 条）
-- [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（74 条）
+- [官网订单页（order-display-texts.ts）](#官网订单页order-display-textsts)（88 条）
+- [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（64 条）
 - [付款组件的接入点（payment-driver.ts）](#付款组件的接入点payment-driverts)（4 条）
-- [Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）](#stripe-的付款错误--给客人看的中文payment-errorsts)（19 条）
+- [Stripe 付款出错时给客人看的话（payment-error-texts.ts）](#stripe-付款出错时给客人看的话payment-error-textsts)（19 条）
 - [运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）](#运营后台供应商平台员工各页面共用的文字和校验platform-displayts)（78 条）
 - [两个后台（portal.ts）](#两个后台portalts)（4 条）
 - [价格日历的月份、格子和选日期（price-calendar.ts）](#价格日历的月份格子和选日期price-calendarts)（7 条）
@@ -22,122 +21,107 @@
 - [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（32 条）
 - [点对点「线路价」（route-prices.ts）](#点对点线路价route-pricests)（29 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
-- [官网（site-display.ts）](#官网site-displayts)（69 条）
-- [主站外框（site-layout-texts.ts）](#主站外框site-layout-textsts)（17 条）
-- [新预订页每一步的按钮条（step-bar-texts.ts）](#新预订页每一步的按钮条step-bar-textsts)（4 条）
+- [官网（site-display.ts）](#官网site-displayts)（9 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
-- [官网行程报价页 /book/trip（trip-texts.ts）](#官网行程报价页-booktriptrip-textsts)（202 条）
-- [把一段文字写进剪贴板（use-copy-text.tsx）](#把一段文字写进剪贴板use-copy-texttsx)（5 条）
 - [主题（theme.ts）](#主题themets)（3 条）
 
-## 订单中心（order-center-display.ts）
+## 官网订单页（order-display-texts.ts）
 
-用在：供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页；运营后台 · 人工报价；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
-文件：`apps/web/src/lib/order-center-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `order-center-display.28020208` | 写死 | 已超时 | 名称 | [order-center-display.ts:105](../../apps/web/src/lib/order-center-display.ts#L105) |
-| `order-center-display.b903fc32` | 写死 | 人工处理完 | 文字 | [order-center-display.ts:107](../../apps/web/src/lib/order-center-display.ts#L107) |
-| `order-center-display.c57c361c` | 写死 | 条件已解除（系统关闭） | 文字 | [order-center-display.ts:107](../../apps/web/src/lib/order-center-display.ts#L107) |
-| `order-center-display.69a03116` | 写死 | 取消后才付到钱 | 按钮 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.6c6642a6` | 写死 | 退款失败 | 提示 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.a495df15` | 写死 | 客人拒付 | 文字 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.f2c70f03` | 写死 | 事后加收扣款失败 | 提示 | [order-center-display.ts:109](../../apps/web/src/lib/order-center-display.ts#L109) |
-| `order-center-display.2f07a42c` | 写死 | 工单赔付 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.680910d1` | 写死 | 取消 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.f9a72806` | 写死 | 改期退差价 | 文字 | [order-center-display.ts:110](../../apps/web/src/lib/order-center-display.ts#L110) |
-| `order-center-display.0b5d3512` | 写死 | 改期补差价 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.9ada6773` | 写死 | 事后加收 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.e4de012a` | 写死 | 下单付款 | 文字 | [order-center-display.ts:111](../../apps/web/src/lib/order-center-display.ts#L111) |
-| `order-center-display.4e65cb1e` | 写死 | 派车截止 | 文字 | [order-center-display.ts:124](../../apps/web/src/lib/order-center-display.ts#L124) |
-| `order-center-display.4e199186` | 写死 | 司机应到 | 文字 | [order-center-display.ts:127](../../apps/web/src/lib/order-center-display.ts#L127) |
-| `order-center-display.4f3f725c` | 写死 | 客人报告司机没到 | 文字 | [order-center-display.ts:128](../../apps/web/src/lib/order-center-display.ts#L128) |
-| `order-center-display.819859e2` | 写死 | 用车时间 | 文字 | [order-center-display.ts:132](../../apps/web/src/lib/order-center-display.ts#L132)、156 行 |
-| `order-center-display.c42a8dbd` | 写死 | 推送的事件 | 文字 | [order-center-display.ts:135](../../apps/web/src/lib/order-center-display.ts#L135) |
-| `order-center-display.af61ca4a` | 写死 | 最后一次失败 | 文字 | [order-center-display.ts:136](../../apps/web/src/lib/order-center-display.ts#L136) |
-| `order-center-display.1f342135` | 写死 | 对方的应答 | 文字 | [order-center-display.ts:137](../../apps/web/src/lib/order-center-display.ts#L137) |
-| `order-center-display.337c1aa2` | 写死 | 供应商提交 no-show | 文字 | [order-center-display.ts:140](../../apps/web/src/lib/order-center-display.ts#L140) |
-| `order-center-display.f717b8cd` | 写死 | 加收类型 | 文字 | [order-center-display.ts:143](../../apps/web/src/lib/order-center-display.ts#L143) |
-| `order-center-display.75a3f85c` | 写死 | 转人工的原因 | 文字 | [order-center-display.ts:144](../../apps/web/src/lib/order-center-display.ts#L144) |
-| `order-center-display.5afcdc28` | 写死 | 客人异议期到 | 文字 | [order-center-display.ts:145](../../apps/web/src/lib/order-center-display.ts#L145) |
-| `order-center-display.53d91f88` | 写死 | 原因 | 文字 | [order-center-display.ts:148](../../apps/web/src/lib/order-center-display.ts#L148) |
-| `order-center-display.f42e20c7` | 写死 | 退款用途 | 文字 | [order-center-display.ts:149](../../apps/web/src/lib/order-center-display.ts#L149) |
-| `order-center-display.d2510542` | 写死 | 收款 | 文字 | [order-center-display.ts:150](../../apps/web/src/lib/order-center-display.ts#L150) |
-| `order-center-display.07ba1505` | 写死 | 金额 | 文字 | [order-center-display.ts:151](../../apps/web/src/lib/order-center-display.ts#L151) |
-| `order-center-display.5dfd81ff` | 写死 | 已退 | 文字 | [order-center-display.ts:152](../../apps/web/src/lib/order-center-display.ts#L152) |
-| `order-center-display.e0c813d5` | 写死 | 救援情形 | 文字 | [order-center-display.ts:155](../../apps/web/src/lib/order-center-display.ts#L155) |
-| `order-center-display.e288667b` | 写死 | 你 | 文字 | [order-center-display.ts:165](../../apps/web/src/lib/order-center-display.ts#L165)、237 行 |
-| `order-center-display.d7ffc32a` | 写死 | （已停用的同事） | 文字 | [order-center-display.ts:166](../../apps/web/src/lib/order-center-display.ts#L166) |
-| `order-center-display.7017a51f` | 写死 | 供应商 | 文字 | [order-center-display.ts:173](../../apps/web/src/lib/order-center-display.ts#L173)、197、199、224 行 |
-| `order-center-display.76419952` | 写死 | 租户 | 文字 | [order-center-display.ts:173](../../apps/web/src/lib/order-center-display.ts#L173) |
-| `order-center-display.2f8e8a53` | 写死 | 等供应商回复 | 名称 | [order-center-display.ts:178](../../apps/web/src/lib/order-center-display.ts#L178) |
-| `order-center-display.1c34b49a` | 写死 | 系统 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、230 行 |
-| `order-center-display.206698be` | 写死 | 渠道 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、226 行 |
-| `order-center-display.8b8db200` | 写死 | 客人 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197)、228 行 |
-| `order-center-display.990d7f03` | 写死 | 客服 | 文字 | [order-center-display.ts:197](../../apps/web/src/lib/order-center-display.ts#L197) |
-| `order-center-display.571c561c` | 写死 | 平台 | 文字 | [order-center-display.ts:199](../../apps/web/src/lib/order-center-display.ts#L199)、222 行 |
-| `order-center-display.5fc5152a` | 写死 | 驳回（按未履约处理） | 名称 | [order-center-display.ts:204](../../apps/web/src/lib/order-center-display.ts#L204) |
-| `order-center-display.faaaf88b` | 写死 | 通过（客人未出现） | 名称 | [order-center-display.ts:204](../../apps/web/src/lib/order-center-display.ts#L204) |
-| `order-center-display.b1fd3f52` | 写死 | 成立 | 名称 | [order-center-display.ts:205](../../apps/web/src/lib/order-center-display.ts#L205) |
-| `order-center-display.bc304548` | 写死 | 不成立 | 名称 | [order-center-display.ts:206](../../apps/web/src/lib/order-center-display.ts#L206) |
-| `order-center-display.582c00dc` | 写死 | 已处理 | 名称 | [order-center-display.ts:207](../../apps/web/src/lib/order-center-display.ts#L207) |
-| `order-center-display.e7736389` | 写死 | 通过 | 名称 | [order-center-display.ts:208](../../apps/web/src/lib/order-center-display.ts#L208) |
-| `order-center-display.3e7bba26` | 写死 | 待财务另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.753e6fcd` | 写死 | 不用另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.f4a00c8b` | 写死 | 已另付 | 文字 | [order-center-display.ts:216](../../apps/web/src/lib/order-center-display.ts#L216) |
-| `order-center-display.2da2b5d0` | 写死 | 平台员工 | 文字 | [order-center-display.ts:222](../../apps/web/src/lib/order-center-display.ts#L222) |
-| `order-center-display.9f49836f` | 写死 | 你们 | 文字 | [order-center-display.ts:224](../../apps/web/src/lib/order-center-display.ts#L224) |
-| `order-center-display.b04fb95e` | 写死 | （同事） | 名称 | [order-center-display.ts:238](../../apps/web/src/lib/order-center-display.ts#L238) |
-| `order-center-display.6d50e5ad` | 写死 | （已超时） | 文字 | [order-center-display.ts:244](../../apps/web/src/lib/order-center-display.ts#L244) |
-
-## 预订页的表单规则里客人看到的固定文案（order-form-texts.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/order-form-texts.ts`
+文件：`apps/web/src/lib/order-display-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `order-form.messagingWechat` | 已走 key | 微信 | 文字 | [order-form-texts.ts:51](../../apps/web/src/lib/order-form-texts.ts#L51) |
-| `order-form.consent` | 已走 key | 同意保存这次付款用的银行卡，用于服务后产生的费用（如超时等候） | 文字 | [order-form-texts.ts:52](../../apps/web/src/lib/order-form-texts.ts#L52) |
-| `order-form.consentHelp` | 已走 key | 服务后的费用会先通知您，48 小时内可以在订单页提异议；没有异议才会扣款。 | 说明 | [order-form-texts.ts:53](../../apps/web/src/lib/order-form-texts.ts#L53) |
-| `order-form.hintPhone` | 已走 key | 以 + 和国家码开头，如 +81 90-1234-5678。司机和客服用它联系您 | 说明 | [order-form-texts.ts:54](../../apps/web/src/lib/order-form-texts.ts#L54) |
-| `order-form.hintEmail` | 已走 key | 订单链接会发到这个邮箱；链接丢了，可以在「查订单」用订单号和这个邮箱重新发 | 说明 | [order-form-texts.ts:55](../../apps/web/src/lib/order-form-texts.ts#L55) |
-| `order-form.hintArrivalFlight` | 已走 key | 如 NH211。航班延误时司机按实际落地时间等候 | 说明 | [order-form-texts.ts:56](../../apps/web/src/lib/order-form-texts.ts#L56) |
-| `order-form.errName` | 已走 key | 请填写乘车人姓名 | 名称 | [order-form-texts.ts:57](../../apps/web/src/lib/order-form-texts.ts#L57) |
-| `order-form.errPhone` | 已走 key | 请填写带国家码的手机号，如 +81 90-1234-5678、+86 138 0000 0000 | 文字 | [order-form-texts.ts:58](../../apps/web/src/lib/order-form-texts.ts#L58) |
-| `order-form.errEmail` | 已走 key | 请填写正确的邮箱，订单确认和查看链接会发到这里 | 文字 | [order-form-texts.ts:59](../../apps/web/src/lib/order-form-texts.ts#L59) |
-| `order-form.errFlightRequired` | 已走 key | 接机要填航班号，司机按航班落地时间等候 | 提示 | [order-form-texts.ts:60](../../apps/web/src/lib/order-form-texts.ts#L60) |
-| `order-form.errFlightFormat` | 已走 key | 航班号的格式不对，如 NH211、MU523 | 文字 | [order-form-texts.ts:61](../../apps/web/src/lib/order-form-texts.ts#L61) |
-| `order-form.errFlightKind` | 已走 key | 请选择国际航班还是国内航班：国际航班免费等待更久 | 文字 | [order-form-texts.ts:62](../../apps/web/src/lib/order-form-texts.ts#L62) |
-| `order-form.errPickupAddress` | 已走 key | 请填写上车的地址或酒店名 | 文字 | [order-form-texts.ts:63](../../apps/web/src/lib/order-form-texts.ts#L63) |
-| `order-form.errDropoffAddress` | 已走 key | 请填写下车的地址或酒店名 | 文字 | [order-form-texts.ts:64](../../apps/web/src/lib/order-form-texts.ts#L64) |
-| `order-form.errMessagingHandle` | 已走 key | 已选择即时通讯工具，请填写账号 | 文字 | [order-form-texts.ts:65](../../apps/web/src/lib/order-form-texts.ts#L65) |
-| `order-form.errConsent` | 已走 key | 需要同意保存支付方式才能下单 | 文字 | [order-form-texts.ts:66](../../apps/web/src/lib/order-form-texts.ts#L66) |
-| `order-form.quoteExpired` | 已走 key | 报价已经过了 30 分钟的有效期，请重新查询价格。 | 文字 | [order-form-texts.ts:67](../../apps/web/src/lib/order-form-texts.ts#L67) |
-| `order-form.quoteOrdered` | 已走 key | 这个报价已经下过单了。要再订一辆，请重新查询价格。 | 文字 | [order-form-texts.ts:68](../../apps/web/src/lib/order-form-texts.ts#L68) |
-| `order-form.quoteGone` | 已走 key | 这辆车刚刚被订完或暂停预订了，请重新查询价格。 | 文字 | [order-form-texts.ts:69](../../apps/web/src/lib/order-form-texts.ts#L69) |
-| `order-form.fieldsMarked` | 已走 key | 有几项没有通过检查，请看标红的地方。 | 文字 | [order-form-texts.ts:70](../../apps/web/src/lib/order-form-texts.ts#L70) |
-| `order-form.invalid` | 已走 key | 提交的内容不符合要求，请检查后重试。 | 提示 | [order-form-texts.ts:71](../../apps/web/src/lib/order-form-texts.ts#L71) |
-| `order-form.fieldRejected` | 已走 key | 这一项没有通过检查，请修改。 | 文字 | [order-form-texts.ts:72](../../apps/web/src/lib/order-form-texts.ts#L72) |
-| `order-form.mqRequired` | 已走 key | 请至少填一项：邮箱或 WhatsApp | 提示 | [order-form-texts.ts:73](../../apps/web/src/lib/order-form-texts.ts#L73) |
-| `order-form.mqEmail` | 已走 key | 邮箱的格式不对，请写完整，如 name@example.com | 文字 | [order-form-texts.ts:74](../../apps/web/src/lib/order-form-texts.ts#L74) |
-| `order-form.mqWhatsapp` | 已走 key | WhatsApp 号码请以 + 和国家码开头（如日本 +81、中国 +86），共 8 到 15 位数字 | 文字 | [order-form-texts.ts:75](../../apps/web/src/lib/order-form-texts.ts#L75) |
-| `order-form.mqWhatsappHint` | 已走 key | 以 + 和国家码开头，如日本 +81、中国 +86；可以有空格 | 说明 | [order-form-texts.ts:76](../../apps/web/src/lib/order-form-texts.ts#L76) |
-| `order-form.mqConsent` | 已走 key | 提交即同意客服通过您留下的方式联系您 | 文字 | [order-form-texts.ts:77](../../apps/web/src/lib/order-form-texts.ts#L77) |
-| `order-form.mqSuccess` | 已走 key | 已收到。客服会通过您留下的邮箱或 WhatsApp 联系您报价，请留意消息。 | 文字 | [order-form-texts.ts:78](../../apps/web/src/lib/order-form-texts.ts#L78) |
-| `order-form.missingPickup` | 已走 key | 上车地点 | 文字 | [order-form-texts.ts:79](../../apps/web/src/lib/order-form-texts.ts#L79) |
-| `order-form.missingFrom` | 已走 key | 出发地 | 文字 | [order-form-texts.ts:80](../../apps/web/src/lib/order-form-texts.ts#L80) |
-| `order-form.missingTo` | 已走 key | 目的地 | 文字 | [order-form-texts.ts:81](../../apps/web/src/lib/order-form-texts.ts#L81) |
-| `order-form.missingHours` | 已走 key | 包车时长 | 文字 | [order-form-texts.ts:82](../../apps/web/src/lib/order-form-texts.ts#L82) |
-| `order-form.missingDateTime` | 已走 key | 日期和时间 | 文字 | [order-form-texts.ts:83](../../apps/web/src/lib/order-form-texts.ts#L83) |
-| `order-form.whatsappHello` | 已走 key | 您好，我想咨询用车报价。 | 文字 | [order-form-texts.ts:84](../../apps/web/src/lib/order-form-texts.ts#L84) |
-| `order-form.addressOnly` | 已走 key | 只填地点，不要填姓名、电话。 | 文字 | [order-form-texts.ts:85](../../apps/web/src/lib/order-form-texts.ts#L85) |
-| `order-form.draftExpired` | 已走 key | 预订链接已过期或无效，请在下面重新填写行程。 | 文字 | [order-form-texts.ts:86](../../apps/web/src/lib/order-form-texts.ts#L86) |
-| `order-form.draftFailed` | 已走 key | 没能读取预订信息，请重新填写，或稍后刷新页面。 | 提示 | [order-form-texts.ts:87](../../apps/web/src/lib/order-form-texts.ts#L87) |
+| `order-display.status.pending_payment` | 已走 key | 待付款 | 文字 | [order-display-texts.ts:102](../../apps/web/src/lib/order-display-texts.ts#L102) |
+| `order-display.status.confirmed` | 已走 key | 已确认 | 文字 | [order-display-texts.ts:103](../../apps/web/src/lib/order-display-texts.ts#L103) |
+| `order-display.status.assigned` | 已走 key | 已派车 | 文字 | [order-display-texts.ts:104](../../apps/web/src/lib/order-display-texts.ts#L104) |
+| `order-display.status.departed` | 已走 key | 司机已出发 | 文字 | [order-display-texts.ts:105](../../apps/web/src/lib/order-display-texts.ts#L105) |
+| `order-display.status.arrived` | 已走 key | 司机已到达 | 文字 | [order-display-texts.ts:106](../../apps/web/src/lib/order-display-texts.ts#L106) |
+| `order-display.status.in_service` | 已走 key | 服务中 | 文字 | [order-display-texts.ts:107](../../apps/web/src/lib/order-display-texts.ts#L107) |
+| `order-display.status.completed` | 已走 key | 已完成 | 文字 | [order-display-texts.ts:108](../../apps/web/src/lib/order-display-texts.ts#L108) |
+| `order-display.status.no_show_claimed` | 已走 key | 司机报告未接到您（审核中） | 文字 | [order-display-texts.ts:109](../../apps/web/src/lib/order-display-texts.ts#L109) |
+| `order-display.status.no_show` | 已走 key | 未接到乘客 | 文字 | [order-display-texts.ts:110](../../apps/web/src/lib/order-display-texts.ts#L110) |
+| `order-display.status.cancelled` | 已走 key | 已取消 | 文字 | [order-display-texts.ts:111](../../apps/web/src/lib/order-display-texts.ts#L111) |
+| `order-display.status.rescue_pending` | 已走 key | 正在为您重新安排车辆 | 文字 | [order-display-texts.ts:112](../../apps/web/src/lib/order-display-texts.ts#L112) |
+| `order-display.status.rescued` | 已走 key | 已为您重新安排车辆 | 文字 | [order-display-texts.ts:113](../../apps/web/src/lib/order-display-texts.ts#L113) |
+| `order-display.timeline.pending_payment` | 已走 key | 已下单，等待付款 | 文字 | [order-display-texts.ts:114](../../apps/web/src/lib/order-display-texts.ts#L114) |
+| `order-display.timeline.confirmed` | 已走 key | 付款成功，订单已确认 | 文字 | [order-display-texts.ts:115](../../apps/web/src/lib/order-display-texts.ts#L115) |
+| `order-display.timeline.assigned` | 已走 key | 已安排司机和车辆 | 文字 | [order-display-texts.ts:116](../../apps/web/src/lib/order-display-texts.ts#L116) |
+| `order-display.timeline.departed` | 已走 key | 司机已出发 | 文字 | [order-display-texts.ts:117](../../apps/web/src/lib/order-display-texts.ts#L117) |
+| `order-display.timeline.arrived` | 已走 key | 司机已到达上车点 | 文字 | [order-display-texts.ts:118](../../apps/web/src/lib/order-display-texts.ts#L118) |
+| `order-display.timeline.in_service` | 已走 key | 已上车 | 文字 | [order-display-texts.ts:119](../../apps/web/src/lib/order-display-texts.ts#L119) |
+| `order-display.timeline.completed` | 已走 key | 服务完成 | 文字 | [order-display-texts.ts:120](../../apps/web/src/lib/order-display-texts.ts#L120) |
+| `order-display.timeline.no_show_claimed` | 已走 key | 司机报告未接到您，平台审核中 | 文字 | [order-display-texts.ts:121](../../apps/web/src/lib/order-display-texts.ts#L121) |
+| `order-display.timeline.no_show` | 已走 key | 审核结果：未接到乘客 | 文字 | [order-display-texts.ts:122](../../apps/web/src/lib/order-display-texts.ts#L122) |
+| `order-display.timeline.cancelled` | 已走 key | 订单已取消 | 文字 | [order-display-texts.ts:123](../../apps/web/src/lib/order-display-texts.ts#L123) |
+| `order-display.timeline.rescue_pending` | 已走 key | 正在为您重新安排车辆 | 文字 | [order-display-texts.ts:124](../../apps/web/src/lib/order-display-texts.ts#L124) |
+| `order-display.timeline.rescued` | 已走 key | 已为您重新安排车辆 | 文字 | [order-display-texts.ts:125](../../apps/web/src/lib/order-display-texts.ts#L125) |
+| `order-display.cancelReason.PAYMENT_TIMEOUT` | 已走 key | 超过付款期限没有付款，系统自动取消 | 文字 | [order-display-texts.ts:126](../../apps/web/src/lib/order-display-texts.ts#L126) |
+| `order-display.cancelReason.PAYMENT_CANCELED` | 已走 key | 付款被取消 | 文字 | [order-display-texts.ts:127](../../apps/web/src/lib/order-display-texts.ts#L127) |
+| `order-display.cancelReason.GUEST_REQUEST` | 已走 key | 您取消了订单 | 文字 | [order-display-texts.ts:128](../../apps/web/src/lib/order-display-texts.ts#L128) |
+| `order-display.cancelReason.CHANGE_NOT_CONFIRMED` | 已走 key | 改期没有被确认，免费取消 | 文字 | [order-display-texts.ts:129](../../apps/web/src/lib/order-display-texts.ts#L129) |
+| `order-display.cancelReason.FLIGHT_CANCELLED` | 已走 key | 航班取消，免费取消 | 文字 | [order-display-texts.ts:130](../../apps/web/src/lib/order-display-texts.ts#L130) |
+| `order-display.cancelReason.FORCE_MAJEURE` | 已走 key | 不可抗力，免费取消 | 文字 | [order-display-texts.ts:131](../../apps/web/src/lib/order-display-texts.ts#L131) |
+| `order-display.cancelReason.SUPPLIER_FAULT` | 已走 key | 服务方原因，免费取消 | 文字 | [order-display-texts.ts:132](../../apps/web/src/lib/order-display-texts.ts#L132) |
+| `order-display.cancelReason.PLATFORM_FAULT` | 已走 key | 平台原因，免费取消 | 文字 | [order-display-texts.ts:133](../../apps/web/src/lib/order-display-texts.ts#L133) |
+| `order-display.extraStatus.in_window` | 已走 key | 可提异议 | 文字 | [order-display-texts.ts:134](../../apps/web/src/lib/order-display-texts.ts#L134) |
+| `order-display.extraStatus.review` | 已走 key | 平台审核中 | 文字 | [order-display-texts.ts:135](../../apps/web/src/lib/order-display-texts.ts#L135) |
+| `order-display.extraStatus.disputed` | 已走 key | 已提异议，平台审核中 | 文字 | [order-display-texts.ts:136](../../apps/web/src/lib/order-display-texts.ts#L136) |
+| `order-display.extraStatus.approved` | 已走 key | 审核通过，等待扣款 | 文字 | [order-display-texts.ts:137](../../apps/web/src/lib/order-display-texts.ts#L137) |
+| `order-display.extraStatus.charging` | 已走 key | 扣款中 | 文字 | [order-display-texts.ts:138](../../apps/web/src/lib/order-display-texts.ts#L138) |
+| `order-display.extraStatus.charged` | 已走 key | 已扣款 | 文字 | [order-display-texts.ts:139](../../apps/web/src/lib/order-display-texts.ts#L139) |
+| `order-display.extraStatus.charge_failed` | 已走 key | 扣款没有成功，平台会联系您 | 提示 | [order-display-texts.ts:140](../../apps/web/src/lib/order-display-texts.ts#L140) |
+| `order-display.extraStatus.rejected` | 已走 key | 不收取 | 文字 | [order-display-texts.ts:141](../../apps/web/src/lib/order-display-texts.ts#L141) |
+| `order-display.extraStatus.withdrawn` | 已走 key | 已撤回 | 文字 | [order-display-texts.ts:142](../../apps/web/src/lib/order-display-texts.ts#L142) |
+| `order-display.changeStatus.awaiting_payment` | 已走 key | 正在补收差价 | 文字 | [order-display-texts.ts:143](../../apps/web/src/lib/order-display-texts.ts#L143) |
+| `order-display.changeStatus.pending_confirmation` | 已走 key | 修改待确认 | 文字 | [order-display-texts.ts:144](../../apps/web/src/lib/order-display-texts.ts#L144) |
+| `order-display.changeStatus.adjusting` | 已走 key | 服务方正在协调 | 文字 | [order-display-texts.ts:145](../../apps/web/src/lib/order-display-texts.ts#L145) |
+| `order-display.changeStatus.applied` | 已走 key | 已修改 | 文字 | [order-display-texts.ts:146](../../apps/web/src/lib/order-display-texts.ts#L146) |
+| `order-display.changeStatus.rejected` | 已走 key | 没有被接受，原预约不变 | 文字 | [order-display-texts.ts:147](../../apps/web/src/lib/order-display-texts.ts#L147) |
+| `order-display.changeStatus.expired` | 已走 key | 超时没有确认，原预约不变 | 文字 | [order-display-texts.ts:148](../../apps/web/src/lib/order-display-texts.ts#L148) |
+| `order-display.changeStatus.failed` | 已走 key | 没有改成 | 提示 | [order-display-texts.ts:149](../../apps/web/src/lib/order-display-texts.ts#L149) |
+| `order-display.changeStatus.cancelled` | 已走 key | 已作废 | 文字 | [order-display-texts.ts:150](../../apps/web/src/lib/order-display-texts.ts#L150) |
+| `order-display.ticketType.complaint` | 已走 key | 投诉服务 | 文字 | [order-display-texts.ts:151](../../apps/web/src/lib/order-display-texts.ts#L151) |
+| `order-display.ticketType.order_change` | 已走 key | 修改订单 | 文字 | [order-display-texts.ts:152](../../apps/web/src/lib/order-display-texts.ts#L152) |
+| `order-display.ticketType.lost_and_found` | 已走 key | 失物招领 | 文字 | [order-display-texts.ts:153](../../apps/web/src/lib/order-display-texts.ts#L153) |
+| `order-display.ticketType.other` | 已走 key | 其他问题 | 文字 | [order-display-texts.ts:154](../../apps/web/src/lib/order-display-texts.ts#L154) |
+| `order-display.ticketHint.complaint` | 已走 key | 司机迟到、没举牌、车况或态度不好、车型不对等，服务结束后 14 天内可以投诉 | 文字 | [order-display-texts.ts:155](../../apps/web/src/lib/order-display-texts.ts#L155) |
+| `order-display.ticketHint.order_change` | 已走 key | 网上改不了的内容（时间、地址以外的） | 文字 | [order-display-texts.ts:156](../../apps/web/src/lib/order-display-texts.ts#L156) |
+| `order-display.ticketHint.lost_and_found` | 已走 key | 东西落在车上了：写清楚是什么、坐的哪一程 | 文字 | [order-display-texts.ts:157](../../apps/web/src/lib/order-display-texts.ts#L157) |
+| `order-display.ticketHint.other` | 已走 key | 别的问题 | 文字 | [order-display-texts.ts:158](../../apps/web/src/lib/order-display-texts.ts#L158) |
+| `order-display.ticketDecided` | 已走 key | 已有结果 | 文字 | [order-display-texts.ts:159](../../apps/web/src/lib/order-display-texts.ts#L159) |
+| `order-display.ticketClosed` | 已走 key | 已结束 | 文字 | [order-display-texts.ts:160](../../apps/web/src/lib/order-display-texts.ts#L160) |
+| `order-display.ticketOpen` | 已走 key | 处理中 | 文字 | [order-display-texts.ts:161](../../apps/web/src/lib/order-display-texts.ts#L161) |
+| `order-display.ticketUpheld` | 已走 key | 投诉成立，平台按赔付标准给您补偿 | 文字 | [order-display-texts.ts:162](../../apps/web/src/lib/order-display-texts.ts#L162) |
+| `order-display.ticketRejected` | 已走 key | 经核实投诉不成立 | 文字 | [order-display-texts.ts:163](../../apps/web/src/lib/order-display-texts.ts#L163) |
+| `order-display.ticketResolved` | 已走 key | 已处理 | 文字 | [order-display-texts.ts:164](../../apps/web/src/lib/order-display-texts.ts#L164) |
+| `order-display.freeWaitBasis.international` | 已走 key | 国际航班 | 文字 | [order-display-texts.ts:165](../../apps/web/src/lib/order-display-texts.ts#L165) |
+| `order-display.freeWaitBasis.domestic` | 已走 key | 国内航班 | 文字 | [order-display-texts.ts:166](../../apps/web/src/lib/order-display-texts.ts#L166) |
+| `order-display.freeWaitBasis.unconfirmed` | 已走 key | 航班类型未确认，按国内线 | 文字 | [order-display-texts.ts:167](../../apps/web/src/lib/order-display-texts.ts#L167) |
+| `order-display.freeWaitDispatched.international` | 已走 key | 按派单时的国际航班锁定 {minutes} 分钟 | 文字 | [order-display-texts.ts:168](../../apps/web/src/lib/order-display-texts.ts#L168) |
+| `order-display.freeWaitDispatched.domestic` | 已走 key | 按派单时的国内航班锁定 {minutes} 分钟 | 文字 | [order-display-texts.ts:169](../../apps/web/src/lib/order-display-texts.ts#L169) |
+| `order-display.freeWaitDispatched.unconfirmed` | 已走 key | 按派单时航班类型未确认（按国内线）锁定 {minutes} 分钟 | 文字 | [order-display-texts.ts:170](../../apps/web/src/lib/order-display-texts.ts#L170) |
+| `order-display.freeWaitWithNote` | 已走 key | {text} · {note} | 说明 | [order-display-texts.ts:171](../../apps/web/src/lib/order-display-texts.ts#L171) |
+| `order-display.changeField.passenger` | 已走 key | 乘客 | 文字 | [order-display-texts.ts:172](../../apps/web/src/lib/order-display-texts.ts#L172) |
+| `order-display.changeField.flight_no` | 已走 key | 航班号 | 文字 | [order-display-texts.ts:173](../../apps/web/src/lib/order-display-texts.ts#L173) |
+| `order-display.changeField.flight_kind` | 已走 key | 航班类型 | 文字 | [order-display-texts.ts:174](../../apps/web/src/lib/order-display-texts.ts#L174) |
+| `order-display.changeField.messaging` | 已走 key | 即时通讯 | 文字 | [order-display-texts.ts:175](../../apps/web/src/lib/order-display-texts.ts#L175) |
+| `order-display.changeField.notes` | 已走 key | 备注 | 说明 | [order-display-texts.ts:176](../../apps/web/src/lib/order-display-texts.ts#L176) |
+| `order-display.changeField.pickup_address` | 已走 key | 上车点地址 | 文字 | [order-display-texts.ts:177](../../apps/web/src/lib/order-display-texts.ts#L177) |
+| `order-display.changeField.dropoff_address` | 已走 key | 下车点地址 | 文字 | [order-display-texts.ts:178](../../apps/web/src/lib/order-display-texts.ts#L178) |
+| `order-display.changeField.service_time` | 已走 key | 用车时间 | 文字 | [order-display-texts.ts:179](../../apps/web/src/lib/order-display-texts.ts#L179) |
+| `order-display.changeField.passengers` | 已走 key | 人数 | 文字 | [order-display-texts.ts:180](../../apps/web/src/lib/order-display-texts.ts#L180) |
+| `order-display.changeField.luggage` | 已走 key | 行李 | 文字 | [order-display-texts.ts:181](../../apps/web/src/lib/order-display-texts.ts#L181) |
+| `order-display.extraType.charter_overtime` | 已走 key | 包车超时 | 文字 | [order-display-texts.ts:182](../../apps/web/src/lib/order-display-texts.ts#L182) |
+| `order-display.extraType.charter_over_km` | 已走 key | 包车超公里 | 文字 | [order-display-texts.ts:183](../../apps/web/src/lib/order-display-texts.ts#L183) |
+| `order-display.extraType.waiting` | 已走 key | 付费等待 | 文字 | [order-display-texts.ts:184](../../apps/web/src/lib/order-display-texts.ts#L184) |
+| `order-display.extraType.extra_stop` | 已走 key | 现场加停靠点 | 文字 | [order-display-texts.ts:185](../../apps/web/src/lib/order-display-texts.ts#L185) |
+| `order-display.extraType.extra_addon` | 已走 key | 现场加附加服务 | 文字 | [order-display-texts.ts:186](../../apps/web/src/lib/order-display-texts.ts#L186) |
+| `order-display.extraType.toll` | 已走 key | 高速费（凭票实报） | 文字 | [order-display-texts.ts:187](../../apps/web/src/lib/order-display-texts.ts#L187) |
+| `order-display.extraType.parking` | 已走 key | 停车费（凭票实报） | 文字 | [order-display-texts.ts:188](../../apps/web/src/lib/order-display-texts.ts#L188) |
+| `order-display.orderItinerary` | 已走 key | 全程约 {km}，预计 {duration}（含停留） | 文字 | [order-display-texts.ts:189](../../apps/web/src/lib/order-display-texts.ts#L189) |
 
 ## 取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）
 
@@ -147,80 +131,70 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `order-money-display.3d386e54` | 写死 | 包车 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.4f3a0131` | 写死 | 接送机 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.d4a33ffa` | 写死 | 点对点 | 文字 | [order-money-display.ts:32](../../apps/web/src/lib/order-money-display.ts#L32) |
-| `order-money-display.572ea3a2` | 写死 | 扣 {…} | 文字 | [order-money-display.ts:39](../../apps/web/src/lib/order-money-display.ts#L39) |
-| `order-money-display.d4eb74ec` | 写死 | 免费 | 文字 | [order-money-display.ts:39](../../apps/web/src/lib/order-money-display.ts#L39) |
-| `order-money-display.0959ff13` | 写死 | 用车前 ≥ {min\_hours\_before} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.2d9a593f` | 写死 | {min\_hours\_before}–{upper} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.6f9d571b` | 写死 | &lt; {upper} 小时 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.a5b1cc1b` | 写死 | 任何时候 | 文字 | [order-money-display.ts:49](../../apps/web/src/lib/order-money-display.ts#L49) |
-| `order-money-display.24fd9dac` | 写死 | 改派 | 文字 | [order-money-display.ts:62](../../apps/web/src/lib/order-money-display.ts#L62) |
-| `order-money-display.bf4b5c67` | 写死 | 改单 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
-| `order-money-display.2e5e89f9` | 写死 | 客人申请修改 | 文字 | [order-money-display.ts:64](../../apps/web/src/lib/order-money-display.ts#L64) |
-| `order-money-display.e8400a15` | 写死 | 修改调整中 | 文字 | [order-money-display.ts:65](../../apps/web/src/lib/order-money-display.ts#L65) |
-| `order-money-display.181827e7` | 写死 | 修改被拒绝 | 文字 | [order-money-display.ts:66](../../apps/web/src/lib/order-money-display.ts#L66) |
-| `order-money-display.f49cefff` | 写死 | 修改没有确认 | 文字 | [order-money-display.ts:67](../../apps/web/src/lib/order-money-display.ts#L67) |
-| `order-money-display.1893fcbf` | 写死 | 审核通过 | 文字 | [order-money-display.ts:68](../../apps/web/src/lib/order-money-display.ts#L68) |
-| `order-money-display.1aa94b36` | 写死 | 发起救援 | 文字 | [order-money-display.ts:69](../../apps/web/src/lib/order-money-display.ts#L69) |
-| `order-money-display.69d8abef` | 写死 | 转给救援供应商 | 文字 | [order-money-display.ts:70](../../apps/web/src/lib/order-money-display.ts#L70) |
-| `order-money-display.37eef5b7` | 写死 | 救援接单 | 文字 | [order-money-display.ts:71](../../apps/web/src/lib/order-money-display.ts#L71) |
-| `order-money-display.9c51dee9` | 写死 | 客人报告司机未到 | 文字 | [order-money-display.ts:72](../../apps/web/src/lib/order-money-display.ts#L72) |
-| `order-money-display.f71f903a` | 写死 | 客人对加收提异议 | 文字 | [order-money-display.ts:73](../../apps/web/src/lib/order-money-display.ts#L73) |
-| `order-money-display.c9bc73c9` | 写死 | 还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。 | 文字 | [order-money-display.ts:77](../../apps/web/src/lib/order-money-display.ts#L77) |
-| `order-money-display.89b2e753` | 写死 | 还没有状态变化的记录。 | 文字 | [order-money-display.ts:80](../../apps/web/src/lib/order-money-display.ts#L80) |
-| `order-money-display.cf3ae3f4` | 写死 | 客人取消了订单 | 提示 | [order-money-display.ts:92](../../apps/web/src/lib/order-money-display.ts#L92) |
-| `order-money-display.bb67509e` | 写死 | 正在建付款 | 文字 | [order-money-display.ts:101](../../apps/web/src/lib/order-money-display.ts#L101) |
-| `order-money-display.1e606310` | 写死 | 等客人付款 | 文字 | [order-money-display.ts:102](../../apps/web/src/lib/order-money-display.ts#L102) |
-| `order-money-display.3743b00e` | 写死 | 付款处理中 | 文字 | [order-money-display.ts:103](../../apps/web/src/lib/order-money-display.ts#L103) |
-| `order-money-display.43629250` | 写死 | 已付款 | 文字 | [order-money-display.ts:104](../../apps/web/src/lib/order-money-display.ts#L104) |
-| `order-money-display.aa99e28a` | 写死 | 已作废（没有付款） | 文字 | [order-money-display.ts:105](../../apps/web/src/lib/order-money-display.ts#L105) |
-| `order-money-display.2b765973` | 写死 | 扣款失败 | 提示 | [order-money-display.ts:106](../../apps/web/src/lib/order-money-display.ts#L106)、149 行 |
-| `order-money-display.9bc45dc3` | 写死 | 补差价中 | 名称 | [order-money-display.ts:114](../../apps/web/src/lib/order-money-display.ts#L114) |
-| `order-money-display.655672ba` | 写死 | 修改待确认 | 名称 | [order-money-display.ts:115](../../apps/web/src/lib/order-money-display.ts#L115) |
-| `order-money-display.8ccd9c48` | 写死 | 调整中 | 名称 | [order-money-display.ts:116](../../apps/web/src/lib/order-money-display.ts#L116) |
-| `order-money-display.4298f1a1` | 写死 | 已生效 | 名称 | [order-money-display.ts:117](../../apps/web/src/lib/order-money-display.ts#L117) |
-| `order-money-display.4aa55b6e` | 写死 | 已拒绝 | 名称 | [order-money-display.ts:118](../../apps/web/src/lib/order-money-display.ts#L118) |
-| `order-money-display.af26098a` | 写死 | 超时没确认 | 名称 | [order-money-display.ts:119](../../apps/web/src/lib/order-money-display.ts#L119) |
-| `order-money-display.95bcab28` | 写死 | 差价没扣到 | 名称 | [order-money-display.ts:120](../../apps/web/src/lib/order-money-display.ts#L120) |
-| `order-money-display.b12e9fe6` | 写死 | 已作废 | 名称 | [order-money-display.ts:121](../../apps/web/src/lib/order-money-display.ts#L121) |
-| `order-money-display.9bbbc8d4` | 写死 | 客人申请修改，等你处理 | 文字 | [order-money-display.ts:126](../../apps/web/src/lib/order-money-display.ts#L126) |
-| `order-money-display.d47500cf` | 写死 | 客人改了联系信息，已生效 | 文字 | [order-money-display.ts:127](../../apps/web/src/lib/order-money-display.ts#L127) |
-| `order-money-display.f576427f` | 写死 | 修改已生效 | 文字 | [order-money-display.ts:128](../../apps/web/src/lib/order-money-display.ts#L128) |
-| `order-money-display.daf48ea1` | 写死 | 修改没有通过（超时或平台代为拒绝） | 文字 | [order-money-display.ts:129](../../apps/web/src/lib/order-money-display.ts#L129) |
-| `order-money-display.ab2e8623` | 写死 | 订单已取消 | 文字 | [order-money-display.ts:130](../../apps/web/src/lib/order-money-display.ts#L130) |
-| `order-money-display.d4a453dd` | 写死 | 订单进入救援改派 | 文字 | [order-money-display.ts:131](../../apps/web/src/lib/order-money-display.ts#L131) |
-| `order-money-display.d14cda0c` | 写死 | 需调整司机：{driver\_name} 没有邮箱，系统通知不到，请马上联系他。 | 文字 | [order-money-display.ts:137](../../apps/web/src/lib/order-money-display.ts#L137) |
-| `order-money-display.80e720dc` | 写死 | 需调整司机：你们设置了手动发送，系统没有给 {driver\_name} 发邮件，请马上联系他。 | 文字 | [order-money-display.ts:138](../../apps/web/src/lib/order-money-display.ts#L138) |
-| `order-money-display.80e8cde8` | 写死 | 需调整司机：系统已发邮件给 {driver\_name}，请确认他已经知道。 | 文字 | [order-money-display.ts:139](../../apps/web/src/lib/order-money-display.ts#L139) |
-| `order-money-display.ac94679e` | 写死 | 异议期内 | 名称 | [order-money-display.ts:143](../../apps/web/src/lib/order-money-display.ts#L143) |
-| `order-money-display.7d3ae224` | 写死 | 待平台审核 | 名称 | [order-money-display.ts:144](../../apps/web/src/lib/order-money-display.ts#L144) |
-| `order-money-display.3ce19fa7` | 写死 | 客人有异议 | 名称 | [order-money-display.ts:145](../../apps/web/src/lib/order-money-display.ts#L145) |
-| `order-money-display.031bb4df` | 写死 | 等扣款 | 名称 | [order-money-display.ts:146](../../apps/web/src/lib/order-money-display.ts#L146) |
-| `order-money-display.83cd4c9a` | 写死 | 扣款中 | 名称 | [order-money-display.ts:147](../../apps/web/src/lib/order-money-display.ts#L147) |
-| `order-money-display.db2c1c1d` | 写死 | 已扣款 | 名称 | [order-money-display.ts:148](../../apps/web/src/lib/order-money-display.ts#L148) |
-| `order-money-display.6b8e768d` | 写死 | 已驳回 | 名称 | [order-money-display.ts:150](../../apps/web/src/lib/order-money-display.ts#L150) |
-| `order-money-display.b072f360` | 写死 | 已撤回 | 名称 | [order-money-display.ts:151](../../apps/web/src/lib/order-money-display.ts#L151) |
-| `order-money-display.4b3c69fd` | 写死 | 等着发 | 名称 | [order-money-display.ts:155](../../apps/web/src/lib/order-money-display.ts#L155) |
-| `order-money-display.24ca5573` | 写死 | 处理中 | 名称 | [order-money-display.ts:156](../../apps/web/src/lib/order-money-display.ts#L156) |
-| `order-money-display.ebe735bd` | 写死 | 已退 | 名称 | [order-money-display.ts:157](../../apps/web/src/lib/order-money-display.ts#L157) |
-| `order-money-display.b8c46cc8` | 写死 | 失败 | 名称 | [order-money-display.ts:158](../../apps/web/src/lib/order-money-display.ts#L158) |
-| `order-money-display.8029b075` | 写死 | 客人提了异议 | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.e651eb19` | 写死 | 没有凭证 | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.fdb57ff6` | 写死 | 超过对外价 50% | 文字 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.746a7d93` | 写死 | 乘客 | 文字 | [order-money-display.ts:182](../../apps/web/src/lib/order-money-display.ts#L182) |
-| `order-money-display.f62d813f` | 写死 | 航班号 | 文字 | [order-money-display.ts:183](../../apps/web/src/lib/order-money-display.ts#L183) |
-| `order-money-display.15e44e63` | 写死 | 航班类型 | 文字 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
-| `order-money-display.dbcc475a` | 写死 | 即时通讯 | 文字 | [order-money-display.ts:185](../../apps/web/src/lib/order-money-display.ts#L185) |
-| `order-money-display.2cde1f2b` | 写死 | 备注 | 说明 | [order-money-display.ts:186](../../apps/web/src/lib/order-money-display.ts#L186) |
-| `order-money-display.bb011796` | 写死 | 上车点地址 | 文字 | [order-money-display.ts:187](../../apps/web/src/lib/order-money-display.ts#L187) |
-| `order-money-display.b2559e1a` | 写死 | 下车点地址 | 文字 | [order-money-display.ts:188](../../apps/web/src/lib/order-money-display.ts#L188) |
-| `order-money-display.d55b1004` | 写死 | 用车时间 | 文字 | [order-money-display.ts:189](../../apps/web/src/lib/order-money-display.ts#L189) |
-| `order-money-display.495c1779` | 写死 | 人数 | 文字 | [order-money-display.ts:190](../../apps/web/src/lib/order-money-display.ts#L190) |
-| `order-money-display.184c6b62` | 写死 | 行李 | 文字 | [order-money-display.ts:191](../../apps/web/src/lib/order-money-display.ts#L191) |
-| `order-money-display.317d9e19` | 写死 | 国际航班 | 文字 | [order-money-display.ts:202](../../apps/web/src/lib/order-money-display.ts#L202) |
-| `order-money-display.f7f8c380` | 写死 | 国内航班 | 文字 | [order-money-display.ts:202](../../apps/web/src/lib/order-money-display.ts#L202) |
+| `order-money-display.3d386e54` | 写死 | 包车 | 文字 | [order-money-display.ts:34](../../apps/web/src/lib/order-money-display.ts#L34) |
+| `order-money-display.4f3a0131` | 写死 | 接送机 | 文字 | [order-money-display.ts:34](../../apps/web/src/lib/order-money-display.ts#L34) |
+| `order-money-display.d4a33ffa` | 写死 | 点对点 | 文字 | [order-money-display.ts:34](../../apps/web/src/lib/order-money-display.ts#L34) |
+| `order-money-display.572ea3a2` | 写死 | 扣 {…} | 文字 | [order-money-display.ts:41](../../apps/web/src/lib/order-money-display.ts#L41) |
+| `order-money-display.d4eb74ec` | 写死 | 免费 | 文字 | [order-money-display.ts:41](../../apps/web/src/lib/order-money-display.ts#L41) |
+| `order-money-display.0959ff13` | 写死 | 用车前 ≥ {min\_hours\_before} 小时 | 文字 | [order-money-display.ts:51](../../apps/web/src/lib/order-money-display.ts#L51) |
+| `order-money-display.2d9a593f` | 写死 | {min\_hours\_before}–{upper} 小时 | 文字 | [order-money-display.ts:51](../../apps/web/src/lib/order-money-display.ts#L51) |
+| `order-money-display.6f9d571b` | 写死 | &lt; {upper} 小时 | 文字 | [order-money-display.ts:51](../../apps/web/src/lib/order-money-display.ts#L51) |
+| `order-money-display.a5b1cc1b` | 写死 | 任何时候 | 文字 | [order-money-display.ts:51](../../apps/web/src/lib/order-money-display.ts#L51) |
+| `order-money-display.24fd9dac` | 写死 | 改派 | 文字 | [order-money-display.ts:64](../../apps/web/src/lib/order-money-display.ts#L64) |
+| `order-money-display.bf4b5c67` | 写死 | 改单 | 文字 | [order-money-display.ts:65](../../apps/web/src/lib/order-money-display.ts#L65) |
+| `order-money-display.2e5e89f9` | 写死 | 客人申请修改 | 文字 | [order-money-display.ts:66](../../apps/web/src/lib/order-money-display.ts#L66) |
+| `order-money-display.e8400a15` | 写死 | 修改调整中 | 文字 | [order-money-display.ts:67](../../apps/web/src/lib/order-money-display.ts#L67) |
+| `order-money-display.181827e7` | 写死 | 修改被拒绝 | 文字 | [order-money-display.ts:68](../../apps/web/src/lib/order-money-display.ts#L68) |
+| `order-money-display.f49cefff` | 写死 | 修改没有确认 | 文字 | [order-money-display.ts:69](../../apps/web/src/lib/order-money-display.ts#L69) |
+| `order-money-display.1893fcbf` | 写死 | 审核通过 | 文字 | [order-money-display.ts:70](../../apps/web/src/lib/order-money-display.ts#L70) |
+| `order-money-display.1aa94b36` | 写死 | 发起救援 | 文字 | [order-money-display.ts:71](../../apps/web/src/lib/order-money-display.ts#L71) |
+| `order-money-display.69d8abef` | 写死 | 转给救援供应商 | 文字 | [order-money-display.ts:72](../../apps/web/src/lib/order-money-display.ts#L72) |
+| `order-money-display.37eef5b7` | 写死 | 救援接单 | 文字 | [order-money-display.ts:73](../../apps/web/src/lib/order-money-display.ts#L73) |
+| `order-money-display.9c51dee9` | 写死 | 客人报告司机未到 | 文字 | [order-money-display.ts:74](../../apps/web/src/lib/order-money-display.ts#L74) |
+| `order-money-display.f71f903a` | 写死 | 客人对加收提异议 | 文字 | [order-money-display.ts:75](../../apps/web/src/lib/order-money-display.ts#L75) |
+| `order-money-display.c9bc73c9` | 写死 | 还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。 | 文字 | [order-money-display.ts:79](../../apps/web/src/lib/order-money-display.ts#L79) |
+| `order-money-display.89b2e753` | 写死 | 还没有状态变化的记录。 | 文字 | [order-money-display.ts:82](../../apps/web/src/lib/order-money-display.ts#L82) |
+| `order-money-display.cf3ae3f4` | 写死 | 客人取消了订单 | 提示 | [order-money-display.ts:94](../../apps/web/src/lib/order-money-display.ts#L94) |
+| `order-money-display.bb67509e` | 写死 | 正在建付款 | 文字 | [order-money-display.ts:103](../../apps/web/src/lib/order-money-display.ts#L103) |
+| `order-money-display.1e606310` | 写死 | 等客人付款 | 文字 | [order-money-display.ts:104](../../apps/web/src/lib/order-money-display.ts#L104) |
+| `order-money-display.3743b00e` | 写死 | 付款处理中 | 文字 | [order-money-display.ts:105](../../apps/web/src/lib/order-money-display.ts#L105) |
+| `order-money-display.43629250` | 写死 | 已付款 | 文字 | [order-money-display.ts:106](../../apps/web/src/lib/order-money-display.ts#L106) |
+| `order-money-display.aa99e28a` | 写死 | 已作废（没有付款） | 文字 | [order-money-display.ts:107](../../apps/web/src/lib/order-money-display.ts#L107) |
+| `order-money-display.2b765973` | 写死 | 扣款失败 | 提示 | [order-money-display.ts:108](../../apps/web/src/lib/order-money-display.ts#L108)、151 行 |
+| `order-money-display.9bc45dc3` | 写死 | 补差价中 | 名称 | [order-money-display.ts:116](../../apps/web/src/lib/order-money-display.ts#L116) |
+| `order-money-display.655672ba` | 写死 | 修改待确认 | 名称 | [order-money-display.ts:117](../../apps/web/src/lib/order-money-display.ts#L117) |
+| `order-money-display.8ccd9c48` | 写死 | 调整中 | 名称 | [order-money-display.ts:118](../../apps/web/src/lib/order-money-display.ts#L118) |
+| `order-money-display.4298f1a1` | 写死 | 已生效 | 名称 | [order-money-display.ts:119](../../apps/web/src/lib/order-money-display.ts#L119) |
+| `order-money-display.4aa55b6e` | 写死 | 已拒绝 | 名称 | [order-money-display.ts:120](../../apps/web/src/lib/order-money-display.ts#L120) |
+| `order-money-display.af26098a` | 写死 | 超时没确认 | 名称 | [order-money-display.ts:121](../../apps/web/src/lib/order-money-display.ts#L121) |
+| `order-money-display.95bcab28` | 写死 | 差价没扣到 | 名称 | [order-money-display.ts:122](../../apps/web/src/lib/order-money-display.ts#L122) |
+| `order-money-display.b12e9fe6` | 写死 | 已作废 | 名称 | [order-money-display.ts:123](../../apps/web/src/lib/order-money-display.ts#L123) |
+| `order-money-display.9bbbc8d4` | 写死 | 客人申请修改，等你处理 | 文字 | [order-money-display.ts:128](../../apps/web/src/lib/order-money-display.ts#L128) |
+| `order-money-display.d47500cf` | 写死 | 客人改了联系信息，已生效 | 文字 | [order-money-display.ts:129](../../apps/web/src/lib/order-money-display.ts#L129) |
+| `order-money-display.f576427f` | 写死 | 修改已生效 | 文字 | [order-money-display.ts:130](../../apps/web/src/lib/order-money-display.ts#L130) |
+| `order-money-display.daf48ea1` | 写死 | 修改没有通过（超时或平台代为拒绝） | 文字 | [order-money-display.ts:131](../../apps/web/src/lib/order-money-display.ts#L131) |
+| `order-money-display.ab2e8623` | 写死 | 订单已取消 | 文字 | [order-money-display.ts:132](../../apps/web/src/lib/order-money-display.ts#L132) |
+| `order-money-display.d4a453dd` | 写死 | 订单进入救援改派 | 文字 | [order-money-display.ts:133](../../apps/web/src/lib/order-money-display.ts#L133) |
+| `order-money-display.d14cda0c` | 写死 | 需调整司机：{driver\_name} 没有邮箱，系统通知不到，请马上联系他。 | 文字 | [order-money-display.ts:139](../../apps/web/src/lib/order-money-display.ts#L139) |
+| `order-money-display.80e720dc` | 写死 | 需调整司机：你们设置了手动发送，系统没有给 {driver\_name} 发邮件，请马上联系他。 | 文字 | [order-money-display.ts:140](../../apps/web/src/lib/order-money-display.ts#L140) |
+| `order-money-display.80e8cde8` | 写死 | 需调整司机：系统已发邮件给 {driver\_name}，请确认他已经知道。 | 文字 | [order-money-display.ts:141](../../apps/web/src/lib/order-money-display.ts#L141) |
+| `order-money-display.ac94679e` | 写死 | 异议期内 | 名称 | [order-money-display.ts:145](../../apps/web/src/lib/order-money-display.ts#L145) |
+| `order-money-display.7d3ae224` | 写死 | 待平台审核 | 名称 | [order-money-display.ts:146](../../apps/web/src/lib/order-money-display.ts#L146) |
+| `order-money-display.3ce19fa7` | 写死 | 客人有异议 | 名称 | [order-money-display.ts:147](../../apps/web/src/lib/order-money-display.ts#L147) |
+| `order-money-display.031bb4df` | 写死 | 等扣款 | 名称 | [order-money-display.ts:148](../../apps/web/src/lib/order-money-display.ts#L148) |
+| `order-money-display.83cd4c9a` | 写死 | 扣款中 | 名称 | [order-money-display.ts:149](../../apps/web/src/lib/order-money-display.ts#L149) |
+| `order-money-display.db2c1c1d` | 写死 | 已扣款 | 名称 | [order-money-display.ts:150](../../apps/web/src/lib/order-money-display.ts#L150) |
+| `order-money-display.6b8e768d` | 写死 | 已驳回 | 名称 | [order-money-display.ts:152](../../apps/web/src/lib/order-money-display.ts#L152) |
+| `order-money-display.b072f360` | 写死 | 已撤回 | 名称 | [order-money-display.ts:153](../../apps/web/src/lib/order-money-display.ts#L153) |
+| `order-money-display.4b3c69fd` | 写死 | 等着发 | 名称 | [order-money-display.ts:157](../../apps/web/src/lib/order-money-display.ts#L157) |
+| `order-money-display.24ca5573` | 写死 | 处理中 | 名称 | [order-money-display.ts:158](../../apps/web/src/lib/order-money-display.ts#L158) |
+| `order-money-display.ebe735bd` | 写死 | 已退 | 名称 | [order-money-display.ts:159](../../apps/web/src/lib/order-money-display.ts#L159) |
+| `order-money-display.b8c46cc8` | 写死 | 失败 | 名称 | [order-money-display.ts:160](../../apps/web/src/lib/order-money-display.ts#L160) |
+| `order-money-display.8029b075` | 写死 | 客人提了异议 | 文字 | [order-money-display.ts:168](../../apps/web/src/lib/order-money-display.ts#L168) |
+| `order-money-display.e651eb19` | 写死 | 没有凭证 | 文字 | [order-money-display.ts:168](../../apps/web/src/lib/order-money-display.ts#L168) |
+| `order-money-display.fdb57ff6` | 写死 | 超过对外价 50% | 文字 | [order-money-display.ts:168](../../apps/web/src/lib/order-money-display.ts#L168) |
+| `order-money-display.317d9e19` | 写死 | 国际航班 | 文字 | [order-money-display.ts:201](../../apps/web/src/lib/order-money-display.ts#L201) |
+| `order-money-display.f7f8c380` | 写死 | 国内航班 | 文字 | [order-money-display.ts:201](../../apps/web/src/lib/order-money-display.ts#L201) |
 
 ## 付款组件的接入点（payment-driver.ts）
 
@@ -230,38 +204,38 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `payment-driver.e6c6c3cb` | 写死 | 地址里还有订单令牌 | 错误提示 | [payment-driver.ts:209](../../apps/web/src/lib/payment-driver.ts#L209) |
-| `payment-driver.673c3899` | 写死 | Stripe.js 没有加载出来 | 错误提示 | [payment-driver.ts:214](../../apps/web/src/lib/payment-driver.ts#L214) |
-| `payment-driver.3f0070eb` | 写死 | 查不到这笔付款 | 错误提示 | [payment-driver.ts:218](../../apps/web/src/lib/payment-driver.ts#L218) |
-| `payment-driver.45c8cf1d` | 写死 | 付款表单没有加载出来 | 错误提示 | [payment-driver.ts:229](../../apps/web/src/lib/payment-driver.ts#L229) |
+| `payment-driver.e6c6c3cb` | 写死 | 地址里还有订单令牌 | 错误提示 | [payment-driver.ts:210](../../apps/web/src/lib/payment-driver.ts#L210) |
+| `payment-driver.673c3899` | 写死 | Stripe.js 没有加载出来 | 错误提示 | [payment-driver.ts:215](../../apps/web/src/lib/payment-driver.ts#L215) |
+| `payment-driver.3f0070eb` | 写死 | 查不到这笔付款 | 错误提示 | [payment-driver.ts:219](../../apps/web/src/lib/payment-driver.ts#L219) |
+| `payment-driver.45c8cf1d` | 写死 | 付款表单没有加载出来 | 错误提示 | [payment-driver.ts:230](../../apps/web/src/lib/payment-driver.ts#L230) |
 
-## Stripe 的付款错误 → 给客人看的中文（payment-errors.ts）
+## Stripe 付款出错时给客人看的话（payment-error-texts.ts）
 
 用在：官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 
-文件：`apps/web/src/lib/payment-errors.ts`
+文件：`apps/web/src/lib/payment-error-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `payment-errors.80440a83` | 写死 | 您的银行卡被拒绝了。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:16](../../apps/web/src/lib/payment-errors.ts#L16) |
-| `payment-errors.59d379fa` | 写死 | 银行没有接受这次付款。请换一张卡，或稍后再试；多次失败请联系客服。 | 文字 | [payment-errors.ts:17](../../apps/web/src/lib/payment-errors.ts#L17) |
-| `payment-errors.c945639d` | 写死 | 请检查银行卡信息后再付。 | 文字 | [payment-errors.ts:18](../../apps/web/src/lib/payment-errors.ts#L18) |
-| `payment-errors.0290b50f` | 写死 | 卡号不正确。请检查后再付。 | 文字 | [payment-errors.ts:20](../../apps/web/src/lib/payment-errors.ts#L20) |
-| `payment-errors.35ece861` | 写死 | 安全码不正确。请检查后再付。 | 文字 | [payment-errors.ts:21](../../apps/web/src/lib/payment-errors.ts#L21) |
-| `payment-errors.66133f1d` | 写死 | 有效期不正确。请检查后再付。 | 文字 | [payment-errors.ts:22](../../apps/web/src/lib/payment-errors.ts#L22) |
-| `payment-errors.55592fbf` | 写死 | 这张卡已过期。请换一张卡。 | 文字 | [payment-errors.ts:23](../../apps/web/src/lib/payment-errors.ts#L23) |
-| `payment-errors.effe7425` | 写死 | 这张卡不支持这笔付款。请换一张卡。 | 文字 | [payment-errors.ts:24](../../apps/web/src/lib/payment-errors.ts#L24) |
-| `payment-errors.4b423312` | 写死 | 这张卡已超过可用额度或次数限制。请换一张卡，或联系发卡银行。 | 文字 | [payment-errors.ts:25](../../apps/web/src/lib/payment-errors.ts#L25) |
-| `payment-errors.610cdbed` | 写死 | 银行暂时没能处理这笔付款。请稍后再试，或换一张卡。 | 文字 | [payment-errors.ts:26](../../apps/web/src/lib/payment-errors.ts#L26) |
-| `payment-errors.3358fe77` | 写死 | 您的银行卡余额不足。请换一张卡。 | 文字 | [payment-errors.ts:31](../../apps/web/src/lib/payment-errors.ts#L31) |
-| `payment-errors.bda330ab` | 写死 | 银行刚处理过一笔相同的付款，这次没有受理。请等几分钟，刷新页面看订单状态，还是待付款再重新付款。 | 文字 | [payment-errors.ts:37](../../apps/web/src/lib/payment-errors.ts#L37) |
-| `payment-errors.e761921d` | 写死 | 银行验证没有通过。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:42](../../apps/web/src/lib/payment-errors.ts#L42) |
-| `payment-errors.674d6475` | 写死 | 银行要求验证，但这次验证没有完成。请重新付款并完成验证，或换一张卡。 | 文字 | [payment-errors.ts:43](../../apps/web/src/lib/payment-errors.ts#L43) |
-| `payment-errors.db9bb1e6` | 写死 | 卡号不完整。请检查后再付。 | 文字 | [payment-errors.ts:46](../../apps/web/src/lib/payment-errors.ts#L46) |
-| `payment-errors.61917161` | 写死 | 安全码不完整。请检查后再付。 | 文字 | [payment-errors.ts:49](../../apps/web/src/lib/payment-errors.ts#L49) |
-| `payment-errors.fba12280` | 写死 | 有效期不完整。请检查后再付。 | 文字 | [payment-errors.ts:52](../../apps/web/src/lib/payment-errors.ts#L52) |
-| `payment-errors.5305304f` | 写死 | 邮编不正确。请检查后再付。 | 文字 | [payment-errors.ts:55](../../apps/web/src/lib/payment-errors.ts#L55) |
-| `payment-errors.e14d01ac` | 写死 | 邮编不完整。请检查后再付。 | 文字 | [payment-errors.ts:56](../../apps/web/src/lib/payment-errors.ts#L56) |
+| `payment-error.declined` | 已走 key | 您的银行卡被拒绝了。请换一张卡，或联系发卡银行。 | 文字 | [payment-error-texts.ts:31](../../apps/web/src/lib/payment-error-texts.ts#L31) |
+| `payment-error.unknown` | 已走 key | 银行没有接受这次付款。请换一张卡，或稍后再试；多次失败请联系客服。 | 文字 | [payment-error-texts.ts:32](../../apps/web/src/lib/payment-error-texts.ts#L32) |
+| `payment-error.checkCard` | 已走 key | 请检查银行卡信息后再付。 | 文字 | [payment-error-texts.ts:33](../../apps/web/src/lib/payment-error-texts.ts#L33) |
+| `payment-error.numberWrong` | 已走 key | 卡号不正确。请检查后再付。 | 文字 | [payment-error-texts.ts:34](../../apps/web/src/lib/payment-error-texts.ts#L34) |
+| `payment-error.cvcWrong` | 已走 key | 安全码不正确。请检查后再付。 | 文字 | [payment-error-texts.ts:35](../../apps/web/src/lib/payment-error-texts.ts#L35) |
+| `payment-error.expiryWrong` | 已走 key | 有效期不正确。请检查后再付。 | 文字 | [payment-error-texts.ts:36](../../apps/web/src/lib/payment-error-texts.ts#L36) |
+| `payment-error.expired` | 已走 key | 这张卡已过期。请换一张卡。 | 文字 | [payment-error-texts.ts:37](../../apps/web/src/lib/payment-error-texts.ts#L37) |
+| `payment-error.notSupported` | 已走 key | 这张卡不支持这笔付款。请换一张卡。 | 文字 | [payment-error-texts.ts:38](../../apps/web/src/lib/payment-error-texts.ts#L38) |
+| `payment-error.overLimit` | 已走 key | 这张卡已超过可用额度或次数限制。请换一张卡，或联系发卡银行。 | 文字 | [payment-error-texts.ts:39](../../apps/web/src/lib/payment-error-texts.ts#L39) |
+| `payment-error.bankBusy` | 已走 key | 银行暂时没能处理这笔付款。请稍后再试，或换一张卡。 | 文字 | [payment-error-texts.ts:40](../../apps/web/src/lib/payment-error-texts.ts#L40) |
+| `payment-error.insufficientFunds` | 已走 key | 您的银行卡余额不足。请换一张卡。 | 文字 | [payment-error-texts.ts:41](../../apps/web/src/lib/payment-error-texts.ts#L41) |
+| `payment-error.duplicate` | 已走 key | 银行刚处理过一笔相同的付款，这次没有受理。请等几分钟，刷新页面看订单状态，还是待付款再重新付款。 | 文字 | [payment-error-texts.ts:42](../../apps/web/src/lib/payment-error-texts.ts#L42) |
+| `payment-error.authenticationFailed` | 已走 key | 银行验证没有通过。请重新付款并完成验证，或换一张卡。 | 提示 | [payment-error-texts.ts:43](../../apps/web/src/lib/payment-error-texts.ts#L43) |
+| `payment-error.authenticationRequired` | 已走 key | 银行要求验证，但这次验证没有完成。请重新付款并完成验证，或换一张卡。 | 提示 | [payment-error-texts.ts:44](../../apps/web/src/lib/payment-error-texts.ts#L44) |
+| `payment-error.numberIncomplete` | 已走 key | 卡号不完整。请检查后再付。 | 文字 | [payment-error-texts.ts:45](../../apps/web/src/lib/payment-error-texts.ts#L45) |
+| `payment-error.cvcIncomplete` | 已走 key | 安全码不完整。请检查后再付。 | 文字 | [payment-error-texts.ts:46](../../apps/web/src/lib/payment-error-texts.ts#L46) |
+| `payment-error.expiryIncomplete` | 已走 key | 有效期不完整。请检查后再付。 | 文字 | [payment-error-texts.ts:47](../../apps/web/src/lib/payment-error-texts.ts#L47) |
+| `payment-error.zipWrong` | 已走 key | 邮编不正确。请检查后再付。 | 文字 | [payment-error-texts.ts:48](../../apps/web/src/lib/payment-error-texts.ts#L48) |
+| `payment-error.zipIncomplete` | 已走 key | 邮编不完整。请检查后再付。 | 文字 | [payment-error-texts.ts:49](../../apps/web/src/lib/payment-error-texts.ts#L49) |
 
 ## 运营后台「供应商、平台员工」各页面共用的文字和校验（platform-display.ts）
 
@@ -459,7 +433,7 @@
 
 ## 后台（pricing-basis-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/pricing-basis-display.ts`
 
@@ -730,120 +704,21 @@
 
 ## 官网（site-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/site-display.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `site-display.4feac32b` | 写死 | 待付款 | 名称 | [site-display.ts:161](../../apps/web/src/lib/site-display.ts#L161) |
-| `site-display.f1318fc1` | 写死 | 已确认 | 名称 | [site-display.ts:162](../../apps/web/src/lib/site-display.ts#L162) |
-| `site-display.83e4c0e8` | 写死 | 已派车 | 名称 | [site-display.ts:163](../../apps/web/src/lib/site-display.ts#L163) |
-| `site-display.0b849b1c` | 写死 | 司机已出发 | 名称 | [site-display.ts:164](../../apps/web/src/lib/site-display.ts#L164)、181 行 |
-| `site-display.4c7b3efd` | 写死 | 司机已到达 | 名称 | [site-display.ts:165](../../apps/web/src/lib/site-display.ts#L165) |
-| `site-display.87e6df72` | 写死 | 服务中 | 名称 | [site-display.ts:166](../../apps/web/src/lib/site-display.ts#L166) |
-| `site-display.01a4551c` | 写死 | 已完成 | 名称 | [site-display.ts:167](../../apps/web/src/lib/site-display.ts#L167) |
-| `site-display.099a65df` | 写死 | 司机报告未接到您（审核中） | 名称 | [site-display.ts:168](../../apps/web/src/lib/site-display.ts#L168) |
-| `site-display.c70df6b0` | 写死 | 未接到乘客 | 名称 | [site-display.ts:169](../../apps/web/src/lib/site-display.ts#L169) |
-| `site-display.c3754310` | 写死 | 已取消 | 名称 | [site-display.ts:170](../../apps/web/src/lib/site-display.ts#L170) |
-| `site-display.d0d8a1cb` | 写死 | 正在为您重新安排车辆 | 名称 | [site-display.ts:171](../../apps/web/src/lib/site-display.ts#L171)、188 行 |
-| `site-display.ab21fe3e` | 写死 | 已为您重新安排车辆 | 名称 | [site-display.ts:173](../../apps/web/src/lib/site-display.ts#L173)、189 行 |
-| `site-display.01e8eaf7` | 写死 | 已下单，等待付款 | 文字 | [site-display.ts:178](../../apps/web/src/lib/site-display.ts#L178) |
-| `site-display.d1b06cd7` | 写死 | 付款成功，订单已确认 | 文字 | [site-display.ts:179](../../apps/web/src/lib/site-display.ts#L179) |
-| `site-display.4f9ac17b` | 写死 | 已安排司机和车辆 | 文字 | [site-display.ts:180](../../apps/web/src/lib/site-display.ts#L180) |
-| `site-display.639c3a60` | 写死 | 司机已到达上车点 | 文字 | [site-display.ts:182](../../apps/web/src/lib/site-display.ts#L182) |
-| `site-display.32f4456c` | 写死 | 已上车 | 文字 | [site-display.ts:183](../../apps/web/src/lib/site-display.ts#L183) |
-| `site-display.2592906d` | 写死 | 服务完成 | 文字 | [site-display.ts:184](../../apps/web/src/lib/site-display.ts#L184) |
-| `site-display.22584916` | 写死 | 司机报告未接到您，平台审核中 | 文字 | [site-display.ts:185](../../apps/web/src/lib/site-display.ts#L185) |
-| `site-display.ec584fc5` | 写死 | 审核结果：未接到乘客 | 文字 | [site-display.ts:186](../../apps/web/src/lib/site-display.ts#L186) |
-| `site-display.dff330ad` | 写死 | 订单已取消 | 文字 | [site-display.ts:187](../../apps/web/src/lib/site-display.ts#L187) |
-| `site-display.551e59e6` | 写死 | 超过付款期限没有付款，系统自动取消 | 文字 | [site-display.ts:198](../../apps/web/src/lib/site-display.ts#L198) |
-| `site-display.6e3ec0f5` | 写死 | 付款被取消 | 文字 | [site-display.ts:199](../../apps/web/src/lib/site-display.ts#L199) |
-| `site-display.486120c4` | 写死 | 您取消了订单 | 文字 | [site-display.ts:200](../../apps/web/src/lib/site-display.ts#L200) |
-| `site-display.7f3ef3b4` | 写死 | 改期没有被确认，免费取消 | 文字 | [site-display.ts:201](../../apps/web/src/lib/site-display.ts#L201) |
-| `site-display.21951f79` | 写死 | 航班取消，免费取消 | 文字 | [site-display.ts:202](../../apps/web/src/lib/site-display.ts#L202) |
-| `site-display.64a0fae1` | 写死 | 不可抗力，免费取消 | 文字 | [site-display.ts:203](../../apps/web/src/lib/site-display.ts#L203) |
-| `site-display.5edfed8b` | 写死 | 服务方原因，免费取消 | 文字 | [site-display.ts:204](../../apps/web/src/lib/site-display.ts#L204) |
-| `site-display.ae23cfc4` | 写死 | 平台原因，免费取消 | 文字 | [site-display.ts:205](../../apps/web/src/lib/site-display.ts#L205) |
-| `site-display.de317daa` | 写死 | 可提异议 | 名称 | [site-display.ts:272](../../apps/web/src/lib/site-display.ts#L272) |
-| `site-display.05dbc1e0` | 写死 | 平台审核中 | 名称 | [site-display.ts:273](../../apps/web/src/lib/site-display.ts#L273) |
-| `site-display.d0a62858` | 写死 | 已提异议，平台审核中 | 名称 | [site-display.ts:274](../../apps/web/src/lib/site-display.ts#L274) |
-| `site-display.3741d94d` | 写死 | 审核通过，等待扣款 | 名称 | [site-display.ts:275](../../apps/web/src/lib/site-display.ts#L275) |
-| `site-display.008940ab` | 写死 | 扣款中 | 名称 | [site-display.ts:276](../../apps/web/src/lib/site-display.ts#L276) |
-| `site-display.0e904f78` | 写死 | 已扣款 | 名称 | [site-display.ts:277](../../apps/web/src/lib/site-display.ts#L277) |
-| `site-display.e1722f2a` | 写死 | 扣款没有成功，平台会联系您 | 名称 | [site-display.ts:278](../../apps/web/src/lib/site-display.ts#L278) |
-| `site-display.38fcf349` | 写死 | 不收取 | 名称 | [site-display.ts:279](../../apps/web/src/lib/site-display.ts#L279) |
-| `site-display.c6e9f210` | 写死 | 已撤回 | 名称 | [site-display.ts:280](../../apps/web/src/lib/site-display.ts#L280) |
-| `site-display.3c3cb51b` | 写死 | 正在补收差价 | 名称 | [site-display.ts:285](../../apps/web/src/lib/site-display.ts#L285) |
-| `site-display.60b30f5f` | 写死 | 修改待确认 | 名称 | [site-display.ts:286](../../apps/web/src/lib/site-display.ts#L286) |
-| `site-display.400ae68f` | 写死 | 服务方正在协调 | 名称 | [site-display.ts:287](../../apps/web/src/lib/site-display.ts#L287) |
-| `site-display.909d309f` | 写死 | 已修改 | 名称 | [site-display.ts:288](../../apps/web/src/lib/site-display.ts#L288) |
-| `site-display.2be73284` | 写死 | 没有被接受，原预约不变 | 名称 | [site-display.ts:289](../../apps/web/src/lib/site-display.ts#L289) |
-| `site-display.5b41434d` | 写死 | 超时没有确认，原预约不变 | 名称 | [site-display.ts:290](../../apps/web/src/lib/site-display.ts#L290) |
-| `site-display.8e596d21` | 写死 | 没有改成 | 名称 | [site-display.ts:291](../../apps/web/src/lib/site-display.ts#L291) |
-| `site-display.1fde6aca` | 写死 | 已作废 | 名称 | [site-display.ts:292](../../apps/web/src/lib/site-display.ts#L292) |
-| `site-display.017a1587` | 写死 | 周三 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.125f5735` | 写死 | 周二 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.95640f0e` | 写死 | 周五 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.ca8aff66` | 写死 | 周四 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.cdbbdac1` | 写死 | 周六 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.e00024a3` | 写死 | 周一 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.f49ea301` | 写死 | 周日 | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.guestDate.otherYear` | 已走 key | {y}年{m}月{d}日（{w}）{t} | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.guestDate.thisYear` | 已走 key | {m}月{d}日（{w}）{t} | 文字 | [site-display.ts:330](../../apps/web/src/lib/site-display.ts#L330) |
-| `site-display.4c248719` | 写死 | 投诉服务 | 文字 | [site-display.ts:397](../../apps/web/src/lib/site-display.ts#L397) |
-| `site-display.a6a6dac0` | 写死 | 其他问题 | 文字 | [site-display.ts:397](../../apps/web/src/lib/site-display.ts#L397) |
-| `site-display.d93ca0d8` | 写死 | 修改订单 | 文字 | [site-display.ts:397](../../apps/web/src/lib/site-display.ts#L397) |
-| `site-display.f032b4e5` | 写死 | 失物招领 | 文字 | [site-display.ts:397](../../apps/web/src/lib/site-display.ts#L397) |
-| `site-display.864fe989` | 写死 | 司机迟到、没举牌、车况或态度不好、车型不对等，服务结束后 14 天内可以投诉 | 文字 | [site-display.ts:399](../../apps/web/src/lib/site-display.ts#L399) |
-| `site-display.3989488b` | 写死 | 网上改不了的内容（时间、地址以外的） | 文字 | [site-display.ts:400](../../apps/web/src/lib/site-display.ts#L400) |
-| `site-display.4ad31495` | 写死 | 东西落在车上了：写清楚是什么、坐的哪一程 | 文字 | [site-display.ts:401](../../apps/web/src/lib/site-display.ts#L401) |
-| `site-display.c8437113` | 写死 | 别的问题 | 文字 | [site-display.ts:402](../../apps/web/src/lib/site-display.ts#L402) |
-| `site-display.3713ec02` | 写死 | 已有结果 | 名称 | [site-display.ts:407](../../apps/web/src/lib/site-display.ts#L407) |
-| `site-display.3a0adc6d` | 写死 | 已结束 | 名称 | [site-display.ts:408](../../apps/web/src/lib/site-display.ts#L408) |
-| `site-display.1c8303c5` | 写死 | 处理中 | 名称 | [site-display.ts:409](../../apps/web/src/lib/site-display.ts#L409) |
-| `site-display.4fb16a6b` | 写死 | 投诉成立，平台按赔付标准给您补偿 | 文字 | [site-display.ts:415](../../apps/web/src/lib/site-display.ts#L415) |
-| `site-display.97059e34` | 写死 | 经核实投诉不成立 | 文字 | [site-display.ts:415](../../apps/web/src/lib/site-display.ts#L415) |
-| `site-display.ab110e5e` | 写死 | 已处理 | 文字 | [site-display.ts:416](../../apps/web/src/lib/site-display.ts#L416) |
-
-## 主站外框（site-layout-texts.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/site-layout-texts.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `site-layout.brandService` | 已走 key | 用车 | 文字 | [site-layout-texts.ts:32](../../apps/web/src/lib/site-layout-texts.ts#L32) |
-| `site-layout.navLabel` | 已走 key | 官网 | 名称 | [site-layout-texts.ts:33](../../apps/web/src/lib/site-layout-texts.ts#L33) |
-| `site-layout.navBook` | 已走 key | 预订用车 | 文字 | [site-layout-texts.ts:34](../../apps/web/src/lib/site-layout-texts.ts#L34) |
-| `site-layout.navOrder` | 已走 key | 查订单 | 文字 | [site-layout-texts.ts:35](../../apps/web/src/lib/site-layout-texts.ts#L35) |
-| `site-layout.legalLabel` | 已走 key | 法律文案 | 名称 | [site-layout-texts.ts:36](../../apps/web/src/lib/site-layout-texts.ts#L36) |
-| `site-layout.crashTitle` | 已走 key | 页面出了点问题 | 标题 | [site-layout-texts.ts:37](../../apps/web/src/lib/site-layout-texts.ts#L37) |
-| `site-layout.crashDescription` | 已走 key | 请刷新重试。您的订单不受影响，可以随时在「查订单」里找到。 | 说明 | [site-layout-texts.ts:38](../../apps/web/src/lib/site-layout-texts.ts#L38) |
-| `site-layout.crashReload` | 已走 key | 刷新页面 | 文字 | [site-layout-texts.ts:39](../../apps/web/src/lib/site-layout-texts.ts#L39) |
-| `site-layout.actionOpenPage` | 已走 key | 打开页面 | 文字 | [site-layout-texts.ts:40](../../apps/web/src/lib/site-layout-texts.ts#L40) |
-| `site-layout.siteNotOpen` | 已走 key | 官网暂未开放预订，请稍后再来。 | 文字 | [site-layout-texts.ts:41](../../apps/web/src/lib/site-layout-texts.ts#L41) |
-| `site-layout.orderLinkInvalid` | 已走 key | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到您的邮箱。 | 提示 | [site-layout-texts.ts:42](../../apps/web/src/lib/site-layout-texts.ts#L42) |
-| `site-layout.throttledSeconds` | 已走 key | 操作太频繁了，请 {seconds} 秒后再试。 | 文字 | [site-layout-texts.ts:43](../../apps/web/src/lib/site-layout-texts.ts#L43) |
-| `site-layout.throttledMinutes` | 已走 key | 操作太频繁了，请 {minutes} 分钟后再试。 | 文字 | [site-layout-texts.ts:44](../../apps/web/src/lib/site-layout-texts.ts#L44) |
-| `site-layout.throttled` | 已走 key | 操作太频繁了，请稍后再试。 | 文字 | [site-layout-texts.ts:45](../../apps/web/src/lib/site-layout-texts.ts#L45) |
-| `site-layout.networkFailed` | 已走 key | 网络连接失败，请检查网络后重试。 | 提示 | [site-layout-texts.ts:46](../../apps/web/src/lib/site-layout-texts.ts#L46) |
-| `site-layout.requestRejected` | 已走 key | 提交的内容不符合要求，请检查后重试。 | 文字 | [site-layout-texts.ts:47](../../apps/web/src/lib/site-layout-texts.ts#L47) |
-| `site-layout.serverFailed` | 已走 key | 系统暂时无法处理，请稍后再试。 | 提示 | [site-layout-texts.ts:48](../../apps/web/src/lib/site-layout-texts.ts#L48) |
-
-## 新预订页每一步的按钮条（step-bar-texts.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/step-bar-texts.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `step-bar.label` | 已走 key | 本步操作 | 名称 | [step-bar-texts.ts:13](../../apps/web/src/lib/step-bar-texts.ts#L13) |
-| `step-bar.needVehicle` | 已走 key | 请先选择车型 | 文字 | [step-bar-texts.ts:14](../../apps/web/src/lib/step-bar-texts.ts#L14) |
-| `step-bar.quoting` | 已走 key | 正在查询价格，查好后请选择车型 | 文字 | [step-bar-texts.ts:15](../../apps/web/src/lib/step-bar-texts.ts#L15) |
-| `step-bar.quoteFailed` | 已走 key | 价格查询失败，请先点「重试」 | 提示 | [step-bar-texts.ts:16](../../apps/web/src/lib/step-bar-texts.ts#L16) |
+| `site-display.017a1587` | 写死 | 周三 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.125f5735` | 写死 | 周二 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.95640f0e` | 写死 | 周五 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.ca8aff66` | 写死 | 周四 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.cdbbdac1` | 写死 | 周六 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.e00024a3` | 写死 | 周一 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.f49ea301` | 写死 | 周日 | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.guestDate.otherYear` | 已走 key | {y}年{m}月{d}日（{w}）{t} | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
+| `site-display.guestDate.thisYear` | 已走 key | {m}月{d}日（{w}）{t} | 文字 | [site-display.ts:306](../../apps/web/src/lib/site-display.ts#L306) |
 
 ## Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）
 
@@ -875,231 +750,6 @@
 | `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:62](../../apps/web/src/lib/time-input.ts#L62) |
 | `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:63](../../apps/web/src/lib/time-input.ts#L63) |
 | `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:64](../../apps/web/src/lib/time-input.ts#L64) |
-
-## 官网行程报价页 /book/trip（trip-texts.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/trip-texts.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `trip.title` | 已走 key | 多日行程报价 | 标题 | [trip-texts.ts:223](../../apps/web/src/lib/trip-texts.ts#L223) |
-| `trip.day` | 已走 key | 第 {n} 天 | 文字 | [trip-texts.ts:224](../../apps/web/src/lib/trip-texts.ts#L224) |
-| `trip.addDay` | 已走 key | 加一天 | 文字 | [trip-texts.ts:225](../../apps/web/src/lib/trip-texts.ts#L225) |
-| `trip.addStop` | 已走 key | 加一个地点 | 文字 | [trip-texts.ts:226](../../apps/web/src/lib/trip-texts.ts#L226) |
-| `trip.quote` | 已走 key | 查看报价 | 文字 | [trip-texts.ts:227](../../apps/web/src/lib/trip-texts.ts#L227) |
-| `trip.plan.one_car` | 已走 key | 同一辆车跑完全程 | 文字 | [trip-texts.ts:228](../../apps/web/src/lib/trip-texts.ts#L228) |
-| `trip.plan.daily_best` | 已走 key | 每天选最划算的车 | 文字 | [trip-texts.ts:229](../../apps/web/src/lib/trip-texts.ts#L229) |
-| `trip.recommended` | 已走 key | 推荐 | 文字 | [trip-texts.ts:230](../../apps/web/src/lib/trip-texts.ts#L230) |
-| `trip.unquoted` | 已走 key | 这个方案暂时报不出：{reason} | 文字 | [trip-texts.ts:231](../../apps/web/src/lib/trip-texts.ts#L231) |
-| `trip.manual.title` | 已走 key | 这个行程需要客服人工报价 | 标题 | [trip-texts.ts:232](../../apps/web/src/lib/trip-texts.ts#L232) |
-| `trip.manual.cta` | 已走 key | 转人工报价 | 文字 | [trip-texts.ts:233](../../apps/web/src/lib/trip-texts.ts#L233) |
-| `trip.book` | 已走 key | 预订这个方案 | 文字 | [trip-texts.ts:234](../../apps/web/src/lib/trip-texts.ts#L234) |
-| `trip.bookManual` | 已走 key | 提交预订，客服确认 | 文字 | [trip-texts.ts:235](../../apps/web/src/lib/trip-texts.ts#L235) |
-| `trip.ai.title` | 已走 key | 一句话描述您的行程 | 标题 | [trip-texts.ts:237](../../apps/web/src/lib/trip-texts.ts#L237) |
-| `trip.ai.placeholder` | 已走 key | 例如：11 月 25 日成田接机，先去浅草寺再去新宿酒店，第二天包车 8 小时去日光，第三天送羽田，4 个人 6 件行李 | 输入框占位 | [trip-texts.ts:238](../../apps/web/src/lib/trip-texts.ts#L238) |
-| `trip.ai.submit` | 已走 key | 帮我填好 | 按钮 | [trip-texts.ts:239](../../apps/web/src/lib/trip-texts.ts#L239) |
-| `trip.ai.working` | 已走 key | 正在整理… | 文字 | [trip-texts.ts:240](../../apps/web/src/lib/trip-texts.ts#L240) |
-| `trip.ai.note` | 已走 key | 由 AI 整理，价格由系统按规则计算；请勿填写姓名、电话等个人信息 | 说明 | [trip-texts.ts:241](../../apps/web/src/lib/trip-texts.ts#L241) |
-| `trip.ai.replaceConfirm` | 已走 key | 用 AI 整理的结果替换现在填的内容吗？ | 按钮 | [trip-texts.ts:242](../../apps/web/src/lib/trip-texts.ts#L242) |
-| `trip.ai.summary` | 已走 key | 已按您的描述填好 {days} 天行程。标黄的地方请补填或确认，然后点「查看报价」 | 说明 | [trip-texts.ts:243](../../apps/web/src/lib/trip-texts.ts#L243) |
-| `trip.ai.filled` | 已走 key | AI 填的，可改 | 文字 | [trip-texts.ts:244](../../apps/web/src/lib/trip-texts.ts#L244) |
-| `trip.ai.missing` | 已走 key | 请补填 | 文字 | [trip-texts.ts:245](../../apps/web/src/lib/trip-texts.ts#L245) |
-| `trip.ai.pickOne` | 已走 key | 找到几个地点，请选一个 | 文字 | [trip-texts.ts:246](../../apps/web/src/lib/trip-texts.ts#L246) |
-| `trip.ai.notFound` | 已走 key | 没找到「{name}」，请重新搜索 | 文字 | [trip-texts.ts:247](../../apps/web/src/lib/trip-texts.ts#L247) |
-| `trip.ai.vague` | 已走 key | 「{name}」有多家，请搜索选择具体是哪一家 | 文字 | [trip-texts.ts:248](../../apps/web/src/lib/trip-texts.ts#L248) |
-| `trip.ai.unused.FLIGHT_NUMBER` | 已走 key | 航班号 {value}：行程报价暂不用航班号，下单时可以填在备注里 | 文字 | [trip-texts.ts:249](../../apps/web/src/lib/trip-texts.ts#L249) |
-| `trip.ai.unused.CHARTER_HOURS` | 已走 key | 您说的「包车 {value} 小时」会按实际路线自动选套餐，报价里能看到 | 文字 | [trip-texts.ts:250](../../apps/web/src/lib/trip-texts.ts#L250) |
-| `trip.ai.outOfScope` | 已走 key | 行程里有暂时报不了价的部分（{what}），可以转人工报价 | 文字 | [trip-texts.ts:251](../../apps/web/src/lib/trip-texts.ts#L251) |
-| `trip.ai.failed` | 已走 key | 暂时无法自动整理，请直接在下面填写 | 提示 | [trip-texts.ts:252](../../apps/web/src/lib/trip-texts.ts#L252) |
-| `trip.ai.dailyLimit` | 已走 key | 今天的自动整理次数已满，请直接填写 | 文字 | [trip-texts.ts:253](../../apps/web/src/lib/trip-texts.ts#L253) |
-| `trip.ai.notATrip` | 已走 key | 没能识别出行程，请写上日期、地点，或直接在下面填写 | 文字 | [trip-texts.ts:254](../../apps/web/src/lib/trip-texts.ts#L254) |
-| `trip.ai.tooLong` | 已走 key | 行程较长，请分段报价或转人工 | 文字 | [trip-texts.ts:255](../../apps/web/src/lib/trip-texts.ts#L255) |
-| `trip.ai.label` | 已走 key | 行程描述 | 名称 | [trip-texts.ts:257](../../apps/web/src/lib/trip-texts.ts#L257) |
-| `trip.ai.count` | 已走 key | {n} / {max} 字 | 文字 | [trip-texts.ts:258](../../apps/web/src/lib/trip-texts.ts#L258) |
-| `trip.ai.tooManyChars` | 已走 key | 最多 {max} 字，请删短一些 | 文字 | [trip-texts.ts:259](../../apps/web/src/lib/trip-texts.ts#L259) |
-| `trip.ai.empty` | 已走 key | 请先写一句行程 | 空状态 | [trip-texts.ts:260](../../apps/web/src/lib/trip-texts.ts#L260) |
-| `trip.ai.replace` | 已走 key | 替换 | 文字 | [trip-texts.ts:261](../../apps/web/src/lib/trip-texts.ts#L261) |
-| `trip.ai.cancel` | 已走 key | 取消 | 按钮 | [trip-texts.ts:262](../../apps/web/src/lib/trip-texts.ts#L262) |
-| `trip.ai.rateLimited` | 已走 key | 请稍后再试 | 文字 | [trip-texts.ts:263](../../apps/web/src/lib/trip-texts.ts#L263) |
-| `trip.ai.rateLimitedSeconds` | 已走 key | 请 {n} 秒后再试 | 文字 | [trip-texts.ts:264](../../apps/web/src/lib/trip-texts.ts#L264) |
-| `trip.ai.rateLimitedMinutes` | 已走 key | 请 {n} 分钟后再试 | 文字 | [trip-texts.ts:265](../../apps/web/src/lib/trip-texts.ts#L265) |
-| `trip.ai.summaryMissing` | 已走 key | 请补填 | 说明 | [trip-texts.ts:266](../../apps/web/src/lib/trip-texts.ts#L266) |
-| `trip.ai.summaryConfirm` | 已走 key | 请确认 | 按钮 | [trip-texts.ts:267](../../apps/web/src/lib/trip-texts.ts#L267) |
-| `trip.ai.summaryUnused` | 已走 key | 没有用上的信息 | 说明 | [trip-texts.ts:268](../../apps/web/src/lib/trip-texts.ts#L268) |
-| `trip.ai.summaryOutOfScope` | 已走 key | 不在报价范围 | 说明 | [trip-texts.ts:269](../../apps/web/src/lib/trip-texts.ts#L269) |
-| `trip.ai.field.date` | 已走 key | 第 1 天的日期 | 文字 | [trip-texts.ts:270](../../apps/web/src/lib/trip-texts.ts#L270) |
-| `trip.ai.field.passengers` | 已走 key | 人数（暂按 {n} 人） | 文字 | [trip-texts.ts:271](../../apps/web/src/lib/trip-texts.ts#L271) |
-| `trip.ai.field.luggage` | 已走 key | 行李件数（暂按 {n} 件） | 文字 | [trip-texts.ts:272](../../apps/web/src/lib/trip-texts.ts#L272) |
-| `trip.ai.field.time` | 已走 key | 第 {n} 天的上车时间 | 文字 | [trip-texts.ts:273](../../apps/web/src/lib/trip-texts.ts#L273) |
-| `trip.ai.field.start` | 已走 key | 第 {n} 天的上车地点 | 文字 | [trip-texts.ts:274](../../apps/web/src/lib/trip-texts.ts#L274) |
-| `trip.ai.field.stop` | 已走 key | 第 {n} 天第 {m} 个中间地点 | 文字 | [trip-texts.ts:275](../../apps/web/src/lib/trip-texts.ts#L275) |
-| `trip.ai.field.end` | 已走 key | 第 {n} 天的最后下车地点 | 文字 | [trip-texts.ts:276](../../apps/web/src/lib/trip-texts.ts#L276) |
-| `trip.ai.field.stay` | 已走 key | 第 {n} 天第 {m} 个中间地点的停留时长 | 文字 | [trip-texts.ts:277](../../apps/web/src/lib/trip-texts.ts#L277) |
-| `trip.ai.field.other` | 已走 key | 标黄的地方 | 文字 | [trip-texts.ts:278](../../apps/web/src/lib/trip-texts.ts#L278) |
-| `trip.ai.assume.DATE_FROM_RELATIVE` | 已走 key | 第 1 天的日期按 {value}填 | 文字 | [trip-texts.ts:279](../../apps/web/src/lib/trip-texts.ts#L279) |
-| `trip.ai.assume.DATE_YEAR_INFERRED` | 已走 key | 第 1 天的日期按 {value}填（没说年份，取今天以后最近的那天） | 文字 | [trip-texts.ts:280](../../apps/web/src/lib/trip-texts.ts#L280) |
-| `trip.ai.assume.stay` | 已走 key | 第 {n} 天第 {m} 个中间地点的停留时长没有对应的选项，请自己选 | 文字 | [trip-texts.ts:281](../../apps/web/src/lib/trip-texts.ts#L281) |
-| `trip.ai.assume.other` | 已走 key | {field}是推算出来的 | 文字 | [trip-texts.ts:282](../../apps/web/src/lib/trip-texts.ts#L282) |
-| `trip.ai.assume.STAY_DEFAULT` | 已走 key | 没说停留多久的地点先按 {value}填了，可改 | 文字 | [trip-texts.ts:283](../../apps/web/src/lib/trip-texts.ts#L283) |
-| `trip.ai.assume.STAY_DEFAULT_MIXED` | 已走 key | 没说停留多久的地点先按常见时长填了，可改 | 文字 | [trip-texts.ts:284](../../apps/web/src/lib/trip-texts.ts#L284) |
-| `trip.ai.unused.VEHICLE_TYPE` | 已走 key | 指定车型：报价后在方案里选车型 | 文字 | [trip-texts.ts:285](../../apps/web/src/lib/trip-texts.ts#L285) |
-| `trip.ai.unused.DRIVER_LANGUAGE` | 已走 key | 司机语言：下单时可以填在备注里 | 文字 | [trip-texts.ts:286](../../apps/web/src/lib/trip-texts.ts#L286) |
-| `trip.ai.unused.CHILD_SEAT` | 已走 key | 儿童座椅：报价后在附加服务里选 | 文字 | [trip-texts.ts:287](../../apps/web/src/lib/trip-texts.ts#L287) |
-| `trip.ai.unused.OTHER_REQUEST` | 已走 key | 其他要求：下单时可以填在备注里 | 文字 | [trip-texts.ts:288](../../apps/web/src/lib/trip-texts.ts#L288) |
-| `trip.ai.unused.other` | 已走 key | 有一些信息报价用不上，下单时可以填在备注里 | 文字 | [trip-texts.ts:289](../../apps/web/src/lib/trip-texts.ts#L289) |
-| `trip.ai.scope.BUS` | 已走 key | 大巴 | 文字 | [trip-texts.ts:290](../../apps/web/src/lib/trip-texts.ts#L290) |
-| `trip.ai.scope.ACCESSIBLE_VEHICLE` | 已走 key | 无障碍车 | 文字 | [trip-texts.ts:291](../../apps/web/src/lib/trip-texts.ts#L291) |
-| `trip.ai.scope.OVERSEAS` | 已走 key | 海外段 | 文字 | [trip-texts.ts:292](../../apps/web/src/lib/trip-texts.ts#L292) |
-| `trip.ai.scope.OTHER` | 已走 key | 其他 | 文字 | [trip-texts.ts:293](../../apps/web/src/lib/trip-texts.ts#L293) |
-| `trip.documentTitle` | 已走 key | 多日行程报价 · NOZOMI 用车 | 标题 | [trip-texts.ts:295](../../apps/web/src/lib/trip-texts.ts#L295) |
-| `trip.intro` | 已走 key | 按天填写每天的用车时间和要去的地点，我们按整个行程给出报价 | 说明 | [trip-texts.ts:296](../../apps/web/src/lib/trip-texts.ts#L296) |
-| `trip.stepsLabel` | 已走 key | 行程报价步骤 | 名称 | [trip-texts.ts:297](../../apps/web/src/lib/trip-texts.ts#L297) |
-| `trip.step1` | 已走 key | 填写行程 | 文字 | [trip-texts.ts:298](../../apps/web/src/lib/trip-texts.ts#L298) |
-| `trip.step2` | 已走 key | 报价结果 | 文字 | [trip-texts.ts:299](../../apps/web/src/lib/trip-texts.ts#L299) |
-| `trip.stepCurrent` | 已走 key | 第 {n} 步：{name}（当前） | 文字 | [trip-texts.ts:300](../../apps/web/src/lib/trip-texts.ts#L300) |
-| `trip.stepDone` | 已走 key | 第 {n} 步：{name}（已完成，回到这一步） | 文字 | [trip-texts.ts:301](../../apps/web/src/lib/trip-texts.ts#L301) |
-| `trip.stepTodo` | 已走 key | 第 {n} 步：{name} | 文字 | [trip-texts.ts:302](../../apps/web/src/lib/trip-texts.ts#L302) |
-| `trip.back` | 已走 key | 上一步 | 文字 | [trip-texts.ts:303](../../apps/web/src/lib/trip-texts.ts#L303) |
-| `trip.loadingPage` | 已走 key | 正在打开行程报价页 | 文字 | [trip-texts.ts:304](../../apps/web/src/lib/trip-texts.ts#L304) |
-| `trip.pageFailed` | 已走 key | 页面没有打开 | 提示 | [trip-texts.ts:305](../../apps/web/src/lib/trip-texts.ts#L305) |
-| `trip.retry` | 已走 key | 重试 | 文字 | [trip-texts.ts:306](../../apps/web/src/lib/trip-texts.ts#L306) |
-| `trip.notOpenTitle` | 已走 key | 暂未开放预订 | 标题 | [trip-texts.ts:307](../../apps/web/src/lib/trip-texts.ts#L307) |
-| `trip.notOpenText` | 已走 key | 官网的在线预订还没有开放，请稍后再来。 | 文字 | [trip-texts.ts:308](../../apps/web/src/lib/trip-texts.ts#L308) |
-| `trip.citiesFailed` | 已走 key | 城市列表加载失败，请刷新重试 | 提示 | [trip-texts.ts:309](../../apps/web/src/lib/trip-texts.ts#L309) |
-| `trip.noCitiesTitle` | 已走 key | 暂时没有可预订的城市 | 标题 | [trip-texts.ts:310](../../apps/web/src/lib/trip-texts.ts#L310) |
-| `trip.noCitiesText` | 已走 key | 现在还没有可以在线预订用车的城市，请稍后再来。 | 文字 | [trip-texts.ts:311](../../apps/web/src/lib/trip-texts.ts#L311) |
-| `trip.tripSection` | 已走 key | 您的行程 | 文字 | [trip-texts.ts:312](../../apps/web/src/lib/trip-texts.ts#L312) |
-| `trip.date` | 已走 key | 日期（当地） | 文字 | [trip-texts.ts:313](../../apps/web/src/lib/trip-texts.ts#L313) |
-| `trip.dateAuto` | 已走 key | 日期：{date}（接着前一天） | 文字 | [trip-texts.ts:314](../../apps/web/src/lib/trip-texts.ts#L314) |
-| `trip.time` | 已走 key | 第 {n} 天 上车时间（当地） | 文字 | [trip-texts.ts:315](../../apps/web/src/lib/trip-texts.ts#L315) |
-| `trip.timeHint` | 已走 key | 当天第一个地点的出发时间；之后各点的时间按路线自动推算 | 说明 | [trip-texts.ts:316](../../apps/web/src/lib/trip-texts.ts#L316) |
-| `trip.idle` | 已走 key | 这天不用车 | 文字 | [trip-texts.ts:317](../../apps/web/src/lib/trip-texts.ts#L317) |
-| `trip.idleHint` | 已走 key | 车和司机留在当地，第二天接着用 | 说明 | [trip-texts.ts:318](../../apps/web/src/lib/trip-texts.ts#L318) |
-| `trip.start` | 已走 key | 第 {n} 天 上车地点 | 文字 | [trip-texts.ts:319](../../apps/web/src/lib/trip-texts.ts#L319) |
-| `trip.stop` | 已走 key | 第 {n} 天 第 {m} 个地点 | 文字 | [trip-texts.ts:320](../../apps/web/src/lib/trip-texts.ts#L320) |
-| `trip.end` | 已走 key | 第 {n} 天 最后下车地点 | 文字 | [trip-texts.ts:321](../../apps/web/src/lib/trip-texts.ts#L321) |
-| `trip.stay` | 已走 key | 第 {n} 天 第 {m} 个地点 停留时长 | 文字 | [trip-texts.ts:322](../../apps/web/src/lib/trip-texts.ts#L322) |
-| `trip.stayPlaceholder` | 已走 key | 请选择停留时长 | 文字 | [trip-texts.ts:323](../../apps/web/src/lib/trip-texts.ts#L323) |
-| `trip.stayNone` | 已走 key | 不停留（只路过） | 文字 | [trip-texts.ts:324](../../apps/web/src/lib/trip-texts.ts#L324) |
-| `trip.lodging` | 已走 key | 当晚为司机安排住宿 | 文字 | [trip-texts.ts:325](../../apps/web/src/lib/trip-texts.ts#L325) |
-| `trip.lodgingHint` | 已走 key | 您为司机提供当晚住宿时勾选，这一晚不收司机住宿费 | 说明 | [trip-texts.ts:326](../../apps/web/src/lib/trip-texts.ts#L326) |
-| `trip.removeDay` | 已走 key | 删除第 {n} 天 | 文字 | [trip-texts.ts:327](../../apps/web/src/lib/trip-texts.ts#L327) |
-| `trip.removeStop` | 已走 key | 删除第 {n} 天 第 {m} 个地点 | 文字 | [trip-texts.ts:328](../../apps/web/src/lib/trip-texts.ts#L328) |
-| `trip.maxDays` | 已走 key | 最多 {max} 天，更长的行程请联系客服 | 文字 | [trip-texts.ts:329](../../apps/web/src/lib/trip-texts.ts#L329) |
-| `trip.maxStops` | 已走 key | 每天最多加 {max} 个中间地点，更多请联系客服 | 文字 | [trip-texts.ts:330](../../apps/web/src/lib/trip-texts.ts#L330) |
-| `trip.dayRemoved` | 已走 key | 已删除第 {n} 天 | 文字 | [trip-texts.ts:331](../../apps/web/src/lib/trip-texts.ts#L331) |
-| `trip.mapTitle` | 已走 key | 行程地图 | 标题 | [trip-texts.ts:332](../../apps/web/src/lib/trip-texts.ts#L332) |
-| `trip.mapAlt` | 已走 key | 第 {n} 天路线图：{chain} | 文字 | [trip-texts.ts:333](../../apps/web/src/lib/trip-texts.ts#L333) |
-| `trip.mapFigure` | 已走 key | 第 {n} 天路线图 | 文字 | [trip-texts.ts:334](../../apps/web/src/lib/trip-texts.ts#L334) |
-| `trip.mapEmpty` | 已走 key | 选好地点后在这里显示每天的路线 | 空状态 | [trip-texts.ts:335](../../apps/web/src/lib/trip-texts.ts#L335) |
-| `trip.mapAside` | 已走 key | 每天的路线 | 文字 | [trip-texts.ts:336](../../apps/web/src/lib/trip-texts.ts#L336) |
-| `trip.error.date` | 已走 key | 请选择日期 | 文字 | [trip-texts.ts:338](../../apps/web/src/lib/trip-texts.ts#L338) |
-| `trip.error.time` | 已走 key | 请填写上车时间 | 文字 | [trip-texts.ts:339](../../apps/web/src/lib/trip-texts.ts#L339) |
-| `trip.error.start` | 已走 key | 请选择上车地点 | 文字 | [trip-texts.ts:340](../../apps/web/src/lib/trip-texts.ts#L340) |
-| `trip.error.end` | 已走 key | 请选择最后下车地点 | 文字 | [trip-texts.ts:341](../../apps/web/src/lib/trip-texts.ts#L341) |
-| `trip.error.stopPlace` | 已走 key | 请选择这个地点 | 文字 | [trip-texts.ts:342](../../apps/web/src/lib/trip-texts.ts#L342) |
-| `trip.error.stay` | 已走 key | 请选择停留时长 | 文字 | [trip-texts.ts:343](../../apps/web/src/lib/trip-texts.ts#L343) |
-| `trip.error.firstDayIdle` | 已走 key | 第一天要用车 | 文字 | [trip-texts.ts:344](../../apps/web/src/lib/trip-texts.ts#L344) |
-| `trip.error.lastDayIdle` | 已走 key | 最后一天要用车 | 文字 | [trip-texts.ts:345](../../apps/web/src/lib/trip-texts.ts#L345) |
-| `trip.error.tooManyPlaces` | 已走 key | 整个行程最多 {max} 个不同的地点，请减少一些地点，或联系客服 | 文字 | [trip-texts.ts:346](../../apps/web/src/lib/trip-texts.ts#L346) |
-| `trip.error.summary` | 已走 key | 行程还有没填好的地方，请按提示修改 | 说明 | [trip-texts.ts:347](../../apps/web/src/lib/trip-texts.ts#L347) |
-| `trip.error.invalid` | 已走 key | 行程里有填写不对的地方，请检查日期、时间和地点 | 提示 | [trip-texts.ts:348](../../apps/web/src/lib/trip-texts.ts#L348) |
-| `trip.creating` | 已走 key | 正在保存行程 | 文字 | [trip-texts.ts:350](../../apps/web/src/lib/trip-texts.ts#L350) |
-| `trip.quoting` | 已走 key | 正在按整个行程报价，地点多时要多等一会儿 | 文字 | [trip-texts.ts:351](../../apps/web/src/lib/trip-texts.ts#L351) |
-| `trip.resultSection` | 已走 key | 报价结果 | 文字 | [trip-texts.ts:352](../../apps/web/src/lib/trip-texts.ts#L352) |
-| `trip.total` | 已走 key | 合计 | 文字 | [trip-texts.ts:353](../../apps/web/src/lib/trip-texts.ts#L353) |
-| `trip.vehicleGroup` | 已走 key | 车型：{name} | 文字 | [trip-texts.ts:354](../../apps/web/src/lib/trip-texts.ts#L354) |
-| `trip.expired` | 已走 key | 报价已过有效期，请重新报价 | 文字 | [trip-texts.ts:355](../../apps/web/src/lib/trip-texts.ts#L355) |
-| `trip.requote` | 已走 key | 重新报价 | 文字 | [trip-texts.ts:356](../../apps/web/src/lib/trip-texts.ts#L356) |
-| `trip.degraded` | 已走 key | 行程较长，后面几天按整天用车报价，没有再拆开比较 | 文字 | [trip-texts.ts:357](../../apps/web/src/lib/trip-texts.ts#L357) |
-| `trip.unquotedTitle` | 已走 key | 报不出的方案 | 标题 | [trip-texts.ts:358](../../apps/web/src/lib/trip-texts.ts#L358) |
-| `trip.unquotedDay` | 已走 key | {plan}（第 {n} 天）： | 文字 | [trip-texts.ts:359](../../apps/web/src/lib/trip-texts.ts#L359) |
-| `trip.unquotedWhole` | 已走 key | {plan}： | 文字 | [trip-texts.ts:360](../../apps/web/src/lib/trip-texts.ts#L360) |
-| `trip.notQuoted` | 已走 key | 这个行程还没有报价 | 文字 | [trip-texts.ts:361](../../apps/web/src/lib/trip-texts.ts#L361) |
-| `trip.manual.hint` | 已走 key | 客服会按您填的行程人工报价 | 说明 | [trip-texts.ts:362](../../apps/web/src/lib/trip-texts.ts#L362) |
-| `trip.editTrip` | 已走 key | 修改行程 | 文字 | [trip-texts.ts:363](../../apps/web/src/lib/trip-texts.ts#L363) |
-| `trip.dayList` | 已走 key | 每天的行程 | 文字 | [trip-texts.ts:364](../../apps/web/src/lib/trip-texts.ts#L364) |
-| `trip.announce.plans` | 已走 key | 报价已出来，共 {n} 个方案 | 文字 | [trip-texts.ts:365](../../apps/web/src/lib/trip-texts.ts#L365) |
-| `trip.announce.none` | 已走 key | 这次没有报出方案 | 文字 | [trip-texts.ts:366](../../apps/web/src/lib/trip-texts.ts#L366) |
-| `trip.dayHeading` | 已走 key | 第 {n} 天 · {date} | 标题 | [trip-texts.ts:367](../../apps/web/src/lib/trip-texts.ts#L367) |
-| `trip.segment.airport_pickup` | 已走 key | 接机 | 文字 | [trip-texts.ts:368](../../apps/web/src/lib/trip-texts.ts#L368) |
-| `trip.segment.airport_dropoff` | 已走 key | 送机 | 文字 | [trip-texts.ts:369](../../apps/web/src/lib/trip-texts.ts#L369) |
-| `trip.segment.p2p` | 已走 key | 点对点用车 | 文字 | [trip-texts.ts:370](../../apps/web/src/lib/trip-texts.ts#L370) |
-| `trip.segment.charter` | 已走 key | 包车 | 文字 | [trip-texts.ts:371](../../apps/web/src/lib/trip-texts.ts#L371) |
-| `trip.segment.charterHours` | 已走 key | 包车 {hours} 小时 | 文字 | [trip-texts.ts:372](../../apps/web/src/lib/trip-texts.ts#L372) |
-| `trip.segment.idle_day` | 已走 key | 不用车（车和司机留在当地） | 文字 | [trip-texts.ts:373](../../apps/web/src/lib/trip-texts.ts#L373) |
-| `trip.segmentTime` | 已走 key | {start}–{end} | 文字 | [trip-texts.ts:374](../../apps/web/src/lib/trip-texts.ts#L374) |
-| `trip.otherVehicle` | 已走 key | 这一天换了别的车 | 文字 | [trip-texts.ts:375](../../apps/web/src/lib/trip-texts.ts#L375) |
-| `trip.planFees` | 已走 key | 其他费用 | 文字 | [trip-texts.ts:376](../../apps/web/src/lib/trip-texts.ts#L376) |
-| `trip.warning.SECOND_DRIVER` | 已走 key | 第 {n} 天用车时间较长，已加第二位司机 | 文字 | [trip-texts.ts:377](../../apps/web/src/lib/trip-texts.ts#L377) |
-| `trip.warning.SECOND_DRIVERWhole` | 已走 key | 用车时间较长，已加第二位司机 | 文字 | [trip-texts.ts:378](../../apps/web/src/lib/trip-texts.ts#L378) |
-| `trip.warning.SEGMENT_OTHER_VEHICLE` | 已走 key | 第 {n} 天换了别的车 | 文字 | [trip-texts.ts:379](../../apps/web/src/lib/trip-texts.ts#L379) |
-| `trip.warning.SEGMENT_OTHER_VEHICLEWhole` | 已走 key | 有几天换了别的车 | 文字 | [trip-texts.ts:380](../../apps/web/src/lib/trip-texts.ts#L380) |
-| `trip.warning.WORK_HOURS_HARD_LIMIT` | 已走 key | 第 {n} 天用车时间接近上限 | 文字 | [trip-texts.ts:381](../../apps/web/src/lib/trip-texts.ts#L381) |
-| `trip.warning.WORK_HOURS_HARD_LIMITWhole` | 已走 key | 用车时间接近上限 | 文字 | [trip-texts.ts:382](../../apps/web/src/lib/trip-texts.ts#L382) |
-| `trip.compare` | 已走 key | 两个方案对比 | 文字 | [trip-texts.ts:383](../../apps/web/src/lib/trip-texts.ts#L383) |
-| `trip.manual.cardHint` | 已走 key | 留下邮箱或 WhatsApp，客服按整张行程单报价，不用再填行程 | 说明 | [trip-texts.ts:384](../../apps/web/src/lib/trip-texts.ts#L384) |
-| `trip.manual.noTrip` | 已走 key | 第一天的行程不完整，无法转人工报价，请返回修改行程 | 文字 | [trip-texts.ts:385](../../apps/web/src/lib/trip-texts.ts#L385) |
-| `trip.manual.unnamedPlace` | 已走 key | 地图上选的位置 | 文字 | [trip-texts.ts:386](../../apps/web/src/lib/trip-texts.ts#L386) |
-| `trip.dayListOf` | 已走 key | {plan}：每天的行程 | 文字 | [trip-texts.ts:387](../../apps/web/src/lib/trip-texts.ts#L387) |
-| `trip.failure.tooComplex` | 已走 key | 这个行程太复杂，暂时无法在线报价。 | 文字 | [trip-texts.ts:389](../../apps/web/src/lib/trip-texts.ts#L389) |
-| `trip.failure.notFound` | 已走 key | 这个行程已过期或不存在，请重新填写。 | 文字 | [trip-texts.ts:390](../../apps/web/src/lib/trip-texts.ts#L390) |
-| `trip.failure.rateLimited` | 已走 key | 操作太频繁了，请稍后再试。 | 文字 | [trip-texts.ts:391](../../apps/web/src/lib/trip-texts.ts#L391) |
-| `trip.failure.rateLimitedSeconds` | 已走 key | 操作太频繁了，请 {n} 秒后再试。 | 文字 | [trip-texts.ts:392](../../apps/web/src/lib/trip-texts.ts#L392) |
-| `trip.failure.rateLimitedMinutes` | 已走 key | 操作太频繁了，请 {n} 分钟后再试。 | 文字 | [trip-texts.ts:393](../../apps/web/src/lib/trip-texts.ts#L393) |
-| `trip.failure.quote` | 已走 key | 价格查询失败，请重试 | 文字 | [trip-texts.ts:394](../../apps/web/src/lib/trip-texts.ts#L394) |
-| `trip.failure.create` | 已走 key | 行程保存失败，请重试 | 文字 | [trip-texts.ts:395](../../apps/web/src/lib/trip-texts.ts#L395) |
-| `trip.failure.read` | 已走 key | 行程加载失败，请重试 | 文字 | [trip-texts.ts:396](../../apps/web/src/lib/trip-texts.ts#L396) |
-| `trip.action.create` | 已走 key | 保存行程 | 文字 | [trip-texts.ts:397](../../apps/web/src/lib/trip-texts.ts#L397) |
-| `trip.action.quote` | 已走 key | 报价 | 文字 | [trip-texts.ts:398](../../apps/web/src/lib/trip-texts.ts#L398) |
-| `trip.action.read` | 已走 key | 读取行程 | 文字 | [trip-texts.ts:399](../../apps/web/src/lib/trip-texts.ts#L399) |
-| `trip.action.cities` | 已走 key | 读取城市 | 文字 | [trip-texts.ts:400](../../apps/web/src/lib/trip-texts.ts#L400) |
-| `trip.action.book` | 已走 key | 打开预订 | 文字 | [trip-texts.ts:401](../../apps/web/src/lib/trip-texts.ts#L401) |
-| `trip.book.hint` | 已走 key | 接着填写乘客信息，然后在线付款 | 说明 | [trip-texts.ts:403](../../apps/web/src/lib/trip-texts.ts#L403) |
-| `trip.book.busy` | 已走 key | 正在准备预订 | 文字 | [trip-texts.ts:404](../../apps/web/src/lib/trip-texts.ts#L404) |
-| `trip.book.failed` | 已走 key | 预订没有打开 | 提示 | [trip-texts.ts:405](../../apps/web/src/lib/trip-texts.ts#L405) |
-| `trip.book.priceChanged` | 已走 key | 价格有变化，请重新报价 | 文字 | [trip-texts.ts:406](../../apps/web/src/lib/trip-texts.ts#L406) |
-| `trip.book.priceChangedManual` | 已走 key | 价格有变化，请重新报价；也可以转人工报价，由客服按这个方案核对 | 文字 | [trip-texts.ts:407](../../apps/web/src/lib/trip-texts.ts#L407) |
-| `trip.book.planGone` | 已走 key | 这个方案已经更新，请重新报价 | 文字 | [trip-texts.ts:408](../../apps/web/src/lib/trip-texts.ts#L408) |
-| `trip.book.notSingle` | 已走 key | 这个方案不能直接在线下单，请提交预订，由客服确认 | 文字 | [trip-texts.ts:409](../../apps/web/src/lib/trip-texts.ts#L409) |
-| `trip.bookManual.hint` | 已走 key | 留下邮箱或 WhatsApp，客服按这个方案核对后联系您确认价格和预订 | 说明 | [trip-texts.ts:410](../../apps/web/src/lib/trip-texts.ts#L410) |
-| `trip.reason.NO_OFFER` | 已走 key | 没有可用的车 | 文字 | [trip-texts.ts:413](../../apps/web/src/lib/trip-texts.ts#L413) |
-| `trip.reason.NO_PRODUCT` | 已走 key | 这里暂时没有在线报价 | 文字 | [trip-texts.ts:414](../../apps/web/src/lib/trip-texts.ts#L414) |
-| `trip.reason.OUT_OF_SERVICE_AREA` | 已走 key | 有地点不在服务范围内 | 文字 | [trip-texts.ts:415](../../apps/web/src/lib/trip-texts.ts#L415) |
-| `trip.reason.ROUTE_UNAVAILABLE` | 已走 key | 路线暂时算不出来 | 文字 | [trip-texts.ts:416](../../apps/web/src/lib/trip-texts.ts#L416) |
-| `trip.reason.ONE_CAR_NOT_AVAILABLE` | 已走 key | 没有一辆车能覆盖全部天数 | 文字 | [trip-texts.ts:417](../../apps/web/src/lib/trip-texts.ts#L417) |
-| `trip.reason.CROSS_CITY_ONE_CAR` | 已走 key | 行程跨了城市，暂时不能同一辆车跑完 | 文字 | [trip-texts.ts:418](../../apps/web/src/lib/trip-texts.ts#L418) |
-| `trip.reason.WORK_HOURS_EXCEEDED` | 已走 key | 用车时间太长，司机工作时间不够 | 文字 | [trip-texts.ts:419](../../apps/web/src/lib/trip-texts.ts#L419) |
-| `trip.reason.WORK_HOURS_HARD_LIMIT` | 已走 key | 用车时间太长，请拆成两天或减少地点 | 文字 | [trip-texts.ts:420](../../apps/web/src/lib/trip-texts.ts#L420) |
-| `trip.reason.SECOND_DRIVER_PRICE_UNAVAILABLE` | 已走 key | 需要第二位司机，暂时无法在线报价 | 文字 | [trip-texts.ts:421](../../apps/web/src/lib/trip-texts.ts#L421) |
-| `trip.reason.LODGING_PRICE_UNAVAILABLE` | 已走 key | 司机住宿费暂时无法在线报价 | 文字 | [trip-texts.ts:422](../../apps/web/src/lib/trip-texts.ts#L422) |
-| `trip.reason.IDLE_DAY_PRICE_UNAVAILABLE` | 已走 key | 不用车那天的停驻费暂时无法在线报价 | 文字 | [trip-texts.ts:423](../../apps/web/src/lib/trip-texts.ts#L423) |
-| `trip.reason.FEE_PRICE_UNAVAILABLE` | 已走 key | 部分费用暂时无法在线报价 | 文字 | [trip-texts.ts:424](../../apps/web/src/lib/trip-texts.ts#L424) |
-| `trip.reason.ITINERARY_TOO_LONG` | 已走 key | 行程太长 | 文字 | [trip-texts.ts:425](../../apps/web/src/lib/trip-texts.ts#L425) |
-| `trip.reason.LEAD_TIME_TOO_SHORT` | 已走 key | 离用车时间太近，来不及安排 | 说明 | [trip-texts.ts:426](../../apps/web/src/lib/trip-texts.ts#L426) |
-| `trip.reason.SOLD_OUT` | 已走 key | 车已经订满 | 文字 | [trip-texts.ts:427](../../apps/web/src/lib/trip-texts.ts#L427) |
-| `trip.reason.CAPACITY_EXCEEDED` | 已走 key | 人数或行李超出了可选车型能坐、能装的范围 | 文字 | [trip-texts.ts:428](../../apps/web/src/lib/trip-texts.ts#L428) |
-| `trip.reason.SERVICE_TIME_PASSED` | 已走 key | 用车时间已经过了 | 文字 | [trip-texts.ts:429](../../apps/web/src/lib/trip-texts.ts#L429) |
-| `trip.reason.OUTSIDE_SERVICE_TIME` | 已走 key | 用车时间不在服务时间内 | 文字 | [trip-texts.ts:430](../../apps/web/src/lib/trip-texts.ts#L430) |
-| `trip.reason.WAYPOINT_NOT_PRICED` | 已走 key | 途经的地点暂时无法在线报价 | 文字 | [trip-texts.ts:431](../../apps/web/src/lib/trip-texts.ts#L431) |
-| `trip.reason.ADDON_NOT_OFFERED` | 已走 key | 所选的附加服务暂时不能提供 | 文字 | [trip-texts.ts:432](../../apps/web/src/lib/trip-texts.ts#L432) |
-| `trip.reason.other` | 已走 key | 暂时没有合适的车 | 文字 | [trip-texts.ts:433](../../apps/web/src/lib/trip-texts.ts#L433) |
-
-## 把一段文字写进剪贴板（use-copy-text.tsx）
-
-用在：供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 账号安全和角色
-
-文件：`apps/web/src/lib/use-copy-text.tsx`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `use-copy-text.6b7a7a0e` | 写死 | 已复制 | 提示 | [use-copy-text.tsx:18](../../apps/web/src/lib/use-copy-text.tsx#L18) |
-| `use-copy-text.f8b40db0` | 写死 | 没有复制成功 | 标题 | [use-copy-text.tsx:24](../../apps/web/src/lib/use-copy-text.tsx#L24) |
-| `use-copy-text.fe6b0da4` | 写死 | 我已经复制好了 | 按钮 | [use-copy-text.tsx:29](../../apps/web/src/lib/use-copy-text.tsx#L29) |
-| `use-copy-text.524baa24` | 写死 | 浏览器没有允许自动复制。内容在下面，已经全选好了，请按 Ctrl + C（Mac 上是 ⌘ + C）复制，再粘贴到别处存好。 | 提示 | [use-copy-text.tsx:33](../../apps/web/src/lib/use-copy-text.tsx#L33) |
-| `use-copy-text.883ce19f` | 写死 | 要复制的内容 | 表单标签 | [use-copy-text.tsx:38](../../apps/web/src/lib/use-copy-text.tsx#L38) |
 
 ## 主题（theme.ts）
 

@@ -14,8 +14,10 @@ import { Button, IconButton } from "../../../components/Button.tsx";
 import { SelectField } from "../../../components/FormFields.tsx";
 import { Icon } from "../../../components/Icon.tsx";
 import type { TripPoint } from "../../../lib/book-new.ts";
-import { ADDRESS_ONLY_HINT } from "../../../lib/booking-draft.ts";
 import { durationText } from "../../../lib/charter-itinerary.ts";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
+import type { GuestLang } from "../../../lib/guest-lang.ts";
+import { orderFormCopy } from "../../../lib/order-form-texts.ts";
 import { MAX_TRIP_STOPS, TRIP_STAY_OPTIONS, type TripDayDraft, type TripDayErrors, chosenPoints, newTripStop } from "../../../lib/trip-form.ts";
 import type { TripAiMarks } from "../../../lib/trip-ai.ts";
 import { tripCopy } from "../../../lib/trip-texts.ts";
@@ -25,7 +27,7 @@ import { PlaceField } from "../new/PlaceField.tsx";
 import { type TripAiCellState, TripAiCell } from "./TripAiMark.tsx";
 import { TripDayMap } from "./TripDayMap.tsx";
 
-const STAY_CHOICES = TRIP_STAY_OPTIONS.map((minutes) => ({ value: String(minutes), label: minutes === 0 ? tripCopy("stayNone") : durationText(minutes) }));
+const stayChoices = (lang: GuestLang) => TRIP_STAY_OPTIONS.map((minutes) => ({ value: String(minutes), label: minutes === 0 ? tripCopy("stayNone", {}, lang) : durationText(minutes, lang) }));
 
 export interface TripDayEditorProps {
   day: TripDayDraft;
@@ -50,6 +52,8 @@ export interface TripDayEditorProps {
 }
 
 export function TripDayEditor({ day, index, count, date, onDate, dateError, errors, onChange, onRemove, mapsKey, fallbackCenter, cities, inlineMap, ai }: TripDayEditorProps) {
+  const lang = useGuestLang();
+  const addressOnly = orderFormCopy("addressOnly", lang);
   const n = index + 1;
   const titleId = `trip-day-${day.key}-title`;
   const update = (changes: Partial<TripDayDraft>): void => onChange({ ...day, ...changes });
@@ -63,7 +67,7 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
   /** 地点格子：标记、候选、没找到的地名（提示 + 预填进搜索框） */
   const placeCell = (cell: string, field: (extra: { info?: string; initialText?: string }) => ReactNode, pick: (point: TripPoint) => void) => {
     const notFound = ai?.marks.notFound[cell];
-    const extra = notFound === undefined ? {} : { info: tripCopy(ai?.marks.vague.includes(cell) === true ? "ai.vague" : "ai.notFound", { name: notFound }), initialText: notFound };
+    const extra = notFound === undefined ? {} : { info: tripCopy(ai?.marks.vague.includes(cell) === true ? "ai.vague" : "ai.notFound", { name: notFound }, lang), initialText: notFound };
     const candidates = ai?.marks.candidates[cell];
     return (
       <TripAiCell state={stateOf(cell)} {...(candidates === undefined ? {} : { candidates })} onPick={(point) => { touch(cell); pick(point); }}>
@@ -76,14 +80,14 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
     <section className="site-section trip-day" aria-labelledby={titleId} data-trip-day={day.key}>
       <div className="trip-day__head">
         <h3 id={titleId} className="book-new__subtitle trip-day__title" tabIndex={-1}>
-          {tripCopy("day", { n })}
+          {tripCopy("day", { n }, lang)}
         </h3>
-        {count > 1 && <IconButton icon="x" label={tripCopy("removeDay", { n })} onClick={onRemove} />}
+        {count > 1 && <IconButton icon="x" label={tripCopy("removeDay", { n }, lang)} onClick={onRemove} />}
       </div>
       {index === 0 ? (
         <TripAiCell state={stateOf("date")}>
           <PickerTextField
-            label={tripCopy("date")}
+            label={tripCopy("date", {}, lang)}
             type="date"
             value={date}
             errors={dateError !== undefined ? [dateError] : []}
@@ -94,16 +98,16 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
           />
         </TripAiCell>
       ) : (
-        date !== "" && <p className="site-muted trip-day__date">{tripCopy("dateAuto", { date })}</p>
+        date !== "" && <p className="site-muted trip-day__date">{tripCopy("dateAuto", { date }, lang)}</p>
       )}
       {(canIdle || day.idle) && (
         <div className="field">
           <label className="choice">
             <input type="checkbox" checked={day.idle} aria-invalid={errors?.idle !== undefined ? true : undefined} aria-describedby={`${titleId}-idle-hint`} onChange={(event) => update({ idle: event.target.checked })} />
-            <span className="choice__text">{tripCopy("idle")}</span>
+            <span className="choice__text">{tripCopy("idle", {}, lang)}</span>
           </label>
           <p className="field__hint" id={`${titleId}-idle-hint`}>
-            {tripCopy("idleHint")}
+            {tripCopy("idleHint", {}, lang)}
           </p>
           {errors?.idle !== undefined && (
             <p className="field__error">
@@ -117,11 +121,11 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
         <>
           <TripAiCell state={stateOf(`${day.key}.time`)}>
             <PickerTextField
-              label={tripCopy("time", { n })}
+              label={tripCopy("time", { n }, lang)}
               type="time"
               value={day.time}
               errors={errors?.time !== undefined ? [errors.time] : []}
-              hint={tripCopy("timeHint")}
+              hint={tripCopy("timeHint", {}, lang)}
               onValue={(time) => {
                 touch(`${day.key}.time`);
                 update({ time });
@@ -131,7 +135,7 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
           {placeCell(
             `${day.key}.start`,
             (extra) => (
-              <PlaceField label={tripCopy("start", { n })} value={day.start} onChange={(start) => { touch(`${day.key}.start`); update({ start }); }} {...errorOf(errors?.start)} hint={ADDRESS_ONLY_HINT} mapsKey={mapsKey} mapCenter={centerOf(day.end ?? near)} cities={cities} {...extra} />
+              <PlaceField label={tripCopy("start", { n }, lang)} value={day.start} onChange={(start) => { touch(`${day.key}.start`); update({ start }); }} {...errorOf(errors?.start)} hint={addressOnly} mapsKey={mapsKey} mapCenter={centerOf(day.end ?? near)} cities={cities} {...extra} />
             ),
             (start) => update({ start }),
           )}
@@ -146,17 +150,17 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
                     {placeCell(
                       `${stop.key}.point`,
                       (extra) => (
-                        <PlaceField label={tripCopy("stop", { n, m })} value={stop.point} onChange={(point) => { touch(`${stop.key}.point`); replace({ point }); }} {...errorOf(problem?.point)} mapsKey={mapsKey} mapCenter={centerOf(near)} cities={cities} {...extra} />
+                        <PlaceField label={tripCopy("stop", { n, m }, lang)} value={stop.point} onChange={(point) => { touch(`${stop.key}.point`); replace({ point }); }} {...errorOf(problem?.point)} mapsKey={mapsKey} mapCenter={centerOf(near)} cities={cities} {...extra} />
                       ),
                       (point) => replace({ point }),
                     )}
                     <TripAiCell state={stateOf(`${stop.key}.stay`)}>
                       <SelectField
-                        label={tripCopy("stay", { n, m })}
-                        placeholder={tripCopy("stayPlaceholder")}
+                        label={tripCopy("stay", { n, m }, lang)}
+                        placeholder={tripCopy("stayPlaceholder", {}, lang)}
                         required
                         value={stop.stay}
-                        options={STAY_CHOICES}
+                        options={stayChoices(lang)}
                         errors={problem?.stay !== undefined ? [problem.stay] : []}
                         onChange={(stay) => {
                           touch(`${stop.key}.stay`);
@@ -165,7 +169,7 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
                       />
                     </TripAiCell>
                     <Button variant="text" className="trip-day__remove-stop" onClick={() => update({ stops: day.stops.filter((entry) => entry.key !== stop.key) })}>
-                      {tripCopy("removeStop", { n, m })}
+                      {tripCopy("removeStop", { n, m }, lang)}
                     </Button>
                   </li>
                 );
@@ -175,14 +179,14 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
           <div className="trip-day__add">
             <Button disabled={fullStops} onClick={() => update({ stops: [...day.stops, newTripStop()] })}>
               <Icon name="plus" />
-              {tripCopy("addStop")}
+              {tripCopy("addStop", {}, lang)}
             </Button>
-            {fullStops && <p className="site-muted">{tripCopy("maxStops", { max: MAX_TRIP_STOPS })}</p>}
+            {fullStops && <p className="site-muted">{tripCopy("maxStops", { max: MAX_TRIP_STOPS }, lang)}</p>}
           </div>
           {placeCell(
             `${day.key}.end`,
             (extra) => (
-              <PlaceField label={tripCopy("end", { n })} value={day.end} onChange={(end) => { touch(`${day.key}.end`); update({ end }); }} {...errorOf(errors?.end)} hint={ADDRESS_ONLY_HINT} mapsKey={mapsKey} mapCenter={centerOf(day.start ?? near)} cities={cities} {...extra} />
+              <PlaceField label={tripCopy("end", { n }, lang)} value={day.end} onChange={(end) => { touch(`${day.key}.end`); update({ end }); }} {...errorOf(errors?.end)} hint={addressOnly} mapsKey={mapsKey} mapCenter={centerOf(day.start ?? near)} cities={cities} {...extra} />
             ),
             (end) => update({ end }),
           )}
@@ -192,10 +196,10 @@ export function TripDayEditor({ day, index, count, date, onDate, dateError, erro
         <div className="field">
           <label className="choice">
             <input type="checkbox" checked={day.lodgingProvided} aria-describedby={`${titleId}-lodging-hint`} onChange={(event) => update({ lodgingProvided: event.target.checked })} />
-            <span className="choice__text">{tripCopy("lodging")}</span>
+            <span className="choice__text">{tripCopy("lodging", {}, lang)}</span>
           </label>
           <p className="field__hint" id={`${titleId}-lodging-hint`}>
-            {tripCopy("lodgingHint")}
+            {tripCopy("lodgingHint", {}, lang)}
           </p>
         </div>
       )}

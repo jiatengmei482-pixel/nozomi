@@ -5,15 +5,19 @@
  * - 稿子里【 】的待补项从 `GET /site/v1/legal` 读（运营后台「官网设置 → 法律文案的待补项」填），没填的显示「未設定」；
  * - キャンセルポリシー第 2 条的表按接口返回的平台当前取消政策生成（domain `cancellationTableRows`），不写死；
  * - 官网没开放时也能读（接口不要登录、不看官网开没开）。官网的外观（SiteLayout），正文 `lang="ja"`。
+ * - 外框（标题、读取中、读失败、重新读取）按界面语言（M11-04，ADR 0113）：中文、日文页面是日文，英文页面是英文；正文不翻。
  */
 import { LEGAL_UNSET_TEXT, type LegalFieldKey, cancellationTableColumns, cancellationTableRows, feeLabelJa, legalDateJa } from "@nozomi/domain";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { type LegalFieldValues, type SiteLegal, getSiteLegal, legalPolicyOf } from "../../api/legal.ts";
 import { Button } from "../../components/Button.tsx";
 import { Skeleton, StateBlock } from "../../components/States.tsx";
-import { LEGAL_PAGE_LINKS, LEGAL_CANCELLATION_PATH, LEGAL_PRIVACY_PATH, LEGAL_TOKUSHOHO_PATH } from "../../lib/legal-display.ts";
+import type { GuestLang } from "../../lib/guest-lang.ts";
+import { useGuestLang } from "../../lib/guest-lang-context.tsx";
+import { LEGAL_CANCELLATION_PATH, LEGAL_PRIVACY_PATH, LEGAL_TOKUSHOHO_PATH, legalLinksLang, legalPageLinks } from "../../lib/legal-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { SiteLayout } from "../book/SiteLayout.tsx";
+import { legalPageCopy } from "./legal-page-texts.ts";
 
 type LegalState = { kind: "loading" } | { kind: "failed" } | { kind: "ready"; legal: SiteLegal };
 
@@ -35,34 +39,38 @@ function useSiteLegal(): { state: LegalState; reload(): void } {
   return { state, reload };
 }
 
-function titleOf(path: string): string {
-  return LEGAL_PAGE_LINKS.find((page) => page.path === path)?.title ?? "";
+function titleOf(path: string, lang: GuestLang): string {
+  return legalPageLinks(lang).find((page) => page.path === path)?.title ?? "";
 }
 
-/** 三个页面共用的外壳：标题、读取中、读失败（重试）。读到以后才画正文。 */
+/**
+ * 三个页面共用的外壳：标题、读取中、读失败（重试）。读到以后才画正文。
+ * 外框的 `lang` 跟外框文字（英文页面是 en，其余是 ja）；正文是日文稿，单独标 `lang="ja"`。
+ */
 function LegalShell({ path, children }: { path: string; children(legal: SiteLegal): ReactNode }) {
-  const title = titleOf(path);
+  const lang = useGuestLang();
+  const title = titleOf(path, lang);
   useDocumentTitle(`${title}｜NOZOMI`);
   const { state, reload } = useSiteLegal();
   return (
     <SiteLayout attribution={false}>
-      <article className="legal" lang="ja" aria-labelledby="legal-title">
+      <article className="legal" lang={legalLinksLang(lang)} aria-labelledby="legal-title">
         <h1 className="site__title" id="legal-title">
           {title}
         </h1>
-        {state.kind === "loading" && <Skeleton lines={["long", "long", "medium", "long", "short"]} label="読み込み中" />}
+        {state.kind === "loading" && <Skeleton lines={["long", "long", "medium", "long", "short"]} label={legalPageCopy("loading", lang)} />}
         {state.kind === "failed" && (
           <StateBlock
-            title="内容を読み込めませんでした"
-            description="通信環境をご確認のうえ、「再読み込み」を押してください。"
+            title={legalPageCopy("failedTitle", lang)}
+            description={legalPageCopy("failedBody", lang)}
             action={
               <Button variant="secondary" size="lg" onClick={reload}>
-                再読み込み
+                {legalPageCopy("reload", lang)}
               </Button>
             }
           />
         )}
-        {state.kind === "ready" && children(state.legal)}
+        {state.kind === "ready" && <div className="legal" lang="ja">{children(state.legal)}</div>}
       </article>
     </SiteLayout>
   );

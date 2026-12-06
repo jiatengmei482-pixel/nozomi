@@ -518,7 +518,7 @@ test("主站界面语言（M11-04）：地址带 ?lang=ja 时 Stripe 表单用�
   const stripe = fakeStripeJs();
   const before = document.documentElement.lang;
   openOrderPage(stripe, () => "pending_payment", { entry: { pathname: "/book/order", search: "?lang=ja", hash: `#${TOKEN}` } });
-  await screen.findByRole("button", { name: "付款 21,780 JPY" });
+  await screen.findByRole("button", { name: "21,780 JPY を支払う" });
   assert.deepEqual(stripe.calls.stripe, [{ publishableKey: "pk_test_abc", locale: "ja" }]);
   assert.equal(stripe.calls.elements[0]?.locale, "ja");
   assert.equal(document.documentElement.lang, "ja");
@@ -531,7 +531,7 @@ test("主站界面语言（M11-04）：上次选过英文、地址不带 lang �
   localStorage.setItem("nozomi.site.lang", "en");
   const stripe = fakeStripeJs();
   openOrderPage(stripe);
-  await screen.findByRole("button", { name: "付款 21,780 JPY" });
+  await screen.findByRole("button", { name: "Pay 21,780 JPY" });
   assert.deepEqual(stripe.calls.stripe, [{ publishableKey: "pk_test_abc", locale: "en" }]);
   assert.equal(document.documentElement.lang, "en");
 });

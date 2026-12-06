@@ -81,20 +81,20 @@ const mayHaveQuoted = (err: unknown): boolean => err instanceof NetworkError || 
 const wasQuoted = (trip: SiteTrip): boolean => trip.status === "quoted" || trip.quoted_at !== null || trip.plans.length > 0 || trip.unquoted.length > 0;
 
 /** 第 2 步状态变化时给读屏的一句话（报价中由骨架自己播报） */
-function resultAnnouncement(view: TripView): string {
-  if (view.kind === "failed") return view.failure.manual ? tripCopy("manual.title") : `${tripCopy(view.action === "quote" ? "failure.quote" : "failure.read")}：${view.failure.text}`;
+function resultAnnouncement(view: TripView, lang: GuestLang): string {
+  if (view.kind === "failed") return view.failure.manual ? tripCopy("manual.title", {}, lang) : tripCopy("failureLine", { title: tripCopy(view.action === "quote" ? "failure.quote" : "failure.read", {}, lang), text: view.failure.text }, lang);
   if (view.kind !== "ready" || view.quoting) return "";
   const { trip } = view;
-  if (trip.plans.length > 0) return tripCopy("announce.plans", { n: trip.plans.length });
-  if (trip.manual_quote_suggested) return tripCopy("manual.title");
+  if (trip.plans.length > 0) return tripCopy("announce.plans", { n: trip.plans.length }, lang);
+  if (trip.manual_quote_suggested) return tripCopy("manual.title", {}, lang);
   // 还没报过价：结果区自己的提示（role="status"）会播报，这里不重复
   if (!wasQuoted(trip)) return "";
-  return tripCopy("announce.none");
+  return tripCopy("announce.none", {}, lang);
 }
 
-const STEPS: readonly { step: TripStep; name: string }[] = [
-  { step: 1, name: tripCopy("step1") },
-  { step: 2, name: tripCopy("step2") },
+const stepsOf = (lang: GuestLang): readonly { step: TripStep; name: string }[] => [
+  { step: 1, name: tripCopy("step1", {}, lang) },
+  { step: 2, name: tripCopy("step2", {}, lang) },
 ];
 
 /** 行程单里每天的点 → 地图上的点（名称取存的地名，没有时写坐标） */
@@ -107,8 +107,8 @@ function itineraryMapDays(trip: SiteTrip, lang: GuestLang): { dayNumber: number;
 }
 
 export function TripNewPage() {
-  useDocumentTitle(tripCopy("documentTitle"));
   const lang = useGuestLang();
+  useDocumentTitle(tripCopy("documentTitle", {}, lang));
   const location = useLocation();
   const navigate = useNavigate();
   // 手机和平板（≤ 1023px）单栏、底部按钮条；电脑两栏
@@ -127,7 +127,7 @@ export function TripNewPage() {
   /** 点过「查看报价」：之后每改一处都重新检查，问题随改随消失 */
   const [checked, setChecked] = useState(false);
   // 网址里的行程单编号格式不对时，第 1 步顶部说明一句（不再静默回到空表单）
-  const [notice, setNotice] = useState<Notice | null>(() => (tripParamMalformed(location.search) ? { kind: "info", text: tripCopy("failure.notFound") } : null));
+  const [notice, setNotice] = useState<Notice | null>(() => (tripParamMalformed(location.search) ? { kind: "info", text: tripCopy("failure.notFound", {}, lang) } : null));
   const [creating, setCreating] = useState(false);
   /** AI 整理后表单顶部的摘要（再用 AI 整理一次时换掉） */
   const [aiSummary, setAiSummary] = useState<{ headline: string; summary: TripAiSummary; round: number } | null>(null);
@@ -169,12 +169,12 @@ export function TripNewPage() {
     setCities({ kind: "loading" });
     listSiteCities().then(
       ({ items }) => current && setCities({ kind: "ready", items }),
-      (err: unknown) => current && setCities({ kind: "failed", message: siteFailureText(err, tripCopy("action.cities")) }),
+      (err: unknown) => current && setCities({ kind: "failed", message: siteFailureText(err, tripCopy("action.cities", {}, lang), lang) }),
     );
     return () => {
       current = false;
     };
-  }, [open, round]);
+  }, [open, round, lang]);
 
   const cityList = useMemo(() => (cities.kind === "ready" ? cities.items : []), [cities]);
   const mapCity = defaultMapCity(cityList, "charter");
@@ -207,7 +207,7 @@ export function TripNewPage() {
     const show = (next: TripView): void => {
       if (alive.current) setView((current) => (current.kind !== "idle" && current.tripId === tripId ? next : current));
     };
-    const fail = (err: unknown, trip: SiteTrip | undefined): void => show({ kind: "failed", tripId, action: "quote", failure: tripFailureOf(err, "quote"), ...(trip !== undefined ? { trip } : {}) });
+    const fail = (err: unknown, trip: SiteTrip | undefined): void => show({ kind: "failed", tripId, action: "quote", failure: tripFailureOf(err, "quote", lang), ...(trip !== undefined ? { trip } : {}) });
     quoteSiteTrip(tripId).then(
       (trip) => show({ kind: "ready", tripId, trip, quoting: false }),
       (err: unknown) => {
@@ -222,7 +222,7 @@ export function TripNewPage() {
         );
       },
     );
-  }, []);
+  }, [lang]);
 
   const readTrip = useCallback((tripId: string): void => {
     const loading: TripView = { kind: "loading", tripId, action: "read" };
@@ -234,10 +234,10 @@ export function TripNewPage() {
         if (alive.current) setView((current) => (current.kind !== "idle" && current.tripId === tripId ? { kind: "ready", tripId, trip, quoting: false } : current));
       },
       (err: unknown) => {
-        if (alive.current) setView((current) => (current.kind !== "idle" && current.tripId === tripId ? { kind: "failed", tripId, action: "read", failure: tripFailureOf(err, "read") } : current));
+        if (alive.current) setView((current) => (current.kind !== "idle" && current.tripId === tripId ? { kind: "failed", tripId, action: "read", failure: tripFailureOf(err, "read", lang) } : current));
       },
     );
-  }, []);
+  }, [lang]);
 
   // 第 2 步：网址里的行程单还没在页面上（刷新、前进后退、别处打开）时读一次；刚建好、正在报价的不读
   useEffect(() => {
@@ -258,7 +258,7 @@ export function TripNewPage() {
     runQuote(tripId, known);
   };
 
-  const errors = checked ? validateTripDraft(draft) : null;
+  const errors = checked ? validateTripDraft(draft, lang) : null;
 
   const change = (next: TripFormDraft): void => {
     touched.current = true;
@@ -291,10 +291,10 @@ export function TripNewPage() {
 
   const submit = async (): Promise<void> => {
     if (creating) return;
-    const found = validateTripDraft(draft);
+    const found = validateTripDraft(draft, lang);
     setChecked(true);
     if (hasTripErrors(found)) {
-      setNotice({ kind: "danger", text: found.general ?? tripCopy("error.summary") });
+      setNotice({ kind: "danger", text: found.general ?? tripCopy("error.summary", {}, lang) });
       focusFirstProblem();
       return;
     }
@@ -306,7 +306,7 @@ export function TripNewPage() {
     } catch (err) {
       if (!alive.current) return;
       setCreating(false);
-      setNotice({ kind: "danger", text: tripFailureOf(err, "create").text });
+      setNotice({ kind: "danger", text: tripFailureOf(err, "create", lang).text });
       return;
     }
     if (!alive.current) return;
@@ -340,21 +340,21 @@ export function TripNewPage() {
 
   const removeDay = (key: string, n: number): void => {
     change(removeTripDay(draft, key));
-    setNotice({ kind: "info", text: tripCopy("dayRemoved", { n }) });
+    setNotice({ kind: "info", text: tripCopy("dayRemoved", { n }, lang) });
     requestAnimationFrame(() => addDayButton.current?.focus());
   };
 
   let body;
   if (config.kind === "loading" || (open && cities.kind === "loading")) {
-    body = <Skeleton lines={["long", "control", "control", "control", "control"]} label={tripCopy("loadingPage")} />;
+    body = <Skeleton lines={["long", "control", "control", "control", "control"]} label={tripCopy("loadingPage", {}, lang)} />;
   } else if (config.kind === "failed") {
-    body = <StateBlock title={tripCopy("pageFailed")} description={config.message} action={<Button size="lg" onClick={reloadConfig}>{tripCopy("retry")}</Button>} />;
+    body = <StateBlock title={tripCopy("pageFailed", {}, lang)} description={config.message} action={<Button size="lg" onClick={reloadConfig}>{tripCopy("retry", {}, lang)}</Button>} />;
   } else if (!config.config.open) {
-    body = <StateBlock tone="neutral" title={tripCopy("notOpenTitle")} description={tripCopy("notOpenText")} />;
+    body = <StateBlock tone="neutral" title={tripCopy("notOpenTitle", {}, lang)} description={tripCopy("notOpenText", {}, lang)} />;
   } else if (cities.kind === "failed") {
-    body = <StateBlock title={tripCopy("citiesFailed")} description={cities.message} action={<Button size="lg" onClick={() => setRound((value) => value + 1)}>{tripCopy("retry")}</Button>} />;
+    body = <StateBlock title={tripCopy("citiesFailed", {}, lang)} description={cities.message} action={<Button size="lg" onClick={() => setRound((value) => value + 1)}>{tripCopy("retry", {}, lang)}</Button>} />;
   } else if (cityList.length === 0) {
-    body = <StateBlock tone="neutral" title={tripCopy("noCitiesTitle")} description={tripCopy("noCitiesText")} />;
+    body = <StateBlock tone="neutral" title={tripCopy("noCitiesTitle", {}, lang)} description={tripCopy("noCitiesText", {}, lang)} />;
   } else {
     const mapsKey = config.config.maps_browser_key ?? null;
     const centers: CityCandidate[] = cityList.map((city) => ({ id: city.id, center: city.center }));
@@ -362,8 +362,8 @@ export function TripNewPage() {
     const fullDays = draft.days.length >= MAX_TRIP_DAYS;
 
     const stepper = (
-      <ol className="book-steps trip-steps" aria-label={tripCopy("stepsLabel")}>
-        {STEPS.map(({ step: number, name }) => {
+      <ol className="book-steps trip-steps" aria-label={tripCopy("stepsLabel", {}, lang)}>
+        {stepsOf(lang).map(({ step: number, name }) => {
           const label = (
             <>
               <span className="book-steps__number" aria-hidden="true">
@@ -375,11 +375,11 @@ export function TripNewPage() {
           return (
             <li key={number} className={number === step ? "book-steps__item book-steps__item--current" : number < step ? "book-steps__item book-steps__item--done" : "book-steps__item"} aria-current={number === step ? "step" : undefined}>
               {number < step ? (
-                <button type="button" className="book-steps__link" aria-label={tripCopy("stepDone", { n: number, name })} onClick={backToForm}>
+                <button type="button" className="book-steps__link" aria-label={tripCopy("stepDone", { n: number, name }, lang)} onClick={backToForm}>
                   {label}
                 </button>
               ) : (
-                <span className="book-steps__link" aria-label={tripCopy(number === step ? "stepCurrent" : "stepTodo", { n: number, name })}>
+                <span className="book-steps__link" aria-label={tripCopy(number === step ? "stepCurrent" : "stepTodo", { n: number, name }, lang)}>
                   {label}
                 </span>
               )}
@@ -394,7 +394,7 @@ export function TripNewPage() {
         <TripAiInput isBlank={() => tripDraftBlank(draftRef.current)} onFill={fillFromAi} />
         <section aria-labelledby="trip-form-title" className="site-section trip-new__party">
           <h2 id="trip-form-title" ref={formHeading} tabIndex={-1} className="site-section__title">
-            {tripCopy("tripSection")}
+            {tripCopy("tripSection", {}, lang)}
           </h2>
           {aiSummary !== null && (
             <TripAiSummaryBlock
@@ -404,7 +404,7 @@ export function TripNewPage() {
               manual={
                 <>
                   <Button aria-expanded={aiManual} onClick={() => setAiManual((open) => !open)}>
-                    {tripCopy("manual.cta")}
+                    {tripCopy("manual.cta", {}, lang)}
                   </Button>
                   {/* 常驻挂载、用 hidden 收起：收起再展开时客人填的联系方式还在（卸掉正在用的输入在组件测试里还会卡死，见 #348） */}
                   <div hidden={!aiManual}>
@@ -449,15 +449,15 @@ export function TripNewPage() {
         <div className="trip-new__add-day">
           <Button ref={addDayButton} disabled={fullDays} onClick={addDay}>
             <Icon name="plus" />
-            {tripCopy("addDay")}
+            {tripCopy("addDay", {}, lang)}
           </Button>
-          {fullDays && <p className="site-muted">{tripCopy("maxDays", { max: MAX_TRIP_DAYS })}</p>}
+          {fullDays && <p className="site-muted">{tripCopy("maxDays", { max: MAX_TRIP_DAYS }, lang)}</p>}
         </div>
         <StepActionBar
           compact={compact}
           primary={
-            <Button variant="primary" size="lg" block={!wide} loading={creating} loadingText={tripCopy("creating")} onClick={() => void submit()}>
-              {tripCopy("quote")}
+            <Button variant="primary" size="lg" block={!wide} loading={creating} loadingText={tripCopy("creating", {}, lang)} onClick={() => void submit()}>
+              {tripCopy("quote", {}, lang)}
             </Button>
           }
         />
@@ -472,18 +472,18 @@ export function TripNewPage() {
 
     let result;
     if (view.kind === "idle" || view.tripId !== urlTrip || view.kind === "loading") {
-      result = <Skeleton lines={["long", "medium", "control", "control"]} label={view.kind === "loading" && view.action === "read" ? tripCopy("loadingPage") : tripCopy("quoting")} />;
+      result = <Skeleton lines={["long", "medium", "control", "control"]} label={view.kind === "loading" && view.action === "read" ? tripCopy("loadingPage", {}, lang) : tripCopy("quoting", {}, lang)} />;
     } else if (view.kind === "failed") {
       const { failure } = view;
       const retry = view.action === "quote" ? () => quoteAgain(view.tripId) : () => readTrip(view.tripId);
       result = failure.manual ? (
-        <StateBlock headingLevel="h3" tone="neutral" title={tripCopy("manual.title")} description={`${failure.text}${tripCopy("manual.hint")}`} />
+        <StateBlock headingLevel="h3" tone="neutral" title={tripCopy("manual.title", {}, lang)} description={tripCopy("manual.failedDescription", { reason: failure.text, hint: tripCopy("manual.hint", {}, lang) }, lang)} />
       ) : (
         <StateBlock
           headingLevel="h3"
-          title={tripCopy(view.action === "quote" ? "failure.quote" : "failure.read")}
+          title={tripCopy(view.action === "quote" ? "failure.quote" : "failure.read", {}, lang)}
           description={failure.text}
-          action={failure.gone ? <Button size="lg" onClick={() => goStep(1, null)}>{tripCopy("editTrip")}</Button> : <Button size="lg" onClick={retry}>{tripCopy("retry")}</Button>}
+          action={failure.gone ? <Button size="lg" onClick={() => goStep(1, null)}>{tripCopy("editTrip", {}, lang)}</Button> : <Button size="lg" onClick={retry}>{tripCopy("retry", {}, lang)}</Button>}
         />
       );
     } else {
@@ -493,17 +493,17 @@ export function TripNewPage() {
     const resultStep = (
       <section aria-labelledby="trip-result-title" className="site-section trip-new__result">
         <h2 id="trip-result-title" ref={resultHeading} tabIndex={-1} className="site-section__title">
-          {tripCopy("resultSection")}
+          {tripCopy("resultSection", {}, lang)}
         </h2>
         {/* 播报区常驻（不随结果区的骨架屏卸掉）：报价中 → 结果 / 出错时读屏读得到 */}
         <p className="visually-hidden" role="status" aria-live="polite">
-          {view.kind !== "idle" && view.tripId === urlTrip ? resultAnnouncement(view) : ""}
+          {view.kind !== "idle" && view.tripId === urlTrip ? resultAnnouncement(view, lang) : ""}
         </p>
         {result}
         {!wide && shownMaps.length > 0 && (
           <section className="trip-new__day-maps" aria-labelledby="trip-day-maps-title">
             <h3 id="trip-day-maps-title" className="book-new__subtitle">
-              {tripCopy("dayList")}
+              {tripCopy("dayList", {}, lang)}
             </h3>
             {shownMaps.map((day) => (
               <TripDayMap key={day.dayNumber} dayNumber={day.dayNumber} points={day.points} headingLevel="h4" />
@@ -514,7 +514,7 @@ export function TripNewPage() {
           compact={compact}
           back={
             <Button size="lg" onClick={backToForm}>
-              {tripCopy("back")}
+              {tripCopy("back", {}, lang)}
             </Button>
           }
         />
@@ -531,9 +531,9 @@ export function TripNewPage() {
           <aside className="book-new__aside" aria-labelledby="trip-map-title">
             <section className="site-section trip-new__maps">
               <h2 id="trip-map-title" className="site-section__title">
-                {tripCopy("mapAside")}
+                {tripCopy("mapAside", {}, lang)}
               </h2>
-              {shownMaps.length === 0 ? <p className="site-muted">{tripCopy("mapEmpty")}</p> : shownMaps.map((day) => <TripDayMap key={day.dayNumber} dayNumber={day.dayNumber} points={day.points} />)}
+              {shownMaps.length === 0 ? <p className="site-muted">{tripCopy("mapEmpty", {}, lang)}</p> : shownMaps.map((day) => <TripDayMap key={day.dayNumber} dayNumber={day.dayNumber} points={day.points} />)}
             </section>
           </aside>
         )}
@@ -543,8 +543,8 @@ export function TripNewPage() {
 
   return (
     <SiteLayout>
-      <h1 className="site__title">{tripCopy("title")}</h1>
-      <p className="site-muted">{tripCopy("intro")}</p>
+      <h1 className="site__title">{tripCopy("title", {}, lang)}</h1>
+      <p className="site-muted">{tripCopy("intro", {}, lang)}</p>
       {body}
     </SiteLayout>
   );

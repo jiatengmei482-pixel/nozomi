@@ -4,7 +4,7 @@
  * `{名字}` 是占位，由 `itineraryCopy` 按参数替换。
  */
 import type { GuestLang } from "./guest-lang.ts";
-import type { LangTexts } from "./guest-texts.ts";
+import type { LangTexts } from "./lang-text.ts";
 
 export type ItineraryLang = GuestLang;
 

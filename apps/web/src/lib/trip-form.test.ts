@@ -194,7 +194,7 @@ test("出错说法：太复杂给转人工、过期回第 1 步、太频繁按�
   assert.equal(tripFailureOf(new ApiError(500, "INTERNAL", "", {}, null), "quote").text, "系统暂时无法报价，请稍后再试。");
 });
 
-test("文案表：ADR 0101 第十三节的键按表原文；日文、英文没译时退回中文；原因码没列的用通用说法", () => {
+test("文案表：ADR 0101 第十三节的键按表原文；不传语言是中文；原因码没列的用通用说法（日文、英文见 trip-texts.test.ts）", () => {
   const adr: Record<string, string> = {
     title: "多日行程报价",
     day: "第 {n} 天",
@@ -213,8 +213,7 @@ test("文案表：ADR 0101 第十三节的键按表原文；日文、英文没�
   for (const [key, text] of Object.entries(adr)) assert.equal(TRIP_TEXTS.zh[key as keyof typeof TRIP_TEXTS.zh], text, key);
   for (const key of Object.keys(TRIP_TEXTS.zh) as (keyof typeof TRIP_TEXTS.zh)[]) {
     assert.ok((TRIP_TEXTS.zh[key] ?? "").length > 0, key);
-    assert.equal(tripCopy(key, {}, "ja"), tripCopy(key), key);
-    assert.equal(tripCopy(key, {}, "en"), tripCopy(key), key);
+    assert.equal(tripCopy(key, {}, "zh"), tripCopy(key), key);
   }
   assert.equal(tripCopy("day", { n: 3 }), "第 3 天");
   assert.equal(tripCopy("unquoted", { reason: tripCopy(tripReasonKey("WORK_HOURS_HARD_LIMIT")) }), "这个方案暂时报不出：用车时间太长，请拆成两天或减少地点");

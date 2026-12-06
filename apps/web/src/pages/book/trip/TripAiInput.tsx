@@ -12,6 +12,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { getSiteTripParseStatus, parseSiteTrip } from "../../../api/site.ts";
 import { Button } from "../../../components/Button.tsx";
 import { Icon } from "../../../components/Icon.tsx";
+import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import { TRIP_AI_MAX_CHARS, type TripAiFill, tripAiFailureOf, tripAiFillOf, tripAiLength } from "../../../lib/trip-ai.ts";
 import { tripCopy } from "../../../lib/trip-texts.ts";
 
@@ -21,6 +22,7 @@ type Status = { kind: "checking" } | { kind: "hidden" } | { kind: "limit" } | { 
 
 export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行程内容（不用问「替换吗」）；结果回来时再问一次，整理期间客人可能已经动手填了 */ isBlank(): boolean; onFill(fill: TripAiFilled): void }) {
   const id = useId();
+  const lang = useGuestLang();
   const inputId = `${id}-text`;
   const [status, setStatus] = useState<Status>({ kind: "checking" });
   const [text, setText] = useState("");
@@ -62,9 +64,9 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
     return (
       <section aria-labelledby={`${id}-title`} className="site-section trip-ai">
         <h2 id={`${id}-title`} className="site-section__title">
-          {tripCopy("ai.title")}
+          {tripCopy("ai.title", {}, lang)}
         </h2>
-        <p className="site-muted">{tripCopy("ai.dailyLimit")}</p>
+        <p className="site-muted">{tripCopy("ai.dailyLimit", {}, lang)}</p>
       </section>
     );
   }
@@ -77,21 +79,21 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
     if (working) return;
     setPending(null);
     if (length === 0 || over) {
-      setError(length === 0 ? tripCopy("ai.empty") : tripCopy("ai.tooManyChars", { max: maxChars }));
+      setError(length === 0 ? tripCopy("ai.empty", {}, lang) : tripCopy("ai.tooManyChars", { max: maxChars }, lang));
       input.current?.focus();
       return;
     }
     setError(null);
     setWorking(true);
     try {
-      const fill = tripAiFillOf(await parseSiteTrip(text.trim()));
+      const fill = tripAiFillOf(await parseSiteTrip(text.trim(), lang), lang);
       if (!alive.current) return;
       if (fill.kind === "failed") setError(fill.text);
       else if (isBlank()) onFill(fill);
       else setPending(fill);
     } catch (err) {
       if (!alive.current) return;
-      const failure = tripAiFailureOf(err);
+      const failure = tripAiFailureOf(err, lang);
       if (failure.hide) setOff(true);
       else setError(failure.text);
     } finally {
@@ -104,11 +106,11 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
   return (
     <section aria-labelledby={`${id}-title`} className="site-section trip-ai" hidden={off}>
       <h2 id={`${id}-title`} className="site-section__title">
-        {tripCopy("ai.title")}
+        {tripCopy("ai.title", {}, lang)}
       </h2>
       <div className="field">
         <label className="visually-hidden" htmlFor={inputId}>
-          {tripCopy("ai.label")}
+          {tripCopy("ai.label", {}, lang)}
         </label>
         <textarea
           ref={input}
@@ -117,7 +119,7 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
           rows={3}
           value={text}
           readOnly={working}
-          placeholder={tripCopy("ai.placeholder")}
+          placeholder={tripCopy("ai.placeholder", {}, lang)}
           aria-invalid={error !== null && (length === 0 || over) ? true : undefined}
           aria-describedby={describedBy}
           onChange={(event) => {
@@ -127,7 +129,7 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
           }}
         />
         <p id={`${id}-count`} className={over ? "field__hint trip-ai__count trip-ai__count--over" : "field__hint trip-ai__count"}>
-          {tripCopy("ai.count", { n: length, max: maxChars })}
+          {tripCopy("ai.count", { n: length, max: maxChars }, lang)}
         </p>
         {error !== null && (
           <ul className="field__errors" id={`${id}-error`} role="alert">
@@ -139,16 +141,16 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
         )}
       </div>
       <div className="trip-ai__actions">
-        <Button variant="primary" loading={working} loadingText={tripCopy("ai.working")} onClick={() => void submit()}>
-          {tripCopy("ai.submit")}
+        <Button variant="primary" loading={working} loadingText={tripCopy("ai.working", {}, lang)} onClick={() => void submit()}>
+          {tripCopy("ai.submit", {}, lang)}
         </Button>
       </div>
       <p id={`${id}-note`} className="site-muted trip-ai__note">
-        {tripCopy("ai.note")}
+        {tripCopy("ai.note", {}, lang)}
       </p>
       {pending !== null && (
         <div className="trip-ai__confirm" role="group" aria-labelledby={`${id}-confirm`}>
-          <p id={`${id}-confirm`}>{tripCopy("ai.replaceConfirm")}</p>
+          <p id={`${id}-confirm`}>{tripCopy("ai.replaceConfirm", {}, lang)}</p>
           <div className="trip-ai__actions">
             <Button
               ref={replaceButton}
@@ -159,7 +161,7 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
                 onFill(fill);
               }}
             >
-              {tripCopy("ai.replace")}
+              {tripCopy("ai.replace", {}, lang)}
             </Button>
             <Button
               onClick={() => {
@@ -167,7 +169,7 @@ export function TripAiInput({ isBlank, onFill }: { /** 表单现在还没填行�
                 input.current?.focus();
               }}
             >
-              {tripCopy("ai.cancel")}
+              {tripCopy("ai.cancel", {}, lang)}
             </Button>
           </div>
         </div>

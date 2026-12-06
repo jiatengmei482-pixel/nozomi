@@ -6,6 +6,7 @@ import { type FlightKind, type FreeWait, isFlightArrival, lockArrivalFreeWait, r
 import type { FreeWaitBasis } from "../api/dispatch.ts";
 import { bookDisplayCopy } from "./book-display-texts.ts";
 import type { GuestLang } from "./guest-lang.ts";
+import { orderDisplayCopy } from "./order-display-texts.ts";
 
 /**
  * 这一块新加的页面文字，按键集中在这里（业主 2026-11-15，M11-01：新功能先只做中文，文字走键、不写死在组件里）。
@@ -17,8 +18,6 @@ export const FREE_WAIT_TEXTS = {
   previewDispatched: (current: string): string => `已派车：同意后免费等待不变（${current}）`,
   previewUnchanged: (current: string): string => `同意后免费等待不变（${current}）`,
   previewChange: (from: string, to: string): string => `同意后免费等待 ${from} → ${to}`,
-  dispatchedNote: (kind: string, minutes: number): string => `按派单时${kind}锁定 ${minutes} 分钟`,
-  dispatchedKind: { international: "的国际航班", domestic: "的国内航班", unconfirmed: "航班类型未确认（按国内线）" },
   basisKind: { international: "国际航班", domestic: "国内航班", unconfirmed: "航班类型未确认，按国内线" },
   basisRaised: (base: string, minutes: number): string => `；${base}，按平台规定补到 ${minutes} 分钟`,
   basisFixed: (base: string): string => `；机场接机按平台统一标准，${base}不适用`,
@@ -26,12 +25,10 @@ export const FREE_WAIT_TEXTS = {
   baseSet: (minutes: number): string => `商品设 ${minutes} 分钟`,
   flightKindLegend: bookDisplayCopy("flightKindLegend", "zh"),
   flightKindHint: bookDisplayCopy("flightKindHint", "zh"),
-  flightKindDispatched: "已派车，免费等待不再变化",
   flightKindOption: (minutes: number): string => bookDisplayCopy("flightKindOption", "zh", { minutes }),
   airportFixedValue: "国际航班 90 分钟、国内航班 60 分钟",
   airportFixedTag: "平台统一 · 不能修改",
   airportFixedHint: (onPlatform: boolean): string => `机场接机的免费等待按客人的航班由平台统一定（所有机场、所有供应商相同），从航班落地起算${onPlatform ? "；供应商以前在这里设的分钟数不再用于机场接机。" : "，这里不用设置；以前设的分钟数不再用于机场接机。"}`,
-  p2pFlightHint: "如 NH211。清空表示不是从机场接人，免费等待回到商品的设置",
 } as const;
 
 /** 预订页航班类型那一栏（客人看），按界面语言 */
@@ -84,10 +81,10 @@ export function changeFreeWaitPreview(order: ArrivalOrderShape & { dispatch: { d
 
 /**
  * 客人订单页派单后的免费等待说明（2026-11-15 按推荐，审查建议 6）：「按派单时的国际航班锁定 90 分钟」；
- * 航班类型未确认写「按派单时航班类型未确认（按国内线）锁定 60 分钟」。没派单、没按航班锁定、不限时的为 null。
+ * 航班类型未确认写「按派单时航班类型未确认（按国内线）锁定 60 分钟」。没派单、没按航班锁定、不限时的为 null。按界面语言（M11-04，文字在 `order-display-texts.ts`）。
  */
-export function dispatchedFreeWaitNote(order: Pick<ArrivalOrderShape, "free_wait_minutes" | "free_wait_basis"> & { dispatched: boolean }): string | null {
+export function dispatchedFreeWaitNote(order: Pick<ArrivalOrderShape, "free_wait_minutes" | "free_wait_basis"> & { dispatched: boolean }, lang: GuestLang = "zh"): string | null {
   const basis = order.free_wait_basis ?? null;
   if (!order.dispatched || basis === null || order.free_wait_minutes === null) return null;
-  return FREE_WAIT_TEXTS.dispatchedNote(FREE_WAIT_TEXTS.dispatchedKind[basis.flight_kind ?? "unconfirmed"], order.free_wait_minutes);
+  return orderDisplayCopy(`freeWaitDispatched.${basis.flight_kind ?? "unconfirmed"}`, lang, { minutes: order.free_wait_minutes });
 }

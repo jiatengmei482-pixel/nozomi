@@ -12,7 +12,7 @@ export interface StripeJsError {
   type: string;
   code?: string;
   decline_code?: string;
-  /** Stripe 的说明。不直接给客人看：查付款时给的是开发者英文，页面按代码显示中文（`payment-errors.ts`） */
+  /** Stripe 的说明。不直接给客人看：查付款时给的是开发者英文，页面按代码显示按界面语言写的话（`payment-errors.ts`） */
   message?: string;
   payment_intent?: StripeJsPaymentIntent;
 }

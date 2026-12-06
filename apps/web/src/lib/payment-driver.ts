@@ -7,6 +7,7 @@
  * 订单是否「已确认」以平台为准，前端不自己宣布订单已确认。
  */
 import { createContext, useContext } from "react";
+import type { GuestLang } from "./guest-lang.ts";
 import { paymentFailureText } from "./payment-errors.ts";
 import { type StripeAppearance, type StripeJsError, type StripeJsFactory, type StripeJsPaymentIntent, type StripeJsResult, type StripePaymentElementOptions, loadStripeJs } from "./stripe-js.ts";
 
@@ -18,7 +19,7 @@ export type ConfirmOutcome =
   | { kind: "succeeded" }
   /** 银行还在处理（少数卡），处理完 Stripe 通知平台 */
   | { kind: "processing" }
-  /** 卡被拒、验证没通过、卡号填得不对：`message` 是按错误代码写的中文（原因和怎么办），可以改了或换卡再付 */
+  /** 卡被拒、验证没通过、卡号填得不对：`message` 是按错误代码写的话（原因和怎么办，按挂表单时给的 `lang`），可以改了或换卡再付 */
   | { kind: "declined"; message: string }
   /** 没连上 Stripe：这次付款可能没提交，可以再点（同一笔付款，不会扣两次） */
   | { kind: "network" }
@@ -29,7 +30,7 @@ export type ConfirmOutcome =
 
 export interface PaymentMount {
   readonly state: PaymentIntentState;
-  /** 上一次没付成的原因（从银行验证页回来、刷新时 Stripe 记着的代码换成的中文），没有为 null */
+  /** 上一次没付成的原因（从银行验证页回来、刷新时 Stripe 记着的代码换成的话，按 `lang`），没有为 null */
   readonly lastError: string | null;
   /** Stripe 说这笔付款正等着客人（重新）给支付方式（`requires_payment_method`）；从银行回来时用它核实地址上的「失败」 */
   readonly awaitingPaymentMethod: boolean;
@@ -42,7 +43,7 @@ export interface PaymentMount {
 
 export interface PaymentDriver {
   /** 在 `container` 里挂上付款表单（卡号等由 Stripe 的 iframe 收，不经过本站）。加载失败时抛 `PaymentLoadError`。 */
-  mount(container: HTMLElement, options: { publishableKey: string; clientSecret: string; locale?: string }): Promise<PaymentMount>;
+  mount(container: HTMLElement, options: { publishableKey: string; clientSecret: string; locale?: string; lang?: GuestLang }): Promise<PaymentMount>;
 }
 
 /** 付款组件没加载出来（Stripe.js 或 Payment Element 加载失败、查不到这笔付款）：页面提示检查网络后「重新加载」。 */
@@ -97,19 +98,19 @@ function stateOf(intent: StripeJsPaymentIntent): PaymentIntentState {
   }
 }
 
-function outcomeOf(intent: StripeJsPaymentIntent): ConfirmOutcome {
+function outcomeOf(intent: StripeJsPaymentIntent, lang: GuestLang): ConfirmOutcome {
   const state = stateOf(intent);
   if (state === "succeeded") return { kind: "succeeded" };
   if (state === "processing") return { kind: "processing" };
   if (state === "canceled") return { kind: "canceled" };
   const failure = intent.last_payment_error ?? null;
-  return failure === null ? { kind: "failed" } : { kind: "declined", message: paymentFailureText(failure) };
+  return failure === null ? { kind: "failed" } : { kind: "declined", message: paymentFailureText(failure, lang) };
 }
 
-/** Stripe 的错误 → 给页面的结果。 */
-export function outcomeOfError(error: StripeJsError): ConfirmOutcome {
+/** Stripe 的错误 → 给页面的结果（说法按 `lang`，不传是中文）。 */
+export function outcomeOfError(error: StripeJsError, lang: GuestLang = "zh"): ConfirmOutcome {
   if (error.type === "api_connection_error") return { kind: "network" };
-  if (DECLINE_TYPES.has(error.type) || error.code === AUTHENTICATION_FAILED) return { kind: "declined", message: paymentFailureText(error) };
+  if (DECLINE_TYPES.has(error.type) || error.code === AUTHENTICATION_FAILED) return { kind: "declined", message: paymentFailureText(error, lang) };
   return { kind: "failed" };
 }
 
@@ -204,7 +205,7 @@ const connectionError = (): StripeJsResult => ({ error: { type: "api_connection_
  */
 export function createStripePaymentDriver(load: () => Promise<StripeJsFactory> = () => loadStripeJs(), tokens: AppearanceTokens = SITE_APPEARANCE_TOKENS): PaymentDriver {
   return {
-    async mount(container, { publishableKey, clientSecret, locale = STRIPE_LOCALE }) {
+    async mount(container, { publishableKey, clientSecret, locale = STRIPE_LOCALE, lang = "zh" }) {
       // 最后一道防线（ADR 0046）：订单页会先把令牌移出地址；万一没移，宁可不加载，也不让 Stripe.js 读到令牌
       if (addressHasOrderToken(window.location.href)) throw new PaymentLoadError("地址里还有订单令牌");
       let factory: StripeJsFactory;
@@ -219,7 +220,7 @@ export function createStripePaymentDriver(load: () => Promise<StripeJsFactory> =
       const state = stateOf(retrieved.paymentIntent);
       if (state !== "open") return settledMount(state);
       const lastFailure = retrieved.paymentIntent.last_payment_error ?? null;
-      const lastError = lastFailure === null ? null : paymentFailureText(lastFailure);
+      const lastError = lastFailure === null ? null : paymentFailureText(lastFailure, lang);
       const awaitingPaymentMethod = retrieved.paymentIntent.status === "requires_payment_method";
 
       const elements = stripe.elements({ clientSecret, appearance: stripeAppearance(tokens), locale });
@@ -240,7 +241,7 @@ export function createStripePaymentDriver(load: () => Promise<StripeJsFactory> =
       // 确认时出了不认识的错、或没连上（例如另一个标签页已经付过、确认请求发出去了但应答丢了）：再查一次这笔付款，已付过的按已付过算
       const recheck = async (fallback: ConfirmOutcome): Promise<ConfirmOutcome> => {
         const again = await stripe.retrievePaymentIntent(clientSecret).catch(connectionError);
-        if (again.paymentIntent !== undefined && stateOf(again.paymentIntent) !== "open") return outcomeOf(again.paymentIntent);
+        if (again.paymentIntent !== undefined && stateOf(again.paymentIntent) !== "open") return outcomeOf(again.paymentIntent, lang);
         return fallback;
       };
 
@@ -250,16 +251,16 @@ export function createStripePaymentDriver(load: () => Promise<StripeJsFactory> =
         awaitingPaymentMethod,
         async validate() {
           const result: { error?: StripeJsError } = await elements.submit().catch(connectionError);
-          if (result.error?.type === "validation_error") return { ok: false, message: paymentFailureText(result.error) };
+          if (result.error?.type === "validation_error") return { ok: false, message: paymentFailureText(result.error, lang) };
           return { ok: true };
         },
         async confirm(returnUrl) {
           const result = await stripe.confirmPayment({ elements, confirmParams: { return_url: returnUrl }, redirect: "if_required" }).catch(connectionError);
           if (result.error !== undefined) {
-            const outcome = outcomeOfError(result.error);
+            const outcome = outcomeOfError(result.error, lang);
             return outcome.kind === "failed" || outcome.kind === "network" ? recheck(outcome) : outcome;
           }
-          return result.paymentIntent === undefined ? recheck({ kind: "failed" }) : outcomeOf(result.paymentIntent);
+          return result.paymentIntent === undefined ? recheck({ kind: "failed" }) : outcomeOf(result.paymentIntent, lang);
         },
         destroy() {
           stopWatching();
