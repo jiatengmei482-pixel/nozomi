@@ -666,7 +666,7 @@
 | `trip.book~2` | 已走 key | このプランを予約 | 文字 | [trip-texts.ts:459](../../apps/web/src/lib/trip-texts.ts#L459) |
 | `trip.bookManual~2` | 已走 key | 予約を申し込む（スタッフが確認） | 文字 | [trip-texts.ts:460](../../apps/web/src/lib/trip-texts.ts#L460) |
 | `trip.ai.title~2` | 已走 key | 行程をひとことで入力 | 标题 | [trip-texts.ts:461](../../apps/web/src/lib/trip-texts.ts#L461) |
-| `trip.ai.placeholder~2` | 已走 key | 例：11月25日に成田空港でお迎え、浅草寺に寄ってから新宿のホテルへ。2日目は日光まで8時間の貸切、3日目は羽田空港へお送り。4名、荷物6個 | 输入框占位 | [trip-texts.ts:462](../../apps/web/src/lib/trip-texts.ts#L462) |
+| `trip.ai.placeholder~2` | 已走 key | 例：11 月 25 日に成田空港でお迎え、浅草寺に寄ってから新宿のホテルへ。2 日目は日光まで 8 時間の貸切、3 日目は羽田空港へお送り。4 名、荷物 6 個 | 输入框占位 | [trip-texts.ts:462](../../apps/web/src/lib/trip-texts.ts#L462) |
 | `trip.ai.submit~2` | 已走 key | 自動で入力 | 按钮 | [trip-texts.ts:463](../../apps/web/src/lib/trip-texts.ts#L463) |
 | `trip.ai.working~2` | 已走 key | 整理しています… | 文字 | [trip-texts.ts:464](../../apps/web/src/lib/trip-texts.ts#L464) |
 | `trip.ai.note~2` | 已走 key | AI が整理し、料金はシステムがルールに沿って計算します。氏名や電話番号などの個人情報は入力しないでください | 说明 | [trip-texts.ts:465](../../apps/web/src/lib/trip-texts.ts#L465) |
@@ -677,7 +677,7 @@
 | `trip.ai.pickOne~2` | 已走 key | 候補が複数あります。1 つ選んでください | 文字 | [trip-texts.ts:470](../../apps/web/src/lib/trip-texts.ts#L470) |
 | `trip.ai.notFound~2` | 已走 key | 「{name}」が見つかりませんでした。もう一度検索してください | 文字 | [trip-texts.ts:471](../../apps/web/src/lib/trip-texts.ts#L471) |
 | `trip.ai.vague~2` | 已走 key | 「{name}」は複数あります。検索して具体的な場所を選んでください | 文字 | [trip-texts.ts:472](../../apps/web/src/lib/trip-texts.ts#L472) |
-| `trip.ai.unused.FLIGHT_NUMBER~2` | 已走 key | 便名 {value}：行程の見積もりには便名を使いません。ご注文時に備考に入力できます | 文字 | [trip-texts.ts:473](../../apps/web/src/lib/trip-texts.ts#L473) |
+| `trip.ai.unused.FLIGHT_NUMBER~2` | 已走 key | 便名 {value}：行程の見積もりには便名を使いません。ご予約時に備考に入力できます | 文字 | [trip-texts.ts:473](../../apps/web/src/lib/trip-texts.ts#L473) |
 | `trip.ai.unused.CHARTER_HOURS~2` | 已走 key | 「{value} 時間の貸切」は実際のルートに合わせて自動でプランを選びます。見積もりでご確認いただけます | 文字 | [trip-texts.ts:474](../../apps/web/src/lib/trip-texts.ts#L474) |
 | `trip.ai.outOfScope~2` | 已走 key | 行程に現在お見積もりできない部分（{what}）があります。スタッフに見積もりを依頼できます | 文字 | [trip-texts.ts:475](../../apps/web/src/lib/trip-texts.ts#L475) |
 | `trip.ai.failed~2` | 已走 key | 現在自動で整理できません。下に直接入力してください | 提示 | [trip-texts.ts:476](../../apps/web/src/lib/trip-texts.ts#L476) |
@@ -701,9 +701,9 @@
 | `trip.ai.field.passengers~2` | 已走 key | 人数（ひとまず {n} 名） | 文字 | [trip-texts.ts:494](../../apps/web/src/lib/trip-texts.ts#L494) |
 | `trip.ai.field.luggage~2` | 已走 key | 荷物の数（ひとまず {n} 個） | 文字 | [trip-texts.ts:495](../../apps/web/src/lib/trip-texts.ts#L495) |
 | `trip.ai.field.time~2` | 已走 key | {n} 日目の乗車時刻 | 文字 | [trip-texts.ts:496](../../apps/web/src/lib/trip-texts.ts#L496) |
-| `trip.ai.field.start~2` | 已走 key | {n} 日目の乗車地 | 文字 | [trip-texts.ts:497](../../apps/web/src/lib/trip-texts.ts#L497) |
+| `trip.ai.field.start~2` | 已走 key | {n} 日目の乗車場所 | 文字 | [trip-texts.ts:497](../../apps/web/src/lib/trip-texts.ts#L497) |
 | `trip.ai.field.stop~2` | 已走 key | {n} 日目の {m} か所目の経由地 | 文字 | [trip-texts.ts:498](../../apps/web/src/lib/trip-texts.ts#L498) |
-| `trip.ai.field.end~2` | 已走 key | {n} 日目の最終降車地 | 文字 | [trip-texts.ts:499](../../apps/web/src/lib/trip-texts.ts#L499) |
+| `trip.ai.field.end~2` | 已走 key | {n} 日目の最終降車場所 | 文字 | [trip-texts.ts:499](../../apps/web/src/lib/trip-texts.ts#L499) |
 | `trip.ai.field.stay~2` | 已走 key | {n} 日目の {m} か所目の経由地の滞在時間 | 文字 | [trip-texts.ts:500](../../apps/web/src/lib/trip-texts.ts#L500) |
 | `trip.ai.field.other~2` | 已走 key | 黄色の箇所 | 文字 | [trip-texts.ts:501](../../apps/web/src/lib/trip-texts.ts#L501) |
 | `trip.ai.assume.DATE_FROM_RELATIVE~2` | 已走 key | 1 日目の日付を {value}にしました | 文字 | [trip-texts.ts:502](../../apps/web/src/lib/trip-texts.ts#L502) |
@@ -713,10 +713,10 @@
 | `trip.ai.assume.STAY_DEFAULT~2` | 已走 key | 滞在時間の指定がない場所は、ひとまず {value}にしました（変更できます） | 文字 | [trip-texts.ts:506](../../apps/web/src/lib/trip-texts.ts#L506) |
 | `trip.ai.assume.STAY_DEFAULT_MIXED~2` | 已走 key | 滞在時間の指定がない場所は、ひとまず一般的な時間にしました（変更できます） | 文字 | [trip-texts.ts:507](../../apps/web/src/lib/trip-texts.ts#L507) |
 | `trip.ai.unused.VEHICLE_TYPE~2` | 已走 key | 車種の指定：見積もり後にプランで車種を選んでください | 文字 | [trip-texts.ts:508](../../apps/web/src/lib/trip-texts.ts#L508) |
-| `trip.ai.unused.DRIVER_LANGUAGE~2` | 已走 key | ドライバーの言語：ご注文時に備考に入力できます | 文字 | [trip-texts.ts:509](../../apps/web/src/lib/trip-texts.ts#L509) |
+| `trip.ai.unused.DRIVER_LANGUAGE~2` | 已走 key | ドライバーの言語：ご予約時に備考に入力できます | 文字 | [trip-texts.ts:509](../../apps/web/src/lib/trip-texts.ts#L509) |
 | `trip.ai.unused.CHILD_SEAT~2` | 已走 key | チャイルドシート：見積もり後にオプションで選んでください | 文字 | [trip-texts.ts:510](../../apps/web/src/lib/trip-texts.ts#L510) |
-| `trip.ai.unused.OTHER_REQUEST~2` | 已走 key | その他のご要望：ご注文時に備考に入力できます | 文字 | [trip-texts.ts:511](../../apps/web/src/lib/trip-texts.ts#L511) |
-| `trip.ai.unused.other~2` | 已走 key | 見積もりに使わない情報があります。ご注文時に備考に入力できます | 文字 | [trip-texts.ts:512](../../apps/web/src/lib/trip-texts.ts#L512) |
+| `trip.ai.unused.OTHER_REQUEST~2` | 已走 key | その他のご要望：ご予約時に備考に入力できます | 文字 | [trip-texts.ts:511](../../apps/web/src/lib/trip-texts.ts#L511) |
+| `trip.ai.unused.other~2` | 已走 key | 見積もりに使わない情報があります。ご予約時に備考に入力できます | 文字 | [trip-texts.ts:512](../../apps/web/src/lib/trip-texts.ts#L512) |
 | `trip.ai.scope.BUS~2` | 已走 key | 大型バス | 文字 | [trip-texts.ts:513](../../apps/web/src/lib/trip-texts.ts#L513) |
 | `trip.ai.scope.ACCESSIBLE_VEHICLE~2` | 已走 key | 福祉車両 | 文字 | [trip-texts.ts:514](../../apps/web/src/lib/trip-texts.ts#L514) |
 | `trip.ai.scope.OVERSEAS~2` | 已走 key | 海外の区間 | 文字 | [trip-texts.ts:515](../../apps/web/src/lib/trip-texts.ts#L515) |
@@ -745,9 +745,9 @@
 | `trip.timeHint~2` | 已走 key | その日の最初の地点を出発する時刻です。以降の各地点の時刻はルートから自動で計算します | 说明 | [trip-texts.ts:539](../../apps/web/src/lib/trip-texts.ts#L539) |
 | `trip.idle~2` | 已走 key | この日は車を利用しない | 文字 | [trip-texts.ts:540](../../apps/web/src/lib/trip-texts.ts#L540) |
 | `trip.idleHint~2` | 已走 key | 車とドライバーは現地で待機し、翌日も続けてご利用いただけます | 说明 | [trip-texts.ts:541](../../apps/web/src/lib/trip-texts.ts#L541) |
-| `trip.start~2` | 已走 key | {n} 日目 乗車地 | 文字 | [trip-texts.ts:542](../../apps/web/src/lib/trip-texts.ts#L542) |
+| `trip.start~2` | 已走 key | {n} 日目 乗車場所 | 文字 | [trip-texts.ts:542](../../apps/web/src/lib/trip-texts.ts#L542) |
 | `trip.stop~2` | 已走 key | {n} 日目 {m} か所目の地点 | 文字 | [trip-texts.ts:543](../../apps/web/src/lib/trip-texts.ts#L543) |
-| `trip.end~2` | 已走 key | {n} 日目 最終降車地 | 文字 | [trip-texts.ts:544](../../apps/web/src/lib/trip-texts.ts#L544) |
+| `trip.end~2` | 已走 key | {n} 日目 最終降車場所 | 文字 | [trip-texts.ts:544](../../apps/web/src/lib/trip-texts.ts#L544) |
 | `trip.stay~2` | 已走 key | {n} 日目 {m} か所目の地点の滞在時間 | 文字 | [trip-texts.ts:545](../../apps/web/src/lib/trip-texts.ts#L545) |
 | `trip.stayPlaceholder~2` | 已走 key | 滞在時間を選んでください | 文字 | [trip-texts.ts:546](../../apps/web/src/lib/trip-texts.ts#L546) |
 | `trip.stayNone~2` | 已走 key | 滞在なし（通過のみ） | 文字 | [trip-texts.ts:547](../../apps/web/src/lib/trip-texts.ts#L547) |
@@ -765,8 +765,8 @@
 | `trip.mapAside~2` | 已走 key | 日ごとのルート | 文字 | [trip-texts.ts:559](../../apps/web/src/lib/trip-texts.ts#L559) |
 | `trip.error.date~2` | 已走 key | 日付を選んでください | 文字 | [trip-texts.ts:561](../../apps/web/src/lib/trip-texts.ts#L561) |
 | `trip.error.time~2` | 已走 key | 乗車時刻を入力してください | 文字 | [trip-texts.ts:562](../../apps/web/src/lib/trip-texts.ts#L562) |
-| `trip.error.start~2` | 已走 key | 乗車地を選んでください | 文字 | [trip-texts.ts:563](../../apps/web/src/lib/trip-texts.ts#L563) |
-| `trip.error.end~2` | 已走 key | 最終降車地を選んでください | 文字 | [trip-texts.ts:564](../../apps/web/src/lib/trip-texts.ts#L564) |
+| `trip.error.start~2` | 已走 key | 乗車場所を選んでください | 文字 | [trip-texts.ts:563](../../apps/web/src/lib/trip-texts.ts#L563) |
+| `trip.error.end~2` | 已走 key | 最終降車場所を選んでください | 文字 | [trip-texts.ts:564](../../apps/web/src/lib/trip-texts.ts#L564) |
 | `trip.error.stopPlace~2` | 已走 key | この地点を選んでください | 文字 | [trip-texts.ts:565](../../apps/web/src/lib/trip-texts.ts#L565) |
 | `trip.error.stay~2` | 已走 key | 滞在時間を選んでください | 文字 | [trip-texts.ts:566](../../apps/web/src/lib/trip-texts.ts#L566) |
 | `trip.error.firstDayIdle~2` | 已走 key | 1 日目は車をご利用ください | 文字 | [trip-texts.ts:567](../../apps/web/src/lib/trip-texts.ts#L567) |
@@ -835,7 +835,7 @@
 | `trip.book.priceChanged~2` | 已走 key | 料金が変わりました。もう一度お見積もりしてください | 文字 | [trip-texts.ts:633](../../apps/web/src/lib/trip-texts.ts#L633) |
 | `trip.book.priceChangedManual~2` | 已走 key | 料金が変わりました。もう一度お見積もりしてください。スタッフに見積もりを依頼して、このプランを確認してもらうこともできます | 文字 | [trip-texts.ts:634](../../apps/web/src/lib/trip-texts.ts#L634) |
 | `trip.book.planGone~2` | 已走 key | このプランは更新されました。もう一度お見積もりしてください | 文字 | [trip-texts.ts:635](../../apps/web/src/lib/trip-texts.ts#L635) |
-| `trip.book.notSingle~2` | 已走 key | このプランはオンラインで直接ご注文いただけません。予約を申し込むと、スタッフが確認します | 文字 | [trip-texts.ts:636](../../apps/web/src/lib/trip-texts.ts#L636) |
+| `trip.book.notSingle~2` | 已走 key | このプランはオンラインで直接ご予約いただけません。お申し込みいただくと、スタッフが確認します | 文字 | [trip-texts.ts:636](../../apps/web/src/lib/trip-texts.ts#L636) |
 | `trip.bookManual.hint~2` | 已走 key | メールアドレスか WhatsApp をご入力ください。スタッフがこのプランを確認し、料金とご予約についてご連絡します | 说明 | [trip-texts.ts:637](../../apps/web/src/lib/trip-texts.ts#L637) |
 | `trip.reason.NO_OFFER~2` | 已走 key | 利用できる車がありません | 文字 | [trip-texts.ts:639](../../apps/web/src/lib/trip-texts.ts#L639) |
 | `trip.reason.NO_PRODUCT~2` | 已走 key | この地域は現在オンラインでお見積もりできません | 文字 | [trip-texts.ts:640](../../apps/web/src/lib/trip-texts.ts#L640) |
