@@ -1,7 +1,7 @@
 /**
  * 四个列表页各自的列、筛选条件和文案（docs/design/pages/master-data.md 第 3 节）。
  */
-import { VEHICLE_GRADES, type VehicleGrade, vehicleLabel } from "@nozomi/domain";
+import { VEHICLE_GRADES, type VehicleGrade } from "@nozomi/domain";
 import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import { type City, type DashboardSummary, type Place, fetchDashboardSummary } from "../../api/master.ts";
@@ -9,6 +9,7 @@ import { Alert } from "../../components/Alert.tsx";
 import { LinkButton } from "../../components/Button.tsx";
 import { Combobox, type ComboboxOption } from "../../components/Combobox.tsx";
 import { useFilterParam } from "../../components/FilterBar.tsx";
+import { VehicleSimilarText } from "../../components/VehicleLabelFacts.tsx";
 import { SelectField } from "../../components/FormFields.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import {
@@ -270,7 +271,7 @@ export function VehicleGroupListPage() {
           </span>
         ),
       },
-      { key: "similar", header: "同级车型", cell: (row) => <span lang="en">{vehicleLabel(row).similar ?? "—"}</span> },
+      { key: "similar", header: "同级车型", cell: (row) => <VehicleSimilarText group={row} /> },
     ],
     filters: <GradeFilter />,
     query: grade ? { grade } : {},

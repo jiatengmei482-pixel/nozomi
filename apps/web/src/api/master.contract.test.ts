@@ -144,6 +144,13 @@ test("枚举值与 @nozomi/domain 一致", () => {
   assert.deepEqual(Object.keys(schemas["VehicleCombo"]?.properties ?? {}).sort(), ["luggage", "passengers"]);
 });
 
+test("代表车型（M11-05）：返回是多语言写法 SampleModel；新增、修改收多语言写法，兼容旧写法的字符串", () => {
+  assert.equal(schemas["VehicleGroup"]?.properties?.["sample_models"]?.items?.$ref, "#/components/schemas/SampleModel");
+  assert.equal(schemas["SampleModel"]?.allOf?.[0]?.$ref, "#/components/schemas/LocalizedText");
+  for (const name of ["VehicleGroupCreate", "VehicleGroupPatch"]) assert.equal(schemas[name]?.properties?.["sample_models"]?.items?.$ref, "#/components/schemas/SampleModelInput", name);
+  assert.deepEqual(schemas["SampleModelInput"]?.oneOf?.map((option) => option.$ref ?? option.type), ["#/components/schemas/SampleModel", "string"]);
+});
+
 test("首页统计：路径和各层字段", () => {
   const summary = ref(body(op("get", DASHBOARD_SUMMARY_PATH), "200")) ?? "";
   const schema = schemas[summary];

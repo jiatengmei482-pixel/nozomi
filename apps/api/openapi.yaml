@@ -24010,6 +24010,26 @@ components:
           type: string
         ko:
           type: string
+    SampleModel:
+      description: |
+        一个代表车型（M11-05，ADR 0068「M11-05 实现」）：多语言写法，同车型组名称，至少有一种语言，每种最多 100 个字。车型名一般不翻译，只有一种写法的就只填那一种。
+        页面按界面语言取：要的语言有就用，没有回落中文，再回落任意一种（`@nozomi/domain` 的 `pickLocalized`）。
+      allOf:
+        - $ref: "#/components/schemas/LocalizedText"
+      minProperties: 1
+      examples:
+        - { zh: 丰田埃尔法, ja: トヨタ・アルファード, en: Toyota Alphard }
+        - { en: Toyota Alphard }
+    SampleModelInput:
+      description: |
+        写入时的一个代表车型：多语言写法（推荐），或旧写法的一个字符串（1～100 个字，兼容旧客户端）。
+        字符串按文字归到一种语言再存：含假名 → `ja`；含汉字没有假名 → `zh`；其余 → `en`。返回一律是多语言写法。
+      oneOf:
+        - $ref: "#/components/schemas/SampleModel"
+        - type: string
+          minLength: 1
+          maxLength: 100
+          deprecated: true
     LocalizedName:
       description: 多语言名称，至少有一种语言，每种最多 200 个字符
       allOf:
@@ -24069,7 +24089,7 @@ components:
       required: [ id, code, name, seats, sample_models, combos ]
       description: |
         订单详情里的车型组（M7-02，ADR 0068）。车型标识 4 项由 `@nozomi/domain` 的 `vehicleLabel` 从 `sample_models`、`combos` 得出：
-        代表车型是第一个，同级车型说明是全部加「or similar」，最多乘客、最多行李是组合里各自的最大值。
+        代表车型是第一个，同级车型说明是全部加「or similar」，最多乘客、最多行李是组合里各自的最大值。代表车型按界面语言取（M11-05，见 `SampleModel`）。
         取的是车型组**当前**的值，不是下单时的快照（ADR 0068 改进方案 3）。没有任何金额。
       properties:
         id:
@@ -24085,7 +24105,7 @@ components:
           type: array
           description: 代表车型列表；没填时为空列表
           items:
-            type: string
+            $ref: "#/components/schemas/SampleModel"
         combos:
           type: array
           items:
@@ -24621,9 +24641,9 @@ components:
           type: array
           description: 代表车型
           items:
-            type: string
+            $ref: "#/components/schemas/SampleModel"
           examples:
-            - [ 丰田埃尔法 ]
+            - [ { zh: 丰田埃尔法, ja: トヨタ・アルファード, en: Toyota Alphard } ]
         power:
           $ref: "#/components/schemas/VehiclePower"
         combos:
@@ -24664,8 +24684,7 @@ components:
           maxItems: 10
           default: []
           items:
-            type: string
-            maxLength: 100
+            $ref: "#/components/schemas/SampleModelInput"
         power:
           $ref: "#/components/schemas/VehiclePower"
         combos:
@@ -24684,8 +24703,7 @@ components:
           type: array
           maxItems: 10
           items:
-            type: string
-            maxLength: 100
+            $ref: "#/components/schemas/SampleModelInput"
         power:
           $ref: "#/components/schemas/VehiclePower"
         combos:
@@ -26196,7 +26214,7 @@ components:
               sample_models:
                 type: array
                 items:
-                  type: string
+                  $ref: "#/components/schemas/SampleModel"
               combos:
                 type: array
                 description: 这个车型组现在可选的「人数 / 行李数」组合
@@ -33079,7 +33097,7 @@ components:
             sample_models:
               type: array
               items:
-                type: string
+                $ref: "#/components/schemas/SampleModel"
             combos:
               type: array
               description: 这个车型组能坐的人数和行李组合（主数据）
@@ -33374,7 +33392,7 @@ components:
                   type: array
                   description: 代表车型列表；第一个是代表车型，全部加「or similar」是同级车型说明。没填时为空列表
                   items:
-                    type: string
+                    $ref: "#/components/schemas/SampleModel"
                 combos:
                   type: array
                   description: 人数 / 行李组合；最多乘客、最多行李各取最大值

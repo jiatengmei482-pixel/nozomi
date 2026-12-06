@@ -390,7 +390,7 @@ test("定义里的请求字段和实现一致：新增时每个必填项缺了�
   const changes: Record<Path, Record<string, unknown>> = {
     cities: { name: { en: "Renamed" }, timezone: "Asia/Seoul", center: { lng: 1.5, lat: 2.5 }, boundary: null },
     places: { city_id: otherCity.id, name: { en: "Renamed" }, location: { lng: 1.5, lat: 2.5 }, category: "mall", flight_scope: null, address: null, meeting_point: null, pickup_point: null, pickup_point_confirmed: false, charter_coverage: true },
-    "vehicle-groups": { name: { en: "Renamed" }, sample_models: ["别的车型"], power: "fuel", combos: [{ passengers: 1, luggage: 0 }] },
+    "vehicle-groups": { name: { en: "Renamed" }, sample_models: [{ zh: "别的车型", en: "Another model" }], power: "fuel", combos: [{ passengers: 1, luggage: 0 }] },
     addons: { categories: ["point_to_point"], charge_unit: "per_order", name: { en: "Renamed" }, description: {} },
   };
   // 地点的选填项里，这些是「这个类型必须填」的（定义的说明里写了），单独处理

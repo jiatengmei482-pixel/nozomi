@@ -36,7 +36,7 @@ const quote: SiteQuote = {
   expires_at: new Date(Date.now() + 30 * 60_000).toISOString(),
   service_date: "2026-11-20",
   urgent: false,
-  vehicle_group: { id: GROUP_ID, code: "VG-BIZ-7", name: { zh: "商务 7 座" }, grade: "business", seats: 7, sample_models: ["丰田埃尔法"], combos: [{ passengers: 6, luggage: 4 }] },
+  vehicle_group: { id: GROUP_ID, code: "VG-BIZ-7", name: { zh: "商务 7 座" }, grade: "business", seats: 7, sample_models: [{ zh: "丰田埃尔法" }], combos: [{ passengers: 6, luggage: 4 }] },
   package: null,
   price: { total: { amount: "21780", currency: "JPY" }, fx: null },
   free_wait_minutes: 90,
@@ -385,10 +385,10 @@ test("页面规范（M3-09，docs/design/pages/site-booking.md）：订单号的
 
 /** 「标签 + 值」里的值：按 <dt> 的文字找同一项的 <dd>（M7-03）。 */
 const factValue = (scope: HTMLElement, label: string): HTMLElement | null => (within(scope).queryByText(label, { selector: "dt" })?.nextElementSibling ?? null) as HTMLElement | null;
-const labelled = { ...quote.vehicle_group, sample_models: ["Toyota Alphard", "Toyota Vellfire"], combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] };
+const labelled = { ...quote.vehicle_group, sample_models: [{ en: "Toyota Alphard" }, { en: "Toyota Vellfire" }], combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] };
 
 test("车型标识（M7-03）：订单页（查订单进来的也是它）的「行程」在车型下面有 4 项；没填代表车型时只有最多乘客、最多行李", async () => {
-  const names = (models: string[]) => ({ ...envelopeOf().names, vehicle_group: { code: "VG-BIZ-7", name: { zh: "商务 7 座" }, seats: 7, sample_models: models, combos: labelled.combos } });
+  const names = (models: string[]) => ({ ...envelopeOf().names, vehicle_group: { code: "VG-BIZ-7", name: { zh: "商务 7 座" }, seats: 7, sample_models: models.map((en) => ({ en })), combos: labelled.combos } });
   open({ pathname: "/book/order", hash: `#${TOKEN}` }, (call) => (call.url.pathname === "/site/v1/config" ? json(200, openConfig) : call.url.pathname === "/site/v1/order" ? json(200, { ...envelopeOf(), names: names(["Toyota Alphard"]) }) : null));
   const trip = (await screen.findByRole("heading", { name: "行程" })).closest("section") as HTMLElement;
   assert.equal(factValue(trip, "代表车型")?.textContent, "Toyota Alphard");

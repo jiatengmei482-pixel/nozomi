@@ -585,7 +585,7 @@ test("刚建好的行程单正在报价：右侧栏画表单里每天的路线�
 // ---------- 下单出口（M9T-10） ----------
 
 const quotedCity = { id: CITY_ID, code: city.code, name: city.name, timezone: city.timezone };
-const ONE_CAR_GROUP = { id: "55555555-5555-4555-8555-555555555555", code: "VG-ALPHARD", name: { zh: "豪华七座" }, grade: "luxury", seats: 7, sample_models: ["Toyota Alphard"], combos: [{ passengers: 6, luggage: 4 }] };
+const ONE_CAR_GROUP = { id: "55555555-5555-4555-8555-555555555555", code: "VG-ALPHARD", name: { zh: "豪华七座" }, grade: "luxury", seats: 7, sample_models: [{ en: "Toyota Alphard" }], combos: [{ passengers: 6, luggage: 4 }] };
 /** 单日包车：酒店 9:00 出发 → 浅草寺停留 90 分钟 → 回酒店 */
 const ONE_DAY: SiteTripItinerary = {
   schemaVersion: 1,

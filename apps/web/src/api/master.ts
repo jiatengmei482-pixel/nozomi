@@ -12,6 +12,7 @@ import type {
   MeetingPoint,
   PlaceCategory,
   PlaceType,
+  SampleModel,
   ServiceCategory,
   VehicleCombo,
   VehicleGrade,
@@ -83,7 +84,7 @@ export interface Place extends MasterRecord {
 export interface VehicleGroup extends MasterRecord {
   grade: VehicleGrade;
   seats: number;
-  sample_models: string[];
+  sample_models: SampleModel[];
   power: VehiclePower;
   combos: VehicleCombo[];
 }
@@ -135,7 +136,7 @@ export interface VehicleGroupCreate {
   grade: VehicleGrade;
   seats: number;
   name: LocalizedText;
-  sample_models: string[];
+  sample_models: SampleModel[];
   power: VehiclePower;
   combos: VehicleCombo[];
 }

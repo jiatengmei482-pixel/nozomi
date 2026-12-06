@@ -3,7 +3,7 @@
  * 客人自己的订单凭查看令牌（`nzo_…`，在订单页地址的 `#` 后面），放进 `Authorization` 请求头。要挂 Stripe 表单时令牌从地址移到这条历史记录的 state 里（ADR 0046），不进其他存储。
  * 类型与 `apps/api/openapi.yaml` 对账（site.contract.test.ts）。
  */
-import type { ExtraChargeStatus, ExtraChargeType, FlightKind, LocalizedText, MessagingApp, OrderChangeStatus, OrderStatus, PricingBasis } from "@nozomi/domain";
+import type { ExtraChargeStatus, ExtraChargeType, FlightKind, LocalizedText, MessagingApp, OrderChangeStatus, OrderStatus, PricingBasis, SampleModel } from "@nozomi/domain";
 import type { GuestLang } from "@nozomi/domain/guest-ui-language";
 import { apiRequest, apiStatus } from "./client.ts";
 import type { FreeWaitBasis } from "./dispatch.ts";
@@ -133,7 +133,7 @@ export interface SiteVehicleGroup {
   name: LocalizedText;
   grade: string;
   seats: number;
-  sample_models: string[];
+  sample_models: SampleModel[];
   combos: { passengers: number; luggage: number }[];
 }
 
@@ -420,7 +420,7 @@ export interface SiteOrderNames {
   city: { code: string; name: LocalizedText } | null;
   place: { code: string; name: LocalizedText; type: string } | null;
   /** 车型组当前的值；`sample_models`、`combos` 是车型标识的来源（M7-02，ADR 0068），用 `@nozomi/domain` 的 `vehicleLabel` 显示 */
-  vehicle_group: { code: string; name: LocalizedText; seats: number; sample_models: string[]; combos: { passengers: number; luggage: number }[] } | null;
+  vehicle_group: { code: string; name: LocalizedText; seats: number; sample_models: SampleModel[]; combos: { passengers: number; luggage: number }[] } | null;
 }
 
 export interface SiteOrderEnvelope {

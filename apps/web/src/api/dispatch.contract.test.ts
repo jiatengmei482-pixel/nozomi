@@ -94,6 +94,7 @@ test("供应商、运营后台的订单详情都带车型组（M7-02）：必有
     assert.deepEqual(schema?.properties?.["vehicle_group"]?.oneOf, [{ $ref: "#/components/schemas/OrderVehicleGroup" }, { type: "null" }], path);
   }
   assert.equal(schemas["OrderVehicleGroup"]?.properties?.["combos"]?.items?.$ref, "#/components/schemas/VehicleCombo");
+  assert.equal(schemas["OrderVehicleGroup"]?.properties?.["sample_models"]?.items?.$ref, "#/components/schemas/SampleModel", "代表车型是多语言写法（M11-05）");
 });
 
 test("供应商、运营后台的订单详情都带计价方式和计程明细（M8-30c）：pricing_basis 必有；mileage 是 OrderMileage 或 null，字段和页面用的 OrderMileageView 一致", () => {

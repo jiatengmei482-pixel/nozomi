@@ -338,11 +338,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `master-data.3d88c341` | 写死 | 只支持这些语言：{…} | 说明 | [master-data.ts:76](../../apps/api/src/routes/master-data.ts#L76) |
-| `master-data.83ee57aa` | 写死 | 不能只有空白或不可见字符 | 文字 | [master-data.ts:80](../../apps/api/src/routes/master-data.ts#L80) |
-| `master-data.3b55045e` | 写死 | 至少填写一种语言的名称 | 文字 | [master-data.ts:92](../../apps/api/src/routes/master-data.ts#L92) |
-| `master-data.eb334bb5` | 写死 | 只能是这些类型：{…}；多个用逗号分隔 | 文字 | [master-data.ts:221](../../apps/api/src/routes/master-data.ts#L221) |
-| `master-data.3c3040ac` | 写死 | 必须是两位大写字母的国家码 | 文字 | [master-data.ts:228](../../apps/api/src/routes/master-data.ts#L228)、461 行 |
+| `master-data.3d88c341` | 写死 | 只支持这些语言：{…} | 说明 | [master-data.ts:78](../../apps/api/src/routes/master-data.ts#L78) |
+| `master-data.83ee57aa` | 写死 | 不能只有空白或不可见字符 | 文字 | [master-data.ts:82](../../apps/api/src/routes/master-data.ts#L82) |
+| `master-data.3b55045e` | 写死 | 至少填写一种语言的名称 | 文字 | [master-data.ts:94](../../apps/api/src/routes/master-data.ts#L94) |
+| `master-data.eb334bb5` | 写死 | 只能是这些类型：{…}；多个用逗号分隔 | 文字 | [master-data.ts:232](../../apps/api/src/routes/master-data.ts#L232) |
+| `master-data.3c3040ac` | 写死 | 必须是两位大写字母的国家码 | 文字 | [master-data.ts:239](../../apps/api/src/routes/master-data.ts#L239)、472 行 |
 
 ## 运营后台下拉框的主数据选项（master-options.ts）
 

@@ -15,6 +15,7 @@ import {
   type VehicleGrade,
   type VehiclePower,
   hasVisibleText,
+  pickLocalized,
 } from "@nozomi/domain";
 import type { Point } from "../api/master.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
@@ -28,6 +29,11 @@ export const INPUT_LANGUAGES: readonly { key: MasterDataLanguage; label: string;
 ];
 const DISPLAY_ORDER: readonly MasterDataLanguage[] = ["zh", "en", "ja", "ko"];
 const HTML_LANG: Readonly<Record<MasterDataLanguage, string>> = { zh: "zh-Hans", ja: "ja", en: "en", ko: "ko" };
+
+/** 多语言字段的语言代码 → 页面上标的 `lang` 属性（中文是 `zh-Hans`）。 */
+export function htmlLang(language: MasterDataLanguage): string {
+  return HTML_LANG[language];
+}
 
 export interface DisplayText {
   text: string;
@@ -46,6 +52,14 @@ export function displayName(name: LocalizedText | null | undefined, lang?: "zh" 
     if (text !== undefined && hasVisibleText(text)) return { text, lang: HTML_LANG[key] };
   }
   return { text: "—", lang: "zh-Hans" };
+}
+
+/** 代表车型按语言取到的名字（M11-05，ADR 0068）：后台不传语言，按中文取、没有中文回落别的语言；取不到名字的项跳过。 */
+export function sampleModelNames(models: readonly LocalizedText[], lang: "zh" | "ja" | "en" = "zh"): string[] {
+  return models.flatMap((model) => {
+    const picked = pickLocalized(model, lang);
+    return picked === null ? [] : [picked.text];
+  });
 }
 
 /** 显示名之外其余语言的名称。 */

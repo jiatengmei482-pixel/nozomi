@@ -163,7 +163,7 @@ test("车型组、附加服务、车站、地标：各新增一条 → 修改 �
   await page.getByLabel("第 1 个组合的人数").fill("6");
   await page.getByLabel("第 1 个组合的行李数").fill("4");
   await page.getByRole("button", { name: "添加代表车型" }).click();
-  await page.getByRole("textbox", { name: "第 1 个代表车型" }).fill("丰田埃尔法");
+  await page.getByRole("textbox", { name: "第 1 个代表车型 中文" }).fill("丰田埃尔法");
   await page.getByRole("button", { name: "保存", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: `已新增车型组「商务七座${suffix}」` })).toBeVisible();
   await search(page, groupCode);

@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 840 条：写死 795 条，已走 key 45 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 848 条：写死 795 条，已走 key 53 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -49,7 +49,7 @@
 - [供应商（tenants.ts）](#供应商tenantsts)（15 条）
 - [工单（tickets.ts）](#工单ticketsts)（17 条）
 - [「未覆盖需求」（uncovered-demand.ts）](#未覆盖需求uncovered-demandts)（3 条）
-- [车型标识（vehicle-label.ts）](#车型标识vehicle-labelts)（7 条）
+- [车型标识（vehicle-label.ts）](#车型标识vehicle-labelts)（15 条）
 - [官网订单链接发到下单邮箱（view-link.ts）](#官网订单链接发到下单邮箱view-linkts)（9 条）
 - [推送给供应商（webhooks.ts）](#推送给供应商webhooksts)（8 条）
 
@@ -1190,13 +1190,21 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `vehicle-label.luggage` | 已走 key | {count} 件 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.luggageBasis` | 已走 key | 行李按 28 寸行李箱计 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.maxLuggage` | 已走 key | 最多行李 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.maxPassengers` | 已走 key | 最多乘客 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.passengers` | 已走 key | {count} 人 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.representative` | 已走 key | 代表车型 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
-| `vehicle-label.similar` | 已走 key | 同级车型 | 文字 | [vehicle-label.ts:54](../../packages/domain/src/vehicle-label.ts#L54) |
+| `vehicle-label.sampleModelIssue.notList` | 已走 key | 要填一个列表 | 文字 | [vehicle-label.ts:92](../../packages/domain/src/vehicle-label.ts#L92) |
+| `vehicle-label.sampleModelIssue.tooMany` | 已走 key | 最多 {n} 个代表车型 | 文字 | [vehicle-label.ts:93](../../packages/domain/src/vehicle-label.ts#L93) |
+| `vehicle-label.sampleModelIssue.notLocalized` | 已走 key | 每个代表车型要按语言填写，如 {"zh": "丰田埃尔法"} | 文字 | [vehicle-label.ts:94](../../packages/domain/src/vehicle-label.ts#L94) |
+| `vehicle-label.sampleModelIssue.unknownLanguage` | 已走 key | 只支持这些语言：{languages} | 文字 | [vehicle-label.ts:95](../../packages/domain/src/vehicle-label.ts#L95) |
+| `vehicle-label.sampleModelIssue.notText` | 已走 key | 要填文字 | 文字 | [vehicle-label.ts:96](../../packages/domain/src/vehicle-label.ts#L96) |
+| `vehicle-label.sampleModelIssue.blank` | 已走 key | 不能只有空白或不可见字符 | 文字 | [vehicle-label.ts:97](../../packages/domain/src/vehicle-label.ts#L97) |
+| `vehicle-label.sampleModelIssue.tooLong` | 已走 key | 最多 {n} 个字 | 文字 | [vehicle-label.ts:98](../../packages/domain/src/vehicle-label.ts#L98) |
+| `vehicle-label.sampleModelIssue.noLanguage` | 已走 key | 至少填写一种语言的车型名 | 文字 | [vehicle-label.ts:99](../../packages/domain/src/vehicle-label.ts#L99) |
+| `vehicle-label.luggage` | 已走 key | {count} 件 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.luggageBasis` | 已走 key | 行李按 28 寸行李箱计 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.maxLuggage` | 已走 key | 最多行李 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.maxPassengers` | 已走 key | 最多乘客 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.passengers` | 已走 key | {count} 人 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.representative` | 已走 key | 代表车型 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
+| `vehicle-label.similar` | 已走 key | 同级车型 | 文字 | [vehicle-label.ts:192](../../packages/domain/src/vehicle-label.ts#L192) |
 
 ## 官网订单链接发到下单邮箱（view-link.ts）
 

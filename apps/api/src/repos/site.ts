@@ -194,13 +194,13 @@ export interface SiteVehicleGroup {
   name: LocalizedText;
   grade: string;
   seats: number;
-  sampleModels: string[];
+  sampleModels: LocalizedText[];
   combos: { passengers: number; luggage: number }[];
 }
 
 export async function findVehicleGroups(db: Db, ids: readonly string[]): Promise<Map<string, SiteVehicleGroup>> {
   if (ids.length === 0) return new Map();
-  const rows = await db.query<{ id: string; code: string; name: LocalizedText; grade: string; seats: number; sample_models: string[]; combos: { passengers: number; luggage: number }[] }>(
+  const rows = await db.query<{ id: string; code: string; name: LocalizedText; grade: string; seats: number; sample_models: LocalizedText[]; combos: { passengers: number; luggage: number }[] }>(
     "select id, code, name, grade, seats, sample_models, combos from vehicle_groups where id = any($1::uuid[])",
     [ids],
   );

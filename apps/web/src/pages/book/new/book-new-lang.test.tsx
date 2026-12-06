@@ -42,7 +42,7 @@ const quote: SiteQuote = {
   service_date: "2030-11-20",
   urgent: false,
   includes_area_surcharge: false,
-  vehicle_group: { id: "33333333-3333-4333-8333-333333333301", code: "VG-T1", name: GROUP_NAME, grade: "economy", seats: 7, sample_models: ["Toyota Noah", "Toyota Voxy"], combos: [{ passengers: 6, luggage: 4 }] },
+  vehicle_group: { id: "33333333-3333-4333-8333-333333333301", code: "VG-T1", name: GROUP_NAME, grade: "economy", seats: 7, sample_models: [{ zh: "丰田诺亚", ja: "トヨタ・ノア", en: "Toyota Noah" }, { en: "Toyota Voxy" }], combos: [{ passengers: 6, luggage: 4 }] },
   package: null,
   price: { total: { amount: "19000", currency: "JPY" }, fx: null },
   free_wait_minutes: 60,
@@ -103,6 +103,8 @@ interface Copy {
   to: string;
   vehicle: string;
   labels: readonly string[];
+  /** 代表车型按语言取（M11-05） */
+  representative: string;
   choose: RegExp;
   nextContact: string;
   rider: string;
@@ -127,6 +129,7 @@ const COPIES: readonly Copy[] = [
     to: "目的地",
     vehicle: GROUP_NAME.ja,
     labels: ["代表車種", "同等クラスの車種", "最大乗車人数", "最大荷物数"],
+    representative: "トヨタ・ノア",
     choose: /^選択する/,
     nextContact: "次へ：乗客情報を入力",
     rider: "ご乗車の方のお名前",
@@ -148,7 +151,8 @@ const COPIES: readonly Copy[] = [
     from: "Origin",
     to: "Destination",
     vehicle: GROUP_NAME.en,
-    labels: ["Representative model", "Similar models", "Max passengers", "Max luggage"],
+    labels: ["e.g.", "Similar models", "Max passengers", "Max luggage"],
+    representative: "Toyota Noah",
     choose: /^Select/,
     nextContact: "Next: Enter passenger details",
     rider: "Passenger name",
@@ -184,6 +188,9 @@ for (const copy of COPIES) {
     const heading = await screen.findByRole("heading", { name: copy.vehicle }, SLOW);
     const card = heading.closest("li") as HTMLElement;
     for (const label of copy.labels) assert.ok(within(card).getByText(label), label);
+    const representative = within(card).getByText(copy.labels[0] ?? "", { selector: "dt" }).nextElementSibling;
+    assert.equal(representative?.textContent, copy.representative, "代表车型按语言取（M11-05）");
+    assert.equal(representative?.getAttribute("lang"), copy.lang, "按取到的语言标 lang");
     assertNoChinese(copy.nonChinese, "第 2 步");
 
     await actor.click(within(card).getByRole("button", { name: copy.choose }));

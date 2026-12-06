@@ -155,7 +155,7 @@ const quote: SiteQuote = {
   service_date: "2030-11-20",
   urgent: false,
   includes_area_surcharge: false,
-  vehicle_group: { id: "33333333-3333-4333-8333-333333333301", code: "VG-T1", name: { zh: "车型1" }, grade: "economy", seats: 7, sample_models: ["Toyota Noah"], combos: [{ passengers: 6, luggage: 4 }] },
+  vehicle_group: { id: "33333333-3333-4333-8333-333333333301", code: "VG-T1", name: { zh: "车型1" }, grade: "economy", seats: 7, sample_models: [{ en: "Toyota Noah" }], combos: [{ passengers: 6, luggage: 4 }] },
   package: { hours: 8, km: 200 },
   price: { total: { amount: "77000", currency: "JPY" }, fx: null },
   free_wait_minutes: 0,

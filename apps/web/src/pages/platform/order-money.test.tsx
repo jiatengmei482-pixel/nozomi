@@ -580,7 +580,7 @@ function tripValue(label: string): HTMLElement | null {
   const card = screen.getByRole("heading", { name: "行程" }).closest("section") as HTMLElement;
   return (within(card).queryByText(label, { selector: "dt" })?.nextElementSibling ?? null) as HTMLElement | null;
 }
-const vehicleGroupOf = (sample_models: string[]) => ({ id: "55555555-5555-4555-8555-555555555555", code: "VG-BIZ-7", name: { zh: "商务七座" }, seats: 7, sample_models, combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] });
+const vehicleGroupOf = (models: string[]) => ({ id: "55555555-5555-4555-8555-555555555555", code: "VG-BIZ-7", name: { zh: "商务七座" }, seats: 7, sample_models: models.map((en) => ({ en })), combos: [{ passengers: 6, luggage: 4 }, { passengers: 5, luggage: 5 }] });
 
 test("车型标识（M7-03）：运营后台订单详情的「行程」有车型和 4 项；没给车型组（null 或旧数据没有这一项）时不显示、页面照常", async () => {
   open(`/platform/orders/${ORDER_ID}`, "operations", (call) => (call.method === "GET" && call.url.pathname === `/platform/v1/orders/${ORDER_ID}` ? json(200, platformDetail(platformOrder(), { vehicle_group: vehicleGroupOf(["Toyota Alphard", "Toyota Vellfire"]) })) : null), "platform");
@@ -600,6 +600,17 @@ test("车型标识（M7-03）：运营后台订单详情的「行程」有车型
     for (const label of ["车型", "代表车型", "同级车型", "最多乘客", "最多行李"]) assert.equal(tripValue(label), null, `${String(vehicle_group)}：不显示「${label}」`);
     assert.ok(tripValue("对外价 / 结算价"), "其余照常");
   }
+});
+
+test("车型标识（M11-05）：后台订单详情的代表车型按中文取、标 lang=zh-Hans；没有中文的车型名回落别的语言，各自按取到的语言标", async () => {
+  const group = { ...vehicleGroupOf([]), sample_models: [{ zh: "丰田埃尔法", ja: "アルファード", en: "Toyota Alphard" }, { ja: "日産セレナ" }] };
+  open(`/platform/orders/${ORDER_ID}`, "operations", (call) => (call.method === "GET" && call.url.pathname === `/platform/v1/orders/${ORDER_ID}` ? json(200, platformDetail(platformOrder(), { vehicle_group: group })) : null), "platform");
+  await screen.findByRole("heading", { level: 1, name: "订单 NZ20261007ABCDEFGH" });
+  assert.equal(tripValue("代表车型")?.textContent, "丰田埃尔法");
+  assert.equal(tripValue("代表车型")?.getAttribute("lang"), "zh-Hans");
+  const similar = tripValue("同级车型");
+  assert.equal(similar?.textContent, "丰田埃尔法, 日産セレナ or similar");
+  assert.deepEqual([...(similar?.querySelectorAll("span[lang]") ?? [])].map((node) => `${node.getAttribute("lang")}:${node.textContent}`), ["zh-Hans:丰田埃尔法", "ja:日産セレナ", "en: or similar"]);
 });
 
 test("车型标识（M7-03）：供应商后台订单详情的「行程」有车型和 4 项，没填代表车型时不出空的项；没给车型组时不显示；仍然没有对外价和加价", async () => {

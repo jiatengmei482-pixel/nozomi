@@ -4,6 +4,8 @@ import {
   type AddonChargeUnit,
   type LocalizedText,
   MAX_LUGGAGE,
+  MAX_SAMPLE_MODELS,
+  MAX_SAMPLE_MODEL_LENGTH,
   MAX_VEHICLE_COMBOS,
   MAX_VEHICLE_SEATS,
   SERVICE_CATEGORIES,
@@ -24,11 +26,16 @@ import { TextField } from "../../components/TextField.tsx";
 import { VehicleLabelFacts } from "../../components/VehicleLabelFacts.tsx";
 import { CHARGE_UNIT_HINTS, CHARGE_UNIT_NAMES, SERVICE_CATEGORY_NAMES, VEHICLE_POWER_NAMES, cleanLocalized, sameLocalized } from "../../lib/master-display.ts";
 import { masterListPath } from "../../lib/master-paths.ts";
+import { vehicleGroupText } from "../../lib/vehicle-group-texts.ts";
 import { type FieldErrors, FieldSlot, FormGroup, type FormModel } from "./MasterForm.tsx";
 import { COMMON_PATHS, NAME_MAX_LENGTH, Rows, languageErrors, localizedErrors, pathMapper } from "./forms-common.tsx";
 
-const MAX_SAMPLE_MODELS = 10;
-const SAMPLE_MODEL_MAX_LENGTH = 100;
+/** 代表车型按这三种语言填（M11-05）：车型名一般不翻译，只有一种写法的就只填那一种。 */
+const MODEL_LANGUAGES = [
+  { key: "zh", label: vehicleGroupText("languageZh"), lang: "zh-Hans" },
+  { key: "ja", label: vehicleGroupText("languageJa"), lang: "ja" },
+  { key: "en", label: vehicleGroupText("languageEn"), lang: "en" },
+] as const;
 const DESCRIPTION_MAX_LENGTH = 2000;
 const INTEGER = /^\d+$/;
 
@@ -46,7 +53,8 @@ interface VehicleGroupValues {
   name: LocalizedText;
   power: VehiclePower | null;
   combos: ComboText[];
-  models: string[];
+  /** 代表车型，每项按语言填（M11-05） */
+  models: LocalizedText[];
 }
 
 const EMPTY_GROUP: VehicleGroupValues = { grade: null, seats: "", code: "", codeEdited: false, name: {}, power: null, combos: [{ passengers: "", luggage: "" }], models: [] };
@@ -102,7 +110,8 @@ function validateGroup(values: VehicleGroupValues, mode: "new" | "edit", lockedS
     if (messages.length > 0) errors[`combos.${index}`] = messages;
   });
   values.models.forEach((model, index) => {
-    if (model.trim().length > SAMPLE_MODEL_MAX_LENGTH) errors[`models.${index}`] = [`代表车型最多 ${SAMPLE_MODEL_MAX_LENGTH} 个字`];
+    const messages = MODEL_LANGUAGES.flatMap(({ key, label }) => ([...(model[key] ?? "").trim()].length > MAX_SAMPLE_MODEL_LENGTH ? [vehicleGroupText("modelTooLong", { language: label, max: MAX_SAMPLE_MODEL_LENGTH })] : []));
+    if (messages.length > 0) errors[`models.${index}`] = messages;
   });
   return errors;
 }
@@ -112,12 +121,13 @@ function labelPreview(values: VehicleGroupValues) {
   const combos = filledCombos(values.combos)
     .map((combo) => ({ passengers: Number(combo.passengers), luggage: Number(combo.luggage) }))
     .filter((combo) => Number.isInteger(combo.passengers) && combo.passengers > 0 && Number.isInteger(combo.luggage) && combo.luggage >= 0);
-  const group = { sample_models: values.models, combos };
-  return vehicleLabelLines(group).length === 0 ? null : <VehicleLabelFacts group={group} />;
+  const group = { sample_models: modelList(values.models), combos };
+  return vehicleLabelLines(group, "zh").length === 0 ? null : <VehicleLabelFacts group={group} language="zh" />;
 }
 
 const comboNumbers = (combos: readonly ComboText[]) => filledCombos(combos).map((combo) => ({ passengers: Number(combo.passengers), luggage: Number(combo.luggage) }));
-const modelList = (models: readonly string[]) => models.map((model) => model.trim()).filter((model) => model !== "");
+/** 要存的代表车型：每种语言去掉首尾空白，一种都没填的行去掉。 */
+const modelList = (models: readonly LocalizedText[]): LocalizedText[] => models.map((model) => cleanLocalized(model)).filter((model) => Object.keys(model).length > 0);
 
 export const vehicleGroupFormModel: FormModel<"vehicle-groups", VehicleGroupValues> = {
   kind: "vehicle-groups",
@@ -134,7 +144,7 @@ export const vehicleGroupFormModel: FormModel<"vehicle-groups", VehicleGroupValu
     name: group.name,
     power: group.power,
     combos: group.combos.map((combo) => ({ passengers: String(combo.passengers), luggage: String(combo.luggage) })),
-    models: [...group.sample_models],
+    models: group.sample_models.map((model) => ({ ...model })),
   }),
   validate: (values, context) => validateGroup(values, context.mode, context.record?.seats ?? null),
   labels: { grade: "等级", seats: "座位数", code: "编码", name: "名称", power: "动力", combos: "人数 / 行李数组合", models: "代表车型" },
@@ -153,7 +163,8 @@ export const vehicleGroupFormModel: FormModel<"vehicle-groups", VehicleGroupValu
     if (!sameLocalized(values.name, group.name)) patch.name = cleanLocalized(values.name);
     if (values.power !== null && values.power !== group.power) patch.power = values.power;
     if (JSON.stringify(comboNumbers(values.combos)) !== JSON.stringify(group.combos.map((combo) => ({ passengers: combo.passengers, luggage: combo.luggage })))) patch.combos = comboNumbers(values.combos);
-    if (JSON.stringify(modelList(values.models)) !== JSON.stringify(group.sample_models)) patch.sample_models = modelList(values.models);
+    const models = modelList(values.models);
+    if (models.length !== group.sample_models.length || models.some((model, index) => !sameLocalized(model, group.sample_models[index] ?? {}))) patch.sample_models = models;
     return patch;
   },
   continueWith: (values) => ({ ...EMPTY_GROUP, grade: values.grade, power: values.power }),
@@ -258,18 +269,36 @@ export const vehicleGroupFormModel: FormModel<"vehicle-groups", VehicleGroupValu
               max={MAX_SAMPLE_MODELS}
               errors={form.errors("models")}
               rowErrors={(index) => form.errors(`models.${index}`)}
-              hint="写当地实际在跑的具体品牌车型。第一个是「代表车型」；全部连起来就是给客人看的「同级车型」说明（X, Y or similar），见下面的预览。"
-              onAdd={() => form.set({ models: [...values.models, ""] })}
+              hint={vehicleGroupText("modelsHint")}
+              onAdd={() => form.set({ models: [...values.models, {}] })}
               onRemove={(index) => form.set({ models: values.models.filter((_, position) => position !== index) })}
-              renderRow={(index) =>
-                readOnly ? (
-                  <p className="field__static">{values.models[index]}</p>
-                ) : (
-                  <span className="rows__cell">
-                    <input className="input" autoComplete="off" aria-label={`第 ${index + 1} 个代表车型`} readOnly={busy} value={values.models[index] ?? ""} onChange={(event) => form.set({ models: values.models.map((model, position) => (position === index ? event.target.value : model)) })} onBlur={() => form.touch("models")} />
-                  </span>
-                )
-              }
+              renderRow={(index) => {
+                const model = values.models[index] ?? {};
+                if (readOnly)
+                  return (
+                    <div className="localized">
+                      {MODEL_LANGUAGES.filter(({ key }) => (model[key] ?? "").trim() !== "").map(({ key, label, lang }) => (
+                        <p key={key} className="field__static localized__static">
+                          <span className="localized__language">{label}</span>
+                          <span lang={lang}>{model[key]}</span>
+                        </p>
+                      ))}
+                    </div>
+                  );
+                const setModel = (key: (typeof MODEL_LANGUAGES)[number]["key"], text: string): void => form.set({ models: values.models.map((entry, position) => (position === index ? { ...entry, [key]: text } : entry)) });
+                return (
+                  <div className="localized">
+                    {MODEL_LANGUAGES.map(({ key, label, lang }) => (
+                      <div key={key} className="localized__row">
+                        <span className="localized__language" aria-hidden="true">
+                          {label}
+                        </span>
+                        <input className="input" type="text" lang={lang} autoComplete="off" aria-label={vehicleGroupText("modelInput", { n: index + 1, language: label })} readOnly={busy} value={model[key] ?? ""} onChange={(event) => setModel(key, event.target.value)} onBlur={() => form.touch("models")} />
+                      </div>
+                    ))}
+                  </div>
+                );
+              }}
             />
           </FieldSlot>
         </FormGroup>

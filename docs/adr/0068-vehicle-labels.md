@@ -67,7 +67,7 @@
 
 | | 中文 | 日文 | 英文 |
 | --- | --- | --- | --- |
-| ① | 代表车型 | 代表車種 | Representative model |
+| ① | 代表车型 | 代表車種 | Representative model（M11-05 起为「e.g.」，见文末） |
 | ② | 同级车型 | 同等クラスの車種 | Similar models |
 | ③ | 最多乘客 / N 人 | 最大乗車人数 / N名 | Max passengers |
 | ④ | 最多行李 / N 件 | 最大荷物数 / N個 | Max luggage |
@@ -93,6 +93,28 @@
 - 多语言时**不加新字段**：把 `sample_models` 的每一项从字符串改成 `LocalizedText`（迁移把现有字符串放进 `zh` 或按内容判断语言），取值规则和车型组名称一样（要的语言没有就回落到中文、再回落到任意一种）。
 - 页面给代表车型标的 `lang` 属性改成按取到的语言标（现在固定标 `en`，中文车型名会被读屏按英文念——验收问题 2，随 M7-07 一起改）。
 - 韩文：主数据的 `LocalizedText` 要加 `ko`（地点、城市、车型组、附加服务一起），属于 M8 方案 B3 的多语言工作。
+
+### M11-05 实现（2026-12-06）
+
+按上一节留好的位置做，ADR 0113「车型标识按语言取名」由此落地。
+
+1. **数据**：仍然不加字段。`vehicle_groups.sample_models` 的每一项从字符串改成多语言写法 `{ zh?, ja?, en?, ko? }`（同 `name`，至少一种语言）。
+   迁移 `0740_vehicle_sample_models_i18n.sql` 把现有字符串按文字归到一种语言（`@nozomi/domain` 的 `sampleModelLanguage` 是同一组字符范围）：
+   - 含假名（平假名、片假名、片假名音标扩展、半角片假名；不含中日共用的「・」U+30FB）→ `ja`；
+   - 含汉字、没有假名 → `zh`；
+   - 其余（拉丁字母、数字等）→ `en`。
+
+   思路同地址搜索的 `detectPlaceLanguage`（ADR 0108）前两步，但车型名不再细分简繁和日文专用汉字：只有汉字的车型名在现有数据里都是中文写法（如「丰田埃尔法」）。
+   去掉首尾空白；空白项去掉；已经是对象的项原样不动（再执行一遍结果不变）；不改版本号和更新时间（车型名没变，只是换写法）。
+   新约束 `vehicle_groups_sample_models_localized`：数组、最多 10 项，每项是对象、键只能是 ja / zh / en / ko、值是字符串、至少一种非空。每种最多 100 个字、不能只有不可见字符由接口校验（`sampleModelsIssues`）。
+2. **写入兼容旧写法**：平台主数据车型组的新增、修改（`/platform/v1/master/vehicle-groups`）每项可以是多语言写法，也可以是旧写法的一个字符串（OpenAPI 的 `SampleModelInput`，字符串标 `deprecated`）；字符串按上面的规则归语言后再存。旧客户端、测试夹具不用跟着改。**返回一律是多语言写法**（`SampleModel`）：主数据读写、租户只读主数据、商品的车型组、官网报价 `SiteQuote.vehicle_group`、官网订单 `SiteOrderNames.vehicle_group`、供应商和运营后台订单详情 `OrderVehicleGroup`。OTA 的 `/sales/v1` 不含这个字段，不变。没有金额，规则 4 不受影响。
+3. **取值回落**：`vehicleLabel` / `vehicleLabelLines(group, language)` 按语言取每个车型名（`pickLocalized`）：要的语言有就用，没有回落中文，再回落任意一种（英文 → 日文 → 韩文，同后台 `displayName` 的顺序）；只有空白的不算有。同级说明里各个车型名各自取，可以混着几种语言（「アルファード, Toyota Vellfire or similar」）。
+4. **lang 标注**：`vehicleLabelLines` 的每一行带 `parts`，每个车型名带实际取到的语言；「, 」和人数件数跟界面语言（不标）；「or similar」标英文。页面（`VehicleLabelFacts`）一项里只有一种语言时整项标一个 `lang`（中文是 `zh-Hans`），混着几种时每段各自标。验收问题 2（中文车型名被标成 `en`）由此解决。
+5. **英文标签**：代表车型的英文标签按监工 2026-12-06 的词表改成「e.g.」。页面是「标签在上、值在下」的排法（`dt` / `dd`），连起来读就是「e.g. Toyota Alphard」，不用另拼；中文、日文不变。
+6. **各处取哪种语言**：客人页面（/book 选车卡片、核对页、订单页）按界面语言（`useGuestLang`）；运营后台车型组列表的「同级车型」、表单预览、供应商后台商品页、两个后台的订单详情、司机页按中文；邮件变量 `vehicleLabelMailVariables` 取中文（客人邮件按语言发是 M11-04 后面的 PR）。
+7. **后台表单**：「主数据 → 车型组」的代表车型每一项分中文 / 日文 / English 三个输入框（照名称的多语言输入），至少填一种；一种都没填的行不提交。新文案在 `apps/web/src/lib/vehicle-group-texts.ts`，后台文案不翻译。
+
+仍然不做：按国家的代表车型（改进方案 1）、下单快照（改进方案 3）。
 
 ## 后果
 

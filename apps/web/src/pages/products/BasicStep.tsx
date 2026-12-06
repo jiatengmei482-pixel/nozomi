@@ -20,7 +20,7 @@ import { Icon } from "../../components/Icon.tsx";
 import { PickerPanel } from "../../components/PickerPanel.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { AREA_LIST_PATH, AREA_NEW_PATH, areaEditPath } from "../../lib/area-paths.ts";
-import { PLACE_TYPE_NAMES, countryLabel, displayName, pickupNoMatchText, vehicleGradeName } from "../../lib/master-display.ts";
+import { PLACE_TYPE_NAMES, countryLabel, displayName, pickupNoMatchText, sampleModelNames, vehicleGradeName } from "../../lib/master-display.ts";
 import { placeQueryMatches } from "../../lib/place-search.ts";
 import { brandLabel, checkReasons, comboText } from "../../lib/product-display.ts";
 import type { ServerIssue } from "../../lib/product-failure.ts";
@@ -775,7 +775,7 @@ export function BasicStep({ frame }: { frame: ProductFrame }) {
                               <span className="tag">{`${vehicleGradeName(group.grade)} · ${group.seats} 座`}</span>
                             </>
                           ),
-                          ...(group.sample_models.length > 0 ? { note: group.sample_models.join("、") } : {}),
+                          ...(sampleModelNames(group.sample_models).length > 0 ? { note: sampleModelNames(group.sample_models).join("、") } : {}),
                         }))}
                         selected={picked.map((group) => group.id)}
                         full={picked.length >= PRODUCT_LIMITS.maxVehicleGroups}
@@ -814,7 +814,7 @@ export function BasicStep({ frame }: { frame: ProductFrame }) {
                                 <IconButton icon="x" label={`移除 ${name}`} data-remove="true" disabled={locked} onClick={() => removeFrom("group", group.id, index, picked.length)} />
                               </span>
                             )}
-                            {info && info.sample_models.length > 0 && <span className="picked__note">{info.sample_models.join("、")}</span>}
+                            {info && sampleModelNames(info.sample_models).length > 0 && <span className="picked__note">{sampleModelNames(info.sample_models).join("、")}</span>}
                             <span className="picked__extra">
                               {readOnly || (combos.length === 1 && offered && group.combo !== "") ? (
                                 <span>{`人数 / 行李数：${group.combo === "" ? "—" : comboText(passengers ?? 0, luggage ?? 0)}`}</span>
