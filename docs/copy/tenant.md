@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3293 条：写死 3293 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3292 条：写死 3292 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 
@@ -17,7 +17,7 @@
 - [救援单和扣款](#救援单和扣款)（68 条）
 - [司机和车辆](#司机和车辆)（85 条）
 - [Webhook 设置（运营后台的推送记录也在这里）](#webhook-设置运营后台的推送记录也在这里)（65 条）
-- [通知（运营后台的通知中心、通知模板也在这里）](#通知运营后台的通知中心通知模板也在这里)（73 条）
+- [通知（运营后台的通知中心、通知模板也在这里）](#通知运营后台的通知中心通知模板也在这里)（72 条）
 - [公司](#公司)（80 条）
 - [企业信息](#企业信息)（41 条）
 - [服务表现](#服务表现)（8 条）
@@ -1081,7 +1081,6 @@
 | `NotificationPages.47544321` | 写死 | 通知模板 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:172](../../apps/web/src/pages/notifications/NotificationPages.tsx#L172) |
 | `NotificationPages.c506be38` | 写死 | 通知模板 | 名称 | [NotificationPages.tsx:176](../../apps/web/src/pages/notifications/NotificationPages.tsx#L176)、177、192 行 |
 | `NotificationPages.62f59b1d` | 写死 | 语言 | 文字 | [NotificationPages.tsx:184](../../apps/web/src/pages/notifications/NotificationPages.tsx#L184) |
-| `NotificationPages.8236e2fc` | 写死 | 简体中文 | 文字 | [NotificationPages.tsx:184](../../apps/web/src/pages/notifications/NotificationPages.tsx#L184) |
 | `NotificationPages.1dc3aea4` | 写死 | 通道 | 文字 | [NotificationPages.tsx:185](../../apps/web/src/pages/notifications/NotificationPages.tsx#L185) |
 | `NotificationPages.9efd0922` | 写死 | 邮件 | 文字 | [NotificationPages.tsx:185](../../apps/web/src/pages/notifications/NotificationPages.tsx#L185) |
 | `NotificationPages.b55879f7` | 写死 | 主题 | 文字 | [NotificationPages.tsx:186](../../apps/web/src/pages/notifications/NotificationPages.tsx#L186) |

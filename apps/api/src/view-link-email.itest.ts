@@ -91,7 +91,7 @@ async function deliver(): Promise<void> {
   await site.app.notificationJobs.tick();
 }
 const mailsTo = (email: string): string[] => smtp.messages.filter((message) => message.to.includes(email)).map((message) => decodedMailText(message.data));
-const tokenIn = (text: string): string | null => /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
+const tokenIn = (text: string): string | null => /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
 const guestOrder = (token: string) => site.call("GET", "/site/v1/order", { token, ip: nextIp() });
 /** 应答里和请求无关、每次都不同的头 */
 const stableHeaders = (headers: Record<string, unknown>): string[] => Object.keys(headers).filter((name) => !["date", "x-request-id", "content-length"].includes(name)).sort();
@@ -141,7 +141,7 @@ test("邮件里的链接：新签发的查看令牌能打开这张单；下单�
   const first = mailsTo(email)[0] as string;
   const firstToken = tokenIn(first);
   assert.ok(firstToken, first);
-  assert.match(first, /https:\/\/book\.example\.test\/book\/order#nzo_/);
+  assert.match(first, /https:\/\/book\.example\.test\/book\/order\?lang=zh#nzo_/);
   assert.match(first, new RegExp(placed.order.order_no));
   for (const secret of ["虚构乘客", "+81 90-1111-2222", "819011112222", "虚构市虚构路一号", "NH211", "JPY", "成田"]) assert.equal(first.includes(secret), false, `邮件里不该有 ${secret}`);
 

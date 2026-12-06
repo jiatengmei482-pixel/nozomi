@@ -117,7 +117,7 @@ async function deliver(via: SiteApi = site): Promise<void> {
   for (let i = 0; i < 5; i += 1) await via.app.notificationJobs.tick();
 }
 const mailsTo = (email: string): string[] => smtp.messages.filter((message) => message.to.some((to: string) => to.toLowerCase() === email.toLowerCase())).map((message) => decodedMailText(message.data));
-const tokenIn = (text: string): string | null => /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
+const tokenIn = (text: string): string | null => /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
 
 async function detail(orderId: string): Promise<any> {
   return ok(api.call("GET", `/platform/v1/orders/${orderId}`, { token: await ops() }));

@@ -6,6 +6,7 @@
  * - **先转义再排版**：正文里有客人填写的内容，所有文字都经 `escapeHtml`；链接只认 http / https，其他协议原样当文字。
  * - 邮件客户端不认 CSS 变量和外部资源：颜色写死十六进制（取自 docs/design/tokens.css，单元测试逐个比对令牌），只用系统字体，表格布局 + 内联样式。
  */
+import type { MailHtmlLang } from "./mail.ts";
 
 /** 亮色主题用到的令牌（docs/design/tokens.css 的 `:root`）。 */
 export const MAIL_LIGHT_COLORS = {
@@ -155,11 +156,11 @@ const DARK_CSS = `@media (prefers-color-scheme: dark) {
   .nz-card { border-radius:0 !important; border-left:0 !important; border-right:0 !important; }
 }`;
 
-/** 纯文字正文 → 带品牌页眉的 HTML 邮件。正文为空时只有页眉。 */
-export function renderMailHtml(input: { subject: string; text: string }): string {
+/** 纯文字正文 → 带品牌页眉的 HTML 邮件。正文为空时只有页眉。`lang` 是 `<html lang>`，不给是 `zh-Hans`（客人邮件按模板语言给，M11-04） */
+export function renderMailHtml(input: { subject: string; text: string; lang?: MailHtmlLang | undefined }): string {
   const body = paragraphs(input.text).flatMap(paragraphBlocks).map(blockHtml).join("\n");
   return `<!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="${input.lang ?? "zh-Hans"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

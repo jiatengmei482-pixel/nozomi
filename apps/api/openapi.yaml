@@ -31674,6 +31674,7 @@ components:
           $ref: "#/components/schemas/NotificationAudience"
         locale:
           type: string
+          description: 这一封用的模板语言（`zh-CN` / `ja` / `en`）。给客人的按订单记下的客人语言选（M11-04，ADR 0113 第 5 节），其余都是 `zh-CN`；重发、手动重试沿用这条记录的语言
         channel:
           type: string
           enum: [ email ]
@@ -31735,6 +31736,8 @@ components:
           $ref: "#/components/schemas/NotificationAudience"
         locale:
           type: string
+          enum: [ zh-CN, ja, en ]
+          description: 模板语言。只有发给客人的模板有 `ja`、`en`（M11-04，ADR 0113 第 5 节）；供应商、司机、平台员工只有 `zh-CN`
         channel:
           type: string
           enum: [ email ]
@@ -33313,6 +33316,11 @@ components:
           type: [ string, "null" ]
           maxLength: 40
           description: 为他人预订时的乘车人电话 / WhatsApp（国际格式，M8-32）
+        lang:
+          type: string
+          enum: [ zh, ja, en ]
+          default: zh
+          description: 客人下单时的页面语言（M11-04，ADR 0113 第 5 节）。订单记下它，客人邮件（确认、司机信息、提醒、修改、取消、费用、订单链接、工单回复）按它选中文 / 日文 / 英文模板，邮件里的订单页链接带 `?lang=`。不给按 zh；别的值 400。不进幂等键的请求摘要（同一个键重放返回第一次的单）。OTA 的 `/sales/v1` 没有这一项，按中文发
     SiteOrderLink:
       type: object
       additionalProperties: false

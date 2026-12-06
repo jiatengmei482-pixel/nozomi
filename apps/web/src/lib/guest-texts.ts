@@ -8,7 +8,7 @@
  *
  * 加一种语言：`GuestLang` 加一项、各表加一列，页面代码不改。
  */
-import { MANUAL_QUOTE_TEXTS, MEETING_GUIDE_TEXTS, PRICE_NOTE_TEXTS } from "@nozomi/domain";
+import { GUEST_MAIL_NOTE_TEXTS, GUEST_MAIL_TEXTS, MANUAL_QUOTE_TEXTS, MEETING_GUIDE_TEXTS, PRICE_NOTE_TEXTS } from "@nozomi/domain";
 import { BOOK_FORM_TEXTS } from "../pages/book/book-form-texts.ts";
 import { FEEDBACK_TEXTS } from "../pages/book/feedback-texts.ts";
 import { ORDER_PAGE_TEXTS } from "../pages/book/order-page-texts.ts";
@@ -76,7 +76,7 @@ export function tableIssues(table: GuestTextTable): string[] {
 }
 
 /**
- * 客人文案表：嵌入页外层（M9E-16）、主站预订四步（M11-04 第 3 个 PR）、订单页 / 付款 / 法律页外框 / 行程报价页（第 4 个 PR）、集合指引。
+ * 客人文案表：嵌入页外层（M9E-16）、主站预订四步（M11-04 第 3 个 PR）、订单页 / 付款 / 法律页外框 / 行程报价页（第 4 个 PR）、集合指引、客人邮件（第 6 个 PR）。
  * `charterAirport` 只有客人看到的 `charter.*`、`book.*` 补了日英，后台用的 key 照旧只有中文，所以不算补完。
  */
 export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
@@ -105,4 +105,7 @@ export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
   { name: "copyText", file: "apps/web/src/lib/copy-text-texts.ts", texts: COPY_TEXT_TEXTS, complete: true },
   { name: "trip", file: "apps/web/src/lib/trip-texts.ts", texts: TRIP_TEXTS, complete: true },
   { name: "meetingGuide", file: "packages/domain/src/meeting-guide-texts.ts", texts: MEETING_GUIDE_TEXTS as LangTexts<string>, complete: true },
+  // 客人邮件（M11-04 第 6 个 PR）：10 个模板的主题、正文（`{{变量}}` 是模板变量）和按语言写的变量值
+  { name: "guestMail", file: "packages/domain/src/guest-mail-texts.ts", texts: GUEST_MAIL_TEXTS as LangTexts<string>, complete: true },
+  { name: "guestMailNote", file: "packages/domain/src/guest-mail-texts.ts", texts: GUEST_MAIL_NOTE_TEXTS as LangTexts<string>, complete: true },
 ];

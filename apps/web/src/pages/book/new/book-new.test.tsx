@@ -1201,6 +1201,7 @@ test("乘客信息和付款：第 3 步没填好时标红（姓名、手机、�
     sign_name: "WANG XIAOMING",
     passenger_name: null,
     passenger_phone: null,
+    lang: "zh",
   });
   await waitFor(() => assertAbsent(screen.queryByRole("heading", { name: "核对订单" })));
 });

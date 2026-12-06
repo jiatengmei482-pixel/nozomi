@@ -202,8 +202,8 @@ test("订单链接（ADR 0061）：只发给客人；带新的查看链接；没
   }
 });
 
-test("客人邮件（M11-03）：主题都以「【NOZOMI】」开头；用车提醒对接机单说司机在到达口等，其余请客人按时到上车点", () => {
-  for (const template of NOTIFICATION_TEMPLATES.filter((item) => item.audience === "guest")) assert.ok(template.subject.startsWith("【NOZOMI】"), template.event);
+test("客人邮件（M11-03）：主题都以「【NOZOMI】」开头（英文「[NOZOMI] 」，M11-04）；用车提醒对接机单说司机在到达口等，其余请客人按时到上车点", () => {
+  for (const template of NOTIFICATION_TEMPLATES.filter((item) => item.audience === "guest")) assert.ok(template.subject.startsWith(template.locale === "en" ? "[NOZOMI] " : "【NOZOMI】"), `${template.event}/${template.locale}`);
   assert.equal(serviceReminderNote({ category: "airport_transfer", direction: "pickup" }), "司机会按航班落地时间在到达口等候");
   assert.equal(serviceReminderNote({ category: "airport_transfer", direction: "dropoff" }), "请按时到达上车点");
   assert.equal(serviceReminderNote({ category: "point_to_point", direction: null }), "请按时到达上车点");

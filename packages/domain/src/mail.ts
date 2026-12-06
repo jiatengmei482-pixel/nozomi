@@ -8,7 +8,11 @@ export interface MailMessage {
   subject: string;
   text: string;
   html?: string;
+  /** HTML 版的 `<html lang>`（ADR 0067）；不给是 `zh-Hans`。客人邮件按模板语言给（M11-04） */
+  lang?: MailHtmlLang;
 }
+
+export type MailHtmlLang = "zh-Hans" | "ja" | "en";
 
 export const MAIL_RULES = {
   addressMaxLength: 254,

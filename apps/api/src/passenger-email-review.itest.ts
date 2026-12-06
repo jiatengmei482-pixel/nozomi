@@ -94,7 +94,7 @@ async function deliver(): Promise<void> {
   await api.app.notificationJobs.tick();
 }
 const mailsTo = (email: string): string[] => smtp.messages.filter((message) => message.to.includes(email)).map((message) => decodedMailText(message.data));
-const tokenIn = (text: string): string | null => /\/book\/order#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
+const tokenIn = (text: string): string | null => /\/book\/order\?lang=zh#(nzo_[A-Za-z0-9_-]{43})/.exec(text)?.[1] ?? null;
 const guestOrder = (token: string) => site.call("GET", "/site/v1/order", { token, ip: nextIp() });
 
 async function detail(orderId: string, token = m.staff.operations.token): Promise<any> {

@@ -444,7 +444,7 @@ test("邮件：验收单只给 qa-staging@ 真的发；别的收件人（客人�
   const content = await api.call("GET", `/platform/v1/notifications/${suppressed.id}/suppressed-content`, { token: m.root });
   assert.equal(content.status, 200, content.text);
   assertMatchesOpenApi("GET", "/platform/v1/notifications/{id}/suppressed-content", content);
-  assert.ok(content.body.subject.length > 0 && content.body.body.includes("/book/order#nzo_"), "正文里有订单链接");
+  assert.ok(content.body.subject.length > 0 && content.body.body.includes("/book/order?lang=zh#nzo_"), "正文里有订单链接");
   // 供应商读不到留存的内容（只有平台角色有这张表的权限）
   assert.equal((await api.call("GET", `/platform/v1/notifications/${suppressed.id}/suppressed-content`, { token: qa.adminToken })).status, 401);
   // 正常发出的那一封没有留存内容

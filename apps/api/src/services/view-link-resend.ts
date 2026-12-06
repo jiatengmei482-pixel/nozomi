@@ -14,6 +14,7 @@ import {
   type ViewLinkTarget,
   type ViewLinkVerification,
   maskEmail,
+  guestNotificationLocale,
   notificationExpiresAt,
   viewLinkResendRefusal,
 } from "@nozomi/domain";
@@ -144,7 +145,7 @@ const VIEW_LINK_EMAIL_KIND_DEF: ApprovalKind = {
     if (refusal !== null) throw new AppError(409, "APPROVAL_STALE", `${VIEW_LINK_RESEND_REFUSAL_MESSAGES[refusal]}；请驳回`, { reason: refusal });
     const eventId = await queueStaffViewLink(db, order, { target: "new_email", request_id: pending.request.id }, now);
     await markEventExpanded(db, eventId, now);
-    await insertNotification(db, { eventId, tenantId: order.tenantId, event: "order.view_link", audience: "guest", locale: "zh-CN", channel: "email", recipient: pending.recipient, orderId: order.id, orderNo: order.orderNo, expiresAt: notificationExpiresAt("order.view_link", { occurredAt: now, serviceAt: order.serviceAt, disputeUntil: null }), now });
+    await insertNotification(db, { eventId, tenantId: order.tenantId, event: "order.view_link", audience: "guest", locale: guestNotificationLocale(order.guestLang), channel: "email", recipient: pending.recipient, orderId: order.id, orderNo: order.orderNo, expiresAt: notificationExpiresAt("order.view_link", { occurredAt: now, serviceAt: order.serviceAt, disputeUntil: null }), now });
     await closeViewLinkRequest(db, approval.id, { status: "queued", notificationEventId: eventId }, now);
     await auditSent(db, origin, order, { target: "new_email", email_masked: pending.request.recipientMasked, verification: pending.request.verification, approval_id: approval.id, request_id: pending.request.id, requested_by: pending.request.requestedBy.id });
   },

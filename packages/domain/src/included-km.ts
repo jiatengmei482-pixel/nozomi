@@ -11,6 +11,7 @@
 import type { GuestLang } from "./guest-ui-language.ts";
 import { type CurrencyCode, formatMajor } from "./money.ts";
 import { priceNoteCopy } from "./price-note-texts.ts";
+import { guestMailNote } from "./guest-mail-texts.ts";
 
 /** 含公里数在一单 / 一个报价上的情况（Y 的币种由调用方给） */
 export interface IncludedKmFacts {
@@ -92,4 +93,5 @@ export const AREA_SURCHARGE_NOTE = priceNoteCopy("areaSurcharge", "zh");
 export function areaSurchargeNote(lang: GuestLang = "zh"): string {
   return priceNoteCopy("areaSurcharge", lang);
 }
-export const AREA_SURCHARGE_MAIL_NOTE = "（含区域加价）";
+/** 中文；客人邮件按语言取 `guestMailNote("mailNote.areaSurcharge", lang)`（M11-04） */
+export const AREA_SURCHARGE_MAIL_NOTE = guestMailNote("mailNote.areaSurcharge");

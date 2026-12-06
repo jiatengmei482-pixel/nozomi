@@ -34,7 +34,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { CurrencyCode, LocalizedText, SellBreakdownItem } from "@nozomi/domain";
 import { z } from "zod";
-import { AIRPORT_SCENARIO_KINDS, FLIGHT_KINDS, FX_CURRENCIES, MESSAGING_APPS, ORDER_FIELD_LIMITS, PLACE_KINDS, PLACE_PAGE_LANGS, PRICE_LIMITS, QUOTE_RULES, SERVICE_CATEGORIES, STATIC_MAP_RULES, STATIC_MAP_THEMES, type RouteMapReason, isGooglePlaceId, isPlaceSessionToken, normalizePlaceQuery, placeQueryIssue, viewLinkLookupEmail, ITINERARY_MAP_RULES, arriveByIssue } from "@nozomi/domain";
+import { AIRPORT_SCENARIO_KINDS, FLIGHT_KINDS, FX_CURRENCIES, MESSAGING_APPS, ORDER_FIELD_LIMITS, PLACE_KINDS, PLACE_PAGE_LANGS, PRICE_LIMITS, QUOTE_RULES, SERVICE_CATEGORIES, STATIC_MAP_RULES, STATIC_MAP_THEMES, type RouteMapReason, isGooglePlaceId, isPlaceSessionToken, normalizePlaceQuery, placeQueryIssue, viewLinkLookupEmail, ITINERARY_MAP_RULES, arriveByIssue, type GuestLang } from "@nozomi/domain";
 import { bearerToken } from "../auth/token.ts";
 import type { AppContext } from "../context.ts";
 import { AppError } from "../errors.ts";
@@ -363,6 +363,8 @@ const placeReverseSchema = z
   .strict();
 
 const text = (max: number) => z.string().max(max).nullable().default(null);
+/** 下单时记下的客人语言（同 domain `GUEST_LANGS`；orders.guest_lang 的检查约束是同一组） */
+const GUEST_ORDER_LANGS = ["zh", "ja", "en"] as const satisfies readonly GuestLang[];
 const singleLineText = (max: number) => singleLine(max).nullable().default(null);
 const orderSchema = z
   .object({
@@ -380,6 +382,8 @@ const orderSchema = z
     sign_name: singleLineText(ORDER_FIELD_LIMITS.nameMax),
     passenger_name: singleLineText(ORDER_FIELD_LIMITS.nameMax),
     passenger_phone: singleLineText(40),
+    // 客人下单时的页面语言（M11-04，ADR 0113 第 5 节）：客人邮件按它发；不给按中文，别的值 400
+    lang: z.enum(GUEST_ORDER_LANGS).default("zh"),
   })
   .strict();
 
@@ -923,6 +927,7 @@ export function registerSiteRoutes(app: FastifyInstance, ctx: AppContext): void 
           savePaymentMethodConsent: input.save_payment_method,
           rider: { signName: input.sign_name, name: input.passenger_name, phone: input.passenger_phone },
         },
+        guestLang: input.lang,
       },
       request.log,
       seen,

@@ -32,7 +32,7 @@ import { useToast } from "../../components/Toast.tsx";
 import { orderPath } from "../../lib/dispatch-display.ts";
 import { failureText } from "../../lib/failure.ts";
 import { formatLocalDateTime } from "../../lib/master-display.ts";
-import { PLATFORM_NOTIFICATIONS_PATH, PLATFORM_NOTIFICATION_TEMPLATES_PATH, notificationAudienceName, notificationErrorText, notificationEventName } from "../../lib/notification-display.ts";
+import { PLATFORM_NOTIFICATIONS_PATH, PLATFORM_NOTIFICATION_TEMPLATES_PATH, notificationAudienceName, notificationErrorText, notificationEventName, notificationLocaleName } from "../../lib/notification-display.ts";
 import { platformOrderPath } from "../../lib/order-money-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
@@ -181,7 +181,7 @@ export function NotificationTemplatesPage() {
   const table: Column<NotificationTemplateRow>[] = [
     { key: "event", header: "事件", wrap: true, cell: (row) => notificationEventName(row.event) },
     { key: "audience", header: "接收方", cell: (row) => notificationAudienceName(row.audience) },
-    { key: "locale", header: "语言", cell: (row) => (row.locale === "zh-CN" ? "简体中文" : row.locale) },
+    { key: "locale", header: "语言", cell: (row) => notificationLocaleName(row.locale) },
     { key: "channel", header: "通道", cell: () => "邮件" },
     { key: "subject", header: "主题", wrap: true, cell: (row) => row.subject },
     { key: "body", header: "正文", wrap: true, cell: (row) => <span className="prewrap">{row.body}</span> },

@@ -46,7 +46,7 @@ test("供应商新订单邮件：包车单写「包车报价须包含高速费�
   const transfer = fill("order.confirmed", "tenant", { charter_price_note: "" });
   assert.doesNotMatch(transfer.text, /包车报价/);
   assert.match(transfer.text, /派车截止：v-dispatch_due_at（东京时间）\n\n到后台处理/);
-  const users = (name: string): string[] => NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes(name)).map((target) => `${target.event}/${target.audience}`);
+  const users = (name: string): string[] => [...new Set(NOTIFICATION_TEMPLATES.filter((target) => templatePlaceholders(target).includes(name)).map((target) => `${target.event}/${target.audience}`))];
   assert.deepEqual(users("fee_note"), ["order.confirmed/guest"]);
   assert.deepEqual(users("charter_price_note"), ["order.confirmed/tenant"]);
 });
