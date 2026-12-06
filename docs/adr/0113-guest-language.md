@@ -21,6 +21,8 @@
 
 **语言切换露出之前**（`SITE_LANG.open` 为 false）只看 ①②，其余一律中文：译文分几个 PR 补，补完前日文、英文浏览器的客人不能自动看到半中半外的页面；测试站用 `?lang=ja` 预览。最后一个 PR 打开开关、在顶栏右上角放「中文 / 日本語 / English」。
 
+**已打开**（M11-04 第 7 个 PR）：`SITE_LANG.open` 为 true，①–④ 全部生效。官网顶栏右上角的按钮写当前语言的名字（按那种语言标 `lang`），点开是「中文 / 日本語 / English」；选了以后记进浏览器、把地址里的 `?lang=` 换成新语言（路径、其他参数和 `#` 后面的订单令牌不动），页面和 `<html lang>` 跟着换。组件测试的浏览器语言设成 zh-CN（`apps/web/test/register.mjs`，和端到端的 locale 一致），测别的浏览器语言时在测试里临时换。
+
 ### 2. 语言怎么传到页面
 
 - 主站路由的外层 `SiteLangRoot`（`guest-lang-context.tsx`）定下语言，写 `<html lang>`（`zh-Hans` / `ja` / `en`），离开主站换回原值；页面用 `useGuestLang()` 取。

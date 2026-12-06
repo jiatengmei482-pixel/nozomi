@@ -32,5 +32,10 @@ registerHooks({
 GlobalRegistrator.register({ url: "http://localhost/" });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
+// 4. 浏览器语言设成简体中文（M11-04）：官网按浏览器语言选界面语言（ADR 0113），happy-dom 默认是 en-US，不设的话官网页面的测试都会变成英文。
+//    端到端测试的浏览器同样是 zh-CN（playwright.config.ts 的 locale）。要测别的浏览器语言时在测试里临时换（可配置）。
+Object.defineProperty(navigator, "language", { configurable: true, get: () => "zh-CN" });
+Object.defineProperty(navigator, "languages", { configurable: true, get: () => ["zh-CN", "zh"] });
+
 const { configure } = await import("@testing-library/dom");
 configure({ asyncUtilTimeout: 5000 });

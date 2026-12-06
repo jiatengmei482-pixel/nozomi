@@ -101,6 +101,34 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 语言切换（M11-04）：和主题切换并排在同一块里；照图标按钮的样子，宽度随语言名 */
+.site__lang-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.site__lang-button:active {
+  background: var(--color-bg-subtle);
+}
+
+@media (hover: hover) {
+  .site__lang-button:hover:not(:active) {
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
+  }
+}
+
 .site__nav {
   grid-area: nav;
   display: flex;
