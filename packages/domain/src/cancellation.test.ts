@@ -35,18 +35,36 @@ test("车型级别：四个等级照搬，10 座及以上不论等级都是中�
   assert.equal(vehicleLevel("economy", 29), "minibus");
 });
 
-test("默认政策就是需求表：3 个品类 × 5 个车型级别，经济 / 舒适的接送机和点对点 24 / 6 小时，其余 48 / 24 小时", () => {
+test("默认政策（业主 2026-12-07，ADR 0114）：3 个品类 × 5 个车型级别，全部是用车前 ≥ 12 小时免费、< 12 小时扣 100%", () => {
   assert.equal(DEFAULT_CANCELLATION_POLICY.length, SERVICE_CATEGORIES.length * VEHICLE_LEVELS.length);
   assert.deepEqual(cancellationPolicyIssues(DEFAULT_CANCELLATION_POLICY), []);
-  const hours = (category: (typeof SERVICE_CATEGORIES)[number], level: (typeof VEHICLE_LEVELS)[number]) => cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, category, level).tiers.map((t) => [t.minHoursBefore, t.feeBp]);
-  assert.deepEqual(hours("airport_transfer", "economy"), [[24, 0], [6, 5000], [0, 10000]]);
-  assert.deepEqual(hours("point_to_point", "comfort"), [[24, 0], [6, 5000], [0, 10000]]);
-  for (const level of ["business", "luxury", "minibus"] as const) assert.deepEqual(hours("airport_transfer", level), [[48, 0], [24, 5000], [0, 10000]]);
-  for (const level of VEHICLE_LEVELS) assert.deepEqual(hours("charter", level), [[48, 0], [24, 5000], [0, 10000]], `包车 ${level}`);
+  for (const category of SERVICE_CATEGORIES) {
+    for (const level of VEHICLE_LEVELS) {
+      assert.deepEqual(cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, category, level).tiers.map((t) => [t.minHoursBefore, t.feeBp]), [[12, 0], [0, 10000]], `${category} ${level}`);
+    }
+  }
+  const rule = cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, "charter", "luxury");
+  assert.equal(cancellationTierAt(rule, service, before(12 * HOUR)).feeBp, 0, "正好 12 小时免费");
+  assert.equal(cancellationTierAt(rule, service, before(12 * HOUR - 1)).feeBp, 10000, "少 1 毫秒扣 100%");
+  assert.equal(inFreeCancellationWindow(rule, service, before(12 * HOUR)), true);
+  assert.equal(inFreeCancellationWindow(rule, service, before(12 * HOUR - 1)), false);
+  // 每条规则的阶梯是各自的数组：改一条不会连带改别的
+  assert.notEqual(DEFAULT_CANCELLATION_POLICY[0]?.tiers, DEFAULT_CANCELLATION_POLICY[1]?.tiers);
 });
 
+/** 三档阶梯（运营在后台可以配成这样）：阶梯算法的边界测试用它，不依赖默认政策 */
+const THREE_TIERS: CancellationRule = {
+  category: "airport_transfer",
+  level: "economy",
+  tiers: [
+    { minHoursBefore: 24, feeBp: 0 },
+    { minHoursBefore: 6, feeBp: 5_000 },
+    { minHoursBefore: 0, feeBp: 10_000 },
+  ],
+};
+
 test("阶梯边界按毫秒：正好 24 小时免费、少 1 毫秒扣 50%；正好 6 小时扣 50%、少 1 毫秒扣 100%；用车时间之后 100%", () => {
-  const rule = cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, "airport_transfer", "economy");
+  const rule = THREE_TIERS;
   assert.equal(cancellationTierAt(rule, service, before(24 * HOUR)).feeBp, 0);
   assert.equal(cancellationTierAt(rule, service, before(24 * HOUR - 1)).feeBp, 5000);
   assert.equal(cancellationTierAt(rule, service, before(6 * HOUR)).feeBp, 5000);
@@ -62,7 +80,7 @@ test("阶梯边界按毫秒：正好 24 小时免费、少 1 毫秒扣 50%；正
 });
 
 test("按时刻算、不看当地日期：东京凌晨 0:30 的单，前一天 23:30 取消是 1 小时（跨午夜）；纽约夏令时结束那晚按真实经过的小时数", () => {
-  const rule = cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, "point_to_point", "economy");
+  const rule = THREE_TIERS;
   // 东京 2026-11-02 00:30 = UTC 2026-11-01 15:30；东京 2026-11-01 23:30 = UTC 14:30
   const tokyoService = new Date("2026-11-01T15:30:00.000Z");
   const match = cancellationTierAt(rule, tokyoService, new Date("2026-11-01T14:30:00.000Z"));
@@ -129,8 +147,9 @@ test("政策校验：每个品类 × 车型级别正好一条；小时数从大�
 
 test("两份政策一样不一样：顺序无关，档数和每档的数都要一样", () => {
   assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, [...DEFAULT_CANCELLATION_POLICY].reverse()), true);
-  assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, withRule(rule([[48, 0], [24, 5000], [0, 10000]]))), true);
-  assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, withRule(rule([[48, 0], [24, 6000], [0, 10000]]))), false);
+  assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, withRule(rule([[12, 0], [0, 10000]]))), true);
+  assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, withRule(rule([[12, 0], [0, 9000]]))), false);
+  assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, withRule(rule([[24, 0], [12, 5000], [0, 10000]]))), false);
   assert.equal(sameCancellationPolicy(DEFAULT_CANCELLATION_POLICY, DEFAULT_CANCELLATION_POLICY.slice(1)), false);
 });
 

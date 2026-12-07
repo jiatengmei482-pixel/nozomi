@@ -96,19 +96,19 @@ test("取消政策改了要审核；供应商提交事后加收（上传票据�
   await page.getByRole("link", { name: "取消政策" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "平台统一取消政策" })).toBeVisible();
   const charter = page.getByRole("region", { name: "包车" });
-  await expect(charter).toContainText("豪华：用车前 ≥ 48 小时 免费；24–48 小时 扣 50%；< 24 小时 扣 100%");
+  await expect(charter).toContainText("豪华：用车前 ≥ 12 小时 免费；< 12 小时 扣 100%");
   await expectAccessible(page, "取消政策");
   await page.getByRole("button", { name: "修改政策" }).click();
-  // 包车 · 豪华是包车里的第 4 条：它的第 2 档改成 40%
-  await charter.getByLabel("第 2 档：扣对外价（%）").nth(3).fill("40");
-  await page.getByLabel("修改原因（给审核的同事看）").fill("豪华包车 24–48 小时降到 40%");
+  // 包车 · 豪华是包车里的第 4 条：它的第 2 档（12 小时内）改成 80%
+  await charter.getByLabel("第 2 档：扣对外价（%）").nth(3).fill("80");
+  await page.getByLabel("修改原因（给审核的同事看）").fill("豪华包车 12 小时内降到 80%");
   await page.getByRole("button", { name: "提交审核" }).click();
   await expect(toast(page, "已提交，等另一位同事审核后生效")).toBeVisible();
-  await expect(charter).toContainText("豪华：用车前 ≥ 48 小时 免费；24–48 小时 扣 50%", { timeout: 10_000 });
+  await expect(charter).toContainText("豪华：用车前 ≥ 12 小时 免费；< 12 小时 扣 100%", { timeout: 10_000 });
   await page.getByRole("link", { name: "待审核" }).click();
   const card = page.locator(".approval-card").filter({ hasText: "修改平台取消政策" }).first();
   await expect(card).toContainText("包车 · 豪华");
-  await expect(card).toContainText("24–48 小时 扣 40%");
+  await expect(card).toContainText("< 12 小时 扣 80%");
 
   // 供应商：已完成的单 → 提交付费等待 2,000 日元并上传票据 → 异议期内；页面上没有客人付的金额
   const tenantContext = await browser.newContext();

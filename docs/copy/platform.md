@@ -1686,7 +1686,7 @@
 | `CancellationPolicyPage.5ce8082e` | 写死 | 提交 | 文字 | [CancellationPolicyPage.tsx:119](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L119) |
 | `CancellationPolicyPage.fa4416e5` | 写死 | 客人付款前不知道订单会给哪家供应商，所以取消政策由平台按品类和车型级别统一规定，所有供应商相同（第五轮决策 ④）。取消时按距用车还有多久落在哪一档，扣对外价的这个比例；供应商得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消一律免费。 | 正文 | [CancellationPolicyPage.tsx:133](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L133) |
 | `CancellationPolicyPage.0d87ba89` | 写死 | 现在是第 {version} 版，{…} 起生效。 | 正文 | [CancellationPolicyPage.tsx:135](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L135) |
-| `CancellationPolicyPage.285f7b21` | 写死 | 现在用的是需求里的默认政策（还没有人改过）。 | 正文 | [CancellationPolicyPage.tsx:135](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L135) |
+| `CancellationPolicyPage.2f40251e` | 写死 | 现在用的是默认政策（还没有人改过）。 | 正文 | [CancellationPolicyPage.tsx:135](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L135) |
 | `CancellationPolicyPage.d6f500d8` | 写死 | {…}只对之后下的单生效：已经下了的单按下单时的那一版。 | 正文 | [CancellationPolicyPage.tsx:135](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L135) |
 | `CancellationPolicyPage.b367c621` | 写死 | 修改政策 | 按钮 | [CancellationPolicyPage.tsx:140](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L140) |
 | `CancellationPolicyPage.6013b256` | 写死 | 改好后提交，不会立即生效：要另一位同事在「待审核」里批准。 | 提示 | [CancellationPolicyPage.tsx:143](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L143) |
