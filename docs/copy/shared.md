@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1936 条：写死 1387 条，已走 key 549 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1935 条：写死 1386 条，已走 key 549 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -10,7 +10,6 @@
 - [账号信息（AccountLoadFailed.tsx）](#账号信息accountloadfailedtsx)（3 条）
 - [后台框架（AppShell.tsx）](#后台框架appshelltsx)（63 条）
 - [公开数据源的署名（Attribution.tsx）](#公开数据源的署名attributiontsx)（3 条）
-- [NOZOMI 品牌标识（Brand.tsx）](#nozomi-品牌标识brandtsx)（1 条）
 - [组合框（Combobox.tsx）](#组合框comboboxtsx)（3 条）
 - [表格（DataTable.tsx）](#表格datatabletsx)（12 条）
 - [对话框（Dialog.tsx）](#对话框dialogtsx)（1 条）
@@ -168,16 +167,6 @@
 | `Attribution.70663dd4` | 写死 | GeoNames | 链接 | [Attribution.tsx:14](../../apps/web/src/components/Attribution.tsx#L14) |
 | `Attribution.adbdeeba` | 写死 | CC BY 4.0 | 链接 | [Attribution.tsx:15](../../apps/web/src/components/Attribution.tsx#L15) |
 | `Attribution.7cd7ff21` | 写死 | OurAirports | 链接 | [Attribution.tsx:16](../../apps/web/src/components/Attribution.tsx#L16) |
-
-## NOZOMI 品牌标识（Brand.tsx）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 官网外框（页头、页脚、出错页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/components/Brand.tsx`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `Brand.256c127f` | 写死 | NOZOMI | 正文 | [Brand.tsx:22](../../apps/web/src/components/Brand.tsx#L22) |
 
 ## 组合框（Combobox.tsx）
 

@@ -186,7 +186,7 @@ test("第 1 步：标题、两步的步骤条、乘客 / 行李、第 1 天（�
   const aside = screen.getByRole("complementary", { name: "每天的路线" });
   assert.ok(within(aside).getByText("选好地点后在这里显示每天的路线"));
   assert.ok(screen.getByRole("button", { name: "查看报价" }));
-  assert.equal(document.title, "多日行程报价 · NOZOMI 用车");
+  assert.equal(document.title, "多日行程报价 · MoveGlobal 用车");
 });
 
 test("地图选点（M10-01）：配了谷歌地图浏览器密钥时每个地点框的「在地图上选点」打开谷歌地图小页面（带密钥和城市中心），不加载开源地图；没配密钥时（即使有开源底图）没有地图选点", async () => {

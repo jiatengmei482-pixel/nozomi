@@ -57,7 +57,7 @@ test("特定商取引法に基づく表記：待补项有值时显示值（日�
   open("/legal/tokushoho", () => json(200, legalOf(FILLED)));
   const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
   assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商交易法标示");
-  assert.equal(document.title, "特定商交易法标示｜NOZOMI");
+  assert.equal(document.title, "特定商交易法标示｜MoveGlobal");
   assert.equal(screen.getByRole("article").getAttribute("lang"), "zh-Hans", "外框（标题）是中文");
   assert.deepEqual(cellsOf(rowOf(table, "販売事業者")), ["販売事業者", "テスト販売株式会社"]);
   assert.equal(within(rowOf(table, "日本国内の連絡先")).getByText(/東京都千代田区/).textContent, "東京都千代田区テスト1-2-3\n03-0000-0000");
@@ -79,7 +79,7 @@ test("特定商取引法に基づく表記：没填的三项显示「未設定�
 test("プライバシーポリシー：开头的事业者名、第 4 条表格最后三行的事业者和所在国、第 7 条的邮箱、制定日都用待补项", async () => {
   open("/legal/privacy", () => json(200, legalOf(FILLED)));
   const table = await screen.findByRole("region", { name: "業務委託先・外部サービス" });
-  assert.equal(document.title, "隐私政策｜NOZOMI");
+  assert.equal(document.title, "隐私政策｜MoveGlobal");
   assert.ok(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "テスト販売株式会社（以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。"));
   assert.deepEqual(cellsOf(rowOf(table, "テストメール社")), ["テストメール社", "テスト国A", "予約確認等のメール送信", "メールアドレス、氏名、予約内容"]);
   assert.deepEqual(cellsOf(rowOf(table, "テスト地図社")), ["テスト地図社", "テスト国B", "画面上の地図表示", "お客様のブラウザから直接通信するため IP アドレス"]);
@@ -125,7 +125,7 @@ test("キャンセルポリシー（默认政策）：第 2 条的表正好是�
   assert.ok(within(section).getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。"));
   assert.ok(within(section).getByText("（ご利用日時までの時間に応じ、ご予約総額に対する割合）"));
   assert.doesNotMatch(document.body.textContent ?? "", /後台|【/);
-  assert.equal(document.title, "取消政策｜NOZOMI");
+  assert.equal(document.title, "取消政策｜MoveGlobal");
   for (const heading of ["1. キャンセル方法", "3. ノーショー（無断不乗車）", "4. 無料でキャンセルできる場合", "5. 返金", "6. 日時変更", "7. サービス後の追加請求"]) assert.ok(screen.getByRole("heading", { name: heading }));
 });
 

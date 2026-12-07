@@ -565,7 +565,7 @@ async function pendingConfirmation(db: Db, order: Order, change: OrderChange, or
 async function chargeAndSettle(ctx: AppContext, change: OrderChange, payment: OrderPayment, orderNo: string, origin: AuditOrigin | null, log: OrderLog, throwOnDecline: boolean): Promise<OrderChange> {
   let outcome: Awaited<ReturnType<typeof chargeOffSession>>;
   try {
-    outcome = await chargeOffSession(ctx, payment, { orderNo, description: `NOZOMI ${orderNo} 改期差价` });
+    outcome = await chargeOffSession(ctx, payment, { orderNo, description: `MoveGlobal ${orderNo} 改期差价` });
   } catch (err) {
     if (err instanceof PaymentProviderError) {
       log.warn({ changeId: change.id, code: err.code }, "改期补差价时收款服务出错，定时任务会再试");

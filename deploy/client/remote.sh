@@ -157,11 +157,11 @@ cmd_public_health() {
 }
 
 cmd_masterdata() {
-  local app_env="${1:-}" dataset="${2:-}" countries="${3:-}" mode="${4:-}" dry_run_flag
+  local app_env="${1:-}" dataset="${2:-}" countries="${3:-}" mode="${4:-}" dry_run_flag country_flag
   require_env_name "$app_env"
   case "$dataset" in
-    airports | cities | airport-names | airport-names-reviewed | airport-terminals-reviewed) ;;
-    *) die "要导入的数据只能是 airports、cities、airport-names、airport-names-reviewed 或 airport-terminals-reviewed" ;;
+    airports | cities | airport-names | airport-names-reviewed | airport-terminals-reviewed | vehicle-group-names) ;;
+    *) die "要导入的数据只能是 airports、cities、airport-names、airport-names-reviewed、airport-terminals-reviewed 或 vehicle-group-names" ;;
   esac
   [[ "$countries" =~ ^[A-Z]{2}(,[A-Z]{2}){0,19}$ ]] || die "国家码写成两位大写字母、逗号分隔（如 JP,KR），最多 20 个"
   case "$mode" in
@@ -169,9 +169,12 @@ cmd_masterdata() {
     apply) dry_run_flag="" ;;
     *) die "最后一个参数只能是 dry-run（只看不写）或 apply（写入数据库）" ;;
   esac
+  # 车型组不分国家（vehicle-group-names）：不带 --country
+  country_flag=" --country $(quoted "$countries")"
+  [[ "$dataset" == "vehicle-group-names" ]] && country_flag=""
   require_ssh
   log "在 $app_env 执行主数据导入：$dataset，国家 $countries，$([[ "$mode" == "apply" ]] && echo "写入数据库" || echo "试运行（不写数据库）")"
-  remote "$(quoted "$DEPLOY_BASE/$app_env/current/bin/compose.sh") exec -T api node $(quoted "apps/api/src/cli/masterdata-import-$dataset.ts") --country $(quoted "$countries")$dry_run_flag"
+  remote "$(quoted "$DEPLOY_BASE/$app_env/current/bin/compose.sh") exec -T api node $(quoted "apps/api/src/cli/masterdata-import-$dataset.ts")$country_flag$dry_run_flag"
 }
 
 main() {

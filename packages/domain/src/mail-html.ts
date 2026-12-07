@@ -2,7 +2,7 @@
  * 邮件的 HTML 版（M6-06，ADR 0067）：把纯文字正文排成一封带品牌页眉的 HTML 邮件。纯函数，发信时由 apps/api/src/integrations/smtp.ts 调用，
  * 纯文字版照旧一起发（multipart/alternative）。
  *
- * - **文字一字不改**：只加品牌页眉「NOZOMI」，不加任何新文案；网址按钮的文字就是网址本身。
+ * - **文字一字不改**：只加品牌页眉「MoveGlobal」，不加任何新文案；网址按钮的文字就是网址本身。
  * - **先转义再排版**：正文里有客人填写的内容，所有文字都经 `escapeHtml`；链接只认 http / https，其他协议原样当文字。
  * - 邮件客户端不认 CSS 变量和外部资源：颜色写死十六进制（取自 docs/design/tokens.css，单元测试逐个比对令牌），只用系统字体，表格布局 + 内联样式。
  */
@@ -45,7 +45,7 @@ const FONT_SANS = "system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragin
 const FONT_MONO = "ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Liberation Mono', Menlo, monospace";
 
 /** 品牌字标（ADR 0066：文字，不用图片）。 */
-export const MAIL_BRAND_WORDMARK = "NOZOMI";
+export const MAIL_BRAND_WORDMARK = "MoveGlobal";
 
 /** 单独一行、只有 4–8 位数字：验证码。 */
 const CODE_LINE = /^\d{4,8}$/;

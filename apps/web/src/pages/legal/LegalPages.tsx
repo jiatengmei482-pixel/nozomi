@@ -50,7 +50,7 @@ function titleOf(path: string, lang: GuestLang): string {
 function LegalShell({ path, children }: { path: string; children(legal: SiteLegal): ReactNode }) {
   const lang = useGuestLang();
   const title = titleOf(path, lang);
-  useDocumentTitle(`${title}｜NOZOMI`);
+  useDocumentTitle(`${title}｜MoveGlobal`);
   const { state, reload } = useSiteLegal();
   return (
     <SiteLayout attribution={false}>

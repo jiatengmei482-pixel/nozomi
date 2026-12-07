@@ -119,8 +119,8 @@
 | `order-page.copyLink` | 已走 key | 复制链接 | 文字 | [order-page-texts.ts:75](../../apps/web/src/pages/book/order-page-texts.ts#L75) |
 | `order-page.hiddenLinkNote` | 已走 key | 为保护您的订单，付款时地址栏不显示订单链接。要保存或转发这张单，请用这个按钮。 | 说明 | [order-page-texts.ts:76](../../apps/web/src/pages/book/order-page-texts.ts#L76) |
 | `order-page.copyOrderLink` | 已走 key | 复制订单链接 | 文字 | [order-page-texts.ts:77](../../apps/web/src/pages/book/order-page-texts.ts#L77) |
-| `order-page.titleLookup` | 已走 key | 查订单 · NOZOMI 用车 | 标题 | [order-page-texts.ts:78](../../apps/web/src/pages/book/order-page-texts.ts#L78) |
-| `order-page.titleOrder` | 已走 key | 订单 {orderNo} · NOZOMI 用车 | 标题 | [order-page-texts.ts:79](../../apps/web/src/pages/book/order-page-texts.ts#L79) |
+| `order-page.titleLookup` | 已走 key | 查订单 · MoveGlobal 用车 | 标题 | [order-page-texts.ts:78](../../apps/web/src/pages/book/order-page-texts.ts#L78) |
+| `order-page.titleOrder` | 已走 key | 订单 {orderNo} · MoveGlobal 用车 | 标题 | [order-page-texts.ts:79](../../apps/web/src/pages/book/order-page-texts.ts#L79) |
 | `order-page.orderHeading` | 已走 key | 订单 | 标题 | [order-page-texts.ts:80](../../apps/web/src/pages/book/order-page-texts.ts#L80) |
 | `order-page.loadingOrder` | 已走 key | 正在读取订单 | 文字 | [order-page-texts.ts:81](../../apps/web/src/pages/book/order-page-texts.ts#L81) |
 | `order-page.lookupHeading` | 已走 key | 查订单 | 标题 | [order-page-texts.ts:82](../../apps/web/src/pages/book/order-page-texts.ts#L82) |
@@ -406,7 +406,7 @@
 | `trip.ai.scope.ACCESSIBLE_VEHICLE` | 已走 key | 无障碍车 | 文字 | [trip-texts.ts:297](../../apps/web/src/lib/trip-texts.ts#L297) |
 | `trip.ai.scope.OVERSEAS` | 已走 key | 海外段 | 文字 | [trip-texts.ts:298](../../apps/web/src/lib/trip-texts.ts#L298) |
 | `trip.ai.scope.OTHER` | 已走 key | 其他 | 文字 | [trip-texts.ts:299](../../apps/web/src/lib/trip-texts.ts#L299) |
-| `trip.documentTitle` | 已走 key | 多日行程报价 · NOZOMI 用车 | 标题 | [trip-texts.ts:301](../../apps/web/src/lib/trip-texts.ts#L301) |
+| `trip.documentTitle` | 已走 key | 多日行程报价 · MoveGlobal 用车 | 标题 | [trip-texts.ts:301](../../apps/web/src/lib/trip-texts.ts#L301) |
 | `trip.intro` | 已走 key | 按天填写每天的用车时间和要去的地点，我们按整个行程给出报价 | 说明 | [trip-texts.ts:302](../../apps/web/src/lib/trip-texts.ts#L302) |
 | `trip.stepsLabel` | 已走 key | 行程报价步骤 | 名称 | [trip-texts.ts:303](../../apps/web/src/lib/trip-texts.ts#L303) |
 | `trip.step1` | 已走 key | 填写行程 | 文字 | [trip-texts.ts:304](../../apps/web/src/lib/trip-texts.ts#L304) |
@@ -612,7 +612,7 @@
 | `trip.ai.scope.ACCESSIBLE_VEHICLE~2` | 已走 key | 福祉車両 | 文字 | [trip-texts.ts:514](../../apps/web/src/lib/trip-texts.ts#L514) |
 | `trip.ai.scope.OVERSEAS~2` | 已走 key | 海外の区間 | 文字 | [trip-texts.ts:515](../../apps/web/src/lib/trip-texts.ts#L515) |
 | `trip.ai.scope.OTHER~2` | 已走 key | その他 | 文字 | [trip-texts.ts:516](../../apps/web/src/lib/trip-texts.ts#L516) |
-| `trip.documentTitle~2` | 已走 key | 複数日の行程見積もり · NOZOMI 配車 | 标题 | [trip-texts.ts:518](../../apps/web/src/lib/trip-texts.ts#L518) |
+| `trip.documentTitle~2` | 已走 key | 複数日の行程見積もり · MoveGlobal 配車 | 标题 | [trip-texts.ts:518](../../apps/web/src/lib/trip-texts.ts#L518) |
 | `trip.intro~2` | 已走 key | 日ごとにご利用時刻と行き先を入力してください。行程全体でお見積もりします | 说明 | [trip-texts.ts:519](../../apps/web/src/lib/trip-texts.ts#L519) |
 | `trip.stepsLabel~2` | 已走 key | 行程見積もりの手順 | 名称 | [trip-texts.ts:520](../../apps/web/src/lib/trip-texts.ts#L520) |
 | `trip.step1~2` | 已走 key | 行程の入力 | 文字 | [trip-texts.ts:521](../../apps/web/src/lib/trip-texts.ts#L521) |
@@ -818,7 +818,7 @@
 | `trip.ai.scope.ACCESSIBLE_VEHICLE~3` | 已走 key | accessible vehicle | 文字 | [trip-texts.ts:729](../../apps/web/src/lib/trip-texts.ts#L729) |
 | `trip.ai.scope.OVERSEAS~3` | 已走 key | overseas legs | 文字 | [trip-texts.ts:730](../../apps/web/src/lib/trip-texts.ts#L730) |
 | `trip.ai.scope.OTHER~3` | 已走 key | other | 文字 | [trip-texts.ts:731](../../apps/web/src/lib/trip-texts.ts#L731) |
-| `trip.documentTitle~3` | 已走 key | Multi-day trip quote · NOZOMI | 标题 | [trip-texts.ts:733](../../apps/web/src/lib/trip-texts.ts#L733) |
+| `trip.documentTitle~3` | 已走 key | Multi-day trip quote · MoveGlobal | 标题 | [trip-texts.ts:733](../../apps/web/src/lib/trip-texts.ts#L733) |
 | `trip.intro~3` | 已走 key | Enter the pickup time and places for each day, and we'll quote the whole trip | 说明 | [trip-texts.ts:734](../../apps/web/src/lib/trip-texts.ts#L734) |
 | `trip.stepsLabel~3` | 已走 key | Trip quote steps | 名称 | [trip-texts.ts:735](../../apps/web/src/lib/trip-texts.ts#L735) |
 | `trip.step1~3` | 已走 key | Enter trip | 文字 | [trip-texts.ts:736](../../apps/web/src/lib/trip-texts.ts#L736) |
@@ -1148,7 +1148,7 @@
 | --- | --- | --- | --- | --- |
 | `book-parts.twoSentences` | 已走 key | {first}{second} | 文字 | [book-parts-texts.ts:91](../../apps/web/src/pages/book/new/book-parts-texts.ts#L91) |
 | `book-parts.labelWithNote` | 已走 key | {label}（{note}） | 名称 | [book-parts-texts.ts:92](../../apps/web/src/pages/book/new/book-parts-texts.ts#L92) |
-| `book-parts.pageTitle` | 已走 key | 预订用车 · NOZOMI 用车 | 标题 | [book-parts-texts.ts:93](../../apps/web/src/pages/book/new/book-parts-texts.ts#L93) |
+| `book-parts.pageTitle` | 已走 key | 预订用车 · MoveGlobal 用车 | 标题 | [book-parts-texts.ts:93](../../apps/web/src/pages/book/new/book-parts-texts.ts#L93) |
 | `book-parts.heading` | 已走 key | 预订用车 | 标题 | [book-parts-texts.ts:94](../../apps/web/src/pages/book/new/book-parts-texts.ts#L94) |
 | `book-parts.lead` | 已走 key | 输入出发地和目的地，马上看到所有车型的一口价 | 说明 | [book-parts-texts.ts:95](../../apps/web/src/pages/book/new/book-parts-texts.ts#L95) |
 | `book-parts.routeMapAlt` | 已走 key | 路线图：{from} → {to}，{summary} | 文字 | [book-parts-texts.ts:96](../../apps/web/src/pages/book/new/book-parts-texts.ts#L96) |
