@@ -26,7 +26,7 @@
 ### 2. 语言怎么传到页面
 
 - 主站路由的外层 `SiteLangRoot`（`guest-lang-context.tsx`）定下语言，写 `<html lang>`（`zh-Hans` / `ja` / `en`），离开主站换回原值；页面用 `useGuestLang()` 取。
-- 没有外层提供语言的地方一律中文：后台不受影响；嵌入页里面复用的四步在 M9E-18 由嵌入页包 `GuestLangProvider` 传嵌入页的语言。
+- 没有外层提供语言的地方一律中文：后台不受影响。嵌入页（M9E-18，已做）：`EmbedFrame` 包 `GuestLangProvider` 传嵌入页的语言，里面复用的四步、订单页、付款区块按它显示，嵌入页文档的 `<html lang>` 也按它标；iframe 里不放语言切换（语言由宿主页定，监工 2026-12-07）。
 - Stripe 付款表单的 `locale` 跟界面语言；日期时间按 `GUEST_DATE_TEXTS` 写（中「10月26日（周一）17:45」、日「10月26日(月) 17:45」、英「Mon, Oct 26, 17:45」）；金额照旧「21,780 JPY」。
 
 ### 2a. 地址搜索带页面语言（M11-06）

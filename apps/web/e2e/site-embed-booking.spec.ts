@@ -215,7 +215,7 @@ test("M12-01 界面语言跟随宿主页（业主 2026-11-25，ADR 0109）：ini
     await expect(iframe).toHaveAttribute("src", new RegExp(`[?&]lang=${item.shown}&`));
     await expect(page.getByText(item.hostExpired, { exact: true })).toBeVisible();
     await expect(page.frameLocator(`iframe[title="${item.title}"]`).getByText(item.frameExpired)).toBeVisible();
-    await expect(page.frameLocator(`iframe[title="${item.title}"]`).locator("main")).toHaveAttribute("lang", item.shown === "zh" ? "zh-CN" : item.shown);
+    await expect(page.frameLocator(`iframe[title="${item.title}"]`).locator("main")).toHaveAttribute("lang", item.shown === "zh" ? "zh-Hans" : item.shown);
     await expect.poll(() => readyLang(page), `${item.query}：ready 带实际显示的语言`).toBe(item.shown);
   }
   const ready = (await page.evaluate(() => (window as unknown as { __messages: { data: string }[] }).__messages)).map((message) => JSON.parse(message.data) as Record<string, unknown>).find((message) => message["type"] === "ready") ?? {};
@@ -347,7 +347,7 @@ test("M9E-17 跨站整条流程：iframe 里走完四步（询价带 draft_id、
   keepsFrameParams(page);
   expect(embedUrl(page).href, "令牌不进地址").not.toContain("nzo_");
   const payLink = frame.getByRole("link", { name: /在新窗口打开订单页付款/ });
-  await expect(payLink).toHaveAttribute("href", `/book/order#${created.link.token}`);
+  await expect(payLink).toHaveAttribute("href", `/book/order?lang=zh#${created.link.token}`);
   await expect(payLink).toHaveAttribute("target", "_blank");
 
   // 宿主收到的消息：只来自主站；步骤依次到付款；没有个人信息、令牌、地点
@@ -374,6 +374,45 @@ test("M9E-17 跨站整条流程：iframe 里走完四步（询价带 draft_id、
   await page.reload();
   await expect(frameOf(page).getByRole("heading", { name: `订单号 ${created.order.order_no}` })).toBeVisible();
   expect(page.url()).toBe(`${host.origin}/booking/`);
+});
+
+test("M9E-18 跨站：宿主页传 lang=ja——iframe 里的四步、订单页、付款区块都是日文，<html lang> 是 ja；下单带 lang=ja；主站订单页链接带 lang=ja；整页 axe", async ({ page, request }) => {
+  test.setTimeout(240_000);
+  const world = await createWorld(request);
+  const airport = await createAirport(request, world);
+  const supplier = await createSupplier(request, world);
+  await publishTransfer(request, supplier, { ...world, airport });
+  const host = await newHost(request);
+  await searchFromHostHome(page, host, airport.name);
+  await expect.poll(() => page.url()).toBe(`${host.origin}/booking/`);
+  // 草稿号在宿主页的存储里：带 lang=ja 重新打开预订页，mountBooking 按日文挂 iframe
+  await page.goto(`${host.origin}/booking/?lang=ja`);
+  const iframe = page.locator('iframe[title="NOZOMI 配車予約"]');
+  await expect(iframe).toHaveAttribute("src", /[?&]lang=ja&/);
+  const frame = page.frameLocator('iframe[title="NOZOMI 配車予約"]');
+  const card = frame.getByRole("listitem").filter({ has: frame.getByRole("heading", { name: world.group.name }) });
+  await card.getByRole("button", { name: /^選択する/ }).click();
+  await expect(frame.locator("html")).toHaveAttribute("lang", "ja");
+  await frame.getByRole("button", { name: "次へ：乗客情報を入力" }).click();
+  await frame.getByLabel("便名").fill("NH211");
+  await frame.getByRole("radio", { name: /^国際線/ }).check();
+  await frame.getByLabel("ご乗車の方のお名前").fill("Taro Yamada");
+  await frame.getByLabel("メールアドレス").fill(`embed-ja-${crypto.randomUUID().slice(0, 8)}@e2e.example.com`);
+  await frame.getByLabel("携帯電話番号（国番号を含む）").fill("+81 90-1234-5678");
+  await frame.getByRole("button", { name: "次へ：ご予約内容の確認" }).click();
+  await expect(frame.getByRole("heading", { name: "ご予約内容の確認" })).toBeVisible();
+  await frame.getByRole("checkbox", { name: /今回のお支払いに使うカードを保存し/ }).check();
+  const placed = page.waitForRequest((sent) => new URL(sent.url()).pathname === "/site/v1/orders" && sent.method() === "POST");
+  const placedResponse = page.waitForResponse((res) => new URL(res.url()).pathname === "/site/v1/orders" && res.request().method() === "POST");
+  await frame.getByRole("button", { name: "お支払いへ →" }).click();
+  expect(((await placed).postDataJSON() as { lang?: string }).lang, "下单带嵌入页语言，客人邮件按它发").toBe("ja");
+  const created = (await (await placedResponse).json()) as { order: { order_no: string }; link: { token: string } };
+  await expect(frame.getByRole("heading", { name: `予約番号 ${created.order.order_no}` })).toBeVisible();
+  await expect(frame.getByText("お支払い待ち").first()).toBeVisible();
+  await expect(frame.getByRole("link", { name: /新しいウィンドウで予約ページを開いて支払う/ })).toHaveAttribute("href", `/book/order?lang=ja#${created.link.token}`);
+  await expect(frame.locator("[lang='zh-CN']")).toHaveCount(0);
+  const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(axe.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
 });
 
 test("M9E-17 跨站：A 网站建的草稿在 B 网站打开——照常预填和报价，但 iframe 里的询价不带 draft_id（来源按主站记）", async ({ page, request }) => {

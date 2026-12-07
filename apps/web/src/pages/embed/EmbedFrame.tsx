@@ -14,6 +14,8 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useM
 import { type FrameMessage, type FrameParams, envelope, frameParamsOf, parseHostMessage } from "../../embed/booking-protocol.ts";
 import { type HostViewportSource, createHostViewportStore } from "../../embed/frame-bar.ts";
 import { PAGE_LANGUAGE, pickLang } from "../../embed/widget-core.ts";
+import { HTML_LANG } from "../../lib/guest-lang.ts";
+import { GuestLangProvider } from "../../lib/guest-lang-context.tsx";
 import { EMBED_TEXTS, type EmbedLang, type EmbedTexts } from "./embed-texts.ts";
 
 /**
@@ -129,11 +131,18 @@ export function EmbedFrame({ children }: { children: ReactNode }) {
   }, [canTalk, parent, host, ch, viewport]);
 
   const value = useMemo<EmbedFrameValue>(() => ({ params, inFrame: parent !== null, lang, t: EMBED_TEXTS[lang], send, announce, viewport }), [params, parent, lang, send, announce, viewport]);
+  // 嵌入页是单独的文档：<html lang> 就是嵌入页语言（M9E-18）
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[lang];
+  }, [lang]);
+  // 里面复用的主站四步、订单页、付款区块按嵌入页语言显示（M9E-18，ADR 0113：主站的 GuestLangProvider）
   return (
     <EmbedFrameContext.Provider value={value}>
-      <main className="embed-book" ref={mainRef} lang={lang === "zh" ? "zh-CN" : lang} data-host-viewport={hostViewport ?? undefined}>
-        {children}
-      </main>
+      <GuestLangProvider lang={lang}>
+        <main className="embed-book" ref={mainRef} lang={HTML_LANG[lang]} data-host-viewport={hostViewport ?? undefined}>
+          {children}
+        </main>
+      </GuestLangProvider>
     </EmbedFrameContext.Provider>
   );
 }

@@ -6,7 +6,7 @@ import { dispatchedFreeWaitNote } from "./free-wait-display.ts";
 import { tableIssues } from "./guest-texts.ts";
 import { CHANGE_FIELD_NAMES, changeFieldName, extraTypeName } from "./order-money-display.ts";
 import { ORDER_DISPLAY_TEXTS } from "./order-display-texts.ts";
-import { GUEST_STATUS_BADGES, guestCancelReasonName, guestStatusBadge, guestTicketBadge, guestTicketOutcome, guestTicketTypeName, orderFreeWaitText, timelineName } from "./site-display.ts";
+import { guestCancelReasonName, guestStatusBadge, guestTicketBadge, guestTicketOutcome, guestTicketTypeName, orderFreeWaitText, timelineName } from "./site-display.ts";
 
 const SIMPLIFIED_ONLY = /[车订们这说请时钟经计约价费预选择长个为务门览没达乘线机场换题统]/;
 const HAN = /[一-鿿]/;
@@ -28,8 +28,8 @@ test("加收类型的中文和 domain 的名字一致（后台照旧用 domain �
   assert.equal(extraTypeName("waiting", "en"), "Paid waiting");
 });
 
-test("不传语言是中文（后台、司机页、嵌入页不变），传了按语言", () => {
-  assert.deepEqual(GUEST_STATUS_BADGES.pending_payment, { tone: "warning", label: "待付款" });
+test("不传语言是中文（后台、司机页不变），传了按语言", () => {
+  assert.deepEqual(guestStatusBadge("pending_payment"), { tone: "warning", label: "待付款" });
   assert.deepEqual(guestStatusBadge("pending_payment", "ja"), { tone: "warning", label: "お支払い待ち" });
   assert.equal(guestStatusBadge("confirmed", "en").label, "Confirmed");
   assert.equal(timelineName("cancelled", "en"), "Order cancelled");

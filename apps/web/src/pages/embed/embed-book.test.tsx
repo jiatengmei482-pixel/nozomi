@@ -113,7 +113,9 @@ test("M12-01 界面语言（ADR 0109）：地址的 lang 优先于草稿；没�
     browserLanguages("zh-CN");
     open(url(extra));
     await screen.findByText(EMBED_TEXTS[shown].seller);
-    assert.equal(document.querySelector("main")?.getAttribute("lang"), shown === "zh" ? "zh-CN" : shown, extra);
+    const htmlLang = { zh: "zh-Hans", ja: "ja", en: "en" }[shown];
+    assert.equal(document.querySelector("main")?.getAttribute("lang"), htmlLang, extra);
+    assert.equal(document.documentElement.lang, htmlLang, `${extra}：嵌入页文档的 <html lang> 跟嵌入页语言（M9E-18）`);
     await waitFor(() => assert.deepEqual(posted[0], [{ ns: "nozomi-booking", v: 1, ch: CH, type: "ready", lang: shown }, HOST], extra));
     cleanup();
     posted = [];
@@ -197,7 +199,7 @@ test("顶层打开（没被嵌）：不读草稿、不显示预订内容、不�
   const calls = stubApiWith(() => null);
   open(url());
   await screen.findByText(EMBED_TEXTS.ja.topLevel);
-  assert.equal(screen.getByRole("link", { name: EMBED_TEXTS.ja.goToSite }).getAttribute("href"), `/book?draft=${DRAFT}`);
+  assert.equal(screen.getByRole("link", { name: EMBED_TEXTS.ja.goToSite }).getAttribute("href"), `/book?draft=${DRAFT}&lang=ja`, "主站按嵌入页语言打开（M9E-18）");
   assert.equal(calls.length, 0);
   assert.deepEqual(posted, []);
   assert.equal(screen.queryByText("成田国際空港"), null);
@@ -240,7 +242,7 @@ test("嵌入页顶部（M9E-24）：卖方说明下面三份法律文案的链�
     stubApiWith(() => apiError(404, "BOOKING_DRAFT_NOT_FOUND", "链接已过期"));
     open(url(`&lang=${lang}`));
     const head = (await screen.findByText(EMBED_TEXTS[lang].seller)).closest("header") as HTMLElement;
-    const list = within(head).getByRole("list", { name: "法律文案" });
+    const list = within(head).getByRole("list", { name: { ja: "規約・ポリシー", zh: "法律文案", en: "Legal" }[lang] });
     assert.equal(list.getAttribute("lang"), { ja: "ja", zh: "zh-Hans", en: "en" }[lang]);
     const links = within(list).getAllByRole("link");
     assert.deepEqual(
