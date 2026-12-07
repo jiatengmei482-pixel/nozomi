@@ -93,3 +93,4 @@ export * from "./booking-draft.ts";
 export * from "./embed.ts";
 export * from "./route-template.ts";
 export * from "./trip/index.ts";
+export * from "./trip-mode.ts";

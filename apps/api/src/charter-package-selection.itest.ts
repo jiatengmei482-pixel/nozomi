@@ -304,11 +304,13 @@ test("新订单：不收超时费；供应商 / 运营详情 overtime_at_booking
   assertMatchesOpenApi("GET", "/tenant/v1/orders/{id}", tenant);
   const settled = tenant.body.order.settlement.itinerary;
   assert.deepEqual([tenant.body.order.package_hours, settled.overtime_at_booking, settled.estimated_minutes, settled.overtime_fee.amount], [5, false, 275, "0"]);
+  assert.equal(tenant.body.order.trip_mode, "charter_route", "按行程计价的包车（M9E-05）");
   for (const key of RULE4_KEYS) assert.ok(!allKeys(tenant.body).has(key), key);
   const guest = await site.call("GET", "/site/v1/order", { token, ip: nextIp() });
   assertMatchesOpenApi("GET", "/site/v1/order", guest);
   assert.ok(!allKeys(guest.body.order.itinerary).has("overtime_at_booking") && !allKeys(guest.body.order.itinerary).has("estimated_minutes"));
   assert.equal(guest.body.price_breakdown.some((item: any) => item.kind === "overtime"), false);
+  assert.equal(guest.body.order.trip_mode, "charter_route");
 
   // 改期：乙把配置改回默认、行程不变——新口径的单按订单的 5h 锁定报价（不重新选档成 4h），预计用时四项照抄原订单
   await setItinerary(m.b, charterB, RESET);
