@@ -1,9 +1,10 @@
 /**
- * 官网的三份法律文案（M9E-24，ADR 0107）：特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー。
+ * 官网的三份法律文案（M9E-24，ADR 0107）：特定商取引法に基づく表示、キャンセル・返金規定、プライバシーポリシー。
  *
- * - 正文逐字照搬业主 2026-11-23 确认的日文稿（docs/legal/ja-2026-11-23.md），改正文要业主重新确认；
- * - 稿子里【 】的待补项从 `GET /site/v1/legal` 读（运营后台「官网设置 → 法律文案的待补项」填），没填的显示「未設定」；
- * - キャンセルポリシー第 2 条的表按接口返回的平台当前取消政策生成（domain `cancellationTableRows`），不写死；
+ * - 特商法页、取消页照搬 moveglobal.io 原站（业主 2026-12-07，M11-11；正文在 legal-moveglobal-texts.ts），公司信息固定；
+ * - プライバシーポリシー的正文仍是业主 2026-11-23 确认的日文稿（docs/legal/ja-2026-11-23.md），等原站原文到了再换（M11-11 第二步）；
+ * - プライバシーポリシー里【 】的待补项从 `GET /site/v1/legal` 读（运营后台「官网设置 → 法律文案的待补项」填），没填的显示「未設定」；
+ * - 取消页的キャンセル料表按接口返回的平台当前取消政策生成（domain `cancellationTableRows`），不写死；
  * - 官网没开放时也能读（接口不要登录、不看官网开没开）。官网的外观（SiteLayout），正文 `lang="ja"`。
  * - 外框（标题、读取中、读失败、重新读取）按界面语言（M11-04，ADR 0113）：中文、日文页面是日文，英文页面是英文；正文不翻。
  */
@@ -17,6 +18,7 @@ import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { LEGAL_CANCELLATION_PATH, LEGAL_PRIVACY_PATH, LEGAL_TOKUSHOHO_PATH, legalLinksLang, legalPageLinks } from "../../lib/legal-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { SiteLayout } from "../book/SiteLayout.tsx";
+import { LEGAL_CANCELLATION_TEXTS, LEGAL_COMMERCE_TEXTS, LEGAL_COMPANY_TEXTS } from "./legal-moveglobal-texts.ts";
 import { legalPageCopy } from "./legal-page-texts.ts";
 
 type LegalState = { kind: "loading" } | { kind: "failed" } | { kind: "ready"; legal: SiteLegal };
@@ -119,66 +121,84 @@ function Section({ id, heading, children }: { id: string; heading: string; child
   );
 }
 
-// ---- 特定商取引法に基づく表記 ----
+/** 两列的「項目 / 内容」表（特商法页、运营者信息） */
+function ItemTable({ label, rows }: { label: string; rows: readonly (readonly [string, ReactNode])[] }) {
+  return (
+    <TableBox label={label}>
+      <thead>
+        <tr>
+          <th scope="col">{LEGAL_COMMERCE_TEXTS.itemHeader}</th>
+          <th scope="col">{LEGAL_COMMERCE_TEXTS.contentHeader}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([item, content]) => (
+          <tr key={item}>
+            <th scope="row">{item}</th>
+            <td>{content}</td>
+          </tr>
+        ))}
+      </tbody>
+    </TableBox>
+  );
+}
+
+function MailLink() {
+  return (
+    <a className="link legal-break" href={`mailto:${LEGAL_COMPANY_TEXTS.email}`}>
+      {LEGAL_COMPANY_TEXTS.email}
+    </a>
+  );
+}
+
+// ---- 特定商取引法に基づく表示（原站 /ja/commerce/，M11-11） ----
 
 export function TokushohoPage() {
+  const t = LEGAL_COMMERCE_TEXTS;
+  const c = LEGAL_COMPANY_TEXTS;
+  const rows: (readonly [string, ReactNode])[] = [
+    [t.sellerLabel, c.seller],
+    [t.managerLabel, c.manager],
+    [t.addressLabel, c.address],
+    [t.phoneLabel, c.phone],
+    [t.hoursLabel, c.hours],
+    [t.emailLabel, <MailLink />],
+    [t.serviceLabel, t.service],
+    [t.priceLabel, t.price],
+    [t.extraLabel, t.extra],
+    [t.paymentLabel, t.payment],
+    [t.deliveryLabel, t.delivery],
+    [t.cancelLabel, t.cancel],
+    [t.limitLabel, t.limit],
+  ];
   return (
     <LegalShell path={LEGAL_TOKUSHOHO_PATH}>
-      {({ fields }) => {
-        const rows: [string, ReactNode][] = [
-          ["販売事業者", <Field fields={fields} name="seller_name" />],
-          ["運営統括責任者", "Lucas"],
-          ["所在地", "807A, 8/F, Two Harbourfront, 22 Tak Fung Street, Hung Hom, Kowloon, Hong Kong"],
-          ["日本国内の連絡先", <Field fields={fields} name="japan_contact" />],
-          ["電話番号", "+852 5809 0316"],
-          ["メールアドレス", <Field fields={fields} name="contact_email" />],
-          ["役務の内容", "空港送迎、地点間送迎、貸切（チャーター）の配車手配。実際の運行は当社提携の運行事業者が行います。"],
-          ["販売価格", "予約画面に表示する金額（税込）。空港送迎・地点間送迎は高速料金・駐車料込みの確定運賃です。"],
-          ["商品代金以外の必要料金", "貸切の超過時間・超過距離・高速料金・駐車料、有料待機、当日の立寄り追加・オプション追加があった場合は、サービス後に追加請求します。カード会社が定める手数料等がかかる場合があります。"],
-          ["お支払い方法", "クレジットカード・デビットカード（Stripe 経由）"],
-          ["お支払い時期", "ご予約時に全額をお支払いいただきます（予約後 30 分以内）。期限を過ぎたご予約は自動的に取り消され、料金はかかりません。日時変更による差額とサービス後の追加請求は、ご同意のうえ保存したカードに請求します。"],
-          ["役務の提供時期", "ご予約いただいた日時に提供します。"],
-          ["キャンセル・返金", "役務の性質上、クーリング・オフはありません。キャンセルは下記「キャンセルポリシー」のとおりです。"],
-          ["動作環境", "最新版の主要ブラウザ（Chrome、Safari、Edge、Firefox）"],
-        ];
-        return (
-          <TableBox label="特定商取引法に基づく表記">
-            <thead>
-              <tr>
-                <th scope="col">項目</th>
-                <th scope="col">内容</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([item, content]) => (
-                <tr key={item}>
-                  <th scope="row">{item}</th>
-                  <td>{content}</td>
-                </tr>
-              ))}
-            </tbody>
-          </TableBox>
-        );
-      }}
+      {() => (
+        <>
+          <p>{t.intro}</p>
+          <ItemTable label={t.tableLabel} rows={rows} />
+        </>
+      )}
     </LegalShell>
   );
 }
 
-// ---- キャンセルポリシー ----
+// ---- キャンセル・返金規定（原站 /ja/cancellation/，M11-11） ----
 
-/** 第 2 条：按平台当前的取消政策生成的表和每一行的「ちょうど…とします」 */
+/** 按平台当前的取消政策生成的表和每一行的「ちょうど…とします」（ADR 0107、ADR 0114） */
 function CancellationFees({ legal }: { legal: SiteLegal }) {
+  const t = LEGAL_CANCELLATION_TEXTS;
   const policy = legalPolicyOf(legal.cancellation_policy.rules);
   const columns = cancellationTableColumns(policy);
   const rows = cancellationTableRows(policy);
   return (
     <>
-      <p>（ご利用日時までの時間に応じ、ご予約総額に対する割合）</p>
-      <TableBox label="キャンセル料" wide>
+      <p>{t.feeCaption}</p>
+      <TableBox label={t.feeTableLabel} wide>
         <thead>
           <tr>
-            <th scope="col">サービス</th>
-            <th scope="col">車種</th>
+            <th scope="col">{t.serviceHeader}</th>
+            <th scope="col">{t.vehicleHeader}</th>
             {columns.map((fee) => (
               <th key={fee} scope="col">
                 {feeLabelJa(fee)}
@@ -203,42 +223,44 @@ function CancellationFees({ legal }: { legal: SiteLegal }) {
           {rows.flatMap((row) => (row.boundaryNote === null ? [] : [<li key={`${row.serviceLabel}|${row.vehicleLabel}`}>{`${row.serviceLabel}（${row.vehicleLabel}）：${row.boundaryNote}。`}</li>]))}
         </ul>
       )}
-      <p>ご予約画面に、そのご予約に適用されるキャンセル料を表示します。</p>
     </>
   );
 }
 
 export function CancellationPolicyLegalPage() {
+  const t = LEGAL_CANCELLATION_TEXTS;
+  const c = LEGAL_COMPANY_TEXTS;
+  const operator: (readonly [string, ReactNode])[] = [
+    [t.operatorLabel, c.seller],
+    [t.managerLabel, c.manager],
+    [t.serviceNameLabel, c.serviceName],
+    [t.addressLabel, c.address],
+    [t.phoneLabel, c.phone],
+    [t.emailLabel, <MailLink />],
+    [t.hoursLabel, c.hours],
+  ];
   return (
     <LegalShell path={LEGAL_CANCELLATION_PATH}>
       {(legal) => (
         <>
-          <Section id="cancel-1" heading="1. キャンセル方法">
-            <p>予約確認メールに記載のリンクから、オンラインでキャンセルできます。確定前にキャンセル料を表示します。お客様をお迎えしてサービスが始まった後はキャンセルできません。</p>
+          <p>{t.intro}</p>
+          <Section id="cancel-waiting" heading={t.waitingHeading}>
+            <p>{t.waiting}</p>
           </Section>
-          <Section id="cancel-2" heading="2. キャンセル料">
+          <Section id="cancel-flight" heading={t.flightHeading}>
+            <p>{t.flight}</p>
+          </Section>
+          <Section id="cancel-no-show" heading={t.noShowHeading}>
+            <p>{t.noShow}</p>
+          </Section>
+          <Section id="cancel-self" heading={t.selfHeading}>
+            <p>{t.self}</p>
             <CancellationFees legal={legal} />
           </Section>
-          <Section id="cancel-3" heading="3. ノーショー（無断不乗車）">
-            <p>ご連絡なくお客様がお越しにならなかった場合は、キャンセル扱いとせず、全額をいただきます。</p>
+          <Section id="cancel-operator" heading={t.operatorHeading}>
+            <ItemTable label={t.operatorTableLabel} rows={operator} />
           </Section>
-          <Section id="cancel-4" heading="4. 無料でキャンセルできる場合">
-            <ul className="legal-list">
-              <li>航空便の欠航（証明書類をご提出ください）</li>
-              <li>天災地変等の不可抗力</li>
-              <li>運行事業者または当社の都合による場合</li>
-              <li>日時変更を運行事業者がお断りした場合、または 30 分以内に確認できなかった場合</li>
-            </ul>
-          </Section>
-          <Section id="cancel-5" heading="5. 返金">
-            <p>お支払い額からキャンセル料を差し引いた金額を、お支払いに使用されたカードへ返金します。入金までの期間はカード発行会社により異なります（目安：5〜10 営業日）。</p>
-          </Section>
-          <Section id="cancel-6" heading="6. 日時変更">
-            <p>無料キャンセル期間内で、ドライバーの出発前であれば、日時を変更できます。新しい日時で料金を再計算し、差額は返金または保存したカードへ請求します。ご利用 24 時間前を切ってからの変更は、運行事業者の確認が必要です。</p>
-          </Section>
-          <Section id="cancel-7" heading="7. サービス後の追加請求">
-            <p>追加料金が発生した場合は、金額と根拠をメールでお知らせします。お知らせから 48 時間以内に異議をお申し出いただけます。異議がない場合は、保存したカードへ請求します。</p>
-          </Section>
+          <p>{t.closing}</p>
         </>
       )}
     </LegalShell>

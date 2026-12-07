@@ -1,12 +1,12 @@
 # 官网（客人预订）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1282 条：写死 94 条，已走 key 1188 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1290 条：写死 48 条，已走 key 1242 条。列的意思见 [README](README.md)。
 
 ## 页面
 
 - [预订页（/book）](#预订页book)（10 条）
 - [订单页（查订单、管理订单）](#订单页查订单管理订单)（71 条）
-- [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（92 条）
+- [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（100 条）
 - [多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）](#多个页面共用官网报不出价时留下联系方式人工报价manual-quote-formts)（1 条）
 - [多个页面共用：预订页的表单规则里客人看到的固定文案（order-form-texts.ts）](#多个页面共用预订页的表单规则里客人看到的固定文案order-form-textsts)（37 条）
 - [多个页面共用：主站外框（site-layout-texts.ts）](#多个页面共用主站外框site-layout-textsts)（18 条）
@@ -117,98 +117,106 @@
 
 ## 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）
 
-文件：`apps/web/src/pages/legal/LegalPages.tsx`、`apps/web/src/pages/legal/legal-page-texts.ts`
+文件：`apps/web/src/pages/legal/LegalPages.tsx`、`apps/web/src/pages/legal/legal-moveglobal-texts.ts`、`apps/web/src/pages/legal/legal-page-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `LegalPages.b5dbce78` | 写死 | 販売事業者 | 文字 | [LegalPages.tsx:129](../../apps/web/src/pages/legal/LegalPages.tsx#L129) |
-| `LegalPages.f077a269` | 写死 | 運営統括責任者 | 文字 | [LegalPages.tsx:130](../../apps/web/src/pages/legal/LegalPages.tsx#L130) |
-| `LegalPages.f656803f` | 写死 | 所在地 | 文字 | [LegalPages.tsx:131](../../apps/web/src/pages/legal/LegalPages.tsx#L131) |
-| `LegalPages.658e6109` | 写死 | 日本国内の連絡先 | 文字 | [LegalPages.tsx:132](../../apps/web/src/pages/legal/LegalPages.tsx#L132) |
-| `LegalPages.adc33e7c` | 写死 | 電話番号 | 文字 | [LegalPages.tsx:133](../../apps/web/src/pages/legal/LegalPages.tsx#L133) |
-| `LegalPages.436d2d73` | 写死 | メールアドレス | 文字 | [LegalPages.tsx:134](../../apps/web/src/pages/legal/LegalPages.tsx#L134) |
-| `LegalPages.2f8603bd` | 写死 | 役務の内容 | 文字 | [LegalPages.tsx:135](../../apps/web/src/pages/legal/LegalPages.tsx#L135) |
-| `LegalPages.2fa45482` | 写死 | 空港送迎、地点間送迎、貸切（チャーター）の配車手配。実際の運行は当社提携の運行事業者が行います。 | 文字 | [LegalPages.tsx:135](../../apps/web/src/pages/legal/LegalPages.tsx#L135) |
-| `LegalPages.0f7218e7` | 写死 | 販売価格 | 文字 | [LegalPages.tsx:136](../../apps/web/src/pages/legal/LegalPages.tsx#L136) |
-| `LegalPages.d674330d` | 写死 | 予約画面に表示する金額（税込）。空港送迎・地点間送迎は高速料金・駐車料込みの確定運賃です。 | 文字 | [LegalPages.tsx:136](../../apps/web/src/pages/legal/LegalPages.tsx#L136) |
-| `LegalPages.3a5328e0` | 写死 | 貸切の超過時間・超過距離・高速料金・駐車料、有料待機、当日の立寄り追加・オプション追加があった場合は、サービス後に追加請求します。カード会社が定める手数料等がかかる場合があります。 | 文字 | [LegalPages.tsx:137](../../apps/web/src/pages/legal/LegalPages.tsx#L137) |
-| `LegalPages.dfa756ee` | 写死 | 商品代金以外の必要料金 | 文字 | [LegalPages.tsx:137](../../apps/web/src/pages/legal/LegalPages.tsx#L137) |
-| `LegalPages.6f2b989c` | 写死 | クレジットカード・デビットカード（Stripe 経由） | 文字 | [LegalPages.tsx:138](../../apps/web/src/pages/legal/LegalPages.tsx#L138) |
-| `LegalPages.8825dc46` | 写死 | お支払い方法 | 文字 | [LegalPages.tsx:138](../../apps/web/src/pages/legal/LegalPages.tsx#L138) |
-| `LegalPages.25b0feb6` | 写死 | お支払い時期 | 文字 | [LegalPages.tsx:139](../../apps/web/src/pages/legal/LegalPages.tsx#L139) |
-| `LegalPages.6e69349d` | 写死 | ご予約時に全額をお支払いいただきます（予約後 30 分以内）。期限を過ぎたご予約は自動的に取り消され、料金はかかりません。日時変更による差額とサービス後の追加請求は、ご同意のうえ保存したカードに請求します。 | 文字 | [LegalPages.tsx:139](../../apps/web/src/pages/legal/LegalPages.tsx#L139) |
-| `LegalPages.a562565d` | 写死 | 役務の提供時期 | 文字 | [LegalPages.tsx:140](../../apps/web/src/pages/legal/LegalPages.tsx#L140) |
-| `LegalPages.c181ca74` | 写死 | ご予約いただいた日時に提供します。 | 文字 | [LegalPages.tsx:140](../../apps/web/src/pages/legal/LegalPages.tsx#L140) |
-| `LegalPages.1aff1922` | 写死 | 役務の性質上、クーリング・オフはありません。キャンセルは下記「キャンセルポリシー」のとおりです。 | 文字 | [LegalPages.tsx:141](../../apps/web/src/pages/legal/LegalPages.tsx#L141) |
-| `LegalPages.f55d92e4` | 写死 | キャンセル・返金 | 文字 | [LegalPages.tsx:141](../../apps/web/src/pages/legal/LegalPages.tsx#L141) |
-| `LegalPages.2464631f` | 写死 | 動作環境 | 文字 | [LegalPages.tsx:142](../../apps/web/src/pages/legal/LegalPages.tsx#L142) |
-| `LegalPages.e9b62d38` | 写死 | 最新版の主要ブラウザ（Chrome、Safari、Edge、Firefox） | 文字 | [LegalPages.tsx:142](../../apps/web/src/pages/legal/LegalPages.tsx#L142) |
-| `LegalPages.494f2998` | 写死 | 特定商取引法に基づく表記 | 名称 | [LegalPages.tsx:145](../../apps/web/src/pages/legal/LegalPages.tsx#L145) |
-| `LegalPages.62d8ea22` | 写死 | 項目 | 表头 | [LegalPages.tsx:148](../../apps/web/src/pages/legal/LegalPages.tsx#L148) |
-| `LegalPages.0adaf9c4` | 写死 | 内容 | 表头 | [LegalPages.tsx:149](../../apps/web/src/pages/legal/LegalPages.tsx#L149) |
-| `LegalPages.e46fdf2c` | 写死 | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 正文 | [LegalPages.tsx:176](../../apps/web/src/pages/legal/LegalPages.tsx#L176) |
-| `LegalPages.804f4947` | 写死 | キャンセル料 | 名称 | [LegalPages.tsx:177](../../apps/web/src/pages/legal/LegalPages.tsx#L177) |
-| `LegalPages.f093f3ce` | 写死 | サービス | 表头 | [LegalPages.tsx:180](../../apps/web/src/pages/legal/LegalPages.tsx#L180) |
-| `LegalPages.177b7768` | 写死 | 車種 | 表头 | [LegalPages.tsx:181](../../apps/web/src/pages/legal/LegalPages.tsx#L181) |
-| `LegalPages.6bbdae92` | 写死 | ご予約画面に、そのご予約に適用されるキャンセル料を表示します。 | 正文 | [LegalPages.tsx:206](../../apps/web/src/pages/legal/LegalPages.tsx#L206) |
-| `LegalPages.10fa1153` | 写死 | 1. キャンセル方法 | 标题 | [LegalPages.tsx:216](../../apps/web/src/pages/legal/LegalPages.tsx#L216) |
-| `LegalPages.23f864c8` | 写死 | 予約確認メールに記載のリンクから、オンラインでキャンセルできます。確定前にキャンセル料を表示します。お客様をお迎えしてサービスが始まった後はキャンセルできません。 | 正文 | [LegalPages.tsx:217](../../apps/web/src/pages/legal/LegalPages.tsx#L217) |
-| `LegalPages.474296ce` | 写死 | 2. キャンセル料 | 标题 | [LegalPages.tsx:219](../../apps/web/src/pages/legal/LegalPages.tsx#L219) |
-| `LegalPages.e4d5fe5f` | 写死 | 3. ノーショー（無断不乗車） | 标题 | [LegalPages.tsx:222](../../apps/web/src/pages/legal/LegalPages.tsx#L222) |
-| `LegalPages.2e4f7132` | 写死 | ご連絡なくお客様がお越しにならなかった場合は、キャンセル扱いとせず、全額をいただきます。 | 正文 | [LegalPages.tsx:223](../../apps/web/src/pages/legal/LegalPages.tsx#L223) |
-| `LegalPages.ddf9a8d3` | 写死 | 4. 無料でキャンセルできる場合 | 标题 | [LegalPages.tsx:225](../../apps/web/src/pages/legal/LegalPages.tsx#L225) |
-| `LegalPages.559bde90` | 写死 | 航空便の欠航（証明書類をご提出ください） | 正文 | [LegalPages.tsx:227](../../apps/web/src/pages/legal/LegalPages.tsx#L227) |
-| `LegalPages.775f26ad` | 写死 | 天災地変等の不可抗力 | 正文 | [LegalPages.tsx:228](../../apps/web/src/pages/legal/LegalPages.tsx#L228) |
-| `LegalPages.8559afd9` | 写死 | 運行事業者または当社の都合による場合 | 正文 | [LegalPages.tsx:229](../../apps/web/src/pages/legal/LegalPages.tsx#L229) |
-| `LegalPages.f1d9c09c` | 写死 | 日時変更を運行事業者がお断りした場合、または 30 分以内に確認できなかった場合 | 正文 | [LegalPages.tsx:230](../../apps/web/src/pages/legal/LegalPages.tsx#L230) |
-| `LegalPages.dec349e3` | 写死 | 5. 返金 | 标题 | [LegalPages.tsx:233](../../apps/web/src/pages/legal/LegalPages.tsx#L233) |
-| `LegalPages.3ec2d892` | 写死 | お支払い額からキャンセル料を差し引いた金額を、お支払いに使用されたカードへ返金します。入金までの期間はカード発行会社により異なります（目安：5〜10 営業日）。 | 正文 | [LegalPages.tsx:234](../../apps/web/src/pages/legal/LegalPages.tsx#L234) |
-| `LegalPages.8e3c80d5` | 写死 | 6. 日時変更 | 标题 | [LegalPages.tsx:236](../../apps/web/src/pages/legal/LegalPages.tsx#L236) |
-| `LegalPages.d3cd6b17` | 写死 | 無料キャンセル期間内で、ドライバーの出発前であれば、日時を変更できます。新しい日時で料金を再計算し、差額は返金または保存したカードへ請求します。ご利用 24 時間前を切ってからの変更は、運行事業者の確認が必要です。 | 正文 | [LegalPages.tsx:237](../../apps/web/src/pages/legal/LegalPages.tsx#L237) |
-| `LegalPages.5f0b99c8` | 写死 | 7. サービス後の追加請求 | 标题 | [LegalPages.tsx:239](../../apps/web/src/pages/legal/LegalPages.tsx#L239) |
-| `LegalPages.6d626100` | 写死 | 追加料金が発生した場合は、金額と根拠をメールでお知らせします。お知らせから 48 時間以内に異議をお申し出いただけます。異議がない場合は、保存したカードへ請求します。 | 正文 | [LegalPages.tsx:240](../../apps/web/src/pages/legal/LegalPages.tsx#L240) |
-| `LegalPages.09c3a587` | 写死 | 米国・日本 | 文字 | [LegalPages.tsx:255](../../apps/web/src/pages/legal/LegalPages.tsx#L255) |
-| `LegalPages.0af7f155` | 写死 | 決済・返金・カード保存 | 文字 | [LegalPages.tsx:255](../../apps/web/src/pages/legal/LegalPages.tsx#L255) |
-| `LegalPages.24d4f80a` | 写死 | Stripe, Inc.（日本：Stripe Japan 株式会社） | 文字 | [LegalPages.tsx:255](../../apps/web/src/pages/legal/LegalPages.tsx#L255) |
-| `LegalPages.3ff9e8d4` | 写死 | 氏名、メール、電話、予約番号、金額 | 文字 | [LegalPages.tsx:255](../../apps/web/src/pages/legal/LegalPages.tsx#L255) |
-| `LegalPages.0a6b1be7` | 写死 | 米国 | 文字 | [LegalPages.tsx:256](../../apps/web/src/pages/legal/LegalPages.tsx#L256)、257 行 |
-| `LegalPages.88062afa` | 写死 | 入力された住所・位置情報（当社サーバーから送信し、お客様の IP アドレスは送りません） | 文字 | [LegalPages.tsx:256](../../apps/web/src/pages/legal/LegalPages.tsx#L256) |
-| `LegalPages.a7cc5e60` | 写死 | 住所検索、距離・所要時間の計算 | 文字 | [LegalPages.tsx:256](../../apps/web/src/pages/legal/LegalPages.tsx#L256) |
-| `LegalPages.6cdac432` | 写死 | AI による行程の整理（ご利用の場合のみ） | 文字 | [LegalPages.tsx:257](../../apps/web/src/pages/legal/LegalPages.tsx#L257) |
-| `LegalPages.d87958b9` | 写死 | 入力された行程の文章（メール・電話番号等は伏せ字にして送信し、原文は保存しません） | 文字 | [LegalPages.tsx:257](../../apps/web/src/pages/legal/LegalPages.tsx#L257) |
-| `LegalPages.83ecc2ec` | 写死 | 予約確認等のメール送信 | 文字 | [LegalPages.tsx:258](../../apps/web/src/pages/legal/LegalPages.tsx#L258) |
-| `LegalPages.8f792e28` | 写死 | メールアドレス、氏名、予約内容 | 文字 | [LegalPages.tsx:258](../../apps/web/src/pages/legal/LegalPages.tsx#L258) |
-| `LegalPages.0e11022c` | 写死 | お客様のブラウザから直接通信するため IP アドレス | 文字 | [LegalPages.tsx:259](../../apps/web/src/pages/legal/LegalPages.tsx#L259) |
-| `LegalPages.751412e7` | 写死 | 画面上の地図表示 | 文字 | [LegalPages.tsx:259](../../apps/web/src/pages/legal/LegalPages.tsx#L259) |
-| `LegalPages.3fae57e1` | 写死 | 保存するすべての情報 | 文字 | [LegalPages.tsx:260](../../apps/web/src/pages/legal/LegalPages.tsx#L260) |
-| `LegalPages.ea79d8e0` | 写死 | システム・データの保管 | 文字 | [LegalPages.tsx:260](../../apps/web/src/pages/legal/LegalPages.tsx#L260) |
-| `LegalPages.f3c334a7` | 写死 | （以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。 | 正文 | [LegalPages.tsx:266](../../apps/web/src/pages/legal/LegalPages.tsx#L266) |
-| `LegalPages.217829a2` | 写死 | 1. 取得する情報 | 标题 | [LegalPages.tsx:268](../../apps/web/src/pages/legal/LegalPages.tsx#L268) |
-| `LegalPages.1d0be549` | 写死 | ご予約者の氏名、電話番号、メールアドレス | 正文 | [LegalPages.tsx:270](../../apps/web/src/pages/legal/LegalPages.tsx#L270) |
-| `LegalPages.f25f1bf0` | 写死 | ご乗車の方の氏名、電話番号、ネームボードの表記（任意） | 正文 | [LegalPages.tsx:271](../../apps/web/src/pages/legal/LegalPages.tsx#L271) |
-| `LegalPages.ea664242` | 写死 | メッセージアプリのアカウント（WhatsApp、LINE、WeChat、KakaoTalk のいずれか、任意） | 正文 | [LegalPages.tsx:272](../../apps/web/src/pages/legal/LegalPages.tsx#L272) |
-| `LegalPages.a3ec1883` | 写死 | 航空便名、乗降場所（住所・ホテル名・位置情報）、ご利用日時、人数、荷物数、オプション、ご要望 | 正文 | [LegalPages.tsx:273](../../apps/web/src/pages/legal/LegalPages.tsx#L273) |
-| `LegalPages.8c8779d5` | 写死 | 旅行予約サイト経由のご予約では、同サイトから上記の情報を受け取ります | 正文 | [LegalPages.tsx:274](../../apps/web/src/pages/legal/LegalPages.tsx#L274) |
-| `LegalPages.ae6dd4f8` | 写死 | カード番号は決済代行事業者（Stripe）が直接お預かりし、当社は取得・保存しません。 | 正文 | [LegalPages.tsx:276](../../apps/web/src/pages/legal/LegalPages.tsx#L276) |
-| `LegalPages.e45a1e77` | 写死 | 2. 利用目的 | 标题 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278) |
-| `LegalPages.80c0a7b0` | 写死 | ご予約の受付・配車・運行、料金の請求・返金、ご予約に関するご連絡、お問い合わせへの対応のために利用します。広告・マーケティングには利用しません。 | 正文 | [LegalPages.tsx:279](../../apps/web/src/pages/legal/LegalPages.tsx#L279) |
-| `LegalPages.ebc1f73f` | 写死 | 3. 運行事業者への提供 | 标题 | [LegalPages.tsx:281](../../apps/web/src/pages/legal/LegalPages.tsx#L281) |
-| `LegalPages.80ce96c4` | 写死 | お支払い完了後、配車を担当する運行事業者に、配車に必要な情報（ご乗車の方の氏名・電話番号、航空便名、乗降場所等）を提供し、同社が担当ドライバーに伝えます。 | 正文 | [LegalPages.tsx:282](../../apps/web/src/pages/legal/LegalPages.tsx#L282) |
-| `LegalPages.b40fd2a0` | 写死 | 4. 業務委託先・外部サービス | 标题 | [LegalPages.tsx:284](../../apps/web/src/pages/legal/LegalPages.tsx#L284) |
-| `LegalPages.9240e360` | 写死 | 以下の事業者に、必要な範囲で情報を提供します。一部は日本国外に所在します。 | 正文 | [LegalPages.tsx:285](../../apps/web/src/pages/legal/LegalPages.tsx#L285) |
-| `LegalPages.241032fd` | 写死 | 業務委託先・外部サービス | 名称 | [LegalPages.tsx:286](../../apps/web/src/pages/legal/LegalPages.tsx#L286) |
-| `LegalPages.ec702f26` | 写死 | 事業者 | 表头 | [LegalPages.tsx:289](../../apps/web/src/pages/legal/LegalPages.tsx#L289) |
-| `LegalPages.000ec461` | 写死 | 所在国 | 表头 | [LegalPages.tsx:290](../../apps/web/src/pages/legal/LegalPages.tsx#L290) |
-| `LegalPages.a18d0364` | 写死 | 目的 | 表头 | [LegalPages.tsx:291](../../apps/web/src/pages/legal/LegalPages.tsx#L291) |
-| `LegalPages.6d7378a2` | 写死 | 提供する情報 | 表头 | [LegalPages.tsx:292](../../apps/web/src/pages/legal/LegalPages.tsx#L292) |
-| `LegalPages.ed723d9e` | 写死 | 5. 安全管理と保存期間 | 标题 | [LegalPages.tsx:307](../../apps/web/src/pages/legal/LegalPages.tsx#L307) |
-| `LegalPages.3ea86902` | 写死 | 氏名・電話番号・メールアドレス等は暗号化して保存し、閲覧は記録します。ご利用完了から 180 日後に、氏名・電話番号・メールアドレスを自動的に復元できない形で消去します。 | 正文 | [LegalPages.tsx:308](../../apps/web/src/pages/legal/LegalPages.tsx#L308) |
-| `LegalPages.0675094d` | 写死 | 6. Cookie | 标题 | [LegalPages.tsx:310](../../apps/web/src/pages/legal/LegalPages.tsx#L310) |
-| `LegalPages.e8b2fc6c` | 写死 | 広告・アクセス解析用の Cookie は使用しません。表示設定（明るい／暗い）と決済手続き中の一時情報のみ、お客様のブラウザに保存します。 | 正文 | [LegalPages.tsx:311](../../apps/web/src/pages/legal/LegalPages.tsx#L311) |
-| `LegalPages.aa7c1aa1` | 写死 | 7. 開示・訂正・削除のご請求・お問い合わせ | 标题 | [LegalPages.tsx:313](../../apps/web/src/pages/legal/LegalPages.tsx#L313) |
-| `LegalPages.5f6ddd16` | 写死 | までご連絡ください。ご本人確認のうえ、法令に従い対応します。 | 正文 | [LegalPages.tsx:316](../../apps/web/src/pages/legal/LegalPages.tsx#L316) |
-| `LegalPages.35f07a68` | 写死 | 8. 改定 | 标题 | [LegalPages.tsx:319](../../apps/web/src/pages/legal/LegalPages.tsx#L319) |
-| `LegalPages.5687e95c` | 写死 | 本ポリシーを変更する場合は、本ページでお知らせします。（制定日： | 正文 | [LegalPages.tsx:321](../../apps/web/src/pages/legal/LegalPages.tsx#L321) |
+| `LegalPages.09c3a587` | 写死 | 米国・日本 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
+| `LegalPages.0af7f155` | 写死 | 決済・返金・カード保存 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
+| `LegalPages.24d4f80a` | 写死 | Stripe, Inc.（日本：Stripe Japan 株式会社） | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
+| `LegalPages.3ff9e8d4` | 写死 | 氏名、メール、電話、予約番号、金額 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
+| `LegalPages.0a6b1be7` | 写死 | 米国 | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278)、279 行 |
+| `LegalPages.88062afa` | 写死 | 入力された住所・位置情報（当社サーバーから送信し、お客様の IP アドレスは送りません） | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278) |
+| `LegalPages.a7cc5e60` | 写死 | 住所検索、距離・所要時間の計算 | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278) |
+| `LegalPages.6cdac432` | 写死 | AI による行程の整理（ご利用の場合のみ） | 文字 | [LegalPages.tsx:279](../../apps/web/src/pages/legal/LegalPages.tsx#L279) |
+| `LegalPages.d87958b9` | 写死 | 入力された行程の文章（メール・電話番号等は伏せ字にして送信し、原文は保存しません） | 文字 | [LegalPages.tsx:279](../../apps/web/src/pages/legal/LegalPages.tsx#L279) |
+| `LegalPages.83ecc2ec` | 写死 | 予約確認等のメール送信 | 文字 | [LegalPages.tsx:280](../../apps/web/src/pages/legal/LegalPages.tsx#L280) |
+| `LegalPages.8f792e28` | 写死 | メールアドレス、氏名、予約内容 | 文字 | [LegalPages.tsx:280](../../apps/web/src/pages/legal/LegalPages.tsx#L280) |
+| `LegalPages.0e11022c` | 写死 | お客様のブラウザから直接通信するため IP アドレス | 文字 | [LegalPages.tsx:281](../../apps/web/src/pages/legal/LegalPages.tsx#L281) |
+| `LegalPages.751412e7` | 写死 | 画面上の地図表示 | 文字 | [LegalPages.tsx:281](../../apps/web/src/pages/legal/LegalPages.tsx#L281) |
+| `LegalPages.3fae57e1` | 写死 | 保存するすべての情報 | 文字 | [LegalPages.tsx:282](../../apps/web/src/pages/legal/LegalPages.tsx#L282) |
+| `LegalPages.ea79d8e0` | 写死 | システム・データの保管 | 文字 | [LegalPages.tsx:282](../../apps/web/src/pages/legal/LegalPages.tsx#L282) |
+| `LegalPages.f3c334a7` | 写死 | （以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。 | 正文 | [LegalPages.tsx:288](../../apps/web/src/pages/legal/LegalPages.tsx#L288) |
+| `LegalPages.217829a2` | 写死 | 1. 取得する情報 | 标题 | [LegalPages.tsx:290](../../apps/web/src/pages/legal/LegalPages.tsx#L290) |
+| `LegalPages.1d0be549` | 写死 | ご予約者の氏名、電話番号、メールアドレス | 正文 | [LegalPages.tsx:292](../../apps/web/src/pages/legal/LegalPages.tsx#L292) |
+| `LegalPages.f25f1bf0` | 写死 | ご乗車の方の氏名、電話番号、ネームボードの表記（任意） | 正文 | [LegalPages.tsx:293](../../apps/web/src/pages/legal/LegalPages.tsx#L293) |
+| `LegalPages.ea664242` | 写死 | メッセージアプリのアカウント（WhatsApp、LINE、WeChat、KakaoTalk のいずれか、任意） | 正文 | [LegalPages.tsx:294](../../apps/web/src/pages/legal/LegalPages.tsx#L294) |
+| `LegalPages.a3ec1883` | 写死 | 航空便名、乗降場所（住所・ホテル名・位置情報）、ご利用日時、人数、荷物数、オプション、ご要望 | 正文 | [LegalPages.tsx:295](../../apps/web/src/pages/legal/LegalPages.tsx#L295) |
+| `LegalPages.8c8779d5` | 写死 | 旅行予約サイト経由のご予約では、同サイトから上記の情報を受け取ります | 正文 | [LegalPages.tsx:296](../../apps/web/src/pages/legal/LegalPages.tsx#L296) |
+| `LegalPages.ae6dd4f8` | 写死 | カード番号は決済代行事業者（Stripe）が直接お預かりし、当社は取得・保存しません。 | 正文 | [LegalPages.tsx:298](../../apps/web/src/pages/legal/LegalPages.tsx#L298) |
+| `LegalPages.e45a1e77` | 写死 | 2. 利用目的 | 标题 | [LegalPages.tsx:300](../../apps/web/src/pages/legal/LegalPages.tsx#L300) |
+| `LegalPages.80c0a7b0` | 写死 | ご予約の受付・配車・運行、料金の請求・返金、ご予約に関するご連絡、お問い合わせへの対応のために利用します。広告・マーケティングには利用しません。 | 正文 | [LegalPages.tsx:301](../../apps/web/src/pages/legal/LegalPages.tsx#L301) |
+| `LegalPages.ebc1f73f` | 写死 | 3. 運行事業者への提供 | 标题 | [LegalPages.tsx:303](../../apps/web/src/pages/legal/LegalPages.tsx#L303) |
+| `LegalPages.80ce96c4` | 写死 | お支払い完了後、配車を担当する運行事業者に、配車に必要な情報（ご乗車の方の氏名・電話番号、航空便名、乗降場所等）を提供し、同社が担当ドライバーに伝えます。 | 正文 | [LegalPages.tsx:304](../../apps/web/src/pages/legal/LegalPages.tsx#L304) |
+| `LegalPages.b40fd2a0` | 写死 | 4. 業務委託先・外部サービス | 标题 | [LegalPages.tsx:306](../../apps/web/src/pages/legal/LegalPages.tsx#L306) |
+| `LegalPages.9240e360` | 写死 | 以下の事業者に、必要な範囲で情報を提供します。一部は日本国外に所在します。 | 正文 | [LegalPages.tsx:307](../../apps/web/src/pages/legal/LegalPages.tsx#L307) |
+| `LegalPages.241032fd` | 写死 | 業務委託先・外部サービス | 名称 | [LegalPages.tsx:308](../../apps/web/src/pages/legal/LegalPages.tsx#L308) |
+| `LegalPages.ec702f26` | 写死 | 事業者 | 表头 | [LegalPages.tsx:311](../../apps/web/src/pages/legal/LegalPages.tsx#L311) |
+| `LegalPages.000ec461` | 写死 | 所在国 | 表头 | [LegalPages.tsx:312](../../apps/web/src/pages/legal/LegalPages.tsx#L312) |
+| `LegalPages.a18d0364` | 写死 | 目的 | 表头 | [LegalPages.tsx:313](../../apps/web/src/pages/legal/LegalPages.tsx#L313) |
+| `LegalPages.6d7378a2` | 写死 | 提供する情報 | 表头 | [LegalPages.tsx:314](../../apps/web/src/pages/legal/LegalPages.tsx#L314) |
+| `LegalPages.ed723d9e` | 写死 | 5. 安全管理と保存期間 | 标题 | [LegalPages.tsx:329](../../apps/web/src/pages/legal/LegalPages.tsx#L329) |
+| `LegalPages.3ea86902` | 写死 | 氏名・電話番号・メールアドレス等は暗号化して保存し、閲覧は記録します。ご利用完了から 180 日後に、氏名・電話番号・メールアドレスを自動的に復元できない形で消去します。 | 正文 | [LegalPages.tsx:330](../../apps/web/src/pages/legal/LegalPages.tsx#L330) |
+| `LegalPages.0675094d` | 写死 | 6. Cookie | 标题 | [LegalPages.tsx:332](../../apps/web/src/pages/legal/LegalPages.tsx#L332) |
+| `LegalPages.e8b2fc6c` | 写死 | 広告・アクセス解析用の Cookie は使用しません。表示設定（明るい／暗い）と決済手続き中の一時情報のみ、お客様のブラウザに保存します。 | 正文 | [LegalPages.tsx:333](../../apps/web/src/pages/legal/LegalPages.tsx#L333) |
+| `LegalPages.aa7c1aa1` | 写死 | 7. 開示・訂正・削除のご請求・お問い合わせ | 标题 | [LegalPages.tsx:335](../../apps/web/src/pages/legal/LegalPages.tsx#L335) |
+| `LegalPages.5f6ddd16` | 写死 | までご連絡ください。ご本人確認のうえ、法令に従い対応します。 | 正文 | [LegalPages.tsx:338](../../apps/web/src/pages/legal/LegalPages.tsx#L338) |
+| `LegalPages.35f07a68` | 写死 | 8. 改定 | 标题 | [LegalPages.tsx:341](../../apps/web/src/pages/legal/LegalPages.tsx#L341) |
+| `LegalPages.5687e95c` | 写死 | 本ポリシーを変更する場合は、本ページでお知らせします。（制定日： | 正文 | [LegalPages.tsx:343](../../apps/web/src/pages/legal/LegalPages.tsx#L343) |
+| `legal-moveglobal.legalCompany.seller` | 已走 key | MOVE GLOBAL Pte. Ltd. | 文字 | [legal-moveglobal-texts.ts:11](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L11) |
+| `legal-moveglobal.legalCompany.manager` | 已走 key | LU HONGSHENG | 文字 | [legal-moveglobal-texts.ts:12](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L12) |
+| `legal-moveglobal.legalCompany.serviceName` | 已走 key | MOVE GLOBAL | 名称 | [legal-moveglobal-texts.ts:13](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L13) |
+| `legal-moveglobal.legalCompany.address` | 已走 key | 68 Circular Road, \#02-01, Singapore 049422 | 文字 | [legal-moveglobal-texts.ts:14](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L14) |
+| `legal-moveglobal.legalCompany.phone` | 已走 key | +65 3107 2664 | 文字 | [legal-moveglobal-texts.ts:15](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L15) |
+| `legal-moveglobal.legalCompany.hours` | 已走 key | 24/7 | 文字 | [legal-moveglobal-texts.ts:16](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L16) |
+| `legal-moveglobal.legalCompany.email` | 已走 key | service@moveglobal.io | 文字 | [legal-moveglobal-texts.ts:17](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L17) |
+| `legal-moveglobal.legalCommerce.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第11条（通信販売についての広告）に基づき、以下の通り明示します。 | 说明 | [legal-moveglobal-texts.ts:22](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L22) |
+| `legal-moveglobal.legalCommerce.sellerLabel` | 已走 key | 販売業者 | 名称 | [legal-moveglobal-texts.ts:23](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L23) |
+| `legal-moveglobal.legalCommerce.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:24](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L24) |
+| `legal-moveglobal.legalCommerce.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:25](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L25) |
+| `legal-moveglobal.legalCommerce.phoneLabel` | 已走 key | 電話番号 | 名称 | [legal-moveglobal-texts.ts:26](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L26) |
+| `legal-moveglobal.legalCommerce.hoursLabel` | 已走 key | 受付時間（サポート） | 名称 | [legal-moveglobal-texts.ts:27](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L27) |
+| `legal-moveglobal.legalCommerce.emailLabel` | 已走 key | メールアドレス | 名称 | [legal-moveglobal-texts.ts:28](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L28) |
+| `legal-moveglobal.legalCommerce.serviceLabel` | 已走 key | サービスの提供形態 | 名称 | [legal-moveglobal-texts.ts:29](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L29) |
+| `legal-moveglobal.legalCommerce.service` | 已走 key | 当社は送迎・貸切車両の予約プラットフォームを運営しています。実際の運送は、各国・地域で必要な許可を受けた提携運送事業者が行います。 | 文字 | [legal-moveglobal-texts.ts:30](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L30) |
+| `legal-moveglobal.legalCommerce.priceLabel` | 已走 key | 販売価格 | 名称 | [legal-moveglobal-texts.ts:31](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L31) |
+| `legal-moveglobal.legalCommerce.price` | 已走 key | 各商品詳細ページに表示 | 文字 | [legal-moveglobal-texts.ts:32](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L32) |
+| `legal-moveglobal.legalCommerce.extraLabel` | 已走 key | 販売価格以外に必要な費用 | 名称 | [legal-moveglobal-texts.ts:33](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L33) |
+| `legal-moveglobal.legalCommerce.extra` | 已走 key | 予約時に表示します。表示した運賃・料金以外の費用が発生する場合は、予約確認ページに記載します。 | 文字 | [legal-moveglobal-texts.ts:34](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L34) |
+| `legal-moveglobal.legalCommerce.paymentLabel` | 已走 key | 支払方法と支払期限 | 名称 | [legal-moveglobal-texts.ts:35](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L35) |
+| `legal-moveglobal.legalCommerce.payment` | 已走 key | 各種クレジットカードでの決済となります。ご利用代金はお申し込み日をご利用日として、カードご利用代金と同様に自動振替となります。カード利用代金のご請求日は、ご利用いただいたカードによって異なります。 | 文字 | [legal-moveglobal-texts.ts:36](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L36) |
+| `legal-moveglobal.legalCommerce.deliveryLabel` | 已走 key | 役務の提供時期 | 名称 | [legal-moveglobal-texts.ts:37](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L37) |
+| `legal-moveglobal.legalCommerce.delivery` | 已走 key | ご予約いただいた日時に、提携運送事業者が運送サービスを提供します。 | 文字 | [legal-moveglobal-texts.ts:38](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L38) |
+| `legal-moveglobal.legalCommerce.cancelLabel` | 已走 key | キャンセル・変更ポリシー | 按钮 | [legal-moveglobal-texts.ts:39](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L39) |
+| `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の12時間前までのキャンセル・変更は無料です。利用開始の12時間以内のキャンセルは、お支払い金額の100%を申し受けます。すでにお支払い済みの場合、利用開始の12時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:40](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L40) |
+| `legal-moveglobal.legalCommerce.limitLabel` | 已走 key | 販売数量の制限 | 名称 | [legal-moveglobal-texts.ts:41](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L41) |
+| `legal-moveglobal.legalCommerce.limit` | 已走 key | 数量限定または期間限定の商品等については、商品詳細ページに記載しております。 | 文字 | [legal-moveglobal-texts.ts:42](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L42) |
+| `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表記 | 名称 | [legal-moveglobal-texts.ts:43](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L43) |
+| `legal-moveglobal.legalCommerce.itemHeader` | 已走 key | 項目 | 文字 | [legal-moveglobal-texts.ts:44](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L44) |
+| `legal-moveglobal.legalCommerce.contentHeader` | 已走 key | 内容 | 文字 | [legal-moveglobal-texts.ts:45](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L45) |
+| `legal-moveglobal.legalCancellation.intro` | 已走 key | 以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。具体的な金額および条件は予約確認ページの記載に従います。 | 说明 | [legal-moveglobal-texts.ts:50](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L50) |
+| `legal-moveglobal.legalCancellation.waitingHeading` | 已走 key | 無料待機 | 标题 | [legal-moveglobal-texts.ts:51](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L51) |
+| `legal-moveglobal.legalCancellation.waiting` | 已走 key | 着陸後の無料待機時間は、国際線90分、国内線60分です。フライトが遅延した場合は、実際の到着時刻から起算します。 | 文字 | [legal-moveglobal-texts.ts:52](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L52) |
+| `legal-moveglobal.legalCancellation.flightHeading` | 已走 key | フライトの欠航・日程変更 | 标题 | [legal-moveglobal-texts.ts:53](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L53) |
+| `legal-moveglobal.legalCancellation.flight` | 已走 key | フライトが欠航した場合または別の日に変更された場合は、航空会社からの通知または新しいフライト情報をご提出いただくことで、無料での日程変更または全額返金のいずれかをお選びいただけます。 | 文字 | [legal-moveglobal-texts.ts:54](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L54) |
+| `legal-moveglobal.legalCancellation.noShowHeading` | 已走 key | ドライバー不着保証 | 标题 | [legal-moveglobal-texts.ts:55](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L55) |
+| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが約定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途US$70の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
+| `legal-moveglobal.legalCancellation.selfHeading` | 已走 key | お客様ご自身によるキャンセル | 标题 | [legal-moveglobal-texts.ts:57](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L57) |
+| `legal-moveglobal.legalCancellation.self` | 已走 key | キャンセルは予約詳細ページから行ってください。キャンセル料の有無および返金額は、予約確認ページに表示されるキャンセル規定に従います。返金は元のお支払い方法に対して行われます。 | 文字 | [legal-moveglobal-texts.ts:58](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L58) |
+| `legal-moveglobal.legalCancellation.feeCaption` | 已走 key | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 标题 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
+| `legal-moveglobal.legalCancellation.feeTableLabel` | 已走 key | キャンセル料 | 名称 | [legal-moveglobal-texts.ts:60](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L60) |
+| `legal-moveglobal.legalCancellation.serviceHeader` | 已走 key | サービス | 文字 | [legal-moveglobal-texts.ts:61](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L61) |
+| `legal-moveglobal.legalCancellation.vehicleHeader` | 已走 key | 車種 | 文字 | [legal-moveglobal-texts.ts:62](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L62) |
+| `legal-moveglobal.legalCancellation.operatorHeading` | 已走 key | 運営者情報 | 标题 | [legal-moveglobal-texts.ts:63](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L63) |
+| `legal-moveglobal.legalCancellation.operatorTableLabel` | 已走 key | 運営者情報 | 名称 | [legal-moveglobal-texts.ts:64](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L64) |
+| `legal-moveglobal.legalCancellation.operatorLabel` | 已走 key | 運営者 | 名称 | [legal-moveglobal-texts.ts:65](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L65) |
+| `legal-moveglobal.legalCancellation.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:66](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L66) |
+| `legal-moveglobal.legalCancellation.serviceNameLabel` | 已走 key | サービス名 | 名称 | [legal-moveglobal-texts.ts:67](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L67) |
+| `legal-moveglobal.legalCancellation.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:68](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L68) |
+| `legal-moveglobal.legalCancellation.phoneLabel` | 已走 key | お問い合わせ電話番号 | 名称 | [legal-moveglobal-texts.ts:69](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L69) |
+| `legal-moveglobal.legalCancellation.emailLabel` | 已走 key | お問い合わせメール | 名称 | [legal-moveglobal-texts.ts:70](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L70) |
+| `legal-moveglobal.legalCancellation.hoursLabel` | 已走 key | 受付時間 | 名称 | [legal-moveglobal-texts.ts:71](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L71) |
+| `legal-moveglobal.legalCancellation.closing` | 已走 key | このページは、サービスの計画と理解にお役立ていただくためのものです。実際の料金、車種、空き状況、合流、変更、待機、返金および適用条件は、お見積もり結果、予約確認ページ、利用規約に記載された内容が優先されます。 | 文字 | [legal-moveglobal-texts.ts:72](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L72) |
 | `legal-page.loading` | 已走 key | 正在加载 | 文字 | [legal-page-texts.ts:12](../../apps/web/src/pages/legal/legal-page-texts.ts#L12) |
 | `legal-page.failedTitle` | 已走 key | 内容加载失败 | 标题 | [legal-page-texts.ts:13](../../apps/web/src/pages/legal/legal-page-texts.ts#L13) |
 | `legal-page.failedBody` | 已走 key | 请检查网络后点「重新加载」。 | 提示 | [legal-page-texts.ts:14](../../apps/web/src/pages/legal/legal-page-texts.ts#L14) |

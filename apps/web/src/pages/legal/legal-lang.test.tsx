@@ -58,7 +58,7 @@ const bodyOf = (): HTMLElement => {
 };
 
 for (const lang of ["ja", "en"] as const) {
-  test(`${lang}：特定商取引法に基づく表記的外框按语言，正文和填的待补项照原样`, async () => {
+  test(`${lang}：特定商取引法に基づく表記的外框按语言，正文照原站日文（公司信息固定）`, async () => {
     open(`/legal/tokushoho?lang=${lang}`, () => json(200, legal));
     const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].tokushoho);
@@ -66,10 +66,10 @@ for (const lang of ["ja", "en"] as const) {
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
     const body = bodyOf();
     assert.ok(body.contains(table));
-    assert.ok(within(table).getByRole("rowheader", { name: "販売事業者" }));
-    assert.ok(within(table).getByText("テスト販売株式会社"));
-    assert.equal(within(table).getByRole("link", { name: "legal@example.com" }).getAttribute("href"), "mailto:legal@example.com");
-    assert.equal(within(table).getAllByText("未設定").length, 1, "没填的日本国内の連絡先照旧写「未設定」");
+    assert.ok(within(table).getByRole("rowheader", { name: "販売業者" }));
+    assert.ok(within(table).getByText("MOVE GLOBAL Pte. Ltd."));
+    assert.equal(within(table).getByRole("link", { name: "service@moveglobal.io" }).getAttribute("href"), "mailto:service@moveglobal.io");
+    assert.equal(within(table).queryAllByText("未設定").length, 0);
   });
 
   test(`${lang}：キャンセルポリシー的外框按语言，正文和按政策生成的表照日文稿`, async () => {
@@ -80,7 +80,7 @@ for (const lang of ["ja", "en"] as const) {
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
     assert.ok(bodyOf().contains(table));
     assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "50%", "100%"]);
-    assert.ok(screen.getByRole("heading", { level: 2, name: "1. キャンセル方法" }));
+    assert.ok(screen.getByRole("heading", { level: 2, name: "ドライバー不着保証" }));
   });
 
   test(`${lang}：プライバシーポリシー的外框按语言，填的事业者名原样（英文填的就是英文）`, async () => {
