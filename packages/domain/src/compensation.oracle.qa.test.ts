@@ -194,7 +194,7 @@ function randomInput(r: () => number): CompensationInput {
 function randomTable(r: () => number): CompensationTable {
   if (r() < 0.4) return DEFAULT_COMPENSATION_TABLE;
   const customerBp = Object.fromEntries(COMPENSATION_SCENARIOS.map((s) => [s, s === "driver_no_show" ? 10_000 : Math.floor(r() * 10_001)])) as Record<CompensationScenario, number>;
-  return { version: 1 + Math.floor(r() * 20), customerBp, minimumJpy: Math.floor(r() * 100_001), reimbursementCapBp: Math.floor(r() * 50_001), reviewAtOrAboveSellBp: Math.floor(r() * 10_001) };
+  return { version: 1 + Math.floor(r() * 20), customerBp, minimumJpy: Math.floor(r() * 100_001), reimbursementCapBp: Math.floor(r() * 50_001), reviewAtOrAboveSellBp: Math.floor(r() * 10_001), noShowFixedUsdMinor: Math.floor(r() * 100_001) };
 }
 
 function assertMatchesOracle(input: CompensationInput, table: CompensationTable): void {
@@ -418,7 +418,7 @@ test("责任在平台：客人按表照赔，供应商各项都是 0（包括车
       reimbursementClaimedMinor: scenario === "driver_no_show" ? 5000 : null,
     });
     assert.ok(outcome.ok, scenario);
-    assert.deepEqual(outcome.amounts.tenant, { currency: "JPY", ratioMinor: 0, downgradeDifferenceMinor: 0, reimbursementMinor: 0, totalMinor: 0 }, scenario);
+    assert.deepEqual(outcome.amounts.tenant, { currency: "JPY", ratioMinor: 0, downgradeDifferenceMinor: 0, fixedCompensationMinor: 0, reimbursementMinor: 0, totalMinor: 0 }, scenario);
     assert.ok(outcome.amounts.customer.compensationMinor >= 500, scenario);
   }
 });

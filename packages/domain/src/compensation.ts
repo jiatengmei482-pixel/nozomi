@@ -9,7 +9,7 @@
  * 金额一律是最小货币单位整数，比例是基点（规则 3），取整走 money.ts（四舍五入，0.5 远离零；「至少等值 ¥500」换币种时向上取整，保证不少于）。
  * 换币种只用快照里的汇率：订单报价快照的「结算币种 → 客人支付币种」，以及判定时从汇率中心取的「JPY → 客人支付币种」（记进赔付记录）。
  */
-import { type CurrencyCode, ceilFractionToUnit, minorDigits, portionBasisPoints, roundFractionHalfAwayFromZero } from "./money.ts";
+import { type CurrencyCode, assertMinor, convertMinorCeil, minorDigits, portionBasisPoints, roundFractionHalfAwayFromZero } from "./money.ts";
 import { type FxQuote, rateFraction, sellPrice } from "./quote.ts";
 
 // ---- 赔付情形 ----
@@ -32,17 +32,21 @@ export const COMPENSATION_SCENARIO_NAMES: Readonly<Record<CompensationScenario, 
  * 每种问题的固定做法（不随配置变）：
  * - `fullRefund`：司机未到——客人这一单付的钱全部退回（不是按比例），另加凭票报销替代交通；
  * - `downgradeDifference`：车型降级——按比例之外再赔差价；
+ * - `fixedCompensation`：司机未到——另付一笔固定补偿（赔付表的 `noShowFixedUsdMinor`，默认 US$70，M11-13，ADR 0117）；
  * - `failureType`：成立时记一次履约失败（评分输入，ADR 0028）：司机未到、迟到 30 分钟及以上（重大迟到）。
  */
-export const COMPENSATION_SCENARIO_RULES: Readonly<Record<CompensationScenario, { fullRefund: boolean; reimbursement: boolean; downgradeDifference: boolean; failureType: "driver_no_show" | "major_delay" | null }>> = {
-  late_15_29: { fullRefund: false, reimbursement: false, downgradeDifference: false, failureType: null },
-  late_30_plus: { fullRefund: false, reimbursement: false, downgradeDifference: false, failureType: "major_delay" },
-  driver_no_show: { fullRefund: true, reimbursement: true, downgradeDifference: false, failureType: "driver_no_show" },
-  vehicle_downgrade: { fullRefund: false, reimbursement: false, downgradeDifference: true, failureType: null },
-  no_signboard: { fullRefund: false, reimbursement: false, downgradeDifference: false, failureType: null },
-  not_delivered: { fullRefund: false, reimbursement: false, downgradeDifference: false, failureType: null },
-  service_complaint: { fullRefund: false, reimbursement: false, downgradeDifference: false, failureType: null },
+export const COMPENSATION_SCENARIO_RULES: Readonly<Record<CompensationScenario, { fullRefund: boolean; reimbursement: boolean; downgradeDifference: boolean; fixedCompensation: boolean; failureType: "driver_no_show" | "major_delay" | null }>> = {
+  late_15_29: { fullRefund: false, reimbursement: false, downgradeDifference: false, fixedCompensation: false, failureType: null },
+  late_30_plus: { fullRefund: false, reimbursement: false, downgradeDifference: false, fixedCompensation: false, failureType: "major_delay" },
+  driver_no_show: { fullRefund: true, reimbursement: true, downgradeDifference: false, fixedCompensation: true, failureType: "driver_no_show" },
+  vehicle_downgrade: { fullRefund: false, reimbursement: false, downgradeDifference: true, fixedCompensation: false, failureType: null },
+  no_signboard: { fullRefund: false, reimbursement: false, downgradeDifference: false, fixedCompensation: false, failureType: null },
+  not_delivered: { fullRefund: false, reimbursement: false, downgradeDifference: false, fixedCompensation: false, failureType: null },
+  service_complaint: { fullRefund: false, reimbursement: false, downgradeDifference: false, fixedCompensation: false, failureType: null },
 };
+
+/** 固定补偿定价用的币种（业主 2026-12-07：法律页写的是「別途 US$70 の補償」）。 */
+export const NO_SHOW_FIXED_CURRENCY = "USD" satisfies CurrencyCode;
 
 /** 谁承担：租户（按结算价同比例 + 差价 + 报销）或平台（全部由平台承担，租户 0）。 */
 export const LIABLE_PARTIES = ["tenant", "platform"] as const;
@@ -65,6 +69,8 @@ export interface CompensationTable {
   reimbursementCapBp: number;
   /** 赔给客人的钱（不含司机未到时退回的原价）≥ 对外价 × 这个比例时，要第二个人复核 */
   reviewAtOrAboveSellBp: number;
+  /** 司机未到另付的固定补偿（美元的最小单位，7000 = US$70）；按判定时汇率中心的汇率换成客人支付的币种、向上取整（M11-13，ADR 0117） */
+  noShowFixedUsdMinor: number;
 }
 
 /**
@@ -85,6 +91,7 @@ export const DEFAULT_COMPENSATION_TABLE: CompensationTable = {
   minimumJpy: 500,
   reimbursementCapBp: 15_000,
   reviewAtOrAboveSellBp: 5000,
+  noShowFixedUsdMinor: 7000,
 };
 
 /** 和赔付有关、但不放进可配置表的时限（需求原文的数字）。 */
@@ -97,6 +104,8 @@ export const COMPENSATION_RULES = {
   /** 配置的上限：每笔最低额不超过 10 万日元、报销上限不超过对外价的 5 倍（防止填错数量级） */
   maxMinimumJpy: 100_000,
   maxReimbursementCapBp: 50_000,
+  /** 司机未到的固定补偿不超过 US$1,000 */
+  maxNoShowFixedUsdMinor: 100_000,
 } as const;
 
 export interface CompensationTableIssue {
@@ -104,7 +113,7 @@ export interface CompensationTableIssue {
   reason: "OUT_OF_RANGE" | "FIXED";
 }
 
-/** 一版赔付表合不合规则：比例 0–100%（司机未到固定 100%）；最低额 0–10 万日元；报销上限 0–5 倍；复核阈值 0–100%（0 = 每一笔都复核）。 */
+/** 一版赔付表合不合规则：比例 0–100%（司机未到固定 100%）；最低额 0–10 万日元；报销上限 0–5 倍；复核阈值 0–100%（0 = 每一笔都复核）；司机未到的固定补偿 0–US$1,000。 */
 export function compensationTableIssues(table: Omit<CompensationTable, "version">): CompensationTableIssue[] {
   const issues: CompensationTableIssue[] = [];
   const inRange = (value: number, max: number): boolean => Number.isSafeInteger(value) && value >= 0 && value <= max;
@@ -117,6 +126,7 @@ export function compensationTableIssues(table: Omit<CompensationTable, "version"
   if (!inRange(table.minimumJpy, COMPENSATION_RULES.maxMinimumJpy)) issues.push({ path: "/minimum_jpy", reason: "OUT_OF_RANGE" });
   if (!inRange(table.reimbursementCapBp, COMPENSATION_RULES.maxReimbursementCapBp)) issues.push({ path: "/reimbursement_cap_bp", reason: "OUT_OF_RANGE" });
   if (!inRange(table.reviewAtOrAboveSellBp, 10_000)) issues.push({ path: "/review_at_or_above_sell_bp", reason: "OUT_OF_RANGE" });
+  if (!inRange(table.noShowFixedUsdMinor, COMPENSATION_RULES.maxNoShowFixedUsdMinor)) issues.push({ path: "/no_show_fixed_usd_minor", reason: "OUT_OF_RANGE" });
   return issues;
 }
 
@@ -126,7 +136,8 @@ export function sameCompensationTable(a: Omit<CompensationTable, "version"> & { 
     COMPENSATION_SCENARIOS.every((scenario) => a.customerBp[scenario] === b.customerBp[scenario]) &&
     a.minimumJpy === b.minimumJpy &&
     a.reimbursementCapBp === b.reimbursementCapBp &&
-    a.reviewAtOrAboveSellBp === b.reviewAtOrAboveSellBp
+    a.reviewAtOrAboveSellBp === b.reviewAtOrAboveSellBp &&
+    a.noShowFixedUsdMinor === b.noShowFixedUsdMinor
   );
 }
 
@@ -163,8 +174,31 @@ export function minimumCompensationMinor(table: Pick<CompensationTable, "minimum
   if (jpyFx === null || jpyFx.from !== "JPY" || jpyFx.to !== currency) return null;
   const rate = rateFraction(jpyFx.rate);
   if (rate === null) return null;
-  // 日元（最小单位 = 主单位）× 汇率 → 目标币种的主单位 → × 10^小数位
-  return ceilFractionToUnit(BigInt(table.minimumJpy) * rate.numerator * 10n ** BigInt(minorDigits(currency)), rate.denominator, 1);
+  return convertMinorCeil(table.minimumJpy, "JPY", currency, rate);
+}
+
+// ---- 司机未到的固定补偿 ----
+
+/**
+ * 司机未到另付的固定补偿（默认 US$70）换到客人支付的币种：USD 直接用；别的币种用判定时汇率中心的「USD → 该币种」汇率，**向上**取整到最小单位
+ * （日元没有小数，US$70 × 155.123 = ¥10,858.61 → ¥10,859；保证不少于 US$70）。表里是 0 时不用换。
+ * 要换却没有对得上的汇率返回 null（调用方报 `FX_RATE_UNAVAILABLE`）。
+ */
+export function noShowFixedCompensationMinor(table: Pick<CompensationTable, "noShowFixedUsdMinor">, currency: CurrencyCode, usdFx: Rate | null): number | null {
+  if (table.noShowFixedUsdMinor === 0) return 0;
+  if (currency === NO_SHOW_FIXED_CURRENCY) return table.noShowFixedUsdMinor;
+  if (usdFx === null || usdFx.from !== NO_SHOW_FIXED_CURRENCY || usdFx.to !== currency) return null;
+  const rate = rateFraction(usdFx.rate);
+  if (rate === null) return null;
+  return convertMinorCeil(table.noShowFixedUsdMinor, NO_SHOW_FIXED_CURRENCY, currency, rate);
+}
+
+/**
+ * 替代交通报销要有凭证（业主 2026-12-07 决定 C，按推荐做，ADR 0117）：这一单没有客人上传的交通费凭证（`guest_receipt`）时，报销只能是 0——
+ * 没有凭证只赔全额退款和固定补偿。报销 0 或没填的不用凭证。
+ */
+export function reimbursementReceiptMissing(reimbursementClaimedMinor: number | null, guestReceiptCount: number): boolean {
+  return reimbursementClaimedMinor !== null && reimbursementClaimedMinor > 0 && guestReceiptCount <= 0;
 }
 
 // ---- 一笔赔付 ----
@@ -192,6 +226,8 @@ export interface CompensationInput {
   refundableMinor: number;
   /** 司机未到：这一单的违约金（原结算价 100%）已经按救援记过了（ADR 0031），这里不再按比例扣第二次 */
   settlementShareAlreadyDeducted: boolean;
+  /** 司机未到：固定补偿换到客人支付币种的金额（`noShowFixedCompensationMinor`）；别的情形不用（按 0 算）。不给按 0 */
+  fixedCompensationMinor?: number;
 }
 
 export type CompensationInputIssue = "DOWNGRADE_DIFFERENCE_REQUIRED" | "DOWNGRADE_DIFFERENCE_NOT_ALLOWED" | "REIMBURSEMENT_NOT_ALLOWED" | "AMOUNT_INVALID";
@@ -229,6 +265,8 @@ export interface CompensationAmounts {
     toppedUp: boolean;
     /** 赔付额 = max(比例 + 差价, 最低额) */
     compensationMinor: number;
+    /** 司机未到的固定补偿（客人支付币种，已向上取整）；别的情形 0。全部由财务另付 */
+    fixedCompensationMinor: number;
     /** 替代交通报销：客人申请的、上限（对外价 × 上限比例）、实际给的（不超过上限） */
     reimbursementClaimedMinor: number;
     reimbursementCapMinor: number;
@@ -240,14 +278,15 @@ export interface CompensationAmounts {
      */
     refundMinor: number;
     manualPayoutMinor: number;
-    /** 判断要不要复核用的金额：赔给客人的钱（司机未到时不含退回的原价，只算超出原价的部分和报销） */
+    /** 判断要不要复核用的金额：赔给客人的钱（司机未到时不含退回的原价和固定补偿，只算超出原价的部分和报销） */
     reviewBasisMinor: number;
   };
-  /** 供应商承担的（它的结算币种）：比例 × 结算价、车型降级的结算价之差、报销（按快照汇率换成结算币种）。责任在平台时全为 0 */
+  /** 供应商承担的（它的结算币种）：比例 × 结算价、车型降级的结算价之差、固定补偿和报销（按快照汇率换成结算币种）。责任在平台时全为 0 */
   tenant: {
     currency: CurrencyCode;
     ratioMinor: number;
     downgradeDifferenceMinor: number;
+    fixedCompensationMinor: number;
     reimbursementMinor: number;
     totalMinor: number;
   };
@@ -267,7 +306,7 @@ function toSettlement(minor: number, input: Pick<CompensationInput, "currency" |
   // 客人最小单位 → 主单位 → ÷ 汇率 → 结算币种主单位 → 最小单位
   const value = roundFractionHalfAwayFromZero(BigInt(minor) * rate.denominator * 10n ** BigInt(minorDigits(input.settlementCurrency)), rate.numerator * 10n ** BigInt(minorDigits(input.currency)));
   const result = Number(value);
-  if (!Number.isSafeInteger(result)) throw new RangeError("报销金额换算后超出了安全整数范围");
+  if (!Number.isSafeInteger(result)) throw new RangeError("报销、固定补偿换算后超出了安全整数范围");
   return result;
 }
 
@@ -276,10 +315,10 @@ function toSettlement(minor: number, input: Pick<CompensationInput, "currency" |
  *
  * 客人：
  * - 赔付额 = max(对外价 × 比例 + 差价, 等值 ¥500)；司机未到是全额退款（对外价 100%）。
- * - 司机未到另加替代交通报销：不超过对外价 × 1.5（上限比例可配置）。
+ * - 司机未到另加替代交通报销：不超过对外价 × 1.5（上限比例可配置）；再加固定补偿（默认 US$70，换成客人币种向上取整）。
  * - 付法：普通情形从这一单的收款里退赔付额，退不回去的（超过还能退的）由财务另付；
- *   司机未到把这一单还没退的钱全部退回（已经按取消退过的不再退），超出原价的部分（最低额补足）和报销由财务另付。
- * 供应商（责任在它时）：结算价 × 同一比例（司机未到的违约金已按救援记过时不再记）+ 车型降级的结算价之差 + 报销（按快照汇率换成结算币种）。
+ *   司机未到把这一单还没退的钱全部退回（已经按取消退过的不再退），超出原价的部分（最低额补足）、固定补偿和报销由财务另付（退款不能超过原来付的钱）。
+ * 供应商（责任在它时）：结算价 × 同一比例（司机未到的违约金已按救援记过时不再记）+ 车型降级的结算价之差 + 固定补偿 + 报销（后两项按快照汇率换成结算币种）。
  * 平台：其余部分（加价部分、补足的最低额）。
  */
 export function compensationAmounts(input: CompensationInput, table: CompensationTable = DEFAULT_COMPENSATION_TABLE): CompensationOutcome {
@@ -303,15 +342,19 @@ export function compensationAmounts(input: CompensationInput, table: Compensatio
   const capMinor = rules.reimbursement ? portionBasisPoints(input.sellMinor, table.reimbursementCapBp) : 0;
   const reimbursementMinor = Math.min(claimed, capMinor);
   const refundable = Math.max(0, input.refundableMinor);
+  const fixedMinor = rules.fixedCompensation ? (input.fixedCompensationMinor ?? 0) : 0;
+  assertMinor(fixedMinor);
+  if (fixedMinor < 0) throw new RangeError(`固定补偿不能是负数：${fixedMinor}`);
 
   let refundMinor: number;
   let manualPayoutMinor: number;
   let reviewBasisMinor: number;
   if (rules.fullRefund) {
-    // 全额退款：退回这一单还没退的全部；超出对外价的（最低额补足）和报销另付
     refundMinor = refundable;
+    // 全额退款：退回这一单还没退的全部；超出对外价的（最低额补足）、固定补偿和报销另付
     const beyondSell = Math.max(0, compensationMinor - input.sellMinor);
-    manualPayoutMinor = beyondSell + reimbursementMinor;
+    manualPayoutMinor = beyondSell + fixedMinor + reimbursementMinor;
+    // 固定补偿和退回的原价一样是规则定死的金额（改它本身要双人复核），不算进复核金额；要人判断的只有报销和补足
     reviewBasisMinor = beyondSell + reimbursementMinor;
   } else {
     refundMinor = Math.min(compensationMinor, refundable);
@@ -319,12 +362,21 @@ export function compensationAmounts(input: CompensationInput, table: Compensatio
     reviewBasisMinor = compensationMinor;
   }
 
-  let tenant = { currency: input.settlementCurrency, ratioMinor: 0, downgradeDifferenceMinor: 0, reimbursementMinor: 0, totalMinor: 0 };
+  let tenant = { currency: input.settlementCurrency, ratioMinor: 0, downgradeDifferenceMinor: 0, fixedCompensationMinor: 0, reimbursementMinor: 0, totalMinor: 0 };
   if (input.liable === "tenant") {
     const tenantRatio = input.settlementShareAlreadyDeducted ? 0 : portionBasisPoints(input.settlementMinor, bp);
     const tenantReimbursement = reimbursementMinor === 0 ? 0 : toSettlement(reimbursementMinor, input);
-    if (tenantReimbursement === null) return { ok: false, reason: "FX_RATE_UNAVAILABLE" };
-    tenant = { currency: input.settlementCurrency, ratioMinor: tenantRatio, downgradeDifferenceMinor: diff, reimbursementMinor: tenantReimbursement, totalMinor: tenantRatio + diff + tenantReimbursement };
+    // 固定补偿：违约金已按救援记过也照样记（违约金是结算价的事，固定补偿是赔给客人的钱）
+    const tenantFixed = fixedMinor === 0 ? 0 : toSettlement(fixedMinor, input);
+    if (tenantReimbursement === null || tenantFixed === null) return { ok: false, reason: "FX_RATE_UNAVAILABLE" };
+    tenant = {
+      currency: input.settlementCurrency,
+      ratioMinor: tenantRatio,
+      downgradeDifferenceMinor: diff,
+      fixedCompensationMinor: tenantFixed,
+      reimbursementMinor: tenantReimbursement,
+      totalMinor: tenantRatio + diff + tenantFixed + tenantReimbursement,
+    };
   }
 
   return {
@@ -341,6 +393,7 @@ export function compensationAmounts(input: CompensationInput, table: Compensatio
         minimumMinor: input.minimumMinor,
         toppedUp: compensationMinor > byTable,
         compensationMinor,
+        fixedCompensationMinor: fixedMinor,
         reimbursementClaimedMinor: claimed,
         reimbursementCapMinor: capMinor,
         reimbursementMinor,
