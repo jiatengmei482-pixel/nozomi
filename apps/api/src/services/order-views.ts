@@ -4,7 +4,7 @@
  * 规则 4：这里没有渠道、对外价、加价比例、汇率——`Order` 里本来就没有这些（在平台表 order_sales），这里也只逐个字段列出订单表里的内容。
  * 每个函数都逐个字段列出，不展开整个对象：新加的内部字段不会不知不觉出现在接口和推送里。
  */
-import { type LandingResult, type LocalizedText, NO_SHOW_RULES, contactOnly, riderJson, departureReminderAt, dispatchEscalationAt, dispatchOverdue, effectiveLanding, landingApplies, orderChangeDecidable, vehicleIsNew, vehicleLabelMailVariables, type GuestLang } from "@nozomi/domain";
+import { type LandingResult, type LocalizedText, NO_SHOW_RULES, contactOnly, riderJson, departureReminderAt, dispatchEscalationAt, dispatchOverdue, effectiveLanding, landingApplies, orderChangeDecidable, tripModeOf, vehicleIsNew, vehicleLabelMailVariables, type GuestLang } from "@nozomi/domain";
 import type { Driver, Vehicle } from "../repos/fleet.ts";
 import type { OrderVehicleGroupRef } from "../repos/master-data.ts";
 import type { Order } from "../repos/orders.ts";
@@ -64,6 +64,8 @@ export function orderTripJson(order: Order): Json {
     waypoints: order.waypoints,
     // 包车按行程计价锁定的全程、总时长、超出量（没有金额）；没按行程计价为 null
     itinerary: order.settlement.itinerary === undefined ? null : itineraryAmountsJson(order.settlement.itinerary),
+    // 行程方式（M9E-05，需求 03 F1）：由品类和有没有按行程计价算出，旧订单也有
+    trip_mode: tripModeOf(order.category, order.settlement.itinerary !== undefined),
     addons: order.addons.map((addon) => ({ addon_id: addon.addonId, quantity: addon.quantity })),
     driver_language: order.driverLanguage,
     flight_no: order.flightNo,

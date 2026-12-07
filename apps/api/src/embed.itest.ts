@@ -382,6 +382,9 @@ test("来源：草稿 → 询价 → 下单记「嵌入组件」和返回地址�
   const seen = await site.call("GET", "/site/v1/order", { token: embedded.link.token, ip: nextIp() });
   assertMatchesOpenApi("GET", "/site/v1/order", seen);
   assert.equal(seen.body.return_url, `${PARTNER}/thanks`, "订单页每次打开都有返回地址");
+  assert.deepEqual([seen.body.source, seen.body.order.trip_mode], ["embed", "transfer"], "订单页的来源、行程方式（M9E-05）");
+  const plainSeen = await site.call("GET", "/site/v1/order", { token: plain.link.token, ip: nextIp() });
+  assert.deepEqual([plainSeen.body.source, plainSeen.body.order.trip_mode], ["book", "transfer"]);
   const intent = pay.intentOf(embedded.order.id);
   assert.ok(intent);
   pay.pay(intent.id);
