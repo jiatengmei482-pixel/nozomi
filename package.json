@@ -22,6 +22,7 @@
     "masterdata:import-airports": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-airports.ts",
     "masterdata:import-cities": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-cities.ts",
     "masterdata:import-airport-names": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-airport-names.ts",
+    "masterdata:import-cancellation-policy": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-cancellation-policy.ts",
     "masterdata:import-airport-names-reviewed": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-airport-names-reviewed.ts",
     "masterdata:import-airport-terminals-reviewed": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-airport-terminals-reviewed.ts",
     "masterdata:import-vehicle-group-names": "node --env-file-if-exists=.env apps/api/src/cli/masterdata-import-vehicle-group-names.ts",

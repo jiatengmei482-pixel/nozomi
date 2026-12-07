@@ -101,9 +101,30 @@ test("时间段：第一档「まで」、中间「〜」、最后「以降」�
   assert.equal(tierRangeJa([{ minHoursBefore: 0, feeBp: 10_000 }], 0), "ご利用時間にかかわらず");
 });
 
-test("默认政策正好是业主稿子里的三行", () => {
-  assert.deepEqual(cancellationTableColumns(DEFAULT_CANCELLATION_POLICY), [0, 5_000, 10_000]);
+test("默认政策（业主 2026-12-07）：三个品类、全部车型并成一行，两列（無料 / 100%），境目 12 小时", () => {
+  assert.deepEqual(cancellationTableColumns(DEFAULT_CANCELLATION_POLICY), [0, 10_000]);
   const rows = cancellationTableRows(DEFAULT_CANCELLATION_POLICY);
+  assert.deepEqual(
+    rows.map((row) => [row.serviceLabel, row.vehicleLabel, ...row.cells, row.boundaryNote]),
+    [["空港送迎・地点間送迎・貸切（チャーター）", "全車種", "12 時間前まで", "12 時間前以降", "ちょうど 12 時間前は無料とします"]],
+  );
+});
+
+/** 2026-12-07 以前的默认政策（三档、按车型分组）：分组合并的算法用它测，运营在后台仍可配成这样 */
+const threeTiers = (free: number, half: number): CancellationRule["tiers"] => [
+  { minHoursBefore: free, feeBp: 0 },
+  { minHoursBefore: half, feeBp: 5_000 },
+  { minHoursBefore: 0, feeBp: 10_000 },
+];
+const TIERED_POLICY: CancellationRule[] = DEFAULT_CANCELLATION_POLICY.map((rule) => ({
+  ...rule,
+  tiers: rule.category !== "charter" && (rule.level === "economy" || rule.level === "comfort") ? threeTiers(24, 6) : threeTiers(48, 24),
+}));
+
+test("三档、按车型分组的政策：同阶梯的车型并成一行、分组一样的品类并成一组", () => {
+  assert.deepEqual(cancellationPolicyIssues(TIERED_POLICY), []);
+  assert.deepEqual(cancellationTableColumns(TIERED_POLICY), [0, 5_000, 10_000]);
+  const rows = cancellationTableRows(TIERED_POLICY);
   assert.deepEqual(
     rows.map((row) => [row.serviceLabel, row.vehicleLabel, ...row.cells, row.boundaryNote]),
     [
@@ -115,7 +136,7 @@ test("默认政策正好是业主稿子里的三行", () => {
 });
 
 test("政策改了表跟着变：新的比例多一列，没有这一档的格子为 null，品类不再合并", () => {
-  const policy: CancellationRule[] = DEFAULT_CANCELLATION_POLICY.map((rule) =>
+  const policy: CancellationRule[] = TIERED_POLICY.map((rule) =>
     rule.category === "point_to_point" && rule.level === "economy"
       ? {
           ...rule,
@@ -146,7 +167,7 @@ test("政策改了表跟着变：新的比例多一列，没有这一档的格�
 });
 
 test("相邻两档比例相同：同一格里两段用「、」连起来；只有一档的没有境目说明", () => {
-  const policy: CancellationRule[] = DEFAULT_CANCELLATION_POLICY.map((rule) =>
+  const policy: CancellationRule[] = TIERED_POLICY.map((rule) =>
     rule.category === "charter"
       ? {
           ...rule,
