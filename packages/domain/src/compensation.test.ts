@@ -12,6 +12,8 @@ import {
   complaintWindowOpen,
   lateScenario,
   minimumCompensationMinor,
+  noShowFixedCompensationMinor,
+  reimbursementReceiptMissing,
   sameCompensationTable,
 } from "./compensation.ts";
 
@@ -146,7 +148,7 @@ test("司机未到：全额退款（退回还没退的全部）+ 替代交通报
 test("责任在平台：客人照样按表赔，租户承担 0", () => {
   const result = amounts({ scenario: "late_30_plus", liable: "platform" });
   assert.equal(result.customer.compensationMinor, 11_000);
-  assert.deepEqual(result.tenant, { currency: "JPY", ratioMinor: 0, downgradeDifferenceMinor: 0, reimbursementMinor: 0, totalMinor: 0 });
+  assert.deepEqual(result.tenant, { currency: "JPY", ratioMinor: 0, downgradeDifferenceMinor: 0, fixedCompensationMinor: 0, reimbursementMinor: 0, totalMinor: 0 });
 });
 
 test("退不回卡上的部分由财务另付：还能退的不够时，先退能退的，其余另付", () => {
@@ -193,6 +195,7 @@ test("赔付表的校验：比例 0–100%，司机未到固定 100%；最低额
     minimumJpy: 100_001,
     reimbursementCapBp: 50_001,
     reviewAtOrAboveSellBp: 1.5,
+    noShowFixedUsdMinor: 100_001,
   });
   assert.deepEqual(bad.map((issue) => `${issue.path}:${issue.reason}`), [
     "/customer_bp/late_15_29:OUT_OF_RANGE",
@@ -201,9 +204,13 @@ test("赔付表的校验：比例 0–100%，司机未到固定 100%；最低额
     "/minimum_jpy:OUT_OF_RANGE",
     "/reimbursement_cap_bp:OUT_OF_RANGE",
     "/review_at_or_above_sell_bp:OUT_OF_RANGE",
+    "/no_show_fixed_usd_minor:OUT_OF_RANGE",
   ]);
   assert.equal(sameCompensationTable(DEFAULT_COMPENSATION_TABLE, { ...DEFAULT_COMPENSATION_TABLE, version: 9 }), true);
   assert.equal(sameCompensationTable(DEFAULT_COMPENSATION_TABLE, { ...DEFAULT_COMPENSATION_TABLE, minimumJpy: 501 }), false);
+  assert.equal(sameCompensationTable(DEFAULT_COMPENSATION_TABLE, { ...DEFAULT_COMPENSATION_TABLE, noShowFixedUsdMinor: 8000 }), false);
+  assert.deepEqual(compensationTableIssues({ ...DEFAULT_COMPENSATION_TABLE, noShowFixedUsdMinor: 0 }), []);
+  assert.deepEqual(compensationTableIssues({ ...DEFAULT_COMPENSATION_TABLE, noShowFixedUsdMinor: -1 }).map((issue) => issue.path), ["/no_show_fixed_usd_minor"]);
   assert.equal(COMPENSATION_SCENARIOS.length, 7);
 });
 
@@ -220,4 +227,85 @@ test("投诉时限：服务结束后 14 天内，正好 14 天还能投诉，多
   assert.equal(complaintDeadline(end).toISOString(), "2026-11-03T03:00:00.000Z");
   assert.equal(complaintWindowOpen(end, new Date("2026-11-03T03:00:00.000Z")), true);
   assert.equal(complaintWindowOpen(end, new Date("2026-11-03T03:00:00.001Z")), false);
+});
+
+test("司机未到的固定补偿：默认 US$70（7000 美分）；客人付美元直接用，不要汇率", () => {
+  assert.equal(DEFAULT_COMPENSATION_TABLE.noShowFixedUsdMinor, 7000);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "USD", null), 7000);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "USD", { from: "USD", to: "JPY", rate: "150" }), 7000);
+});
+
+test("固定补偿换币种：按判定时的 USD 汇率向上取整到客人币种的最小单位（日元没有小数）；整除时不多进一", () => {
+  // 70 × 155.123 = 10,858.61 → ¥10,859（向上，不是四舍五入的 10,859 也不是向下的 10,858）
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "USD", to: "JPY", rate: "155.123" }), 10_859);
+  // 70 × 155.1 = 10,857.0 → ¥10,857（刚好整除，不进位）
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "USD", to: "JPY", rate: "155.1" }), 10_857);
+  // 70 × 155.10001 = 10,857.0007 → ¥10,858（多一点点也进一）
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "USD", to: "JPY", rate: "155.10001" }), 10_858);
+  // 韩元也没有小数：70 × 1385.4 = 96,978 → ₩96,978
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "KRW", { from: "USD", to: "KRW", rate: "1385.4" }), 96_978);
+  // 两位小数的币种：70 × 7.2345 = 506.415 → CN¥506.42（50,642 分）
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "CNY", { from: "USD", to: "CNY", rate: "7.2345" }), 50_642);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "HKD", { from: "USD", to: "HKD", rate: "7.8" }), 54_600);
+});
+
+test("固定补偿换币种：没有汇率、方向不对、汇率不是正数时返回 null；表里是 0 时不用换", () => {
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", null), null);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "JPY", to: "USD", rate: "0.0067" }), null);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "USD", to: "CNY", rate: "7.2" }), null);
+  assert.equal(noShowFixedCompensationMinor(DEFAULT_COMPENSATION_TABLE, "JPY", { from: "USD", to: "JPY", rate: "0" }), null);
+  assert.equal(noShowFixedCompensationMinor({ noShowFixedUsdMinor: 0 }, "JPY", null), 0);
+  assert.equal(noShowFixedCompensationMinor({ noShowFixedUsdMinor: 8000 }, "JPY", { from: "USD", to: "JPY", rate: "150" }), 12_000);
+});
+
+test("司机未到 = 全额退款 + 交通费 + 固定补偿：固定补偿和交通费都走线下打款；固定补偿不算进复核金额（和退回的原价一样是定死的）；供应商负责时按快照汇率换成结算币种承担", () => {
+  const result = amounts({ scenario: "driver_no_show", reimbursementClaimedMinor: 4000, fixedCompensationMinor: 10_859 });
+  assert.equal(result.customer.refundMinor, 22_000);
+  assert.equal(result.customer.fixedCompensationMinor, 10_859);
+  assert.equal(result.customer.reimbursementMinor, 4000);
+  assert.equal(result.customer.manualPayoutMinor, 14_859);
+  assert.equal(result.customer.reviewBasisMinor, 4000);
+  assert.equal(result.needsReview, false);
+  assert.equal(amounts({ scenario: "driver_no_show", reimbursementClaimedMinor: 11_000, fixedCompensationMinor: 10_859 }).needsReview, true);
+  assert.deepEqual([result.tenant.ratioMinor, result.tenant.fixedCompensationMinor, result.tenant.reimbursementMinor, result.tenant.totalMinor], [19_800, 10_859, 4000, 34_659]);
+  // 违约金已经按救援记过：比例那部分不再记，固定补偿照样由供应商承担
+  const deducted = amounts({ scenario: "driver_no_show", reimbursementClaimedMinor: null, fixedCompensationMinor: 10_859, settlementShareAlreadyDeducted: true });
+  assert.deepEqual([deducted.tenant.ratioMinor, deducted.tenant.fixedCompensationMinor, deducted.tenant.totalMinor], [0, 10_859, 10_859]);
+  // 没有凭证：只有全额退款 + 固定补偿
+  const noReceipt = amounts({ scenario: "driver_no_show", reimbursementClaimedMinor: null, fixedCompensationMinor: 10_859 });
+  assert.deepEqual([noReceipt.customer.refundMinor, noReceipt.customer.manualPayoutMinor], [22_000, 10_859]);
+});
+
+test("固定补偿：平台负责时客人照样拿到，供应商 0；别的情形即使传了也不算", () => {
+  const platform = amounts({ scenario: "driver_no_show", liable: "platform", fixedCompensationMinor: 10_859 });
+  assert.equal(platform.customer.manualPayoutMinor, 10_859);
+  assert.deepEqual(platform.tenant, { currency: "JPY", ratioMinor: 0, downgradeDifferenceMinor: 0, fixedCompensationMinor: 0, reimbursementMinor: 0, totalMinor: 0 });
+  const late = amounts({ scenario: "late_30_plus", fixedCompensationMinor: 10_859 });
+  assert.deepEqual([late.customer.fixedCompensationMinor, late.customer.manualPayoutMinor, late.tenant.fixedCompensationMinor], [0, 0, 0]);
+  assert.throws(() => compensationAmounts(input({ scenario: "driver_no_show", fixedCompensationMinor: -1 })), RangeError);
+});
+
+test("固定补偿跨币种：客人付美元、供应商结算日元——客人拿 US$70，供应商按订单快照的汇率换成日元承担", () => {
+  const result = amounts({
+    scenario: "driver_no_show",
+    currency: "USD",
+    sellMinor: 15_000,
+    settlementMinor: 19_800,
+    settlementCurrency: "JPY",
+    fx: { from: "JPY", to: "USD", rate: "0.0066", asOf: "2026-12-01T00:00:00Z" },
+    minimumMinor: 335,
+    refundableMinor: 15_000,
+    fixedCompensationMinor: 7000,
+  });
+  assert.equal(result.customer.fixedCompensationMinor, 7000);
+  assert.equal(result.customer.manualPayoutMinor, 7000);
+  // 7000 美分 = US$70 ÷ 0.0066 = ¥10,606.06… → 四舍五入 ¥10,606
+  assert.equal(result.tenant.fixedCompensationMinor, 10_606);
+});
+
+test("交通费要有凭证：报销大于 0 而这一单没有客人上传的凭证时拦下；报销 0 或没填不用凭证", () => {
+  assert.equal(reimbursementReceiptMissing(4000, 0), true);
+  assert.equal(reimbursementReceiptMissing(4000, 1), false);
+  assert.equal(reimbursementReceiptMissing(0, 0), false);
+  assert.equal(reimbursementReceiptMissing(null, 0), false);
 });

@@ -62,3 +62,27 @@ export async function uploadReceipt(api: TestApi, token: string, orderId: string
   if (res.statusCode !== 201) throw new Error(`上传票据失败：${res.statusCode} ${res.body}`);
   return (res.json() as { file: { id: string } }).file.id;
 }
+
+/**
+ * 汇率中心写一批以美元为基准的汇率（测试里现场给的数，不是业务数据），取数时间默认是测试时钟的现在，并让汇率中心重新读。
+ * 司机未到的固定补偿（M11-13）换成客人币种要用汇率中心 48 小时内的 USD 汇率。同一时刻再写一次就改成新给的汇率。
+ */
+export async function seedCentralRates(api: TestApi, rates: Readonly<Record<string, string>>, asOf: Date = api.clock.now()): Promise<void> {
+  const fetchId = (await api.db.owner.query<{ id: string }>("insert into fx_fetches (started_at, finished_at, trigger, source, status, source_as_of) values ($1, $1, 'schedule', 'fx.test', 'accepted', $1) returning id", [asOf])).rows[0]?.id;
+  for (const [quote, rate] of Object.entries(rates)) {
+    await api.db.owner.query(
+      "insert into fx_rates (base, quote, rate, as_of, fetched_at, source, fetch_id) values ('USD', $1, $2::numeric, $3, $3, 'fx.test', $4) on conflict (base, quote, as_of) do update set rate = excluded.rate, fetch_id = excluded.fetch_id",
+      [quote, rate, asOf, fetchId],
+    );
+  }
+  api.app.fxCenter.invalidate();
+}
+
+/** 给这一单记一张客人上传的交通费凭证（`guest_receipt`，M11-13；和官网订单链接上传的一样：没有司机链接、没有供应商用户）。返回照片编号。 */
+export async function addGuestReceipt(api: TestApi, tenantId: string, orderId: string): Promise<string> {
+  const row = await api.db.owner.query<{ id: string }>(
+    "insert into order_files (tenant_id, order_id, kind, content_type, byte_size, sha256, data, uploaded_at) values ($1, $2, 'guest_receipt', 'image/jpeg', $3, repeat('b', 64), $4, $5) returning id",
+    [tenantId, orderId, RECEIPT_JPEG.length, RECEIPT_JPEG, api.clock.now()],
+  );
+  return (row.rows[0] as { id: string }).id;
+}

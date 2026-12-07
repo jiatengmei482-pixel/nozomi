@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   applyBasisPoints,
+  convertMinorCeil,
   formatMajor,
   isCurrencyCode,
   parseMajor,
@@ -47,4 +48,18 @@ test("币种代码校验", () => {
   assert.equal(isCurrencyCode("JPY"), true);
   assert.equal(isCurrencyCode("EUR"), false);
   assert.equal(isCurrencyCode("toString"), false);
+});
+
+test("换币种向上取整：US$70 换日元、韩元（没有小数）和人民币（两位小数）；整除不进位；同币种和 0 原样返回；负数和非正汇率报错", () => {
+  const rate = (numerator: bigint, denominator: bigint) => ({ numerator, denominator });
+  assert.equal(convertMinorCeil(7000, "USD", "JPY", rate(155_123n, 1000n)), 10_859);
+  assert.equal(convertMinorCeil(7000, "USD", "JPY", rate(1551n, 10n)), 10_857);
+  assert.equal(convertMinorCeil(7000, "USD", "KRW", rate(13_854n, 10n)), 96_978);
+  assert.equal(convertMinorCeil(7000, "USD", "CNY", rate(72_345n, 10_000n)), 50_642);
+  assert.equal(convertMinorCeil(500, "JPY", "USD", rate(67n, 10_000n)), 335);
+  assert.equal(convertMinorCeil(7000, "USD", "USD", rate(1n, 1n)), 7000);
+  assert.equal(convertMinorCeil(0, "USD", "JPY", rate(150n, 1n)), 0);
+  assert.throws(() => convertMinorCeil(-1, "USD", "JPY", rate(150n, 1n)), RangeError);
+  assert.throws(() => convertMinorCeil(7000, "USD", "JPY", rate(0n, 1n)), RangeError);
+  assert.throws(() => convertMinorCeil(1.5, "USD", "JPY", rate(150n, 1n)), RangeError);
 });
