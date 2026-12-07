@@ -132,7 +132,7 @@ export function CancellationPolicyPage() {
       <p className="page-intro">
         客人付款前不知道订单会给哪家供应商，所以取消政策由平台按品类和车型级别统一规定，所有供应商相同（第五轮决策 ④）。取消时按距用车还有多久落在哪一档，扣对外价的这个比例；供应商得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消一律免费。
       </p>
-      <p className="table__muted">{policy.version === 0 ? "现在用的是需求里的默认政策（还没有人改过）。" : `现在是第 ${policy.version} 版，${formatLocalDateTime(policy.effective_at as string)} 起生效。`}只对之后下的单生效：已经下了的单按下单时的那一版。</p>
+      <p className="table__muted">{policy.version === 0 ? "现在用的是默认政策（还没有人改过）。" : `现在是第 ${policy.version} 版，${formatLocalDateTime(policy.effective_at as string)} 起生效。`}只对之后下的单生效：已经下了的单按下单时的那一版。</p>
       {canManage && draft === null && (
         <div className="form__actions">
           <Button variant="primary" onClick={() => setDraft(toDraft(policy))}>

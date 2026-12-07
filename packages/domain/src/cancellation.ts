@@ -63,21 +63,18 @@ export const CANCELLATION_RULES = {
   /** 同一份政策里同时有几个版本在等审核：不限；批准时核对版本，后批的那条会是「已过时」 */
 } as const;
 
-const tiers = (free: number, half: number): CancellationTier[] => [
-  { minHoursBefore: free, feeBp: 0 },
-  { minHoursBefore: half, feeBp: 5_000 },
+/**
+ * 默认政策（运营还没在后台改过时用它，版本 0）。业主 2026-12-07 统一为（ADR 0114，取代 ADR 0029 的三档）：
+ * 全部品类、全部车型级别：用车前 ≥ 12 小时取消免费，< 12 小时取消扣 100%。正好 12 小时算免费。
+ * 只管取消：改单不按这张表收费（改单规则见 order-changes.ts）。no-show 不是取消，按全额（no-show 审核在 M4-02）。
+ */
+export const DEFAULT_CANCELLATION_TIERS: readonly CancellationTier[] = [
+  { minHoursBefore: 12, feeBp: 0 },
   { minHoursBefore: 0, feeBp: 10_000 },
 ];
 
-/**
- * 需求表里的政策（运营还没在后台改过时用它，版本 0）：
- * - 接送机、点对点 · 经济 / 舒适：用车前 ≥ 24 小时免费，6–24 小时扣 50%，< 6 小时扣 100%；
- * - 接送机、点对点 · 商务 / 豪华 / 中巴：≥ 48 小时免费，24–48 小时扣 50%，< 24 小时扣 100%；
- * - 包车（全部车型）：≥ 48 小时免费，24–48 小时扣 50%，< 24 小时扣 100%。
- * 「6–24 小时」两端：正好 24 小时算免费（「≥ 24 小时」），正好 6 小时算 50%。no-show 不是取消，按全额（no-show 审核在 M4-02）。
- */
 export const DEFAULT_CANCELLATION_POLICY: CancellationPolicy = SERVICE_CATEGORIES.flatMap((category) =>
-  VEHICLE_LEVELS.map((level): CancellationRule => ({ category, level, tiers: category !== "charter" && (level === "economy" || level === "comfort") ? tiers(24, 6) : tiers(48, 24) })),
+  VEHICLE_LEVELS.map((level): CancellationRule => ({ category, level, tiers: DEFAULT_CANCELLATION_TIERS.map((tier) => ({ ...tier })) })),
 );
 
 export type CancellationPolicyIssueReason = "MISSING_RULE" | "DUPLICATE_RULE" | "UNKNOWN_RULE" | "TIER_COUNT" | "HOURS_INVALID" | "HOURS_NOT_DESCENDING" | "LAST_TIER_NOT_ZERO" | "FEE_INVALID" | "FEE_DECREASING";

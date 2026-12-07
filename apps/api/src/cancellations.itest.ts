@@ -16,6 +16,7 @@ import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
 import { completeOrder, platformLogin, tenantLogin } from "./testing/money.ts";
 import { type FakeReceiver, startFakeReceiver } from "./testing/dispatch.ts";
+import { useTieredCancellationPolicy } from "./testing/cancellation.ts";
 
 let api: TestApi;
 let m: Market;
@@ -33,6 +34,7 @@ const HOUR = 3_600_000;
 before(async () => {
   pay = new FakePaymentProvider();
   api = await createTestApi({ payments: pay });
+  await useTieredCancellationPolicy(api); // 需要 50% 那一档（默认政策只有 12 小时一道线，ADR 0114）
   m = await buildMarket(api);
   flow = await salesFlow(api, m, pay);
   finance = await addStaff(api, m.root, "fin@platform.test", "finance");
@@ -78,7 +80,7 @@ test("退款试算的阶梯边界按毫秒（商务车接送机：≥ 48 小时�
     return res.body;
   };
   const first = await fee();
-  assert.deepEqual([first.cancellable, first.stage, first.fee_bp, first.policy.level, first.policy.version], [true, "paid", 0, "business", 0]);
+  assert.deepEqual([first.cancellable, first.stage, first.fee_bp, first.policy.level, first.policy.version], [true, "paid", 0, "business", 1], "下单时的那一版（testing/cancellation.ts 存的第 1 版）");
   assert.deepEqual(first.policy.tiers, [{ min_hours_before: 48, fee_bp: 0 }, { min_hours_before: 24, fee_bp: 5000 }, { min_hours_before: 0, fee_bp: 10000 }]);
   // 渠道令牌 2 小时过期：先在边界前几秒换好令牌（换令牌会拨一秒），再拨到边界上
   moveTo(48 * HOUR + 5_000);
