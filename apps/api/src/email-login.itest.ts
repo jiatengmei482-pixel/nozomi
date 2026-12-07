@@ -122,10 +122,10 @@ test("验证码邮件同时有纯文字版和 HTML 版（M6-06，ADR 0067）：�
   const html = decodedMailHtml(data) ?? "";
   assert.match(html, /<html lang="zh-Hans">/);
   assert.match(html, new RegExp(`class="nz-brand" bgcolor="${MAIL_LIGHT_COLORS["color-brand"]}"`));
-  assert.match(html, /class="nz-wordmark"[^>]*>NOZOMI<\/span>/);
+  assert.match(html, /class="nz-wordmark"[^>]*>MoveGlobal<\/span>/);
   assert.match(html, new RegExp(`<p class="nz-code"[^>]*>${code}</p>`));
   const visible = html.slice(html.indexOf("<body")).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  assert.equal(visible, `NOZOMI ${text.replace(/\s+/g, " ").trim()}`);
+  assert.equal(visible, `MoveGlobal ${text.replace(/\s+/g, " ").trim()}`);
 });
 
 test("防枚举：存在、不存在、停用、待激活的邮箱，发码的应答完全一样；只有真实在用的账号收到信；校验也是同一个 401", async () => {

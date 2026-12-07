@@ -55,7 +55,7 @@ test("三份法律文案：不登录就能看，手机宽不横向滚动、亮�
 
   await page.goto("/legal/tokushoho");
   await expect(page.getByRole("heading", { level: 1, name: "特定商交易法标示" })).toBeVisible();
-  await expect(page).toHaveTitle("特定商交易法标示｜NOZOMI");
+  await expect(page).toHaveTitle("特定商交易法标示｜MoveGlobal");
   await expect(page.getByRole("region", { name: "特定商取引法に基づく表記", exact: true }).getByRole("rowheader", { name: "運営統括責任者" })).toBeVisible();
   await checkPage(page, "特定商取引法に基づく表記", "m9e24-tokushoho");
 

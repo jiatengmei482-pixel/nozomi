@@ -150,7 +150,7 @@ test("F10：顶栏各宽度都是两行（M6-05：第一行品牌色带上品牌
     await page.keyboard.press("Tab");
     order.push(await page.evaluate(() => (document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? "").trim()));
   }
-  expect(order).toEqual(["NOZOMI 用车", "语言：中文", "切换主题", "预订用车", "查订单"]);
+  expect(order).toEqual(["MoveGlobal 用车", "语言：中文", "切换主题", "预订用车", "查订单"]);
   await expectNoOverflow(page, "预订页");
   await expectAccessibleNarrowAndWide(page, "预订页");
 });

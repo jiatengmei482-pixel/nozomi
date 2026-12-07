@@ -1,4 +1,5 @@
-# 主数据导入（M8-47b）：在服务器上运行 pnpm masterdata:import-airports / import-cities / import-airport-names / import-airport-names-reviewed / import-airport-terminals-reviewed（M12-06）。
+# 主数据导入（M8-47b）：在服务器上运行 pnpm masterdata:import-airports / import-cities / import-airport-names / import-airport-names-reviewed / import-airport-terminals-reviewed（M12-06）
+# / import-vehicle-group-names（车型组日文、英文名，按词表；车型组不分国家，「国家码」这一项不用）。
 # 实际执行的是 deploy/client/remote.sh masterdata——在当前运行版本的 API 容器里跑导入程序，数据从公开数据源下载
 # （OurAirports 公有领域、GeoNames CC BY 4.0），只给库里空着的填，可以反复运行。
 #
@@ -31,8 +32,9 @@ on:
           - airport-terminals-reviewed
           - airports
           - cities
+          - vehicle-group-names
       countries:
-        description: 国家码，两位大写字母，逗号分隔（如 JP,KR）
+        description: 国家码，两位大写字母，逗号分隔（如 JP,KR）；vehicle-group-names 不用，保持默认即可
         type: string
         required: true
         default: JP,KR

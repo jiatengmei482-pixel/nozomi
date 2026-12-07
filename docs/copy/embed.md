@@ -17,13 +17,13 @@
 | --- | --- | --- | --- | --- |
 | `EmbedApp.383753fe` | 写死 | 这个页面不能在合作网站里显示，请在新窗口打开。 | 正文 | [EmbedApp.tsx:24](../../apps/web/src/pages/embed/EmbedApp.tsx#L24) |
 | `EmbedApp.769150f4` | 写死 | 在新窗口打开 | 链接 | [EmbedApp.tsx:26](../../apps/web/src/pages/embed/EmbedApp.tsx#L26) |
-| `embed.title` | 已走 key | NOZOMI 用车预订 | 标题 | [embed-texts.ts:35](../../apps/web/src/pages/embed/embed-texts.ts#L35) |
+| `embed.title` | 已走 key | MoveGlobal 用车预订 | 标题 | [embed-texts.ts:35](../../apps/web/src/pages/embed/embed-texts.ts#L35) |
 | `embed.loading` | 已走 key | 正在读取预订内容… | 文字 | [embed-texts.ts:36](../../apps/web/src/pages/embed/embed-texts.ts#L36) |
-| `embed.seller` | 已走 key | 本预订由 NOZOMI 提供并收款。 | 文字 | [embed-texts.ts:37](../../apps/web/src/pages/embed/embed-texts.ts#L37) |
+| `embed.seller` | 已走 key | 本预订由 MoveGlobal 提供并收款。 | 文字 | [embed-texts.ts:37](../../apps/web/src/pages/embed/embed-texts.ts#L37) |
 | `embed.expired` | 已走 key | 这次查询已过期，请在上方重新查询。 | 文字 | [embed-texts.ts:38](../../apps/web/src/pages/embed/embed-texts.ts#L38) |
 | `embed.failed` | 已走 key | 预订内容暂时无法加载，请稍后刷新，或到主站预订。 | 提示 | [embed-texts.ts:39](../../apps/web/src/pages/embed/embed-texts.ts#L39) |
-| `embed.topLevel` | 已走 key | 请在合作网站上预订，或到 NOZOMI 主站预订。 | 文字 | [embed-texts.ts:40](../../apps/web/src/pages/embed/embed-texts.ts#L40) |
-| `embed.goToSite` | 已走 key | 到 NOZOMI 主站预订 | 文字 | [embed-texts.ts:41](../../apps/web/src/pages/embed/embed-texts.ts#L41) |
+| `embed.topLevel` | 已走 key | 请在合作网站上预订，或到 MoveGlobal 主站预订。 | 文字 | [embed-texts.ts:40](../../apps/web/src/pages/embed/embed-texts.ts#L40) |
+| `embed.goToSite` | 已走 key | 到 MoveGlobal 主站预订 | 文字 | [embed-texts.ts:41](../../apps/web/src/pages/embed/embed-texts.ts#L41) |
 | `embed.badAddress` | 已走 key | 预订页的地址不完整，请回到合作网站重新打开。 | 文字 | [embed-texts.ts:42](../../apps/web/src/pages/embed/embed-texts.ts#L42) |
 | `embed.orderPlaced` | 已走 key | 订单已提交，还没有付款。 | 文字 | [embed-texts.ts:43](../../apps/web/src/pages/embed/embed-texts.ts#L43) |
 | `embed.orderPending` | 已走 key | 请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。 | 文字 | [embed-texts.ts:44](../../apps/web/src/pages/embed/embed-texts.ts#L44) |
@@ -50,8 +50,8 @@
 | `widget-booking.booking.failed` | 已走 key | 预订页暂时打不开。请刷新，或到主站继续预订。 | 提示 | [widget-booking.ts:55](../../apps/web/src/embed/widget-booking.ts#L55) |
 | `widget-booking.booking.goToSite` | 已走 key | 到主站继续预订 | 文字 | [widget-booking.ts:55](../../apps/web/src/embed/widget-booking.ts#L55) |
 | `widget-booking.booking.restart` | 已走 key | 重新查询 | 文字 | [widget-booking.ts:55](../../apps/web/src/embed/widget-booking.ts#L55) |
-| `widget-booking.booking.title` | 已走 key | NOZOMI 用车预订 | 标题 | [widget-booking.ts:55](../../apps/web/src/embed/widget-booking.ts#L55) |
-| `widget-booking.e80757c1` | 写死 | 预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、NOZOMI 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。 | 文字 | [widget-booking.ts:203](../../apps/web/src/embed/widget-booking.ts#L203) |
+| `widget-booking.booking.title` | 已走 key | MoveGlobal 用车预订 | 标题 | [widget-booking.ts:55](../../apps/web/src/embed/widget-booking.ts#L55) |
+| `widget-booking.1885f13a` | 写死 | 预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、MoveGlobal 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。 | 文字 | [widget-booking.ts:203](../../apps/web/src/embed/widget-booking.ts#L203) |
 | `widget-booking.15e5db6b` | 写死 | 请直接从主站的 {WIDGET\_SCRIPT\_PATH} 加载组件脚本（不要改名、转存或合并进别的文件）。 | 文字 | [widget-booking.ts:308](../../apps/web/src/embed/widget-booking.ts#L308) |
 | `widget-booking.73a7857f` | 写死 | mountBooking 需要 key（嵌入码）和 root（容器）。 | 文字 | [widget-booking.ts:312](../../apps/web/src/embed/widget-booking.ts#L312) |
 | `widget-booking.995e2142` | 写死 | mountBooking 找不到 root 指定的容器。 | 文字 | [widget-booking.ts:317](../../apps/web/src/embed/widget-booking.ts#L317) |

@@ -27,6 +27,7 @@ export * from "./geonames.ts";
 export * from "./geonames-airports.ts";
 export * from "./reviewed-airport-names.ts";
 export * from "./reviewed-airport-terminals.ts";
+export * from "./vehicle-group-names.ts";
 export * from "./place-content-texts.ts";
 export * from "./areas.ts";
 export * from "./functional-areas.ts";

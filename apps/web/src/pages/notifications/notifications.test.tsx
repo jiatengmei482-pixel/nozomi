@@ -149,7 +149,7 @@ test("模板页：客人模板的日文、英文版（M11-04）语言一栏显�
   openPlatform("/platform/notification-templates", "operations", (call) => (call.url.pathname === "/platform/v1/notification-templates" ? json(200, { items: rows }) : null));
   const table = await tableNamed("通知模板");
   await within(table).findByText("日文");
-  for (const text of ["日文", "英文", "【NOZOMI】ご予約が確定しました：{{order_no}}", "[NOZOMI] Booking confirmed: {{order_no}}"]) assert.ok(within(table).getByText(text), text);
+  for (const text of ["日文", "英文", "【MoveGlobal】ご予約が確定しました：{{order_no}}", "[MoveGlobal] Booking confirmed: {{order_no}}"]) assert.ok(within(table).getByText(text), text);
 });
 
 test("模板页：正文原样分行显示，「车型」下面的车型标识两行（M7-04）看得到", async () => {
