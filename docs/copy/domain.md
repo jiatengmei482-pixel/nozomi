@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 910 条：写死 801 条，已走 key 109 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 911 条：写死 801 条，已走 key 110 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -51,6 +51,7 @@
 - [供应商（tenants.ts）](#供应商tenantsts)（15 条）
 - [工单（tickets.ts）](#工单ticketsts)（17 条）
 - [「未覆盖需求」（uncovered-demand.ts）](#未覆盖需求uncovered-demandts)（3 条）
+- [车型组的日文、英文名（vehicle-group-names.ts）](#车型组的日文英文名vehicle-group-namests)（1 条）
 - [车型标识（vehicle-label.ts）](#车型标识vehicle-labelts)（15 条）
 - [官网订单链接发到下单邮箱（view-link.ts）](#官网订单链接发到下单邮箱view-linkts)（9 条）
 - [推送给供应商（webhooks.ts）](#推送给供应商webhooksts)（8 条）
@@ -1261,6 +1262,14 @@
 | `uncovered-demand.e134b930` | 写死 | 不在任何供应商的运营区域里 | 文字 | [uncovered-demand.ts:19](../../packages/domain/src/uncovered-demand.ts#L19) |
 | `uncovered-demand.52ff9add` | 写死 | 在运营区域里，但没有报价区域 | 文字 | [uncovered-demand.ts:20](../../packages/domain/src/uncovered-demand.ts#L20) |
 | `uncovered-demand.1bcd3696` | 写死 | 其他原因 | 文字 | [uncovered-demand.ts:21](../../packages/domain/src/uncovered-demand.ts#L21) |
+
+## 车型组的日文、英文名（vehicle-group-names.ts）
+
+文件：`packages/domain/src/vehicle-group-names.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `vehicle-group-names.vehicleGroupName` | 已走 key | {…} {seats} 座 | 文字 | [vehicle-group-names.ts:18](../../packages/domain/src/vehicle-group-names.ts#L18) |
 
 ## 车型标识（vehicle-label.ts）
 

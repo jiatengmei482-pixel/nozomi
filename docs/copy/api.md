@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1467 条：写死 1447 条，已走 key 20 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1468 条：写死 1447 条，已走 key 21 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -121,6 +121,7 @@
 - [推送给供应商（tenant-webhooks.ts）](#推送给供应商tenant-webhooksts)（12 条）
 - [工单（tickets.ts）](#工单ticketsts)（48 条）
 - [AI 行程报价 P1 的编排接口（trips.ts）](#ai-行程报价-p1-的编排接口tripsts)（29 条）
+- [车型组日文、英文名导入（vehicle-group-names.ts）](#车型组日文英文名导入vehicle-group-namests)（1 条）
 - [运营核实后把官网订单链接发给客人（view-link-resend.ts）](#运营核实后把官网订单链接发给客人view-link-resendts)（5 条）
 - [请求参数校验（validation.ts）](#请求参数校验validationts)（29 条）
 
@@ -2375,6 +2376,14 @@
 | `trips.814dfe50` | 写死 | 一天至少要两个点（或写当晚过夜点） | 提示 | [trips.ts:805](../../apps/api/src/services/trips.ts#L805) |
 | `trips.02556507` | 写死 | 重复 | 提示 | [trips.ts:807](../../apps/api/src/services/trips.ts#L807) |
 | `trips.03332f42` | 写死 | 格式不对 | 提示 | [trips.ts:809](../../apps/api/src/services/trips.ts#L809) |
+
+## 车型组日文、英文名导入（vehicle-group-names.ts）
+
+文件：`apps/api/src/services/vehicle-group-names.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `vehicle-group-names.vehicleGroupNameImport.running` | 已走 key | 另一个车型组名称导入正在运行。数据库没有任何变化，请等它结束后再试 | 文字 | [vehicle-group-names.ts:17](../../apps/api/src/services/vehicle-group-names.ts#L17) |
 
 ## 运营核实后把官网订单链接发给客人（view-link-resend.ts）
 

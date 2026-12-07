@@ -13,27 +13,22 @@ import { type LocalizedText, VEHICLE_GRADE_NAMES, type VehicleGrade } from "./ma
 export const VEHICLE_GROUP_NAME_LANGUAGES = ["ja", "en"] as const;
 export type VehicleGroupNameLanguage = (typeof VEHICLE_GROUP_NAME_LANGUAGES)[number];
 
-/** 词表：等级的日文、英文写法 */
-export const VEHICLE_GRADE_NAMES_JA: Readonly<Record<VehicleGrade, string>> = {
-  economy: "エコノミー",
-  comfort: "コンフォート",
-  business: "ビジネス",
-  luxury: "ラグジュアリー",
+/** 词表（文案表，按语言分）：车型组名「等级 + 座位数」的三种写法 */
+export const VEHICLE_GROUP_NAME_TEXTS = {
+  zh: (grade: VehicleGrade, seats: number): string => `${VEHICLE_GRADE_NAMES[grade]} ${seats} 座`,
+  ja: (grade: VehicleGrade, seats: number): string => `${VEHICLE_GRADE_NAME_TEXTS.ja[grade]} ${seats}人乗り`,
+  en: (grade: VehicleGrade, seats: number): string => `${VEHICLE_GRADE_NAME_TEXTS.en[grade]} ${seats} Seater`,
 };
-export const VEHICLE_GRADE_NAMES_EN: Readonly<Record<VehicleGrade, string>> = {
-  economy: "Economy",
-  comfort: "Comfort",
-  business: "Business",
-  luxury: "Luxury",
+
+/** 词表（文案表，按语言分）：等级的日文、英文写法；中文是 VEHICLE_GRADE_NAMES */
+export const VEHICLE_GRADE_NAME_TEXTS: Readonly<Record<VehicleGroupNameLanguage, Readonly<Record<VehicleGrade, string>>>> = {
+  ja: { economy: "エコノミー", comfort: "コンフォート", business: "ビジネス", luxury: "ラグジュアリー" },
+  en: { economy: "Economy", comfort: "Comfort", business: "Business", luxury: "Luxury" },
 };
 
 /** 按词表写出的车型组名：经济 7 座 / エコノミー 7人乗り / Economy 7 Seater */
 export function standardVehicleGroupName(grade: VehicleGrade, seats: number): Record<"zh" | VehicleGroupNameLanguage, string> {
-  return {
-    zh: `${VEHICLE_GRADE_NAMES[grade]} ${seats} 座`,
-    ja: `${VEHICLE_GRADE_NAMES_JA[grade]} ${seats}人乗り`,
-    en: `${VEHICLE_GRADE_NAMES_EN[grade]} ${seats} Seater`,
-  };
+  return { zh: VEHICLE_GROUP_NAME_TEXTS.zh(grade, seats), ja: VEHICLE_GROUP_NAME_TEXTS.ja(grade, seats), en: VEHICLE_GROUP_NAME_TEXTS.en(grade, seats) };
 }
 
 export interface VehicleGroupNameRow {

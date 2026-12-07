@@ -13,11 +13,15 @@ import { MasterImportError } from "./import-errors.ts";
 
 export class VehicleGroupNameImportError extends MasterImportError {}
 
+const VEHICLE_GROUP_NAME_IMPORT_TEXTS = {
+  running: "另一个车型组名称导入正在运行。数据库没有任何变化，请等它结束后再试",
+};
+
 export function importVehicleGroupNames(pool: Pool, now: Date, options: { dryRun: boolean }): Promise<VehicleGroupNamePlan> {
   const origin: AuditOrigin = { occurredAt: now, actor: { type: "system", id: null, email: null }, ip: null, source: "cli" };
   return withPlatformTx(pool, async (db) => {
     if (!options.dryRun && !(await tryLockVehicleGroupNameImport(db))) {
-      throw new VehicleGroupNameImportError("IMPORT_ALREADY_RUNNING", "另一个车型组名称导入正在运行。数据库没有任何变化，请等它结束后再试");
+      throw new VehicleGroupNameImportError("IMPORT_ALREADY_RUNNING", VEHICLE_GROUP_NAME_IMPORT_TEXTS.running);
     }
     const existing = await listAllVehicleGroups(db);
     const plan = planVehicleGroupNames(existing.map((group) => ({ id: group.id, code: group.code, grade: group.grade, seats: group.seats, name: group.name })));
