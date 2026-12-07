@@ -136,7 +136,7 @@ test("询价：各车型组的对外价（结算价 × 1.1）、车型组名称�
     "价低的在前；商务 7 座乙 19,800 中标",
   );
   const biz = res.body.quotes[1];
-  assert.deepEqual(biz.cancel_policy.tiers[0], { min_hours_before: 48, fee_bp: 0 });
+  assert.deepEqual(biz.cancel_policy.tiers[0], { min_hours_before: 12, fee_bp: 0 });
   const keys = allKeys(res.body);
   for (const leaked of ["settlement", "markup_bp", "markup_percent", "winner_tenant_id", "tenant_id", "winning_tenant"]) assert.ok(!keys.has(leaked), leaked);
   assert.doesNotMatch(res.text, /19800|20000|12000|甲车队|乙车队/);

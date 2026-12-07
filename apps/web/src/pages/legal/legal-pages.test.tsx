@@ -100,27 +100,19 @@ test("プライバシーポリシー：都没填时 9 处显示「未設定」�
   assert.equal(unsetCount(), 9);
 });
 
-test("キャンセルポリシー（默认政策）：第 2 条的表正好是稿子里的三行，列是「無料 / 50% / 100%」；按行写「ちょうど…とします」；不显示开发用的标注", async () => {
+test("キャンセルポリシー（默认政策，业主 2026-12-07）：第 2 条的表是一行「全サービス × 全車種」，列是「無料 / 100%」；写「ちょうど 12 時間前は無料とします」；不显示开发用的标注", async () => {
   open("/legal/cancellation", () => json(200, legalOf(EMPTY)));
   const region = await screen.findByRole("region", { name: "キャンセル料" });
   const table = within(region).getByRole("table");
-  assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "50%", "100%"]);
+  assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "100%"]);
   assert.deepEqual(
     [...table.querySelectorAll("tbody tr")].map((row) => cellsOf(row as HTMLElement)),
-    [
-      ["空港送迎・地点間送迎", "エコノミー・コンフォート", "24 時間前まで", "24 時間前〜6 時間前", "6 時間前以降"],
-      ["空港送迎・地点間送迎", "ビジネス・ラグジュアリー・マイクロバス（10 名以上）", "48 時間前まで", "48 時間前〜24 時間前", "24 時間前以降"],
-      ["貸切（チャーター）", "全車種", "48 時間前まで", "48 時間前〜24 時間前", "24 時間前以降"],
-    ],
+    [["空港送迎・地点間送迎・貸切（チャーター）", "全車種", "12 時間前まで", "12 時間前以降"]],
   );
   const section = screen.getByRole("region", { name: "2. キャンセル料" });
   assert.deepEqual(
     within(section).getAllByRole("listitem").map((item) => item.textContent),
-    [
-      "空港送迎・地点間送迎（エコノミー・コンフォート）：ちょうど 24 時間前は無料、ちょうど 6 時間前は 50% とします。",
-      "空港送迎・地点間送迎（ビジネス・ラグジュアリー・マイクロバス（10 名以上））：ちょうど 48 時間前は無料、ちょうど 24 時間前は 50% とします。",
-      "貸切（チャーター）（全車種）：ちょうど 48 時間前は無料、ちょうど 24 時間前は 50% とします。",
-    ],
+    ["空港送迎・地点間送迎・貸切（チャーター）（全車種）：ちょうど 12 時間前は無料とします。"],
   );
   assert.ok(within(section).getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。"));
   assert.ok(within(section).getByText("（ご利用日時までの時間に応じ、ご予約総額に対する割合）"));
@@ -130,10 +122,12 @@ test("キャンセルポリシー（默认政策）：第 2 条的表正好是�
 });
 
 test("キャンセルポリシー（改过的政策）：列、行、格子、「ちょうど」那几句都跟着接口返回的政策变；这一行没有的档显示「—」", async () => {
+  // 2026-12-07 以前的三档（按车型分组）为底，再改包车和经济 / 舒适
+  const tiered = (free: number, half: number) => [{ minHoursBefore: free, feeBp: 0 }, { minHoursBefore: half, feeBp: 5000 }, { minHoursBefore: 0, feeBp: 10000 }];
   const changed: CancellationPolicy = DEFAULT_CANCELLATION_POLICY.map((rule) => {
     if (rule.category === "charter") return { ...rule, tiers: [{ minHoursBefore: 72, feeBp: 0 }, { minHoursBefore: 12, feeBp: 2500 }, { minHoursBefore: 0, feeBp: 10000 }] };
     if (rule.level === "economy" || rule.level === "comfort") return { ...rule, tiers: [{ minHoursBefore: 24, feeBp: 0 }, { minHoursBefore: 0, feeBp: 10000 }] };
-    return rule;
+    return { ...rule, tiers: tiered(48, 24) };
   });
   open("/legal/cancellation", () => json(200, legalOf(FILLED, changed)));
   const table = within(await screen.findByRole("region", { name: "キャンセル料" })).getByRole("table");

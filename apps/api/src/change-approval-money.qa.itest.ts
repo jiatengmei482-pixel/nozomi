@@ -1,7 +1,7 @@
 /**
  * M4-29 测试角色：改单的钱和库存（ADR 0060）。真实 PostgreSQL，收款服务用替身。
  * 不变量：收款服务那边「收到手 − 退回去」= 客人最后该付的；金额都是整数；库存只在同意时挪，拒绝、超时、取消都不留痕。
- * 用默认取消政策（商务 7 座：≥48 小时免费，24–48 小时扣 50%，<24 小时扣 100%）。
+ * 用三档取消政策（testing/cancellation.ts；商务 7 座：≥48 小时免费，24–48 小时扣 50%，<24 小时扣 100%）。
  */
 import { after, before, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,11 +9,13 @@ import { randomUUID } from "node:crypto";
 import { DAY, GUEST_EMAIL, GUEST_NAME, HOUR, MINUTE, SELL, SURGE_SELL, type World, buildWorld, iso, resetBetweenTests, tokyoDate } from "./testing/change-approval-qa.ts";
 import { DROPOFF, ok } from "./testing/market.ts";
 import { deliverWebhook } from "./testing/payments.ts";
+import { useTieredCancellationPolicy } from "./testing/cancellation.ts";
 
 let w: World;
 let fxRate = "0.0067";
 before(async () => {
   w = await buildWorld({ fx: { quote: async (from, to, at) => (from === "JPY" && to === "USD" ? { from, to, rate: fxRate, asOf: at.toISOString() } : null) } });
+  await useTieredCancellationPolicy(w.api); // 需要 50% 那一档（默认政策只有 12 小时一道线，ADR 0114）
 });
 after(async () => {
   await w.close();

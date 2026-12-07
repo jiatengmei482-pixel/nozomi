@@ -26,6 +26,7 @@ import { type Market, allKeys, buildMarket, newChannel, ok, salesCredentials } f
 import { completeOrder, platformLogin, tenantLogin } from "./testing/money.ts";
 import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
+import { useTieredCancellationPolicy } from "./testing/cancellation.ts";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -92,6 +93,7 @@ async function makeSite(options: { clientId: string | null; payments: PaymentPro
 before(async () => {
   pay = new FakePaymentProvider();
   api = await createTestApi({ payments: pay });
+  await useTieredCancellationPolicy(api); // 需要 50% 那一档（默认政策只有 12 小时一道线，ADR 0114）
   m = await buildMarket(api);
   siteChannelId = (await newChannel(api, m.staff.cm1.token, { name: "NOZOMI 官网 QA" })).id;
   siteClient = await salesCredentials(api, m, siteChannelId);
