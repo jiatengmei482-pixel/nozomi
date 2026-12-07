@@ -337,10 +337,10 @@
 | `LegalPages.5f6ddd16` | 写死 | までご連絡ください。ご本人確認のうえ、法令に従い対応します。 | 正文 | [LegalPages.tsx:316](../../apps/web/src/pages/legal/LegalPages.tsx#L316) |
 | `LegalPages.35f07a68` | 写死 | 8. 改定 | 标题 | [LegalPages.tsx:319](../../apps/web/src/pages/legal/LegalPages.tsx#L319) |
 | `LegalPages.5687e95c` | 写死 | 本ポリシーを変更する場合は、本ページでお知らせします。（制定日： | 正文 | [LegalPages.tsx:321](../../apps/web/src/pages/legal/LegalPages.tsx#L321) |
-| `legal-page.loading` | 已走 key | 読み込み中 | 文字 | [legal-page-texts.ts:12](../../apps/web/src/pages/legal/legal-page-texts.ts#L12) |
-| `legal-page.failedTitle` | 已走 key | 内容を読み込めませんでした | 标题 | [legal-page-texts.ts:13](../../apps/web/src/pages/legal/legal-page-texts.ts#L13) |
-| `legal-page.failedBody` | 已走 key | 通信環境をご確認のうえ、「再読み込み」を押してください。 | 提示 | [legal-page-texts.ts:14](../../apps/web/src/pages/legal/legal-page-texts.ts#L14) |
-| `legal-page.reload` | 已走 key | 再読み込み | 文字 | [legal-page-texts.ts:15](../../apps/web/src/pages/legal/legal-page-texts.ts#L15) |
+| `legal-page.loading` | 已走 key | 正在加载 | 文字 | [legal-page-texts.ts:12](../../apps/web/src/pages/legal/legal-page-texts.ts#L12) |
+| `legal-page.failedTitle` | 已走 key | 内容加载失败 | 标题 | [legal-page-texts.ts:13](../../apps/web/src/pages/legal/legal-page-texts.ts#L13) |
+| `legal-page.failedBody` | 已走 key | 请检查网络后点「重新加载」。 | 提示 | [legal-page-texts.ts:14](../../apps/web/src/pages/legal/legal-page-texts.ts#L14) |
+| `legal-page.reload` | 已走 key | 重新加载 | 文字 | [legal-page-texts.ts:15](../../apps/web/src/pages/legal/legal-page-texts.ts#L15) |
 
 ## 多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）
 

@@ -11,12 +11,12 @@ test("中文每个键都有；日文、英文已补齐，占位和中文一致",
   assert.equal(guestUiCopy("cancel", "ja"), "キャンセル");
 });
 
-test("法律文案的链接名：中文、日文页面照旧是日文，英文页面是英文", () => {
-  assert.deepEqual(LEGAL_PAGE_LINKS, legalPageLinks("ja"));
-  assert.deepEqual(legalPageLinks("zh").map((page) => page.title), ["特定商取引法に基づく表記", "キャンセルポリシー", "プライバシーポリシー"]);
+test("法律文案的链接名按页面语言（中文页面写中文：监工 2026-12-07），列表的 lang 就是页面语言；后台用的不带语言那份是中文", () => {
+  assert.deepEqual(LEGAL_PAGE_LINKS, legalPageLinks("zh"));
+  assert.deepEqual(legalPageLinks("zh").map((page) => page.title), ["特定商交易法标示", "取消政策", "隐私政策"]);
+  assert.deepEqual(legalPageLinks("ja").map((page) => page.title), ["特定商取引法に基づく表記", "キャンセルポリシー", "プライバシーポリシー"]);
   assert.equal(legalPageLinks("en")[2]?.title, "Privacy policy");
-  assert.equal(legalLinksLang("zh"), "ja");
-  assert.equal(legalLinksLang("en"), "en");
+  assert.deepEqual([legalLinksLang("zh"), legalLinksLang("ja"), legalLinksLang("en")], ["zh-Hans", "ja", "en"]);
 });
 
 test("署名的句子按占位切开，机构名的位置各语言不同", () => {

@@ -45,9 +45,9 @@ guestUi,apps/web/src/lib/guest-ui-texts.ts,tripLabel,行程,行程,Itinerary
 guestUi,apps/web/src/lib/guest-ui-texts.ts,stay,停留 {duration},滞在 {duration},Stay {duration}
 guestUi,apps/web/src/lib/guest-ui-texts.ts,attributionGeonames,城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license},都市データと空港の中国語・日本語名称の出典：{geonames}（geonames.org）、{license},"City data and Chinese / Japanese airport names from {geonames} (geonames.org), {license}"
 guestUi,apps/web/src/lib/guest-ui-texts.ts,attributionOurairports,机场数据来自 {ourairports}（ourairports.com），公有领域,空港データの出典：{ourairports}（ourairports.com）、パブリックドメイン,"Airport data from {ourairports} (ourairports.com), public domain"
-guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTokushoho,特定商取引法に基づく表記,特定商取引法に基づく表記,Legal notice (Specified Commercial Transactions Act)
-guestUi,apps/web/src/lib/guest-ui-texts.ts,legalCancellation,キャンセルポリシー,キャンセルポリシー,Cancellation policy
-guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPrivacy,プライバシーポリシー,プライバシーポリシー,Privacy policy
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTokushoho,特定商交易法标示,特定商取引法に基づく表記,Legal notice (Specified Commercial Transactions Act)
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalCancellation,取消政策,キャンセルポリシー,Cancellation policy
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPrivacy,隐私政策,プライバシーポリシー,Privacy policy
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLabel,切换主题,表示テーマを切り替える,Change theme
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeSystem,跟随系统,システム設定に合わせる,Match system
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLight,亮色,ライト,Light
@@ -986,10 +986,10 @@ feedback,apps/web/src/pages/book/feedback-texts.ts,open,提交投诉或反馈,�
 feedback,apps/web/src/pages/book/feedback-texts.ts,submitted,已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}）,送信しました。通常 2 時間以内（ご利用当日は 15 分以内）に回答し、3 営業日以内に対応を完了します。回答はこちらに表示されますので、後ほどこのページをご確認ください。（受付番号 {ticketNo}）,"Submitted. We usually reply within 2 hours (within 15 minutes on the day of your ride) and resolve it within 3 business days. Our reply will appear here, so please check back on this page later. (Ref. {ticketNo})"
 feedback,apps/web/src/pages/book/feedback-texts.ts,windowClosed,已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。,苦情の受付期限を過ぎています。苦情はサービス終了後 14 日以内に受け付けています。ほかにお困りのことがあれば、カスタマーサポートにご連絡ください。,"The complaint period has ended: complaints can be made within 14 days after the service. If you still need help, please contact customer support."
 feedback,apps/web/src/pages/book/feedback-texts.ts,limitReached,这张订单的反馈次数已达上限，请直接联系客服。,このご予約のお問い合わせ回数が上限に達しました。カスタマーサポートに直接ご連絡ください。,This order has reached its feedback limit. Please contact customer support directly.
-legalPage,apps/web/src/pages/legal/legal-page-texts.ts,loading,読み込み中,読み込み中,Loading
-legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedTitle,内容を読み込めませんでした,内容を読み込めませんでした,Couldn't load this page
-legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedBody,通信環境をご確認のうえ、「再読み込み」を押してください。,通信環境をご確認のうえ、「再読み込み」を押してください。,"Check your connection, then tap “Reload”."
-legalPage,apps/web/src/pages/legal/legal-page-texts.ts,reload,再読み込み,再読み込み,Reload
+legalPage,apps/web/src/pages/legal/legal-page-texts.ts,loading,正在加载,読み込み中,Loading
+legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedTitle,内容加载失败,内容を読み込めませんでした,Couldn't load this page
+legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedBody,请检查网络后点「重新加载」。,通信環境をご確認のうえ、「再読み込み」を押してください。,"Check your connection, then tap “Reload”."
+legalPage,apps/web/src/pages/legal/legal-page-texts.ts,reload,重新加载,再読み込み,Reload
 copyText,apps/web/src/lib/copy-text-texts.ts,copied,已复制,コピーしました,Copied
 copyText,apps/web/src/lib/copy-text-texts.ts,failedTitle,没有复制成功,コピーできませんでした,Couldn't copy
 copyText,apps/web/src/lib/copy-text-texts.ts,done,我已经复制好了,コピーしました,I've copied it

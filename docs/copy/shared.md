@@ -1332,9 +1332,9 @@
 | `guest-ui.stay` | 已走 key | 停留 {duration} | 文字 | [guest-ui-texts.ts:36](../../apps/web/src/lib/guest-ui-texts.ts#L36) |
 | `guest-ui.attributionGeonames` | 已走 key | 城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license} | 文字 | [guest-ui-texts.ts:37](../../apps/web/src/lib/guest-ui-texts.ts#L37) |
 | `guest-ui.attributionOurairports` | 已走 key | 机场数据来自 {ourairports}（ourairports.com），公有领域 | 文字 | [guest-ui-texts.ts:38](../../apps/web/src/lib/guest-ui-texts.ts#L38) |
-| `guest-ui.legalTokushoho` | 已走 key | 特定商取引法に基づく表記 | 文字 | [guest-ui-texts.ts:39](../../apps/web/src/lib/guest-ui-texts.ts#L39) |
-| `guest-ui.legalCancellation` | 已走 key | キャンセルポリシー | 文字 | [guest-ui-texts.ts:40](../../apps/web/src/lib/guest-ui-texts.ts#L40) |
-| `guest-ui.legalPrivacy` | 已走 key | プライバシーポリシー | 文字 | [guest-ui-texts.ts:41](../../apps/web/src/lib/guest-ui-texts.ts#L41) |
+| `guest-ui.legalTokushoho` | 已走 key | 特定商交易法标示 | 文字 | [guest-ui-texts.ts:39](../../apps/web/src/lib/guest-ui-texts.ts#L39) |
+| `guest-ui.legalCancellation` | 已走 key | 取消政策 | 文字 | [guest-ui-texts.ts:40](../../apps/web/src/lib/guest-ui-texts.ts#L40) |
+| `guest-ui.legalPrivacy` | 已走 key | 隐私政策 | 文字 | [guest-ui-texts.ts:41](../../apps/web/src/lib/guest-ui-texts.ts#L41) |
 | `guest-ui.themeLabel` | 已走 key | 切换主题 | 名称 | [guest-ui-texts.ts:42](../../apps/web/src/lib/guest-ui-texts.ts#L42) |
 | `guest-ui.themeSystem` | 已走 key | 跟随系统 | 文字 | [guest-ui-texts.ts:43](../../apps/web/src/lib/guest-ui-texts.ts#L43) |
 | `guest-ui.themeLight` | 已走 key | 亮色 | 文字 | [guest-ui-texts.ts:44](../../apps/web/src/lib/guest-ui-texts.ts#L44) |

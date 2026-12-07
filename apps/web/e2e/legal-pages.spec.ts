@@ -54,12 +54,12 @@ test("三份法律文案：不登录就能看，手机宽不横向滚动、亮�
   const fees = new Set(legal.cancellation_policy.rules.flatMap((rule) => rule.tiers.map((tier) => tier.fee_bp)));
 
   await page.goto("/legal/tokushoho");
-  await expect(page.getByRole("heading", { level: 1, name: "特定商取引法に基づく表記" })).toBeVisible();
-  await expect(page).toHaveTitle("特定商取引法に基づく表記｜NOZOMI");
+  await expect(page.getByRole("heading", { level: 1, name: "特定商交易法标示" })).toBeVisible();
+  await expect(page).toHaveTitle("特定商交易法标示｜NOZOMI");
   await expect(page.getByRole("region", { name: "特定商取引法に基づく表記", exact: true }).getByRole("rowheader", { name: "運営統括責任者" })).toBeVisible();
   await checkPage(page, "特定商取引法に基づく表記", "m9e24-tokushoho");
 
-  await page.getByRole("navigation", { name: "法律文案" }).getByRole("link", { name: "キャンセルポリシー" }).click();
+  await page.getByRole("navigation", { name: "法律文案" }).getByRole("link", { name: "取消政策" }).click();
   await expect(page).toHaveURL(/\/legal\/cancellation$/);
   const table = page.getByRole("region", { name: "キャンセル料", exact: true }).getByRole("table");
   await expect(table.locator("thead th")).toHaveCount(2 + fees.size);
@@ -67,7 +67,7 @@ test("三份法律文案：不登录就能看，手机宽不横向滚动、亮�
   await expect(page.getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。")).toBeVisible();
   await checkPage(page, "キャンセルポリシー", "m9e24-cancellation");
 
-  await page.getByRole("navigation", { name: "法律文案" }).getByRole("link", { name: "プライバシーポリシー" }).click();
+  await page.getByRole("navigation", { name: "法律文案" }).getByRole("link", { name: "隐私政策" }).click();
   await expect(page).toHaveURL(/\/legal\/privacy$/);
   await expect(page.getByRole("region", { name: "業務委託先・外部サービス", exact: true })).toBeVisible();
   await checkPage(page, "プライバシーポリシー", "m9e24-privacy");

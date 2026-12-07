@@ -53,12 +53,12 @@ const unsetCount = (scope: HTMLElement = document.body): number => within(scope)
 const rowOf = (table: HTMLElement, header: string): HTMLElement => within(table).getByRole("rowheader", { name: header }).closest("tr") as HTMLElement;
 const cellsOf = (row: HTMLElement): string[] => [...row.querySelectorAll("th, td")].map((cell) => cell.textContent ?? "");
 
-test("特定商取引法に基づく表記：待补项有值时显示值（日本国内の連絡先保留换行、メールアドレス是 mailto）；正文 lang=ja，标题是日文；官网没开放也能看", async () => {
+test("特定商取引法に基づく表記：待补项有值时显示值（日本国内の連絡先保留换行、メールアドレス是 mailto）；正文 lang=ja，标题按页面语言（中文页面写中文，监工 2026-12-07）；官网没开放也能看", async () => {
   open("/legal/tokushoho", () => json(200, legalOf(FILLED)));
   const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
-  assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商取引法に基づく表記");
-  assert.equal(document.title, "特定商取引法に基づく表記｜NOZOMI");
-  assert.equal(screen.getByRole("article").getAttribute("lang"), "ja");
+  assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商交易法标示");
+  assert.equal(document.title, "特定商交易法标示｜NOZOMI");
+  assert.equal(screen.getByRole("article").getAttribute("lang"), "zh-Hans", "外框（标题）是中文");
   assert.deepEqual(cellsOf(rowOf(table, "販売事業者")), ["販売事業者", "テスト販売株式会社"]);
   assert.equal(within(rowOf(table, "日本国内の連絡先")).getByText(/東京都千代田区/).textContent, "東京都千代田区テスト1-2-3\n03-0000-0000");
   assert.equal(within(rowOf(table, "メールアドレス")).getByRole("link", { name: "legal@example.com" }).getAttribute("href"), "mailto:legal@example.com");
@@ -79,7 +79,7 @@ test("特定商取引法に基づく表記：没填的三项显示「未設定�
 test("プライバシーポリシー：开头的事业者名、第 4 条表格最后三行的事业者和所在国、第 7 条的邮箱、制定日都用待补项", async () => {
   open("/legal/privacy", () => json(200, legalOf(FILLED)));
   const table = await screen.findByRole("region", { name: "業務委託先・外部サービス" });
-  assert.equal(document.title, "プライバシーポリシー｜NOZOMI");
+  assert.equal(document.title, "隐私政策｜NOZOMI");
   assert.ok(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "テスト販売株式会社（以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。"));
   assert.deepEqual(cellsOf(rowOf(table, "テストメール社")), ["テストメール社", "テスト国A", "予約確認等のメール送信", "メールアドレス、氏名、予約内容"]);
   assert.deepEqual(cellsOf(rowOf(table, "テスト地図社")), ["テスト地図社", "テスト国B", "画面上の地図表示", "お客様のブラウザから直接通信するため IP アドレス"]);
@@ -125,7 +125,7 @@ test("キャンセルポリシー（默认政策）：第 2 条的表正好是�
   assert.ok(within(section).getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。"));
   assert.ok(within(section).getByText("（ご利用日時までの時間に応じ、ご予約総額に対する割合）"));
   assert.doesNotMatch(document.body.textContent ?? "", /後台|【/);
-  assert.equal(document.title, "キャンセルポリシー｜NOZOMI");
+  assert.equal(document.title, "取消政策｜NOZOMI");
   for (const heading of ["1. キャンセル方法", "3. ノーショー（無断不乗車）", "4. 無料でキャンセルできる場合", "5. 返金", "6. 日時変更", "7. サービス後の追加請求"]) assert.ok(screen.getByRole("heading", { name: heading }));
 });
 
@@ -154,16 +154,16 @@ test("キャンセルポリシー（改过的政策）：列、行、格子、�
   ]);
 });
 
-test("读取中有「読み込み中」；读不出来说怎么办、点「再読み込み」重新读，读到后显示正文", async () => {
+test("读取中有「正在加载」；读不出来说怎么办、点「重新加载」重新读，读到后显示正文", async () => {
   let attempts = 0;
   open("/legal/tokushoho", () => {
     attempts += 1;
     return attempts === 1 ? apiError(500, "INTERNAL_ERROR", "x") : json(200, legalOf(FILLED));
   });
-  assert.ok(screen.getByText("読み込み中"));
-  assert.ok(await screen.findByRole("heading", { name: "内容を読み込めませんでした" }));
-  assert.ok(screen.getByText(/通信環境をご確認のうえ/));
-  await userEvent.setup().click(screen.getByRole("button", { name: "再読み込み" }));
+  assert.ok(screen.getByText("正在加载"));
+  assert.ok(await screen.findByRole("heading", { name: "内容加载失败" }));
+  assert.ok(screen.getByText("请检查网络后点「重新加载」。"));
+  await userEvent.setup().click(screen.getByRole("button", { name: "重新加载" }));
   assert.ok(await screen.findByRole("region", { name: "特定商取引法に基づく表記" }));
   assert.equal(attempts, 2);
 });
@@ -175,9 +175,9 @@ test("主站页脚：三份法律文案的链接（站内地址，日文名称�
   assert.deepEqual(
     footer.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")]),
     [
-      ["特定商取引法に基づく表記", "/legal/tokushoho"],
-      ["キャンセルポリシー", "/legal/cancellation"],
-      ["プライバシーポリシー", "/legal/privacy"],
+      ["特定商交易法标示", "/legal/tokushoho"],
+      ["取消政策", "/legal/cancellation"],
+      ["隐私政策", "/legal/privacy"],
     ],
   );
   assert.equal(screen.getByRole("navigation", { name: "法律文案" }).closest("footer")?.className, "site__footer");

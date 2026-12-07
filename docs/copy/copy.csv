@@ -297,10 +297,10 @@
 官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,LegalPages.5f6ddd16,写死,までご連絡ください。ご本人確認のうえ、法令に従い対応します。,正文,<p>,apps/web/src/pages/legal/LegalPages.tsx,316,
 官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,LegalPages.35f07a68,写死,8. 改定,标题,heading,apps/web/src/pages/legal/LegalPages.tsx,319,
 官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,LegalPages.5687e95c,写死,本ポリシーを変更する場合は、本ページでお知らせします。（制定日：,正文,<p>,apps/web/src/pages/legal/LegalPages.tsx,321,
-官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.loading,已走 key,読み込み中,文字,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,12,
-官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.failedTitle,已走 key,内容を読み込めませんでした,标题,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,13,
-官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.failedBody,已走 key,通信環境をご確認のうえ、「再読み込み」を押してください。,提示,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,14,
-官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.reload,已走 key,再読み込み,文字,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,15,
+官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.loading,已走 key,正在加载,文字,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,12,
+官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.failedTitle,已走 key,内容加载失败,标题,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,13,
+官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.failedBody,已走 key,请检查网络后点「重新加载」。,提示,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,14,
+官网（客人预订）,法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）,legal-page.reload,已走 key,重新加载,文字,LEGAL_PAGE_TEXTS,apps/web/src/pages/legal/legal-page-texts.ts,15,
 官网（客人预订）,多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）,manual-quote-form.740f0dfa,写死,地图上选的位置,名称,name,apps/web/src/lib/manual-quote-form.ts,101,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：预订页的表单规则里客人看到的固定文案（order-form-texts.ts）,order-form.messagingWechat,已走 key,微信,文字,ORDER_FORM_TEXTS,apps/web/src/lib/order-form-texts.ts,51,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：预订页的表单规则里客人看到的固定文案（order-form-texts.ts）,order-form.consent,已走 key,同意保存这次付款用的银行卡，用于服务后产生的费用（如超时等候）,文字,ORDER_FORM_TEXTS,apps/web/src/lib/order-form-texts.ts,52,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
@@ -1283,7 +1283,7 @@
 官网（客人预订）,多个页面共用：官网订单页各区块（order-sections-texts.ts）,order-sections.helpOrderNo,已走 key,联系时请提供订单号 {orderNo}。,说明,ORDER_SECTIONS_TEXTS,apps/web/src/pages/book/order-sections-texts.ts,394,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedApp.383753fe,写死,这个页面不能在合作网站里显示，请在新窗口打开。,正文,<p>,apps/web/src/pages/embed/EmbedApp.tsx,24,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedApp.769150f4,写死,在新窗口打开,链接,<NewTabLink>,apps/web/src/pages/embed/EmbedApp.tsx,26,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedBookPage.96e8de30,写死,法律文案,名称,label,apps/web/src/pages/embed/EmbedBookPage.tsx,44,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedBookPage.96e8de30,写死,法律文案,名称,label,apps/web/src/pages/embed/EmbedBookPage.tsx,46,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.title,已走 key,NOZOMI 用车预订,标题,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,35,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.loading,已走 key,正在读取预订内容…,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,36,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.seller,已走 key,本预订由 NOZOMI 提供并收款。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,37,
@@ -9828,9 +9828,9 @@
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.stay,已走 key,停留 {duration},文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.attributionGeonames,已走 key,城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license},文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.attributionOurairports,已走 key,机场数据来自 {ourairports}（ourairports.com），公有领域,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalTokushoho,已走 key,特定商取引法に基づく表記,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalCancellation,已走 key,キャンセルポリシー,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalPrivacy,已走 key,プライバシーポリシー,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalTokushoho,已走 key,特定商交易法标示,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalCancellation,已走 key,取消政策,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.legalPrivacy,已走 key,隐私政策,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.themeLabel,已走 key,切换主题,名称,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.themeSystem,已走 key,跟随系统,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,43,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）,guest-ui.themeLight,已走 key,亮色,文字,GUEST_UI_TEXTS,apps/web/src/lib/guest-ui-texts.ts,44,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面

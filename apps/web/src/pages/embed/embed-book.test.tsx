@@ -16,6 +16,7 @@ import { EmbedApp, isEmbedBookDocument } from "./EmbedApp.tsx";
 import { DRAFT_TIMEOUT } from "./EmbedBookPage.tsx";
 import { EMBED_FRAME } from "./EmbedFrame.tsx";
 import { EMBED_TEXTS } from "./embed-texts.ts";
+import { guestUiCopy } from "../../lib/guest-ui-texts.ts";
 import { PAGE_LANGUAGE } from "../../embed/widget-core.ts";
 
 const DRAFT = "D".repeat(43);
@@ -229,20 +230,25 @@ for (const target of ["/login", "/platform", "/platform/orders", "/tenant", "/bo
   });
 }
 
-test("嵌入页顶部（M9E-24）：卖方说明下面三份法律文案的链接，日文名称（三种语言都一样）、主站地址、新标签页打开", async () => {
-  for (const lang of ["ja", "zh", "en"]) {
+test("嵌入页顶部（M9E-24）：卖方说明下面三份法律文案的链接，名称按嵌入页语言（监工 2026-12-07）、主站地址、新标签页打开", async () => {
+  const names = {
+    ja: ["特定商取引法に基づく表記", "キャンセルポリシー", "プライバシーポリシー"],
+    zh: ["特定商交易法标示", "取消政策", "隐私政策"],
+    en: ["Legal notice (Specified Commercial Transactions Act)", "Cancellation policy", "Privacy policy"],
+  } as const;
+  for (const lang of ["ja", "zh", "en"] as const) {
     stubApiWith(() => apiError(404, "BOOKING_DRAFT_NOT_FOUND", "链接已过期"));
     open(url(`&lang=${lang}`));
-    const head = (await screen.findByText(EMBED_TEXTS[lang as "ja" | "zh" | "en"].seller)).closest("header") as HTMLElement;
+    const head = (await screen.findByText(EMBED_TEXTS[lang].seller)).closest("header") as HTMLElement;
     const list = within(head).getByRole("list", { name: "法律文案" });
-    assert.equal(list.getAttribute("lang"), "ja");
+    assert.equal(list.getAttribute("lang"), { ja: "ja", zh: "zh-Hans", en: "en" }[lang]);
     const links = within(list).getAllByRole("link");
     assert.deepEqual(
-      links.map((link) => [link.textContent?.replace("（在新标签页打开）", ""), link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]),
+      links.map((link) => [link.textContent?.replace(guestUiCopy("newTab", lang), ""), link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]),
       [
-        ["特定商取引法に基づく表記", "/legal/tokushoho", "_blank", "noopener"],
-        ["キャンセルポリシー", "/legal/cancellation", "_blank", "noopener"],
-        ["プライバシーポリシー", "/legal/privacy", "_blank", "noopener"],
+        [names[lang][0], "/legal/tokushoho", "_blank", "noopener"],
+        [names[lang][1], "/legal/cancellation", "_blank", "noopener"],
+        [names[lang][2], "/legal/privacy", "_blank", "noopener"],
       ],
       lang,
     );

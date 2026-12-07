@@ -184,7 +184,7 @@ export function LegalSettingsSection({ canManage }: { canManage: boolean }) {
               <span className="legal-links">
                 {LEGAL_PAGE_LINKS.map((page) => (
                   <NewTabLink key={page.path} to={page.path}>
-                    <span lang="ja">{page.title}</span>
+                    {page.title}
                   </NewTabLink>
                 ))}
               </span>
