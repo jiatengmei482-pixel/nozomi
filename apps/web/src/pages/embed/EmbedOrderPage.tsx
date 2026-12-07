@@ -24,7 +24,8 @@ import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { EMBED_BOOK_ORDER_PATH } from "../../embed/booking-protocol.ts";
 import { embedOrderFor, forgetEmbedOrder } from "../../embed/embed-order-store.ts";
 import { hasPaymentReturnParams, paymentReturnParams, takePaymentReturn } from "../../lib/payment-return.ts";
-import { GUEST_STATUS_BADGES, SITE_ORDER_PATH, siteOrderUrl, siteTokenFromHash } from "../../lib/site-display.ts";
+import { withSiteLang } from "../../lib/guest-lang.ts";
+import { SITE_ORDER_PATH, guestStatusBadge, siteOrderUrl, siteTokenFromHash } from "../../lib/site-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { type PaymentEmbedding, PaymentSection, TripSection } from "../book/OrderSections.tsx";
 import { EmbedHeader, EmbedRefusal } from "./EmbedBookPage.tsx";
@@ -178,7 +179,7 @@ export function EmbedOrderPage() {
           <p>{loaded.kind === "missing" ? t.orderMissing : t.orderFailed}</p>
           <p className="embed-book__actions">
             {loaded.kind === "failed" && <Button onClick={() => setRound((value) => value + 1)}>{t.retry}</Button>}
-            <NewTabLink to={SITE_ORDER_PATH}>{t.lookup}</NewTabLink>
+            <NewTabLink to={withSiteLang(SITE_ORDER_PATH, lang)}>{t.lookup}</NewTabLink>
           </p>
         </section>
       </>
@@ -188,7 +189,7 @@ export function EmbedOrderPage() {
   const { order, names } = loaded.envelope;
   const pending = order.status === "pending_payment";
   // 令牌只在新窗口的地址 # 后面（主站订单页的写法，ADR 0032）：# 后面不发给服务器、不进 Referer
-  const orderLink = token === null ? SITE_ORDER_PATH : siteOrderUrl(token);
+  const orderLink = withSiteLang(token === null ? SITE_ORDER_PATH : siteOrderUrl(token), lang);
   return (
     <>
       <EmbedHeader />
@@ -197,9 +198,7 @@ export function EmbedOrderPage() {
           <h2 id="embed-order-no" ref={heading} tabIndex={-1} className="embed-book__subtitle">
             {t.orderNo} {order.order_no}
           </h2>
-          <span lang="zh-CN">
-            <StatusBadge {...GUEST_STATUS_BADGES[order.status]} />
-          </span>
+          <StatusBadge {...guestStatusBadge(order.status, lang)} />
         </div>
         <div role="status">
           {pending && <Alert kind="info">{`${arrival?.placed === true ? `${t.orderPlaced} ` : ""}${t.orderPending}`}</Alert>}
@@ -209,9 +208,7 @@ export function EmbedOrderPage() {
       </section>
       {/* 付款就在这一页（M9E-19，业主验收意见 2026-11-16）：下单后直接显示付款表单，不用再点按钮、不开新窗口 */}
       {pending && token !== null && payments !== "failed" && (
-        <div lang="zh-CN">
-          <PaymentSection token={token} order={order} configPayments={payments} initial={arrival?.payment ?? null} returnFailed={returned?.redirectStatus === "failed"} onRefresh={() => setRound((value) => value + 1)} embedding={embedding} />
-        </div>
+        <PaymentSection token={token} order={order} configPayments={payments} initial={arrival?.payment ?? null} returnFailed={returned?.redirectStatus === "failed"} onRefresh={() => setRound((value) => value + 1)} embedding={embedding} />
       )}
       {pending && payments === "failed" && (
         <section className="embed-book__section" role="alert">
@@ -234,9 +231,7 @@ export function EmbedOrderPage() {
         )}
         <p className="embed-book__note">{t.manageNote}</p>
       </section>
-      <div lang="zh-CN">
-        <TripSection order={order} names={names} breakdown={loaded.envelope.price_breakdown ?? null} />
-      </div>
+      <TripSection order={order} names={names} breakdown={loaded.envelope.price_breakdown ?? null} />
     </>
   );
 }

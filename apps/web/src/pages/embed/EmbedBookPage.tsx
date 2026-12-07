@@ -17,7 +17,8 @@ import { useNavigate } from "react-router";
 import { ApiError } from "../../api/client.ts";
 import { type BookingDraft, getSiteBookingDraft, getSiteOrder } from "../../api/site.ts";
 import { LegalLinks } from "../../components/LegalLinks.tsx";
-import { GuestLangProvider } from "../../lib/guest-lang-context.tsx";
+import { withSiteLang } from "../../lib/guest-lang.ts";
+import { bookPageCopy } from "../book/new/book-page-texts.ts";
 import { NewTabLink } from "../../components/NewTabLink.tsx";
 import { type BookingErrorCode, type BookingStep, EMBED_BOOK_ORDER_PATH, mainSiteBookingUrl } from "../../embed/booking-protocol.ts";
 import { embedOrderFor, forgetEmbedOrder, rememberEmbedOrder } from "../../embed/embed-order-store.ts";
@@ -42,9 +43,7 @@ export function EmbedHeader({ children }: { children?: ReactNode }) {
       <h1 className="embed-book__title">{t.title}</h1>
       <p className="embed-book__seller">{t.seller}</p>
       {/* 三份法律文案（M9E-24）：主站的地址，新标签页打开；链接名按嵌入页语言（监工 2026-12-07） */}
-      <GuestLangProvider lang={lang}>
-        <LegalLinks newTab label="法律文案" />
-      </GuestLangProvider>
+      <LegalLinks newTab label={bookPageCopy("legalLabel", lang)} />
       {children}
     </header>
   );
@@ -52,8 +51,8 @@ export function EmbedHeader({ children }: { children?: ReactNode }) {
 
 /** 没被嵌、地址不完整：两种都不显示预订内容 */
 export function EmbedRefusal() {
-  const { inFrame, params, t } = useEmbedFrame();
-  const siteLink = mainSiteBookingUrl("", params.draft);
+  const { inFrame, params, t, lang } = useEmbedFrame();
+  const siteLink = withSiteLang(mainSiteBookingUrl("", params.draft), lang);
   if (!inFrame) {
     return (
       <section className="embed-book__section" role="status">
@@ -138,7 +137,7 @@ export function EmbedBookPage() {
     };
     return {
       title: t.title,
-      frame: (body) => <div lang="zh-CN">{body}</div>,
+      frame: (body) => body,
       mapsKey: () => null,
       // 草稿已经在上面读过了：直接交给四步，不再读第二次
       readDraft: () => Promise.resolve({ draft: saved, sourceMatches }),
@@ -154,7 +153,7 @@ export function EmbedBookPage() {
   }, [load, live, draft, send, t.title, params.ch, frame.viewport]);
 
   if (!inFrame || host === null) return <EmbedRefusal />;
-  const siteLink = mainSiteBookingUrl("", draft);
+  const siteLink = withSiteLang(mainSiteBookingUrl("", draft), frame.lang);
   return (
     <>
       <EmbedHeader />

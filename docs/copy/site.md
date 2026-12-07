@@ -4,7 +4,7 @@
 
 ## 页面
 
-- [预订页（/book）](#预订页book)（139 条）
+- [预订页（/book）](#预订页book)（10 条）
 - [订单页（查订单、管理订单）](#订单页查订单管理订单)（71 条）
 - [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（92 条）
 - [多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）](#多个页面共用官网报不出价时留下联系方式人工报价manual-quote-formts)（1 条）
@@ -15,13 +15,14 @@
 - [多个页面共用：官网报不出价时的「留下联系方式、人工报价」和「通过 What…（ManualQuote.tsx）](#多个页面共用官网报不出价时的留下联系方式人工报价和通过-whatmanualquotetsx)（1 条）
 - [多个页面共用：官网订单页的各个区块（OrderSections.tsx）](#多个页面共用官网订单页的各个区块ordersectionstsx)（3 条）
 - [多个页面共用：官网的地图选点（book-form-texts.ts）](#多个页面共用官网的地图选点book-form-textsts)（13 条）
+- [多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）](#多个页面共用预订页-book-四步主组件book-page-textsts)（129 条）
 - [多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）](#多个页面共用新预订页-book-四步里的各个小块book-parts-textsts)（67 条）
 - [多个页面共用：地址框（place-field-texts.ts）](#多个页面共用地址框place-field-textsts)（27 条）
 - [多个页面共用：官网订单页各区块（order-sections-texts.ts）](#多个页面共用官网订单页各区块order-sections-textsts)（191 条）
 
 ## 预订页（/book）
 
-文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`、`apps/web/src/pages/book/new/book-page-texts.ts`
+文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
@@ -35,135 +36,6 @@
 | `checkout.payTitle` | 已走 key | 付款 | 标题 | [checkout-texts.ts:31](../../apps/web/src/lib/checkout-texts.ts#L31) |
 | `checkout.back` | 已走 key | 上一步 | 文字 | [checkout-texts.ts:32](../../apps/web/src/lib/checkout-texts.ts#L32) |
 | `terminal-from-name.b735a89e` | 写死 | (\\d{1,2}\|\[一二三四五六七八九\]) | 文字 | [terminal-from-name.ts:12](../../apps/web/src/lib/terminal-from-name.ts#L12) |
-| `book-page.tripPickup` | 已走 key | 接机 | 文字 | [book-page-texts.ts:141](../../apps/web/src/pages/book/new/book-page-texts.ts#L141) |
-| `book-page.tripDropoff` | 已走 key | 送机 | 文字 | [book-page-texts.ts:142](../../apps/web/src/pages/book/new/book-page-texts.ts#L142) |
-| `book-page.tripPointToPoint` | 已走 key | 点对点 | 文字 | [book-page-texts.ts:143](../../apps/web/src/pages/book/new/book-page-texts.ts#L143) |
-| `book-page.pointPickup` | 已走 key | 上车地点 | 文字 | [book-page-texts.ts:144](../../apps/web/src/pages/book/new/book-page-texts.ts#L144) |
-| `book-page.pointDropoff` | 已走 key | 下车地点 | 文字 | [book-page-texts.ts:145](../../apps/web/src/pages/book/new/book-page-texts.ts#L145) |
-| `book-page.pointFrom` | 已走 key | 出发地 | 文字 | [book-page-texts.ts:146](../../apps/web/src/pages/book/new/book-page-texts.ts#L146) |
-| `book-page.pointTo` | 已走 key | 目的地 | 文字 | [book-page-texts.ts:147](../../apps/web/src/pages/book/new/book-page-texts.ts#L147) |
-| `book-page.linkCode` | 已走 key | 「{code}」 | 文字 | [book-page-texts.ts:148](../../apps/web/src/pages/book/new/book-page-texts.ts#L148) |
-| `book-page.listSeparator` | 已走 key | 、 | 文字 | [book-page-texts.ts:149](../../apps/web/src/pages/book/new/book-page-texts.ts#L149) |
-| `book-page.andSeparator` | 已走 key | 和 | 文字 | [book-page-texts.ts:150](../../apps/web/src/pages/book/new/book-page-texts.ts#L150) |
-| `book-page.linkMissing` | 已走 key | 链接里的地点{codes}没有找到，请在下面重新选择{which}。 | 文字 | [book-page-texts.ts:151](../../apps/web/src/pages/book/new/book-page-texts.ts#L151) |
-| `book-page.linkFailed` | 已走 key | 链接里的地点{codes}暂时无法读取，请稍后刷新页面，或在下面直接选择。 | 提示 | [book-page-texts.ts:152](../../apps/web/src/pages/book/new/book-page-texts.ts#L152) |
-| `book-page.errFromCharter` | 已走 key | 请从候选里选上车地点 | 文字 | [book-page-texts.ts:153](../../apps/web/src/pages/book/new/book-page-texts.ts#L153) |
-| `book-page.errFrom` | 已走 key | 请从候选里选出发地 | 文字 | [book-page-texts.ts:154](../../apps/web/src/pages/book/new/book-page-texts.ts#L154) |
-| `book-page.noOnlineQuote` | 已走 key | 这个地址暂时没有在线报价，请联系客服 | 文字 | [book-page-texts.ts:155](../../apps/web/src/pages/book/new/book-page-texts.ts#L155) |
-| `book-page.errToCharter` | 已走 key | 请选择下车地点 | 文字 | [book-page-texts.ts:156](../../apps/web/src/pages/book/new/book-page-texts.ts#L156) |
-| `book-page.errTo` | 已走 key | 请从候选里选目的地 | 文字 | [book-page-texts.ts:157](../../apps/web/src/pages/book/new/book-page-texts.ts#L157) |
-| `book-page.errPackageHours` | 已走 key | 请选择包车时长 | 文字 | [book-page-texts.ts:158](../../apps/web/src/pages/book/new/book-page-texts.ts#L158) |
-| `book-page.errWaypoints` | 已走 key | 请把经停点填完整 | 文字 | [book-page-texts.ts:159](../../apps/web/src/pages/book/new/book-page-texts.ts#L159) |
-| `book-page.errDate` | 已走 key | 请选择日期 | 文字 | [book-page-texts.ts:160](../../apps/web/src/pages/book/new/book-page-texts.ts#L160) |
-| `book-page.errTime` | 已走 key | 请选择时间 | 文字 | [book-page-texts.ts:161](../../apps/web/src/pages/book/new/book-page-texts.ts#L161) |
-| `book-page.supportPhone` | 已走 key | 客服电话： | 文字 | [book-page-texts.ts:162](../../apps/web/src/pages/book/new/book-page-texts.ts#L162) |
-| `book-page.actionReadCities` | 已走 key | 读取城市 | 文字 | [book-page-texts.ts:163](../../apps/web/src/pages/book/new/book-page-texts.ts#L163) |
-| `book-page.actionReadCharterHours` | 已走 key | 读取包车时长 | 文字 | [book-page-texts.ts:164](../../apps/web/src/pages/book/new/book-page-texts.ts#L164) |
-| `book-page.actionQuote` | 已走 key | 查询价格 | 文字 | [book-page-texts.ts:165](../../apps/web/src/pages/book/new/book-page-texts.ts#L165) |
-| `book-page.actionAddons` | 已走 key | 计算附加服务 | 文字 | [book-page-texts.ts:166](../../apps/web/src/pages/book/new/book-page-texts.ts#L166) |
-| `book-page.actionSubmitOrder` | 已走 key | 提交订单 | 文字 | [book-page-texts.ts:167](../../apps/web/src/pages/book/new/book-page-texts.ts#L167) |
-| `book-page.waypointNth` | 已走 key | 第 {n} 个经停点 | 文字 | [book-page-texts.ts:168](../../apps/web/src/pages/book/new/book-page-texts.ts#L168) |
-| `book-page.notesTooLong` | 已走 key | 备注最多 {max} 个字，请删短一些。 | 说明 | [book-page-texts.ts:169](../../apps/web/src/pages/book/new/book-page-texts.ts#L169) |
-| `book-page.notesFlightTooLong` | 已走 key | 航班号和备注加起来最多 {max} 个字，请删短一些。 | 说明 | [book-page-texts.ts:170](../../apps/web/src/pages/book/new/book-page-texts.ts#L170) |
-| `book-page.riderNameRequired` | 已走 key | 请填写乘车人姓名 | 提示 | [book-page-texts.ts:171](../../apps/web/src/pages/book/new/book-page-texts.ts#L171) |
-| `book-page.riderPhoneRequired` | 已走 key | 请填写乘车人的电话或 WhatsApp 号码，以 + 和国家码开头，如 +81 90-1234-5678 | 提示 | [book-page-texts.ts:172](../../apps/web/src/pages/book/new/book-page-texts.ts#L172) |
-| `book-page.fixFields` | 已走 key | 有几项没有填好，请看标红的地方。 | 文字 | [book-page-texts.ts:173](../../apps/web/src/pages/book/new/book-page-texts.ts#L173) |
-| `book-page.chooseVehicleFirst` | 已走 key | 请先选择车型。 | 文字 | [book-page-texts.ts:174](../../apps/web/src/pages/book/new/book-page-texts.ts#L174) |
-| `book-page.addonUnavailable` | 已走 key | 这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。 | 文字 | [book-page-texts.ts:175](../../apps/web/src/pages/book/new/book-page-texts.ts#L175) |
-| `book-page.stillPricing` | 已走 key | 价格还在计算，请稍等再点「去付款」。 | 文字 | [book-page-texts.ts:176](../../apps/web/src/pages/book/new/book-page-texts.ts#L176) |
-| `book-page.consentError` | 已走 key | 需要同意保存支付方式才能下单 | 提示 | [book-page-texts.ts:177](../../apps/web/src/pages/book/new/book-page-texts.ts#L177) |
-| `book-page.consentNotice` | 已走 key | 请先勾选同意保存银行卡，再点「去付款」。 | 文字 | [book-page-texts.ts:178](../../apps/web/src/pages/book/new/book-page-texts.ts#L178) |
-| `book-page.submitFailedRetrySafe` | 已走 key | {failure}再点一次「去付款」不会重复下单。 | 提示 | [book-page-texts.ts:179](../../apps/web/src/pages/book/new/book-page-texts.ts#L179) |
-| `book-page.loadingPage` | 已走 key | 正在打开预订页 | 文字 | [book-page-texts.ts:180](../../apps/web/src/pages/book/new/book-page-texts.ts#L180) |
-| `book-page.pageFailed` | 已走 key | 页面没有打开 | 提示 | [book-page-texts.ts:181](../../apps/web/src/pages/book/new/book-page-texts.ts#L181) |
-| `book-page.retry` | 已走 key | 重试 | 文字 | [book-page-texts.ts:182](../../apps/web/src/pages/book/new/book-page-texts.ts#L182) |
-| `book-page.notOpenTitle` | 已走 key | 暂未开放预订 | 标题 | [book-page-texts.ts:183](../../apps/web/src/pages/book/new/book-page-texts.ts#L183) |
-| `book-page.notOpenBody` | 已走 key | 官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。 | 文字 | [book-page-texts.ts:184](../../apps/web/src/pages/book/new/book-page-texts.ts#L184) |
-| `book-page.citiesFailed` | 已走 key | 城市列表加载失败，请刷新重试 | 提示 | [book-page-texts.ts:185](../../apps/web/src/pages/book/new/book-page-texts.ts#L185) |
-| `book-page.noCitiesTitle` | 已走 key | 暂时没有可预订的城市 | 标题 | [book-page-texts.ts:186](../../apps/web/src/pages/book/new/book-page-texts.ts#L186) |
-| `book-page.noCitiesBody` | 已走 key | 现在还没有可以在线预订用车的城市，请稍后再来。 | 文字 | [book-page-texts.ts:187](../../apps/web/src/pages/book/new/book-page-texts.ts#L187) |
-| `book-page.timeArrival` | 已走 key | 航班落地时间（当地） | 文字 | [book-page-texts.ts:188](../../apps/web/src/pages/book/new/book-page-texts.ts#L188) |
-| `book-page.timeCharter` | 已走 key | 上车时间（当地） | 文字 | [book-page-texts.ts:189](../../apps/web/src/pages/book/new/book-page-texts.ts#L189) |
-| `book-page.timeTransfer` | 已走 key | 用车时间（当地） | 文字 | [book-page-texts.ts:190](../../apps/web/src/pages/book/new/book-page-texts.ts#L190) |
-| `book-page.charterItineraryHours` | 已走 key | 包车 {hours} 小时（按行程） | 文字 | [book-page-texts.ts:191](../../apps/web/src/pages/book/new/book-page-texts.ts#L191) |
-| `book-page.charterItinerary` | 已走 key | 包车（按行程） | 文字 | [book-page-texts.ts:192](../../apps/web/src/pages/book/new/book-page-texts.ts#L192) |
-| `book-page.charterHours` | 已走 key | 包车 {hours} 小时 | 文字 | [book-page-texts.ts:193](../../apps/web/src/pages/book/new/book-page-texts.ts#L193) |
-| `book-page.charter` | 已走 key | 包车 | 文字 | [book-page-texts.ts:194](../../apps/web/src/pages/book/new/book-page-texts.ts#L194) |
-| `book-page.whenLanding` | 已走 key | {time} 落地 | 文字 | [book-page-texts.ts:195](../../apps/web/src/pages/book/new/book-page-texts.ts#L195) |
-| `book-page.stepsLabel` | 已走 key | 预订步骤 | 名称 | [book-page-texts.ts:196](../../apps/web/src/pages/book/new/book-page-texts.ts#L196) |
-| `book-page.stepDone` | 已走 key | 第 {number} 步：{name}（已完成，回到这一步） | 文字 | [book-page-texts.ts:197](../../apps/web/src/pages/book/new/book-page-texts.ts#L197) |
-| `book-page.stepCurrent` | 已走 key | 第 {number} 步：{name}（当前） | 文字 | [book-page-texts.ts:198](../../apps/web/src/pages/book/new/book-page-texts.ts#L198) |
-| `book-page.stepTodo` | 已走 key | 第 {number} 步：{name} | 文字 | [book-page-texts.ts:199](../../apps/web/src/pages/book/new/book-page-texts.ts#L199) |
-| `book-page.tripTitle` | 已走 key | 您的行程 | 标题 | [book-page-texts.ts:200](../../apps/web/src/pages/book/new/book-page-texts.ts#L200) |
-| `book-page.tripType` | 已走 key | 用车类型 | 文字 | [book-page-texts.ts:201](../../apps/web/src/pages/book/new/book-page-texts.ts#L201) |
-| `book-page.dropoffHint` | 已走 key | 包车结束时在哪里下车，价格按上车和下车地点算。 | 说明 | [book-page-texts.ts:202](../../apps/web/src/pages/book/new/book-page-texts.ts#L202) |
-| `book-page.legacyDropoffInfo` | 已走 key | 请选择下车地点，包车现在按上车和下车地点报价。 | 文字 | [book-page-texts.ts:203](../../apps/web/src/pages/book/new/book-page-texts.ts#L203) |
-| `book-page.noPackages` | 已走 key | 这段行程的包车还没有可以在线预订的套餐，请联系客服 | 文字 | [book-page-texts.ts:204](../../apps/web/src/pages/book/new/book-page-texts.ts#L204) |
-| `book-page.packageHours` | 已走 key | 包车时长 | 文字 | [book-page-texts.ts:205](../../apps/web/src/pages/book/new/book-page-texts.ts#L205) |
-| `book-page.manualHoursPlaceholder` | 已走 key | 请选择大概的时长 | 文字 | [book-page-texts.ts:206](../../apps/web/src/pages/book/new/book-page-texts.ts#L206) |
-| `book-page.hoursOption` | 已走 key | {hours} 小时 | 文字 | [book-page-texts.ts:207](../../apps/web/src/pages/book/new/book-page-texts.ts#L207) |
-| `book-page.manualHoursHint` | 已走 key | 没有在线报价时，选一个大概的时长，客服报价时会和您确认 | 说明 | [book-page-texts.ts:208](../../apps/web/src/pages/book/new/book-page-texts.ts#L208) |
-| `book-page.itineraryAutoTitle` | 已走 key | 包车时长：按行程自动选套餐 | 标题 | [book-page-texts.ts:209](../../apps/web/src/pages/book/new/book-page-texts.ts#L209) |
-| `book-page.itineraryAutoBody` | 已走 key | 有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。 | 文字 | [book-page-texts.ts:210](../../apps/web/src/pages/book/new/book-page-texts.ts#L210) |
-| `book-page.upgradeHint` | 已走 key | 想多留些时间可以选更长的套餐；不能选比预计用时短的 | 说明 | [book-page-texts.ts:211](../../apps/web/src/pages/book/new/book-page-texts.ts#L211) |
-| `book-page.packagesFailed` | 已走 key | 包车时长加载失败，请刷新重试 | 提示 | [book-page-texts.ts:212](../../apps/web/src/pages/book/new/book-page-texts.ts#L212) |
-| `book-page.pickEndsFirst` | 已走 key | 先选上车、下车地点 | 文字 | [book-page-texts.ts:213](../../apps/web/src/pages/book/new/book-page-texts.ts#L213) |
-| `book-page.chooseHours` | 已走 key | 请选择时长 | 文字 | [book-page-texts.ts:214](../../apps/web/src/pages/book/new/book-page-texts.ts#L214) |
-| `book-page.loadingShort` | 已走 key | 正在读取 | 文字 | [book-page-texts.ts:215](../../apps/web/src/pages/book/new/book-page-texts.ts#L215) |
-| `book-page.overageHint` | 已走 key | 超出套餐的时长和公里服务后按实际收取 | 说明 | [book-page-texts.ts:216](../../apps/web/src/pages/book/new/book-page-texts.ts#L216) |
-| `book-page.dateLabel` | 已走 key | 日期（当地） | 名称 | [book-page-texts.ts:217](../../apps/web/src/pages/book/new/book-page-texts.ts#L217) |
-| `book-page.localTimeHint` | 已走 key | {city}的当地时间 | 说明 | [book-page-texts.ts:218](../../apps/web/src/pages/book/new/book-page-texts.ts#L218) |
-| `book-page.nextVehicles` | 已走 key | 下一步：选择车型 | 文字 | [book-page-texts.ts:219](../../apps/web/src/pages/book/new/book-page-texts.ts#L219) |
-| `book-page.changeToHours` | 已走 key | 改选 {hours} 小时 | 文字 | [book-page-texts.ts:220](../../apps/web/src/pages/book/new/book-page-texts.ts#L220) |
-| `book-page.vehiclesEmptyCharter` | 已走 key | 选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。 | 空状态 | [book-page-texts.ts:221](../../apps/web/src/pages/book/new/book-page-texts.ts#L221) |
-| `book-page.vehiclesEmpty` | 已走 key | 填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。 | 空状态 | [book-page-texts.ts:222](../../apps/web/src/pages/book/new/book-page-texts.ts#L222) |
-| `book-page.quoting` | 已走 key | 正在查询价格 | 文字 | [book-page-texts.ts:223](../../apps/web/src/pages/book/new/book-page-texts.ts#L223) |
-| `book-page.noOnlineTitle` | 已走 key | 没有在线报价 | 标题 | [book-page-texts.ts:224](../../apps/web/src/pages/book/new/book-page-texts.ts#L224) |
-| `book-page.quoteFailedTitle` | 已走 key | 价格查询失败，请重试 | 标题 | [book-page-texts.ts:225](../../apps/web/src/pages/book/new/book-page-texts.ts#L225) |
-| `book-page.noVehicles` | 已走 key | 没有可预订的车 | 文字 | [book-page-texts.ts:226](../../apps/web/src/pages/book/new/book-page-texts.ts#L226) |
-| `book-page.vehiclesNote` | 已走 key | 按价格从低到高 · 座位不足的已隐藏。报价 30 分钟内有效（到当地时间 {time}），过了请重新查询。 | 说明 | [book-page-texts.ts:227](../../apps/web/src/pages/book/new/book-page-texts.ts#L227) |
-| `book-page.scheduleTitle` | 已走 key | 行程时间表 | 标题 | [book-page-texts.ts:228](../../apps/web/src/pages/book/new/book-page-texts.ts#L228) |
-| `book-page.vehiclesTitle` | 已走 key | 选择车型 | 标题 | [book-page-texts.ts:229](../../apps/web/src/pages/book/new/book-page-texts.ts#L229) |
-| `book-page.back` | 已走 key | 上一步 | 文字 | [book-page-texts.ts:230](../../apps/web/src/pages/book/new/book-page-texts.ts#L230) |
-| `book-page.nextContact` | 已走 key | 下一步：填写乘客信息 | 文字 | [book-page-texts.ts:231](../../apps/web/src/pages/book/new/book-page-texts.ts#L231) |
-| `book-page.flightNo` | 已走 key | 航班号 | 文字 | [book-page-texts.ts:232](../../apps/web/src/pages/book/new/book-page-texts.ts#L232) |
-| `book-page.signNameOptional` | 已走 key | 举牌姓名（选填） | 文字 | [book-page-texts.ts:233](../../apps/web/src/pages/book/new/book-page-texts.ts#L233) |
-| `book-page.signNameHint` | 已走 key | 司机在到达口举的牌子上写的名字，如 ZHANG SAN | 说明 | [book-page-texts.ts:234](../../apps/web/src/pages/book/new/book-page-texts.ts#L234) |
-| `book-page.nextReview` | 已走 key | 下一步：核对订单 | 文字 | [book-page-texts.ts:235](../../apps/web/src/pages/book/new/book-page-texts.ts#L235) |
-| `book-page.waypoints` | 已走 key | 经停点 | 文字 | [book-page-texts.ts:236](../../apps/web/src/pages/book/new/book-page-texts.ts#L236) |
-| `book-page.stopLine` | 已走 key | {number} {name}（停留 {stay}） | 文字 | [book-page-texts.ts:237](../../apps/web/src/pages/book/new/book-page-texts.ts#L237) |
-| `book-page.stopLineDeadline` | 已走 key | {number} {name}（停留 {stay}，{deadline}） | 文字 | [book-page-texts.ts:238](../../apps/web/src/pages/book/new/book-page-texts.ts#L238) |
-| `book-page.durationLabel` | 已走 key | 行程时长 | 名称 | [book-page-texts.ts:239](../../apps/web/src/pages/book/new/book-page-texts.ts#L239) |
-| `book-page.whenArrivalLabel` | 已走 key | 航班落地（当地时间） | 名称 | [book-page-texts.ts:240](../../apps/web/src/pages/book/new/book-page-texts.ts#L240) |
-| `book-page.whenLabel` | 已走 key | 用车时间（当地时间） | 名称 | [book-page-texts.ts:241](../../apps/web/src/pages/book/new/book-page-texts.ts#L241) |
-| `book-page.travellersLabel` | 已走 key | 乘客 / 行李 | 名称 | [book-page-texts.ts:242](../../apps/web/src/pages/book/new/book-page-texts.ts#L242) |
-| `book-page.booker` | 已走 key | 预订人 | 文字 | [book-page-texts.ts:243](../../apps/web/src/pages/book/new/book-page-texts.ts#L243) |
-| `book-page.rider` | 已走 key | 乘车人 | 文字 | [book-page-texts.ts:244](../../apps/web/src/pages/book/new/book-page-texts.ts#L244) |
-| `book-page.email` | 已走 key | 邮箱 | 文字 | [book-page-texts.ts:245](../../apps/web/src/pages/book/new/book-page-texts.ts#L245) |
-| `book-page.phone` | 已走 key | 手机号 | 文字 | [book-page-texts.ts:246](../../apps/web/src/pages/book/new/book-page-texts.ts#L246) |
-| `book-page.flightKind` | 已走 key | 航班类型 | 文字 | [book-page-texts.ts:247](../../apps/web/src/pages/book/new/book-page-texts.ts#L247) |
-| `book-page.freeWait` | 已走 key | 免费等待 | 文字 | [book-page-texts.ts:248](../../apps/web/src/pages/book/new/book-page-texts.ts#L248) |
-| `book-page.freeWaitUnlimited` | 已走 key | 不限时 | 文字 | [book-page-texts.ts:249](../../apps/web/src/pages/book/new/book-page-texts.ts#L249) |
-| `book-page.freeWaitMinutes` | 已走 key | 航班落地后 {minutes} 分钟 | 文字 | [book-page-texts.ts:250](../../apps/web/src/pages/book/new/book-page-texts.ts#L250) |
-| `book-page.riderPhone` | 已走 key | 乘车人电话 / WhatsApp | 文字 | [book-page-texts.ts:251](../../apps/web/src/pages/book/new/book-page-texts.ts#L251) |
-| `book-page.signName` | 已走 key | 举牌姓名 | 名称 | [book-page-texts.ts:252](../../apps/web/src/pages/book/new/book-page-texts.ts#L252) |
-| `book-page.notes` | 已走 key | 给司机的备注 | 说明 | [book-page-texts.ts:253](../../apps/web/src/pages/book/new/book-page-texts.ts#L253) |
-| `book-page.vehiclePriceTitle` | 已走 key | 车型和价格 | 标题 | [book-page-texts.ts:254](../../apps/web/src/pages/book/new/book-page-texts.ts#L254) |
-| `book-page.recalculating` | 已走 key | 正在重新计算… | 文字 | [book-page-texts.ts:255](../../apps/web/src/pages/book/new/book-page-texts.ts#L255) |
-| `book-page.summaryHint` | 已走 key | 每确认一步，这里会加上那一步的内容。 | 说明 | [book-page-texts.ts:256](../../apps/web/src/pages/book/new/book-page-texts.ts#L256) |
-| `book-page.summaryTrip` | 已走 key | 行程 | 说明 | [book-page-texts.ts:257](../../apps/web/src/pages/book/new/book-page-texts.ts#L257) |
-| `book-page.summaryPassenger` | 已走 key | 乘客信息 | 说明 | [book-page-texts.ts:258](../../apps/web/src/pages/book/new/book-page-texts.ts#L258) |
-| `book-page.edit` | 已走 key | 修改 | 文字 | [book-page-texts.ts:259](../../apps/web/src/pages/book/new/book-page-texts.ts#L259) |
-| `book-page.editTrip` | 已走 key | 修改行程 | 文字 | [book-page-texts.ts:260](../../apps/web/src/pages/book/new/book-page-texts.ts#L260) |
-| `book-page.editVehicle` | 已走 key | 修改车型和价格 | 文字 | [book-page-texts.ts:261](../../apps/web/src/pages/book/new/book-page-texts.ts#L261) |
-| `book-page.editPassenger` | 已走 key | 修改乘客信息 | 文字 | [book-page-texts.ts:262](../../apps/web/src/pages/book/new/book-page-texts.ts#L262) |
-| `book-page.reviewTitle` | 已走 key | 核对订单 | 标题 | [book-page-texts.ts:263](../../apps/web/src/pages/book/new/book-page-texts.ts#L263) |
-| `book-page.reviewRequoting` | 已走 key | 正在重新查询价格… | 文字 | [book-page-texts.ts:264](../../apps/web/src/pages/book/new/book-page-texts.ts#L264) |
-| `book-page.reviewNoQuote` | 已走 key | 选的车型现在无法在线报价，请点「修改」重新选择车型。 | 文字 | [book-page-texts.ts:265](../../apps/web/src/pages/book/new/book-page-texts.ts#L265) |
-| `book-page.legalLabel` | 已走 key | 法律文案 | 名称 | [book-page-texts.ts:266](../../apps/web/src/pages/book/new/book-page-texts.ts#L266) |
-| `book-page.summaryTitle` | 已走 key | 行程摘要 | 标题 | [book-page-texts.ts:267](../../apps/web/src/pages/book/new/book-page-texts.ts#L267) |
-| `book-page.summaryNothing` | 已走 key | 还没有确认的内容 | 说明 | [book-page-texts.ts:268](../../apps/web/src/pages/book/new/book-page-texts.ts#L268) |
-| `book-page.labelWithColon` | 已走 key | {label}： | 名称 | [book-page-texts.ts:269](../../apps/web/src/pages/book/new/book-page-texts.ts#L269) |
 
 ## 订单页（查订单、管理订单）
 
@@ -1108,6 +980,144 @@
 | `book-form.trap` | 已走 key | 网站（请留空） | 文字 | [book-form-texts.ts:38](../../apps/web/src/pages/book/book-form-texts.ts#L38) |
 | `book-form.submitting` | 已走 key | 正在提交 | 文字 | [book-form-texts.ts:39](../../apps/web/src/pages/book/book-form-texts.ts#L39) |
 | `book-form.submit` | 已走 key | 提交 | 按钮 | [book-form-texts.ts:40](../../apps/web/src/pages/book/book-form-texts.ts#L40) |
+
+## 多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）
+
+用在：官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+
+文件：`apps/web/src/pages/book/new/book-page-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `book-page.tripPickup` | 已走 key | 接机 | 文字 | [book-page-texts.ts:141](../../apps/web/src/pages/book/new/book-page-texts.ts#L141) |
+| `book-page.tripDropoff` | 已走 key | 送机 | 文字 | [book-page-texts.ts:142](../../apps/web/src/pages/book/new/book-page-texts.ts#L142) |
+| `book-page.tripPointToPoint` | 已走 key | 点对点 | 文字 | [book-page-texts.ts:143](../../apps/web/src/pages/book/new/book-page-texts.ts#L143) |
+| `book-page.pointPickup` | 已走 key | 上车地点 | 文字 | [book-page-texts.ts:144](../../apps/web/src/pages/book/new/book-page-texts.ts#L144) |
+| `book-page.pointDropoff` | 已走 key | 下车地点 | 文字 | [book-page-texts.ts:145](../../apps/web/src/pages/book/new/book-page-texts.ts#L145) |
+| `book-page.pointFrom` | 已走 key | 出发地 | 文字 | [book-page-texts.ts:146](../../apps/web/src/pages/book/new/book-page-texts.ts#L146) |
+| `book-page.pointTo` | 已走 key | 目的地 | 文字 | [book-page-texts.ts:147](../../apps/web/src/pages/book/new/book-page-texts.ts#L147) |
+| `book-page.linkCode` | 已走 key | 「{code}」 | 文字 | [book-page-texts.ts:148](../../apps/web/src/pages/book/new/book-page-texts.ts#L148) |
+| `book-page.listSeparator` | 已走 key | 、 | 文字 | [book-page-texts.ts:149](../../apps/web/src/pages/book/new/book-page-texts.ts#L149) |
+| `book-page.andSeparator` | 已走 key | 和 | 文字 | [book-page-texts.ts:150](../../apps/web/src/pages/book/new/book-page-texts.ts#L150) |
+| `book-page.linkMissing` | 已走 key | 链接里的地点{codes}没有找到，请在下面重新选择{which}。 | 文字 | [book-page-texts.ts:151](../../apps/web/src/pages/book/new/book-page-texts.ts#L151) |
+| `book-page.linkFailed` | 已走 key | 链接里的地点{codes}暂时无法读取，请稍后刷新页面，或在下面直接选择。 | 提示 | [book-page-texts.ts:152](../../apps/web/src/pages/book/new/book-page-texts.ts#L152) |
+| `book-page.errFromCharter` | 已走 key | 请从候选里选上车地点 | 文字 | [book-page-texts.ts:153](../../apps/web/src/pages/book/new/book-page-texts.ts#L153) |
+| `book-page.errFrom` | 已走 key | 请从候选里选出发地 | 文字 | [book-page-texts.ts:154](../../apps/web/src/pages/book/new/book-page-texts.ts#L154) |
+| `book-page.noOnlineQuote` | 已走 key | 这个地址暂时没有在线报价，请联系客服 | 文字 | [book-page-texts.ts:155](../../apps/web/src/pages/book/new/book-page-texts.ts#L155) |
+| `book-page.errToCharter` | 已走 key | 请选择下车地点 | 文字 | [book-page-texts.ts:156](../../apps/web/src/pages/book/new/book-page-texts.ts#L156) |
+| `book-page.errTo` | 已走 key | 请从候选里选目的地 | 文字 | [book-page-texts.ts:157](../../apps/web/src/pages/book/new/book-page-texts.ts#L157) |
+| `book-page.errPackageHours` | 已走 key | 请选择包车时长 | 文字 | [book-page-texts.ts:158](../../apps/web/src/pages/book/new/book-page-texts.ts#L158) |
+| `book-page.errWaypoints` | 已走 key | 请把经停点填完整 | 文字 | [book-page-texts.ts:159](../../apps/web/src/pages/book/new/book-page-texts.ts#L159) |
+| `book-page.errDate` | 已走 key | 请选择日期 | 文字 | [book-page-texts.ts:160](../../apps/web/src/pages/book/new/book-page-texts.ts#L160) |
+| `book-page.errTime` | 已走 key | 请选择时间 | 文字 | [book-page-texts.ts:161](../../apps/web/src/pages/book/new/book-page-texts.ts#L161) |
+| `book-page.supportPhone` | 已走 key | 客服电话： | 文字 | [book-page-texts.ts:162](../../apps/web/src/pages/book/new/book-page-texts.ts#L162) |
+| `book-page.actionReadCities` | 已走 key | 读取城市 | 文字 | [book-page-texts.ts:163](../../apps/web/src/pages/book/new/book-page-texts.ts#L163) |
+| `book-page.actionReadCharterHours` | 已走 key | 读取包车时长 | 文字 | [book-page-texts.ts:164](../../apps/web/src/pages/book/new/book-page-texts.ts#L164) |
+| `book-page.actionQuote` | 已走 key | 查询价格 | 文字 | [book-page-texts.ts:165](../../apps/web/src/pages/book/new/book-page-texts.ts#L165) |
+| `book-page.actionAddons` | 已走 key | 计算附加服务 | 文字 | [book-page-texts.ts:166](../../apps/web/src/pages/book/new/book-page-texts.ts#L166) |
+| `book-page.actionSubmitOrder` | 已走 key | 提交订单 | 文字 | [book-page-texts.ts:167](../../apps/web/src/pages/book/new/book-page-texts.ts#L167) |
+| `book-page.waypointNth` | 已走 key | 第 {n} 个经停点 | 文字 | [book-page-texts.ts:168](../../apps/web/src/pages/book/new/book-page-texts.ts#L168) |
+| `book-page.notesTooLong` | 已走 key | 备注最多 {max} 个字，请删短一些。 | 说明 | [book-page-texts.ts:169](../../apps/web/src/pages/book/new/book-page-texts.ts#L169) |
+| `book-page.notesFlightTooLong` | 已走 key | 航班号和备注加起来最多 {max} 个字，请删短一些。 | 说明 | [book-page-texts.ts:170](../../apps/web/src/pages/book/new/book-page-texts.ts#L170) |
+| `book-page.riderNameRequired` | 已走 key | 请填写乘车人姓名 | 提示 | [book-page-texts.ts:171](../../apps/web/src/pages/book/new/book-page-texts.ts#L171) |
+| `book-page.riderPhoneRequired` | 已走 key | 请填写乘车人的电话或 WhatsApp 号码，以 + 和国家码开头，如 +81 90-1234-5678 | 提示 | [book-page-texts.ts:172](../../apps/web/src/pages/book/new/book-page-texts.ts#L172) |
+| `book-page.fixFields` | 已走 key | 有几项没有填好，请看标红的地方。 | 文字 | [book-page-texts.ts:173](../../apps/web/src/pages/book/new/book-page-texts.ts#L173) |
+| `book-page.chooseVehicleFirst` | 已走 key | 请先选择车型。 | 文字 | [book-page-texts.ts:174](../../apps/web/src/pages/book/new/book-page-texts.ts#L174) |
+| `book-page.addonUnavailable` | 已走 key | 这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。 | 文字 | [book-page-texts.ts:175](../../apps/web/src/pages/book/new/book-page-texts.ts#L175) |
+| `book-page.stillPricing` | 已走 key | 价格还在计算，请稍等再点「去付款」。 | 文字 | [book-page-texts.ts:176](../../apps/web/src/pages/book/new/book-page-texts.ts#L176) |
+| `book-page.consentError` | 已走 key | 需要同意保存支付方式才能下单 | 提示 | [book-page-texts.ts:177](../../apps/web/src/pages/book/new/book-page-texts.ts#L177) |
+| `book-page.consentNotice` | 已走 key | 请先勾选同意保存银行卡，再点「去付款」。 | 文字 | [book-page-texts.ts:178](../../apps/web/src/pages/book/new/book-page-texts.ts#L178) |
+| `book-page.submitFailedRetrySafe` | 已走 key | {failure}再点一次「去付款」不会重复下单。 | 提示 | [book-page-texts.ts:179](../../apps/web/src/pages/book/new/book-page-texts.ts#L179) |
+| `book-page.loadingPage` | 已走 key | 正在打开预订页 | 文字 | [book-page-texts.ts:180](../../apps/web/src/pages/book/new/book-page-texts.ts#L180) |
+| `book-page.pageFailed` | 已走 key | 页面没有打开 | 提示 | [book-page-texts.ts:181](../../apps/web/src/pages/book/new/book-page-texts.ts#L181) |
+| `book-page.retry` | 已走 key | 重试 | 文字 | [book-page-texts.ts:182](../../apps/web/src/pages/book/new/book-page-texts.ts#L182) |
+| `book-page.notOpenTitle` | 已走 key | 暂未开放预订 | 标题 | [book-page-texts.ts:183](../../apps/web/src/pages/book/new/book-page-texts.ts#L183) |
+| `book-page.notOpenBody` | 已走 key | 官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。 | 文字 | [book-page-texts.ts:184](../../apps/web/src/pages/book/new/book-page-texts.ts#L184) |
+| `book-page.citiesFailed` | 已走 key | 城市列表加载失败，请刷新重试 | 提示 | [book-page-texts.ts:185](../../apps/web/src/pages/book/new/book-page-texts.ts#L185) |
+| `book-page.noCitiesTitle` | 已走 key | 暂时没有可预订的城市 | 标题 | [book-page-texts.ts:186](../../apps/web/src/pages/book/new/book-page-texts.ts#L186) |
+| `book-page.noCitiesBody` | 已走 key | 现在还没有可以在线预订用车的城市，请稍后再来。 | 文字 | [book-page-texts.ts:187](../../apps/web/src/pages/book/new/book-page-texts.ts#L187) |
+| `book-page.timeArrival` | 已走 key | 航班落地时间（当地） | 文字 | [book-page-texts.ts:188](../../apps/web/src/pages/book/new/book-page-texts.ts#L188) |
+| `book-page.timeCharter` | 已走 key | 上车时间（当地） | 文字 | [book-page-texts.ts:189](../../apps/web/src/pages/book/new/book-page-texts.ts#L189) |
+| `book-page.timeTransfer` | 已走 key | 用车时间（当地） | 文字 | [book-page-texts.ts:190](../../apps/web/src/pages/book/new/book-page-texts.ts#L190) |
+| `book-page.charterItineraryHours` | 已走 key | 包车 {hours} 小时（按行程） | 文字 | [book-page-texts.ts:191](../../apps/web/src/pages/book/new/book-page-texts.ts#L191) |
+| `book-page.charterItinerary` | 已走 key | 包车（按行程） | 文字 | [book-page-texts.ts:192](../../apps/web/src/pages/book/new/book-page-texts.ts#L192) |
+| `book-page.charterHours` | 已走 key | 包车 {hours} 小时 | 文字 | [book-page-texts.ts:193](../../apps/web/src/pages/book/new/book-page-texts.ts#L193) |
+| `book-page.charter` | 已走 key | 包车 | 文字 | [book-page-texts.ts:194](../../apps/web/src/pages/book/new/book-page-texts.ts#L194) |
+| `book-page.whenLanding` | 已走 key | {time} 落地 | 文字 | [book-page-texts.ts:195](../../apps/web/src/pages/book/new/book-page-texts.ts#L195) |
+| `book-page.stepsLabel` | 已走 key | 预订步骤 | 名称 | [book-page-texts.ts:196](../../apps/web/src/pages/book/new/book-page-texts.ts#L196) |
+| `book-page.stepDone` | 已走 key | 第 {number} 步：{name}（已完成，回到这一步） | 文字 | [book-page-texts.ts:197](../../apps/web/src/pages/book/new/book-page-texts.ts#L197) |
+| `book-page.stepCurrent` | 已走 key | 第 {number} 步：{name}（当前） | 文字 | [book-page-texts.ts:198](../../apps/web/src/pages/book/new/book-page-texts.ts#L198) |
+| `book-page.stepTodo` | 已走 key | 第 {number} 步：{name} | 文字 | [book-page-texts.ts:199](../../apps/web/src/pages/book/new/book-page-texts.ts#L199) |
+| `book-page.tripTitle` | 已走 key | 您的行程 | 标题 | [book-page-texts.ts:200](../../apps/web/src/pages/book/new/book-page-texts.ts#L200) |
+| `book-page.tripType` | 已走 key | 用车类型 | 文字 | [book-page-texts.ts:201](../../apps/web/src/pages/book/new/book-page-texts.ts#L201) |
+| `book-page.dropoffHint` | 已走 key | 包车结束时在哪里下车，价格按上车和下车地点算。 | 说明 | [book-page-texts.ts:202](../../apps/web/src/pages/book/new/book-page-texts.ts#L202) |
+| `book-page.legacyDropoffInfo` | 已走 key | 请选择下车地点，包车现在按上车和下车地点报价。 | 文字 | [book-page-texts.ts:203](../../apps/web/src/pages/book/new/book-page-texts.ts#L203) |
+| `book-page.noPackages` | 已走 key | 这段行程的包车还没有可以在线预订的套餐，请联系客服 | 文字 | [book-page-texts.ts:204](../../apps/web/src/pages/book/new/book-page-texts.ts#L204) |
+| `book-page.packageHours` | 已走 key | 包车时长 | 文字 | [book-page-texts.ts:205](../../apps/web/src/pages/book/new/book-page-texts.ts#L205) |
+| `book-page.manualHoursPlaceholder` | 已走 key | 请选择大概的时长 | 文字 | [book-page-texts.ts:206](../../apps/web/src/pages/book/new/book-page-texts.ts#L206) |
+| `book-page.hoursOption` | 已走 key | {hours} 小时 | 文字 | [book-page-texts.ts:207](../../apps/web/src/pages/book/new/book-page-texts.ts#L207) |
+| `book-page.manualHoursHint` | 已走 key | 没有在线报价时，选一个大概的时长，客服报价时会和您确认 | 说明 | [book-page-texts.ts:208](../../apps/web/src/pages/book/new/book-page-texts.ts#L208) |
+| `book-page.itineraryAutoTitle` | 已走 key | 包车时长：按行程自动选套餐 | 标题 | [book-page-texts.ts:209](../../apps/web/src/pages/book/new/book-page-texts.ts#L209) |
+| `book-page.itineraryAutoBody` | 已走 key | 有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。 | 文字 | [book-page-texts.ts:210](../../apps/web/src/pages/book/new/book-page-texts.ts#L210) |
+| `book-page.upgradeHint` | 已走 key | 想多留些时间可以选更长的套餐；不能选比预计用时短的 | 说明 | [book-page-texts.ts:211](../../apps/web/src/pages/book/new/book-page-texts.ts#L211) |
+| `book-page.packagesFailed` | 已走 key | 包车时长加载失败，请刷新重试 | 提示 | [book-page-texts.ts:212](../../apps/web/src/pages/book/new/book-page-texts.ts#L212) |
+| `book-page.pickEndsFirst` | 已走 key | 先选上车、下车地点 | 文字 | [book-page-texts.ts:213](../../apps/web/src/pages/book/new/book-page-texts.ts#L213) |
+| `book-page.chooseHours` | 已走 key | 请选择时长 | 文字 | [book-page-texts.ts:214](../../apps/web/src/pages/book/new/book-page-texts.ts#L214) |
+| `book-page.loadingShort` | 已走 key | 正在读取 | 文字 | [book-page-texts.ts:215](../../apps/web/src/pages/book/new/book-page-texts.ts#L215) |
+| `book-page.overageHint` | 已走 key | 超出套餐的时长和公里服务后按实际收取 | 说明 | [book-page-texts.ts:216](../../apps/web/src/pages/book/new/book-page-texts.ts#L216) |
+| `book-page.dateLabel` | 已走 key | 日期（当地） | 名称 | [book-page-texts.ts:217](../../apps/web/src/pages/book/new/book-page-texts.ts#L217) |
+| `book-page.localTimeHint` | 已走 key | {city}的当地时间 | 说明 | [book-page-texts.ts:218](../../apps/web/src/pages/book/new/book-page-texts.ts#L218) |
+| `book-page.nextVehicles` | 已走 key | 下一步：选择车型 | 文字 | [book-page-texts.ts:219](../../apps/web/src/pages/book/new/book-page-texts.ts#L219) |
+| `book-page.changeToHours` | 已走 key | 改选 {hours} 小时 | 文字 | [book-page-texts.ts:220](../../apps/web/src/pages/book/new/book-page-texts.ts#L220) |
+| `book-page.vehiclesEmptyCharter` | 已走 key | 选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。 | 空状态 | [book-page-texts.ts:221](../../apps/web/src/pages/book/new/book-page-texts.ts#L221) |
+| `book-page.vehiclesEmpty` | 已走 key | 填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。 | 空状态 | [book-page-texts.ts:222](../../apps/web/src/pages/book/new/book-page-texts.ts#L222) |
+| `book-page.quoting` | 已走 key | 正在查询价格 | 文字 | [book-page-texts.ts:223](../../apps/web/src/pages/book/new/book-page-texts.ts#L223) |
+| `book-page.noOnlineTitle` | 已走 key | 没有在线报价 | 标题 | [book-page-texts.ts:224](../../apps/web/src/pages/book/new/book-page-texts.ts#L224) |
+| `book-page.quoteFailedTitle` | 已走 key | 价格查询失败，请重试 | 标题 | [book-page-texts.ts:225](../../apps/web/src/pages/book/new/book-page-texts.ts#L225) |
+| `book-page.noVehicles` | 已走 key | 没有可预订的车 | 文字 | [book-page-texts.ts:226](../../apps/web/src/pages/book/new/book-page-texts.ts#L226) |
+| `book-page.vehiclesNote` | 已走 key | 按价格从低到高 · 座位不足的已隐藏。报价 30 分钟内有效（到当地时间 {time}），过了请重新查询。 | 说明 | [book-page-texts.ts:227](../../apps/web/src/pages/book/new/book-page-texts.ts#L227) |
+| `book-page.scheduleTitle` | 已走 key | 行程时间表 | 标题 | [book-page-texts.ts:228](../../apps/web/src/pages/book/new/book-page-texts.ts#L228) |
+| `book-page.vehiclesTitle` | 已走 key | 选择车型 | 标题 | [book-page-texts.ts:229](../../apps/web/src/pages/book/new/book-page-texts.ts#L229) |
+| `book-page.back` | 已走 key | 上一步 | 文字 | [book-page-texts.ts:230](../../apps/web/src/pages/book/new/book-page-texts.ts#L230) |
+| `book-page.nextContact` | 已走 key | 下一步：填写乘客信息 | 文字 | [book-page-texts.ts:231](../../apps/web/src/pages/book/new/book-page-texts.ts#L231) |
+| `book-page.flightNo` | 已走 key | 航班号 | 文字 | [book-page-texts.ts:232](../../apps/web/src/pages/book/new/book-page-texts.ts#L232) |
+| `book-page.signNameOptional` | 已走 key | 举牌姓名（选填） | 文字 | [book-page-texts.ts:233](../../apps/web/src/pages/book/new/book-page-texts.ts#L233) |
+| `book-page.signNameHint` | 已走 key | 司机在到达口举的牌子上写的名字，如 ZHANG SAN | 说明 | [book-page-texts.ts:234](../../apps/web/src/pages/book/new/book-page-texts.ts#L234) |
+| `book-page.nextReview` | 已走 key | 下一步：核对订单 | 文字 | [book-page-texts.ts:235](../../apps/web/src/pages/book/new/book-page-texts.ts#L235) |
+| `book-page.waypoints` | 已走 key | 经停点 | 文字 | [book-page-texts.ts:236](../../apps/web/src/pages/book/new/book-page-texts.ts#L236) |
+| `book-page.stopLine` | 已走 key | {number} {name}（停留 {stay}） | 文字 | [book-page-texts.ts:237](../../apps/web/src/pages/book/new/book-page-texts.ts#L237) |
+| `book-page.stopLineDeadline` | 已走 key | {number} {name}（停留 {stay}，{deadline}） | 文字 | [book-page-texts.ts:238](../../apps/web/src/pages/book/new/book-page-texts.ts#L238) |
+| `book-page.durationLabel` | 已走 key | 行程时长 | 名称 | [book-page-texts.ts:239](../../apps/web/src/pages/book/new/book-page-texts.ts#L239) |
+| `book-page.whenArrivalLabel` | 已走 key | 航班落地（当地时间） | 名称 | [book-page-texts.ts:240](../../apps/web/src/pages/book/new/book-page-texts.ts#L240) |
+| `book-page.whenLabel` | 已走 key | 用车时间（当地时间） | 名称 | [book-page-texts.ts:241](../../apps/web/src/pages/book/new/book-page-texts.ts#L241) |
+| `book-page.travellersLabel` | 已走 key | 乘客 / 行李 | 名称 | [book-page-texts.ts:242](../../apps/web/src/pages/book/new/book-page-texts.ts#L242) |
+| `book-page.booker` | 已走 key | 预订人 | 文字 | [book-page-texts.ts:243](../../apps/web/src/pages/book/new/book-page-texts.ts#L243) |
+| `book-page.rider` | 已走 key | 乘车人 | 文字 | [book-page-texts.ts:244](../../apps/web/src/pages/book/new/book-page-texts.ts#L244) |
+| `book-page.email` | 已走 key | 邮箱 | 文字 | [book-page-texts.ts:245](../../apps/web/src/pages/book/new/book-page-texts.ts#L245) |
+| `book-page.phone` | 已走 key | 手机号 | 文字 | [book-page-texts.ts:246](../../apps/web/src/pages/book/new/book-page-texts.ts#L246) |
+| `book-page.flightKind` | 已走 key | 航班类型 | 文字 | [book-page-texts.ts:247](../../apps/web/src/pages/book/new/book-page-texts.ts#L247) |
+| `book-page.freeWait` | 已走 key | 免费等待 | 文字 | [book-page-texts.ts:248](../../apps/web/src/pages/book/new/book-page-texts.ts#L248) |
+| `book-page.freeWaitUnlimited` | 已走 key | 不限时 | 文字 | [book-page-texts.ts:249](../../apps/web/src/pages/book/new/book-page-texts.ts#L249) |
+| `book-page.freeWaitMinutes` | 已走 key | 航班落地后 {minutes} 分钟 | 文字 | [book-page-texts.ts:250](../../apps/web/src/pages/book/new/book-page-texts.ts#L250) |
+| `book-page.riderPhone` | 已走 key | 乘车人电话 / WhatsApp | 文字 | [book-page-texts.ts:251](../../apps/web/src/pages/book/new/book-page-texts.ts#L251) |
+| `book-page.signName` | 已走 key | 举牌姓名 | 名称 | [book-page-texts.ts:252](../../apps/web/src/pages/book/new/book-page-texts.ts#L252) |
+| `book-page.notes` | 已走 key | 给司机的备注 | 说明 | [book-page-texts.ts:253](../../apps/web/src/pages/book/new/book-page-texts.ts#L253) |
+| `book-page.vehiclePriceTitle` | 已走 key | 车型和价格 | 标题 | [book-page-texts.ts:254](../../apps/web/src/pages/book/new/book-page-texts.ts#L254) |
+| `book-page.recalculating` | 已走 key | 正在重新计算… | 文字 | [book-page-texts.ts:255](../../apps/web/src/pages/book/new/book-page-texts.ts#L255) |
+| `book-page.summaryHint` | 已走 key | 每确认一步，这里会加上那一步的内容。 | 说明 | [book-page-texts.ts:256](../../apps/web/src/pages/book/new/book-page-texts.ts#L256) |
+| `book-page.summaryTrip` | 已走 key | 行程 | 说明 | [book-page-texts.ts:257](../../apps/web/src/pages/book/new/book-page-texts.ts#L257) |
+| `book-page.summaryPassenger` | 已走 key | 乘客信息 | 说明 | [book-page-texts.ts:258](../../apps/web/src/pages/book/new/book-page-texts.ts#L258) |
+| `book-page.edit` | 已走 key | 修改 | 文字 | [book-page-texts.ts:259](../../apps/web/src/pages/book/new/book-page-texts.ts#L259) |
+| `book-page.editTrip` | 已走 key | 修改行程 | 文字 | [book-page-texts.ts:260](../../apps/web/src/pages/book/new/book-page-texts.ts#L260) |
+| `book-page.editVehicle` | 已走 key | 修改车型和价格 | 文字 | [book-page-texts.ts:261](../../apps/web/src/pages/book/new/book-page-texts.ts#L261) |
+| `book-page.editPassenger` | 已走 key | 修改乘客信息 | 文字 | [book-page-texts.ts:262](../../apps/web/src/pages/book/new/book-page-texts.ts#L262) |
+| `book-page.reviewTitle` | 已走 key | 核对订单 | 标题 | [book-page-texts.ts:263](../../apps/web/src/pages/book/new/book-page-texts.ts#L263) |
+| `book-page.reviewRequoting` | 已走 key | 正在重新查询价格… | 文字 | [book-page-texts.ts:264](../../apps/web/src/pages/book/new/book-page-texts.ts#L264) |
+| `book-page.reviewNoQuote` | 已走 key | 选的车型现在无法在线报价，请点「修改」重新选择车型。 | 文字 | [book-page-texts.ts:265](../../apps/web/src/pages/book/new/book-page-texts.ts#L265) |
+| `book-page.legalLabel` | 已走 key | 法律文案 | 名称 | [book-page-texts.ts:266](../../apps/web/src/pages/book/new/book-page-texts.ts#L266) |
+| `book-page.summaryTitle` | 已走 key | 行程摘要 | 标题 | [book-page-texts.ts:267](../../apps/web/src/pages/book/new/book-page-texts.ts#L267) |
+| `book-page.summaryNothing` | 已走 key | 还没有确认的内容 | 说明 | [book-page-texts.ts:268](../../apps/web/src/pages/book/new/book-page-texts.ts#L268) |
+| `book-page.labelWithColon` | 已走 key | {label}： | 名称 | [book-page-texts.ts:269](../../apps/web/src/pages/book/new/book-page-texts.ts#L269) |
 
 ## 多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）
 

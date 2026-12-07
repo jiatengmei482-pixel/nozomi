@@ -3,7 +3,7 @@
  *
  * - 主站（`/book` 下）由 `SiteLangRoot` 按 `pickSiteLang` 定下语言，写到 `<html lang>`，离开主站时换回原来的值；
  *   地址带了 `?lang=` 就记下来，客人在站内点链接（地址里不再带 lang）也保持同一种语言。
- * - 没有外层提供语言的地方（后台、嵌入页里复用的四步）一律中文：嵌入页里面的三语是 M9E-18，到时由嵌入页包一层 `GuestLangProvider`。
+ * - 嵌入页（M9E-18）由 `EmbedFrame` 包一层 `GuestLangProvider`，语言是嵌入页的语言；没有外层提供语言的地方（后台）一律中文。
  */
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router";

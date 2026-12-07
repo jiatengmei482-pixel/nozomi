@@ -164,9 +164,6 @@ export function guestStatusBadge(status: OrderStatus, lang: GuestLang = "zh"): B
   return { tone: GUEST_STATUS_TONES[status], label: orderDisplayCopy(`status.${status}`, lang) };
 }
 
-/** 中文的同一份（嵌入页、以前的写法） */
-export const GUEST_STATUS_BADGES: Readonly<Record<OrderStatus, BadgeSpec>> = Object.fromEntries(Object.keys(GUEST_STATUS_TONES).map((status) => [status, guestStatusBadge(status as OrderStatus)])) as Record<OrderStatus, BadgeSpec>;
-
 /** 时间线上每一步的说法（按界面语言）。 */
 export function timelineName(status: OrderStatus, lang: GuestLang = "zh"): string {
   return orderDisplayCopy(`timeline.${status}`, lang);
