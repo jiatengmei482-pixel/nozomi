@@ -128,7 +128,7 @@ test("官网：预订页带参数的链接报价 → 选车 → 乘客信息 →
   await page.getByRole("button", { name: "下一步：核对订单" }).click();
   const review = page.getByRole("region", { name: "核对订单" });
   await expect(review).toContainText("新宿站南口");
-  await expect(review).toContainText("24 小时内取消收全额");
+  await expect(review).toContainText("12 小时内取消收全额");
   await expect(review).not.toContainText(/≥|扣 100%/);
   await page.locator(".step-bar").getByRole("button", { name: "去付款 →" }).click();
   await expect(page.getByText("需要同意保存支付方式才能下单")).toBeVisible();
