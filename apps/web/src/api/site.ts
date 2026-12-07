@@ -371,6 +371,8 @@ export interface SiteOrder {
   waypoints?: SiteWaypointInput[] | null;
   /** 包车按行程计价锁定的全程、总时长、超出量（M9W-01，没有金额）；没按行程计价为 null */
   itinerary?: { route_meters: number; route_minutes: number; package_km: number; package_minutes: number; over_meters: number; overtime_minutes: number } | null;
+  /** 行程方式（M9E-05）：接送机、点对点 `transfer`，包车按套餐 `charter_package`，包车按行程 `charter_route`。页面不按它改样子；测试替身可以不给 */
+  trip_mode?: "transfer" | "charter_package" | "charter_route";
   addons: { addon_id: string; quantity: number }[];
   driver_language: string | null;
   flight_no: string | null;
@@ -428,6 +430,8 @@ export interface SiteOrderNames {
 export interface SiteOrderEnvelope {
   /** 从嵌入组件来、下单时核对过白名单的「返回原网站」地址（M9E-02，ADR 0090）；没有为 null。测试替身可以不给 */
   return_url?: string | null;
+  /** 从哪个入口下的单（M9E-05）：官网 `book`、嵌入组件 `embed`；只作统计。测试替身可以不给 */
+  source?: "book" | "embed";
   order: SiteOrder;
   timeline: SiteTimelineEntry[];
   names: SiteOrderNames;
@@ -555,7 +559,7 @@ export const SITE_SCHEMA_FIELDS = {
   SiteQuote: ["quote_id", "expires_at", "service_date", "urgent", "vehicle_group", "package", "includes_area_surcharge", "distance", "pricing_basis", "price", "price_breakdown", "free_wait_minutes", "cancel_policy", "available_addons", "estimated_minutes", "includes_buffer", "auto_package_hours", "itinerary_warnings", "stop_occupancy_minutes"],
   SiteAddonOption: ["id", "code", "name", "charge_unit"],
   SiteOrderLink: ["token", "expires_at"],
-  SiteOrderEnvelope: ["return_url", "order", "timeline", "names", "price_breakdown", "meeting_guide"],
+  SiteOrderEnvelope: ["return_url", "source", "order", "timeline", "names", "price_breakdown", "meeting_guide"],
   SiteOrderNames: ["city", "place", "vehicle_group"],
   SiteRouteTemplate: ["code", "name", "summary", "city_id", "pickup", "waypoints", "dropoff", "suggested_start"] satisfies readonly (keyof SiteRouteTemplate)[],
   RouteTemplatePoint: ["name", "lat", "lng"] satisfies readonly (keyof BookingDraftPoint)[],
@@ -567,7 +571,7 @@ export const SITE_ORDER_VEHICLE_GROUP_FIELDS: readonly (keyof NonNullable<SiteOr
 
 export const SITE_ORDER_FIELDS: readonly (keyof SiteOrder)[] = [
   "id", "order_no", "status", "category", "city_id", "place_id", "direction", "vehicle_group_id", "package_hours", "service_time", "service_local", "timezone", "service_date", "urgent",
-  "passengers", "luggage", "pickup", "dropoff", "waypoints", "itinerary", "addons", "driver_language", "flight_no", "passenger", "rider", "messaging", "notes", "free_wait_minutes", "flight_kind", "free_wait_basis", "created_at", "confirmed_at", "cancelled_at",
+  "passengers", "luggage", "pickup", "dropoff", "waypoints", "itinerary", "trip_mode", "addons", "driver_language", "flight_no", "passenger", "rider", "messaging", "notes", "free_wait_minutes", "flight_kind", "free_wait_basis", "created_at", "confirmed_at", "cancelled_at",
   "cancel_reason", "quote_id", "channel_order_no", "price", "includes_area_surcharge", "distance", "pricing_basis", "payment_status", "payment_due_at", "winning_tenant", "driver", "vehicle", "landing", "cancel_policy", "cancellation",
   "free_cancel_available", "changes", "extra_charges", "version",
 ];

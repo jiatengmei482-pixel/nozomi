@@ -330,6 +330,13 @@ export async function listTicketMessages(db: Db, tenantId: string, ticketId: str
 }
 
 /** 这些照片是不是都属于这张单（这个供应商的那一行）：留言只能引用这一单的照片作证据。 */
+/** 这些编号里有几个是这张单客人自己上传的凭证（`guest_receipt`） */
+export async function countGuestReceipts(db: Db, tenantId: string, orderId: string, fileIds: readonly string[]): Promise<number> {
+  if (fileIds.length === 0) return 0;
+  const result = await db.query<{ n: number }>("select count(*)::int as n from order_files where tenant_id = $1 and order_id = $2 and kind = 'guest_receipt' and id = any($3::uuid[])", [tenantId, orderId, [...fileIds]]);
+  return (result.rows[0] as { n: number }).n;
+}
+
 export async function countOrderFiles(db: Db, tenantId: string, orderId: string, fileIds: readonly string[]): Promise<number> {
   if (fileIds.length === 0) return 0;
   const result = await db.query<{ n: number }>("select count(*)::int as n from order_files where tenant_id = $1 and order_id = $2 and id = any($3::uuid[])", [tenantId, orderId, [...fileIds]]);
