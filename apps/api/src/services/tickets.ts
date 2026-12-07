@@ -63,6 +63,7 @@ import {
   type TicketMessage,
   type TicketNote,
   type TicketRow,
+  countGuestReceipts,
   countOrderFiles,
   deletePerformanceEvent,
   findAppeal,
@@ -95,6 +96,10 @@ import type { PlatformPrincipal } from "./platform-auth.ts";
 import type { TenantPrincipal } from "./tenant-auth.ts";
 
 // ---- 共用 ----
+
+const GUEST_TICKET_TEXTS = {
+  fileNotFound: "只能附这张订单您自己上传的凭证",
+};
 
 function ticketStateInvalid(ticket: Ticket, action: string): AppError {
   return new AppError(409, "TICKET_STATE_INVALID", "工单现在的状态不能做这一步", { status: ticket.status, action });
@@ -461,6 +466,28 @@ export async function replyAsTenant(ctx: AppContext, principal: TenantPrincipal,
     const updated = await mustUpdate(db, ticket, waiting ? { status: "in_progress", tenantRepliedAt: now } : {}, now);
     await auditTicket(db, origin, updated, "reply", null, { ticket_no: ticket.ticketNo, body: input.body, file_ids: fileIds, answered_request: waiting });
     return updated;
+  });
+}
+
+/**
+ * 客人在官网订单页给自己提的工单补充说明，可附交通费凭证（M11-13 司机未到赔付）：
+ * 只能是这张单、客人提的、还没结束的工单；附件只能是这张单客人自己传的凭证（`guest_receipt`）。
+ * 存进 ticket_messages（作者 guest），运营和这一单的供应商都看得到；不改工单状态。
+ */
+export async function replyAsGuest(ctx: AppContext, channelId: string, orderId: string, id: string, input: { body: string; fileIds: string[] }): Promise<Ticket> {
+  const now = ctx.now();
+  return withPlatformTx(ctx.pool, async (db) => {
+    const sale = await findSale(db, orderId);
+    if (sale === null || sale.channelId !== channelId) throw notFound("订单");
+    const ticket = await lockTicket(db, id);
+    if (ticket.orderId !== orderId || ticket.source !== "guest") throw notFound("工单");
+    if (!ticketActive(ticket.status)) throw ticketStateInvalid(ticket, "guest_message");
+    const fileIds = [...new Set(input.fileIds)];
+    if ((await countGuestReceipts(db, ticket.tenantId, orderId, fileIds)) !== fileIds.length) {
+      throw validationFailed("body", [{ path: "/file_ids", reason: "FILE_NOT_FOUND", message: GUEST_TICKET_TEXTS.fileNotFound }]);
+    }
+    await insertTicketMessage(db, ticket, { authorType: "guest", authorId: null, body: input.body, fileIds }, now);
+    return ticket;
   });
 }
 

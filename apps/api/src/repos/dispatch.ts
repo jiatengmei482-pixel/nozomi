@@ -253,7 +253,7 @@ export async function touchDriverLink(db: Db, tenantId: string, linkId: string, 
 // ---- 照片 ----
 
 /** 到达屏、举牌、联系客人的截图（司机 H5，M3-02）；票据（停车费、高速费的凭证，司机 H5 或供应商后台，M3-03） */
-export type OrderFileKind = "arrival_screen" | "signboard" | "contact_screenshot" | "receipt";
+export type OrderFileKind = "arrival_screen" | "signboard" | "contact_screenshot" | "receipt" | "guest_receipt";
 
 export interface OrderFile {
   id: string;
