@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1935 条：写死 1387 条，已走 key 548 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1936 条：写死 1387 条，已走 key 549 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -57,7 +57,7 @@
 - [主数据各种值在界面上的写法（master-display.ts）](#主数据各种值在界面上的写法master-displayts)（29 条）
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
 - [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（80 条）
-- [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（37 条）
+- [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（38 条）
 - [通知中心页面上的显示（notification-display.ts）](#通知中心页面上的显示notification-displayts)（1 条）
 - [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
 - [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
@@ -1706,37 +1706,38 @@
 | `no-show-evidence.0d8c3337` | 写死 | 审核通过 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
 | `no-show-evidence.78bd53c6` | 写死 | 审核驳回 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
 | `no-show-evidence.aeacdc89` | 写死 | 等平台审核 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
-| `no-show-evidence.0f10e46d` | 写死 | 票据 | 文字 | [no-show-evidence.ts:35](../../apps/web/src/lib/no-show-evidence.ts#L35) |
-| `no-show-evidence.25d272e2` | 写死 | 举牌照片 | 文字 | [no-show-evidence.ts:35](../../apps/web/src/lib/no-show-evidence.ts#L35) |
-| `no-show-evidence.6c198a43` | 写死 | 联系截图 | 文字 | [no-show-evidence.ts:35](../../apps/web/src/lib/no-show-evidence.ts#L35) |
-| `no-show-evidence.e4276d38` | 写死 | 到达屏 | 文字 | [no-show-evidence.ts:35](../../apps/web/src/lib/no-show-evidence.ts#L35) |
-| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:42](../../apps/web/src/lib/no-show-evidence.ts#L42) |
-| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:42](../../apps/web/src/lib/no-show-evidence.ts#L42) |
-| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:60](../../apps/web/src/lib/no-show-evidence.ts#L60) |
-| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:61](../../apps/web/src/lib/no-show-evidence.ts#L61) |
-| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:61](../../apps/web/src/lib/no-show-evidence.ts#L61) |
-| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:70](../../apps/web/src/lib/no-show-evidence.ts#L70) |
-| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:79](../../apps/web/src/lib/no-show-evidence.ts#L79) |
-| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:81](../../apps/web/src/lib/no-show-evidence.ts#L81) |
-| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:81](../../apps/web/src/lib/no-show-evidence.ts#L81) |
-| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:82](../../apps/web/src/lib/no-show-evidence.ts#L82) |
-| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:82](../../apps/web/src/lib/no-show-evidence.ts#L82) |
-| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
-| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:88](../../apps/web/src/lib/no-show-evidence.ts#L88) |
-| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:89](../../apps/web/src/lib/no-show-evidence.ts#L89) |
-| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:89](../../apps/web/src/lib/no-show-evidence.ts#L89) |
-| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:107](../../apps/web/src/lib/no-show-evidence.ts#L107) |
-| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:110](../../apps/web/src/lib/no-show-evidence.ts#L110) |
-| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:110](../../apps/web/src/lib/no-show-evidence.ts#L110) |
-| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
-| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
-| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:119](../../apps/web/src/lib/no-show-evidence.ts#L119) |
-| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
-| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:124](../../apps/web/src/lib/no-show-evidence.ts#L124) |
-| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:124](../../apps/web/src/lib/no-show-evidence.ts#L124) |
-| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
-| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
-| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:144](../../apps/web/src/lib/no-show-evidence.ts#L144) |
+| `no-show-evidence.orderFileKind.guestReceipt` | 已走 key | 客人的交通费收据 | 文字 | [no-show-evidence.ts:36](../../apps/web/src/lib/no-show-evidence.ts#L36) |
+| `no-show-evidence.0f10e46d` | 写死 | 票据 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.25d272e2` | 写死 | 举牌照片 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.6c198a43` | 写死 | 联系截图 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.e4276d38` | 写死 | 到达屏 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:45](../../apps/web/src/lib/no-show-evidence.ts#L45) |
+| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:45](../../apps/web/src/lib/no-show-evidence.ts#L45) |
+| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:63](../../apps/web/src/lib/no-show-evidence.ts#L63) |
+| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:64](../../apps/web/src/lib/no-show-evidence.ts#L64) |
+| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:64](../../apps/web/src/lib/no-show-evidence.ts#L64) |
+| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:73](../../apps/web/src/lib/no-show-evidence.ts#L73) |
+| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:82](../../apps/web/src/lib/no-show-evidence.ts#L82) |
+| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
+| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
+| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:85](../../apps/web/src/lib/no-show-evidence.ts#L85) |
+| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:85](../../apps/web/src/lib/no-show-evidence.ts#L85) |
+| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:90](../../apps/web/src/lib/no-show-evidence.ts#L90) |
+| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:91](../../apps/web/src/lib/no-show-evidence.ts#L91) |
+| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
+| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
+| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:110](../../apps/web/src/lib/no-show-evidence.ts#L110) |
+| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:113](../../apps/web/src/lib/no-show-evidence.ts#L113) |
+| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:113](../../apps/web/src/lib/no-show-evidence.ts#L113) |
+| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:118](../../apps/web/src/lib/no-show-evidence.ts#L118) |
+| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:118](../../apps/web/src/lib/no-show-evidence.ts#L118) |
+| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:122](../../apps/web/src/lib/no-show-evidence.ts#L122) |
+| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:123](../../apps/web/src/lib/no-show-evidence.ts#L123) |
+| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:127](../../apps/web/src/lib/no-show-evidence.ts#L127) |
+| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:127](../../apps/web/src/lib/no-show-evidence.ts#L127) |
+| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
+| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
+| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
 
 ## 通知中心页面上的显示（notification-display.ts）
 

@@ -5,7 +5,7 @@
  */
 import type { ExtraChargeStatus, ExtraChargeType, FlightKind, LocalizedText, MessagingApp, OrderChangeStatus, OrderStatus, PricingBasis, SampleModel } from "@nozomi/domain";
 import type { GuestLang } from "@nozomi/domain/guest-ui-language";
-import { apiRequest, apiStatus } from "./client.ts";
+import { apiRequest, apiUpload, apiStatus } from "./client.ts";
 import type { FreeWaitBasis } from "./dispatch.ts";
 import type { MapTiles } from "./areas.ts";
 import type { CancelTier, OrderCancelPolicy } from "./order-money.ts";
@@ -839,6 +839,21 @@ export function listSiteTickets(token: string): Promise<{ items: SiteTicket[] }>
 
 export function createSiteTicket(token: string, body: { type: SiteTicketType; subject: string; description: string; language: string | null }): Promise<{ ticket: SiteTicket }> {
   return apiRequest("POST", `${SITE_BASE}/order/tickets`, { ...guest(token), body });
+}
+
+/** 客人报告「司机没有到」（M11-13）：第一次报告时另给运营建一张客人的工单（`ticket`），重复报告 `first_report` 为 false、`ticket` 为 null。 */
+export function reportSiteDriverMissing(token: string): Promise<{ first_report: boolean; ticket: SiteTicket | null }> {
+  return apiRequest("POST", `${SITE_BASE}/order/driver-missing`, guest(token));
+}
+
+/** 客人上传交通费凭证照片（原始字节，JPEG / PNG / WebP / HEIC，最大 5 MB）。 */
+export function uploadSiteReceipt(token: string, file: Blob): Promise<{ file: { id: string; kind: string; content_type: string; byte_size: number; uploaded_at: string } }> {
+  return apiUpload(`${SITE_BASE}/order/files`, file, { token, headers: { "content-type": file.type } });
+}
+
+/** 客人在自己提的工单里补充说明，可引用自己上传的凭证；返回这一单的工单列表。 */
+export function addSiteTicketMessage(token: string, ticketId: string, body: { body: string; file_ids: string[] }): Promise<{ items: SiteTicket[] }> {
+  return apiRequest("POST", `${SITE_BASE}/order/tickets/${encodeURIComponent(ticketId)}/messages`, { ...guest(token), body });
 }
 
 // ───────────── 路线小地图（M8-10）：后端代调谷歌静态地图，浏览器不放谷歌密钥 ─────────────

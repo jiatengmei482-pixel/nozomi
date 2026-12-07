@@ -986,6 +986,25 @@ feedback,apps/web/src/pages/book/feedback-texts.ts,open,提交投诉或反馈,�
 feedback,apps/web/src/pages/book/feedback-texts.ts,submitted,已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}）,送信しました。通常 2 時間以内（ご利用当日は 15 分以内）に回答し、3 営業日以内に対応を完了します。回答はこちらに表示されますので、後ほどこのページをご確認ください。（受付番号 {ticketNo}）,"Submitted. We usually reply within 2 hours (within 15 minutes on the day of your ride) and resolve it within 3 business days. Our reply will appear here, so please check back on this page later. (Ref. {ticketNo})"
 feedback,apps/web/src/pages/book/feedback-texts.ts,windowClosed,已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。,苦情の受付期限を過ぎています。苦情はサービス終了後 14 日以内に受け付けています。ほかにお困りのことがあれば、カスタマーサポートにご連絡ください。,"The complaint period has ended: complaints can be made within 14 days after the service. If you still need help, please contact customer support."
 feedback,apps/web/src/pages/book/feedback-texts.ts,limitReached,这张订单的反馈次数已达上限，请直接联系客服。,このご予約のお問い合わせ回数が上限に達しました。カスタマーサポートに直接ご連絡ください。,This order has reached its feedback limit. Please contact customer support directly.
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingTitle,司机没有到？,ドライバーが来ない場合,Driver didn't show up?
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingIntro,到了用车时间还没见到司机，请点下面的按钮告诉我们，客服会马上联系司机和服务方。如果您只能自己另找交通，请保留收据，并在下面的反馈里上传：司机未到时全额退款，另找交通的费用由我们负担，另外补偿 US$70。,ご利用時間になってもドライバーが見当たらない場合は、下のボタンでお知らせください。カスタマーサポートがすぐにドライバーと運行事業者に連絡します。ほかの交通手段をご利用になった場合は、領収書を保管し、下のお問い合わせからアップロードしてください。ドライバーが約定どおり到着しなかった場合は、全額を返金し、ほかの交通手段の費用を負担するとともに、別途 US$70 を補償します。,"If it's past your pickup time and you can't find your driver, tap the button below and our support team will contact the driver and the service provider right away. If you had to take other transport, keep the receipt and upload it in your feedback below: if the driver doesn't arrive as agreed, we'll refund you in full, cover your other transport and pay you an extra US$70 in compensation."
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingButton,司机没有到,ドライバーが来ない,My driver didn't show up
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingSending,正在通知客服,カスタマーサポートに連絡中,Notifying support
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingDone,已通知客服，我们会马上联系司机。如果另找了交通，请在下面这条反馈里补充说明并上传收据。,カスタマーサポートに連絡しました。すぐにドライバーに確認します。ほかの交通手段をご利用になった場合は、下のお問い合わせで詳細を追記し、領収書をアップロードしてください。,"We've notified our support team and will contact the driver right away. If you took other transport, add the details and upload your receipt in the feedback below."
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingAgain,已经通知过客服了，我们正在处理。,すでにカスタマーサポートに連絡済みです。対応中です。,Our support team has already been notified and is working on it.
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpOpen,补充说明或上传收据,追記・領収書のアップロード,Add details or upload a receipt
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpLabel,补充说明,追記,Additional details
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpHint,例如另找交通花了多少钱、从哪里到哪里。,例：ほかの交通手段にかかった金額、どこからどこまで利用したか,"For example, how much the other transport cost and where you went."
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpRequired,请写补充说明,追記する内容を入力してください,Enter the details
+feedback,apps/web/src/pages/book/feedback-texts.ts,filesLabel,收据照片（可选，最多 5 张）,領収書の写真（任意、5 枚まで）,"Receipt photos (optional, up to 5)"
+feedback,apps/web/src/pages/book/feedback-texts.ts,filesHint,JPEG、PNG、WebP 或 HEIC，每张不超过 5 MB。,JPEG、PNG、WebP、HEIC 形式、1 枚 5 MB まで,"JPEG, PNG, WebP or HEIC, up to 5 MB each."
+feedback,apps/web/src/pages/book/feedback-texts.ts,fileTooLarge,「{name}」超过 5 MB，请换一张。,「{name}」は 5 MB を超えています。別の写真を選んでください。,“{name}” is larger than 5 MB. Please choose another photo.
+feedback,apps/web/src/pages/book/feedback-texts.ts,fileNotImage,「{name}」不是照片，请上传 JPEG、PNG、WebP 或 HEIC。,「{name}」は写真ではありません。JPEG、PNG、WebP、HEIC 形式の写真を選んでください。,"“{name}” isn't a photo. Please choose a JPEG, PNG, WebP or HEIC file."
+feedback,apps/web/src/pages/book/feedback-texts.ts,tooManyFiles,最多上传 5 张照片。,写真は 5 枚までアップロードできます。,You can upload up to 5 photos.
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSubmit,发送,送信する,Send
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSending,正在发送,送信中,Sending
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSent,已发送，客服会在这里答复。,送信しました。回答はこちらに表示されます。,Sent. Our reply will appear here.
+feedback,apps/web/src/pages/book/feedback-texts.ts,removeFile,移除「{name}」,「{name}」を削除,Remove “{name}”
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,loading,正在加载,読み込み中,Loading
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedTitle,内容加载失败,内容を読み込めませんでした,Couldn't load this page
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedBody,请检查网络后点「重新加载」。,通信環境をご確認のうえ、「再読み込み」を押してください。,"Check your connection, then tap “Reload”."
