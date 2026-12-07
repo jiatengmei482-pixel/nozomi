@@ -68,6 +68,7 @@ import { useColleagues } from "../../lib/use-colleagues.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { type LoadState, useLoad } from "../../lib/use-load.ts";
 import { usePlatformCan } from "../../lib/use-master-access.ts";
+import { EvidencePhoto } from "../orders/EvidencePhoto.tsx";
 import { NoShowChecklistBrief, NoShowEvidenceSection } from "./NoShowEvidence.tsx";
 import { Detail, LocalTime, NO_ACCESS } from "./order-center-parts.tsx";
 
@@ -83,7 +84,7 @@ function ticketFailure(err: ApiError): string | null {
   return null;
 }
 
-function Thread({ items, empty }: { items: { id: string; who: string; at: string; body: string; internal?: boolean }[]; empty: string }) {
+function Thread({ items, empty }: { items: { id: string; who: string; at: string; body: string; internal?: boolean; attachments?: ReactNode }[]; empty: string }) {
   if (items.length === 0) return <p className="table__muted">{empty}</p>;
   return (
     <ol className="thread">
@@ -94,6 +95,7 @@ function Thread({ items, empty }: { items: { id: string; who: string; at: string
             <LocalTime iso={item.at} />
           </span>
           <p className="thread__body">{item.body}</p>
+          {item.attachments}
         </li>
       ))}
     </ol>
@@ -168,6 +170,29 @@ const EVIDENCE_NO_PERMISSION = "你没有查看订单的权限，看不到证据
 const EVIDENCE_OUT_OF_SCOPE = "这一单不在你的数据范围里，看不到证据。";
 
 /** no-show 证据放在判定按钮下面。看不到时写明原因，不留空白（权限和数据范围跟订单详情接口）。 */
+/** 留言引用的照片那一块的文字（M11-13；新文字走键，不写死在组件里） */
+const MESSAGE_FILE_TEXTS = {
+  noPermission: (count: number): string => `附了 ${count} 张照片；你没有查看订单的权限，看不到。`,
+  loading: (count: number): string => `附了 ${count} 张照片，加载中…`,
+  failed: (count: number): string => `附了 ${count} 张照片，订单没有加载出来，请刷新页面重试。`,
+} as const;
+
+/** 留言引用的照片：运营每取一次都记审计，点了才取（ADR 0054）；没有查看订单权限、订单详情没取到时写明。 */
+function MessageFiles({ fileIds, allowed, state }: { fileIds: readonly string[]; allowed: boolean; state: LoadState<PlatformOrderDetail> }) {
+  if (fileIds.length === 0) return null;
+  if (!allowed) return <p className="table__muted">{MESSAGE_FILE_TEXTS.noPermission(fileIds.length)}</p>;
+  const detail = state.data;
+  if (detail === null || detail === undefined) return <p className="table__muted">{state.status === "error" ? MESSAGE_FILE_TEXTS.failed(fileIds.length) : MESSAGE_FILE_TEXTS.loading(fileIds.length)}</p>;
+  const files = detail.records.files.filter((file) => fileIds.includes(file.id));
+  return (
+    <div className="evidence-grid">
+      {files.map((file, index) => (
+        <EvidencePhoto key={file.id} orderId={detail.order.id} file={file} timeZone={detail.order.timezone} portal="platform" autoLoad={false} ordinal={files.length > 1 ? index + 1 : null} />
+      ))}
+    </div>
+  );
+}
+
 function TicketEvidence({ allowed, state, onRetry }: { allowed: boolean; state: LoadState<PlatformOrderDetail>; onRetry(): void }) {
   if (allowed && state.data !== null && state.data !== undefined) return <NoShowEvidenceSection detail={state.data} />;
   const problem = (): ReactNode => {
@@ -431,7 +456,8 @@ export function TicketDetailPage() {
   const { names, me } = useColleagues();
   const canReadOrder = usePlatformCan("order.read");
   const { state, reload, set } = useLoad<PlatformTicketDetail>(`ticket|${id}`, canRead ? (t) => getPlatformTicket(t, id) : null);
-  const evidenceOrderId = state.data !== null && state.data !== undefined && reviewsNoShow(state.data) ? state.data.ticket.order.id : null;
+  // 订单详情：no-show 审核要看证据；留言引用了照片（客人的交通费收据，M11-13）时要从订单的照片里找出来显示
+  const evidenceOrderId = state.data !== null && state.data !== undefined && (reviewsNoShow(state.data) || state.data.messages.some((message) => message.file_ids.length > 0)) ? state.data.ticket.order.id : null;
   const evidence = useLoad<PlatformOrderDetail>(`ticket-evidence|${evidenceOrderId ?? ""}`, canReadOrder && evidenceOrderId !== null ? (t) => getPlatformOrder(t, evidenceOrderId) : null);
   const [dialog, setDialog] = useState<DialogKind>(null);
   const [claiming, setClaiming] = useState(false);
@@ -470,7 +496,7 @@ export function TicketDetailPage() {
       setClaiming(false);
     }
   };
-  const messages = detail.messages.map((message) => ({ id: message.id, who: authorText(message, names, "platform"), at: message.created_at, body: message.body }));
+  const messages = detail.messages.map((message) => ({ id: message.id, who: authorText(message, names, "platform"), at: message.created_at, body: message.body, attachments: <MessageFiles fileIds={message.file_ids} allowed={canReadOrder} state={evidence.state} /> }));
   const notes = detail.notes.filter((note) => !note.to_guest).map((note) => ({ id: note.id, who: note.author.id === me ? "你" : note.author.name, at: note.created_at, body: note.body, internal: true }));
   const guestReplies = detail.notes.filter((note) => note.to_guest).map((note) => ({ id: note.id, who: `${note.author.id === me ? "你" : note.author.name}（客人看到的是「平台的回复」）`, at: note.created_at, body: note.body }));
   const guestTicket = ticket.source === "guest" || ticket.source === "channel";

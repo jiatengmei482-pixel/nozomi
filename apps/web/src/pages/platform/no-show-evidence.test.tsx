@@ -266,3 +266,27 @@ test("证据加载失败：对话框里重新加载成功后才能确认", async
   await within(dialog).findByText(/✓ 满足：免费等待开始前/);
   assert.equal((within(dialog).getByRole("button", { name: "确认判定" }) as HTMLButtonElement).disabled, false);
 });
+
+test("客人在留言里附了交通费收据（M11-13）：留言下面列出照片，点了才取；没有查看订单权限的写明看不到", async () => {
+  const files: string[] = [];
+  const guestTicket = platformTicketDetailOf(platformTicketOf({ type: "complaint", source: "guest" }), {
+    messages: [{ id: "m9", author_type: "guest", author_id: null, body: "打车去酒店 8,000 日元，收据见附件", file_ids: ["r1"], created_at: "2026-10-20T02:00:00.000Z" }],
+  });
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "operations", backend(json(200, orderDetail({ files: [file("r1", "guest_receipt"), file("sign", "signboard")] })), guestTicket, files));
+  const button = await screen.findByRole("button", { name: "查看客人的交通费收据" });
+  assert.equal(screen.queryByRole("heading", { name: /no-show 证据/ }), null, "不是 no-show 审核，不显示证据卡");
+  assert.equal(screen.queryByRole("button", { name: /举牌照片/ }), null, "只列留言引用的照片");
+  assert.deepEqual(files, []);
+  await userEvent.click(button);
+  await waitFor(() => assert.deepEqual(files, ["r1"]));
+  resetBrowser();
+
+  const seen: string[] = [];
+  const inner = backend(json(200, orderDetail({ files: [file("r1", "guest_receipt")] })), guestTicket);
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "custom_no_orders", (call) => {
+    seen.push(call.url.pathname);
+    return inner(call);
+  }, ["ticket.read", "ticket.manage"]);
+  await screen.findByText("附了 1 张照片；你没有查看订单的权限，看不到。");
+  assert.ok(!seen.includes(ORDER_PATH));
+});

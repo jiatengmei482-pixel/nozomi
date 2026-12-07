@@ -21,6 +21,8 @@ before(async () => {
     { code: "VG-BIZ-7", grade: "business", seats: 7, name: { zh: "商务7座", en: "Business Van" } },
     { code: "VG-LUX-4", grade: "luxury", seats: 4, name: { zh: "豪华 4 座", ja: "ラグジュアリー 4人乗り", en: "Luxury 4 Seater" } },
     { code: "VG-COM-5", grade: "comfort", seats: 5, name: { zh: "舒适 5 座（大行李）" } },
+    // 车型写法（监工 2026-12-08 词表）
+    { code: "VG-ECO-10", grade: "economy", seats: 10, name: { zh: "巴士10座" } },
   ];
   for (const group of groups) {
     const created = await api.call("POST", "/platform/v1/master/vehicle-groups", {
@@ -67,7 +69,8 @@ test("试运行：列出将要填的名称、不覆盖的和要人工填的，�
   const { code, output } = await run(["--dry-run"]);
   assert.equal(code, 0, output);
   assert.match(output, /试运行：下面是将要做的改动，数据库没有任何变化/);
-  assert.match(output, /将给 2 个车型组填名称；日文、英文都已经有的 1 个/);
+  assert.match(output, /将给 3 个车型组填名称；日文、英文都已经有的 1 个/);
+  assert.match(output, /VG-ECO-10「巴士10座」：日文「バス 10人乗り」；英文「Bus 10 Seater」/);
   assert.match(output, /VG-ECO-7「经济 7 座」：日文「エコノミー 7人乗り」；英文「Economy 7 Seater」/);
   assert.match(output, /VG-BIZ-7「商务7座」：日文「ビジネス 7人乗り」/);
   assert.match(output, /VG-BIZ-7 英文：库里是「Business Van」，词表是「Business 7 Seater」/);
@@ -81,22 +84,23 @@ test("写入：只填空着的日文、英文，状态和代表车型不变，�
   const audits = await auditCount();
   const first = await run([]);
   assert.equal(first.code, 0, first.output);
-  assert.match(first.output, /写入完成。\n给 2 个车型组填了名称/);
+  assert.match(first.output, /写入完成。\n给 3 个车型组填了名称/);
   const after = await groups();
   assert.deepEqual(after["VG-ECO-7"]?.name, { zh: "经济 7 座", ja: "エコノミー 7人乗り", en: "Economy 7 Seater" });
   assert.deepEqual(after["VG-BIZ-7"]?.name, { zh: "商务7座", ja: "ビジネス 7人乗り", en: "Business Van" }, "已有的英文不改");
   assert.equal(after["VG-BIZ-7"]?.status, "disabled", "停用的照样补名称，状态不变");
   assert.equal(after["VG-ECO-7"]?.version, (before["VG-ECO-7"]?.version ?? 0) + 1);
+  assert.deepEqual(after["VG-ECO-10"]?.name, { zh: "巴士10座", ja: "バス 10人乗り", en: "Bus 10 Seater" }, "车型写法照词表补");
   assert.deepEqual(after["VG-COM-5"], before["VG-COM-5"], "中文自定的不动");
   assert.deepEqual(after["VG-LUX-4"], before["VG-LUX-4"]);
   for (const code of Object.keys(after)) assert.deepEqual(after[code]?.sampleModels, before[code]?.sampleModels, `${code} 的代表车型不动`);
-  assert.equal(await auditCount(), audits + 2);
-  const log = await api.db.owner.query("select after from audit_logs where resource = 'vehicle_group' and action = 'update' order by occurred_at desc, id desc limit 2");
+  assert.equal(await auditCount(), audits + 3);
+  const log = await api.db.owner.query("select after from audit_logs where resource = 'vehicle_group' and action = 'update' order by occurred_at desc, id desc limit 3");
   assert.ok(log.rows.every((row) => row.after.name_source.source === "glossary"));
 
   const again = await run([]);
   assert.equal(again.code, 0, again.output);
-  assert.match(again.output, /给 0 个车型组填了名称；日文、英文都已经有的 3 个/);
+  assert.match(again.output, /给 0 个车型组填了名称；日文、英文都已经有的 4 个/);
   assert.deepEqual(await groups(), after);
-  assert.equal(await auditCount(), audits + 2);
+  assert.equal(await auditCount(), audits + 3);
 });
