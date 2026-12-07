@@ -90,7 +90,7 @@ export type BookPartsTextKey =
 const ZH: Readonly<Record<BookPartsTextKey, string>> = {
   twoSentences: "{first}{second}",
   labelWithNote: "{label}（{note}）",
-  pageTitle: "预订用车 · NOZOMI 用车",
+  pageTitle: "预订用车 · MoveGlobal 用车",
   heading: "预订用车",
   lead: "输入出发地和目的地，马上看到所有车型的一口价",
   routeMapAlt: "路线图：{from} → {to}，{summary}",
@@ -162,7 +162,7 @@ export const BOOK_PARTS_TEXTS: LangTexts<BookPartsTextKey> = {
   ja: {
     twoSentences: "{first}{second}",
     labelWithNote: "{label}（{note}）",
-    pageTitle: "配車を予約 · NOZOMI 配車",
+    pageTitle: "配車を予約 · MoveGlobal 配車",
     heading: "配車を予約",
     lead: "出発地と目的地を入力すると、すべての車種の確定料金をすぐにご確認いただけます",
     routeMapAlt: "ルート図：{from} → {to}、{summary}",
@@ -231,7 +231,7 @@ export const BOOK_PARTS_TEXTS: LangTexts<BookPartsTextKey> = {
   en: {
     twoSentences: "{first} {second}",
     labelWithNote: "{label} ({note})",
-    pageTitle: "Book a ride · NOZOMI",
+    pageTitle: "Book a ride · MoveGlobal",
     heading: "Book a ride",
     lead: "Enter your pickup and destination to see fixed prices for every vehicle right away",
     routeMapAlt: "Route map: {from} → {to}, {summary}",

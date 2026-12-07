@@ -1,11 +1,11 @@
 ﻿表,文件,key,中文,日文,English
-embed,apps/web/src/pages/embed/embed-texts.ts,title,NOZOMI 用车预订,NOZOMI 配車予約,NOZOMI ride booking
+embed,apps/web/src/pages/embed/embed-texts.ts,title,MoveGlobal 用车预订,MoveGlobal 配車予約,MoveGlobal ride booking
 embed,apps/web/src/pages/embed/embed-texts.ts,loading,正在读取预订内容…,予約内容を読み込んでいます…,Loading your booking…
-embed,apps/web/src/pages/embed/embed-texts.ts,seller,本预订由 NOZOMI 提供并收款。,この予約は NOZOMI が提供し、代金を受け取ります。,This booking is provided and charged by NOZOMI.
+embed,apps/web/src/pages/embed/embed-texts.ts,seller,本预订由 MoveGlobal 提供并收款。,この予約は MoveGlobal が提供し、代金を受け取ります。,This booking is provided and charged by MoveGlobal.
 embed,apps/web/src/pages/embed/embed-texts.ts,expired,这次查询已过期，请在上方重新查询。,この検索の有効期限が切れました。上の「もう一度検索」からやり直してください。,This search has expired. Please search again above.
 embed,apps/web/src/pages/embed/embed-texts.ts,failed,预订内容暂时无法加载，请稍后刷新，或到主站预订。,予約内容を読み込めませんでした。しばらくしてから再読み込みするか、本サイトでご予約ください。,We can't load your booking right now. Please refresh later or book on our site.
-embed,apps/web/src/pages/embed/embed-texts.ts,topLevel,请在合作网站上预订，或到 NOZOMI 主站预订。,提携サイト、または NOZOMI 本サイトでご予約ください。,Please book on our partner's site or on the NOZOMI site.
-embed,apps/web/src/pages/embed/embed-texts.ts,goToSite,到 NOZOMI 主站预订,NOZOMI 本サイトで予約,Book on the NOZOMI site
+embed,apps/web/src/pages/embed/embed-texts.ts,topLevel,请在合作网站上预订，或到 MoveGlobal 主站预订。,提携サイト、または MoveGlobal 本サイトでご予約ください。,Please book on our partner's site or on the MoveGlobal site.
+embed,apps/web/src/pages/embed/embed-texts.ts,goToSite,到 MoveGlobal 主站预订,MoveGlobal 本サイトで予約,Book on the MoveGlobal site
 embed,apps/web/src/pages/embed/embed-texts.ts,badAddress,预订页的地址不完整，请回到合作网站重新打开。,予約ページのアドレスが不完全です。提携サイトからもう一度開いてください。,This booking page address is incomplete. Please open it again from our partner's site.
 embed,apps/web/src/pages/embed/embed-texts.ts,orderPlaced,订单已提交，还没有付款。,ご予約を受け付けました。お支払いはまだです。,Your order has been placed but not paid yet.
 embed,apps/web/src/pages/embed/embed-texts.ts,orderPending,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,下のフォームにカード情報を入力してお支払いください。30 分以内にお支払いがない場合、ご予約は自動でキャンセルされます。,Please pay by card in the form below. Unpaid orders are cancelled after 30 minutes.
@@ -187,7 +187,7 @@ bookPage,apps/web/src/pages/book/new/book-page-texts.ts,summaryNothing,还没有
 bookPage,apps/web/src/pages/book/new/book-page-texts.ts,labelWithColon,{label}：,{label}：,{label}: 
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,twoSentences,{first}{second},{first}{second},{first} {second}
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,labelWithNote,{label}（{note}）,{label}（{note}）,{label} ({note})
-bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,pageTitle,预订用车 · NOZOMI 用车,配車を予約 · NOZOMI 配車,Book a ride · NOZOMI
+bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,pageTitle,预订用车 · MoveGlobal 用车,配車を予約 · MoveGlobal 配車,Book a ride · MoveGlobal
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,heading,预订用车,配車を予約,Book a ride
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,lead,输入出发地和目的地，马上看到所有车型的一口价,出発地と目的地を入力すると、すべての車種の確定料金をすぐにご確認いただけます,Enter your pickup and destination to see fixed prices for every vehicle right away
 bookParts,apps/web/src/pages/book/new/book-parts-texts.ts,routeMapAlt,路线图：{from} → {to}，{summary},ルート図：{from} → {to}、{summary},"Route map: {from} → {to}, {summary}"
@@ -643,8 +643,8 @@ orderPage,apps/web/src/pages/book/order-page-texts.ts,helpNote,联系时请提�
 orderPage,apps/web/src/pages/book/order-page-texts.ts,copyLink,复制链接,リンクをコピー,Copy link
 orderPage,apps/web/src/pages/book/order-page-texts.ts,hiddenLinkNote,为保护您的订单，付款时地址栏不显示订单链接。要保存或转发这张单，请用这个按钮。,ご予約を守るため、お支払い中はアドレスバーに予約ページのリンクを表示していません。このご予約を保存・共有するには、このボタンをお使いください。,"To protect your order, the order link is hidden from the address bar during payment. Use this button to save or share this order."
 orderPage,apps/web/src/pages/book/order-page-texts.ts,copyOrderLink,复制订单链接,予約ページのリンクをコピー,Copy order link
-orderPage,apps/web/src/pages/book/order-page-texts.ts,titleLookup,查订单 · NOZOMI 用车,予約の確認 · NOZOMI 配車,Look up your order · NOZOMI
-orderPage,apps/web/src/pages/book/order-page-texts.ts,titleOrder,订单 {orderNo} · NOZOMI 用车,ご予約 {orderNo} · NOZOMI 配車,Order {orderNo} · NOZOMI
+orderPage,apps/web/src/pages/book/order-page-texts.ts,titleLookup,查订单 · MoveGlobal 用车,予約の確認 · MoveGlobal 配車,Look up your order · MoveGlobal
+orderPage,apps/web/src/pages/book/order-page-texts.ts,titleOrder,订单 {orderNo} · MoveGlobal 用车,ご予約 {orderNo} · MoveGlobal 配車,Order {orderNo} · MoveGlobal
 orderPage,apps/web/src/pages/book/order-page-texts.ts,orderHeading,订单,ご予約,Order
 orderPage,apps/web/src/pages/book/order-page-texts.ts,loadingOrder,正在读取订单,ご予約を読み込み中,Loading your order
 orderPage,apps/web/src/pages/book/order-page-texts.ts,lookupHeading,查订单,予約の確認,Look up your order
@@ -1064,7 +1064,7 @@ trip,apps/web/src/lib/trip-texts.ts,ai.scope.BUS,大巴,大型バス,coach
 trip,apps/web/src/lib/trip-texts.ts,ai.scope.ACCESSIBLE_VEHICLE,无障碍车,福祉車両,accessible vehicle
 trip,apps/web/src/lib/trip-texts.ts,ai.scope.OVERSEAS,海外段,海外の区間,overseas legs
 trip,apps/web/src/lib/trip-texts.ts,ai.scope.OTHER,其他,その他,other
-trip,apps/web/src/lib/trip-texts.ts,documentTitle,多日行程报价 · NOZOMI 用车,複数日の行程見積もり · NOZOMI 配車,Multi-day trip quote · NOZOMI
+trip,apps/web/src/lib/trip-texts.ts,documentTitle,多日行程报价 · MoveGlobal 用车,複数日の行程見積もり · MoveGlobal 配車,Multi-day trip quote · MoveGlobal
 trip,apps/web/src/lib/trip-texts.ts,intro,按天填写每天的用车时间和要去的地点，我们按整个行程给出报价,日ごとにご利用時刻と行き先を入力してください。行程全体でお見積もりします,"Enter the pickup time and places for each day, and we'll quote the whole trip"
 trip,apps/web/src/lib/trip-texts.ts,stepsLabel,行程报价步骤,行程見積もりの手順,Trip quote steps
 trip,apps/web/src/lib/trip-texts.ts,step1,填写行程,行程の入力,Enter trip
@@ -1204,7 +1204,7 @@ trip,apps/web/src/lib/trip-texts.ts,reason.other,暂时没有合适的车,現在
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,meetingPoint,集合地点,待ち合わせ場所,Meeting point
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,pickupPoint,乘车处,乗り場,Pickup point
 meetingGuide,packages/domain/src/meeting-guide-texts.ts,placeLine,{place}：,{place}：,{place}: 
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.subject,【NOZOMI】预订已确认：{{order_no}},【NOZOMI】ご予約が確定しました：{{order_no}},[NOZOMI] Booking confirmed: {{order_no}}
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.subject,【MoveGlobal】预订已确认：{{order_no}},【MoveGlobal】ご予約が確定しました：{{order_no}},[MoveGlobal] Booking confirmed: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.body,"{{passenger_name}}，您好：
 
 我们已收到您的付款，订单已确认。
@@ -1227,7 +1227,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.confirmed.body,"{{p
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 お支払いを確認し、ご予約が確定しました。
 
@@ -1249,7 +1249,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 We have received your payment and your order is confirmed.
 
@@ -1271,8 +1271,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.subject,【NOZOMI】司机信息：{{order_no}},【NOZOMI】ドライバーのご案内：{{order_no}},[NOZOMI] Your driver: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.subject,【MoveGlobal】司机信息：{{order_no}},【MoveGlobal】ドライバーのご案内：{{order_no}},[MoveGlobal] Your driver: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.body,"{{passenger_name}}，您好：
 
 您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
@@ -1293,7 +1293,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.assigned.body,"{{pa
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 ご予約のドライバーが決まりました。以前にドライバーのご案内をお送りしている場合は、このメールの内容をご確認ください。
 
@@ -1313,7 +1313,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 A driver has been assigned to your order. If you received driver details before, please use the details in this email.
 
@@ -1333,8 +1333,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.subject,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,【NOZOMI】ご利用日時のお知らせ：{{service_time}}（{{order_no}}）,[NOZOMI] Ride reminder: {{service_time}} ({{order_no}})
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.subject,【MoveGlobal】用车提醒：{{service_time}}（{{order_no}}）,【MoveGlobal】ご利用日時のお知らせ：{{service_time}}（{{order_no}}）,[MoveGlobal] Ride reminder: {{service_time}} ({{order_no}})
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.body,"{{passenger_name}}，您好：
 
 您的用车时间快到了，{{service_reminder_note}}。
@@ -1352,7 +1352,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.service_reminder.bo
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 まもなくご利用日時です。{{service_reminder_note}}。
 
@@ -1369,7 +1369,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Your ride is coming up soon. {{service_reminder_note}}.
 
@@ -1386,8 +1386,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.subject,【NOZOMI】司机已到达：{{order_no}},【NOZOMI】ドライバーが到着しました：{{order_no}},[NOZOMI] Your driver has arrived: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.subject,【MoveGlobal】司机已到达：{{order_no}},【MoveGlobal】ドライバーが到着しました：{{order_no}},[MoveGlobal] Your driver has arrived: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.body,"{{passenger_name}}，您好：
 
 司机已经到达上车点。
@@ -1400,7 +1400,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.driver_arrived.body
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 ドライバーが乗車場所に到着しました。
 
@@ -1412,7 +1412,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Your driver has arrived at the pickup location.
 
@@ -1424,8 +1424,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.subject,【NOZOMI】订单已修改：{{order_no}},【NOZOMI】ご予約を変更しました：{{order_no}},[NOZOMI] Order updated: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.subject,【MoveGlobal】订单已修改：{{order_no}},【MoveGlobal】ご予約を変更しました：{{order_no}},[MoveGlobal] Order updated: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.body,"{{passenger_name}}，您好：
 
 您的订单修改已生效，改动的内容：{{changed_fields}}。
@@ -1441,7 +1441,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.changed.body,"{{pas
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 ご予約の変更が反映されました。変更した項目：{{changed_fields}}。
 
@@ -1456,7 +1456,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Your order change has taken effect. Changed: {{changed_fields}}.
 
@@ -1471,8 +1471,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.subject,【NOZOMI】修改没有成功：{{order_no}},【NOZOMI】ご予約を変更できませんでした：{{order_no}},[NOZOMI] Your change was not made: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.subject,【MoveGlobal】修改没有成功：{{order_no}},【MoveGlobal】ご予約を変更できませんでした：{{order_no}},[MoveGlobal] Your change was not made: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.body,"{{passenger_name}}，您好：
 
 很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
@@ -1488,7 +1488,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.change_declined.bod
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 申し訳ございません。ご依頼の変更（{{changed_fields}}）は{{change_decline_reason}}。ご予約は元のご予約のとおりです。変更時に差額をお支払いいただいた場合は、同じお支払い方法に返金します。{{change_decline_advice}}
 
@@ -1503,7 +1503,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Sorry, your requested change ({{changed_fields}}) {{change_decline_reason}}, so your order stays as originally booked. If you paid a price difference for the change, it will be refunded to your original payment method. {{change_decline_advice}}
 
@@ -1518,8 +1518,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.subject,【NOZOMI】订单已取消：{{order_no}},【NOZOMI】ご予約をキャンセルしました：{{order_no}},[NOZOMI] Order cancelled: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.subject,【MoveGlobal】订单已取消：{{order_no}},【MoveGlobal】ご予約をキャンセルしました：{{order_no}},[MoveGlobal] Order cancelled: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.body,"{{passenger_name}}，您好：
 
 您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
@@ -1535,7 +1535,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.cancelled.body,"{{p
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 ご予約はキャンセルされました。返金がある場合は、キャンセルポリシーに沿って元のお支払い方法に返金します。金額はご予約ページでご確認いただけます。
 
@@ -1550,7 +1550,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Your order has been cancelled. Any refund will go back to your original payment method under the cancellation policy. You can see the amount on your order page.
 
@@ -1565,8 +1565,8 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.subject,【NOZOMI】服务后费用待确认：{{order_no}},【NOZOMI】ご利用後の追加料金のご確認：{{order_no}},[NOZOMI] Additional charge to review: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.subject,【MoveGlobal】服务后费用待确认：{{order_no}},【MoveGlobal】ご利用後の追加料金のご確認：{{order_no}},[MoveGlobal] Additional charge to review: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.body,"{{passenger_name}}，您好：
 
 服务方提交了一项服务后费用。
@@ -1580,7 +1580,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.extra_charge.submitted.bo
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 運行会社から、ご利用後の追加料金が提出されました。
 
@@ -1593,7 +1593,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 The operator has submitted an additional charge for your ride.
 
@@ -1606,11 +1606,11 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.subject,【NOZOMI】您的订单链接：{{order_no}},【NOZOMI】ご予約ページのリンク：{{order_no}},[NOZOMI] Your order link: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.subject,【MoveGlobal】您的订单链接：{{order_no}},【MoveGlobal】ご予約ページのリンク：{{order_no}},[MoveGlobal] Your order link: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.body,"您好：
 
-这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
+这是您申请的 MoveGlobal 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
 
 {{view_url}}
 
@@ -1618,7 +1618,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.order.view_link.body,"您
 
 如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
 
-NOZOMI 用车","ご依頼いただいた NOZOMI のご予約ページのリンクをお送りします（サイトの「予約の確認」、またはカスタマーサポートへのお問い合わせでご依頼いただいたものです）。下のリンクから、ご予約 {{order_no}} の確認・変更ができます。
+MoveGlobal 用车","ご依頼いただいた MoveGlobal のご予約ページのリンクをお送りします（サイトの「予約の確認」、またはカスタマーサポートへのお問い合わせでご依頼いただいたものです）。下のリンクから、ご予約 {{order_no}} の確認・変更ができます。
 
 {{view_url}}
 
@@ -1626,9 +1626,9 @@ NOZOMI 用车","ご依頼いただいた NOZOMI のご予約ページのリン�
 
 お心当たりがない場合は、このメールを無視してください。このリンクがなければ、他の方がご予約を見ることはできません。
 
-NOZOMI","Hello,
+MoveGlobal","Hello,
 
-Here is the NOZOMI order link you requested (via ""Look up your order"" on our website or through customer support). Use the link below to view and manage order {{order_no}}:
+Here is the MoveGlobal order link you requested (via ""Look up your order"" on our website or through customer support). Use the link below to view and manage order {{order_no}}:
 
 {{view_url}}
 
@@ -1636,8 +1636,8 @@ This link is for your order only. Please do not forward it to anyone. Links you 
 
 If you did not request this, you can ignore this email. Without this link, no one else can see your order.
 
-NOZOMI"
-guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.subject,【NOZOMI】您的问题有新回复：{{order_no}},【NOZOMI】お問い合わせに返信しました：{{order_no}},[NOZOMI] New reply to your question: {{order_no}}
+MoveGlobal"
+guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.subject,【MoveGlobal】您的问题有新回复：{{order_no}},【MoveGlobal】お問い合わせに返信しました：{{order_no}},[MoveGlobal] New reply to your question: {{order_no}}
 guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.body,"{{passenger_name}}，您好：
 
 客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。
@@ -1646,7 +1646,7 @@ guestMail,packages/domain/src/guest-mail-texts.ts,mail.ticket.guest_reply.body,"
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车","{{passenger_name}} 様
+MoveGlobal 用车","{{passenger_name}} 様
 
 ご予約 {{order_no}} についてのお問い合わせに、カスタマーサポートから返信しました。ご予約ページでご確認ください。
 
@@ -1654,7 +1654,7 @@ NOZOMI 用车","{{passenger_name}} 様
 {{view_url}}
 このリンクはお客様のご予約専用です。他の方に転送しないでください。
 
-NOZOMI","Hello {{passenger_name}},
+MoveGlobal","Hello {{passenger_name}},
 
 Customer support has replied to your question about order {{order_no}}. Please check your order page.
 
@@ -1662,7 +1662,7 @@ View and manage your order:
 {{view_url}}
 This link is for your order only. Please do not forward it to anyone.
 
-NOZOMI"
+MoveGlobal"
 guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.routeJoin,：,：,: 
 guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.charterHours,包车 {hours} 小时,貸切 {hours}時間,"Charter, {hours} hours"
 guestMailNote,packages/domain/src/guest-mail-texts.ts,mailNote.seeOrder,见订单,ご予約ページをご確認ください,See your order page

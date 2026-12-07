@@ -62,7 +62,7 @@ for (const lang of ["ja", "en"] as const) {
     open(`/legal/tokushoho?lang=${lang}`, () => json(200, legal));
     const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].tokushoho);
-    assert.equal(document.title, `${TITLES[lang].tokushoho}｜NOZOMI`);
+    assert.equal(document.title, `${TITLES[lang].tokushoho}｜MoveGlobal`);
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
     const body = bodyOf();
     assert.ok(body.contains(table));
@@ -76,7 +76,7 @@ for (const lang of ["ja", "en"] as const) {
     open(`/legal/cancellation?lang=${lang}`, () => json(200, legal));
     const table = within(await screen.findByRole("region", { name: "キャンセル料" })).getByRole("table");
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].cancellation);
-    assert.equal(document.title, `${TITLES[lang].cancellation}｜NOZOMI`);
+    assert.equal(document.title, `${TITLES[lang].cancellation}｜MoveGlobal`);
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
     assert.ok(bodyOf().contains(table));
     assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "100%"]);
@@ -87,7 +87,7 @@ for (const lang of ["ja", "en"] as const) {
     open(`/legal/privacy?lang=${lang}`, () => json(200, legal));
     const table = await screen.findByRole("region", { name: "業務委託先・外部サービス" });
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].privacy);
-    assert.equal(document.title, `${TITLES[lang].privacy}｜NOZOMI`);
+    assert.equal(document.title, `${TITLES[lang].privacy}｜MoveGlobal`);
     assert.ok(within(table).getByRole("rowheader", { name: "Test Mail Inc." }));
     assert.ok(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "テスト販売株式会社（以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。"));
   });

@@ -107,7 +107,7 @@ test("整封邮件的结构：zh-Hans、亮暗两套、最宽 600px、表格布�
   assert.ok(html.includes("max-width:600px"));
   assert.ok(html.includes('role="presentation"'));
   assert.match(html, new RegExp(`class="nz-brand" bgcolor="${MAIL_LIGHT_COLORS["color-brand"]}"`));
-  assert.match(html, /class="nz-wordmark"[^>]*>NOZOMI<\/span>/);
+  assert.match(html, /class="nz-wordmark"[^>]*>MoveGlobal<\/span>/);
   for (const font of ["Hiragino Sans", "Yu Gothic", "Meiryo"]) assert.ok(html.includes(font), font);
   assert.ok(!/<img|<link|@import|url\(|src=|var\(--/.test(html), "没有图片、外部样式、外部字体和 CSS 变量");
   assert.ok(!/https?:\/\//.test(html), "正文没有网址时，整封邮件不含任何网址");

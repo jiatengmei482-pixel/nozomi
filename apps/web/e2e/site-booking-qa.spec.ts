@@ -125,7 +125,7 @@ test("查看令牌只在 # 后面和订单接口的 Authorization 里：每个�
 
   const storage = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage }, title: document.title, cookie: document.cookie }));
   expect(storage.includes(secret), storage).toBe(false);
-  expect(await page.title()).toBe(`订单 ${orderNo} · NOZOMI 用车`);
+  expect(await page.title()).toBe(`订单 ${orderNo} · MoveGlobal 用车`);
 
   await expectNoOverflowAt320(page, "订单页（很长的邮箱和姓名）");
 });

@@ -151,7 +151,7 @@ test("变量值的中文和原来的说法逐字相同：改了哪些项目、�
   assert.equal(serviceReminderNote({ category: "airport_transfer", direction: "pickup" }, "ja"), "ドライバーは便の到着時刻に合わせて到着口でお待ちします");
   assert.equal(serviceReminderNote({ category: "charter", direction: null }, "en"), "Please be at the pickup location on time");
   assert.equal(guestMailNote("mailNote.charterHours", "en", { hours: 8 }), "Charter, 8 hours");
-  assert.equal(guestMailCopy("mail.order.confirmed.subject", "ja"), "【NOZOMI】ご予約が確定しました：{{order_no}}");
+  assert.equal(guestMailCopy("mail.order.confirmed.subject", "ja"), "【MoveGlobal】ご予約が確定しました：{{order_no}}");
 });
 
 test("客人语言和模板语言互换：zh ↔ zh-CN，ja、en 原样；不认识的按中文", () => {
@@ -180,7 +180,7 @@ test("日文、英文的确认邮件渲染出来是那种语言，链接、金�
   });
   const ja = renderNotification(guestTemplate("order.confirmed", "ja"), vars("ja"));
   assert.ok(ja);
-  assert.equal(ja.subject, "【NOZOMI】ご予約が確定しました：NZ20261026AB12CD34");
+  assert.equal(ja.subject, "【MoveGlobal】ご予約が確定しました：NZ20261026AB12CD34");
   assert.match(ja.text, /^Taro 様\n\nお支払いを確認し、ご予約が確定しました。/);
   assert.match(ja.text, /\nご利用日時：2026年10月26日\(月\) 17:45（現地時間）\n/);
   assert.match(ja.text, /\nお支払い金額：JPY 21,780（エリア加算料金込み）\n料金について：fee\n/);
@@ -188,7 +188,7 @@ test("日文、英文的确认邮件渲染出来是那种语言，链接、金�
   assert.doesNotMatch(ja.text, /待ち合わせ場所|距離：/, "没有的行整行不出现");
   const en = renderNotification(guestTemplate("order.confirmed", "en"), vars("en"));
   assert.ok(en);
-  assert.equal(en.subject, "[NOZOMI] Booking confirmed: NZ20261026AB12CD34");
+  assert.equal(en.subject, "[MoveGlobal] Booking confirmed: NZ20261026AB12CD34");
   assert.match(en.text, /\nPickup time: Mon, Oct 26, 2026, 17:45 \(local time\)\n/);
   assert.match(en.text, /\nAmount paid: JPY 21,780 \(includes an area surcharge\)\n/);
   assert.match(en.text, /\nMax passengers: 3 passengers, Max luggage: 2 bags\n/);
