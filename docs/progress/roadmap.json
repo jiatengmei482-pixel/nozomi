@@ -1293,7 +1293,7 @@
           "role": "backend",
           "status": "review",
           "acceptance": ["业主确认要不要按需求 03 第二部分原样做（ADR 0090 第八节）", "确认后另写验收标准：新订单记行程方式、旧订单显示不变、/tenant/v1 不给来源"],
-          "evidence": "PR 待开（分支 m9e-05-trip-mode）；ADR 0115：行程方式 trip_mode 由品类和有没有按行程计价算出，不加订单列；官网订单应答加入口 source（book / embed）。按 #288 受阻 4 项设计 ③ 的推荐做，监工可改",
+          "evidence": "PR #425（https://github.com/jiatengmei482-pixel/nozomi/pull/425）：单元 2、集成 66（4 个已有文件加断言）、OpenAPI 4、前端契约 180 本机通过；ADR 0115：行程方式 trip_mode 由品类和有没有按行程计价算出，不加订单列；官网订单应答加入口 source（book / embed）。按 #288 受阻 4 项设计 ③ 的推荐做，监工可改",
           "updated": "2026-12-07"
         },
         {
