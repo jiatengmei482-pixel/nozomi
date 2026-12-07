@@ -2356,7 +2356,7 @@
             "是测试问题：改测试在导航后重新取 iframe（不加重试、不放宽等待）；是页面问题：修页面并加测试",
             "连续多次运行这条不再失败"
           ],
-          "evidence": "PR（待填）；查 trace：iframe 在页面里自己 location.assign 后 Firefox 驱动跟丢 iframe（之后的定位、填写一直等不到，页面本身正常、一直在轮询订单）；改为 Playwright 的 frame.goto 打开回跳地址；本机 Firefox 8 次、WebKit 3 次通过",
+          "evidence": "https://github.com/jiatengmei482-pixel/nozomi/pull/418；查 trace：iframe 在页面里自己 location.assign 后 Firefox 驱动跟丢 iframe（之后的定位、填写一直等不到，页面本身正常、一直在轮询订单）；改为 Playwright 的 frame.goto 打开回跳地址；本机 Firefox 8 次、WebKit 3 次通过",
           "updated": "2026-12-07"
         }
       ]
