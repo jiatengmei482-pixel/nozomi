@@ -56,7 +56,7 @@ const updateSchema = writeSchema.extend({ status: z.enum(EMBED_KEY_STATUSES) }).
 const draftBodySchema = z.object({ draft: z.unknown(), return_url: z.unknown().optional(), delivery: z.enum(EMBED_DELIVERIES).optional() }).strict();
 
 /** frame-check 不能嵌时的应答正文：直接在地址栏打开时看得到这一句；在 iframe 里浏览器按 frame-ancestors 'none' 拦掉 */
-const FRAME_REFUSED_HTML = '<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>NOZOMI</title></head><body><p>这个网站不能显示 NOZOMI 预订页。</p></body></html>';
+const FRAME_REFUSED_HTML = '<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>MoveGlobal</title></head><body><p>这个网站不能显示 MoveGlobal 预订页。</p></body></html>';
 
 function embedKeyJson(ctx: AppContext, key: EmbedKey): Json {
   const snippets = embedSnippets(new URL(ctx.config.publicBaseUrl).origin, {

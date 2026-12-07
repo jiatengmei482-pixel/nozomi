@@ -68,7 +68,7 @@ function useSitePageWidth(): SitePageWidth {
 
 /**
  * 顶栏：DOM 顺序是品牌、语言切换和主题切换（M11-04）、入口（F10）。品牌和两个切换在第一行两端（品牌色带上，M6-05），入口在色带下面的第二行；
- * 各宽度都是这样排，Tab 顺序和看到的顺序一致。品牌链接的可读名字仍是「NOZOMI 用车」（标志对读屏隐藏）。
+ * 各宽度都是这样排，Tab 顺序和看到的顺序一致。品牌链接的可读名字仍是「MoveGlobal 用车」（标志对读屏隐藏）。
  */
 export function SiteLayout({ children, attribution = true }: { children: ReactNode; attribution?: boolean }) {
   const { pathname } = useLocation();
@@ -78,7 +78,7 @@ export function SiteLayout({ children, attribution = true }: { children: ReactNo
     <div className="site" data-width={width}>
       <header className="site__header">
         <Link to={SITE_HOME_PATH} className="site__brand">
-          <Brand tone="on-brand" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
+          <Brand tone="on-brand" word="MoveGlobal" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
         </Link>
         <div className="site__theme">
           {SITE_LANG.open && <LanguageSwitcher />}

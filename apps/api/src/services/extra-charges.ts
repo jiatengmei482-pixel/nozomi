@@ -242,7 +242,7 @@ export async function chargeExtra(ctx: AppContext, tenantId: string, chargeId: s
   const { charge, payment, orderNo } = claimed;
   if (payment.status === "processing") return settleFromPayment(ctx, charge, payment, log);
   try {
-    const outcome = await chargeOffSession(ctx, payment, { orderNo, description: `NOZOMI ${orderNo} 服务后加收` });
+    const outcome = await chargeOffSession(ctx, payment, { orderNo, description: `MoveGlobal ${orderNo} 服务后加收` });
     const declined = outcome.outcome === "declined" ? outcome.error : { code: null, declineCode: null, message: null };
     return await withPlatformTx(ctx.pool, async (db): Promise<ChargeOutcome> => {
       const at = ctx.now();

@@ -298,7 +298,7 @@ const ZH: Readonly<Record<TripTextKey, string>> = {
   "ai.scope.OVERSEAS": "海外段",
   "ai.scope.OTHER": "其他",
 
-  documentTitle: "多日行程报价 · NOZOMI 用车",
+  documentTitle: "多日行程报价 · MoveGlobal 用车",
   intro: "按天填写每天的用车时间和要去的地点，我们按整个行程给出报价",
   stepsLabel: "行程报价步骤",
   step1: "填写行程",
@@ -515,7 +515,7 @@ const JA: Readonly<Record<TripTextKey, string>> = {
   "ai.scope.OVERSEAS": "海外の区間",
   "ai.scope.OTHER": "その他",
 
-  documentTitle: "複数日の行程見積もり · NOZOMI 配車",
+  documentTitle: "複数日の行程見積もり · MoveGlobal 配車",
   intro: "日ごとにご利用時刻と行き先を入力してください。行程全体でお見積もりします",
   stepsLabel: "行程見積もりの手順",
   step1: "行程の入力",
@@ -730,7 +730,7 @@ const EN: Readonly<Record<TripTextKey, string>> = {
   "ai.scope.OVERSEAS": "overseas legs",
   "ai.scope.OTHER": "other",
 
-  documentTitle: "Multi-day trip quote · NOZOMI",
+  documentTitle: "Multi-day trip quote · MoveGlobal",
   intro: "Enter the pickup time and places for each day, and we'll quote the whole trip",
   stepsLabel: "Trip quote steps",
   step1: "Enter trip",
