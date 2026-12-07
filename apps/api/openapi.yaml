@@ -126,6 +126,8 @@ tags:
       失败按 1–5–30 分钟、2–6–24 小时重试，最终失败可在供应商后台和运营后台看到并手动重推。出站请求防 SSRF。
   - name: 嵌入组件
     description: 合作网站上的预订组件（ADR 0090）：运营后台管理嵌入码和域名白名单；`/embed/v1` 只对白名单里的网站跨域开放
+  - name: 常用线路
+    description: 常用线路（M9E-04）：运营后台配的包车行程模板（地点和停留，不含价格），客人在 `/book/new?route=<代码>` 选一条预填；价格在询价时按地点算
   - name: 官网
     description: |
       `/site/v1`：官网（自营渠道）给浏览器的公开接口（ADR 0032；M3-10 起接送机、点对点、包车都能订，ADR 0035）。浏览器不持有渠道密钥：服务端以 `SITE_CLIENT_ID` 指定的 API 客户端身份调用和 `/sales/v1` 同一套询价、下单、取消、改单、落地、异议流程。
@@ -2780,7 +2782,7 @@ paths:
       summary: 选城市用的城市选项
       description: |
         运营后台各页面「选城市」的下拉（M4-13，ADR 0047）：渠道的授权范围、加价规则、订单和商品的城市筛选、报价试算、角色的数据范围。
-        有 `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read` 任一操作即可（一个都没有：403 `FORBIDDEN`，`details.required_any`）。
+        有 `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read`、`route_template.read` 任一操作即可（一个都没有：403 `FORBIDDEN`，`details.required_any`）。
         不分页，按编码排序。默认只列启用中的城市；`include_disabled=true` 时连已停用的也列出（筛历史数据用），每项多一个 `status`。
         数据范围限定了城市的员工只拿到范围里的城市。只有下拉需要的字段，不含坐标和边界；主数据页面自己的管理仍用 `/platform/v1/master/cities`。
       security:
@@ -13562,6 +13564,134 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /platform/v1/route-templates:
+    get:
+      tags: [ 常用线路 ]
+      operationId: listRouteTemplates
+      summary: 常用线路列表（M9E-04）
+      description: |
+        需要操作 `route_template.read`（超级管理员、运营、客服、只读）。包车行程模板（地点和停留，不含价格），按排序号、建立时间排，最多 500 条（更多时 `truncated` 为 true）。
+        可按城市（`city_id`）、状态（`status`）筛。没有租户接口。
+      security:
+        - platformToken: []
+      parameters:
+        - name: city_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/RouteTemplateStatus"
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ items, truncated ]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RouteTemplate"
+                  truncated:
+                    type: boolean
+    post:
+      tags: [ 常用线路 ]
+      operationId: createRouteTemplate
+      summary: 新建常用线路（M9E-04）
+      description: |
+        需要操作 `route_template.manage`（超级管理员、运营）。不填状态是草稿（`draft`）。`code` 写在 `/book/new?route=<code>` 链接里，建好后不能改。
+        校验不过 400 `VALIDATION_FAILED`，`details.issues[].reason`：`FORMAT`（代码写法、建议出发时间）、`REQUIRED`、`BLANK`、`UNTRIMMED`、`TOO_LONG`（名称、简介）、
+        `OUT_OF_RANGE`（代码长度、地点名称、坐标、经停点超过 25 个、停留不是 30 分钟一档的 30–480、排序号）、`UNKNOWN_KEY`、`UNKNOWN_CITY`（城市不存在）。
+        地点的口径和预订页、包车询价一样：存得下的线路预填后不会被拒。代码已被别的线路用了 409 `ROUTE_TEMPLATE_CODE_TAKEN`。写审计（`route_template` / `create`）。
+      security:
+        - platformToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteTemplateCreate"
+      responses:
+        "201":
+          description: 新建的常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "409":
+          description: "`ROUTE_TEMPLATE_CODE_TAKEN`：代码已被别的线路用了"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /platform/v1/route-templates/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [ 常用线路 ]
+      operationId: getRouteTemplate
+      summary: 一条常用线路（M9E-04）
+      description: 需要操作 `route_template.read`。
+      security:
+        - platformToken: []
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+    patch:
+      tags: [ 常用线路 ]
+      operationId: updateRouteTemplate
+      summary: 修改常用线路，含发布、下线（M9E-04）
+      description: |
+        需要操作 `route_template.manage`，要带 `If-Match`（版本号），对不上 409 `VERSION_CONFLICT`，没带 428。
+        整份替换能编辑的每一项（都要给）；`code` 不能改（带了是 400）。`status` 在草稿、已发布、已下线之间都能直接改。
+        校验同新建。和现在一样时不写、版本不变。写审计（`route_template` / `update`，前后的值）。
+      security:
+        - platformToken: []
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteTemplateUpdate"
+      responses:
+        "200":
+          description: 改后的常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: 版本对不上（`VERSION_CONFLICT`）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "428":
+          $ref: "#/components/responses/VersionRequired"
   /embed/v1/config:
     get:
       tags: [ 嵌入组件 ]
@@ -19094,6 +19224,67 @@ paths:
                     $ref: "#/components/schemas/CancellationPolicy"
         "429":
           $ref: "#/components/responses/RateLimited"
+  /site/v1/route-templates:
+    get:
+      tags: [ 官网 ]
+      operationId: listSiteRouteTemplates
+      summary: 这个城市已发布的常用线路（M9E-04）
+      description: |
+        不要登录。只给已发布的，按排序号、建立时间排；只有预填 `/book/new` 要用的字段（上车点、经停点和停留、下车点、建议出发时间），没有价格——价格在询价时按地点算。
+        按地址限速（`site_read`）。
+      parameters:
+        - name: city_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ items ]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SiteRouteTemplate"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/route-templates/{code}:
+    parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [ 官网 ]
+      operationId: getSiteRouteTemplate
+      summary: 按代码打开一条常用线路（M9E-04，`/book/new?route=<code>`）
+      description: |
+        不要登录。已发布的 200；已下线的 410 `ROUTE_TEMPLATE_ARCHIVED`（页面说「这条线路已下线」）；草稿、不存在、代码写法不对 404。按地址限速（`site_read`）。
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteRouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "410":
+          description: "`ROUTE_TEMPLATE_ARCHIVED`：这条线路已下线"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
 webhooks:
   tenantOrderEvent:
     post:
@@ -22961,6 +23152,8 @@ components:
         - site_settings.manage
         - embed.read
         - embed.manage
+        - route_template.read
+        - route_template.manage
     TenantAction:
       type: string
       enum:
@@ -25374,6 +25567,248 @@ components:
               maxItems: 2
               items:
                 type: number
+    RouteTemplateStatus:
+      type: string
+      description: 常用线路的状态：草稿（只在后台）/ 已发布（官网能选）/ 已下线（官网打开 410）
+      enum: [ draft, published, archived ]
+    RouteTemplateName:
+      type: object
+      additionalProperties: false
+      description: 线路名称：中文必填，日文、英文选填；每种首尾没有空白，最多 100 个字
+      required: [ zh ]
+      properties:
+        zh:
+          type: string
+          minLength: 1
+          maxLength: 100
+        ja:
+          type: string
+          minLength: 1
+          maxLength: 100
+        en:
+          type: string
+          minLength: 1
+          maxLength: 100
+    RouteTemplateSummary:
+      type: object
+      additionalProperties: false
+      description: 线路简介：中文必填，日文、英文选填；每种首尾没有空白，最多 500 个字
+      required: [ zh ]
+      properties:
+        zh:
+          type: string
+          minLength: 1
+          maxLength: 500
+        ja:
+          type: string
+          minLength: 1
+          maxLength: 500
+        en:
+          type: string
+          minLength: 1
+          maxLength: 500
+    RouteTemplatePoint:
+      type: object
+      additionalProperties: false
+      description: 上车点或下车点：名称（首尾没有空白，最多 200 个字）、坐标（最多 7 位小数），口径同预订草稿
+      required: [ name, lat, lng ]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+    RouteTemplateWaypoint:
+      type: object
+      additionalProperties: false
+      description: 经停点：地点同上，停留分钟 30 分钟一档，30–480（同预订页的选项）
+      required: [ name, lat, lng, stay_minutes ]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+        stay_minutes:
+          type: integer
+          minimum: 30
+          maximum: 480
+    RouteTemplateUpdate:
+      type: object
+      additionalProperties: false
+      description: 常用线路能编辑的内容（修改时整份替换，每一项都要给）
+      required: [ name, summary, city_id, pickup, waypoints, dropoff, suggested_start, sort_order, status ]
+      properties:
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          description: 建议出发时间，当地 `HH:MM`；没有为 null
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+          minimum: -100000
+          maximum: 100000
+          description: 小的排前面
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+    RouteTemplateCreate:
+      type: object
+      additionalProperties: false
+      description: 新建常用线路：`summary`、`waypoints`、`suggested_start`、`sort_order`、`status` 不填按 null、空、null、0、草稿
+      required: [ code, name, city_id, pickup, dropoff ]
+      properties:
+        code:
+          type: string
+          minLength: 3
+          maxLength: 60
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          description: 写在 `/book/new?route=<code>` 链接里，建好后不能改
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+          minimum: -100000
+          maximum: 100000
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+    SiteRouteTemplate:
+      type: object
+      additionalProperties: false
+      description: 官网用的常用线路：只有预填要用的字段，没有价格
+      required: [ code, name, summary, city_id, pickup, waypoints, dropoff, suggested_start ]
+      properties:
+        code:
+          type: string
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+    RouteTemplate:
+      type: object
+      additionalProperties: false
+      description: 运营后台的常用线路（不含价格）
+      required: [ id, code, name, summary, city_id, pickup, waypoints, dropoff, suggested_start, sort_order, status, version, created_at, updated_at, created_by, updated_by ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+        version:
+          type: integer
+          minimum: 1
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
+        updated_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
     FunctionalArea:
       type: object
       additionalProperties: false

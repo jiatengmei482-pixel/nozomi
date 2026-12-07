@@ -127,3 +127,4 @@
 | `0750_order_guest_lang.sql` | 订单记客人语言（M11-04，ADR 0113 第 5 节）：`orders.guest_lang`（`zh` / `ja` / `en`，不能为空，默认 `zh`，带检查约束）。官网下单按页面语言写，OTA 和其他建单路径按默认中文；客人邮件按它选模板语言。以前的单加列时按默认值是 `zh`（都是中文官网下的）；供应商不能改（加进 `orders_tenant_columns`）。只加列，不含任何数据 |
 | `0760_cancellation_policy_owner_decision.sql` | 取消政策按业主决定写入一版（M11-12，ADR 0114）：`cancellation_policies` 加 `source`（`approval` / `owner_decision`，默认 `approval`）和 `decision_note`；复核三列改为可空，检查约束改为「复核来的：三列必填且两人不同；业主决定：三列为空、必须写依据」。只追加不改不删照旧。 |
 | `0770_guest_receipts.sql` | 客人上传交通费凭证（M11-13）：`order_files.kind` 加 `guest_receipt`，这种没有司机链接也没有供应商用户；其余照旧二选一。 |
+| `0780_route_templates.sql` | 常用线路（M9E-04）：平台表 `route_templates`（包车行程模板：代码 `code` 写在 `/book/new?route=` 链接里、建好后不改；名称和简介 `{zh, ja, en}` 中文必填；城市；上车点、经停点和停留（0–25 个，停留 30–480 分钟）、下车点；建议出发时间 `HH:MM`；排序号；状态 草稿 / 已发布 / 已下线；版本号、谁建谁改），带检查约束。不存价格（报价时和手填同样的地点一样算）。只给 `nozomi_platform` 读、增、改，不删，租户角色没有任何权限。只建表，不含任何数据 |

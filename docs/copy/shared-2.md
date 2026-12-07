@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1934 条：写死 1386 条，已走 key 548 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1939 条：写死 1386 条，已走 key 553 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -20,6 +20,7 @@
 - [企业信息和资料修改申请（profile-display.ts）](#企业信息和资料修改申请profile-displayts)（17 条）
 - [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（32 条）
 - [点对点「线路价」（route-prices.ts）](#点对点线路价route-pricests)（29 条）
+- [运营后台「常用线路」（route-template-texts.ts）](#运营后台常用线路route-template-textsts)（5 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
@@ -244,84 +245,84 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `platform-display.c44dbe95` | 写死 | {name}（测试） | 名称 | [platform-display.ts:10](../../apps/web/src/lib/platform-display.ts#L10) |
-| `platform-display.4471d26a` | 写死 | 测试供应商：只用于验收，不能上架、不参与官网和渠道比价（ADR 0077）。 | 文字 | [platform-display.ts:14](../../apps/web/src/lib/platform-display.ts#L14) |
-| `platform-display.cc94f5e6` | 写死 | 请填写邮箱 | 文字 | [platform-display.ts:20](../../apps/web/src/lib/platform-display.ts#L20) |
-| `platform-display.87a587fd` | 写死 | 这不是一个邮箱地址 | 文字 | [platform-display.ts:21](../../apps/web/src/lib/platform-display.ts#L21) |
-| `platform-display.3623cbfa` | 写死 | 请填写{what} | 文字 | [platform-display.ts:27](../../apps/web/src/lib/platform-display.ts#L27) |
-| `platform-display.d1dfbfe3` | 写死 | {what}最多 {NAME\_MAX} 个字 | 文字 | [platform-display.ts:28](../../apps/web/src/lib/platform-display.ts#L28) |
-| `platform-display.cbb7ab31` | 写死 | 请填写暂停原因 | 提示 | [platform-display.ts:32](../../apps/web/src/lib/platform-display.ts#L32) |
-| `platform-display.a6054e51` | 写死 | 原因最多 {REASON\_MAX} 个字 | 提示 | [platform-display.ts:33](../../apps/web/src/lib/platform-display.ts#L33) |
-| `platform-display.6dd5f13e` | 写死 | 待激活 | 名称 | [platform-display.ts:38](../../apps/web/src/lib/platform-display.ts#L38) |
-| `platform-display.53caa9ca` | 写死 | 在用 | 名称 | [platform-display.ts:39](../../apps/web/src/lib/platform-display.ts#L39) |
-| `platform-display.e2cdeaa4` | 写死 | 已停用 | 名称 | [platform-display.ts:40](../../apps/web/src/lib/platform-display.ts#L40) |
-| `platform-display.1f58a648` | 写死 | 什么都能做，包括管理平台员工、看审计日志。人数越少越好，但至少要有两个人，免得一个人忘了密码就没人能处理。 | 文字 | [platform-display.ts:45](../../apps/web/src/lib/platform-display.ts#L45) |
-| `platform-display.16c84a6f` | 写死 | 日常运营：管理供应商，处理订单和异常。 | 文字 | [platform-display.ts:46](../../apps/web/src/lib/platform-display.ts#L46) |
-| `platform-display.ed836636` | 写死 | 负责供应商入驻：新建供应商、邀请管理员、暂停和恢复。 | 文字 | [platform-display.ts:47](../../apps/web/src/lib/platform-display.ts#L47) |
-| `platform-display.c65b1633` | 写死 | 负责销售渠道和加价规则。 | 文字 | [platform-display.ts:48](../../apps/web/src/lib/platform-display.ts#L48) |
-| `platform-display.49cca03e` | 写死 | 处理订单、工单和投诉。 | 文字 | [platform-display.ts:49](../../apps/web/src/lib/platform-display.ts#L49) |
-| `platform-display.24a5f7b7` | 写死 | 负责对账、结算和付款。 | 文字 | [platform-display.ts:50](../../apps/web/src/lib/platform-display.ts#L50) |
-| `platform-display.af026d6d` | 写死 | 负责价格和下单的风险规则。 | 文字 | [platform-display.ts:51](../../apps/web/src/lib/platform-display.ts#L51) |
-| `platform-display.e85f5a3f` | 写死 | 维护城市、机场、车站、车型组、附加服务。 | 文字 | [platform-display.ts:52](../../apps/web/src/lib/platform-display.ts#L52) |
-| `platform-display.432c98d0` | 写死 | 负责连接器和系统配置，可以看系统状态。 | 文字 | [platform-display.ts:53](../../apps/web/src/lib/platform-display.ts#L53) |
-| `platform-display.5d56c9a2` | 写死 | 只能看，不能改。 | 文字 | [platform-display.ts:54](../../apps/web/src/lib/platform-display.ts#L54) |
-| `platform-display.063de7ae` | 写死 | 看供应商 | 文字 | [platform-display.ts:62](../../apps/web/src/lib/platform-display.ts#L62) |
-| `platform-display.f54867fe` | 写死 | 新建供应商、邀请管理员 | 文字 | [platform-display.ts:63](../../apps/web/src/lib/platform-display.ts#L63) |
-| `platform-display.76c5b82a` | 写死 | 改供应商的名称和企业信息 | 文字 | [platform-display.ts:64](../../apps/web/src/lib/platform-display.ts#L64) |
-| `platform-display.e0b0b5c5` | 写死 | 签约、开始试运营、暂停和恢复供应商（暂停、清退要另一位同事审核） | 文字 | [platform-display.ts:65](../../apps/web/src/lib/platform-display.ts#L65) |
-| `platform-display.0d2576c5` | 写死 | 审核资质、发起合同新版本、处理供应商改名称和登记号的申请 | 文字 | [platform-display.ts:66](../../apps/web/src/lib/platform-display.ts#L66) |
-| `platform-display.ac03005e` | 写死 | 审核同事发起的供应商暂停、清退、合同和资料修改（另一位同事审核） | 文字 | [platform-display.ts:67](../../apps/web/src/lib/platform-display.ts#L67) |
-| `platform-display.6af9ab07` | 写死 | 查看供应商的商品和价格 | 文字 | [platform-display.ts:68](../../apps/web/src/lib/platform-display.ts#L68) |
-| `platform-display.e993b8ea` | 写死 | 报价试算 | 文字 | [platform-display.ts:69](../../apps/web/src/lib/platform-display.ts#L69) |
-| `platform-display.7843db97` | 写死 | 看未覆盖需求（客人询价一家都报不出价的地方） | 文字 | [platform-display.ts:70](../../apps/web/src/lib/platform-display.ts#L70) |
-| `platform-display.e2798e39` | 写死 | 看主数据 | 文字 | [platform-display.ts:71](../../apps/web/src/lib/platform-display.ts#L71) |
-| `platform-display.c2d497c5` | 写死 | 维护主数据 | 文字 | [platform-display.ts:72](../../apps/web/src/lib/platform-display.ts#L72) |
-| `platform-display.769c34cb` | 写死 | 管理汇率（立即拉取、确认或放弃变动过大的汇率，发起人工锁定和解锁） | 文字 | [platform-display.ts:73](../../apps/web/src/lib/platform-display.ts#L73) |
-| `platform-display.ade773c1` | 写死 | 审核汇率的人工锁定和解锁 | 文字 | [platform-display.ts:74](../../apps/web/src/lib/platform-display.ts#L74) |
-| `platform-display.0860d5bb` | 写死 | 看渠道 | 文字 | [platform-display.ts:75](../../apps/web/src/lib/platform-display.ts#L75) |
-| `platform-display.ecbf2f05` | 写死 | 管理渠道和加价规则（改加价、停用渠道要另一位同事审核） | 文字 | [platform-display.ts:76](../../apps/web/src/lib/platform-display.ts#L76) |
-| `platform-display.1925be2e` | 写死 | 审核渠道的改动 | 文字 | [platform-display.ts:77](../../apps/web/src/lib/platform-display.ts#L77) |
-| `platform-display.5654ebc9` | 写死 | 看待审核的改动 | 文字 | [platform-display.ts:78](../../apps/web/src/lib/platform-display.ts#L78) |
-| `platform-display.b0546a29` | 写死 | 看订单 | 文字 | [platform-display.ts:79](../../apps/web/src/lib/platform-display.ts#L79) |
-| `platform-display.6c8d3518` | 写死 | 手动重推给供应商的 Webhook | 文字 | [platform-display.ts:80](../../apps/web/src/lib/platform-display.ts#L80) |
-| `platform-display.73eba78e` | 写死 | 代客人取消和改单、审核事后加收 | 文字 | [platform-display.ts:81](../../apps/web/src/lib/platform-display.ts#L81) |
-| `platform-display.e171f93f` | 写死 | 代供应商回传履约（接到客人、完成要另一位同事审核） | 文字 | [platform-display.ts:82](../../apps/web/src/lib/platform-display.ts#L82) |
-| `platform-display.2b9e57fa` | 写死 | 审核代传的接到客人和完成 | 文字 | [platform-display.ts:83](../../apps/web/src/lib/platform-display.ts#L83) |
-| `platform-display.e32134a9` | 写死 | 代供应商同意或拒绝客人的修改申请（要写原因，有审计） | 文字 | [platform-display.ts:84](../../apps/web/src/lib/platform-display.ts#L84) |
-| `platform-display.b02358cc` | 写死 | 核实客人身份后重发官网订单链接（发到新邮箱要另一位同事审核） | 文字 | [platform-display.ts:85](../../apps/web/src/lib/platform-display.ts#L85) |
-| `platform-display.fc68cb2c` | 写死 | 审核把订单链接发到新邮箱、代客人改乘客邮箱 | 文字 | [platform-display.ts:86](../../apps/web/src/lib/platform-display.ts#L86) |
-| `platform-display.cb1f54ca` | 写死 | 处理退款和扣款的异常、审核多退给客人的取消 | 文字 | [platform-display.ts:87](../../apps/web/src/lib/platform-display.ts#L87) |
-| `platform-display.7c33ac7f` | 写死 | 修改平台取消政策（要另一位同事审核） | 文字 | [platform-display.ts:88](../../apps/web/src/lib/platform-display.ts#L88) |
-| `platform-display.1db3bff9` | 写死 | 审核平台取消政策的修改 | 文字 | [platform-display.ts:89](../../apps/web/src/lib/platform-display.ts#L89) |
-| `platform-display.055f3491` | 写死 | 发起救援改派、给候选供应商发救援单、认定不可抗力 | 文字 | [platform-display.ts:90](../../apps/web/src/lib/platform-display.ts#L90) |
-| `platform-display.d0a14f2c` | 写死 | 审核人工指定的救援供应商 | 文字 | [platform-display.ts:91](../../apps/web/src/lib/platform-display.ts#L91) |
-| `platform-display.ddd60bf8` | 写死 | 认领和关闭订单异常 | 文字 | [platform-display.ts:92](../../apps/web/src/lib/platform-display.ts#L92) |
-| `platform-display.dacb6c41` | 写死 | 看工单 | 文字 | [platform-display.ts:93](../../apps/web/src/lib/platform-display.ts#L93) |
-| `platform-display.32c6f074` | 写死 | 处理工单（征求供应商意见、判定和赔付；赔付达到阈值要另一位同事审核） | 文字 | [platform-display.ts:94](../../apps/web/src/lib/platform-display.ts#L94) |
-| `platform-display.46e6562a` | 写死 | 审核超过阈值的工单判定 | 文字 | [platform-display.ts:95](../../apps/web/src/lib/platform-display.ts#L95) |
-| `platform-display.c6a7a2c1` | 写死 | 修改客人赔付表（要另一位同事审核） | 文字 | [platform-display.ts:96](../../apps/web/src/lib/platform-display.ts#L96) |
-| `platform-display.f54ca80e` | 写死 | 审核客人赔付表的修改 | 文字 | [platform-display.ts:97](../../apps/web/src/lib/platform-display.ts#L97) |
-| `platform-display.4a833013` | 写死 | 看平台员工 | 文字 | [platform-display.ts:98](../../apps/web/src/lib/platform-display.ts#L98) |
-| `platform-display.bab77cc8` | 写死 | 管理平台员工 | 文字 | [platform-display.ts:99](../../apps/web/src/lib/platform-display.ts#L99) |
-| `platform-display.3238bf40` | 写死 | 看审计日志 | 文字 | [platform-display.ts:100](../../apps/web/src/lib/platform-display.ts#L100) |
-| `platform-display.f53505a5` | 写死 | 看系统状态 | 文字 | [platform-display.ts:101](../../apps/web/src/lib/platform-display.ts#L101) |
-| `platform-display.d54c19b0` | 写死 | 管理第三方密钥（在后台填写、更换、清空和测试谷歌地图、Stripe 的密钥） | 文字 | [platform-display.ts:102](../../apps/web/src/lib/platform-display.ts#L102) |
-| `platform-display.4aa89762` | 写死 | 看角色 | 文字 | [platform-display.ts:103](../../apps/web/src/lib/platform-display.ts#L103) |
-| `platform-display.f5596a7e` | 写死 | 新建角色、发起角色的修改（要另一位超级管理员审核） | 文字 | [platform-display.ts:104](../../apps/web/src/lib/platform-display.ts#L104) |
-| `platform-display.4f54702a` | 写死 | 审核角色的修改 | 文字 | [platform-display.ts:105](../../apps/web/src/lib/platform-display.ts#L105) |
-| `platform-display.36a1b371` | 写死 | 看供应商账单和付款批次 | 文字 | [platform-display.ts:106](../../apps/web/src/lib/platform-display.ts#L106) |
-| `platform-display.b01c742f` | 写死 | 出账、答复供应商的异议、作废重出、发起付款（要另一位同事审核）、锁定付款批次 | 文字 | [platform-display.ts:107](../../apps/web/src/lib/platform-display.ts#L107) |
-| `platform-display.d716a2b0` | 写死 | 审核付款给供应商 | 文字 | [platform-display.ts:108](../../apps/web/src/lib/platform-display.ts#L108) |
-| `platform-display.997f90b7` | 写死 | 看通知记录和通知模板 | 文字 | [platform-display.ts:109](../../apps/web/src/lib/platform-display.ts#L109) |
-| `platform-display.c351d6d2` | 写死 | 手动重试发送失败的通知 | 文字 | [platform-display.ts:110](../../apps/web/src/lib/platform-display.ts#L110) |
-| `platform-display.c7bcb45e` | 写死 | 看客人留下联系方式的人工报价申请（打开详情看联系方式，有审计） | 文字 | [platform-display.ts:111](../../apps/web/src/lib/platform-display.ts#L111) |
-| `platform-display.d1efb10d` | 写死 | 跟进人工报价申请（指派、改状态、写备注） | 文字 | [platform-display.ts:112](../../apps/web/src/lib/platform-display.ts#L112) |
-| `platform-display.deb3bcf6` | 写死 | 看官网设置 | 文字 | [platform-display.ts:113](../../apps/web/src/lib/platform-display.ts#L113) |
-| `platform-display.d4582b06` | 写死 | 修改官网设置（客服 WhatsApp 号码） | 文字 | [platform-display.ts:114](../../apps/web/src/lib/platform-display.ts#L114) |
-| `platform-display.be714a18` | 写死 | 看嵌入组件（嵌入码和域名白名单） | 文字 | [platform-display.ts:115](../../apps/web/src/lib/platform-display.ts#L115) |
-| `platform-display.f83da62a` | 写死 | 管理嵌入组件（生成嵌入码、改域名白名单、停用） | 文字 | [platform-display.ts:116](../../apps/web/src/lib/platform-display.ts#L116) |
-| `platform-display.31438f26` | 写死 | 管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核） | 文字 | [platform-display.ts:134](../../apps/web/src/lib/platform-display.ts#L134) |
-| `platform-display.2148b7b1` | 写死 | 系统不接受这个邮箱地址。请核对有没有写错：@ 前面只能是英文字母、数字和常见符号，@ 后面要是完整的域名（如 example.com）。 | 文字 | [platform-display.ts:168](../../apps/web/src/lib/platform-display.ts#L168) |
+| `platform-display.c44dbe95` | 写死 | {name}（测试） | 名称 | [platform-display.ts:11](../../apps/web/src/lib/platform-display.ts#L11) |
+| `platform-display.4471d26a` | 写死 | 测试供应商：只用于验收，不能上架、不参与官网和渠道比价（ADR 0077）。 | 文字 | [platform-display.ts:15](../../apps/web/src/lib/platform-display.ts#L15) |
+| `platform-display.cc94f5e6` | 写死 | 请填写邮箱 | 文字 | [platform-display.ts:21](../../apps/web/src/lib/platform-display.ts#L21) |
+| `platform-display.87a587fd` | 写死 | 这不是一个邮箱地址 | 文字 | [platform-display.ts:22](../../apps/web/src/lib/platform-display.ts#L22) |
+| `platform-display.3623cbfa` | 写死 | 请填写{what} | 文字 | [platform-display.ts:28](../../apps/web/src/lib/platform-display.ts#L28) |
+| `platform-display.d1dfbfe3` | 写死 | {what}最多 {NAME\_MAX} 个字 | 文字 | [platform-display.ts:29](../../apps/web/src/lib/platform-display.ts#L29) |
+| `platform-display.cbb7ab31` | 写死 | 请填写暂停原因 | 提示 | [platform-display.ts:33](../../apps/web/src/lib/platform-display.ts#L33) |
+| `platform-display.a6054e51` | 写死 | 原因最多 {REASON\_MAX} 个字 | 提示 | [platform-display.ts:34](../../apps/web/src/lib/platform-display.ts#L34) |
+| `platform-display.6dd5f13e` | 写死 | 待激活 | 名称 | [platform-display.ts:39](../../apps/web/src/lib/platform-display.ts#L39) |
+| `platform-display.53caa9ca` | 写死 | 在用 | 名称 | [platform-display.ts:40](../../apps/web/src/lib/platform-display.ts#L40) |
+| `platform-display.e2cdeaa4` | 写死 | 已停用 | 名称 | [platform-display.ts:41](../../apps/web/src/lib/platform-display.ts#L41) |
+| `platform-display.1f58a648` | 写死 | 什么都能做，包括管理平台员工、看审计日志。人数越少越好，但至少要有两个人，免得一个人忘了密码就没人能处理。 | 文字 | [platform-display.ts:46](../../apps/web/src/lib/platform-display.ts#L46) |
+| `platform-display.16c84a6f` | 写死 | 日常运营：管理供应商，处理订单和异常。 | 文字 | [platform-display.ts:47](../../apps/web/src/lib/platform-display.ts#L47) |
+| `platform-display.ed836636` | 写死 | 负责供应商入驻：新建供应商、邀请管理员、暂停和恢复。 | 文字 | [platform-display.ts:48](../../apps/web/src/lib/platform-display.ts#L48) |
+| `platform-display.c65b1633` | 写死 | 负责销售渠道和加价规则。 | 文字 | [platform-display.ts:49](../../apps/web/src/lib/platform-display.ts#L49) |
+| `platform-display.49cca03e` | 写死 | 处理订单、工单和投诉。 | 文字 | [platform-display.ts:50](../../apps/web/src/lib/platform-display.ts#L50) |
+| `platform-display.24a5f7b7` | 写死 | 负责对账、结算和付款。 | 文字 | [platform-display.ts:51](../../apps/web/src/lib/platform-display.ts#L51) |
+| `platform-display.af026d6d` | 写死 | 负责价格和下单的风险规则。 | 文字 | [platform-display.ts:52](../../apps/web/src/lib/platform-display.ts#L52) |
+| `platform-display.e85f5a3f` | 写死 | 维护城市、机场、车站、车型组、附加服务。 | 文字 | [platform-display.ts:53](../../apps/web/src/lib/platform-display.ts#L53) |
+| `platform-display.432c98d0` | 写死 | 负责连接器和系统配置，可以看系统状态。 | 文字 | [platform-display.ts:54](../../apps/web/src/lib/platform-display.ts#L54) |
+| `platform-display.5d56c9a2` | 写死 | 只能看，不能改。 | 文字 | [platform-display.ts:55](../../apps/web/src/lib/platform-display.ts#L55) |
+| `platform-display.063de7ae` | 写死 | 看供应商 | 文字 | [platform-display.ts:63](../../apps/web/src/lib/platform-display.ts#L63) |
+| `platform-display.f54867fe` | 写死 | 新建供应商、邀请管理员 | 文字 | [platform-display.ts:64](../../apps/web/src/lib/platform-display.ts#L64) |
+| `platform-display.76c5b82a` | 写死 | 改供应商的名称和企业信息 | 文字 | [platform-display.ts:65](../../apps/web/src/lib/platform-display.ts#L65) |
+| `platform-display.e0b0b5c5` | 写死 | 签约、开始试运营、暂停和恢复供应商（暂停、清退要另一位同事审核） | 文字 | [platform-display.ts:66](../../apps/web/src/lib/platform-display.ts#L66) |
+| `platform-display.0d2576c5` | 写死 | 审核资质、发起合同新版本、处理供应商改名称和登记号的申请 | 文字 | [platform-display.ts:67](../../apps/web/src/lib/platform-display.ts#L67) |
+| `platform-display.ac03005e` | 写死 | 审核同事发起的供应商暂停、清退、合同和资料修改（另一位同事审核） | 文字 | [platform-display.ts:68](../../apps/web/src/lib/platform-display.ts#L68) |
+| `platform-display.6af9ab07` | 写死 | 查看供应商的商品和价格 | 文字 | [platform-display.ts:69](../../apps/web/src/lib/platform-display.ts#L69) |
+| `platform-display.e993b8ea` | 写死 | 报价试算 | 文字 | [platform-display.ts:70](../../apps/web/src/lib/platform-display.ts#L70) |
+| `platform-display.7843db97` | 写死 | 看未覆盖需求（客人询价一家都报不出价的地方） | 文字 | [platform-display.ts:71](../../apps/web/src/lib/platform-display.ts#L71) |
+| `platform-display.e2798e39` | 写死 | 看主数据 | 文字 | [platform-display.ts:72](../../apps/web/src/lib/platform-display.ts#L72) |
+| `platform-display.c2d497c5` | 写死 | 维护主数据 | 文字 | [platform-display.ts:73](../../apps/web/src/lib/platform-display.ts#L73) |
+| `platform-display.769c34cb` | 写死 | 管理汇率（立即拉取、确认或放弃变动过大的汇率，发起人工锁定和解锁） | 文字 | [platform-display.ts:74](../../apps/web/src/lib/platform-display.ts#L74) |
+| `platform-display.ade773c1` | 写死 | 审核汇率的人工锁定和解锁 | 文字 | [platform-display.ts:75](../../apps/web/src/lib/platform-display.ts#L75) |
+| `platform-display.0860d5bb` | 写死 | 看渠道 | 文字 | [platform-display.ts:76](../../apps/web/src/lib/platform-display.ts#L76) |
+| `platform-display.ecbf2f05` | 写死 | 管理渠道和加价规则（改加价、停用渠道要另一位同事审核） | 文字 | [platform-display.ts:77](../../apps/web/src/lib/platform-display.ts#L77) |
+| `platform-display.1925be2e` | 写死 | 审核渠道的改动 | 文字 | [platform-display.ts:78](../../apps/web/src/lib/platform-display.ts#L78) |
+| `platform-display.5654ebc9` | 写死 | 看待审核的改动 | 文字 | [platform-display.ts:79](../../apps/web/src/lib/platform-display.ts#L79) |
+| `platform-display.b0546a29` | 写死 | 看订单 | 文字 | [platform-display.ts:80](../../apps/web/src/lib/platform-display.ts#L80) |
+| `platform-display.6c8d3518` | 写死 | 手动重推给供应商的 Webhook | 文字 | [platform-display.ts:81](../../apps/web/src/lib/platform-display.ts#L81) |
+| `platform-display.73eba78e` | 写死 | 代客人取消和改单、审核事后加收 | 文字 | [platform-display.ts:82](../../apps/web/src/lib/platform-display.ts#L82) |
+| `platform-display.e171f93f` | 写死 | 代供应商回传履约（接到客人、完成要另一位同事审核） | 文字 | [platform-display.ts:83](../../apps/web/src/lib/platform-display.ts#L83) |
+| `platform-display.2b9e57fa` | 写死 | 审核代传的接到客人和完成 | 文字 | [platform-display.ts:84](../../apps/web/src/lib/platform-display.ts#L84) |
+| `platform-display.e32134a9` | 写死 | 代供应商同意或拒绝客人的修改申请（要写原因，有审计） | 文字 | [platform-display.ts:85](../../apps/web/src/lib/platform-display.ts#L85) |
+| `platform-display.b02358cc` | 写死 | 核实客人身份后重发官网订单链接（发到新邮箱要另一位同事审核） | 文字 | [platform-display.ts:86](../../apps/web/src/lib/platform-display.ts#L86) |
+| `platform-display.fc68cb2c` | 写死 | 审核把订单链接发到新邮箱、代客人改乘客邮箱 | 文字 | [platform-display.ts:87](../../apps/web/src/lib/platform-display.ts#L87) |
+| `platform-display.cb1f54ca` | 写死 | 处理退款和扣款的异常、审核多退给客人的取消 | 文字 | [platform-display.ts:88](../../apps/web/src/lib/platform-display.ts#L88) |
+| `platform-display.7c33ac7f` | 写死 | 修改平台取消政策（要另一位同事审核） | 文字 | [platform-display.ts:89](../../apps/web/src/lib/platform-display.ts#L89) |
+| `platform-display.1db3bff9` | 写死 | 审核平台取消政策的修改 | 文字 | [platform-display.ts:90](../../apps/web/src/lib/platform-display.ts#L90) |
+| `platform-display.055f3491` | 写死 | 发起救援改派、给候选供应商发救援单、认定不可抗力 | 文字 | [platform-display.ts:91](../../apps/web/src/lib/platform-display.ts#L91) |
+| `platform-display.d0a14f2c` | 写死 | 审核人工指定的救援供应商 | 文字 | [platform-display.ts:92](../../apps/web/src/lib/platform-display.ts#L92) |
+| `platform-display.ddd60bf8` | 写死 | 认领和关闭订单异常 | 文字 | [platform-display.ts:93](../../apps/web/src/lib/platform-display.ts#L93) |
+| `platform-display.dacb6c41` | 写死 | 看工单 | 文字 | [platform-display.ts:94](../../apps/web/src/lib/platform-display.ts#L94) |
+| `platform-display.32c6f074` | 写死 | 处理工单（征求供应商意见、判定和赔付；赔付达到阈值要另一位同事审核） | 文字 | [platform-display.ts:95](../../apps/web/src/lib/platform-display.ts#L95) |
+| `platform-display.46e6562a` | 写死 | 审核超过阈值的工单判定 | 文字 | [platform-display.ts:96](../../apps/web/src/lib/platform-display.ts#L96) |
+| `platform-display.c6a7a2c1` | 写死 | 修改客人赔付表（要另一位同事审核） | 文字 | [platform-display.ts:97](../../apps/web/src/lib/platform-display.ts#L97) |
+| `platform-display.f54ca80e` | 写死 | 审核客人赔付表的修改 | 文字 | [platform-display.ts:98](../../apps/web/src/lib/platform-display.ts#L98) |
+| `platform-display.4a833013` | 写死 | 看平台员工 | 文字 | [platform-display.ts:99](../../apps/web/src/lib/platform-display.ts#L99) |
+| `platform-display.bab77cc8` | 写死 | 管理平台员工 | 文字 | [platform-display.ts:100](../../apps/web/src/lib/platform-display.ts#L100) |
+| `platform-display.3238bf40` | 写死 | 看审计日志 | 文字 | [platform-display.ts:101](../../apps/web/src/lib/platform-display.ts#L101) |
+| `platform-display.f53505a5` | 写死 | 看系统状态 | 文字 | [platform-display.ts:102](../../apps/web/src/lib/platform-display.ts#L102) |
+| `platform-display.d54c19b0` | 写死 | 管理第三方密钥（在后台填写、更换、清空和测试谷歌地图、Stripe 的密钥） | 文字 | [platform-display.ts:103](../../apps/web/src/lib/platform-display.ts#L103) |
+| `platform-display.4aa89762` | 写死 | 看角色 | 文字 | [platform-display.ts:104](../../apps/web/src/lib/platform-display.ts#L104) |
+| `platform-display.f5596a7e` | 写死 | 新建角色、发起角色的修改（要另一位超级管理员审核） | 文字 | [platform-display.ts:105](../../apps/web/src/lib/platform-display.ts#L105) |
+| `platform-display.4f54702a` | 写死 | 审核角色的修改 | 文字 | [platform-display.ts:106](../../apps/web/src/lib/platform-display.ts#L106) |
+| `platform-display.36a1b371` | 写死 | 看供应商账单和付款批次 | 文字 | [platform-display.ts:107](../../apps/web/src/lib/platform-display.ts#L107) |
+| `platform-display.b01c742f` | 写死 | 出账、答复供应商的异议、作废重出、发起付款（要另一位同事审核）、锁定付款批次 | 文字 | [platform-display.ts:108](../../apps/web/src/lib/platform-display.ts#L108) |
+| `platform-display.d716a2b0` | 写死 | 审核付款给供应商 | 文字 | [platform-display.ts:109](../../apps/web/src/lib/platform-display.ts#L109) |
+| `platform-display.997f90b7` | 写死 | 看通知记录和通知模板 | 文字 | [platform-display.ts:110](../../apps/web/src/lib/platform-display.ts#L110) |
+| `platform-display.c351d6d2` | 写死 | 手动重试发送失败的通知 | 文字 | [platform-display.ts:111](../../apps/web/src/lib/platform-display.ts#L111) |
+| `platform-display.c7bcb45e` | 写死 | 看客人留下联系方式的人工报价申请（打开详情看联系方式，有审计） | 文字 | [platform-display.ts:112](../../apps/web/src/lib/platform-display.ts#L112) |
+| `platform-display.d1efb10d` | 写死 | 跟进人工报价申请（指派、改状态、写备注） | 文字 | [platform-display.ts:113](../../apps/web/src/lib/platform-display.ts#L113) |
+| `platform-display.deb3bcf6` | 写死 | 看官网设置 | 文字 | [platform-display.ts:114](../../apps/web/src/lib/platform-display.ts#L114) |
+| `platform-display.d4582b06` | 写死 | 修改官网设置（客服 WhatsApp 号码） | 文字 | [platform-display.ts:115](../../apps/web/src/lib/platform-display.ts#L115) |
+| `platform-display.be714a18` | 写死 | 看嵌入组件（嵌入码和域名白名单） | 文字 | [platform-display.ts:116](../../apps/web/src/lib/platform-display.ts#L116) |
+| `platform-display.f83da62a` | 写死 | 管理嵌入组件（生成嵌入码、改域名白名单、停用） | 文字 | [platform-display.ts:117](../../apps/web/src/lib/platform-display.ts#L117) |
+| `platform-display.31438f26` | 写死 | 管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核） | 文字 | [platform-display.ts:138](../../apps/web/src/lib/platform-display.ts#L138) |
+| `platform-display.2148b7b1` | 写死 | 系统不接受这个邮箱地址。请核对有没有写错：@ 前面只能是英文字母、数字和常见符号，@ 后面要是完整的域名（如 example.com）。 | 文字 | [platform-display.ts:172](../../apps/web/src/lib/platform-display.ts#L172) |
 
 ## 两个后台（portal.ts）
 
@@ -643,6 +644,20 @@
 | `route-prices.04de1aa9` | 写死 | 只有点对点的一口价能设含公里数。 | 文字 | [route-prices.ts:274](../../apps/web/src/lib/route-prices.ts#L274) |
 | `route-prices.36786b7a` | 写死 | 超出每公里最多 {…} | 文字 | [route-prices.ts:278](../../apps/web/src/lib/route-prices.ts#L278) |
 | `route-prices.a3da8453` | 写死 | 只有点对点的一口价能设超出每公里。 | 文字 | [route-prices.ts:279](../../apps/web/src/lib/route-prices.ts#L279) |
+
+## 运营后台「常用线路」（route-template-texts.ts）
+
+用在：供应商后台 · 区域地图（运营后台也用）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 未覆盖需求；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色
+
+文件：`apps/web/src/lib/route-template-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `route-template.title` | 已走 key | 常用线路 | 标题 | [route-template-texts.ts:7](../../apps/web/src/lib/route-template-texts.ts#L7) |
+| `route-template.permissionRead` | 已走 key | 看常用线路（包车行程模板） | 文字 | [route-template-texts.ts:8](../../apps/web/src/lib/route-template-texts.ts#L8) |
+| `route-template.permissionManage` | 已走 key | 管理常用线路（新增、编辑、发布、下线） | 文字 | [route-template-texts.ts:9](../../apps/web/src/lib/route-template-texts.ts#L9) |
+| `route-template.auditCreate` | 已走 key | 新增常用线路 | 文字 | [route-template-texts.ts:10](../../apps/web/src/lib/route-template-texts.ts#L10) |
+| `route-template.auditUpdate` | 已走 key | 修改常用线路（内容、发布、下线） | 文字 | [route-template-texts.ts:11](../../apps/web/src/lib/route-template-texts.ts#L11) |
 
 ## ② 服务规则的表单模型（service-rules-form.ts）
 
