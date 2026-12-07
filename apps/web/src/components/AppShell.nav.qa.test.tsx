@@ -62,8 +62,8 @@ const MENU_PAGES: Readonly<Record<string, readonly string[]>> = {
   manual_quotes: ["/platform/manual-quotes"],
   site_settings: ["/platform/settings/site"],
   embed_keys: ["/platform/embed-keys"],
-  // 常用线路的运营后台页面在 M9E-04 的前端 PR 加；这一步只有接口
-  route_templates: [],
+  // 常用线路（M9E-04）：列表；新建、详情从列表进
+  route_templates: ["/platform/route-templates"],
 };
 
 test("角色页的每个菜单都登记了对应页面（新加菜单要在这里登记）", () => {
@@ -110,6 +110,7 @@ const PAGE_GUARDS: readonly [string, string, PlatformAction][] = [
   ["/platform/tickets", "../pages/platform/TicketPages.tsx", "ticket.read"],
   ["/platform/manual-quotes", "../pages/platform/ManualQuotePages.tsx", "manual_quote.read"],
   ["/platform/settings/site", "../pages/platform/SiteSettingsPage.tsx", "site_settings.read"],
+  ["/platform/route-templates", "../pages/platform/RouteTemplatePages.tsx", "route_template.read"],
   ["/platform/finance/statements", "../pages/platform/FinancePages.tsx", "statement.read"],
 ];
 
