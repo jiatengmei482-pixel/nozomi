@@ -249,6 +249,8 @@ test("部署前格式的订单改期（M9P-16，监工替业主确认 2026-11-14
   await asPrepaidOvertime(orderId, 9_000);
   await asPreDeployment(orderId);
   const view = await site.call("GET", "/site/v1/order", { token, ip: nextIp() });
+  assertMatchesOpenApi("GET", "/site/v1/order", view);
+  assert.equal(view.body.order.trip_mode, "charter_route", "部署前格式的单也算得出行程方式（M9E-05，F3）");
   const moved = await site.call("PATCH", "/site/v1/order", { token, ip: nextIp(), headers: { "if-match": `"${view.body.order.version}"` }, body: { service_time: "2026-10-21T10:00:00+09:00" } });
   assert.equal(moved.status, 200, moved.text);
   const change = await api.db.owner.query<{ before: string; after: string; s: any }>("select settlement_before_minor::text as before, settlement_after_minor::text as after, settlement_after as s from order_changes where order_id = $1", [orderId]);
