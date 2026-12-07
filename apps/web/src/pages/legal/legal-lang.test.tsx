@@ -79,7 +79,7 @@ for (const lang of ["ja", "en"] as const) {
     assert.equal(document.title, `${TITLES[lang].cancellation}｜MoveGlobal`);
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
     assert.ok(bodyOf().contains(table));
-    assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "50%", "100%"]);
+    assert.deepEqual([...table.querySelectorAll("thead th")].map((cell) => cell.textContent), ["サービス", "車種", "無料", "100%"]);
     assert.ok(screen.getByRole("heading", { level: 2, name: "ドライバー不着保証" }));
   });
 
