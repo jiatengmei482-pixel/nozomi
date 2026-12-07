@@ -498,6 +498,41 @@
   overflow-wrap: anywhere;
 }
 
+/* 司机没有到（M11-13）：到了用车时间才出现的一块，和反馈列表分开 */
+.site-driver-missing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.site-section__subtitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* 补充说明里选好的收据照片：文件名 + 移除 */
+.site-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
 /* ---------- 地址：状态行、地图选点（M3-12，site-booking.md 3.6；M8-05 起只有预订页的地址框 PlaceField 用） ---------- */
 
 .site-address__status {
