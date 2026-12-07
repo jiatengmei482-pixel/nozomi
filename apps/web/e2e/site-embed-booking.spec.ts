@@ -853,7 +853,8 @@ test("M9E-19 跨站：银行整页回跳到嵌入订单页（return_url 过得�
   const ch = new URL(back ?? "about:blank").searchParams.get("ch");
   expect(ch).not.toBeNull();
   const before = (await hostMessages(page)).length;
-  await embed?.evaluate((url) => location.assign(url), back ?? "");
+  // 由 Playwright 让 iframe 整页打开回跳地址：页面里自己 location.assign 的话，Firefox 的驱动偶尔会跟丢这个 iframe，之后在里面找什么都等不到（M12-10）
+  await embed?.goto(back ?? "about:blank");
   await expect(frameOf(page).getByRole("heading", { name: `订单号 ${created.order.order_no}` })).toBeVisible();
   keepsFrameParams(page);
   // 回跳前开着验证窗口（modal）：回来后宿主恢复按内容高度（最近一次 resize），不再锁在可视高度
