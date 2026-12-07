@@ -1,10 +1,10 @@
 # 官网（客人预订）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1282 条：写死 94 条，已走 key 1188 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1295 条：写死 94 条，已走 key 1201 条。列的意思见 [README](README.md)。
 
 ## 页面
 
-- [预订页（/book）](#预订页book)（10 条）
+- [预订页（/book）](#预订页book)（23 条）
 - [订单页（查订单、管理订单）](#订单页查订单管理订单)（71 条）
 - [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（92 条）
 - [多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）](#多个页面共用官网报不出价时留下联系方式人工报价manual-quote-formts)（1 条）
@@ -22,7 +22,7 @@
 
 ## 预订页（/book）
 
-文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`
+文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/route-template-book-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
@@ -35,6 +35,19 @@
 | `checkout.cardNote` | 已走 key | 付款信息由 Stripe 处理，本站不保存卡号。 | 说明 | [checkout-texts.ts:30](../../apps/web/src/lib/checkout-texts.ts#L30) |
 | `checkout.payTitle` | 已走 key | 付款 | 标题 | [checkout-texts.ts:31](../../apps/web/src/lib/checkout-texts.ts#L31) |
 | `checkout.back` | 已走 key | 上一步 | 文字 | [checkout-texts.ts:32](../../apps/web/src/lib/checkout-texts.ts#L32) |
+| `route-template-book.title` | 已走 key | 常用线路 | 标题 | [route-template-book-texts.ts:12](../../apps/web/src/lib/route-template-book-texts.ts#L12) |
+| `route-template-book.intro` | 已走 key | 选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。 | 说明 | [route-template-book-texts.ts:13](../../apps/web/src/lib/route-template-book-texts.ts#L13) |
+| `route-template-book.noStops` | 已走 key | 不经停 | 文字 | [route-template-book-texts.ts:14](../../apps/web/src/lib/route-template-book-texts.ts#L14) |
+| `route-template-book.oneStop` | 已走 key | 1 个经停点 | 文字 | [route-template-book-texts.ts:15](../../apps/web/src/lib/route-template-book-texts.ts#L15) |
+| `route-template-book.stops` | 已走 key | {count} 个经停点 | 文字 | [route-template-book-texts.ts:16](../../apps/web/src/lib/route-template-book-texts.ts#L16) |
+| `route-template-book.totalStay` | 已走 key | 共停留 {stay} | 文字 | [route-template-book-texts.ts:17](../../apps/web/src/lib/route-template-book-texts.ts#L17) |
+| `route-template-book.suggestedStart` | 已走 key | 建议 {time} 出发 | 文字 | [route-template-book-texts.ts:18](../../apps/web/src/lib/route-template-book-texts.ts#L18) |
+| `route-template-book.use` | 已走 key | 用这条线路 | 文字 | [route-template-book-texts.ts:19](../../apps/web/src/lib/route-template-book-texts.ts#L19) |
+| `route-template-book.useLabel` | 已走 key | 用这条线路：{name} | 名称 | [route-template-book-texts.ts:20](../../apps/web/src/lib/route-template-book-texts.ts#L20) |
+| `route-template-book.applied` | 已走 key | 已按「{name}」填好行程，可以继续修改，价格照常计算。 | 文字 | [route-template-book-texts.ts:21](../../apps/web/src/lib/route-template-book-texts.ts#L21) |
+| `route-template-book.archived` | 已走 key | 这条线路已下线。请选其他线路，或自己填写行程。 | 文字 | [route-template-book-texts.ts:22](../../apps/web/src/lib/route-template-book-texts.ts#L22) |
+| `route-template-book.notFound` | 已走 key | 没有找到这条线路，请检查链接是否完整；也可以选其他线路，或自己填写行程。 | 文字 | [route-template-book-texts.ts:23](../../apps/web/src/lib/route-template-book-texts.ts#L23) |
+| `route-template-book.failed` | 已走 key | 线路暂时没有读出来，请稍后刷新页面重试；也可以自己填写行程。 | 提示 | [route-template-book-texts.ts:24](../../apps/web/src/lib/route-template-book-texts.ts#L24) |
 | `terminal-from-name.b735a89e` | 写死 | (\\d{1,2}\|\[一二三四五六七八九\]) | 文字 | [terminal-from-name.ts:12](../../apps/web/src/lib/terminal-from-name.ts#L12) |
 
 ## 订单页（查订单、管理订单）

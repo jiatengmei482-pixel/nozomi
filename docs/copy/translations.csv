@@ -500,6 +500,19 @@ itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longDistance,您的
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByTime,耗时最长的一段：{from} → {to}，行驶约 {duration}。,最も時間がかかる区間：{from} → {to}、走行 約 {duration}。,"Longest leg by time: {from} → {to}, about {duration} of driving."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByDistance,距离最长的一段：{from} → {to}，约 {km} 公里。,最も距離が長い区間：{from} → {to}、約 {km} km。,"Longest leg by distance: {from} → {to}, about {km} km."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,waypointLimit,最多 {max} 个经停点，更多请联系客服定制。,経由地は最大 {max} か所です。それ以上はカスタマーサポートにご相談ください。,"Up to {max} stops. For more, contact customer support for a custom trip."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,title,常用线路,定番ルート,Popular routes
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,intro,选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。,ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は通常どおり場所から計算します。,"Choose a route to fill in the pickup location, stops with stay times, and drop-off location. You can change everything afterwards; the price is calculated from the locations as usual."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,noStops,不经停,経由地なし,No stops
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,oneStop,1 个经停点,経由地 1 か所,1 stop
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,stops,{count} 个经停点,経由地 {count} か所,{count} stops
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,totalStay,共停留 {stay},合計滞在 {stay},{stay} total stay
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,suggestedStart,建议 {time} 出发,おすすめ出発時刻 {time},Suggested start {time}
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,use,用这条线路,このルートを使う,Use this route
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,useLabel,用这条线路：{name},このルートを使う：{name},Use this route: {name}
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,applied,已按「{name}」填好行程，可以继续修改，价格照常计算。,「{name}」の行程を入力しました。引き続き変更でき、料金は通常どおり計算します。,We've filled in the itinerary for “{name}”. You can still change it; the price is calculated as usual.
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,archived,这条线路已下线。请选其他线路，或自己填写行程。,このルートは提供を終了しました。他のルートを選ぶか、行程をご自身で入力してください。,This route is no longer available. Choose another route or enter your itinerary yourself.
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,notFound,没有找到这条线路，请检查链接是否完整；也可以选其他线路，或自己填写行程。,このルートが見つかりません。リンクが正しいかご確認いただくか、他のルートを選ぶか、行程をご自身で入力してください。,"We couldn't find this route. Check that the link is complete, or choose another route or enter your itinerary yourself."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,failed,线路暂时没有读出来，请稍后刷新页面重试；也可以自己填写行程。,ルートを読み込めませんでした。しばらくしてからページを再読み込みするか、行程をご自身で入力してください。,"We couldn't load the route. Refresh the page in a moment, or enter your itinerary yourself."
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,charter.scenario.airportStart,{airport}接机 + {hours} 小时包车,{airport}お迎え + {hours} 時間貸切,{airport} pickup + {hours}-hour charter
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,charter.scenario.airportEnd,{hours} 小时包车 + {airport}送机,{hours} 時間貸切 + {airport}お送り,{hours}-hour charter + {airport} drop-off
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.quickAirportStart,机场接机开始,空港お迎えから開始,Start with airport pickup
