@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1468 条：写死 1447 条，已走 key 21 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1469 条：写死 1447 条，已走 key 22 条。列的意思见 [README](README.md)。
 
 ## 页面
 
