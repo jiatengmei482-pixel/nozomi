@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1935 条：写死 1386 条，已走 key 549 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2082 条：写死 1386 条，已走 key 696 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -20,6 +20,7 @@
 - [企业信息和资料修改申请（profile-display.ts）](#企业信息和资料修改申请profile-displayts)（17 条）
 - [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（32 条）
 - [点对点「线路价」（route-prices.ts）](#点对点线路价route-pricests)（29 条）
+- [运营后台「常用线路」（route-template-texts.ts）](#运营后台常用线路route-template-textsts)（147 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
@@ -27,7 +28,7 @@
 
 ## 官网订单页（order-display-texts.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/order-display-texts.ts`
 
@@ -244,88 +245,88 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `platform-display.c44dbe95` | 写死 | {name}（测试） | 名称 | [platform-display.ts:10](../../apps/web/src/lib/platform-display.ts#L10) |
-| `platform-display.4471d26a` | 写死 | 测试供应商：只用于验收，不能上架、不参与官网和渠道比价（ADR 0077）。 | 文字 | [platform-display.ts:14](../../apps/web/src/lib/platform-display.ts#L14) |
-| `platform-display.cc94f5e6` | 写死 | 请填写邮箱 | 文字 | [platform-display.ts:20](../../apps/web/src/lib/platform-display.ts#L20) |
-| `platform-display.87a587fd` | 写死 | 这不是一个邮箱地址 | 文字 | [platform-display.ts:21](../../apps/web/src/lib/platform-display.ts#L21) |
-| `platform-display.3623cbfa` | 写死 | 请填写{what} | 文字 | [platform-display.ts:27](../../apps/web/src/lib/platform-display.ts#L27) |
-| `platform-display.d1dfbfe3` | 写死 | {what}最多 {NAME\_MAX} 个字 | 文字 | [platform-display.ts:28](../../apps/web/src/lib/platform-display.ts#L28) |
-| `platform-display.cbb7ab31` | 写死 | 请填写暂停原因 | 提示 | [platform-display.ts:32](../../apps/web/src/lib/platform-display.ts#L32) |
-| `platform-display.a6054e51` | 写死 | 原因最多 {REASON\_MAX} 个字 | 提示 | [platform-display.ts:33](../../apps/web/src/lib/platform-display.ts#L33) |
-| `platform-display.6dd5f13e` | 写死 | 待激活 | 名称 | [platform-display.ts:38](../../apps/web/src/lib/platform-display.ts#L38) |
-| `platform-display.53caa9ca` | 写死 | 在用 | 名称 | [platform-display.ts:39](../../apps/web/src/lib/platform-display.ts#L39) |
-| `platform-display.e2cdeaa4` | 写死 | 已停用 | 名称 | [platform-display.ts:40](../../apps/web/src/lib/platform-display.ts#L40) |
-| `platform-display.1f58a648` | 写死 | 什么都能做，包括管理平台员工、看审计日志。人数越少越好，但至少要有两个人，免得一个人忘了密码就没人能处理。 | 文字 | [platform-display.ts:45](../../apps/web/src/lib/platform-display.ts#L45) |
-| `platform-display.16c84a6f` | 写死 | 日常运营：管理供应商，处理订单和异常。 | 文字 | [platform-display.ts:46](../../apps/web/src/lib/platform-display.ts#L46) |
-| `platform-display.ed836636` | 写死 | 负责供应商入驻：新建供应商、邀请管理员、暂停和恢复。 | 文字 | [platform-display.ts:47](../../apps/web/src/lib/platform-display.ts#L47) |
-| `platform-display.c65b1633` | 写死 | 负责销售渠道和加价规则。 | 文字 | [platform-display.ts:48](../../apps/web/src/lib/platform-display.ts#L48) |
-| `platform-display.49cca03e` | 写死 | 处理订单、工单和投诉。 | 文字 | [platform-display.ts:49](../../apps/web/src/lib/platform-display.ts#L49) |
-| `platform-display.24a5f7b7` | 写死 | 负责对账、结算和付款。 | 文字 | [platform-display.ts:50](../../apps/web/src/lib/platform-display.ts#L50) |
-| `platform-display.af026d6d` | 写死 | 负责价格和下单的风险规则。 | 文字 | [platform-display.ts:51](../../apps/web/src/lib/platform-display.ts#L51) |
-| `platform-display.e85f5a3f` | 写死 | 维护城市、机场、车站、车型组、附加服务。 | 文字 | [platform-display.ts:52](../../apps/web/src/lib/platform-display.ts#L52) |
-| `platform-display.432c98d0` | 写死 | 负责连接器和系统配置，可以看系统状态。 | 文字 | [platform-display.ts:53](../../apps/web/src/lib/platform-display.ts#L53) |
-| `platform-display.5d56c9a2` | 写死 | 只能看，不能改。 | 文字 | [platform-display.ts:54](../../apps/web/src/lib/platform-display.ts#L54) |
-| `platform-display.063de7ae` | 写死 | 看供应商 | 文字 | [platform-display.ts:62](../../apps/web/src/lib/platform-display.ts#L62) |
-| `platform-display.f54867fe` | 写死 | 新建供应商、邀请管理员 | 文字 | [platform-display.ts:63](../../apps/web/src/lib/platform-display.ts#L63) |
-| `platform-display.76c5b82a` | 写死 | 改供应商的名称和企业信息 | 文字 | [platform-display.ts:64](../../apps/web/src/lib/platform-display.ts#L64) |
-| `platform-display.e0b0b5c5` | 写死 | 签约、开始试运营、暂停和恢复供应商（暂停、清退要另一位同事审核） | 文字 | [platform-display.ts:65](../../apps/web/src/lib/platform-display.ts#L65) |
-| `platform-display.0d2576c5` | 写死 | 审核资质、发起合同新版本、处理供应商改名称和登记号的申请 | 文字 | [platform-display.ts:66](../../apps/web/src/lib/platform-display.ts#L66) |
-| `platform-display.ac03005e` | 写死 | 审核同事发起的供应商暂停、清退、合同和资料修改（另一位同事审核） | 文字 | [platform-display.ts:67](../../apps/web/src/lib/platform-display.ts#L67) |
-| `platform-display.6af9ab07` | 写死 | 查看供应商的商品和价格 | 文字 | [platform-display.ts:68](../../apps/web/src/lib/platform-display.ts#L68) |
-| `platform-display.e993b8ea` | 写死 | 报价试算 | 文字 | [platform-display.ts:69](../../apps/web/src/lib/platform-display.ts#L69) |
-| `platform-display.7843db97` | 写死 | 看未覆盖需求（客人询价一家都报不出价的地方） | 文字 | [platform-display.ts:70](../../apps/web/src/lib/platform-display.ts#L70) |
-| `platform-display.e2798e39` | 写死 | 看主数据 | 文字 | [platform-display.ts:71](../../apps/web/src/lib/platform-display.ts#L71) |
-| `platform-display.c2d497c5` | 写死 | 维护主数据 | 文字 | [platform-display.ts:72](../../apps/web/src/lib/platform-display.ts#L72) |
-| `platform-display.769c34cb` | 写死 | 管理汇率（立即拉取、确认或放弃变动过大的汇率，发起人工锁定和解锁） | 文字 | [platform-display.ts:73](../../apps/web/src/lib/platform-display.ts#L73) |
-| `platform-display.ade773c1` | 写死 | 审核汇率的人工锁定和解锁 | 文字 | [platform-display.ts:74](../../apps/web/src/lib/platform-display.ts#L74) |
-| `platform-display.0860d5bb` | 写死 | 看渠道 | 文字 | [platform-display.ts:75](../../apps/web/src/lib/platform-display.ts#L75) |
-| `platform-display.ecbf2f05` | 写死 | 管理渠道和加价规则（改加价、停用渠道要另一位同事审核） | 文字 | [platform-display.ts:76](../../apps/web/src/lib/platform-display.ts#L76) |
-| `platform-display.1925be2e` | 写死 | 审核渠道的改动 | 文字 | [platform-display.ts:77](../../apps/web/src/lib/platform-display.ts#L77) |
-| `platform-display.5654ebc9` | 写死 | 看待审核的改动 | 文字 | [platform-display.ts:78](../../apps/web/src/lib/platform-display.ts#L78) |
-| `platform-display.b0546a29` | 写死 | 看订单 | 文字 | [platform-display.ts:79](../../apps/web/src/lib/platform-display.ts#L79) |
-| `platform-display.6c8d3518` | 写死 | 手动重推给供应商的 Webhook | 文字 | [platform-display.ts:80](../../apps/web/src/lib/platform-display.ts#L80) |
-| `platform-display.73eba78e` | 写死 | 代客人取消和改单、审核事后加收 | 文字 | [platform-display.ts:81](../../apps/web/src/lib/platform-display.ts#L81) |
-| `platform-display.e171f93f` | 写死 | 代供应商回传履约（接到客人、完成要另一位同事审核） | 文字 | [platform-display.ts:82](../../apps/web/src/lib/platform-display.ts#L82) |
-| `platform-display.2b9e57fa` | 写死 | 审核代传的接到客人和完成 | 文字 | [platform-display.ts:83](../../apps/web/src/lib/platform-display.ts#L83) |
-| `platform-display.e32134a9` | 写死 | 代供应商同意或拒绝客人的修改申请（要写原因，有审计） | 文字 | [platform-display.ts:84](../../apps/web/src/lib/platform-display.ts#L84) |
-| `platform-display.b02358cc` | 写死 | 核实客人身份后重发官网订单链接（发到新邮箱要另一位同事审核） | 文字 | [platform-display.ts:85](../../apps/web/src/lib/platform-display.ts#L85) |
-| `platform-display.fc68cb2c` | 写死 | 审核把订单链接发到新邮箱、代客人改乘客邮箱 | 文字 | [platform-display.ts:86](../../apps/web/src/lib/platform-display.ts#L86) |
-| `platform-display.cb1f54ca` | 写死 | 处理退款和扣款的异常、审核多退给客人的取消 | 文字 | [platform-display.ts:87](../../apps/web/src/lib/platform-display.ts#L87) |
-| `platform-display.7c33ac7f` | 写死 | 修改平台取消政策（要另一位同事审核） | 文字 | [platform-display.ts:88](../../apps/web/src/lib/platform-display.ts#L88) |
-| `platform-display.1db3bff9` | 写死 | 审核平台取消政策的修改 | 文字 | [platform-display.ts:89](../../apps/web/src/lib/platform-display.ts#L89) |
-| `platform-display.055f3491` | 写死 | 发起救援改派、给候选供应商发救援单、认定不可抗力 | 文字 | [platform-display.ts:90](../../apps/web/src/lib/platform-display.ts#L90) |
-| `platform-display.d0a14f2c` | 写死 | 审核人工指定的救援供应商 | 文字 | [platform-display.ts:91](../../apps/web/src/lib/platform-display.ts#L91) |
-| `platform-display.ddd60bf8` | 写死 | 认领和关闭订单异常 | 文字 | [platform-display.ts:92](../../apps/web/src/lib/platform-display.ts#L92) |
-| `platform-display.dacb6c41` | 写死 | 看工单 | 文字 | [platform-display.ts:93](../../apps/web/src/lib/platform-display.ts#L93) |
-| `platform-display.32c6f074` | 写死 | 处理工单（征求供应商意见、判定和赔付；赔付达到阈值要另一位同事审核） | 文字 | [platform-display.ts:94](../../apps/web/src/lib/platform-display.ts#L94) |
-| `platform-display.46e6562a` | 写死 | 审核超过阈值的工单判定 | 文字 | [platform-display.ts:95](../../apps/web/src/lib/platform-display.ts#L95) |
-| `platform-display.c6a7a2c1` | 写死 | 修改客人赔付表（要另一位同事审核） | 文字 | [platform-display.ts:96](../../apps/web/src/lib/platform-display.ts#L96) |
-| `platform-display.f54ca80e` | 写死 | 审核客人赔付表的修改 | 文字 | [platform-display.ts:97](../../apps/web/src/lib/platform-display.ts#L97) |
-| `platform-display.4a833013` | 写死 | 看平台员工 | 文字 | [platform-display.ts:98](../../apps/web/src/lib/platform-display.ts#L98) |
-| `platform-display.bab77cc8` | 写死 | 管理平台员工 | 文字 | [platform-display.ts:99](../../apps/web/src/lib/platform-display.ts#L99) |
-| `platform-display.3238bf40` | 写死 | 看审计日志 | 文字 | [platform-display.ts:100](../../apps/web/src/lib/platform-display.ts#L100) |
-| `platform-display.f53505a5` | 写死 | 看系统状态 | 文字 | [platform-display.ts:101](../../apps/web/src/lib/platform-display.ts#L101) |
-| `platform-display.d54c19b0` | 写死 | 管理第三方密钥（在后台填写、更换、清空和测试谷歌地图、Stripe 的密钥） | 文字 | [platform-display.ts:102](../../apps/web/src/lib/platform-display.ts#L102) |
-| `platform-display.4aa89762` | 写死 | 看角色 | 文字 | [platform-display.ts:103](../../apps/web/src/lib/platform-display.ts#L103) |
-| `platform-display.f5596a7e` | 写死 | 新建角色、发起角色的修改（要另一位超级管理员审核） | 文字 | [platform-display.ts:104](../../apps/web/src/lib/platform-display.ts#L104) |
-| `platform-display.4f54702a` | 写死 | 审核角色的修改 | 文字 | [platform-display.ts:105](../../apps/web/src/lib/platform-display.ts#L105) |
-| `platform-display.36a1b371` | 写死 | 看供应商账单和付款批次 | 文字 | [platform-display.ts:106](../../apps/web/src/lib/platform-display.ts#L106) |
-| `platform-display.b01c742f` | 写死 | 出账、答复供应商的异议、作废重出、发起付款（要另一位同事审核）、锁定付款批次 | 文字 | [platform-display.ts:107](../../apps/web/src/lib/platform-display.ts#L107) |
-| `platform-display.d716a2b0` | 写死 | 审核付款给供应商 | 文字 | [platform-display.ts:108](../../apps/web/src/lib/platform-display.ts#L108) |
-| `platform-display.997f90b7` | 写死 | 看通知记录和通知模板 | 文字 | [platform-display.ts:109](../../apps/web/src/lib/platform-display.ts#L109) |
-| `platform-display.c351d6d2` | 写死 | 手动重试发送失败的通知 | 文字 | [platform-display.ts:110](../../apps/web/src/lib/platform-display.ts#L110) |
-| `platform-display.c7bcb45e` | 写死 | 看客人留下联系方式的人工报价申请（打开详情看联系方式，有审计） | 文字 | [platform-display.ts:111](../../apps/web/src/lib/platform-display.ts#L111) |
-| `platform-display.d1efb10d` | 写死 | 跟进人工报价申请（指派、改状态、写备注） | 文字 | [platform-display.ts:112](../../apps/web/src/lib/platform-display.ts#L112) |
-| `platform-display.deb3bcf6` | 写死 | 看官网设置 | 文字 | [platform-display.ts:113](../../apps/web/src/lib/platform-display.ts#L113) |
-| `platform-display.d4582b06` | 写死 | 修改官网设置（客服 WhatsApp 号码） | 文字 | [platform-display.ts:114](../../apps/web/src/lib/platform-display.ts#L114) |
-| `platform-display.be714a18` | 写死 | 看嵌入组件（嵌入码和域名白名单） | 文字 | [platform-display.ts:115](../../apps/web/src/lib/platform-display.ts#L115) |
-| `platform-display.f83da62a` | 写死 | 管理嵌入组件（生成嵌入码、改域名白名单、停用） | 文字 | [platform-display.ts:116](../../apps/web/src/lib/platform-display.ts#L116) |
-| `platform-display.31438f26` | 写死 | 管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核） | 文字 | [platform-display.ts:134](../../apps/web/src/lib/platform-display.ts#L134) |
-| `platform-display.2148b7b1` | 写死 | 系统不接受这个邮箱地址。请核对有没有写错：@ 前面只能是英文字母、数字和常见符号，@ 后面要是完整的域名（如 example.com）。 | 文字 | [platform-display.ts:168](../../apps/web/src/lib/platform-display.ts#L168) |
+| `platform-display.c44dbe95` | 写死 | {name}（测试） | 名称 | [platform-display.ts:11](../../apps/web/src/lib/platform-display.ts#L11) |
+| `platform-display.4471d26a` | 写死 | 测试供应商：只用于验收，不能上架、不参与官网和渠道比价（ADR 0077）。 | 文字 | [platform-display.ts:15](../../apps/web/src/lib/platform-display.ts#L15) |
+| `platform-display.cc94f5e6` | 写死 | 请填写邮箱 | 文字 | [platform-display.ts:21](../../apps/web/src/lib/platform-display.ts#L21) |
+| `platform-display.87a587fd` | 写死 | 这不是一个邮箱地址 | 文字 | [platform-display.ts:22](../../apps/web/src/lib/platform-display.ts#L22) |
+| `platform-display.3623cbfa` | 写死 | 请填写{what} | 文字 | [platform-display.ts:28](../../apps/web/src/lib/platform-display.ts#L28) |
+| `platform-display.d1dfbfe3` | 写死 | {what}最多 {NAME\_MAX} 个字 | 文字 | [platform-display.ts:29](../../apps/web/src/lib/platform-display.ts#L29) |
+| `platform-display.cbb7ab31` | 写死 | 请填写暂停原因 | 提示 | [platform-display.ts:33](../../apps/web/src/lib/platform-display.ts#L33) |
+| `platform-display.a6054e51` | 写死 | 原因最多 {REASON\_MAX} 个字 | 提示 | [platform-display.ts:34](../../apps/web/src/lib/platform-display.ts#L34) |
+| `platform-display.6dd5f13e` | 写死 | 待激活 | 名称 | [platform-display.ts:39](../../apps/web/src/lib/platform-display.ts#L39) |
+| `platform-display.53caa9ca` | 写死 | 在用 | 名称 | [platform-display.ts:40](../../apps/web/src/lib/platform-display.ts#L40) |
+| `platform-display.e2cdeaa4` | 写死 | 已停用 | 名称 | [platform-display.ts:41](../../apps/web/src/lib/platform-display.ts#L41) |
+| `platform-display.1f58a648` | 写死 | 什么都能做，包括管理平台员工、看审计日志。人数越少越好，但至少要有两个人，免得一个人忘了密码就没人能处理。 | 文字 | [platform-display.ts:46](../../apps/web/src/lib/platform-display.ts#L46) |
+| `platform-display.16c84a6f` | 写死 | 日常运营：管理供应商，处理订单和异常。 | 文字 | [platform-display.ts:47](../../apps/web/src/lib/platform-display.ts#L47) |
+| `platform-display.ed836636` | 写死 | 负责供应商入驻：新建供应商、邀请管理员、暂停和恢复。 | 文字 | [platform-display.ts:48](../../apps/web/src/lib/platform-display.ts#L48) |
+| `platform-display.c65b1633` | 写死 | 负责销售渠道和加价规则。 | 文字 | [platform-display.ts:49](../../apps/web/src/lib/platform-display.ts#L49) |
+| `platform-display.49cca03e` | 写死 | 处理订单、工单和投诉。 | 文字 | [platform-display.ts:50](../../apps/web/src/lib/platform-display.ts#L50) |
+| `platform-display.24a5f7b7` | 写死 | 负责对账、结算和付款。 | 文字 | [platform-display.ts:51](../../apps/web/src/lib/platform-display.ts#L51) |
+| `platform-display.af026d6d` | 写死 | 负责价格和下单的风险规则。 | 文字 | [platform-display.ts:52](../../apps/web/src/lib/platform-display.ts#L52) |
+| `platform-display.e85f5a3f` | 写死 | 维护城市、机场、车站、车型组、附加服务。 | 文字 | [platform-display.ts:53](../../apps/web/src/lib/platform-display.ts#L53) |
+| `platform-display.432c98d0` | 写死 | 负责连接器和系统配置，可以看系统状态。 | 文字 | [platform-display.ts:54](../../apps/web/src/lib/platform-display.ts#L54) |
+| `platform-display.5d56c9a2` | 写死 | 只能看，不能改。 | 文字 | [platform-display.ts:55](../../apps/web/src/lib/platform-display.ts#L55) |
+| `platform-display.063de7ae` | 写死 | 看供应商 | 文字 | [platform-display.ts:63](../../apps/web/src/lib/platform-display.ts#L63) |
+| `platform-display.f54867fe` | 写死 | 新建供应商、邀请管理员 | 文字 | [platform-display.ts:64](../../apps/web/src/lib/platform-display.ts#L64) |
+| `platform-display.76c5b82a` | 写死 | 改供应商的名称和企业信息 | 文字 | [platform-display.ts:65](../../apps/web/src/lib/platform-display.ts#L65) |
+| `platform-display.e0b0b5c5` | 写死 | 签约、开始试运营、暂停和恢复供应商（暂停、清退要另一位同事审核） | 文字 | [platform-display.ts:66](../../apps/web/src/lib/platform-display.ts#L66) |
+| `platform-display.0d2576c5` | 写死 | 审核资质、发起合同新版本、处理供应商改名称和登记号的申请 | 文字 | [platform-display.ts:67](../../apps/web/src/lib/platform-display.ts#L67) |
+| `platform-display.ac03005e` | 写死 | 审核同事发起的供应商暂停、清退、合同和资料修改（另一位同事审核） | 文字 | [platform-display.ts:68](../../apps/web/src/lib/platform-display.ts#L68) |
+| `platform-display.6af9ab07` | 写死 | 查看供应商的商品和价格 | 文字 | [platform-display.ts:69](../../apps/web/src/lib/platform-display.ts#L69) |
+| `platform-display.e993b8ea` | 写死 | 报价试算 | 文字 | [platform-display.ts:70](../../apps/web/src/lib/platform-display.ts#L70) |
+| `platform-display.7843db97` | 写死 | 看未覆盖需求（客人询价一家都报不出价的地方） | 文字 | [platform-display.ts:71](../../apps/web/src/lib/platform-display.ts#L71) |
+| `platform-display.e2798e39` | 写死 | 看主数据 | 文字 | [platform-display.ts:72](../../apps/web/src/lib/platform-display.ts#L72) |
+| `platform-display.c2d497c5` | 写死 | 维护主数据 | 文字 | [platform-display.ts:73](../../apps/web/src/lib/platform-display.ts#L73) |
+| `platform-display.769c34cb` | 写死 | 管理汇率（立即拉取、确认或放弃变动过大的汇率，发起人工锁定和解锁） | 文字 | [platform-display.ts:74](../../apps/web/src/lib/platform-display.ts#L74) |
+| `platform-display.ade773c1` | 写死 | 审核汇率的人工锁定和解锁 | 文字 | [platform-display.ts:75](../../apps/web/src/lib/platform-display.ts#L75) |
+| `platform-display.0860d5bb` | 写死 | 看渠道 | 文字 | [platform-display.ts:76](../../apps/web/src/lib/platform-display.ts#L76) |
+| `platform-display.ecbf2f05` | 写死 | 管理渠道和加价规则（改加价、停用渠道要另一位同事审核） | 文字 | [platform-display.ts:77](../../apps/web/src/lib/platform-display.ts#L77) |
+| `platform-display.1925be2e` | 写死 | 审核渠道的改动 | 文字 | [platform-display.ts:78](../../apps/web/src/lib/platform-display.ts#L78) |
+| `platform-display.5654ebc9` | 写死 | 看待审核的改动 | 文字 | [platform-display.ts:79](../../apps/web/src/lib/platform-display.ts#L79) |
+| `platform-display.b0546a29` | 写死 | 看订单 | 文字 | [platform-display.ts:80](../../apps/web/src/lib/platform-display.ts#L80) |
+| `platform-display.6c8d3518` | 写死 | 手动重推给供应商的 Webhook | 文字 | [platform-display.ts:81](../../apps/web/src/lib/platform-display.ts#L81) |
+| `platform-display.73eba78e` | 写死 | 代客人取消和改单、审核事后加收 | 文字 | [platform-display.ts:82](../../apps/web/src/lib/platform-display.ts#L82) |
+| `platform-display.e171f93f` | 写死 | 代供应商回传履约（接到客人、完成要另一位同事审核） | 文字 | [platform-display.ts:83](../../apps/web/src/lib/platform-display.ts#L83) |
+| `platform-display.2b9e57fa` | 写死 | 审核代传的接到客人和完成 | 文字 | [platform-display.ts:84](../../apps/web/src/lib/platform-display.ts#L84) |
+| `platform-display.e32134a9` | 写死 | 代供应商同意或拒绝客人的修改申请（要写原因，有审计） | 文字 | [platform-display.ts:85](../../apps/web/src/lib/platform-display.ts#L85) |
+| `platform-display.b02358cc` | 写死 | 核实客人身份后重发官网订单链接（发到新邮箱要另一位同事审核） | 文字 | [platform-display.ts:86](../../apps/web/src/lib/platform-display.ts#L86) |
+| `platform-display.fc68cb2c` | 写死 | 审核把订单链接发到新邮箱、代客人改乘客邮箱 | 文字 | [platform-display.ts:87](../../apps/web/src/lib/platform-display.ts#L87) |
+| `platform-display.cb1f54ca` | 写死 | 处理退款和扣款的异常、审核多退给客人的取消 | 文字 | [platform-display.ts:88](../../apps/web/src/lib/platform-display.ts#L88) |
+| `platform-display.7c33ac7f` | 写死 | 修改平台取消政策（要另一位同事审核） | 文字 | [platform-display.ts:89](../../apps/web/src/lib/platform-display.ts#L89) |
+| `platform-display.1db3bff9` | 写死 | 审核平台取消政策的修改 | 文字 | [platform-display.ts:90](../../apps/web/src/lib/platform-display.ts#L90) |
+| `platform-display.055f3491` | 写死 | 发起救援改派、给候选供应商发救援单、认定不可抗力 | 文字 | [platform-display.ts:91](../../apps/web/src/lib/platform-display.ts#L91) |
+| `platform-display.d0a14f2c` | 写死 | 审核人工指定的救援供应商 | 文字 | [platform-display.ts:92](../../apps/web/src/lib/platform-display.ts#L92) |
+| `platform-display.ddd60bf8` | 写死 | 认领和关闭订单异常 | 文字 | [platform-display.ts:93](../../apps/web/src/lib/platform-display.ts#L93) |
+| `platform-display.dacb6c41` | 写死 | 看工单 | 文字 | [platform-display.ts:94](../../apps/web/src/lib/platform-display.ts#L94) |
+| `platform-display.32c6f074` | 写死 | 处理工单（征求供应商意见、判定和赔付；赔付达到阈值要另一位同事审核） | 文字 | [platform-display.ts:95](../../apps/web/src/lib/platform-display.ts#L95) |
+| `platform-display.46e6562a` | 写死 | 审核超过阈值的工单判定 | 文字 | [platform-display.ts:96](../../apps/web/src/lib/platform-display.ts#L96) |
+| `platform-display.c6a7a2c1` | 写死 | 修改客人赔付表（要另一位同事审核） | 文字 | [platform-display.ts:97](../../apps/web/src/lib/platform-display.ts#L97) |
+| `platform-display.f54ca80e` | 写死 | 审核客人赔付表的修改 | 文字 | [platform-display.ts:98](../../apps/web/src/lib/platform-display.ts#L98) |
+| `platform-display.4a833013` | 写死 | 看平台员工 | 文字 | [platform-display.ts:99](../../apps/web/src/lib/platform-display.ts#L99) |
+| `platform-display.bab77cc8` | 写死 | 管理平台员工 | 文字 | [platform-display.ts:100](../../apps/web/src/lib/platform-display.ts#L100) |
+| `platform-display.3238bf40` | 写死 | 看审计日志 | 文字 | [platform-display.ts:101](../../apps/web/src/lib/platform-display.ts#L101) |
+| `platform-display.f53505a5` | 写死 | 看系统状态 | 文字 | [platform-display.ts:102](../../apps/web/src/lib/platform-display.ts#L102) |
+| `platform-display.d54c19b0` | 写死 | 管理第三方密钥（在后台填写、更换、清空和测试谷歌地图、Stripe 的密钥） | 文字 | [platform-display.ts:103](../../apps/web/src/lib/platform-display.ts#L103) |
+| `platform-display.4aa89762` | 写死 | 看角色 | 文字 | [platform-display.ts:104](../../apps/web/src/lib/platform-display.ts#L104) |
+| `platform-display.f5596a7e` | 写死 | 新建角色、发起角色的修改（要另一位超级管理员审核） | 文字 | [platform-display.ts:105](../../apps/web/src/lib/platform-display.ts#L105) |
+| `platform-display.4f54702a` | 写死 | 审核角色的修改 | 文字 | [platform-display.ts:106](../../apps/web/src/lib/platform-display.ts#L106) |
+| `platform-display.36a1b371` | 写死 | 看供应商账单和付款批次 | 文字 | [platform-display.ts:107](../../apps/web/src/lib/platform-display.ts#L107) |
+| `platform-display.b01c742f` | 写死 | 出账、答复供应商的异议、作废重出、发起付款（要另一位同事审核）、锁定付款批次 | 文字 | [platform-display.ts:108](../../apps/web/src/lib/platform-display.ts#L108) |
+| `platform-display.d716a2b0` | 写死 | 审核付款给供应商 | 文字 | [platform-display.ts:109](../../apps/web/src/lib/platform-display.ts#L109) |
+| `platform-display.997f90b7` | 写死 | 看通知记录和通知模板 | 文字 | [platform-display.ts:110](../../apps/web/src/lib/platform-display.ts#L110) |
+| `platform-display.c351d6d2` | 写死 | 手动重试发送失败的通知 | 文字 | [platform-display.ts:111](../../apps/web/src/lib/platform-display.ts#L111) |
+| `platform-display.c7bcb45e` | 写死 | 看客人留下联系方式的人工报价申请（打开详情看联系方式，有审计） | 文字 | [platform-display.ts:112](../../apps/web/src/lib/platform-display.ts#L112) |
+| `platform-display.d1efb10d` | 写死 | 跟进人工报价申请（指派、改状态、写备注） | 文字 | [platform-display.ts:113](../../apps/web/src/lib/platform-display.ts#L113) |
+| `platform-display.deb3bcf6` | 写死 | 看官网设置 | 文字 | [platform-display.ts:114](../../apps/web/src/lib/platform-display.ts#L114) |
+| `platform-display.d4582b06` | 写死 | 修改官网设置（客服 WhatsApp 号码） | 文字 | [platform-display.ts:115](../../apps/web/src/lib/platform-display.ts#L115) |
+| `platform-display.be714a18` | 写死 | 看嵌入组件（嵌入码和域名白名单） | 文字 | [platform-display.ts:116](../../apps/web/src/lib/platform-display.ts#L116) |
+| `platform-display.f83da62a` | 写死 | 管理嵌入组件（生成嵌入码、改域名白名单、停用） | 文字 | [platform-display.ts:117](../../apps/web/src/lib/platform-display.ts#L117) |
+| `platform-display.31438f26` | 写死 | 管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核） | 文字 | [platform-display.ts:138](../../apps/web/src/lib/platform-display.ts#L138) |
+| `platform-display.2148b7b1` | 写死 | 系统不接受这个邮箱地址。请核对有没有写错：@ 前面只能是英文字母、数字和常见符号，@ 后面要是完整的域名（如 example.com）。 | 文字 | [platform-display.ts:172](../../apps/web/src/lib/platform-display.ts#L172) |
 
 ## 两个后台（portal.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/portal.ts`
 
@@ -432,7 +433,7 @@
 
 ## 后台（pricing-basis-display.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/pricing-basis-display.ts`
 
@@ -644,6 +645,162 @@
 | `route-prices.36786b7a` | 写死 | 超出每公里最多 {…} | 文字 | [route-prices.ts:278](../../apps/web/src/lib/route-prices.ts#L278) |
 | `route-prices.a3da8453` | 写死 | 只有点对点的一口价能设超出每公里。 | 文字 | [route-prices.ts:279](../../apps/web/src/lib/route-prices.ts#L279) |
 
+## 运营后台「常用线路」（route-template-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/route-template-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `route-template.title` | 已走 key | 常用线路 | 标题 | [route-template-texts.ts:6](../../apps/web/src/lib/route-template-texts.ts#L6) |
+| `route-template.permissionRead` | 已走 key | 看常用线路（包车行程模板） | 文字 | [route-template-texts.ts:7](../../apps/web/src/lib/route-template-texts.ts#L7) |
+| `route-template.permissionManage` | 已走 key | 管理常用线路（新增、编辑、发布、下线） | 文字 | [route-template-texts.ts:8](../../apps/web/src/lib/route-template-texts.ts#L8) |
+| `route-template.auditCreate` | 已走 key | 新增常用线路 | 文字 | [route-template-texts.ts:9](../../apps/web/src/lib/route-template-texts.ts#L9) |
+| `route-template.auditUpdate` | 已走 key | 修改常用线路（内容、发布、下线） | 文字 | [route-template-texts.ts:10](../../apps/web/src/lib/route-template-texts.ts#L10) |
+| `route-template.docTitle` | 已走 key | {page} · NOZOMI {portal} | 标题 | [route-template-texts.ts:13](../../apps/web/src/lib/route-template-texts.ts#L13) |
+| `route-template.priceNote` | 已走 key | 线路只存地点和停留，不存价格：价格在客人询价时按现在的规则现算（含行程加价），和客人自己填同样的地点、停留得到的价格一样。 | 说明 | [route-template-texts.ts:14](../../apps/web/src/lib/route-template-texts.ts#L14) |
+| `route-template.statusDraft` | 已走 key | 草稿 | 文字 | [route-template-texts.ts:15](../../apps/web/src/lib/route-template-texts.ts#L15) |
+| `route-template.statusPublished` | 已走 key | 已发布 | 文字 | [route-template-texts.ts:16](../../apps/web/src/lib/route-template-texts.ts#L16) |
+| `route-template.statusArchived` | 已走 key | 已下线 | 文字 | [route-template-texts.ts:17](../../apps/web/src/lib/route-template-texts.ts#L17) |
+| `route-template.cityUnavailable` | 已走 key | （城市名称没有取到） | 文字 | [route-template-texts.ts:18](../../apps/web/src/lib/route-template-texts.ts#L18) |
+| `route-template.noAccessTitle` | 已走 key | 你没有权限查看这里 | 标题 | [route-template-texts.ts:19](../../apps/web/src/lib/route-template-texts.ts#L19) |
+| `route-template.noAccessHint` | 已走 key | 需要的话，请联系管理员开通「常用线路 · 查看」。 | 说明 | [route-template-texts.ts:20](../../apps/web/src/lib/route-template-texts.ts#L20) |
+| `route-template.noManageHint` | 已走 key | 需要的话，请联系管理员开通「常用线路 · 编辑」。 | 说明 | [route-template-texts.ts:21](../../apps/web/src/lib/route-template-texts.ts#L21) |
+| `route-template.lead` | 已走 key | 运营配好的包车行程（如「东京一日游」：上车点 → 几个经停点和停留 → 下车点）。发布后，官网这个城市的客人可以选一条，预订页预填地点和停留；草稿只在后台，已下线的线路链接打开时提示「这条线路已下线」。 | 说明 | [route-template-texts.ts:24](../../apps/web/src/lib/route-template-texts.ts#L24) |
+| `route-template.newButton` | 已走 key | 新建线路 | 按钮 | [route-template-texts.ts:25](../../apps/web/src/lib/route-template-texts.ts#L25) |
+| `route-template.filterCity` | 已走 key | 城市 | 文字 | [route-template-texts.ts:26](../../apps/web/src/lib/route-template-texts.ts#L26) |
+| `route-template.filterStatus` | 已走 key | 状态 | 文字 | [route-template-texts.ts:27](../../apps/web/src/lib/route-template-texts.ts#L27) |
+| `route-template.filterAll` | 已走 key | 全部 | 文字 | [route-template-texts.ts:28](../../apps/web/src/lib/route-template-texts.ts#L28) |
+| `route-template.tableLabel` | 已走 key | 常用线路列表 | 名称 | [route-template-texts.ts:29](../../apps/web/src/lib/route-template-texts.ts#L29) |
+| `route-template.colName` | 已走 key | 名称 | 名称 | [route-template-texts.ts:30](../../apps/web/src/lib/route-template-texts.ts#L30) |
+| `route-template.colCity` | 已走 key | 城市 | 文字 | [route-template-texts.ts:31](../../apps/web/src/lib/route-template-texts.ts#L31) |
+| `route-template.colTrip` | 已走 key | 行程 | 文字 | [route-template-texts.ts:32](../../apps/web/src/lib/route-template-texts.ts#L32) |
+| `route-template.colStatus` | 已走 key | 状态 | 文字 | [route-template-texts.ts:33](../../apps/web/src/lib/route-template-texts.ts#L33) |
+| `route-template.colSort` | 已走 key | 排序号 | 文字 | [route-template-texts.ts:34](../../apps/web/src/lib/route-template-texts.ts#L34) |
+| `route-template.tripSummary` | 已走 key | {pickup} → {count} 个经停点 → {dropoff} | 说明 | [route-template-texts.ts:35](../../apps/web/src/lib/route-template-texts.ts#L35) |
+| `route-template.tripDirect` | 已走 key | {pickup} → {dropoff} | 文字 | [route-template-texts.ts:36](../../apps/web/src/lib/route-template-texts.ts#L36) |
+| `route-template.emptyTitle` | 已走 key | 还没有常用线路 | 标题 | [route-template-texts.ts:37](../../apps/web/src/lib/route-template-texts.ts#L37) |
+| `route-template.emptyManage` | 已走 key | 点「新建线路」，填上车点、经停点和下车点后保存为草稿，核对后再发布。 | 空状态 | [route-template-texts.ts:38](../../apps/web/src/lib/route-template-texts.ts#L38) |
+| `route-template.emptyRead` | 已走 key | 还没有人建过常用线路。 | 空状态 | [route-template-texts.ts:39](../../apps/web/src/lib/route-template-texts.ts#L39) |
+| `route-template.emptyFilteredTitle` | 已走 key | 没有符合条件的线路 | 标题 | [route-template-texts.ts:40](../../apps/web/src/lib/route-template-texts.ts#L40) |
+| `route-template.emptyFilteredHint` | 已走 key | 换个城市或状态，或点「清空筛选」。 | 说明 | [route-template-texts.ts:41](../../apps/web/src/lib/route-template-texts.ts#L41) |
+| `route-template.truncated` | 已走 key | 线路超过 500 条，这里只列出排在前面的 500 条。请按城市或状态筛选后再找。 | 文字 | [route-template-texts.ts:42](../../apps/web/src/lib/route-template-texts.ts#L42) |
+| `route-template.loadFailedTitle` | 已走 key | 线路没有加载出来 | 标题 | [route-template-texts.ts:45](../../apps/web/src/lib/route-template-texts.ts#L45) |
+| `route-template.loadFailedHint` | 已走 key | 请检查网络后重试。 | 说明 | [route-template-texts.ts:46](../../apps/web/src/lib/route-template-texts.ts#L46) |
+| `route-template.retry` | 已走 key | 重试 | 文字 | [route-template-texts.ts:47](../../apps/web/src/lib/route-template-texts.ts#L47) |
+| `route-template.notFoundTitle` | 已走 key | 没有找到这条线路 | 标题 | [route-template-texts.ts:48](../../apps/web/src/lib/route-template-texts.ts#L48) |
+| `route-template.notFoundHint` | 已走 key | 链接里的编号可能不对。请回到常用线路列表找。 | 说明 | [route-template-texts.ts:49](../../apps/web/src/lib/route-template-texts.ts#L49) |
+| `route-template.backToList` | 已走 key | 返回常用线路列表 | 文字 | [route-template-texts.ts:50](../../apps/web/src/lib/route-template-texts.ts#L50) |
+| `route-template.detailCode` | 已走 key | 线路代码 | 文字 | [route-template-texts.ts:51](../../apps/web/src/lib/route-template-texts.ts#L51) |
+| `route-template.detailNameZh` | 已走 key | 名称（中文） | 文字 | [route-template-texts.ts:52](../../apps/web/src/lib/route-template-texts.ts#L52) |
+| `route-template.detailNameJa` | 已走 key | 名称（日文） | 文字 | [route-template-texts.ts:53](../../apps/web/src/lib/route-template-texts.ts#L53) |
+| `route-template.detailNameEn` | 已走 key | 名称（英文） | 文字 | [route-template-texts.ts:54](../../apps/web/src/lib/route-template-texts.ts#L54) |
+| `route-template.detailSummaryZh` | 已走 key | 简介（中文） | 说明 | [route-template-texts.ts:55](../../apps/web/src/lib/route-template-texts.ts#L55) |
+| `route-template.detailSummaryJa` | 已走 key | 简介（日文） | 说明 | [route-template-texts.ts:56](../../apps/web/src/lib/route-template-texts.ts#L56) |
+| `route-template.detailSummaryEn` | 已走 key | 简介（英文） | 说明 | [route-template-texts.ts:57](../../apps/web/src/lib/route-template-texts.ts#L57) |
+| `route-template.detailCity` | 已走 key | 城市 | 文字 | [route-template-texts.ts:58](../../apps/web/src/lib/route-template-texts.ts#L58) |
+| `route-template.detailTrip` | 已走 key | 行程 | 文字 | [route-template-texts.ts:59](../../apps/web/src/lib/route-template-texts.ts#L59) |
+| `route-template.detailSuggestedStart` | 已走 key | 建议出发时间 | 文字 | [route-template-texts.ts:60](../../apps/web/src/lib/route-template-texts.ts#L60) |
+| `route-template.detailSort` | 已走 key | 排序号 | 文字 | [route-template-texts.ts:61](../../apps/web/src/lib/route-template-texts.ts#L61) |
+| `route-template.detailStatus` | 已走 key | 状态 | 文字 | [route-template-texts.ts:62](../../apps/web/src/lib/route-template-texts.ts#L62) |
+| `route-template.detailCreated` | 已走 key | 建立 | 文字 | [route-template-texts.ts:63](../../apps/web/src/lib/route-template-texts.ts#L63) |
+| `route-template.detailUpdated` | 已走 key | 最后修改 | 文字 | [route-template-texts.ts:64](../../apps/web/src/lib/route-template-texts.ts#L64) |
+| `route-template.byWhom` | 已走 key | {time}，{name} | 文字 | [route-template-texts.ts:65](../../apps/web/src/lib/route-template-texts.ts#L65) |
+| `route-template.notFilled` | 已走 key | 未填写 | 文字 | [route-template-texts.ts:66](../../apps/web/src/lib/route-template-texts.ts#L66) |
+| `route-template.tripPickup` | 已走 key | 上车：{name} | 文字 | [route-template-texts.ts:67](../../apps/web/src/lib/route-template-texts.ts#L67) |
+| `route-template.tripWaypoint` | 已走 key | 经停 {index}：{name}（停留 {stay}） | 文字 | [route-template-texts.ts:68](../../apps/web/src/lib/route-template-texts.ts#L68) |
+| `route-template.tripDropoff` | 已走 key | 下车：{name} | 文字 | [route-template-texts.ts:69](../../apps/web/src/lib/route-template-texts.ts#L69) |
+| `route-template.coordinates` | 已走 key | {lat}, {lng} | 文字 | [route-template-texts.ts:70](../../apps/web/src/lib/route-template-texts.ts#L70) |
+| `route-template.edit` | 已走 key | 修改 | 文字 | [route-template-texts.ts:71](../../apps/web/src/lib/route-template-texts.ts#L71) |
+| `route-template.publish` | 已走 key | 发布 | 文字 | [route-template-texts.ts:72](../../apps/web/src/lib/route-template-texts.ts#L72) |
+| `route-template.republish` | 已走 key | 重新发布 | 文字 | [route-template-texts.ts:73](../../apps/web/src/lib/route-template-texts.ts#L73) |
+| `route-template.archive` | 已走 key | 下线 | 文字 | [route-template-texts.ts:74](../../apps/web/src/lib/route-template-texts.ts#L74) |
+| `route-template.toDraft` | 已走 key | 改回草稿 | 文字 | [route-template-texts.ts:75](../../apps/web/src/lib/route-template-texts.ts#L75) |
+| `route-template.publishing` | 已走 key | 发布中… | 文字 | [route-template-texts.ts:76](../../apps/web/src/lib/route-template-texts.ts#L76) |
+| `route-template.archiving` | 已走 key | 下线中… | 文字 | [route-template-texts.ts:77](../../apps/web/src/lib/route-template-texts.ts#L77) |
+| `route-template.draftSaving` | 已走 key | 改回中… | 文字 | [route-template-texts.ts:78](../../apps/web/src/lib/route-template-texts.ts#L78) |
+| `route-template.cancel` | 已走 key | 取消 | 按钮 | [route-template-texts.ts:79](../../apps/web/src/lib/route-template-texts.ts#L79) |
+| `route-template.confirmArchiveTitle` | 已走 key | 下线「{name}」？ | 标题 | [route-template-texts.ts:80](../../apps/web/src/lib/route-template-texts.ts#L80) |
+| `route-template.confirmArchiveBody` | 已走 key | 下线后，官网不再列出这条线路；客人打开这条线路的链接会看到「这条线路已下线」。已经下的订单不受影响。之后可以重新发布。 | 文字 | [route-template-texts.ts:81](../../apps/web/src/lib/route-template-texts.ts#L81) |
+| `route-template.confirmDraftTitle` | 已走 key | 把「{name}」改回草稿？ | 标题 | [route-template-texts.ts:82](../../apps/web/src/lib/route-template-texts.ts#L82) |
+| `route-template.confirmDraftBody` | 已走 key | 改回草稿后，官网不再列出这条线路；客人打开这条线路的链接会看到「找不到」。已经下的订单不受影响。之后可以再发布。 | 文字 | [route-template-texts.ts:83](../../apps/web/src/lib/route-template-texts.ts#L83) |
+| `route-template.toastPublished` | 已走 key | 已发布「{name}」，官网上这个城市的客人可以选了 | 文字 | [route-template-texts.ts:84](../../apps/web/src/lib/route-template-texts.ts#L84) |
+| `route-template.toastArchived` | 已走 key | 已下线「{name}」 | 文字 | [route-template-texts.ts:85](../../apps/web/src/lib/route-template-texts.ts#L85) |
+| `route-template.toastDraft` | 已走 key | 已把「{name}」改回草稿，官网上不再显示 | 文字 | [route-template-texts.ts:86](../../apps/web/src/lib/route-template-texts.ts#L86) |
+| `route-template.toastSaved` | 已走 key | 已保存「{name}」 | 文字 | [route-template-texts.ts:87](../../apps/web/src/lib/route-template-texts.ts#L87) |
+| `route-template.toastCreated` | 已走 key | 已新建「{name}」（草稿）。核对后点「发布」，官网才看得到 | 文字 | [route-template-texts.ts:88](../../apps/web/src/lib/route-template-texts.ts#L88) |
+| `route-template.actionPublish` | 已走 key | 发布 | 文字 | [route-template-texts.ts:89](../../apps/web/src/lib/route-template-texts.ts#L89) |
+| `route-template.actionArchive` | 已走 key | 下线 | 文字 | [route-template-texts.ts:90](../../apps/web/src/lib/route-template-texts.ts#L90) |
+| `route-template.actionDraft` | 已走 key | 改回草稿 | 文字 | [route-template-texts.ts:91](../../apps/web/src/lib/route-template-texts.ts#L91) |
+| `route-template.actionSave` | 已走 key | 保存 | 文字 | [route-template-texts.ts:92](../../apps/web/src/lib/route-template-texts.ts#L92) |
+| `route-template.statusConflict` | 已走 key | 这条线路刚被别人改过，页面已刷新。请看过最新内容再操作。 | 文字 | [route-template-texts.ts:93](../../apps/web/src/lib/route-template-texts.ts#L93) |
+| `route-template.newTitle` | 已走 key | 新建线路 | 标题 | [route-template-texts.ts:96](../../apps/web/src/lib/route-template-texts.ts#L96) |
+| `route-template.editTitle` | 已走 key | 修改线路 | 标题 | [route-template-texts.ts:97](../../apps/web/src/lib/route-template-texts.ts#L97) |
+| `route-template.fieldCode` | 已走 key | 线路代码 | 文字 | [route-template-texts.ts:98](../../apps/web/src/lib/route-template-texts.ts#L98) |
+| `route-template.fieldCodeHint` | 已走 key | 写在客人的预订链接 /book/new?route=&lt;代码&gt; 里，建好后不能改。只用小写英文字母、数字和连字符，{min}–{max} 个字符，如 tokyo-day-tour。 | 说明 | [route-template-texts.ts:99](../../apps/web/src/lib/route-template-texts.ts#L99) |
+| `route-template.fieldCodeLockedHint` | 已走 key | 写在客人的预订链接里，建好后不能改。 | 说明 | [route-template-texts.ts:100](../../apps/web/src/lib/route-template-texts.ts#L100) |
+| `route-template.fieldNameZh` | 已走 key | 名称（中文） | 文字 | [route-template-texts.ts:101](../../apps/web/src/lib/route-template-texts.ts#L101) |
+| `route-template.fieldNameJa` | 已走 key | 名称（日文，选填） | 文字 | [route-template-texts.ts:102](../../apps/web/src/lib/route-template-texts.ts#L102) |
+| `route-template.fieldNameEn` | 已走 key | 名称（英文，选填） | 文字 | [route-template-texts.ts:103](../../apps/web/src/lib/route-template-texts.ts#L103) |
+| `route-template.fieldNameHint` | 已走 key | 客人在官网上看到的线路名称，每种语言最多 {max} 个字。 | 说明 | [route-template-texts.ts:104](../../apps/web/src/lib/route-template-texts.ts#L104) |
+| `route-template.fieldSummaryZh` | 已走 key | 简介（中文，选填） | 说明 | [route-template-texts.ts:105](../../apps/web/src/lib/route-template-texts.ts#L105) |
+| `route-template.fieldSummaryJa` | 已走 key | 简介（日文，选填） | 说明 | [route-template-texts.ts:106](../../apps/web/src/lib/route-template-texts.ts#L106) |
+| `route-template.fieldSummaryEn` | 已走 key | 简介（英文，选填） | 说明 | [route-template-texts.ts:107](../../apps/web/src/lib/route-template-texts.ts#L107) |
+| `route-template.fieldSummaryHint` | 已走 key | 一两句话介绍这条线路，每种语言最多 {max} 个字。填了日文或英文简介时，中文简介也要填。 | 说明 | [route-template-texts.ts:108](../../apps/web/src/lib/route-template-texts.ts#L108) |
+| `route-template.fieldCity` | 已走 key | 城市 | 文字 | [route-template-texts.ts:109](../../apps/web/src/lib/route-template-texts.ts#L109) |
+| `route-template.fieldCityHint` | 已走 key | 官网在这个城市列出这条线路。 | 说明 | [route-template-texts.ts:110](../../apps/web/src/lib/route-template-texts.ts#L110) |
+| `route-template.tripTitle` | 已走 key | 行程 | 标题 | [route-template-texts.ts:111](../../apps/web/src/lib/route-template-texts.ts#L111) |
+| `route-template.tripHint` | 已走 key | 地点名称是客人在预订页看到的写法。坐标可以从地图上复制「纬度, 经度」粘贴到纬度一栏，会自动分开。 | 说明 | [route-template-texts.ts:112](../../apps/web/src/lib/route-template-texts.ts#L112) |
+| `route-template.fieldPickupName` | 已走 key | 上车点名称 | 名称 | [route-template-texts.ts:113](../../apps/web/src/lib/route-template-texts.ts#L113) |
+| `route-template.fieldPickupCoordinates` | 已走 key | 上车点坐标 | 文字 | [route-template-texts.ts:114](../../apps/web/src/lib/route-template-texts.ts#L114) |
+| `route-template.fieldDropoffName` | 已走 key | 下车点名称 | 名称 | [route-template-texts.ts:115](../../apps/web/src/lib/route-template-texts.ts#L115) |
+| `route-template.fieldDropoffCoordinates` | 已走 key | 下车点坐标 | 文字 | [route-template-texts.ts:116](../../apps/web/src/lib/route-template-texts.ts#L116) |
+| `route-template.waypointsTitle` | 已走 key | 经停点（{count} / {max}） | 标题 | [route-template-texts.ts:117](../../apps/web/src/lib/route-template-texts.ts#L117) |
+| `route-template.waypointsHint` | 已走 key | 按客人经过的顺序排；每个点选停留时间，30 分钟一档。没有经停点就是从上车点直达下车点。 | 说明 | [route-template-texts.ts:118](../../apps/web/src/lib/route-template-texts.ts#L118) |
+| `route-template.waypointLegend` | 已走 key | 经停点 {index} | 标题 | [route-template-texts.ts:119](../../apps/web/src/lib/route-template-texts.ts#L119) |
+| `route-template.waypointName` | 已走 key | 名称 | 名称 | [route-template-texts.ts:120](../../apps/web/src/lib/route-template-texts.ts#L120) |
+| `route-template.waypointCoordinates` | 已走 key | 坐标 | 文字 | [route-template-texts.ts:121](../../apps/web/src/lib/route-template-texts.ts#L121) |
+| `route-template.waypointStay` | 已走 key | 停留 | 文字 | [route-template-texts.ts:122](../../apps/web/src/lib/route-template-texts.ts#L122) |
+| `route-template.waypointStayPlaceholder` | 已走 key | 请选择 | 文字 | [route-template-texts.ts:123](../../apps/web/src/lib/route-template-texts.ts#L123) |
+| `route-template.moveUp` | 已走 key | 上移 | 文字 | [route-template-texts.ts:124](../../apps/web/src/lib/route-template-texts.ts#L124) |
+| `route-template.moveDown` | 已走 key | 下移 | 文字 | [route-template-texts.ts:125](../../apps/web/src/lib/route-template-texts.ts#L125) |
+| `route-template.remove` | 已走 key | 删除 | 文字 | [route-template-texts.ts:126](../../apps/web/src/lib/route-template-texts.ts#L126) |
+| `route-template.waypointUp` | 已走 key | 上移经停点 {index} | 文字 | [route-template-texts.ts:127](../../apps/web/src/lib/route-template-texts.ts#L127) |
+| `route-template.waypointDown` | 已走 key | 下移经停点 {index} | 文字 | [route-template-texts.ts:128](../../apps/web/src/lib/route-template-texts.ts#L128) |
+| `route-template.waypointRemove` | 已走 key | 删除经停点 {index} | 文字 | [route-template-texts.ts:129](../../apps/web/src/lib/route-template-texts.ts#L129) |
+| `route-template.waypointAdd` | 已走 key | 添加经停点 | 文字 | [route-template-texts.ts:130](../../apps/web/src/lib/route-template-texts.ts#L130) |
+| `route-template.waypointsFull` | 已走 key | 已经有 {max} 个经停点，不能再加了。 | 文字 | [route-template-texts.ts:131](../../apps/web/src/lib/route-template-texts.ts#L131) |
+| `route-template.fieldSuggestedStart` | 已走 key | 建议出发时间（选填） | 文字 | [route-template-texts.ts:132](../../apps/web/src/lib/route-template-texts.ts#L132) |
+| `route-template.fieldSuggestedStartHint` | 已走 key | 当地时间，写成 HH:MM，如 09:00。客人选这条线路时预填，可以改。 | 说明 | [route-template-texts.ts:133](../../apps/web/src/lib/route-template-texts.ts#L133) |
+| `route-template.fieldSort` | 已走 key | 排序号 | 文字 | [route-template-texts.ts:134](../../apps/web/src/lib/route-template-texts.ts#L134) |
+| `route-template.fieldSortHint` | 已走 key | 小的排前面；一样时先建的排前面。 | 说明 | [route-template-texts.ts:135](../../apps/web/src/lib/route-template-texts.ts#L135) |
+| `route-template.submitCreate` | 已走 key | 保存为草稿 | 文字 | [route-template-texts.ts:136](../../apps/web/src/lib/route-template-texts.ts#L136) |
+| `route-template.submitEdit` | 已走 key | 保存 | 文字 | [route-template-texts.ts:137](../../apps/web/src/lib/route-template-texts.ts#L137) |
+| `route-template.saving` | 已走 key | 保存中… | 文字 | [route-template-texts.ts:138](../../apps/web/src/lib/route-template-texts.ts#L138) |
+| `route-template.keptInput` | 已走 key | {reason}填的内容还在。 | 文字 | [route-template-texts.ts:139](../../apps/web/src/lib/route-template-texts.ts#L139) |
+| `route-template.fixFields` | 已走 key | 有几处要改，见标红的栏。 | 文字 | [route-template-texts.ts:140](../../apps/web/src/lib/route-template-texts.ts#L140) |
+| `route-template.conflict` | 已走 key | 这条线路刚被别人保存过，你的修改没有存上。请重新加载，看过最新内容再改（这里填的内容会丢掉）。 | 文字 | [route-template-texts.ts:141](../../apps/web/src/lib/route-template-texts.ts#L141) |
+| `route-template.reload` | 已走 key | 重新加载 | 文字 | [route-template-texts.ts:142](../../apps/web/src/lib/route-template-texts.ts#L142) |
+| `route-template.codeLength` | 已走 key | 线路代码要 {min}–{max} 个字符 | 文字 | [route-template-texts.ts:145](../../apps/web/src/lib/route-template-texts.ts#L145) |
+| `route-template.codeFormat` | 已走 key | 线路代码只能用小写英文字母、数字和连字符（不能以连字符开头或结尾，不能连着两个），如 tokyo-day-tour | 文字 | [route-template-texts.ts:146](../../apps/web/src/lib/route-template-texts.ts#L146) |
+| `route-template.codeTaken` | 已走 key | 这个线路代码已经被别的线路用了，请换一个 | 文字 | [route-template-texts.ts:147](../../apps/web/src/lib/route-template-texts.ts#L147) |
+| `route-template.nameRequired` | 已走 key | 请填中文名称 | 提示 | [route-template-texts.ts:148](../../apps/web/src/lib/route-template-texts.ts#L148) |
+| `route-template.tooLong` | 已走 key | 最多 {max} 个字 | 文字 | [route-template-texts.ts:149](../../apps/web/src/lib/route-template-texts.ts#L149) |
+| `route-template.summaryZhRequired` | 已走 key | 填了日文或英文简介时，中文简介也要填 | 说明 | [route-template-texts.ts:150](../../apps/web/src/lib/route-template-texts.ts#L150) |
+| `route-template.untrimmed` | 已走 key | 首尾不能有空格 | 文字 | [route-template-texts.ts:151](../../apps/web/src/lib/route-template-texts.ts#L151) |
+| `route-template.cityRequired` | 已走 key | 请选城市 | 提示 | [route-template-texts.ts:152](../../apps/web/src/lib/route-template-texts.ts#L152) |
+| `route-template.cityUnknown` | 已走 key | 这个城市不存在了，请重新选 | 文字 | [route-template-texts.ts:153](../../apps/web/src/lib/route-template-texts.ts#L153) |
+| `route-template.placeNameRequired` | 已走 key | 请填地点名称 | 提示 | [route-template-texts.ts:154](../../apps/web/src/lib/route-template-texts.ts#L154) |
+| `route-template.placeNameTooLong` | 已走 key | 地点名称最多 {max} 个字 | 文字 | [route-template-texts.ts:155](../../apps/web/src/lib/route-template-texts.ts#L155) |
+| `route-template.latRange` | 已走 key | 纬度要在 -90 到 90 之间，最多 7 位小数 | 文字 | [route-template-texts.ts:156](../../apps/web/src/lib/route-template-texts.ts#L156) |
+| `route-template.lngRange` | 已走 key | 经度要在 -180 到 180 之间，最多 7 位小数 | 文字 | [route-template-texts.ts:157](../../apps/web/src/lib/route-template-texts.ts#L157) |
+| `route-template.stayRequired` | 已走 key | 请选停留时间 | 提示 | [route-template-texts.ts:158](../../apps/web/src/lib/route-template-texts.ts#L158) |
+| `route-template.tooManyWaypoints` | 已走 key | 经停点最多 {max} 个 | 文字 | [route-template-texts.ts:159](../../apps/web/src/lib/route-template-texts.ts#L159) |
+| `route-template.suggestedStartFormat` | 已走 key | 写成 HH:MM（00:00–23:59），如 09:00 | 文字 | [route-template-texts.ts:160](../../apps/web/src/lib/route-template-texts.ts#L160) |
+| `route-template.sortRange` | 已走 key | 排序号要是 {min} 到 {max} 之间的整数 | 文字 | [route-template-texts.ts:161](../../apps/web/src/lib/route-template-texts.ts#L161) |
+| `route-template.invalid` | 已走 key | 这一项的写法不对，请检查 | 提示 | [route-template-texts.ts:162](../../apps/web/src/lib/route-template-texts.ts#L162) |
+
 ## ② 服务规则的表单模型（service-rules-form.ts）
 
 用在：供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -734,7 +891,7 @@
 
 ## 主题（theme.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 官网外框（页头、页脚、出错页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 官网外框（页头、页脚、出错页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/theme/theme.ts`
 

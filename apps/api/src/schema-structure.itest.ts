@@ -28,7 +28,8 @@ import { type TestDatabase, createMigratedTestDatabase } from "./testing/db.ts";
  * 以及测试环境的验收会话和验收单被压下的邮件内容（ADR 0078：只给平台角色），
  * 以及共享库去重的标记（ADR 0083 补充：两个区域分属不同供应商，平台维护），
  * 以及嵌入组件的预订草稿、嵌入码和来源记录（ADR 0090：不属于任何供应商；来源只给平台，供应商看不到），
- * 以及包车旧价格清理的备份和记录（M9P-12：跨全部供应商的原始价格，只给迁移账号）。新增平台表时加到这里。
+ * 以及包车旧价格清理的备份和记录（M9P-12：跨全部供应商的原始价格，只给迁移账号），
+ * 以及常用线路（M9E-04：平台配的包车行程模板，不属于任何供应商）。新增平台表时加到这里。
  */
 const PLATFORM_TABLES = [
   "addons",
@@ -86,6 +87,7 @@ const PLATFORM_TABLES = [
   "route_estimates",
   "route_optimize_api_usage",
   "route_order_suggestions",
+  "route_templates",
   "sales_rate_limits",
   "schema_migrations",
   "site_legal_settings",
@@ -371,6 +373,8 @@ const ROLE_GRANTS: Readonly<Record<string, Readonly<Record<string, string[]>>>> 
     site_legal_settings: ["INSERT", "SELECT", "UPDATE"],
     // 功能区域（M12-08）：运营画、改、停用（停用是改状态），不删
     functional_areas: ["INSERT", "SELECT", "UPDATE"],
+    // 常用线路（M9E-04）：运营新增、编辑、发布、下线（改状态），不删
+    route_templates: ["INSERT", "SELECT", "UPDATE"],
     // AI 一句话行程（M9T-32，ADR 0104）：型号设置只改不删；调用记录 90 天后由清理任务删
     ai_trip_settings: ["INSERT", "SELECT", "UPDATE"],
     trip_parse_runs: ["DELETE", "INSERT", "SELECT", "UPDATE"],

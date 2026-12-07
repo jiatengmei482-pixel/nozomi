@@ -1,4 +1,4 @@
-/** 运营后台「供应商」「资质审核」「商品」「区域地图」「报价试算」「未覆盖需求」「渠道」「待审核」「订单」「异常队列」「工单」「人工报价」「救援」「取消政策」「赔付表」「财务结算」「推送记录」「通知中心」「系统设置」（含角色、官网设置）和「账号安全」的路由（地址见 lib/platform-paths.ts、lib/channel-display.ts）。 */
+/** 运营后台「供应商」「资质审核」「商品」「区域地图」「报价试算」「未覆盖需求」「渠道」「嵌入组件」「常用线路」「待审核」「订单」「异常队列」「工单」「人工报价」「救援」「取消政策」「赔付表」「财务结算」「推送记录」「通知中心」「系统设置」（含角色、官网设置）和「账号安全」的路由（地址见 lib/platform-paths.ts、lib/channel-display.ts）。 */
 import { Route } from "react-router";
 import { PLATFORM_AREA_MAP_PATH } from "../../lib/area-paths.ts";
 import { AreaOverviewPage } from "../areas/AreaOverviewPage.tsx";
@@ -35,6 +35,8 @@ import { MANUAL_QUOTES_PAGE, SITE_SETTINGS_PAGE } from "../../lib/manual-quote-d
 import { ManualQuoteDetailPage, ManualQuoteListPage } from "./ManualQuotePages.tsx";
 import { SiteSettingsPage } from "./SiteSettingsPage.tsx";
 import { EMBED_KEYS_PAGE, EmbedKeysPage } from "./EmbedKeysPage.tsx";
+import { ROUTE_TEMPLATE_NEW_PATH, ROUTE_TEMPLATES_PAGE_PATH } from "../../lib/platform-paths.ts";
+import { RouteTemplateDetailPage, RouteTemplateListPage, RouteTemplateNewPage } from "./RouteTemplatePages.tsx";
 import { PayoutBatchDetailPage, PayoutBatchListPage, StatementDetailPage, StatementListPage } from "./FinancePages.tsx";
 
 export function platformRoutes() {
@@ -79,6 +81,9 @@ export function platformRoutes() {
       <Route path={`${MANUAL_QUOTES_PAGE}/:id`} element={<ManualQuoteDetailPage />} />
       <Route path={SITE_SETTINGS_PAGE} element={<SiteSettingsPage />} />
       <Route path={EMBED_KEYS_PAGE} element={<EmbedKeysPage />} />
+      <Route path={ROUTE_TEMPLATES_PAGE_PATH} element={<RouteTemplateListPage />} />
+      <Route path={ROUTE_TEMPLATE_NEW_PATH} element={<RouteTemplateNewPage />} />
+      <Route path={`${ROUTE_TEMPLATES_PAGE_PATH}/:id`} element={<RouteTemplateDetailPage />} />
       <Route path={COMPENSATION_TABLE_PAGE} element={<CompensationTablePage />} />
       <Route path={STATEMENTS_PAGE} element={<StatementListPage />} />
       <Route path={`${STATEMENTS_PAGE}/:id`} element={<StatementDetailPage />} />

@@ -999,3 +999,29 @@
   border: var(--border-width) solid var(--color-info-border);
   border-radius: var(--radius-sm);
 }
+
+/* ───── 常用线路（M9E-04）：表单里一个经停点一组（带边框）；详情里的行程是有序列表 ───── */
+.route-stop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.route-stop > legend {
+  padding: 0 var(--space-1);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.route-trip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}

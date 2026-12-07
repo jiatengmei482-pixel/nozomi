@@ -20,7 +20,7 @@ M4-05 起可以自建角色，一个只勾了「订单 · 查看」或「渠道 
 
 | 接口 | 返回每项的字段 | 允许的操作（任一个即可） | 用在哪里 |
 | --- | --- | --- | --- |
-| `GET /platform/v1/city-options` | `id`、`code`、`name`（多语言）、`country_code`、`timezone`；带 `include_disabled=true` 时多 `status` | `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read` | 新建 / 编辑渠道的授权范围、加价规则、订单和商品列表的城市筛选、报价试算、角色的数据范围 |
+| `GET /platform/v1/city-options` | `id`、`code`、`name`（多语言）、`country_code`、`timezone`；带 `include_disabled=true` 时多 `status` | `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read`、`route_template.read`（M9E-04） | 新建 / 编辑渠道的授权范围、加价规则、订单和商品列表的城市筛选、报价试算、角色的数据范围、常用线路的城市 |
 | `GET /platform/v1/vehicle-group-options` | `id`、`code`、`name` | `channel.manage`、`quote.preview`、`master_data.read` | 加价规则对话框、报价试算的结果 |
 | `GET /platform/v1/place-options?city_id=&type=` | `id`、`code`、`type`、`name` | `quote.preview`、`master_data.read` | 报价试算的机场 / 车站 |
 | `GET /platform/v1/addon-options` | `id`、`code`、`name`、`description`（多语言）、`categories`、`charge_unit`；带 `include_disabled=true` 时多 `status` | `product.read`、`master_data.read` | 运营后台只读查看供应商商品的附加服务 |
