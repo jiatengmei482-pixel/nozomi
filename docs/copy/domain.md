@@ -1,6 +1,6 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 911 条：写死 801 条，已走 key 110 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 920 条：写死 801 条，已走 key 119 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -51,7 +51,7 @@
 - [供应商（tenants.ts）](#供应商tenantsts)（15 条）
 - [工单（tickets.ts）](#工单ticketsts)（17 条）
 - [「未覆盖需求」（uncovered-demand.ts）](#未覆盖需求uncovered-demandts)（3 条）
-- [车型组的日文、英文名（vehicle-group-names.ts）](#车型组的日文英文名vehicle-group-namests)（1 条）
+- [车型组的日文、英文名（vehicle-group-names.ts）](#车型组的日文英文名vehicle-group-namests)（10 条）
 - [车型标识（vehicle-label.ts）](#车型标识vehicle-labelts)（15 条）
 - [官网订单链接发到下单邮箱（view-link.ts）](#官网订单链接发到下单邮箱view-linkts)（9 条）
 - [推送给供应商（webhooks.ts）](#推送给供应商webhooksts)（8 条）
@@ -1269,7 +1269,16 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `vehicle-group-names.vehicleGroupName` | 已走 key | {…} {seats} 座 | 文字 | [vehicle-group-names.ts:18](../../packages/domain/src/vehicle-group-names.ts#L18) |
+| `vehicle-group-names.vehicleGroupName` | 已走 key | {…} {seats} 座 | 文字 | [vehicle-group-names.ts:19](../../packages/domain/src/vehicle-group-names.ts#L19) |
+| `vehicle-group-names.vehicleGroupNameKind.bus` | 已走 key | 巴士 | 文字 | [vehicle-group-names.ts:35](../../packages/domain/src/vehicle-group-names.ts#L35) |
+| `vehicle-group-names.vehicleGroupNameKind.economyMpv` | 已走 key | 经济MPV | 文字 | [vehicle-group-names.ts:36](../../packages/domain/src/vehicle-group-names.ts#L36) |
+| `vehicle-group-names.vehicleGroupNameKind.comfortMpv` | 已走 key | 舒适MPV | 文字 | [vehicle-group-names.ts:37](../../packages/domain/src/vehicle-group-names.ts#L37) |
+| `vehicle-group-names.vehicleGroupNameKind.economySedan` | 已走 key | 经济轿车 | 文字 | [vehicle-group-names.ts:38](../../packages/domain/src/vehicle-group-names.ts#L38) |
+| `vehicle-group-names.vehicleGroupNameKind.comfortSedan` | 已走 key | 舒适轿车 | 文字 | [vehicle-group-names.ts:39](../../packages/domain/src/vehicle-group-names.ts#L39) |
+| `vehicle-group-names.vehicleGroupNameKind.ev` | 已走 key | 电动车 | 文字 | [vehicle-group-names.ts:40](../../packages/domain/src/vehicle-group-names.ts#L40) |
+| `vehicle-group-names.vehicleGroupNameKind.luxuryEvMpv` | 已走 key | 豪华电动MPV | 文字 | [vehicle-group-names.ts:41](../../packages/domain/src/vehicle-group-names.ts#L41) |
+| `vehicle-group-names.vehicleGroupNameKind.vip` | 已走 key | 尊享 | 文字 | [vehicle-group-names.ts:42](../../packages/domain/src/vehicle-group-names.ts#L42) |
+| `vehicle-group-names.vehicleGroupNameKind.suv` | 已走 key | SUV | 文字 | [vehicle-group-names.ts:43](../../packages/domain/src/vehicle-group-names.ts#L43) |
 
 ## 车型标识（vehicle-label.ts）
 
