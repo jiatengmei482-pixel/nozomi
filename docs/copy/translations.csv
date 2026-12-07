@@ -501,7 +501,7 @@ itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByTime,耗�
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByDistance,距离最长的一段：{from} → {to}，约 {km} 公里。,最も距離が長い区間：{from} → {to}、約 {km} km。,"Longest leg by distance: {from} → {to}, about {km} km."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,waypointLimit,最多 {max} 个经停点，更多请联系客服定制。,経由地は最大 {max} か所です。それ以上はカスタマーサポートにご相談ください。,"Up to {max} stops. For more, contact customer support for a custom trip."
 routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,title,常用线路,定番ルート,Popular routes
-routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,intro,选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。,ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は通常どおり場所から計算します。,"Choose a route to fill in the pickup location, stops with stay times, and drop-off location. You can change everything afterwards; the price is calculated from the locations as usual."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,intro,选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。,ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は乗降場所と経由地から通常どおり計算します。,"Choose a route to fill in the pickup location, stops with stay times, and drop-off location. You can change everything afterwards; the price is calculated from the locations as usual."
 routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,noStops,不经停,経由地なし,No stops
 routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,oneStop,1 个经停点,経由地 1 か所,1 stop
 routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,stops,{count} 个经停点,経由地 {count} か所,{count} stops

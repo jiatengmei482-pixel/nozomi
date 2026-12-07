@@ -25,7 +25,7 @@ export const ROUTE_TEMPLATE_BOOK_TEXTS: LangTexts<RouteTemplateBookTextKey> = {
   },
   ja: {
     title: "定番ルート",
-    intro: "ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は通常どおり場所から計算します。",
+    intro: "ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は乗降場所と経由地から通常どおり計算します。",
     noStops: "経由地なし",
     oneStop: "経由地 1 か所",
     stops: "経由地 {count} か所",
