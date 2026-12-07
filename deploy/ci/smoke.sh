@@ -101,10 +101,11 @@ cleanup() {
       "$root_dir/current/bin/compose.sh" logs --tail 40 || true
     fi
   fi
-  # 第 10 步起的两个宿主页静态服务（没走到那一步时为空）
-  [[ -n "${host_server:-}" ]] && kill "$host_server" "${other_server:-}" >/dev/null 2>&1
+  # 第 10 步起的两个宿主页静态服务（没走到那一步时为空）。第 10 步末尾已经停过一次，进程可能已退出、kill 会失败：
+  # 失败不能算冒烟失败（set -e 下「&& kill」失败会让已通过的冒烟以 1 退出，M12-10）
+  [[ -n "${host_server:-}" ]] && { kill "$host_server" "${other_server:-}" >/dev/null 2>&1 || true; }
   # 第 2b 步的假心跳接收端（没走到那一步或已经停了时为空）
-  [[ -n "${heartbeat_server:-}" ]] && kill "$heartbeat_server" >/dev/null 2>&1
+  [[ -n "${heartbeat_server:-}" ]] && { kill "$heartbeat_server" >/dev/null 2>&1 || true; }
   docker compose --project-name nozomi-ci down --volumes --remove-orphans >/dev/null 2>&1 || true
   docker rm --force --volumes "$outer_proxy" "$neighbor" >/dev/null 2>&1 || true
   docker volume rm "$neighbor-data" >/dev/null 2>&1 || true
