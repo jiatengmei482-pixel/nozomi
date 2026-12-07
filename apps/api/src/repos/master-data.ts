@@ -374,7 +374,7 @@ export async function findPlaceParentId(db: Db, placeId: string): Promise<string
  * 抢某一种导入的锁（事务结束自动释放）：同一个库、同一个 schema 里同一时间只允许一次同类导入。
  * 抢不到立即返回 false，不排队。
  */
-async function tryLockImport(db: Db, kind: "import-airports" | "import-cities" | "import-airport-names" | "import-airport-terminals"): Promise<boolean> {
+async function tryLockImport(db: Db, kind: "import-airports" | "import-cities" | "import-airport-names" | "import-airport-terminals" | "import-vehicle-group-names"): Promise<boolean> {
   const result = await db.query<{ locked: boolean }>(
     "select pg_try_advisory_xact_lock(hashtextextended(current_database() || '.' || current_schema() || '.masterdata.' || $1, 0)) as locked",
     [kind],
@@ -419,6 +419,11 @@ export function tryLockAirportNameImport(db: Db): Promise<boolean> {
 /** 航站楼核对表导入（M12-06）：同一时间只允许一次 */
 export function tryLockAirportTerminalImport(db: Db): Promise<boolean> {
   return tryLockImport(db, "import-airport-terminals");
+}
+
+/** 车型组日文、英文名导入：同一时间只允许一次 */
+export function tryLockVehicleGroupNameImport(db: Db): Promise<boolean> {
+  return tryLockImport(db, "import-vehicle-group-names");
 }
 
 /** 按编号取一行。`lock` 为真时锁住这一行直到事务结束（修改前用；租户事务没有这个权限，只能传 false）。 */
@@ -553,6 +558,11 @@ export async function moveChildPlacesToCity(db: Db, parentId: string, cityId: st
 }
 
 /** 全部机场（手工录入的和导入的都算），给导入命令做比较用。 */
+export async function listAllVehicleGroups(db: Db): Promise<VehicleGroup[]> {
+  const result = await db.query<Row>(`select ${selectList(VEHICLE_GROUPS)} from vehicle_groups order by code`);
+  return result.rows.map(VEHICLE_GROUPS.toItem);
+}
+
 export async function listAllAirports(db: Db): Promise<Place[]> {
   const result = await db.query<Row>(`select ${selectList(PLACES)} from places where type = 'airport' order by code`);
   return result.rows.map(PLACES.toItem);
