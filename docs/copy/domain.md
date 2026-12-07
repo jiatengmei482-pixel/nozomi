@@ -178,14 +178,14 @@
 | `cancellation.44657e99` | 写死 | 商务 | 文字 | [cancellation.ts:28](../../packages/domain/src/cancellation.ts#L28) |
 | `cancellation.0f32fea6` | 写死 | 豪华 | 文字 | [cancellation.ts:29](../../packages/domain/src/cancellation.ts#L29) |
 | `cancellation.2a0228d6` | 写死 | 中巴（10 座及以上） | 文字 | [cancellation.ts:30](../../packages/domain/src/cancellation.ts#L30) |
-| `cancellation.b4cf08a1` | 写死 | 超时未支付，系统自动取消 | 文字 | [cancellation.ts:184](../../packages/domain/src/cancellation.ts#L184) |
-| `cancellation.ded736e5` | 写死 | 付款被取消 | 文字 | [cancellation.ts:185](../../packages/domain/src/cancellation.ts#L185) |
-| `cancellation.0ab102b1` | 写死 | 客人取消（按取消政策扣款） | 文字 | [cancellation.ts:186](../../packages/domain/src/cancellation.ts#L186) |
-| `cancellation.7b7b5081` | 写死 | 改期没有得到供应商确认，客人免费取消 | 文字 | [cancellation.ts:187](../../packages/domain/src/cancellation.ts#L187) |
-| `cancellation.ce332367` | 写死 | 航班取消（有证明），免费取消 | 文字 | [cancellation.ts:188](../../packages/domain/src/cancellation.ts#L188) |
-| `cancellation.9c7c6e24` | 写死 | 不可抗力，免费取消 | 文字 | [cancellation.ts:189](../../packages/domain/src/cancellation.ts#L189) |
-| `cancellation.8448e92a` | 写死 | 供应商原因，免费取消 | 文字 | [cancellation.ts:190](../../packages/domain/src/cancellation.ts#L190) |
-| `cancellation.28419909` | 写死 | 平台原因，免费取消 | 文字 | [cancellation.ts:191](../../packages/domain/src/cancellation.ts#L191) |
+| `cancellation.b4cf08a1` | 写死 | 超时未支付，系统自动取消 | 文字 | [cancellation.ts:181](../../packages/domain/src/cancellation.ts#L181) |
+| `cancellation.ded736e5` | 写死 | 付款被取消 | 文字 | [cancellation.ts:182](../../packages/domain/src/cancellation.ts#L182) |
+| `cancellation.0ab102b1` | 写死 | 客人取消（按取消政策扣款） | 文字 | [cancellation.ts:183](../../packages/domain/src/cancellation.ts#L183) |
+| `cancellation.7b7b5081` | 写死 | 改期没有得到供应商确认，客人免费取消 | 文字 | [cancellation.ts:184](../../packages/domain/src/cancellation.ts#L184) |
+| `cancellation.ce332367` | 写死 | 航班取消（有证明），免费取消 | 文字 | [cancellation.ts:185](../../packages/domain/src/cancellation.ts#L185) |
+| `cancellation.9c7c6e24` | 写死 | 不可抗力，免费取消 | 文字 | [cancellation.ts:186](../../packages/domain/src/cancellation.ts#L186) |
+| `cancellation.8448e92a` | 写死 | 供应商原因，免费取消 | 文字 | [cancellation.ts:187](../../packages/domain/src/cancellation.ts#L187) |
+| `cancellation.28419909` | 写死 | 平台原因，免费取消 | 文字 | [cancellation.ts:188](../../packages/domain/src/cancellation.ts#L188) |
 
 ## 包车机场开始 / 机场结束套餐（charter-airport.ts）
 

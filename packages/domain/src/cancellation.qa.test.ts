@@ -9,12 +9,12 @@ import assert from "node:assert/strict";
 import {
   CANCELLATION_RULES,
   DEFAULT_CANCELLATION_POLICY,
+  type CancellationRule,
   type CancellationTier,
   allocateRefund,
   cancellationAmounts,
   cancellationNeedsReview,
   cancellationPolicyIssues,
-  cancellationRuleFor,
   cancellationTierAt,
   inFreeCancellationWindow,
 } from "./cancellation.ts";
@@ -131,7 +131,8 @@ test("越晚取消扣得不会更少（单调）：对每条默认阶梯，取�
 });
 
 test("跨午夜和夏令时：用车时刻按城市当地时间换成时刻后再算，按真实经过的毫秒", () => {
-  const rule = cancellationRuleFor(DEFAULT_CANCELLATION_POLICY, "airport_transfer", "economy"); // ≥24h 免费，6–24h 50%，<6h 100%
+  // 三档阶梯（运营可在后台配成这样；默认政策 2026-12-07 起只有 12 小时一道线）：≥24h 免费，6–24h 50%，<6h 100%
+  const rule: CancellationRule = { category: "airport_transfer", level: "economy", tiers: [{ minHoursBefore: 24, feeBp: 0 }, { minHoursBefore: 6, feeBp: 5_000 }, { minHoursBefore: 0, feeBp: 10_000 }] };
   const at = (local: string, tz: string): Date => localDateTimeToInstant(local, tz) as Date;
   // 东京跨午夜：2026-11-03 00:30 的单，11-02 00:30 取消正好 24 小时（免费），00:30:00.001 之后 50%；11-02 18:30 取消（6 小时）50%，18:30 之后 1 毫秒 100%
   const tokyo = at("2026-11-03T00:30", "Asia/Tokyo");

@@ -32,3 +32,10 @@ export async function insertCancellationPolicy(db: Db, policy: { version: number
     policy.version, JSON.stringify(policy.rules), policy.approvalId, policy.requestedBy, policy.approvedBy, policy.now,
   ]);
 }
+
+/** 按业主决定直接写入一版（M11-12，ADR 0114）：不经后台复核，来源记为 owner_decision，写明依据。只在命令行导入里用。 */
+export async function insertOwnerDecisionPolicy(db: Db, policy: { version: number; rules: readonly CancellationRule[]; decisionNote: string; now: Date }): Promise<void> {
+  await db.query("insert into cancellation_policies (version, rules, source, decision_note, created_at) values ($1, $2::jsonb, 'owner_decision', $3, $4)", [
+    policy.version, JSON.stringify(policy.rules), policy.decisionNote, policy.now,
+  ]);
+}

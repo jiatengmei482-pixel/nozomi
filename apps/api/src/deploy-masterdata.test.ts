@@ -45,7 +45,7 @@ test("工作流只能手动触发，环境只有 staging，默认试运行", () 
   assert.deepEqual(inputs["environment"]?.options, ["staging"]);
   assert.equal(inputs["apply"]?.type, "boolean");
   assert.equal(inputs["apply"]?.default, false);
-  assert.deepEqual(inputs["dataset"]?.options?.slice().sort(), ["airport-names", "airport-names-reviewed", "airport-terminals-reviewed", "airports", "cities", "vehicle-group-names"]);
+  assert.deepEqual(inputs["dataset"]?.options?.slice().sort(), ["airport-names", "airport-names-reviewed", "airport-terminals-reviewed", "airports", "cancellation-policy", "cities", "vehicle-group-names"]);
   assert.equal(job.env["MODE"], "${{ inputs.apply && 'apply' || 'dry-run' }}");
   // 第一步就拦：不是 main、不是 staging、国家码不对都直接失败，还没准备 SSH
   const check = steps[0]?.run ?? "";
@@ -121,6 +121,11 @@ test("remote.sh masterdata：试运行带 --dry-run，写入不带；在当前�
   const vehicleGroups = await runRemote(["staging", "vehicle-group-names", "JP,KR", "apply"]);
   assert.equal(vehicleGroups.status, 0, vehicleGroups.stderr);
   assert.equal(vehicleGroups.command, "/opt/nozomi/staging/current/bin/compose.sh exec -T api node apps/api/src/cli/masterdata-import-vehicle-group-names.ts");
+
+  // 取消政策（M11-12，ADR 0114）：不分国家，不带 --country
+  const policy = await runRemote(["staging", "cancellation-policy", "JP,KR", "dry-run"]);
+  assert.equal(policy.status, 0, policy.stderr);
+  assert.equal(policy.command, "/opt/nozomi/staging/current/bin/compose.sh exec -T api node apps/api/src/cli/masterdata-import-cancellation-policy.ts --dry-run");
 });
 
 test("remote.sh masterdata：服务器上导入失败时退出码原样传回", linuxOnly, async () => {

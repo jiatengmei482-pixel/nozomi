@@ -69,7 +69,7 @@ test("改：运营发起（202，不立即生效）；发起人不能自己批�
 
   const later = await flow.paidOrder();
   assert.deepEqual([later.cancel_policy.version, later.cancel_policy.tiers[0]], [1, { min_hours_before: 72, fee_bp: 0 }]);
-  // 用车前 60 小时：旧单（48 小时免费）免费，新单（72 小时免费）扣 30%
+  // 用车前 60 小时：旧单（默认政策 12 小时免费）免费，新单（72 小时免费）扣 30%
   const move = new Date(before.service_time).getTime() - 60 * 3_600_000 - api.clock.now().getTime();
   api.clock.advance(move);
   const token = await flow.token();
