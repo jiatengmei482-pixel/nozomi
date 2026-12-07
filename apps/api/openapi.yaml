@@ -18469,7 +18469,7 @@ paths:
       summary: 客人上传交通费凭证（照片）
       description: |
         凭查看链接的令牌。请求体就是图片的原始字节（JPEG、PNG、WebP、HEIC，最大 5 MB），按文件开头的字节判断格式；存为这一单的 `guest_receipt`。
-        付过款的单才能传（409 `ORDER_STATE_INVALID`）。每个地址每小时 20 张（429）。传完在工单补充说明里用 `file_ids` 引用；这一单的供应商和运营都看得到。
+        付过款的单才能传（409 `ORDER_STATE_INVALID`）。每个地址 15 分钟 10 张（429）。传完在工单补充说明里用 `file_ids` 引用；这一单的供应商和运营都看得到。
       security:
         - siteOrderLink: []
       requestBody:

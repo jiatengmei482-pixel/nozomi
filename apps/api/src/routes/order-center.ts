@@ -710,8 +710,9 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
   });
 
   app.post("/site/v1/order/tickets/:id/messages", async (request, reply) => {
-    const who = await guest(request);
+    // 编号写法不对时和别的接口一样先答 404（不用先核对订单链接）
     const ticketId = resourceId(request.params, "工单");
+    const who = await guest(request);
     const input = parseInput(guestMessageSchema, request.body, "body");
     await replyAsGuest(ctx, who.channelId, who.orderId, ticketId, { body: input.body, fileIds: input.file_ids });
     return reply.code(201).send({ items: (await channelList(who.channelId, who.orderId))["items"] });
