@@ -59,7 +59,7 @@ test("特定商取引法に基づく表記：照搬原站（M11-11）——开�
   assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商交易法标示");
   assert.equal(document.title, "特定商交易法标示｜MoveGlobal");
   assert.equal(screen.getByRole("article").getAttribute("lang"), "zh-Hans", "外框（标题）是中文");
-  assert.ok(screen.getByText("MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第11条（通信販売についての広告）に基づき、以下の通り明示します。"));
+  assert.ok(screen.getByText("MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第 11 条（通信販売についての広告）に基づき、以下の通り明示します。"));
   assert.deepEqual(
     [...table.querySelectorAll("tbody th")].map((cell) => cell.textContent),
     ["販売業者", "運営統括責任者", "所在地", "電話番号", "受付時間（サポート）", "メールアドレス", "サービスの提供形態", "販売価格", "販売価格以外に必要な費用", "支払方法と支払期限", "役務の提供時期", "キャンセル・変更ポリシー", "販売数量の制限"],
@@ -71,8 +71,8 @@ test("特定商取引法に基づく表記：照搬原站（M11-11）——开�
   assert.deepEqual(cellsOf(rowOf(table, "受付時間（サポート）")), ["受付時間（サポート）", "24/7"]);
   assert.equal(within(rowOf(table, "メールアドレス")).getByRole("link", { name: "service@moveglobal.io" }).getAttribute("href"), "mailto:service@moveglobal.io");
   const cancel = cellsOf(rowOf(table, "キャンセル・変更ポリシー"))[1] ?? "";
-  assert.match(cancel, /^利用開始の12時間前までのキャンセル・変更は無料です。利用開始の12時間以内のキャンセルは、お支払い金額の100%を申し受けます。/);
-  assert.doesNotMatch(cancel, /12時間以内のキャンセル・変更/, "12 小时内只对取消收费，改单不收（业主 2026-12-07）");
+  assert.match(cancel, /^利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。/);
+  assert.doesNotMatch(cancel, /12 時間以内のキャンセル・変更/, "12 小时内只对取消收费，改单不收（业主 2026-12-07）");
   assert.equal(unsetCount(), 0, "后台没填也不出现「未設定」");
   assert.doesNotMatch(document.body.textContent ?? "", /【|RELAX CAR SERVICE|Lucas|Hong Kong|\+852/, "旧稿的事业者信息不再出现");
 });
@@ -132,8 +132,8 @@ test("キャンセルポリシー（默认政策）：第 2 条的表正好是�
     screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
     ["無料待機", "フライトの欠航・日程変更", "ドライバー不着保証", "お客様ご自身によるキャンセル", "運営者情報"],
   );
-  assert.ok(within(screen.getByRole("region", { name: "ドライバー不着保証" })).getByText(/別途US\$70の補償をお支払いします。$/));
-  assert.ok(within(screen.getByRole("region", { name: "無料待機" })).getByText(/国際線90分、国内線60分/));
+  assert.ok(within(screen.getByRole("region", { name: "ドライバー不着保証" })).getByText(/別途 US\$70 の補償をお支払いします。$/));
+  assert.ok(within(screen.getByRole("region", { name: "無料待機" })).getByText(/国際線 90 分、国内線 60 分/));
   const operator = within(screen.getAllByRole("region", { name: "運営者情報" })[0] as HTMLElement).getByRole("table");
   assert.deepEqual(
     [...operator.querySelectorAll("tbody tr")].map((row) => cellsOf(row as HTMLElement)),

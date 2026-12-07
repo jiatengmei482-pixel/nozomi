@@ -170,7 +170,7 @@
 | `legal-moveglobal.legalCompany.phone` | 已走 key | +65 3107 2664 | 文字 | [legal-moveglobal-texts.ts:15](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L15) |
 | `legal-moveglobal.legalCompany.hours` | 已走 key | 24/7 | 文字 | [legal-moveglobal-texts.ts:16](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L16) |
 | `legal-moveglobal.legalCompany.email` | 已走 key | service@moveglobal.io | 文字 | [legal-moveglobal-texts.ts:17](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L17) |
-| `legal-moveglobal.legalCommerce.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第11条（通信販売についての広告）に基づき、以下の通り明示します。 | 说明 | [legal-moveglobal-texts.ts:22](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L22) |
+| `legal-moveglobal.legalCommerce.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第 11 条（通信販売についての広告）に基づき、以下の通り明示します。 | 说明 | [legal-moveglobal-texts.ts:22](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L22) |
 | `legal-moveglobal.legalCommerce.sellerLabel` | 已走 key | 販売業者 | 名称 | [legal-moveglobal-texts.ts:23](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L23) |
 | `legal-moveglobal.legalCommerce.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:24](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L24) |
 | `legal-moveglobal.legalCommerce.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:25](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L25) |
@@ -188,7 +188,7 @@
 | `legal-moveglobal.legalCommerce.deliveryLabel` | 已走 key | 役務の提供時期 | 名称 | [legal-moveglobal-texts.ts:37](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L37) |
 | `legal-moveglobal.legalCommerce.delivery` | 已走 key | ご予約いただいた日時に、提携運送事業者が運送サービスを提供します。 | 文字 | [legal-moveglobal-texts.ts:38](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L38) |
 | `legal-moveglobal.legalCommerce.cancelLabel` | 已走 key | キャンセル・変更ポリシー | 按钮 | [legal-moveglobal-texts.ts:39](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L39) |
-| `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の12時間前までのキャンセル・変更は無料です。利用開始の12時間以内のキャンセルは、お支払い金額の100%を申し受けます。すでにお支払い済みの場合、利用開始の12時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:40](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L40) |
+| `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。すでにお支払い済みの場合、利用開始の 12 時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:40](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L40) |
 | `legal-moveglobal.legalCommerce.limitLabel` | 已走 key | 販売数量の制限 | 名称 | [legal-moveglobal-texts.ts:41](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L41) |
 | `legal-moveglobal.legalCommerce.limit` | 已走 key | 数量限定または期間限定の商品等については、商品詳細ページに記載しております。 | 文字 | [legal-moveglobal-texts.ts:42](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L42) |
 | `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表記 | 名称 | [legal-moveglobal-texts.ts:43](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L43) |
@@ -196,11 +196,11 @@
 | `legal-moveglobal.legalCommerce.contentHeader` | 已走 key | 内容 | 文字 | [legal-moveglobal-texts.ts:45](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L45) |
 | `legal-moveglobal.legalCancellation.intro` | 已走 key | 以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。具体的な金額および条件は予約確認ページの記載に従います。 | 说明 | [legal-moveglobal-texts.ts:50](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L50) |
 | `legal-moveglobal.legalCancellation.waitingHeading` | 已走 key | 無料待機 | 标题 | [legal-moveglobal-texts.ts:51](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L51) |
-| `legal-moveglobal.legalCancellation.waiting` | 已走 key | 着陸後の無料待機時間は、国際線90分、国内線60分です。フライトが遅延した場合は、実際の到着時刻から起算します。 | 文字 | [legal-moveglobal-texts.ts:52](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L52) |
+| `legal-moveglobal.legalCancellation.waiting` | 已走 key | 着陸後の無料待機時間は、国際線 90 分、国内線 60 分です。フライトが遅延した場合は、実際の到着時刻から起算します。 | 文字 | [legal-moveglobal-texts.ts:52](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L52) |
 | `legal-moveglobal.legalCancellation.flightHeading` | 已走 key | フライトの欠航・日程変更 | 标题 | [legal-moveglobal-texts.ts:53](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L53) |
 | `legal-moveglobal.legalCancellation.flight` | 已走 key | フライトが欠航した場合または別の日に変更された場合は、航空会社からの通知または新しいフライト情報をご提出いただくことで、無料での日程変更または全額返金のいずれかをお選びいただけます。 | 文字 | [legal-moveglobal-texts.ts:54](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L54) |
 | `legal-moveglobal.legalCancellation.noShowHeading` | 已走 key | ドライバー不着保証 | 标题 | [legal-moveglobal-texts.ts:55](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L55) |
-| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが約定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途US$70の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
+| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが約定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途 US$70 の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
 | `legal-moveglobal.legalCancellation.selfHeading` | 已走 key | お客様ご自身によるキャンセル | 标题 | [legal-moveglobal-texts.ts:57](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L57) |
 | `legal-moveglobal.legalCancellation.self` | 已走 key | キャンセルは予約詳細ページから行ってください。キャンセル料の有無および返金額は、予約確認ページに表示されるキャンセル規定に従います。返金は元のお支払い方法に対して行われます。 | 文字 | [legal-moveglobal-texts.ts:58](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L58) |
 | `legal-moveglobal.legalCancellation.feeCaption` | 已走 key | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 标题 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
