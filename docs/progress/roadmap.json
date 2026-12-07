@@ -2350,13 +2350,14 @@
           "id": "M12-10",
           "title": "端到端 site-embed-booking.spec.ts:834（M9E-19 银行整页回跳）在 Firefox 偶发卡住：iframe 整页回跳后等「订单号 …」标题一直等不到（截图上标题已经显示），240 秒超时（#415 的 CI 出现一次；同一条 WebKit 通过、本机 Firefox 连跑 8 次通过）",
           "role": "tester",
-          "status": "review",
+          "status": "todo",
           "acceptance": [
-            "用 #415 那次的 trace 查清：iframe 整页导航后，Playwright 的 frameLocator 是不是还指着导航前的那份文档（Firefox 特有）",
-            "是测试问题：改测试在导航后重新取 iframe（不加重试、不放宽等待）；是页面问题：修页面并加测试",
-            "连续多次运行这条不再失败"
+            "#418 临时措施：这条在 Firefox 跳过（WebKit 照跑，Firefox 的付款其余三条照跑）；改由 Playwright 的 frame.goto 跳转也一样卡住，说明卡在 iframe 整页跳转本身",
+            "M9E-18（#415）之前这条在 Firefox 从没失败过，之后 6 次 CI 失败 3 次：先查 M9E-18 改了嵌入页的什么（<html lang>、GuestLangProvider）会让 Firefox 在 iframe 跳转时卡住，用 CI 的 trace 对照",
+            "是页面问题：修页面并加测试；是驱动问题：写明依据，保留 WebKit 覆盖",
+            "查清后去掉 Firefox 跳过，连续多次运行不再失败"
           ],
-          "evidence": "https://github.com/jiatengmei482-pixel/nozomi/pull/418；查 trace：iframe 在页面里自己 location.assign 后 Firefox 驱动跟丢 iframe（之后的定位、填写一直等不到，页面本身正常、一直在轮询订单）；改为 Playwright 的 frame.goto 打开回跳地址；本机 Firefox 8 次、WebKit 3 次通过",
+          "evidence": "",
           "updated": "2026-12-07"
         }
       ]
@@ -4069,6 +4070,6 @@
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M11-04 后续（监工 12-07 实测意见）：中文页面的法律链接名、法律页标题和外框改写中文（特定商交易法标示 / 取消政策 / 隐私政策），正文仍只有日文；嵌入页顶部的法律链接按嵌入页语言；上线清单加「正式环境车型组三语名必填」，词表加车型组名写法"},
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M9E-18 待验收：嵌入页里面的预订四步、订单页、付款区块按嵌入页语言（日文、英文）显示，下单带语言、客人邮件跟着走；iframe 里不放语言切换"},
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M12-09 待验收：查清是测试的时序问题（出发地取坐标期间的「查询中…」一行收起，目的地整块上移，机器点在按钮原来的位置），客人点到按钮地图都会打开；只改测试，等这一行收起再点，不加重试、不放宽等待；本机连跑 40 次通过"},
-    {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M12-10 待验收：M9E-19 银行回跳端到端在 Firefox 偶发卡住（#415、main #416 各一次，main 因此没部署）。trace 显示 iframe 在页面里自己整页跳转后 Firefox 驱动跟丢了它，页面本身正常；改为由 Playwright 打开回跳地址，不加重试、不放宽等待"}
+    {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M12-10 临时措施：M9E-19 银行回跳端到端在 CI 的 Firefox 下卡在 iframe 整页跳转（#415、main #416、#418 各一次，main 因此没部署），页面本身正常；先在 Firefox 跳过这一条（WebKit 照跑），原因继续查（M9E-18 之后才出现）"}
   ]
 }
