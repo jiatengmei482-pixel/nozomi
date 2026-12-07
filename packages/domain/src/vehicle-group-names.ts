@@ -92,7 +92,7 @@ export function planVehicleGroupNames(groups: readonly VehicleGroupNameRow[]): V
   for (const group of [...groups].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0))) {
     const zh = group.name.zh;
     const kind = filled(zh) && compact(zh) !== compact(VEHICLE_GROUP_NAME_TEXTS.zh(group.grade, group.seats)) ? kindVehicleGroupName(zh, group.seats) : null;
-    const standard = kind === null ? standardVehicleGroupName(group.grade, group.seats) : { zh, ...kind };
+    const standard = kind === null || !filled(zh) ? standardVehicleGroupName(group.grade, group.seats) : { zh, ...kind };
     const missing = VEHICLE_GROUP_NAME_LANGUAGES.filter((language) => !filled(group.name[language]));
     for (const language of VEHICLE_GROUP_NAME_LANGUAGES) {
       const current = group.name[language];
