@@ -1,10 +1,10 @@
 # 前后端共用的业务说法（domain 包）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 920 条：写死 801 条，已走 key 119 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 921 条：写死 801 条，已走 key 120 条。列的意思见 [README](README.md)。
 
 ## 页面
 
-- [角色与权限（access.ts）](#角色与权限accessts)（42 条）
+- [角色与权限（access.ts）](#角色与权限accessts)（43 条）
 - [区域（areas.ts）](#区域areasts)（11 条）
 - [银行转账批量文件和供应商收款账户的纯规则（bank-transfer.ts）](#银行转账批量文件和供应商收款账户的纯规则bank-transferts)（14 条）
 - [供应商应付账单与付款批次的纯规则（billing.ts）](#供应商应付账单与付款批次的纯规则billingts)（15 条）
@@ -75,35 +75,36 @@
 | `access.1dcbc850` | 写死 | 管理员 | 名称 | [access.ts:29](../../packages/domain/src/access.ts#L29) |
 | `access.d3c7801f` | 写死 | 商品价格 | 名称 | [access.ts:30](../../packages/domain/src/access.ts#L30) |
 | `access.e6a13b07` | 写死 | 调度 | 名称 | [access.ts:31](../../packages/domain/src/access.ts#L31) |
-| `access.d41e4254` | 写死 | 查看 | 名称 | [access.ts:323](../../packages/domain/src/access.ts#L323) |
-| `access.43e45338` | 写死 | 编辑 | 名称 | [access.ts:324](../../packages/domain/src/access.ts#L324) |
-| `access.f89d3037` | 写死 | 审核 | 名称 | [access.ts:325](../../packages/domain/src/access.ts#L325) |
-| `access.868c8ced` | 写死 | 导出 | 名称 | [access.ts:326](../../packages/domain/src/access.ts#L326) |
-| `access.49302a9b` | 写死 | 供应商 | 名称 | [access.ts:341](../../packages/domain/src/access.ts#L341) |
-| `access.2ba97790` | 写死 | 供应商商品 | 名称 | [access.ts:342](../../packages/domain/src/access.ts#L342) |
-| `access.0d62b3cf` | 写死 | 报价试算 | 名称 | [access.ts:343](../../packages/domain/src/access.ts#L343) |
-| `access.d8727b72` | 写死 | 未覆盖需求 | 名称 | [access.ts:345](../../packages/domain/src/access.ts#L345) |
-| `access.f3c0a3b0` | 写死 | 渠道 | 名称 | [access.ts:346](../../packages/domain/src/access.ts#L346) |
-| `access.ae517fdc` | 写死 | 嵌入组件 | 名称 | [access.ts:348](../../packages/domain/src/access.ts#L348) |
-| `access.dcb5a5f7` | 写死 | 订单 | 名称 | [access.ts:351](../../packages/domain/src/access.ts#L351) |
-| `access.24ff99ec` | 写死 | 代传履约 | 名称 | [access.ts:353](../../packages/domain/src/access.ts#L353) |
-| `access.cb8a2bf1` | 写死 | 代处理改单 | 名称 | [access.ts:355](../../packages/domain/src/access.ts#L355) |
-| `access.d67ef443` | 写死 | 订单链接重发 | 名称 | [access.ts:357](../../packages/domain/src/access.ts#L357) |
-| `access.01ef9ceb` | 写死 | 异常队列 | 名称 | [access.ts:359](../../packages/domain/src/access.ts#L359) |
-| `access.50a83025` | 写死 | 救援 | 名称 | [access.ts:361](../../packages/domain/src/access.ts#L361) |
-| `access.b1cd8950` | 写死 | 取消政策 | 名称 | [access.ts:363](../../packages/domain/src/access.ts#L363) |
-| `access.dcc5da43` | 写死 | 工单 | 名称 | [access.ts:365](../../packages/domain/src/access.ts#L365) |
-| `access.754c93c7` | 写死 | 赔付表 | 名称 | [access.ts:367](../../packages/domain/src/access.ts#L367) |
-| `access.68ebde93` | 写死 | 待审核 | 名称 | [access.ts:368](../../packages/domain/src/access.ts#L368) |
-| `access.c6d96212` | 写死 | 财务结算 | 名称 | [access.ts:370](../../packages/domain/src/access.ts#L370) |
-| `access.1c98fa1a` | 写死 | 通知中心 | 名称 | [access.ts:373](../../packages/domain/src/access.ts#L373) |
-| `access.46bc3a1b` | 写死 | 人工报价 | 名称 | [access.ts:375](../../packages/domain/src/access.ts#L375) |
-| `access.fa87b447` | 写死 | 官网设置 | 名称 | [access.ts:377](../../packages/domain/src/access.ts#L377) |
-| `access.921f2f7b` | 写死 | 主数据与汇率 | 名称 | [access.ts:378](../../packages/domain/src/access.ts#L378) |
-| `access.1a2aa8aa` | 写死 | 平台账号 | 名称 | [access.ts:379](../../packages/domain/src/access.ts#L379) |
-| `access.3d420cee` | 写死 | 角色 | 名称 | [access.ts:380](../../packages/domain/src/access.ts#L380) |
-| `access.a708af9d` | 写死 | 审计日志 | 名称 | [access.ts:381](../../packages/domain/src/access.ts#L381) |
-| `access.47d97c4a` | 写死 | 集成状态 | 名称 | [access.ts:383](../../packages/domain/src/access.ts#L383) |
+| `access.d41e4254` | 写死 | 查看 | 名称 | [access.ts:328](../../packages/domain/src/access.ts#L328) |
+| `access.43e45338` | 写死 | 编辑 | 名称 | [access.ts:329](../../packages/domain/src/access.ts#L329) |
+| `access.f89d3037` | 写死 | 审核 | 名称 | [access.ts:330](../../packages/domain/src/access.ts#L330) |
+| `access.868c8ced` | 写死 | 导出 | 名称 | [access.ts:331](../../packages/domain/src/access.ts#L331) |
+| `access.routeTemplateMenu.name` | 已走 key | 常用线路 | 名称 | [access.ts:344](../../packages/domain/src/access.ts#L344) |
+| `access.49302a9b` | 写死 | 供应商 | 名称 | [access.ts:349](../../packages/domain/src/access.ts#L349) |
+| `access.2ba97790` | 写死 | 供应商商品 | 名称 | [access.ts:350](../../packages/domain/src/access.ts#L350) |
+| `access.0d62b3cf` | 写死 | 报价试算 | 名称 | [access.ts:351](../../packages/domain/src/access.ts#L351) |
+| `access.d8727b72` | 写死 | 未覆盖需求 | 名称 | [access.ts:353](../../packages/domain/src/access.ts#L353) |
+| `access.f3c0a3b0` | 写死 | 渠道 | 名称 | [access.ts:354](../../packages/domain/src/access.ts#L354) |
+| `access.ae517fdc` | 写死 | 嵌入组件 | 名称 | [access.ts:356](../../packages/domain/src/access.ts#L356) |
+| `access.dcb5a5f7` | 写死 | 订单 | 名称 | [access.ts:361](../../packages/domain/src/access.ts#L361) |
+| `access.24ff99ec` | 写死 | 代传履约 | 名称 | [access.ts:363](../../packages/domain/src/access.ts#L363) |
+| `access.cb8a2bf1` | 写死 | 代处理改单 | 名称 | [access.ts:365](../../packages/domain/src/access.ts#L365) |
+| `access.d67ef443` | 写死 | 订单链接重发 | 名称 | [access.ts:367](../../packages/domain/src/access.ts#L367) |
+| `access.01ef9ceb` | 写死 | 异常队列 | 名称 | [access.ts:369](../../packages/domain/src/access.ts#L369) |
+| `access.50a83025` | 写死 | 救援 | 名称 | [access.ts:371](../../packages/domain/src/access.ts#L371) |
+| `access.b1cd8950` | 写死 | 取消政策 | 名称 | [access.ts:373](../../packages/domain/src/access.ts#L373) |
+| `access.dcc5da43` | 写死 | 工单 | 名称 | [access.ts:375](../../packages/domain/src/access.ts#L375) |
+| `access.754c93c7` | 写死 | 赔付表 | 名称 | [access.ts:377](../../packages/domain/src/access.ts#L377) |
+| `access.68ebde93` | 写死 | 待审核 | 名称 | [access.ts:378](../../packages/domain/src/access.ts#L378) |
+| `access.c6d96212` | 写死 | 财务结算 | 名称 | [access.ts:380](../../packages/domain/src/access.ts#L380) |
+| `access.1c98fa1a` | 写死 | 通知中心 | 名称 | [access.ts:383](../../packages/domain/src/access.ts#L383) |
+| `access.46bc3a1b` | 写死 | 人工报价 | 名称 | [access.ts:385](../../packages/domain/src/access.ts#L385) |
+| `access.fa87b447` | 写死 | 官网设置 | 名称 | [access.ts:387](../../packages/domain/src/access.ts#L387) |
+| `access.921f2f7b` | 写死 | 主数据与汇率 | 名称 | [access.ts:388](../../packages/domain/src/access.ts#L388) |
+| `access.1a2aa8aa` | 写死 | 平台账号 | 名称 | [access.ts:389](../../packages/domain/src/access.ts#L389) |
+| `access.3d420cee` | 写死 | 角色 | 名称 | [access.ts:390](../../packages/domain/src/access.ts#L390) |
+| `access.a708af9d` | 写死 | 审计日志 | 名称 | [access.ts:391](../../packages/domain/src/access.ts#L391) |
+| `access.47d97c4a` | 写死 | 集成状态 | 名称 | [access.ts:393](../../packages/domain/src/access.ts#L393) |
 
 ## 区域（areas.ts）
 

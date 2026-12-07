@@ -124,6 +124,11 @@ const PROTECTED: { method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE"; url: str
   { method: "GET", url: `/platform/v1/embed-keys/${MISSING}`, action: "embed.read" },
   { method: "POST", url: "/platform/v1/embed-keys", action: "embed.manage", body: {} },
   { method: "PATCH", url: `/platform/v1/embed-keys/${MISSING}`, action: "embed.manage", body: {} },
+  // 常用线路（M9E-04）：看 route_template.read；新建、修改 route_template.manage（空的请求体有权限时 400；不存在的编号有权限时 404 / 428，不会改到）
+  { method: "GET", url: "/platform/v1/route-templates", action: "route_template.read" },
+  { method: "GET", url: `/platform/v1/route-templates/${MISSING}`, action: "route_template.read" },
+  { method: "POST", url: "/platform/v1/route-templates", action: "route_template.manage", body: {} },
+  { method: "PATCH", url: `/platform/v1/route-templates/${MISSING}`, action: "route_template.manage", body: {} },
   { method: "GET", url: "/platform/v1/integration-secrets", action: "integration.read" },
   { method: "PUT", url: `/platform/v1/integration-secrets/${MISSING_SECRET}`, action: "integration.manage", body: {} },
   { method: "DELETE", url: `/platform/v1/integration-secrets/${MISSING_SECRET}`, action: "integration.manage" },
