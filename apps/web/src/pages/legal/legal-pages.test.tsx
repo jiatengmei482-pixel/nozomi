@@ -95,7 +95,10 @@ test("プライバシーポリシー：照搬原站 /ja/privacy/（M11-11）—�
     ["reCAPTCHA", "アクセス解析"],
   );
   assert.equal(within(recaptcha).getAllByRole("paragraph").length, 5);
-  assert.equal(linkOf(recaptcha, "https://policies.google.com/privacy?hl=ja"), "https://policies.google.com/privacy?hl=ja");
+  const google = within(recaptcha).getByRole("link", { name: /^https:\/\/policies\.google\.com\/privacy\?hl=ja/ });
+  assert.equal(google.getAttribute("href"), "https://policies.google.com/privacy?hl=ja");
+  assert.equal(google.getAttribute("target"), "_blank", "站外链接在新标签页打开（ExternalLink）");
+  assert.equal(google.getAttribute("rel"), "noopener noreferrer");
   assert.ok(within(recaptcha).getByText(/^このホームページはインターネット上のフォームへ投稿されるスパムなどから/));
   const analytics = screen.getByRole("region", { name: "アクセス解析" });
   assert.equal(within(analytics).getAllByRole("paragraph").length, 4);

@@ -15,7 +15,9 @@ import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { type SiteLegal, getSiteLegal, legalPolicyOf } from "../../api/legal.ts";
 import { Button } from "../../components/Button.tsx";
+import { ExternalLink } from "../../components/ExternalLink.tsx";
 import { Skeleton, StateBlock } from "../../components/States.tsx";
+import { EXTERNAL_LINKS } from "../../lib/external-links.ts";
 import type { GuestLang } from "../../lib/guest-lang.ts";
 import { useGuestLang } from "../../lib/guest-lang-context.tsx";
 import { LEGAL_CANCELLATION_PATH, LEGAL_PERSONAL_INFO_PATH, LEGAL_PRIVACY_PATH, LEGAL_TERMS_PATH, LEGAL_TOKUSHOHO_PATH, legalLinksLang, legalPageLinks } from "../../lib/legal-display.ts";
@@ -278,9 +280,9 @@ export function PrivacyPolicyPage() {
             <p>{t.recaptcha3}</p>
             <p>
               {t.recaptcha4}{" "}
-              <a className="link legal-break" href={t.googlePrivacyUrl}>
-                {t.googlePrivacyUrl}
-              </a>
+              <ExternalLink to="googlePrivacy">
+                <span className="legal-break">{EXTERNAL_LINKS.googlePrivacy}</span>
+              </ExternalLink>
             </p>
             <p>{t.recaptcha5}</p>
           </Section>
