@@ -148,7 +148,7 @@ test("日文订单：付款后客人确认邮件的记录 locale 是 ja、主题
 
   const mail = mailTo(email);
   assert.ok(mail, "客人没收到邮件");
-  assert.equal(subjectOf(mail), `【NOZOMI】ご予約が確定しました：${created.orderNo}`);
+  assert.equal(subjectOf(mail), `【MoveGlobal】ご予約が確定しました：${created.orderNo}`);
   const text = decodedMailText(mail.data).replace(/\r\n/g, "\n");
   assert.match(text, /^山田太郎 様\n\nお支払いを確認し、ご予約が確定しました。/);
   assert.match(text, new RegExp(`\\n予約番号：${created.orderNo}\\n`));
@@ -215,7 +215,7 @@ test("英文订单：确认邮件是英文，链接带 lang=en；查订单重发
   await site.app.notificationJobs.tick();
   const mail = mailTo(email);
   assert.ok(mail);
-  assert.equal(subjectOf(mail), `[NOZOMI] Booking confirmed: ${created.orderNo}`);
+  assert.equal(subjectOf(mail), `[MoveGlobal] Booking confirmed: ${created.orderNo}`);
   const text = decodedMailText(mail.data).replace(/\r\n/g, "\n");
   assert.match(text, /^Hello 山田太郎,\n\nWe have received your payment/);
   assert.match(text, /\nPickup time: (Sun|Mon|Tue|Wed|Thu|Fri|Sat), [A-Z][a-z]{2} \d{1,2}, \d{4}, \d{2}:\d{2} \(local time\)\n/);
@@ -231,7 +231,7 @@ test("英文订单：确认邮件是英文，链接带 lang=en；查订单重发
   assert.equal(row?.locale, "en");
   const link = mailTo(email);
   assert.ok(link);
-  assert.equal(subjectOf(link), `[NOZOMI] Your order link: ${created.orderNo}`);
+  assert.equal(subjectOf(link), `[MoveGlobal] Your order link: ${created.orderNo}`);
   assert.match(decodedMailText(link.data), /\/book\/order\?lang=en#nzo_/);
 });
 
@@ -244,7 +244,7 @@ test("中文订单照旧：locale zh-CN、中文模板，链接带 lang=zh；HTM
   assert.equal(guest?.locale, "zh-CN");
   const mail = mailTo(email);
   assert.ok(mail);
-  assert.equal(subjectOf(mail), `【NOZOMI】预订已确认：${created.orderNo}`);
+  assert.equal(subjectOf(mail), `【MoveGlobal】预订已确认：${created.orderNo}`);
   const text = decodedMailText(mail.data).replace(/\r\n/g, "\n");
   assert.match(text, /\n用车时间：\d{4}-\d{2}-\d{2} \d{2}:\d{2}（当地时间）\n/, "中文的时间写法不变");
   assert.match(text, /\/book\/order\?lang=zh#nzo_/);

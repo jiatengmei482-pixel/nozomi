@@ -92,7 +92,7 @@ function assertRefused(res: Awaited<ReturnType<typeof frameCheck>>, label: strin
   assert.equal(res.headers["x-frame-options"], "DENY", label);
   assert.equal(res.headers["cache-control"], "no-store", label);
   assert.match(String(res.headers["content-type"]), /^text\/html; charset=utf-8/, label);
-  assert.match(res.text, /这个网站不能显示 NOZOMI 预订页/, label);
+  assert.match(res.text, /这个网站不能显示 MoveGlobal 预订页/, label);
   assert.deepEqual(corsHeaders(res.headers), [], label);
 }
 

@@ -407,7 +407,7 @@ test("只给纯文字的邮件（M6-06，ADR 0067）：发出去的同时有 tex
   assert.match(data.split(/\r?\n\r?\n/)[0] ?? "", /^Content-Type: multipart\/alternative;/m);
   assert.equal(decodedMailText(data).replace(/\r\n/g, "\n"), text);
   const html = decodedMailHtml(data) ?? "";
-  assert.match(html, /class="nz-wordmark"[^>]*>NOZOMI<\/span>/);
+  assert.match(html, /class="nz-wordmark"[^>]*>MoveGlobal<\/span>/);
   assert.ok(!html.includes("<script>") && html.includes("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; javascript:alert(1)"));
   assert.deepEqual([...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]), ["https://nozomi.example/o/view?t=abc&amp;x=1"]);
   assert.match(html, /<title>预订已确认：N-1<\/title>/);

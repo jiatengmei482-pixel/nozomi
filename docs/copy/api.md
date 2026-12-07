@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1467 条：写死 1447 条，已走 key 20 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1468 条：写死 1447 条，已走 key 21 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -121,6 +121,7 @@
 - [推送给供应商（tenant-webhooks.ts）](#推送给供应商tenant-webhooksts)（12 条）
 - [工单（tickets.ts）](#工单ticketsts)（48 条）
 - [AI 行程报价 P1 的编排接口（trips.ts）](#ai-行程报价-p1-的编排接口tripsts)（29 条）
+- [车型组日文、英文名导入（vehicle-group-names.ts）](#车型组日文英文名导入vehicle-group-namests)（1 条）
 - [运营核实后把官网订单链接发给客人（view-link-resend.ts）](#运营核实后把官网订单链接发给客人view-link-resendts)（5 条）
 - [请求参数校验（validation.ts）](#请求参数校验validationts)（29 条）
 
@@ -253,7 +254,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `embed.aa7a6d01` | 写死 | &lt;!doctype html&gt;&lt;html lang="zh"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;NOZOMI&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;这个网站不能显示 NOZOMI 预订页。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; | 文字 | [embed.ts:59](../../apps/api/src/routes/embed.ts#L59) |
+| `embed.c38d5e43` | 写死 | &lt;!doctype html&gt;&lt;html lang="zh"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;MoveGlobal&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;这个网站不能显示 MoveGlobal 预订页。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; | 文字 | [embed.ts:59](../../apps/api/src/routes/embed.ts#L59) |
 | `embed.47129d03` | 写死 | 嵌入码 | 文字 | [embed.ts:122](../../apps/api/src/routes/embed.ts#L122)、127 行 |
 | `embed.e36f62cd` | 写死 | 此网站未获授权使用预订组件 | 错误提示 | [embed.ts:92](../../apps/api/src/services/embed.ts#L92) |
 | `embed.0fee1704` | 写死 | 嵌入码不存在 | 错误提示 | [embed.ts:93](../../apps/api/src/services/embed.ts#L93) |
@@ -1197,7 +1198,7 @@
 | `extra-charges.81f02d99` | 写死 | 部分通过的金额要在 1 和提交的金额之间 | 提示 | [extra-charges.ts:188](../../apps/api/src/services/extra-charges.ts#L188) |
 | `extra-charges.19a2c5e7` | 写死 | 只有扣款失败的能重试 | 错误提示 | [extra-charges.ts:203](../../apps/api/src/services/extra-charges.ts#L203) |
 | `extra-charges.d94d9080` | 写死 | 这一单没有保存下来的支付方式 | 提示 | [extra-charges.ts:229](../../apps/api/src/services/extra-charges.ts#L229) |
-| `extra-charges.d281a008` | 写死 | NOZOMI {orderNo} 服务后加收 | 说明 | [extra-charges.ts:245](../../apps/api/src/services/extra-charges.ts#L245) |
+| `extra-charges.fba0b8c4` | 写死 | MoveGlobal {orderNo} 服务后加收 | 说明 | [extra-charges.ts:245](../../apps/api/src/services/extra-charges.ts#L245) |
 
 ## 司机、车辆的业务流程（fleet.ts）
 
@@ -1632,7 +1633,7 @@
 | `order-changes.6827e3e6` | 写死 | 新邮箱和订单上的是同一个地址（只是写法不同），不算改邮箱，不用写核实方式（请删掉） | 提示 | [order-changes.ts:466](../../apps/api/src/services/order-changes.ts#L466) |
 | `order-changes.3f99f9da` | 写死 | 这一单没有保存下来的支付方式，补不了差价；请取消后重新下单 | 错误提示 | [order-changes.ts:521](../../apps/api/src/services/order-changes.ts#L521) |
 | `order-changes.7825f7cd` | 写死 | 这张单还有一个修改申请没有结论（在等供应商确认或在补差价），请等它有结果再改；姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改 | 错误提示 | [order-changes.ts:546](../../apps/api/src/services/order-changes.ts#L546) |
-| `order-changes.8c0214fb` | 写死 | NOZOMI {orderNo} 改期差价 | 说明 | [order-changes.ts:568](../../apps/api/src/services/order-changes.ts#L568) |
+| `order-changes.bebb4f41` | 写死 | MoveGlobal {orderNo} 改期差价 | 说明 | [order-changes.ts:568](../../apps/api/src/services/order-changes.ts#L568) |
 | `order-changes.86173a00` | 写死 | 收款服务出错，差价还没有扣到；这次改单会在几分钟内自动重试，请稍后查看订单 | 错误提示 | [order-changes.ts:572](../../apps/api/src/services/order-changes.ts#L572) |
 | `order-changes.ebf5b1f3` | 写死 | 用保存的支付方式扣差价没有成功（卡被拒或需要客人验证），这次没有改；可以取消后重新下单 | 错误提示 | [order-changes.ts:610](../../apps/api/src/services/order-changes.ts#L610) |
 | `order-changes.eab39065` | 写死 | 改单 | 错误提示 | [order-changes.ts:715](../../apps/api/src/services/order-changes.ts#L715)、717 行 |
@@ -2375,6 +2376,14 @@
 | `trips.814dfe50` | 写死 | 一天至少要两个点（或写当晚过夜点） | 提示 | [trips.ts:805](../../apps/api/src/services/trips.ts#L805) |
 | `trips.02556507` | 写死 | 重复 | 提示 | [trips.ts:807](../../apps/api/src/services/trips.ts#L807) |
 | `trips.03332f42` | 写死 | 格式不对 | 提示 | [trips.ts:809](../../apps/api/src/services/trips.ts#L809) |
+
+## 车型组日文、英文名导入（vehicle-group-names.ts）
+
+文件：`apps/api/src/services/vehicle-group-names.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `vehicle-group-names.vehicleGroupNameImport.running` | 已走 key | 另一个车型组名称导入正在运行。数据库没有任何变化，请等它结束后再试 | 文字 | [vehicle-group-names.ts:17](../../apps/api/src/services/vehicle-group-names.ts#L17) |
 
 ## 运营核实后把官网订单链接发给客人（view-link-resend.ts）
 

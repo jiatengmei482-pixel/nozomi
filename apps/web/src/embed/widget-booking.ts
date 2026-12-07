@@ -52,9 +52,9 @@ const MODAL_MIN_HEIGHT = 480;
 
 type Texts = Record<"title" | "failed" | "goToSite" | "expired" | "restart", string>;
 export const BOOKING_TEXTS: Readonly<Record<WidgetLang, Texts>> = {
-  zh: { title: "NOZOMI 用车预订", failed: "预订页暂时打不开。请刷新，或到主站继续预订。", goToSite: "到主站继续预订", expired: "这次查询已过期。", restart: "重新查询" },
-  ja: { title: "NOZOMI 配車予約", failed: "予約ページを表示できません。再読み込みするか、本サイトで予約を続けてください。", goToSite: "本サイトで予約を続ける", expired: "この検索の有効期限が切れました。", restart: "もう一度検索" },
-  en: { title: "NOZOMI ride booking", failed: "The booking page can't be shown right now. Please refresh, or continue on our site.", goToSite: "Continue on our site", expired: "This search has expired.", restart: "Search again" },
+  zh: { title: "MoveGlobal 用车预订", failed: "预订页暂时打不开。请刷新，或到主站继续预订。", goToSite: "到主站继续预订", expired: "这次查询已过期。", restart: "重新查询" },
+  ja: { title: "MoveGlobal 配車予約", failed: "予約ページを表示できません。再読み込みするか、本サイトで予約を続けてください。", goToSite: "本サイトで予約を続ける", expired: "この検索の有効期限が切れました。", restart: "もう一度検索" },
+  en: { title: "MoveGlobal ride booking", failed: "The booking page can't be shown right now. Please refresh, or continue on our site.", goToSite: "Continue on our site", expired: "This search has expired.", restart: "Search again" },
 };
 
 /** 地址栏的 nzdraft 读出来就去掉（存进 sessionStorage）；没有就看存储。返回这次要用的草稿号 */
@@ -200,7 +200,7 @@ class BookingMount {
     const timer = setTimeout(() => {
       if (ready) return;
       this.renderFailed(draft);
-      tellDeveloper("预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、NOZOMI 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。");
+      tellDeveloper("预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、MoveGlobal 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。");
     }, READY_TIMEOUT.ms);
     this.cleanups.push(() => clearTimeout(timer));
 

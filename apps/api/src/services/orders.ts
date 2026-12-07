@@ -396,7 +396,7 @@ async function ensurePayment(ctx: AppContext, provider: PaymentProvider, orderId
       amountMinor: payment.amountMinor,
       currency: payment.currency,
       customer: order.passenger,
-      description: `NOZOMI ${order.orderNo}`,
+      description: `MoveGlobal ${order.orderNo}`,
     });
     const stillPending = await withPlatformTx(ctx.pool, async (db) => {
       const current = (await findOrderForPlatform(db, orderId, { lock: true })) as Order;
