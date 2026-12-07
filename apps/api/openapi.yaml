@@ -15498,11 +15498,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, payment, link ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, payment, link ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15741,11 +15745,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, change ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, change ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15891,11 +15899,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, replayed ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, replayed ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15989,11 +16001,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, extra_charge ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, extra_charge ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -28860,6 +28876,10 @@ components:
           type: integer
         overtime_minutes:
           type: integer
+    TripMode:
+      type: string
+      enum: [ transfer, charter_package, charter_route ]
+      description: 订单的行程方式（M9E-05，需求 03 F1）
     OrderWaypoint:
       type: object
       additionalProperties: false
@@ -29135,7 +29155,7 @@ components:
       additionalProperties: false
       description: |
         渠道看到的订单：行程、乘客、客人支付的金额、付款状态。**没有结算价、加价比例**；中标租户只在付款成功后、渠道设置了「付款后展示」时出现。
-      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
+      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
       properties:
         pricing_basis:
           $ref: "#/components/schemas/PricingBasis"
@@ -29223,6 +29243,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypoint"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -29390,7 +29413,7 @@ components:
       additionalProperties: false
       description: |
         供应商看到的订单：行程、乘客、结算价和明细。**没有渠道、对外价、加价比例、汇率**（规则 4）。只有付过款的单。
-      required: [ pending_change, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, product_id, product_version, settlement, dispatch, fulfilment, landing, cancel_policy, cancellation, version ]
+      required: [ pending_change, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, product_id, product_version, settlement, dispatch, fulfilment, landing, cancel_policy, cancellation, version ]
       properties:
         pending_change:
           type: boolean
@@ -29469,6 +29492,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -29561,7 +29587,7 @@ components:
       additionalProperties: false
       description: |
         运营后台看到的订单：行程、乘客、中标租户、渠道、对外价、结算价、加价比例、汇率快照、付款状态。
-      required: [ notes_masked, passenger_anonymized_at, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, dispatch, fulfilment, landing, tenant, channel, quote_id, channel_order_no, product_id, product_version, sell, settlement, markup_bp, fx, fx_buffer_bp, payment_due_at, payment, cancel_policy, cancellation, is_acceptance, version ]
+      required: [ notes_masked, passenger_anonymized_at, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, dispatch, fulfilment, landing, tenant, channel, quote_id, channel_order_no, product_id, product_version, sell, settlement, markup_bp, fx, fx_buffer_bp, payment_due_at, payment, cancel_policy, cancellation, is_acceptance, version ]
       properties:
         notes_masked:
           type: boolean
@@ -29644,6 +29670,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -33412,7 +33441,7 @@ components:
       additionalProperties: false
       description: |
         客人在官网订单页看到的订单：和渠道看到的 `SalesOrder` 字段一样，只是落地信息里没有司机到达屏照片的文件编号（客人用不上，ADR 0032）。
-      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
+      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
       properties:
         pricing_basis:
           $ref: "#/components/schemas/PricingBasis"
@@ -33500,6 +33529,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -34160,8 +34192,12 @@ components:
     SiteOrderEnvelope:
       type: object
       additionalProperties: false
-      required: [ order, timeline, names, price_breakdown, meeting_guide, return_url ]
+      required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source ]
       properties:
+        source:
+          type: string
+          enum: [ book, embed ]
+          description: 从哪个入口下的单（M9E-05，需求 03 F2）：官网 `book`、嵌入组件 `embed`（下单时核对过嵌入码和白名单）。只作统计，不作分佣或金额依据（新增字段）
         return_url:
           type: [ string, "null" ]
           description: 从嵌入组件来、下单时核对过白名单的「返回原网站」地址（M9E-02，ADR 0090）；没有为 null

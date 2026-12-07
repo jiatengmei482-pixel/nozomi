@@ -493,6 +493,8 @@ async function siteOrderJson(ctx: AppContext, view: SalesOrderView): Promise<Jso
   return {
     // 从嵌入组件来、下单时核对过白名单的「返回原网站」地址（M9E-02，ADR 0090）；没有为 null
     return_url: source.kind === "embed" ? source.returnUrl : null,
+    // 从哪个入口下的单（M9E-05，需求 03 F2）：官网 `book`、嵌入组件 `embed`。只作统计，不作分佣或金额依据（来源能被伪造）
+    source: source.kind,
     order: guestOrderJson(view, ctx.now()),
     timeline: extras.events.map((event) => ({ from_status: event.fromStatus, to_status: event.toStatus, reason: event.reason, occurred_at: event.occurredAt.toISOString() })),
     names: { city: extras.names.city, place: extras.names.place, vehicle_group: siteOrderVehicleGroupJson(extras.names.vehicleGroup) },

@@ -279,6 +279,8 @@ test("下单：订单存经停点（之后谁都不能改）；供应商详情�
   const platform = await api.call("GET", `/platform/v1/orders/${orderId}`, { token: m.root });
   assertMatchesOperation("GET", "/platform/v1/orders/{id}", platform.status, platform.body);
   assert.deepEqual([platform.body.order.waypoints, platform.body.area_surcharge.waypoints.length], [expectedStops, 2]);
+  // 行程方式（M9E-05）：有经停点但按套餐时长计价的包车是 charter_package，供应商、运营看到的一样
+  assert.deepEqual([tenant.body.order.trip_mode, platform.body.order.trip_mode], ["charter_package", "charter_package"]);
 
   // 规则 2：甲读不到乙的单（也就读不到经停点）
   assert.equal((await tenantCall(m.a, "GET", `/orders/${orderId}`)).status, 404);
@@ -305,6 +307,7 @@ test("下单：订单存经停点（之后谁都不能改）；供应商详情�
   assert.deepEqual(view.body.order.waypoints, expectedStops);
   // M9W-04：没按行程计价（选了套餐时长）的单不给对外价明细，订单页和以前一样
   assert.equal(view.body.price_breakdown, null);
+  assert.deepEqual([view.body.order.trip_mode, view.body.source], ["charter_package", "book"], "行程方式、官网来的单（M9E-05）");
   const moved = await site.call("PATCH", "/site/v1/order", { token, ip: nextIp(), headers: { "if-match": `"${view.body.order.version}"` }, body: { service_time: "2026-10-21T10:00:00+09:00" } });
   assert.equal(moved.status, 200, moved.text);
   const change = await api.db.owner.query<{ before: string; after: string }>("select settlement_before_minor::text as before, settlement_after_minor::text as after from order_changes where order_id = $1", [orderId]);

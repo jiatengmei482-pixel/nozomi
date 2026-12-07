@@ -597,19 +597,19 @@
 | `site.63e91981` | 写死 | 请填写下单时的邮箱 | 提示 | [site.ts:399](../../apps/api/src/routes/site.ts#L399) |
 | `site.578a1937` | 写死 | 写成 纬度,经度，如 35.6812,139.7671 | 文字 | [site.ts:456](../../apps/api/src/routes/site.ts#L456) |
 | `site.30637564` | 写死 | 纬度在 -90 到 90、经度在 -180 到 180 之间 | 文字 | [site.ts:461](../../apps/api/src/routes/site.ts#L461) |
-| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:508](../../apps/api/src/routes/site.ts#L508) |
-| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:566](../../apps/api/src/routes/site.ts#L566) |
-| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:611](../../apps/api/src/routes/site.ts#L611)、617、677 行 |
-| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:686](../../apps/api/src/routes/site.ts#L686) |
-| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:730](../../apps/api/src/routes/site.ts#L730) |
-| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:730](../../apps/api/src/routes/site.ts#L730) |
-| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:751](../../apps/api/src/routes/site.ts#L751)、778 行 |
-| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:797](../../apps/api/src/routes/site.ts#L797) |
-| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:812](../../apps/api/src/routes/site.ts#L812) |
-| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:815](../../apps/api/src/routes/site.ts#L815) |
-| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:818](../../apps/api/src/routes/site.ts#L818) |
-| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:859](../../apps/api/src/routes/site.ts#L859) |
-| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:986](../../apps/api/src/routes/site.ts#L986) |
+| `site.21f3f33d` | 写死 | 接口不存在 | 文字 | [site.ts:510](../../apps/api/src/routes/site.ts#L510) |
+| `site.1fdb30e7` | 写死 | 订单 | 错误提示 | [site.ts:568](../../apps/api/src/routes/site.ts#L568) |
+| `site.02341d59` | 写死 | 城市 | 文字 | [site.ts:613](../../apps/api/src/routes/site.ts#L613)、619、679 行 |
+| `site.733457b5` | 写死 | 地点编码只能是 1 到 32 位字母、数字和连字符 | 提示 | [site.ts:688](../../apps/api/src/routes/site.ts#L688) |
+| `site.3a266ac3` | 写死 | 请给出经度 | 提示 | [site.ts:732](../../apps/api/src/routes/site.ts#L732) |
+| `site.7fe8ec3c` | 写死 | 请给出纬度 | 提示 | [site.ts:732](../../apps/api/src/routes/site.ts#L732) |
+| `site.aa5b5edd` | 写死 | 请给出 {name} | 提示 | [site.ts:753](../../apps/api/src/routes/site.ts#L753)、780 行 |
+| `site.bc3a3615` | 写死 | 请给出 p | 提示 | [site.ts:799](../../apps/api/src/routes/site.ts#L799) |
+| `site.85f7ee30` | 写死 | 请先询价，再申请建议顺序 | 错误提示 | [site.ts:814](../../apps/api/src/routes/site.ts#L814) |
+| `site.6ca5e32d` | 写死 | 只有按行程计价、带经停点的包车询价能申请建议顺序，refs 个数要和经停点一样 | 提示 | [site.ts:817](../../apps/api/src/routes/site.ts#L817) |
+| `site.d06e827a` | 写死 | 只有按行程计价的包车能申请建议顺序 | 提示 | [site.ts:820](../../apps/api/src/routes/site.ts#L820) |
+| `site.cc955b57` | 写死 | 必填 | 提示 | [site.ts:861](../../apps/api/src/routes/site.ts#L861) |
+| `site.015d49ae` | 写死 | 加收 | 文字 | [site.ts:988](../../apps/api/src/routes/site.ts#L988) |
 
 ## 供应商入驻的接口（tenant-onboarding.ts）
 
