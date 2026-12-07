@@ -15,6 +15,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import {
   COMPENSATION_SCENARIOS,
+  EVIDENCE_FILE_RULES,
   COMPENSATION_SCENARIO_NAMES,
   COMPENSATION_SCENARIO_RULES,
   type CompensationAmounts,
@@ -51,6 +52,7 @@ import { orderMaskingInput, orderPassengerNames, revealTicketTexts } from "../se
 import { authenticatePlatform, platformCredentials } from "../services/platform-auth.ts";
 import { authenticateSales } from "../services/sales-auth.ts";
 import { salesMoney } from "../services/sales-quotes.ts";
+import { reportDriverMissingAsGuest, uploadGuestReceipt } from "../services/guest-no-show.ts";
 import { resolveSiteLink, takeSiteSlot } from "../services/site.ts";
 import { authenticateTenant } from "../services/tenant-auth.ts";
 import {
@@ -70,11 +72,13 @@ import {
   listTicketsForTenant,
   markCompensationPaid,
   previewCompensation,
+  replyAsGuest,
   replyAsTenant,
   requestTenantReply,
 } from "../services/tickets.ts";
 import { pageQuerySchema, parseInput, resourceId, uuidSchema } from "../validation.ts";
 import { approvalJson } from "./channels.ts";
+import { fileJson } from "./orders.ts";
 import { cancellationPolicyJson } from "./order-actions.ts";
 
 type Json = Record<string, unknown>;
@@ -161,6 +165,8 @@ const tenantCreateSchema = z
   })
   .strict();
 const externalCreateSchema = z.object({ type: z.enum(["complaint", "order_change", "lost_and_found", "other"]), ...ticketBody }).strict();
+// 客人给自己的工单补充说明（M11-13）：可附这张单自己上传的交通费凭证
+const guestMessageSchema = z.object({ body: text(TICKET_RULES.bodyMax), file_ids: z.array(id).max(TICKET_RULES.maxFilesPerMessage).default([]) }).strict();
 const salesCreateSchema = externalCreateSchema.extend({ raised_by: z.enum(["guest", "channel"]).default("guest") }).strict();
 
 const assignSchema = z.object({ assignee_id: id.nullable().default(null) }).strict();
@@ -682,6 +688,33 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
   app.get("/site/v1/order/tickets", async (request) => {
     const who = await guest(request);
     return channelList(who.channelId, who.orderId);
+  });
+
+  // 司机未到（M11-13）：客人报告；第一次报告时给运营建工单
+  app.post("/site/v1/order/driver-missing", async (request) => {
+    const who = await guest(request);
+    const result = await reportDriverMissingAsGuest(ctx, who.channelId, who.orderId, request.log);
+    return { first_report: result.first, ticket: result.ticket === null ? null : channelTicketJson(result.ticket, null, []) };
+  });
+
+  // 交通费凭证照片按原始字节上传：只在这一个接口上认图片类型，上限同司机、供应商的照片
+  app.register(async (scoped) => {
+    for (const type of EVIDENCE_FILE_RULES.contentTypes) scoped.addContentTypeParser(type, { parseAs: "buffer", bodyLimit: EVIDENCE_FILE_RULES.maxBytes }, (_request, body, done) => done(null, body));
+    scoped.post("/site/v1/order/files", async (request, reply) => {
+      const who = await guest(request);
+      await takeSiteSlot(ctx, "site_upload", { ip: request.ip });
+      const body = Buffer.isBuffer(request.body) ? request.body : Buffer.alloc(0);
+      const file = await uploadGuestReceipt(ctx, who.channelId, who.orderId, request.headers["content-type"], body);
+      return reply.code(201).send({ file: fileJson(file) });
+    });
+  });
+
+  app.post("/site/v1/order/tickets/:id/messages", async (request, reply) => {
+    const who = await guest(request);
+    const ticketId = resourceId(request.params, "工单");
+    const input = parseInput(guestMessageSchema, request.body, "body");
+    await replyAsGuest(ctx, who.channelId, who.orderId, ticketId, { body: input.body, fileIds: input.file_ids });
+    return reply.code(201).send({ items: (await channelList(who.channelId, who.orderId))["items"] });
   });
 
   app.post("/site/v1/order/tickets", async (request, reply) => {

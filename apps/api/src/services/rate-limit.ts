@@ -80,6 +80,8 @@ export const SALES_RATE_LIMITS = {
   site_order_suggestion_ip_google: { max: 25, windowMs: 86_400_000 },
   site_order_suggestion_ip: { max: 60, windowMs: 60_000 },
   site_order_suggestion_ip_day: { max: 600, windowMs: 86_400_000 },
+  /** 订单页上传交通费凭证（M11-13）：照片较大，单独一档，每个地址每小时 20 张（另占 site_read） */
+  site_upload: { max: 20, windowMs: 3_600_000 },
   /** 官网的其余接口（配置、城市、机场、订单页）：每个地址每分钟 120 次 */
   site_read: { max: 120, windowMs: 60_000 },
   /** 运营重发订单链接（ADR 0061）：同一张单每小时 5 次 */
