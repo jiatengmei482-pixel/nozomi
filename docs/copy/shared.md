@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1934 条：写死 1386 条，已走 key 548 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1939 条：写死 1386 条，已走 key 553 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 

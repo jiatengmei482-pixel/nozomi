@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1468 条：写死 1447 条，已走 key 21 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1487 条：写死 1447 条，已走 key 40 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -109,6 +109,7 @@
 - [报价（quotes.ts）](#报价quotests)（20 条）
 - [/sales/v1 的限流（rate-limit.ts）](#salesv1-的限流rate-limitts)（1 条）
 - [救援改派与违约金（rescues.ts）](#救援改派与违约金rescuests)（35 条）
+- [常用线路（route-templates.ts）](#常用线路route-templatests)（19 条）
 - [/sales/v1 的渠道鉴权（sales-auth.ts）](#salesv1-的渠道鉴权sales-authts)（3 条）
 - [正式询价 POST /sales/v1/quotes、GET…（sales-quotes.ts）](#正式询价-post-salesv1quotesgetsales-quotests)（5 条）
 - [区域共享库（shared-areas.ts）](#区域共享库shared-areasts)（12 条）
@@ -131,7 +132,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:241](../../apps/api/src/app.ts#L241) |
+| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:242](../../apps/api/src/app.ts#L242) |
 
 ## 统一的错误返回格式（errors.ts）
 
@@ -2118,6 +2119,32 @@
 | `rescues.db977bba` | 写死 | 取不到 {currency} → {currency} 的汇率，换算不了救援差价 | 错误提示 | [rescues.ts:898](../../apps/api/src/services/rescues.ts#L898) |
 | `rescues.abaa5228` | 写死 | 订单 {orderNo} 救援改派人工指定给「{tenantName}」：结算价 {settlementMinor} {currency}（原结算价 {originalSettlementMinor} {originalSettlementCurrency}） | 说明 | [rescues.ts:905](../../apps/api/src/services/rescues.ts#L905) |
 | `rescues.4c07bd24` | 写死 | 这张单已经不在这次救援改派中了（可能已经被接走或取消）；请驳回 | 错误提示 | [rescues.ts:939](../../apps/api/src/services/rescues.ts#L939) |
+
+## 常用线路（route-templates.ts）
+
+文件：`apps/api/src/services/route-templates.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `route-templates.routeTemplateApi.label` | 已走 key | 常用线路 | 名称 | [route-templates.ts:27](../../apps/api/src/services/route-templates.ts#L27) |
+| `route-templates.routeTemplateApi.codeFormat` | 已走 key | 线路代码只能用小写英文字母、数字和连字符（不能以连字符开头或结尾，不能连着两个），{codeMinLength}–{codeMaxLength} 个字符 | 文字 | [route-templates.ts:28](../../apps/api/src/services/route-templates.ts#L28) |
+| `route-templates.routeTemplateApi.codeTaken` | 已走 key | 这个线路代码已经被别的线路用了，请换一个 | 文字 | [route-templates.ts:29](../../apps/api/src/services/route-templates.ts#L29) |
+| `route-templates.routeTemplateApi.archived` | 已走 key | 这条线路已下线 | 文字 | [route-templates.ts:30](../../apps/api/src/services/route-templates.ts#L30) |
+| `route-templates.routeTemplateApi.unknownCity` | 已走 key | 城市不存在 | 文字 | [route-templates.ts:31](../../apps/api/src/services/route-templates.ts#L31) |
+| `route-templates.routeTemplateApi.tooManyWaypoints` | 已走 key | 最多 {maxWaypoints} 个经停点 | 文字 | [route-templates.ts:32](../../apps/api/src/services/route-templates.ts#L32) |
+| `route-templates.routeTemplateApi.stayMinutes` | 已走 key | 停留时间按 {stayStepMinutes} 分钟一档，{minStayMinutes}–{maxStayMinutes} 分钟 | 文字 | [route-templates.ts:33](../../apps/api/src/services/route-templates.ts#L33) |
+| `route-templates.routeTemplateApi.coordinate` | 已走 key | 坐标不对：纬度在 -90 到 90 之间、经度在 -180 到 180 之间，最多 7 位小数 | 文字 | [route-templates.ts:34](../../apps/api/src/services/route-templates.ts#L34) |
+| `route-templates.routeTemplateApi.suggestedStart` | 已走 key | 建议出发时间写成 HH:MM（00:00–23:59） | 文字 | [route-templates.ts:35](../../apps/api/src/services/route-templates.ts#L35) |
+| `route-templates.routeTemplateApi.sortOrder` | 已走 key | 排序号是 {minSortOrder} 到 {maxSortOrder} 之间的整数 | 文字 | [route-templates.ts:36](../../apps/api/src/services/route-templates.ts#L36) |
+| `route-templates.routeTemplateApi.required` | 已走 key | 必须填写 | 提示 | [route-templates.ts:37](../../apps/api/src/services/route-templates.ts#L37) |
+| `route-templates.routeTemplateApi.blank` | 已走 key | 不能只有空白 | 文字 | [route-templates.ts:38](../../apps/api/src/services/route-templates.ts#L38) |
+| `route-templates.routeTemplateApi.untrimmed` | 已走 key | 首尾不能有空格 | 文字 | [route-templates.ts:39](../../apps/api/src/services/route-templates.ts#L39) |
+| `route-templates.routeTemplateApi.nameTooLong` | 已走 key | 名称每种语言最多 {nameMaxLength} 个字 | 文字 | [route-templates.ts:40](../../apps/api/src/services/route-templates.ts#L40) |
+| `route-templates.routeTemplateApi.summaryTooLong` | 已走 key | 简介每种语言最多 {summaryMaxLength} 个字 | 说明 | [route-templates.ts:41](../../apps/api/src/services/route-templates.ts#L41) |
+| `route-templates.routeTemplateApi.placeName` | 已走 key | 地点名称首尾不能有空格，最多 {maxNameLength} 个字 | 名称 | [route-templates.ts:42](../../apps/api/src/services/route-templates.ts#L42) |
+| `route-templates.routeTemplateApi.unknownKey` | 已走 key | 不认识的字段（名称、简介只能写 zh、ja、en） | 文字 | [route-templates.ts:43](../../apps/api/src/services/route-templates.ts#L43) |
+| `route-templates.routeTemplateApi.invalid` | 已走 key | 写法不对 | 提示 | [route-templates.ts:44](../../apps/api/src/services/route-templates.ts#L44) |
+| `route-templates.routeTemplateApi.outOfRange` | 已走 key | 超出允许的范围 | 文字 | [route-templates.ts:45](../../apps/api/src/services/route-templates.ts#L45) |
 
 ## /sales/v1 的渠道鉴权（sales-auth.ts）
 

@@ -72,6 +72,8 @@ export const AUDIT_RESOURCES = [
   "site_legal_settings",
   // 功能区域（M12-08，ADR 0112）：新建（create）、改名称 / 类型 / 图形（update）、停用（disable）、启用（enable）；前后值是名称、类型、状态、顶点
   "functional_area",
+  // 常用线路（M9E-04）：新建（create）、修改内容 / 状态（update，含发布和下线）；前后值是线路的全部内容（不含价格）
+  "route_template",
 ] as const;
 
 export type AuditResource = (typeof AUDIT_RESOURCES)[number];

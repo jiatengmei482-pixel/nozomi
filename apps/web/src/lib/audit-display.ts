@@ -8,6 +8,7 @@ import type { AuditActorType, AuditLog, AuditSource } from "../api/platform.ts";
 import { APPROVAL_KIND_NAMES } from "./channel-display.ts";
 import { displayName } from "./master-display.ts";
 import { functionalAreaText } from "./functional-area-texts.ts";
+import { routeTemplateText } from "./route-template-texts.ts";
 
 export const RESOURCE_NAMES: Readonly<Record<string, string>> = {
   platform_user: "平台员工",
@@ -69,6 +70,7 @@ export const RESOURCE_NAMES: Readonly<Record<string, string>> = {
   ai_trip_settings: "AI 行程解析用的 Claude 型号",
   site_legal_settings: "法律文案的待补项",
   functional_area: functionalAreaText("title"),
+  route_template: routeTemplateText("title"),
 };
 
 export const ACTION_NAMES: Readonly<Record<string, string>> = {
@@ -204,6 +206,7 @@ export const ACTION_NAMES_BY_RESOURCE: Readonly<Record<string, Readonly<Record<s
   ai_trip_settings: { update: "切换 AI 行程解析用的 Claude 型号" },
   site_legal_settings: { update: "修改法律文案的待补项" },
   functional_area: { create: functionalAreaText("auditCreate"), update: functionalAreaText("auditUpdate"), disable: functionalAreaText("auditDisable"), enable: functionalAreaText("auditEnable") },
+  route_template: { create: routeTemplateText("auditCreate"), update: routeTemplateText("auditUpdate") },
 };
 
 export const ACTOR_TYPE_NAMES: Readonly<Record<AuditActorType, string>> = { platform_user: "平台员工", tenant_user: "供应商的账号", system: "系统（命令行或定时任务）", anonymous: "没有登录的访问者" };

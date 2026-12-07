@@ -62,6 +62,8 @@ const MENU_PAGES: Readonly<Record<string, readonly string[]>> = {
   manual_quotes: ["/platform/manual-quotes"],
   site_settings: ["/platform/settings/site"],
   embed_keys: ["/platform/embed-keys"],
+  // 常用线路的运营后台页面在 M9E-04 的前端 PR 加；这一步只有接口
+  route_templates: [],
 };
 
 test("角色页的每个菜单都登记了对应页面（新加菜单要在这里登记）", () => {

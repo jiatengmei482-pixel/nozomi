@@ -2,6 +2,7 @@
 import { type AccountStatus, type PlatformAction, type PlatformRole, platformPermissions } from "@nozomi/domain";
 import { ApiError, NetworkError } from "../api/client.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
+import { routeTemplateText } from "./route-template-texts.ts";
 
 export const NAME_MAX = 100;
 
@@ -114,6 +115,8 @@ export const PLATFORM_ACTION_PHRASES: Readonly<Record<PlatformAction, string>> =
   "site_settings.manage": "修改官网设置（客服 WhatsApp 号码）",
   "embed.read": "看嵌入组件（嵌入码和域名白名单）",
   "embed.manage": "管理嵌入组件（生成嵌入码、改域名白名单、停用）",
+  "route_template.read": routeTemplateText("permissionRead"),
+  "route_template.manage": routeTemplateText("permissionManage"),
 };
 
 /**
@@ -129,6 +132,7 @@ const SUPERSEDES: Readonly<Partial<Record<PlatformAction, readonly PlatformActio
   "tenant.change_status": ["tenant.read"],
   "tenant.review": ["tenant.read"],
   "channel.manage": ["channel.read"],
+  "route_template.manage": ["route_template.read"],
 };
 
 const TENANT_MANAGE_PHRASE = "管理供应商（新建、邀请管理员、改名称和企业信息、审核资质和合同、签约和试运营、暂停和恢复；暂停、清退、合同、供应商的资料修改要另一位同事审核）";

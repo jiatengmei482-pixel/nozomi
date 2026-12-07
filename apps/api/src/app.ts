@@ -81,6 +81,7 @@ import { registerUncoveredDemandRoutes } from "./routes/uncovered-demands.ts";
 import { registerPlatformSecurityRoutes } from "./routes/platform-security.ts";
 import { registerLegalSettingsRoutes } from "./routes/legal-settings.ts";
 import { registerFunctionalAreaRoutes } from "./routes/functional-areas.ts";
+import { registerRouteTemplateRoutes } from "./routes/route-templates.ts";
 import { registerManualQuoteRoutes } from "./routes/manual-quotes.ts";
 import { registerReportRoutes } from "./routes/reports.ts";
 import { ManualQuoteRetentionJobs } from "./services/manual-quotes.ts";
@@ -464,6 +465,7 @@ export function buildApp(deps: AppDeps): FastifyInstance {
   registerManualQuoteRoutes(app, context);
   registerLegalSettingsRoutes(app, context);
   registerFunctionalAreaRoutes(app, context);
+  registerRouteTemplateRoutes(app, context);
 
   return app;
 }
