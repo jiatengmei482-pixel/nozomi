@@ -4131,6 +4131,7 @@
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M11-11（C2）第一步：特商法页、取消页照搬 moveglobal.io 原站，公司信息固定；隐私、个人信息、利用规约三页等原文（moveglobal.io 从 Codespace 和取页工具都连不上）。"},
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M9E-05 统一订单格式（受阻 4 项 ③，按推荐做，监工可改）：订单的行程方式 trip_mode（transfer / charter_package / charter_route）由已有数据算出，不另存；官网订单应答加入口 source（book / embed），供应商接口和 Webhook 照旧没有来源；ADR 0115。"},
     {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M11-12（C3）取消规则统一为 12 小时：默认政策改为 ≥ 12 小时免费、< 12 小时 100%（ADR 0114）；后台已存的政策经主数据导入工作流 cancellation-policy 写入（迁移 0760：来源业主决定、写明依据）；分账测试改用测试里写明的三档政策。"},
-    {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M11-10 待验收：客人能看到的品牌改为 MoveGlobal（官网字标、网页标题、客人邮件主题和正文、邮件页眉、嵌入页、法律页标题、Stripe 付款说明）；后台、司机、两步验证名称不动；邮件发件人名称和 Stripe 账单名称由业主本人改"}
+    {"date": "2026-12-07", "by": "Codespace 开发", "summary": "M11-10 待验收：客人能看到的品牌改为 MoveGlobal（官网字标、网页标题、客人邮件主题和正文、邮件页眉、嵌入页、法律页标题、Stripe 付款说明）；后台、司机、两步验证名称不动；邮件发件人名称和 Stripe 账单名称由业主本人改"},
+    {"date": "2026-12-08", "by": "Codespace 开发", "summary": "M11-11（C2）第二步：プライバシーポリシー、お客様の個人情報の取扱いについて（/legal/personal-info）、サービス利用規約（/legal/terms）照搬 moveglobal.io 原站（监工取得的原文），公司信息固定；隐私政策不再显示后台待补项；正文里提到的其他法律页做成站内链接；页脚、预订第 4 步、嵌入页顶部的法律链接改为五个；不放原站的「参考訳」一句。"}
   ]
 }

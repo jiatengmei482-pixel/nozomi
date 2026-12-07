@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1934 条：写死 1386 条，已走 key 548 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1936 条：写死 1386 条，已走 key 550 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -49,7 +49,7 @@
 - [免费等待按航班定（free-wait-display.ts）](#免费等待按航班定free-wait-displayts)（15 条）
 - [运营后台「功能区域」（functional-area-texts.ts）](#运营后台功能区域functional-area-textsts)（59 条）
 - [汇率页、首页的显示规则（fx-display.ts）](#汇率页首页的显示规则fx-displayts)（35 条）
-- [客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）](#客人在-book-看到的共用小组件的固定文案guest-ui-textsts)（17 条）
+- [客人在 /book 看到的共用小组件的固定文案（guest-ui-texts.ts）](#客人在-book-看到的共用小组件的固定文案guest-ui-textsts)（19 条）
 - [库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）](#库存日历每一格的话改一天和批量设置的表单导入页的文字inventory-formts)（74 条）
 - [包车行程在预订页上的说法（itinerary-display-texts.ts）](#包车行程在预订页上的说法itinerary-display-textsts)（43 条）
 - [包车行程地图和编号（itinerary-texts.ts）](#包车行程地图和编号itinerary-textsts)（54 条）
@@ -1315,23 +1315,25 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `guest-ui.newTab` | 已走 key | （在新标签页打开） | 文字 | [guest-ui-texts.ts:33](../../apps/web/src/lib/guest-ui-texts.ts#L33) |
-| `guest-ui.cancel` | 已走 key | 取消 | 按钮 | [guest-ui-texts.ts:34](../../apps/web/src/lib/guest-ui-texts.ts#L34) |
-| `guest-ui.tripLabel` | 已走 key | 行程 | 名称 | [guest-ui-texts.ts:35](../../apps/web/src/lib/guest-ui-texts.ts#L35) |
-| `guest-ui.stay` | 已走 key | 停留 {duration} | 文字 | [guest-ui-texts.ts:36](../../apps/web/src/lib/guest-ui-texts.ts#L36) |
-| `guest-ui.attributionGeonames` | 已走 key | 城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license} | 文字 | [guest-ui-texts.ts:37](../../apps/web/src/lib/guest-ui-texts.ts#L37) |
-| `guest-ui.attributionOurairports` | 已走 key | 机场数据来自 {ourairports}（ourairports.com），公有领域 | 文字 | [guest-ui-texts.ts:38](../../apps/web/src/lib/guest-ui-texts.ts#L38) |
-| `guest-ui.legalTokushoho` | 已走 key | 特定商交易法标示 | 文字 | [guest-ui-texts.ts:39](../../apps/web/src/lib/guest-ui-texts.ts#L39) |
-| `guest-ui.legalCancellation` | 已走 key | 取消政策 | 文字 | [guest-ui-texts.ts:40](../../apps/web/src/lib/guest-ui-texts.ts#L40) |
-| `guest-ui.legalPrivacy` | 已走 key | 隐私政策 | 文字 | [guest-ui-texts.ts:41](../../apps/web/src/lib/guest-ui-texts.ts#L41) |
-| `guest-ui.themeLabel` | 已走 key | 切换主题 | 名称 | [guest-ui-texts.ts:42](../../apps/web/src/lib/guest-ui-texts.ts#L42) |
-| `guest-ui.themeSystem` | 已走 key | 跟随系统 | 文字 | [guest-ui-texts.ts:43](../../apps/web/src/lib/guest-ui-texts.ts#L43) |
-| `guest-ui.themeLight` | 已走 key | 亮色 | 文字 | [guest-ui-texts.ts:44](../../apps/web/src/lib/guest-ui-texts.ts#L44) |
-| `guest-ui.themeDark` | 已走 key | 暗色 | 文字 | [guest-ui-texts.ts:45](../../apps/web/src/lib/guest-ui-texts.ts#L45) |
-| `guest-ui.langLabel` | 已走 key | 语言：{name} | 名称 | [guest-ui-texts.ts:46](../../apps/web/src/lib/guest-ui-texts.ts#L46) |
-| `guest-ui.langZh` | 已走 key | 中文 | 文字 | [guest-ui-texts.ts:47](../../apps/web/src/lib/guest-ui-texts.ts#L47) |
-| `guest-ui.langJa` | 已走 key | 日本語 | 文字 | [guest-ui-texts.ts:48](../../apps/web/src/lib/guest-ui-texts.ts#L48) |
-| `guest-ui.langEn` | 已走 key | English | 文字 | [guest-ui-texts.ts:49](../../apps/web/src/lib/guest-ui-texts.ts#L49) |
+| `guest-ui.newTab` | 已走 key | （在新标签页打开） | 文字 | [guest-ui-texts.ts:35](../../apps/web/src/lib/guest-ui-texts.ts#L35) |
+| `guest-ui.cancel` | 已走 key | 取消 | 按钮 | [guest-ui-texts.ts:36](../../apps/web/src/lib/guest-ui-texts.ts#L36) |
+| `guest-ui.tripLabel` | 已走 key | 行程 | 名称 | [guest-ui-texts.ts:37](../../apps/web/src/lib/guest-ui-texts.ts#L37) |
+| `guest-ui.stay` | 已走 key | 停留 {duration} | 文字 | [guest-ui-texts.ts:38](../../apps/web/src/lib/guest-ui-texts.ts#L38) |
+| `guest-ui.attributionGeonames` | 已走 key | 城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license} | 文字 | [guest-ui-texts.ts:39](../../apps/web/src/lib/guest-ui-texts.ts#L39) |
+| `guest-ui.attributionOurairports` | 已走 key | 机场数据来自 {ourairports}（ourairports.com），公有领域 | 文字 | [guest-ui-texts.ts:40](../../apps/web/src/lib/guest-ui-texts.ts#L40) |
+| `guest-ui.legalTokushoho` | 已走 key | 特定商交易法标示 | 文字 | [guest-ui-texts.ts:41](../../apps/web/src/lib/guest-ui-texts.ts#L41) |
+| `guest-ui.legalCancellation` | 已走 key | 取消政策 | 文字 | [guest-ui-texts.ts:42](../../apps/web/src/lib/guest-ui-texts.ts#L42) |
+| `guest-ui.legalPrivacy` | 已走 key | 隐私政策 | 文字 | [guest-ui-texts.ts:43](../../apps/web/src/lib/guest-ui-texts.ts#L43) |
+| `guest-ui.legalPersonalInfo` | 已走 key | 个人信息处理说明 | 文字 | [guest-ui-texts.ts:44](../../apps/web/src/lib/guest-ui-texts.ts#L44) |
+| `guest-ui.legalTerms` | 已走 key | 服务条款 | 文字 | [guest-ui-texts.ts:45](../../apps/web/src/lib/guest-ui-texts.ts#L45) |
+| `guest-ui.themeLabel` | 已走 key | 切换主题 | 名称 | [guest-ui-texts.ts:46](../../apps/web/src/lib/guest-ui-texts.ts#L46) |
+| `guest-ui.themeSystem` | 已走 key | 跟随系统 | 文字 | [guest-ui-texts.ts:47](../../apps/web/src/lib/guest-ui-texts.ts#L47) |
+| `guest-ui.themeLight` | 已走 key | 亮色 | 文字 | [guest-ui-texts.ts:48](../../apps/web/src/lib/guest-ui-texts.ts#L48) |
+| `guest-ui.themeDark` | 已走 key | 暗色 | 文字 | [guest-ui-texts.ts:49](../../apps/web/src/lib/guest-ui-texts.ts#L49) |
+| `guest-ui.langLabel` | 已走 key | 语言：{name} | 名称 | [guest-ui-texts.ts:50](../../apps/web/src/lib/guest-ui-texts.ts#L50) |
+| `guest-ui.langZh` | 已走 key | 中文 | 文字 | [guest-ui-texts.ts:51](../../apps/web/src/lib/guest-ui-texts.ts#L51) |
+| `guest-ui.langJa` | 已走 key | 日本語 | 文字 | [guest-ui-texts.ts:52](../../apps/web/src/lib/guest-ui-texts.ts#L52) |
+| `guest-ui.langEn` | 已走 key | English | 文字 | [guest-ui-texts.ts:53](../../apps/web/src/lib/guest-ui-texts.ts#L53) |
 
 ## 库存日历每一格的话、改一天和批量设置的表单、导入页的文字（inventory-form.ts）
 

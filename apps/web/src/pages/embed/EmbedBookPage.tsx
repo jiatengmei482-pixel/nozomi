@@ -42,7 +42,7 @@ export function EmbedHeader({ children }: { children?: ReactNode }) {
     <header className="embed-book__head">
       <h1 className="embed-book__title">{t.title}</h1>
       <p className="embed-book__seller">{t.seller}</p>
-      {/* 三份法律文案（M9E-24）：主站的地址，新标签页打开；链接名按嵌入页语言（监工 2026-12-07） */}
+      {/* 五个法律页（M9E-24，M11-11）：主站的地址，新标签页打开；链接名按嵌入页语言（监工 2026-12-07） */}
       <LegalLinks newTab label={bookPageCopy("legalLabel", lang)} />
       {children}
     </header>

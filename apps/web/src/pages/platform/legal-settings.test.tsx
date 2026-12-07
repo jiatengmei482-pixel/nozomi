@@ -1,7 +1,7 @@
 /**
  * 运营后台「官网设置 → 法律文案的待补项」（M9E-24，ADR 0107）的组件测试：缺项提示、正式环境 / 测试站的说明、
  * 保存时 10 项全给（空的为 null）、第一次不带 If-Match 之后带版本号、400 的字段错误落在对应的框下面、版本冲突时刷新；
- * 运营只读不能编辑；三个页面的预览链接。接口用测试替身；真实后端由 e2e/legal-pages.spec.ts 覆盖。
+ * 运营只读不能编辑；法律页的预览链接（M11-11 起五个）。接口用测试替身；真实后端由 e2e/legal-pages.spec.ts 覆盖。
  */
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
@@ -50,6 +50,8 @@ test("测试站、都没填：写还缺 10 项和各项名称，说明页面显�
       ["/legal/tokushoho", "_blank"],
       ["/legal/cancellation", "_blank"],
       ["/legal/privacy", "_blank"],
+      ["/legal/personal-info", "_blank"],
+      ["/legal/terms", "_blank"],
     ],
   );
   assert.ok(legal.getByText(/特定商取引法表記「販売事業者」、プライバシーポリシー开头/), "每一项写明用在哪里");
@@ -158,7 +160,7 @@ test("运营只读：看得到各项的值（没填的写「还没有填」）�
   assert.ok(legal.getByText(/^还缺 8 项：/));
   assertAbsent(legal.queryByRole("textbox"));
   assertAbsent(legal.queryByRole("button", { name: "保存" }));
-  assert.equal(legal.getAllByRole("link").length, 3);
+  assert.equal(legal.getAllByRole("link").length, 5);
   assert.ok(legal.getByText(/佐藤/));
   assert.equal(puts(calls).length, 0);
 });

@@ -3,7 +3,7 @@
  * 稿子里【 】的 10 项，按 domain `LEGAL_FIELDS` 的顺序、标签和「用在哪里」显示。
  * - 顶部写还缺几项、缺哪几项；正式环境（`required_for_launch`）没填齐时用错误色说明官网不开放预订；测试站说明页面上显示「未設定」。
  * - 改（`site_settings.manage`，只有超级管理员）：10 项一起保存，空着的当没填；已经设置过的带版本号（If-Match），被别人改过时刷新再说。别人只读。
- * - 三个页面的预览链接（新标签页）。
+ * - 法律页的预览链接（新标签页，M11-11 起五个，和页脚同一份 `LEGAL_PAGE_LINKS`）。
  */
 import { LEGAL_FIELDS, type LegalFieldIssueReason, type LegalFieldKey, type LegalFieldSpec, legalFieldIssues } from "@nozomi/domain";
 import { type FormEvent, useState } from "react";

@@ -48,6 +48,8 @@ guestUi,apps/web/src/lib/guest-ui-texts.ts,attributionOurairports,机场数据�
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTokushoho,特定商交易法标示,特定商取引法に基づく表記,Legal notice (Specified Commercial Transactions Act)
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalCancellation,取消政策,キャンセルポリシー,Cancellation policy
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPrivacy,隐私政策,プライバシーポリシー,Privacy policy
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPersonalInfo,个人信息处理说明,お客様の個人情報の取扱いについて,Handling of Personal Information
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTerms,服务条款,サービス利用規約,Terms of Service
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLabel,切换主题,表示テーマを切り替える,Change theme
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeSystem,跟随系统,システム設定に合わせる,Match system
 guestUi,apps/web/src/lib/guest-ui-texts.ts,themeLight,亮色,ライト,Light

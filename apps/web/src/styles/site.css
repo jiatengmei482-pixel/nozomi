@@ -671,7 +671,7 @@
 }
 
 /*
- * 三份法律文案的链接（M9E-24）：主站页脚、预订第 4 步「核对订单」、嵌入页顶部共用。一行排开、放不下换行。
+ * 五个法律页的链接（M9E-24，M11-11）：主站页脚、预订第 4 步「核对订单」、嵌入页顶部共用。一行排开、放不下换行。
  */
 .legal-links {
   display: flex;
@@ -714,6 +714,13 @@
   line-height: var(--line-height-tight);
 }
 
+/* 一节里的小标题（个人信息页第 8 条的「個人情報に関するお問い合わせ窓口」） */
+.legal-section__subtitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
 .legal-list {
   display: flex;
   flex-direction: column;
@@ -741,18 +748,6 @@
 /* 四列、五列的表（取消费、委托事业者）：容器里横向滚动，各列不被挤成一两个字宽 */
 .legal-table--wide {
   min-width: var(--layout-form-max-width);
-}
-
-/* 待补项没填：「未設定」用警示色的小底块（文字 + 颜色，01-tokens.md 固定搭配 warning-text / warning-bg） */
-.legal-unset {
-  display: inline-block;
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-sm);
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-normal);
-  white-space: nowrap;
 }
 
 .legal-multiline {

@@ -1,6 +1,6 @@
 /**
  * 客人在 `/book` 看到的共用小组件的固定文案（M11-04，ADR 0113）：新标签页打开的读屏说明（`NewTabLink`、`WhatsappLink`、`ExternalLink`）、
- * 全屏选择页的「取消」（`FullScreenSheet`）、顶栏的主题切换（`ThemeSwitcher`）、包车行程列表（`TripStops`）、数据来源署名（`Attribution`，机构名不翻）、三份法律文案的链接名（`legal-display.ts`）。
+ * 全屏选择页的「取消」（`FullScreenSheet`）、顶栏的主题切换（`ThemeSwitcher`）、包车行程列表（`TripStops`）、数据来源署名（`Attribution`，机构名不翻）、五个法律页的链接名（`legal-display.ts`）。
  * 这些组件后台也用：后台没有语言上下文，`useGuestLang()` 是中文，和以前一样。
  * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
  * 顶栏的语言切换（`LanguageSwitcher`，M11-04）：语言名用各自的写法（中文 / 日本語 / English），三种界面都一样。
@@ -19,6 +19,8 @@ export type GuestUiTextKey =
   | "legalTokushoho"
   | "legalCancellation"
   | "legalPrivacy"
+  | "legalPersonalInfo"
+  | "legalTerms"
   | "themeLabel"
   | "themeSystem"
   | "themeLight"
@@ -39,6 +41,8 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     legalTokushoho: "特定商交易法标示",
     legalCancellation: "取消政策",
     legalPrivacy: "隐私政策",
+    legalPersonalInfo: "个人信息处理说明",
+    legalTerms: "服务条款",
     themeLabel: "切换主题",
     themeSystem: "跟随系统",
     themeLight: "亮色",
@@ -58,6 +62,8 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     legalTokushoho: "特定商取引法に基づく表記",
     legalCancellation: "キャンセルポリシー",
     legalPrivacy: "プライバシーポリシー",
+    legalPersonalInfo: "お客様の個人情報の取扱いについて",
+    legalTerms: "サービス利用規約",
     themeLabel: "表示テーマを切り替える",
     themeSystem: "システム設定に合わせる",
     themeLight: "ライト",
@@ -77,6 +83,8 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     legalTokushoho: "Legal notice (Specified Commercial Transactions Act)",
     legalCancellation: "Cancellation policy",
     legalPrivacy: "Privacy policy",
+    legalPersonalInfo: "Handling of Personal Information",
+    legalTerms: "Terms of Service",
     themeLabel: "Change theme",
     themeSystem: "Match system",
     themeLight: "Light",

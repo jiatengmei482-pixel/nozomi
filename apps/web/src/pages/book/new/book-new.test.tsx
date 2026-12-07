@@ -2019,7 +2019,7 @@ test("浏览器存储里没有谷歌的任何东西（原旧询价页的地址�
   for (const needle of ["AIza", "唯一关键字", "ChIJkeio"]) assert.ok(!stored.includes(needle), `浏览器存储里有 ${needle}`);
 });
 
-test("第 4 步核对（M9E-24）：「去付款」上方一行三份法律文案的链接，新标签页打开；页脚也有这三个链接（站内）", async () => {
+test("第 4 步核对（M9E-24）：「去付款」上方一行五个法律页的链接（M11-11 起五个），新标签页打开；页脚也有这五个链接（站内）", async () => {
   const { actor } = await openSelected();
   await toReview(actor);
   const review = screen.getByRole("region", { name: "核对订单" });
@@ -2031,11 +2031,13 @@ test("第 4 步核对（M9E-24）：「去付款」上方一行三份法律文�
       ["特定商交易法标示", "/legal/tokushoho", "_blank", "noopener"],
       ["取消政策", "/legal/cancellation", "_blank", "noopener"],
       ["隐私政策", "/legal/privacy", "_blank", "noopener"],
+      ["个人信息处理说明", "/legal/personal-info", "_blank", "noopener"],
+      ["服务条款", "/legal/terms", "_blank", "noopener"],
     ],
   );
   const footer = within(screen.getByRole("navigation", { name: "法律文案" }));
   assert.deepEqual(
     footer.getAllByRole("link").map((link) => link.getAttribute("href")),
-    ["/legal/tokushoho", "/legal/cancellation", "/legal/privacy"],
+    ["/legal/tokushoho", "/legal/cancellation", "/legal/privacy", "/legal/personal-info", "/legal/terms"],
   );
 });

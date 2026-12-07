@@ -1,24 +1,27 @@
 /**
- * 官网的三份法律文案（M9E-24，ADR 0107）：特定商取引法に基づく表示、キャンセル・返金規定、プライバシーポリシー。
+ * 官网的五个法律页（M9E-24，ADR 0107；M11-11）：特定商取引法に基づく表示、キャンセル・返金規定、プライバシーポリシー、
+ * お客様の個人情報の取扱いについて、サービス利用規約。
  *
- * - 特商法页、取消页照搬 moveglobal.io 原站（业主 2026-12-07，M11-11；正文在 legal-moveglobal-texts.ts），公司信息固定；
- * - プライバシーポリシー的正文仍是业主 2026-11-23 确认的日文稿（docs/legal/ja-2026-11-23.md），等原站原文到了再换（M11-11 第二步）；
- * - プライバシーポリシー里【 】的待补项从 `GET /site/v1/legal` 读（运营后台「官网设置 → 法律文案的待补项」填），没填的显示「未設定」；
+ * - 五页都照搬 moveglobal.io 原站（业主 2026-12-07，M11-11；正文在 legal-moveglobal-texts.ts），公司信息固定；
+ * - 运营后台「官网设置 → 法律文案的待补项」（`GET /site/v1/legal` 的 fields）这些页面不再用；
  * - 取消页的キャンセル料表按接口返回的平台当前取消政策生成（domain `cancellationTableRows`），不写死；
+ * - 正文里提到别的法律页（「お客様の個人情報の取扱いについて」「キャンセル・返金規定」「プライバシーポリシー」）做成站内链接；
+ *   「外国にある第三者の個人情報の保護に関する情報等について」本站没有这一页，照原文写、不做链接；
  * - 官网没开放时也能读（接口不要登录、不看官网开没开）。官网的外观（SiteLayout），正文 `lang="ja"`。
  * - 外框（标题、读取中、读失败、重新读取）按界面语言（M11-04，ADR 0113）：中文、日文页面是日文，英文页面是英文；正文不翻。
  */
-import { LEGAL_UNSET_TEXT, type LegalFieldKey, cancellationTableColumns, cancellationTableRows, feeLabelJa, legalDateJa } from "@nozomi/domain";
+import { cancellationTableColumns, cancellationTableRows, feeLabelJa } from "@nozomi/domain";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
-import { type LegalFieldValues, type SiteLegal, getSiteLegal, legalPolicyOf } from "../../api/legal.ts";
+import { Link } from "react-router";
+import { type SiteLegal, getSiteLegal, legalPolicyOf } from "../../api/legal.ts";
 import { Button } from "../../components/Button.tsx";
 import { Skeleton, StateBlock } from "../../components/States.tsx";
 import type { GuestLang } from "../../lib/guest-lang.ts";
 import { useGuestLang } from "../../lib/guest-lang-context.tsx";
-import { LEGAL_CANCELLATION_PATH, LEGAL_PRIVACY_PATH, LEGAL_TOKUSHOHO_PATH, legalLinksLang, legalPageLinks } from "../../lib/legal-display.ts";
+import { LEGAL_CANCELLATION_PATH, LEGAL_PERSONAL_INFO_PATH, LEGAL_PRIVACY_PATH, LEGAL_TERMS_PATH, LEGAL_TOKUSHOHO_PATH, legalLinksLang, legalPageLinks } from "../../lib/legal-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { SiteLayout } from "../book/SiteLayout.tsx";
-import { LEGAL_CANCELLATION_TEXTS, LEGAL_COMMERCE_TEXTS, LEGAL_COMPANY_TEXTS } from "./legal-moveglobal-texts.ts";
+import { LEGAL_CANCELLATION_TEXTS, LEGAL_COMMERCE_TEXTS, LEGAL_COMPANY_TEXTS, LEGAL_PAGE_NAME_TEXTS, LEGAL_PERSONAL_INFO_TEXTS, LEGAL_PRIVACY_TEXTS, LEGAL_TERMS_TEXTS } from "./legal-moveglobal-texts.ts";
 import { legalPageCopy } from "./legal-page-texts.ts";
 
 type LegalState = { kind: "loading" } | { kind: "failed" } | { kind: "ready"; legal: SiteLegal };
@@ -46,7 +49,7 @@ function titleOf(path: string, lang: GuestLang): string {
 }
 
 /**
- * 三个页面共用的外壳：标题、读取中、读失败（重试）。读到以后才画正文。
+ * 五个页面共用的外壳：标题、读取中、读失败（重试）。读到以后才画正文。
  * 外框的 `lang` 跟外框文字（页面语言）；正文是日文稿，单独标 `lang="ja"`。
  */
 function LegalShell({ path, children }: { path: string; children(legal: SiteLegal): ReactNode }) {
@@ -76,27 +79,6 @@ function LegalShell({ path, children }: { path: string; children(legal: SiteLega
       </article>
     </SiteLayout>
   );
-}
-
-/** 没填的待补项：「未設定」（警示色的底，带文字，不只靠颜色）。 */
-function Unset() {
-  return <span className="legal-unset">{LEGAL_UNSET_TEXT}</span>;
-}
-
-/** 一项待补项：有值显示值，没值显示「未設定」。邮箱做成 mailto 链接，多行的保留换行，日期写成「YYYY年M月D日」。 */
-function Field({ fields, name }: { fields: LegalFieldValues; name: LegalFieldKey }) {
-  const value = fields[name];
-  if (value === null) return <Unset />;
-  if (name === "contact_email") {
-    return (
-      <a className="link legal-break" href={`mailto:${value}`}>
-        {value}
-      </a>
-    );
-  }
-  if (name === "japan_contact") return <span className="legal-multiline">{value}</span>;
-  if (name === "published_on") return <>{legalDateJa(value)}</>;
-  return <span className="legal-break">{value}</span>;
 }
 
 /** 表格的容器：只在自己里面横向滚动，键盘能滚（02-components.md 第 5 节） */
@@ -267,86 +249,196 @@ export function CancellationPolicyLegalPage() {
   );
 }
 
-// ---- プライバシーポリシー ----
+// ---- 正文里提到别的法律页：站内链接（M11-11） ----
+
+function PageLink({ to, children }: { to: string; children: string }) {
+  return (
+    <Link className="link" to={to}>
+      {children}
+    </Link>
+  );
+}
+
+// ---- プライバシーポリシー（原站 /ja/privacy/，M11-11） ----
 
 export function PrivacyPolicyPage() {
+  const t = LEGAL_PRIVACY_TEXTS;
   return (
     <LegalShell path={LEGAL_PRIVACY_PATH}>
-      {({ fields }) => {
-        const vendors: [ReactNode, ReactNode, string, string][] = [
-          ["Stripe, Inc.（日本：Stripe Japan 株式会社）", "米国・日本", "決済・返金・カード保存", "氏名、メール、電話、予約番号、金額"],
-          ["Google LLC（Google Maps Platform）", "米国", "住所検索、距離・所要時間の計算", "入力された住所・位置情報（当社サーバーから送信し、お客様の IP アドレスは送りません）"],
-          ["Anthropic, PBC", "米国", "AI による行程の整理（ご利用の場合のみ）", "入力された行程の文章（メール・電話番号等は伏せ字にして送信し、原文は保存しません）"],
-          [<Field fields={fields} name="mail_provider" />, <Field fields={fields} name="mail_provider_country" />, "予約確認等のメール送信", "メールアドレス、氏名、予約内容"],
-          [<Field fields={fields} name="map_provider" />, <Field fields={fields} name="map_provider_country" />, "画面上の地図表示", "お客様のブラウザから直接通信するため IP アドレス"],
-          [<Field fields={fields} name="server_provider" />, <Field fields={fields} name="server_provider_country" />, "システム・データの保管", "保存するすべての情報"],
-        ];
-        return (
-          <>
+      {() => (
+        <>
+          <p>
+            {t.introLead}
+            <PageLink to={LEGAL_PERSONAL_INFO_PATH}>{LEGAL_PAGE_NAME_TEXTS.personalInfo}</PageLink>
+            {t.introTail}
+          </p>
+          <Section id="privacy-recaptcha" heading={t.recaptchaHeading}>
+            <p>{t.recaptcha1}</p>
+            <p>{t.recaptcha2}</p>
+            <p>{t.recaptcha3}</p>
             <p>
-              <Field fields={fields} name="seller_name" />
-              （以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。
+              {t.recaptcha4}{" "}
+              <a className="link legal-break" href={t.googlePrivacyUrl}>
+                {t.googlePrivacyUrl}
+              </a>
             </p>
-            <Section id="privacy-1" heading="1. 取得する情報">
-              <ul className="legal-list">
-                <li>ご予約者の氏名、電話番号、メールアドレス</li>
-                <li>ご乗車の方の氏名、電話番号、ネームボードの表記（任意）</li>
-                <li>メッセージアプリのアカウント（WhatsApp、LINE、WeChat、KakaoTalk のいずれか、任意）</li>
-                <li>航空便名、乗降場所（住所・ホテル名・位置情報）、ご利用日時、人数、荷物数、オプション、ご要望</li>
-                <li>旅行予約サイト経由のご予約では、同サイトから上記の情報を受け取ります</li>
-              </ul>
-              <p>カード番号は決済代行事業者（Stripe）が直接お預かりし、当社は取得・保存しません。</p>
-            </Section>
-            <Section id="privacy-2" heading="2. 利用目的">
-              <p>ご予約の受付・配車・運行、料金の請求・返金、ご予約に関するご連絡、お問い合わせへの対応のために利用します。広告・マーケティングには利用しません。</p>
-            </Section>
-            <Section id="privacy-3" heading="3. 運行事業者への提供">
-              <p>お支払い完了後、配車を担当する運行事業者に、配車に必要な情報（ご乗車の方の氏名・電話番号、航空便名、乗降場所等）を提供し、同社が担当ドライバーに伝えます。</p>
-            </Section>
-            <Section id="privacy-4" heading="4. 業務委託先・外部サービス">
-              <p>以下の事業者に、必要な範囲で情報を提供します。一部は日本国外に所在します。</p>
-              <TableBox label="業務委託先・外部サービス" wide>
-                <thead>
-                  <tr>
-                    <th scope="col">事業者</th>
-                    <th scope="col">所在国</th>
-                    <th scope="col">目的</th>
-                    <th scope="col">提供する情報</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {vendors.map(([vendor, country, purpose, info]) => (
-                    <tr key={purpose}>
-                      <th scope="row">{vendor}</th>
-                      <td>{country}</td>
-                      <td>{purpose}</td>
-                      <td>{info}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </TableBox>
-            </Section>
-            <Section id="privacy-5" heading="5. 安全管理と保存期間">
-              <p>氏名・電話番号・メールアドレス等は暗号化して保存し、閲覧は記録します。ご利用完了から 180 日後に、氏名・電話番号・メールアドレスを自動的に復元できない形で消去します。</p>
-            </Section>
-            <Section id="privacy-6" heading="6. Cookie">
-              <p>広告・アクセス解析用の Cookie は使用しません。表示設定（明るい／暗い）と決済手続き中の一時情報のみ、お客様のブラウザに保存します。</p>
-            </Section>
-            <Section id="privacy-7" heading="7. 開示・訂正・削除のご請求・お問い合わせ">
+            <p>{t.recaptcha5}</p>
+          </Section>
+          <Section id="privacy-analytics" heading={t.analyticsHeading}>
+            <p>{t.analytics1}</p>
+            <p>{t.analytics2}</p>
+            <p>{t.analytics3}</p>
+            <p>{t.analytics4}</p>
+          </Section>
+        </>
+      )}
+    </LegalShell>
+  );
+}
+
+// ---- お客様の個人情報の取扱いについて（原站 /ja/personal-info/，M11-11） ----
+
+export function PersonalInfoPage() {
+  const t = LEGAL_PERSONAL_INFO_TEXTS;
+  const c = LEGAL_COMPANY_TEXTS;
+  return (
+    <LegalShell path={LEGAL_PERSONAL_INFO_PATH}>
+      {() => (
+        <>
+          <p>{t.intro}</p>
+          <Section id="personal-info-1" heading={t.s1Heading}>
+            <p>{t.s1p1}</p>
+            <p>{t.s1p2}</p>
+          </Section>
+          <Section id="personal-info-2" heading={t.s2Heading}>
+            <p>{t.s2p1}</p>
+            <p>{t.s2p2}</p>
+          </Section>
+          <Section id="personal-info-3" heading={t.s3Heading}>
+            <p>{t.s3p1}</p>
+          </Section>
+          <Section id="personal-info-4" heading={t.s4Heading}>
+            <p>{t.s4p1}</p>
+          </Section>
+          <Section id="personal-info-5" heading={t.s5Heading}>
+            <p>{t.s5p1}</p>
+            <ul className="legal-list">
+              <li>{t.s5item1}</li>
+              <li>{t.s5item2}</li>
+            </ul>
+            <p>{t.s5p2}</p>
+          </Section>
+          <Section id="personal-info-6" heading={t.s6Heading}>
+            <p>{t.s6p1}</p>
+          </Section>
+          <Section id="personal-info-7" heading={t.s7Heading}>
+            <p>{t.s7p1}</p>
+            <ul className="legal-list">
+              <li>{t.s7item1}</li>
+              <li>{t.s7item2}</li>
+              <li>{t.s7item3}</li>
+            </ul>
+          </Section>
+          <Section id="personal-info-8" heading={t.s8Heading}>
+            <p>{t.s8p1}</p>
+            <section className="legal-section" aria-labelledby="personal-info-contact">
+              <h3 className="legal-section__subtitle" id="personal-info-contact">
+                {t.contactHeading}
+              </h3>
+              <p>{c.address}</p>
               <p>
-                <Field fields={fields} name="contact_email" />
-                までご連絡ください。ご本人確認のうえ、法令に従い対応します。
+                {t.contactPersonLabel}
+                {c.manager}
               </p>
-            </Section>
-            <Section id="privacy-8" heading="8. 改定">
               <p>
-                本ポリシーを変更する場合は、本ページでお知らせします。（制定日：
-                <Field fields={fields} name="published_on" />）
+                {t.contactPhoneLabel}
+                {c.phone}
               </p>
+              <p>
+                {t.contactHoursLabel}
+                {c.hours}
+              </p>
+            </section>
+          </Section>
+          <Section id="personal-info-9" heading={t.s9Heading}>
+            <p>{t.s9p1}</p>
+          </Section>
+          <Section id="personal-info-10" heading={t.s10Heading}>
+            <p>{t.s10p1}</p>
+          </Section>
+          <Section id="personal-info-11" heading={t.s11Heading}>
+            <p>{t.s11p1}</p>
+          </Section>
+          <Section id="personal-info-12" heading={t.s12Heading}>
+            <p>{t.s12p1}</p>
+          </Section>
+        </>
+      )}
+    </LegalShell>
+  );
+}
+
+// ---- サービス利用規約（原站 /ja/terms/，M11-11） ----
+
+export function TermsPage() {
+  const t = LEGAL_TERMS_TEXTS;
+  const c = LEGAL_COMPANY_TEXTS;
+  const names = LEGAL_PAGE_NAME_TEXTS;
+  const articles: readonly (readonly [string, ReactNode])[] = [
+    [t.a1Heading, t.a1],
+    [t.a2Heading, t.a2],
+    [t.a3Heading, t.a3],
+    [t.a4Heading, t.a4],
+    [t.a5Heading, t.a5],
+    [
+      t.a6Heading,
+      <>
+        {t.a6Lead}
+        <PageLink to={LEGAL_CANCELLATION_PATH}>{names.cancellation}</PageLink>
+        {t.a6Tail}
+      </>,
+    ],
+    [t.a7Heading, t.a7],
+    [t.a8Heading, t.a8],
+    [
+      t.a9Heading,
+      <>
+        {t.a9Lead}
+        <PageLink to={LEGAL_PRIVACY_PATH}>{names.privacy}</PageLink>
+        {t.a9Middle}
+        <PageLink to={LEGAL_PERSONAL_INFO_PATH}>{names.personalInfo}</PageLink>
+        {t.a9Tail}
+      </>,
+    ],
+    [t.a10Heading, t.a10],
+    [t.a11Heading, t.a11],
+  ];
+  return (
+    <LegalShell path={LEGAL_TERMS_PATH}>
+      {() => (
+        <>
+          <p>{c.seller}</p>
+          <p>{t.intro}</p>
+          {articles.map(([heading, body], index) => (
+            <Section key={heading} id={`terms-${index + 1}`} heading={heading}>
+              <p>{body}</p>
             </Section>
-          </>
-        );
-      }}
+          ))}
+          <Section id="terms-contact" heading={t.contactHeading}>
+            <p>{c.seller}</p>
+            <p>
+              {t.addressLabel}
+              {c.address}
+            </p>
+            <p>
+              {t.phoneLabel}
+              {c.phone}
+              {t.emailLabel}
+              <MailLink />
+            </p>
+          </Section>
+        </>
+      )}
     </LegalShell>
   );
 }
