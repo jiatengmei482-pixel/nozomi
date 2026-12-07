@@ -18441,6 +18441,164 @@ paths:
           $ref: "#/components/responses/TicketConflict"
         "429":
           $ref: "#/components/responses/RateLimited"
+  # ---- 司机未到：客人报告、上传交通费凭证（M11-13） ----
+  /site/v1/order/driver-missing:
+    post:
+      tags: [ 官网 ]
+      operationId: reportSiteDriverMissing
+      summary: 客人报告「司机没有到」
+      description: |
+        凭查看链接的令牌。规则同 `POST /sales/v1/orders/{id}/driver-missing`：用车时间到了以后（409 `DRIVER_MISSING_TOO_EARLY`）、司机还没「已到达」的单（否则 409 `ORDER_STATE_INVALID`）。
+        第一次报告时另给运营建一张客人的工单（类型 `complaint`），之后的赔付在工单里按赔偿表「司机未到」处理；这一单客人的工单已到上限时不建（`ticket` 为 null），报告照样记下。重复报告只记第一次（`first_report: false`，`ticket: null`）。
+      security:
+        - siteOrderLink: []
+      responses:
+        "200":
+          description: 已记下
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ first_report, ticket ]
+                properties:
+                  first_report:
+                    type: boolean
+                  ticket:
+                    oneOf:
+                      - $ref: "#/components/schemas/ChannelTicket"
+                      - type: "null"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "409":
+          description: "`DRIVER_MISSING_TOO_EARLY`、`ORDER_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/order/files:
+    post:
+      tags: [ 官网 ]
+      operationId: uploadSiteOrderFile
+      summary: 客人上传交通费凭证（照片）
+      description: |
+        凭查看链接的令牌。请求体就是图片的原始字节（JPEG、PNG、WebP、HEIC，最大 5 MB），按文件开头的字节判断格式；存为这一单的 `guest_receipt`。
+        付过款的单才能传（409 `ORDER_STATE_INVALID`）。每个地址 15 分钟 10 张（429）。传完在工单补充说明里用 `file_ids` 引用；这一单的供应商和运营都看得到。
+      security:
+        - siteOrderLink: []
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+          image/png:
+            schema:
+              type: string
+              format: binary
+          image/webp:
+            schema:
+              type: string
+              format: binary
+          image/heic:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "201":
+          description: 上传的照片
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ file ]
+                properties:
+                  file:
+                    $ref: "#/components/schemas/OrderFile"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "409":
+          description: "`ORDER_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: "`FILE_TOO_LARGE`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "415":
+          description: "`UNSUPPORTED_MEDIA_TYPE`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          description: "`VALIDATION_FAILED`（没有收到照片）"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/order/tickets/{id}/messages:
+    post:
+      tags: [ 官网 ]
+      operationId: addSiteOrderTicketMessage
+      summary: 客人给自己提的工单补充说明（可附交通费凭证）
+      description: |
+        凭查看链接的令牌。只能是这张单、客人自己提的、还没结束的工单（否则 404 / 409 `TICKET_STATE_INVALID`）；`file_ids` 只能是这张单客人自己上传的凭证（400 `FILE_NOT_FOUND`），最多 10 个。
+        运营和这一单的供应商都看得到；不改工单状态。返回这一单客人能看到的工单列表。
+      security:
+        - siteOrderLink: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ body ]
+              properties:
+                body:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+                file_ids:
+                  type: array
+                  maxItems: 10
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        "201":
+          $ref: "#/components/responses/ChannelTicketList"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: "`TICKET_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          description: "`VALIDATION_FAILED`（`FILE_NOT_FOUND` 等）"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
   # ---- 人工报价申请、官网设置（M8-21，ADR 0076） ----
   /site/v1/manual-quote-requests:
     post:
@@ -31109,8 +31267,8 @@ components:
         - type: "null"
     OrderFileKind:
       type: string
-      enum: [ arrival_screen, signboard, contact_screenshot, receipt ]
-      description: "`arrival_screen` 到达屏（落地时间的证据）；`signboard` 举牌照片（no-show 第 3 项）；`contact_screenshot` 联系客人的截图；`receipt` 票据（停车费、高速费等事后加收的凭证，M3-03）"
+      enum: [ arrival_screen, signboard, contact_screenshot, receipt, guest_receipt ]
+      description: "`arrival_screen` 到达屏（落地时间的证据）；`signboard` 举牌照片（no-show 第 3 项）；`contact_screenshot` 联系客人的截图；`receipt` 票据（停车费、高速费等事后加收的凭证，M3-03）；`guest_receipt` 客人上传的交通费凭证（司机未到，M11-13）"
     OrderFile:
       type: object
       additionalProperties: false
