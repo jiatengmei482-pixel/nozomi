@@ -121,6 +121,8 @@ test("服务器密钥不进浏览器：输入即提示、选中、谷歌地图�
   await from.fill("東京駅");
   await page.getByRole("listbox", { name: "出发地的候选" }).getByRole("option", { name: /東京駅/ }).click();
   await expect(from).toHaveValue(/^東京駅/);
+  // M12-09：出发地取坐标期间下面有一行「查询中…」，取完这一行收起、目的地整块上移一行；等它收起再点，免得点在按钮原来的位置
+  await expect(page.locator(`[id="${await from.getAttribute("id")}-status"]`)).toBeEmpty();
   const toMap = page.getByRole("group", { name: "目的地的地图" });
   await toMap.getByRole("button", { name: "在地图上选点" }).click();
   await expect(toMap.locator("iframe")).toHaveAttribute("src", /^\/maps\/picker\.html\?key=/);
