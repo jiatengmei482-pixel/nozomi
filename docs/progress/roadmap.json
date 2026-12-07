@@ -2345,6 +2345,19 @@
           ],
           "evidence": "",
           "updated": "2026-12-06"
+        },
+        {
+          "id": "M12-10",
+          "title": "端到端 site-embed-booking.spec.ts:834（M9E-19 银行整页回跳）在 Firefox 偶发卡住：iframe 整页回跳后等「订单号 …」标题一直等不到（截图上标题已经显示），240 秒超时（#415 的 CI 出现一次；同一条 WebKit 通过、本机 Firefox 连跑 8 次通过）",
+          "role": "tester",
+          "status": "todo",
+          "acceptance": [
+            "用 #415 那次的 trace 查清：iframe 整页导航后，Playwright 的 frameLocator 是不是还指着导航前的那份文档（Firefox 特有）",
+            "是测试问题：改测试在导航后重新取 iframe（不加重试、不放宽等待）；是页面问题：修页面并加测试",
+            "连续多次运行这条不再失败"
+          ],
+          "evidence": "",
+          "updated": "2026-12-07"
         }
       ]
     }
