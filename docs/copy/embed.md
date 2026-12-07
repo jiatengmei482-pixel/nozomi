@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | --- |
 | `EmbedApp.383753fe` | 写死 | 这个页面不能在合作网站里显示，请在新窗口打开。 | 正文 | [EmbedApp.tsx:24](../../apps/web/src/pages/embed/EmbedApp.tsx#L24) |
 | `EmbedApp.769150f4` | 写死 | 在新窗口打开 | 链接 | [EmbedApp.tsx:26](../../apps/web/src/pages/embed/EmbedApp.tsx#L26) |
-| `EmbedBookPage.96e8de30` | 写死 | 法律文案 | 名称 | [EmbedBookPage.tsx:44](../../apps/web/src/pages/embed/EmbedBookPage.tsx#L44) |
+| `EmbedBookPage.96e8de30` | 写死 | 法律文案 | 名称 | [EmbedBookPage.tsx:46](../../apps/web/src/pages/embed/EmbedBookPage.tsx#L46) |
 | `embed.title` | 已走 key | NOZOMI 用车预订 | 标题 | [embed-texts.ts:35](../../apps/web/src/pages/embed/embed-texts.ts#L35) |
 | `embed.loading` | 已走 key | 正在读取预订内容… | 文字 | [embed-texts.ts:36](../../apps/web/src/pages/embed/embed-texts.ts#L36) |
 | `embed.seller` | 已走 key | 本预订由 NOZOMI 提供并收款。 | 文字 | [embed-texts.ts:37](../../apps/web/src/pages/embed/embed-texts.ts#L37) |

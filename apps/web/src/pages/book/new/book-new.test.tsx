@@ -2028,9 +2028,9 @@ test("第 4 步核对（M9E-24）：「去付款」上方一行三份法律文�
   assert.deepEqual(
     within(list).getAllByRole("link").map((link) => [link.textContent?.replace("（在新标签页打开）", ""), link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]),
     [
-      ["特定商取引法に基づく表記", "/legal/tokushoho", "_blank", "noopener"],
-      ["キャンセルポリシー", "/legal/cancellation", "_blank", "noopener"],
-      ["プライバシーポリシー", "/legal/privacy", "_blank", "noopener"],
+      ["特定商交易法标示", "/legal/tokushoho", "_blank", "noopener"],
+      ["取消政策", "/legal/cancellation", "_blank", "noopener"],
+      ["隐私政策", "/legal/privacy", "_blank", "noopener"],
     ],
   );
   const footer = within(screen.getByRole("navigation", { name: "法律文案" }));

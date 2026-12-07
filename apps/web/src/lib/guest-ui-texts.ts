@@ -4,7 +4,7 @@
  * 这些组件后台也用：后台没有语言上下文，`useGuestLang()` 是中文，和以前一样。
  * 写法同 `checkout-texts.ts`（类型从 `lang-text.ts` 取，不引 `guest-texts.ts`：那里登记各表，互相引用会循环）：`{ zh, ja, en }`，`{名字}` 占位，由 `guestUiCopy` 替换。中文逐字同原来写在组件里的。
  * 顶栏的语言切换（`LanguageSwitcher`，M11-04）：语言名用各自的写法（中文 / 日本語 / English），三种界面都一样。
- * 法律文案的链接名原来就是日文（M9E-24，「中文」一列照旧是日文），英文另起。
+ * 法律文案的链接名：M9E-24 起只有日文；中文页面改写中文（监工 2026-12-07），正文仍只有日文。
  */
 import type { GuestLang } from "./guest-lang.ts";
 import type { LangTexts } from "./lang-text.ts";
@@ -36,9 +36,9 @@ export const GUEST_UI_TEXTS: LangTexts<GuestUiTextKey> = {
     stay: "停留 {duration}",
     attributionGeonames: "城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license}",
     attributionOurairports: "机场数据来自 {ourairports}（ourairports.com），公有领域",
-    legalTokushoho: "特定商取引法に基づく表記",
-    legalCancellation: "キャンセルポリシー",
-    legalPrivacy: "プライバシーポリシー",
+    legalTokushoho: "特定商交易法标示",
+    legalCancellation: "取消政策",
+    legalPrivacy: "隐私政策",
     themeLabel: "切换主题",
     themeSystem: "跟随系统",
     themeLight: "亮色",

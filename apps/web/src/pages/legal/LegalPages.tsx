@@ -45,7 +45,7 @@ function titleOf(path: string, lang: GuestLang): string {
 
 /**
  * 三个页面共用的外壳：标题、读取中、读失败（重试）。读到以后才画正文。
- * 外框的 `lang` 跟外框文字（英文页面是 en，其余是 ja）；正文是日文稿，单独标 `lang="ja"`。
+ * 外框的 `lang` 跟外框文字（页面语言）；正文是日文稿，单独标 `lang="ja"`。
  */
 function LegalShell({ path, children }: { path: string; children(legal: SiteLegal): ReactNode }) {
   const lang = useGuestLang();
