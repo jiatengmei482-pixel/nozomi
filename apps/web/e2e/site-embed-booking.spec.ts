@@ -109,7 +109,7 @@ async function newHost(request: APIRequestContext, options: { allowHostPage?: bo
 }
 
 const dayAfterTomorrow = (): string => new Date(Date.now() + 2 * 86_400_000 + 9 * 3_600_000).toISOString().slice(0, 10);
-const frameOf = (page: Page) => page.frameLocator('iframe[title="NOZOMI 用车预订"]');
+const frameOf = (page: Page) => page.frameLocator('iframe[title="MoveGlobal 用车预订"]');
 const fakeDraft = (): string => `${randomLetters(8)}${"x".repeat(35)}`;
 
 /** 在宿主首页的组件里选两个地点、填日期，点「查询价格」：等跳到宿主 /booking/ */
@@ -150,8 +150,8 @@ test("跨站：宿主首页查价 → 跳宿主 /booking/（nzdraft 进存储、
   const frame = frameOf(page);
   await expect(frame.getByText(airport.name)).toBeVisible();
   await expect(frame.getByText("東京駅")).toBeVisible();
-  await expect(frame.getByText("本预订由 NOZOMI 提供并收款。")).toBeVisible();
-  const iframe = page.locator('iframe[title="NOZOMI 用车预订"]');
+  await expect(frame.getByText("本预订由 MoveGlobal 提供并收款。")).toBeVisible();
+  const iframe = page.locator('iframe[title="MoveGlobal 用车预订"]');
   await expect(iframe).toHaveAttribute("src", new RegExp(`^${SITE.replace(/\./g, "\\.")}/embed/book\\?draft=${stored.id}&key=${host.key}&lang=zh&host=${encodeURIComponent(host.origin).replace(/\./g, "\\.")}#ch=[0-9a-f]{32}$`));
   await expect(iframe, "按 resize 调了高度").not.toHaveAttribute("height", "720");
   await expect(page.locator('[data-nozomi-booking="frame"] .nzb-notice'), "没有提示时提示行不占位置").toBeHidden();
@@ -189,7 +189,7 @@ test("跨站：草稿过期——iframe 报 DRAFT_NOT_FOUND，宿主删存储、
   expect(await page.evaluate((key) => sessionStorage.getItem(key), HOST_DRAFT_KEY)).toBeNull();
   expect(await page.evaluate(() => (window as unknown as { __events: unknown[] }).__events)).toEqual([{ type: "error", code: "DRAFT_NOT_FOUND" }]);
   await page.getByRole("button", { name: "重新查询" }).click();
-  await expect(page.locator('iframe[title="NOZOMI 用车预订"]')).toHaveCount(0);
+  await expect(page.locator('iframe[title="MoveGlobal 用车预订"]')).toHaveCount(0);
   await expect(page.getByRole("combobox", { name: "出发地" })).toBeVisible();
 });
 
@@ -199,9 +199,9 @@ test("M12-01 界面语言跟随宿主页（业主 2026-11-25，ADR 0109）：ini
   const readyLang = async (on: Page): Promise<unknown> =>
     (await on.evaluate(() => (window as unknown as { __messages: { data: string }[] }).__messages)).map((message) => JSON.parse(message.data) as Record<string, unknown>).find((message) => message["type"] === "ready")?.["lang"];
   const cases = [
-    { query: "lang=en&html=ja", shown: "en", button: "See prices", hostExpired: "This search has expired.", frameExpired: "This search has expired. Please search again above.", title: "NOZOMI ride booking" },
-    { query: "html=ja-JP", shown: "ja", button: "料金を見る", hostExpired: "この検索の有効期限が切れました。", frameExpired: "この検索の有効期限が切れました。上の「もう一度検索」からやり直してください。", title: "NOZOMI 配車予約" },
-    { query: "html=zh-TW", shown: "zh", button: "查询价格", hostExpired: "这次查询已过期。", frameExpired: "这次查询已过期，请在上方重新查询。", title: "NOZOMI 用车预订" },
+    { query: "lang=en&html=ja", shown: "en", button: "See prices", hostExpired: "This search has expired.", frameExpired: "This search has expired. Please search again above.", title: "MoveGlobal ride booking" },
+    { query: "html=ja-JP", shown: "ja", button: "料金を見る", hostExpired: "この検索の有効期限が切れました。", frameExpired: "この検索の有効期限が切れました。上の「もう一度検索」からやり直してください。", title: "MoveGlobal 配車予約" },
+    { query: "html=zh-TW", shown: "zh", button: "查询价格", hostExpired: "这次查询已过期。", frameExpired: "这次查询已过期，请在上方重新查询。", title: "MoveGlobal 用车预订" },
   ] as const;
   for (const item of cases) {
     await page.goto(`${host.origin}/?${item.query}`);
@@ -228,8 +228,8 @@ test("M12-01 界面语言跟随宿主页（业主 2026-11-25，ADR 0109）：ini
   await french.goto(`${host.origin}/?html=ko`);
   await expect(french.getByRole("button", { name: "See prices" })).toBeVisible();
   await french.goto(`${host.origin}/booking/?html=ko&nzdraft=${fakeDraft()}`);
-  await expect(french.locator('iframe[title="NOZOMI ride booking"]')).toHaveAttribute("src", /[?&]lang=en&/);
-  await expect(french.frameLocator('iframe[title="NOZOMI ride booking"]').getByText("This search has expired. Please search again above.")).toBeVisible();
+  await expect(french.locator('iframe[title="MoveGlobal ride booking"]')).toHaveAttribute("src", /[?&]lang=en&/);
+  await expect(french.frameLocator('iframe[title="MoveGlobal ride booking"]').getByText("This search has expired. Please search again above.")).toBeVisible();
   await expect.poll(() => readyLang(french)).toBe("en");
   await context.close();
 });
@@ -256,7 +256,7 @@ for (const [label, options, nested] of [
     const link = scope.getByRole("link", { name: "到主站继续预订" });
     await expect(link).toHaveAttribute("href", `${SITE}/book?draft=${draft}`);
     await expect(link).toHaveAttribute("target", "_blank");
-    await expect(scope.locator('iframe[title="NOZOMI 用车预订"]')).toHaveCount(0);
+    await expect(scope.locator('iframe[title="MoveGlobal 用车预订"]')).toHaveCount(0);
   });
 }
 
@@ -387,9 +387,9 @@ test("M9E-18 跨站：宿主页传 lang=ja——iframe 里的四步、订单页�
   await expect.poll(() => page.url()).toBe(`${host.origin}/booking/`);
   // 草稿号在宿主页的存储里：带 lang=ja 重新打开预订页，mountBooking 按日文挂 iframe
   await page.goto(`${host.origin}/booking/?lang=ja`);
-  const iframe = page.locator('iframe[title="NOZOMI 配車予約"]');
+  const iframe = page.locator('iframe[title="MoveGlobal 配車予約"]');
   await expect(iframe).toHaveAttribute("src", /[?&]lang=ja&/);
-  const frame = page.frameLocator('iframe[title="NOZOMI 配車予約"]');
+  const frame = page.frameLocator('iframe[title="MoveGlobal 配車予約"]');
   const card = frame.getByRole("listitem").filter({ has: frame.getByRole("heading", { name: world.group.name }) });
   await card.getByRole("button", { name: /^選択する/ }).click();
   await expect(frame.locator("html")).toHaveAttribute("lang", "ja");
@@ -540,7 +540,7 @@ async function frameWidth(page: Page, width: number): Promise<void> {
 
 /** 宿主页上 iframe 的高度（resize 设的）等于 iframe 里内容的实际高度 */
 async function expectHeightFollowsContent(page: Page, what: string): Promise<void> {
-  const iframe = page.locator('iframe[title="NOZOMI 用车预订"]');
+  const iframe = page.locator('iframe[title="MoveGlobal 用车预订"]');
   const content = () => frameOf(page).locator("main.embed-book").evaluate((main) => Math.ceil(main.getBoundingClientRect().bottom + window.scrollY));
   await expect.poll(async () => Number(await iframe.getAttribute("height")) - (await content()), { message: `${what}：iframe 高度等于内容高度` }).toBe(0);
 }
@@ -683,7 +683,7 @@ test("M9E-32 跨站：手机 390 宽，iframe 被撑到全高，每一步的主�
   const card = frame.getByRole("listitem").filter({ has: frame.getByRole("heading", { name: world.group.name }) });
   await expect(card).toBeVisible();
   // iframe 高度由页面发消息来改，卡片出来时可能还没到（WebKit 偶发）：轮询等它撑高
-  const iframeHeight = async (): Promise<number> => Number(await page.locator('iframe[title="NOZOMI 用车预订"]').getAttribute("height"));
+  const iframeHeight = async (): Promise<number> => Number(await page.locator('iframe[title="MoveGlobal 用车预订"]').getAttribute("height"));
   await expect.poll(iframeHeight, { message: "第 2 步 iframe 比宿主屏幕高（按钮条原位置在屏幕外）" }).toBeGreaterThan(664);
 
   // 第 2 步：没选车时「下一步」灰着、写原因
@@ -800,7 +800,7 @@ test("M9E-19 跨站：下单后 iframe 里直接出付款表单；3D 验证框�
   await expect(bank.getByRole("heading", { name: "银行验证（假 Stripe）" })).toBeVisible();
   // 验证框开着：宿主已收到 modal{open:true}，iframe 高度改成宿主可视高度、滚到 iframe 顶部
   await expect.poll(async () => (await hostMessages(page)).filter((message) => message.data["type"] === "modal").map((message) => message.data["open"])).toEqual([true]);
-  await expect(page.locator('iframe[title="NOZOMI 用车预订"]')).toBeInViewport();
+  await expect(page.locator('iframe[title="MoveGlobal 用车预订"]')).toBeInViewport();
   // 先点「验证失败」：iframe 里显示原因、表单留着，宿主收到 modal{open:false}、没收到 completed
   await bank.getByRole("button", { name: "验证失败" }).click();
   await expect(frame.getByRole("alert").filter({ hasText: "付款没有成功" })).toHaveText("付款没有成功：银行验证没有通过。请重新付款并完成验证，或换一张卡。");
@@ -862,7 +862,7 @@ test("M9E-19 跨站：银行整页回跳到嵌入订单页（return_url 过得�
   await expect.poll(async () => {
     const resizes = (await hostMessages(page)).filter((message) => message.data["type"] === "resize");
     const last = resizes.at(-1)?.data["height"];
-    return String(last) === (await page.locator('iframe[title="NOZOMI 用车预订"]').getAttribute("height"));
+    return String(last) === (await page.locator('iframe[title="MoveGlobal 用车预订"]').getAttribute("height"));
   }).toBe(true);
   expect(embedUrl(page).hash, "频道号移到 # 后").toBe(`#ch=${ch ?? ""}`);
   for (const name of ["payment_intent", "payment_intent_client_secret", "redirect_status", "ch"]) expect(embedUrl(page).searchParams.has(name), `地址里还有 ${name}`).toBe(false);
@@ -924,13 +924,13 @@ test("M9E-19 跨站：宿主页手机 390 宽——3D 验证框弹出时在客�
   // 下单按默认宽度走（390 宽时 placeInFrame 的点法会点到底部按钮条上，四步的 390 宽另见 M9E-32 那条）；付款这一步宿主窗口是手机 390 宽
   await page.setViewportSize({ width: 390, height: 844 });
   const frame = frameOf(page);
-  await expect.poll(async () => page.locator('iframe[title="NOZOMI 用车预订"]').evaluate((element) => Math.round(element.getBoundingClientRect().width))).toBeLessThanOrEqual(390);
+  await expect.poll(async () => page.locator('iframe[title="MoveGlobal 用车预订"]').evaluate((element) => Math.round(element.getBoundingClientRect().width))).toBeLessThanOrEqual(390);
   await frame.getByLabel("卡号（假 Stripe）").fill(TEST_CARDS.threeDs);
   await frame.getByRole("button", { name: /^付款 / }).click();
   // 客人往下滚过：「确认付款」在宿主屏幕上方附近，iframe 的上沿已经滚出屏幕（不处理 modal 的话，验证框的标题和按钮就在屏幕外）
   const confirm = frame.getByRole("button", { name: "确认付款" });
   await expect(confirm).toBeVisible();
-  const embedFrame = page.locator('iframe[title="NOZOMI 用车预订"]');
+  const embedFrame = page.locator('iframe[title="MoveGlobal 用车预订"]');
   const confirmTop = (await confirm.boundingBox())?.y ?? 0;
   await page.evaluate((by) => window.scrollBy(0, by), confirmTop - 80);
   await expect.poll(async () => embedFrame.evaluate((element) => element.getBoundingClientRect().top), "前提：iframe 上沿在宿主屏幕外").toBeLessThan(-200);

@@ -66,8 +66,8 @@
 官网（客人预订）,订单页（查订单、管理订单）,order-page.copyLink,已走 key,复制链接,文字,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,75,
 官网（客人预订）,订单页（查订单、管理订单）,order-page.hiddenLinkNote,已走 key,为保护您的订单，付款时地址栏不显示订单链接。要保存或转发这张单，请用这个按钮。,说明,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,76,
 官网（客人预订）,订单页（查订单、管理订单）,order-page.copyOrderLink,已走 key,复制订单链接,文字,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,77,
-官网（客人预订）,订单页（查订单、管理订单）,order-page.titleLookup,已走 key,查订单 · NOZOMI 用车,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,78,
-官网（客人预订）,订单页（查订单、管理订单）,order-page.titleOrder,已走 key,订单 {orderNo} · NOZOMI 用车,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,79,
+官网（客人预订）,订单页（查订单、管理订单）,order-page.titleLookup,已走 key,查订单 · MoveGlobal 用车,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,78,
+官网（客人预订）,订单页（查订单、管理订单）,order-page.titleOrder,已走 key,订单 {orderNo} · MoveGlobal 用车,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,79,
 官网（客人预订）,订单页（查订单、管理订单）,order-page.orderHeading,已走 key,订单,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,80,
 官网（客人预订）,订单页（查订单、管理订单）,order-page.loadingOrder,已走 key,正在读取订单,文字,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,81,
 官网（客人预订）,订单页（查订单、管理订单）,order-page.lookupHeading,已走 key,查订单,标题,ORDER_PAGE_TEXTS,apps/web/src/pages/book/order-page-texts.ts,82,
@@ -301,7 +301,7 @@
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.ACCESSIBLE_VEHICLE,已走 key,无障碍车,文字,ZH,apps/web/src/lib/trip-texts.ts,297,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OVERSEAS,已走 key,海外段,文字,ZH,apps/web/src/lib/trip-texts.ts,298,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OTHER,已走 key,其他,文字,ZH,apps/web/src/lib/trip-texts.ts,299,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
-官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle,已走 key,多日行程报价 · NOZOMI 用车,标题,ZH,apps/web/src/lib/trip-texts.ts,301,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
+官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle,已走 key,多日行程报价 · MoveGlobal 用车,标题,ZH,apps/web/src/lib/trip-texts.ts,301,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.intro,已走 key,按天填写每天的用车时间和要去的地点，我们按整个行程给出报价,说明,ZH,apps/web/src/lib/trip-texts.ts,302,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.stepsLabel,已走 key,行程报价步骤,名称,ZH,apps/web/src/lib/trip-texts.ts,303,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.step1,已走 key,填写行程,文字,ZH,apps/web/src/lib/trip-texts.ts,304,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
@@ -507,7 +507,7 @@
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.ACCESSIBLE_VEHICLE~2,已走 key,福祉車両,文字,JA,apps/web/src/lib/trip-texts.ts,514,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OVERSEAS~2,已走 key,海外の区間,文字,JA,apps/web/src/lib/trip-texts.ts,515,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OTHER~2,已走 key,その他,文字,JA,apps/web/src/lib/trip-texts.ts,516,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
-官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle~2,已走 key,複数日の行程見積もり · NOZOMI 配車,标题,JA,apps/web/src/lib/trip-texts.ts,518,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
+官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle~2,已走 key,複数日の行程見積もり · MoveGlobal 配車,标题,JA,apps/web/src/lib/trip-texts.ts,518,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.intro~2,已走 key,日ごとにご利用時刻と行き先を入力してください。行程全体でお見積もりします,说明,JA,apps/web/src/lib/trip-texts.ts,519,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.stepsLabel~2,已走 key,行程見積もりの手順,名称,JA,apps/web/src/lib/trip-texts.ts,520,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.step1~2,已走 key,行程の入力,文字,JA,apps/web/src/lib/trip-texts.ts,521,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
@@ -713,7 +713,7 @@
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.ACCESSIBLE_VEHICLE~3,已走 key,accessible vehicle,文字,EN,apps/web/src/lib/trip-texts.ts,729,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OVERSEAS~3,已走 key,overseas legs,文字,EN,apps/web/src/lib/trip-texts.ts,730,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.ai.scope.OTHER~3,已走 key,other,文字,EN,apps/web/src/lib/trip-texts.ts,731,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
-官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle~3,已走 key,Multi-day trip quote · NOZOMI,标题,EN,apps/web/src/lib/trip-texts.ts,733,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
+官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.documentTitle~3,已走 key,Multi-day trip quote · MoveGlobal,标题,EN,apps/web/src/lib/trip-texts.ts,733,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.intro~3,已走 key,"Enter the pickup time and places for each day, and we'll quote the whole trip",说明,EN,apps/web/src/lib/trip-texts.ts,734,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.stepsLabel~3,已走 key,Trip quote steps,名称,EN,apps/web/src/lib/trip-texts.ts,735,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网行程报价页 /book/trip（trip-texts.ts）,trip.step1~3,已走 key,Enter trip,文字,EN,apps/web/src/lib/trip-texts.ts,736,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
@@ -998,7 +998,7 @@
 官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.labelWithColon,已走 key,{label}：,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,269,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.twoSentences,已走 key,{first}{second},文字,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,91,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.labelWithNote,已走 key,{label}（{note}）,名称,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,92,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.pageTitle,已走 key,预订用车 · NOZOMI 用车,标题,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,93,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
+官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.pageTitle,已走 key,预订用车 · MoveGlobal 用车,标题,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,93,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.heading,已走 key,预订用车,标题,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,94,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.lead,已走 key,输入出发地和目的地，马上看到所有车型的一口价,说明,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,95,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.routeMapAlt,已走 key,路线图：{from} → {to}，{summary},文字,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,96,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
@@ -1283,13 +1283,13 @@
 官网（客人预订）,多个页面共用：官网订单页各区块（order-sections-texts.ts）,order-sections.helpOrderNo,已走 key,联系时请提供订单号 {orderNo}。,说明,ORDER_SECTIONS_TEXTS,apps/web/src/pages/book/order-sections-texts.ts,394,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedApp.383753fe,写死,这个页面不能在合作网站里显示，请在新窗口打开。,正文,<p>,apps/web/src/pages/embed/EmbedApp.tsx,24,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,EmbedApp.769150f4,写死,在新窗口打开,链接,<NewTabLink>,apps/web/src/pages/embed/EmbedApp.tsx,26,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.title,已走 key,NOZOMI 用车预订,标题,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,35,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.title,已走 key,MoveGlobal 用车预订,标题,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,35,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.loading,已走 key,正在读取预订内容…,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,36,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.seller,已走 key,本预订由 NOZOMI 提供并收款。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,37,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.seller,已走 key,本预订由 MoveGlobal 提供并收款。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,37,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.expired,已走 key,这次查询已过期，请在上方重新查询。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,38,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.failed,已走 key,预订内容暂时无法加载，请稍后刷新，或到主站预订。,提示,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,39,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.topLevel,已走 key,请在合作网站上预订，或到 NOZOMI 主站预订。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,40,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.goToSite,已走 key,到 NOZOMI 主站预订,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,41,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.topLevel,已走 key,请在合作网站上预订，或到 MoveGlobal 主站预订。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,40,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.goToSite,已走 key,到 MoveGlobal 主站预订,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,41,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.badAddress,已走 key,预订页的地址不完整，请回到合作网站重新打开。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,42,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.orderPlaced,已走 key,订单已提交，还没有付款。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,43,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入预订页（合作网站里的预订页）,embed.orderPending,已走 key,请在下面填写银行卡完成付款。30 分钟内没有付款，订单会自动取消。,文字,EMBED_TEXTS,apps/web/src/pages/embed/embed-texts.ts,44,
@@ -1309,8 +1309,8 @@
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.booking.failed,已走 key,预订页暂时打不开。请刷新，或到主站继续预订。,提示,BOOKING_TEXTS,apps/web/src/embed/widget-booking.ts,55,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.booking.goToSite,已走 key,到主站继续预订,文字,BOOKING_TEXTS,apps/web/src/embed/widget-booking.ts,55,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.booking.restart,已走 key,重新查询,文字,BOOKING_TEXTS,apps/web/src/embed/widget-booking.ts,55,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.booking.title,已走 key,NOZOMI 用车预订,标题,BOOKING_TEXTS,apps/web/src/embed/widget-booking.ts,55,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.e80757c1,写死,预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、NOZOMI 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,203,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.booking.title,已走 key,MoveGlobal 用车预订,标题,BOOKING_TEXTS,apps/web/src/embed/widget-booking.ts,55,
+嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.1885f13a,写死,预订页 15 秒内没有加载出来。请确认本网站已加入嵌入码的白名单、MoveGlobal 运营已为这个嵌入码打开「允许整页嵌入」，并且本页没有再被别的网页嵌套。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,203,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.15e5db6b,写死,请直接从主站的 {WIDGET_SCRIPT_PATH} 加载组件脚本（不要改名、转存或合并进别的文件）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,308,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.73a7857f,写死,mountBooking 需要 key（嵌入码）和 root（容器）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,312,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.995e2142,写死,mountBooking 找不到 root 指定的容器。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,317,
@@ -9030,7 +9030,6 @@
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.70663dd4,写死,GeoNames,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,14,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.adbdeeba,写死,CC BY 4.0,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,15,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.7cd7ff21,写死,OurAirports,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,16,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
-前端公共组件和共用文案,NOZOMI 品牌标识（Brand.tsx）,Brand.256c127f,写死,NOZOMI,正文,<span>,apps/web/src/components/Brand.tsx,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 53 个页面
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.b508d16b,写死,加载中…,正文,<li>,apps/web/src/components/Combobox.tsx,213,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 33 个页面
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.d779dd45,写死,加载失败,正文,<li>,apps/web/src/components/Combobox.tsx,214,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 33 个页面
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.082f7821,写死,没有匹配的选项,正文,<li>,apps/web/src/components/Combobox.tsx,215,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 33 个页面
@@ -11197,7 +11196,7 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,包车机场开始 / 机场结束套餐的机场绑定（charter-airports.ts）,charter-airports.38613842,写死,这个机场还有机场套餐价，先在价格页删掉再解绑,错误提示,"AppError(""AIRPORT_PRICES_EXIST"")",apps/api/src/services/charter-airports.ts,159,
 后端返回的提示（接口错误等）,派车和调度回传（dispatch.ts）,dispatch.e4a5eaca,写死,订单,文字,resourceId(),apps/api/src/routes/dispatch.ts,56 67 81 87 93 98 104,
 后端返回的提示（接口错误等）,司机 H5 的接口（driver.ts）,driver.01efa8fd,写死,照片,文字,resourceId(),apps/api/src/routes/driver.ts,153,
-后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.aa7a6d01,写死,"<!doctype html><html lang=""zh""><head><meta charset=""utf-8""><title>NOZOMI</title></head><body><p>这个网站不能显示 NOZOMI 预订页。</p></body></html>",文字,FRAME_REFUSED_HTML,apps/api/src/routes/embed.ts,59,
+后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.c38d5e43,写死,"<!doctype html><html lang=""zh""><head><meta charset=""utf-8""><title>MoveGlobal</title></head><body><p>这个网站不能显示 MoveGlobal 预订页。</p></body></html>",文字,FRAME_REFUSED_HTML,apps/api/src/routes/embed.ts,59,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.47129d03,写死,嵌入码,文字,resourceId(),apps/api/src/routes/embed.ts,122 127,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.e36f62cd,写死,此网站未获授权使用预订组件,错误提示,"AppError(""EMBED_ORIGIN_NOT_ALLOWED"")",apps/api/src/services/embed.ts,92,
 后端返回的提示（接口错误等）,嵌入组件（embed.ts）,embed.0fee1704,写死,嵌入码不存在,错误提示,"AppError(""NOT_FOUND"")",apps/api/src/services/embed.ts,93,
@@ -11756,7 +11755,7 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,服务后加收（extra-charges.ts）,extra-charges.81f02d99,写死,部分通过的金额要在 1 和提交的金额之间,提示,message,apps/api/src/services/extra-charges.ts,188,
 后端返回的提示（接口错误等）,服务后加收（extra-charges.ts）,extra-charges.19a2c5e7,写死,只有扣款失败的能重试,错误提示,"AppError(""EXTRA_CHARGE_STATE_INVALID"")",apps/api/src/services/extra-charges.ts,203,
 后端返回的提示（接口错误等）,服务后加收（extra-charges.ts）,extra-charges.d94d9080,写死,这一单没有保存下来的支付方式,提示,message,apps/api/src/services/extra-charges.ts,229,
-后端返回的提示（接口错误等）,服务后加收（extra-charges.ts）,extra-charges.d281a008,写死,NOZOMI {orderNo} 服务后加收,说明,description,apps/api/src/services/extra-charges.ts,245,
+后端返回的提示（接口错误等）,服务后加收（extra-charges.ts）,extra-charges.fba0b8c4,写死,MoveGlobal {orderNo} 服务后加收,说明,description,apps/api/src/services/extra-charges.ts,245,
 后端返回的提示（接口错误等）,司机、车辆的业务流程（fleet.ts）,fleet.33456612,写死,必填,提示,REQUIRED,apps/api/src/services/fleet.ts,45,
 后端返回的提示（接口错误等）,司机、车辆的业务流程（fleet.ts）,fleet.67bbedcb,写死,太长了,文字,TOO_LONG,apps/api/src/services/fleet.ts,46,
 后端返回的提示（接口错误等）,司机、车辆的业务流程（fleet.ts）,fleet.fad2fcd3,写死,电话要写成带国家码的国际格式，如 +81 90-1234-5678（客人来自不同国家）,提示,INVALID_PHONE,apps/api/src/services/fleet.ts,47,
@@ -12087,7 +12086,7 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.6827e3e6,写死,新邮箱和订单上的是同一个地址（只是写法不同），不算改邮箱，不用写核实方式（请删掉）,提示,message,apps/api/src/services/order-changes.ts,466,
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.3f99f9da,写死,这一单没有保存下来的支付方式，补不了差价；请取消后重新下单,错误提示,"AppError(""NO_SAVED_PAYMENT_METHOD"")",apps/api/src/services/order-changes.ts,521,
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.7825f7cd,写死,这张单还有一个修改申请没有结论（在等供应商确认或在补差价），请等它有结果再改；姓名、电话、邮箱随时可以直接改，备注在免费取消期内可以改,错误提示,"AppError(""CHANGE_IN_PROGRESS"")",apps/api/src/services/order-changes.ts,546,
-后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.8c0214fb,写死,NOZOMI {orderNo} 改期差价,说明,description,apps/api/src/services/order-changes.ts,568,
+后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.bebb4f41,写死,MoveGlobal {orderNo} 改期差价,说明,description,apps/api/src/services/order-changes.ts,568,
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.86173a00,写死,收款服务出错，差价还没有扣到；这次改单会在几分钟内自动重试，请稍后查看订单,错误提示,AppError(),apps/api/src/services/order-changes.ts,572,
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.ebf5b1f3,写死,用保存的支付方式扣差价没有成功（卡被拒或需要客人验证），这次没有改；可以取消后重新下单,错误提示,"AppError(""CHANGE_PAYMENT_DECLINED"")",apps/api/src/services/order-changes.ts,610,
 后端返回的提示（接口错误等）,改单（order-changes.ts）,order-changes.eab39065,写死,改单,错误提示,notFound(),apps/api/src/services/order-changes.ts,715 717,
@@ -12875,7 +12874,7 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date-texts.e23b7e64,写死,周六,文字,weekdays,packages/domain/src/guest-date-texts.ts,10,
 前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date.otherYear,已走 key,{y}年{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,packages/domain/src/guest-date-texts.ts,10,
 前后端共用的业务说法（domain 包）,客人看的日期时间按界面语言写（guest-date-texts.ts）,guest-date.thisYear,已走 key,{m}月{d}日（{w}）{t},文字,GUEST_DATE_TEXTS,packages/domain/src/guest-date-texts.ts,10,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.confirmed.subject,已走 key,【NOZOMI】预订已确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,21,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.confirmed.subject,已走 key,【MoveGlobal】预订已确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,21,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.confirmed.body,已走 key,"{{passenger_name}}，您好：
 
 我们已收到您的付款，订单已确认。
@@ -12898,8 +12897,8 @@ NOZOMI 用车",邮件正文,"zhEmail(""order.driver_link"",""driver"")",packages
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,22,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.assigned.subject,已走 key,【NOZOMI】司机信息：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,23,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,22,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.assigned.subject,已走 key,【MoveGlobal】司机信息：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,23,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.assigned.body,已走 key,"{{passenger_name}}，您好：
 
 您的订单已安排司机。如果之前收到过司机信息，请以这一封为准。
@@ -12920,8 +12919,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,22,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,24,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.service_reminder.subject,已走 key,【NOZOMI】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,25,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,24,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.service_reminder.subject,已走 key,【MoveGlobal】用车提醒：{{service_time}}（{{order_no}}）,邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,25,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.service_reminder.body,已走 key,"{{passenger_name}}，您好：
 
 您的用车时间快到了，{{service_reminder_note}}。
@@ -12939,8 +12938,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,24,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,26,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.driver_arrived.subject,已走 key,【NOZOMI】司机已到达：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,27,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,26,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.driver_arrived.subject,已走 key,【MoveGlobal】司机已到达：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,27,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.driver_arrived.body,已走 key,"{{passenger_name}}，您好：
 
 司机已经到达上车点。
@@ -12953,8 +12952,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,26,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,28,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.changed.subject,已走 key,【NOZOMI】订单已修改：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,29,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,28,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.changed.subject,已走 key,【MoveGlobal】订单已修改：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,29,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.changed.body,已走 key,"{{passenger_name}}，您好：
 
 您的订单修改已生效，改动的内容：{{changed_fields}}。
@@ -12970,8 +12969,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,28,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,30,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.change_declined.subject,已走 key,【NOZOMI】修改没有成功：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,31,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,30,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.change_declined.subject,已走 key,【MoveGlobal】修改没有成功：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,31,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.change_declined.body,已走 key,"{{passenger_name}}，您好：
 
 很抱歉，您申请的修改（{{changed_fields}}）{{change_decline_reason}}，订单仍按原来的预约执行；如果修改时补过差价，会原路退回。{{change_decline_advice}}
@@ -12987,8 +12986,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,30,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,32,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.cancelled.subject,已走 key,【NOZOMI】订单已取消：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,33,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,32,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.cancelled.subject,已走 key,【MoveGlobal】订单已取消：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,33,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.cancelled.body,已走 key,"{{passenger_name}}，您好：
 
 您的订单已取消。如有退款，会按取消政策原路退回，金额可在订单页查看。
@@ -13004,8 +13003,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,32,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,34,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.extra_charge.submitted.subject,已走 key,【NOZOMI】服务后费用待确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,35,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,34,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.extra_charge.submitted.subject,已走 key,【MoveGlobal】服务后费用待确认：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,35,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.extra_charge.submitted.body,已走 key,"{{passenger_name}}，您好：
 
 服务方提交了一项服务后费用。
@@ -13019,11 +13018,11 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,34,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,36,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.view_link.subject,已走 key,【NOZOMI】您的订单链接：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,37,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,36,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.view_link.subject,已走 key,【MoveGlobal】您的订单链接：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,37,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.order.view_link.body,已走 key,"您好：
 
-这是您申请的 NOZOMI 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
+这是您申请的 MoveGlobal 用车订单链接（在官网「查订单」或联系客服时申请）。点下面的链接可以查看和管理订单 {{order_no}}：
 
 {{view_url}}
 
@@ -13031,8 +13030,8 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,36,
 
 如果不是您本人申请的，可以忽略这封邮件：没有这个链接，别人看不到您的订单。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,38,
-前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.ticket.guest_reply.subject,已走 key,【NOZOMI】您的问题有新回复：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,39,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,38,
+前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.ticket.guest_reply.subject,已走 key,【MoveGlobal】您的问题有新回复：{{order_no}},邮件主题,ZH,packages/domain/src/guest-mail-texts.ts,39,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mail.ticket.guest_reply.body,已走 key,"{{passenger_name}}，您好：
 
 客服回复了您关于订单 {{order_no}} 的问题，请到订单页查看。
@@ -13041,7 +13040,7 @@ NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,38,
 {{view_url}}
 这个链接只属于您的这张订单，请不要转发给别人。
 
-NOZOMI 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,40,
+MoveGlobal 用车",邮件正文,ZH,packages/domain/src/guest-mail-texts.ts,40,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.routeJoin,已走 key,：,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,138,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.charterHours,已走 key,包车 {hours} 小时,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,139,
 前后端共用的业务说法（domain 包）,发给客人的邮件（guest-mail-texts.ts）,mailNote.seeOrder,已走 key,见订单,文字,NOTE_ZH,packages/domain/src/guest-mail-texts.ts,141,

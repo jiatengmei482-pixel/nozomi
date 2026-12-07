@@ -1,7 +1,7 @@
 /**
  * NOZOMI 品牌标识（ADR 0066）：一个圆角方块里画一条「N」形的路线，起点、终点两个圆点，意思是「从这里到那里」。
  * 只用 currentColor 和 CSS 令牌上色，亮、暗两套都跟着主题走；不用外部图片和字体。
- * 标志本身是装饰（aria-hidden），可读的名字由旁边的字标「NOZOMI」提供。
+ * 标志本身是装饰（aria-hidden），可读的名字由旁边的字标提供：后台是「NOZOMI」，客人看到的官网、嵌入页是「MoveGlobal」（业主 2026-12-07，`word`）。
  */
 export function BrandMark({ className = "brand-mark" }: { className?: string }) {
   return (
@@ -15,11 +15,11 @@ export function BrandMark({ className = "brand-mark" }: { className?: string }) 
 }
 
 /** 标志 + 字标。`tone="on-brand"` 放在品牌色带上，默认放在普通底色上。 */
-export function Brand({ tone = "default", className = "" }: { tone?: "default" | "on-brand"; className?: string }) {
+export function Brand({ tone = "default", className = "", word = "NOZOMI" }: { tone?: "default" | "on-brand"; className?: string; word?: string }) {
   return (
     <span className={`brand brand--${tone} ${className}`.trim()}>
       <BrandMark />
-      <span className="brand__word">NOZOMI</span>
+      <span className="brand__word">{word}</span>
     </span>
   );
 }
