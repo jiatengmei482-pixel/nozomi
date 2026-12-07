@@ -1,6 +1,6 @@
 /**
  * M4-29 测试角色：确认前按原时间、通知完整性、残留的申请和待办、时间边界、被拒后的取消（ADR 0060 + 业主要求）。
- * 真实 PostgreSQL + 本机假 SMTP。默认取消政策（商务 7 座：≥48 小时免费，24–48 小时扣 50%，<24 小时扣 100%）。
+ * 真实 PostgreSQL + 本机假 SMTP。三档取消政策（testing/cancellation.ts；商务 7 座：≥48 小时免费，24–48 小时扣 50%，<24 小时扣 100%）。
  */
 import { after, before, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,11 +8,13 @@ import { DAY, HOUR, MINUTE, SELL, type GuestSite, type World, buildGuestSite, bu
 import { assign, newDriver, newVehicle } from "./testing/dispatch.ts";
 import { addStaff, ok } from "./testing/market.ts";
 import { platformLogin } from "./testing/money.ts";
+import { useTieredCancellationPolicy } from "./testing/cancellation.ts";
 
 let w: World;
 let site: GuestSite;
 before(async () => {
   w = await buildWorld();
+  await useTieredCancellationPolicy(w.api); // 需要 50% 那一档（默认政策只有 12 小时一道线，ADR 0114）
   site = await buildGuestSite(w);
 });
 after(async () => {

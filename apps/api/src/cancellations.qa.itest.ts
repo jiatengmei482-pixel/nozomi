@@ -16,6 +16,7 @@ import { type Market, type Staff, addStaff, allValues, buildMarket, ok } from ".
 import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
 import { completeOrder, platformLogin, reachFulfilmentWindow, tenantLogin } from "./testing/money.ts";
+import { useTieredCancellationPolicy } from "./testing/cancellation.ts";
 
 let api: TestApi;
 let m: Market;
@@ -34,6 +35,7 @@ const SURGE_SELL = applyBasisPoints(SURGE_SETTLEMENT, 1_000);
 before(async () => {
   pay = new FakePaymentProvider();
   api = await createTestApi({ payments: pay });
+  await useTieredCancellationPolicy(api); // 需要 50% 那一档（默认政策只有 12 小时一道线，ADR 0114）
   m = await buildMarket(api);
   flow = await salesFlow(api, m, pay);
   finance = await addStaff(api, m.root, "fin@platform.test", "finance");

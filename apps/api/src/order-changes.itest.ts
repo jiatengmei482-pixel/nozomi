@@ -214,11 +214,12 @@ test("运营代客人改单：同样要供应商确认（联系信息直接生�
 
 test("出了免费取消期只能改航班号和乘客信息；司机出发后不能改时间和人数", async () => {
   const order = await flow.paidOrder({ serviceTime: iso(api.clock.now().getTime() + 4 * DAY) });
-  // 这张在 30 小时后那一刻要能出发（最早用车前 24 小时，ADR 0064）：用车时间比上一张早 7 小时
+  // 这张在「上一张用车前 10 小时」那一刻要能出发（最早用车前 24 小时，ADR 0064）：用车时间比上一张早 7 小时
   const departed = await flow.paidOrder({ serviceTime: iso(api.clock.now().getTime() + 4 * DAY - 7 * HOUR) });
   const who = { ...m.b, adminToken: await tenantLogin(api, m.b.adminEmail) };
   await ok(assign(api, who, departed.id, (await newDriver(api, who)).id, (await newVehicle(api, who, m.ids.biz7)).id));
-  api.clock.advance(new Date(order.service_time).getTime() - 30 * HOUR - api.clock.now().getTime());
+  // 用车前 10 小时：已出免费取消期（默认政策 12 小时，ADR 0114）
+  api.clock.advance(new Date(order.service_time).getTime() - 10 * HOUR - api.clock.now().getTime());
   await ok(api.call("POST", `/tenant/v1/orders/${departed.id}/events`, { token: await tenantLogin(api, m.b.adminEmail), body: { type: "departed" } }));
   const locked = await patch(order.id, { notes: "x", flight_no: "NH1" });
   assert.deepEqual([locked.status, locked.body.error.code, locked.body.error.details.fields], [409, "CHANGE_NOT_ALLOWED", ["notes"]]);

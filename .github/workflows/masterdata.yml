@@ -31,10 +31,11 @@ on:
           - airport-names-reviewed
           - airport-terminals-reviewed
           - airports
+          - cancellation-policy
           - cities
           - vehicle-group-names
       countries:
-        description: 国家码，两位大写字母，逗号分隔（如 JP,KR）；vehicle-group-names 不用，保持默认即可
+        description: 国家码，两位大写字母，逗号分隔（如 JP,KR）；vehicle-group-names、cancellation-policy 不用，保持默认即可
         type: string
         required: true
         default: JP,KR
