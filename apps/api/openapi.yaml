@@ -15498,11 +15498,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, payment, link ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, payment, link ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15741,11 +15745,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, change ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, change ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15891,11 +15899,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, replayed ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, replayed ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -15989,11 +16001,15 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, extra_charge ]
+                required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source, extra_charge ]
                 properties:
                   return_url:
                     type: [ string, "null" ]
                     description: 见 `SiteOrderEnvelope.return_url`（M9E-02）
+                  source:
+                    type: string
+                    enum: [ book, embed ]
+                    description: 见 `SiteOrderEnvelope.source`（M9E-05）
                   order:
                     $ref: "#/components/schemas/SiteOrder"
                   timeline:
@@ -18423,6 +18439,164 @@ paths:
           $ref: "#/components/responses/SiteLinkInvalid"
         "409":
           $ref: "#/components/responses/TicketConflict"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  # ---- 司机未到：客人报告、上传交通费凭证（M11-13） ----
+  /site/v1/order/driver-missing:
+    post:
+      tags: [ 官网 ]
+      operationId: reportSiteDriverMissing
+      summary: 客人报告「司机没有到」
+      description: |
+        凭查看链接的令牌。规则同 `POST /sales/v1/orders/{id}/driver-missing`：用车时间到了以后（409 `DRIVER_MISSING_TOO_EARLY`）、司机还没「已到达」的单（否则 409 `ORDER_STATE_INVALID`）。
+        第一次报告时另给运营建一张客人的工单（类型 `complaint`），之后的赔付在工单里按赔偿表「司机未到」处理；这一单客人的工单已到上限时不建（`ticket` 为 null），报告照样记下。重复报告只记第一次（`first_report: false`，`ticket: null`）。
+      security:
+        - siteOrderLink: []
+      responses:
+        "200":
+          description: 已记下
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ first_report, ticket ]
+                properties:
+                  first_report:
+                    type: boolean
+                  ticket:
+                    oneOf:
+                      - $ref: "#/components/schemas/ChannelTicket"
+                      - type: "null"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "409":
+          description: "`DRIVER_MISSING_TOO_EARLY`、`ORDER_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/order/files:
+    post:
+      tags: [ 官网 ]
+      operationId: uploadSiteOrderFile
+      summary: 客人上传交通费凭证（照片）
+      description: |
+        凭查看链接的令牌。请求体就是图片的原始字节（JPEG、PNG、WebP、HEIC，最大 5 MB），按文件开头的字节判断格式；存为这一单的 `guest_receipt`。
+        付过款的单才能传（409 `ORDER_STATE_INVALID`）。每个地址 15 分钟 10 张（429）。传完在工单补充说明里用 `file_ids` 引用；这一单的供应商和运营都看得到。
+      security:
+        - siteOrderLink: []
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+          image/png:
+            schema:
+              type: string
+              format: binary
+          image/webp:
+            schema:
+              type: string
+              format: binary
+          image/heic:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "201":
+          description: 上传的照片
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ file ]
+                properties:
+                  file:
+                    $ref: "#/components/schemas/OrderFile"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "409":
+          description: "`ORDER_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: "`FILE_TOO_LARGE`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "415":
+          description: "`UNSUPPORTED_MEDIA_TYPE`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          description: "`VALIDATION_FAILED`（没有收到照片）"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/order/tickets/{id}/messages:
+    post:
+      tags: [ 官网 ]
+      operationId: addSiteOrderTicketMessage
+      summary: 客人给自己提的工单补充说明（可附交通费凭证）
+      description: |
+        凭查看链接的令牌。只能是这张单、客人自己提的、还没结束的工单（否则 404 / 409 `TICKET_STATE_INVALID`）；`file_ids` 只能是这张单客人自己上传的凭证（400 `FILE_NOT_FOUND`），最多 10 个。
+        运营和这一单的供应商都看得到；不改工单状态。返回这一单客人能看到的工单列表。
+      security:
+        - siteOrderLink: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ body ]
+              properties:
+                body:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+                file_ids:
+                  type: array
+                  maxItems: 10
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        "201":
+          $ref: "#/components/responses/ChannelTicketList"
+        "401":
+          $ref: "#/components/responses/SiteLinkInvalid"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: "`TICKET_STATE_INVALID`"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          description: "`VALIDATION_FAILED`（`FILE_NOT_FOUND` 等）"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "429":
           $ref: "#/components/responses/RateLimited"
   # ---- 人工报价申请、官网设置（M8-21，ADR 0076） ----
@@ -28860,6 +29034,10 @@ components:
           type: integer
         overtime_minutes:
           type: integer
+    TripMode:
+      type: string
+      enum: [ transfer, charter_package, charter_route ]
+      description: 订单的行程方式（M9E-05，需求 03 F1）
     OrderWaypoint:
       type: object
       additionalProperties: false
@@ -29135,7 +29313,7 @@ components:
       additionalProperties: false
       description: |
         渠道看到的订单：行程、乘客、客人支付的金额、付款状态。**没有结算价、加价比例**；中标租户只在付款成功后、渠道设置了「付款后展示」时出现。
-      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
+      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
       properties:
         pricing_basis:
           $ref: "#/components/schemas/PricingBasis"
@@ -29223,6 +29401,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypoint"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -29390,7 +29571,7 @@ components:
       additionalProperties: false
       description: |
         供应商看到的订单：行程、乘客、结算价和明细。**没有渠道、对外价、加价比例、汇率**（规则 4）。只有付过款的单。
-      required: [ pending_change, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, product_id, product_version, settlement, dispatch, fulfilment, landing, cancel_policy, cancellation, version ]
+      required: [ pending_change, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, product_id, product_version, settlement, dispatch, fulfilment, landing, cancel_policy, cancellation, version ]
       properties:
         pending_change:
           type: boolean
@@ -29469,6 +29650,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -29561,7 +29745,7 @@ components:
       additionalProperties: false
       description: |
         运营后台看到的订单：行程、乘客、中标租户、渠道、对外价、结算价、加价比例、汇率快照、付款状态。
-      required: [ notes_masked, passenger_anonymized_at, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, dispatch, fulfilment, landing, tenant, channel, quote_id, channel_order_no, product_id, product_version, sell, settlement, markup_bp, fx, fx_buffer_bp, payment_due_at, payment, cancel_policy, cancellation, is_acceptance, version ]
+      required: [ notes_masked, passenger_anonymized_at, id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, dispatch, fulfilment, landing, tenant, channel, quote_id, channel_order_no, product_id, product_version, sell, settlement, markup_bp, fx, fx_buffer_bp, payment_due_at, payment, cancel_policy, cancellation, is_acceptance, version ]
       properties:
         notes_masked:
           type: boolean
@@ -29644,6 +29828,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -31080,8 +31267,8 @@ components:
         - type: "null"
     OrderFileKind:
       type: string
-      enum: [ arrival_screen, signboard, contact_screenshot, receipt ]
-      description: "`arrival_screen` 到达屏（落地时间的证据）；`signboard` 举牌照片（no-show 第 3 项）；`contact_screenshot` 联系客人的截图；`receipt` 票据（停车费、高速费等事后加收的凭证，M3-03）"
+      enum: [ arrival_screen, signboard, contact_screenshot, receipt, guest_receipt ]
+      description: "`arrival_screen` 到达屏（落地时间的证据）；`signboard` 举牌照片（no-show 第 3 项）；`contact_screenshot` 联系客人的截图；`receipt` 票据（停车费、高速费等事后加收的凭证，M3-03）；`guest_receipt` 客人上传的交通费凭证（司机未到，M11-13）"
     OrderFile:
       type: object
       additionalProperties: false
@@ -33412,7 +33599,7 @@ components:
       additionalProperties: false
       description: |
         客人在官网订单页看到的订单：和渠道看到的 `SalesOrder` 字段一样，只是落地信息里没有司机到达屏照片的文件编号（客人用不上，ADR 0032）。
-      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
+      required: [ id, order_no, status, category, city_id, place_id, direction, vehicle_group_id, package_hours, service_time, service_local, timezone, service_date, urgent, passengers, luggage, pickup, dropoff, waypoints, itinerary, trip_mode, addons, driver_language, flight_no, passenger, rider, messaging, notes, free_wait_minutes, flight_kind, free_wait_basis, created_at, confirmed_at, cancelled_at, cancel_reason, quote_id, channel_order_no, price, includes_area_surcharge, distance, pricing_basis, payment_status, payment_due_at, winning_tenant, driver, vehicle, landing, cancel_policy, cancellation, free_cancel_available, changes, extra_charges, version ]
       properties:
         pricing_basis:
           $ref: "#/components/schemas/PricingBasis"
@@ -33500,6 +33687,9 @@ components:
           type: [ array, "null" ]
           items:
             $ref: "#/components/schemas/OrderWaypointWithArrival"
+        trip_mode:
+          description: 行程方式（M9E-05，需求 03 F1）：接送机、点对点为 `transfer`，包车按套餐时长为 `charter_package`，包车按行程计价为 `charter_route`。由品类和有没有按行程计价锁定的 `itinerary` 算出，旧订单也有（新增字段）
+          $ref: "#/components/schemas/TripMode"
         itinerary:
           description: 包车按行程计价（M9W-01，ADR 0088 补充）锁定的全程、总时长、套餐含量和超出量（没有金额）；没按行程计价的单为 null（新增字段）
           oneOf:
@@ -34160,8 +34350,12 @@ components:
     SiteOrderEnvelope:
       type: object
       additionalProperties: false
-      required: [ order, timeline, names, price_breakdown, meeting_guide, return_url ]
+      required: [ order, timeline, names, price_breakdown, meeting_guide, return_url, source ]
       properties:
+        source:
+          type: string
+          enum: [ book, embed ]
+          description: 从哪个入口下的单（M9E-05，需求 03 F2）：官网 `book`、嵌入组件 `embed`（下单时核对过嵌入码和白名单）。只作统计，不作分佣或金额依据（新增字段）
         return_url:
           type: [ string, "null" ]
           description: 从嵌入组件来、下单时核对过白名单的「返回原网站」地址（M9E-02，ADR 0090）；没有为 null
