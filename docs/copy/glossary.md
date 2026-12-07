@@ -23,6 +23,13 @@ M11-04 起客人看到的文案按这张词表翻译（ADR 0113）。词表由�
 | 车型组名「舒适 N 座」 | コンフォート N人乗り | Comfort N Seater | 同上 |
 | 车型组名「商务 N 座」 | ビジネス N人乗り | Business N Seater | 同上 |
 | 车型组名「豪华 N 座」 | ラグジュアリー N人乗り | Luxury N Seater | 同上 |
+| 车型组名「巴士 N 座」 | バス N人乗り | Bus N Seater | 监工 2026-12-08；车型写法的车型组 |
+| 车型组名「经济 / 舒适 MPV N 座」 | エコノミー / コンフォート MPV N人乗り | Economy / Comfort MPV N Seater | 同上 |
+| 车型组名「经济 / 舒适轿车 N 座」 | エコノミー / コンフォート セダン N人乗り | Economy / Comfort Sedan N Seater | 同上 |
+| 车型组名「电动车 N 座」 | EV N人乗り | EV N Seater | 同上 |
+| 车型组名「豪华电动 MPV N 座」 | ラグジュアリー EV MPV N人乗り | Luxury EV MPV N Seater | 同上 |
+| 车型组名「尊享 N 座」 | VIP N人乗り | VIP N Seater | 同上 |
+| 车型组名「SUV N 座」 | SUV N人乗り | SUV N Seater | 同上 |
 | 最多乘客 | 最大乗車人数 | Max passengers | ADR 0068 |
 | 最多行李 | 最大荷物数 | Max luggage | ADR 0068 |
 | 订单 | ご予約 / 予約 | Order | 监工 2026-12-06：用车服务不说「注文」（像网购） |
