@@ -12,7 +12,8 @@ import { type PlatformAction, isTenantRole, tenantRoleCan } from "@nozomi/domain
 import { Link, useLocation } from "react-router";
 import { usePortalSession } from "../auth/PortalSession.tsx";
 import { type Portal, roleName } from "../lib/portal.ts";
-import { ACCOUNT_SECURITY_PATH, TENANT_ACCOUNT_SECURITY_PATH } from "../lib/platform-paths.ts";
+import { ACCOUNT_SECURITY_PATH, ROUTE_TEMPLATES_PAGE_PATH, TENANT_ACCOUNT_SECURITY_PATH } from "../lib/platform-paths.ts";
+import { routeTemplateText } from "../lib/route-template-texts.ts";
 import { platformAccountCan } from "../lib/use-master-access.ts";
 import { ThemeSwitcher } from "../theme/ThemeSwitcher.tsx";
 import { Brand } from "./Brand.tsx";
@@ -64,6 +65,8 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
   if (portal === "platform" && platformCan("channel.read")) entries.push({ to: "/platform/channels", label: "渠道", icon: "link", prefix: true });
   // 嵌入组件（M9E-02，ADR 0090）：嵌入码和合作网站的域名白名单
   if (portal === "platform" && platformCan("embed.read")) entries.push({ to: "/platform/embed-keys", label: "嵌入组件", icon: "link", prefix: true });
+  // 常用线路（M9E-04，ADR 0116）：包车行程模板，地点和停留，不含价格
+  if (portal === "platform" && platformCan("route_template.read")) entries.push({ to: ROUTE_TEMPLATES_PAGE_PATH, label: routeTemplateText("title"), icon: "map", prefix: true });
   if (portal === "platform" && platformCan("approval.read")) entries.push({ to: "/platform/approvals", label: "待审核", icon: "check-circle", prefix: true });
   if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/orders", label: "订单", icon: "package", prefix: true });
   // 订单中心（M4-03）：异常队列和看订单是同一个操作；工单单独一格（`ticket.read`）
