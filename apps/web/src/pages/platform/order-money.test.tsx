@@ -24,7 +24,9 @@ const CHANGE_ID = "c2c2c2c2-cccc-4ccc-8ccc-cccccccccccc";
 const REFUND_ID = "f9f9f9f9-ffff-4fff-8fff-ffffffffffff";
 const FILE_ID = "fafafafa-ffff-4fff-8fff-ffffffffffff";
 
-const policy = { version: 0, effective_at: null, rules: DEFAULT_CANCELLATION_POLICY.map((rule) => ({ category: rule.category, level: rule.level, tiers: rule.tiers.map((tier) => ({ min_hours_before: tier.minHoursBefore, fee_bp: tier.feeBp })) })) };
+/** 三档、按车型分组的政策（2026-12-07 以前的默认，运营仍可配成这样）：页面的分组、多档编辑用它测 */
+const threeTiers = (free: number, half: number) => [{ min_hours_before: free, fee_bp: 0 }, { min_hours_before: half, fee_bp: 5000 }, { min_hours_before: 0, fee_bp: 10000 }];
+const policy = { version: 0, effective_at: null, rules: DEFAULT_CANCELLATION_POLICY.map((rule) => ({ category: rule.category, level: rule.level, tiers: rule.category !== "charter" && (rule.level === "economy" || rule.level === "comfort") ? threeTiers(24, 6) : threeTiers(48, 24) })) };
 const businessTiers = [{ min_hours_before: 48, fee_bp: 0 }, { min_hours_before: 24, fee_bp: 5000 }, { min_hours_before: 0, fee_bp: 10000 }];
 const money = (amount: string) => ({ amount, currency: "JPY" });
 
@@ -144,7 +146,7 @@ test("取消政策：任何能看订单的角色都能看（15 条阶梯按品�
   assert.match(transfer.textContent ?? "", /经济：用车前 ≥ 24 小时 免费；6–24 小时 扣 50%；< 6 小时 扣 100%/);
   assert.match(transfer.textContent ?? "", /商务：用车前 ≥ 48 小时 免费；24–48 小时 扣 50%；< 24 小时 扣 100%/);
   assert.match(screen.getByRole("region", { name: "包车" }).textContent ?? "", /中巴（10 座及以上）：用车前 ≥ 48 小时 免费/);
-  assert.ok(screen.getByText(/现在用的是需求里的默认政策/));
+  assert.ok(screen.getByText(/现在用的是默认政策/));
   await user().click(screen.getByRole("button", { name: "修改政策" }));
   const firstFee = screen.getAllByLabelText("第 2 档：扣对外价（%）")[0] as HTMLInputElement;
   fireEvent.change(firstFee, { target: { value: "120" } });

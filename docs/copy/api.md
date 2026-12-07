@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1468 条：写死 1447 条，已走 key 21 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1469 条：写死 1447 条，已走 key 22 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -56,6 +56,7 @@
 - [银行转账文件的流程（bank-files.ts）](#银行转账文件的流程bank-filests)（22 条）
 - [供应商应付账单与付款批次的业务流程（billing.ts）](#供应商应付账单与付款批次的业务流程billingts)（19 条）
 - [预订草稿（booking-drafts.ts）](#预订草稿booking-draftsts)（1 条）
+- [按业主决定写入平台取消政策（cancellation-policy-import.ts）](#按业主决定写入平台取消政策cancellation-policy-importts)（1 条）
 - [平台统一取消政策（cancellation-policy.ts）](#平台统一取消政策cancellation-policyts)（14 条）
 - [取消（cancellations.ts）](#取消cancellationsts)（10 条）
 - [渠道的 API 客户端与密钥（channel-clients.ts）](#渠道的-api-客户端与密钥channel-clientsts)（4 条）
@@ -879,6 +880,14 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `booking-drafts.bad77951` | 写死 | 链接已过期，请重新填写 | 错误提示 | [booking-drafts.ts:32](../../apps/api/src/services/booking-drafts.ts#L32) |
+
+## 按业主决定写入平台取消政策（cancellation-policy-import.ts）
+
+文件：`apps/api/src/services/cancellation-policy-import.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `cancellation-policy-import.decisionNote` | 已走 key | 业主 2026-12-07 决定：全部品类、全部车型用车前 12 小时以上取消免费，12 小时内取消收 100%（ADR 0114，经主数据导入工作流写入） | 说明 | [cancellation-policy-import.ts:18](../../apps/api/src/services/cancellation-policy-import.ts#L18) |
 
 ## 平台统一取消政策（cancellation-policy.ts）
 
