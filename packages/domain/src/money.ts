@@ -140,3 +140,17 @@ export function ceilFractionToUnit(numerator: bigint, denominator: bigint, unitM
   const units = (numerator + unit - 1n) / unit;
   return safeMinor(units * BigInt(unitMinor));
 }
+
+/**
+ * 一笔钱按汇率换成另一种币种，**向上**取整到对方的最小单位（「至少等值」的换算：每笔最低 ¥500、司机未到的固定补偿 US$70，保证客人拿到的不少于）。全程整数运算。
+ * `rate` 是「1 个 from 主单位 = numerator / denominator 个 to 主单位」（fx.ts / quote.ts 把汇率的十进制字符串精确转成的分数）。
+ * 同一币种原样返回；0 返回 0；负数、汇率不是正数时抛 RangeError。
+ */
+export function convertMinorCeil(minor: number, from: CurrencyCode, to: CurrencyCode, rate: { numerator: bigint; denominator: bigint }): number {
+  assertMinor(minor);
+  if (minor < 0) throw new RangeError(`向上换算只用于非负的金额：${minor}`);
+  if (from === to || minor === 0) return minor;
+  if (rate.numerator <= 0n || rate.denominator <= 0n) throw new RangeError("汇率必须是正数");
+  // from 最小单位 → ÷ 10^from 小数位 = 主单位 → × 汇率 = to 主单位 → × 10^to 小数位 = to 最小单位
+  return ceilFractionToUnit(BigInt(minor) * rate.numerator * 10n ** BigInt(minorDigits(to)), rate.denominator * 10n ** BigInt(minorDigits(from)), 1);
+}

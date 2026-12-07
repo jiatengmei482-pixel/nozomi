@@ -20,6 +20,7 @@ import {
   COMPENSATION_SCENARIO_RULES,
   type CompensationAmounts,
   type CurrencyCode,
+  type FxQuote,
   EXCEPTION_HANDLING,
   EXCEPTION_STATUSES,
   EXCEPTION_TYPES,
@@ -320,6 +321,9 @@ function compensationJson(c: TicketCompensation): Json {
     minimum_fx: c.minimumFx,
     topped_up: c.toppedUp,
     compensation: money(c.compensationMinor, c.currency),
+    fixed_compensation: money(c.fixedMinor, c.currency),
+    fixed_compensation_usd: money(c.fixedUsdMinor, "USD"),
+    fixed_fx: c.fixedFx,
     reimbursement_claimed: money(c.reimbursementClaimedMinor, c.currency),
     reimbursement_cap: money(c.reimbursementCapMinor, c.currency),
     reimbursement: money(c.reimbursementMinor, c.currency),
@@ -335,8 +339,8 @@ function compensationJson(c: TicketCompensation): Json {
   };
 }
 
-/** 试算的结果（还没判定）。 */
-function amountsJson(amounts: CompensationAmounts, willCancel: boolean): Json {
+/** 试算的结果（还没判定）。司机未到另有固定补偿：赔付表里的美元金额、换成客人币种的金额和用的汇率（M11-13）。 */
+function amountsJson(amounts: CompensationAmounts, willCancel: boolean, fixed: { usdMinor: number; fx: FxQuote | null }): Json {
   const c = amounts.customer;
   const t = amounts.tenant;
   return {
@@ -351,6 +355,9 @@ function amountsJson(amounts: CompensationAmounts, willCancel: boolean): Json {
       minimum: money(c.minimumMinor, c.currency),
       topped_up: c.toppedUp,
       compensation: money(c.compensationMinor, c.currency),
+      fixed_compensation: money(c.fixedCompensationMinor, c.currency),
+      fixed_compensation_usd: money(fixed.usdMinor, "USD"),
+      fixed_fx: fixed.fx === null ? null : { from: fixed.fx.from, to: fixed.fx.to, rate: fixed.fx.rate, as_of: fixed.fx.asOf },
       reimbursement_cap: money(c.reimbursementCapMinor, c.currency),
       reimbursement: money(c.reimbursementMinor, c.currency),
       refund: money(c.refundMinor, c.currency),
@@ -359,6 +366,7 @@ function amountsJson(amounts: CompensationAmounts, willCancel: boolean): Json {
     tenant: {
       ratio_amount: money(t.ratioMinor, t.currency),
       downgrade_difference: money(t.downgradeDifferenceMinor, t.currency),
+      fixed_compensation: money(t.fixedCompensationMinor, t.currency),
       reimbursement: money(t.reimbursementMinor, t.currency),
       total: money(t.totalMinor, t.currency),
     },
@@ -456,6 +464,7 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
         minimum_jpy: table.minimumJpy,
         reimbursement_cap_bp: table.reimbursementCapBp,
         review_at_or_above_sell_bp: table.reviewAtOrAboveSellBp,
+        no_show_fixed_usd_minor: table.noShowFixedUsdMinor,
       },
       cancellation_policy: cancellationPolicyJson(await getCancellationPolicy(ctx, "platform")),
     };
@@ -467,6 +476,8 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
       minimum_jpy: z.number().int(),
       reimbursement_cap_bp: z.number().int(),
       review_at_or_above_sell_bp: z.number().int(),
+      // 司机未到的固定补偿（美元最小单位，M11-13）；不填 = 不改，沿用现在这一版的
+      no_show_fixed_usd_minor: z.number().int().optional(),
       note: z.string().trim().max(500).nullable().default(null),
     })
     .strict();
@@ -477,7 +488,7 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
     const approval = await requestCompensationTableChange(
       ctx,
       principal,
-      { customerBp: input.customer_bp, minimumJpy: input.minimum_jpy, reimbursementCapBp: input.reimbursement_cap_bp, reviewAtOrAboveSellBp: input.review_at_or_above_sell_bp },
+      { customerBp: input.customer_bp, minimumJpy: input.minimum_jpy, reimbursementCapBp: input.reimbursement_cap_bp, reviewAtOrAboveSellBp: input.review_at_or_above_sell_bp, noShowFixedUsdMinor: input.no_show_fixed_usd_minor ?? null },
       input.note,
       request.ip,
     );
@@ -593,7 +604,7 @@ export function registerOrderCenterRoutes(app: FastifyInstance, ctx: AppContext)
     const ticketId = resourceId(request.params, "工单");
     const input = parseInput(compensationSchema, request.body, "body");
     const preview = await previewCompensation(ctx, ticketId, toCompensationRequest(input));
-    return { quote: amountsJson(preview.amounts, preview.willCancel) };
+    return { quote: amountsJson(preview.amounts, preview.willCancel, { usdMinor: preview.fixedUsdMinor, fx: preview.fixedFx }) };
   });
 
   app.post("/platform/v1/tickets/:id/decide", async (request, reply) => {

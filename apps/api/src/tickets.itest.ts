@@ -16,7 +16,7 @@ import { createTestApi } from "./testing/api.ts";
 import { deniedByDatabase } from "./testing/db.ts";
 import { assign, newDriver, newVehicle } from "./testing/dispatch.ts";
 import { type Market, type Staff, addStaff, allKeys, buildMarket, newChannel, ok, salesCredentials } from "./testing/market.ts";
-import { completeOrder, platformLogin, reachFulfilmentWindow, tenantLogin, uploadReceipt } from "./testing/money.ts";
+import { addGuestReceipt, completeOrder, platformLogin, reachFulfilmentWindow, seedCentralRates, tenantLogin, uploadReceipt } from "./testing/money.ts";
 import { assertMatchesOpenApi } from "./testing/openapi.ts";
 import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
@@ -257,7 +257,7 @@ test("达到复核阈值（迟到 30 分钟以上赔 50%）：判定返回 202 �
   assert.deepEqual(await performanceEvents(m.b.tenantId, order.id), ["complaint:major", "failure:major_delay"]);
 });
 
-test("司机未到：客服建「履约失败」工单，判定时按供应商原因取消订单（全额退款），替代交通报销不超过对外价 1.5 倍、由财务另付后登记；供应商承担结算价 100% + 报销", async () => {
+test("司机未到：客服建「履约失败」工单，判定时按供应商原因取消订单（全额退款），替代交通报销不超过对外价 1.5 倍（要有客人的凭证）、另加固定补偿 US$70，都由财务另付后登记；供应商承担结算价 100% + 固定补偿 + 报销", async () => {
   const order = await paidOrder(3 * 24);
   const sell = await sellOf(order.id);
   const created = await platformCall("POST", "/platform/v1/tickets", await cs(), { type: "fulfilment_failure", order_id: order.id, subject: "司机没来", description: "客人等了 30 分钟司机没到，自己打车" }, "/platform/v1/tickets");
@@ -270,18 +270,30 @@ test("司机未到：客服建「履约失败」工单，判定时按供应商�
   const wrong = await api.call("POST", `/platform/v1/tickets/${ticketId}/compensation-quote`, { token: await cs(), body: { scenario: "vehicle_downgrade", liable_party: "tenant" } });
   assert.equal(wrong.body.error.details.issues[0].reason, "DOWNGRADE_DIFFERENCE_REQUIRED");
 
+  // 固定补偿 US$70 按汇率中心的 USD → JPY 汇率换算、向上取整：70 × 155.123 = 10,858.61 → 10,859
+  await seedCentralRates(api, { JPY: "155.123" });
+  const fixedJpy = 10_859;
   const claimed = sell * 2;
-  const decided = await decide(ticketId, { outcome: "upheld", note: "司机未到，客人凭出租车票据报销", compensation: { scenario: "driver_no_show", liable_party: "tenant", reimbursement_amount: claimed } }, await ops());
+  const body = { outcome: "upheld", note: "司机未到，客人凭出租车票据报销", compensation: { scenario: "driver_no_show", liable_party: "tenant", reimbursement_amount: claimed } };
+  // 还没有客人上传的凭证：报销不能批（409 RECEIPT_REQUIRED），什么都不写
+  const noReceipt = await decide(ticketId, body, await ops());
+  assert.deepEqual([noReceipt.status, noReceipt.body.error.code, noReceipt.body.error.details.guest_receipts], [409, "RECEIPT_REQUIRED", 0], noReceipt.text);
+  assert.equal(pay.refundsOf(order.id).length, 0);
+  await addGuestReceipt(api, m.b.tenantId, order.id);
+  const decided = await decide(ticketId, body, await ops());
   assert.equal(decided.status, 202, "报销达到对外价 50%，要复核");
   await ok(api.call("POST", `/platform/v1/approvals/${decided.body.approval.id}/approve`, { token: await platformLogin(api, ops2.email), body: {} }));
   const done = await ok(api.call("GET", `/platform/v1/tickets/${ticketId}`, { token: await cs() }));
   const cap = portionBasisPoints(sell, 15_000);
   assert.equal(done.compensation.order_cancelled, true);
   assert.equal(done.compensation.reimbursement.amount, String(cap));
-  assert.equal(done.compensation.manual_payout.amount, String(cap));
+  assert.equal(done.compensation.fixed_compensation.amount, String(fixedJpy));
+  assert.deepEqual(done.compensation.fixed_compensation_usd, { amount: "70.00", currency: "USD" });
+  assert.deepEqual([done.compensation.fixed_fx.from, done.compensation.fixed_fx.to, done.compensation.fixed_fx.rate], ["USD", "JPY", "155.123"]);
+  assert.equal(done.compensation.manual_payout.amount, String(cap + fixedJpy));
   assert.equal(done.compensation.refund.amount, "0", "全额退款走取消");
   assert.equal(done.compensation.payout_status, "pending");
-  assert.deepEqual(done.deductions.map((d: any) => [d.kind, d.amount.amount]), [["compensation", "19800"], ["reimbursement", String(cap)]]);
+  assert.deepEqual(done.deductions.map((d: any) => [d.kind, d.amount.amount]), [["compensation", String(19_800 + fixedJpy)], ["reimbursement", String(cap)]]);
   const detail = await ok(api.call("GET", `/platform/v1/orders/${order.id}`, { token: await ops() }));
   assert.equal(detail.order.status, "cancelled");
   assert.equal(detail.order.cancel_reason, "SUPPLIER_FAULT");

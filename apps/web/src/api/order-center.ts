@@ -103,6 +103,8 @@ export interface CompensationTableView {
   minimum_jpy: number;
   reimbursement_cap_bp: number;
   review_at_or_above_sell_bp: number;
+  /** 司机未到的固定补偿（美元最小单位，默认 7000 = US$70，M11-13 后端已返回；页面接入前可选） */
+  no_show_fixed_usd_minor?: number;
 }
 
 export interface CompensationTableChange {
@@ -207,6 +209,10 @@ export interface TicketCompensation {
   minimum_fx: Record<string, unknown> | null;
   topped_up: boolean;
   compensation: Money;
+  /** 司机未到的固定补偿（M11-13，后端已返回；页面接入前可选）：客人币种、美元、换算用的汇率 */
+  fixed_compensation?: Money;
+  fixed_compensation_usd?: Money;
+  fixed_fx?: Record<string, unknown> | null;
   reimbursement_claimed: Money;
   reimbursement_cap: Money;
   reimbursement: Money;
@@ -258,8 +264,21 @@ export interface CompensationQuote {
   liable_party: LiableParty;
   table_version: number;
   customer_bp: number;
-  customer: { ratio_amount: Money; downgrade_difference: Money; minimum: Money; topped_up: boolean; compensation: Money; reimbursement_cap: Money; reimbursement: Money; refund: Money; manual_payout: Money };
-  tenant: { ratio_amount: Money; downgrade_difference: Money; reimbursement: Money; total: Money };
+  customer: {
+    ratio_amount: Money;
+    downgrade_difference: Money;
+    minimum: Money;
+    topped_up: boolean;
+    compensation: Money;
+    fixed_compensation?: Money;
+    fixed_compensation_usd?: Money;
+    fixed_fx?: Record<string, unknown> | null;
+    reimbursement_cap: Money;
+    reimbursement: Money;
+    refund: Money;
+    manual_payout: Money;
+  };
+  tenant: { ratio_amount: Money; downgrade_difference: Money; fixed_compensation?: Money; reimbursement: Money; total: Money };
   order_will_be_cancelled: boolean;
   needs_review: boolean;
 }
@@ -401,9 +420,9 @@ export function replyTenantTicket(token: string, id: string, body: string): Prom
 /** 合同测试用：前端读的字段（必须和 openapi.yaml 里这几个结构的字段一模一样）。 */
 export const ORDER_CENTER_SCHEMA_FIELDS = {
   OrderException: ["id", "type", "type_name", "handling", "order", "tenant", "detail", "status", "opened_at", "due_at", "overdue", "assignee", "claimed_at", "close_kind", "closed_at", "closed_by", "resolution", "version"],
-  CompensationTable: ["version", "effective_at", "scenarios", "minimum_jpy", "reimbursement_cap_bp", "review_at_or_above_sell_bp"],
+  CompensationTable: ["version", "effective_at", "scenarios", "minimum_jpy", "reimbursement_cap_bp", "review_at_or_above_sell_bp", "no_show_fixed_usd_minor"],
   CompensationQuote: ["scenario", "scenario_name", "liable_party", "table_version", "customer_bp", "customer", "tenant", "order_will_be_cancelled", "needs_review"],
-  TicketCompensation: ["scenario", "scenario_name", "liable_party", "table_version", "customer_bp", "sell", "ratio_amount", "downgrade_difference", "minimum", "minimum_fx", "topped_up", "compensation", "reimbursement_claimed", "reimbursement_cap", "reimbursement", "refund", "manual_payout", "order_cancelled", "payout_status", "payout_reference", "paid_at", "paid_by", "tenant_total", "created_at"],
+  TicketCompensation: ["scenario", "scenario_name", "liable_party", "table_version", "customer_bp", "sell", "ratio_amount", "downgrade_difference", "minimum", "minimum_fx", "topped_up", "compensation", "fixed_compensation", "fixed_compensation_usd", "fixed_fx", "reimbursement_claimed", "reimbursement_cap", "reimbursement", "refund", "manual_payout", "order_cancelled", "payout_status", "payout_reference", "paid_at", "paid_by", "tenant_total", "created_at"],
   PlatformTicket: ["id", "ticket_no", "type", "source", "created_by_type", "created_by", "order", "tenant", "parent_ticket_id", "priority", "subject", "description", "language", "status", "assignee_id", "assigned_at", "first_response_due_at", "first_responded_at", "resolution_due_at", "overdue", "tenant_reply_requested_at", "tenant_reply_due_at", "tenant_replied_at", "outcome", "liable_party", "decision_note", "decided_at", "decided_by", "approval_id", "appeal_until", "closed_at", "closed_by", "close_note", "version", "created_at", "updated_at"],
   TenantTicket: ["id", "ticket_no", "type", "source", "order", "parent_ticket_id", "priority", "subject", "description", "status", "tenant_reply_requested_at", "tenant_reply_due_at", "tenant_replied_at", "outcome", "liable_party", "decision_note", "decided_at", "appeal_until", "closed_at", "created_at", "updated_at"],
   TicketMessage: ["id", "author_type", "author_id", "body", "file_ids", "created_at"],
