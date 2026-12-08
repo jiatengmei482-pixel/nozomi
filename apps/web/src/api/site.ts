@@ -5,7 +5,7 @@
  */
 import type { ExtraChargeStatus, ExtraChargeType, FlightKind, LocalizedText, MessagingApp, OrderChangeStatus, OrderStatus, PricingBasis, SampleModel } from "@nozomi/domain";
 import type { GuestLang } from "@nozomi/domain/guest-ui-language";
-import { apiRequest, apiStatus } from "./client.ts";
+import { apiRequest, apiUpload, apiStatus } from "./client.ts";
 import type { FreeWaitBasis } from "./dispatch.ts";
 import type { MapTiles } from "./areas.ts";
 import type { CancelTier, OrderCancelPolicy } from "./order-money.ts";
@@ -518,6 +518,34 @@ export interface BookingDraft {
   lang: "zh" | "ja" | "en";
 }
 
+/** 常用线路的名称、简介（M9E-04，ADR 0116）：中文必有，日文、英文可能没有（页面按界面语言取，没有用中文） */
+export interface SiteRouteTemplateText {
+  zh: string;
+  ja?: string;
+  en?: string;
+}
+
+/**
+ * 常用线路（M9E-04，ADR 0116）：运营配好的包车行程——上车点、经停点和停留、下车点、建议出发时间。**没有价格**：
+ * 客人选了以后照常询价，价格和手填同样的地点、停留一样（R21）。
+ */
+export interface SiteRouteTemplate {
+  /** 写在链接 `/book?route=<代码>` 里 */
+  code: string;
+  name: SiteRouteTemplateText;
+  summary: SiteRouteTemplateText | null;
+  city_id: string;
+  pickup: BookingDraftPoint;
+  waypoints: (BookingDraftPoint & { stay_minutes: number })[];
+  dropoff: BookingDraftPoint;
+  /** 建议出发时间，当地 `HH:MM`；没有为 null */
+  suggested_start: string | null;
+}
+
+export const SITE_ROUTE_TEMPLATES_PATH = `${SITE_BASE}/route-templates`;
+/** 契约测试用：线路名称、简介能有的语言 */
+export const SITE_ROUTE_TEMPLATE_TEXT_LANGS: readonly (keyof SiteRouteTemplateText)[] = ["zh", "ja", "en"];
+
 /** 契约测试用：这些类型的字段要和 openapi.yaml 里的定义完全一致。 */
 export const SITE_SCHEMA_FIELDS = {
   BookingDraft: ["v", "tab", "service_local", "pickup", "dropoff", "waypoints", "package_hours", "passengers", "luggage", "lang"],
@@ -533,6 +561,9 @@ export const SITE_SCHEMA_FIELDS = {
   SiteOrderLink: ["token", "expires_at"],
   SiteOrderEnvelope: ["return_url", "source", "order", "timeline", "names", "price_breakdown", "meeting_guide"],
   SiteOrderNames: ["city", "place", "vehicle_group"],
+  SiteRouteTemplate: ["code", "name", "summary", "city_id", "pickup", "waypoints", "dropoff", "suggested_start"] satisfies readonly (keyof SiteRouteTemplate)[],
+  RouteTemplatePoint: ["name", "lat", "lng"] satisfies readonly (keyof BookingDraftPoint)[],
+  RouteTemplateWaypoint: ["name", "lat", "lng", "stay_minutes"] satisfies readonly (keyof SiteRouteTemplate["waypoints"][number])[],
 } as const;
 
 /** 契约测试用：订单页的车型组（`SiteOrderNames.vehicle_group`）的字段。 */
@@ -686,6 +717,16 @@ export interface SiteReverseResult {
  */
 export function getSitePlaceByCode(code: string): Promise<SitePlace> {
   return apiRequest("GET", `${SITE_BASE}/places/by-code?code=${encodeURIComponent(code)}`);
+}
+
+/** 这个城市已发布的常用线路（M9E-04）：按排序号排；没有时是空列表 */
+export function listSiteRouteTemplates(cityId: string): Promise<{ items: SiteRouteTemplate[] }> {
+  return apiRequest("GET", `${SITE_ROUTE_TEMPLATES_PATH}?city_id=${encodeURIComponent(cityId)}`);
+}
+
+/** 按代码打开一条常用线路（链接 `?route=`）：已发布 200；已下线 410 `ROUTE_TEMPLATE_ARCHIVED`；草稿、不存在 404 */
+export function getSiteRouteTemplate(code: string): Promise<SiteRouteTemplate> {
+  return apiRequest("GET", `${SITE_ROUTE_TEMPLATES_PATH}/${encodeURIComponent(code)}`);
 }
 
 /** 读嵌入组件建的预订草稿（M9E-01，ADR 0090）：过期、不存在都是 404 `BOOKING_DRAFT_NOT_FOUND`。 */
@@ -843,6 +884,21 @@ export function listSiteTickets(token: string): Promise<{ items: SiteTicket[] }>
 
 export function createSiteTicket(token: string, body: { type: SiteTicketType; subject: string; description: string; language: string | null }): Promise<{ ticket: SiteTicket }> {
   return apiRequest("POST", `${SITE_BASE}/order/tickets`, { ...guest(token), body });
+}
+
+/** 客人报告「司机没有到」（M11-13）：第一次报告时另给运营建一张客人的工单（`ticket`），重复报告 `first_report` 为 false、`ticket` 为 null。 */
+export function reportSiteDriverMissing(token: string): Promise<{ first_report: boolean; ticket: SiteTicket | null }> {
+  return apiRequest("POST", `${SITE_BASE}/order/driver-missing`, guest(token));
+}
+
+/** 客人上传交通费凭证照片（原始字节，JPEG / PNG / WebP / HEIC，最大 5 MB）。 */
+export function uploadSiteReceipt(token: string, file: Blob): Promise<{ file: { id: string; kind: string; content_type: string; byte_size: number; uploaded_at: string } }> {
+  return apiUpload(`${SITE_BASE}/order/files`, file, { token, headers: { "content-type": file.type } });
+}
+
+/** 客人在自己提的工单里补充说明，可引用自己上传的凭证；返回这一单的工单列表。 */
+export function addSiteTicketMessage(token: string, ticketId: string, body: { body: string; file_ids: string[] }): Promise<{ items: SiteTicket[] }> {
+  return apiRequest("POST", `${SITE_BASE}/order/tickets/${encodeURIComponent(ticketId)}/messages`, { ...guest(token), body });
 }
 
 // ───────────── 路线小地图（M8-10）：后端代调谷歌静态地图，浏览器不放谷歌密钥 ─────────────

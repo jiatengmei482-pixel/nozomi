@@ -87,6 +87,7 @@ export const PAGE_ENTRIES: Readonly<Record<string, PageEntry>> = {
   "pages/platform/ManualQuotePages.tsx": { area: "platform", page: "人工报价" },
   "pages/platform/SiteSettingsPage.tsx": { area: "platform", page: "官网设置" },
   "pages/platform/EmbedKeysPage.tsx": { area: "platform", page: "嵌入组件" },
+  "pages/platform/RouteTemplatePages.tsx": { area: "platform", page: "常用线路（列表、新建、详情）" },
   "pages/platform/CompensationTablePage.tsx": { area: "platform", page: "赔付表" },
   "pages/platform/FinancePages.tsx": { area: "platform", page: "财务结算（账单、付款批次）" },
   "pages/platform/BankFilePages.tsx": { area: "platform", page: "收款账户审核和银行文件" },

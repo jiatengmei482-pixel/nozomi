@@ -49,3 +49,10 @@ export function platformProductListPath(filter: { tenant?: string; status?: stri
   const search = params.toString();
   return search === "" ? PLATFORM_PRODUCT_LIST_PATH : `${PLATFORM_PRODUCT_LIST_PATH}?${search}`;
 }
+
+/** 常用线路（M9E-04，ADR 0116）：列表、新建、详情（修改、发布、下线都在详情里） */
+export const ROUTE_TEMPLATES_PAGE_PATH = "/platform/route-templates";
+export const ROUTE_TEMPLATE_NEW_PATH = `${ROUTE_TEMPLATES_PAGE_PATH}/new`;
+export function routeTemplatePath(id: string): string {
+  return `${ROUTE_TEMPLATES_PAGE_PATH}/${encodeURIComponent(id)}`;
+}

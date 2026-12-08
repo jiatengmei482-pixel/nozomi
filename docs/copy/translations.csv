@@ -500,6 +500,19 @@ itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longDistance,您的
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByTime,耗时最长的一段：{from} → {to}，行驶约 {duration}。,最も時間がかかる区間：{from} → {to}、走行 約 {duration}。,"Longest leg by time: {from} → {to}, about {duration} of driving."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,longestByDistance,距离最长的一段：{from} → {to}，约 {km} 公里。,最も距離が長い区間：{from} → {to}、約 {km} km。,"Longest leg by distance: {from} → {to}, about {km} km."
 itineraryDisplay,apps/web/src/lib/itinerary-display-texts.ts,waypointLimit,最多 {max} 个经停点，更多请联系客服定制。,経由地は最大 {max} か所です。それ以上はカスタマーサポートにご相談ください。,"Up to {max} stops. For more, contact customer support for a custom trip."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,title,常用线路,定番ルート,Popular routes
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,intro,选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。,ルートを選ぶと、乗車場所、経由地と滞在時間、降車場所が入力されます。入力後もすべて変更できます。料金は乗降場所と経由地から通常どおり計算します。,"Choose a route to fill in the pickup location, stops with stay times, and drop-off location. You can change everything afterwards; the price is calculated from the locations as usual."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,noStops,不经停,経由地なし,No stops
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,oneStop,1 个经停点,経由地 1 か所,1 stop
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,stops,{count} 个经停点,経由地 {count} か所,{count} stops
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,totalStay,共停留 {stay},合計滞在 {stay},{stay} total stay
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,suggestedStart,建议 {time} 出发,おすすめ出発時刻 {time},Suggested start {time}
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,use,用这条线路,このルートを使う,Use this route
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,useLabel,用这条线路：{name},このルートを使う：{name},Use this route: {name}
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,applied,已按「{name}」填好行程，可以继续修改，价格照常计算。,「{name}」の行程を入力しました。引き続き変更でき、料金は通常どおり計算します。,We've filled in the itinerary for “{name}”. You can still change it; the price is calculated as usual.
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,archived,这条线路已下线。请选其他线路，或自己填写行程。,このルートは提供を終了しました。他のルートを選ぶか、行程をご自身で入力してください。,This route is no longer available. Choose another route or enter your itinerary yourself.
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,notFound,没有找到这条线路，请检查链接是否完整；也可以选其他线路，或自己填写行程。,このルートが見つかりません。リンクが正しいかご確認いただくか、他のルートを選ぶか、行程をご自身で入力してください。,"We couldn't find this route. Check that the link is complete, or choose another route or enter your itinerary yourself."
+routeTemplateBook,apps/web/src/lib/route-template-book-texts.ts,failed,线路暂时没有读出来，请稍后刷新页面重试；也可以自己填写行程。,ルートを読み込めませんでした。しばらくしてからページを再読み込みするか、行程をご自身で入力してください。,"We couldn't load the route. Refresh the page in a moment, or enter your itinerary yourself."
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,charter.scenario.airportStart,{airport}接机 + {hours} 小时包车,{airport}お迎え + {hours} 時間貸切,{airport} pickup + {hours}-hour charter
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,charter.scenario.airportEnd,{hours} 小时包车 + {airport}送机,{hours} 時間貸切 + {airport}お送り,{hours}-hour charter + {airport} drop-off
 charterAirport,apps/web/src/lib/charter-airport-copy.ts,book.charter.quickAirportStart,机场接机开始,空港お迎えから開始,Start with airport pickup
@@ -986,6 +999,25 @@ feedback,apps/web/src/pages/book/feedback-texts.ts,open,提交投诉或反馈,�
 feedback,apps/web/src/pages/book/feedback-texts.ts,submitted,已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}）,送信しました。通常 2 時間以内（ご利用当日は 15 分以内）に回答し、3 営業日以内に対応を完了します。回答はこちらに表示されますので、後ほどこのページをご確認ください。（受付番号 {ticketNo}）,"Submitted. We usually reply within 2 hours (within 15 minutes on the day of your ride) and resolve it within 3 business days. Our reply will appear here, so please check back on this page later. (Ref. {ticketNo})"
 feedback,apps/web/src/pages/book/feedback-texts.ts,windowClosed,已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。,苦情の受付期限を過ぎています。苦情はサービス終了後 14 日以内に受け付けています。ほかにお困りのことがあれば、カスタマーサポートにご連絡ください。,"The complaint period has ended: complaints can be made within 14 days after the service. If you still need help, please contact customer support."
 feedback,apps/web/src/pages/book/feedback-texts.ts,limitReached,这张订单的反馈次数已达上限，请直接联系客服。,このご予約のお問い合わせ回数が上限に達しました。カスタマーサポートに直接ご連絡ください。,This order has reached its feedback limit. Please contact customer support directly.
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingTitle,司机没有到？,ドライバーが来ない場合,Driver didn't show up?
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingIntro,到了用车时间还没见到司机，请点下面的按钮告诉我们，客服会马上联系司机和服务方。如果您只能自己另找交通，请保留收据，并在下面的反馈里上传：司机未到时全额退款，另找交通的费用由我们负担，另外补偿 US$70。,ご利用時間になってもドライバーが見当たらない場合は、下のボタンでお知らせください。カスタマーサポートがすぐにドライバーと運行会社に連絡します。ほかの交通手段をご利用になった場合は、領収書を保管し、下のお問い合わせからアップロードしてください。ドライバーが予定どおり到着しなかった場合は、全額を返金し、ほかの交通手段の費用を負担するとともに、別途 US$70 を補償します。,"If it's past your pickup time and you can't find your driver, tap the button below and our support team will contact the driver and the service provider right away. If you had to take other transport, keep the receipt and upload it in your feedback below: if the driver doesn't arrive as agreed, we'll refund you in full, cover your other transport and pay you an extra US$70 in compensation."
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingButton,司机没有到,ドライバーが来ない,My driver didn't show up
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingSending,正在通知客服,カスタマーサポートに連絡中,Notifying support
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingDone,已通知客服，我们会马上联系司机。如果另找了交通，请在下面这条反馈里补充说明并上传收据。,カスタマーサポートに連絡しました。すぐにドライバーに確認します。ほかの交通手段をご利用になった場合は、下のお問い合わせで詳細を追記し、領収書をアップロードしてください。,"We've notified our support team and will contact the driver right away. If you took other transport, add the details and upload your receipt in the feedback below."
+feedback,apps/web/src/pages/book/feedback-texts.ts,driverMissingAgain,已经通知过客服了，我们正在处理。,すでにカスタマーサポートに連絡済みです。対応中です。,Our support team has already been notified and is working on it.
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpOpen,补充说明或上传收据,追記・領収書のアップロード,Add details or upload a receipt
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpLabel,补充说明,追記,Additional details
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpHint,例如另找交通花了多少钱、从哪里到哪里。,例：ほかの交通手段にかかった金額、どこからどこまで利用したか,"For example, how much the other transport cost and where you went."
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpRequired,请写补充说明,追記する内容を入力してください,Enter the details
+feedback,apps/web/src/pages/book/feedback-texts.ts,filesLabel,收据照片（可选，最多 5 张）,領収書の写真（任意、5 枚まで）,"Receipt photos (optional, up to 5)"
+feedback,apps/web/src/pages/book/feedback-texts.ts,filesHint,JPEG、PNG、WebP 或 HEIC，每张不超过 5 MB。,JPEG、PNG、WebP、HEIC 形式、1 枚 5 MB まで,"JPEG, PNG, WebP or HEIC, up to 5 MB each."
+feedback,apps/web/src/pages/book/feedback-texts.ts,fileTooLarge,「{name}」超过 5 MB，请换一张。,「{name}」は 5 MB を超えています。別の写真を選んでください。,“{name}” is larger than 5 MB. Please choose another photo.
+feedback,apps/web/src/pages/book/feedback-texts.ts,fileNotImage,「{name}」不是照片，请上传 JPEG、PNG、WebP 或 HEIC。,「{name}」は写真ではありません。JPEG、PNG、WebP、HEIC 形式の写真を選んでください。,"“{name}” isn't a photo. Please choose a JPEG, PNG, WebP or HEIC file."
+feedback,apps/web/src/pages/book/feedback-texts.ts,tooManyFiles,最多上传 5 张照片。,写真は 5 枚までアップロードできます。,You can upload up to 5 photos.
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSubmit,发送,送信する,Send
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSending,正在发送,送信中,Sending
+feedback,apps/web/src/pages/book/feedback-texts.ts,followUpSent,已发送，客服会在这里答复。,送信しました。回答はこちらに表示されます。,Sent. Our reply will appear here.
+feedback,apps/web/src/pages/book/feedback-texts.ts,removeFile,移除「{name}」,「{name}」を削除,Remove “{name}”
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,loading,正在加载,読み込み中,Loading
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedTitle,内容加载失败,内容を読み込めませんでした,Couldn't load this page
 legalPage,apps/web/src/pages/legal/legal-page-texts.ts,failedBody,请检查网络后点「重新加载」。,通信環境をご確認のうえ、「再読み込み」を押してください。,"Check your connection, then tap “Reload”."

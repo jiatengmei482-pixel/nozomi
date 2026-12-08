@@ -91,6 +91,8 @@ export const PLATFORM_ACTIONS = [
   "site_settings.manage",
   "embed.read",
   "embed.manage",
+  "route_template.read",
+  "route_template.manage",
 ] as const;
 
 export type PlatformAction = (typeof PLATFORM_ACTIONS)[number];
@@ -192,6 +194,8 @@ export type TenantAction = (typeof TENANT_ACTIONS)[number];
  * 改（`site_settings.manage`）只归超级管理员——号码填错或被换掉，客人就会把行程发给别人（和第三方密钥同一种风险，自建角色也勾不了）。
  * 嵌入组件（M9E-02，ADR 0090）：嵌入码和域名白名单——看（`embed.read`）给运营、渠道经理、只读；新建、改白名单、停用（`embed.manage`）给运营、渠道经理
  * （合作网站是渠道经理谈的，上线和下线由运营处理）。嵌入码是公开标识，不涉及金额和个人信息。
+ * 常用线路（M9E-04）：包车行程的模板（地点和停留，不含价格）——新增、编辑、发布、下线（`route_template.manage`）给运营；
+ * 看（`route_template.read`）给运营、客服（客人问到某条线路时要查得到）、只读。不按城市范围限定（全平台一份，和嵌入码一样）。
  */
 const PLATFORM_PERMISSIONS: Readonly<Record<PlatformRole, readonly PlatformAction[]>> = {
   super_admin: PLATFORM_ACTIONS,
@@ -201,15 +205,16 @@ const PLATFORM_PERMISSIONS: Readonly<Record<PlatformRole, readonly PlatformActio
     "rescue.manage", "rescue.review",
     "exception.manage", "ticket.read", "ticket.manage", "ticket.review", "compensation_table.manage", "compensation_table.review", "notification.read", "notification.retry",
     "manual_quote.read", "manual_quote.manage", "site_settings.read", "embed.read", "embed.manage",
+    "route_template.read", "route_template.manage",
   ],
   tenant_onboarding: ["tenant.read", "tenant.create", "tenant.edit", "tenant.change_status", "tenant.review", "tenant.approve", "master_data.read", "quote.preview", "demand.read", "product.read", "channel.read", "approval.read"],
   channel_manager: ["tenant.read", "master_data.read", "quote.preview", "demand.read", "product.read", "channel.read", "channel.manage", "channel.review", "approval.read", "embed.read", "embed.manage"],
-  customer_service: ["master_data.read", "quote.preview", "product.read", "channel.read", "approval.read", "order.read", "order.resend", "order.manage", "order.view_link_resend", "rescue.manage", "exception.manage", "ticket.read", "ticket.manage", "notification.read", "notification.retry", "manual_quote.read", "manual_quote.manage", "site_settings.read"],
+  customer_service: ["master_data.read", "quote.preview", "product.read", "channel.read", "approval.read", "order.read", "order.resend", "order.manage", "order.view_link_resend", "rescue.manage", "exception.manage", "ticket.read", "ticket.manage", "notification.read", "notification.retry", "manual_quote.read", "manual_quote.manage", "site_settings.read", "route_template.read"],
   finance: ["master_data.read", "channel.read", "approval.read", "order.read", "order.proxy_review", "payment.manage", "cancellation_policy.review", "exception.manage", "ticket.read", "compensation_table.review", "statement.read", "statement.manage", "statement.review"],
   risk: ["master_data.read", "product.read", "channel.read", "approval.read", "order.read", "ticket.read"],
   master_data: ["master_data.read", "master_data.manage", "fx.manage", "fx.review", "approval.read"],
   tech: ["integration.read", "master_data.read", "channel.read", "approval.read"],
-  readonly: ["tenant.read", "master_data.read", "product.read", "channel.read", "approval.read", "order.read", "ticket.read", "statement.read", "embed.read"],
+  readonly: ["tenant.read", "master_data.read", "product.read", "channel.read", "approval.read", "order.read", "ticket.read", "statement.read", "embed.read", "route_template.read"],
 };
 
 /**
@@ -335,6 +340,9 @@ export interface PlatformMenu {
   operations: Partial<Readonly<Record<MenuOperation, readonly PlatformAction[]>>>;
 }
 
+/** 「常用线路」菜单的名称（M9E-04；文案走 key） */
+const ROUTE_TEMPLATE_MENU_TEXTS = { name: "常用线路" } as const;
+
 export const PLATFORM_MENUS = [
   // 入驻（M4-01）：资质审核、合同上传和发起合同版本（`tenant.review`）算编辑；人工暂停、清退、合同版本的复核（`tenant.approve`）算审核
   // 改名称和企业信息（M4-34）：`tenant.edit` 算编辑；供应商改名称、法定名称、登记号的申请的复核也是 `tenant.approve`
@@ -346,6 +354,8 @@ export const PLATFORM_MENUS = [
   { key: "channels", name: "渠道", operations: { view: ["channel.read"], edit: ["channel.manage"], review: ["channel.review"] } },
   // 嵌入组件（M9E-02，ADR 0090）：单独一格，不并进「渠道」——已有的自建角色不会因此多出改白名单的权限
   { key: "embed_keys", name: "嵌入组件", operations: { view: ["embed.read"], edit: ["embed.manage"] } },
+  // 常用线路（M9E-04）：单独一格——已有的自建角色不会因此多出改线路的权限
+  { key: "route_templates", name: ROUTE_TEMPLATE_MENU_TEXTS.name, operations: { view: ["route_template.read"], edit: ["route_template.manage"] } },
   // 订单中心（M3-02、M3-03）：手动重推、代客人取消、改单、审核事后加收、发起免收取消费算编辑；
   // 重试失败的退款和扣款、审核「多退给客人」的代取消（`payment.manage`，需求「人工退款超过阈值」的复核）算审核
   { key: "orders", name: "订单", operations: { view: ["order.read"], edit: ["order.resend", "order.manage"], review: ["payment.manage"] } },

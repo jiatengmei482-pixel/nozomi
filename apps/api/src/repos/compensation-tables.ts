@@ -19,6 +19,8 @@ export interface CompensationRulesJson {
   minimum_jpy: number;
   reimbursement_cap_bp: number;
   review_at_or_above_sell_bp: number;
+  /** 司机未到的固定补偿（美元最小单位，M11-13）。M11-13 之前存的版本没有这一项，按默认表（US$70）读 */
+  no_show_fixed_usd_minor?: number;
 }
 
 export function rulesJson(table: Omit<CompensationTable, "version">): CompensationRulesJson {
@@ -27,11 +29,19 @@ export function rulesJson(table: Omit<CompensationTable, "version">): Compensati
     minimum_jpy: table.minimumJpy,
     reimbursement_cap_bp: table.reimbursementCapBp,
     review_at_or_above_sell_bp: table.reviewAtOrAboveSellBp,
+    no_show_fixed_usd_minor: table.noShowFixedUsdMinor,
   };
 }
 
 export function rulesFromJson(version: number, rules: CompensationRulesJson): CompensationTable {
-  return { version, customerBp: { ...rules.customer_bp }, minimumJpy: rules.minimum_jpy, reimbursementCapBp: rules.reimbursement_cap_bp, reviewAtOrAboveSellBp: rules.review_at_or_above_sell_bp };
+  return {
+    version,
+    customerBp: { ...rules.customer_bp },
+    minimumJpy: rules.minimum_jpy,
+    reimbursementCapBp: rules.reimbursement_cap_bp,
+    reviewAtOrAboveSellBp: rules.review_at_or_above_sell_bp,
+    noShowFixedUsdMinor: rules.no_show_fixed_usd_minor ?? DEFAULT_COMPENSATION_TABLE.noShowFixedUsdMinor,
+  };
 }
 
 export async function currentCompensationTable(db: Db): Promise<StoredCompensationTable> {

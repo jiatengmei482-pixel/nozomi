@@ -16,7 +16,7 @@ import { addTenantUser, createTestApi } from "./testing/api.ts";
 import { deniedByDatabase } from "./testing/db.ts";
 import { assign, newDriver, newVehicle } from "./testing/dispatch.ts";
 import { type Market, type Staff, addStaff, allKeys, buildMarket, newChannel, ok, salesCredentials } from "./testing/market.ts";
-import { completeOrder, platformLogin, reachFulfilmentWindow, tenantLogin } from "./testing/money.ts";
+import { addGuestReceipt, completeOrder, platformLogin, reachFulfilmentWindow, seedCentralRates, tenantLogin } from "./testing/money.ts";
 import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
 import { type SiteApi, siteApi } from "./testing/site.ts";
@@ -235,11 +235,15 @@ test("赔付按统一表计算（复核路径）：迟到 30 分钟以上，试�
   assert.deepEqual(await deductionsOf(ticket.id), [["compensation", want.tenantTotal, "pending"]]);
 });
 
-test("主管复核阈值：司机未到的报销正好等于对外价 50%（向上取整到 1 日元）要复核（202），少 1 日元直接执行（200）；试算的 needs_review 一致", async () => {
+test("主管复核阈值：司机未到的报销正好等于对外价 50%（向上取整到 1 日元）要复核（202），少 1 日元直接执行（200）；试算的 needs_review 一致（固定补偿 US$70 不算进复核金额）", async () => {
+  // 固定补偿（M11-13）：70 × 150 = ¥10,500，进另付，不影响复核阈值
+  await seedCentralRates(api, { JPY: "150" });
+  const fixedJpy = 10_500;
   for (const [delta, status] of [[0, 202], [-1, 200]] as const) {
     const orderId = await paidOrder(3 * 24);
     const order = await moneyOf(orderId);
     const ticketId = await platformTicket(orderId);
+    await addGuestReceipt(api, m.b.tenantId, orderId);
     const claimed = Math.ceil(order.sell / 2) + delta;
     const body = { scenario: "driver_no_show", liable_party: "tenant", reimbursement_amount: claimed };
     const quote = (await ok(api.call("POST", `/platform/v1/tickets/${ticketId}/compensation-quote`, { token: await cs(), body }))).quote;
@@ -248,8 +252,8 @@ test("主管复核阈值：司机未到的报销正好等于对外价 50%（向�
     assert.equal(decided.status, status, `报销 ${claimed} / 对外价 ${order.sell}：${decided.text}`);
     if (status === 200) {
       // 直接执行：订单按供应商原因取消，全额退款；报销另付；租户承担结算价 100% + 报销
-      assert.equal(decided.body.compensation.manual_payout.amount, String(claimed));
-      assert.deepEqual(await deductionsOf(ticketId), [["compensation", order.settlement, "pending"], ["reimbursement", claimed, "pending"]]);
+      assert.equal(decided.body.compensation.manual_payout.amount, String(claimed + fixedJpy));
+      assert.deepEqual(await deductionsOf(ticketId), [["compensation", order.settlement + fixedJpy, "pending"], ["reimbursement", claimed, "pending"]]);
       assert.deepEqual(pay.refundsOf(orderId).map((refund) => refund.amountMinor), [order.sell]);
     } else {
       assert.equal(pay.refundsOf(orderId).length, 0, "复核前不取消、不退款");

@@ -30,7 +30,10 @@ import {
   fxQuoteFromTable,
   fxTableState,
   minimumCompensationMinor,
+  NO_SHOW_FIXED_CURRENCY,
+  noShowFixedCompensationMinor,
   outcomeNeedsCompensation,
+  reimbursementReceiptMissing,
   resolutionDueAt,
   scopeIsRestricted,
   serviceEnd,
@@ -68,6 +71,7 @@ import {
   deletePerformanceEvent,
   findAppeal,
   findTicket,
+  countOrderGuestReceipts,
   findTicketCompensation,
   insertTicket,
   insertTicketCompensation,
@@ -99,6 +103,13 @@ import type { TenantPrincipal } from "./tenant-auth.ts";
 
 const GUEST_TICKET_TEXTS = {
   fileNotFound: "只能附这张订单您自己上传的凭证",
+};
+
+/** 司机未到的固定补偿和交通费凭证（M11-13，ADR 0117）的错误信息。 */
+const NO_SHOW_COMPENSATION_TEXTS = {
+  receiptRequired: "这一单还没有客人上传的交通费凭证，不能报销替代交通；没有凭证只赔全额退款和固定补偿（报销填 0 或不填）",
+  fixedFxUnavailable: "客人付的不是美元，换算司机未到的固定补偿需要汇率中心有 48 小时内的汇率",
+  approvalWithoutFixed: "这条复核是在加上司机未到固定补偿之前发起的；请驳回后重新判定",
 };
 
 function ticketStateInvalid(ticket: Ticket, action: string): AppError {
@@ -512,12 +523,36 @@ export interface DecisionInput {
   driverAbsent: boolean;
 }
 
-/** 判定时客人那边要用的汇率：客人付的不是日元时，「至少等值 ¥500」要用汇率中心现在的 JPY 汇率（记进赔付记录）。 */
-async function minimumFxFor(ctx: AppContext, currency: CurrencyCode): Promise<FxQuote | null> {
-  if (currency === "JPY") return null;
+/** 汇率中心现在的「from → 客人支付币种」汇率（48 小时内的；没有返回 null）；同币种不用汇率（null）。 */
+async function centerFxFor(ctx: AppContext, from: CurrencyCode, currency: CurrencyCode): Promise<FxQuote | null> {
+  if (currency === from) return null;
   const table = await ctx.fx.currentTable();
   if (table === null || fxTableState(table.asOf, ctx.now()) !== "fresh") return null;
-  return fxQuoteFromTable(table, "JPY", currency);
+  return fxQuoteFromTable(table, from, currency);
+}
+
+/**
+ * 判定时客人那边要用的汇率（都记进赔付记录，复核批准时用发起时记下的，不重新取）：
+ * - `minimumFx`：客人付的不是日元时，「至少等值 ¥500」用汇率中心现在的 JPY 汇率；
+ * - `fixedFx`：客人付的不是美元时，司机未到的固定补偿（US$70）用汇率中心现在的 USD 汇率（M11-13）。
+ */
+interface CompensationRates {
+  minimumFx: FxQuote | null;
+  fixedFx: FxQuote | null;
+}
+
+async function compensationRatesFor(ctx: AppContext, currency: CurrencyCode): Promise<CompensationRates> {
+  return { minimumFx: await centerFxFor(ctx, "JPY", currency), fixedFx: await centerFxFor(ctx, NO_SHOW_FIXED_CURRENCY, currency) };
+}
+
+function fxJson(fx: FxQuote | null): { from: string; to: string; rate: string; as_of: string } | null {
+  return fx === null ? null : { from: fx.from, to: fx.to, rate: fx.rate, as_of: fx.asOf };
+}
+
+function fxFromJson(value: unknown): FxQuote | null {
+  if (value === null || value === undefined) return null;
+  const fx = value as Record<string, string>;
+  return { from: fx["from"] as CurrencyCode, to: fx["to"] as CurrencyCode, rate: fx["rate"] as string, asOf: fx["as_of"] as string };
 }
 
 interface CompensationContext {
@@ -564,11 +599,22 @@ function notApplicable(reason: string, message: string, status: string): AppErro
   return new AppError(409, "COMPENSATION_NOT_APPLICABLE", message, { reason, status });
 }
 
+interface ComputedCompensation {
+  amounts: CompensationAmounts;
+  context: CompensationContext;
+  minimumFx: FxQuote | null;
+  /** 司机未到的固定补偿：赔付表里的美元金额和换算用的汇率（客人付美元、或不是司机未到时为 null） */
+  fixedUsdMinor: number;
+  fixedFx: FxQuote | null;
+  willCancel: boolean;
+}
+
 /**
  * 按赔付表算这一笔（不写任何东西）。司机未到：这一单还没服务、能取消（或已经取消了）才适用；其余情形：被投诉的就是这一单现在的供应商，
  * 而且已经开始服务（服务中、已完成）。
+ * 司机未到（M11-13，ADR 0117）：另加固定补偿（赔付表的 US$70，按判定时的 USD 汇率换成客人币种、向上取整）；替代交通报销大于 0 时，这一单要有客人上传的凭证，否则 409 `RECEIPT_REQUIRED`。
  */
-async function computeCompensation(db: Db, ticket: Ticket, request: CompensationRequest, minimumFx: FxQuote | null, lock = true): Promise<{ amounts: CompensationAmounts; context: CompensationContext; minimumFx: FxQuote | null; willCancel: boolean }> {
+async function computeCompensation(db: Db, ticket: Ticket, request: CompensationRequest, rates: CompensationRates, lock = true): Promise<ComputedCompensation> {
   // 先看填的对不对得上情形（400），再看这一单适不适用（409）
   const inputIssues = compensationInputIssues({ scenario: request.scenario, downgradeSettlementDifferenceMinor: request.downgradeSettlementDifferenceMinor, reimbursementClaimedMinor: request.reimbursementClaimedMinor });
   if (inputIssues.length > 0) throw compensationInputInvalid(inputIssues[0] as CompensationInputIssue);
@@ -582,13 +628,22 @@ async function computeCompensation(db: Db, ticket: Ticket, request: Compensation
       throw notApplicable("ORDER_SERVED", "这一单已经开始服务或改派给别的供应商服务了，不适用「司机未到」", current.status);
     }
     willCancel = current.status !== "cancelled";
+    const receipts = await countOrderGuestReceipts(db, [ticket.tenantId, current.tenantId], ticket.orderId);
+    if (reimbursementReceiptMissing(request.reimbursementClaimedMinor, receipts)) {
+      throw new AppError(409, "RECEIPT_REQUIRED", NO_SHOW_COMPENSATION_TEXTS.receiptRequired, { guest_receipts: receipts });
+    }
   } else {
     if (current.tenantId !== ticket.tenantId) throw notApplicable("NOT_CURRENT_SUPPLIER", "这一单已经改派给别的供应商，只能按「司机未到」投诉原来的供应商", current.status);
     if (current.status !== "in_service" && current.status !== "completed") throw notApplicable("NOT_SERVED", "这一单还没有开始服务，不适用这一项赔付", current.status);
   }
   const table = await currentCompensationTable(db);
+  const minimumFx = rates.minimumFx;
   const minimumMinor = minimumCompensationMinor(table, sale.currency, minimumFx);
   if (minimumMinor === null) throw new AppError(409, "FX_RATE_UNAVAILABLE", "客人付的不是日元，换算「每笔至少等值 ¥500」需要汇率中心有 48 小时内的汇率", { currency: sale.currency });
+  const fixedUsdMinor = rules.fixedCompensation ? table.noShowFixedUsdMinor : 0;
+  const fixedFx = fixedUsdMinor > 0 && sale.currency !== NO_SHOW_FIXED_CURRENCY ? rates.fixedFx : null;
+  const fixedMinor = noShowFixedCompensationMinor({ noShowFixedUsdMinor: fixedUsdMinor }, sale.currency, fixedFx);
+  if (fixedMinor === null) throw new AppError(409, "FX_RATE_UNAVAILABLE", NO_SHOW_COMPENSATION_TEXTS.fixedFxUnavailable, { currency: sale.currency, from: NO_SHOW_FIXED_CURRENCY });
   // 司机未到要先按「供应商原因」取消：取消会把这一单还没退的全部退回，赔付这里就不再退
   const refundable = willCancel ? 0 : await netPaidMinor(db, order.id);
   const outcome = compensationAmounts(
@@ -607,6 +662,7 @@ async function computeCompensation(db: Db, ticket: Ticket, request: Compensation
       reimbursementClaimedMinor: request.reimbursementClaimedMinor,
       refundableMinor: refundable,
       settlementShareAlreadyDeducted: rules.fullRefund && context.alreadyDeducted,
+      fixedCompensationMinor: fixedMinor,
     },
     table,
   );
@@ -614,31 +670,31 @@ async function computeCompensation(db: Db, ticket: Ticket, request: Compensation
     if (outcome.reason === "FX_RATE_UNAVAILABLE") throw new AppError(409, "FX_RATE_UNAVAILABLE", "这一单的报价快照里没有对得上的汇率，算不出客人那边的金额", {});
     throw compensationInputInvalid(outcome.reason);
   }
-  return { amounts: outcome.amounts, context, minimumFx, willCancel };
+  return { amounts: outcome.amounts, context, minimumFx, fixedUsdMinor, fixedFx, willCancel };
 }
 
 /** 试算（`ticket.manage`）：按赔付表带出这一笔的金额，不写任何东西（「投诉成立时自动带出金额」）。 */
-export async function previewCompensation(ctx: AppContext, id: string, request: CompensationRequest): Promise<{ amounts: CompensationAmounts; willCancel: boolean; minimumFx: FxQuote | null }> {
+export async function previewCompensation(ctx: AppContext, id: string, request: CompensationRequest): Promise<{ amounts: CompensationAmounts; willCancel: boolean; minimumFx: FxQuote | null; fixedUsdMinor: number; fixedFx: FxQuote | null }> {
   const currency = await withPlatformTx(ctx.pool, async (db) => {
     const ticket = await findTicket(db, id);
     if (ticket === null) throw notFound("工单");
     return (await findSale(db, ticket.orderId))?.currency ?? "JPY";
   });
-  const minimumFx = await minimumFxFor(ctx, currency);
+  const rates = await compensationRatesFor(ctx, currency);
   return withPlatformTx(
     ctx.pool,
     async (db) => {
       const ticket = (await findTicket(db, id)) as Ticket;
       if (ticket.type !== "complaint" && ticket.type !== "fulfilment_failure") throw new AppError(409, "COMPENSATION_NOT_APPLICABLE", "只有投诉、履约失败有赔付", { reason: "TICKET_TYPE", status: ticket.status });
-      const computed = await computeCompensation(db, ticket, request, minimumFx, false);
-      return { amounts: computed.amounts, willCancel: computed.willCancel, minimumFx: computed.minimumFx };
+      const computed = await computeCompensation(db, ticket, request, rates, false);
+      return { amounts: computed.amounts, willCancel: computed.willCancel, minimumFx: computed.minimumFx, fixedUsdMinor: computed.fixedUsdMinor, fixedFx: computed.fixedFx };
     },
     { snapshot: true },
   );
 }
 
 /** 复核记录里存的判定（接口的写法），批准时按它执行。 */
-function decisionPayload(ticket: Ticket, input: DecisionInput, minimumFx: FxQuote | null, amounts: CompensationAmounts | null): AuditValues {
+function decisionPayload(ticket: Ticket, input: DecisionInput, rates: CompensationRates, amounts: CompensationAmounts | null): AuditValues {
   const c = input.compensation;
   return {
     ticket_id: ticket.id,
@@ -652,8 +708,10 @@ function decisionPayload(ticket: Ticket, input: DecisionInput, minimumFx: FxQuot
       c === null
         ? null
         : { scenario: c.scenario, liable_party: c.liableParty, downgrade_settlement_difference_minor: c.downgradeSettlementDifferenceMinor, reimbursement_claimed_minor: c.reimbursementClaimedMinor, major: c.major },
-    minimum_fx: minimumFx === null ? null : { from: minimumFx.from, to: minimumFx.to, rate: minimumFx.rate, as_of: minimumFx.asOf },
+    minimum_fx: fxJson(rates.minimumFx),
+    fixed_fx: fxJson(rates.fixedFx),
     customer_compensation_minor: amounts?.customer.compensationMinor ?? null,
+    customer_fixed_compensation_minor: amounts?.customer.fixedCompensationMinor ?? null,
     customer_refund_minor: amounts?.customer.refundMinor ?? null,
     customer_manual_payout_minor: amounts?.customer.manualPayoutMinor ?? null,
     currency: amounts?.customer.currency ?? null,
@@ -661,9 +719,8 @@ function decisionPayload(ticket: Ticket, input: DecisionInput, minimumFx: FxQuot
   };
 }
 
-function inputFromPayload(payload: AuditValues): { input: DecisionInput; minimumFx: FxQuote | null } {
+function inputFromPayload(payload: AuditValues): { input: DecisionInput; rates: CompensationRates } {
   const c = payload["compensation"] as Record<string, unknown> | null;
-  const fx = payload["minimum_fx"] as Record<string, string> | null;
   return {
     input: {
       outcome: payload["outcome"] as TicketOutcome,
@@ -680,12 +737,12 @@ function inputFromPayload(payload: AuditValues): { input: DecisionInput; minimum
               major: c["major"] === true,
             },
     },
-    minimumFx: fx === null ? null : { from: fx["from"] as CurrencyCode, to: fx["to"] as CurrencyCode, rate: fx["rate"] as string, asOf: fx["as_of"] as string },
+    rates: { minimumFx: fxFromJson(payload["minimum_fx"]), fixedFx: fxFromJson(payload["fixed_fx"]) },
   };
 }
 
 /** 执行赔付：（司机未到）按供应商原因取消订单；从收款里退；记赔付记录、供应商应扣款项、履约事件。返回排好的退款和记下的事件。 */
-async function executeCompensation(db: Db, ticket: Ticket, input: DecisionInput, computed: Awaited<ReturnType<typeof computeCompensation>>, origin: AuditOrigin, now: Date): Promise<{ refunds: OrderRefund[]; events: string[] }> {
+async function executeCompensation(db: Db, ticket: Ticket, input: DecisionInput, computed: ComputedCompensation, origin: AuditOrigin, now: Date): Promise<{ refunds: OrderRefund[]; events: string[] }> {
   const request = input.compensation as CompensationRequest;
   const { amounts, context } = computed;
   const refunds: OrderRefund[] = [];
@@ -711,9 +768,12 @@ async function executeCompensation(db: Db, ticket: Ticket, input: DecisionInput,
       ratioMinor: amounts.customer.ratioMinor,
       downgradeDifferenceMinor: amounts.customer.downgradeDifferenceMinor,
       minimumMinor: amounts.customer.minimumMinor,
-      minimumFx: computed.minimumFx === null ? null : { from: computed.minimumFx.from, to: computed.minimumFx.to, rate: computed.minimumFx.rate, as_of: computed.minimumFx.asOf },
+      minimumFx: fxJson(computed.minimumFx),
       toppedUp: amounts.customer.toppedUp,
       compensationMinor: amounts.customer.compensationMinor,
+      fixedUsdMinor: computed.fixedUsdMinor,
+      fixedMinor: amounts.customer.fixedCompensationMinor,
+      fixedFx: fxJson(computed.fixedFx),
       reimbursementClaimedMinor: amounts.customer.reimbursementClaimedMinor,
       reimbursementCapMinor: amounts.customer.reimbursementCapMinor,
       reimbursementMinor: amounts.customer.reimbursementMinor,
@@ -725,8 +785,8 @@ async function executeCompensation(db: Db, ticket: Ticket, input: DecisionInput,
     },
     now,
   );
-  // 供应商承担的（结算币种）：结算价 × 同一比例 + 车型降级的差价，记一条「赔付」；报销记一条「报销」。依据里只有结算币种的数（规则 4）
-  const share = amounts.tenant.ratioMinor + amounts.tenant.downgradeDifferenceMinor;
+  // 供应商承担的（结算币种）：结算价 × 同一比例 + 车型降级的差价 + 司机未到的固定补偿，记一条「赔付」；报销记一条「报销」。依据里只有结算币种的数（规则 4）
+  const share = amounts.tenant.ratioMinor + amounts.tenant.downgradeDifferenceMinor + amounts.tenant.fixedCompensationMinor;
   if (amounts.liable === "tenant" && share > 0) {
     await insertDeduction(db, {
       tenantId: ticket.tenantId,
@@ -736,7 +796,7 @@ async function executeCompensation(db: Db, ticket: Ticket, input: DecisionInput,
       kind: "compensation",
       amountMinor: share,
       currency: amounts.tenant.currency,
-      basis: { ticket_no: ticket.ticketNo, scenario: amounts.scenario, bp: amounts.customerBp, settlement_minor: context.order.settlementMinor, ratio_minor: amounts.tenant.ratioMinor, downgrade_settlement_difference_minor: amounts.tenant.downgradeDifferenceMinor, table_version: amounts.tableVersion },
+      basis: { ticket_no: ticket.ticketNo, scenario: amounts.scenario, bp: amounts.customerBp, settlement_minor: context.order.settlementMinor, ratio_minor: amounts.tenant.ratioMinor, downgrade_settlement_difference_minor: amounts.tenant.downgradeDifferenceMinor, no_show_fixed_minor: amounts.tenant.fixedCompensationMinor, table_version: amounts.tableVersion },
       waived: null,
       now,
     });
@@ -822,7 +882,7 @@ async function assertNotParentReviewer(db: Db, parent: Ticket, staffId: string):
 export type DecideResult = { kind: "decided"; ticket: Ticket } | { kind: "pending_review"; ticket: Ticket; approval: Approval };
 
 /** 判定的执行（在调用方的事务里，工单已锁）：赔付 / no-show / 申诉 / 其他，写工单的结论和审计。 */
-async function applyDecision(db: Db, ticket: Ticket, input: DecisionInput, computed: Awaited<ReturnType<typeof computeCompensation>> | null, origin: AuditOrigin, decidedBy: string, now: Date): Promise<{ ticket: Ticket; refunds: OrderRefund[] }> {
+async function applyDecision(db: Db, ticket: Ticket, input: DecisionInput, computed: ComputedCompensation | null, origin: AuditOrigin, decidedBy: string, now: Date): Promise<{ ticket: Ticket; refunds: OrderRefund[] }> {
   let result: { refunds: OrderRefund[]; events: string[] } = { refunds: [], events: [] };
   if (computed !== null) result = await executeCompensation(db, ticket, input, computed, origin, now);
   else if (ticket.type === "no_show_review") result = await executeNoShow(db, ticket, input, origin, now);
@@ -847,6 +907,7 @@ async function applyDecision(db: Db, ticket: Ticket, input: DecisionInput, compu
     note: input.note,
     scenario: computed?.amounts.scenario ?? null,
     customer_compensation_minor: computed?.amounts.customer.compensationMinor ?? null,
+    customer_fixed_compensation_minor: computed?.amounts.customer.fixedCompensationMinor ?? null,
     customer_refund_minor: computed?.amounts.customer.refundMinor ?? null,
     customer_manual_payout_minor: computed?.amounts.customer.manualPayoutMinor ?? null,
     tenant_total_minor: computed?.amounts.tenant.totalMinor ?? null,
@@ -882,7 +943,7 @@ export async function decideTicket(ctx: AppContext, principal: PlatformPrincipal
     const sale = await findSale(db, ticket.orderId);
     return sale?.currency ?? "JPY";
   });
-  const minimumFx = input.compensation === null ? null : await minimumFxFor(ctx, peek);
+  const rates: CompensationRates = input.compensation === null ? { minimumFx: null, fixedFx: null } : await compensationRatesFor(ctx, peek);
   const outcome = await withPlatformTx(ctx.pool, async (db): Promise<{ result: DecideResult; refunds: OrderRefund[] }> => {
     const ticket = await lockTicket(db, id);
     const refusal = ticketDecisionRefusal(ticket, input.outcome, now);
@@ -894,13 +955,13 @@ export async function decideTicket(ctx: AppContext, principal: PlatformPrincipal
       throw validationFailed("body", [{ path: "/compensation", reason: needsCompensation ? "REQUIRED" : "NOT_ALLOWED", message: needsCompensation ? "投诉、履约失败成立要选赔付情形和责任方" : "只有投诉、履约失败成立时才有赔付" }]);
     }
     if (ticket.type !== "no_show_review" && input.driverAbsent) throw validationFailed("body", [{ path: "/driver_absent", message: "只有 no-show 驳回时可以选" }]);
-    const computed = input.compensation === null ? null : await computeCompensation(db, ticket, input.compensation, minimumFx);
+    const computed = input.compensation === null ? null : await computeCompensation(db, ticket, input.compensation, rates);
     if (computed !== null && computed.amounts.needsReview) {
       const approval = await requestApproval(db, origin, principal, {
         kind: TICKET_DECISION,
         resourceId: ticket.id,
-        summary: `工单 ${ticket.ticketNo} 判定成立：赔给客人 ${computed.amounts.customer.compensationMinor + computed.amounts.customer.reimbursementMinor} ${computed.amounts.customer.currency}（最小单位），达到复核阈值`,
-        payload: decisionPayload(ticket, input, computed.minimumFx, computed.amounts),
+        summary: `工单 ${ticket.ticketNo} 判定成立：赔给客人 ${computed.amounts.customer.compensationMinor + computed.amounts.customer.fixedCompensationMinor + computed.amounts.customer.reimbursementMinor} ${computed.amounts.customer.currency}（最小单位），达到复核阈值`,
+        payload: decisionPayload(ticket, input, { minimumFx: computed.minimumFx, fixedFx: computed.fixedFx }, computed.amounts),
         before: ticketAudit(ticket),
         baseVersion: ticket.version + 1,
         note: input.note,
@@ -929,9 +990,18 @@ export const TICKET_DECISION: ApprovalKind = {
     if (ticket.status !== "pending_review" || ticket.approvalId !== approval.id || ticket.version !== approval.baseVersion) {
       throw new AppError(409, "APPROVAL_STALE", "发起这条复核之后工单已经变了；请驳回，再按现在的情况重新判定", { status: ticket.status });
     }
-    const { input, minimumFx } = inputFromPayload(approval.payload);
-    const computed = input.compensation === null ? null : await computeCompensation(db, ticket, input.compensation, minimumFx);
-    if (computed !== null && (computed.amounts.customer.compensationMinor !== approval.payload["customer_compensation_minor"] || computed.amounts.customer.refundMinor !== approval.payload["customer_refund_minor"])) {
+    const { input, rates } = inputFromPayload(approval.payload);
+    // M11-13 之前发起的司机未到复核没有记固定补偿的汇率：不按现在的汇率补算，请重新判定
+    if (input.compensation !== null && COMPENSATION_SCENARIO_RULES[input.compensation.scenario].fixedCompensation && !("customer_fixed_compensation_minor" in approval.payload)) {
+      throw new AppError(409, "APPROVAL_STALE", NO_SHOW_COMPENSATION_TEXTS.approvalWithoutFixed);
+    }
+    const computed = input.compensation === null ? null : await computeCompensation(db, ticket, input.compensation, rates);
+    if (
+      computed !== null &&
+      (computed.amounts.customer.compensationMinor !== approval.payload["customer_compensation_minor"] ||
+        computed.amounts.customer.refundMinor !== approval.payload["customer_refund_minor"] ||
+        computed.amounts.customer.manualPayoutMinor !== approval.payload["customer_manual_payout_minor"])
+    ) {
       throw new AppError(409, "APPROVAL_STALE", "按现在的数据算出来的赔付和发起时不一样（这一单的收款或退款变了）；请驳回后重新判定");
     }
     await applyDecision(db, ticket, input, computed, origin, approval.requestedBy.id, origin.occurredAt);

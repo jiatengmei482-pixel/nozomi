@@ -1,6 +1,6 @@
 # 后端返回的提示（接口错误等）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1476 条：写死 1447 条，已走 key 29 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1499 条：写死 1447 条，已走 key 52 条。列的意思见 [README](README.md)。
 
 ## 页面
 
@@ -64,7 +64,7 @@
 - [包车三层区域的保存校验（charter-layers.ts）](#包车三层区域的保存校验charter-layersts)（6 条）
 - [包车三层区域的数据迁移（charter-three-layer.ts）](#包车三层区域的数据迁移charter-three-layerts)（10 条）
 - [城市导入（city-import.ts）](#城市导入city-importts)（3 条）
-- [客人赔付表（compensation-table.ts）](#客人赔付表compensation-tablets)（7 条）
+- [客人赔付表（compensation-table.ts）](#客人赔付表compensation-tablets)（8 条）
 - [派车（dispatch.ts）](#派车dispatchts)（7 条）
 - [计程价的业务流程（distance-prices.ts）](#计程价的业务流程distance-pricests)（10 条）
 - [司机链接自动发邮件（driver-link-email.ts）](#司机链接自动发邮件driver-link-emailts)（9 条）
@@ -111,6 +111,7 @@
 - [报价（quotes.ts）](#报价quotests)（20 条）
 - [/sales/v1 的限流（rate-limit.ts）](#salesv1-的限流rate-limitts)（1 条）
 - [救援改派与违约金（rescues.ts）](#救援改派与违约金rescuests)（35 条）
+- [常用线路（route-templates.ts）](#常用线路route-templatests)（19 条）
 - [/sales/v1 的渠道鉴权（sales-auth.ts）](#salesv1-的渠道鉴权sales-authts)（3 条）
 - [正式询价 POST /sales/v1/quotes、GET…（sales-quotes.ts）](#正式询价-post-salesv1quotesgetsales-quotests)（5 条）
 - [区域共享库（shared-areas.ts）](#区域共享库shared-areasts)（12 条）
@@ -121,7 +122,7 @@
 - [供应商入驻（tenant-onboarding.ts）](#供应商入驻tenant-onboardingts)（41 条）
 - [租户用户管理（tenant-users.ts）](#租户用户管理tenant-usersts)（2 条）
 - [推送给供应商（tenant-webhooks.ts）](#推送给供应商tenant-webhooksts)（12 条）
-- [工单（tickets.ts）](#工单ticketsts)（49 条）
+- [工单（tickets.ts）](#工单ticketsts)（52 条）
 - [AI 行程报价 P1 的编排接口（trips.ts）](#ai-行程报价-p1-的编排接口tripsts)（29 条）
 - [车型组日文、英文名导入（vehicle-group-names.ts）](#车型组日文英文名导入vehicle-group-namests)（1 条）
 - [运营核实后把官网订单链接发给客人（view-link-resend.ts）](#运营核实后把官网订单链接发给客人view-link-resendts)（5 条）
@@ -133,7 +134,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:241](../../apps/api/src/app.ts#L241) |
+| `app.43e7e2d4` | 写死 | 接口不存在 | 文字 | [app.ts:242](../../apps/api/src/app.ts#L242) |
 
 ## 统一的错误返回格式（errors.ts）
 
@@ -383,10 +384,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `order-center.8d514894` | 写死 | 内部备注和给客人的回复只能选一个 | 提示 | [order-center.ts:177](../../apps/api/src/routes/order-center.ts#L177) |
-| `order-center.9a2fe697` | 写死 | 异常 | 文字 | [order-center.ts:419](../../apps/api/src/routes/order-center.ts#L419)、420、425、426、433、434 行 |
-| `order-center.b8d4e0f2` | 写死 | 工单 | 文字 | [order-center.ts:550](../../apps/api/src/routes/order-center.ts#L550)、551、557、565、566、574、575、583、584、592、593、601、602、611、612、620、621、648、660、714 行 |
-| `order-center.fe980ba0` | 写死 | 订单 | 文字 | [order-center.ts:672](../../apps/api/src/routes/order-center.ts#L672)、677 行 |
+| `order-center.8d514894` | 写死 | 内部备注和给客人的回复只能选一个 | 提示 | [order-center.ts:178](../../apps/api/src/routes/order-center.ts#L178) |
+| `order-center.9a2fe697` | 写死 | 异常 | 文字 | [order-center.ts:427](../../apps/api/src/routes/order-center.ts#L427)、428、433、434、441、442 行 |
+| `order-center.b8d4e0f2` | 写死 | 工单 | 文字 | [order-center.ts:561](../../apps/api/src/routes/order-center.ts#L561)、562、568、576、577、585、586、594、595、603、604、612、613、622、623、631、632、659、671、725 行 |
+| `order-center.fe980ba0` | 写死 | 订单 | 文字 | [order-center.ts:683](../../apps/api/src/routes/order-center.ts#L683)、688 行 |
 
 ## 订单的只读接口（orders.ts）
 
@@ -1038,11 +1039,12 @@
 | --- | --- | --- | --- | --- |
 | `compensation-table.ba76e4a6` | 写死 | 超出了允许的范围 | 文字 | [compensation-table.ts:21](../../apps/api/src/services/compensation-table.ts#L21) |
 | `compensation-table.d440d245` | 写死 | 司机未到是全额退款，比例固定 100%，不能改 | 文字 | [compensation-table.ts:22](../../apps/api/src/services/compensation-table.ts#L22) |
-| `compensation-table.30ae291b` | 写死 | 每笔最低 ¥{minimumJpy} → ¥{minimumJpy} | 文字 | [compensation-table.ts:37](../../apps/api/src/services/compensation-table.ts#L37) |
-| `compensation-table.7dcc3d56` | 写死 | 报销上限 {…} 倍 → {…} 倍 | 文字 | [compensation-table.ts:38](../../apps/api/src/services/compensation-table.ts#L38) |
-| `compensation-table.8dd6a529` | 写死 | 复核阈值 {…}% → {…}% | 文字 | [compensation-table.ts:39](../../apps/api/src/services/compensation-table.ts#L39) |
-| `compensation-table.63a4eef4` | 写死 | 修改客人赔付表：{…} | 说明 | [compensation-table.ts:40](../../apps/api/src/services/compensation-table.ts#L40) |
-| `compensation-table.3c71eb36` | 写死 | 和现在的赔付表一样，不用发起 | 提示 | [compensation-table.ts:76](../../apps/api/src/services/compensation-table.ts#L76) |
+| `compensation-table.noShowFixedChanged` | 已走 key | 司机未到固定补偿 {before} 美元 → {after} 美元 | 文字 | [compensation-table.ts:27](../../apps/api/src/services/compensation-table.ts#L27) |
+| `compensation-table.30ae291b` | 写死 | 每笔最低 ¥{minimumJpy} → ¥{minimumJpy} | 文字 | [compensation-table.ts:46](../../apps/api/src/services/compensation-table.ts#L46) |
+| `compensation-table.7dcc3d56` | 写死 | 报销上限 {…} 倍 → {…} 倍 | 文字 | [compensation-table.ts:47](../../apps/api/src/services/compensation-table.ts#L47) |
+| `compensation-table.8dd6a529` | 写死 | 复核阈值 {…}% → {…}% | 文字 | [compensation-table.ts:48](../../apps/api/src/services/compensation-table.ts#L48) |
+| `compensation-table.63a4eef4` | 写死 | 修改客人赔付表：{…} | 说明 | [compensation-table.ts:50](../../apps/api/src/services/compensation-table.ts#L50) |
+| `compensation-table.3c71eb36` | 写死 | 和现在的赔付表一样，不用发起 | 提示 | [compensation-table.ts:100](../../apps/api/src/services/compensation-table.ts#L100) |
 
 ## 派车（dispatch.ts）
 
@@ -2142,6 +2144,32 @@
 | `rescues.abaa5228` | 写死 | 订单 {orderNo} 救援改派人工指定给「{tenantName}」：结算价 {settlementMinor} {currency}（原结算价 {originalSettlementMinor} {originalSettlementCurrency}） | 说明 | [rescues.ts:905](../../apps/api/src/services/rescues.ts#L905) |
 | `rescues.4c07bd24` | 写死 | 这张单已经不在这次救援改派中了（可能已经被接走或取消）；请驳回 | 错误提示 | [rescues.ts:939](../../apps/api/src/services/rescues.ts#L939) |
 
+## 常用线路（route-templates.ts）
+
+文件：`apps/api/src/services/route-templates.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `route-templates.routeTemplateApi.label` | 已走 key | 常用线路 | 名称 | [route-templates.ts:27](../../apps/api/src/services/route-templates.ts#L27) |
+| `route-templates.routeTemplateApi.codeFormat` | 已走 key | 线路代码只能用小写英文字母、数字和连字符（不能以连字符开头或结尾，不能连着两个），{codeMinLength}–{codeMaxLength} 个字符 | 文字 | [route-templates.ts:28](../../apps/api/src/services/route-templates.ts#L28) |
+| `route-templates.routeTemplateApi.codeTaken` | 已走 key | 这个线路代码已经被别的线路用了，请换一个 | 文字 | [route-templates.ts:29](../../apps/api/src/services/route-templates.ts#L29) |
+| `route-templates.routeTemplateApi.archived` | 已走 key | 这条线路已下线 | 文字 | [route-templates.ts:30](../../apps/api/src/services/route-templates.ts#L30) |
+| `route-templates.routeTemplateApi.unknownCity` | 已走 key | 城市不存在 | 文字 | [route-templates.ts:31](../../apps/api/src/services/route-templates.ts#L31) |
+| `route-templates.routeTemplateApi.tooManyWaypoints` | 已走 key | 最多 {maxWaypoints} 个经停点 | 文字 | [route-templates.ts:32](../../apps/api/src/services/route-templates.ts#L32) |
+| `route-templates.routeTemplateApi.stayMinutes` | 已走 key | 停留时间按 {stayStepMinutes} 分钟一档，{minStayMinutes}–{maxStayMinutes} 分钟 | 文字 | [route-templates.ts:33](../../apps/api/src/services/route-templates.ts#L33) |
+| `route-templates.routeTemplateApi.coordinate` | 已走 key | 坐标不对：纬度在 -90 到 90 之间、经度在 -180 到 180 之间，最多 7 位小数 | 文字 | [route-templates.ts:34](../../apps/api/src/services/route-templates.ts#L34) |
+| `route-templates.routeTemplateApi.suggestedStart` | 已走 key | 建议出发时间写成 HH:MM（00:00–23:59） | 文字 | [route-templates.ts:35](../../apps/api/src/services/route-templates.ts#L35) |
+| `route-templates.routeTemplateApi.sortOrder` | 已走 key | 排序号是 {minSortOrder} 到 {maxSortOrder} 之间的整数 | 文字 | [route-templates.ts:36](../../apps/api/src/services/route-templates.ts#L36) |
+| `route-templates.routeTemplateApi.required` | 已走 key | 必须填写 | 提示 | [route-templates.ts:37](../../apps/api/src/services/route-templates.ts#L37) |
+| `route-templates.routeTemplateApi.blank` | 已走 key | 不能只有空白 | 文字 | [route-templates.ts:38](../../apps/api/src/services/route-templates.ts#L38) |
+| `route-templates.routeTemplateApi.untrimmed` | 已走 key | 首尾不能有空格 | 文字 | [route-templates.ts:39](../../apps/api/src/services/route-templates.ts#L39) |
+| `route-templates.routeTemplateApi.nameTooLong` | 已走 key | 名称每种语言最多 {nameMaxLength} 个字 | 文字 | [route-templates.ts:40](../../apps/api/src/services/route-templates.ts#L40) |
+| `route-templates.routeTemplateApi.summaryTooLong` | 已走 key | 简介每种语言最多 {summaryMaxLength} 个字 | 说明 | [route-templates.ts:41](../../apps/api/src/services/route-templates.ts#L41) |
+| `route-templates.routeTemplateApi.placeName` | 已走 key | 地点名称首尾不能有空格，最多 {maxNameLength} 个字 | 名称 | [route-templates.ts:42](../../apps/api/src/services/route-templates.ts#L42) |
+| `route-templates.routeTemplateApi.unknownKey` | 已走 key | 不认识的字段（名称、简介只能写 zh、ja、en） | 文字 | [route-templates.ts:43](../../apps/api/src/services/route-templates.ts#L43) |
+| `route-templates.routeTemplateApi.invalid` | 已走 key | 写法不对 | 提示 | [route-templates.ts:44](../../apps/api/src/services/route-templates.ts#L44) |
+| `route-templates.routeTemplateApi.outOfRange` | 已走 key | 超出允许的范围 | 文字 | [route-templates.ts:45](../../apps/api/src/services/route-templates.ts#L45) |
+
 ## /sales/v1 的渠道鉴权（sales-auth.ts）
 
 文件：`apps/api/src/services/sales-auth.ts`
@@ -2315,55 +2343,58 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `tickets.guestTicket.fileNotFound` | 已走 key | 只能附这张订单您自己上传的凭证 | 文字 | [tickets.ts:101](../../apps/api/src/services/tickets.ts#L101) |
-| `tickets.342e53d8` | 写死 | 工单现在的状态不能做这一步 | 错误提示 | [tickets.ts:105](../../apps/api/src/services/tickets.ts#L105) |
-| `tickets.b7310dae` | 写死 | 工单刚被别人改过，请刷新后再试 | 错误提示 | [tickets.ts:109](../../apps/api/src/services/tickets.ts#L109) |
-| `tickets.48e5a586` | 写死 | 这张订单还没付款，付款完成后才能建工单 | 错误提示 | [tickets.ts:151](../../apps/api/src/services/tickets.ts#L151) |
-| `tickets.e47765fe` | 写死 | 这张订单没有付过款就取消了，不能建工单 | 错误提示 | [tickets.ts:151](../../apps/api/src/services/tickets.ts#L151) |
-| `tickets.3bfd2152` | 写死 | 这一类工单不能由这个来源建 | 错误提示 | [tickets.ts:155](../../apps/api/src/services/tickets.ts#L155) |
-| `tickets.88b73f20` | 写死 | 订单 | 错误提示 | [tickets.ts:157](../../apps/api/src/services/tickets.ts#L157)、192、210、225、266、481、536、775、786 行 |
-| `tickets.f60aefb6` | 写死 | 已经超过投诉时限（服务后 14 天内） | 错误提示 | [tickets.ts:160](../../apps/api/src/services/tickets.ts#L160) |
-| `tickets.cbbb0890` | 写死 | 这个供应商没有接过这一单 | 错误提示 | [tickets.ts:196](../../apps/api/src/services/tickets.ts#L196) |
-| `tickets.b629a222` | 写死 | 这一单的工单已经很多了，请直接联系客服 | 错误提示 | [tickets.ts:214](../../apps/api/src/services/tickets.ts#L214) |
-| `tickets.87498495` | 写死 | 申诉要指明是对哪一张工单的判定 | 提示 | [tickets.ts:253](../../apps/api/src/services/tickets.ts#L253) |
-| `tickets.e26d0c23` | 写死 | 工单 | 错误提示 | [tickets.ts:255](../../apps/api/src/services/tickets.ts#L255)、301、327、365、389、483、624、799、881 行 |
-| `tickets.1c80b000` | 写死 | 这张工单的判定对你没有不利（或还没判定），不能申诉 | 错误提示 | [tickets.ts:257](../../apps/api/src/services/tickets.ts#L257) |
-| `tickets.74e55b7a` | 写死 | 已经超过申诉期限（判定后 7 天内） | 错误提示 | [tickets.ts:258](../../apps/api/src/services/tickets.ts#L258) |
-| `tickets.be731a0a` | 写死 | 这张工单的判定已经申诉过了（只能申诉一次） | 错误提示 | [tickets.ts:259](../../apps/api/src/services/tickets.ts#L259) |
-| `tickets.9f3960b6` | 写死 | 只有申诉要指明工单 | 提示 | [tickets.ts:262](../../apps/api/src/services/tickets.ts#L262) |
-| `tickets.42400f68` | 写死 | 必填 | 提示 | [tickets.ts:263](../../apps/api/src/services/tickets.ts#L263) |
-| `tickets.c6618fca` | 写死 | 司机提交了客人未出现（no-show），5 项证据已在提交时核对，请审核。 | 说明 | [tickets.ts:283](../../apps/api/src/services/tickets.ts#L283) |
-| `tickets.eeb2b27a` | 写死 | no-show 审核：订单 {orderNo} | 邮件主题 | [tickets.ts:283](../../apps/api/src/services/tickets.ts#L283) |
-| `tickets.263a0da3` | 写死 | 指定的人不存在或没有在用 | 错误提示 | [tickets.ts:402](../../apps/api/src/services/tickets.ts#L402) |
-| `tickets.6afaf1a5` | 写死 | 只有客人、渠道提的工单能回复客人 | 提示 | [tickets.ts:424](../../apps/api/src/services/tickets.ts#L424) |
-| `tickets.bb14957e` | 写死 | 只能引用这一单的照片 | 提示 | [tickets.ts:462](../../apps/api/src/services/tickets.ts#L462) |
-| `tickets.f255be85` | 写死 | 车型降级要填两个车型组的结算价之差（大于 0） | 提示 | [tickets.ts:553](../../apps/api/src/services/tickets.ts#L553) |
-| `tickets.117655e4` | 写死 | 只有车型降级要填差价 | 文字 | [tickets.ts:554](../../apps/api/src/services/tickets.ts#L554) |
-| `tickets.3094f37f` | 写死 | 只有司机未到可以报销替代交通 | 文字 | [tickets.ts:555](../../apps/api/src/services/tickets.ts#L555) |
-| `tickets.a515f5af` | 写死 | 金额要是最小货币单位的非负整数 | 提示 | [tickets.ts:556](../../apps/api/src/services/tickets.ts#L556) |
-| `tickets.939eeba3` | 写死 | 这一单已经开始服务或改派给别的供应商服务了，不适用「司机未到」 | 文字 | [tickets.ts:582](../../apps/api/src/services/tickets.ts#L582) |
-| `tickets.d4995810` | 写死 | 这一单已经改派给别的供应商，只能按「司机未到」投诉原来的供应商 | 文字 | [tickets.ts:586](../../apps/api/src/services/tickets.ts#L586) |
-| `tickets.a85d326e` | 写死 | 这一单还没有开始服务，不适用这一项赔付 | 文字 | [tickets.ts:587](../../apps/api/src/services/tickets.ts#L587) |
-| `tickets.6d1188a3` | 写死 | 客人付的不是日元，换算「每笔至少等值 ¥500」需要汇率中心有 48 小时内的汇率 | 错误提示 | [tickets.ts:591](../../apps/api/src/services/tickets.ts#L591) |
-| `tickets.c4b5a088` | 写死 | 这一单的报价快照里没有对得上的汇率，算不出客人那边的金额 | 错误提示 | [tickets.ts:614](../../apps/api/src/services/tickets.ts#L614) |
-| `tickets.73b71f4a` | 写死 | 只有投诉、履约失败有赔付 | 错误提示 | [tickets.ts:632](../../apps/api/src/services/tickets.ts#L632) |
-| `tickets.a6a26243` | 写死 | 工单 {ticketNo}：司机未到 | 说明 | [tickets.ts:693](../../apps/api/src/services/tickets.ts#L693) |
-| `tickets.704b85c2` | 写死 | 这一单不在「客人未出现（待审核）」 | 错误提示 | [tickets.ts:776](../../apps/api/src/services/tickets.ts#L776) |
-| `tickets.26d6504b` | 写死 | 工单 {ticketNo}：no-show 审核驳回 | 说明 | [tickets.ts:787](../../apps/api/src/services/tickets.ts#L787) |
-| `tickets.ad11f8a9` | 写死 | 申诉成立（工单 {ticketNo}） | 提示 | [tickets.ts:802](../../apps/api/src/services/tickets.ts#L802) |
-| `tickets.8c9c12fa` | 写死 | 申诉要由另一人复核：判定或复核过原工单的人不能判它的申诉，也不能直接关掉它 | 错误提示 | [tickets.ts:819](../../apps/api/src/services/tickets.ts#L819) |
-| `tickets.0f560ae0` | 写死 | 这一类工单不能选这个结论 | 提示 | [tickets.ts:890](../../apps/api/src/services/tickets.ts#L890) |
-| `tickets.0ea0da98` | 写死 | 还在等供应商回复（24 小时内），到期没回复视为认可后再判定 | 错误提示 | [tickets.ts:891](../../apps/api/src/services/tickets.ts#L891) |
-| `tickets.9d84277f` | 写死 | 只有投诉、履约失败成立时才有赔付 | 提示 | [tickets.ts:894](../../apps/api/src/services/tickets.ts#L894) |
-| `tickets.a11d361f` | 写死 | 投诉、履约失败成立要选赔付情形和责任方 | 提示 | [tickets.ts:894](../../apps/api/src/services/tickets.ts#L894) |
-| `tickets.9d5494aa` | 写死 | 只有 no-show 驳回时可以选 | 提示 | [tickets.ts:896](../../apps/api/src/services/tickets.ts#L896) |
-| `tickets.713feebf` | 写死 | 工单 {ticketNo} 判定成立：赔给客人 {…} {currency}（最小单位），达到复核阈值 | 说明 | [tickets.ts:902](../../apps/api/src/services/tickets.ts#L902) |
-| `tickets.01c65e6d` | 写死 | 发起这条复核之后工单已经变了；请驳回，再按现在的情况重新判定 | 错误提示 | [tickets.ts:930](../../apps/api/src/services/tickets.ts#L930) |
-| `tickets.6fe3f491` | 写死 | 按现在的数据算出来的赔付和发起时不一样（这一单的收款或退款变了）；请驳回后重新判定 | 错误提示 | [tickets.ts:935](../../apps/api/src/services/tickets.ts#L935) |
-| `tickets.2fdb13fa` | 写死 | no-show 审核要先判定（通过或驳回），订单才不会一直卡在待审核 | 错误提示 | [tickets.ts:967](../../apps/api/src/services/tickets.ts#L967) |
-| `tickets.f134eced` | 写死 | 赔付 | 错误提示 | [tickets.ts:985](../../apps/api/src/services/tickets.ts#L985) |
-| `tickets.d1e301a1` | 写死 | 已经登记过了 | 错误提示 | [tickets.ts:986](../../apps/api/src/services/tickets.ts#L986) |
-| `tickets.de8d919f` | 写死 | 这一笔赔付全部从收款里退，不用另付 | 错误提示 | [tickets.ts:986](../../apps/api/src/services/tickets.ts#L986) |
+| `tickets.guestTicket.fileNotFound` | 已走 key | 只能附这张订单您自己上传的凭证 | 文字 | [tickets.ts:105](../../apps/api/src/services/tickets.ts#L105) |
+| `tickets.noShowCompensation.receiptRequired` | 已走 key | 这一单还没有客人上传的交通费凭证，不能报销替代交通；没有凭证只赔全额退款和固定补偿（报销填 0 或不填） | 提示 | [tickets.ts:110](../../apps/api/src/services/tickets.ts#L110) |
+| `tickets.noShowCompensation.fixedFxUnavailable` | 已走 key | 客人付的不是美元，换算司机未到的固定补偿需要汇率中心有 48 小时内的汇率 | 文字 | [tickets.ts:111](../../apps/api/src/services/tickets.ts#L111) |
+| `tickets.noShowCompensation.approvalWithoutFixed` | 已走 key | 这条复核是在加上司机未到固定补偿之前发起的；请驳回后重新判定 | 文字 | [tickets.ts:112](../../apps/api/src/services/tickets.ts#L112) |
+| `tickets.342e53d8` | 写死 | 工单现在的状态不能做这一步 | 错误提示 | [tickets.ts:116](../../apps/api/src/services/tickets.ts#L116) |
+| `tickets.b7310dae` | 写死 | 工单刚被别人改过，请刷新后再试 | 错误提示 | [tickets.ts:120](../../apps/api/src/services/tickets.ts#L120) |
+| `tickets.48e5a586` | 写死 | 这张订单还没付款，付款完成后才能建工单 | 错误提示 | [tickets.ts:162](../../apps/api/src/services/tickets.ts#L162) |
+| `tickets.e47765fe` | 写死 | 这张订单没有付过款就取消了，不能建工单 | 错误提示 | [tickets.ts:162](../../apps/api/src/services/tickets.ts#L162) |
+| `tickets.3bfd2152` | 写死 | 这一类工单不能由这个来源建 | 错误提示 | [tickets.ts:166](../../apps/api/src/services/tickets.ts#L166) |
+| `tickets.88b73f20` | 写死 | 订单 | 错误提示 | [tickets.ts:168](../../apps/api/src/services/tickets.ts#L168)、203、221、236、277、492、571、835、846 行 |
+| `tickets.f60aefb6` | 写死 | 已经超过投诉时限（服务后 14 天内） | 错误提示 | [tickets.ts:171](../../apps/api/src/services/tickets.ts#L171) |
+| `tickets.cbbb0890` | 写死 | 这个供应商没有接过这一单 | 错误提示 | [tickets.ts:207](../../apps/api/src/services/tickets.ts#L207) |
+| `tickets.b629a222` | 写死 | 这一单的工单已经很多了，请直接联系客服 | 错误提示 | [tickets.ts:225](../../apps/api/src/services/tickets.ts#L225) |
+| `tickets.87498495` | 写死 | 申诉要指明是对哪一张工单的判定 | 提示 | [tickets.ts:264](../../apps/api/src/services/tickets.ts#L264) |
+| `tickets.e26d0c23` | 写死 | 工单 | 错误提示 | [tickets.ts:266](../../apps/api/src/services/tickets.ts#L266)、312、338、376、400、494、680、859、942 行 |
+| `tickets.1c80b000` | 写死 | 这张工单的判定对你没有不利（或还没判定），不能申诉 | 错误提示 | [tickets.ts:268](../../apps/api/src/services/tickets.ts#L268) |
+| `tickets.74e55b7a` | 写死 | 已经超过申诉期限（判定后 7 天内） | 错误提示 | [tickets.ts:269](../../apps/api/src/services/tickets.ts#L269) |
+| `tickets.be731a0a` | 写死 | 这张工单的判定已经申诉过了（只能申诉一次） | 错误提示 | [tickets.ts:270](../../apps/api/src/services/tickets.ts#L270) |
+| `tickets.9f3960b6` | 写死 | 只有申诉要指明工单 | 提示 | [tickets.ts:273](../../apps/api/src/services/tickets.ts#L273) |
+| `tickets.42400f68` | 写死 | 必填 | 提示 | [tickets.ts:274](../../apps/api/src/services/tickets.ts#L274) |
+| `tickets.c6618fca` | 写死 | 司机提交了客人未出现（no-show），5 项证据已在提交时核对，请审核。 | 说明 | [tickets.ts:294](../../apps/api/src/services/tickets.ts#L294) |
+| `tickets.eeb2b27a` | 写死 | no-show 审核：订单 {orderNo} | 邮件主题 | [tickets.ts:294](../../apps/api/src/services/tickets.ts#L294) |
+| `tickets.263a0da3` | 写死 | 指定的人不存在或没有在用 | 错误提示 | [tickets.ts:413](../../apps/api/src/services/tickets.ts#L413) |
+| `tickets.6afaf1a5` | 写死 | 只有客人、渠道提的工单能回复客人 | 提示 | [tickets.ts:435](../../apps/api/src/services/tickets.ts#L435) |
+| `tickets.bb14957e` | 写死 | 只能引用这一单的照片 | 提示 | [tickets.ts:473](../../apps/api/src/services/tickets.ts#L473) |
+| `tickets.f255be85` | 写死 | 车型降级要填两个车型组的结算价之差（大于 0） | 提示 | [tickets.ts:588](../../apps/api/src/services/tickets.ts#L588) |
+| `tickets.117655e4` | 写死 | 只有车型降级要填差价 | 文字 | [tickets.ts:589](../../apps/api/src/services/tickets.ts#L589) |
+| `tickets.3094f37f` | 写死 | 只有司机未到可以报销替代交通 | 文字 | [tickets.ts:590](../../apps/api/src/services/tickets.ts#L590) |
+| `tickets.a515f5af` | 写死 | 金额要是最小货币单位的非负整数 | 提示 | [tickets.ts:591](../../apps/api/src/services/tickets.ts#L591) |
+| `tickets.939eeba3` | 写死 | 这一单已经开始服务或改派给别的供应商服务了，不适用「司机未到」 | 文字 | [tickets.ts:628](../../apps/api/src/services/tickets.ts#L628) |
+| `tickets.d4995810` | 写死 | 这一单已经改派给别的供应商，只能按「司机未到」投诉原来的供应商 | 文字 | [tickets.ts:636](../../apps/api/src/services/tickets.ts#L636) |
+| `tickets.a85d326e` | 写死 | 这一单还没有开始服务，不适用这一项赔付 | 文字 | [tickets.ts:637](../../apps/api/src/services/tickets.ts#L637) |
+| `tickets.6d1188a3` | 写死 | 客人付的不是日元，换算「每笔至少等值 ¥500」需要汇率中心有 48 小时内的汇率 | 错误提示 | [tickets.ts:642](../../apps/api/src/services/tickets.ts#L642) |
+| `tickets.c4b5a088` | 写死 | 这一单的报价快照里没有对得上的汇率，算不出客人那边的金额 | 错误提示 | [tickets.ts:670](../../apps/api/src/services/tickets.ts#L670) |
+| `tickets.73b71f4a` | 写死 | 只有投诉、履约失败有赔付 | 错误提示 | [tickets.ts:688](../../apps/api/src/services/tickets.ts#L688) |
+| `tickets.a6a26243` | 写死 | 工单 {ticketNo}：司机未到 | 说明 | [tickets.ts:750](../../apps/api/src/services/tickets.ts#L750) |
+| `tickets.704b85c2` | 写死 | 这一单不在「客人未出现（待审核）」 | 错误提示 | [tickets.ts:836](../../apps/api/src/services/tickets.ts#L836) |
+| `tickets.26d6504b` | 写死 | 工单 {ticketNo}：no-show 审核驳回 | 说明 | [tickets.ts:847](../../apps/api/src/services/tickets.ts#L847) |
+| `tickets.ad11f8a9` | 写死 | 申诉成立（工单 {ticketNo}） | 提示 | [tickets.ts:862](../../apps/api/src/services/tickets.ts#L862) |
+| `tickets.8c9c12fa` | 写死 | 申诉要由另一人复核：判定或复核过原工单的人不能判它的申诉，也不能直接关掉它 | 错误提示 | [tickets.ts:879](../../apps/api/src/services/tickets.ts#L879) |
+| `tickets.0f560ae0` | 写死 | 这一类工单不能选这个结论 | 提示 | [tickets.ts:951](../../apps/api/src/services/tickets.ts#L951) |
+| `tickets.0ea0da98` | 写死 | 还在等供应商回复（24 小时内），到期没回复视为认可后再判定 | 错误提示 | [tickets.ts:952](../../apps/api/src/services/tickets.ts#L952) |
+| `tickets.9d84277f` | 写死 | 只有投诉、履约失败成立时才有赔付 | 提示 | [tickets.ts:955](../../apps/api/src/services/tickets.ts#L955) |
+| `tickets.a11d361f` | 写死 | 投诉、履约失败成立要选赔付情形和责任方 | 提示 | [tickets.ts:955](../../apps/api/src/services/tickets.ts#L955) |
+| `tickets.9d5494aa` | 写死 | 只有 no-show 驳回时可以选 | 提示 | [tickets.ts:957](../../apps/api/src/services/tickets.ts#L957) |
+| `tickets.713feebf` | 写死 | 工单 {ticketNo} 判定成立：赔给客人 {…} {currency}（最小单位），达到复核阈值 | 说明 | [tickets.ts:963](../../apps/api/src/services/tickets.ts#L963) |
+| `tickets.01c65e6d` | 写死 | 发起这条复核之后工单已经变了；请驳回，再按现在的情况重新判定 | 错误提示 | [tickets.ts:991](../../apps/api/src/services/tickets.ts#L991) |
+| `tickets.6fe3f491` | 写死 | 按现在的数据算出来的赔付和发起时不一样（这一单的收款或退款变了）；请驳回后重新判定 | 错误提示 | [tickets.ts:1005](../../apps/api/src/services/tickets.ts#L1005) |
+| `tickets.2fdb13fa` | 写死 | no-show 审核要先判定（通过或驳回），订单才不会一直卡在待审核 | 错误提示 | [tickets.ts:1037](../../apps/api/src/services/tickets.ts#L1037) |
+| `tickets.f134eced` | 写死 | 赔付 | 错误提示 | [tickets.ts:1055](../../apps/api/src/services/tickets.ts#L1055) |
+| `tickets.d1e301a1` | 写死 | 已经登记过了 | 错误提示 | [tickets.ts:1056](../../apps/api/src/services/tickets.ts#L1056) |
+| `tickets.de8d919f` | 写死 | 这一笔赔付全部从收款里退，不用另付 | 错误提示 | [tickets.ts:1056](../../apps/api/src/services/tickets.ts#L1056) |
 
 ## AI 行程报价 P1 的编排接口（trips.ts）
 
