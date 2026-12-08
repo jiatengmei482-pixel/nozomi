@@ -7,7 +7,7 @@
 import { type Page, expect, test } from "@playwright/test";
 import { createAirport, publishTransfer } from "./book-new-support.ts";
 import { createSupplier, createWorld, expectAccessible } from "./catalog.ts";
-import { adminCredentials, expectNoHorizontalOverflow, loginAs, settleAnimations } from "./support.ts";
+import { adminCredentials, createActiveTenant, expectNoHorizontalOverflow, loginAs, settleAnimations } from "./support.ts";
 
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
@@ -46,6 +46,43 @@ const PAGES = [
   ["roles", "/platform/settings/roles"],
   ["city-new", "/platform/master/cities/new"],
 ] as const;
+
+interface TruncatedCell {
+  title: string | null;
+  text: string;
+  whiteSpace: string;
+  overflow: string;
+  clip: string;
+  width: number;
+  popup: boolean;
+}
+
+/** 页面主体里所有「长文字列」格子的样子 */
+async function truncatedCells(page: Page): Promise<TruncatedCell[]> {
+  const cells = page.locator("main .table__truncate");
+  expect(await cells.count()).toBeGreaterThan(0);
+  return cells.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const style = getComputedStyle(node);
+      return { title: node.getAttribute("title"), text: (node.textContent ?? "").trim(), whiteSpace: style.whiteSpace, overflow: style.textOverflow, clip: style.overflowX, width: node.getBoundingClientRect().width, popup: node.querySelector(".dropdown") !== null };
+    }),
+  );
+}
+
+/** 有字的格子：title 是全文、最宽 320；普通格子单行省略，带下拉菜单的不裁剪、照常换行 */
+function expectTruncation(cells: readonly TruncatedCell[]): void {
+  for (const cell of cells.filter((item) => item.text !== "")) {
+    expect(cell.title).toBe(cell.text);
+    expect(cell.width).toBeLessThanOrEqual(320);
+    if (cell.popup) {
+      expect(cell.clip, "带下拉菜单的格子不裁剪").toBe("visible");
+      expect(cell.whiteSpace).toBe("normal");
+    } else {
+      expect(cell.whiteSpace).toBe("nowrap");
+      expect(cell.overflow).toBe("ellipsis");
+    }
+  }
+}
 
 test.describe("运营后台列表、详情、表单", () => {
   test.use({ viewport: DESKTOP });
@@ -89,32 +126,22 @@ test.describe("运营后台列表、详情、表单", () => {
     }
   });
 
-  test("长文字列：桌面单行省略、悬停（title）是全文；手机卡片里照常折行；四套配色过 axe", async ({ page }) => {
+  test("长文字列：桌面单行省略、悬停（title）是全文；手机卡片里照常折行；四套配色过 axe", async ({ page, request }) => {
+    // 普通的长文字格子：在自己建的供应商的详情页看（账号的邮箱列），不靠库里已有的数据（审计日志第一页的格子可能全带下拉菜单）
+    const tenant = await createActiveTenant(request);
     const admin = adminCredentials();
     await loginAs(page, "platform", admin.email, admin.password);
+    await page.goto(`/platform/tenants/${tenant.tenantId}`);
+    await settled(page);
+    const plain = await truncatedCells(page);
+    expect(plain.some((cell) => !cell.popup && cell.text === tenant.adminEmail), "账号邮箱是普通的长文字格子").toBe(true);
+    expectTruncation(plain);
+    // 带下拉菜单的格子：审计日志的操作人（刚才建供应商的就是这位管理员，第一页一定有）
     await page.goto("/platform/settings/audit-logs");
     await settled(page);
-    const cells = page.locator("main .table__truncate");
-    expect(await cells.count()).toBeGreaterThan(0);
-    const look = await cells.evaluateAll((nodes) =>
-      nodes.map((node) => {
-        const style = getComputedStyle(node);
-        return { title: node.getAttribute("title"), text: (node.textContent ?? "").trim(), whiteSpace: style.whiteSpace, overflow: style.textOverflow, clip: style.overflowX, width: node.getBoundingClientRect().width, popup: node.querySelector(".dropdown") !== null };
-      }),
-    );
-    expect(look.some((cell) => !cell.popup), "有普通的长文字格子").toBe(true);
+    const look = await truncatedCells(page);
     expect(look.some((cell) => cell.popup), "有带下拉菜单的格子（操作人）").toBe(true);
-    for (const cell of look.filter((item) => item.text !== "")) {
-      expect(cell.title).toBe(cell.text);
-      expect(cell.width).toBeLessThanOrEqual(320);
-      if (cell.popup) {
-        expect(cell.clip, "带下拉菜单的格子不裁剪").toBe("visible");
-        expect(cell.whiteSpace).toBe("normal");
-      } else {
-        expect(cell.whiteSpace).toBe("nowrap");
-        expect(cell.overflow).toBe("ellipsis");
-      }
-    }
+    expectTruncation(look);
     // 格子里有下拉菜单（操作人 →「只看这个人」）时不裁剪：菜单完整弹出，点得到
     await page.locator("main .audit-menu").first().click();
     const only = page.getByRole("menuitem", { name: "只看这个人" });
