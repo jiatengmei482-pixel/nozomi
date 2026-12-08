@@ -103,8 +103,8 @@ export interface CompensationTableView {
   minimum_jpy: number;
   reimbursement_cap_bp: number;
   review_at_or_above_sell_bp: number;
-  /** 司机未到的固定补偿（美元最小单位，默认 7000 = US$70，M11-13 后端已返回；页面接入前可选） */
-  no_show_fixed_usd_minor?: number;
+  /** 司机未到的固定补偿（美元最小单位，默认 7000 = US$70，M11-13，ADR 0117） */
+  no_show_fixed_usd_minor: number;
 }
 
 export interface CompensationTableChange {
@@ -112,6 +112,7 @@ export interface CompensationTableChange {
   minimum_jpy: number;
   reimbursement_cap_bp: number;
   review_at_or_above_sell_bp: number;
+  no_show_fixed_usd_minor: number;
   note: string | null;
 }
 
@@ -196,6 +197,14 @@ export interface TicketDeduction {
   created_at: string;
 }
 
+/** 司机未到固定补偿换成客人币种用的汇率（判定那一刻汇率中心的，ADR 0117） */
+export interface FixedCompensationFx {
+  from: string;
+  to: string;
+  rate: string;
+  as_of: string;
+}
+
 export interface TicketCompensation {
   scenario: CompensationScenario;
   scenario_name: string;
@@ -209,10 +218,10 @@ export interface TicketCompensation {
   minimum_fx: Record<string, unknown> | null;
   topped_up: boolean;
   compensation: Money;
-  /** 司机未到的固定补偿（M11-13，后端已返回；页面接入前可选）：客人币种、美元、换算用的汇率 */
-  fixed_compensation?: Money;
-  fixed_compensation_usd?: Money;
-  fixed_fx?: Record<string, unknown> | null;
+  /** 司机未到的固定补偿（M11-13，ADR 0117）：客人币种、美元、换算用的汇率（客人付美元时为空）；别的情形是 0 */
+  fixed_compensation: Money;
+  fixed_compensation_usd: Money;
+  fixed_fx: FixedCompensationFx | null;
   reimbursement_claimed: Money;
   reimbursement_cap: Money;
   reimbursement: Money;
@@ -270,15 +279,15 @@ export interface CompensationQuote {
     minimum: Money;
     topped_up: boolean;
     compensation: Money;
-    fixed_compensation?: Money;
-    fixed_compensation_usd?: Money;
-    fixed_fx?: Record<string, unknown> | null;
+    fixed_compensation: Money;
+    fixed_compensation_usd: Money;
+    fixed_fx: FixedCompensationFx | null;
     reimbursement_cap: Money;
     reimbursement: Money;
     refund: Money;
     manual_payout: Money;
   };
-  tenant: { ratio_amount: Money; downgrade_difference: Money; fixed_compensation?: Money; reimbursement: Money; total: Money };
+  tenant: { ratio_amount: Money; downgrade_difference: Money; fixed_compensation: Money; reimbursement: Money; total: Money };
   order_will_be_cancelled: boolean;
   needs_review: boolean;
 }

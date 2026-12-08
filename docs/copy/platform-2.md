@@ -1,6 +1,6 @@
 # 运营后台（第 2 / 3 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3963 条：写死 3933 条，已走 key 30 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3959 条：写死 3929 条，已走 key 30 条。列的意思见 [README](README.md)。
 
 本区域分 3 份：[第 1 份](platform.md) · 第 2 份 · [第 3 份](platform-3.md)
 
@@ -9,7 +9,7 @@
 - [救援](#救援)（113 条）
 - [异常队列](#异常队列)（79 条）
 - [工单（列表、新建）](#工单列表新建)（76 条）
-- [工单详情](#工单详情)（179 条）
+- [工单详情](#工单详情)（175 条）
 - [人工报价](#人工报价)（87 条）
 - [官网设置](#官网设置)（49 条）
 - [嵌入组件](#嵌入组件)（90 条）
@@ -322,185 +322,181 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TicketDetailPage.42ec65d8` | 写死 | 工单 | 名称 | [TicketDetailPage.tsx:75](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L75)、466 行 |
-| `TicketDetailPage.573fbe2a` | 写死 | 这张工单刚被别人改过。关掉对话框后页面会刷新，请看过最新的情况再操作。 | 提示 | [TicketDetailPage.tsx:80](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L80) |
-| `TicketDetailPage.ea8dcfa3` | 写死 | 还在等供应商回复（24 小时内）。期限到了没回复就视为认可，那时再判定。 | 提示 | [TicketDetailPage.tsx:81](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L81) |
-| `TicketDetailPage.d86586c2` | 写死 | 你判定或复核过原来那张工单，不能判它的申诉。请交给另一位同事处理。 | 提示 | [TicketDetailPage.tsx:82](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L82) |
-| `TicketDetailPage.4908dbc9` | 写死 | 汇率中心最近 48 小时没有客人支付币种对日元的汇率，算不出「至少等值 ¥500」。请先到汇率页处理，再判定。 | 提示 | [TicketDetailPage.tsx:83](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L83) |
-| `TicketDetailPage.a52d1be4` | 写死 | 请写{label} | 错误提示 | [TicketDetailPage.tsx:113](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L113) |
-| `TicketDetailPage.57d8117c` | 写死 | 发送 | 文字 | [TicketDetailPage.tsx:122](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L122)、741 行 |
-| `TicketDetailPage.f31fe806` | 写死 | {…}你写的内容还在。 | 错误提示 | [TicketDetailPage.tsx:122](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L122) |
-| `TicketDetailPage.d60894e1` | 写死 | 第 {table\_version} 版 · {scenario\_name} · 对外价的 {…} | 文字 | [TicketDetailPage.tsx:143](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L143) |
-| `TicketDetailPage.f7c9cc12` | 写死 | 赔付表 | 文字 | [TicketDetailPage.tsx:143](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L143) |
-| `TicketDetailPage.6d47a9e4` | 写死 | 按比例 | 文字 | [TicketDetailPage.tsx:144](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L144) |
-| `TicketDetailPage.c3ac74d0` | 写死 | 车型差价 | 文字 | [TicketDetailPage.tsx:145](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L145) |
-| `TicketDetailPage.1eca77f1` | 写死 | 每笔最低 | 文字 | [TicketDetailPage.tsx:146](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L146) |
-| `TicketDetailPage.42e66cb0` | 写死 | （按比例不够，补足到最低额，补的部分平台承担） | 文字 | [TicketDetailPage.tsx:146](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L146) |
-| `TicketDetailPage.cf8f7d7e` | 写死 | 赔客人合计 | 文字 | [TicketDetailPage.tsx:147](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L147)、679 行 |
-| `TicketDetailPage.2d7bb5ff` | 写死 | 替代交通报销 | 文字 | [TicketDetailPage.tsx:148](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L148)、680 行 |
-| `TicketDetailPage.c963b1a6` | 写死 | {…}（上限 {…}） | 文字 | [TicketDetailPage.tsx:148](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L148) |
-| `TicketDetailPage.84030a82` | 写死 | 退回原卡 | 文字 | [TicketDetailPage.tsx:149](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L149)、681 行 |
-| `TicketDetailPage.d4d3fac0` | 写死 | 财务另付 | 文字 | [TicketDetailPage.tsx:150](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L150)、682 行 |
-| `TicketDetailPage.87fc92b1` | 写死 | 供应商承担 | 文字 | [TicketDetailPage.tsx:151](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L151)、683 行 |
-| `TicketDetailPage.97e3057b` | 写死 |  + 差价 {…} | 文字 | [TicketDetailPage.tsx:151](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L151) |
-| `TicketDetailPage.e940a6df` | 写死 | {…}（结算价 × 同一比例 {…}{…}{…}） | 文字 | [TicketDetailPage.tsx:151](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L151) |
-| `TicketDetailPage.ecc71c69` | 写死 |  + 报销 {…} | 文字 | [TicketDetailPage.tsx:151](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L151) |
-| `TicketDetailPage.ec5132e2` | 写死 | 你没有查看订单的权限，看不到证据。需要的话请联系管理员开通。 | 文字 | [TicketDetailPage.tsx:169](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L169) |
-| `TicketDetailPage.2e522cd9` | 写死 | 这一单不在你的数据范围里，看不到证据。 | 文字 | [TicketDetailPage.tsx:170](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L170) |
-| `TicketDetailPage.messageFile.noPermission` | 已走 key | 附了 {count} 张照片；你没有查看订单的权限，看不到。 | 文字 | [TicketDetailPage.tsx:175](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L175) |
-| `TicketDetailPage.messageFile.loading` | 已走 key | 附了 {count} 张照片，加载中… | 文字 | [TicketDetailPage.tsx:176](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L176) |
-| `TicketDetailPage.messageFile.failed` | 已走 key | 附了 {count} 张照片，订单没有加载出来，请刷新页面重试。 | 提示 | [TicketDetailPage.tsx:177](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L177) |
-| `TicketDetailPage.df5286d2` | 写死 | 证据没有加载出来，请检查网络后重试。 | 正文 | [TicketDetailPage.tsx:204](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L204) |
-| `TicketDetailPage.1fcebb89` | 写死 | 重新加载 | 按钮 | [TicketDetailPage.tsx:207](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L207)、342 行 |
-| `TicketDetailPage.7770363b` | 写死 | no-show 证据 | 标题 | [TicketDetailPage.tsx:216](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L216) |
-| `TicketDetailPage.f46ef1a1` | 写死 | 请选择是哪种问题 | 文字 | [TicketDetailPage.tsx:253](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L253) |
-| `TicketDetailPage.9b8ab51a` | 写死 | 请选择责任方 | 文字 | [TicketDetailPage.tsx:254](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L254) |
-| `TicketDetailPage.413acdbc` | 写死 | 结算币种 | 文字 | [TicketDetailPage.tsx:259](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L259)、370 行 |
-| `TicketDetailPage.62da2e64` | 写死 | 请填两个车型组的结算价之差（{…}，大于 0） | 文字 | [TicketDetailPage.tsx:259](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L259) |
-| `TicketDetailPage.c6554b67` | 写死 | 客人支付币种 | 文字 | [TicketDetailPage.tsx:263](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L263)、371 行 |
-| `TicketDetailPage.d88fdb0d` | 写死 | 报销金额写成大于 0 的数（{…}），没有票据就不填 | 文字 | [TicketDetailPage.tsx:263](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L263) |
-| `TicketDetailPage.81a4f2ba` | 写死 | {…}你填写的内容还在。 | 文字 | [TicketDetailPage.tsx:272](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L272) |
-| `TicketDetailPage.4db3cc17` | 写死 | 试算 | 文字 | [TicketDetailPage.tsx:282](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L282)、381 行 |
-| `TicketDetailPage.3d7bc42e` | 写死 | 请选择结论 | 文字 | [TicketDetailPage.tsx:290](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L290) |
-| `TicketDetailPage.5b75ddf4` | 写死 | 请写判定说明：依据是什么 | 文字 | [TicketDetailPage.tsx:291](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L291) |
-| `TicketDetailPage.726149ff` | 写死 | 成立的要先点「试算」，看过赔多少再提交 | 文字 | [TicketDetailPage.tsx:296](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L296) |
-| `TicketDetailPage.11212653` | 写死 | 判定 | 文字 | [TicketDetailPage.tsx:306](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L306)、617、636 行 |
-| `TicketDetailPage.4c2faddf` | 写死 | 判定：{…} | 标题 | [TicketDetailPage.tsx:314](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L314) |
-| `TicketDetailPage.36e0545c` | 写死 | 知道了 | 按钮 | [TicketDetailPage.tsx:322](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L322) |
-| `TicketDetailPage.58f0ef13` | 写死 | 取消 | 按钮 | [TicketDetailPage.tsx:322](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L322)、424 行 |
-| `TicketDetailPage.3cf97d4f` | 写死 | 提交中… | 文字 | [TicketDetailPage.tsx:325](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L325)、424 行 |
-| `TicketDetailPage.2c414664` | 写死 | 确认判定 | 按钮 | [TicketDetailPage.tsx:326](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L326) |
-| `TicketDetailPage.3e6de52f` | 写死 | 提交复核 | 按钮 | [TicketDetailPage.tsx:326](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L326) |
-| `TicketDetailPage.3e67a284` | 写死 | 证据加载中…加载完才能判定。 | 正文 | [TicketDetailPage.tsx:336](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L336) |
-| `TicketDetailPage.e3c3a618` | 写死 | 证据没有加载出来，看不到证据不能判定。 | 正文 | [TicketDetailPage.tsx:339](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L339) |
-| `TicketDetailPage.5b17cf52` | 写死 | 结论 | 标题 | [TicketDetailPage.tsx:347](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L347)、638 行 |
-| `TicketDetailPage.1302a3ab` | 写死 | 证据显示司机根本没到场（按「司机未到」计履约失败） | 正文 | [TicketDetailPage.tsx:351](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L351) |
-| `TicketDetailPage.f24885b7` | 写死 | 订单没有加载出来，算不了赔付。请检查网络后关掉对话框重试。 | 提示 | [TicketDetailPage.tsx:356](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L356) |
-| `TicketDetailPage.4b0f1027` | 写死 | 是哪种问题（统一赔付表） | 名称 | [TicketDetailPage.tsx:357](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L357) |
-| `TicketDetailPage.aa9da283` | 写死 | 请选择 | 输入框占位 | [TicketDetailPage.tsx:357](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L357)、426 行 |
-| `TicketDetailPage.efaa201e` | 写死 | 责任方 | 标题 | [TicketDetailPage.tsx:359](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L359)、639 行 |
-| `TicketDetailPage.79311c78` | 写死 | 按结算价同一比例承担，记成它的应扣款项，计入评分 | 说明 | [TicketDetailPage.tsx:364](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L364) |
-| `TicketDetailPage.94cfda09` | 写死 | 客人照样按表赔，供应商不承担、不计评分 | 说明 | [TicketDetailPage.tsx:365](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L365) |
-| `TicketDetailPage.84155e5a` | 写死 | 两个车型组的结算价之差（{…}） | 名称 | [TicketDetailPage.tsx:370](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L370) |
-| `TicketDetailPage.f4e40872` | 写死 | 从被投诉供应商的价格表看；客人那边的差价按订单报价时的汇率和加价换算 | 说明 | [TicketDetailPage.tsx:370](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L370) |
-| `TicketDetailPage.b73a3207` | 写死 | 上限是对外价的 1.5 倍，超出的不给；退不回卡上，由财务另付 | 说明 | [TicketDetailPage.tsx:371](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L371) |
-| `TicketDetailPage.c1986e2a` | 写死 | 客人凭票申请报销的替代交通（{…}，选填） | 名称 | [TicketDetailPage.tsx:371](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L371) |
-| `TicketDetailPage.ca4190f1` | 写死 | 重大投诉（影响供应商转正式） | 正文 | [TicketDetailPage.tsx:375](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L375) |
-| `TicketDetailPage.aa529770` | 写死 | 试算中… | 文字 | [TicketDetailPage.tsx:379](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L379) |
-| `TicketDetailPage.5c68fc32` | 写死 | 试算结果 | 读屏说明 | [TicketDetailPage.tsx:385](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L385) |
-| `TicketDetailPage.b9966011` | 写死 | 判定后这一单会按「供应商原因」取消：客人付的钱全额退回，供应商应得 0。 | 提示 | [TicketDetailPage.tsx:387](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L387) |
-| `TicketDetailPage.e70e21cc` | 写死 | 赔给客人的钱达到了复核阈值：提交后要另一位有审核权限的同事在「待审核」里批准才执行。 | 提示 | [TicketDetailPage.tsx:388](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L388) |
-| `TicketDetailPage.1a7bc1da` | 写死 | 依据是什么（司机定位、照片、双方说法）。供应商看得到这段说明。 | 说明 | [TicketDetailPage.tsx:393](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L393) |
-| `TicketDetailPage.2833cfba` | 写死 | 判定说明 | 名称 | [TicketDetailPage.tsx:393](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L393) |
-| `TicketDetailPage.a4de2de5` | 写死 | 请选择交给谁 | 文字 | [TicketDetailPage.tsx:410](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L410) |
-| `TicketDetailPage.296833ee` | 写死 | 同事 | 文字 | [TicketDetailPage.tsx:416](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L416) |
-| `TicketDetailPage.b0165ed7` | 写死 | 转交 | 文字 | [TicketDetailPage.tsx:418](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L418) |
-| `TicketDetailPage.010ad055` | 写死 | 交给同事处理 | 标题 | [TicketDetailPage.tsx:424](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L424) |
-| `TicketDetailPage.586b0695` | 写死 | 交给他 | 按钮 | [TicketDetailPage.tsx:424](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L424) |
-| `TicketDetailPage.c50f4d13` | 写死 | 交给谁 | 名称 | [TicketDetailPage.tsx:426](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L426) |
-| `TicketDetailPage.fa84e4d4` | 写死 | 只列在用的平台员工；对方要有处理工单的权限。 | 说明 | [TicketDetailPage.tsx:426](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L426) |
-| `TicketDetailPage.5321fa9b` | 写死 | ；免除说明：{waive\_reason} | 正文 | [TicketDetailPage.tsx:440](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L440) |
-| `TicketDetailPage.ff7c71e7` | 写死 | 工单 {ticket\_no} | 标题 | [TicketDetailPage.tsx:466](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L466) |
-| `TicketDetailPage.1a4f4656` | 写死 | 它可能不在你的数据范围里，或链接有误。 | 说明 | [TicketDetailPage.tsx:474](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L474) |
-| `TicketDetailPage.eac1782b` | 写死 | 找不到这张工单 | 标题 | [TicketDetailPage.tsx:474](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L474) |
-| `TicketDetailPage.0d660ccc` | 写死 | 重试 | 按钮 | [TicketDetailPage.tsx:476](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L476) |
-| `TicketDetailPage.751f69cc` | 写死 | 请检查网络后重试。 | 说明 | [TicketDetailPage.tsx:476](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L476) |
-| `TicketDetailPage.dd3bc90d` | 写死 | 加载失败 | 标题 | [TicketDetailPage.tsx:476](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L476) |
-| `TicketDetailPage.05a78700` | 写死 | 已认领，现在由你处理 | 提示 | [TicketDetailPage.tsx:491](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L491) |
-| `TicketDetailPage.c578e71c` | 写死 | 认领 | 文字 | [TicketDetailPage.tsx:493](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L493)、609 行 |
-| `TicketDetailPage.4282e5aa` | 写死 | 你 | 文字 | [TicketDetailPage.tsx:500](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L500)、501 行 |
-| `TicketDetailPage.cc626521` | 写死 | {…}（客人看到的是「平台的回复」） | 文字 | [TicketDetailPage.tsx:501](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L501) |
-| `TicketDetailPage.8d024c18` | 写死 | 判定待复核 | 正文 | [TicketDetailPage.tsx:512](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L512) |
-| `TicketDetailPage.8a4ed711` | 写死 | 赔给客人的钱达到了复核阈值，要另一位有审核权限的同事批准后才执行；驳回、撤回后回到「处理中」，可以重新判定。 | 正文 | [TicketDetailPage.tsx:513](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L513) |
-| `TicketDetailPage.deea660f` | 写死 | 去「待审核」 | 链接 | [TicketDetailPage.tsx:514](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L514) |
-| `TicketDetailPage.85f3a843` | 写死 | 类型 | 名称 | [TicketDetailPage.tsx:533](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L533) |
-| `TicketDetailPage.c742cea3` | 写死 | 谁提出的 | 名称 | [TicketDetailPage.tsx:534](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L534) |
-| `TicketDetailPage.4189e092` | 写死 | 优先级 | 名称 | [TicketDetailPage.tsx:535](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L535) |
-| `TicketDetailPage.3e076ecd` | 写死 | 订单 | 名称 | [TicketDetailPage.tsx:536](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L536)、684 行 |
-| `TicketDetailPage.2d2d6300` | 写死 | 供应商 | 名称 | [TicketDetailPage.tsx:541](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L541) |
-| `TicketDetailPage.82159150` | 写死 | 创建时间 | 名称 | [TicketDetailPage.tsx:542](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L542) |
-| `TicketDetailPage.7465817f` | 写死 | 已响应（{…}） | 正文 | [TicketDetailPage.tsx:545](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L545) |
-| `TicketDetailPage.860652d9` | 写死 | 首次响应期限 | 名称 | [TicketDetailPage.tsx:545](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L545) |
-| `TicketDetailPage.7f36dab9` | 写死 | 结案期限 | 名称 | [TicketDetailPage.tsx:546](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L546) |
-| `TicketDetailPage.70fbad2b` | 写死 | 已回复（{…}） | 正文 | [TicketDetailPage.tsx:547](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L547) |
-| `TicketDetailPage.9d0e03ad` | 写死 | 等回复，期限 {…} | 正文 | [TicketDetailPage.tsx:547](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L547) |
-| `TicketDetailPage.ecb370ef` | 写死 | 征求供应商意见 | 名称 | [TicketDetailPage.tsx:547](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L547)、613、735 行 |
-| `TicketDetailPage.f6480d36` | 写死 | 申诉的是 | 名称 | [TicketDetailPage.tsx:549](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L549) |
-| `TicketDetailPage.ab9ea5e3` | 写死 | 时间按你的本地时区（{…}）显示。 | 正文 | [TicketDetailPage.tsx:557](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L557) |
-| `TicketDetailPage.ca106167` | 写死 | 看这张工单的操作记录 | 链接 | [TicketDetailPage.tsx:561](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L561) |
-| `TicketDetailPage.1a68612b` | 写死 | 和供应商的对话 | 标题 | [TicketDetailPage.tsx:568](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L568) |
-| `TicketDetailPage.26df9942` | 写死 | 这里的每一条供应商都看得到（看不到是哪位同事写的，只显示「平台」）。 | 正文 | [TicketDetailPage.tsx:569](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L569) |
-| `TicketDetailPage.f574c7bc` | 写死 | 还没有对话。 | 空状态 | [TicketDetailPage.tsx:570](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L570) |
-| `TicketDetailPage.823ae48b` | 写死 | 发送中… | 文字 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571)、581、740 行 |
-| `TicketDetailPage.8c451b2d` | 写死 | 发给供应商 | 按钮 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571)、739 行 |
-| `TicketDetailPage.961dea49` | 写死 | 已发给供应商 | 文字 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571) |
-| `TicketDetailPage.b8c218b0` | 写死 | 发给供应商的话 | 名称 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571) |
-| `TicketDetailPage.d19985ae` | 写死 | 要供应商在 24 小时内答复的，用右边的「征求供应商意见」。 | 说明 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571) |
-| `TicketDetailPage.8be34bf8` | 写死 | 回复客人 | 标题 | [TicketDetailPage.tsx:578](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L578)、581 行 |
-| `TicketDetailPage.629b1d80` | 写死 | 渠道查这张工单时看得到这里的回复（不显示是哪位同事）；供应商看不到。 | 正文 | [TicketDetailPage.tsx:579](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L579) |
-| `TicketDetailPage.d656083d` | 写死 | 客人在官网订单页的「投诉和反馈」里看得到这里的回复（不显示是哪位同事）；供应商看不到。 | 正文 | [TicketDetailPage.tsx:579](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L579) |
-| `TicketDetailPage.39b184a6` | 写死 | 还没有回复客人。 | 空状态 | [TicketDetailPage.tsx:580](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L580) |
-| `TicketDetailPage.3c8d8160` | 写死 | 写给客人看的话：核实进度、结论、补偿怎么给。不要写供应商的结算价。 | 说明 | [TicketDetailPage.tsx:581](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L581) |
-| `TicketDetailPage.da4c8d56` | 写死 | 给客人的回复 | 名称 | [TicketDetailPage.tsx:581](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L581) |
-| `TicketDetailPage.ee9a6b8e` | 写死 | 已回复客人 | 文字 | [TicketDetailPage.tsx:581](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L581) |
-| `TicketDetailPage.daed7269` | 写死 | 内部备注 | 标题 | [TicketDetailPage.tsx:588](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L588)、591 行 |
-| `TicketDetailPage.d915d84b` | 写死 | 只有平台员工看得到，供应商看不到。 | 正文 | [TicketDetailPage.tsx:589](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L589) |
-| `TicketDetailPage.5d87fd73` | 写死 | 还没有备注。 | 空状态 | [TicketDetailPage.tsx:590](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L590) |
-| `TicketDetailPage.5b6fccd5` | 写死 | 已加备注 | 文字 | [TicketDetailPage.tsx:591](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L591) |
-| `TicketDetailPage.791a656c` | 写死 | 同事之间的讨论、电话记录。 | 说明 | [TicketDetailPage.tsx:591](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L591) |
-| `TicketDetailPage.83fadecb` | 写死 | 保存中… | 文字 | [TicketDetailPage.tsx:591](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L591) |
-| `TicketDetailPage.bf13fa72` | 写死 | 加备注 | 按钮 | [TicketDetailPage.tsx:591](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L591) |
-| `TicketDetailPage.1f8d4b0a` | 写死 | 处理和判定 | 读屏说明 | [TicketDetailPage.tsx:595](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L595) |
-| `TicketDetailPage.69528736` | 写死 | 处理 | 标题 | [TicketDetailPage.tsx:599](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L599) |
-| `TicketDetailPage.2c59b71e` | 写死 | 处理人 | 名称 | [TicketDetailPage.tsx:601](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L601) |
-| `TicketDetailPage.e0037870` | 写死 | 你可以查看，但没有处理工单的权限。 | 正文 | [TicketDetailPage.tsx:603](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L603) |
-| `TicketDetailPage.46bb6ec6` | 写死 | 已关闭，不能再处理。 | 正文 | [TicketDetailPage.tsx:604](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L604) |
-| `TicketDetailPage.a412785b` | 写死 | 认领中… | 文字 | [TicketDetailPage.tsx:608](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L608) |
-| `TicketDetailPage.cfc2281c` | 写死 | 改由我处理 | 按钮 | [TicketDetailPage.tsx:609](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L609) |
-| `TicketDetailPage.93cb3f94` | 写死 | 交给同事 | 按钮 | [TicketDetailPage.tsx:612](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L612) |
-| `TicketDetailPage.a4753109` | 写死 | 关闭工单 | 按钮 | [TicketDetailPage.tsx:622](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L622)、753 行 |
-| `TicketDetailPage.f0dfdf77` | 写死 | 看不到这一单的证据，所以不能判定：判定要有查看订单的权限，订单也要在数据范围内。具体原因见下面的「no-show 证据」，也可以交给同事处理。 | 正文 | [TicketDetailPage.tsx:626](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L626) |
-| `TicketDetailPage.0d9b444d` | 写死 | 在等供应商回复，{…} 之前不能判定（到期没回复视为认可）。 | 正文 | [TicketDetailPage.tsx:627](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L627) |
-| `TicketDetailPage.63fdc510` | 写死 | 判定人 | 名称 | [TicketDetailPage.tsx:640](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L640) |
-| `TicketDetailPage.cdc3d6df` | 写死 | 判定时间 | 名称 | [TicketDetailPage.tsx:641](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L641) |
-| `TicketDetailPage.1bc42373` | 写死 | 说明 | 名称 | [TicketDetailPage.tsx:645](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L645) |
-| `TicketDetailPage.f640ba3d` | 写死 | 供应商可以申诉到 | 名称 | [TicketDetailPage.tsx:650](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L650) |
-| `TicketDetailPage.42abb257` | 写死 | 供应商的申诉 | 名称 | [TicketDetailPage.tsx:655](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L655) |
-| `TicketDetailPage.377cf40f` | 写死 | 关闭说明 | 名称 | [TicketDetailPage.tsx:663](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L663)、751 行 |
-| `TicketDetailPage.9c99c0d1` | 写死 | 赔付 | 标题 | [TicketDetailPage.tsx:675](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L675) |
-| `TicketDetailPage.7dc4d1ba` | 写死 | 情形 | 名称 | [TicketDetailPage.tsx:677](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L677) |
-| `TicketDetailPage.9e5296b1` | 写死 | {scenario\_name}（第 {table\_version} 版赔付表，对外价的 {…}） | 正文 | [TicketDetailPage.tsx:677](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L677) |
-| `TicketDetailPage.ed6f8a26` | 写死 | 对外价 | 名称 | [TicketDetailPage.tsx:678](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L678) |
-| `TicketDetailPage.0f2fd207` | 写死 | （补足到最低额 {…}） | 正文 | [TicketDetailPage.tsx:679](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L679) |
-| `TicketDetailPage.17091b8d` | 写死 | 申请 {…}，给 {…}（上限 {…}） | 正文 | [TicketDetailPage.tsx:680](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L680) |
-| `TicketDetailPage.9eaeadee` | 写死 | （凭证 {payout\_reference}） | 正文 | [TicketDetailPage.tsx:682](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L682) |
-| `TicketDetailPage.433e6d21` | 写死 | 已按「供应商原因」取消 | 正文 | [TicketDetailPage.tsx:684](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L684) |
-| `TicketDetailPage.b52b0d45` | 写死 | 排了 {length} 笔退款，状态在 | 正文 | [TicketDetailPage.tsx:688](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L688) |
-| `TicketDetailPage.522bf21f` | 写死 | 订单详情 | 链接 | [TicketDetailPage.tsx:691](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L691) |
-| `TicketDetailPage.de461aad` | 写死 | 里看。 | 正文 | [TicketDetailPage.tsx:693](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L693) |
-| `TicketDetailPage.af735197` | 写死 | 登记另付已付 | 按钮 | [TicketDetailPage.tsx:699](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L699)、763 行 |
-| `TicketDetailPage.d47598f8` | 写死 | 供应商应扣款项 | 标题 | [TicketDetailPage.tsx:709](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L709) |
-| `TicketDetailPage.b2211c7b` | 写死 | 在供应商的账单里扣；申诉成立时全部免除。 | 正文 | [TicketDetailPage.tsx:711](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L711) |
-| `TicketDetailPage.c163fd79` | 写死 | 已交给「{name}」 | 文字 | [TicketDetailPage.tsx:717](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L717) |
-| `TicketDetailPage.43717dd3` | 写死 | 已判定 | 文字 | [TicketDetailPage.tsx:728](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L728) |
-| `TicketDetailPage.cbeb8168` | 写死 | 判定已提交复核：另一位同事批准后才执行 | 文字 | [TicketDetailPage.tsx:728](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L728) |
-| `TicketDetailPage.b1c811b3` | 写死 | 这段话会发给供应商。它要在 24 小时内回复并说明情况；期限内不能判定，到期没回复视为认可。 | 正文 | [TicketDetailPage.tsx:736](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L736) |
-| `TicketDetailPage.131e99c4` | 写死 | 问供应商什么 | 名称 | [TicketDetailPage.tsx:737](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L737) |
-| `TicketDetailPage.83a9efc4` | 写死 | 如「客人说司机迟到 25 分钟，请提供司机到达的定位截图」 | 说明 | [TicketDetailPage.tsx:738](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L738) |
-| `TicketDetailPage.ede3a451` | 写死 | 已征求供应商意见，等它 24 小时内回复 | 文字 | [TicketDetailPage.tsx:744](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L744) |
-| `TicketDetailPage.55ece067` | 写死 | 关闭这张工单？ | 标题 | [TicketDetailPage.tsx:749](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L749) |
-| `TicketDetailPage.31637ecc` | 写死 | 还没有判定就关闭（重复的、客人撤回的）：订单和账都不会变。关闭后不能重新打开。 | 正文 | [TicketDetailPage.tsx:750](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L750) |
-| `TicketDetailPage.cd94298a` | 写死 | 判定已经执行，关闭后不能再处理。供应商仍然可以在判定后 7 天内申诉。 | 正文 | [TicketDetailPage.tsx:750](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L750) |
-| `TicketDetailPage.5b876c54` | 写死 | 请写关闭说明：为什么关闭 | 文字 | [TicketDetailPage.tsx:752](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L752) |
-| `TicketDetailPage.be23f71c` | 写死 | 关闭中… | 文字 | [TicketDetailPage.tsx:754](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L754) |
-| `TicketDetailPage.3dda956a` | 写死 | 关闭 | 按钮 | [TicketDetailPage.tsx:755](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L755) |
-| `TicketDetailPage.44016835` | 写死 | 已关闭工单 | 文字 | [TicketDetailPage.tsx:758](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L758) |
-| `TicketDetailPage.8c130aa4` | 写死 | 退不回卡上的 {…}（报销等）已经由财务另外付给客人（银行转账等）。登记后不能修改。 | 正文 | [TicketDetailPage.tsx:764](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L764) |
-| `TicketDetailPage.e9ab80e7` | 写死 | 转账凭证号 | 名称 | [TicketDetailPage.tsx:765](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L765) |
-| `TicketDetailPage.0b969d96` | 写死 | 请填银行转账的凭证号或流水号 | 文字 | [TicketDetailPage.tsx:768](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L768) |
-| `TicketDetailPage.336b5489` | 写死 | 登记 | 按钮 | [TicketDetailPage.tsx:769](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L769)、771 行 |
-| `TicketDetailPage.4ae535a4` | 写死 | 登记中… | 文字 | [TicketDetailPage.tsx:770](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L770) |
-| `TicketDetailPage.cd934365` | 写死 | 已登记另付 | 文字 | [TicketDetailPage.tsx:774](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L774) |
+| `TicketDetailPage.42ec65d8` | 写死 | 工单 | 名称 | [TicketDetailPage.tsx:82](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L82)、501 行 |
+| `TicketDetailPage.573fbe2a` | 写死 | 这张工单刚被别人改过。关掉对话框后页面会刷新，请看过最新的情况再操作。 | 提示 | [TicketDetailPage.tsx:87](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L87) |
+| `TicketDetailPage.ea8dcfa3` | 写死 | 还在等供应商回复（24 小时内）。期限到了没回复就视为认可，那时再判定。 | 提示 | [TicketDetailPage.tsx:88](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L88) |
+| `TicketDetailPage.d86586c2` | 写死 | 你判定或复核过原来那张工单，不能判它的申诉。请交给另一位同事处理。 | 提示 | [TicketDetailPage.tsx:89](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L89) |
+| `TicketDetailPage.4908dbc9` | 写死 | 汇率中心最近 48 小时没有客人支付币种对日元的汇率，算不出「至少等值 ¥500」。请先到汇率页处理，再判定。 | 提示 | [TicketDetailPage.tsx:92](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L92) |
+| `TicketDetailPage.a52d1be4` | 写死 | 请写{label} | 错误提示 | [TicketDetailPage.tsx:122](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L122) |
+| `TicketDetailPage.57d8117c` | 写死 | 发送 | 文字 | [TicketDetailPage.tsx:131](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L131)、781 行 |
+| `TicketDetailPage.f31fe806` | 写死 | {…}你写的内容还在。 | 错误提示 | [TicketDetailPage.tsx:131](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L131) |
+| `TicketDetailPage.d60894e1` | 写死 | 第 {table\_version} 版 · {scenario\_name} · 对外价的 {…} | 文字 | [TicketDetailPage.tsx:166](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L166) |
+| `TicketDetailPage.f7c9cc12` | 写死 | 赔付表 | 文字 | [TicketDetailPage.tsx:166](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L166) |
+| `TicketDetailPage.6d47a9e4` | 写死 | 按比例 | 文字 | [TicketDetailPage.tsx:167](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L167) |
+| `TicketDetailPage.c3ac74d0` | 写死 | 车型差价 | 文字 | [TicketDetailPage.tsx:168](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L168) |
+| `TicketDetailPage.1eca77f1` | 写死 | 每笔最低 | 文字 | [TicketDetailPage.tsx:169](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L169) |
+| `TicketDetailPage.42e66cb0` | 写死 | （按比例不够，补足到最低额，补的部分平台承担） | 文字 | [TicketDetailPage.tsx:169](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L169) |
+| `TicketDetailPage.cf8f7d7e` | 写死 | 赔客人合计 | 文字 | [TicketDetailPage.tsx:170](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L170)、714 行 |
+| `TicketDetailPage.2d7bb5ff` | 写死 | 替代交通报销 | 文字 | [TicketDetailPage.tsx:171](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L171)、715 行 |
+| `TicketDetailPage.c963b1a6` | 写死 | {…}（上限 {…}） | 文字 | [TicketDetailPage.tsx:171](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L171) |
+| `TicketDetailPage.84030a82` | 写死 | 退回原卡 | 文字 | [TicketDetailPage.tsx:173](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L173)、721 行 |
+| `TicketDetailPage.d4d3fac0` | 写死 | 财务另付 | 文字 | [TicketDetailPage.tsx:174](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L174)、722 行 |
+| `TicketDetailPage.87fc92b1` | 写死 | 供应商承担 | 文字 | [TicketDetailPage.tsx:176](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L176)、723 行 |
+| `TicketDetailPage.97e3057b` | 写死 |  + 差价 {…} | 文字 | [TicketDetailPage.tsx:180](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L180) |
+| `TicketDetailPage.ecc71c69` | 写死 |  + 报销 {…} | 文字 | [TicketDetailPage.tsx:182](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L182) |
+| `TicketDetailPage.ec5132e2` | 写死 | 你没有查看订单的权限，看不到证据。需要的话请联系管理员开通。 | 文字 | [TicketDetailPage.tsx:202](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L202) |
+| `TicketDetailPage.2e522cd9` | 写死 | 这一单不在你的数据范围里，看不到证据。 | 文字 | [TicketDetailPage.tsx:203](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L203) |
+| `TicketDetailPage.messageFile.noPermission` | 已走 key | 附了 {count} 张照片；你没有查看订单的权限，看不到。 | 文字 | [TicketDetailPage.tsx:208](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L208) |
+| `TicketDetailPage.messageFile.loading` | 已走 key | 附了 {count} 张照片，加载中… | 文字 | [TicketDetailPage.tsx:209](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L209) |
+| `TicketDetailPage.messageFile.failed` | 已走 key | 附了 {count} 张照片，订单没有加载出来，请刷新页面重试。 | 提示 | [TicketDetailPage.tsx:210](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L210) |
+| `TicketDetailPage.df5286d2` | 写死 | 证据没有加载出来，请检查网络后重试。 | 正文 | [TicketDetailPage.tsx:237](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L237) |
+| `TicketDetailPage.1fcebb89` | 写死 | 重新加载 | 按钮 | [TicketDetailPage.tsx:240](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L240)、377 行 |
+| `TicketDetailPage.7770363b` | 写死 | no-show 证据 | 标题 | [TicketDetailPage.tsx:249](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L249) |
+| `TicketDetailPage.f46ef1a1` | 写死 | 请选择是哪种问题 | 文字 | [TicketDetailPage.tsx:286](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L286) |
+| `TicketDetailPage.9b8ab51a` | 写死 | 请选择责任方 | 文字 | [TicketDetailPage.tsx:287](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L287) |
+| `TicketDetailPage.413acdbc` | 写死 | 结算币种 | 文字 | [TicketDetailPage.tsx:292](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L292)、405 行 |
+| `TicketDetailPage.62da2e64` | 写死 | 请填两个车型组的结算价之差（{…}，大于 0） | 文字 | [TicketDetailPage.tsx:292](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L292) |
+| `TicketDetailPage.c6554b67` | 写死 | 客人支付币种 | 文字 | [TicketDetailPage.tsx:297](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L297)、406 行 |
+| `TicketDetailPage.81a4f2ba` | 写死 | {…}你填写的内容还在。 | 文字 | [TicketDetailPage.tsx:307](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L307) |
+| `TicketDetailPage.4db3cc17` | 写死 | 试算 | 文字 | [TicketDetailPage.tsx:317](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L317)、416 行 |
+| `TicketDetailPage.3d7bc42e` | 写死 | 请选择结论 | 文字 | [TicketDetailPage.tsx:325](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L325) |
+| `TicketDetailPage.5b75ddf4` | 写死 | 请写判定说明：依据是什么 | 文字 | [TicketDetailPage.tsx:326](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L326) |
+| `TicketDetailPage.726149ff` | 写死 | 成立的要先点「试算」，看过赔多少再提交 | 文字 | [TicketDetailPage.tsx:331](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L331) |
+| `TicketDetailPage.11212653` | 写死 | 判定 | 文字 | [TicketDetailPage.tsx:341](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L341)、652、671 行 |
+| `TicketDetailPage.4c2faddf` | 写死 | 判定：{…} | 标题 | [TicketDetailPage.tsx:349](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L349) |
+| `TicketDetailPage.36e0545c` | 写死 | 知道了 | 按钮 | [TicketDetailPage.tsx:357](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L357) |
+| `TicketDetailPage.58f0ef13` | 写死 | 取消 | 按钮 | [TicketDetailPage.tsx:357](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L357)、459 行 |
+| `TicketDetailPage.3cf97d4f` | 写死 | 提交中… | 文字 | [TicketDetailPage.tsx:360](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L360)、459 行 |
+| `TicketDetailPage.2c414664` | 写死 | 确认判定 | 按钮 | [TicketDetailPage.tsx:361](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L361) |
+| `TicketDetailPage.3e6de52f` | 写死 | 提交复核 | 按钮 | [TicketDetailPage.tsx:361](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L361) |
+| `TicketDetailPage.3e67a284` | 写死 | 证据加载中…加载完才能判定。 | 正文 | [TicketDetailPage.tsx:371](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L371) |
+| `TicketDetailPage.e3c3a618` | 写死 | 证据没有加载出来，看不到证据不能判定。 | 正文 | [TicketDetailPage.tsx:374](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L374) |
+| `TicketDetailPage.5b17cf52` | 写死 | 结论 | 标题 | [TicketDetailPage.tsx:382](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L382)、673 行 |
+| `TicketDetailPage.1302a3ab` | 写死 | 证据显示司机根本没到场（按「司机未到」计履约失败） | 正文 | [TicketDetailPage.tsx:386](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L386) |
+| `TicketDetailPage.f24885b7` | 写死 | 订单没有加载出来，算不了赔付。请检查网络后关掉对话框重试。 | 提示 | [TicketDetailPage.tsx:391](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L391) |
+| `TicketDetailPage.4b0f1027` | 写死 | 是哪种问题（统一赔付表） | 名称 | [TicketDetailPage.tsx:392](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L392) |
+| `TicketDetailPage.aa9da283` | 写死 | 请选择 | 输入框占位 | [TicketDetailPage.tsx:392](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L392)、461 行 |
+| `TicketDetailPage.efaa201e` | 写死 | 责任方 | 标题 | [TicketDetailPage.tsx:394](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L394)、674 行 |
+| `TicketDetailPage.79311c78` | 写死 | 按结算价同一比例承担，记成它的应扣款项，计入评分 | 说明 | [TicketDetailPage.tsx:399](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L399) |
+| `TicketDetailPage.94cfda09` | 写死 | 客人照样按表赔，供应商不承担、不计评分 | 说明 | [TicketDetailPage.tsx:400](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L400) |
+| `TicketDetailPage.84155e5a` | 写死 | 两个车型组的结算价之差（{…}） | 名称 | [TicketDetailPage.tsx:405](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L405) |
+| `TicketDetailPage.f4e40872` | 写死 | 从被投诉供应商的价格表看；客人那边的差价按订单报价时的汇率和加价换算 | 说明 | [TicketDetailPage.tsx:405](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L405) |
+| `TicketDetailPage.ca4190f1` | 写死 | 重大投诉（影响供应商转正式） | 正文 | [TicketDetailPage.tsx:410](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L410) |
+| `TicketDetailPage.aa529770` | 写死 | 试算中… | 文字 | [TicketDetailPage.tsx:414](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L414) |
+| `TicketDetailPage.5c68fc32` | 写死 | 试算结果 | 读屏说明 | [TicketDetailPage.tsx:420](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L420) |
+| `TicketDetailPage.b9966011` | 写死 | 判定后这一单会按「供应商原因」取消：客人付的钱全额退回，供应商应得 0。 | 提示 | [TicketDetailPage.tsx:422](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L422) |
+| `TicketDetailPage.e70e21cc` | 写死 | 赔给客人的钱达到了复核阈值：提交后要另一位有审核权限的同事在「待审核」里批准才执行。 | 提示 | [TicketDetailPage.tsx:423](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L423) |
+| `TicketDetailPage.1a7bc1da` | 写死 | 依据是什么（司机定位、照片、双方说法）。供应商看得到这段说明。 | 说明 | [TicketDetailPage.tsx:428](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L428) |
+| `TicketDetailPage.2833cfba` | 写死 | 判定说明 | 名称 | [TicketDetailPage.tsx:428](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L428) |
+| `TicketDetailPage.a4de2de5` | 写死 | 请选择交给谁 | 文字 | [TicketDetailPage.tsx:445](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L445) |
+| `TicketDetailPage.296833ee` | 写死 | 同事 | 文字 | [TicketDetailPage.tsx:451](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L451) |
+| `TicketDetailPage.b0165ed7` | 写死 | 转交 | 文字 | [TicketDetailPage.tsx:453](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L453) |
+| `TicketDetailPage.010ad055` | 写死 | 交给同事处理 | 标题 | [TicketDetailPage.tsx:459](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L459) |
+| `TicketDetailPage.586b0695` | 写死 | 交给他 | 按钮 | [TicketDetailPage.tsx:459](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L459) |
+| `TicketDetailPage.c50f4d13` | 写死 | 交给谁 | 名称 | [TicketDetailPage.tsx:461](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L461) |
+| `TicketDetailPage.fa84e4d4` | 写死 | 只列在用的平台员工；对方要有处理工单的权限。 | 说明 | [TicketDetailPage.tsx:461](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L461) |
+| `TicketDetailPage.5321fa9b` | 写死 | ；免除说明：{waive\_reason} | 正文 | [TicketDetailPage.tsx:475](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L475) |
+| `TicketDetailPage.ff7c71e7` | 写死 | 工单 {ticket\_no} | 标题 | [TicketDetailPage.tsx:501](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L501) |
+| `TicketDetailPage.1a4f4656` | 写死 | 它可能不在你的数据范围里，或链接有误。 | 说明 | [TicketDetailPage.tsx:509](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L509) |
+| `TicketDetailPage.eac1782b` | 写死 | 找不到这张工单 | 标题 | [TicketDetailPage.tsx:509](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L509) |
+| `TicketDetailPage.0d660ccc` | 写死 | 重试 | 按钮 | [TicketDetailPage.tsx:511](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L511) |
+| `TicketDetailPage.751f69cc` | 写死 | 请检查网络后重试。 | 说明 | [TicketDetailPage.tsx:511](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L511) |
+| `TicketDetailPage.dd3bc90d` | 写死 | 加载失败 | 标题 | [TicketDetailPage.tsx:511](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L511) |
+| `TicketDetailPage.05a78700` | 写死 | 已认领，现在由你处理 | 提示 | [TicketDetailPage.tsx:526](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L526) |
+| `TicketDetailPage.c578e71c` | 写死 | 认领 | 文字 | [TicketDetailPage.tsx:528](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L528)、644 行 |
+| `TicketDetailPage.4282e5aa` | 写死 | 你 | 文字 | [TicketDetailPage.tsx:535](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L535)、536 行 |
+| `TicketDetailPage.cc626521` | 写死 | {…}（客人看到的是「平台的回复」） | 文字 | [TicketDetailPage.tsx:536](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L536) |
+| `TicketDetailPage.8d024c18` | 写死 | 判定待复核 | 正文 | [TicketDetailPage.tsx:547](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L547) |
+| `TicketDetailPage.8a4ed711` | 写死 | 赔给客人的钱达到了复核阈值，要另一位有审核权限的同事批准后才执行；驳回、撤回后回到「处理中」，可以重新判定。 | 正文 | [TicketDetailPage.tsx:548](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L548) |
+| `TicketDetailPage.deea660f` | 写死 | 去「待审核」 | 链接 | [TicketDetailPage.tsx:549](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L549) |
+| `TicketDetailPage.85f3a843` | 写死 | 类型 | 名称 | [TicketDetailPage.tsx:568](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L568) |
+| `TicketDetailPage.c742cea3` | 写死 | 谁提出的 | 名称 | [TicketDetailPage.tsx:569](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L569) |
+| `TicketDetailPage.4189e092` | 写死 | 优先级 | 名称 | [TicketDetailPage.tsx:570](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L570) |
+| `TicketDetailPage.3e076ecd` | 写死 | 订单 | 名称 | [TicketDetailPage.tsx:571](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L571)、724 行 |
+| `TicketDetailPage.2d2d6300` | 写死 | 供应商 | 名称 | [TicketDetailPage.tsx:576](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L576) |
+| `TicketDetailPage.82159150` | 写死 | 创建时间 | 名称 | [TicketDetailPage.tsx:577](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L577) |
+| `TicketDetailPage.7465817f` | 写死 | 已响应（{…}） | 正文 | [TicketDetailPage.tsx:580](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L580) |
+| `TicketDetailPage.860652d9` | 写死 | 首次响应期限 | 名称 | [TicketDetailPage.tsx:580](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L580) |
+| `TicketDetailPage.7f36dab9` | 写死 | 结案期限 | 名称 | [TicketDetailPage.tsx:581](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L581) |
+| `TicketDetailPage.70fbad2b` | 写死 | 已回复（{…}） | 正文 | [TicketDetailPage.tsx:582](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L582) |
+| `TicketDetailPage.9d0e03ad` | 写死 | 等回复，期限 {…} | 正文 | [TicketDetailPage.tsx:582](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L582) |
+| `TicketDetailPage.ecb370ef` | 写死 | 征求供应商意见 | 名称 | [TicketDetailPage.tsx:582](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L582)、648、775 行 |
+| `TicketDetailPage.f6480d36` | 写死 | 申诉的是 | 名称 | [TicketDetailPage.tsx:584](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L584) |
+| `TicketDetailPage.ab9ea5e3` | 写死 | 时间按你的本地时区（{…}）显示。 | 正文 | [TicketDetailPage.tsx:592](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L592) |
+| `TicketDetailPage.ca106167` | 写死 | 看这张工单的操作记录 | 链接 | [TicketDetailPage.tsx:596](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L596) |
+| `TicketDetailPage.1a68612b` | 写死 | 和供应商的对话 | 标题 | [TicketDetailPage.tsx:603](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L603) |
+| `TicketDetailPage.26df9942` | 写死 | 这里的每一条供应商都看得到（看不到是哪位同事写的，只显示「平台」）。 | 正文 | [TicketDetailPage.tsx:604](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L604) |
+| `TicketDetailPage.f574c7bc` | 写死 | 还没有对话。 | 空状态 | [TicketDetailPage.tsx:605](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L605) |
+| `TicketDetailPage.823ae48b` | 写死 | 发送中… | 文字 | [TicketDetailPage.tsx:606](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L606)、616、780 行 |
+| `TicketDetailPage.8c451b2d` | 写死 | 发给供应商 | 按钮 | [TicketDetailPage.tsx:606](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L606)、779 行 |
+| `TicketDetailPage.961dea49` | 写死 | 已发给供应商 | 文字 | [TicketDetailPage.tsx:606](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L606) |
+| `TicketDetailPage.b8c218b0` | 写死 | 发给供应商的话 | 名称 | [TicketDetailPage.tsx:606](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L606) |
+| `TicketDetailPage.d19985ae` | 写死 | 要供应商在 24 小时内答复的，用右边的「征求供应商意见」。 | 说明 | [TicketDetailPage.tsx:606](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L606) |
+| `TicketDetailPage.8be34bf8` | 写死 | 回复客人 | 标题 | [TicketDetailPage.tsx:613](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L613)、616 行 |
+| `TicketDetailPage.629b1d80` | 写死 | 渠道查这张工单时看得到这里的回复（不显示是哪位同事）；供应商看不到。 | 正文 | [TicketDetailPage.tsx:614](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L614) |
+| `TicketDetailPage.d656083d` | 写死 | 客人在官网订单页的「投诉和反馈」里看得到这里的回复（不显示是哪位同事）；供应商看不到。 | 正文 | [TicketDetailPage.tsx:614](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L614) |
+| `TicketDetailPage.39b184a6` | 写死 | 还没有回复客人。 | 空状态 | [TicketDetailPage.tsx:615](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L615) |
+| `TicketDetailPage.3c8d8160` | 写死 | 写给客人看的话：核实进度、结论、补偿怎么给。不要写供应商的结算价。 | 说明 | [TicketDetailPage.tsx:616](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L616) |
+| `TicketDetailPage.da4c8d56` | 写死 | 给客人的回复 | 名称 | [TicketDetailPage.tsx:616](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L616) |
+| `TicketDetailPage.ee9a6b8e` | 写死 | 已回复客人 | 文字 | [TicketDetailPage.tsx:616](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L616) |
+| `TicketDetailPage.daed7269` | 写死 | 内部备注 | 标题 | [TicketDetailPage.tsx:623](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L623)、626 行 |
+| `TicketDetailPage.d915d84b` | 写死 | 只有平台员工看得到，供应商看不到。 | 正文 | [TicketDetailPage.tsx:624](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L624) |
+| `TicketDetailPage.5d87fd73` | 写死 | 还没有备注。 | 空状态 | [TicketDetailPage.tsx:625](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L625) |
+| `TicketDetailPage.5b6fccd5` | 写死 | 已加备注 | 文字 | [TicketDetailPage.tsx:626](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L626) |
+| `TicketDetailPage.791a656c` | 写死 | 同事之间的讨论、电话记录。 | 说明 | [TicketDetailPage.tsx:626](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L626) |
+| `TicketDetailPage.83fadecb` | 写死 | 保存中… | 文字 | [TicketDetailPage.tsx:626](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L626) |
+| `TicketDetailPage.bf13fa72` | 写死 | 加备注 | 按钮 | [TicketDetailPage.tsx:626](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L626) |
+| `TicketDetailPage.1f8d4b0a` | 写死 | 处理和判定 | 读屏说明 | [TicketDetailPage.tsx:630](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L630) |
+| `TicketDetailPage.69528736` | 写死 | 处理 | 标题 | [TicketDetailPage.tsx:634](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L634) |
+| `TicketDetailPage.2c59b71e` | 写死 | 处理人 | 名称 | [TicketDetailPage.tsx:636](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L636) |
+| `TicketDetailPage.e0037870` | 写死 | 你可以查看，但没有处理工单的权限。 | 正文 | [TicketDetailPage.tsx:638](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L638) |
+| `TicketDetailPage.46bb6ec6` | 写死 | 已关闭，不能再处理。 | 正文 | [TicketDetailPage.tsx:639](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L639) |
+| `TicketDetailPage.a412785b` | 写死 | 认领中… | 文字 | [TicketDetailPage.tsx:643](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L643) |
+| `TicketDetailPage.cfc2281c` | 写死 | 改由我处理 | 按钮 | [TicketDetailPage.tsx:644](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L644) |
+| `TicketDetailPage.93cb3f94` | 写死 | 交给同事 | 按钮 | [TicketDetailPage.tsx:647](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L647) |
+| `TicketDetailPage.a4753109` | 写死 | 关闭工单 | 按钮 | [TicketDetailPage.tsx:657](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L657)、793 行 |
+| `TicketDetailPage.f0dfdf77` | 写死 | 看不到这一单的证据，所以不能判定：判定要有查看订单的权限，订单也要在数据范围内。具体原因见下面的「no-show 证据」，也可以交给同事处理。 | 正文 | [TicketDetailPage.tsx:661](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L661) |
+| `TicketDetailPage.0d9b444d` | 写死 | 在等供应商回复，{…} 之前不能判定（到期没回复视为认可）。 | 正文 | [TicketDetailPage.tsx:662](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L662) |
+| `TicketDetailPage.63fdc510` | 写死 | 判定人 | 名称 | [TicketDetailPage.tsx:675](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L675) |
+| `TicketDetailPage.cdc3d6df` | 写死 | 判定时间 | 名称 | [TicketDetailPage.tsx:676](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L676) |
+| `TicketDetailPage.1bc42373` | 写死 | 说明 | 名称 | [TicketDetailPage.tsx:680](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L680) |
+| `TicketDetailPage.f640ba3d` | 写死 | 供应商可以申诉到 | 名称 | [TicketDetailPage.tsx:685](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L685) |
+| `TicketDetailPage.42abb257` | 写死 | 供应商的申诉 | 名称 | [TicketDetailPage.tsx:690](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L690) |
+| `TicketDetailPage.377cf40f` | 写死 | 关闭说明 | 名称 | [TicketDetailPage.tsx:698](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L698)、791 行 |
+| `TicketDetailPage.9c99c0d1` | 写死 | 赔付 | 标题 | [TicketDetailPage.tsx:710](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L710) |
+| `TicketDetailPage.7dc4d1ba` | 写死 | 情形 | 名称 | [TicketDetailPage.tsx:712](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L712) |
+| `TicketDetailPage.9e5296b1` | 写死 | {scenario\_name}（第 {table\_version} 版赔付表，对外价的 {…}） | 正文 | [TicketDetailPage.tsx:712](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L712) |
+| `TicketDetailPage.ed6f8a26` | 写死 | 对外价 | 名称 | [TicketDetailPage.tsx:713](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L713) |
+| `TicketDetailPage.0f2fd207` | 写死 | （补足到最低额 {…}） | 正文 | [TicketDetailPage.tsx:714](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L714) |
+| `TicketDetailPage.17091b8d` | 写死 | 申请 {…}，给 {…}（上限 {…}） | 正文 | [TicketDetailPage.tsx:715](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L715) |
+| `TicketDetailPage.9eaeadee` | 写死 | （凭证 {payout\_reference}） | 正文 | [TicketDetailPage.tsx:722](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L722) |
+| `TicketDetailPage.433e6d21` | 写死 | 已按「供应商原因」取消 | 正文 | [TicketDetailPage.tsx:724](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L724) |
+| `TicketDetailPage.b52b0d45` | 写死 | 排了 {length} 笔退款，状态在 | 正文 | [TicketDetailPage.tsx:728](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L728) |
+| `TicketDetailPage.522bf21f` | 写死 | 订单详情 | 链接 | [TicketDetailPage.tsx:731](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L731) |
+| `TicketDetailPage.de461aad` | 写死 | 里看。 | 正文 | [TicketDetailPage.tsx:733](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L733) |
+| `TicketDetailPage.af735197` | 写死 | 登记另付已付 | 按钮 | [TicketDetailPage.tsx:739](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L739)、803 行 |
+| `TicketDetailPage.d47598f8` | 写死 | 供应商应扣款项 | 标题 | [TicketDetailPage.tsx:749](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L749) |
+| `TicketDetailPage.b2211c7b` | 写死 | 在供应商的账单里扣；申诉成立时全部免除。 | 正文 | [TicketDetailPage.tsx:751](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L751) |
+| `TicketDetailPage.c163fd79` | 写死 | 已交给「{name}」 | 文字 | [TicketDetailPage.tsx:757](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L757) |
+| `TicketDetailPage.43717dd3` | 写死 | 已判定 | 文字 | [TicketDetailPage.tsx:768](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L768) |
+| `TicketDetailPage.cbeb8168` | 写死 | 判定已提交复核：另一位同事批准后才执行 | 文字 | [TicketDetailPage.tsx:768](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L768) |
+| `TicketDetailPage.b1c811b3` | 写死 | 这段话会发给供应商。它要在 24 小时内回复并说明情况；期限内不能判定，到期没回复视为认可。 | 正文 | [TicketDetailPage.tsx:776](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L776) |
+| `TicketDetailPage.131e99c4` | 写死 | 问供应商什么 | 名称 | [TicketDetailPage.tsx:777](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L777) |
+| `TicketDetailPage.83a9efc4` | 写死 | 如「客人说司机迟到 25 分钟，请提供司机到达的定位截图」 | 说明 | [TicketDetailPage.tsx:778](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L778) |
+| `TicketDetailPage.ede3a451` | 写死 | 已征求供应商意见，等它 24 小时内回复 | 文字 | [TicketDetailPage.tsx:784](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L784) |
+| `TicketDetailPage.55ece067` | 写死 | 关闭这张工单？ | 标题 | [TicketDetailPage.tsx:789](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L789) |
+| `TicketDetailPage.31637ecc` | 写死 | 还没有判定就关闭（重复的、客人撤回的）：订单和账都不会变。关闭后不能重新打开。 | 正文 | [TicketDetailPage.tsx:790](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L790) |
+| `TicketDetailPage.cd94298a` | 写死 | 判定已经执行，关闭后不能再处理。供应商仍然可以在判定后 7 天内申诉。 | 正文 | [TicketDetailPage.tsx:790](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L790) |
+| `TicketDetailPage.5b876c54` | 写死 | 请写关闭说明：为什么关闭 | 文字 | [TicketDetailPage.tsx:792](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L792) |
+| `TicketDetailPage.be23f71c` | 写死 | 关闭中… | 文字 | [TicketDetailPage.tsx:794](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L794) |
+| `TicketDetailPage.3dda956a` | 写死 | 关闭 | 按钮 | [TicketDetailPage.tsx:795](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L795) |
+| `TicketDetailPage.44016835` | 写死 | 已关闭工单 | 文字 | [TicketDetailPage.tsx:798](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L798) |
+| `TicketDetailPage.8c130aa4` | 写死 | 退不回卡上的 {…}（报销等）已经由财务另外付给客人（银行转账等）。登记后不能修改。 | 正文 | [TicketDetailPage.tsx:804](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L804) |
+| `TicketDetailPage.e9ab80e7` | 写死 | 转账凭证号 | 名称 | [TicketDetailPage.tsx:805](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L805) |
+| `TicketDetailPage.0b969d96` | 写死 | 请填银行转账的凭证号或流水号 | 文字 | [TicketDetailPage.tsx:808](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L808) |
+| `TicketDetailPage.336b5489` | 写死 | 登记 | 按钮 | [TicketDetailPage.tsx:809](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L809)、811 行 |
+| `TicketDetailPage.4ae535a4` | 写死 | 登记中… | 文字 | [TicketDetailPage.tsx:810](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L810) |
+| `TicketDetailPage.cd934365` | 写死 | 已登记另付 | 文字 | [TicketDetailPage.tsx:814](../../apps/web/src/pages/platform/TicketDetailPage.tsx#L814) |
 
 ## 人工报价
 
@@ -755,59 +751,59 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CompensationTablePage.faead3ce` | 写死 | 结算价 × 100%（违约金）+ 客人的替代交通报销 | 文字 | [CompensationTablePage.tsx:35](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L35) |
-| `CompensationTablePage.2a1a9de0` | 写死 | 两个车型组的结算价之差 + 结算价 × {…} | 文字 | [CompensationTablePage.tsx:36](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L36) |
-| `CompensationTablePage.0c73d9d5` | 写死 | 结算价 × {…} | 文字 | [CompensationTablePage.tsx:37](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L37) |
-| `CompensationTablePage.c4ebed86` | 写死 | 全额退款 + 凭票报销替代交通（上限对外价的 {…}） | 文字 | [CompensationTablePage.tsx:41](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L41) |
-| `CompensationTablePage.f1ea91eb` | 写死 | 差价 + 对外价的 {…} | 文字 | [CompensationTablePage.tsx:42](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L42) |
-| `CompensationTablePage.2ebabbff` | 写死 | 对外价的 {…} | 文字 | [CompensationTablePage.tsx:43](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L43)、228 行 |
-| `CompensationTablePage.cdc47b83` | 写死 | 填 0 到 100 之间的百分比，最多两位小数 | 文字 | [CompensationTablePage.tsx:81](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L81) |
-| `CompensationTablePage.71acb2f9` | 写死 | 填 0 到 {…} 之间的整数（日元） | 文字 | [CompensationTablePage.tsx:85](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L85) |
-| `CompensationTablePage.4d21d4d8` | 写死 | 填 0 到 {…} 之间的百分比 | 文字 | [CompensationTablePage.tsx:87](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L87) |
-| `CompensationTablePage.5bd7e7e9` | 写死 | 填 0 到 100 之间的百分比（0 = 每一笔都复核） | 文字 | [CompensationTablePage.tsx:89](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L89) |
-| `CompensationTablePage.7a3565b2` | 写死 | 有 {length} 处需要修改 | 文字 | [CompensationTablePage.tsx:92](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L92) |
-| `CompensationTablePage.0d8b9afe` | 写死 | 按规则不能这样改：{…} | 文字 | [CompensationTablePage.tsx:102](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L102) |
-| `CompensationTablePage.718b5221` | 写死 | 提交 | 文字 | [CompensationTablePage.tsx:103](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L103) |
-| `CompensationTablePage.e669790c` | 写死 | {…}你填写的内容还在。 | 文字 | [CompensationTablePage.tsx:103](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L103) |
-| `CompensationTablePage.ba3941f0` | 写死 | 修改赔付表 | 标题 | [CompensationTablePage.tsx:113](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L113)、153 行 |
-| `CompensationTablePage.975ef71e` | 写死 | 提交后要另一位有审核权限的同事（运营或财务）在「待审核」里批准，才存成新的一版；之后判定的工单按新表，已经判定的不变。 | 正文 | [CompensationTablePage.tsx:115](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L115) |
-| `CompensationTablePage.28ad2479` | 写死 | {…}（赔对外价的 %） | 名称 | [CompensationTablePage.tsx:119](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L119)、121 行 |
-| `CompensationTablePage.88ddbcef` | 写死 | 全额退款，固定 100%，不能改 | 说明 | [CompensationTablePage.tsx:119](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L119) |
-| `CompensationTablePage.18391472` | 写死 | 每笔至少等值（日元） | 名称 | [CompensationTablePage.tsx:124](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L124) |
-| `CompensationTablePage.27e6588c` | 写死 | 客人付别的币种时按判定那一刻的汇率换算、向上取整；补足的部分平台承担 | 说明 | [CompensationTablePage.tsx:124](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L124) |
-| `CompensationTablePage.17d3e896` | 写死 | 替代交通报销上限（对外价的 %） | 名称 | [CompensationTablePage.tsx:125](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L125) |
-| `CompensationTablePage.46f06417` | 写死 | 150 = 对外价的 1.5 倍 | 说明 | [CompensationTablePage.tsx:125](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L125) |
-| `CompensationTablePage.339652f5` | 写死 | 判定要复核的阈值（赔客人达到对外价的 %） | 名称 | [CompensationTablePage.tsx:126](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L126) |
-| `CompensationTablePage.698b0f80` | 写死 | 达到时判定要另一位同事批准；0 = 每一笔都复核 | 说明 | [CompensationTablePage.tsx:126](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L126) |
-| `CompensationTablePage.cdbc9720` | 写死 | 审核的同事看得到 | 说明 | [CompensationTablePage.tsx:128](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L128) |
-| `CompensationTablePage.fbaae742` | 写死 | 为什么改（选填） | 名称 | [CompensationTablePage.tsx:128](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L128) |
-| `CompensationTablePage.153c8f31` | 写死 | 取消 | 按钮 | [CompensationTablePage.tsx:132](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L132) |
-| `CompensationTablePage.928b6804` | 写死 | 提交中… | 文字 | [CompensationTablePage.tsx:133](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L133) |
-| `CompensationTablePage.de2c1eaa` | 写死 | 提交复核 | 按钮 | [CompensationTablePage.tsx:135](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L135) |
-| `CompensationTablePage.097c6598` | 写死 | 赔付表 · NOZOMI {name} | 浏览器标题 | [CompensationTablePage.tsx:143](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L143) |
-| `CompensationTablePage.61027753` | 写死 | 赔付表 | 名称 | [CompensationTablePage.tsx:152](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L152)、200 行 |
-| `CompensationTablePage.7e8865ff` | 写死 | 客人赔付表 | 标题 | [CompensationTablePage.tsx:153](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L153) |
-| `CompensationTablePage.52e863f3` | 写死 | 加载失败 | 标题 | [CompensationTablePage.tsx:161](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L161) |
-| `CompensationTablePage.612bb2c7` | 写死 | 请检查网络后重试。 | 说明 | [CompensationTablePage.tsx:161](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L161) |
-| `CompensationTablePage.ff762e81` | 写死 | 重试 | 按钮 | [CompensationTablePage.tsx:161](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L161) |
-| `CompensationTablePage.e7625e9c` | 写死 | 客人投诉、履约失败成立时，按这张表赔客人（按对外价），责任在供应商的按同一比例乘以结算价承担，加价部分平台承担。每笔至少等值的最低额由平台先付。取消政策另在 | 正文 | [CompensationTablePage.tsx:166](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L166) |
-| `CompensationTablePage.30660f46` | 写死 | 取消政策 | 链接 | [CompensationTablePage.tsx:169](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L169) |
-| `CompensationTablePage.b6f7eea9` | 写死 | 里。 | 正文 | [CompensationTablePage.tsx:171](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L171) |
-| `CompensationTablePage.95736fae` | 写死 | 已提交复核 | 正文 | [CompensationTablePage.tsx:174](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L174)、186 行 |
-| `CompensationTablePage.5ffb78f8` | 写死 | 另一位有审核权限的同事批准后才生效；在那之前判定仍按下面这一版算。 | 正文 | [CompensationTablePage.tsx:175](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L175) |
-| `CompensationTablePage.80caf312` | 写死 | 去「待审核」 | 链接 | [CompensationTablePage.tsx:176](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L176) |
-| `CompensationTablePage.0e7c44fc` | 写死 | 现在用的：第 {version} 版 | 标题 | [CompensationTablePage.tsx:192](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L192) |
-| `CompensationTablePage.4f6a67fe` | 写死 | 现在用的：默认表（需求原表，还没有人改过） | 标题 | [CompensationTablePage.tsx:192](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L192) |
-| `CompensationTablePage.da51eb8f` | 写死 | 生效时间 | 正文 | [CompensationTablePage.tsx:196](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L196) |
-| `CompensationTablePage.823a812a` | 写死 | 问题 | 表头 | [CompensationTablePage.tsx:204](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L204) |
-| `CompensationTablePage.e9f89c4d` | 写死 | 赔客人 | 表头 | [CompensationTablePage.tsx:205](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L205) |
-| `CompensationTablePage.4af130a8` | 写死 | 供应商承担（结算币种） | 表头 | [CompensationTablePage.tsx:206](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L206) |
-| `CompensationTablePage.a427b103` | 写死 | 每笔至少等值 | 正文 | [CompensationTablePage.tsx:223](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L223) |
-| `CompensationTablePage.30664b27` | 写死 | 替代交通报销上限 | 正文 | [CompensationTablePage.tsx:227](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L227) |
-| `CompensationTablePage.4bc5f7ec` | 写死 | 判定要复核的阈值 | 正文 | [CompensationTablePage.tsx:231](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L231) |
-| `CompensationTablePage.720f62dc` | 写死 | 每一笔都复核 | 正文 | [CompensationTablePage.tsx:232](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L232) |
-| `CompensationTablePage.ea6cc0f0` | 写死 | 赔客人的钱达到对外价的 {…} | 正文 | [CompensationTablePage.tsx:232](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L232) |
-| `CompensationTablePage.b834005d` | 写死 | 你可以查看，但没有修改赔付表的权限。 | 正文 | [CompensationTablePage.tsx:235](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L235) |
+| `CompensationTablePage.faead3ce` | 写死 | 结算价 × 100%（违约金）+ 客人的替代交通报销 | 文字 | [CompensationTablePage.tsx:37](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L37) |
+| `CompensationTablePage.2a1a9de0` | 写死 | 两个车型组的结算价之差 + 结算价 × {…} | 文字 | [CompensationTablePage.tsx:38](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L38) |
+| `CompensationTablePage.0c73d9d5` | 写死 | 结算价 × {…} | 文字 | [CompensationTablePage.tsx:39](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L39) |
+| `CompensationTablePage.c4ebed86` | 写死 | 全额退款 + 凭票报销替代交通（上限对外价的 {…}） | 文字 | [CompensationTablePage.tsx:44](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L44) |
+| `CompensationTablePage.f1ea91eb` | 写死 | 差价 + 对外价的 {…} | 文字 | [CompensationTablePage.tsx:45](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L45) |
+| `CompensationTablePage.2ebabbff` | 写死 | 对外价的 {…} | 文字 | [CompensationTablePage.tsx:46](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L46)、237 行 |
+| `CompensationTablePage.cdc47b83` | 写死 | 填 0 到 100 之间的百分比，最多两位小数 | 文字 | [CompensationTablePage.tsx:86](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L86) |
+| `CompensationTablePage.71acb2f9` | 写死 | 填 0 到 {…} 之间的整数（日元） | 文字 | [CompensationTablePage.tsx:90](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L90) |
+| `CompensationTablePage.4d21d4d8` | 写死 | 填 0 到 {…} 之间的百分比 | 文字 | [CompensationTablePage.tsx:92](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L92) |
+| `CompensationTablePage.5bd7e7e9` | 写死 | 填 0 到 100 之间的百分比（0 = 每一笔都复核） | 文字 | [CompensationTablePage.tsx:94](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L94) |
+| `CompensationTablePage.7a3565b2` | 写死 | 有 {length} 处需要修改 | 文字 | [CompensationTablePage.tsx:100](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L100) |
+| `CompensationTablePage.0d8b9afe` | 写死 | 按规则不能这样改：{…} | 文字 | [CompensationTablePage.tsx:110](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L110) |
+| `CompensationTablePage.718b5221` | 写死 | 提交 | 文字 | [CompensationTablePage.tsx:111](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L111) |
+| `CompensationTablePage.e669790c` | 写死 | {…}你填写的内容还在。 | 文字 | [CompensationTablePage.tsx:111](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L111) |
+| `CompensationTablePage.ba3941f0` | 写死 | 修改赔付表 | 标题 | [CompensationTablePage.tsx:121](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L121)、162 行 |
+| `CompensationTablePage.975ef71e` | 写死 | 提交后要另一位有审核权限的同事（运营或财务）在「待审核」里批准，才存成新的一版；之后判定的工单按新表，已经判定的不变。 | 正文 | [CompensationTablePage.tsx:123](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L123) |
+| `CompensationTablePage.28ad2479` | 写死 | {…}（赔对外价的 %） | 名称 | [CompensationTablePage.tsx:127](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L127)、129 行 |
+| `CompensationTablePage.88ddbcef` | 写死 | 全额退款，固定 100%，不能改 | 说明 | [CompensationTablePage.tsx:127](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L127) |
+| `CompensationTablePage.18391472` | 写死 | 每笔至少等值（日元） | 名称 | [CompensationTablePage.tsx:132](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L132) |
+| `CompensationTablePage.27e6588c` | 写死 | 客人付别的币种时按判定那一刻的汇率换算、向上取整；补足的部分平台承担 | 说明 | [CompensationTablePage.tsx:132](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L132) |
+| `CompensationTablePage.17d3e896` | 写死 | 替代交通报销上限（对外价的 %） | 名称 | [CompensationTablePage.tsx:133](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L133) |
+| `CompensationTablePage.46f06417` | 写死 | 150 = 对外价的 1.5 倍 | 说明 | [CompensationTablePage.tsx:133](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L133) |
+| `CompensationTablePage.339652f5` | 写死 | 判定要复核的阈值（赔客人达到对外价的 %） | 名称 | [CompensationTablePage.tsx:134](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L134) |
+| `CompensationTablePage.698b0f80` | 写死 | 达到时判定要另一位同事批准；0 = 每一笔都复核 | 说明 | [CompensationTablePage.tsx:134](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L134) |
+| `CompensationTablePage.cdbc9720` | 写死 | 审核的同事看得到 | 说明 | [CompensationTablePage.tsx:137](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L137) |
+| `CompensationTablePage.fbaae742` | 写死 | 为什么改（选填） | 名称 | [CompensationTablePage.tsx:137](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L137) |
+| `CompensationTablePage.153c8f31` | 写死 | 取消 | 按钮 | [CompensationTablePage.tsx:141](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L141) |
+| `CompensationTablePage.928b6804` | 写死 | 提交中… | 文字 | [CompensationTablePage.tsx:142](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L142) |
+| `CompensationTablePage.de2c1eaa` | 写死 | 提交复核 | 按钮 | [CompensationTablePage.tsx:144](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L144) |
+| `CompensationTablePage.097c6598` | 写死 | 赔付表 · NOZOMI {name} | 浏览器标题 | [CompensationTablePage.tsx:152](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L152) |
+| `CompensationTablePage.61027753` | 写死 | 赔付表 | 名称 | [CompensationTablePage.tsx:161](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L161)、209 行 |
+| `CompensationTablePage.7e8865ff` | 写死 | 客人赔付表 | 标题 | [CompensationTablePage.tsx:162](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L162) |
+| `CompensationTablePage.52e863f3` | 写死 | 加载失败 | 标题 | [CompensationTablePage.tsx:170](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L170) |
+| `CompensationTablePage.612bb2c7` | 写死 | 请检查网络后重试。 | 说明 | [CompensationTablePage.tsx:170](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L170) |
+| `CompensationTablePage.ff762e81` | 写死 | 重试 | 按钮 | [CompensationTablePage.tsx:170](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L170) |
+| `CompensationTablePage.e7625e9c` | 写死 | 客人投诉、履约失败成立时，按这张表赔客人（按对外价），责任在供应商的按同一比例乘以结算价承担，加价部分平台承担。每笔至少等值的最低额由平台先付。取消政策另在 | 正文 | [CompensationTablePage.tsx:175](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L175) |
+| `CompensationTablePage.30660f46` | 写死 | 取消政策 | 链接 | [CompensationTablePage.tsx:178](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L178) |
+| `CompensationTablePage.b6f7eea9` | 写死 | 里。 | 正文 | [CompensationTablePage.tsx:180](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L180) |
+| `CompensationTablePage.95736fae` | 写死 | 已提交复核 | 正文 | [CompensationTablePage.tsx:183](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L183)、195 行 |
+| `CompensationTablePage.5ffb78f8` | 写死 | 另一位有审核权限的同事批准后才生效；在那之前判定仍按下面这一版算。 | 正文 | [CompensationTablePage.tsx:184](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L184) |
+| `CompensationTablePage.80caf312` | 写死 | 去「待审核」 | 链接 | [CompensationTablePage.tsx:185](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L185) |
+| `CompensationTablePage.0e7c44fc` | 写死 | 现在用的：第 {version} 版 | 标题 | [CompensationTablePage.tsx:201](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L201) |
+| `CompensationTablePage.4f6a67fe` | 写死 | 现在用的：默认表（需求原表，还没有人改过） | 标题 | [CompensationTablePage.tsx:201](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L201) |
+| `CompensationTablePage.da51eb8f` | 写死 | 生效时间 | 正文 | [CompensationTablePage.tsx:205](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L205) |
+| `CompensationTablePage.823a812a` | 写死 | 问题 | 表头 | [CompensationTablePage.tsx:213](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L213) |
+| `CompensationTablePage.e9f89c4d` | 写死 | 赔客人 | 表头 | [CompensationTablePage.tsx:214](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L214) |
+| `CompensationTablePage.4af130a8` | 写死 | 供应商承担（结算币种） | 表头 | [CompensationTablePage.tsx:215](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L215) |
+| `CompensationTablePage.a427b103` | 写死 | 每笔至少等值 | 正文 | [CompensationTablePage.tsx:232](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L232) |
+| `CompensationTablePage.30664b27` | 写死 | 替代交通报销上限 | 正文 | [CompensationTablePage.tsx:236](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L236) |
+| `CompensationTablePage.4bc5f7ec` | 写死 | 判定要复核的阈值 | 正文 | [CompensationTablePage.tsx:240](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L240) |
+| `CompensationTablePage.720f62dc` | 写死 | 每一笔都复核 | 正文 | [CompensationTablePage.tsx:241](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L241) |
+| `CompensationTablePage.ea6cc0f0` | 写死 | 赔客人的钱达到对外价的 {…} | 正文 | [CompensationTablePage.tsx:241](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L241) |
+| `CompensationTablePage.b834005d` | 写死 | 你可以查看，但没有修改赔付表的权限。 | 正文 | [CompensationTablePage.tsx:248](../../apps/web/src/pages/platform/CompensationTablePage.tsx#L248) |
 
 ## 财务结算（账单、付款批次）
 

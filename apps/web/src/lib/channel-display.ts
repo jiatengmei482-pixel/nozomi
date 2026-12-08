@@ -15,6 +15,8 @@ import { formatInZone } from "./dispatch-display.ts";
 import { changeText } from "./fx-display.ts";
 import { SERVICE_CATEGORY_NAMES, countryLabel, displayName, formatLocalDateTime } from "./master-display.ts";
 import { moneyText } from "./product-display.ts";
+import { noShowCopy } from "./no-show-compensation-texts.ts";
+import { usdLabel } from "./order-center-display.ts";
 
 export const CHANNELS_PAGE_PATH = "/platform/channels";
 export const CHANNEL_NEW_PATH = `${CHANNELS_PAGE_PATH}/new`;
@@ -343,6 +345,8 @@ function compensationTableChanges(before: Record<string, unknown> | null, after:
   lines.push({ label: "每笔至少等值", before: old === null ? "—" : yen(old["minimum_jpy"]), after: yen(now["minimum_jpy"]) });
   lines.push({ label: "替代交通报销上限", before: old === null ? "—" : times(old["reimbursement_cap_bp"]), after: times(now["reimbursement_cap_bp"]) });
   lines.push({ label: "判定要复核的阈值（赔客人达到）", before: old === null ? "—" : times(old["review_at_or_above_sell_bp"]), after: times(now["review_at_or_above_sell_bp"]) });
+  const usd = (value: unknown): string => (typeof value === "number" ? usdLabel(value) : "—");
+  lines.push({ label: noShowCopy("approvalTableFixed"), before: old === null ? "—" : usd(old["no_show_fixed_usd_minor"]), after: usd(now["no_show_fixed_usd_minor"]) });
   return lines.filter((line) => old === null || line.before !== line.after);
 }
 
@@ -363,6 +367,7 @@ function ticketDecisionChanges(before: Record<string, unknown> | null, after: Re
     { label: "赔客人", before: "—", after: amount(after["customer_compensation_minor"]) },
     { label: "其中退回原卡", before: "—", after: amount(after["customer_refund_minor"]) },
     { label: "其中财务另付", before: "—", after: amount(after["customer_manual_payout_minor"]) },
+    ...(typeof after["customer_fixed_compensation_minor"] === "number" && after["customer_fixed_compensation_minor"] > 0 ? [{ label: noShowCopy("approvalDecisionFixed"), before: "—", after: amount(after["customer_fixed_compensation_minor"]) }] : []),
   ];
 }
 

@@ -3,7 +3,7 @@
 由 `pnpm copy:export` 从代码自动生成（M11-02），**不要手改**；代码里的文案改了，重新运行一次即可。
 用 `pnpm copy:export --check` 可以检查这里是不是最新的。
 
-共 13504 条：**写死 11293 条**（直接写在页面代码里，没走 i18n key），已走 key 2211 条。
+共 13524 条：**写死 11288 条**（直接写在页面代码里，没走 i18n key），已走 key 2236 条。
 
 - 用 Excel 看：下载 [copy.csv](copy.csv)，可以按「区域」「页面」「状态」筛选。
 - 在 GitHub 上看：点下面的区域，按页面分组，位置可以点开直接看代码。
@@ -17,8 +17,8 @@
 | [司机页](driver.md) | 69 | 69 | 0 |
 | [登录和账号（两个后台共用）](account.md) | 98 | 98 | 0 |
 | [供应商后台](tenant.md) | 3292 | 3292 | 0 |
-| [运营后台](platform.md) | 3963 | 3933 | 30 |
-| [前端公共组件和共用文案](shared.md) | 2082 | 1386 | 696 |
+| [运营后台](platform.md) | 3959 | 3929 | 30 |
+| [前端公共组件和共用文案](shared.md) | 2106 | 1385 | 721 |
 | [邮件和通知模板](mail.md) | 167 | 156 | 11 |
 | [后端返回的提示（接口错误等）](api.md) | 1499 | 1447 | 52 |
 | [前后端共用的业务说法（domain 包）](domain.md) | 921 | 801 | 120 |
@@ -68,8 +68,8 @@ CSS 类名、网址、错误码这类不含中文的字符串（页面文字和�
 | [apps/web/src/pages/products/prices/AdjustRuleForm.tsx](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx) | 182 |
 | [apps/web/src/pages/platform/ChannelSections.tsx](../../apps/web/src/pages/platform/ChannelSections.tsx) | 178 |
 | [apps/web/src/pages/platform/PlatformOrderPages.tsx](../../apps/web/src/pages/platform/PlatformOrderPages.tsx) | 178 |
-| [apps/web/src/pages/platform/TicketDetailPage.tsx](../../apps/web/src/pages/platform/TicketDetailPage.tsx) | 176 |
 | [apps/web/src/pages/products/ServiceRulesStep.tsx](../../apps/web/src/pages/products/ServiceRulesStep.tsx) | 173 |
+| [apps/web/src/pages/platform/TicketDetailPage.tsx](../../apps/web/src/pages/platform/TicketDetailPage.tsx) | 172 |
 | [apps/web/src/pages/platform/QuotePreviewPage.tsx](../../apps/web/src/pages/platform/QuotePreviewPage.tsx) | 163 |
 | [apps/web/src/lib/channel-display.ts](../../apps/web/src/lib/channel-display.ts) | 160 |
 | [packages/domain/src/notifications.ts](../../packages/domain/src/notifications.ts) | 142 |

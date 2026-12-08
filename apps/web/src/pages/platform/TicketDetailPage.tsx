@@ -9,9 +9,11 @@ import { COMPENSATION_SCENARIOS, type CompensationScenario, TICKET_OUTCOMES, typ
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ApiError } from "../../api/client.ts";
+import type { Money } from "../../api/dispatch.ts";
 import {
   type CompensationInput,
   type CompensationQuote,
+  type FixedCompensationFx,
   type PlatformTicketDetail,
   type TicketDeduction,
   addTicketMessage,
@@ -54,14 +56,19 @@ import {
   dueText,
   isZero,
   moneyLabel,
+  moneyMinor,
   outcomeName,
   percentLabel,
   platformTicketPath,
   priorityName,
   scenarioName,
+  sumMoney,
   ticketTypeName,
+  usdLabel,
 } from "../../lib/order-center-display.ts";
+import { noShowCopy } from "../../lib/no-show-compensation-texts.ts";
 import { amountToMinor, platformOrderPath } from "../../lib/order-money-display.ts";
+import { readAmount } from "../../lib/product-display.ts";
 import { auditLogPath } from "../../lib/platform-paths.ts";
 import { DEDUCTION_STATUS_BADGES, deductionBasisText, deductionKindName } from "../../lib/rescue-display.ts";
 import { useColleagues } from "../../lib/use-colleagues.ts";
@@ -80,6 +87,8 @@ function ticketFailure(err: ApiError): string | null {
   if (err.code === "TICKET_CHANGED") return "这张工单刚被别人改过。关掉对话框后页面会刷新，请看过最新的情况再操作。";
   if (err.code === "TENANT_REPLY_PENDING") return "还在等供应商回复（24 小时内）。期限到了没回复就视为认可，那时再判定。";
   if (err.code === "APPEAL_SAME_REVIEWER") return "你判定或复核过原来那张工单，不能判它的申诉。请交给另一位同事处理。";
+  if (err.code === "RECEIPT_REQUIRED") return noShowCopy("receiptRequired");
+  if (err.code === "FX_RATE_UNAVAILABLE" && err.details["from"] === "USD") return noShowCopy("fixedFxUnavailable", { currency: typeof err.details["currency"] === "string" ? err.details["currency"] : "—" });
   if (err.code === "FX_RATE_UNAVAILABLE") return "汇率中心最近 48 小时没有客人支付币种对日元的汇率，算不出「至少等值 ¥500」。请先到汇率页处理，再判定。";
   return null;
 }
@@ -136,6 +145,20 @@ function Composer({ label, button, busyText, hint, onSend }: { label: string; bu
   );
 }
 
+/** 司机未到的固定补偿：「US$70.00 → JPY 10,859（汇率 1 USD = 155.123 JPY，汇率时间 …，向上取整）」；客人付美元时不换算。 */
+function fixedCompensationText(fixed: Money, usd: Money, fx: FixedCompensationFx | null): string {
+  const usdMinor = moneyMinor(usd);
+  if (fx === null || usdMinor === null) return noShowCopy("fixedValueUsd", { amount: moneyLabel(fixed) });
+  return noShowCopy("fixedValueFx", { usd: usdLabel(usdMinor), amount: moneyLabel(fixed), rate: fx.rate, to: fx.to, asOf: formatLocalDateTime(fx.as_of) });
+}
+
+/** 司机未到（有固定补偿）时，客人一共拿到的：赔客人合计 + 固定补偿 + 报销（同一币种，整数相加）。 */
+function fixedRows(compensation: Money, fixed: Money, usd: Money, fx: FixedCompensationFx | null, reimbursement: Money): [string, string][] {
+  if (isZero(fixed)) return [];
+  const total = sumMoney([compensation, fixed, reimbursement]);
+  return [[noShowCopy("fixedLabel"), fixedCompensationText(fixed, usd, fx)], ...(total === null ? [] : ([[noShowCopy("customerTotalLabel"), noShowCopy("customerTotalValue", { amount: moneyLabel(total) })]] as [string, string][]))];
+}
+
 function QuoteTable({ quote }: { quote: CompensationQuote }) {
   const c = quote.customer;
   const t = quote.tenant;
@@ -146,9 +169,19 @@ function QuoteTable({ quote }: { quote: CompensationQuote }) {
     ["每笔最低", `${moneyLabel(c.minimum)}${c.topped_up ? "（按比例不够，补足到最低额，补的部分平台承担）" : ""}`],
     ["赔客人合计", moneyLabel(c.compensation)],
     ...(isZero(c.reimbursement) && isZero(c.reimbursement_cap) ? [] : ([["替代交通报销", `${moneyLabel(c.reimbursement)}（上限 ${moneyLabel(c.reimbursement_cap)}）`]] as [string, string][])),
+    ...fixedRows(c.compensation, c.fixed_compensation, c.fixed_compensation_usd, c.fixed_fx, c.reimbursement),
     ["退回原卡", moneyLabel(c.refund)],
     ["财务另付", moneyLabel(c.manual_payout)],
-    ["供应商承担", `${moneyLabel(t.total)}（结算价 × 同一比例 ${moneyLabel(t.ratio_amount)}${isZero(t.downgrade_difference) ? "" : ` + 差价 ${moneyLabel(t.downgrade_difference)}`}${isZero(t.reimbursement) ? "" : ` + 报销 ${moneyLabel(t.reimbursement)}`}）`],
+    [
+      "供应商承担",
+      noShowCopy("tenantShareValue", {
+        total: moneyLabel(t.total),
+        ratio: moneyLabel(t.ratio_amount),
+        difference: isZero(t.downgrade_difference) ? "" : ` + 差价 ${moneyLabel(t.downgrade_difference)}`,
+        fixed: isZero(t.fixed_compensation) ? "" : noShowCopy("tenantFixedPart", { amount: moneyLabel(t.fixed_compensation) }),
+        reimbursement: isZero(t.reimbursement) ? "" : ` + 报销 ${moneyLabel(t.reimbursement)}`,
+      }),
+    ],
   ];
   return (
     <dl className="details">
@@ -259,8 +292,10 @@ function DecideDialog({ detail, evidence, onReloadEvidence, onClose, onDone }: {
       if (differenceMinor === null) found["difference"] = `请填两个车型组的结算价之差（${tenantCurrency ?? "结算币种"}，大于 0）`;
     }
     if (scenario === "driver_no_show" && reimbursement.trim() !== "") {
-      reimbursementMinor = customerCurrency === null ? null : amountToMinor(reimbursement, customerCurrency);
-      if (reimbursementMinor === null) found["reimbursement"] = `报销金额写成大于 0 的数（${customerCurrency ?? "客人支付币种"}），没有票据就不填`;
+      // 没有凭证时可以填 0：和不填一样，只赔全额退款和固定补偿（ADR 0117）
+      const read = customerCurrency === null ? null : readAmount(reimbursement, customerCurrency);
+      if (read === null || !read.ok) found["reimbursement"] = noShowCopy("reimbursementError", { currency: customerCurrency ?? "客人支付币种" });
+      else reimbursementMinor = read.minor > 0 ? read.minor : null;
     }
     setErrors(found);
     if (Object.keys(found).length > 0 || scenario === "" || liable === null) return null;
@@ -269,7 +304,7 @@ function DecideDialog({ detail, evidence, onReloadEvidence, onClose, onDone }: {
   const fail = (err: unknown, action: string): void => {
     if (handleAuthFailure(err)) return;
     const final = err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429 && err.code !== "VALIDATION_FAILED";
-    setProblem({ text: (err instanceof ApiError ? ticketFailure(err) : null) ?? (final ? failureText(err, action) : `${failureText(err, action)}你填写的内容还在。`), final: final && err instanceof ApiError && err.code !== "COMPENSATION_NOT_APPLICABLE" && err.code !== "FX_RATE_UNAVAILABLE" });
+    setProblem({ text: (err instanceof ApiError ? ticketFailure(err) : null) ?? (final ? failureText(err, action) : `${failureText(err, action)}你填写的内容还在。`), final: final && err instanceof ApiError && err.code !== "COMPENSATION_NOT_APPLICABLE" && err.code !== "FX_RATE_UNAVAILABLE" && err.code !== "RECEIPT_REQUIRED" });
   };
   const runQuote = async (): Promise<void> => {
     const input = compensationInput();
@@ -368,7 +403,7 @@ function DecideDialog({ detail, evidence, onReloadEvidence, onClose, onDone }: {
                 onChange={(value) => setLiable(value)}
               />
               {scenario === "vehicle_downgrade" && <TextField label={`两个车型组的结算价之差（${tenantCurrency ?? "结算币种"}）`} required inputMode="decimal" value={difference} errors={errors["difference"] ? [errors["difference"]] : []} onChange={(event) => setDifference(event.target.value)} hint="从被投诉供应商的价格表看；客人那边的差价按订单报价时的汇率和加价换算" />}
-              {scenario === "driver_no_show" && <TextField label={`客人凭票申请报销的替代交通（${customerCurrency ?? "客人支付币种"}，选填）`} inputMode="decimal" value={reimbursement} errors={errors["reimbursement"] ? [errors["reimbursement"]] : []} onChange={(event) => setReimbursement(event.target.value)} hint="上限是对外价的 1.5 倍，超出的不给；退不回卡上，由财务另付" />}
+              {scenario === "driver_no_show" && <TextField label={noShowCopy("reimbursementLabel", { currency: customerCurrency ?? "客人支付币种" })} inputMode="decimal" value={reimbursement} errors={errors["reimbursement"] ? [errors["reimbursement"]] : []} onChange={(event) => setReimbursement(event.target.value)} hint={noShowCopy("reimbursementHint")} />}
               {ticket.type === "complaint" && liable === "tenant" && (
                 <label className="choice">
                   <input type="checkbox" checked={major} onChange={(event) => setMajor(event.target.checked)} />
@@ -678,6 +713,11 @@ export function TicketDetailPage() {
                 <Detail label="对外价">{moneyLabel(compensation.sell)}</Detail>
                 <Detail label="赔客人合计">{`${moneyLabel(compensation.compensation)}${compensation.topped_up ? `（补足到最低额 ${moneyLabel(compensation.minimum)}）` : ""}`}</Detail>
                 {!isZero(compensation.reimbursement_claimed) && <Detail label="替代交通报销">{`申请 ${moneyLabel(compensation.reimbursement_claimed)}，给 ${moneyLabel(compensation.reimbursement)}（上限 ${moneyLabel(compensation.reimbursement_cap)}）`}</Detail>}
+                {fixedRows(compensation.compensation, compensation.fixed_compensation, compensation.fixed_compensation_usd, compensation.fixed_fx, compensation.reimbursement).map(([label, value]) => (
+                  <Detail key={label} label={label}>
+                    {value}
+                  </Detail>
+                ))}
                 <Detail label="退回原卡">{moneyLabel(compensation.refund)}</Detail>
                 <Detail label="财务另付">{`${moneyLabel(compensation.manual_payout)} · ${PAYOUT_STATUS_NAMES[compensation.payout_status]}${compensation.payout_reference ? `（凭证 ${compensation.payout_reference}）` : ""}`}</Detail>
                 <Detail label="供应商承担">{moneyLabel(compensation.tenant_total)}</Detail>

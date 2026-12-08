@@ -149,6 +149,7 @@ test("赔付表：10 个内置角色都看得到；只有超级管理员、运�
     minimum_jpy: 500,
     reimbursement_cap_bp: 15_000,
     review_at_or_above_sell_bp: 5000,
+    no_show_fixed_usd_minor: 7000,
   };
   for (const { key: role, name } of PLATFORM_ROLES) {
     const denied = await open("/platform/compensation-table", role, /每笔至少/, [], (call) => (call.method === "GET" && call.url.pathname === "/platform/v1/compensation-table" ? json(200, { compensation_table: table }) : null));
