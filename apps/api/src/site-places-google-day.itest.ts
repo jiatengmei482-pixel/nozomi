@@ -61,12 +61,40 @@ const charged = async (ip: string): Promise<number> => {
 };
 const globalCalls = async (): Promise<number> => (await api.db.owner.query<{ calls: number }>("select calls from place_api_usage where day = $1", [routeUsageDay(api.clock.now())])).rows[0]?.calls ?? 0;
 
-/** 用 `ipOf(i)` 的地址问 300 个新词（每个都调谷歌），每分钟不超过 60 次 */
+/** 这个地址（的限流键）今天的谷歌额度直接记成用满：要「已经用完的地址」的用例自己摆，不靠前面的用例留下的状态（M12-19） */
+async function fillQuota(ip: string): Promise<void> {
+  const bucket = createHash("sha256").update(`site-ip:${rateLimitKeyOf(ip)}`, "utf8").digest("hex");
+  await api.db.owner.query(
+    `insert into sales_rate_limits (bucket, window_started_at, attempt_count) values ($1, $2, $3)
+     on conflict (bucket) do update set window_started_at = excluded.window_started_at, attempt_count = excluded.attempt_count`,
+    [`site_places_google_day:${bucket}`, api.clock.now(), DAILY],
+  );
+}
+
+/** 谷歌那边一次取不到（CI 机器忙时偶尔超时）后，同一把密钥冷却 15 秒（真实时间，`placeFailureCooldownMs`） */
+const TRANSIENT_COOLDOWN_MS = 15_000;
+
+/**
+ * 用 `ipOf(i)` 的地址问新词（每个都调谷歌），每分钟不超过 60 次，直到这个地址今天的 300 次额度扣满。
+ * CI 机器忙时偶尔有一次取不到（available false、没有 unavailable_reason，后面冷却 15 秒）：等冷却过去接着问，
+ * 不让一次偶发的超时连带后面的用例全部失败（M12-19）；扣额度的口径照样由 `charged` 核对。
+ */
 async function useUp(ipOf: (i: number) => string): Promise<void> {
-  for (let i = 0; i < DAILY; i++) {
-    if (i % 60 === 0) api.clock.advance(61_000);
-    const res = await ask(freshWord(), ipOf(i));
+  let asked = 0;
+  let transient = 0;
+  let word = freshWord();
+  for (let i = 0; (await charged(ipOf(0))) < DAILY; i++) {
+    if (asked % 60 === 0) api.clock.advance(61_000);
+    asked++;
+    const res = await ask(word, ipOf(i));
+    if (res.status === 200 && res.body.available === false && res.body.unavailable_reason === undefined && transient < 3) {
+      // 同一个词再问一次（取不到的不进缓存）：第 1 个词后面要当「缓存里的词」用
+      transient++;
+      await new Promise((resolve) => setTimeout(resolve, TRANSIENT_COOLDOWN_MS + 500));
+      continue;
+    }
     assert.deepEqual([res.status, res.body.available, res.body.unavailable_reason], [200, true, undefined], `第 ${i + 1} 次`);
+    word = freshWord();
   }
   api.clock.advance(61_000);
 }
@@ -188,7 +216,8 @@ test("嵌入组件和官网同一份日额度、同一口径：命中缓存不�
   assert.equal((await ask(freshWord(), ip)).body.available, true);
   assert.equal(await charged(ip), 2, "官网和嵌入组件扣的是同一份");
 
-  const usedUp = "203.0.113.46";
+  const usedUp = "203.0.113.51";
+  await fillQuota(usedUp);
   const limited = await embedAsk(freshWord(), usedUp);
   assertMatchesOpenApi("GET", "/embed/v1/places/autocomplete", limited);
   assert.deepEqual([limited.status, limited.body.available, limited.body.unavailable_reason], [200, false, "IP_DAILY_LIMIT"]);
@@ -201,11 +230,12 @@ test("嵌入组件和官网同一份日额度、同一口径：命中缓存不�
 
 test("并发：同一个新词，额度用完的地址和没用完的地址同时问——没用完的那位照样拿到谷歌的候选，谷歌只调一次", async () => {
   autocomplete.respond({ body: googleAutocompleteBody([googlePrediction("ChIJfakeHotel", "ホテル", "日本、東京都新宿区", ["lodging"])]), delayMs: 200 });
+  await fillQuota("203.0.113.52");
   try {
     for (const order of ["limited-first", "fresh-first"] as const) {
       const word = freshWord();
       const before = autocomplete.requests.length;
-      const limitedCall = (): ReturnType<typeof ask> => ask(word, "203.0.113.46");
+      const limitedCall = (): ReturnType<typeof ask> => ask(word, "203.0.113.52");
       const freshCall = (): ReturnType<typeof ask> => ask(word, `203.0.113.${order === "limited-first" ? 49 : 50}`);
       const [first, second] = order === "limited-first" ? [limitedCall(), freshCall()] : [freshCall(), limitedCall()];
       const [a, b] = await Promise.all([first, second]);

@@ -77,9 +77,14 @@ before(async () => {
     grant select on qa_gate to public;
     create function qa_gate_wait() returns trigger language plpgsql as $$
     begin
-      while exists (select 1 from qa_gate where closed and order_id = new.id) loop
-        perform pg_sleep(0.02);
-      end loop;
+      if exists (select 1 from qa_gate where closed and order_id = new.id) then
+        -- 卡住的连接挂上本文件 schema 的名字：所有测试文件共用一个数据库，backfillStuck 只认这个名字，不会杀到别的文件的回填
+        perform set_config('application_name', 'qa_gate:' || current_schema(), false);
+        while exists (select 1 from qa_gate where closed and order_id = new.id) loop
+          perform pg_sleep(0.02);
+        end loop;
+        perform set_config('application_name', '', false);
+      end if;
       return new;
     end $$;
     create trigger aaa_qa_gate before update of passenger_enc on orders for each row when (new.passenger is not distinct from old.passenger and new.passenger_enc is not null) execute function qa_gate_wait();
@@ -187,7 +192,8 @@ const openGate = (): Promise<unknown> => api.db.owner.query("update qa_gate set 
 /** 等到回填卡在闸门上，返回它那条连接的进程号。 */
 async function backfillStuck(): Promise<number> {
   for (let i = 0; i < 400; i += 1) {
-    const found = (await api.db.owner.query<{ pid: number }>("select pid from pg_stat_activity where datname = current_database() and state = 'active' and query like 'update orders set passenger_enc = $3%' and pid <> pg_backend_pid() limit 1")).rows[0];
+    // 只认卡在本文件闸门上的连接（qa_gate_wait 挂的名字）：按语句找会找到别的测试文件同时在跑的回填，杀错了连接（M12-19）
+    const found = (await api.db.owner.query<{ pid: number }>("select pid from pg_stat_activity where datname = current_database() and state = 'active' and application_name = 'qa_gate:' || current_schema() and query like 'update orders set passenger_enc = $3%' and pid <> pg_backend_pid() limit 1")).rows[0];
     if (found !== undefined) return found.pid;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
