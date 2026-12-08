@@ -1,12 +1,12 @@
 # 官网（客人预订）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1322 条：写死 48 条，已走 key 1274 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1363 条：写死 6 条，已走 key 1357 条。列的意思见 [README](README.md)。
 
 ## 页面
 
 - [预订页（/book）](#预订页book)（23 条）
 - [订单页（查订单、管理订单）](#订单页查订单管理订单)（90 条）
-- [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（100 条）
+- [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（141 条）
 - [多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）](#多个页面共用官网报不出价时留下联系方式人工报价manual-quote-formts)（1 条）
 - [多个页面共用：预订页的表单规则里客人看到的固定文案（order-form-texts.ts）](#多个页面共用预订页的表单规则里客人看到的固定文案order-form-textsts)（37 条）
 - [多个页面共用：主站外框（site-layout-texts.ts）](#多个页面共用主站外框site-layout-textsts)（18 条）
@@ -149,106 +149,147 @@
 
 ## 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）
 
-文件：`apps/web/src/pages/legal/LegalPages.tsx`、`apps/web/src/pages/legal/legal-moveglobal-texts.ts`、`apps/web/src/pages/legal/legal-page-texts.ts`
+文件：`apps/web/src/pages/legal/legal-moveglobal-texts.ts`、`apps/web/src/pages/legal/legal-page-texts.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `LegalPages.09c3a587` | 写死 | 米国・日本 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
-| `LegalPages.0af7f155` | 写死 | 決済・返金・カード保存 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
-| `LegalPages.24d4f80a` | 写死 | Stripe, Inc.（日本：Stripe Japan 株式会社） | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
-| `LegalPages.3ff9e8d4` | 写死 | 氏名、メール、電話、予約番号、金額 | 文字 | [LegalPages.tsx:277](../../apps/web/src/pages/legal/LegalPages.tsx#L277) |
-| `LegalPages.0a6b1be7` | 写死 | 米国 | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278)、279 行 |
-| `LegalPages.88062afa` | 写死 | 入力された住所・位置情報（当社サーバーから送信し、お客様の IP アドレスは送りません） | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278) |
-| `LegalPages.a7cc5e60` | 写死 | 住所検索、距離・所要時間の計算 | 文字 | [LegalPages.tsx:278](../../apps/web/src/pages/legal/LegalPages.tsx#L278) |
-| `LegalPages.6cdac432` | 写死 | AI による行程の整理（ご利用の場合のみ） | 文字 | [LegalPages.tsx:279](../../apps/web/src/pages/legal/LegalPages.tsx#L279) |
-| `LegalPages.d87958b9` | 写死 | 入力された行程の文章（メール・電話番号等は伏せ字にして送信し、原文は保存しません） | 文字 | [LegalPages.tsx:279](../../apps/web/src/pages/legal/LegalPages.tsx#L279) |
-| `LegalPages.83ecc2ec` | 写死 | 予約確認等のメール送信 | 文字 | [LegalPages.tsx:280](../../apps/web/src/pages/legal/LegalPages.tsx#L280) |
-| `LegalPages.8f792e28` | 写死 | メールアドレス、氏名、予約内容 | 文字 | [LegalPages.tsx:280](../../apps/web/src/pages/legal/LegalPages.tsx#L280) |
-| `LegalPages.0e11022c` | 写死 | お客様のブラウザから直接通信するため IP アドレス | 文字 | [LegalPages.tsx:281](../../apps/web/src/pages/legal/LegalPages.tsx#L281) |
-| `LegalPages.751412e7` | 写死 | 画面上の地図表示 | 文字 | [LegalPages.tsx:281](../../apps/web/src/pages/legal/LegalPages.tsx#L281) |
-| `LegalPages.3fae57e1` | 写死 | 保存するすべての情報 | 文字 | [LegalPages.tsx:282](../../apps/web/src/pages/legal/LegalPages.tsx#L282) |
-| `LegalPages.ea79d8e0` | 写死 | システム・データの保管 | 文字 | [LegalPages.tsx:282](../../apps/web/src/pages/legal/LegalPages.tsx#L282) |
-| `LegalPages.f3c334a7` | 写死 | （以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。 | 正文 | [LegalPages.tsx:288](../../apps/web/src/pages/legal/LegalPages.tsx#L288) |
-| `LegalPages.217829a2` | 写死 | 1. 取得する情報 | 标题 | [LegalPages.tsx:290](../../apps/web/src/pages/legal/LegalPages.tsx#L290) |
-| `LegalPages.1d0be549` | 写死 | ご予約者の氏名、電話番号、メールアドレス | 正文 | [LegalPages.tsx:292](../../apps/web/src/pages/legal/LegalPages.tsx#L292) |
-| `LegalPages.f25f1bf0` | 写死 | ご乗車の方の氏名、電話番号、ネームボードの表記（任意） | 正文 | [LegalPages.tsx:293](../../apps/web/src/pages/legal/LegalPages.tsx#L293) |
-| `LegalPages.ea664242` | 写死 | メッセージアプリのアカウント（WhatsApp、LINE、WeChat、KakaoTalk のいずれか、任意） | 正文 | [LegalPages.tsx:294](../../apps/web/src/pages/legal/LegalPages.tsx#L294) |
-| `LegalPages.a3ec1883` | 写死 | 航空便名、乗降場所（住所・ホテル名・位置情報）、ご利用日時、人数、荷物数、オプション、ご要望 | 正文 | [LegalPages.tsx:295](../../apps/web/src/pages/legal/LegalPages.tsx#L295) |
-| `LegalPages.8c8779d5` | 写死 | 旅行予約サイト経由のご予約では、同サイトから上記の情報を受け取ります | 正文 | [LegalPages.tsx:296](../../apps/web/src/pages/legal/LegalPages.tsx#L296) |
-| `LegalPages.ae6dd4f8` | 写死 | カード番号は決済代行事業者（Stripe）が直接お預かりし、当社は取得・保存しません。 | 正文 | [LegalPages.tsx:298](../../apps/web/src/pages/legal/LegalPages.tsx#L298) |
-| `LegalPages.e45a1e77` | 写死 | 2. 利用目的 | 标题 | [LegalPages.tsx:300](../../apps/web/src/pages/legal/LegalPages.tsx#L300) |
-| `LegalPages.80c0a7b0` | 写死 | ご予約の受付・配車・運行、料金の請求・返金、ご予約に関するご連絡、お問い合わせへの対応のために利用します。広告・マーケティングには利用しません。 | 正文 | [LegalPages.tsx:301](../../apps/web/src/pages/legal/LegalPages.tsx#L301) |
-| `LegalPages.ebc1f73f` | 写死 | 3. 運行事業者への提供 | 标题 | [LegalPages.tsx:303](../../apps/web/src/pages/legal/LegalPages.tsx#L303) |
-| `LegalPages.80ce96c4` | 写死 | お支払い完了後、配車を担当する運行事業者に、配車に必要な情報（ご乗車の方の氏名・電話番号、航空便名、乗降場所等）を提供し、同社が担当ドライバーに伝えます。 | 正文 | [LegalPages.tsx:304](../../apps/web/src/pages/legal/LegalPages.tsx#L304) |
-| `LegalPages.b40fd2a0` | 写死 | 4. 業務委託先・外部サービス | 标题 | [LegalPages.tsx:306](../../apps/web/src/pages/legal/LegalPages.tsx#L306) |
-| `LegalPages.9240e360` | 写死 | 以下の事業者に、必要な範囲で情報を提供します。一部は日本国外に所在します。 | 正文 | [LegalPages.tsx:307](../../apps/web/src/pages/legal/LegalPages.tsx#L307) |
-| `LegalPages.241032fd` | 写死 | 業務委託先・外部サービス | 名称 | [LegalPages.tsx:308](../../apps/web/src/pages/legal/LegalPages.tsx#L308) |
-| `LegalPages.ec702f26` | 写死 | 事業者 | 表头 | [LegalPages.tsx:311](../../apps/web/src/pages/legal/LegalPages.tsx#L311) |
-| `LegalPages.000ec461` | 写死 | 所在国 | 表头 | [LegalPages.tsx:312](../../apps/web/src/pages/legal/LegalPages.tsx#L312) |
-| `LegalPages.a18d0364` | 写死 | 目的 | 表头 | [LegalPages.tsx:313](../../apps/web/src/pages/legal/LegalPages.tsx#L313) |
-| `LegalPages.6d7378a2` | 写死 | 提供する情報 | 表头 | [LegalPages.tsx:314](../../apps/web/src/pages/legal/LegalPages.tsx#L314) |
-| `LegalPages.ed723d9e` | 写死 | 5. 安全管理と保存期間 | 标题 | [LegalPages.tsx:329](../../apps/web/src/pages/legal/LegalPages.tsx#L329) |
-| `LegalPages.3ea86902` | 写死 | 氏名・電話番号・メールアドレス等は暗号化して保存し、閲覧は記録します。ご利用完了から 180 日後に、氏名・電話番号・メールアドレスを自動的に復元できない形で消去します。 | 正文 | [LegalPages.tsx:330](../../apps/web/src/pages/legal/LegalPages.tsx#L330) |
-| `LegalPages.0675094d` | 写死 | 6. Cookie | 标题 | [LegalPages.tsx:332](../../apps/web/src/pages/legal/LegalPages.tsx#L332) |
-| `LegalPages.e8b2fc6c` | 写死 | 広告・アクセス解析用の Cookie は使用しません。表示設定（明るい／暗い）と決済手続き中の一時情報のみ、お客様のブラウザに保存します。 | 正文 | [LegalPages.tsx:333](../../apps/web/src/pages/legal/LegalPages.tsx#L333) |
-| `LegalPages.aa7c1aa1` | 写死 | 7. 開示・訂正・削除のご請求・お問い合わせ | 标题 | [LegalPages.tsx:335](../../apps/web/src/pages/legal/LegalPages.tsx#L335) |
-| `LegalPages.5f6ddd16` | 写死 | までご連絡ください。ご本人確認のうえ、法令に従い対応します。 | 正文 | [LegalPages.tsx:338](../../apps/web/src/pages/legal/LegalPages.tsx#L338) |
-| `LegalPages.35f07a68` | 写死 | 8. 改定 | 标题 | [LegalPages.tsx:341](../../apps/web/src/pages/legal/LegalPages.tsx#L341) |
-| `LegalPages.5687e95c` | 写死 | 本ポリシーを変更する場合は、本ページでお知らせします。（制定日： | 正文 | [LegalPages.tsx:343](../../apps/web/src/pages/legal/LegalPages.tsx#L343) |
-| `legal-moveglobal.legalCompany.seller` | 已走 key | MOVE GLOBAL Pte. Ltd. | 文字 | [legal-moveglobal-texts.ts:11](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L11) |
-| `legal-moveglobal.legalCompany.manager` | 已走 key | LU HONGSHENG | 文字 | [legal-moveglobal-texts.ts:12](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L12) |
-| `legal-moveglobal.legalCompany.serviceName` | 已走 key | MOVE GLOBAL | 名称 | [legal-moveglobal-texts.ts:13](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L13) |
-| `legal-moveglobal.legalCompany.address` | 已走 key | 68 Circular Road, \#02-01, Singapore 049422 | 文字 | [legal-moveglobal-texts.ts:14](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L14) |
-| `legal-moveglobal.legalCompany.phone` | 已走 key | +65 3107 2664 | 文字 | [legal-moveglobal-texts.ts:15](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L15) |
-| `legal-moveglobal.legalCompany.hours` | 已走 key | 24/7 | 文字 | [legal-moveglobal-texts.ts:16](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L16) |
-| `legal-moveglobal.legalCompany.email` | 已走 key | service@moveglobal.io | 文字 | [legal-moveglobal-texts.ts:17](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L17) |
-| `legal-moveglobal.legalCommerce.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第 11 条（通信販売についての広告）に基づき、以下の通り明示します。 | 说明 | [legal-moveglobal-texts.ts:22](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L22) |
-| `legal-moveglobal.legalCommerce.sellerLabel` | 已走 key | 販売業者 | 名称 | [legal-moveglobal-texts.ts:23](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L23) |
-| `legal-moveglobal.legalCommerce.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:24](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L24) |
-| `legal-moveglobal.legalCommerce.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:25](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L25) |
-| `legal-moveglobal.legalCommerce.phoneLabel` | 已走 key | 電話番号 | 名称 | [legal-moveglobal-texts.ts:26](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L26) |
-| `legal-moveglobal.legalCommerce.hoursLabel` | 已走 key | 受付時間（サポート） | 名称 | [legal-moveglobal-texts.ts:27](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L27) |
-| `legal-moveglobal.legalCommerce.emailLabel` | 已走 key | メールアドレス | 名称 | [legal-moveglobal-texts.ts:28](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L28) |
-| `legal-moveglobal.legalCommerce.serviceLabel` | 已走 key | サービスの提供形態 | 名称 | [legal-moveglobal-texts.ts:29](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L29) |
-| `legal-moveglobal.legalCommerce.service` | 已走 key | 当社は送迎・貸切車両の予約プラットフォームを運営しています。実際の運送は、各国・地域で必要な許可を受けた提携運送事業者が行います。 | 文字 | [legal-moveglobal-texts.ts:30](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L30) |
-| `legal-moveglobal.legalCommerce.priceLabel` | 已走 key | 販売価格 | 名称 | [legal-moveglobal-texts.ts:31](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L31) |
-| `legal-moveglobal.legalCommerce.price` | 已走 key | 各商品詳細ページに表示 | 文字 | [legal-moveglobal-texts.ts:32](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L32) |
-| `legal-moveglobal.legalCommerce.extraLabel` | 已走 key | 販売価格以外に必要な費用 | 名称 | [legal-moveglobal-texts.ts:33](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L33) |
-| `legal-moveglobal.legalCommerce.extra` | 已走 key | 予約時に表示します。表示した運賃・料金以外の費用が発生する場合は、予約確認ページに記載します。 | 文字 | [legal-moveglobal-texts.ts:34](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L34) |
-| `legal-moveglobal.legalCommerce.paymentLabel` | 已走 key | 支払方法と支払期限 | 名称 | [legal-moveglobal-texts.ts:35](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L35) |
-| `legal-moveglobal.legalCommerce.payment` | 已走 key | 各種クレジットカードでの決済となります。ご利用代金はお申し込み日をご利用日として、カードご利用代金と同様に自動振替となります。カード利用代金のご請求日は、ご利用いただいたカードによって異なります。 | 文字 | [legal-moveglobal-texts.ts:36](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L36) |
-| `legal-moveglobal.legalCommerce.deliveryLabel` | 已走 key | 役務の提供時期 | 名称 | [legal-moveglobal-texts.ts:37](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L37) |
-| `legal-moveglobal.legalCommerce.delivery` | 已走 key | ご予約いただいた日時に、提携運送事業者が運送サービスを提供します。 | 文字 | [legal-moveglobal-texts.ts:38](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L38) |
-| `legal-moveglobal.legalCommerce.cancelLabel` | 已走 key | キャンセル・変更ポリシー | 按钮 | [legal-moveglobal-texts.ts:39](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L39) |
-| `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。すでにお支払い済みの場合、利用開始の 12 時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:40](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L40) |
-| `legal-moveglobal.legalCommerce.limitLabel` | 已走 key | 販売数量の制限 | 名称 | [legal-moveglobal-texts.ts:41](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L41) |
-| `legal-moveglobal.legalCommerce.limit` | 已走 key | 数量限定または期間限定の商品等については、商品詳細ページに記載しております。 | 文字 | [legal-moveglobal-texts.ts:42](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L42) |
-| `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表記 | 名称 | [legal-moveglobal-texts.ts:43](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L43) |
-| `legal-moveglobal.legalCommerce.itemHeader` | 已走 key | 項目 | 文字 | [legal-moveglobal-texts.ts:44](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L44) |
-| `legal-moveglobal.legalCommerce.contentHeader` | 已走 key | 内容 | 文字 | [legal-moveglobal-texts.ts:45](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L45) |
-| `legal-moveglobal.legalCancellation.intro` | 已走 key | 以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。具体的な金額および条件は予約確認ページの記載に従います。 | 说明 | [legal-moveglobal-texts.ts:50](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L50) |
-| `legal-moveglobal.legalCancellation.waitingHeading` | 已走 key | 無料待機 | 标题 | [legal-moveglobal-texts.ts:51](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L51) |
-| `legal-moveglobal.legalCancellation.waiting` | 已走 key | 着陸後の無料待機時間は、国際線 90 分、国内線 60 分です。フライトが遅延した場合は、実際の到着時刻から起算します。 | 文字 | [legal-moveglobal-texts.ts:52](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L52) |
-| `legal-moveglobal.legalCancellation.flightHeading` | 已走 key | フライトの欠航・日程変更 | 标题 | [legal-moveglobal-texts.ts:53](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L53) |
-| `legal-moveglobal.legalCancellation.flight` | 已走 key | フライトが欠航した場合または別の日に変更された場合は、航空会社からの通知または新しいフライト情報をご提出いただくことで、無料での日程変更または全額返金のいずれかをお選びいただけます。 | 文字 | [legal-moveglobal-texts.ts:54](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L54) |
-| `legal-moveglobal.legalCancellation.noShowHeading` | 已走 key | ドライバー不着保証 | 标题 | [legal-moveglobal-texts.ts:55](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L55) |
-| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが予定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途 US$70 の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
-| `legal-moveglobal.legalCancellation.selfHeading` | 已走 key | お客様ご自身によるキャンセル | 标题 | [legal-moveglobal-texts.ts:57](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L57) |
-| `legal-moveglobal.legalCancellation.self` | 已走 key | キャンセルは予約詳細ページから行ってください。キャンセル料の有無および返金額は、予約確認ページに表示されるキャンセル規定に従います。返金は元のお支払い方法に対して行われます。 | 文字 | [legal-moveglobal-texts.ts:58](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L58) |
-| `legal-moveglobal.legalCancellation.feeCaption` | 已走 key | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 标题 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
-| `legal-moveglobal.legalCancellation.feeTableLabel` | 已走 key | キャンセル料 | 名称 | [legal-moveglobal-texts.ts:60](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L60) |
-| `legal-moveglobal.legalCancellation.serviceHeader` | 已走 key | サービス | 文字 | [legal-moveglobal-texts.ts:61](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L61) |
-| `legal-moveglobal.legalCancellation.vehicleHeader` | 已走 key | 車種 | 文字 | [legal-moveglobal-texts.ts:62](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L62) |
-| `legal-moveglobal.legalCancellation.operatorHeading` | 已走 key | 運営者情報 | 标题 | [legal-moveglobal-texts.ts:63](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L63) |
-| `legal-moveglobal.legalCancellation.operatorTableLabel` | 已走 key | 運営者情報 | 名称 | [legal-moveglobal-texts.ts:64](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L64) |
-| `legal-moveglobal.legalCancellation.operatorLabel` | 已走 key | 運営者 | 名称 | [legal-moveglobal-texts.ts:65](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L65) |
-| `legal-moveglobal.legalCancellation.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:66](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L66) |
-| `legal-moveglobal.legalCancellation.serviceNameLabel` | 已走 key | サービス名 | 名称 | [legal-moveglobal-texts.ts:67](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L67) |
-| `legal-moveglobal.legalCancellation.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:68](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L68) |
-| `legal-moveglobal.legalCancellation.phoneLabel` | 已走 key | お問い合わせ電話番号 | 名称 | [legal-moveglobal-texts.ts:69](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L69) |
-| `legal-moveglobal.legalCancellation.emailLabel` | 已走 key | お問い合わせメール | 名称 | [legal-moveglobal-texts.ts:70](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L70) |
-| `legal-moveglobal.legalCancellation.hoursLabel` | 已走 key | 受付時間 | 名称 | [legal-moveglobal-texts.ts:71](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L71) |
-| `legal-moveglobal.legalCancellation.closing` | 已走 key | このページは、サービスの計画と理解にお役立ていただくためのものです。実際の料金、車種、空き状況、合流、変更、待機、返金および適用条件は、お見積もり結果、予約確認ページ、利用規約に記載された内容が優先されます。 | 文字 | [legal-moveglobal-texts.ts:72](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L72) |
+| `legal-moveglobal.legalCompany.seller` | 已走 key | MOVE GLOBAL Pte. Ltd. | 文字 | [legal-moveglobal-texts.ts:14](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L14) |
+| `legal-moveglobal.legalCompany.manager` | 已走 key | LU HONGSHENG | 文字 | [legal-moveglobal-texts.ts:15](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L15) |
+| `legal-moveglobal.legalCompany.serviceName` | 已走 key | MOVE GLOBAL | 名称 | [legal-moveglobal-texts.ts:16](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L16) |
+| `legal-moveglobal.legalCompany.address` | 已走 key | 68 Circular Road, \#02-01, Singapore 049422 | 文字 | [legal-moveglobal-texts.ts:17](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L17) |
+| `legal-moveglobal.legalCompany.phone` | 已走 key | +65 3107 2664 | 文字 | [legal-moveglobal-texts.ts:18](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L18) |
+| `legal-moveglobal.legalCompany.hours` | 已走 key | 24/7 | 文字 | [legal-moveglobal-texts.ts:19](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L19) |
+| `legal-moveglobal.legalCompany.email` | 已走 key | service@moveglobal.io | 文字 | [legal-moveglobal-texts.ts:20](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L20) |
+| `legal-moveglobal.legalCommerce.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第 11 条（通信販売についての広告）に基づき、以下の通り明示します。 | 说明 | [legal-moveglobal-texts.ts:25](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L25) |
+| `legal-moveglobal.legalCommerce.sellerLabel` | 已走 key | 販売業者 | 名称 | [legal-moveglobal-texts.ts:26](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L26) |
+| `legal-moveglobal.legalCommerce.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:27](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L27) |
+| `legal-moveglobal.legalCommerce.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:28](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L28) |
+| `legal-moveglobal.legalCommerce.phoneLabel` | 已走 key | 電話番号 | 名称 | [legal-moveglobal-texts.ts:29](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L29) |
+| `legal-moveglobal.legalCommerce.hoursLabel` | 已走 key | 受付時間（サポート） | 名称 | [legal-moveglobal-texts.ts:30](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L30) |
+| `legal-moveglobal.legalCommerce.emailLabel` | 已走 key | メールアドレス | 名称 | [legal-moveglobal-texts.ts:31](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L31) |
+| `legal-moveglobal.legalCommerce.serviceLabel` | 已走 key | サービスの提供形態 | 名称 | [legal-moveglobal-texts.ts:32](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L32) |
+| `legal-moveglobal.legalCommerce.service` | 已走 key | 当社は送迎・貸切車両の予約プラットフォームを運営しています。実際の運送は、各国・地域で必要な許可を受けた提携運送事業者が行います。 | 文字 | [legal-moveglobal-texts.ts:33](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L33) |
+| `legal-moveglobal.legalCommerce.priceLabel` | 已走 key | 販売価格 | 名称 | [legal-moveglobal-texts.ts:34](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L34) |
+| `legal-moveglobal.legalCommerce.price` | 已走 key | 各商品詳細ページに表示 | 文字 | [legal-moveglobal-texts.ts:35](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L35) |
+| `legal-moveglobal.legalCommerce.extraLabel` | 已走 key | 販売価格以外に必要な費用 | 名称 | [legal-moveglobal-texts.ts:36](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L36) |
+| `legal-moveglobal.legalCommerce.extra` | 已走 key | 予約時に表示します。表示した運賃・料金以外の費用が発生する場合は、予約確認ページに記載します。 | 文字 | [legal-moveglobal-texts.ts:37](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L37) |
+| `legal-moveglobal.legalCommerce.paymentLabel` | 已走 key | 支払方法と支払期限 | 名称 | [legal-moveglobal-texts.ts:38](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L38) |
+| `legal-moveglobal.legalCommerce.payment` | 已走 key | 各種クレジットカードでの決済となります。ご利用代金はお申し込み日をご利用日として、カードご利用代金と同様に自動振替となります。カード利用代金のご請求日は、ご利用いただいたカードによって異なります。 | 文字 | [legal-moveglobal-texts.ts:39](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L39) |
+| `legal-moveglobal.legalCommerce.deliveryLabel` | 已走 key | 役務の提供時期 | 名称 | [legal-moveglobal-texts.ts:40](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L40) |
+| `legal-moveglobal.legalCommerce.delivery` | 已走 key | ご予約いただいた日時に、提携運送事業者が運送サービスを提供します。 | 文字 | [legal-moveglobal-texts.ts:41](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L41) |
+| `legal-moveglobal.legalCommerce.cancelLabel` | 已走 key | キャンセル・変更ポリシー | 按钮 | [legal-moveglobal-texts.ts:42](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L42) |
+| `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。すでにお支払い済みの場合、利用開始の 12 時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:43](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L43) |
+| `legal-moveglobal.legalCommerce.limitLabel` | 已走 key | 販売数量の制限 | 名称 | [legal-moveglobal-texts.ts:44](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L44) |
+| `legal-moveglobal.legalCommerce.limit` | 已走 key | 数量限定または期間限定の商品等については、商品詳細ページに記載しております。 | 文字 | [legal-moveglobal-texts.ts:45](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L45) |
+| `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表示 | 名称 | [legal-moveglobal-texts.ts:46](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L46) |
+| `legal-moveglobal.legalCommerce.itemHeader` | 已走 key | 項目 | 文字 | [legal-moveglobal-texts.ts:47](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L47) |
+| `legal-moveglobal.legalCommerce.contentHeader` | 已走 key | 内容 | 文字 | [legal-moveglobal-texts.ts:48](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L48) |
+| `legal-moveglobal.legalCancellation.intro` | 已走 key | 以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。具体的な金額および条件は予約確認ページの記載に従います。 | 说明 | [legal-moveglobal-texts.ts:53](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L53) |
+| `legal-moveglobal.legalCancellation.waitingHeading` | 已走 key | 無料待機 | 标题 | [legal-moveglobal-texts.ts:54](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L54) |
+| `legal-moveglobal.legalCancellation.waiting` | 已走 key | 着陸後の無料待機時間は、国際線 90 分、国内線 60 分です。フライトが遅延した場合は、実際の到着時刻から起算します。 | 文字 | [legal-moveglobal-texts.ts:55](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L55) |
+| `legal-moveglobal.legalCancellation.flightHeading` | 已走 key | フライトの欠航・日程変更 | 标题 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
+| `legal-moveglobal.legalCancellation.flight` | 已走 key | フライトが欠航した場合または別の日に変更された場合は、航空会社からの通知または新しいフライト情報をご提出いただくことで、無料での日程変更または全額返金のいずれかをお選びいただけます。 | 文字 | [legal-moveglobal-texts.ts:57](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L57) |
+| `legal-moveglobal.legalCancellation.noShowHeading` | 已走 key | ドライバー不着保証 | 标题 | [legal-moveglobal-texts.ts:58](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L58) |
+| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが予定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途 US$70 の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
+| `legal-moveglobal.legalCancellation.selfHeading` | 已走 key | お客様ご自身によるキャンセル | 标题 | [legal-moveglobal-texts.ts:60](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L60) |
+| `legal-moveglobal.legalCancellation.self` | 已走 key | キャンセルは予約詳細ページから行ってください。キャンセル料の有無および返金額は、予約確認ページに表示されるキャンセル規定に従います。返金は元のお支払い方法に対して行われます。 | 文字 | [legal-moveglobal-texts.ts:61](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L61) |
+| `legal-moveglobal.legalCancellation.feeCaption` | 已走 key | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 标题 | [legal-moveglobal-texts.ts:62](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L62) |
+| `legal-moveglobal.legalCancellation.feeTableLabel` | 已走 key | キャンセル料 | 名称 | [legal-moveglobal-texts.ts:63](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L63) |
+| `legal-moveglobal.legalCancellation.serviceHeader` | 已走 key | サービス | 文字 | [legal-moveglobal-texts.ts:64](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L64) |
+| `legal-moveglobal.legalCancellation.vehicleHeader` | 已走 key | 車種 | 文字 | [legal-moveglobal-texts.ts:65](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L65) |
+| `legal-moveglobal.legalCancellation.operatorHeading` | 已走 key | 運営者情報 | 标题 | [legal-moveglobal-texts.ts:66](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L66) |
+| `legal-moveglobal.legalCancellation.operatorTableLabel` | 已走 key | 運営者情報 | 名称 | [legal-moveglobal-texts.ts:67](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L67) |
+| `legal-moveglobal.legalCancellation.operatorLabel` | 已走 key | 運営者 | 名称 | [legal-moveglobal-texts.ts:68](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L68) |
+| `legal-moveglobal.legalCancellation.managerLabel` | 已走 key | 運営統括責任者 | 名称 | [legal-moveglobal-texts.ts:69](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L69) |
+| `legal-moveglobal.legalCancellation.serviceNameLabel` | 已走 key | サービス名 | 名称 | [legal-moveglobal-texts.ts:70](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L70) |
+| `legal-moveglobal.legalCancellation.addressLabel` | 已走 key | 所在地 | 名称 | [legal-moveglobal-texts.ts:71](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L71) |
+| `legal-moveglobal.legalCancellation.phoneLabel` | 已走 key | お問い合わせ電話番号 | 名称 | [legal-moveglobal-texts.ts:72](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L72) |
+| `legal-moveglobal.legalCancellation.emailLabel` | 已走 key | お問い合わせメール | 名称 | [legal-moveglobal-texts.ts:73](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L73) |
+| `legal-moveglobal.legalCancellation.hoursLabel` | 已走 key | 受付時間 | 名称 | [legal-moveglobal-texts.ts:74](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L74) |
+| `legal-moveglobal.legalCancellation.closing` | 已走 key | このページは、サービスの計画と理解にお役立ていただくためのものです。実際の料金、車種、空き状況、合流、変更、待機、返金および適用条件は、お見積もり結果、予約確認ページ、利用規約に記載された内容が優先されます。 | 文字 | [legal-moveglobal-texts.ts:75](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L75) |
+| `legal-moveglobal.legalPageName.personalInfo` | 已走 key | お客様の個人情報の取扱いについて | 文字 | [legal-moveglobal-texts.ts:80](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L80) |
+| `legal-moveglobal.legalPageName.cancellation` | 已走 key | キャンセル・返金規定 | 文字 | [legal-moveglobal-texts.ts:81](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L81) |
+| `legal-moveglobal.legalPageName.privacy` | 已走 key | プライバシーポリシー | 文字 | [legal-moveglobal-texts.ts:82](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L82) |
+| `legal-moveglobal.legalPrivacy.introLead` | 已走 key | MOVE GLOBAL Pte. Ltd.（以下「当社」といいます。）が運営する本ウェブサイトにおける reCAPTCHA の利用およびアクセス解析について、以下のとおりご説明します。個人情報の取扱いの詳細は「 | 说明 | [legal-moveglobal-texts.ts:87](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L87) |
+| `legal-moveglobal.legalPrivacy.introTail` | 已走 key | 」をご覧ください。 | 说明 | [legal-moveglobal-texts.ts:88](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L88) |
+| `legal-moveglobal.legalPrivacy.recaptchaHeading` | 已走 key | reCAPTCHA | 标题 | [legal-moveglobal-texts.ts:89](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L89) |
+| `legal-moveglobal.legalPrivacy.recaptcha1` | 已走 key | このホームページはインターネット上のフォームへ投稿されるスパムなどからサイトを守るため、Google Inc.（グーグル）が提供している reCAPTCHA サービスを採用しています。このサービスは投稿者が人間なのかロボットなのかを判定するもので、Google は IP アドレスの取得を含むその他のデータをこのサービスのために収集します。またこの目的のため、入力されたデータは Google によって利用されます。ただし、EU または欧州経済領域の場合、IP アドレスはあらかじめ匿名化されます。例外的なケースとして、US では IP アドレスが Google に送信されたあとに匿名化されます。 | 文字 | [legal-moveglobal-texts.ts:90](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L90) |
+| `legal-moveglobal.legalPrivacy.recaptcha2` | 已走 key | Google はお客様によるサイトの利用を評価するため、サイトの運営者に代わって、この情報を利用します。 | 文字 | [legal-moveglobal-texts.ts:91](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L91) |
+| `legal-moveglobal.legalPrivacy.recaptcha3` | 已走 key | お客様のブラウザから reCAPTCHA によって収集された IP アドレスと Google が保有する他のデータを関連付けることはありません。 | 文字 | [legal-moveglobal-texts.ts:92](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L92) |
+| `legal-moveglobal.legalPrivacy.recaptcha4` | 已走 key | このデータ収集は Google のデータ保護規則のもと行われています。Google プライバシーポリシーの詳細については以下の URL にてご確認ください。 | 文字 | [legal-moveglobal-texts.ts:93](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L93) |
+| `legal-moveglobal.legalPrivacy.recaptcha5` | 已走 key | reCAPTCHA サービスを利用することによって、上述した Google の目的およびデータ収集に同意したことになります。 | 文字 | [legal-moveglobal-texts.ts:94](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L94) |
+| `legal-moveglobal.legalPrivacy.analyticsHeading` | 已走 key | アクセス解析 | 标题 | [legal-moveglobal-texts.ts:95](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L95) |
+| `legal-moveglobal.legalPrivacy.analytics1` | 已走 key | お客様が当社のウェブサイトを訪問するとき、当社はホスティングサービスによって提供されるウェブ分析ツールを介してお客様の使用状況に関する情報を収集します。このツールは、お客様の IP アドレスとユーザーエージェントを収集し、結合し、それを短縮し、ハッシュ関数を使用して、このデータを格納します。このプロセスは、24 時間ごとに変更されるランダムに生成された値（SALT）で暗号化された訪問者識別子を作成します。この方法により、保存された訪問者識別子から IP アドレスが再構築できないことが保証され、匿名性が維持されます。また、当社はこの情報を他のデータと統合することはなく、ホスティングプロバイダーのサーバーにのみ保存されます。 | 文字 | [legal-moveglobal-texts.ts:96](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L96) |
+| `legal-moveglobal.legalPrivacy.analytics2` | 已走 key | 当社はまた、ウェブ分析データ、HTTP データ、ウェブ分析プロファイルデータも処理します。当社が使用するウェブ解析ツールは、ウェブ解析プロファイルを作成し、保存します。このプロファイルには、ページビュー、訪問頻度、各ページの滞在時間、お客様のデバイスのユーザーエージェントなど、お客様のウェブサイト利用に関する詳細が含まれます。これには、利用データ（訪問したウェブページやアクセス時間など）や通信データ（ブラウザの種類、オペレーティングシステム、IP アドレスなど）が含まれます。 | 文字 | [legal-moveglobal-texts.ts:97](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L97) |
+| `legal-moveglobal.legalPrivacy.analytics3` | 已走 key | 当社がこのデータを処理する目的は、当社のウェブサイトの表示と内容を改善するために、集計形式でユーザーの行動を分析することです。この処理の法的根拠は、当社の正当な利益（GDPR 第 6 条第 1 項 (f)）であり、特に当社の製品およびウェブサイトを改善するためのウェブ測定にあります。 | 文字 | [legal-moveglobal-texts.ts:98](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L98) |
+| `legal-moveglobal.legalPrivacy.analytics4` | 已走 key | 収集されたデータは、当社のウェブサイトホスティングプロバイダーと共有され、処理されます。 | 文字 | [legal-moveglobal-texts.ts:99](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L99) |
+| `legal-moveglobal.legalPersonalInfo.intro` | 已走 key | MOVE GLOBAL Pte. Ltd.（以下「当社」といいます。）は、お客様の個人情報を以下のとおり取り扱います。 | 说明 | [legal-moveglobal-texts.ts:104](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L104) |
+| `legal-moveglobal.legalPersonalInfo.s1Heading` | 已走 key | 1. 個人情報の取得・利用について | 标题 | [legal-moveglobal-texts.ts:105](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L105) |
+| `legal-moveglobal.legalPersonalInfo.s1p1` | 已走 key | お客様からお預かりした個人情報は、予め通知又は公表させていただいた目的の達成のために必要な範囲内で利用いたします。目的の範囲を超えて利用する必要が生じた場合は、その旨お客様にご連絡(通知)し、かつ同意をいただきます。 | 文字 | [legal-moveglobal-texts.ts:106](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L106) |
+| `legal-moveglobal.legalPersonalInfo.s1p2` | 已走 key | また、お客様から個人情報をご提供いただく場合は、その利用又は提供の目的を明らかにし、お客さまの同意を得た上で取得させていただきます。なお、お客様から個人情報をご提供いただけない場合は、ご利用できないサービスがありますことを予めご了承ください。 | 文字 | [legal-moveglobal-texts.ts:107](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L107) |
+| `legal-moveglobal.legalPersonalInfo.s2Heading` | 已走 key | 2. 個人情報の利用目的について | 标题 | [legal-moveglobal-texts.ts:108](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L108) |
+| `legal-moveglobal.legalPersonalInfo.s2p1` | 已走 key | (1) 当社は、ご提供いただいた個人情報について、①お客様との間の連絡のため、②ご予約いただいたサービスを提携運送事業者に手配し、配車するため、③運送の安全管理のため、④事故時の対応及び保険の手続きのため、⑤当社の商品やサービス、キャンペーン情報の提供のため、⑥ご利用後のご意見やご感想のお願いのため、⑦アンケートのお願いのため、⑧統計資料作成のために利用させていただきます。 | 文字 | [legal-moveglobal-texts.ts:109](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L109) |
+| `legal-moveglobal.legalPersonalInfo.s2p2` | 已走 key | (2) 当社は取得した購買履歴や WEB での閲覧履歴等の情報を分析して、当社及び当社と提携する企業の商品やサービス、キャンペーン情報のご案内及び広告の表示のために利用させていただきます。 | 文字 | [legal-moveglobal-texts.ts:110](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L110) |
+| `legal-moveglobal.legalPersonalInfo.s3Heading` | 已走 key | 3. 個人情報の第三者への提供について | 标题 | [legal-moveglobal-texts.ts:111](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L111) |
+| `legal-moveglobal.legalPersonalInfo.s3p1` | 已走 key | 当社は、ご予約いただいたサービスを提供するために必要な範囲で、お客様の氏名、電話番号、搭乗便名、待ち合わせ場所等を、実際に運送を行う提携運送事業者（日本国外の事業者を含みます）、空港その他の施設に、書類又は電子データにより提供することがあります。これらの場合及び法令に基づく場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。 | 文字 | [legal-moveglobal-texts.ts:112](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L112) |
+| `legal-moveglobal.legalPersonalInfo.s4Heading` | 已走 key | 4. 個人情報の委託について | 标题 | [legal-moveglobal-texts.ts:113](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L113) |
+| `legal-moveglobal.legalPersonalInfo.s4p1` | 已走 key | 当社は、お客様からお預かりした個人情報を取扱う業務の全部又は一部を、第三者に外部委託することがあります。委託業者は一定の基準により選定し、秘密保持等の個人情報保護に関する契約を締結した上で、定期的にお客様の個人情報が安全に管理されているかの確認を行う等、委託業者に対する必要かつ適切な監督を行います。 | 文字 | [legal-moveglobal-texts.ts:114](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L114) |
+| `legal-moveglobal.legalPersonalInfo.s5Heading` | 已走 key | 5. 外国にある第三者への個人情報の提供等について | 标题 | [legal-moveglobal-texts.ts:115](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L115) |
+| `legal-moveglobal.legalPersonalInfo.s5p1` | 已走 key | (1) 当社は、個人情報を外国にある第三者へ提供することがあります。この場合、お客様の同意を得て、以下についてお知らせした上で、個人情報の提供を行います。 | 文字 | [legal-moveglobal-texts.ts:116](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L116) |
+| `legal-moveglobal.legalPersonalInfo.s5item1` | 已走 key | 提供先たる国又は地域：ウェブサイトや電子メール等の電磁的方法によりお客様にお知らせいたします | 文字 | [legal-moveglobal-texts.ts:117](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L117) |
+| `legal-moveglobal.legalPersonalInfo.s5item2` | 已走 key | 当該国又は地域における個人情報の保護に関する制度等：当社ホームページの「外国にある第三者の個人情報の保護に関する情報等について」をご参照ください。 | 文字 | [legal-moveglobal-texts.ts:118](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L118) |
+| `legal-moveglobal.legalPersonalInfo.s5p2` | 已走 key | (2) 当社は、個人情報を外国にある業者に委託することがあります。委託先国又は地域及び当該国又は地域における個人情報の保護に関する制度等については、当社ホームページの「外国にある第三者の個人情報の保護に関する情報等について」をご参照ください。 | 文字 | [legal-moveglobal-texts.ts:119](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L119) |
+| `legal-moveglobal.legalPersonalInfo.s6Heading` | 已走 key | 6. 個人情報の共同利用について | 标题 | [legal-moveglobal-texts.ts:120](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L120) |
+| `legal-moveglobal.legalPersonalInfo.s6p1` | 已走 key | 当社はお客様からご提供いただいた個人情報のうち、氏名、住所、電話番号、メールアドレス等の連絡先を、当社・グループ会社等の営業案内、キャンペーン等のご案内のために、共同して利用させていただきます。 | 文字 | [legal-moveglobal-texts.ts:121](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L121) |
+| `legal-moveglobal.legalPersonalInfo.s7Heading` | 已走 key | 7. 個人情報の管理について | 标题 | [legal-moveglobal-texts.ts:122](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L122) |
+| `legal-moveglobal.legalPersonalInfo.s7p1` | 已走 key | 当社は、お客様の個人情報を常に正確かつ最新の状態で管理するよう努めると共に、以下の安全管理のための措置を講じます。 | 文字 | [legal-moveglobal-texts.ts:123](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L123) |
+| `legal-moveglobal.legalPersonalInfo.s7item1` | 已走 key | お客様の個人情報に関する不正アクセス、漏えい、滅失、き損等に対する予防措置及び是正措置を実施いたします。 | 文字 | [legal-moveglobal-texts.ts:124](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L124) |
+| `legal-moveglobal.legalPersonalInfo.s7item2` | 已走 key | お客様の個人情報の保護と適切な取扱いに関して、社員等に対する必要な教育及び監督を行います。 | 文字 | [legal-moveglobal-texts.ts:125](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L125) |
+| `legal-moveglobal.legalPersonalInfo.s7item3` | 已走 key | お客様の個人情報の取扱状況等について定期的な監査を実施し、個人情報保護マネジメントシステムの検証及び必要に応じた安全措置の改善を行います。 | 文字 | [legal-moveglobal-texts.ts:126](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L126) |
+| `legal-moveglobal.legalPersonalInfo.s8Heading` | 已走 key | 8. お客様からの問い合わせについて | 标题 | [legal-moveglobal-texts.ts:127](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L127) |
+| `legal-moveglobal.legalPersonalInfo.s8p1` | 已走 key | 当社が保有するお客様の個人データの利用目的の通知、開示、その内容の訂正、追加、若しくは削除、その利用の停止等、又は第三者への提供の停止をご希望の方は、必要となる手続きについてご案内いたしますので、次のお問合わせ窓口までお申し出ください。 | 文字 | [legal-moveglobal-texts.ts:128](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L128) |
+| `legal-moveglobal.legalPersonalInfo.contactHeading` | 已走 key | 個人情報に関するお問い合わせ窓口 | 标题 | [legal-moveglobal-texts.ts:129](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L129) |
+| `legal-moveglobal.legalPersonalInfo.contactPersonLabel` | 已走 key | 担当者：個人情報保護管理責任者　 | 名称 | [legal-moveglobal-texts.ts:130](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L130) |
+| `legal-moveglobal.legalPersonalInfo.contactPhoneLabel` | 已走 key | 電話： | 名称 | [legal-moveglobal-texts.ts:131](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L131) |
+| `legal-moveglobal.legalPersonalInfo.contactHoursLabel` | 已走 key | 営業時間： | 名称 | [legal-moveglobal-texts.ts:132](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L132) |
+| `legal-moveglobal.legalPersonalInfo.s9Heading` | 已走 key | 9. ホームページのセキュリティについて | 标题 | [legal-moveglobal-texts.ts:133](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L133) |
+| `legal-moveglobal.legalPersonalInfo.s9p1` | 已走 key | 当社ホームページにおいて個人情報を送受信する際は、「SSL」と呼ばれる暗号化通信を採用しております。さらに、「ファイア・ウォール」を設けて不正アクセスを防止しており、ご登録いただいた個人情報が外部に漏れることのないよう、情報の管理・保護に努めております。 | 文字 | [legal-moveglobal-texts.ts:134](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L134) |
+| `legal-moveglobal.legalPersonalInfo.s10Heading` | 已走 key | 10. 個人関連情報の取得・利用について | 标题 | [legal-moveglobal-texts.ts:135](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L135) |
+| `legal-moveglobal.legalPersonalInfo.s10p1` | 已走 key | 当社ホームページでは、お客様に一層便利にご利用いただくため、一部サイトで個人関連情報（Cookie 等）を使用しております。なお、お客様のご利用のブラウザが「Cookie」の機能を制限している場合は、一部のサービスがご利用になれないことがあります。 | 文字 | [legal-moveglobal-texts.ts:136](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L136) |
+| `legal-moveglobal.legalPersonalInfo.s11Heading` | 已走 key | 11. ホームページの準拠法について | 标题 | [legal-moveglobal-texts.ts:137](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L137) |
+| `legal-moveglobal.legalPersonalInfo.s11p1` | 已走 key | 当社ホームページは、法律の異なる全世界の国々からアクセスすることが可能ですが、当社ホームページのご利用に関しては、日本国の法律が適用されるものといたします。従いまして、当社ホームページ上の掲載物が違法となる地域からのアクセスは禁止いたします。 | 文字 | [legal-moveglobal-texts.ts:138](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L138) |
+| `legal-moveglobal.legalPersonalInfo.s12Heading` | 已走 key | 12. 管轄裁判所について | 标题 | [legal-moveglobal-texts.ts:139](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L139) |
+| `legal-moveglobal.legalPersonalInfo.s12p1` | 已走 key | 個人情報の取扱いに関する紛議が生じ仲裁及び訴訟にて解決する場合は、東京簡易裁判所又は東京地方裁判所を第一審の管轄裁判所といたします。 | 文字 | [legal-moveglobal-texts.ts:140](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L140) |
+| `legal-moveglobal.legalTerms.intro` | 已走 key | 本規約は、MOVE GLOBAL Pte. Ltd.（以下「当社」といいます。）が当サイトで提供する空港送迎・貸切車両等の予約サービス（以下「本サービス」といいます。）のご利用条件を定めるものです。 | 说明 | [legal-moveglobal-texts.ts:145](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L145) |
+| `legal-moveglobal.legalTerms.a1Heading` | 已走 key | 第 1 条（適用） | 标题 | [legal-moveglobal-texts.ts:146](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L146) |
+| `legal-moveglobal.legalTerms.a1` | 已走 key | 本規約は、お客様が当サイトを通じて本サービスを予約・利用される場合に適用されます。ご予約をもって、本規約及び予約確認ページに表示される条件に同意したものとみなします。 | 文字 | [legal-moveglobal-texts.ts:147](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L147) |
+| `legal-moveglobal.legalTerms.a2Heading` | 已走 key | 第 2 条（当社の役割） | 标题 | [legal-moveglobal-texts.ts:148](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L148) |
+| `legal-moveglobal.legalTerms.a2` | 已走 key | 当社は、送迎・貸切車両の予約プラットフォームを運営し、ご予約いただいたサービスを、各国・地域で必要な許可を受けた提携運送事業者に手配します。実際の運送は提携運送事業者が行い、当社は運送事業者ではありません。運送の実施については、本規約のほか、提携運送事業者の運送約款及び運送が行われる国・地域の法令が適用されます。 | 文字 | [legal-moveglobal-texts.ts:149](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L149) |
+| `legal-moveglobal.legalTerms.a3Heading` | 已走 key | 第 3 条（予約の成立） | 标题 | [legal-moveglobal-texts.ts:150](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L150) |
+| `legal-moveglobal.legalTerms.a3` | 已走 key | 予約は、お客様が予約手続きを完了し、当社から予約確認を受け取った時点で成立します。車種、日時、乗車・降車場所、人数、手荷物及び料金は、予約確認ページの記載に従います。 | 文字 | [legal-moveglobal-texts.ts:151](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L151) |
+| `legal-moveglobal.legalTerms.a4Heading` | 已走 key | 第 4 条（料金と支払い） | 标题 | [legal-moveglobal-texts.ts:152](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L152) |
+| `legal-moveglobal.legalTerms.a4` | 已走 key | 料金は、予約時に表示し予約確認ページに記載する金額とします。支払方法及び支払時期は予約手続き中に表示します。予約成立後に経由地の追加、ルートや時間の変更が生じた場合は、事前にお見積りを提示し、お客様のご承諾を得た上で請求します。 | 文字 | [legal-moveglobal-texts.ts:153](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L153) |
+| `legal-moveglobal.legalTerms.a5Heading` | 已走 key | 第 5 条（無料待機時間） | 标题 | [legal-moveglobal-texts.ts:154](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L154) |
+| `legal-moveglobal.legalTerms.a5` | 已走 key | 空港でのお出迎えは、航空便の到着時刻から国際線は 90 分、国内線は 60 分まで無料でお待ちします。超過した場合の取扱いは予約確認ページの記載に従います。 | 文字 | [legal-moveglobal-texts.ts:155](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L155) |
+| `legal-moveglobal.legalTerms.a6Heading` | 已走 key | 第 6 条（変更・キャンセル） | 标题 | [legal-moveglobal-texts.ts:156](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L156) |
+| `legal-moveglobal.legalTerms.a6Lead` | 已走 key | ご予約の変更・キャンセル及び返金は、当サイトの「 | 说明 | [legal-moveglobal-texts.ts:157](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L157) |
+| `legal-moveglobal.legalTerms.a6Tail` | 已走 key | 」及び予約確認ページに記載する条件によります。当社又は提携運送事業者の都合によりサービスを提供できない場合は、お支払いいただいた金額の全額を返金します。 | 文字 | [legal-moveglobal-texts.ts:158](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L158) |
+| `legal-moveglobal.legalTerms.a7Heading` | 已走 key | 第 7 条（お客様の義務） | 标题 | [legal-moveglobal-texts.ts:159](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L159) |
+| `legal-moveglobal.legalTerms.a7` | 已走 key | お客様は、正確な予約情報（氏名、連絡先、便名、人数、手荷物等）を提供し、変更があれば速やかに当社に連絡するものとします。乗車中は、運転者が運送の安全確保のために行う指示に従い、シートベルトを着用してください。法令で持込みが禁止されている物品は持ち込むことができません。 | 文字 | [legal-moveglobal-texts.ts:160](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L160) |
+| `legal-moveglobal.legalTerms.a8Heading` | 已走 key | 第 8 条（責任） | 标题 | [legal-moveglobal-texts.ts:161](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L161) |
+| `legal-moveglobal.legalTerms.a8` | 已走 key | 当社は、本サービスの手配について善良な管理者の注意をもって行います。運送中の事故等による損害の賠償は、提携運送事業者の運送約款及び適用される法令に従います。天災、交通規制、航空便の大幅な遅延その他当社の責めに帰することができない事由によりサービスを提供できなかった場合、当社はこれによる損害について責任を負いません。ただし、法令上排除できない責任及び当社の故意又は重大な過失による責任はこの限りではありません。 | 文字 | [legal-moveglobal-texts.ts:162](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L162) |
+| `legal-moveglobal.legalTerms.a9Heading` | 已走 key | 第 9 条（個人情報） | 标题 | [legal-moveglobal-texts.ts:163](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L163) |
+| `legal-moveglobal.legalTerms.a9Lead` | 已走 key | 当社は、お客様の個人情報を当サイトの「 | 说明 | [legal-moveglobal-texts.ts:164](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L164) |
+| `legal-moveglobal.legalTerms.a9Middle` | 已走 key | 」及び「 | 文字 | [legal-moveglobal-texts.ts:165](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L165) |
+| `legal-moveglobal.legalTerms.a9Tail` | 已走 key | 」に従って取り扱います。 | 文字 | [legal-moveglobal-texts.ts:166](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L166) |
+| `legal-moveglobal.legalTerms.a10Heading` | 已走 key | 第 10 条（準拠法） | 标题 | [legal-moveglobal-texts.ts:167](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L167) |
+| `legal-moveglobal.legalTerms.a10` | 已走 key | 本規約はシンガポール法に準拠します。ただし、お客様が居住する国・地域の消費者保護に関する強行法規による保護は妨げられません。 | 文字 | [legal-moveglobal-texts.ts:168](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L168) |
+| `legal-moveglobal.legalTerms.a11Heading` | 已走 key | 第 11 条（規約の変更） | 标题 | [legal-moveglobal-texts.ts:169](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L169) |
+| `legal-moveglobal.legalTerms.a11` | 已走 key | 当社は、必要に応じて本規約を変更することがあります。変更後の規約は当サイトに掲載した時点から効力を生じ、変更前に成立した予約には変更前の規約を適用します。 | 文字 | [legal-moveglobal-texts.ts:170](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L170) |
+| `legal-moveglobal.legalTerms.contactHeading` | 已走 key | お問い合わせ | 标题 | [legal-moveglobal-texts.ts:171](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L171) |
+| `legal-moveglobal.legalTerms.addressLabel` | 已走 key | 所在地:  | 名称 | [legal-moveglobal-texts.ts:172](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L172) |
+| `legal-moveglobal.legalTerms.phoneLabel` | 已走 key | TEL:  | 名称 | [legal-moveglobal-texts.ts:173](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L173) |
+| `legal-moveglobal.legalTerms.emailLabel` | 已走 key | 　E-mail:  | 名称 | [legal-moveglobal-texts.ts:174](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L174) |
 | `legal-page.loading` | 已走 key | 正在加载 | 文字 | [legal-page-texts.ts:12](../../apps/web/src/pages/legal/legal-page-texts.ts#L12) |
 | `legal-page.failedTitle` | 已走 key | 内容加载失败 | 标题 | [legal-page-texts.ts:13](../../apps/web/src/pages/legal/legal-page-texts.ts#L13) |
 | `legal-page.failedBody` | 已走 key | 请检查网络后点「重新加载」。 | 提示 | [legal-page-texts.ts:14](../../apps/web/src/pages/legal/legal-page-texts.ts#L14) |

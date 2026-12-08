@@ -348,11 +348,11 @@ test("站外链接组件写死了 noopener noreferrer：对方页面拿不到本
   assert.match(text, /href=\{EXTERNAL_LINKS\[to\]\}/, "地址只能来自登记的清单");
 });
 
-test("站外地址只登记在 lib/external-links.ts：恰好是预期的三个，都是 https", () => {
+test("站外地址只登记在 lib/external-links.ts：恰好是预期的四个，都是 https", () => {
   const registry = sources.find((source) => source.name === EXTERNAL_LINK_REGISTRY);
   assert.ok(registry, `找不到 ${EXTERNAL_LINK_REGISTRY}`);
   const urls = [...stripComments(registry.text).matchAll(/["'](https?:\/\/[^"']+)["']/g)].map((match) => match[1]).sort();
-  assert.deepEqual(urls, ["https://creativecommons.org/licenses/by/4.0/", "https://ourairports.com/data/", "https://www.geonames.org/"]);
+  assert.deepEqual(urls, ["https://creativecommons.org/licenses/by/4.0/", "https://ourairports.com/data/", "https://policies.google.com/privacy?hl=ja", "https://www.geonames.org/"]);
 });
 
 test("前端只用相对路径调接口：代码里没有写死的站点地址、没有环境变量", () => {
