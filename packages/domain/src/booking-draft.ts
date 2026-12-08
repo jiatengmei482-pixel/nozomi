@@ -93,6 +93,24 @@ function pointIssues(value: unknown, path: string, keys: readonly string[], issu
   if (!isCoord(value.lng, 180)) issues.push({ path: `${path}/lng`, reason: "OUT_OF_RANGE" });
 }
 
+/** 经停点的停留分钟：30 分钟一档，30–480 */
+function stayIssues(waypoint: unknown, path: string, issues: BookingDraftIssue[]): void {
+  if (!isRecord(waypoint)) return;
+  const stay = waypoint.stay_minutes;
+  if (!isIntIn(stay, BOOKING_DRAFT_RULES.minStayMinutes, BOOKING_DRAFT_RULES.maxStayMinutes) || stay % BOOKING_DRAFT_RULES.stayStepMinutes !== 0) issues.push({ path: `${path}/stay_minutes`, reason: stay === undefined ? "REQUIRED" : "OUT_OF_RANGE" });
+}
+
+/**
+ * 一个地点按草稿的口径核对：`point` 是上 / 下车点（名称、坐标），`waypoint` 是经停点（再加停留分钟）。
+ * 常用线路（M9E-04）存的地点也走这里，预填到 `/book/new` 的地点不会被页面和询价拒掉。没有问题返回空数组。
+ */
+export function bookingDraftStopIssues(value: unknown, path: string, kind: "point" | "waypoint"): BookingDraftIssue[] {
+  const issues: BookingDraftIssue[] = [];
+  pointIssues(value, path, kind === "point" ? POINT_KEYS : WAYPOINT_KEYS, issues);
+  if (kind === "waypoint") stayIssues(value, path, issues);
+  return issues;
+}
+
 /** 序列化后的字节数（UTF-8） */
 export function bookingDraftBytes(value: unknown): number {
   return new TextEncoder().encode(JSON.stringify(value)).length;
@@ -119,12 +137,7 @@ export function bookingDraftIssues(value: unknown): BookingDraftIssue[] {
   else if (waypoints.length > 0 && tab !== "charter") issues.push({ path: "/waypoints", reason: "NOT_APPLICABLE" });
   else if (waypoints.length > QUOTE_RULES.maxWaypoints) issues.push({ path: "/waypoints", reason: "OUT_OF_RANGE" });
   else
-    for (const [index, waypoint] of waypoints.entries()) {
-      const path = `/waypoints/${index}`;
-      pointIssues(waypoint, path, WAYPOINT_KEYS, issues);
-      const stay = isRecord(waypoint) ? waypoint.stay_minutes : undefined;
-      if (isRecord(waypoint) && (!isIntIn(stay, BOOKING_DRAFT_RULES.minStayMinutes, BOOKING_DRAFT_RULES.maxStayMinutes) || stay % BOOKING_DRAFT_RULES.stayStepMinutes !== 0)) issues.push({ path: `${path}/stay_minutes`, reason: stay === undefined ? "REQUIRED" : "OUT_OF_RANGE" });
-    }
+    for (const [index, waypoint] of waypoints.entries()) issues.push(...bookingDraftStopIssues(waypoint, `/waypoints/${index}`, "waypoint"));
   const hours = value.package_hours;
   if (hours === undefined) issues.push({ path: "/package_hours", reason: "REQUIRED" });
   else if (hours !== null) {

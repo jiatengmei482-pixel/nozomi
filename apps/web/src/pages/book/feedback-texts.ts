@@ -36,7 +36,26 @@ export type FeedbackTextKey =
   | "open"
   | "submitted"
   | "windowClosed"
-  | "limitReached";
+  | "limitReached"
+  | "driverMissingTitle"
+  | "driverMissingIntro"
+  | "driverMissingButton"
+  | "driverMissingSending"
+  | "driverMissingDone"
+  | "driverMissingAgain"
+  | "followUpOpen"
+  | "followUpLabel"
+  | "followUpHint"
+  | "followUpRequired"
+  | "filesLabel"
+  | "filesHint"
+  | "fileTooLarge"
+  | "fileNotImage"
+  | "tooManyFiles"
+  | "followUpSubmit"
+  | "followUpSending"
+  | "followUpSent"
+  | "removeFile";
 
 export const FEEDBACK_TEXTS: LangTexts<FeedbackTextKey> = {
   zh: {
@@ -71,6 +90,25 @@ export const FEEDBACK_TEXTS: LangTexts<FeedbackTextKey> = {
     submitted: "已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}）",
     windowClosed: "已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。",
     limitReached: "这张订单的反馈次数已达上限，请直接联系客服。",
+    driverMissingTitle: "司机没有到？",
+    driverMissingIntro: "到了用车时间还没见到司机，请点下面的按钮告诉我们，客服会马上联系司机和服务方。如果您只能自己另找交通，请保留收据，并在下面的反馈里上传：司机未到时全额退款，另找交通的费用由我们负担，另外补偿 US$70。",
+    driverMissingButton: "司机没有到",
+    driverMissingSending: "正在通知客服",
+    driverMissingDone: "已通知客服，我们会马上联系司机。如果另找了交通，请在下面这条反馈里补充说明并上传收据。",
+    driverMissingAgain: "已经通知过客服了，我们正在处理。",
+    followUpOpen: "补充说明或上传收据",
+    followUpLabel: "补充说明",
+    followUpHint: "例如另找交通花了多少钱、从哪里到哪里。",
+    followUpRequired: "请写补充说明",
+    filesLabel: "收据照片（可选，最多 5 张）",
+    filesHint: "JPEG、PNG、WebP 或 HEIC，每张不超过 5 MB。",
+    fileTooLarge: "「{name}」超过 5 MB，请换一张。",
+    fileNotImage: "「{name}」不是照片，请上传 JPEG、PNG、WebP 或 HEIC。",
+    tooManyFiles: "最多上传 5 张照片。",
+    followUpSubmit: "发送",
+    followUpSending: "正在发送",
+    followUpSent: "已发送，客服会在这里答复。",
+    removeFile: "移除「{name}」",
   },
   ja: {
     title: "苦情・ご意見",
@@ -104,6 +142,25 @@ export const FEEDBACK_TEXTS: LangTexts<FeedbackTextKey> = {
     submitted: "送信しました。通常 2 時間以内（ご利用当日は 15 分以内）に回答し、3 営業日以内に対応を完了します。回答はこちらに表示されますので、後ほどこのページをご確認ください。（受付番号 {ticketNo}）",
     windowClosed: "苦情の受付期限を過ぎています。苦情はサービス終了後 14 日以内に受け付けています。ほかにお困りのことがあれば、カスタマーサポートにご連絡ください。",
     limitReached: "このご予約のお問い合わせ回数が上限に達しました。カスタマーサポートに直接ご連絡ください。",
+    driverMissingTitle: "ドライバーが来ない場合",
+    driverMissingIntro: "ご利用時間になってもドライバーが見当たらない場合は、下のボタンでお知らせください。カスタマーサポートがすぐにドライバーと運行会社に連絡します。ほかの交通手段をご利用になった場合は、領収書を保管し、下のお問い合わせからアップロードしてください。ドライバーが予定どおり到着しなかった場合は、全額を返金し、ほかの交通手段の費用を負担するとともに、別途 US$70 を補償します。",
+    driverMissingButton: "ドライバーが来ない",
+    driverMissingSending: "カスタマーサポートに連絡中",
+    driverMissingDone: "カスタマーサポートに連絡しました。すぐにドライバーに確認します。ほかの交通手段をご利用になった場合は、下のお問い合わせで詳細を追記し、領収書をアップロードしてください。",
+    driverMissingAgain: "すでにカスタマーサポートに連絡済みです。対応中です。",
+    followUpOpen: "追記・領収書のアップロード",
+    followUpLabel: "追記",
+    followUpHint: "例：ほかの交通手段にかかった金額、どこからどこまで利用したか",
+    followUpRequired: "追記する内容を入力してください",
+    filesLabel: "領収書の写真（任意、5 枚まで）",
+    filesHint: "JPEG、PNG、WebP、HEIC 形式、1 枚 5 MB まで",
+    fileTooLarge: "「{name}」は 5 MB を超えています。別の写真を選んでください。",
+    fileNotImage: "「{name}」は写真ではありません。JPEG、PNG、WebP、HEIC 形式の写真を選んでください。",
+    tooManyFiles: "写真は 5 枚までアップロードできます。",
+    followUpSubmit: "送信する",
+    followUpSending: "送信中",
+    followUpSent: "送信しました。回答はこちらに表示されます。",
+    removeFile: "「{name}」を削除",
   },
   en: {
     title: "Complaints and feedback",
@@ -137,6 +194,25 @@ export const FEEDBACK_TEXTS: LangTexts<FeedbackTextKey> = {
     submitted: "Submitted. We usually reply within 2 hours (within 15 minutes on the day of your ride) and resolve it within 3 business days. Our reply will appear here, so please check back on this page later. (Ref. {ticketNo})",
     windowClosed: "The complaint period has ended: complaints can be made within 14 days after the service. If you still need help, please contact customer support.",
     limitReached: "This order has reached its feedback limit. Please contact customer support directly.",
+    driverMissingTitle: "Driver didn't show up?",
+    driverMissingIntro: "If it's past your pickup time and you can't find your driver, tap the button below and our support team will contact the driver and the service provider right away. If you had to take other transport, keep the receipt and upload it in your feedback below: if the driver doesn't arrive as agreed, we'll refund you in full, cover your other transport and pay you an extra US$70 in compensation.",
+    driverMissingButton: "My driver didn't show up",
+    driverMissingSending: "Notifying support",
+    driverMissingDone: "We've notified our support team and will contact the driver right away. If you took other transport, add the details and upload your receipt in the feedback below.",
+    driverMissingAgain: "Our support team has already been notified and is working on it.",
+    followUpOpen: "Add details or upload a receipt",
+    followUpLabel: "Additional details",
+    followUpHint: "For example, how much the other transport cost and where you went.",
+    followUpRequired: "Enter the details",
+    filesLabel: "Receipt photos (optional, up to 5)",
+    filesHint: "JPEG, PNG, WebP or HEIC, up to 5 MB each.",
+    fileTooLarge: "“{name}” is larger than 5 MB. Please choose another photo.",
+    fileNotImage: "“{name}” isn't a photo. Please choose a JPEG, PNG, WebP or HEIC file.",
+    tooManyFiles: "You can upload up to 5 photos.",
+    followUpSubmit: "Send",
+    followUpSending: "Sending",
+    followUpSent: "Sent. Our reply will appear here.",
+    removeFile: "Remove “{name}”",
   },
 };
 

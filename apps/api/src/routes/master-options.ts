@@ -20,7 +20,7 @@ import { parseInput, uuidSchema } from "../validation.ts";
 
 /** 每个选项接口允许的操作（有任一个即可）；权限矩阵测试和 ADR 0047 用同一份。 */
 export const OPTION_ACTIONS = {
-  "/platform/v1/city-options": ["channel.manage", "order.read", "product.read", "quote.preview", "role.manage", "master_data.read"],
+  "/platform/v1/city-options": ["channel.manage", "order.read", "product.read", "quote.preview", "role.manage", "master_data.read", "route_template.read"],
   "/platform/v1/vehicle-group-options": ["channel.manage", "quote.preview", "master_data.read"],
   "/platform/v1/place-options": ["quote.preview", "master_data.read"],
   "/platform/v1/addon-options": ["product.read", "master_data.read"],

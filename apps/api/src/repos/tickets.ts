@@ -337,6 +337,12 @@ export async function countGuestReceipts(db: Db, tenantId: string, orderId: stri
   return (result.rows[0] as { n: number }).n;
 }
 
+/** 这一单有几张客人上传的交通费凭证（M11-13：替代交通报销要有凭证）。救援改派过的单，凭证可能记在原供应商或现在的供应商名下，两边都数。 */
+export async function countOrderGuestReceipts(db: Db, tenantIds: readonly string[], orderId: string): Promise<number> {
+  const result = await db.query<{ n: number }>("select count(*)::int as n from order_files where tenant_id = any($1::uuid[]) and order_id = $2 and kind = 'guest_receipt'", [[...new Set(tenantIds)], orderId]);
+  return (result.rows[0] as { n: number }).n;
+}
+
 export async function countOrderFiles(db: Db, tenantId: string, orderId: string, fileIds: readonly string[]): Promise<number> {
   if (fileIds.length === 0) return 0;
   const result = await db.query<{ n: number }>("select count(*)::int as n from order_files where tenant_id = $1 and order_id = $2 and id = any($3::uuid[])", [tenantId, orderId, [...fileIds]]);
@@ -388,6 +394,10 @@ export interface TicketCompensation {
   minimumFx: Record<string, unknown> | null;
   toppedUp: boolean;
   compensationMinor: number;
+  /** 司机未到的固定补偿（M11-13）：赔付表里的美元金额、换成客人币种向上取整的金额、换算用的汇率（客人付美元时为空） */
+  fixedUsdMinor: number;
+  fixedMinor: number;
+  fixedFx: Record<string, unknown> | null;
   reimbursementClaimedMinor: number;
   reimbursementCapMinor: number;
   reimbursementMinor: number;
@@ -405,10 +415,10 @@ export interface TicketCompensation {
 }
 
 const COMPENSATION_COLUMNS =
-  "ticket_id, order_id, supplier_tenant_id, scenario, liable_party, table_version, customer_bp, currency, sell_minor, ratio_minor, downgrade_difference_minor, minimum_minor, minimum_fx, topped_up, compensation_minor, " +
+  "ticket_id, order_id, supplier_tenant_id, scenario, liable_party, table_version, customer_bp, currency, sell_minor, ratio_minor, downgrade_difference_minor, minimum_minor, minimum_fx, topped_up, compensation_minor, fixed_usd_minor, fixed_minor, fixed_fx, " +
   "reimbursement_claimed_minor, reimbursement_cap_minor, reimbursement_minor, refund_minor, manual_payout_minor, order_cancelled, payout_status, payout_reference, paid_at, paid_by, tenant_currency, tenant_total_minor, created_at, updated_at";
 
-const NUMBER_FIELDS = ["sell_minor", "ratio_minor", "downgrade_difference_minor", "minimum_minor", "compensation_minor", "reimbursement_claimed_minor", "reimbursement_cap_minor", "reimbursement_minor", "refund_minor", "manual_payout_minor", "tenant_total_minor"];
+const NUMBER_FIELDS = ["sell_minor", "ratio_minor", "downgrade_difference_minor", "minimum_minor", "compensation_minor", "fixed_usd_minor", "fixed_minor", "reimbursement_claimed_minor", "reimbursement_cap_minor", "reimbursement_minor", "refund_minor", "manual_payout_minor", "tenant_total_minor"];
 
 function toCompensation(row: Row): TicketCompensation {
   for (const field of NUMBER_FIELDS) row[field] = Number(row[field]);
@@ -428,6 +438,9 @@ function toCompensation(row: Row): TicketCompensation {
     minimumFx: row["minimum_fx"],
     toppedUp: row["topped_up"],
     compensationMinor: row["compensation_minor"],
+    fixedUsdMinor: row["fixed_usd_minor"],
+    fixedMinor: row["fixed_minor"],
+    fixedFx: row["fixed_fx"],
     reimbursementClaimedMinor: row["reimbursement_claimed_minor"],
     reimbursementCapMinor: row["reimbursement_cap_minor"],
     reimbursementMinor: row["reimbursement_minor"],
@@ -448,12 +461,14 @@ function toCompensation(row: Row): TicketCompensation {
 export async function insertTicketCompensation(db: Db, value: Omit<TicketCompensation, "payoutStatus" | "payoutReference" | "paidAt" | "paidBy" | "createdAt" | "updatedAt">, now: Date): Promise<TicketCompensation> {
   const result = await db.query<Row>(
     `insert into ticket_compensations (ticket_id, order_id, supplier_tenant_id, scenario, liable_party, table_version, customer_bp, currency, sell_minor, ratio_minor, downgrade_difference_minor, minimum_minor, minimum_fx, topped_up,
-                                       compensation_minor, reimbursement_claimed_minor, reimbursement_cap_minor, reimbursement_minor, refund_minor, manual_payout_minor, order_cancelled, payout_status, tenant_currency, tenant_total_minor, created_at, updated_at)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $25) returning ${COMPENSATION_COLUMNS}`,
+                                       compensation_minor, reimbursement_claimed_minor, reimbursement_cap_minor, reimbursement_minor, refund_minor, manual_payout_minor, order_cancelled, payout_status, tenant_currency, tenant_total_minor, created_at, updated_at,
+                                       fixed_usd_minor, fixed_minor, fixed_fx)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $25, $26, $27, $28::jsonb) returning ${COMPENSATION_COLUMNS}`,
     [
       value.ticketId, value.orderId, value.supplierTenantId, value.scenario, value.liableParty, value.tableVersion, value.customerBp, value.currency, value.sellMinor, value.ratioMinor, value.downgradeDifferenceMinor,
       value.minimumMinor, value.minimumFx === null ? null : JSON.stringify(value.minimumFx), value.toppedUp, value.compensationMinor, value.reimbursementClaimedMinor, value.reimbursementCapMinor, value.reimbursementMinor,
       value.refundMinor, value.manualPayoutMinor, value.orderCancelled, value.manualPayoutMinor > 0 ? "pending" : "none", value.tenantCurrency, value.tenantTotalMinor, now,
+      value.fixedUsdMinor, value.fixedMinor, value.fixedFx === null ? null : JSON.stringify(value.fixedFx),
     ],
   );
   return toCompensation(result.rows[0] as Row);

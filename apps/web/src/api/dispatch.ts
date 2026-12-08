@@ -224,7 +224,8 @@ export interface OrderEvent {
   proxy?: { reason: string | null; requested_by: string | null; approved_by: string | null; approval_id: string | null };
 }
 
-export type OrderFileKind = "arrival_screen" | "signboard" | "contact_screenshot" | "receipt";
+/** `guest_receipt`：客人在官网订单页上传的交通费收据（司机未到，M11-13） */
+export type OrderFileKind = "arrival_screen" | "signboard" | "contact_screenshot" | "receipt" | "guest_receipt";
 
 export interface OrderFile {
   id: string;

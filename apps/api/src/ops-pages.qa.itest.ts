@@ -16,7 +16,7 @@ import type { TenantFixture, TestApi } from "./testing/api.ts";
 import { createTestApi } from "./testing/api.ts";
 import { seedOrder } from "./testing/dispatch.ts";
 import { type Market, type Staff, addStaff, allKeys, buildMarket, newChannel, ok, salesCredentials } from "./testing/market.ts";
-import { completeOrder, platformLogin, tenantLogin } from "./testing/money.ts";
+import { addGuestReceipt, completeOrder, platformLogin, seedCentralRates, tenantLogin } from "./testing/money.ts";
 import { assertMatchesOpenApi } from "./testing/openapi.ts";
 import { FakePaymentProvider, deliverWebhook } from "./testing/payments.ts";
 import { type SalesFlow, salesFlow } from "./testing/sales-flow.ts";
@@ -191,6 +191,9 @@ test("全部操作留审计（工单）：司机未到达到复核阈值——�
   const order = await flow.paidOrder({ serviceTime: iso(api.clock.now().getTime() + 3 * DAY) });
   const created = await ok(api.call("POST", "/platform/v1/tickets", { token: await login(support), body: { type: "fulfilment_failure", order_id: order.id, subject: "司机没来", description: "客人自己打车" } }), 201);
   const ticketId = created.ticket.id;
+  // 报销要有客人的凭证；另付里还有固定补偿 US$70（70 × 150 = ¥10,500，M11-13）
+  await addGuestReceipt(api, m.b.tenantId, order.id);
+  await seedCentralRates(api, { JPY: "150" });
   const requested = await ok(api.call("POST", `/platform/v1/tickets/${ticketId}/decide`, { token: await login(support), body: { outcome: "upheld", note: "司机未到", compensation: { scenario: "driver_no_show", liable_party: "tenant", reimbursement_amount: 20_000 } } }), 202);
   await ok(api.call("POST", `/platform/v1/approvals/${requested.approval.id}/approve`, { token: await login(ops2), body: {} }));
   await ok(api.call("POST", `/platform/v1/tickets/${ticketId}/payout`, { token: await login(finance1), body: { reference: "BANK-20261026-001" } }));
@@ -199,7 +202,7 @@ test("全部操作留审计（工单）：司机未到达到复核阈值——�
   const logs = await auditOf("ticket", ticketId);
   assert.deepEqual(logs.map(brief), [["create", support.email], ["decide", ops2.email], ["pay", finance1.email]]);
   assert.deepEqual([logs[1].before.status, logs[1].after.status, logs[1].after.outcome], ["pending_review", "decided", "upheld"]);
-  assert.deepEqual([logs[2].before.payout_status, logs[2].after.payout_status, logs[2].after.reference, logs[2].after.amount_minor], ["pending", "paid", "BANK-20261026-001", 20_000]);
+  assert.deepEqual([logs[2].before.payout_status, logs[2].after.payout_status, logs[2].after.reference, logs[2].after.amount_minor], ["pending", "paid", "BANK-20261026-001", 20_000 + 10_500]);
   const approval = await auditOf("approval", requested.approval.id);
   assert.deepEqual(approval.map(brief), [["request", support.email], ["approve", ops2.email]]);
   assert.deepEqual([approval[0].after.kind, approval[0].after.resource_id], ["ticket.decision", ticketId]);

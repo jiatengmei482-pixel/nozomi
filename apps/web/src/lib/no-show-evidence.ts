@@ -32,7 +32,10 @@ export interface EvidenceContact {
 export const EVIDENCE_STATE_MARKS: Readonly<Record<EvidenceItemState, string>> = { ok: "✓ 满足", failed: "✗ 不满足", unknown: "？没有核对记录" };
 export const CLAIM_STATUS_NAMES = { pending_review: "等平台审核", approved: "审核通过", rejected: "审核驳回" } as const;
 
-const FILE_KIND_NAMES: Readonly<Record<OrderFileKind, string>> = { arrival_screen: "到达屏", signboard: "举牌照片", contact_screenshot: "联系截图", receipt: "票据" };
+/** 新加的照片种类名（M11-13；新文字走键，不写死在组件里） */
+export const ORDER_FILE_KIND_TEXTS = { guestReceipt: "客人的交通费收据" } as const;
+
+const FILE_KIND_NAMES: Readonly<Record<OrderFileKind, string>> = { arrival_screen: "到达屏", signboard: "举牌照片", contact_screenshot: "联系截图", receipt: "票据", guest_receipt: ORDER_FILE_KIND_TEXTS.guestReceipt };
 
 export function fileKindName(kind: OrderFileKind): string {
   return FILE_KIND_NAMES[kind];

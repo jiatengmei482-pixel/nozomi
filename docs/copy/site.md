@@ -1,11 +1,11 @@
 # 官网（客人预订）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1331 条：写死 6 条，已走 key 1325 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 1363 条：写死 6 条，已走 key 1357 条。列的意思见 [README](README.md)。
 
 ## 页面
 
-- [预订页（/book）](#预订页book)（10 条）
-- [订单页（查订单、管理订单）](#订单页查订单管理订单)（71 条）
+- [预订页（/book）](#预订页book)（23 条）
+- [订单页（查订单、管理订单）](#订单页查订单管理订单)（90 条）
 - [法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）](#法律文案特定商取引法に基づく表記キャンセルポリシープライバシーポリシー)（141 条）
 - [多个页面共用：官网报不出价时「留下联系方式、人工报价」（manual-quote-form.ts）](#多个页面共用官网报不出价时留下联系方式人工报价manual-quote-formts)（1 条）
 - [多个页面共用：预订页的表单规则里客人看到的固定文案（order-form-texts.ts）](#多个页面共用预订页的表单规则里客人看到的固定文案order-form-textsts)（37 条）
@@ -22,7 +22,7 @@
 
 ## 预订页（/book）
 
-文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`
+文件：`apps/web/src/lib/checkout-texts.ts`、`apps/web/src/lib/route-template-book-texts.ts`、`apps/web/src/lib/terminal-from-name.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
@@ -35,6 +35,19 @@
 | `checkout.cardNote` | 已走 key | 付款信息由 Stripe 处理，本站不保存卡号。 | 说明 | [checkout-texts.ts:30](../../apps/web/src/lib/checkout-texts.ts#L30) |
 | `checkout.payTitle` | 已走 key | 付款 | 标题 | [checkout-texts.ts:31](../../apps/web/src/lib/checkout-texts.ts#L31) |
 | `checkout.back` | 已走 key | 上一步 | 文字 | [checkout-texts.ts:32](../../apps/web/src/lib/checkout-texts.ts#L32) |
+| `route-template-book.title` | 已走 key | 常用线路 | 标题 | [route-template-book-texts.ts:12](../../apps/web/src/lib/route-template-book-texts.ts#L12) |
+| `route-template-book.intro` | 已走 key | 选一条线路，自动填好上车地点、经停点和停留时间、下车地点。填好后都可以修改；价格和平常一样按地点计算。 | 说明 | [route-template-book-texts.ts:13](../../apps/web/src/lib/route-template-book-texts.ts#L13) |
+| `route-template-book.noStops` | 已走 key | 不经停 | 文字 | [route-template-book-texts.ts:14](../../apps/web/src/lib/route-template-book-texts.ts#L14) |
+| `route-template-book.oneStop` | 已走 key | 1 个经停点 | 文字 | [route-template-book-texts.ts:15](../../apps/web/src/lib/route-template-book-texts.ts#L15) |
+| `route-template-book.stops` | 已走 key | {count} 个经停点 | 文字 | [route-template-book-texts.ts:16](../../apps/web/src/lib/route-template-book-texts.ts#L16) |
+| `route-template-book.totalStay` | 已走 key | 共停留 {stay} | 文字 | [route-template-book-texts.ts:17](../../apps/web/src/lib/route-template-book-texts.ts#L17) |
+| `route-template-book.suggestedStart` | 已走 key | 建议 {time} 出发 | 文字 | [route-template-book-texts.ts:18](../../apps/web/src/lib/route-template-book-texts.ts#L18) |
+| `route-template-book.use` | 已走 key | 用这条线路 | 文字 | [route-template-book-texts.ts:19](../../apps/web/src/lib/route-template-book-texts.ts#L19) |
+| `route-template-book.useLabel` | 已走 key | 用这条线路：{name} | 名称 | [route-template-book-texts.ts:20](../../apps/web/src/lib/route-template-book-texts.ts#L20) |
+| `route-template-book.applied` | 已走 key | 已按「{name}」填好行程，可以继续修改，价格照常计算。 | 文字 | [route-template-book-texts.ts:21](../../apps/web/src/lib/route-template-book-texts.ts#L21) |
+| `route-template-book.archived` | 已走 key | 这条线路已下线。请选其他线路，或自己填写行程。 | 文字 | [route-template-book-texts.ts:22](../../apps/web/src/lib/route-template-book-texts.ts#L22) |
+| `route-template-book.notFound` | 已走 key | 没有找到这条线路，请检查链接是否完整；也可以选其他线路，或自己填写行程。 | 文字 | [route-template-book-texts.ts:23](../../apps/web/src/lib/route-template-book-texts.ts#L23) |
+| `route-template-book.failed` | 已走 key | 线路暂时没有读出来，请稍后刷新页面重试；也可以自己填写行程。 | 提示 | [route-template-book-texts.ts:24](../../apps/web/src/lib/route-template-book-texts.ts#L24) |
 | `terminal-from-name.b735a89e` | 写死 | (\\d{1,2}\|\[一二三四五六七八九\]) | 文字 | [terminal-from-name.ts:12](../../apps/web/src/lib/terminal-from-name.ts#L12) |
 
 ## 订单页（查订单、管理订单）
@@ -43,37 +56,56 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `feedback.title` | 已走 key | 投诉和反馈 | 标题 | [feedback-texts.ts:43](../../apps/web/src/pages/book/feedback-texts.ts#L43) |
-| `feedback.intro` | 已走 key | 对这次用车不满意、东西落在车上，或者有别的问题，可以在这里告诉平台。平台核实后会在这里答复；投诉成立的按统一的赔付标准补偿。 | 说明 | [feedback-texts.ts:44](../../apps/web/src/pages/book/feedback-texts.ts#L44) |
-| `feedback.loading` | 已走 key | 正在读取已提交的反馈 | 文字 | [feedback-texts.ts:45](../../apps/web/src/pages/book/feedback-texts.ts#L45) |
-| `feedback.loadFailed` | 已走 key | 已提交的反馈加载失败，请刷新重试。 | 提示 | [feedback-texts.ts:46](../../apps/web/src/pages/book/feedback-texts.ts#L46) |
-| `feedback.retry` | 已走 key | 重试 | 文字 | [feedback-texts.ts:47](../../apps/web/src/pages/book/feedback-texts.ts#L47) |
-| `feedback.listLabel` | 已走 key | 已提交的反馈 | 名称 | [feedback-texts.ts:48](../../apps/web/src/pages/book/feedback-texts.ts#L48) |
-| `feedback.itemName` | 已走 key | {type}：{subject} | 名称 | [feedback-texts.ts:49](../../apps/web/src/pages/book/feedback-texts.ts#L49) |
-| `feedback.typeFallback` | 已走 key | 反馈 | 文字 | [feedback-texts.ts:50](../../apps/web/src/pages/book/feedback-texts.ts#L50) |
-| `feedback.itemMeta` | 已走 key | 编号 {ticketNo} · 提交于 {time} | 文字 | [feedback-texts.ts:51](../../apps/web/src/pages/book/feedback-texts.ts#L51) |
-| `feedback.compensation` | 已走 key | 补偿 {amount} | 文字 | [feedback-texts.ts:52](../../apps/web/src/pages/book/feedback-texts.ts#L52) |
-| `feedback.compensationRefund` | 已走 key | ，其中 {amount} 原路退回您的银行卡 | 文字 | [feedback-texts.ts:53](../../apps/web/src/pages/book/feedback-texts.ts#L53) |
-| `feedback.compensationPayoutPaid` | 已走 key | ，{amount} 由平台另行支付（已支付） | 文字 | [feedback-texts.ts:54](../../apps/web/src/pages/book/feedback-texts.ts#L54) |
-| `feedback.compensationPayoutPending` | 已走 key | ，{amount} 由平台另行支付（处理中） | 文字 | [feedback-texts.ts:55](../../apps/web/src/pages/book/feedback-texts.ts#L55) |
-| `feedback.compensationEnd` | 已走 key | 。 | 文字 | [feedback-texts.ts:56](../../apps/web/src/pages/book/feedback-texts.ts#L56) |
-| `feedback.repliesLabel` | 已走 key | 平台对「{subject}」的回复 | 名称 | [feedback-texts.ts:57](../../apps/web/src/pages/book/feedback-texts.ts#L57) |
-| `feedback.replyMeta` | 已走 key | 平台的回复 · {time} | 文字 | [feedback-texts.ts:58](../../apps/web/src/pages/book/feedback-texts.ts#L58) |
-| `feedback.typeLegend` | 已走 key | 是哪类问题 | 标题 | [feedback-texts.ts:59](../../apps/web/src/pages/book/feedback-texts.ts#L59) |
-| `feedback.typeRequired` | 已走 key | 请选择是哪类问题 | 提示 | [feedback-texts.ts:60](../../apps/web/src/pages/book/feedback-texts.ts#L60) |
-| `feedback.subjectLabel` | 已走 key | 一句话说明 | 名称 | [feedback-texts.ts:61](../../apps/web/src/pages/book/feedback-texts.ts#L61) |
-| `feedback.subjectHint` | 已走 key | 如「司机迟到了 30 分钟」 | 说明 | [feedback-texts.ts:62](../../apps/web/src/pages/book/feedback-texts.ts#L62) |
-| `feedback.subjectRequired` | 已走 key | 请用一句话写是什么问题 | 提示 | [feedback-texts.ts:63](../../apps/web/src/pages/book/feedback-texts.ts#L63) |
-| `feedback.descriptionLabel` | 已走 key | 经过 | 名称 | [feedback-texts.ts:64](../../apps/web/src/pages/book/feedback-texts.ts#L64) |
-| `feedback.descriptionHint` | 已走 key | 什么时间、在哪里、发生了什么。平台会联系司机和服务方核实。 | 说明 | [feedback-texts.ts:65](../../apps/web/src/pages/book/feedback-texts.ts#L65) |
-| `feedback.descriptionRequired` | 已走 key | 请写清楚经过，方便平台核实 | 说明 | [feedback-texts.ts:66](../../apps/web/src/pages/book/feedback-texts.ts#L66) |
-| `feedback.submit` | 已走 key | 提交 | 按钮 | [feedback-texts.ts:67](../../apps/web/src/pages/book/feedback-texts.ts#L67) |
-| `feedback.submitting` | 已走 key | 正在提交 | 文字 | [feedback-texts.ts:68](../../apps/web/src/pages/book/feedback-texts.ts#L68) |
-| `feedback.cancel` | 已走 key | 取消 | 按钮 | [feedback-texts.ts:69](../../apps/web/src/pages/book/feedback-texts.ts#L69) |
-| `feedback.open` | 已走 key | 提交投诉或反馈 | 文字 | [feedback-texts.ts:70](../../apps/web/src/pages/book/feedback-texts.ts#L70) |
-| `feedback.submitted` | 已走 key | 已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}） | 文字 | [feedback-texts.ts:71](../../apps/web/src/pages/book/feedback-texts.ts#L71) |
-| `feedback.windowClosed` | 已走 key | 已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。 | 文字 | [feedback-texts.ts:72](../../apps/web/src/pages/book/feedback-texts.ts#L72) |
-| `feedback.limitReached` | 已走 key | 这张订单的反馈次数已达上限，请直接联系客服。 | 文字 | [feedback-texts.ts:73](../../apps/web/src/pages/book/feedback-texts.ts#L73) |
+| `feedback.title` | 已走 key | 投诉和反馈 | 标题 | [feedback-texts.ts:62](../../apps/web/src/pages/book/feedback-texts.ts#L62) |
+| `feedback.intro` | 已走 key | 对这次用车不满意、东西落在车上，或者有别的问题，可以在这里告诉平台。平台核实后会在这里答复；投诉成立的按统一的赔付标准补偿。 | 说明 | [feedback-texts.ts:63](../../apps/web/src/pages/book/feedback-texts.ts#L63) |
+| `feedback.loading` | 已走 key | 正在读取已提交的反馈 | 文字 | [feedback-texts.ts:64](../../apps/web/src/pages/book/feedback-texts.ts#L64) |
+| `feedback.loadFailed` | 已走 key | 已提交的反馈加载失败，请刷新重试。 | 提示 | [feedback-texts.ts:65](../../apps/web/src/pages/book/feedback-texts.ts#L65) |
+| `feedback.retry` | 已走 key | 重试 | 文字 | [feedback-texts.ts:66](../../apps/web/src/pages/book/feedback-texts.ts#L66) |
+| `feedback.listLabel` | 已走 key | 已提交的反馈 | 名称 | [feedback-texts.ts:67](../../apps/web/src/pages/book/feedback-texts.ts#L67) |
+| `feedback.itemName` | 已走 key | {type}：{subject} | 名称 | [feedback-texts.ts:68](../../apps/web/src/pages/book/feedback-texts.ts#L68) |
+| `feedback.typeFallback` | 已走 key | 反馈 | 文字 | [feedback-texts.ts:69](../../apps/web/src/pages/book/feedback-texts.ts#L69) |
+| `feedback.itemMeta` | 已走 key | 编号 {ticketNo} · 提交于 {time} | 文字 | [feedback-texts.ts:70](../../apps/web/src/pages/book/feedback-texts.ts#L70) |
+| `feedback.compensation` | 已走 key | 补偿 {amount} | 文字 | [feedback-texts.ts:71](../../apps/web/src/pages/book/feedback-texts.ts#L71) |
+| `feedback.compensationRefund` | 已走 key | ，其中 {amount} 原路退回您的银行卡 | 文字 | [feedback-texts.ts:72](../../apps/web/src/pages/book/feedback-texts.ts#L72) |
+| `feedback.compensationPayoutPaid` | 已走 key | ，{amount} 由平台另行支付（已支付） | 文字 | [feedback-texts.ts:73](../../apps/web/src/pages/book/feedback-texts.ts#L73) |
+| `feedback.compensationPayoutPending` | 已走 key | ，{amount} 由平台另行支付（处理中） | 文字 | [feedback-texts.ts:74](../../apps/web/src/pages/book/feedback-texts.ts#L74) |
+| `feedback.compensationEnd` | 已走 key | 。 | 文字 | [feedback-texts.ts:75](../../apps/web/src/pages/book/feedback-texts.ts#L75) |
+| `feedback.repliesLabel` | 已走 key | 平台对「{subject}」的回复 | 名称 | [feedback-texts.ts:76](../../apps/web/src/pages/book/feedback-texts.ts#L76) |
+| `feedback.replyMeta` | 已走 key | 平台的回复 · {time} | 文字 | [feedback-texts.ts:77](../../apps/web/src/pages/book/feedback-texts.ts#L77) |
+| `feedback.typeLegend` | 已走 key | 是哪类问题 | 标题 | [feedback-texts.ts:78](../../apps/web/src/pages/book/feedback-texts.ts#L78) |
+| `feedback.typeRequired` | 已走 key | 请选择是哪类问题 | 提示 | [feedback-texts.ts:79](../../apps/web/src/pages/book/feedback-texts.ts#L79) |
+| `feedback.subjectLabel` | 已走 key | 一句话说明 | 名称 | [feedback-texts.ts:80](../../apps/web/src/pages/book/feedback-texts.ts#L80) |
+| `feedback.subjectHint` | 已走 key | 如「司机迟到了 30 分钟」 | 说明 | [feedback-texts.ts:81](../../apps/web/src/pages/book/feedback-texts.ts#L81) |
+| `feedback.subjectRequired` | 已走 key | 请用一句话写是什么问题 | 提示 | [feedback-texts.ts:82](../../apps/web/src/pages/book/feedback-texts.ts#L82) |
+| `feedback.descriptionLabel` | 已走 key | 经过 | 名称 | [feedback-texts.ts:83](../../apps/web/src/pages/book/feedback-texts.ts#L83) |
+| `feedback.descriptionHint` | 已走 key | 什么时间、在哪里、发生了什么。平台会联系司机和服务方核实。 | 说明 | [feedback-texts.ts:84](../../apps/web/src/pages/book/feedback-texts.ts#L84) |
+| `feedback.descriptionRequired` | 已走 key | 请写清楚经过，方便平台核实 | 说明 | [feedback-texts.ts:85](../../apps/web/src/pages/book/feedback-texts.ts#L85) |
+| `feedback.submit` | 已走 key | 提交 | 按钮 | [feedback-texts.ts:86](../../apps/web/src/pages/book/feedback-texts.ts#L86) |
+| `feedback.submitting` | 已走 key | 正在提交 | 文字 | [feedback-texts.ts:87](../../apps/web/src/pages/book/feedback-texts.ts#L87) |
+| `feedback.cancel` | 已走 key | 取消 | 按钮 | [feedback-texts.ts:88](../../apps/web/src/pages/book/feedback-texts.ts#L88) |
+| `feedback.open` | 已走 key | 提交投诉或反馈 | 文字 | [feedback-texts.ts:89](../../apps/web/src/pages/book/feedback-texts.ts#L89) |
+| `feedback.submitted` | 已走 key | 已提交。平台一般 2 小时内答复（用车当天的 15 分钟内），3 个工作日内处理完；答复会显示在这里，请稍后回到这个页面查看。（编号 {ticketNo}） | 文字 | [feedback-texts.ts:90](../../apps/web/src/pages/book/feedback-texts.ts#L90) |
+| `feedback.windowClosed` | 已走 key | 已超过投诉时限：服务结束后 14 天内可以投诉。如果还有问题，请联系客服。 | 文字 | [feedback-texts.ts:91](../../apps/web/src/pages/book/feedback-texts.ts#L91) |
+| `feedback.limitReached` | 已走 key | 这张订单的反馈次数已达上限，请直接联系客服。 | 文字 | [feedback-texts.ts:92](../../apps/web/src/pages/book/feedback-texts.ts#L92) |
+| `feedback.driverMissingTitle` | 已走 key | 司机没有到？ | 标题 | [feedback-texts.ts:93](../../apps/web/src/pages/book/feedback-texts.ts#L93) |
+| `feedback.driverMissingIntro` | 已走 key | 到了用车时间还没见到司机，请点下面的按钮告诉我们，客服会马上联系司机和服务方。如果您只能自己另找交通，请保留收据，并在下面的反馈里上传：司机未到时全额退款，另找交通的费用由我们负担，另外补偿 US$70。 | 说明 | [feedback-texts.ts:94](../../apps/web/src/pages/book/feedback-texts.ts#L94) |
+| `feedback.driverMissingButton` | 已走 key | 司机没有到 | 按钮 | [feedback-texts.ts:95](../../apps/web/src/pages/book/feedback-texts.ts#L95) |
+| `feedback.driverMissingSending` | 已走 key | 正在通知客服 | 文字 | [feedback-texts.ts:96](../../apps/web/src/pages/book/feedback-texts.ts#L96) |
+| `feedback.driverMissingDone` | 已走 key | 已通知客服，我们会马上联系司机。如果另找了交通，请在下面这条反馈里补充说明并上传收据。 | 文字 | [feedback-texts.ts:97](../../apps/web/src/pages/book/feedback-texts.ts#L97) |
+| `feedback.driverMissingAgain` | 已走 key | 已经通知过客服了，我们正在处理。 | 文字 | [feedback-texts.ts:98](../../apps/web/src/pages/book/feedback-texts.ts#L98) |
+| `feedback.followUpOpen` | 已走 key | 补充说明或上传收据 | 文字 | [feedback-texts.ts:99](../../apps/web/src/pages/book/feedback-texts.ts#L99) |
+| `feedback.followUpLabel` | 已走 key | 补充说明 | 名称 | [feedback-texts.ts:100](../../apps/web/src/pages/book/feedback-texts.ts#L100) |
+| `feedback.followUpHint` | 已走 key | 例如另找交通花了多少钱、从哪里到哪里。 | 说明 | [feedback-texts.ts:101](../../apps/web/src/pages/book/feedback-texts.ts#L101) |
+| `feedback.followUpRequired` | 已走 key | 请写补充说明 | 提示 | [feedback-texts.ts:102](../../apps/web/src/pages/book/feedback-texts.ts#L102) |
+| `feedback.filesLabel` | 已走 key | 收据照片（可选，最多 5 张） | 名称 | [feedback-texts.ts:103](../../apps/web/src/pages/book/feedback-texts.ts#L103) |
+| `feedback.filesHint` | 已走 key | JPEG、PNG、WebP 或 HEIC，每张不超过 5 MB。 | 说明 | [feedback-texts.ts:104](../../apps/web/src/pages/book/feedback-texts.ts#L104) |
+| `feedback.fileTooLarge` | 已走 key | 「{name}」超过 5 MB，请换一张。 | 文字 | [feedback-texts.ts:105](../../apps/web/src/pages/book/feedback-texts.ts#L105) |
+| `feedback.fileNotImage` | 已走 key | 「{name}」不是照片，请上传 JPEG、PNG、WebP 或 HEIC。 | 文字 | [feedback-texts.ts:106](../../apps/web/src/pages/book/feedback-texts.ts#L106) |
+| `feedback.tooManyFiles` | 已走 key | 最多上传 5 张照片。 | 文字 | [feedback-texts.ts:107](../../apps/web/src/pages/book/feedback-texts.ts#L107) |
+| `feedback.followUpSubmit` | 已走 key | 发送 | 按钮 | [feedback-texts.ts:108](../../apps/web/src/pages/book/feedback-texts.ts#L108) |
+| `feedback.followUpSending` | 已走 key | 正在发送 | 文字 | [feedback-texts.ts:109](../../apps/web/src/pages/book/feedback-texts.ts#L109) |
+| `feedback.followUpSent` | 已走 key | 已发送，客服会在这里答复。 | 文字 | [feedback-texts.ts:110](../../apps/web/src/pages/book/feedback-texts.ts#L110) |
+| `feedback.removeFile` | 已走 key | 移除「{name}」 | 文字 | [feedback-texts.ts:111](../../apps/web/src/pages/book/feedback-texts.ts#L111) |
 | `order-page.throttled` | 已走 key | 尝试次数过多，请稍后再试，或联系客服。 | 文字 | [order-page-texts.ts:52](../../apps/web/src/pages/book/order-page-texts.ts#L52) |
 | `order-page.throttledSeconds` | 已走 key | 尝试次数过多，请 {count} 秒后再试，或联系客服。 | 文字 | [order-page-texts.ts:53](../../apps/web/src/pages/book/order-page-texts.ts#L53) |
 | `order-page.throttledMinutes` | 已走 key | 尝试次数过多，请 {count} 分钟后再试，或联系客服。 | 文字 | [order-page-texts.ts:54](../../apps/web/src/pages/book/order-page-texts.ts#L54) |
@@ -158,7 +190,7 @@
 | `legal-moveglobal.legalCancellation.flightHeading` | 已走 key | フライトの欠航・日程変更 | 标题 | [legal-moveglobal-texts.ts:56](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L56) |
 | `legal-moveglobal.legalCancellation.flight` | 已走 key | フライトが欠航した場合または別の日に変更された場合は、航空会社からの通知または新しいフライト情報をご提出いただくことで、無料での日程変更または全額返金のいずれかをお選びいただけます。 | 文字 | [legal-moveglobal-texts.ts:57](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L57) |
 | `legal-moveglobal.legalCancellation.noShowHeading` | 已走 key | ドライバー不着保証 | 标题 | [legal-moveglobal-texts.ts:58](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L58) |
-| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが約定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途 US$70 の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
+| `legal-moveglobal.legalCancellation.noShow` | 已走 key | ドライバーが予定どおり到着しなかった場合、全額を返金し、お客様が他の交通手段を利用された費用を負担するとともに、別途 US$70 の補償をお支払いします。 | 文字 | [legal-moveglobal-texts.ts:59](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L59) |
 | `legal-moveglobal.legalCancellation.selfHeading` | 已走 key | お客様ご自身によるキャンセル | 标题 | [legal-moveglobal-texts.ts:60](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L60) |
 | `legal-moveglobal.legalCancellation.self` | 已走 key | キャンセルは予約詳細ページから行ってください。キャンセル料の有無および返金額は、予約確認ページに表示されるキャンセル規定に従います。返金は元のお支払い方法に対して行われます。 | 文字 | [legal-moveglobal-texts.ts:61](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L61) |
 | `legal-moveglobal.legalCancellation.feeCaption` | 已走 key | （ご利用日時までの時間に応じ、ご予約総額に対する割合） | 标题 | [legal-moveglobal-texts.ts:62](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L62) |

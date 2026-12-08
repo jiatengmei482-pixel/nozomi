@@ -126,6 +126,8 @@ tags:
       失败按 1–5–30 分钟、2–6–24 小时重试，最终失败可在供应商后台和运营后台看到并手动重推。出站请求防 SSRF。
   - name: 嵌入组件
     description: 合作网站上的预订组件（ADR 0090）：运营后台管理嵌入码和域名白名单；`/embed/v1` 只对白名单里的网站跨域开放
+  - name: 常用线路
+    description: 常用线路（M9E-04）：运营后台配的包车行程模板（地点和停留，不含价格），客人在 `/book/new?route=<代码>` 选一条预填；价格在询价时按地点算
   - name: 官网
     description: |
       `/site/v1`：官网（自营渠道）给浏览器的公开接口（ADR 0032；M3-10 起接送机、点对点、包车都能订，ADR 0035）。浏览器不持有渠道密钥：服务端以 `SITE_CLIENT_ID` 指定的 API 客户端身份调用和 `/sales/v1` 同一套询价、下单、取消、改单、落地、异议流程。
@@ -2780,7 +2782,7 @@ paths:
       summary: 选城市用的城市选项
       description: |
         运营后台各页面「选城市」的下拉（M4-13，ADR 0047）：渠道的授权范围、加价规则、订单和商品的城市筛选、报价试算、角色的数据范围。
-        有 `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read` 任一操作即可（一个都没有：403 `FORBIDDEN`，`details.required_any`）。
+        有 `channel.manage`、`order.read`、`product.read`、`quote.preview`、`role.manage`、`master_data.read`、`route_template.read` 任一操作即可（一个都没有：403 `FORBIDDEN`，`details.required_any`）。
         不分页，按编码排序。默认只列启用中的城市；`include_disabled=true` 时连已停用的也列出（筛历史数据用），每项多一个 `status`。
         数据范围限定了城市的员工只拿到范围里的城市。只有下拉需要的字段，不含坐标和边界；主数据页面自己的管理仍用 `/platform/v1/master/cities`。
       security:
@@ -13562,6 +13564,134 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /platform/v1/route-templates:
+    get:
+      tags: [ 常用线路 ]
+      operationId: listRouteTemplates
+      summary: 常用线路列表（M9E-04）
+      description: |
+        需要操作 `route_template.read`（超级管理员、运营、客服、只读）。包车行程模板（地点和停留，不含价格），按排序号、建立时间排，最多 500 条（更多时 `truncated` 为 true）。
+        可按城市（`city_id`）、状态（`status`）筛。没有租户接口。
+      security:
+        - platformToken: []
+      parameters:
+        - name: city_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/RouteTemplateStatus"
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ items, truncated ]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RouteTemplate"
+                  truncated:
+                    type: boolean
+    post:
+      tags: [ 常用线路 ]
+      operationId: createRouteTemplate
+      summary: 新建常用线路（M9E-04）
+      description: |
+        需要操作 `route_template.manage`（超级管理员、运营）。不填状态是草稿（`draft`）。`code` 写在 `/book/new?route=<code>` 链接里，建好后不能改。
+        校验不过 400 `VALIDATION_FAILED`，`details.issues[].reason`：`FORMAT`（代码写法、建议出发时间）、`REQUIRED`、`BLANK`、`UNTRIMMED`、`TOO_LONG`（名称、简介）、
+        `OUT_OF_RANGE`（代码长度、地点名称、坐标、经停点超过 25 个、停留不是 30 分钟一档的 30–480、排序号）、`UNKNOWN_KEY`、`UNKNOWN_CITY`（城市不存在）。
+        地点的口径和预订页、包车询价一样：存得下的线路预填后不会被拒。代码已被别的线路用了 409 `ROUTE_TEMPLATE_CODE_TAKEN`。写审计（`route_template` / `create`）。
+      security:
+        - platformToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteTemplateCreate"
+      responses:
+        "201":
+          description: 新建的常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "409":
+          description: "`ROUTE_TEMPLATE_CODE_TAKEN`：代码已被别的线路用了"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /platform/v1/route-templates/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [ 常用线路 ]
+      operationId: getRouteTemplate
+      summary: 一条常用线路（M9E-04）
+      description: 需要操作 `route_template.read`。
+      security:
+        - platformToken: []
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+    patch:
+      tags: [ 常用线路 ]
+      operationId: updateRouteTemplate
+      summary: 修改常用线路，含发布、下线（M9E-04）
+      description: |
+        需要操作 `route_template.manage`，要带 `If-Match`（版本号），对不上 409 `VERSION_CONFLICT`，没带 428。
+        整份替换能编辑的每一项（都要给）；`code` 不能改（带了是 400）。`status` 在草稿、已发布、已下线之间都能直接改。
+        校验同新建。和现在一样时不写、版本不变。写审计（`route_template` / `update`，前后的值）。
+      security:
+        - platformToken: []
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteTemplateUpdate"
+      responses:
+        "200":
+          description: 改后的常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "409":
+          description: 版本对不上（`VERSION_CONFLICT`）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "428":
+          $ref: "#/components/responses/VersionRequired"
   /embed/v1/config:
     get:
       tags: [ 嵌入组件 ]
@@ -17721,7 +17851,8 @@ paths:
       description: |
         需要操作 `compensation_table.manage`（运营）。提交整张表。不直接生效：返回 202 和一条待审核的复核（`kind` = `compensation_table.update`），
         另一位有 `compensation_table.review`（运营、财务）的同事批准后存成新的一版；之后判定的工单按新的一版算，已经判定的不变。
-        比例 0–10000 基点（司机未到固定 10000，`FIXED`）；最低额 0–100000 日元；报销上限 0–50000 基点；复核阈值 0–10000 基点；和现在一样的 400（`UNCHANGED`）。
+        比例 0–10000 基点（司机未到固定 10000，`FIXED`）；最低额 0–100000 日元；报销上限 0–50000 基点；复核阈值 0–10000 基点；
+        司机未到的固定补偿 `no_show_fixed_usd_minor` 0–100000 美分（M11-13，默认 7000 = US$70；不填 = 沿用现在这一版的）；和现在一样的 400（`UNCHANGED`）。
       security:
         - platformToken: []
       requestBody:
@@ -17741,6 +17872,9 @@ paths:
                   type: integer
                 review_at_or_above_sell_bp:
                   type: integer
+                no_show_fixed_usd_minor:
+                  type: integer
+                  description: 司机未到的固定补偿（美元最小单位，7000 = US$70）；不填沿用现在这一版的
                 note:
                   type: [ string, "null" ]
                   maxLength: 500
@@ -18054,6 +18188,8 @@ paths:
         需要操作 `ticket.manage`。「投诉成立时自动带出金额」：按现在的赔付表、这一单的对外价和结算价、报价快照的汇率算出客人赔多少（退款 / 另付）、供应商承担多少、要不要复核。
         只有投诉、履约失败（409 `COMPENSATION_NOT_APPLICABLE`，`details.reason` = `TICKET_TYPE`）。司机未到：这一单已经开始服务或改派给别人服务了不适用（`ORDER_SERVED`）；
         其余情形：要已经开始服务（`NOT_SERVED`）、被投诉的是现在的供应商（`NOT_CURRENT_SUPPLIER`）。客人付的不是日元而汇率中心没有 48 小时内的汇率：409 `FX_RATE_UNAVAILABLE`。
+        司机未到（M11-13，ADR 0117）= 全额退款 + 替代交通报销 + 固定补偿（赔付表的 US$70，客人付的不是美元时按汇率中心 48 小时内的 USD 汇率换成客人币种、向上取整；没有汇率 409 `FX_RATE_UNAVAILABLE`），
+        报销和固定补偿都由财务线下打款（`manual_payout`）。报销大于 0 而这一单没有客人上传的交通费凭证（`guest_receipt`）：409 `RECEIPT_REQUIRED`（`details.guest_receipts` = 0）。
       security:
         - platformToken: []
       parameters:
@@ -18089,8 +18225,9 @@ paths:
         需要操作 `ticket.manage`（客服、运营）。结论按类型：投诉、履约失败 `upheld` / `rejected`（成立必须带 `compensation`：情形、责任方，金额按赔付表自动算）；
         no-show 审核 `approved`（订单「客人未出现」，客人全额付费）/ `rejected`（按未履约：订单取消、客人全额退款、供应商拿 0，计一次履约失败；`driver_absent` 按「司机未到」计）；
         申诉 `upheld`（撤销原判定的处罚：应扣款项免除、记下的履约事件撤销）/ `rejected`——判定或复核过原工单的人不能判它的申诉（409 `APPEAL_SAME_REVIEWER`）；其余 `resolved`。
-        赔付：从这一单的收款里退（走收款服务的退款），退不回去的（报销、超过还能退的）由财务另付后登记；司机未到先按「供应商原因」取消订单（全额退款）。
-        供应商承担的（结算价 × 同一比例、车型降级的差价、报销）记成应扣款项。责任在供应商的投诉成立计入投诉率，司机未到、迟到 30 分钟及以上计入履约失败。
+        赔付：从这一单的收款里退（走收款服务的退款），退不回去的（报销、固定补偿、超过还能退的）由财务另付后登记；司机未到先按「供应商原因」取消订单（全额退款），
+        另加固定补偿 US$70（换成客人币种向上取整，M11-13）；报销大于 0 时这一单要有客人上传的交通费凭证，否则 409 `RECEIPT_REQUIRED`。
+        供应商承担的（结算价 × 同一比例、车型降级的差价、固定补偿、报销）记成应扣款项（固定补偿并进「赔付」那一条）；责任在平台时供应商 0。责任在供应商的投诉成立计入投诉率，司机未到、迟到 30 分钟及以上计入履约失败。
         赔给客人的钱达到对外价的复核阈值（默认 50%）：返回 202，工单变成「判定待复核」，复核（`kind` = `ticket.decision`）由另一位有 `ticket.review`（运营）的同事批准后才执行；驳回、撤回退回处理中。
         no-show 审核和对它的申诉另外要 `order.read`（证据在订单里，不能盲判，ADR 0054）：没有的 403，`details.required` 是 `order.read`；订单不在数据范围里的 404。
       security:
@@ -19094,6 +19231,67 @@ paths:
                     $ref: "#/components/schemas/CancellationPolicy"
         "429":
           $ref: "#/components/responses/RateLimited"
+  /site/v1/route-templates:
+    get:
+      tags: [ 官网 ]
+      operationId: listSiteRouteTemplates
+      summary: 这个城市已发布的常用线路（M9E-04）
+      description: |
+        不要登录。只给已发布的，按排序号、建立时间排；只有预填 `/book/new` 要用的字段（上车点、经停点和停留、下车点、建议出发时间），没有价格——价格在询价时按地点算。
+        按地址限速（`site_read`）。
+      parameters:
+        - name: city_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ items ]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SiteRouteTemplate"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /site/v1/route-templates/{code}:
+    parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [ 官网 ]
+      operationId: getSiteRouteTemplate
+      summary: 按代码打开一条常用线路（M9E-04，`/book/new?route=<code>`）
+      description: |
+        不要登录。已发布的 200；已下线的 410 `ROUTE_TEMPLATE_ARCHIVED`（页面说「这条线路已下线」）；草稿、不存在、代码写法不对 404。按地址限速（`site_read`）。
+      responses:
+        "200":
+          description: 常用线路
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteRouteTemplate"
+        "404":
+          $ref: "#/components/responses/ResourceNotFound"
+        "410":
+          description: "`ROUTE_TEMPLATE_ARCHIVED`：这条线路已下线"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
 webhooks:
   tenantOrderEvent:
     post:
@@ -19962,7 +20160,8 @@ components:
       description: |
         `TICKET_STATE_INVALID`（`details.status`、`details.action`）：工单现在的状态不能做这一步；`TICKET_CHANGED`：刚被别人改过；`TENANT_REPLY_PENDING`：还在等供应商回复；
         `DECISION_REQUIRED`：no-show 审核要先判定；`COMPENSATION_NOT_APPLICABLE`（`details.reason`）；`FX_RATE_UNAVAILABLE`；`ORDER_STATE_INVALID`（建工单时 `details.reason` 为 `NOT_CONFIRMED`：订单还没付款，或没付款就取消了）；`APPEAL_SAME_REVIEWER`；
-        `NOT_APPEALABLE`、`APPEAL_WINDOW_CLOSED`、`ALREADY_APPEALED`；`COMPLAINT_WINDOW_CLOSED`；`TICKET_LIMIT_REACHED`；`PAYOUT_STATE_INVALID`
+        `NOT_APPEALABLE`、`APPEAL_WINDOW_CLOSED`、`ALREADY_APPEALED`；`COMPLAINT_WINDOW_CLOSED`；`TICKET_LIMIT_REACHED`；`PAYOUT_STATE_INVALID`；
+        `RECEIPT_REQUIRED`（`details.guest_receipts`）：司机未到报销替代交通，这一单还没有客人上传的交通费凭证
       content:
         application/json:
           schema:
@@ -22961,6 +23160,8 @@ components:
         - site_settings.manage
         - embed.read
         - embed.manage
+        - route_template.read
+        - route_template.manage
     TenantAction:
       type: string
       enum:
@@ -25374,6 +25575,248 @@ components:
               maxItems: 2
               items:
                 type: number
+    RouteTemplateStatus:
+      type: string
+      description: 常用线路的状态：草稿（只在后台）/ 已发布（官网能选）/ 已下线（官网打开 410）
+      enum: [ draft, published, archived ]
+    RouteTemplateName:
+      type: object
+      additionalProperties: false
+      description: 线路名称：中文必填，日文、英文选填；每种首尾没有空白，最多 100 个字
+      required: [ zh ]
+      properties:
+        zh:
+          type: string
+          minLength: 1
+          maxLength: 100
+        ja:
+          type: string
+          minLength: 1
+          maxLength: 100
+        en:
+          type: string
+          minLength: 1
+          maxLength: 100
+    RouteTemplateSummary:
+      type: object
+      additionalProperties: false
+      description: 线路简介：中文必填，日文、英文选填；每种首尾没有空白，最多 500 个字
+      required: [ zh ]
+      properties:
+        zh:
+          type: string
+          minLength: 1
+          maxLength: 500
+        ja:
+          type: string
+          minLength: 1
+          maxLength: 500
+        en:
+          type: string
+          minLength: 1
+          maxLength: 500
+    RouteTemplatePoint:
+      type: object
+      additionalProperties: false
+      description: 上车点或下车点：名称（首尾没有空白，最多 200 个字）、坐标（最多 7 位小数），口径同预订草稿
+      required: [ name, lat, lng ]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+    RouteTemplateWaypoint:
+      type: object
+      additionalProperties: false
+      description: 经停点：地点同上，停留分钟 30 分钟一档，30–480（同预订页的选项）
+      required: [ name, lat, lng, stay_minutes ]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+        stay_minutes:
+          type: integer
+          minimum: 30
+          maximum: 480
+    RouteTemplateUpdate:
+      type: object
+      additionalProperties: false
+      description: 常用线路能编辑的内容（修改时整份替换，每一项都要给）
+      required: [ name, summary, city_id, pickup, waypoints, dropoff, suggested_start, sort_order, status ]
+      properties:
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          description: 建议出发时间，当地 `HH:MM`；没有为 null
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+          minimum: -100000
+          maximum: 100000
+          description: 小的排前面
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+    RouteTemplateCreate:
+      type: object
+      additionalProperties: false
+      description: 新建常用线路：`summary`、`waypoints`、`suggested_start`、`sort_order`、`status` 不填按 null、空、null、0、草稿
+      required: [ code, name, city_id, pickup, dropoff ]
+      properties:
+        code:
+          type: string
+          minLength: 3
+          maxLength: 60
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          description: 写在 `/book/new?route=<code>` 链接里，建好后不能改
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+          minimum: -100000
+          maximum: 100000
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+    SiteRouteTemplate:
+      type: object
+      additionalProperties: false
+      description: 官网用的常用线路：只有预填要用的字段，没有价格
+      required: [ code, name, summary, city_id, pickup, waypoints, dropoff, suggested_start ]
+      properties:
+        code:
+          type: string
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+    RouteTemplate:
+      type: object
+      additionalProperties: false
+      description: 运营后台的常用线路（不含价格）
+      required: [ id, code, name, summary, city_id, pickup, waypoints, dropoff, suggested_start, sort_order, status, version, created_at, updated_at, created_by, updated_by ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        name:
+          $ref: "#/components/schemas/RouteTemplateName"
+        summary:
+          oneOf:
+            - $ref: "#/components/schemas/RouteTemplateSummary"
+            - type: "null"
+        city_id:
+          type: string
+          format: uuid
+        pickup:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        waypoints:
+          type: array
+          maxItems: 25
+          items:
+            $ref: "#/components/schemas/RouteTemplateWaypoint"
+        dropoff:
+          $ref: "#/components/schemas/RouteTemplatePoint"
+        suggested_start:
+          oneOf:
+            - type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            - type: "null"
+        sort_order:
+          type: integer
+        status:
+          $ref: "#/components/schemas/RouteTemplateStatus"
+        version:
+          type: integer
+          minimum: 1
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
+        updated_by:
+          $ref: "#/components/schemas/FunctionalAreaEditor"
     FunctionalArea:
       type: object
       additionalProperties: false
@@ -32194,7 +32637,7 @@ components:
       description: |
         怎么算的。违约金：`trigger`、`tier`（none / partial / full）、`bp`（比例，基点）、`settlement_minor`（基数：原结算价，最小单位）、`ms_before_service`（触发时离用车多少毫秒）；
         救援差价：`original_minor`（原结算价）、`rescue_in_original_minor`（救援结算价按快照汇率换到原结算币种）、`raw_minor`（相减的结果，可以为负）、`same_currency`。都是原结算币种的最小单位；
-        赔付（M4-02）：`ticket_no`、`scenario`、`bp`、`settlement_minor`、`ratio_minor`、`downgrade_settlement_difference_minor`、`table_version`；报销：`ticket_no`、`scenario`、`same_currency`
+        赔付（M4-02）：`ticket_no`、`scenario`、`bp`、`settlement_minor`、`ratio_minor`、`downgrade_settlement_difference_minor`、`no_show_fixed_minor`（司机未到的固定补偿换成结算币种，M11-13）、`table_version`；报销：`ticket_no`、`scenario`、`same_currency`
     TenantDeduction:
       type: object
       additionalProperties: false
@@ -36201,7 +36644,7 @@ components:
     CompensationTable:
       type: object
       additionalProperties: false
-      required: [ version, effective_at, scenarios, minimum_jpy, reimbursement_cap_bp, review_at_or_above_sell_bp ]
+      required: [ version, effective_at, scenarios, minimum_jpy, reimbursement_cap_bp, review_at_or_above_sell_bp, no_show_fixed_usd_minor ]
       properties:
         version:
           type: integer
@@ -36242,6 +36685,9 @@ components:
         review_at_or_above_sell_bp:
           type: integer
           description: 赔给客人的钱达到对外价的多少（基点）要第二个人复核（默认 5000，待负责人确认）
+        no_show_fixed_usd_minor:
+          type: integer
+          description: 司机未到另付的固定补偿（美元最小单位，默认 7000 = US$70，M11-13）；判定时按汇率中心的 USD 汇率换成客人币种、向上取整，由财务线下打款
     CompensationInput:
       type: object
       additionalProperties: false
@@ -36284,7 +36730,7 @@ components:
         customer:
           type: object
           additionalProperties: false
-          required: [ ratio_amount, downgrade_difference, minimum, topped_up, compensation, reimbursement_cap, reimbursement, refund, manual_payout ]
+          required: [ ratio_amount, downgrade_difference, minimum, topped_up, compensation, fixed_compensation, fixed_compensation_usd, fixed_fx, reimbursement_cap, reimbursement, refund, manual_payout ]
           properties:
             ratio_amount:
               $ref: "#/components/schemas/SalesMoney"
@@ -36296,6 +36742,15 @@ components:
               type: boolean
             compensation:
               $ref: "#/components/schemas/SalesMoney"
+            fixed_compensation:
+              $ref: "#/components/schemas/SalesMoney"
+              description: 司机未到的固定补偿换成客人币种（向上取整）；别的情形 0。计入 `manual_payout`
+            fixed_compensation_usd:
+              $ref: "#/components/schemas/SalesMoney"
+              description: 赔付表里的固定补偿（美元）；别的情形 0
+            fixed_fx:
+              type: [ object, "null" ]
+              description: 换算固定补偿用的汇率（USD → 客人币种，汇率中心 48 小时内的，`{from, to, rate, as_of}`）；客人付美元或不是司机未到时为 null
             reimbursement_cap:
               $ref: "#/components/schemas/SalesMoney"
             reimbursement:
@@ -36307,12 +36762,15 @@ components:
         tenant:
           type: object
           additionalProperties: false
-          required: [ ratio_amount, downgrade_difference, reimbursement, total ]
+          required: [ ratio_amount, downgrade_difference, fixed_compensation, reimbursement, total ]
           properties:
             ratio_amount:
               $ref: "#/components/schemas/SalesMoney"
             downgrade_difference:
               $ref: "#/components/schemas/SalesMoney"
+            fixed_compensation:
+              $ref: "#/components/schemas/SalesMoney"
+              description: 供应商承担的固定补偿（按订单报价快照的汇率换成结算币种）；责任在平台时 0
             reimbursement:
               $ref: "#/components/schemas/SalesMoney"
             total:
@@ -36326,7 +36784,7 @@ components:
       type: object
       additionalProperties: false
       description: 一张工单判定的赔付（客人那边的金额，只在运营后台）
-      required: [ scenario, scenario_name, liable_party, table_version, customer_bp, sell, ratio_amount, downgrade_difference, minimum, minimum_fx, topped_up, compensation, reimbursement_claimed, reimbursement_cap, reimbursement, refund, manual_payout, order_cancelled, payout_status, payout_reference, paid_at, paid_by, tenant_total, created_at ]
+      required: [ scenario, scenario_name, liable_party, table_version, customer_bp, sell, ratio_amount, downgrade_difference, minimum, minimum_fx, topped_up, compensation, fixed_compensation, fixed_compensation_usd, fixed_fx, reimbursement_claimed, reimbursement_cap, reimbursement, refund, manual_payout, order_cancelled, payout_status, payout_reference, paid_at, paid_by, tenant_total, created_at ]
       properties:
         scenario:
           $ref: "#/components/schemas/CompensationScenario"
@@ -36354,6 +36812,15 @@ components:
           type: boolean
         compensation:
           $ref: "#/components/schemas/SalesMoney"
+        fixed_compensation:
+          $ref: "#/components/schemas/SalesMoney"
+          description: 司机未到的固定补偿（客人币种，向上取整；计入 `manual_payout`，M11-13）；别的情形 0
+        fixed_compensation_usd:
+          $ref: "#/components/schemas/SalesMoney"
+          description: 判定时赔付表里的固定补偿（美元）
+        fixed_fx:
+          type: [ object, "null" ]
+          description: 换算固定补偿用的汇率（USD → 客人币种，判定时汇率中心的）；客人付美元或没有固定补偿时为 null
         reimbursement_claimed:
           $ref: "#/components/schemas/SalesMoney"
         reimbursement_cap:

@@ -1448,3 +1448,54 @@ button.book-steps__link:hover .book-steps__name {
   gap: var(--space-2);
   justify-items: start;
 }
+
+/*
+ * 包车「常用线路」（M9E-04，ADR 0116）：第 1 步地点上面，每条线路一行——名称、简介、概况在左，「用这条线路」在右；
+ * 窄屏（400px 手机）时按钮换到下一行，长名称、长简介折行不撑宽。
+ */
+.route-templates {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.route-templates .field__hint,
+.route-templates .book-new__subtitle {
+  margin: 0;
+}
+
+.route-templates__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-templates__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.route-templates__text {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: var(--space-0-5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.route-templates__text p {
+  margin: 0;
+}
+
+.route-templates__name {
+  font-weight: var(--font-weight-bold);
+}
