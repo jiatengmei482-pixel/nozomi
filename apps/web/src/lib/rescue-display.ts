@@ -25,6 +25,7 @@ import type { DeductionBasis, RescueDeductionBase } from "../api/rescues.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
 import { basisPointsText } from "./adjust-form.ts";
 import { moneyText } from "./dispatch-display.ts";
+import { noShowCopy } from "./no-show-compensation-texts.ts";
 
 export const RESCUE_QUEUE_PATH = "/platform/rescues";
 export const RESCUE_OFFERS_PATH = "/rescue-offers";
@@ -75,7 +76,11 @@ export function deductionBasisText(kind: DeductionKind, basis: DeductionBasis, c
   const ticket = basis.ticket_no === undefined ? "" : `工单 ${basis.ticket_no}`;
   if (kind === "compensation") {
     const difference = basis.downgrade_settlement_difference_minor ?? 0;
-    return `${[ticket, scenario].filter(Boolean).join(" · ")}：结算价 ${money(basis.settlement_minor)} × ${basisPointsText(basis.bp ?? 0)}%${difference > 0 ? ` + 车型差价 ${money(difference)}` : ""}`;
+    // 司机未到的固定补偿（ADR 0117）：只写换成结算币种后供应商自己承担的金额；违约金已按救援记过时比例那部分是 0
+    const fixed = basis.no_show_fixed_minor ?? 0;
+    const head = [ticket, scenario].filter(Boolean).join(" · ");
+    if (fixed > 0 && basis.ratio_minor === 0 && (basis.bp ?? 0) > 0 && difference === 0) return noShowCopy("basisFixedOnly", { head, amount: money(fixed) });
+    return noShowCopy("compensationBasis", { head, settlement: money(basis.settlement_minor), percent: basisPointsText(basis.bp ?? 0), difference: difference > 0 ? ` + 车型差价 ${money(difference)}` : "", fixed: fixed > 0 ? noShowCopy("basisFixedPart", { amount: money(fixed) }) : "" });
   }
   if (kind === "reimbursement") return `${[ticket, scenario].filter(Boolean).join(" · ")}：客人凭票报销的替代交通，全部由供应商承担${basis.same_currency === false ? "（按订单报价时的汇率换成结算币种）" : ""}`;
   const raw = basis.raw_minor ?? 0;

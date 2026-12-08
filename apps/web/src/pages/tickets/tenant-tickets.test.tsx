@@ -122,3 +122,13 @@ test("从订单发起失物招领：类型、标题、说明必填；没有订�
   openApp(`/tickets/new?order=${ORDER_ID}`, "tenant", "readonly", () => null);
   await screen.findByText("你没有权限查看这里");
 });
+
+test("司机未到判定成立（M11-13）：应扣款项写出结算价 × 100% 和换成结算币种的固定补偿；不出现美元、汇率、客人那边的金额", async () => {
+  const basis = { ticket_no: "TK20261026K3M9Q2", scenario: "driver_no_show" as const, bp: 10000, settlement_minor: 19800, ratio_minor: 19800, downgrade_settlement_difference_minor: 0, no_show_fixed_minor: 10859, table_version: 1 };
+  const decided = tenantTicketDetailOf(tenantTicketOf({ status: "decided", outcome: "upheld", liable_party: "tenant", decided_at: "2026-10-08T05:30:00.000Z", decision_note: "司机没有出发", appeal_until: "2999-01-01T00:00:00.000Z" }), {
+    deductions: [{ id: "dd1", kind: "compensation", amount: { amount: "30659", currency: "JPY" }, status: "pending", basis, waived_at: null, waive_reason: null, created_at: "2026-10-08T05:30:00.000Z" }],
+  });
+  openApp(`/tickets/${TICKET_ID}`, "tenant", "finance", (call) => (call.method === "GET" && call.url.pathname === `/tenant/v1/tickets/${TICKET_ID}` ? json(200, decided) : null));
+  await screen.findByText("工单 TK20261026K3M9Q2 · 司机未到：结算价 19,800 JPY × 100% + 司机未到固定补偿 10,859 JPY");
+  for (const text of [/US\$/, /USD/, /汇率/, /对外价/, /赔客人/]) assertAbsent(screen.queryByText(text));
+});

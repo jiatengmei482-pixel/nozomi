@@ -1,11 +1,12 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2084 条：写死 1386 条，已走 key 698 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2108 条：写死 1385 条，已走 key 723 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
 ## 页面
 
+- [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
 - [官网订单页（order-display-texts.ts）](#官网订单页order-display-textsts)（88 条）
 - [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（64 条）
 - [付款组件的接入点（payment-driver.ts）](#付款组件的接入点payment-driverts)（4 条）
@@ -18,13 +19,75 @@
 - [商品在界面上怎么写（product-display.ts）](#商品在界面上怎么写product-displayts)（68 条）
 - [商品各页面共用的出错文字（product-failure.ts）](#商品各页面共用的出错文字product-failurets)（5 条）
 - [企业信息和资料修改申请（profile-display.ts）](#企业信息和资料修改申请profile-displayts)（17 条）
-- [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（32 条）
+- [救援改派与违约金在页面上的说法（rescue-display.ts）](#救援改派与违约金在页面上的说法rescue-displayts)（31 条）
 - [点对点「线路价」（route-prices.ts）](#点对点线路价route-pricests)（29 条）
 - [运营后台「常用线路」（route-template-texts.ts）](#运营后台常用线路route-template-textsts)（147 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
 - [主题（theme.ts）](#主题themets)（3 条）
+
+## 订单中心（order-center-display.ts）
+
+用在：供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/order-center-display.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `order-center-display.28020208` | 写死 | 已超时 | 名称 | [order-center-display.ts:135](../../apps/web/src/lib/order-center-display.ts#L135) |
+| `order-center-display.b903fc32` | 写死 | 人工处理完 | 文字 | [order-center-display.ts:137](../../apps/web/src/lib/order-center-display.ts#L137) |
+| `order-center-display.c57c361c` | 写死 | 条件已解除（系统关闭） | 文字 | [order-center-display.ts:137](../../apps/web/src/lib/order-center-display.ts#L137) |
+| `order-center-display.69a03116` | 写死 | 取消后才付到钱 | 按钮 | [order-center-display.ts:139](../../apps/web/src/lib/order-center-display.ts#L139) |
+| `order-center-display.6c6642a6` | 写死 | 退款失败 | 提示 | [order-center-display.ts:139](../../apps/web/src/lib/order-center-display.ts#L139) |
+| `order-center-display.a495df15` | 写死 | 客人拒付 | 文字 | [order-center-display.ts:139](../../apps/web/src/lib/order-center-display.ts#L139) |
+| `order-center-display.f2c70f03` | 写死 | 事后加收扣款失败 | 提示 | [order-center-display.ts:139](../../apps/web/src/lib/order-center-display.ts#L139) |
+| `order-center-display.2f07a42c` | 写死 | 工单赔付 | 文字 | [order-center-display.ts:140](../../apps/web/src/lib/order-center-display.ts#L140) |
+| `order-center-display.680910d1` | 写死 | 取消 | 文字 | [order-center-display.ts:140](../../apps/web/src/lib/order-center-display.ts#L140) |
+| `order-center-display.f9a72806` | 写死 | 改期退差价 | 文字 | [order-center-display.ts:140](../../apps/web/src/lib/order-center-display.ts#L140) |
+| `order-center-display.0b5d3512` | 写死 | 改期补差价 | 文字 | [order-center-display.ts:141](../../apps/web/src/lib/order-center-display.ts#L141) |
+| `order-center-display.9ada6773` | 写死 | 事后加收 | 文字 | [order-center-display.ts:141](../../apps/web/src/lib/order-center-display.ts#L141) |
+| `order-center-display.e4de012a` | 写死 | 下单付款 | 文字 | [order-center-display.ts:141](../../apps/web/src/lib/order-center-display.ts#L141) |
+| `order-center-display.4e65cb1e` | 写死 | 派车截止 | 文字 | [order-center-display.ts:154](../../apps/web/src/lib/order-center-display.ts#L154) |
+| `order-center-display.4e199186` | 写死 | 司机应到 | 文字 | [order-center-display.ts:157](../../apps/web/src/lib/order-center-display.ts#L157) |
+| `order-center-display.4f3f725c` | 写死 | 客人报告司机没到 | 文字 | [order-center-display.ts:158](../../apps/web/src/lib/order-center-display.ts#L158) |
+| `order-center-display.819859e2` | 写死 | 用车时间 | 文字 | [order-center-display.ts:162](../../apps/web/src/lib/order-center-display.ts#L162)、186 行 |
+| `order-center-display.c42a8dbd` | 写死 | 推送的事件 | 文字 | [order-center-display.ts:165](../../apps/web/src/lib/order-center-display.ts#L165) |
+| `order-center-display.af61ca4a` | 写死 | 最后一次失败 | 文字 | [order-center-display.ts:166](../../apps/web/src/lib/order-center-display.ts#L166) |
+| `order-center-display.1f342135` | 写死 | 对方的应答 | 文字 | [order-center-display.ts:167](../../apps/web/src/lib/order-center-display.ts#L167) |
+| `order-center-display.337c1aa2` | 写死 | 供应商提交 no-show | 文字 | [order-center-display.ts:170](../../apps/web/src/lib/order-center-display.ts#L170) |
+| `order-center-display.f717b8cd` | 写死 | 加收类型 | 文字 | [order-center-display.ts:173](../../apps/web/src/lib/order-center-display.ts#L173) |
+| `order-center-display.75a3f85c` | 写死 | 转人工的原因 | 文字 | [order-center-display.ts:174](../../apps/web/src/lib/order-center-display.ts#L174) |
+| `order-center-display.5afcdc28` | 写死 | 客人异议期到 | 文字 | [order-center-display.ts:175](../../apps/web/src/lib/order-center-display.ts#L175) |
+| `order-center-display.53d91f88` | 写死 | 原因 | 文字 | [order-center-display.ts:178](../../apps/web/src/lib/order-center-display.ts#L178) |
+| `order-center-display.f42e20c7` | 写死 | 退款用途 | 文字 | [order-center-display.ts:179](../../apps/web/src/lib/order-center-display.ts#L179) |
+| `order-center-display.d2510542` | 写死 | 收款 | 文字 | [order-center-display.ts:180](../../apps/web/src/lib/order-center-display.ts#L180) |
+| `order-center-display.07ba1505` | 写死 | 金额 | 文字 | [order-center-display.ts:181](../../apps/web/src/lib/order-center-display.ts#L181) |
+| `order-center-display.5dfd81ff` | 写死 | 已退 | 文字 | [order-center-display.ts:182](../../apps/web/src/lib/order-center-display.ts#L182) |
+| `order-center-display.e0c813d5` | 写死 | 救援情形 | 文字 | [order-center-display.ts:185](../../apps/web/src/lib/order-center-display.ts#L185) |
+| `order-center-display.e288667b` | 写死 | 你 | 文字 | [order-center-display.ts:195](../../apps/web/src/lib/order-center-display.ts#L195)、267 行 |
+| `order-center-display.d7ffc32a` | 写死 | （已停用的同事） | 文字 | [order-center-display.ts:196](../../apps/web/src/lib/order-center-display.ts#L196) |
+| `order-center-display.7017a51f` | 写死 | 供应商 | 文字 | [order-center-display.ts:203](../../apps/web/src/lib/order-center-display.ts#L203)、227、229、254 行 |
+| `order-center-display.76419952` | 写死 | 租户 | 文字 | [order-center-display.ts:203](../../apps/web/src/lib/order-center-display.ts#L203) |
+| `order-center-display.2f8e8a53` | 写死 | 等供应商回复 | 名称 | [order-center-display.ts:208](../../apps/web/src/lib/order-center-display.ts#L208) |
+| `order-center-display.1c34b49a` | 写死 | 系统 | 文字 | [order-center-display.ts:227](../../apps/web/src/lib/order-center-display.ts#L227)、260 行 |
+| `order-center-display.206698be` | 写死 | 渠道 | 文字 | [order-center-display.ts:227](../../apps/web/src/lib/order-center-display.ts#L227)、256 行 |
+| `order-center-display.8b8db200` | 写死 | 客人 | 文字 | [order-center-display.ts:227](../../apps/web/src/lib/order-center-display.ts#L227)、258 行 |
+| `order-center-display.990d7f03` | 写死 | 客服 | 文字 | [order-center-display.ts:227](../../apps/web/src/lib/order-center-display.ts#L227) |
+| `order-center-display.571c561c` | 写死 | 平台 | 文字 | [order-center-display.ts:229](../../apps/web/src/lib/order-center-display.ts#L229)、252 行 |
+| `order-center-display.5fc5152a` | 写死 | 驳回（按未履约处理） | 名称 | [order-center-display.ts:234](../../apps/web/src/lib/order-center-display.ts#L234) |
+| `order-center-display.faaaf88b` | 写死 | 通过（客人未出现） | 名称 | [order-center-display.ts:234](../../apps/web/src/lib/order-center-display.ts#L234) |
+| `order-center-display.b1fd3f52` | 写死 | 成立 | 名称 | [order-center-display.ts:235](../../apps/web/src/lib/order-center-display.ts#L235) |
+| `order-center-display.bc304548` | 写死 | 不成立 | 名称 | [order-center-display.ts:236](../../apps/web/src/lib/order-center-display.ts#L236) |
+| `order-center-display.582c00dc` | 写死 | 已处理 | 名称 | [order-center-display.ts:237](../../apps/web/src/lib/order-center-display.ts#L237) |
+| `order-center-display.e7736389` | 写死 | 通过 | 名称 | [order-center-display.ts:238](../../apps/web/src/lib/order-center-display.ts#L238) |
+| `order-center-display.3e7bba26` | 写死 | 待财务另付 | 文字 | [order-center-display.ts:246](../../apps/web/src/lib/order-center-display.ts#L246) |
+| `order-center-display.753e6fcd` | 写死 | 不用另付 | 文字 | [order-center-display.ts:246](../../apps/web/src/lib/order-center-display.ts#L246) |
+| `order-center-display.f4a00c8b` | 写死 | 已另付 | 文字 | [order-center-display.ts:246](../../apps/web/src/lib/order-center-display.ts#L246) |
+| `order-center-display.2da2b5d0` | 写死 | 平台员工 | 文字 | [order-center-display.ts:252](../../apps/web/src/lib/order-center-display.ts#L252) |
+| `order-center-display.9f49836f` | 写死 | 你们 | 文字 | [order-center-display.ts:254](../../apps/web/src/lib/order-center-display.ts#L254) |
+| `order-center-display.b04fb95e` | 写死 | （同事） | 名称 | [order-center-display.ts:268](../../apps/web/src/lib/order-center-display.ts#L268) |
+| `order-center-display.6d50e5ad` | 写死 | （已超时） | 文字 | [order-center-display.ts:274](../../apps/web/src/lib/order-center-display.ts#L274) |
 
 ## 官网订单页（order-display-texts.ts）
 
@@ -568,44 +631,43 @@
 
 ## 救援改派与违约金在页面上的说法（rescue-display.ts）
 
-用在：供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页；运营后台 · 人工报价；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/rescue-display.ts`
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `rescue-display.12436dcb` | 写死 | 原结算价的 30%（用车前 2–24 小时） | 文字 | [rescue-display.ts:63](../../apps/web/src/lib/rescue-display.ts#L63) |
-| `rescue-display.aafc70c9` | 写死 | 原结算价的 100% | 文字 | [rescue-display.ts:63](../../apps/web/src/lib/rescue-display.ts#L63) |
-| `rescue-display.e8d00203` | 写死 | 0（用车前 24 小时以上） | 文字 | [rescue-display.ts:63](../../apps/web/src/lib/rescue-display.ts#L63) |
-| `rescue-display.854d27a3` | 写死 | {…}：原结算价 {…} × {…}% | 文字 | [rescue-display.ts:73](../../apps/web/src/lib/rescue-display.ts#L73) |
-| `rescue-display.e17f04cc` | 写死 | 工单 {ticket\_no} | 文字 | [rescue-display.ts:75](../../apps/web/src/lib/rescue-display.ts#L75) |
-| `rescue-display.2d6f2756` | 写死 | {…}：结算价 {…} × {…}%{…} | 文字 | [rescue-display.ts:78](../../apps/web/src/lib/rescue-display.ts#L78) |
-| `rescue-display.65dd2b87` | 写死 |  + 车型差价 {…} | 文字 | [rescue-display.ts:78](../../apps/web/src/lib/rescue-display.ts#L78) |
-| `rescue-display.08baf9f8` | 写死 | （按订单报价时的汇率换成结算币种） | 文字 | [rescue-display.ts:80](../../apps/web/src/lib/rescue-display.ts#L80) |
-| `rescue-display.d8a994c4` | 写死 | {…}：客人凭票报销的替代交通，全部由供应商承担{…} | 文字 | [rescue-display.ts:80](../../apps/web/src/lib/rescue-display.ts#L80) |
-| `rescue-display.06a9faa2` | 写死 | 原结算价 {…} | 文字 | [rescue-display.ts:84](../../apps/web/src/lib/rescue-display.ts#L84) |
-| `rescue-display.3d653cb7` | 写死 | 救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}） | 文字 | [rescue-display.ts:84](../../apps/web/src/lib/rescue-display.ts#L84) |
-| `rescue-display.0735c95f` | 写死 | 救援结算价{…} {…} − {subtrahend}{…} | 文字 | [rescue-display.ts:85](../../apps/web/src/lib/rescue-display.ts#L85) |
-| `rescue-display.4e512230` | 写死 | （按两边报价时的汇率换算） | 文字 | [rescue-display.ts:85](../../apps/web/src/lib/rescue-display.ts#L85) |
-| `rescue-display.e188d4a3` | 写死 | ，为负记 0 | 文字 | [rescue-display.ts:85](../../apps/web/src/lib/rescue-display.ts#L85) |
-| `rescue-display.33828273` | 写死 | 找不到下单时的报价 | 文字 | [rescue-display.ts:90](../../apps/web/src/lib/rescue-display.ts#L90) |
-| `rescue-display.74ceb28e` | 写死 | 原订单的商品已经不在了 | 文字 | [rescue-display.ts:91](../../apps/web/src/lib/rescue-display.ts#L91) |
-| `rescue-display.6cd78b59` | 写死 | 原商品的结算币种变了 | 文字 | [rescue-display.ts:92](../../apps/web/src/lib/rescue-display.ts#L92) |
-| `rescue-display.234e3bae` | 写死 | 原商品按现在的规则报不出这个车型 | 文字 | [rescue-display.ts:93](../../apps/web/src/lib/rescue-display.ts#L93) |
-| `rescue-display.af394755` | 写死 | 重算时出错 | 提示 | [rescue-display.ts:94](../../apps/web/src/lib/rescue-display.ts#L94) |
-| `rescue-display.835f1a3e` | 写死 | 原商品按现在的规则报不出（{reason}） | 文字 | [rescue-display.ts:98](../../apps/web/src/lib/rescue-display.ts#L98) |
-| `rescue-display.8b589246` | 写死 | 按原结算价 {…} | 文字 | [rescue-display.ts:109](../../apps/web/src/lib/rescue-display.ts#L109) |
-| `rescue-display.8a9153b8` | 写死 | 订单上的加价合计 {…}，按现在的规则重算 {…} | 文字 | [rescue-display.ts:110](../../apps/web/src/lib/rescue-display.ts#L110) |
-| `rescue-display.32c5b925` | 写死 | {…}，就是原结算价（加价重算失败：{…}） | 文字 | [rescue-display.ts:111](../../apps/web/src/lib/rescue-display.ts#L111) |
-| `rescue-display.e296ba6f` | 写死 | {…}，就是原结算价（{totals}） | 文字 | [rescue-display.ts:113](../../apps/web/src/lib/rescue-display.ts#L113) |
-| `rescue-display.574da017` | 写死 | {…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}） | 文字 | [rescue-display.ts:114](../../apps/web/src/lib/rescue-display.ts#L114) |
-| `rescue-display.a90feff2` | 写死 | 已过期 | 文字 | [rescue-display.ts:134](../../apps/web/src/lib/rescue-display.ts#L134) |
-| `rescue-display.2c998ddd` | 写死 | 还剩 {…} 秒 | 文字 | [rescue-display.ts:136](../../apps/web/src/lib/rescue-display.ts#L136) |
-| `rescue-display.2ff3af19` | 写死 | 还剩 {minutes} 分钟 | 文字 | [rescue-display.ts:136](../../apps/web/src/lib/rescue-display.ts#L136) |
-| `rescue-display.31d4137c` | 写死 | 供应商来电说接不了：写清楚是谁、什么时候说的、什么原因 | 文字 | [rescue-display.ts:141](../../apps/web/src/lib/rescue-display.ts#L141) |
-| `rescue-display.f633e4bf` | 写死 | 用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起） | 文字 | [rescue-display.ts:142](../../apps/web/src/lib/rescue-display.ts#L142) |
-| `rescue-display.db778ff2` | 写死 | 到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次 | 文字 | [rescue-display.ts:143](../../apps/web/src/lib/rescue-display.ts#L143) |
-| `rescue-display.30e90267` | 写死 | 供应商在暂停中、这是它的未来订单 | 文字 | [rescue-display.ts:144](../../apps/web/src/lib/rescue-display.ts#L144) |
+| `rescue-display.12436dcb` | 写死 | 原结算价的 30%（用车前 2–24 小时） | 文字 | [rescue-display.ts:64](../../apps/web/src/lib/rescue-display.ts#L64) |
+| `rescue-display.aafc70c9` | 写死 | 原结算价的 100% | 文字 | [rescue-display.ts:64](../../apps/web/src/lib/rescue-display.ts#L64) |
+| `rescue-display.e8d00203` | 写死 | 0（用车前 24 小时以上） | 文字 | [rescue-display.ts:64](../../apps/web/src/lib/rescue-display.ts#L64) |
+| `rescue-display.854d27a3` | 写死 | {…}：原结算价 {…} × {…}% | 文字 | [rescue-display.ts:74](../../apps/web/src/lib/rescue-display.ts#L74) |
+| `rescue-display.e17f04cc` | 写死 | 工单 {ticket\_no} | 文字 | [rescue-display.ts:76](../../apps/web/src/lib/rescue-display.ts#L76) |
+| `rescue-display.65dd2b87` | 写死 |  + 车型差价 {…} | 文字 | [rescue-display.ts:83](../../apps/web/src/lib/rescue-display.ts#L83) |
+| `rescue-display.08baf9f8` | 写死 | （按订单报价时的汇率换成结算币种） | 文字 | [rescue-display.ts:85](../../apps/web/src/lib/rescue-display.ts#L85) |
+| `rescue-display.d8a994c4` | 写死 | {…}：客人凭票报销的替代交通，全部由供应商承担{…} | 文字 | [rescue-display.ts:85](../../apps/web/src/lib/rescue-display.ts#L85) |
+| `rescue-display.06a9faa2` | 写死 | 原结算价 {…} | 文字 | [rescue-display.ts:89](../../apps/web/src/lib/rescue-display.ts#L89) |
+| `rescue-display.3d653cb7` | 写死 | 救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}） | 文字 | [rescue-display.ts:89](../../apps/web/src/lib/rescue-display.ts#L89) |
+| `rescue-display.0735c95f` | 写死 | 救援结算价{…} {…} − {subtrahend}{…} | 文字 | [rescue-display.ts:90](../../apps/web/src/lib/rescue-display.ts#L90) |
+| `rescue-display.4e512230` | 写死 | （按两边报价时的汇率换算） | 文字 | [rescue-display.ts:90](../../apps/web/src/lib/rescue-display.ts#L90) |
+| `rescue-display.e188d4a3` | 写死 | ，为负记 0 | 文字 | [rescue-display.ts:90](../../apps/web/src/lib/rescue-display.ts#L90) |
+| `rescue-display.33828273` | 写死 | 找不到下单时的报价 | 文字 | [rescue-display.ts:95](../../apps/web/src/lib/rescue-display.ts#L95) |
+| `rescue-display.74ceb28e` | 写死 | 原订单的商品已经不在了 | 文字 | [rescue-display.ts:96](../../apps/web/src/lib/rescue-display.ts#L96) |
+| `rescue-display.6cd78b59` | 写死 | 原商品的结算币种变了 | 文字 | [rescue-display.ts:97](../../apps/web/src/lib/rescue-display.ts#L97) |
+| `rescue-display.234e3bae` | 写死 | 原商品按现在的规则报不出这个车型 | 文字 | [rescue-display.ts:98](../../apps/web/src/lib/rescue-display.ts#L98) |
+| `rescue-display.af394755` | 写死 | 重算时出错 | 提示 | [rescue-display.ts:99](../../apps/web/src/lib/rescue-display.ts#L99) |
+| `rescue-display.835f1a3e` | 写死 | 原商品按现在的规则报不出（{reason}） | 文字 | [rescue-display.ts:103](../../apps/web/src/lib/rescue-display.ts#L103) |
+| `rescue-display.8b589246` | 写死 | 按原结算价 {…} | 文字 | [rescue-display.ts:114](../../apps/web/src/lib/rescue-display.ts#L114) |
+| `rescue-display.8a9153b8` | 写死 | 订单上的加价合计 {…}，按现在的规则重算 {…} | 文字 | [rescue-display.ts:115](../../apps/web/src/lib/rescue-display.ts#L115) |
+| `rescue-display.32c5b925` | 写死 | {…}，就是原结算价（加价重算失败：{…}） | 文字 | [rescue-display.ts:116](../../apps/web/src/lib/rescue-display.ts#L116) |
+| `rescue-display.e296ba6f` | 写死 | {…}，就是原结算价（{totals}） | 文字 | [rescue-display.ts:118](../../apps/web/src/lib/rescue-display.ts#L118) |
+| `rescue-display.574da017` | 写死 | {…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}） | 文字 | [rescue-display.ts:119](../../apps/web/src/lib/rescue-display.ts#L119) |
+| `rescue-display.a90feff2` | 写死 | 已过期 | 文字 | [rescue-display.ts:139](../../apps/web/src/lib/rescue-display.ts#L139) |
+| `rescue-display.2c998ddd` | 写死 | 还剩 {…} 秒 | 文字 | [rescue-display.ts:141](../../apps/web/src/lib/rescue-display.ts#L141) |
+| `rescue-display.2ff3af19` | 写死 | 还剩 {minutes} 分钟 | 文字 | [rescue-display.ts:141](../../apps/web/src/lib/rescue-display.ts#L141) |
+| `rescue-display.31d4137c` | 写死 | 供应商来电说接不了：写清楚是谁、什么时候说的、什么原因 | 文字 | [rescue-display.ts:146](../../apps/web/src/lib/rescue-display.ts#L146) |
+| `rescue-display.f633e4bf` | 写死 | 用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起） | 文字 | [rescue-display.ts:147](../../apps/web/src/lib/rescue-display.ts#L147) |
+| `rescue-display.db778ff2` | 写死 | 到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次 | 文字 | [rescue-display.ts:148](../../apps/web/src/lib/rescue-display.ts#L148) |
+| `rescue-display.30e90267` | 写死 | 供应商在暂停中、这是它的未来订单 | 文字 | [rescue-display.ts:149](../../apps/web/src/lib/rescue-display.ts#L149) |
 
 ## 点对点「线路价」（route-prices.ts）
 
