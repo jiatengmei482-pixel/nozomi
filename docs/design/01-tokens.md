@@ -324,6 +324,7 @@
 | --- | --- | --- | --- |
 | `control-height-sm` | 28px | 36px | 表格行内的按钮、筛选条 |
 | `control-height-md` | 36px | 44px | 默认（M12-12 从 32px 改为 36px，和参考站的输入框、下拉框一样高） |
+| `control-height-md-site` | 32px | 44px | 官网（`.site`）里的 `control-height-md`：官网的样式在 M12-17 统一改，在那之前保持原来的 32px，顶栏和地址下拉的位置不变 |
 | `control-height-lg` | 40px | 48px | 登录页、官网、司机 H5、页面主操作 |
 | `control-font-size` | 14px | 16px | 输入框、选择器的文字 |
 | `table-row-height` | 44px | 48px | 表格行最小高度（M12-11 从 40px 改成 44px，行距更宽松） |
