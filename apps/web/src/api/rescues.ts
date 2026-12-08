@@ -36,6 +36,8 @@ export interface DeductionBasis {
   scenario?: CompensationScenario;
   ratio_minor?: number;
   downgrade_settlement_difference_minor?: number;
+  /** 司机未到的固定补偿（M11-13，ADR 0117）：换成结算币种的金额；之前的赔付没有 */
+  no_show_fixed_minor?: number;
   table_version?: number;
 }
 

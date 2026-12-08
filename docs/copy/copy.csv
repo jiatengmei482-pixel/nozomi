@@ -6851,185 +6851,181 @@
 运营后台,工单（列表、新建）,TicketPages.a8e15d0f,写死,取消,按钮,<LinkButton>,apps/web/src/pages/platform/TicketPages.tsx,360,
 运营后台,工单（列表、新建）,TicketPages.1356d5a0,写死,新建中…,文字,loadingText,apps/web/src/pages/platform/TicketPages.tsx,361,
 运营后台,工单（列表、新建）,TicketPages.428e185b,写死,投诉要在服务结束后 14 天内；客人、渠道每张单最多提 10 张工单。,正文,<p>,apps/web/src/pages/platform/TicketPages.tsx,365,
-运营后台,工单详情,TicketDetailPage.42ec65d8,写死,工单,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,75 466,
-运营后台,工单详情,TicketDetailPage.573fbe2a,写死,这张工单刚被别人改过。关掉对话框后页面会刷新，请看过最新的情况再操作。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,80,
-运营后台,工单详情,TicketDetailPage.ea8dcfa3,写死,还在等供应商回复（24 小时内）。期限到了没回复就视为认可，那时再判定。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,81,
-运营后台,工单详情,TicketDetailPage.d86586c2,写死,你判定或复核过原来那张工单，不能判它的申诉。请交给另一位同事处理。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,82,
-运营后台,工单详情,TicketDetailPage.4908dbc9,写死,汇率中心最近 48 小时没有客人支付币种对日元的汇率，算不出「至少等值 ¥500」。请先到汇率页处理，再判定。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,83,
-运营后台,工单详情,TicketDetailPage.a52d1be4,写死,请写{label},错误提示,setError(),apps/web/src/pages/platform/TicketDetailPage.tsx,113,
-运营后台,工单详情,TicketDetailPage.57d8117c,写死,发送,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,122 741,
-运营后台,工单详情,TicketDetailPage.f31fe806,写死,{…}你写的内容还在。,错误提示,setError(),apps/web/src/pages/platform/TicketDetailPage.tsx,122,
-运营后台,工单详情,TicketDetailPage.d60894e1,写死,第 {table_version} 版 · {scenario_name} · 对外价的 {…},文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,143,
-运营后台,工单详情,TicketDetailPage.f7c9cc12,写死,赔付表,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,143,
-运营后台,工单详情,TicketDetailPage.6d47a9e4,写死,按比例,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,144,
-运营后台,工单详情,TicketDetailPage.c3ac74d0,写死,车型差价,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,145,
-运营后台,工单详情,TicketDetailPage.1eca77f1,写死,每笔最低,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,146,
-运营后台,工单详情,TicketDetailPage.42e66cb0,写死,（按比例不够，补足到最低额，补的部分平台承担）,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,146,
-运营后台,工单详情,TicketDetailPage.cf8f7d7e,写死,赔客人合计,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,147 679,
-运营后台,工单详情,TicketDetailPage.2d7bb5ff,写死,替代交通报销,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,148 680,
-运营后台,工单详情,TicketDetailPage.c963b1a6,写死,{…}（上限 {…}）,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,148,
-运营后台,工单详情,TicketDetailPage.84030a82,写死,退回原卡,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,149 681,
-运营后台,工单详情,TicketDetailPage.d4d3fac0,写死,财务另付,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,150 682,
-运营后台,工单详情,TicketDetailPage.87fc92b1,写死,供应商承担,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,151 683,
-运营后台,工单详情,TicketDetailPage.97e3057b,写死, + 差价 {…},文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,151,
-运营后台,工单详情,TicketDetailPage.e940a6df,写死,{…}（结算价 × 同一比例 {…}{…}{…}）,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,151,
-运营后台,工单详情,TicketDetailPage.ecc71c69,写死, + 报销 {…},文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,151,
-运营后台,工单详情,TicketDetailPage.ec5132e2,写死,你没有查看订单的权限，看不到证据。需要的话请联系管理员开通。,文字,EVIDENCE_NO_PERMISSION,apps/web/src/pages/platform/TicketDetailPage.tsx,169,
-运营后台,工单详情,TicketDetailPage.2e522cd9,写死,这一单不在你的数据范围里，看不到证据。,文字,EVIDENCE_OUT_OF_SCOPE,apps/web/src/pages/platform/TicketDetailPage.tsx,170,
-运营后台,工单详情,TicketDetailPage.messageFile.noPermission,已走 key,附了 {count} 张照片；你没有查看订单的权限，看不到。,文字,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,175,
-运营后台,工单详情,TicketDetailPage.messageFile.loading,已走 key,附了 {count} 张照片，加载中…,文字,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,176,
-运营后台,工单详情,TicketDetailPage.messageFile.failed,已走 key,附了 {count} 张照片，订单没有加载出来，请刷新页面重试。,提示,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,177,
-运营后台,工单详情,TicketDetailPage.df5286d2,写死,证据没有加载出来，请检查网络后重试。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,204,
-运营后台,工单详情,TicketDetailPage.1fcebb89,写死,重新加载,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,207 342,
-运营后台,工单详情,TicketDetailPage.7770363b,写死,no-show 证据,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,216,
-运营后台,工单详情,TicketDetailPage.f46ef1a1,写死,请选择是哪种问题,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,253,
-运营后台,工单详情,TicketDetailPage.9b8ab51a,写死,请选择责任方,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,254,
-运营后台,工单详情,TicketDetailPage.413acdbc,写死,结算币种,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,259 370,
-运营后台,工单详情,TicketDetailPage.62da2e64,写死,请填两个车型组的结算价之差（{…}，大于 0）,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,259,
-运营后台,工单详情,TicketDetailPage.c6554b67,写死,客人支付币种,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,263 371,
-运营后台,工单详情,TicketDetailPage.d88fdb0d,写死,报销金额写成大于 0 的数（{…}），没有票据就不填,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,263,
-运营后台,工单详情,TicketDetailPage.81a4f2ba,写死,{…}你填写的内容还在。,文字,text,apps/web/src/pages/platform/TicketDetailPage.tsx,272,
-运营后台,工单详情,TicketDetailPage.4db3cc17,写死,试算,文字,fail(),apps/web/src/pages/platform/TicketDetailPage.tsx,282 381,
-运营后台,工单详情,TicketDetailPage.3d7bc42e,写死,请选择结论,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,290,
-运营后台,工单详情,TicketDetailPage.5b75ddf4,写死,请写判定说明：依据是什么,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,291,
-运营后台,工单详情,TicketDetailPage.726149ff,写死,成立的要先点「试算」，看过赔多少再提交,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,296,
-运营后台,工单详情,TicketDetailPage.11212653,写死,判定,文字,fail(),apps/web/src/pages/platform/TicketDetailPage.tsx,306 617 636,
-运营后台,工单详情,TicketDetailPage.4c2faddf,写死,判定：{…},标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,314,
-运营后台,工单详情,TicketDetailPage.36e0545c,写死,知道了,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,322,
-运营后台,工单详情,TicketDetailPage.58f0ef13,写死,取消,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,322 424,
-运营后台,工单详情,TicketDetailPage.3cf97d4f,写死,提交中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,325 424,
-运营后台,工单详情,TicketDetailPage.2c414664,写死,确认判定,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,326,
-运营后台,工单详情,TicketDetailPage.3e6de52f,写死,提交复核,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,326,
-运营后台,工单详情,TicketDetailPage.3e67a284,写死,证据加载中…加载完才能判定。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,336,
-运营后台,工单详情,TicketDetailPage.e3c3a618,写死,证据没有加载出来，看不到证据不能判定。,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,339,
-运营后台,工单详情,TicketDetailPage.5b17cf52,写死,结论,标题,legend,apps/web/src/pages/platform/TicketDetailPage.tsx,347 638,
-运营后台,工单详情,TicketDetailPage.1302a3ab,写死,证据显示司机根本没到场（按「司机未到」计履约失败）,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,351,
-运营后台,工单详情,TicketDetailPage.f24885b7,写死,订单没有加载出来，算不了赔付。请检查网络后关掉对话框重试。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,356,
-运营后台,工单详情,TicketDetailPage.4b0f1027,写死,是哪种问题（统一赔付表）,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,357,
-运营后台,工单详情,TicketDetailPage.aa9da283,写死,请选择,输入框占位,placeholder,apps/web/src/pages/platform/TicketDetailPage.tsx,357 426,
-运营后台,工单详情,TicketDetailPage.efaa201e,写死,责任方,标题,legend,apps/web/src/pages/platform/TicketDetailPage.tsx,359 639,
-运营后台,工单详情,TicketDetailPage.79311c78,写死,按结算价同一比例承担，记成它的应扣款项，计入评分,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,364,
-运营后台,工单详情,TicketDetailPage.94cfda09,写死,客人照样按表赔，供应商不承担、不计评分,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,365,
-运营后台,工单详情,TicketDetailPage.84155e5a,写死,两个车型组的结算价之差（{…}）,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,370,
-运营后台,工单详情,TicketDetailPage.f4e40872,写死,从被投诉供应商的价格表看；客人那边的差价按订单报价时的汇率和加价换算,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,370,
-运营后台,工单详情,TicketDetailPage.b73a3207,写死,上限是对外价的 1.5 倍，超出的不给；退不回卡上，由财务另付,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,371,
-运营后台,工单详情,TicketDetailPage.c1986e2a,写死,客人凭票申请报销的替代交通（{…}，选填）,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,371,
-运营后台,工单详情,TicketDetailPage.ca4190f1,写死,重大投诉（影响供应商转正式）,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,375,
-运营后台,工单详情,TicketDetailPage.aa529770,写死,试算中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,379,
-运营后台,工单详情,TicketDetailPage.5c68fc32,写死,试算结果,读屏说明,aria-label,apps/web/src/pages/platform/TicketDetailPage.tsx,385,
-运营后台,工单详情,TicketDetailPage.b9966011,写死,判定后这一单会按「供应商原因」取消：客人付的钱全额退回，供应商应得 0。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,387,
-运营后台,工单详情,TicketDetailPage.e70e21cc,写死,赔给客人的钱达到了复核阈值：提交后要另一位有审核权限的同事在「待审核」里批准才执行。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,388,
-运营后台,工单详情,TicketDetailPage.1a7bc1da,写死,依据是什么（司机定位、照片、双方说法）。供应商看得到这段说明。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,393,
-运营后台,工单详情,TicketDetailPage.2833cfba,写死,判定说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,393,
-运营后台,工单详情,TicketDetailPage.a4de2de5,写死,请选择交给谁,文字,setProblem(),apps/web/src/pages/platform/TicketDetailPage.tsx,410,
-运营后台,工单详情,TicketDetailPage.296833ee,写死,同事,文字,onDone(),apps/web/src/pages/platform/TicketDetailPage.tsx,416,
-运营后台,工单详情,TicketDetailPage.b0165ed7,写死,转交,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,418,
-运营后台,工单详情,TicketDetailPage.010ad055,写死,交给同事处理,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,424,
-运营后台,工单详情,TicketDetailPage.586b0695,写死,交给他,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,424,
-运营后台,工单详情,TicketDetailPage.c50f4d13,写死,交给谁,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,426,
-运营后台,工单详情,TicketDetailPage.fa84e4d4,写死,只列在用的平台员工；对方要有处理工单的权限。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,426,
-运营后台,工单详情,TicketDetailPage.5321fa9b,写死,；免除说明：{waive_reason},正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,440,
-运营后台,工单详情,TicketDetailPage.ff7c71e7,写死,工单 {ticket_no},标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,466,
-运营后台,工单详情,TicketDetailPage.1a4f4656,写死,它可能不在你的数据范围里，或链接有误。,说明,description,apps/web/src/pages/platform/TicketDetailPage.tsx,474,
-运营后台,工单详情,TicketDetailPage.eac1782b,写死,找不到这张工单,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,474,
-运营后台,工单详情,TicketDetailPage.0d660ccc,写死,重试,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,476,
-运营后台,工单详情,TicketDetailPage.751f69cc,写死,请检查网络后重试。,说明,description,apps/web/src/pages/platform/TicketDetailPage.tsx,476,
-运营后台,工单详情,TicketDetailPage.dd3bc90d,写死,加载失败,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,476,
-运营后台,工单详情,TicketDetailPage.05a78700,写死,已认领，现在由你处理,提示,toast(),apps/web/src/pages/platform/TicketDetailPage.tsx,491,
-运营后台,工单详情,TicketDetailPage.c578e71c,写死,认领,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,493 609,
-运营后台,工单详情,TicketDetailPage.4282e5aa,写死,你,文字,who,apps/web/src/pages/platform/TicketDetailPage.tsx,500 501,
-运营后台,工单详情,TicketDetailPage.cc626521,写死,{…}（客人看到的是「平台的回复」）,文字,who,apps/web/src/pages/platform/TicketDetailPage.tsx,501,
-运营后台,工单详情,TicketDetailPage.8d024c18,写死,判定待复核,正文,<strong>,apps/web/src/pages/platform/TicketDetailPage.tsx,512,
-运营后台,工单详情,TicketDetailPage.8a4ed711,写死,赔给客人的钱达到了复核阈值，要另一位有审核权限的同事批准后才执行；驳回、撤回后回到「处理中」，可以重新判定。,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,513,
-运营后台,工单详情,TicketDetailPage.deea660f,写死,去「待审核」,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,514,
-运营后台,工单详情,TicketDetailPage.85f3a843,写死,类型,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,533,
-运营后台,工单详情,TicketDetailPage.c742cea3,写死,谁提出的,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,534,
-运营后台,工单详情,TicketDetailPage.4189e092,写死,优先级,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,535,
-运营后台,工单详情,TicketDetailPage.3e076ecd,写死,订单,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,536 684,
-运营后台,工单详情,TicketDetailPage.2d2d6300,写死,供应商,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,541,
-运营后台,工单详情,TicketDetailPage.82159150,写死,创建时间,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,542,
-运营后台,工单详情,TicketDetailPage.7465817f,写死,已响应（{…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,545,
-运营后台,工单详情,TicketDetailPage.860652d9,写死,首次响应期限,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,545,
-运营后台,工单详情,TicketDetailPage.7f36dab9,写死,结案期限,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,546,
-运营后台,工单详情,TicketDetailPage.70fbad2b,写死,已回复（{…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,547,
-运营后台,工单详情,TicketDetailPage.9d0e03ad,写死,等回复，期限 {…},正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,547,
-运营后台,工单详情,TicketDetailPage.ecb370ef,写死,征求供应商意见,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,547 613 735,
-运营后台,工单详情,TicketDetailPage.f6480d36,写死,申诉的是,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,549,
-运营后台,工单详情,TicketDetailPage.ab9ea5e3,写死,时间按你的本地时区（{…}）显示。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,557,
-运营后台,工单详情,TicketDetailPage.ca106167,写死,看这张工单的操作记录,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,561,
-运营后台,工单详情,TicketDetailPage.1a68612b,写死,和供应商的对话,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,568,
-运营后台,工单详情,TicketDetailPage.26df9942,写死,这里的每一条供应商都看得到（看不到是哪位同事写的，只显示「平台」）。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,569,
-运营后台,工单详情,TicketDetailPage.f574c7bc,写死,还没有对话。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,570,
-运营后台,工单详情,TicketDetailPage.823ae48b,写死,发送中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,571 581 740,
-运营后台,工单详情,TicketDetailPage.8c451b2d,写死,发给供应商,按钮,button,apps/web/src/pages/platform/TicketDetailPage.tsx,571 739,
-运营后台,工单详情,TicketDetailPage.961dea49,写死,已发给供应商,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,571,
-运营后台,工单详情,TicketDetailPage.b8c218b0,写死,发给供应商的话,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,571,
-运营后台,工单详情,TicketDetailPage.d19985ae,写死,要供应商在 24 小时内答复的，用右边的「征求供应商意见」。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,571,
-运营后台,工单详情,TicketDetailPage.8be34bf8,写死,回复客人,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,578 581,
-运营后台,工单详情,TicketDetailPage.629b1d80,写死,渠道查这张工单时看得到这里的回复（不显示是哪位同事）；供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,579,
-运营后台,工单详情,TicketDetailPage.d656083d,写死,客人在官网订单页的「投诉和反馈」里看得到这里的回复（不显示是哪位同事）；供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,579,
-运营后台,工单详情,TicketDetailPage.39b184a6,写死,还没有回复客人。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,580,
-运营后台,工单详情,TicketDetailPage.3c8d8160,写死,写给客人看的话：核实进度、结论、补偿怎么给。不要写供应商的结算价。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,581,
-运营后台,工单详情,TicketDetailPage.da4c8d56,写死,给客人的回复,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,581,
-运营后台,工单详情,TicketDetailPage.ee9a6b8e,写死,已回复客人,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,581,
-运营后台,工单详情,TicketDetailPage.daed7269,写死,内部备注,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,588 591,
-运营后台,工单详情,TicketDetailPage.d915d84b,写死,只有平台员工看得到，供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,589,
-运营后台,工单详情,TicketDetailPage.5d87fd73,写死,还没有备注。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,590,
-运营后台,工单详情,TicketDetailPage.5b6fccd5,写死,已加备注,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,591,
-运营后台,工单详情,TicketDetailPage.791a656c,写死,同事之间的讨论、电话记录。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,591,
-运营后台,工单详情,TicketDetailPage.83fadecb,写死,保存中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,591,
-运营后台,工单详情,TicketDetailPage.bf13fa72,写死,加备注,按钮,button,apps/web/src/pages/platform/TicketDetailPage.tsx,591,
-运营后台,工单详情,TicketDetailPage.1f8d4b0a,写死,处理和判定,读屏说明,aria-label,apps/web/src/pages/platform/TicketDetailPage.tsx,595,
-运营后台,工单详情,TicketDetailPage.69528736,写死,处理,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,599,
-运营后台,工单详情,TicketDetailPage.2c59b71e,写死,处理人,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,601,
-运营后台,工单详情,TicketDetailPage.e0037870,写死,你可以查看，但没有处理工单的权限。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,603,
-运营后台,工单详情,TicketDetailPage.46bb6ec6,写死,已关闭，不能再处理。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,604,
-运营后台,工单详情,TicketDetailPage.a412785b,写死,认领中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,608,
-运营后台,工单详情,TicketDetailPage.cfc2281c,写死,改由我处理,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,609,
-运营后台,工单详情,TicketDetailPage.93cb3f94,写死,交给同事,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,612,
-运营后台,工单详情,TicketDetailPage.a4753109,写死,关闭工单,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,622 753,
-运营后台,工单详情,TicketDetailPage.f0dfdf77,写死,看不到这一单的证据，所以不能判定：判定要有查看订单的权限，订单也要在数据范围内。具体原因见下面的「no-show 证据」，也可以交给同事处理。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,626,
-运营后台,工单详情,TicketDetailPage.0d9b444d,写死,在等供应商回复，{…} 之前不能判定（到期没回复视为认可）。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,627,
-运营后台,工单详情,TicketDetailPage.63fdc510,写死,判定人,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,640,
-运营后台,工单详情,TicketDetailPage.cdc3d6df,写死,判定时间,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,641,
-运营后台,工单详情,TicketDetailPage.1bc42373,写死,说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,645,
-运营后台,工单详情,TicketDetailPage.f640ba3d,写死,供应商可以申诉到,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,650,
-运营后台,工单详情,TicketDetailPage.42abb257,写死,供应商的申诉,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,655,
-运营后台,工单详情,TicketDetailPage.377cf40f,写死,关闭说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,663 751,
-运营后台,工单详情,TicketDetailPage.9c99c0d1,写死,赔付,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,675,
-运营后台,工单详情,TicketDetailPage.7dc4d1ba,写死,情形,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,677,
-运营后台,工单详情,TicketDetailPage.9e5296b1,写死,{scenario_name}（第 {table_version} 版赔付表，对外价的 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,677,
-运营后台,工单详情,TicketDetailPage.ed6f8a26,写死,对外价,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,678,
-运营后台,工单详情,TicketDetailPage.0f2fd207,写死,（补足到最低额 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,679,
-运营后台,工单详情,TicketDetailPage.17091b8d,写死,申请 {…}，给 {…}（上限 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,680,
-运营后台,工单详情,TicketDetailPage.9eaeadee,写死,（凭证 {payout_reference}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,682,
-运营后台,工单详情,TicketDetailPage.433e6d21,写死,已按「供应商原因」取消,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,684,
-运营后台,工单详情,TicketDetailPage.b52b0d45,写死,排了 {length} 笔退款，状态在,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,688,
-运营后台,工单详情,TicketDetailPage.522bf21f,写死,订单详情,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,691,
-运营后台,工单详情,TicketDetailPage.de461aad,写死,里看。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,693,
-运营后台,工单详情,TicketDetailPage.af735197,写死,登记另付已付,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,699 763,
-运营后台,工单详情,TicketDetailPage.d47598f8,写死,供应商应扣款项,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,709,
-运营后台,工单详情,TicketDetailPage.b2211c7b,写死,在供应商的账单里扣；申诉成立时全部免除。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,711,
-运营后台,工单详情,TicketDetailPage.c163fd79,写死,已交给「{name}」,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,717,
-运营后台,工单详情,TicketDetailPage.43717dd3,写死,已判定,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,728,
-运营后台,工单详情,TicketDetailPage.cbeb8168,写死,判定已提交复核：另一位同事批准后才执行,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,728,
-运营后台,工单详情,TicketDetailPage.b1c811b3,写死,这段话会发给供应商。它要在 24 小时内回复并说明情况；期限内不能判定，到期没回复视为认可。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,736,
-运营后台,工单详情,TicketDetailPage.131e99c4,写死,问供应商什么,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,737,
-运营后台,工单详情,TicketDetailPage.83a9efc4,写死,如「客人说司机迟到 25 分钟，请提供司机到达的定位截图」,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,738,
-运营后台,工单详情,TicketDetailPage.ede3a451,写死,已征求供应商意见，等它 24 小时内回复,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,744,
-运营后台,工单详情,TicketDetailPage.55ece067,写死,关闭这张工单？,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,749,
-运营后台,工单详情,TicketDetailPage.31637ecc,写死,还没有判定就关闭（重复的、客人撤回的）：订单和账都不会变。关闭后不能重新打开。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,750,
-运营后台,工单详情,TicketDetailPage.cd94298a,写死,判定已经执行，关闭后不能再处理。供应商仍然可以在判定后 7 天内申诉。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,750,
-运营后台,工单详情,TicketDetailPage.5b876c54,写死,请写关闭说明：为什么关闭,文字,missing,apps/web/src/pages/platform/TicketDetailPage.tsx,752,
-运营后台,工单详情,TicketDetailPage.be23f71c,写死,关闭中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,754,
-运营后台,工单详情,TicketDetailPage.3dda956a,写死,关闭,按钮,action,apps/web/src/pages/platform/TicketDetailPage.tsx,755,
-运营后台,工单详情,TicketDetailPage.44016835,写死,已关闭工单,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,758,
-运营后台,工单详情,TicketDetailPage.8c130aa4,写死,退不回卡上的 {…}（报销等）已经由财务另外付给客人（银行转账等）。登记后不能修改。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,764,
-运营后台,工单详情,TicketDetailPage.e9ab80e7,写死,转账凭证号,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,765,
-运营后台,工单详情,TicketDetailPage.0b969d96,写死,请填银行转账的凭证号或流水号,文字,missing,apps/web/src/pages/platform/TicketDetailPage.tsx,768,
-运营后台,工单详情,TicketDetailPage.336b5489,写死,登记,按钮,confirmText,apps/web/src/pages/platform/TicketDetailPage.tsx,769 771,
-运营后台,工单详情,TicketDetailPage.4ae535a4,写死,登记中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,770,
-运营后台,工单详情,TicketDetailPage.cd934365,写死,已登记另付,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,774,
+运营后台,工单详情,TicketDetailPage.42ec65d8,写死,工单,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,82 501,
+运营后台,工单详情,TicketDetailPage.573fbe2a,写死,这张工单刚被别人改过。关掉对话框后页面会刷新，请看过最新的情况再操作。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,87,
+运营后台,工单详情,TicketDetailPage.ea8dcfa3,写死,还在等供应商回复（24 小时内）。期限到了没回复就视为认可，那时再判定。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,88,
+运营后台,工单详情,TicketDetailPage.d86586c2,写死,你判定或复核过原来那张工单，不能判它的申诉。请交给另一位同事处理。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,89,
+运营后台,工单详情,TicketDetailPage.4908dbc9,写死,汇率中心最近 48 小时没有客人支付币种对日元的汇率，算不出「至少等值 ¥500」。请先到汇率页处理，再判定。,提示,ticketFailure(),apps/web/src/pages/platform/TicketDetailPage.tsx,92,
+运营后台,工单详情,TicketDetailPage.a52d1be4,写死,请写{label},错误提示,setError(),apps/web/src/pages/platform/TicketDetailPage.tsx,122,
+运营后台,工单详情,TicketDetailPage.57d8117c,写死,发送,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,131 781,
+运营后台,工单详情,TicketDetailPage.f31fe806,写死,{…}你写的内容还在。,错误提示,setError(),apps/web/src/pages/platform/TicketDetailPage.tsx,131,
+运营后台,工单详情,TicketDetailPage.d60894e1,写死,第 {table_version} 版 · {scenario_name} · 对外价的 {…},文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,166,
+运营后台,工单详情,TicketDetailPage.f7c9cc12,写死,赔付表,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,166,
+运营后台,工单详情,TicketDetailPage.6d47a9e4,写死,按比例,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,167,
+运营后台,工单详情,TicketDetailPage.c3ac74d0,写死,车型差价,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,168,
+运营后台,工单详情,TicketDetailPage.1eca77f1,写死,每笔最低,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,169,
+运营后台,工单详情,TicketDetailPage.42e66cb0,写死,（按比例不够，补足到最低额，补的部分平台承担）,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,169,
+运营后台,工单详情,TicketDetailPage.cf8f7d7e,写死,赔客人合计,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,170 714,
+运营后台,工单详情,TicketDetailPage.2d7bb5ff,写死,替代交通报销,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,171 715,
+运营后台,工单详情,TicketDetailPage.c963b1a6,写死,{…}（上限 {…}）,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,171,
+运营后台,工单详情,TicketDetailPage.84030a82,写死,退回原卡,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,173 721,
+运营后台,工单详情,TicketDetailPage.d4d3fac0,写死,财务另付,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,174 722,
+运营后台,工单详情,TicketDetailPage.87fc92b1,写死,供应商承担,文字,rows,apps/web/src/pages/platform/TicketDetailPage.tsx,176 723,
+运营后台,工单详情,TicketDetailPage.97e3057b,写死, + 差价 {…},文字,difference,apps/web/src/pages/platform/TicketDetailPage.tsx,180,
+运营后台,工单详情,TicketDetailPage.ecc71c69,写死, + 报销 {…},文字,reimbursement,apps/web/src/pages/platform/TicketDetailPage.tsx,182,
+运营后台,工单详情,TicketDetailPage.ec5132e2,写死,你没有查看订单的权限，看不到证据。需要的话请联系管理员开通。,文字,EVIDENCE_NO_PERMISSION,apps/web/src/pages/platform/TicketDetailPage.tsx,202,
+运营后台,工单详情,TicketDetailPage.2e522cd9,写死,这一单不在你的数据范围里，看不到证据。,文字,EVIDENCE_OUT_OF_SCOPE,apps/web/src/pages/platform/TicketDetailPage.tsx,203,
+运营后台,工单详情,TicketDetailPage.messageFile.noPermission,已走 key,附了 {count} 张照片；你没有查看订单的权限，看不到。,文字,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,208,
+运营后台,工单详情,TicketDetailPage.messageFile.loading,已走 key,附了 {count} 张照片，加载中…,文字,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,209,
+运营后台,工单详情,TicketDetailPage.messageFile.failed,已走 key,附了 {count} 张照片，订单没有加载出来，请刷新页面重试。,提示,MESSAGE_FILE_TEXTS,apps/web/src/pages/platform/TicketDetailPage.tsx,210,
+运营后台,工单详情,TicketDetailPage.df5286d2,写死,证据没有加载出来，请检查网络后重试。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,237,
+运营后台,工单详情,TicketDetailPage.1fcebb89,写死,重新加载,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,240 377,
+运营后台,工单详情,TicketDetailPage.7770363b,写死,no-show 证据,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,249,
+运营后台,工单详情,TicketDetailPage.f46ef1a1,写死,请选择是哪种问题,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,286,
+运营后台,工单详情,TicketDetailPage.9b8ab51a,写死,请选择责任方,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,287,
+运营后台,工单详情,TicketDetailPage.413acdbc,写死,结算币种,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,292 405,
+运营后台,工单详情,TicketDetailPage.62da2e64,写死,请填两个车型组的结算价之差（{…}，大于 0）,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,292,
+运营后台,工单详情,TicketDetailPage.c6554b67,写死,客人支付币种,文字,currency,apps/web/src/pages/platform/TicketDetailPage.tsx,297 406,
+运营后台,工单详情,TicketDetailPage.81a4f2ba,写死,{…}你填写的内容还在。,文字,text,apps/web/src/pages/platform/TicketDetailPage.tsx,307,
+运营后台,工单详情,TicketDetailPage.4db3cc17,写死,试算,文字,fail(),apps/web/src/pages/platform/TicketDetailPage.tsx,317 416,
+运营后台,工单详情,TicketDetailPage.3d7bc42e,写死,请选择结论,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,325,
+运营后台,工单详情,TicketDetailPage.5b75ddf4,写死,请写判定说明：依据是什么,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,326,
+运营后台,工单详情,TicketDetailPage.726149ff,写死,成立的要先点「试算」，看过赔多少再提交,文字,,apps/web/src/pages/platform/TicketDetailPage.tsx,331,
+运营后台,工单详情,TicketDetailPage.11212653,写死,判定,文字,fail(),apps/web/src/pages/platform/TicketDetailPage.tsx,341 652 671,
+运营后台,工单详情,TicketDetailPage.4c2faddf,写死,判定：{…},标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,349,
+运营后台,工单详情,TicketDetailPage.36e0545c,写死,知道了,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,357,
+运营后台,工单详情,TicketDetailPage.58f0ef13,写死,取消,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,357 459,
+运营后台,工单详情,TicketDetailPage.3cf97d4f,写死,提交中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,360 459,
+运营后台,工单详情,TicketDetailPage.2c414664,写死,确认判定,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,361,
+运营后台,工单详情,TicketDetailPage.3e6de52f,写死,提交复核,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,361,
+运营后台,工单详情,TicketDetailPage.3e67a284,写死,证据加载中…加载完才能判定。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,371,
+运营后台,工单详情,TicketDetailPage.e3c3a618,写死,证据没有加载出来，看不到证据不能判定。,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,374,
+运营后台,工单详情,TicketDetailPage.5b17cf52,写死,结论,标题,legend,apps/web/src/pages/platform/TicketDetailPage.tsx,382 673,
+运营后台,工单详情,TicketDetailPage.1302a3ab,写死,证据显示司机根本没到场（按「司机未到」计履约失败）,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,386,
+运营后台,工单详情,TicketDetailPage.f24885b7,写死,订单没有加载出来，算不了赔付。请检查网络后关掉对话框重试。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,391,
+运营后台,工单详情,TicketDetailPage.4b0f1027,写死,是哪种问题（统一赔付表）,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,392,
+运营后台,工单详情,TicketDetailPage.aa9da283,写死,请选择,输入框占位,placeholder,apps/web/src/pages/platform/TicketDetailPage.tsx,392 461,
+运营后台,工单详情,TicketDetailPage.efaa201e,写死,责任方,标题,legend,apps/web/src/pages/platform/TicketDetailPage.tsx,394 674,
+运营后台,工单详情,TicketDetailPage.79311c78,写死,按结算价同一比例承担，记成它的应扣款项，计入评分,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,399,
+运营后台,工单详情,TicketDetailPage.94cfda09,写死,客人照样按表赔，供应商不承担、不计评分,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,400,
+运营后台,工单详情,TicketDetailPage.84155e5a,写死,两个车型组的结算价之差（{…}）,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,405,
+运营后台,工单详情,TicketDetailPage.f4e40872,写死,从被投诉供应商的价格表看；客人那边的差价按订单报价时的汇率和加价换算,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,405,
+运营后台,工单详情,TicketDetailPage.ca4190f1,写死,重大投诉（影响供应商转正式）,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,410,
+运营后台,工单详情,TicketDetailPage.aa529770,写死,试算中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,414,
+运营后台,工单详情,TicketDetailPage.5c68fc32,写死,试算结果,读屏说明,aria-label,apps/web/src/pages/platform/TicketDetailPage.tsx,420,
+运营后台,工单详情,TicketDetailPage.b9966011,写死,判定后这一单会按「供应商原因」取消：客人付的钱全额退回，供应商应得 0。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,422,
+运营后台,工单详情,TicketDetailPage.e70e21cc,写死,赔给客人的钱达到了复核阈值：提交后要另一位有审核权限的同事在「待审核」里批准才执行。,提示,<Alert>,apps/web/src/pages/platform/TicketDetailPage.tsx,423,
+运营后台,工单详情,TicketDetailPage.1a7bc1da,写死,依据是什么（司机定位、照片、双方说法）。供应商看得到这段说明。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,428,
+运营后台,工单详情,TicketDetailPage.2833cfba,写死,判定说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,428,
+运营后台,工单详情,TicketDetailPage.a4de2de5,写死,请选择交给谁,文字,setProblem(),apps/web/src/pages/platform/TicketDetailPage.tsx,445,
+运营后台,工单详情,TicketDetailPage.296833ee,写死,同事,文字,onDone(),apps/web/src/pages/platform/TicketDetailPage.tsx,451,
+运营后台,工单详情,TicketDetailPage.b0165ed7,写死,转交,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,453,
+运营后台,工单详情,TicketDetailPage.010ad055,写死,交给同事处理,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,459,
+运营后台,工单详情,TicketDetailPage.586b0695,写死,交给他,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,459,
+运营后台,工单详情,TicketDetailPage.c50f4d13,写死,交给谁,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,461,
+运营后台,工单详情,TicketDetailPage.fa84e4d4,写死,只列在用的平台员工；对方要有处理工单的权限。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,461,
+运营后台,工单详情,TicketDetailPage.5321fa9b,写死,；免除说明：{waive_reason},正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,475,
+运营后台,工单详情,TicketDetailPage.ff7c71e7,写死,工单 {ticket_no},标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,501,
+运营后台,工单详情,TicketDetailPage.1a4f4656,写死,它可能不在你的数据范围里，或链接有误。,说明,description,apps/web/src/pages/platform/TicketDetailPage.tsx,509,
+运营后台,工单详情,TicketDetailPage.eac1782b,写死,找不到这张工单,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,509,
+运营后台,工单详情,TicketDetailPage.0d660ccc,写死,重试,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,511,
+运营后台,工单详情,TicketDetailPage.751f69cc,写死,请检查网络后重试。,说明,description,apps/web/src/pages/platform/TicketDetailPage.tsx,511,
+运营后台,工单详情,TicketDetailPage.dd3bc90d,写死,加载失败,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,511,
+运营后台,工单详情,TicketDetailPage.05a78700,写死,已认领，现在由你处理,提示,toast(),apps/web/src/pages/platform/TicketDetailPage.tsx,526,
+运营后台,工单详情,TicketDetailPage.c578e71c,写死,认领,文字,failureText(),apps/web/src/pages/platform/TicketDetailPage.tsx,528 644,
+运营后台,工单详情,TicketDetailPage.4282e5aa,写死,你,文字,who,apps/web/src/pages/platform/TicketDetailPage.tsx,535 536,
+运营后台,工单详情,TicketDetailPage.cc626521,写死,{…}（客人看到的是「平台的回复」）,文字,who,apps/web/src/pages/platform/TicketDetailPage.tsx,536,
+运营后台,工单详情,TicketDetailPage.8d024c18,写死,判定待复核,正文,<strong>,apps/web/src/pages/platform/TicketDetailPage.tsx,547,
+运营后台,工单详情,TicketDetailPage.8a4ed711,写死,赔给客人的钱达到了复核阈值，要另一位有审核权限的同事批准后才执行；驳回、撤回后回到「处理中」，可以重新判定。,正文,<span>,apps/web/src/pages/platform/TicketDetailPage.tsx,548,
+运营后台,工单详情,TicketDetailPage.deea660f,写死,去「待审核」,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,549,
+运营后台,工单详情,TicketDetailPage.85f3a843,写死,类型,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,568,
+运营后台,工单详情,TicketDetailPage.c742cea3,写死,谁提出的,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,569,
+运营后台,工单详情,TicketDetailPage.4189e092,写死,优先级,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,570,
+运营后台,工单详情,TicketDetailPage.3e076ecd,写死,订单,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,571 724,
+运营后台,工单详情,TicketDetailPage.2d2d6300,写死,供应商,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,576,
+运营后台,工单详情,TicketDetailPage.82159150,写死,创建时间,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,577,
+运营后台,工单详情,TicketDetailPage.7465817f,写死,已响应（{…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,580,
+运营后台,工单详情,TicketDetailPage.860652d9,写死,首次响应期限,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,580,
+运营后台,工单详情,TicketDetailPage.7f36dab9,写死,结案期限,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,581,
+运营后台,工单详情,TicketDetailPage.70fbad2b,写死,已回复（{…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,582,
+运营后台,工单详情,TicketDetailPage.9d0e03ad,写死,等回复，期限 {…},正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,582,
+运营后台,工单详情,TicketDetailPage.ecb370ef,写死,征求供应商意见,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,582 648 775,
+运营后台,工单详情,TicketDetailPage.f6480d36,写死,申诉的是,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,584,
+运营后台,工单详情,TicketDetailPage.ab9ea5e3,写死,时间按你的本地时区（{…}）显示。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,592,
+运营后台,工单详情,TicketDetailPage.ca106167,写死,看这张工单的操作记录,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,596,
+运营后台,工单详情,TicketDetailPage.1a68612b,写死,和供应商的对话,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,603,
+运营后台,工单详情,TicketDetailPage.26df9942,写死,这里的每一条供应商都看得到（看不到是哪位同事写的，只显示「平台」）。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,604,
+运营后台,工单详情,TicketDetailPage.f574c7bc,写死,还没有对话。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,605,
+运营后台,工单详情,TicketDetailPage.823ae48b,写死,发送中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,606 616 780,
+运营后台,工单详情,TicketDetailPage.8c451b2d,写死,发给供应商,按钮,button,apps/web/src/pages/platform/TicketDetailPage.tsx,606 779,
+运营后台,工单详情,TicketDetailPage.961dea49,写死,已发给供应商,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,606,
+运营后台,工单详情,TicketDetailPage.b8c218b0,写死,发给供应商的话,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,606,
+运营后台,工单详情,TicketDetailPage.d19985ae,写死,要供应商在 24 小时内答复的，用右边的「征求供应商意见」。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,606,
+运营后台,工单详情,TicketDetailPage.8be34bf8,写死,回复客人,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,613 616,
+运营后台,工单详情,TicketDetailPage.629b1d80,写死,渠道查这张工单时看得到这里的回复（不显示是哪位同事）；供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,614,
+运营后台,工单详情,TicketDetailPage.d656083d,写死,客人在官网订单页的「投诉和反馈」里看得到这里的回复（不显示是哪位同事）；供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,614,
+运营后台,工单详情,TicketDetailPage.39b184a6,写死,还没有回复客人。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,615,
+运营后台,工单详情,TicketDetailPage.3c8d8160,写死,写给客人看的话：核实进度、结论、补偿怎么给。不要写供应商的结算价。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,616,
+运营后台,工单详情,TicketDetailPage.da4c8d56,写死,给客人的回复,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,616,
+运营后台,工单详情,TicketDetailPage.ee9a6b8e,写死,已回复客人,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,616,
+运营后台,工单详情,TicketDetailPage.daed7269,写死,内部备注,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,623 626,
+运营后台,工单详情,TicketDetailPage.d915d84b,写死,只有平台员工看得到，供应商看不到。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,624,
+运营后台,工单详情,TicketDetailPage.5d87fd73,写死,还没有备注。,空状态,empty,apps/web/src/pages/platform/TicketDetailPage.tsx,625,
+运营后台,工单详情,TicketDetailPage.5b6fccd5,写死,已加备注,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,626,
+运营后台,工单详情,TicketDetailPage.791a656c,写死,同事之间的讨论、电话记录。,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,626,
+运营后台,工单详情,TicketDetailPage.83fadecb,写死,保存中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,626,
+运营后台,工单详情,TicketDetailPage.bf13fa72,写死,加备注,按钮,button,apps/web/src/pages/platform/TicketDetailPage.tsx,626,
+运营后台,工单详情,TicketDetailPage.1f8d4b0a,写死,处理和判定,读屏说明,aria-label,apps/web/src/pages/platform/TicketDetailPage.tsx,630,
+运营后台,工单详情,TicketDetailPage.69528736,写死,处理,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,634,
+运营后台,工单详情,TicketDetailPage.2c59b71e,写死,处理人,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,636,
+运营后台,工单详情,TicketDetailPage.e0037870,写死,你可以查看，但没有处理工单的权限。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,638,
+运营后台,工单详情,TicketDetailPage.46bb6ec6,写死,已关闭，不能再处理。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,639,
+运营后台,工单详情,TicketDetailPage.a412785b,写死,认领中…,文字,loadingText,apps/web/src/pages/platform/TicketDetailPage.tsx,643,
+运营后台,工单详情,TicketDetailPage.cfc2281c,写死,改由我处理,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,644,
+运营后台,工单详情,TicketDetailPage.93cb3f94,写死,交给同事,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,647,
+运营后台,工单详情,TicketDetailPage.a4753109,写死,关闭工单,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,657 793,
+运营后台,工单详情,TicketDetailPage.f0dfdf77,写死,看不到这一单的证据，所以不能判定：判定要有查看订单的权限，订单也要在数据范围内。具体原因见下面的「no-show 证据」，也可以交给同事处理。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,661,
+运营后台,工单详情,TicketDetailPage.0d9b444d,写死,在等供应商回复，{…} 之前不能判定（到期没回复视为认可）。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,662,
+运营后台,工单详情,TicketDetailPage.63fdc510,写死,判定人,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,675,
+运营后台,工单详情,TicketDetailPage.cdc3d6df,写死,判定时间,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,676,
+运营后台,工单详情,TicketDetailPage.1bc42373,写死,说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,680,
+运营后台,工单详情,TicketDetailPage.f640ba3d,写死,供应商可以申诉到,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,685,
+运营后台,工单详情,TicketDetailPage.42abb257,写死,供应商的申诉,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,690,
+运营后台,工单详情,TicketDetailPage.377cf40f,写死,关闭说明,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,698 791,
+运营后台,工单详情,TicketDetailPage.9c99c0d1,写死,赔付,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,710,
+运营后台,工单详情,TicketDetailPage.7dc4d1ba,写死,情形,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,712,
+运营后台,工单详情,TicketDetailPage.9e5296b1,写死,{scenario_name}（第 {table_version} 版赔付表，对外价的 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,712,
+运营后台,工单详情,TicketDetailPage.ed6f8a26,写死,对外价,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,713,
+运营后台,工单详情,TicketDetailPage.0f2fd207,写死,（补足到最低额 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,714,
+运营后台,工单详情,TicketDetailPage.17091b8d,写死,申请 {…}，给 {…}（上限 {…}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,715,
+运营后台,工单详情,TicketDetailPage.9eaeadee,写死,（凭证 {payout_reference}）,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,722,
+运营后台,工单详情,TicketDetailPage.433e6d21,写死,已按「供应商原因」取消,正文,<Detail>,apps/web/src/pages/platform/TicketDetailPage.tsx,724,
+运营后台,工单详情,TicketDetailPage.b52b0d45,写死,排了 {length} 笔退款，状态在,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,728,
+运营后台,工单详情,TicketDetailPage.522bf21f,写死,订单详情,链接,<Link>,apps/web/src/pages/platform/TicketDetailPage.tsx,731,
+运营后台,工单详情,TicketDetailPage.de461aad,写死,里看。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,733,
+运营后台,工单详情,TicketDetailPage.af735197,写死,登记另付已付,按钮,<Button>,apps/web/src/pages/platform/TicketDetailPage.tsx,739 803,
+运营后台,工单详情,TicketDetailPage.d47598f8,写死,供应商应扣款项,标题,<h2>,apps/web/src/pages/platform/TicketDetailPage.tsx,749,
+运营后台,工单详情,TicketDetailPage.b2211c7b,写死,在供应商的账单里扣；申诉成立时全部免除。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,751,
+运营后台,工单详情,TicketDetailPage.c163fd79,写死,已交给「{name}」,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,757,
+运营后台,工单详情,TicketDetailPage.43717dd3,写死,已判定,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,768,
+运营后台,工单详情,TicketDetailPage.cbeb8168,写死,判定已提交复核：另一位同事批准后才执行,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,768,
+运营后台,工单详情,TicketDetailPage.b1c811b3,写死,这段话会发给供应商。它要在 24 小时内回复并说明情况；期限内不能判定，到期没回复视为认可。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,776,
+运营后台,工单详情,TicketDetailPage.131e99c4,写死,问供应商什么,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,777,
+运营后台,工单详情,TicketDetailPage.83a9efc4,写死,如「客人说司机迟到 25 分钟，请提供司机到达的定位截图」,说明,hint,apps/web/src/pages/platform/TicketDetailPage.tsx,778,
+运营后台,工单详情,TicketDetailPage.ede3a451,写死,已征求供应商意见，等它 24 小时内回复,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,784,
+运营后台,工单详情,TicketDetailPage.55ece067,写死,关闭这张工单？,标题,title,apps/web/src/pages/platform/TicketDetailPage.tsx,789,
+运营后台,工单详情,TicketDetailPage.31637ecc,写死,还没有判定就关闭（重复的、客人撤回的）：订单和账都不会变。关闭后不能重新打开。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,790,
+运营后台,工单详情,TicketDetailPage.cd94298a,写死,判定已经执行，关闭后不能再处理。供应商仍然可以在判定后 7 天内申诉。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,790,
+运营后台,工单详情,TicketDetailPage.5b876c54,写死,请写关闭说明：为什么关闭,文字,missing,apps/web/src/pages/platform/TicketDetailPage.tsx,792,
+运营后台,工单详情,TicketDetailPage.be23f71c,写死,关闭中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,794,
+运营后台,工单详情,TicketDetailPage.3dda956a,写死,关闭,按钮,action,apps/web/src/pages/platform/TicketDetailPage.tsx,795,
+运营后台,工单详情,TicketDetailPage.44016835,写死,已关闭工单,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,798,
+运营后台,工单详情,TicketDetailPage.8c130aa4,写死,退不回卡上的 {…}（报销等）已经由财务另外付给客人（银行转账等）。登记后不能修改。,正文,<p>,apps/web/src/pages/platform/TicketDetailPage.tsx,804,
+运营后台,工单详情,TicketDetailPage.e9ab80e7,写死,转账凭证号,名称,label,apps/web/src/pages/platform/TicketDetailPage.tsx,805,
+运营后台,工单详情,TicketDetailPage.0b969d96,写死,请填银行转账的凭证号或流水号,文字,missing,apps/web/src/pages/platform/TicketDetailPage.tsx,808,
+运营后台,工单详情,TicketDetailPage.336b5489,写死,登记,按钮,confirmText,apps/web/src/pages/platform/TicketDetailPage.tsx,809 811,
+运营后台,工单详情,TicketDetailPage.4ae535a4,写死,登记中…,文字,busyText,apps/web/src/pages/platform/TicketDetailPage.tsx,810,
+运营后台,工单详情,TicketDetailPage.cd934365,写死,已登记另付,文字,close(),apps/web/src/pages/platform/TicketDetailPage.tsx,814,
 运营后台,人工报价,ManualQuotePages.577d7bfa,写死,人工报价,名称,label,apps/web/src/pages/platform/ManualQuotePages.tsx,38 105 106,
 运营后台,人工报价,ManualQuotePages.7ba45b57,写死,还没人跟进,文字,assigneeText(),apps/web/src/pages/platform/ManualQuotePages.tsx,47 62 396,
 运营后台,人工报价,ManualQuotePages.6657d36a,写死,{name}（我）,文字,assigneeText(),apps/web/src/pages/platform/ManualQuotePages.tsx,48,
@@ -7283,59 +7279,59 @@
 运营后台,嵌入组件,EmbedKeysPage.2735bf03,写死,还没有人建过嵌入码。,说明,description,apps/web/src/pages/platform/EmbedKeysPage.tsx,376,
 运营后台,嵌入组件,EmbedKeysPage.c568d75b,写死,点「新建嵌入码」，填合作网站的地址后生成。,说明,description,apps/web/src/pages/platform/EmbedKeysPage.tsx,376,
 运营后台,嵌入组件,EmbedKeysPage.d7c00391,写死,还没有嵌入码,标题,title,apps/web/src/pages/platform/EmbedKeysPage.tsx,376,
-运营后台,赔付表,CompensationTablePage.faead3ce,写死,结算价 × 100%（违约金）+ 客人的替代交通报销,文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,35,
-运营后台,赔付表,CompensationTablePage.2a1a9de0,写死,两个车型组的结算价之差 + 结算价 × {…},文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,36,
-运营后台,赔付表,CompensationTablePage.0c73d9d5,写死,结算价 × {…},文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,37,
-运营后台,赔付表,CompensationTablePage.c4ebed86,写死,全额退款 + 凭票报销替代交通（上限对外价的 {…}）,文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,41,
-运营后台,赔付表,CompensationTablePage.f1ea91eb,写死,差价 + 对外价的 {…},文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,42,
-运营后台,赔付表,CompensationTablePage.2ebabbff,写死,对外价的 {…},文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,43 228,
-运营后台,赔付表,CompensationTablePage.cdc47b83,写死,填 0 到 100 之间的百分比，最多两位小数,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,81,
-运营后台,赔付表,CompensationTablePage.71acb2f9,写死,填 0 到 {…} 之间的整数（日元）,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,85,
-运营后台,赔付表,CompensationTablePage.4d21d4d8,写死,填 0 到 {…} 之间的百分比,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,87,
-运营后台,赔付表,CompensationTablePage.5bd7e7e9,写死,填 0 到 100 之间的百分比（0 = 每一笔都复核）,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,89,
-运营后台,赔付表,CompensationTablePage.7a3565b2,写死,有 {length} 处需要修改,文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,92,
-运营后台,赔付表,CompensationTablePage.0d8b9afe,写死,按规则不能这样改：{…},文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,102,
-运营后台,赔付表,CompensationTablePage.718b5221,写死,提交,文字,failureText(),apps/web/src/pages/platform/CompensationTablePage.tsx,103,
-运营后台,赔付表,CompensationTablePage.e669790c,写死,{…}你填写的内容还在。,文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,103,
-运营后台,赔付表,CompensationTablePage.ba3941f0,写死,修改赔付表,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,113 153,
-运营后台,赔付表,CompensationTablePage.975ef71e,写死,提交后要另一位有审核权限的同事（运营或财务）在「待审核」里批准，才存成新的一版；之后判定的工单按新表，已经判定的不变。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,115,
-运营后台,赔付表,CompensationTablePage.28ad2479,写死,{…}（赔对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,119 121,
-运营后台,赔付表,CompensationTablePage.88ddbcef,写死,全额退款，固定 100%，不能改,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,119,
-运营后台,赔付表,CompensationTablePage.18391472,写死,每笔至少等值（日元）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,124,
-运营后台,赔付表,CompensationTablePage.27e6588c,写死,客人付别的币种时按判定那一刻的汇率换算、向上取整；补足的部分平台承担,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,124,
-运营后台,赔付表,CompensationTablePage.17d3e896,写死,替代交通报销上限（对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,125,
-运营后台,赔付表,CompensationTablePage.46f06417,写死,150 = 对外价的 1.5 倍,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,125,
-运营后台,赔付表,CompensationTablePage.339652f5,写死,判定要复核的阈值（赔客人达到对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,126,
-运营后台,赔付表,CompensationTablePage.698b0f80,写死,达到时判定要另一位同事批准；0 = 每一笔都复核,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,126,
-运营后台,赔付表,CompensationTablePage.cdbc9720,写死,审核的同事看得到,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,128,
-运营后台,赔付表,CompensationTablePage.fbaae742,写死,为什么改（选填）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,128,
-运营后台,赔付表,CompensationTablePage.153c8f31,写死,取消,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,132,
-运营后台,赔付表,CompensationTablePage.928b6804,写死,提交中…,文字,loadingText,apps/web/src/pages/platform/CompensationTablePage.tsx,133,
-运营后台,赔付表,CompensationTablePage.de2c1eaa,写死,提交复核,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,135,
-运营后台,赔付表,CompensationTablePage.097c6598,写死,赔付表 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/platform/CompensationTablePage.tsx,143,
-运营后台,赔付表,CompensationTablePage.61027753,写死,赔付表,名称,pageName,apps/web/src/pages/platform/CompensationTablePage.tsx,152 200,
-运营后台,赔付表,CompensationTablePage.7e8865ff,写死,客人赔付表,标题,title,apps/web/src/pages/platform/CompensationTablePage.tsx,153,
-运营后台,赔付表,CompensationTablePage.52e863f3,写死,加载失败,标题,title,apps/web/src/pages/platform/CompensationTablePage.tsx,161,
-运营后台,赔付表,CompensationTablePage.612bb2c7,写死,请检查网络后重试。,说明,description,apps/web/src/pages/platform/CompensationTablePage.tsx,161,
-运营后台,赔付表,CompensationTablePage.ff762e81,写死,重试,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,161,
-运营后台,赔付表,CompensationTablePage.e7625e9c,写死,客人投诉、履约失败成立时，按这张表赔客人（按对外价），责任在供应商的按同一比例乘以结算价承担，加价部分平台承担。每笔至少等值的最低额由平台先付。取消政策另在,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,166,
-运营后台,赔付表,CompensationTablePage.30660f46,写死,取消政策,链接,<Link>,apps/web/src/pages/platform/CompensationTablePage.tsx,169,
-运营后台,赔付表,CompensationTablePage.b6f7eea9,写死,里。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,171,
-运营后台,赔付表,CompensationTablePage.95736fae,写死,已提交复核,正文,<strong>,apps/web/src/pages/platform/CompensationTablePage.tsx,174 186,
-运营后台,赔付表,CompensationTablePage.5ffb78f8,写死,另一位有审核权限的同事批准后才生效；在那之前判定仍按下面这一版算。,正文,<span>,apps/web/src/pages/platform/CompensationTablePage.tsx,175,
-运营后台,赔付表,CompensationTablePage.80caf312,写死,去「待审核」,链接,<Link>,apps/web/src/pages/platform/CompensationTablePage.tsx,176,
-运营后台,赔付表,CompensationTablePage.0e7c44fc,写死,现在用的：第 {version} 版,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,192,
-运营后台,赔付表,CompensationTablePage.4f6a67fe,写死,现在用的：默认表（需求原表，还没有人改过）,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,192,
-运营后台,赔付表,CompensationTablePage.da51eb8f,写死,生效时间,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,196,
-运营后台,赔付表,CompensationTablePage.823a812a,写死,问题,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,204,
-运营后台,赔付表,CompensationTablePage.e9f89c4d,写死,赔客人,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,205,
-运营后台,赔付表,CompensationTablePage.4af130a8,写死,供应商承担（结算币种）,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,206,
-运营后台,赔付表,CompensationTablePage.a427b103,写死,每笔至少等值,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,223,
-运营后台,赔付表,CompensationTablePage.30664b27,写死,替代交通报销上限,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,227,
-运营后台,赔付表,CompensationTablePage.4bc5f7ec,写死,判定要复核的阈值,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,231,
-运营后台,赔付表,CompensationTablePage.720f62dc,写死,每一笔都复核,正文,<dd>,apps/web/src/pages/platform/CompensationTablePage.tsx,232,
-运营后台,赔付表,CompensationTablePage.ea6cc0f0,写死,赔客人的钱达到对外价的 {…},正文,<dd>,apps/web/src/pages/platform/CompensationTablePage.tsx,232,
-运营后台,赔付表,CompensationTablePage.b834005d,写死,你可以查看，但没有修改赔付表的权限。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,235,
+运营后台,赔付表,CompensationTablePage.faead3ce,写死,结算价 × 100%（违约金）+ 客人的替代交通报销,文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,37,
+运营后台,赔付表,CompensationTablePage.2a1a9de0,写死,两个车型组的结算价之差 + 结算价 × {…},文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,38,
+运营后台,赔付表,CompensationTablePage.0c73d9d5,写死,结算价 × {…},文字,tenantShareText(),apps/web/src/pages/platform/CompensationTablePage.tsx,39,
+运营后台,赔付表,CompensationTablePage.c4ebed86,写死,全额退款 + 凭票报销替代交通（上限对外价的 {…}）,文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,44,
+运营后台,赔付表,CompensationTablePage.f1ea91eb,写死,差价 + 对外价的 {…},文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,45,
+运营后台,赔付表,CompensationTablePage.2ebabbff,写死,对外价的 {…},文字,customerText(),apps/web/src/pages/platform/CompensationTablePage.tsx,46 237,
+运营后台,赔付表,CompensationTablePage.cdc47b83,写死,填 0 到 100 之间的百分比，最多两位小数,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,86,
+运营后台,赔付表,CompensationTablePage.71acb2f9,写死,填 0 到 {…} 之间的整数（日元）,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,90,
+运营后台,赔付表,CompensationTablePage.4d21d4d8,写死,填 0 到 {…} 之间的百分比,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,92,
+运营后台,赔付表,CompensationTablePage.5bd7e7e9,写死,填 0 到 100 之间的百分比（0 = 每一笔都复核）,文字,,apps/web/src/pages/platform/CompensationTablePage.tsx,94,
+运营后台,赔付表,CompensationTablePage.7a3565b2,写死,有 {length} 处需要修改,文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,100,
+运营后台,赔付表,CompensationTablePage.0d8b9afe,写死,按规则不能这样改：{…},文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,110,
+运营后台,赔付表,CompensationTablePage.718b5221,写死,提交,文字,failureText(),apps/web/src/pages/platform/CompensationTablePage.tsx,111,
+运营后台,赔付表,CompensationTablePage.e669790c,写死,{…}你填写的内容还在。,文字,setProblem(),apps/web/src/pages/platform/CompensationTablePage.tsx,111,
+运营后台,赔付表,CompensationTablePage.ba3941f0,写死,修改赔付表,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,121 162,
+运营后台,赔付表,CompensationTablePage.975ef71e,写死,提交后要另一位有审核权限的同事（运营或财务）在「待审核」里批准，才存成新的一版；之后判定的工单按新表，已经判定的不变。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,123,
+运营后台,赔付表,CompensationTablePage.28ad2479,写死,{…}（赔对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,127 129,
+运营后台,赔付表,CompensationTablePage.88ddbcef,写死,全额退款，固定 100%，不能改,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,127,
+运营后台,赔付表,CompensationTablePage.18391472,写死,每笔至少等值（日元）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,132,
+运营后台,赔付表,CompensationTablePage.27e6588c,写死,客人付别的币种时按判定那一刻的汇率换算、向上取整；补足的部分平台承担,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,132,
+运营后台,赔付表,CompensationTablePage.17d3e896,写死,替代交通报销上限（对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,133,
+运营后台,赔付表,CompensationTablePage.46f06417,写死,150 = 对外价的 1.5 倍,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,133,
+运营后台,赔付表,CompensationTablePage.339652f5,写死,判定要复核的阈值（赔客人达到对外价的 %）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,134,
+运营后台,赔付表,CompensationTablePage.698b0f80,写死,达到时判定要另一位同事批准；0 = 每一笔都复核,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,134,
+运营后台,赔付表,CompensationTablePage.cdbc9720,写死,审核的同事看得到,说明,hint,apps/web/src/pages/platform/CompensationTablePage.tsx,137,
+运营后台,赔付表,CompensationTablePage.fbaae742,写死,为什么改（选填）,名称,label,apps/web/src/pages/platform/CompensationTablePage.tsx,137,
+运营后台,赔付表,CompensationTablePage.153c8f31,写死,取消,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,141,
+运营后台,赔付表,CompensationTablePage.928b6804,写死,提交中…,文字,loadingText,apps/web/src/pages/platform/CompensationTablePage.tsx,142,
+运营后台,赔付表,CompensationTablePage.de2c1eaa,写死,提交复核,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,144,
+运营后台,赔付表,CompensationTablePage.097c6598,写死,赔付表 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/platform/CompensationTablePage.tsx,152,
+运营后台,赔付表,CompensationTablePage.61027753,写死,赔付表,名称,pageName,apps/web/src/pages/platform/CompensationTablePage.tsx,161 209,
+运营后台,赔付表,CompensationTablePage.7e8865ff,写死,客人赔付表,标题,title,apps/web/src/pages/platform/CompensationTablePage.tsx,162,
+运营后台,赔付表,CompensationTablePage.52e863f3,写死,加载失败,标题,title,apps/web/src/pages/platform/CompensationTablePage.tsx,170,
+运营后台,赔付表,CompensationTablePage.612bb2c7,写死,请检查网络后重试。,说明,description,apps/web/src/pages/platform/CompensationTablePage.tsx,170,
+运营后台,赔付表,CompensationTablePage.ff762e81,写死,重试,按钮,<Button>,apps/web/src/pages/platform/CompensationTablePage.tsx,170,
+运营后台,赔付表,CompensationTablePage.e7625e9c,写死,客人投诉、履约失败成立时，按这张表赔客人（按对外价），责任在供应商的按同一比例乘以结算价承担，加价部分平台承担。每笔至少等值的最低额由平台先付。取消政策另在,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,175,
+运营后台,赔付表,CompensationTablePage.30660f46,写死,取消政策,链接,<Link>,apps/web/src/pages/platform/CompensationTablePage.tsx,178,
+运营后台,赔付表,CompensationTablePage.b6f7eea9,写死,里。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,180,
+运营后台,赔付表,CompensationTablePage.95736fae,写死,已提交复核,正文,<strong>,apps/web/src/pages/platform/CompensationTablePage.tsx,183 195,
+运营后台,赔付表,CompensationTablePage.5ffb78f8,写死,另一位有审核权限的同事批准后才生效；在那之前判定仍按下面这一版算。,正文,<span>,apps/web/src/pages/platform/CompensationTablePage.tsx,184,
+运营后台,赔付表,CompensationTablePage.80caf312,写死,去「待审核」,链接,<Link>,apps/web/src/pages/platform/CompensationTablePage.tsx,185,
+运营后台,赔付表,CompensationTablePage.0e7c44fc,写死,现在用的：第 {version} 版,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,201,
+运营后台,赔付表,CompensationTablePage.4f6a67fe,写死,现在用的：默认表（需求原表，还没有人改过）,标题,<h2>,apps/web/src/pages/platform/CompensationTablePage.tsx,201,
+运营后台,赔付表,CompensationTablePage.da51eb8f,写死,生效时间,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,205,
+运营后台,赔付表,CompensationTablePage.823a812a,写死,问题,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,213,
+运营后台,赔付表,CompensationTablePage.e9f89c4d,写死,赔客人,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,214,
+运营后台,赔付表,CompensationTablePage.4af130a8,写死,供应商承担（结算币种）,表头,<th>,apps/web/src/pages/platform/CompensationTablePage.tsx,215,
+运营后台,赔付表,CompensationTablePage.a427b103,写死,每笔至少等值,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,232,
+运营后台,赔付表,CompensationTablePage.30664b27,写死,替代交通报销上限,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,236,
+运营后台,赔付表,CompensationTablePage.4bc5f7ec,写死,判定要复核的阈值,正文,<dt>,apps/web/src/pages/platform/CompensationTablePage.tsx,240,
+运营后台,赔付表,CompensationTablePage.720f62dc,写死,每一笔都复核,正文,<dd>,apps/web/src/pages/platform/CompensationTablePage.tsx,241,
+运营后台,赔付表,CompensationTablePage.ea6cc0f0,写死,赔客人的钱达到对外价的 {…},正文,<dd>,apps/web/src/pages/platform/CompensationTablePage.tsx,241,
+运营后台,赔付表,CompensationTablePage.b834005d,写死,你可以查看，但没有修改赔付表的权限。,正文,<p>,apps/web/src/pages/platform/CompensationTablePage.tsx,248,
 运营后台,财务结算（账单、付款批次）,FinancePages.4006cc14,写死,你没有权限查看这里,标题,title,apps/web/src/pages/platform/FinancePages.tsx,58,
 运营后台,财务结算（账单、付款批次）,FinancePages.67f018c0,写死,财务结算只给不限数据范围的账号用（一张账单包含供应商在各城市、各渠道的订单）。需要的话，请联系管理员。,说明,description,apps/web/src/pages/platform/FinancePages.tsx,58,
 运营后台,财务结算（账单、付款批次）,FinancePages.427990d5,写死,这张账单有一条待审核的付款复核，不能作废。请先在「待审核」里驳回或撤回。,提示,statementFailure(),apps/web/src/pages/platform/FinancePages.tsx,67,
@@ -9378,166 +9374,166 @@
 前端公共组件和共用文案,预订页（book-display-texts.ts）,book-display.reason.TEMPORARILY_UNAVAILABLE,已走 key,暂时算不出这段路程的价格，请稍后再试，或改订包车。,文字,BOOK_DISPLAY_TEXTS,apps/web/src/lib/book-display-texts.ts,121,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,预订页（book-display-texts.ts）,book-display.reason.NOT_AVAILABLE,已走 key,这个行程暂时无法在线报价，请联系客服人工报价，或调整行程后再试。,文字,BOOK_DISPLAY_TEXTS,apps/web/src/lib/book-display-texts.ts,122,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,预订页（book-new.ts）,book-new.07f469b7,写死,航班号：{flight},说明,notesWithExtras(),apps/web/src/lib/book-new.ts,227,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2237353c,写死,线下代理,文字,offline,apps/web/src/lib/channel-display.ts,26,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25109934,写死,自营,文字,own,apps/web/src/lib/channel-display.ts,26,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5de74acc,写死,API 分销商,文字,api,apps/web/src/lib/channel-display.ts,26,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.deb7236d,写死,OTA（连接器）,文字,ota,apps/web/src/lib/channel-display.ts,26,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.44104b21,写死,自己的官网、App，直接调用销售端接口,文字,own,apps/web/src/lib/channel-display.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.209e14e6,写死,旅行社、企业差旅平台，按我们的销售端接口对接,文字,api,apps/web/src/lib/channel-display.ts,29,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6b87f986,写死,Klook、Trip.com 等，由我们开发连接器适配对方的规范,文字,ota,apps/web/src/lib/channel-display.ts,30,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8cfc3bbf,写死,实体旅行社、酒店前台，在后台手工下单,文字,offline,apps/web/src/lib/channel-display.ts,31,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.fbd0624f,写死,测试,名称,label,apps/web/src/lib/channel-display.ts,35 413,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9fc49eca,写死,启用,名称,label,apps/web/src/lib/channel-display.ts,36 413,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7678ed5d,写死,暂停,名称,label,apps/web/src/lib/channel-display.ts,37 413,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0c6c1efd,写死,名单里的不卖,文字,deny,apps/web/src/lib/channel-display.ts,40,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d24b37da,写死,只卖名单里的,文字,allow,apps/web/src/lib/channel-display.ts,40,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e52987b9,写死,全部供应商,文字,all,apps/web/src/lib/channel-display.ts,40,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.dffac038,写死,改定价参数,文字,channel.pricing,apps/web/src/lib/channel-display.ts,44,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d1de40a3,写死,暂停渠道,文字,channel.pause,apps/web/src/lib/channel-display.ts,45,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.90bf47bb,写死,新增加价规则,文字,markup_rule.create,apps/web/src/lib/channel-display.ts,46,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3c70be11,写死,修改加价规则,文字,markup_rule.update,apps/web/src/lib/channel-display.ts,47,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9e770733,写死,删除加价规则,文字,markup_rule.delete,apps/web/src/lib/channel-display.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2c042c3c,写死,锁定汇率,文字,fx_lock.create,apps/web/src/lib/channel-display.ts,49,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0148cdfa,写死,解除汇率锁定,文字,fx_lock.release,apps/web/src/lib/channel-display.ts,50,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ab66253f,写死,暂停供应商,文字,tenant.suspend,apps/web/src/lib/channel-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cfbb0caa,写死,清退供应商,文字,tenant.terminate,apps/web/src/lib/channel-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a86a3a15,写死,供应商合同新版本,文字,tenant.contract,apps/web/src/lib/channel-display.ts,53,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.379f7e2a,写死,供应商资料修改（名称、法定名称、登记号）,文字,tenant.profile_change,apps/web/src/lib/channel-display.ts,54,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d8c400f1,写死,修改平台取消政策,文字,cancellation_policy.update,apps/web/src/lib/channel-display.ts,55,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.512f87b6,写死,代取消（多退给客人）,文字,order.cancel_refund,apps/web/src/lib/channel-display.ts,56,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2b3aa226,写死,代供应商回传「已接到客人」,文字,order.proxy_pick_up,apps/web/src/lib/channel-display.ts,57,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9f778eef,写死,代供应商回传「已完成」,文字,order.proxy_complete,apps/web/src/lib/channel-display.ts,58,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.910df256,写死,把官网订单链接发到新邮箱,文字,order.view_link_email,apps/web/src/lib/channel-display.ts,59,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.92b48618,写死,代客人改乘客邮箱,文字,order.passenger_email,apps/web/src/lib/channel-display.ts,60,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0a46c1b6,写死,救援改派：人工指定供应商,文字,rescue.manual_assign,apps/web/src/lib/channel-display.ts,61,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.79fc01a8,写死,修改客人赔付表,文字,compensation_table.update,apps/web/src/lib/channel-display.ts,62,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d6911c33,写死,工单判定（赔付达到复核阈值）,文字,ticket.decision,apps/web/src/lib/channel-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5cce160b,写死,修改角色,文字,platform_role.update,apps/web/src/lib/channel-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c909b685,写死,重置两步验证,文字,staff.mfa_reset,apps/web/src/lib/channel-display.ts,65,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7c693b93,写死,付款给供应商,文字,statement.payout,apps/web/src/lib/channel-display.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f6e312bf,写死,启用供应商收款账户,文字,payout_account.activate,apps/web/src/lib/channel-display.ts,68,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9e3744ca,写死,生成银行转账文件,文字,bank_file.generate,apps/web/src/lib/channel-display.ts,69,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bdaf304d,写死,待审核,名称,label,apps/web/src/lib/channel-display.ts,83,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5854f502,写死,已批准,名称,label,apps/web/src/lib/channel-display.ts,84,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.47bced17,写死,已驳回,名称,label,apps/web/src/lib/channel-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8ff480cf,写死,已撤回,名称,label,apps/web/src/lib/channel-display.ts,86,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.716885b2,写死,供应商 × 城市 × 品类 × 车型组,文字,1,apps/web/src/lib/channel-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.dd201f6c,写死,供应商,文字,2,apps/web/src/lib/channel-display.ts,91 292 303 357,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e73f8a0f,写死,城市 × 品类 × 车型组,文字,3,apps/web/src/lib/channel-display.ts,92,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bf7e748a,写死,城市 × 品类,文字,4,apps/web/src/lib/channel-display.ts,93,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5020e82e,写死,全渠道（促销期）,文字,5,apps/web/src/lib/channel-display.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1b9981bb,写死,（供应商）,文字,parts,apps/web/src/lib/channel-display.ts,111,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.acd5ef84,写死,（城市）,文字,parts,apps/web/src/lib/channel-display.ts,111,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f5921fb0,写死,（车型组）,文字,parts,apps/web/src/lib/channel-display.ts,111,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c564bf43,写死,全渠道,文字,ruleScopeText(),apps/web/src/lib/channel-display.ts,112,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.59707033,写死,不限,文字,ruleDatesText(),apps/web/src/lib/channel-display.ts,116 118 190 402,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d934b5e4,写死,{…} 至 {…},文字,ruleDatesText(),apps/web/src/lib/channel-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1e387913,写死,默认加价比例,名称,label,apps/web/src/lib/channel-display.ts,135 406,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.be2f228c,写死,加价下限,名称,label,apps/web/src/lib/channel-display.ts,136 407,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3686ff08,写死,价格带 δ,名称,label,apps/web/src/lib/channel-display.ts,137 408,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.40e41926,写死,最低毛利,名称,label,apps/web/src/lib/channel-display.ts,138 409,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d1311928,写死,不设,文字,value,apps/web/src/lib/channel-display.ts,138 396,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2f00ee7b,写死,不取整（四舍五入到最小单位）,文字,value,apps/web/src/lib/channel-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4bc00b24,写死,向上取整到 {…},文字,pricingLines(),apps/web/src/lib/channel-display.ts,139 400,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.beb0cb57,写死,对外价取整,名称,label,apps/web/src/lib/channel-display.ts,139 410,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.009b3d4c,写死,试运营,文字,trial,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0765e309,写死,申请中,文字,applying,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0bc5c8d2,写死,审核中,文字,reviewing,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.79f5e1f8,写死,已暂停,文字,suspended,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.96a8e6d1,写死,已签约,文字,signed,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9b8c7574,写死,已清退,文字,terminated,apps/web/src/lib/channel-display.ts,143 149,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f9f8b992,写死,正式,文字,active,apps/web/src/lib/channel-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25565d71,写死,状态,名称,label,apps/web/src/lib/channel-display.ts,148 149 360 413,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8481ca98,写死,已暂停（人工暂停）,文字,after,apps/web/src/lib/channel-display.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1780cd07,写死,版本,名称,label,apps/web/src/lib/channel-display.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b8caa837,写死,（还没有合同）,文字,before,apps/web/src/lib/channel-display.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cc29c798,写死,第 {…} 版,文字,before,apps/web/src/lib/channel-display.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3b66c91d,写死,生效日期,名称,label,apps/web/src/lib/channel-display.ts,153,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.664a89c5,写死,结算币种,名称,label,apps/web/src/lib/channel-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3bab9076,写死,月结，次月 20 日付款,文字,before,apps/web/src/lib/channel-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b0a56060,写死,结算周期,名称,label,apps/web/src/lib/channel-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.eff87594,写死,未锁定（中央汇率 {…}）,文字,notLocked,apps/web/src/lib/channel-display.ts,173,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.58858220,写死,锁定值,名称,label,apps/web/src/lib/channel-display.ts,176 181,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5971d917,写死,解除，恢复用中央汇率（发起时 {…}）,文字,after,apps/web/src/lib/channel-display.ts,176,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bbd7cb22,写死,到期时间,名称,label,apps/web/src/lib/channel-display.ts,177 182,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.09686f75,写死,和发起时中央汇率的偏离,名称,label,apps/web/src/lib/channel-display.ts,183,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.822cb3a7,写死,{length} 个,文字,scope(),apps/web/src/lib/channel-display.ts,190,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bf8a15b7,写死,一个都不看,文字,scope(),apps/web/src/lib/channel-display.ts,190,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4c7968ef,写死,名字,名称,label,apps/web/src/lib/channel-display.ts,193,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0adc62ea,写死,说明,名称,label,apps/web/src/lib/channel-display.ts,194,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.93c34514,写死,（没有勾选）,文字,list(),apps/web/src/lib/channel-display.ts,195,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cffd1e31,写死,权限,名称,label,apps/web/src/lib/channel-display.ts,195,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bac43370,写死,数据范围：城市,名称,label,apps/web/src/lib/channel-display.ts,196,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8456297d,写死,数据范围：渠道,名称,label,apps/web/src/lib/channel-display.ts,197,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25601b83,写死,IP 白名单,名称,label,apps/web/src/lib/channel-display.ts,198,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.29a78970,写死,不限制,文字,roleChanges(),apps/web/src/lib/channel-display.ts,198,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.59411f0e,写死,（免收取消费）,文字,after,apps/web/src/lib/channel-display.ts,232,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f5a679e7,写死,取消原因,名称,label,apps/web/src/lib/channel-display.ts,232,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.30db7528,写死,{…}（按取消政策）,文字,before,apps/web/src/lib/channel-display.ts,233,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ea9beac4,写死,退给客人,名称,label,apps/web/src/lib/channel-display.ts,233,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0e08df62,写死,订单状态,名称,label,apps/web/src/lib/channel-display.ts,241 271,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c82a4e66,写死,服务中,文字,after,apps/web/src/lib/channel-display.ts,241 271,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.faffb46f,写死,司机已到达,文字,before,apps/web/src/lib/channel-display.ts,241,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9f095acc,写死,发生时间（当地）,名称,label,apps/web/src/lib/channel-display.ts,242 272,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9400ae52,写死,订单,名称,label,apps/web/src/lib/channel-display.ts,251 261 282,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.008769b1,写死,收件邮箱,名称,label,apps/web/src/lib/channel-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a8dfb160,写死,{…}（下单邮箱）,文字,before,apps/web/src/lib/channel-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.faaa871f,写死,没有下单邮箱,文字,before,apps/web/src/lib/channel-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c32b6f67,写死,核实方式,名称,label,apps/web/src/lib/channel-display.ts,253 263,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.67aa44f6,写死,没有邮箱,文字,before,apps/web/src/lib/channel-display.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6d949a1f,写死,乘客邮箱,名称,label,apps/web/src/lib/channel-display.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8241dd39,写死,已完成,文字,after,apps/web/src/lib/channel-display.ts,271,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6004ae35,写死,进供应商账单的结算价,名称,label,apps/web/src/lib/channel-display.ts,273,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5f46a295,写死,实际时长和里程,名称,label,apps/web/src/lib/channel-display.ts,274,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ca58d796,写死,{…} 分钟、{…} 公里,文字,after,apps/web/src/lib/channel-display.ts,274,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2f92b8a9,写死,救援供应商,名称,label,apps/web/src/lib/channel-display.ts,283,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d20fef52,写死,候选都不接,文字,before,apps/web/src/lib/channel-display.ts,283,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.540f9e82,写死,结算价,名称,label,apps/web/src/lib/channel-display.ts,284,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4941be52,写死,账单,名称,label,apps/web/src/lib/channel-display.ts,293,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.96467213,写死,合计,名称,label,apps/web/src/lib/channel-display.ts,294 321,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.68de358d,写死,应付日,名称,label,apps/web/src/lib/channel-display.ts,295,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9495f265,写死,币种,名称,label,apps/web/src/lib/channel-display.ts,304,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cf10e3f6,写死,收款人,名称,label,apps/web/src/lib/channel-display.ts,305,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.351dd187,写死,收款人地址,名称,label,apps/web/src/lib/channel-display.ts,306,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5db081eb,写死,银行,名称,label,apps/web/src/lib/channel-display.ts,307,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.fe6c58cb,写死,银行地址,名称,label,apps/web/src/lib/channel-display.ts,308,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.eb48bd39,写死,账号,名称,label,apps/web/src/lib/channel-display.ts,310,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f4c802f0,写死,付款日,名称,label,apps/web/src/lib/channel-display.ts,320,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c4842254,写死,{currency} {…}（{length} 笔）,文字,after,apps/web/src/lib/channel-display.ts,321,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e69284c8,写死,手续费,名称,label,apps/web/src/lib/channel-display.ts,322,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0f2562b9,写死,付款：{…},名称,label,apps/web/src/lib/channel-display.ts,324,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.39156643,写死, · 账户最近变更，请核实,文字,after,apps/web/src/lib/channel-display.ts,326,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8b051920,写死,排除：{…},名称,label,apps/web/src/lib/channel-display.ts,328,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5d166eae,写死,{…}（赔对外价）,名称,label,apps/web/src/lib/channel-display.ts,340,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.04df7d0a,写死,对外价的 {…},文字,times(),apps/web/src/lib/channel-display.ts,342,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d58fa8ca,写死,每笔至少等值,名称,label,apps/web/src/lib/channel-display.ts,343,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.10613d38,写死,替代交通报销上限,名称,label,apps/web/src/lib/channel-display.ts,344,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7498cb69,写死,判定要复核的阈值（赔客人达到）,名称,label,apps/web/src/lib/channel-display.ts,345,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a70b2400,写死,成立,文字,upheld,apps/web/src/lib/channel-display.ts,349,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a7de6ca4,写死,通过,文字,approved,apps/web/src/lib/channel-display.ts,349,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b8f8a537,写死,不成立 / 驳回,文字,rejected,apps/web/src/lib/channel-display.ts,349,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cfe74088,写死,已处理,文字,resolved,apps/web/src/lib/channel-display.ts,349,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.99493d16,写死,平台,文字,liable,apps/web/src/lib/channel-display.ts,357,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f97d0a2b,写死,工单,名称,label,apps/web/src/lib/channel-display.ts,359,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.915dfca2,写死,已判定,文字,after,apps/web/src/lib/channel-display.ts,360,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.24dcf164,写死,结论,名称,label,apps/web/src/lib/channel-display.ts,361,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c8e6b2ae,写死,情形 · 责任方,名称,label,apps/web/src/lib/channel-display.ts,362,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b4d3c13d,写死,赔客人,名称,label,apps/web/src/lib/channel-display.ts,363,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1ca24d4c,写死,其中退回原卡,名称,label,apps/web/src/lib/channel-display.ts,364,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ce34662f,写死,其中财务另付,名称,label,apps/web/src/lib/channel-display.ts,365,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.55737ed1,写死,（空）,文字,text(),apps/web/src/lib/channel-display.ts,372,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8d7dbeee,写死,两步验证,名称,label,apps/web/src/lib/channel-display.ts,387,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a686fb30,写死,已绑定,文字,before,apps/web/src/lib/channel-display.ts,387,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bd38175f,写死,清掉（下次登录重新绑定）,文字,after,apps/web/src/lib/channel-display.ts,387,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e55b9a06,写死,不取整,文字,rounding(),apps/web/src/lib/channel-display.ts,400,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.441fd601,写死,加价比例,名称,label,apps/web/src/lib/channel-display.ts,415,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b00e5304,写死,开始日期,名称,label,apps/web/src/lib/channel-display.ts,416,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4ca3f3a3,写死,结束日期,名称,label,apps/web/src/lib/channel-display.ts,417,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.46ac8cba,写死,备注,名称,label,apps/web/src/lib/channel-display.ts,418,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.927bdf62,写死,（删除）,文字,after,apps/web/src/lib/channel-display.ts,421,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ba4cf1fe,写死,全部品类,文字,categoriesText(),apps/web/src/lib/channel-display.ts,426,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.72a35632,写死,第 {level} 级 · {…} = {…}（用车日期 {…}）,文字,belowFloorRuleLines(),apps/web/src/lib/channel-display.ts,450,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
-前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c29f2f1a,写死,有一条规则这里还没有显示（可能刚被改过），刷新页面后再看,文字,belowFloorRuleLines(),apps/web/src/lib/channel-display.ts,450,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2237353c,写死,线下代理,文字,offline,apps/web/src/lib/channel-display.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25109934,写死,自营,文字,own,apps/web/src/lib/channel-display.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5de74acc,写死,API 分销商,文字,api,apps/web/src/lib/channel-display.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.deb7236d,写死,OTA（连接器）,文字,ota,apps/web/src/lib/channel-display.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.44104b21,写死,自己的官网、App，直接调用销售端接口,文字,own,apps/web/src/lib/channel-display.ts,30,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.209e14e6,写死,旅行社、企业差旅平台，按我们的销售端接口对接,文字,api,apps/web/src/lib/channel-display.ts,31,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6b87f986,写死,Klook、Trip.com 等，由我们开发连接器适配对方的规范,文字,ota,apps/web/src/lib/channel-display.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8cfc3bbf,写死,实体旅行社、酒店前台，在后台手工下单,文字,offline,apps/web/src/lib/channel-display.ts,33,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.fbd0624f,写死,测试,名称,label,apps/web/src/lib/channel-display.ts,37 418,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9fc49eca,写死,启用,名称,label,apps/web/src/lib/channel-display.ts,38 418,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7678ed5d,写死,暂停,名称,label,apps/web/src/lib/channel-display.ts,39 418,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0c6c1efd,写死,名单里的不卖,文字,deny,apps/web/src/lib/channel-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d24b37da,写死,只卖名单里的,文字,allow,apps/web/src/lib/channel-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e52987b9,写死,全部供应商,文字,all,apps/web/src/lib/channel-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.dffac038,写死,改定价参数,文字,channel.pricing,apps/web/src/lib/channel-display.ts,46,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d1de40a3,写死,暂停渠道,文字,channel.pause,apps/web/src/lib/channel-display.ts,47,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.90bf47bb,写死,新增加价规则,文字,markup_rule.create,apps/web/src/lib/channel-display.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3c70be11,写死,修改加价规则,文字,markup_rule.update,apps/web/src/lib/channel-display.ts,49,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9e770733,写死,删除加价规则,文字,markup_rule.delete,apps/web/src/lib/channel-display.ts,50,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2c042c3c,写死,锁定汇率,文字,fx_lock.create,apps/web/src/lib/channel-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0148cdfa,写死,解除汇率锁定,文字,fx_lock.release,apps/web/src/lib/channel-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ab66253f,写死,暂停供应商,文字,tenant.suspend,apps/web/src/lib/channel-display.ts,53,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cfbb0caa,写死,清退供应商,文字,tenant.terminate,apps/web/src/lib/channel-display.ts,54,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a86a3a15,写死,供应商合同新版本,文字,tenant.contract,apps/web/src/lib/channel-display.ts,55,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.379f7e2a,写死,供应商资料修改（名称、法定名称、登记号）,文字,tenant.profile_change,apps/web/src/lib/channel-display.ts,56,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d8c400f1,写死,修改平台取消政策,文字,cancellation_policy.update,apps/web/src/lib/channel-display.ts,57,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.512f87b6,写死,代取消（多退给客人）,文字,order.cancel_refund,apps/web/src/lib/channel-display.ts,58,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2b3aa226,写死,代供应商回传「已接到客人」,文字,order.proxy_pick_up,apps/web/src/lib/channel-display.ts,59,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9f778eef,写死,代供应商回传「已完成」,文字,order.proxy_complete,apps/web/src/lib/channel-display.ts,60,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.910df256,写死,把官网订单链接发到新邮箱,文字,order.view_link_email,apps/web/src/lib/channel-display.ts,61,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.92b48618,写死,代客人改乘客邮箱,文字,order.passenger_email,apps/web/src/lib/channel-display.ts,62,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0a46c1b6,写死,救援改派：人工指定供应商,文字,rescue.manual_assign,apps/web/src/lib/channel-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.79fc01a8,写死,修改客人赔付表,文字,compensation_table.update,apps/web/src/lib/channel-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d6911c33,写死,工单判定（赔付达到复核阈值）,文字,ticket.decision,apps/web/src/lib/channel-display.ts,65,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5cce160b,写死,修改角色,文字,platform_role.update,apps/web/src/lib/channel-display.ts,66,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c909b685,写死,重置两步验证,文字,staff.mfa_reset,apps/web/src/lib/channel-display.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7c693b93,写死,付款给供应商,文字,statement.payout,apps/web/src/lib/channel-display.ts,69,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f6e312bf,写死,启用供应商收款账户,文字,payout_account.activate,apps/web/src/lib/channel-display.ts,70,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9e3744ca,写死,生成银行转账文件,文字,bank_file.generate,apps/web/src/lib/channel-display.ts,71,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bdaf304d,写死,待审核,名称,label,apps/web/src/lib/channel-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5854f502,写死,已批准,名称,label,apps/web/src/lib/channel-display.ts,86,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.47bced17,写死,已驳回,名称,label,apps/web/src/lib/channel-display.ts,87,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8ff480cf,写死,已撤回,名称,label,apps/web/src/lib/channel-display.ts,88,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.716885b2,写死,供应商 × 城市 × 品类 × 车型组,文字,1,apps/web/src/lib/channel-display.ts,92,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.dd201f6c,写死,供应商,文字,2,apps/web/src/lib/channel-display.ts,93 294 305 361,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e73f8a0f,写死,城市 × 品类 × 车型组,文字,3,apps/web/src/lib/channel-display.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bf7e748a,写死,城市 × 品类,文字,4,apps/web/src/lib/channel-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5020e82e,写死,全渠道（促销期）,文字,5,apps/web/src/lib/channel-display.ts,96,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1b9981bb,写死,（供应商）,文字,parts,apps/web/src/lib/channel-display.ts,113,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.acd5ef84,写死,（城市）,文字,parts,apps/web/src/lib/channel-display.ts,113,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f5921fb0,写死,（车型组）,文字,parts,apps/web/src/lib/channel-display.ts,113,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c564bf43,写死,全渠道,文字,ruleScopeText(),apps/web/src/lib/channel-display.ts,114,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.59707033,写死,不限,文字,ruleDatesText(),apps/web/src/lib/channel-display.ts,118 120 192 407,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d934b5e4,写死,{…} 至 {…},文字,ruleDatesText(),apps/web/src/lib/channel-display.ts,120,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1e387913,写死,默认加价比例,名称,label,apps/web/src/lib/channel-display.ts,137 411,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.be2f228c,写死,加价下限,名称,label,apps/web/src/lib/channel-display.ts,138 412,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3686ff08,写死,价格带 δ,名称,label,apps/web/src/lib/channel-display.ts,139 413,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.40e41926,写死,最低毛利,名称,label,apps/web/src/lib/channel-display.ts,140 414,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d1311928,写死,不设,文字,value,apps/web/src/lib/channel-display.ts,140 401,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2f00ee7b,写死,不取整（四舍五入到最小单位）,文字,value,apps/web/src/lib/channel-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4bc00b24,写死,向上取整到 {…},文字,pricingLines(),apps/web/src/lib/channel-display.ts,141 405,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.beb0cb57,写死,对外价取整,名称,label,apps/web/src/lib/channel-display.ts,141 415,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.009b3d4c,写死,试运营,文字,trial,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0765e309,写死,申请中,文字,applying,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0bc5c8d2,写死,审核中,文字,reviewing,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.79f5e1f8,写死,已暂停,文字,suspended,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.96a8e6d1,写死,已签约,文字,signed,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9b8c7574,写死,已清退,文字,terminated,apps/web/src/lib/channel-display.ts,145 151,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f9f8b992,写死,正式,文字,active,apps/web/src/lib/channel-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25565d71,写死,状态,名称,label,apps/web/src/lib/channel-display.ts,150 151 364 418,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8481ca98,写死,已暂停（人工暂停）,文字,after,apps/web/src/lib/channel-display.ts,150,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1780cd07,写死,版本,名称,label,apps/web/src/lib/channel-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b8caa837,写死,（还没有合同）,文字,before,apps/web/src/lib/channel-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cc29c798,写死,第 {…} 版,文字,before,apps/web/src/lib/channel-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3b66c91d,写死,生效日期,名称,label,apps/web/src/lib/channel-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.664a89c5,写死,结算币种,名称,label,apps/web/src/lib/channel-display.ts,156,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.3bab9076,写死,月结，次月 20 日付款,文字,before,apps/web/src/lib/channel-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b0a56060,写死,结算周期,名称,label,apps/web/src/lib/channel-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.eff87594,写死,未锁定（中央汇率 {…}）,文字,notLocked,apps/web/src/lib/channel-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.58858220,写死,锁定值,名称,label,apps/web/src/lib/channel-display.ts,178 183,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5971d917,写死,解除，恢复用中央汇率（发起时 {…}）,文字,after,apps/web/src/lib/channel-display.ts,178,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bbd7cb22,写死,到期时间,名称,label,apps/web/src/lib/channel-display.ts,179 184,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.09686f75,写死,和发起时中央汇率的偏离,名称,label,apps/web/src/lib/channel-display.ts,185,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.822cb3a7,写死,{length} 个,文字,scope(),apps/web/src/lib/channel-display.ts,192,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bf8a15b7,写死,一个都不看,文字,scope(),apps/web/src/lib/channel-display.ts,192,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4c7968ef,写死,名字,名称,label,apps/web/src/lib/channel-display.ts,195,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0adc62ea,写死,说明,名称,label,apps/web/src/lib/channel-display.ts,196,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.93c34514,写死,（没有勾选）,文字,list(),apps/web/src/lib/channel-display.ts,197,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cffd1e31,写死,权限,名称,label,apps/web/src/lib/channel-display.ts,197,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bac43370,写死,数据范围：城市,名称,label,apps/web/src/lib/channel-display.ts,198,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8456297d,写死,数据范围：渠道,名称,label,apps/web/src/lib/channel-display.ts,199,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.25601b83,写死,IP 白名单,名称,label,apps/web/src/lib/channel-display.ts,200,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.29a78970,写死,不限制,文字,roleChanges(),apps/web/src/lib/channel-display.ts,200,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.59411f0e,写死,（免收取消费）,文字,after,apps/web/src/lib/channel-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f5a679e7,写死,取消原因,名称,label,apps/web/src/lib/channel-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.30db7528,写死,{…}（按取消政策）,文字,before,apps/web/src/lib/channel-display.ts,235,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ea9beac4,写死,退给客人,名称,label,apps/web/src/lib/channel-display.ts,235,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0e08df62,写死,订单状态,名称,label,apps/web/src/lib/channel-display.ts,243 273,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c82a4e66,写死,服务中,文字,after,apps/web/src/lib/channel-display.ts,243 273,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.faffb46f,写死,司机已到达,文字,before,apps/web/src/lib/channel-display.ts,243,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9f095acc,写死,发生时间（当地）,名称,label,apps/web/src/lib/channel-display.ts,244 274,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9400ae52,写死,订单,名称,label,apps/web/src/lib/channel-display.ts,253 263 284,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.008769b1,写死,收件邮箱,名称,label,apps/web/src/lib/channel-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a8dfb160,写死,{…}（下单邮箱）,文字,before,apps/web/src/lib/channel-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.faaa871f,写死,没有下单邮箱,文字,before,apps/web/src/lib/channel-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c32b6f67,写死,核实方式,名称,label,apps/web/src/lib/channel-display.ts,255 265,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.67aa44f6,写死,没有邮箱,文字,before,apps/web/src/lib/channel-display.ts,264,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6d949a1f,写死,乘客邮箱,名称,label,apps/web/src/lib/channel-display.ts,264,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8241dd39,写死,已完成,文字,after,apps/web/src/lib/channel-display.ts,273,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.6004ae35,写死,进供应商账单的结算价,名称,label,apps/web/src/lib/channel-display.ts,275,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5f46a295,写死,实际时长和里程,名称,label,apps/web/src/lib/channel-display.ts,276,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ca58d796,写死,{…} 分钟、{…} 公里,文字,after,apps/web/src/lib/channel-display.ts,276,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.2f92b8a9,写死,救援供应商,名称,label,apps/web/src/lib/channel-display.ts,285,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d20fef52,写死,候选都不接,文字,before,apps/web/src/lib/channel-display.ts,285,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.540f9e82,写死,结算价,名称,label,apps/web/src/lib/channel-display.ts,286,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4941be52,写死,账单,名称,label,apps/web/src/lib/channel-display.ts,295,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.96467213,写死,合计,名称,label,apps/web/src/lib/channel-display.ts,296 323,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.68de358d,写死,应付日,名称,label,apps/web/src/lib/channel-display.ts,297,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.9495f265,写死,币种,名称,label,apps/web/src/lib/channel-display.ts,306,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cf10e3f6,写死,收款人,名称,label,apps/web/src/lib/channel-display.ts,307,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.351dd187,写死,收款人地址,名称,label,apps/web/src/lib/channel-display.ts,308,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5db081eb,写死,银行,名称,label,apps/web/src/lib/channel-display.ts,309,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.fe6c58cb,写死,银行地址,名称,label,apps/web/src/lib/channel-display.ts,310,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.eb48bd39,写死,账号,名称,label,apps/web/src/lib/channel-display.ts,312,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f4c802f0,写死,付款日,名称,label,apps/web/src/lib/channel-display.ts,322,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c4842254,写死,{currency} {…}（{length} 笔）,文字,after,apps/web/src/lib/channel-display.ts,323,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e69284c8,写死,手续费,名称,label,apps/web/src/lib/channel-display.ts,324,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.0f2562b9,写死,付款：{…},名称,label,apps/web/src/lib/channel-display.ts,326,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.39156643,写死, · 账户最近变更，请核实,文字,after,apps/web/src/lib/channel-display.ts,328,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8b051920,写死,排除：{…},名称,label,apps/web/src/lib/channel-display.ts,330,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.5d166eae,写死,{…}（赔对外价）,名称,label,apps/web/src/lib/channel-display.ts,342,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.04df7d0a,写死,对外价的 {…},文字,times(),apps/web/src/lib/channel-display.ts,344,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.d58fa8ca,写死,每笔至少等值,名称,label,apps/web/src/lib/channel-display.ts,345,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.10613d38,写死,替代交通报销上限,名称,label,apps/web/src/lib/channel-display.ts,346,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.7498cb69,写死,判定要复核的阈值（赔客人达到）,名称,label,apps/web/src/lib/channel-display.ts,347,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a70b2400,写死,成立,文字,upheld,apps/web/src/lib/channel-display.ts,353,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a7de6ca4,写死,通过,文字,approved,apps/web/src/lib/channel-display.ts,353,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b8f8a537,写死,不成立 / 驳回,文字,rejected,apps/web/src/lib/channel-display.ts,353,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.cfe74088,写死,已处理,文字,resolved,apps/web/src/lib/channel-display.ts,353,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.99493d16,写死,平台,文字,liable,apps/web/src/lib/channel-display.ts,361,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.f97d0a2b,写死,工单,名称,label,apps/web/src/lib/channel-display.ts,363,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.915dfca2,写死,已判定,文字,after,apps/web/src/lib/channel-display.ts,364,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.24dcf164,写死,结论,名称,label,apps/web/src/lib/channel-display.ts,365,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c8e6b2ae,写死,情形 · 责任方,名称,label,apps/web/src/lib/channel-display.ts,366,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b4d3c13d,写死,赔客人,名称,label,apps/web/src/lib/channel-display.ts,367,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.1ca24d4c,写死,其中退回原卡,名称,label,apps/web/src/lib/channel-display.ts,368,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ce34662f,写死,其中财务另付,名称,label,apps/web/src/lib/channel-display.ts,369,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.55737ed1,写死,（空）,文字,text(),apps/web/src/lib/channel-display.ts,377,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.8d7dbeee,写死,两步验证,名称,label,apps/web/src/lib/channel-display.ts,392,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.a686fb30,写死,已绑定,文字,before,apps/web/src/lib/channel-display.ts,392,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.bd38175f,写死,清掉（下次登录重新绑定）,文字,after,apps/web/src/lib/channel-display.ts,392,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.e55b9a06,写死,不取整,文字,rounding(),apps/web/src/lib/channel-display.ts,405,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.441fd601,写死,加价比例,名称,label,apps/web/src/lib/channel-display.ts,420,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.b00e5304,写死,开始日期,名称,label,apps/web/src/lib/channel-display.ts,421,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.4ca3f3a3,写死,结束日期,名称,label,apps/web/src/lib/channel-display.ts,422,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.46ac8cba,写死,备注,名称,label,apps/web/src/lib/channel-display.ts,423,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.927bdf62,写死,（删除）,文字,after,apps/web/src/lib/channel-display.ts,426,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.ba4cf1fe,写死,全部品类,文字,categoriesText(),apps/web/src/lib/channel-display.ts,431,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.72a35632,写死,第 {level} 级 · {…} = {…}（用车日期 {…}）,文字,belowFloorRuleLines(),apps/web/src/lib/channel-display.ts,455,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
+前端公共组件和共用文案,渠道、加价规则、双人复核在页面上的写法（channel-display.ts）,channel-display.c29f2f1a,写死,有一条规则这里还没有显示（可能刚被改过），刷新页面后再看,文字,belowFloorRuleLines(),apps/web/src/lib/channel-display.ts,455,供应商后台 · 企业信息；供应商后台 · 公司；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 取消政策 等 18 个页面
 前端公共组件和共用文案,包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）,charter.scenario.airportStart,已走 key,{airport}接机 + {hours} 小时包车,文字,ZH,apps/web/src/lib/charter-airport-copy.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）,charter.scenario.airportEnd,已走 key,{hours} 小时包车 + {airport}送机,文字,ZH,apps/web/src/lib/charter-airport-copy.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）,book.charter.quickAirportStart,已走 key,机场接机开始,文字,ZH,apps/web/src/lib/charter-airport-copy.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
@@ -10153,6 +10149,31 @@
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.approvalDiffAfter,已走 key,清掉（按需要重新绑定）,文字,ZH,apps/web/src/lib/mfa-texts.ts,93,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enrollmentRequiredError,已走 key,这个操作要先开启两步验证：请先在「账号安全」里绑定验证器，再回来操作。,提示,ZH,apps/web/src/lib/mfa-texts.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.requiredByTenantError,已走 key,你们已经填了收款账户，所有账号都必须开启两步验证，不能关闭。,提示,ZH,apps/web/src/lib/mfa-texts.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldLabel,已走 key,司机未到固定补偿（美元）,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,8,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldHint,已走 key,另付给客人；客人付别的币种时按判定那一刻的汇率换算、向上取整。0 = 不付，最多 {max},说明,ZH,apps/web/src/lib/no-show-compensation-texts.ts,9,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldError,已走 key,填 0 到 {max} 之间的美元金额，最多两位小数,提示,ZH,apps/web/src/lib/no-show-compensation-texts.ts,10,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableDetailLabel,已走 key,司机未到固定补偿,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,11,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableDetailValue,已走 key,{usd}（另付给客人；客人付别的币种时按判定那一刻的汇率换算、向上取整）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,12,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableDetailNone,已走 key,不付（US$0.00）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,13,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableCustomerNoShow,已走 key,全额退款 + 固定补偿 {usd} + 凭票报销替代交通（上限对外价的 {cap}）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,14,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableTenantNoShow,已走 key,结算价 × 100%（违约金）+ 固定补偿（{usd} 按订单报价时的汇率换成结算币种）+ 客人的替代交通报销,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,15,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.fixedLabel,已走 key,司机未到固定补偿,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,18,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.fixedValueFx,已走 key,{usd} → {amount}（汇率 1 USD = {rate} {to}，汇率时间 {asOf}，向上取整）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,19,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.fixedValueUsd,已走 key,{amount}（客人付美元，不用换算）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,20,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.customerTotalLabel,已走 key,客人一共拿到,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,21,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.customerTotalValue,已走 key,{amount}（赔客人合计 + 固定补偿 + 替代交通报销）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,22,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tenantShareValue,已走 key,{total}（结算价 × 同一比例 {ratio}{difference}{fixed}{reimbursement}）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,23,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tenantFixedPart,已走 key, + 固定补偿 {amount},文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,24,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.reimbursementLabel,已走 key,客人凭票申请报销的替代交通（{currency}，选填）,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,25,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.reimbursementHint,已走 key,要有客人上传的交通费凭证，没有凭证不填或填 0。上限是对外价的 1.5 倍，超出的不给；退不回卡上，由财务另付,说明,ZH,apps/web/src/lib/no-show-compensation-texts.ts,26,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.reimbursementError,已走 key,报销金额写成数字（{currency}），没有凭证不填或填 0,提示,ZH,apps/web/src/lib/no-show-compensation-texts.ts,27,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.receiptRequired,已走 key,客人还没有上传交通费凭证，不能批交通费；可以把交通费填 0，只赔全额退款和固定补偿。,提示,ZH,apps/web/src/lib/no-show-compensation-texts.ts,28,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.fixedFxUnavailable,已走 key,汇率中心最近 48 小时没有美元对客人支付币种（{currency}）的汇率，算不出司机未到的固定补偿。请先到汇率页处理，再试算、判定。,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,29,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.approvalTableFixed,已走 key,司机未到固定补偿,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.approvalDecisionFixed,已走 key,其中司机未到固定补偿,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,33,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.compensationBasis,已走 key,{head}：结算价 {settlement} × {percent}%{difference}{fixed},文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,36,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.basisFixedPart,已走 key, + 司机未到固定补偿 {amount},文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,37,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.basisFixedOnly,已走 key,{head}：司机未到固定补偿 {amount}（结算价 × 100% 的违约金已按救援记过，这里不再记）,文字,ZH,apps/web/src/lib/no-show-compensation-texts.ts,38,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.505f256b,写死,？没有核对记录,文字,unknown,apps/web/src/lib/no-show-evidence.ts,32,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6e02be68,写死,✗ 不满足,提示,failed,apps/web/src/lib/no-show-evidence.ts,32,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.97ac5fe0,写死,✓ 满足,文字,ok,apps/web/src/lib/no-show-evidence.ts,32,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
@@ -10307,59 +10328,59 @@
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.b3df0780,写死,未超出套餐时长,文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,235,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.e09552b8,写死,预计用时（含缓冲）{…}，,文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,235,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.fadf9511,写死,超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…},文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,236,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.28020208,写死,已超时,名称,label,apps/web/src/lib/order-center-display.ts,105,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b903fc32,写死,人工处理完,文字,resolved,apps/web/src/lib/order-center-display.ts,107,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c57c361c,写死,条件已解除（系统关闭）,文字,cleared,apps/web/src/lib/order-center-display.ts,107,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.69a03116,写死,取消后才付到钱,按钮,paid_after_cancel,apps/web/src/lib/order-center-display.ts,109,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6c6642a6,写死,退款失败,提示,refund_failed,apps/web/src/lib/order-center-display.ts,109,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.a495df15,写死,客人拒付,文字,chargeback,apps/web/src/lib/order-center-display.ts,109,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f2c70f03,写死,事后加收扣款失败,提示,charge_failed,apps/web/src/lib/order-center-display.ts,109,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f07a42c,写死,工单赔付,文字,compensation,apps/web/src/lib/order-center-display.ts,110,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.680910d1,写死,取消,文字,cancellation,apps/web/src/lib/order-center-display.ts,110,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f9a72806,写死,改期退差价,文字,change,apps/web/src/lib/order-center-display.ts,110,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.0b5d3512,写死,改期补差价,文字,change,apps/web/src/lib/order-center-display.ts,111,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9ada6773,写死,事后加收,文字,extra_charge,apps/web/src/lib/order-center-display.ts,111,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e4de012a,写死,下单付款,文字,order,apps/web/src/lib/order-center-display.ts,111,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e65cb1e,写死,派车截止,文字,add(),apps/web/src/lib/order-center-display.ts,124,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e199186,写死,司机应到,文字,add(),apps/web/src/lib/order-center-display.ts,127,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4f3f725c,写死,客人报告司机没到,文字,add(),apps/web/src/lib/order-center-display.ts,128,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.819859e2,写死,用车时间,文字,add(),apps/web/src/lib/order-center-display.ts,132 156,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c42a8dbd,写死,推送的事件,文字,add(),apps/web/src/lib/order-center-display.ts,135,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.af61ca4a,写死,最后一次失败,文字,add(),apps/web/src/lib/order-center-display.ts,136,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1f342135,写死,对方的应答,文字,add(),apps/web/src/lib/order-center-display.ts,137,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.337c1aa2,写死,供应商提交 no-show,文字,add(),apps/web/src/lib/order-center-display.ts,140,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f717b8cd,写死,加收类型,文字,add(),apps/web/src/lib/order-center-display.ts,143,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.75a3f85c,写死,转人工的原因,文字,add(),apps/web/src/lib/order-center-display.ts,144,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5afcdc28,写死,客人异议期到,文字,add(),apps/web/src/lib/order-center-display.ts,145,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.53d91f88,写死,原因,文字,add(),apps/web/src/lib/order-center-display.ts,148,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f42e20c7,写死,退款用途,文字,add(),apps/web/src/lib/order-center-display.ts,149,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d2510542,写死,收款,文字,add(),apps/web/src/lib/order-center-display.ts,150,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.07ba1505,写死,金额,文字,add(),apps/web/src/lib/order-center-display.ts,151,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5dfd81ff,写死,已退,文字,add(),apps/web/src/lib/order-center-display.ts,152,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e0c813d5,写死,救援情形,文字,add(),apps/web/src/lib/order-center-display.ts,155,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e288667b,写死,你,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,165 237,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d7ffc32a,写死,（已停用的同事）,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,166,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.7017a51f,写死,供应商,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,173 197 199 224,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.76419952,写死,租户,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,173,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f8e8a53,写死,等供应商回复,名称,label,apps/web/src/lib/order-center-display.ts,178,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1c34b49a,写死,系统,文字,system,apps/web/src/lib/order-center-display.ts,197 230,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.206698be,写死,渠道,文字,channel,apps/web/src/lib/order-center-display.ts,197 226,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.8b8db200,写死,客人,文字,guest,apps/web/src/lib/order-center-display.ts,197 228,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.990d7f03,写死,客服,文字,platform,apps/web/src/lib/order-center-display.ts,197,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.571c561c,写死,平台,文字,platform,apps/web/src/lib/order-center-display.ts,199 222,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5fc5152a,写死,驳回（按未履约处理）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,204,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.faaaf88b,写死,通过（客人未出现）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,204,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b1fd3f52,写死,成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,205,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.bc304548,写死,不成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,206,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.582c00dc,写死,已处理,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,207,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e7736389,写死,通过,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,208,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.3e7bba26,写死,待财务另付,文字,pending,apps/web/src/lib/order-center-display.ts,216,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.753e6fcd,写死,不用另付,文字,none,apps/web/src/lib/order-center-display.ts,216,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f4a00c8b,写死,已另付,文字,paid,apps/web/src/lib/order-center-display.ts,216,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2da2b5d0,写死,平台员工,文字,authorText(),apps/web/src/lib/order-center-display.ts,222,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9f49836f,写死,你们,文字,authorText(),apps/web/src/lib/order-center-display.ts,224,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b04fb95e,写死,（同事）,名称,colleagueName(),apps/web/src/lib/order-center-display.ts,238,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6d50e5ad,写死,（已超时）,文字,dueText(),apps/web/src/lib/order-center-display.ts,244,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 首页 等 15 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.28020208,写死,已超时,名称,label,apps/web/src/lib/order-center-display.ts,135,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b903fc32,写死,人工处理完,文字,resolved,apps/web/src/lib/order-center-display.ts,137,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c57c361c,写死,条件已解除（系统关闭）,文字,cleared,apps/web/src/lib/order-center-display.ts,137,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.69a03116,写死,取消后才付到钱,按钮,paid_after_cancel,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6c6642a6,写死,退款失败,提示,refund_failed,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.a495df15,写死,客人拒付,文字,chargeback,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f2c70f03,写死,事后加收扣款失败,提示,charge_failed,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f07a42c,写死,工单赔付,文字,compensation,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.680910d1,写死,取消,文字,cancellation,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f9a72806,写死,改期退差价,文字,change,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.0b5d3512,写死,改期补差价,文字,change,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9ada6773,写死,事后加收,文字,extra_charge,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e4de012a,写死,下单付款,文字,order,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e65cb1e,写死,派车截止,文字,add(),apps/web/src/lib/order-center-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e199186,写死,司机应到,文字,add(),apps/web/src/lib/order-center-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4f3f725c,写死,客人报告司机没到,文字,add(),apps/web/src/lib/order-center-display.ts,158,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.819859e2,写死,用车时间,文字,add(),apps/web/src/lib/order-center-display.ts,162 186,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c42a8dbd,写死,推送的事件,文字,add(),apps/web/src/lib/order-center-display.ts,165,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.af61ca4a,写死,最后一次失败,文字,add(),apps/web/src/lib/order-center-display.ts,166,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1f342135,写死,对方的应答,文字,add(),apps/web/src/lib/order-center-display.ts,167,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.337c1aa2,写死,供应商提交 no-show,文字,add(),apps/web/src/lib/order-center-display.ts,170,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f717b8cd,写死,加收类型,文字,add(),apps/web/src/lib/order-center-display.ts,173,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.75a3f85c,写死,转人工的原因,文字,add(),apps/web/src/lib/order-center-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5afcdc28,写死,客人异议期到,文字,add(),apps/web/src/lib/order-center-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.53d91f88,写死,原因,文字,add(),apps/web/src/lib/order-center-display.ts,178,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f42e20c7,写死,退款用途,文字,add(),apps/web/src/lib/order-center-display.ts,179,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d2510542,写死,收款,文字,add(),apps/web/src/lib/order-center-display.ts,180,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.07ba1505,写死,金额,文字,add(),apps/web/src/lib/order-center-display.ts,181,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5dfd81ff,写死,已退,文字,add(),apps/web/src/lib/order-center-display.ts,182,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e0c813d5,写死,救援情形,文字,add(),apps/web/src/lib/order-center-display.ts,185,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e288667b,写死,你,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,195 267,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d7ffc32a,写死,（已停用的同事）,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,196,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.7017a51f,写死,供应商,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,203 227 229 254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.76419952,写死,租户,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,203,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f8e8a53,写死,等供应商回复,名称,label,apps/web/src/lib/order-center-display.ts,208,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1c34b49a,写死,系统,文字,system,apps/web/src/lib/order-center-display.ts,227 260,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.206698be,写死,渠道,文字,channel,apps/web/src/lib/order-center-display.ts,227 256,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.8b8db200,写死,客人,文字,guest,apps/web/src/lib/order-center-display.ts,227 258,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.990d7f03,写死,客服,文字,platform,apps/web/src/lib/order-center-display.ts,227,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.571c561c,写死,平台,文字,platform,apps/web/src/lib/order-center-display.ts,229 252,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5fc5152a,写死,驳回（按未履约处理）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.faaaf88b,写死,通过（客人未出现）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b1fd3f52,写死,成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,235,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.bc304548,写死,不成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,236,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.582c00dc,写死,已处理,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,237,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e7736389,写死,通过,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,238,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.3e7bba26,写死,待财务另付,文字,pending,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.753e6fcd,写死,不用另付,文字,none,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f4a00c8b,写死,已另付,文字,paid,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2da2b5d0,写死,平台员工,文字,authorText(),apps/web/src/lib/order-center-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9f49836f,写死,你们,文字,authorText(),apps/web/src/lib/order-center-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b04fb95e,写死,（同事）,名称,colleagueName(),apps/web/src/lib/order-center-display.ts,268,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6d50e5ad,写死,（已超时）,文字,dueText(),apps/web/src/lib/order-center-display.ts,274,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.pending_payment,已走 key,待付款,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.confirmed,已走 key,已确认,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.assigned,已走 key,已派车,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
@@ -10792,38 +10813,37 @@
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.82aa5a8b,写死,这条申请已经有结论了。请刷新页面。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,57,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.d3932321,写死,已清退，不能再修改。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,59,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.3d2d3e76,写死,你没有权限做这个操作。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,61,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.12436dcb,写死,原结算价的 30%（用车前 2–24 小时）,文字,partial,apps/web/src/lib/rescue-display.ts,63,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.aafc70c9,写死,原结算价的 100%,文字,full,apps/web/src/lib/rescue-display.ts,63,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e8d00203,写死,0（用车前 24 小时以上）,文字,none,apps/web/src/lib/rescue-display.ts,63,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.854d27a3,写死,{…}：原结算价 {…} × {…}%,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,73,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e17f04cc,写死,工单 {ticket_no},文字,ticket,apps/web/src/lib/rescue-display.ts,75,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2d6f2756,写死,{…}：结算价 {…} × {…}%{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,78,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.65dd2b87,写死, + 车型差价 {…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,78,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.08baf9f8,写死,（按订单报价时的汇率换成结算币种）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,80,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.d8a994c4,写死,{…}：客人凭票报销的替代交通，全部由供应商承担{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,80,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.06a9faa2,写死,原结算价 {…},文字,subtrahend,apps/web/src/lib/rescue-display.ts,84,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.3d653cb7,写死,救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}）,文字,subtrahend,apps/web/src/lib/rescue-display.ts,84,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.0735c95f,写死,救援结算价{…} {…} − {subtrahend}{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.4e512230,写死,（按两边报价时的汇率换算）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e188d4a3,写死,，为负记 0,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.33828273,写死,找不到下单时的报价,文字,QUOTE_NOT_FOUND,apps/web/src/lib/rescue-display.ts,90,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.74ceb28e,写死,原订单的商品已经不在了,文字,PRODUCT_NOT_FOUND,apps/web/src/lib/rescue-display.ts,91,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.6cd78b59,写死,原商品的结算币种变了,文字,CURRENCY_CHANGED,apps/web/src/lib/rescue-display.ts,92,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.234e3bae,写死,原商品按现在的规则报不出这个车型,文字,NOT_AVAILABLE,apps/web/src/lib/rescue-display.ts,93,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.af394755,写死,重算时出错,提示,ERROR,apps/web/src/lib/rescue-display.ts,94,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.835f1a3e,写死,原商品按现在的规则报不出（{reason}）,文字,baseFallbackText(),apps/web/src/lib/rescue-display.ts,98,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8b589246,写死,按原结算价 {…},文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,109,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8a9153b8,写死,订单上的加价合计 {…}，按现在的规则重算 {…},文字,totals,apps/web/src/lib/rescue-display.ts,110,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.32c5b925,写死,{…}，就是原结算价（加价重算失败：{…}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,111,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e296ba6f,写死,{…}，就是原结算价（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,113,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.574da017,写死,{…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,114,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.a90feff2,写死,已过期,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,134,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2c998ddd,写死,还剩 {…} 秒,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,136,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2ff3af19,写死,还剩 {minutes} 分钟,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,136,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.31d4137c,写死,供应商来电说接不了：写清楚是谁、什么时候说的、什么原因,文字,tenant_declared,apps/web/src/lib/rescue-display.ts,141,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.f633e4bf,写死,用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起）,文字,dispatch_overdue,apps/web/src/lib/rescue-display.ts,142,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.db778ff2,写死,到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次,文字,driver_no_show,apps/web/src/lib/rescue-display.ts,143,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.30e90267,写死,供应商在暂停中、这是它的未来订单,文字,tenant_suspended,apps/web/src/lib/rescue-display.ts,144,供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 订单（列表、详情）；供应商后台 · 账单 等 17 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.12436dcb,写死,原结算价的 30%（用车前 2–24 小时）,文字,partial,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.aafc70c9,写死,原结算价的 100%,文字,full,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e8d00203,写死,0（用车前 24 小时以上）,文字,none,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.854d27a3,写死,{…}：原结算价 {…} × {…}%,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,74,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e17f04cc,写死,工单 {ticket_no},文字,ticket,apps/web/src/lib/rescue-display.ts,76,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.65dd2b87,写死, + 车型差价 {…},文字,difference,apps/web/src/lib/rescue-display.ts,83,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.08baf9f8,写死,（按订单报价时的汇率换成结算币种）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.d8a994c4,写死,{…}：客人凭票报销的替代交通，全部由供应商承担{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.06a9faa2,写死,原结算价 {…},文字,subtrahend,apps/web/src/lib/rescue-display.ts,89,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.3d653cb7,写死,救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}）,文字,subtrahend,apps/web/src/lib/rescue-display.ts,89,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.0735c95f,写死,救援结算价{…} {…} − {subtrahend}{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.4e512230,写死,（按两边报价时的汇率换算）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e188d4a3,写死,，为负记 0,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.33828273,写死,找不到下单时的报价,文字,QUOTE_NOT_FOUND,apps/web/src/lib/rescue-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.74ceb28e,写死,原订单的商品已经不在了,文字,PRODUCT_NOT_FOUND,apps/web/src/lib/rescue-display.ts,96,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.6cd78b59,写死,原商品的结算币种变了,文字,CURRENCY_CHANGED,apps/web/src/lib/rescue-display.ts,97,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.234e3bae,写死,原商品按现在的规则报不出这个车型,文字,NOT_AVAILABLE,apps/web/src/lib/rescue-display.ts,98,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.af394755,写死,重算时出错,提示,ERROR,apps/web/src/lib/rescue-display.ts,99,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.835f1a3e,写死,原商品按现在的规则报不出（{reason}）,文字,baseFallbackText(),apps/web/src/lib/rescue-display.ts,103,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8b589246,写死,按原结算价 {…},文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,114,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8a9153b8,写死,订单上的加价合计 {…}，按现在的规则重算 {…},文字,totals,apps/web/src/lib/rescue-display.ts,115,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.32c5b925,写死,{…}，就是原结算价（加价重算失败：{…}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,116,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e296ba6f,写死,{…}，就是原结算价（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.574da017,写死,{…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.a90feff2,写死,已过期,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2c998ddd,写死,还剩 {…} 秒,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2ff3af19,写死,还剩 {minutes} 分钟,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.31d4137c,写死,供应商来电说接不了：写清楚是谁、什么时候说的、什么原因,文字,tenant_declared,apps/web/src/lib/rescue-display.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.f633e4bf,写死,用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起）,文字,dispatch_overdue,apps/web/src/lib/rescue-display.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.db778ff2,写死,到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次,文字,driver_no_show,apps/web/src/lib/rescue-display.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.30e90267,写死,供应商在暂停中、这是它的未来订单,文字,tenant_suspended,apps/web/src/lib/rescue-display.ts,149,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.9c96caa7,写死,给「从哪个区域上车、到哪个区域下车」单独定价，只管这一个方向。,说明,ROUTE_LEAD,apps/web/src/lib/route-prices.ts,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.ef192a53,写死,有线路价的线路就用线路价，不再和区域价比谁低；没有线路价的线路照常用上面的区域价。,说明,ROUTE_LEAD_2,apps/web/src/lib/route-prices.ts,25,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.8944f3dc,写死,填了会同时建反方向的线路价，车型组、含公里数、生效日期、启用都和去程一样。建好以后是两条独立的价格，各自改、停用、删除。,说明,RETURN_HELP,apps/web/src/lib/route-prices.ts,26,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）

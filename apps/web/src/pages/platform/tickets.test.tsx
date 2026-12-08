@@ -9,6 +9,7 @@ import { userEvent } from "@testing-library/user-event";
 import type { PlatformOrder, PlatformOrderDetail } from "../../api/order-money.ts";
 import { COLLEAGUE, ME, NOT_DISPATCHED, NO_RECORDS, ORDER_ID, TENANT_ID, TICKET_ID, compensationOf, openApp, platformTicketDetailOf, platformTicketOf } from "../../testing/order-center-fixtures.tsx";
 import { apiError, assertAbsent, json, resetBrowser } from "../../testing/harness.tsx";
+import { formatLocalDateTime } from "../../lib/master-display.ts";
 
 afterEach(resetBrowser);
 const user = () => userEvent.setup();
@@ -140,8 +141,8 @@ test("判定：成立要选情形和责任方并先试算；赔付达到复核�
           liable_party: "tenant",
           table_version: 0,
           customer_bp: 5000,
-          customer: { ratio_amount: money("10890"), downgrade_difference: money("0"), minimum: money("500"), topped_up: false, compensation: money("10890"), reimbursement_cap: money("0"), reimbursement: money("0"), refund: money("10890"), manual_payout: money("0") },
-          tenant: { ratio_amount: money("9900"), downgrade_difference: money("0"), reimbursement: money("0"), total: money("9900") },
+          customer: { ratio_amount: money("10890"), downgrade_difference: money("0"), minimum: money("500"), topped_up: false, compensation: money("10890"), fixed_compensation: money("0"), fixed_compensation_usd: { amount: "0.00", currency: "USD" }, fixed_fx: null, reimbursement_cap: money("0"), reimbursement: money("0"), refund: money("10890"), manual_payout: money("0") },
+          tenant: { ratio_amount: money("9900"), downgrade_difference: money("0"), fixed_compensation: money("0"), reimbursement: money("0"), total: money("9900") },
           order_will_be_cancelled: false,
           needs_review: true,
         },
@@ -173,6 +174,93 @@ test("判定：成立要选情形和责任方并先试算；赔付达到复核�
   await screen.findByText("判定已提交复核：另一位同事批准后才执行");
   assert.deepEqual(decided[0], { outcome: "upheld", note: "司机定位显示 10:35 到达。", compensation: { scenario: "late_30_plus", liable_party: "tenant", downgrade_settlement_difference: null, reimbursement_amount: null, major: false }, driver_absent: false });
   await screen.findByText("判定待复核", { selector: "strong" });
+});
+
+const USD70 = { amount: "70.00", currency: "USD" };
+const FX = { from: "USD", to: "JPY", rate: "155.123", as_of: "2026-12-08T00:00:00.000Z" };
+
+test("判定司机未到（M11-13）：没有交通费凭证时写清可以填 0；填 0 试算写出固定补偿 US$70 换成的日元和汇率、客人一共拿到的；美元汇率缺了写清去汇率页", async () => {
+  const decided: unknown[] = [];
+  const quoted: unknown[] = [];
+  let fxMissing = true;
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "customer_service", (call) => {
+    if (call.method === "GET" && call.url.pathname === `/platform/v1/tickets/${TICKET_ID}`) return json(200, platformTicketDetailOf());
+    if (call.method === "GET" && call.url.pathname === `/platform/v1/orders/${ORDER_ID}`) return json(200, orderDetail());
+    if (call.method === "POST" && call.url.pathname.endsWith("/compensation-quote")) {
+      quoted.push(call.body);
+      const body = call.body as { reimbursement_amount: number | null };
+      if (fxMissing) {
+        fxMissing = false;
+        return apiError(409, "FX_RATE_UNAVAILABLE", "客人付的不是美元，换算司机未到的固定补偿需要汇率中心有 48 小时内的汇率", { currency: "JPY", from: "USD" });
+      }
+      if (body.reimbursement_amount !== null) return apiError(409, "RECEIPT_REQUIRED", "这一单还没有客人上传的交通费凭证", { guest_receipts: 0 });
+      return json(200, {
+        quote: {
+          scenario: "driver_no_show",
+          scenario_name: "司机未到",
+          liable_party: "tenant",
+          table_version: 1,
+          customer_bp: 10000,
+          customer: { ratio_amount: money("21780"), downgrade_difference: money("0"), minimum: money("500"), topped_up: false, compensation: money("21780"), fixed_compensation: money("10859"), fixed_compensation_usd: USD70, fixed_fx: FX, reimbursement_cap: money("32670"), reimbursement: money("0"), refund: money("0"), manual_payout: money("10859") },
+          tenant: { ratio_amount: money("19800"), downgrade_difference: money("0"), fixed_compensation: money("10859"), reimbursement: money("0"), total: money("30659") },
+          order_will_be_cancelled: true,
+          needs_review: false,
+        },
+      });
+    }
+    if (call.method === "POST" && call.url.pathname.endsWith("/decide")) {
+      decided.push(call.body);
+      return json(200, platformTicketDetailOf(platformTicketOf({ status: "decided", outcome: "upheld" })));
+    }
+    return null;
+  });
+  const u = user();
+  await u.click(await screen.findByRole("button", { name: "判定" }));
+  const dialog = await screen.findByRole("dialog", { name: "判定：客人投诉" });
+  await u.click(within(dialog).getByRole("radio", { name: "成立" }));
+  await u.selectOptions(within(dialog).getByLabelText(/是哪种问题/), "driver_no_show");
+  await u.click(within(dialog).getByRole("radio", { name: /供应商（乙车队）/ }));
+  const reimbursement = await within(dialog).findByLabelText(/客人凭票申请报销的替代交通（JPY，选填）/);
+  await u.type(reimbursement, "3000");
+  await u.click(within(dialog).getByRole("button", { name: "试算" }));
+  await within(dialog).findByText("汇率中心最近 48 小时没有美元对客人支付币种（JPY）的汇率，算不出司机未到的固定补偿。请先到汇率页处理，再试算、判定。");
+  await u.click(within(dialog).getByRole("button", { name: "试算" }));
+  await within(dialog).findByText("客人还没有上传交通费凭证，不能批交通费；可以把交通费填 0，只赔全额退款和固定补偿。");
+  assert.ok(within(dialog).getByRole("button", { name: "确认判定" }), "不是终局错误，改了还能提交");
+  await u.clear(reimbursement);
+  await u.type(reimbursement, "0");
+  await u.click(within(dialog).getByRole("button", { name: "试算" }));
+  const result = await within(dialog).findByRole("region", { name: "试算结果" });
+  assert.ok(within(result).getByText(`US$70.00 → JPY 10,859（汇率 1 USD = 155.123 JPY，汇率时间 ${formatLocalDateTime(FX.as_of)}，向上取整）`));
+  assert.ok(within(result).getByText("JPY 32,639（赔客人合计 + 固定补偿 + 替代交通报销）"));
+  assert.ok(within(result).getByText(/JPY 30,659（结算价 × 同一比例 JPY 19,800 \+ 固定补偿 JPY 10,859）/));
+  assert.equal((quoted.at(-1) as { reimbursement_amount: number | null }).reimbursement_amount, null, "填 0 和不填一样");
+  await u.type(within(dialog).getByLabelText(/判定说明/), "司机定位显示没有出发。");
+  await u.click(within(dialog).getByRole("button", { name: "确认判定" }));
+  await screen.findByText("已判定");
+  assert.deepEqual((decided[0] as { compensation: unknown }).compensation, { scenario: "driver_no_show", liable_party: "tenant", downgrade_settlement_difference: null, reimbursement_amount: null, major: false });
+});
+
+test("赔付记录（M11-13）：司机未到写出固定补偿和汇率、客人一共拿到的；客人付美元时不换算；别的情形不显示这一行", async () => {
+  const noShow = { ...compensationOf(), scenario: "driver_no_show" as const, scenario_name: "司机未到", customer_bp: 10000, compensation: money("21780"), fixed_compensation: money("10859"), fixed_compensation_usd: USD70, fixed_fx: FX, reimbursement_claimed: money("3000"), reimbursement_cap: money("32670"), reimbursement: money("3000"), refund: money("0"), manual_payout: money("13859"), payout_status: "pending" as const };
+  const decidedTicket = platformTicketOf({ status: "decided", outcome: "upheld", liable_party: "tenant", decided_by: COLLEAGUE, decided_at: "2026-10-08T05:30:00.000Z", decision_note: "成立" });
+  let detail = platformTicketDetailOf(decidedTicket, { compensation: noShow });
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "finance", (call) => (call.method === "GET" && call.url.pathname === `/platform/v1/tickets/${TICKET_ID}` ? json(200, detail) : null));
+  const card = (await screen.findByRole("heading", { name: "赔付" })).closest("section") as HTMLElement;
+  assert.ok(within(card).getByText(/^US\$70\.00 → JPY 10,859（汇率 1 USD = 155\.123 JPY/));
+  assert.ok(within(card).getByText("JPY 35,639（赔客人合计 + 固定补偿 + 替代交通报销）"));
+  resetBrowser();
+  detail = platformTicketDetailOf(decidedTicket, { compensation: { ...noShow, sell: { amount: "140.00", currency: "USD" }, compensation: { amount: "140.00", currency: "USD" }, fixed_compensation: USD70, fixed_fx: null, reimbursement_claimed: { amount: "0.00", currency: "USD" }, reimbursement: { amount: "0.00", currency: "USD" } } });
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "finance", (call) => (call.method === "GET" && call.url.pathname === `/platform/v1/tickets/${TICKET_ID}` ? json(200, detail) : null));
+  const usdCard = (await screen.findByRole("heading", { name: "赔付" })).closest("section") as HTMLElement;
+  assert.ok(within(usdCard).getByText("USD 70.00（客人付美元，不用换算）"));
+  assert.ok(within(usdCard).getByText("USD 210.00（赔客人合计 + 固定补偿 + 替代交通报销）"));
+  resetBrowser();
+  detail = platformTicketDetailOf(decidedTicket, { compensation: compensationOf() });
+  openApp(`/platform/tickets/${TICKET_ID}`, "platform", "finance", (call) => (call.method === "GET" && call.url.pathname === `/platform/v1/tickets/${TICKET_ID}` ? json(200, detail) : null));
+  await screen.findByText("赔客人合计");
+  assertAbsent(screen.queryByText("司机未到固定补偿"));
+  assertAbsent(screen.queryByText("客人一共拿到"));
 });
 
 test("判定被规则拒绝（还在等供应商回复）：对话框写原因，去掉确认按钮，「取消」改成「知道了」", async () => {
