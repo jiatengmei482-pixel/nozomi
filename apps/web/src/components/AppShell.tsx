@@ -17,10 +17,13 @@ import { routeTemplateText } from "../lib/route-template-texts.ts";
 import { platformAccountCan } from "../lib/use-master-access.ts";
 import { PaletteSwitcher } from "../theme/PaletteSwitcher.tsx";
 import { ThemeSwitcher } from "../theme/ThemeSwitcher.tsx";
+import { browserThemeStorage } from "../theme/theme.ts";
 import { Brand } from "./Brand.tsx";
 import { IconButton } from "./Button.tsx";
 import { Dropdown } from "./Dropdown.tsx";
 import { Icon, type IconName } from "./Icon.tsx";
+import { shellCopy } from "./shell-texts.ts";
+import { readSidebarCollapsed, saveSidebarCollapsed } from "./sidebar-collapse.ts";
 import { Skeleton } from "./States.tsx";
 import { functionalAreaText } from "../lib/functional-area-texts.ts";
 import { FUNCTIONAL_AREAS_PAGE_PATH } from "../lib/master-paths.ts";
@@ -56,7 +59,7 @@ export type NavEntry = NavLeaf | NavGroup;
 export function navEntries(portal: Portal, home: string, role: string | null, platformCan: (action: PlatformAction) => boolean): NavEntry[] {
   const entries: NavEntry[] = [{ to: home, label: "首页", icon: "home" }];
   if (portal === "platform" && platformCan("tenant.read")) entries.push({ to: "/platform/tenants", label: "供应商", icon: "building", prefix: true });
-  if (portal === "platform" && platformCan("tenant.read")) entries.push({ to: "/platform/tenant-documents", label: "资质审核", icon: "file", prefix: true });
+  if (portal === "platform" && platformCan("tenant.read")) entries.push({ to: "/platform/tenant-documents", label: "资质审核", icon: "shield-check", prefix: true });
   if (portal === "platform" && platformCan("product.read")) entries.push({ to: "/platform/products", label: "商品", icon: "package", prefix: true });
   // 区域地图（M8-18）：只读看全部供应商的区域，和看商品同一个权限
   if (portal === "platform" && platformCan("product.read")) entries.push({ to: "/platform/areas/map", label: "区域地图", icon: "map", prefix: true });
@@ -65,25 +68,25 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
   if (portal === "platform" && platformCan("demand.read")) entries.push({ to: "/platform/uncovered-demands", label: "未覆盖需求", icon: "target", prefix: true });
   if (portal === "platform" && platformCan("channel.read")) entries.push({ to: "/platform/channels", label: "渠道", icon: "link", prefix: true });
   // 嵌入组件（M9E-02，ADR 0090）：嵌入码和合作网站的域名白名单
-  if (portal === "platform" && platformCan("embed.read")) entries.push({ to: "/platform/embed-keys", label: "嵌入组件", icon: "link", prefix: true });
+  if (portal === "platform" && platformCan("embed.read")) entries.push({ to: "/platform/embed-keys", label: "嵌入组件", icon: "code", prefix: true });
   // 常用线路（M9E-04，ADR 0116）：包车行程模板，地点和停留，不含价格
-  if (portal === "platform" && platformCan("route_template.read")) entries.push({ to: ROUTE_TEMPLATES_PAGE_PATH, label: routeTemplateText("title"), icon: "map", prefix: true });
-  if (portal === "platform" && platformCan("approval.read")) entries.push({ to: "/platform/approvals", label: "待审核", icon: "check-circle", prefix: true });
-  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/orders", label: "订单", icon: "package", prefix: true });
+  if (portal === "platform" && platformCan("route_template.read")) entries.push({ to: ROUTE_TEMPLATES_PAGE_PATH, label: routeTemplateText("title"), icon: "route", prefix: true });
+  if (portal === "platform" && platformCan("approval.read")) entries.push({ to: "/platform/approvals", label: "待审核", icon: "list-checks", prefix: true });
+  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/orders", label: "订单", icon: "clipboard", prefix: true });
   // 订单中心（M4-03）：异常队列和看订单是同一个操作；工单单独一格（`ticket.read`）
   if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/exceptions", label: "异常队列", icon: "alert-triangle", prefix: true });
   if (portal === "platform" && platformCan("ticket.read")) entries.push({ to: "/platform/tickets", label: "工单", icon: "message", prefix: true });
   // 人工报价（M8-21）：官网报不出价时客人留下的联系方式，客服跟进
-  if (portal === "platform" && platformCan("manual_quote.read")) entries.push({ to: "/platform/manual-quotes", label: "人工报价", icon: "message", prefix: true });
+  if (portal === "platform" && platformCan("manual_quote.read")) entries.push({ to: "/platform/manual-quotes", label: "人工报价", icon: "headset", prefix: true });
   // 救援改派（M3-04）：看得到订单的就看得到救援队列；发起、发救援单要 rescue.manage（页面上按权限给按钮）
-  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/rescues", label: "救援", icon: "check-circle", prefix: true });
+  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/rescues", label: "救援", icon: "life-buoy", prefix: true });
   // 取消政策（M3-03）、赔付表（M4-03）：菜单的显示条件和页面的查看条件一致（能看页面就有入口，M4-10）——都是「看主数据」（`master_data.read`）
-  if (portal === "platform" && platformCan("master_data.read")) entries.push({ to: "/platform/cancellation-policy", label: "取消政策", icon: "check-circle", prefix: true });
-  if (portal === "platform" && platformCan("master_data.read")) entries.push({ to: "/platform/compensation-table", label: "赔付表", icon: "file", prefix: true });
-  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/webhook-deliveries", label: "推送记录", icon: "link", prefix: true });
+  if (portal === "platform" && platformCan("master_data.read")) entries.push({ to: "/platform/cancellation-policy", label: "取消政策", icon: "file-x", prefix: true });
+  if (portal === "platform" && platformCan("master_data.read")) entries.push({ to: "/platform/compensation-table", label: "赔付表", icon: "scale", prefix: true });
+  if (portal === "platform" && platformCan("order.read")) entries.push({ to: "/platform/webhook-deliveries", label: "推送记录", icon: "send", prefix: true });
   // 通知中心（M4-08）：发送记录、模板
   if (portal === "platform" && platformCan("notification.read")) {
-    entries.push({ key: "notifications", label: "通知中心", icon: "message", children: [{ to: "/platform/notifications", label: "通知记录", prefix: true }, { to: "/platform/notification-templates", label: "通知模板", prefix: true }], collapsedByDefault: true });
+    entries.push({ key: "notifications", label: "通知中心", icon: "bell", children: [{ to: "/platform/notifications", label: "通知记录", icon: "list" as const, prefix: true }, { to: "/platform/notification-templates", label: "通知模板", icon: "template" as const, prefix: true }], collapsedByDefault: true });
   }
   // 财务结算（M4-03，接口 M5-01）：账单、付款批次
   if (portal === "platform" && platformCan("statement.read")) {
@@ -92,9 +95,9 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
       label: "财务结算",
       icon: "wallet",
       children: [
-        { to: "/platform/finance/statements", label: "账单", prefix: true },
-        { to: "/platform/finance/payout-batches", label: "付款批次", prefix: true },
-        { to: "/platform/finance/payout-accounts", label: "收款账户", prefix: true },
+        { to: "/platform/finance/statements", label: "账单", icon: "receipt" as const, prefix: true },
+        { to: "/platform/finance/payout-batches", label: "付款批次", icon: "banknote" as const, prefix: true },
+        { to: "/platform/finance/payout-accounts", label: "收款账户", icon: "landmark" as const, prefix: true },
       ],
     });
   }
@@ -104,52 +107,52 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
       label: "主数据",
       icon: "database",
       children: [
-        { to: "/platform/master/cities", label: "城市", prefix: true },
-        { to: "/platform/master/places", label: "地点", prefix: true },
-        { to: "/platform/master/vehicle-groups", label: "车型组", prefix: true },
-        { to: "/platform/master/addons", label: "附加服务", prefix: true },
-        { to: "/platform/master/fx-rates", label: "汇率", prefix: true },
+        { to: "/platform/master/cities", label: "城市", icon: "city" as const, prefix: true },
+        { to: "/platform/master/places", label: "地点", icon: "map-pin" as const, prefix: true },
+        { to: "/platform/master/vehicle-groups", label: "车型组", icon: "bus" as const, prefix: true },
+        { to: "/platform/master/addons", label: "附加服务", icon: "plus-square" as const, prefix: true },
+        { to: "/platform/master/fx-rates", label: "汇率", icon: "exchange" as const, prefix: true },
         // 共享区域去重（M8-31b）：看和主数据同一个权限，标记、撤销要 master_data.manage（页面上按权限给按钮）
-        { to: "/platform/master/shared-areas", label: "共享区域", prefix: true },
+        { to: "/platform/master/shared-areas", label: "共享区域", icon: "overlap" as const, prefix: true },
         // 功能区域（M12-08）：运营画的航站楼、上车区等多边形，权限同主数据
-        { to: FUNCTIONAL_AREAS_PAGE_PATH, label: functionalAreaText("title"), prefix: true },
+        { to: FUNCTIONAL_AREAS_PAGE_PATH, label: functionalAreaText("title"), icon: "grid" as const, prefix: true },
       ],
     });
   }
   if (portal === "platform") {
     // 系统设置：各子项各看各的权限；一项都看不到时整个分组不显示
     const children = [
-      ...(platformCan("staff.read") ? [{ to: "/platform/settings/staff", label: "平台员工", prefix: true }] : []),
-      ...(platformCan("role.read") ? [{ to: "/platform/settings/roles", label: "角色", prefix: true }] : []),
-      ...(platformCan("audit_log.read") ? [{ to: "/platform/settings/audit-logs", label: "审计日志", prefix: true }] : []),
-      ...(platformCan("integration.read") ? [{ to: "/platform/settings/integrations", label: "系统状态", prefix: true }] : []),
-      ...(platformCan("site_settings.read") ? [{ to: "/platform/settings/site", label: "官网设置", prefix: true }] : []),
+      ...(platformCan("staff.read") ? [{ to: "/platform/settings/staff", label: "平台员工", icon: "users" as const, prefix: true }] : []),
+      ...(platformCan("role.read") ? [{ to: "/platform/settings/roles", label: "角色", icon: "key" as const, prefix: true }] : []),
+      ...(platformCan("audit_log.read") ? [{ to: "/platform/settings/audit-logs", label: "审计日志", icon: "history" as const, prefix: true }] : []),
+      ...(platformCan("integration.read") ? [{ to: "/platform/settings/integrations", label: "系统状态", icon: "activity" as const, prefix: true }] : []),
+      ...(platformCan("site_settings.read") ? [{ to: "/platform/settings/site", label: "官网设置", icon: "globe" as const, prefix: true }] : []),
     ];
     if (children.length > 0) entries.push({ key: "settings", label: "系统设置", icon: "settings", children, collapsedByDefault: true });
   }
   if (portal === "tenant" && role !== null && isTenantRole(role)) {
     const children = [
-      ...(tenantRoleCan(role, "area.read") ? [{ to: "/areas", label: "区域", prefix: true }] : []),
-      ...(tenantRoleCan(role, "product.read") ? [{ to: "/products", label: "商品", prefix: true }, { to: "/price-rules", label: "价格规则", prefix: true }] : []),
+      ...(tenantRoleCan(role, "area.read") ? [{ to: "/areas", label: "区域", icon: "map" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "product.read") ? [{ to: "/products", label: "商品", icon: "package" as const, prefix: true }, { to: "/price-rules", label: "价格规则", icon: "tag" as const, prefix: true }] : []),
     ];
-    if (children.length > 0) entries.push({ key: "catalog", label: "商品配置", icon: "map", children });
-    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/orders", label: "订单", icon: "package", prefix: true, todoBadge: true });
+    if (children.length > 0) entries.push({ key: "catalog", label: "商品配置", icon: "layers", children });
+    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/orders", label: "订单", icon: "clipboard", prefix: true, todoBadge: true });
     // 救援改派（M3-04）：救援单给调度（接单的人），违约金与扣款给看订单的人（含财务）
-    if (tenantRoleCan(role, "order.dispatch")) entries.push({ to: "/rescue-offers", label: "救援单", icon: "check-circle", prefix: true });
-    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/deductions", label: "违约金与扣款", icon: "database", prefix: true });
+    if (tenantRoleCan(role, "order.dispatch")) entries.push({ to: "/rescue-offers", label: "救援单", icon: "life-buoy", prefix: true });
+    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/deductions", label: "违约金与扣款", icon: "minus-circle", prefix: true });
     // 工单、账单（M4-03）
     if (tenantRoleCan(role, "ticket.read")) entries.push({ to: "/tickets", label: "工单", icon: "message", prefix: true });
-    if (tenantRoleCan(role, "statement.read")) entries.push({ to: "/statements", label: "账单", icon: "wallet", prefix: true });
-    const fleet = tenantRoleCan(role, "fleet.read") ? [{ to: "/fleet/drivers", label: "司机", prefix: true }, { to: "/fleet/vehicles", label: "车辆", prefix: true }] : [];
-    if (fleet.length > 0) entries.push({ key: "fleet", label: "车队", icon: "building", children: fleet });
+    if (tenantRoleCan(role, "statement.read")) entries.push({ to: "/statements", label: "账单", icon: "receipt", prefix: true });
+    const fleet = tenantRoleCan(role, "fleet.read") ? [{ to: "/fleet/drivers", label: "司机", icon: "users" as const, prefix: true }, { to: "/fleet/vehicles", label: "车辆", icon: "car" as const, prefix: true }] : [];
+    if (fleet.length > 0) entries.push({ key: "fleet", label: "车队", icon: "bus", children: fleet });
     // 企业资质（M4-01）：管理员、财务、只读；履约评分每个角色都能看
-    if (tenantRoleCan(role, "company.read")) entries.push({ to: "/company", label: "企业资质", icon: "file", prefix: true });
-    if (tenantRoleCan(role, "performance.read")) entries.push({ to: "/performance", label: "履约评分", icon: "check-circle", prefix: true });
+    if (tenantRoleCan(role, "company.read")) entries.push({ to: "/company", label: "企业资质", icon: "shield-check", prefix: true });
+    if (tenantRoleCan(role, "performance.read")) entries.push({ to: "/performance", label: "履约评分", icon: "award", prefix: true });
     const settings = [
       // 企业信息（M4-34）：对外显示名称、联系方式；改名称、法定名称、登记号的申请
-      ...(tenantRoleCan(role, "company.read") ? [{ to: "/settings/company", label: "企业信息", prefix: true }] : []),
-      ...(tenantRoleCan(role, "webhook.read") ? [{ to: "/settings/webhook", label: "调度对接（Webhook）", prefix: true }] : []),
-      ...(tenantRoleCan(role, "notification.read") ? [{ to: "/settings/notifications", label: "通知", prefix: true }] : []),
+      ...(tenantRoleCan(role, "company.read") ? [{ to: "/settings/company", label: "企业信息", icon: "briefcase" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "webhook.read") ? [{ to: "/settings/webhook", label: "调度对接（Webhook）", icon: "plug" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "notification.read") ? [{ to: "/settings/notifications", label: "通知", icon: "bell" as const, prefix: true }] : []),
     ];
     if (settings.length > 0) entries.push({ key: "tenant-settings", label: "设置", icon: "settings", children: settings, collapsedByDefault: true });
   }
@@ -177,18 +180,24 @@ function OrderTodoBadge() {
   );
 }
 
-function NavLeafLink({ leaf, onNavigate }: { leaf: NavLeaf; onNavigate?: (() => void) | undefined }) {
+function NavLeafLink({ leaf, child = false, rail = false, onNavigate }: { leaf: NavLeaf; child?: boolean; rail?: boolean; onNavigate?: (() => void) | undefined }) {
   const { pathname } = useLocation();
   return (
-    <Link to={leaf.to} className={leaf.icon ? "nav-item" : "nav-item nav-item--child"} aria-current={isCurrent(leaf, pathname) ? "page" : undefined} {...(onNavigate ? { onClick: onNavigate } : {})}>
+    <Link
+      to={leaf.to}
+      className={child ? "nav-item nav-item--child" : "nav-item"}
+      aria-current={isCurrent(leaf, pathname) ? "page" : undefined}
+      {...(rail ? { title: leaf.label } : {})}
+      {...(onNavigate ? { onClick: onNavigate } : {})}
+    >
       {leaf.icon && <Icon name={leaf.icon} />}
-      <span>{leaf.label}</span>
+      <span className="nav-item__text">{leaf.label}</span>
       {leaf.todoBadge === true && <OrderTodoBadge />}
     </Link>
   );
 }
 
-function NavGroupItem({ group, onNavigate }: { group: NavGroup; onNavigate?: (() => void) | undefined }) {
+function NavGroupItem({ group, rail = false, onNavigate }: { group: NavGroup; rail?: boolean; onNavigate?: (() => void) | undefined }) {
   const { pathname } = useLocation();
   const containsCurrent = group.children.some((leaf) => isCurrent(leaf, pathname));
   const [collapsed, setCollapsed] = useState(() => (group.collapsedByDefault ? !expandedGroups.has(group.key) : collapsedGroups.has(group.key)) && !containsCurrent);
@@ -204,16 +213,16 @@ function NavGroupItem({ group, onNavigate }: { group: NavGroup; onNavigate?: (()
   };
   return (
     <>
-      <button type="button" className={collapsed && containsCurrent ? "nav-item nav-item--group nav-item--within" : "nav-item nav-item--group"} aria-expanded={!collapsed} onClick={toggle}>
+      <button type="button" className={collapsed && containsCurrent ? "nav-item nav-item--group nav-item--within" : "nav-item nav-item--group"} aria-expanded={!collapsed} onClick={toggle} {...(rail ? { title: group.label } : {})}>
         <Icon name={group.icon} />
-        <span className="nav-item__label">{group.label}</span>
+        <span className="nav-item__text nav-item__label">{group.label}</span>
         <Icon name={collapsed ? "chevron-right" : "chevron-down"} />
       </button>
       {!collapsed && (
         <ul className="sidebar__list sidebar__list--children">
           {group.children.map((leaf) => (
             <li key={leaf.to}>
-              <NavLeafLink leaf={leaf} onNavigate={onNavigate} />
+              <NavLeafLink leaf={leaf} child rail={rail} onNavigate={onNavigate} />
             </li>
           ))}
         </ul>
@@ -222,7 +231,7 @@ function NavGroupItem({ group, onNavigate }: { group: NavGroup; onNavigate?: (()
   );
 }
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarContent({ rail = false, onNavigate }: { rail?: boolean; onNavigate?: () => void }) {
   const { portal, account, navigationAllowed } = usePortalSession();
   const brand = (
     <div className="sidebar__brand">
@@ -251,7 +260,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <nav aria-label="主菜单" className="sidebar__nav">
         <ul className="sidebar__list">
           {entries.map((entry) => (
-            <li key={"key" in entry ? entry.key : entry.to}>{"key" in entry ? <NavGroupItem group={entry} onNavigate={onNavigate} /> : <NavLeafLink leaf={entry} onNavigate={onNavigate} />}</li>
+            <li key={"key" in entry ? entry.key : entry.to}>{"key" in entry ? <NavGroupItem group={entry} rail={rail} onNavigate={onNavigate} /> : <NavLeafLink leaf={entry} rail={rail} onNavigate={onNavigate} />}</li>
           ))}
         </ul>
       </nav>
@@ -330,6 +339,12 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // 侧边栏收成图标栏（M12-12）：只影响常驻的那一份（≥ 1024px）；记在浏览器里
+  const [railed, setRailed] = useState(() => readSidebarCollapsed(browserThemeStorage()));
+  const toggleRail = (): void => {
+    saveSidebarCollapsed(browserThemeStorage(), !railed);
+    setRailed(!railed);
+  };
 
   const openDrawer = (): void => {
     drawerRef.current?.showModal();
@@ -356,14 +371,14 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
   }, [location.pathname, lastShellPath]);
 
   return (
-    <div className={mustChangePassword ? "shell shell--restricted" : "shell"}>
+    <div className={mustChangePassword ? "shell shell--restricted" : railed ? "shell shell--railed" : "shell"}>
       <a className="skip-link" href="#main">
         跳到正文
       </a>
       {!mustChangePassword && (
         <>
           <aside className="sidebar sidebar--pinned">
-            <SidebarContent />
+            <SidebarContent rail={railed} />
           </aside>
           <dialog
             ref={drawerRef}
@@ -399,6 +414,15 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
               className="topbar__menu-button"
               aria-expanded={drawerOpen}
               onClick={openDrawer}
+            />
+          )}
+          {!mustChangePassword && (
+            <IconButton
+              icon="sidebar"
+              label={shellCopy(railed ? "expandSidebar" : "collapseSidebar")}
+              tooltipAlign="start"
+              className="topbar__rail-button"
+              onClick={toggleRail}
             />
           )}
           {mustChangePassword ? (

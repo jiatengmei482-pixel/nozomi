@@ -14,6 +14,8 @@
   min-height: 100dvh;
   /* 官网的正文和控件文字一律 16px（01-tokens.md 第 3 节「官网的正文」；pages/site-booking.md 第 2 节） */
   --control-font-size: var(--font-size-lg);
+  /* 后台的控件默认高度 M12-12 改成了 36px；官网在 M12-17 统一改样式之前保持原来的 32px（触屏照样 44px） */
+  --control-height-md: var(--control-height-md-site);
   font-size: var(--font-size-lg);
 }
 

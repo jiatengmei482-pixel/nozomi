@@ -48,9 +48,164 @@ export type IconName =
   | "file"
   | "message"
   | "wallet"
-  | "credit-card";
+  | "credit-card"
+  | "shield-check"
+  | "route"
+  | "code"
+  | "list-checks"
+  | "clipboard"
+  | "life-buoy"
+  | "file-x"
+  | "scale"
+  | "send"
+  | "headset"
+  | "bell"
+  | "inbox"
+  | "users"
+  | "car"
+  | "bus"
+  | "key"
+  | "history"
+  | "activity"
+  | "globe"
+  | "map-pin"
+  | "layers"
+  | "tag"
+  | "receipt"
+  | "landmark"
+  | "exchange"
+  | "award"
+  | "plug"
+  | "briefcase"
+  | "plus-square"
+  | "grid"
+  | "overlap"
+  | "city"
+  | "list"
+  | "template"
+  | "banknote"
+  | "minus-circle"
+  | "sidebar";
 
 const SHAPES: Readonly<Record<IconName, ReactNode>> = {
+  "shield-check": <>
+      <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </>,
+  "route": <>
+      <circle cx="6" cy="19" r="2" />
+      <circle cx="18" cy="5" r="2" />
+      <path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16" />
+    </>,
+  "code": <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />,
+  "list-checks": <path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17M11 6h10M11 12h10M11 18h10" />,
+  "clipboard": <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <rect x="9" y="2.5" width="6" height="3" rx="1" />
+      <path d="M9 11h6M9 15h4" />
+    </>,
+  "life-buoy": <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M14.8 9.2l3.6-3.6M5.6 18.4l3.6-3.6" />
+    </>,
+  "file-x": <>
+      <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+      <path d="M14 3v5h5M10 12l4 4M14 12l-4 4" />
+    </>,
+  "scale": <>
+      <path d="M12 4v17M7 21h10M5 7h14" />
+      <path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z" />
+    </>,
+  "send": <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />,
+  "headset": <>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <rect x="3" y="14" width="4" height="6" rx="1.5" />
+      <rect x="17" y="14" width="4" height="6" rx="1.5" />
+    </>,
+  "bell": <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" />,
+  "inbox": <>
+      <path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      <path d="M3 13h5l1.5 2.5h5L16 13h5" />
+    </>,
+  "users": <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5" />
+    </>,
+  "car": <>
+      <path d="M5 11l1.8-4.5A2 2 0 0 1 8.7 5h6.6a2 2 0 0 1 1.9 1.5L19 11" />
+      <rect x="3" y="11" width="18" height="6" rx="1.5" />
+      <path d="M6 17v2M18 17v2M7 14h.01M17 14h.01" />
+    </>,
+  "bus": <>
+      <rect x="4" y="3" width="16" height="15" rx="2" />
+      <path d="M4 11h16M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01" />
+    </>,
+  "key": <>
+      <circle cx="8" cy="15" r="4" />
+      <path d="M11 12l9-9M16 7l3 3M14 9l2 2" />
+    </>,
+  "history": <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />,
+  "activity": <path d="M3 12h4l3-8 4 16 3-8h4" />,
+  "globe": <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </>,
+  "map-pin": <>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>,
+  "layers": <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />,
+  "tag": <>
+      <path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1z" />
+      <path d="M7.5 7.5h.01" />
+    </>,
+  "receipt": <path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6M9 16h3" />,
+  "landmark": <path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8" />,
+  "exchange": <path d="M4 8h14l-3-3M20 16H6l3 3" />,
+  "award": <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
+    </>,
+  "plug": <path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5" />,
+  "briefcase": <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" />
+    </>,
+  "plus-square": <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M12 8v8M8 12h8" />
+    </>,
+  "grid": <>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </>,
+  "overlap": <>
+      <circle cx="9" cy="12" r="6" />
+      <circle cx="15" cy="12" r="6" />
+    </>,
+  "city": <path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M14 10h2M14 14h2M14 18h2M7 12h.01M7 16h.01" />,
+  "list": <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
+  "template": <>
+      <rect x="3" y="3" width="18" height="7" rx="1" />
+      <rect x="3" y="14" width="8" height="7" rx="1" />
+      <path d="M15 14h6M15 18h6" />
+    </>,
+  "banknote": <>
+      <rect x="2" y="6" width="20" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M6 12h.01M18 12h.01" />
+    </>,
+  "minus-circle": <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12h8" />
+    </>,
+  "sidebar": <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
+    </>,
   "credit-card": (
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />

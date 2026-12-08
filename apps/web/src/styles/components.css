@@ -110,6 +110,12 @@
   cursor: not-allowed;
 }
 
+/* 次按钮不可用时（M12-12，如分页的「上一页」「下一页」）：保留白底描边的样子，只是变淡 */
+.button--secondary:disabled {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-default);
+}
+
 .button[aria-busy="true"] {
   cursor: progress;
 }
@@ -278,6 +284,27 @@
   transition:
     border-color var(--duration-fast),
     background-color var(--duration-fast);
+}
+
+/*
+ * 原生下拉框（M12-12）：和输入框同高、同圆角、同边框，右侧画一个下箭头（两段渐变拼成，颜色跟令牌走，不用图片）
+ */
+select.input {
+  padding-right: calc(var(--space-3) + 16px);
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.75px), var(--color-text-secondary) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--color-text-secondary) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  background-position:
+    right calc(var(--space-3) + 4px) center,
+    right var(--space-3) center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  cursor: pointer;
+}
+
+select.input:disabled {
+  cursor: not-allowed;
 }
 
 .input--lg {
@@ -671,11 +698,33 @@ input[type="datetime-local"]:focus-within {
   text-align: center;
 }
 
+/* 标题上方的圆形浅底图标块（M12-12）：空状态灰、出错红、都处理完绿 */
+.state-block__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+}
+
+.state-block__badge--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.state-block__badge--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
 .state-block__icon {
   width: 24px;
   height: 24px;
-  margin-bottom: var(--space-1);
-  color: var(--color-danger-text);
+  stroke-width: 1.5;
 }
 
 .state-block__title {

@@ -223,7 +223,6 @@
 
 .select {
   min-width: 0;
-  padding-right: var(--space-2);
 }
 
 .input--sm {
@@ -922,10 +921,6 @@
 
 .button--danger-text {
   color: var(--color-danger-text);
-}
-
-.state-block__icon--success {
-  color: var(--color-success-text);
 }
 
 /* ───────────── 分页 ───────────── */
