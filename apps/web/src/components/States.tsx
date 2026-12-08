@@ -33,14 +33,15 @@ export function StateBlock({
   description?: string;
   action?: ReactNode;
   headingLevel?: "h1" | "h2" | "h3";
-  /** danger：出错（圆形叹号）；neutral：空状态、没有权限（不带图标）；success：都处理完了（对勾） */
+  /** danger：出错（圆形叹号）；neutral：空状态、没有权限（收件箱）；success：都处理完了（对勾）。图标都放在标题上方的圆形浅底块里（M12-12） */
   tone?: "danger" | "neutral" | "success";
 }) {
   const Heading = headingLevel;
   return (
     <div className="state-block">
-      {tone === "danger" && <Icon name="alert-circle" className="state-block__icon" />}
-      {tone === "success" && <Icon name="check-circle" className="state-block__icon state-block__icon--success" />}
+      <span className={`state-block__badge state-block__badge--${tone}`}>
+        <Icon name={tone === "danger" ? "alert-circle" : tone === "success" ? "check-circle" : "inbox"} className="state-block__icon" />
+      </span>
       <Heading className="state-block__title">{title}</Heading>
       {description !== undefined && <p className="state-block__description">{description}</p>}
       {action && <div className="state-block__action">{action}</div>}

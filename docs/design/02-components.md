@@ -219,30 +219,31 @@
 **侧边栏**
 
 - 宽 `layout-sidebar-width`；底 `bg-surface`，右边线 `border-default`；内部可纵向滚动。
-- 顶部是品牌（`Brand` 组件：标志 + 字标 NOZOMI，`font-size-lg`）和当前后台的名称（「运营后台」或「供应商后台」，`font-size-xs`、`font-weight-medium`、`text-secondary`，左侧 1px `border-default` 竖线隔开）。这一块高 `layout-topbar-height`，下边线 `border-default` 和顶栏的下边线对齐（M6-02）。
+- 顶部是品牌（`Brand` 组件：MoveGlobal 标志 + 字标，`font-size-lg`）和当前后台的名称（「运营后台」或「供应商后台」，`font-size-xs`、`font-weight-medium`、`text-secondary`，在下一行和字标左对齐，M12-11）。这一块高 `layout-topbar-height`，下边线 `border-default` 和顶栏的下边线对齐（M6-02）。
 - 菜单项：高 36px（触屏 44px）；左右内边距 `space-3`；16px 图标 + 文字，间距 `space-2`；字号 `font-size-md`；字色 `text-secondary`；圆角 `radius-md`。
+  - **每一项都有线性图标**，包括分组项和子项（M12-12）：16px、1.5 线宽，同一后台里不重复。
   - 图标比文字淡一级（`text-tertiary`）；悬停、当前页、所在分组时跟文字同色（M6-02）。
   - 悬停：底 `bg-hover`，字 `text-primary`。
-  - 当前页：底 `primary-subtle`，字 `text-link`，字重 `font-weight-medium`，左侧 3px `primary` 竖条；`aria-current="page"`。
+  - 当前页：底 `bg-selected`，字 `text-link`，字重 `font-weight-medium`，左侧 2px `primary` 指示条（M12-12）；`aria-current="page"`。
 - 二级菜单：一级项可展开，子项缩进 `space-6`；一级项是 `<button aria-expanded>`。当前页所在的分组默认展开。最多两级。
-  - 分组项本身不是页面，点它只展开或收起，右侧有一个 14px 箭头（收起时朝右、展开时朝下）；展开时分组项文字 `text-primary`。子项没有图标，只有文字；子项左侧一条 1px `border-default` 竖线对齐分组图标的中线，当前子项的 3px 竖条压在这条线上（M6-02）。
+  - 分组项本身不是页面，点它只展开或收起，右侧有一个 14px 箭头（收起时朝右、展开时朝下）；展开时分组项文字 `text-primary`。子项也有图标，字号 `font-size-sm`，高 32px；整列缩进到分组图标中线右边 `space-2`，左侧一条 1px `border-default` 竖向引导线对齐分组图标的中线，当前子项的 2px 指示条压在这条线上（M6-02，M12-12）。
   - 当前页在某个分组里而分组被用户收起时，分组项自己显示「当前页」的文字色和字重（没有底色和竖条），让人知道自己在这个分组里。
   - 展开 / 收起的状态存在浏览器本地；当前页所在的分组在进入页面时总是展开的。
   - 一个分组里当前角色能看到的子项一个都没有时，整个分组不显示。
   - 编辑页、新增页没有自己的菜单项：它们所属的列表页的菜单项显示为当前页。
-  - 侧边栏收起成只剩图标时，分组项的图标悬停或聚焦后弹出子项菜单（下拉面板样式）。
+  - 侧边栏收起成只剩图标时，分组照常展开、收起，展开后子项也只剩图标排在下面（M12-12：子项都有了图标，不再另做弹出菜单）。
 - 运营后台的菜单分组与顺序见 [`pages/platform-home.md`](./pages/platform-home.md) 第 2 节。
 - 只显示当前角色有权限的菜单；没有权限的不显示（不是置灰）。
 - 待办数量：菜单项右侧的数字徽标（实心：底 `danger-solid`，字 `on-danger`，`radius-full`；M6-02 起文档按一直以来的实现写，实心更醒目，对比度见 01-tokens.md 的固定搭配），超过 99 显示「99+」，并在 `aria-label` 里读出（「工单，3 条待处理」）。
-- ≥ 1024px：常驻显示。可以收起成 `layout-sidebar-width-collapsed` 宽，只剩图标，悬停和聚焦时用气泡显示名称；收起状态存在浏览器本地。
+- ≥ 1024px：常驻显示。点顶栏左侧的「收起菜单」按钮收成 `layout-sidebar-width-collapsed` 宽，只剩图标（名字留给读屏，悬停时用 `title` 显示），品牌只剩标志；再点「展开菜单」复原。收起状态存在浏览器本地（`nozomi.sidebar`，M12-12）。待办数字缩到图标右上角。
 - < 1024px：默认不显示。点顶栏左侧的菜单按钮后从左侧滑入，宽 `min(280px, 100% - 56px)`，层级 `z-sidebar`，阴影 `shadow-lg`，后面是遮罩。此时它是一个模态面板：焦点限制在内部；Esc、点遮罩、点任一菜单项后关闭；关闭后焦点回到菜单按钮。
 - 外层 `<nav aria-label="主菜单">`。
 
 **顶栏**
 
 - 高 `layout-topbar-height`；底 `bg-surface`，下边线 `border-default`，不加阴影；吸顶，层级 `z-topbar`。≥ 1024px（没有菜单按钮）时左内边距等于 `layout-page-padding`，面包屑和页面标题左对齐（M6-02）。
-- 左侧：菜单按钮（仅 < 1024px 显示，`aria-label="打开菜单"`，`aria-expanded`）、面包屑。
-- 右侧：主题切换（跟随系统 / 亮色 / 暗色）、当前账号（姓名 + 角色，点开是下拉菜单：个人设置、退出登录）。
+- 左侧：菜单按钮（仅 < 1024px 显示，`aria-label="打开菜单"`，`aria-expanded`）或收起 / 展开菜单按钮（仅 ≥ 1024px）、面包屑。面包屑的最后一级就是当前页面的名字，当标题写（`font-size-md`、`font-weight-bold`，M12-12）。
+- 右侧：配色切换（中性 / 暖橙，M12-11）、主题切换（跟随系统 / 亮色 / 暗色）、当前账号（姓名 + 角色，点开是下拉菜单：个人设置、退出登录）。
 - < 768px：面包屑只显示当前页名称；账号只显示头像或姓名首字，角色名收进下拉菜单。
 - 平台员工「以某租户身份查看」供应商后台时，顶栏下方加一条不能关闭的警告提示条，写明正在查看的租户名称和「只读」，并提供「退出查看」按钮。
 
@@ -255,7 +256,7 @@
 ## 11. 空状态
 
 - 位置：在本该出现内容的区域里居中（表格就在表格容器内，表头保留），上下留白 `space-10`。
-- 内容：一句标题（`font-size-lg`，`font-weight-medium`，`text-primary`）+ 一句说明（`font-size-md`，`text-secondary`，最多两行，最宽 40em）+ 最多一个按钮。不用插图。左右至少留 `space-4`，窄屏下文字不贴着容器边（M6-02）。出错状态的圆形叹号 24px。
+- 内容：标题上方一个 48px 的圆形图标块（M12-12：空状态是 `bg-subtle` 底 + `text-tertiary` 的收件箱线性图标；出错是 `danger-bg` 底 + `danger-text` 圆形叹号；都处理完是 `success-bg` 底 + `success-text` 对勾；图标 24px、1.5 线宽）+ 一句标题（`font-size-lg`，`font-weight-medium`，`text-primary`）+ 一句说明（`font-size-md`，`text-secondary`，最多两行，最宽 40em）+ 最多一个按钮。不用插图。左右至少留 `space-4`，窄屏下文字不贴着容器边（M6-02）。
 - 区分三种情况，文案不能混用：
 
 | 情况 | 标题怎么写 | 说明怎么写 | 按钮 |
