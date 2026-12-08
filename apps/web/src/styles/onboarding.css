@@ -51,8 +51,10 @@
   gap: var(--space-4);
 }
 
-.score-summary__value {
-  font-size: var(--font-size-3xl);
+/* 比价用的分：和首页卡片的大数字一样（30px 等宽，M12-15）；要压过 .details dd 的正文字号 */
+.score-summary .score-summary__value {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: var(--line-height-tight);

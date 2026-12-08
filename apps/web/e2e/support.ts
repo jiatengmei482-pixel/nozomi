@@ -11,6 +11,8 @@ import { type APIRequestContext, type BrowserContext, type Locator, type Page, e
 import { withPlatformTx } from "../../api/src/db/context.ts";
 import { createPool } from "../../api/src/db/pool.ts";
 import { newSiteLink } from "../../api/src/services/site.ts";
+import { upsertScoreDay } from "../../api/src/repos/tenant-onboarding.ts";
+import { DEFAULT_SCORE_CENTI } from "@nozomi/domain";
 import { platformApiLogin, uiSecondFactor } from "./mfa.ts";
 
 /** 假汇率源给的汇率（global-setup 起的本机假服务器；端到端测试里现场给的数，不是业务数据）。 */
@@ -112,6 +114,33 @@ export async function activateTenant(tenantId: string): Promise<void> {
   const pool = createPool(databaseUrl, { max: 1 });
   try {
     await withPlatformTx(pool, (db) => db.query("update tenants set status = 'active', signed_at = now(), trial_started_at = now(), activated_at = now() where id = $1", [tenantId]));
+  } finally {
+    await pool.end();
+  }
+}
+
+/**
+ * 测试准备：给一家供应商写一条昨天的默认评分（新供应商要等每小时一次的评分任务才有分；只测评分页样式的用例不等它）。
+ * 和 activateTenant 一样用本次运行的应用账号、平台角色，只写这一家。
+ */
+export async function seedDefaultScore(tenantId: string): Promise<void> {
+  const databaseUrl = process.env["E2E_DATABASE_URL"];
+  if (!databaseUrl) throw new Error("global-setup 没有交出本次运行的数据库连接串");
+  const day = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  const pool = createPool(databaseUrl, { max: 1 });
+  try {
+    await withPlatformTx(pool, (db) =>
+      upsertScoreDay(db, tenantId, {
+        date: day,
+        windowFrom: day,
+        input: { completedOrders: 0, dispatch: { onTime: 0, total: 0 }, arrival: { onTime: 0, total: 0 }, ratings: { sum: 0, count: 0 }, upheldComplaints: 0, failures: 0 },
+        noShows: 0,
+        rawScoreCenti: null,
+        scoreCenti: DEFAULT_SCORE_CENTI,
+        isDefault: true,
+        computedAt: new Date(),
+      }),
+    );
   } finally {
     await pool.end();
   }

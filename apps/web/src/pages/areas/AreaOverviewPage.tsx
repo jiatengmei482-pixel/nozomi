@@ -239,7 +239,7 @@ export function AreaOverviewPage() {
               <label className="visually-hidden" htmlFor="area-overview-q">
                 按名称搜索
               </label>
-              <input id="area-overview-q" className="input input--sm" type="search" placeholder="按名称搜索" maxLength={100} value={q} onChange={(event) => setQ(event.target.value)} />
+              <input id="area-overview-q" className="input" type="search" placeholder="按名称搜索" maxLength={100} value={q} onChange={(event) => setQ(event.target.value)} />
               <SelectField<OverviewRoleFilter>
                 inline
                 label="用途"

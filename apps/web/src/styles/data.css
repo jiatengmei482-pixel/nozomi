@@ -678,8 +678,9 @@
     display: contents;
   }
 
+  /* 起始 200px（M12-15 由 240 收窄）：1440 宽时搜索框加四个条件排得下一行 */
   .filter-bar__conditions > .field--inline {
-    flex: 0 1 240px;
+    flex: 0 1 200px;
     min-width: 0;
   }
 }
@@ -1663,7 +1664,11 @@ a.entry-card__title:focus-visible {
 .card > .details + *,
 .card > * + .action-row,
 .card > p + .details,
-.card > p + .table-wrap {
+.card > p + .table-wrap,
+.card > p + .form,
+.card > p + .filter-bar,
+.card > p + .alert,
+.card > p + .performance {
   margin-top: var(--space-4);
 }
 
