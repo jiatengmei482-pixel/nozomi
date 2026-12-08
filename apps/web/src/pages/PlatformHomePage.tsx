@@ -208,13 +208,13 @@ export function PlatformHomePage() {
               运营
             </h2>
             <div className="entry-grid">
-              {showTenants && <EntryCard title="供应商" to={TENANT_LIST_PATH} counts={tenants ? { status: "ready", counts: [{ value: tenants.active, label: "正常" }, { value: tenants.suspended, label: "已暂停" }] } : pending} />}
-              {canSeeProducts && <EntryCard title="商品" to={platformProductListPath({ status: "published" })} counts={productCounts ? { status: "ready", counts: [{ value: productCounts.published, label: "已上架" }] } : productsFailed ? { status: "failed" } : { status: "loading" }} reminders={productReminders} />}
-              {canSeeChannels && <EntryCard title="渠道" to={CHANNELS_PAGE_PATH} counts={channelCounts} />}
-              {canSeeApprovals && <EntryCard title="待审核" to={APPROVALS_PAGE_PATH} counts={approvalCounts} reminders={approvalReminders} />}
-              {canSeeOrders && <EntryCard title="异常队列" to={EXCEPTION_QUEUE_PATH} counts={exceptionCounts} reminders={exceptionReminders} />}
-              {canSeeTickets && <EntryCard title="工单" to={PLATFORM_TICKETS_PAGE} counts={ticketCounts} reminders={ticketReminders} />}
-              {canSeeCompensation && <EntryCard title="赔付表" to={COMPENSATION_TABLE_PAGE} counts={compensationCounts} />}
+              {showTenants && <EntryCard title="供应商" icon="building" to={TENANT_LIST_PATH} counts={tenants ? { status: "ready", counts: [{ value: tenants.active, label: "正常" }, { value: tenants.suspended, label: "已暂停" }] } : pending} />}
+              {canSeeProducts && <EntryCard title="商品" icon="package" to={platformProductListPath({ status: "published" })} counts={productCounts ? { status: "ready", counts: [{ value: productCounts.published, label: "已上架" }] } : productsFailed ? { status: "failed" } : { status: "loading" }} reminders={productReminders} />}
+              {canSeeChannels && <EntryCard title="渠道" icon="link" to={CHANNELS_PAGE_PATH} counts={channelCounts} />}
+              {canSeeApprovals && <EntryCard title="待审核" icon="list-checks" to={APPROVALS_PAGE_PATH} counts={approvalCounts} reminders={approvalReminders} />}
+              {canSeeOrders && <EntryCard title="异常队列" icon="alert-triangle" to={EXCEPTION_QUEUE_PATH} counts={exceptionCounts} reminders={exceptionReminders} />}
+              {canSeeTickets && <EntryCard title="工单" icon="message" to={PLATFORM_TICKETS_PAGE} counts={ticketCounts} reminders={ticketReminders} />}
+              {canSeeCompensation && <EntryCard title="赔付表" icon="scale" to={COMPENSATION_TABLE_PAGE} counts={compensationCounts} />}
             </div>
           </section>
         )}
@@ -224,8 +224,8 @@ export function PlatformHomePage() {
               财务结算
             </h2>
             <div className="entry-grid">
-              <EntryCard title="账单" to={STATEMENTS_PAGE} counts={statementCounts} reminders={statementReminders} />
-              <EntryCard title="付款批次" to={PAYOUT_BATCHES_PAGE} counts={batchCounts} />
+              <EntryCard title="账单" icon="receipt" to={STATEMENTS_PAGE} counts={statementCounts} reminders={statementReminders} />
+              <EntryCard title="付款批次" icon="banknote" to={PAYOUT_BATCHES_PAGE} counts={batchCounts} />
             </div>
           </section>
         )}
@@ -235,11 +235,11 @@ export function PlatformHomePage() {
               主数据
             </h2>
             <div className="entry-grid">
-              <EntryCard title="城市" to={masterListPath("cities")} counts={master ? statusCounts(master.cities) : pending} reminders={cityReminders} />
-              <EntryCard title="地点" to={masterListPath("places")} counts={placeCounts ? statusCounts(placeCounts) : pending} reminders={placeReminders} />
-              <EntryCard title="车型组" to={masterListPath("vehicle-groups")} counts={master ? statusCounts(master.vehicle_groups) : pending} />
-              <EntryCard title="附加服务" to={masterListPath("addons")} counts={master ? statusCounts(master.addons) : pending} />
-              <EntryCard title="汇率" to={FX_PATH} counts={fxCounts} reminders={fxReminders} />
+              <EntryCard title="城市" icon="city" to={masterListPath("cities")} counts={master ? statusCounts(master.cities) : pending} reminders={cityReminders} />
+              <EntryCard title="地点" icon="map-pin" to={masterListPath("places")} counts={placeCounts ? statusCounts(placeCounts) : pending} reminders={placeReminders} />
+              <EntryCard title="车型组" icon="bus" to={masterListPath("vehicle-groups")} counts={master ? statusCounts(master.vehicle_groups) : pending} />
+              <EntryCard title="附加服务" icon="plus-square" to={masterListPath("addons")} counts={master ? statusCounts(master.addons) : pending} />
+              <EntryCard title="汇率" icon="exchange" to={FX_PATH} counts={fxCounts} reminders={fxReminders} />
             </div>
           </section>
         )}

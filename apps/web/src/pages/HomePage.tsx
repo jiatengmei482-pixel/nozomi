@@ -119,9 +119,9 @@ export function HomePage() {
               商品配置
             </h2>
             <div className="entry-grid">
-              {showAreas && <EntryCard title="区域" to={AREA_LIST_PATH} counts={areaCounts} reminders={areas && areas.active + areas.disabled === 0 && canManageAreas ? [{ text: "还没有区域，先建一个", to: AREA_NEW_PATH }] : []} />}
-              {showProducts && <EntryCard title="商品" to={PRODUCT_LIST_PATH} counts={productCounts} reminders={[...(remindProduct ? [{ text: "还没有商品，先建一个", to: PRODUCT_NEW_PATH }] : remindPublish ? [{ text: `${products?.draft ?? 0} 个商品还没有上架`, to: `${PRODUCT_LIST_PATH}?status=draft` }] : []), ...(remindStock ? [{ text: `${prices?.published_without_inventory ?? 0} 个已上架的商品从今天起没有库存`, to: `${PRICE_OVERVIEW_PATH}?stock=none` }] : [])]} />}
-              {showProducts && <EntryCard title="价格规则" to={PRICE_OVERVIEW_PATH} counts={priceCounts} reminders={remindExpired ? [{ text: `${prices?.published_without_price ?? 0} 个已上架的商品已经没有可用的价格`, to: `${PRICE_OVERVIEW_PATH}?priced=lost` }] : remindPrice ? [{ text: `${prices?.products_without_price ?? 0} 个商品还没有设价格`, to: `${PRICE_OVERVIEW_PATH}?priced=no` }] : []} />}
+              {showAreas && <EntryCard title="区域" icon="map" to={AREA_LIST_PATH} counts={areaCounts} reminders={areas && areas.active + areas.disabled === 0 && canManageAreas ? [{ text: "还没有区域，先建一个", to: AREA_NEW_PATH }] : []} />}
+              {showProducts && <EntryCard title="商品" icon="package" to={PRODUCT_LIST_PATH} counts={productCounts} reminders={[...(remindProduct ? [{ text: "还没有商品，先建一个", to: PRODUCT_NEW_PATH }] : remindPublish ? [{ text: `${products?.draft ?? 0} 个商品还没有上架`, to: `${PRODUCT_LIST_PATH}?status=draft` }] : []), ...(remindStock ? [{ text: `${prices?.published_without_inventory ?? 0} 个已上架的商品从今天起没有库存`, to: `${PRICE_OVERVIEW_PATH}?stock=none` }] : [])]} />}
+              {showProducts && <EntryCard title="价格规则" icon="tag" to={PRICE_OVERVIEW_PATH} counts={priceCounts} reminders={remindExpired ? [{ text: `${prices?.published_without_price ?? 0} 个已上架的商品已经没有可用的价格`, to: `${PRICE_OVERVIEW_PATH}?priced=lost` }] : remindPrice ? [{ text: `${prices?.products_without_price ?? 0} 个商品还没有设价格`, to: `${PRICE_OVERVIEW_PATH}?priced=no` }] : []} />}
             </div>
           </section>
         )}
@@ -134,12 +134,13 @@ export function HomePage() {
               {showCompany && tenant !== null && (
                 <EntryCard
                   title="企业资质"
+                  icon="shield-check"
                   to={COMPANY_PATH}
                   counts={{ status: "text", text: `${TENANT_STATUS_BADGES[tenant.status].label}：${tenantStatusHint(tenant)}` }}
                   reminders={[...(tenant.status === "applying" ? [{ text: "填企业信息、上传资质，交齐后提交审核", to: COMPANY_PATH }] : []), ...(notices.state.data?.items ?? []).filter((notice) => notice.kind === "document_expiring" || notice.kind === "document_expired" || notice.kind === "document_reviewed").slice(0, 2).map((notice) => ({ text: noticeText(notice, {}), to: COMPANY_PATH }))]}
                 />
               )}
-              {showPerformance && tenant !== null && <EntryCard title="履约评分" to={PERFORMANCE_PATH} counts={{ status: "text", text: tenant.score?.score_on ? `比价用的分 ${scoreText(tenant.score.score_centi)}（近 90 天完成 ${tenant.score.completed_orders} 单）` : "还没有评分：完成不足 20 单时按默认 4.50 参与比价" }} />}
+              {showPerformance && tenant !== null && <EntryCard title="履约评分" icon="award" to={PERFORMANCE_PATH} counts={{ status: "text", text: tenant.score?.score_on ? `比价用的分 ${scoreText(tenant.score.score_centi)}（近 90 天完成 ${tenant.score.completed_orders} 单）` : "还没有评分：完成不足 20 单时按默认 4.50 参与比价" }} />}
             </div>
           </section>
         )}
@@ -149,8 +150,8 @@ export function HomePage() {
               工单和账单
             </h2>
             <div className="entry-grid">
-              {showTickets && <EntryCard title="工单" to={TENANT_TICKETS_PAGE} counts={countsOf(tickets, (data) => ({ status: "ready", counts: [{ value: data.active, label: "没有结论" }, { value: data.awaiting, label: "等你们回复" }] }))} reminders={awaiting > 0 ? [{ text: `${awaiting} 张工单等你们回复（24 小时内，超时视为认可）`, to: `${TENANT_TICKETS_PAGE}?status=awaiting_tenant` }] : []} />}
-              {showStatements && <EntryCard title="账单" to={TENANT_STATEMENTS_PAGE} counts={countsOf(statements, (data) => ({ status: "ready", counts: [{ value: data.items.filter((statement) => statement.status === "issued").length, label: "待确认" }, { value: data.items.filter((statement) => statement.status === "in_payout").length, label: "待付款" }] }))} reminders={toConfirm > 0 ? [{ text: `${toConfirm} 张账单待你们确认`, to: `${TENANT_STATEMENTS_PAGE}?status=issued` }] : []} />}
+              {showTickets && <EntryCard title="工单" icon="message" to={TENANT_TICKETS_PAGE} counts={countsOf(tickets, (data) => ({ status: "ready", counts: [{ value: data.active, label: "没有结论" }, { value: data.awaiting, label: "等你们回复" }] }))} reminders={awaiting > 0 ? [{ text: `${awaiting} 张工单等你们回复（24 小时内，超时视为认可）`, to: `${TENANT_TICKETS_PAGE}?status=awaiting_tenant` }] : []} />}
+              {showStatements && <EntryCard title="账单" icon="receipt" to={TENANT_STATEMENTS_PAGE} counts={countsOf(statements, (data) => ({ status: "ready", counts: [{ value: data.items.filter((statement) => statement.status === "issued").length, label: "待确认" }, { value: data.items.filter((statement) => statement.status === "in_payout").length, label: "待付款" }] }))} reminders={toConfirm > 0 ? [{ text: `${toConfirm} 张账单待你们确认`, to: `${TENANT_STATEMENTS_PAGE}?status=issued` }] : []} />}
             </div>
           </section>
         )}

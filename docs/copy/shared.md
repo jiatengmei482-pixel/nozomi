@@ -220,7 +220,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 正文 | [EntryCard.tsx:52](../../apps/web/src/components/EntryCard.tsx#L52) |
+| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 正文 | [EntryCard.tsx:59](../../apps/web/src/components/EntryCard.tsx#L59) |
 
 ## 整个页面出错（ErrorBoundary.tsx）
 

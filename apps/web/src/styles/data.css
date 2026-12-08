@@ -1243,9 +1243,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-5);
   border: var(--border-width) solid var(--color-border-default);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
@@ -1255,11 +1255,31 @@
 .entry-card__title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-3);
+}
+
+/* 标题左边的图标块（M12-13，参考站数字卡片左上角）：浅色主色底、圆角，图标用选中色 */
+.entry-card__icon-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-subtle);
+  color: var(--color-text-link);
+}
+
+.entry-card__icon-tile > .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
 }
 
 .entry-card__title {
+  flex: 1;
+  min-width: 0;
   color: var(--color-text-primary);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
@@ -1322,8 +1342,10 @@ a.entry-card__title:focus-visible {
   font-size: var(--font-size-sm);
 }
 
+/* 数字用等宽字体（M12-13）：几张卡片上下对齐，跳数时不抖 */
 .entry-card__count dd {
   color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
@@ -1341,6 +1363,7 @@ a.entry-card__title:focus-visible {
 
 .entry-card__missing {
   color: var(--color-text-tertiary);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-3xl);
   line-height: var(--line-height-tight);
 }
@@ -1350,15 +1373,18 @@ a.entry-card__title:focus-visible {
   font-size: var(--font-size-md);
 }
 
+/* 提醒（M12-13）：药丸形的彩色条，和状态徽章同一种样子；文字长了照样折行 */
 .entry-card__reminder {
   position: relative;
   display: flex;
+  align-self: flex-start;
+  max-width: 100%;
   margin-top: auto;
   align-items: flex-start;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-3);
   border: var(--border-width) solid var(--color-warning-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: var(--color-warning-bg);
   color: var(--color-text-primary);
   font-size: var(--font-size-sm);
