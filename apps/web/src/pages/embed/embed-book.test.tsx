@@ -234,7 +234,7 @@ for (const target of ["/login", "/platform", "/platform/orders", "/tenant", "/bo
 
 test("嵌入页顶部（M9E-24）：卖方说明下面五个法律页的链接（M11-11 起五个），名称按嵌入页语言（监工 2026-12-07）、主站地址、新标签页打开", async () => {
   const names = {
-    ja: ["特定商取引法に基づく表記", "キャンセルポリシー", "プライバシーポリシー", "お客様の個人情報の取扱いについて", "サービス利用規約"],
+    ja: ["特定商取引法に基づく表示", "キャンセル・返金規定", "プライバシーポリシー", "お客様の個人情報の取扱いについて", "サービス利用規約"],
     zh: ["特定商交易法标示", "取消政策", "隐私政策", "个人信息处理说明", "服务条款"],
     en: ["Legal notice (Specified Commercial Transactions Act)", "Cancellation policy", "Privacy policy", "Handling of Personal Information", "Terms of Service"],
   } as const;

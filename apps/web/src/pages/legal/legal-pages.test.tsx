@@ -53,9 +53,9 @@ const unsetCount = (scope: HTMLElement = document.body): number => within(scope)
 const rowOf = (table: HTMLElement, header: string): HTMLElement => within(table).getByRole("rowheader", { name: header }).closest("tr") as HTMLElement;
 const cellsOf = (row: HTMLElement): string[] => [...row.querySelectorAll("th, td")].map((cell) => cell.textContent ?? "");
 
-test("特定商取引法に基づく表記：照搬原站（M11-11）——开头一句、公司信息固定（不看后台待补项）、メールアドレス是 mailto；正文 lang=ja，标题按页面语言；官网没开放也能看", async () => {
+test("特定商取引法に基づく表示：照搬原站（M11-11）——开头一句、公司信息固定（不看后台待补项）、メールアドレス是 mailto；正文 lang=ja，标题按页面语言；官网没开放也能看", async () => {
   open("/legal/tokushoho", () => json(200, legalOf(EMPTY)));
-  const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
+  const table = await screen.findByRole("region", { name: "特定商取引法に基づく表示" });
   assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商交易法标示");
   assert.equal(document.title, "特定商交易法标示｜MoveGlobal");
   assert.equal(screen.getByRole("article").getAttribute("lang"), "zh-Hans", "外框（标题）是中文");
@@ -185,7 +185,7 @@ test("正文里的站内链接能跳：利用規約第 9 条 → 个人信息页
   assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "个人信息处理说明");
 });
 
-test("キャンセルポリシー（默认政策，业主 2026-12-07）：第 2 条的表是一行「全サービス × 全車種」，列是「無料 / 100%」；写「ちょうど 12 時間前は無料とします」；不显示开发用的标注", async () => {
+test("キャンセル・返金規定（默认政策，业主 2026-12-07）：第 2 条的表是一行「全サービス × 全車種」，列是「無料 / 100%」；写「ちょうど 12 時間前は無料とします」；不显示开发用的标注", async () => {
   open("/legal/cancellation", () => json(200, legalOf(EMPTY)));
   const region = await screen.findByRole("region", { name: "キャンセル料" });
   const table = within(region).getByRole("table");
@@ -226,7 +226,7 @@ test("キャンセルポリシー（默认政策，业主 2026-12-07）：第 2 
   assert.ok(screen.getByText(/^このページは、サービスの計画と理解にお役立ていただくためのものです。/));
 });
 
-test("キャンセルポリシー（改过的政策）：列、行、格子、「ちょうど」那几句都跟着接口返回的政策变；这一行没有的档显示「—」", async () => {
+test("キャンセル・返金規定（改过的政策）：列、行、格子、「ちょうど」那几句都跟着接口返回的政策变；这一行没有的档显示「—」", async () => {
   // 2026-12-07 以前的三档（按车型分组）为底，再改包车和经济 / 舒适
   const tiered = (free: number, half: number) => [{ minHoursBefore: free, feeBp: 0 }, { minHoursBefore: half, feeBp: 5000 }, { minHoursBefore: 0, feeBp: 10000 }];
   const changed: CancellationPolicy = DEFAULT_CANCELLATION_POLICY.map((rule) => {
@@ -263,7 +263,7 @@ test("读取中有「正在加载」；读不出来说怎么办、点「重新�
   assert.ok(await screen.findByRole("heading", { name: "内容加载失败" }));
   assert.ok(screen.getByText("请检查网络后点「重新加载」。"));
   await userEvent.setup().click(screen.getByRole("button", { name: "重新加载" }));
-  assert.ok(await screen.findByRole("region", { name: "特定商取引法に基づく表記" }));
+  assert.ok(await screen.findByRole("region", { name: "特定商取引法に基づく表示" }));
   assert.equal(attempts, 2);
 });
 

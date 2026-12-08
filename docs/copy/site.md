@@ -181,7 +181,7 @@
 | `legal-moveglobal.legalCommerce.cancel` | 已走 key | 利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。すでにお支払い済みの場合、利用開始の 12 時間以内のキャンセルは返金いたしかねます。当社の都合によりサービスを提供できない場合は、全額返金します。 | 按钮 | [legal-moveglobal-texts.ts:43](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L43) |
 | `legal-moveglobal.legalCommerce.limitLabel` | 已走 key | 販売数量の制限 | 名称 | [legal-moveglobal-texts.ts:44](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L44) |
 | `legal-moveglobal.legalCommerce.limit` | 已走 key | 数量限定または期間限定の商品等については、商品詳細ページに記載しております。 | 文字 | [legal-moveglobal-texts.ts:45](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L45) |
-| `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表記 | 名称 | [legal-moveglobal-texts.ts:46](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L46) |
+| `legal-moveglobal.legalCommerce.tableLabel` | 已走 key | 特定商取引法に基づく表示 | 名称 | [legal-moveglobal-texts.ts:46](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L46) |
 | `legal-moveglobal.legalCommerce.itemHeader` | 已走 key | 項目 | 文字 | [legal-moveglobal-texts.ts:47](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L47) |
 | `legal-moveglobal.legalCommerce.contentHeader` | 已走 key | 内容 | 文字 | [legal-moveglobal-texts.ts:48](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L48) |
 | `legal-moveglobal.legalCancellation.intro` | 已走 key | 以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。具体的な金額および条件は予約確認ページの記載に従います。 | 说明 | [legal-moveglobal-texts.ts:53](../../apps/web/src/pages/legal/legal-moveglobal-texts.ts#L53) |

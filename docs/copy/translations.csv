@@ -45,8 +45,8 @@ guestUi,apps/web/src/lib/guest-ui-texts.ts,tripLabel,行程,行程,Itinerary
 guestUi,apps/web/src/lib/guest-ui-texts.ts,stay,停留 {duration},滞在 {duration},Stay {duration}
 guestUi,apps/web/src/lib/guest-ui-texts.ts,attributionGeonames,城市数据和机场的中文、日文名称来自 {geonames}（geonames.org），{license},都市データと空港の中国語・日本語名称の出典：{geonames}（geonames.org）、{license},"City data and Chinese / Japanese airport names from {geonames} (geonames.org), {license}"
 guestUi,apps/web/src/lib/guest-ui-texts.ts,attributionOurairports,机场数据来自 {ourairports}（ourairports.com），公有领域,空港データの出典：{ourairports}（ourairports.com）、パブリックドメイン,"Airport data from {ourairports} (ourairports.com), public domain"
-guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTokushoho,特定商交易法标示,特定商取引法に基づく表記,Legal notice (Specified Commercial Transactions Act)
-guestUi,apps/web/src/lib/guest-ui-texts.ts,legalCancellation,取消政策,キャンセルポリシー,Cancellation policy
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTokushoho,特定商交易法标示,特定商取引法に基づく表示,Legal notice (Specified Commercial Transactions Act)
+guestUi,apps/web/src/lib/guest-ui-texts.ts,legalCancellation,取消政策,キャンセル・返金規定,Cancellation policy
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPrivacy,隐私政策,プライバシーポリシー,Privacy policy
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalPersonalInfo,个人信息处理说明,お客様の個人情報の取扱いについて,Handling of Personal Information
 guestUi,apps/web/src/lib/guest-ui-texts.ts,legalTerms,服务条款,サービス利用規約,Terms of Service

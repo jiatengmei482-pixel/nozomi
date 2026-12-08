@@ -46,7 +46,7 @@ function open(path: string, respond: () => Response): void {
 }
 
 const TITLES = {
-  ja: { tokushoho: "特定商取引法に基づく表記", cancellation: "キャンセルポリシー", privacy: "プライバシーポリシー", personalInfo: "お客様の個人情報の取扱いについて", terms: "サービス利用規約" },
+  ja: { tokushoho: "特定商取引法に基づく表示", cancellation: "キャンセル・返金規定", privacy: "プライバシーポリシー", personalInfo: "お客様の個人情報の取扱いについて", terms: "サービス利用規約" },
   en: {
     tokushoho: "Legal notice (Specified Commercial Transactions Act)",
     cancellation: "Cancellation policy",
@@ -64,9 +64,9 @@ const bodyOf = (): HTMLElement => {
 };
 
 for (const lang of ["ja", "en"] as const) {
-  test(`${lang}：特定商取引法に基づく表記的外框按语言，正文照原站日文（公司信息固定）`, async () => {
+  test(`${lang}：特定商取引法に基づく表示的外框按语言，正文照原站日文（公司信息固定）`, async () => {
     open(`/legal/tokushoho?lang=${lang}`, () => json(200, legal));
-    const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
+    const table = await screen.findByRole("region", { name: "特定商取引法に基づく表示" });
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].tokushoho);
     assert.equal(document.title, `${TITLES[lang].tokushoho}｜MoveGlobal`);
     assert.equal(screen.getByRole("article").getAttribute("lang"), lang);
@@ -78,7 +78,7 @@ for (const lang of ["ja", "en"] as const) {
     assert.equal(within(table).queryAllByText("未設定").length, 0);
   });
 
-  test(`${lang}：キャンセルポリシー的外框按语言，正文和按政策生成的表照日文稿`, async () => {
+  test(`${lang}：キャンセル・返金規定的外框按语言，正文和按政策生成的表照日文稿`, async () => {
     open(`/legal/cancellation?lang=${lang}`, () => json(200, legal));
     const table = within(await screen.findByRole("region", { name: "キャンセル料" })).getByRole("table");
     assert.equal(screen.getByRole("heading", { level: 1 }).textContent, TITLES[lang].cancellation);

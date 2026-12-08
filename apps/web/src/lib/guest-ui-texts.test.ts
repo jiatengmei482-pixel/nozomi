@@ -14,7 +14,7 @@ test("中文每个键都有；日文、英文已补齐，占位和中文一致",
 test("法律文案的链接名按页面语言（中文页面写中文：监工 2026-12-07），列表的 lang 就是页面语言；后台用的不带语言那份是中文", () => {
   assert.deepEqual(LEGAL_PAGE_LINKS, legalPageLinks("zh"));
   assert.deepEqual(legalPageLinks("zh").map((page) => page.title), ["特定商交易法标示", "取消政策", "隐私政策", "个人信息处理说明", "服务条款"]);
-  assert.deepEqual(legalPageLinks("ja").map((page) => page.title), ["特定商取引法に基づく表記", "キャンセルポリシー", "プライバシーポリシー", "お客様の個人情報の取扱いについて", "サービス利用規約"]);
+  assert.deepEqual(legalPageLinks("ja").map((page) => page.title), ["特定商取引法に基づく表示", "キャンセル・返金規定", "プライバシーポリシー", "お客様の個人情報の取扱いについて", "サービス利用規約"]);
   assert.deepEqual(legalPageLinks("en").slice(2).map((page) => page.title), ["Privacy policy", "Handling of Personal Information", "Terms of Service"]);
   assert.deepEqual([legalLinksLang("zh"), legalLinksLang("ja"), legalLinksLang("en")], ["zh-Hans", "ja", "en"]);
 });
