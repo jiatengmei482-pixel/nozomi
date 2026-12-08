@@ -8,7 +8,7 @@
 import { randomInt } from "node:crypto";
 import { type Page, expect, test } from "@playwright/test";
 import { createSupplier, createWorld, expectAccessible } from "./catalog.ts";
-import { loginAs, settleAnimations } from "./support.ts";
+import { loginAs, seedDefaultScore, settleAnimations } from "./support.ts";
 
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
@@ -121,6 +121,7 @@ test.describe("供应商后台：区域、地图、订单、财务、车队、�
   test("样式细节：评分大数字、筛选一行、卡片说明和表单隔开、地图左栏控件同高；三页四套配色过 axe", async ({ page, request }) => {
     const world = await createWorld(request);
     const supplier = await createSupplier(request, world);
+    await seedDefaultScore(supplier.tenant.tenantId);
     await loginAs(page, "tenant", supplier.tenant.adminEmail, supplier.tenant.password);
 
     await page.goto("/performance");
@@ -149,7 +150,7 @@ test.describe("供应商后台：区域、地图、订单、财务、车队、�
     await page.goto("/areas/map");
     await settled(page);
     const search = await page.locator("#area-overview-q").boundingBox();
-    const select = await page.locator(".area-overview__filters select").first().boundingBox();
+    const select = await page.locator(".area-overview__tools select").first().boundingBox();
     expect(Math.round(search?.height ?? 0)).toBe(Math.round(select?.height ?? -1));
 
     for (const path of ["/areas", "/orders", "/fleet/drivers"]) {
