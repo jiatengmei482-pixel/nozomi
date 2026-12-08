@@ -2,7 +2,7 @@
  * 法律文案（M9E-24，ADR 0107）的端到端测试：真实浏览器 → 前端 → 真实 API → 真实 PostgreSQL。
  * - 三个页面（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）：不登录就能看；360 / 400 宽不横向滚动；亮暗两色 axe 无问题；
  *   キャンセルポリシー的表和 `GET /site/v1/legal` 返回的取消政策一致（行数、列数），页脚三个链接能互相跳。
- * - 超级管理员在「系统设置 → 官网设置 → 法律文案的待补项」填販売事業者和邮箱 → 页面上换成填的值；没填的显示「未設定」。
+ * - 超级管理员在「系统设置 → 官网设置 → 法律文案的待补项」填販売事業者和邮箱 → 隐私政策换成填的值；特商法页、取消页的公司信息固定（M11-11），不受待补项影响。
  * 待补项是全站一行：用例开头记下原来的值，结束时原样写回（不留给别的用例）。填的名称、邮箱都是虚构的。
  */
 import { randomBytes } from "node:crypto";
@@ -64,7 +64,8 @@ test("三份法律文案：不登录就能看，手机宽不横向滚动、亮�
   const table = page.getByRole("region", { name: "キャンセル料", exact: true }).getByRole("table");
   await expect(table.locator("thead th")).toHaveCount(2 + fees.size);
   await expect(table.locator("thead th").nth(2)).toHaveText(fees.has(0) ? "無料" : /%$/);
-  await expect(page.getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "ドライバー不着保証" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "運営者情報", exact: true }).first().getByText("LU HONGSHENG")).toBeVisible();
   await checkPage(page, "キャンセルポリシー", "m9e24-cancellation");
 
   await page.getByRole("navigation", { name: "法律文案" }).getByRole("link", { name: "隐私政策" }).click();
@@ -73,7 +74,7 @@ test("三份法律文案：不登录就能看，手机宽不横向滚动、亮�
   await checkPage(page, "プライバシーポリシー", "m9e24-privacy");
 });
 
-test("超级管理员在官网设置填待补项 → 页面上换成填的值；没填的显示「未設定」", async ({ browser, page, request }) => {
+test("超级管理员在官网设置填待补项 → 隐私政策换成填的值；特商法页的公司信息固定（M11-11），不受待补项影响", async ({ browser, page, request }) => {
   test.setTimeout(180_000);
   const original = await readSettings(request);
   const seller = `E2E テスト販売 ${randomBytes(3).toString("hex")}`;
@@ -82,7 +83,8 @@ test("超级管理员在官网设置填待补项 → 页面上换成填的值；
     await writeSettings(request, Object.fromEntries(Object.keys(original.fields).map((key) => [key, null])));
     await page.goto("/legal/tokushoho");
     const tokushoho = page.getByRole("region", { name: "特定商取引法に基づく表記", exact: true });
-    await expect(tokushoho.getByText("未設定")).toHaveCount(3);
+    await expect(tokushoho.getByRole("row", { name: /販売業者 MOVE GLOBAL Pte\. Ltd\./ })).toBeVisible();
+    await expect(tokushoho.getByText("未設定")).toHaveCount(0);
 
     const admin = adminCredentials();
     const context = await browser.newContext({ locale: "zh-CN" });
@@ -105,9 +107,8 @@ test("超级管理员在官网设置填待补项 → 页面上换成填的值；
     await context.close();
 
     await page.reload();
-    await expect(tokushoho.getByRole("row", { name: new RegExp(`販売事業者 ${seller}`) })).toBeVisible();
-    await expect(tokushoho.getByRole("link", { name: email })).toHaveAttribute("href", `mailto:${email}`);
-    await expect(tokushoho.getByText("未設定")).toHaveCount(1);
+    await expect(tokushoho.getByRole("link", { name: "service@moveglobal.io" })).toHaveAttribute("href", "mailto:service@moveglobal.io");
+    await expect(tokushoho.getByText(seller)).toHaveCount(0);
     await page.goto("/legal/privacy");
     await expect(page.getByText(`${seller}（以下「当社」）は、お客様の個人情報を以下のとおり取り扱います。`)).toBeVisible();
     await expect(page.getByRole("region", { name: "7. 開示・訂正・削除のご請求・お問い合わせ" }).getByRole("link", { name: email })).toBeVisible();

@@ -11,7 +11,7 @@ import { MemoryRouter } from "react-router";
 import { type CancellationPolicy, DEFAULT_CANCELLATION_POLICY, LEGAL_FIELD_KEYS } from "@nozomi/domain";
 import { App } from "../../App.tsx";
 import type { LegalFieldValues, SiteLegal, SiteLegalPolicyRule } from "../../api/legal.ts";
-import { apiError, assertAbsent, json, resetBrowser, stubApiWith } from "../../testing/harness.tsx";
+import { apiError, json, resetBrowser, stubApiWith } from "../../testing/harness.tsx";
 
 afterEach(resetBrowser);
 
@@ -53,27 +53,28 @@ const unsetCount = (scope: HTMLElement = document.body): number => within(scope)
 const rowOf = (table: HTMLElement, header: string): HTMLElement => within(table).getByRole("rowheader", { name: header }).closest("tr") as HTMLElement;
 const cellsOf = (row: HTMLElement): string[] => [...row.querySelectorAll("th, td")].map((cell) => cell.textContent ?? "");
 
-test("特定商取引法に基づく表記：待补项有值时显示值（日本国内の連絡先保留换行、メールアドレス是 mailto）；正文 lang=ja，标题按页面语言（中文页面写中文，监工 2026-12-07）；官网没开放也能看", async () => {
-  open("/legal/tokushoho", () => json(200, legalOf(FILLED)));
+test("特定商取引法に基づく表記：照搬原站（M11-11）——开头一句、公司信息固定（不看后台待补项）、メールアドレス是 mailto；正文 lang=ja，标题按页面语言；官网没开放也能看", async () => {
+  open("/legal/tokushoho", () => json(200, legalOf(EMPTY)));
   const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
   assert.equal(screen.getByRole("heading", { level: 1 }).textContent, "特定商交易法标示");
   assert.equal(document.title, "特定商交易法标示｜MoveGlobal");
   assert.equal(screen.getByRole("article").getAttribute("lang"), "zh-Hans", "外框（标题）是中文");
-  assert.deepEqual(cellsOf(rowOf(table, "販売事業者")), ["販売事業者", "テスト販売株式会社"]);
-  assert.equal(within(rowOf(table, "日本国内の連絡先")).getByText(/東京都千代田区/).textContent, "東京都千代田区テスト1-2-3\n03-0000-0000");
-  assert.equal(within(rowOf(table, "メールアドレス")).getByRole("link", { name: "legal@example.com" }).getAttribute("href"), "mailto:legal@example.com");
-  assert.deepEqual(cellsOf(rowOf(table, "運営統括責任者")), ["運営統括責任者", "Lucas"]);
-  assert.deepEqual(cellsOf(rowOf(table, "電話番号")), ["電話番号", "+852 5809 0316"]);
-  assert.equal(unsetCount(), 0);
-  assert.doesNotMatch(document.body.textContent ?? "", /【|RELAX CAR SERVICE/, "不出现稿子里的【 】和待确认的事业者名");
-});
-
-test("特定商取引法に基づく表記：没填的三项显示「未設定」，不出现链接", async () => {
-  open("/legal/tokushoho", () => json(200, legalOf(EMPTY)));
-  const table = await screen.findByRole("region", { name: "特定商取引法に基づく表記" });
-  for (const item of ["販売事業者", "日本国内の連絡先", "メールアドレス"]) assert.deepEqual(cellsOf(rowOf(table, item)), [item, "未設定"]);
-  assert.equal(unsetCount(table), 3);
-  assertAbsent(within(table).queryByRole("link"));
+  assert.ok(screen.getByText("MOVE GLOBAL Pte. Ltd.では、「特定商取引に関する法律」第 11 条（通信販売についての広告）に基づき、以下の通り明示します。"));
+  assert.deepEqual(
+    [...table.querySelectorAll("tbody th")].map((cell) => cell.textContent),
+    ["販売業者", "運営統括責任者", "所在地", "電話番号", "受付時間（サポート）", "メールアドレス", "サービスの提供形態", "販売価格", "販売価格以外に必要な費用", "支払方法と支払期限", "役務の提供時期", "キャンセル・変更ポリシー", "販売数量の制限"],
+  );
+  assert.deepEqual(cellsOf(rowOf(table, "販売業者")), ["販売業者", "MOVE GLOBAL Pte. Ltd."]);
+  assert.deepEqual(cellsOf(rowOf(table, "運営統括責任者")), ["運営統括責任者", "LU HONGSHENG"]);
+  assert.deepEqual(cellsOf(rowOf(table, "所在地")), ["所在地", "68 Circular Road, #02-01, Singapore 049422"]);
+  assert.deepEqual(cellsOf(rowOf(table, "電話番号")), ["電話番号", "+65 3107 2664"]);
+  assert.deepEqual(cellsOf(rowOf(table, "受付時間（サポート）")), ["受付時間（サポート）", "24/7"]);
+  assert.equal(within(rowOf(table, "メールアドレス")).getByRole("link", { name: "service@moveglobal.io" }).getAttribute("href"), "mailto:service@moveglobal.io");
+  const cancel = cellsOf(rowOf(table, "キャンセル・変更ポリシー"))[1] ?? "";
+  assert.match(cancel, /^利用開始の 12 時間前までのキャンセル・変更は無料です。利用開始の 12 時間以内のキャンセルは、お支払い金額の 100% を申し受けます。/);
+  assert.doesNotMatch(cancel, /12 時間以内のキャンセル・変更/, "12 小时内只对取消收费，改单不收（业主 2026-12-07）");
+  assert.equal(unsetCount(), 0, "后台没填也不出现「未設定」");
+  assert.doesNotMatch(document.body.textContent ?? "", /【|RELAX CAR SERVICE|Lucas|Hong Kong|\+852/, "旧稿的事业者信息不再出现");
 });
 
 test("プライバシーポリシー：开头的事业者名、第 4 条表格最后三行的事业者和所在国、第 7 条的邮箱、制定日都用待补项", async () => {
@@ -109,16 +110,36 @@ test("キャンセルポリシー（默认政策，业主 2026-12-07）：第 2 
     [...table.querySelectorAll("tbody tr")].map((row) => cellsOf(row as HTMLElement)),
     [["空港送迎・地点間送迎・貸切（チャーター）", "全車種", "12 時間前まで", "12 時間前以降"]],
   );
-  const section = screen.getByRole("region", { name: "2. キャンセル料" });
+  const section = screen.getByRole("region", { name: "お客様ご自身によるキャンセル" });
   assert.deepEqual(
     within(section).getAllByRole("listitem").map((item) => item.textContent),
     ["空港送迎・地点間送迎・貸切（チャーター）（全車種）：ちょうど 12 時間前は無料とします。"],
   );
-  assert.ok(within(section).getByText("ご予約画面に、そのご予約に適用されるキャンセル料を表示します。"));
   assert.ok(within(section).getByText("（ご利用日時までの時間に応じ、ご予約総額に対する割合）"));
   assert.doesNotMatch(document.body.textContent ?? "", /後台|【/);
   assert.equal(document.title, "取消政策｜MoveGlobal");
-  for (const heading of ["1. キャンセル方法", "3. ノーショー（無断不乗車）", "4. 無料でキャンセルできる場合", "5. 返金", "6. 日時変更", "7. サービス後の追加請求"]) assert.ok(screen.getByRole("heading", { name: heading }));
+  // 照搬原站（M11-11）：开头一句、四节、运营者信息、结尾一句
+  assert.ok(screen.getByText(/^以下の規定は、フライトの変更、ドライバーの不着、お客様ご自身によるキャンセルなどの場合の取り扱いを定めるものです。/));
+  assert.deepEqual(
+    screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+    ["無料待機", "フライトの欠航・日程変更", "ドライバー不着保証", "お客様ご自身によるキャンセル", "運営者情報"],
+  );
+  assert.ok(within(screen.getByRole("region", { name: "ドライバー不着保証" })).getByText(/別途 US\$70 の補償をお支払いします。$/));
+  assert.ok(within(screen.getByRole("region", { name: "無料待機" })).getByText(/国際線 90 分、国内線 60 分/));
+  const operator = within(screen.getAllByRole("region", { name: "運営者情報" })[0] as HTMLElement).getByRole("table");
+  assert.deepEqual(
+    [...operator.querySelectorAll("tbody tr")].map((row) => cellsOf(row as HTMLElement)),
+    [
+      ["運営者", "MOVE GLOBAL Pte. Ltd."],
+      ["運営統括責任者", "LU HONGSHENG"],
+      ["サービス名", "MOVE GLOBAL"],
+      ["所在地", "68 Circular Road, #02-01, Singapore 049422"],
+      ["お問い合わせ電話番号", "+65 3107 2664"],
+      ["お問い合わせメール", "service@moveglobal.io"],
+      ["受付時間", "24/7"],
+    ],
+  );
+  assert.ok(screen.getByText(/^このページは、サービスの計画と理解にお役立ていただくためのものです。/));
 });
 
 test("キャンセルポリシー（改过的政策）：列、行、格子、「ちょうど」那几句都跟着接口返回的政策变；这一行没有的档显示「—」", async () => {
@@ -140,7 +161,7 @@ test("キャンセルポリシー（改过的政策）：列、行、格子、�
       ["貸切（チャーター）", "全車種", "72 時間前まで", "72 時間前〜12 時間前", "—", "12 時間前以降"],
     ],
   );
-  const notes = within(screen.getByRole("region", { name: "2. キャンセル料" })).getAllByRole("listitem").map((item) => item.textContent);
+  const notes = within(screen.getByRole("region", { name: "お客様ご自身によるキャンセル" })).getAllByRole("listitem").map((item) => item.textContent);
   assert.deepEqual(notes, [
     "空港送迎・地点間送迎（エコノミー・コンフォート）：ちょうど 24 時間前は無料とします。",
     "空港送迎・地点間送迎（ビジネス・ラグジュアリー・マイクロバス（10 名以上））：ちょうど 48 時間前は無料、ちょうど 24 時間前は 50% とします。",
