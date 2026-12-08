@@ -518,6 +518,34 @@ export interface BookingDraft {
   lang: "zh" | "ja" | "en";
 }
 
+/** 常用线路的名称、简介（M9E-04，ADR 0116）：中文必有，日文、英文可能没有（页面按界面语言取，没有用中文） */
+export interface SiteRouteTemplateText {
+  zh: string;
+  ja?: string;
+  en?: string;
+}
+
+/**
+ * 常用线路（M9E-04，ADR 0116）：运营配好的包车行程——上车点、经停点和停留、下车点、建议出发时间。**没有价格**：
+ * 客人选了以后照常询价，价格和手填同样的地点、停留一样（R21）。
+ */
+export interface SiteRouteTemplate {
+  /** 写在链接 `/book?route=<代码>` 里 */
+  code: string;
+  name: SiteRouteTemplateText;
+  summary: SiteRouteTemplateText | null;
+  city_id: string;
+  pickup: BookingDraftPoint;
+  waypoints: (BookingDraftPoint & { stay_minutes: number })[];
+  dropoff: BookingDraftPoint;
+  /** 建议出发时间，当地 `HH:MM`；没有为 null */
+  suggested_start: string | null;
+}
+
+export const SITE_ROUTE_TEMPLATES_PATH = `${SITE_BASE}/route-templates`;
+/** 契约测试用：线路名称、简介能有的语言 */
+export const SITE_ROUTE_TEMPLATE_TEXT_LANGS: readonly (keyof SiteRouteTemplateText)[] = ["zh", "ja", "en"];
+
 /** 契约测试用：这些类型的字段要和 openapi.yaml 里的定义完全一致。 */
 export const SITE_SCHEMA_FIELDS = {
   BookingDraft: ["v", "tab", "service_local", "pickup", "dropoff", "waypoints", "package_hours", "passengers", "luggage", "lang"],
@@ -533,6 +561,9 @@ export const SITE_SCHEMA_FIELDS = {
   SiteOrderLink: ["token", "expires_at"],
   SiteOrderEnvelope: ["return_url", "source", "order", "timeline", "names", "price_breakdown", "meeting_guide"],
   SiteOrderNames: ["city", "place", "vehicle_group"],
+  SiteRouteTemplate: ["code", "name", "summary", "city_id", "pickup", "waypoints", "dropoff", "suggested_start"] satisfies readonly (keyof SiteRouteTemplate)[],
+  RouteTemplatePoint: ["name", "lat", "lng"] satisfies readonly (keyof BookingDraftPoint)[],
+  RouteTemplateWaypoint: ["name", "lat", "lng", "stay_minutes"] satisfies readonly (keyof SiteRouteTemplate["waypoints"][number])[],
 } as const;
 
 /** 契约测试用：订单页的车型组（`SiteOrderNames.vehicle_group`）的字段。 */
@@ -686,6 +717,16 @@ export interface SiteReverseResult {
  */
 export function getSitePlaceByCode(code: string): Promise<SitePlace> {
   return apiRequest("GET", `${SITE_BASE}/places/by-code?code=${encodeURIComponent(code)}`);
+}
+
+/** 这个城市已发布的常用线路（M9E-04）：按排序号排；没有时是空列表 */
+export function listSiteRouteTemplates(cityId: string): Promise<{ items: SiteRouteTemplate[] }> {
+  return apiRequest("GET", `${SITE_ROUTE_TEMPLATES_PATH}?city_id=${encodeURIComponent(cityId)}`);
+}
+
+/** 按代码打开一条常用线路（链接 `?route=`）：已发布 200；已下线 410 `ROUTE_TEMPLATE_ARCHIVED`；草稿、不存在 404 */
+export function getSiteRouteTemplate(code: string): Promise<SiteRouteTemplate> {
+  return apiRequest("GET", `${SITE_ROUTE_TEMPLATES_PATH}/${encodeURIComponent(code)}`);
 }
 
 /** 读嵌入组件建的预订草稿（M9E-01，ADR 0090）：过期、不存在都是 404 `BOOKING_DRAFT_NOT_FOUND`。 */

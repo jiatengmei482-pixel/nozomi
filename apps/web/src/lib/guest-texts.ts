@@ -11,6 +11,7 @@
 import { GUEST_MAIL_NOTE_TEXTS, GUEST_MAIL_TEXTS, MANUAL_QUOTE_TEXTS, MEETING_GUIDE_TEXTS, PRICE_NOTE_TEXTS } from "@nozomi/domain";
 import { BOOK_FORM_TEXTS } from "../pages/book/book-form-texts.ts";
 import { FEEDBACK_TEXTS } from "../pages/book/feedback-texts.ts";
+import { ROUTE_TEMPLATE_BOOK_TEXTS } from "./route-template-book-texts.ts";
 import { ORDER_PAGE_TEXTS } from "../pages/book/order-page-texts.ts";
 import { ORDER_SECTIONS_TEXTS } from "../pages/book/order-sections-texts.ts";
 import { LEGAL_PAGE_TEXTS } from "../pages/legal/legal-page-texts.ts";
@@ -93,6 +94,7 @@ export const GUEST_TEXT_TABLES: readonly GuestTextTable[] = [
   { name: "stepBar", file: "apps/web/src/lib/step-bar-texts.ts", texts: STEP_BAR_TEXTS, complete: true },
   { name: "itinerary", file: "apps/web/src/lib/itinerary-texts.ts", texts: ITINERARY_TEXTS, complete: true },
   { name: "itineraryDisplay", file: "apps/web/src/lib/itinerary-display-texts.ts", texts: ITINERARY_DISPLAY_TEXTS, complete: true },
+  { name: "routeTemplateBook", file: "apps/web/src/lib/route-template-book-texts.ts", texts: ROUTE_TEMPLATE_BOOK_TEXTS, complete: true },
   { name: "charterAirport", file: "apps/web/src/lib/charter-airport-copy.ts", texts: CHARTER_AIRPORT_TEXTS, complete: false },
   { name: "priceNote", file: "packages/domain/src/price-note-texts.ts", texts: PRICE_NOTE_TEXTS as LangTexts<string>, complete: true },
   { name: "manualQuote", file: "packages/domain/src/manual-quote-texts.ts", texts: MANUAL_QUOTE_TEXTS as LangTexts<string>, complete: true },

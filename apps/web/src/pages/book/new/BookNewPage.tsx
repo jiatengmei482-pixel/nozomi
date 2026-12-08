@@ -18,6 +18,9 @@
  * 从多日行程报价页「预订这个方案」进来（M9T-10，ADR 0101 第十三节第 3 小节）：路由 state 里带着单段方案转成的普通报价（`lib/trip-book.ts`），
  * 打开时按它预填行程、选好车型，第一次询价直接用这张报价（过期了才照常询价），网址是第 3 步，客人接着填乘客信息、下单、付款。
  * 路由 state 留在浏览器这条历史记录里（含地名），刷新后还在；格式由 `tripBookHandoffOf` 逐项核对，不对就当作没有。
+ * 常用线路（M9E-04，ADR 0116）：包车标签的地点上面列出当前城市已发布的线路（`RouteTemplatePicker`），点一条预填上车点、经停点和停留、下车点，
+ * 客人还没选时间时再填上建议出发时间；之后照常询价，没有特别的价格。链接 `?route=<代码>` 打开就切到包车、预填那条线路（停在第 1 步）；
+ * 已下线（410）、没找到（404，含代码写法不对）、读不出来时说一句，不预填，不挡客人自己填。带了预订草稿时草稿说了算，不看 `route`。
  */
 import { charterAirportText, quoteScenario } from "../../../lib/charter-airport-copy.ts";
 import { AirportMatch, type AirportQuickMode, AirportQuickButtons } from "./AirportQuickEntry.tsx";
@@ -43,6 +46,8 @@ import {
   listSiteCharterPackagesAt,
   getSitePlaceByCode,
   listSiteCities,
+  type SiteRouteTemplate,
+  getSiteRouteTemplate,
 } from "../../../api/site.ts";
 import { AlertSlot, type Notice } from "../../../components/Alert.tsx";
 import { LegalLinks } from "../../../components/LegalLinks.tsx";
@@ -115,6 +120,9 @@ import { stepBarCopy, vehicleStepReason } from "../../../lib/step-bar-texts.ts";
 import { useGuestLang } from "../../../lib/guest-lang-context.tsx";
 import type { GuestLang } from "../../../lib/guest-lang.ts";
 import { bookPageCopy } from "./book-page-texts.ts";
+import { RouteTemplatePicker } from "./RouteTemplatePicker.tsx";
+import { routeLinkOf, routeTemplateLocalized, routeTemplateTrip } from "../../../lib/route-template-book.ts";
+import { routeTemplateBookCopy } from "../../../lib/route-template-book-texts.ts";
 
 /** 填齐后停顿多久再报价（毫秒）：连点 − + 时只报最后一次。 */
 export const QUOTE_DEBOUNCE_MS = 400;
@@ -311,6 +319,8 @@ export function BookNewPage() {
   useDocumentTitle(shell.title === MAIN_BOOKING_SHELL.title ? bookPartsCopy("pageTitle", lang) : shell.title);
   const location = useLocation();
   const link = useMemo(() => parseBookingLink(location.search), []);
+  /** 链接里的常用线路（`?route=`，M9E-04） */
+  const routeLink = useMemo(() => routeLinkOf(location.search, link), []);
   /** 从行程报价页「预订这个方案」进来（M9T-10）：路由 state 里的单段方案报价；没有为 null */
   const fromTrip = useMemo(() => tripBookHandoffOf(location.state), []);
   const tripSeed = useMemo(() => (fromTrip === null ? null : tripBookSeedOf(fromTrip)), [fromTrip]);
@@ -321,7 +331,8 @@ export function BookNewPage() {
   const { state: config, reload: reloadConfig } = useSiteConfig();
   const [cities, setCities] = useState<Load<SiteCity[]>>({ kind: "loading" });
   const [round, setRound] = useState(0);
-  const [draft, setDraft] = useState<TripDraft>(() => (tripSeed === null ? initialDraft(link) : tripSeedDraft(tripSeed)));
+  // 带了线路（写法不对的也算：链接是冲着包车来的）：一打开就是包车标签，线路读到后再预填
+  const [draft, setDraft] = useState<TripDraft>(() => (tripSeed !== null ? tripSeedDraft(tripSeed) : initialDraft(routeLink.kind === "none" ? link : { ...link, mode: "charter" })));
   /**
    * 读到了的预订草稿编号（M9E-12）：之后这一页的每次询价都带上，客人在主站改了行程也一样——来源记的是「客人从哪个网站来」（ADR 0090 第二节第 1 小节），
    * 不是行程有没有改。草稿过期或不存在（404）时为 null、不带；读不出来（限速、网络）时照样带链接里的编号（`parseBookingLink` 已核过 43 位格式，服务端无效就忽略）。
@@ -373,7 +384,7 @@ export function BookNewPage() {
   const latestSearch = useRef(location.search);
   latestSearch.current = location.search;
   /** 链接里的地点还在读：读完以前不按「能到哪一步」改网址 */
-  const [linkPending, setLinkPending] = useState(link.from !== null || link.to !== null || link.draft !== null);
+  const [linkPending, setLinkPending] = useState(link.from !== null || link.to !== null || link.draft !== null || routeLink.kind === "code");
   /** 换步：网址加一条历史记录（浏览器后退回到上一步），其余参数原样保留 */
   const goStep = useCallback(
     (next: BookStep, replace = false): void => {
@@ -445,6 +456,27 @@ export function BookNewPage() {
     }
     // 带了草稿编号但写法不对（M8-47）：和草稿过期一样说一句，其余参数照旧预填
     if (link.badDraft) setNotice({ kind: "warning", text: orderFormCopy("draftExpired", lang) });
+    // 常用线路（M9E-04）：线路的地点代替链接里的 from / to；日期、人数行李照旧用链接的
+    if (routeLink.kind === "code") {
+      getSiteRouteTemplate(routeLink.code).then(
+        (route) => {
+          if (!alive) return;
+          setLinkPending(false);
+          applyRoute(route);
+        },
+        (err: unknown) => {
+          if (!alive) return;
+          setLinkPending(false);
+          const key = err instanceof ApiError && err.status === 410 ? "archived" : err instanceof ApiError && err.status === 404 ? "notFound" : "failed";
+          setNotice({ kind: "warning", text: routeTemplateBookCopy(key, lang) });
+        },
+      );
+      return () => {
+        alive = false;
+      };
+    }
+    // 代码写法不对：不调接口，和没找到一样说一句，其余参数照旧预填
+    if (routeLink.kind === "invalid") setNotice({ kind: "warning", text: routeTemplateBookCopy("notFound", lang) });
     if (link.from === null && link.to === null) return;
     void Promise.all([resolveLinkEnd(link.from, lang), resolveLinkEnd(link.to, lang)]).then(([fromEnd, toEnd]) => {
       if (!alive) return;
@@ -1070,6 +1102,34 @@ export function BookNewPage() {
     if (Object.keys(changes).length > 0) update(changes);
   };
 
+  /**
+   * 选了一条常用线路（列表里点的，或链接 `?route=` 读到的）：切到包车，上下车点、经停点和停留换成线路的（快捷入口收起、包车时长清空、手动升档随行程作废）；
+   * 客人还没选时间时填上建议出发时间。之后都能改，价格照常询价。
+   */
+  const [routeCity, setRouteCity] = useState<{ cityId: string; pickup: TripPoint } | null>(null);
+  const applyRoute = (route: SiteRouteTemplate): void => {
+    const trip = routeTemplateTrip(route);
+    setAirportMode(null);
+    setRouteCity({ cityId: route.city_id, pickup: trip.from });
+    setDraft((current) => ({ ...current, tab: "charter", mode: "charter", from: trip.from, to: trip.to, waypoints: trip.waypoints, packageHours: "", time: current.time === "" ? trip.time : current.time }));
+    setErrors({});
+    setWaypointCheck(false);
+    orderKey.current = null;
+    setNotice({ kind: "success", text: routeTemplateBookCopy("applied", lang, { name: routeTemplateLocalized(route.name, lang).text }) });
+  };
+  /**
+   * 列哪个城市的常用线路：上下车点匹配到的包车城市；刚选了线路、上车点没改时是线路的城市；否则上车点附近能订包车的城市；
+   * 还没选上车点时是包车标签默认打开的城市（同地图）。
+   */
+  const routeListCity =
+    draft.mode !== "charter"
+      ? null
+      : (charterCity?.id ??
+        (routeCity !== null && draft.from !== null && routeCity.pickup.lat === draft.from.lat && routeCity.pickup.lng === draft.from.lng ? routeCity.cityId : null) ??
+        nearbyCharterCity(draft.from, cityList)?.id ??
+        defaultMapCity(cityList.filter((city) => cityOffersTab(city, "charter")), "charter")?.id ??
+        null);
+
   let body;
   if (config.kind === "loading" || (open && cities.kind === "loading")) {
     body = <Skeleton lines={["long", "control", "control", "control", "control"]} label={bookPageCopy("loadingPage", lang)} />;
@@ -1143,6 +1203,7 @@ export function BookNewPage() {
             ))}
           </fieldset>
         )}
+        {charter && <RouteTemplatePicker cityId={routeListCity} onChoose={applyRoute} />}
         {charter && (
           <AirportQuickButtons
             mode={airportMode}
