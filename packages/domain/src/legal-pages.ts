@@ -1,8 +1,8 @@
 /**
  * 官网和嵌入页的三份法律文案（M9E-24，ADR 0107）：特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー。纯函数，不碰数据库和网络。
  *
- * - 文案正文是业主 2026-11-23 确认的日文稿（#288），写在前端页面里；稿子里【 】的待补项是这里的 `LEGAL_FIELDS`，由运营后台填写。
- * - 待补项一项不缺才算「填齐」（`legalFieldsComplete`）。正式环境没填齐时官网不开放预订（ADR 0107）；测试站照常，页面上显示「未設定」。
+ * - 法律页照搬 moveglobal.io 原站（M11-11）。以前稿子里【 】的待补项（`LEGAL_FIELDS`）ADR 0118 以后不再用、不再能改，
+ *   也不再管开不开放预订；`GET /site/v1/legal` 只为兼容带上以前存的值（`legalFieldsOf`、`legalFieldsComplete`）。
  * - キャンセルポリシー里的取消费表不写死：按平台当前的取消政策实时生成（`cancellationTableRows`），稿子里的数字只是默认值。
  * - 先只有日文（其他语言随 M11）。
  */
@@ -55,51 +55,11 @@ export type LegalFields = Readonly<Record<LegalFieldKey, string | null>>;
 /** 一项都没填的样子（数据库里还没有那一行时） */
 export const EMPTY_LEGAL_FIELDS: LegalFields = Object.fromEntries(LEGAL_FIELD_KEYS.map((key) => [key, null])) as Record<LegalFieldKey, string | null>;
 
-export type LegalFieldIssueReason = "UNKNOWN_FIELD" | "TOO_LONG" | "EMAIL_INVALID" | "DATE_INVALID" | "NOT_TEXT";
-
-export interface LegalFieldIssue {
-  key: string;
-  reason: LegalFieldIssueReason;
-}
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-function validDate(text: string): boolean {
-  const match = DATE.exec(text);
-  if (match === null) return false;
-  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
-
 /** 去掉首尾空白；空字符串当作没填（null）。多行的统一换行符。 */
 export function normalizeLegalValue(value: string | null): string | null {
   if (value === null) return null;
   const text = value.replace(/\r\n?/g, "\n").trim();
   return text === "" ? null : text;
-}
-
-/** 运营提交的待补项对不对（空数组 = 对）：只认 `LEGAL_FIELD_KEYS`；值是字符串或 null，长度、邮箱、日期（YYYY-MM-DD）格式。没填不算错。 */
-export function legalFieldIssues(input: Readonly<Record<string, unknown>>): LegalFieldIssue[] {
-  const issues: LegalFieldIssue[] = [];
-  for (const [key, raw] of Object.entries(input)) {
-    const spec = LEGAL_FIELDS.find((field) => field.key === key);
-    if (spec === undefined) {
-      issues.push({ key, reason: "UNKNOWN_FIELD" });
-      continue;
-    }
-    if (raw !== null && typeof raw !== "string") {
-      issues.push({ key, reason: "NOT_TEXT" });
-      continue;
-    }
-    const value = normalizeLegalValue(raw);
-    if (value === null) continue;
-    if ([...value].length > spec.maxLength) issues.push({ key, reason: "TOO_LONG" });
-    else if (spec.format === "email" && !EMAIL.test(value)) issues.push({ key, reason: "EMAIL_INVALID" });
-    else if (spec.format === "date" && !validDate(value)) issues.push({ key, reason: "DATE_INVALID" });
-  }
-  return issues;
 }
 
 /** 把存着的（可能缺项、可能有旧键）整理成完整的一份：缺的为 null，不认识的键丢掉。 */
@@ -123,6 +83,8 @@ export function legalFieldsComplete(fields: LegalFields): boolean {
 
 /** 页面上没填的待补项显示的字 */
 export const LEGAL_UNSET_TEXT = "未設定";
+
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** 「YYYY-MM-DD」→「YYYY年M月D日」（制定日）。格式不对原样返回。 */
 export function legalDateJa(value: string): string {
