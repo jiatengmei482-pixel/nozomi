@@ -2,8 +2,8 @@
  * 运营后台「赔付表」（M4-03；接口 M4-02，ADR 0034；页面说明 docs/design/pages/platform-tickets.md 第 5 节）：
  * - 看（`master_data.read`，每个角色）：7 种问题赔客人对外价的比例、供应商按结算价同比例承担、每笔最低额、报销上限、判定要复核的阈值；
  * - 改（`compensation_table.manage`，运营）：提交整张表，另一位有 `compensation_table.review` 的同事（运营、财务）在「待审核」里批准后存成新的一版；
- *   之后判定的按新表，已经判定的不变。司机未到固定 100%（全额退款）。
- * 百分比以基点整数进出接口；页面上写成「12.5%」，换算不用浮点。
+ *   之后判定的按新表，已经判定的不变。司机未到固定 100%（全额退款），另付固定补偿（美元，M11-13，ADR 0117）。
+ * 百分比以基点整数进出接口；页面上写成「12.5%」，换算不用浮点。固定补偿以美元最小单位进出接口，页面上写成「US$70.00」，输入按美元读成整数美分。
  */
 import { COMPENSATION_RULES, COMPENSATION_SCENARIOS, type CompensationScenario } from "@nozomi/domain";
 import { type FormEvent, type ReactNode, useState } from "react";
@@ -21,23 +21,26 @@ import { useToast } from "../../components/Toast.tsx";
 import { basisPointsText, percentTextToBasisPoints } from "../../lib/adjust-form.ts";
 import { APPROVALS_PAGE_PATH } from "../../lib/channel-display.ts";
 import { failureText } from "../../lib/failure.ts";
-import { percentLabel, scenarioName } from "../../lib/order-center-display.ts";
+import { noShowCopy } from "../../lib/no-show-compensation-texts.ts";
+import { percentLabel, scenarioName, usdLabel } from "../../lib/order-center-display.ts";
 import { POLICY_PAGE_PATH } from "../../lib/order-money-display.ts";
-import { moneyText } from "../../lib/product-display.ts";
+import { amountText, moneyText, readAmount } from "../../lib/product-display.ts";
 import { serverIssues } from "../../lib/product-failure.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
 import { usePlatformCan } from "../../lib/use-master-access.ts";
 import { LocalTime, NO_ACCESS } from "./order-center-parts.tsx";
 
-/** 供应商承担的那一列：同比例 × 结算价；司机未到另加报销；车型降级另加差价。 */
-function tenantShareText(row: CompensationTableView["scenarios"][number]): string {
+/** 供应商承担的那一列：同比例 × 结算价；司机未到另加固定补偿和报销；车型降级另加差价。 */
+function tenantShareText(row: CompensationTableView["scenarios"][number], table: CompensationTableView): string {
+  if (row.full_refund && table.no_show_fixed_usd_minor > 0) return noShowCopy("tableTenantNoShow", { usd: usdLabel(table.no_show_fixed_usd_minor) });
   if (row.full_refund) return "结算价 × 100%（违约金）+ 客人的替代交通报销";
   if (row.downgrade_difference) return `两个车型组的结算价之差 + 结算价 × ${percentLabel(row.customer_bp)}`;
   return `结算价 × ${percentLabel(row.customer_bp)}`;
 }
 
 function customerText(row: CompensationTableView["scenarios"][number], table: CompensationTableView): string {
+  if (row.full_refund && table.no_show_fixed_usd_minor > 0) return noShowCopy("tableCustomerNoShow", { usd: usdLabel(table.no_show_fixed_usd_minor), cap: percentLabel(table.reimbursement_cap_bp) });
   if (row.full_refund) return `全额退款 + 凭票报销替代交通（上限对外价的 ${percentLabel(table.reimbursement_cap_bp)}）`;
   if (row.downgrade_difference) return `差价 + 对外价的 ${percentLabel(row.customer_bp)}`;
   return `对外价的 ${percentLabel(row.customer_bp)}`;
@@ -48,6 +51,7 @@ interface Draft {
   minimum: string;
   cap: string;
   review: string;
+  noShowFixed: string;
   note: string;
 }
 
@@ -57,6 +61,7 @@ function draftOf(table: CompensationTableView): Draft {
     minimum: String(table.minimum_jpy),
     cap: basisPointsText(table.reimbursement_cap_bp),
     review: basisPointsText(table.review_at_or_above_sell_bp),
+    noShowFixed: amountText(table.no_show_fixed_usd_minor, "USD"),
     note: "",
   };
 }
@@ -87,15 +92,18 @@ function EditForm({ table, onCancel, onDone }: { table: CompensationTableView; o
     if (cap === null || cap > COMPENSATION_RULES.maxReimbursementCapBp) found["cap"] = `填 0 到 ${basisPointsText(COMPENSATION_RULES.maxReimbursementCapBp)} 之间的百分比`;
     const review = percentTextToBasisPoints(draft.review);
     if (review === null || review > 10_000) found["review"] = "填 0 到 100 之间的百分比（0 = 每一笔都复核）";
+    const fixed = readAmount(draft.noShowFixed, "USD");
+    const noShowFixed = fixed.ok && fixed.minor <= COMPENSATION_RULES.maxNoShowFixedUsdMinor ? fixed.minor : null;
+    if (noShowFixed === null) found["noShowFixed"] = noShowCopy("tableFieldError", { max: usdLabel(COMPENSATION_RULES.maxNoShowFixedUsdMinor) });
     setErrors(found);
-    if (Object.keys(found).length > 0 || minimum === null || cap === null || review === null) {
+    if (Object.keys(found).length > 0 || minimum === null || cap === null || review === null || noShowFixed === null) {
       setProblem(`有 ${Object.keys(found).length} 处需要修改`);
       return;
     }
     setBusy(true);
     setProblem(null);
     try {
-      await requestCompensationTableChange(token, { customer_bp: rates, minimum_jpy: minimum, reimbursement_cap_bp: cap, review_at_or_above_sell_bp: review, note: draft.note.trim() === "" ? null : draft.note.trim() });
+      await requestCompensationTableChange(token, { customer_bp: rates, minimum_jpy: minimum, reimbursement_cap_bp: cap, review_at_or_above_sell_bp: review, no_show_fixed_usd_minor: noShowFixed, note: draft.note.trim() === "" ? null : draft.note.trim() });
       onDone();
     } catch (err) {
       if (handleAuthFailure(err)) return;
@@ -124,6 +132,7 @@ function EditForm({ table, onCancel, onDone }: { table: CompensationTableView; o
         <TextField label="每笔至少等值（日元）" inputMode="numeric" value={draft.minimum} errors={field("minimum")} readOnly={busy} onChange={(event) => setDraft({ ...draft, minimum: event.target.value })} hint="客人付别的币种时按判定那一刻的汇率换算、向上取整；补足的部分平台承担" />
         <TextField label="替代交通报销上限（对外价的 %）" inputMode="decimal" value={draft.cap} errors={field("cap")} readOnly={busy} onChange={(event) => setDraft({ ...draft, cap: event.target.value })} hint="150 = 对外价的 1.5 倍" />
         <TextField label="判定要复核的阈值（赔客人达到对外价的 %）" inputMode="decimal" value={draft.review} errors={field("review")} readOnly={busy} onChange={(event) => setDraft({ ...draft, review: event.target.value })} hint="达到时判定要另一位同事批准；0 = 每一笔都复核" />
+        <TextField label={noShowCopy("tableFieldLabel")} inputMode="decimal" value={draft.noShowFixed} errors={field("noShowFixed")} readOnly={busy} onChange={(event) => setDraft({ ...draft, noShowFixed: event.target.value })} hint={noShowCopy("tableFieldHint", { max: usdLabel(COMPENSATION_RULES.maxNoShowFixedUsdMinor) })} />
       </div>
       <TextAreaField label="为什么改（选填）" maxLength={500} value={draft.note} readOnly={busy} onChange={(event) => setDraft({ ...draft, note: event.target.value })} hint="审核的同事看得到" />
       <div className="form__actions">
@@ -211,7 +220,7 @@ export function CompensationTablePage() {
                   <tr key={row.scenario}>
                     <th scope="row">{row.name}</th>
                     <td>{customerText(row, table)}</td>
-                    <td>{tenantShareText(row)}</td>
+                    <td>{tenantShareText(row, table)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -230,6 +239,10 @@ export function CompensationTablePage() {
           <div className="details__item">
             <dt>判定要复核的阈值</dt>
             <dd>{table.review_at_or_above_sell_bp === 0 ? "每一笔都复核" : `赔客人的钱达到对外价的 ${percentLabel(table.review_at_or_above_sell_bp)}`}</dd>
+          </div>
+          <div className="details__item">
+            <dt>{noShowCopy("tableDetailLabel")}</dt>
+            <dd>{table.no_show_fixed_usd_minor === 0 ? noShowCopy("tableDetailNone") : noShowCopy("tableDetailValue", { usd: usdLabel(table.no_show_fixed_usd_minor) })}</dd>
           </div>
         </dl>
         {!canManage && <p className="table__muted">你可以查看，但没有修改赔付表的权限。</p>}

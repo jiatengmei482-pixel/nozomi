@@ -74,7 +74,7 @@ function open(path: string, role: string, routes: Route = () => null): ApiCall[]
     // 订单中心、财务结算的卡片（M4-03）
     if (call.method === "GET" && ["/platform/v1/exceptions", "/platform/v1/tickets", "/platform/v1/statements"].includes(call.url.pathname)) return json(200, { items: [], next_cursor: null, total: 0 });
     if (call.method === "GET" && call.url.pathname === "/platform/v1/payout-batches") return json(200, { items: [] });
-    if (call.method === "GET" && call.url.pathname === "/platform/v1/compensation-table") return json(200, { compensation_table: { version: 0, effective_at: null, scenarios: [], minimum_jpy: 500, reimbursement_cap_bp: 15000, review_at_or_above_sell_bp: 5000 }, cancellation_policy: { version: 0, effective_at: null, rules: [] } });
+    if (call.method === "GET" && call.url.pathname === "/platform/v1/compensation-table") return json(200, { compensation_table: { version: 0, effective_at: null, scenarios: [], minimum_jpy: 500, reimbursement_cap_bp: 15000, review_at_or_above_sell_bp: 5000, no_show_fixed_usd_minor: 7000 }, cancellation_policy: { version: 0, effective_at: null, rules: [] } });
     return null;
   });
   render(

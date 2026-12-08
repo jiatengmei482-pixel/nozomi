@@ -18,7 +18,9 @@ import {
   type TicketSource,
   type TicketStatus,
   type TicketType,
+  formatMajor,
   isCurrencyCode,
+  parseMajor,
 } from "@nozomi/domain";
 import type { Money } from "../api/dispatch.ts";
 import type { OrderException } from "../api/order-center.ts";
@@ -83,6 +85,34 @@ export function isZero(money: Money): boolean {
 /** 最小单位整数 + 币种 → 「JPY 1,200」（异常详情里的金额是这样存的）。 */
 export function minorLabel(minor: unknown, currency: unknown): string {
   return typeof minor === "number" && typeof currency === "string" ? minorMoneyText(minor, currency) : "—";
+}
+
+/** 接口里的金额换成最小单位整数（domain 的 parseMajor，和后端同口径）；读不出时返回 null。 */
+export function moneyMinor(money: Money): number | null {
+  if (!isCurrencyCode(money.currency)) return null;
+  try {
+    return parseMajor(money.amount, money.currency);
+  } catch {
+    return null;
+  }
+}
+
+/** 几笔同币种的金额相加（最小单位整数相加，不用浮点）；币种对不上或读不出时返回 null。 */
+export function sumMoney(items: readonly Money[]): Money | null {
+  const currency = items[0]?.currency;
+  if (currency === undefined || !isCurrencyCode(currency) || items.some((item) => item.currency !== currency)) return null;
+  let total = 0;
+  for (const item of items) {
+    const minor = moneyMinor(item);
+    if (minor === null) return null;
+    total += minor;
+  }
+  return { amount: formatMajor(total, currency), currency };
+}
+
+/** 美元最小单位 → 「US$70.00」（司机未到的固定补偿，ADR 0117）。 */
+export function usdLabel(minor: number): string {
+  return minorMoneyText(minor, "USD").replace(/^USD /, "US$");
 }
 
 export function percentLabel(bp: number): string {

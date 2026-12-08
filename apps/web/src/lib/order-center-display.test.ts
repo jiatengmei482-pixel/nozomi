@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEDUCTION_KINDS, EXCEPTION_TYPES, STATEMENT_LINE_KINDS, STATEMENT_STATUSES, TICKET_STATUSES, TICKET_TYPES } from "@nozomi/domain";
 import { EVENT_NAMES, STATEMENT_STATUS_BADGES, lineDetailText, periodText, statementActions, tenantStatementActions } from "./billing-display.ts";
-import { TICKET_STATUS_BADGES, assigneeText, authorText, colleagueName, exceptionDetailLines, isZero, moneyLabel, outcomeName, ticketTypeName } from "./order-center-display.ts";
+import { TICKET_STATUS_BADGES, assigneeText, authorText, colleagueName, exceptionDetailLines, isZero, moneyLabel, moneyMinor, outcomeName, sumMoney, ticketTypeName, usdLabel } from "./order-center-display.ts";
 import { deductionBasisText, deductionKindName } from "./rescue-display.ts";
 
 test("金额：币种在前、千分位、负号在数字前，小数位照接口给的（不用浮点）", () => {
@@ -52,6 +52,27 @@ test("应扣款项：赔付、报销写出工单号和情形、怎么算的（M4
   assert.equal(deductionBasisText("compensation", { ticket_no: "TK20261026K3M9Q2", scenario: "vehicle_downgrade", bp: 2000, settlement_minor: 19800, downgrade_settlement_difference_minor: 3000 }, "JPY"), "工单 TK20261026K3M9Q2 · 车型降级：结算价 19,800 JPY × 20% + 车型差价 3,000 JPY");
   assert.match(deductionBasisText("reimbursement", { ticket_no: "TK20261026K3M9Q2", scenario: "driver_no_show", same_currency: false }, "JPY"), /司机未到：客人凭票报销的替代交通，全部由供应商承担（按订单报价时的汇率换成结算币种）/);
   assert.match(deductionBasisText("penalty", { trigger: "tenant_declared", bp: 3000, settlement_minor: 19800 }, "JPY"), /× 30%$/);
+});
+
+test("司机未到固定补偿（M11-13）：供应商的应扣款项依据只写结算币种的固定补偿，不写美元和汇率；违约金已记过时只写固定补偿", () => {
+  const basis = { ticket_no: "TK20261026K3M9Q2", scenario: "driver_no_show" as const, bp: 10000, settlement_minor: 19800, downgrade_settlement_difference_minor: 0, table_version: 1 };
+  const full = deductionBasisText("compensation", { ...basis, ratio_minor: 19800, no_show_fixed_minor: 10859 }, "JPY");
+  assert.equal(full, "工单 TK20261026K3M9Q2 · 司机未到：结算价 19,800 JPY × 100% + 司机未到固定补偿 10,859 JPY");
+  assert.equal(deductionBasisText("compensation", { ...basis, ratio_minor: 0, no_show_fixed_minor: 10859 }, "JPY"), "工单 TK20261026K3M9Q2 · 司机未到：司机未到固定补偿 10,859 JPY（结算价 × 100% 的违约金已按救援记过，这里不再记）");
+  assert.equal(deductionBasisText("compensation", { ...basis, ratio_minor: 19800, no_show_fixed_minor: 0 }, "JPY"), "工单 TK20261026K3M9Q2 · 司机未到：结算价 19,800 JPY × 100%");
+  assert.equal(deductionBasisText("compensation", { ...basis, ratio_minor: 19800 }, "JPY"), "工单 TK20261026K3M9Q2 · 司机未到：结算价 19,800 JPY × 100%", "M11-13 之前的应扣款项没有这一项");
+  for (const text of [full]) assert.doesNotMatch(text, /US\$|USD|汇率/);
+});
+
+test("金额相加、美元写法：最小单位整数相加，不用浮点", () => {
+  assert.deepEqual(sumMoney([{ amount: "0.10", currency: "USD" }, { amount: "0.20", currency: "USD" }]), { amount: "0.30", currency: "USD" });
+  assert.deepEqual(sumMoney([{ amount: "21780", currency: "JPY" }, { amount: "10859", currency: "JPY" }, { amount: "0", currency: "JPY" }]), { amount: "32639", currency: "JPY" });
+  assert.equal(sumMoney([{ amount: "1", currency: "JPY" }, { amount: "1.00", currency: "USD" }]), null, "币种不同不加");
+  assert.equal(sumMoney([]), null);
+  assert.equal(moneyMinor({ amount: "70.00", currency: "USD" }), 7000);
+  assert.equal(moneyMinor({ amount: "x", currency: "USD" }), null);
+  assert.equal(usdLabel(7000), "US$70.00");
+  assert.equal(usdLabel(100_000), "US$1,000.00");
 });
 
 test("账单：每种状态、明细、经过都有说法；明细写出怎么来的；能做什么和后端同一份规则", () => {
