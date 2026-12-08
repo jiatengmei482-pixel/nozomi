@@ -148,7 +148,18 @@ test("F10：顶栏各宽度都是两行（M6-05：第一行品牌色带上品牌
   const order: string[] = [];
   for (let index = 0; index < 5; index += 1) {
     await page.keyboard.press("Tab");
-    order.push(await page.evaluate(() => (document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? "").trim()));
+    // 可读的名字：aria-label，没有就是文字；品牌 logo 是图片（M12-11），换成它的替代文字
+    order.push(
+      await page.evaluate(() => {
+        const active = document.activeElement;
+        if (!active) return "";
+        const label = active.getAttribute("aria-label");
+        if (label !== null) return label.trim();
+        const copy = active.cloneNode(true) as HTMLElement;
+        for (const image of copy.querySelectorAll("img")) image.replaceWith(image.getAttribute("alt") ?? "");
+        return (copy.textContent ?? "").trim();
+      }),
+    );
   }
   expect(order).toEqual(["MoveGlobal 用车", "语言：中文", "切换主题", "预订用车", "查订单"]);
   await expectNoOverflow(page, "预订页");

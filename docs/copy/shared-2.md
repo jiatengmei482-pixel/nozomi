@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2108 条：写死 1385 条，已走 key 723 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2111 条：写死 1385 条，已走 key 726 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -25,6 +25,7 @@
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
+- [配色切换（palette-texts.ts）](#配色切换palette-textsts)（3 条）
 - [主题（theme.ts）](#主题themets)（3 条）
 
 ## 订单中心（order-center-display.ts）
@@ -950,6 +951,18 @@
 | `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:62](../../apps/web/src/lib/time-input.ts#L62) |
 | `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:63](../../apps/web/src/lib/time-input.ts#L63) |
 | `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:64](../../apps/web/src/lib/time-input.ts#L64) |
+
+## 配色切换（palette-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/theme/palette-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `palette.label` | 已走 key | 配色 | 名称 | [palette-texts.ts:8](../../apps/web/src/theme/palette-texts.ts#L8) |
+| `palette.neutral` | 已走 key | 中性 | 文字 | [palette-texts.ts:9](../../apps/web/src/theme/palette-texts.ts#L9) |
+| `palette.warm` | 已走 key | 暖橙 | 文字 | [palette-texts.ts:10](../../apps/web/src/theme/palette-texts.ts#L10) |
 
 ## 主题（theme.ts）
 

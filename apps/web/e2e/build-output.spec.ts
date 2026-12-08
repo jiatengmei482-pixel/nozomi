@@ -29,12 +29,14 @@ const WHATSAPP_CHAT_URL = /^https:\/\/wa\.me\/\$\{[A-Za-z_$][\w$]*\}\?text=\$\{e
 /** 库自带的网址：XML 命名空间、React 的报错说明页、react-router 的说明页、解析相对路径用的占位站点、地图库 Leaflet 的官网（它的署名控件用，我们没用那个控件，ADR 0017）。都不会被请求。 */
 const KNOWN_URLS = [/^http:\/\/www\.w3\.org\//, /^https:\/\/react\.dev\/errors\//, /^https:\/\/reactrouter\.com\//, /^https:\/\/github\.com\/ungap\/url-search-params\.$/, /^http:\/\/localhost$/, /^https:\/\/www\.geonames\.org\/$/, /^https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/$/, /^https:\/\/ourairports\.com\/data\/$/, /^https:\/\/policies\.google\.com\/privacy\?hl=ja$/, /^https:\/\/leafletjs\.com$/, /^https:\/\/js\.stripe\.com\/v3\/$/, WHATSAPP_CHAT_URL];
 
-test("产物只有 index.html、带哈希的 JS / CSS、组件脚本和标记图标（10–12 号、上下车合并的 1·N），没有 source map", () => {
+test("产物只有 index.html、带哈希的 JS / CSS、组件脚本、品牌图和标记图标（10–12 号、上下车合并的 1·N），没有 source map", () => {
   const names = files.map(relative).sort();
   expect(names.filter((name) => name.endsWith(".map"))).toEqual([]);
   expect(names).toContain("index.html");
   // 嵌入组件脚本（M9E-03，ADR 0090）：固定文件名，合作网站页面直接引用；包车行程地图 10–12 号标记的图标（M9P-20，ADR 0096）：谷歌出图时来取
-  for (const name of names) expect(name, "出现了预期之外的产物").toMatch(/^(index\.html|assets\/[\w-]+-[\w-]{8,}\.(js|css)|embed\/widget-v1\.js|map-markers\/(1[0-2]|1-([3-9]|1[0-2]))\.png|maps\/picker\.(html|js|css))$/);
+  for (const name of names) expect(name, "出现了预期之外的产物").toMatch(/^(index\.html|assets\/[\w-]+-[\w-]{8,}\.(js|css)|embed\/widget-v1\.js|brand\/moveglobal-(logo|mark)\.png|map-markers\/(1[0-2]|1-([3-9]|1[0-2]))\.png|maps\/picker\.(html|js|css))$/);
+  // MoveGlobal 品牌图（M12-11，ADR 0119）：整张 logo 和 X 形标志两张
+  expect(names.filter((name) => name.startsWith("brand/")).sort()).toEqual(["brand/moveglobal-logo.png", "brand/moveglobal-mark.png"]);
   // 官网选点的谷歌地图小页面（M10-01 第 2 处）：public/maps/ 原样复制，固定三个文件
   expect(names.filter((name) => name.startsWith("maps/")).sort()).toEqual(["maps/picker.css", "maps/picker.html", "maps/picker.js"]);
   expect(names.filter((name) => name.startsWith("map-markers/")).sort()).toEqual(["10", "11", "12", ...Array.from({ length: 10 }, (_, i) => `1-${i + 3}`)].map((n) => `map-markers/${n}.png`).sort());

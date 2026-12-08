@@ -320,7 +320,7 @@ test("姓名、供应商名称里带 HTML 和脚本：经真实后端存取后�
 
   const injected = await page.evaluate(() => ({
     flag: (window as unknown as { __xss?: number }).__xss ?? null,
-    tags: document.querySelectorAll("#root img, #root script, #root b, #root svg[onload], #root [onerror]").length,
+    tags: document.querySelectorAll("#root img:not(.brand-mark):not(.brand__logo), #root script, #root b, #root svg[onload], #root [onerror]").length,
   }));
   expect(injected).toEqual({ flag: null, tags: 0 });
   expect(dialogs).toEqual([]);

@@ -170,7 +170,7 @@ test("M9E-10 主题：没给或写错的项为 null（用样式表的默认值�
 });
 
 test("M9E-10 主题兜底（#233 审查）：字色在白、深色里取对比度高的，都不到 4.5:1 退到纯黑 / 纯白；浅主色的标记条改用深色", () => {
-  // #777777：白 4.48、深色 3.69，都不到 4.5:1 → 纯黑 4.69
+  // #777777：白 4.48、深色 3.96，都不到 4.5:1 → 纯黑 4.69
   const gray = resolveTheme({ primary: "#777777" });
   assert.equal(gray.primary?.text, "black");
   assert.ok(toneContrast("#777777") >= 4.5, `#777777 上的字 ${toneContrast("#777777").toFixed(2)}:1`);
@@ -186,8 +186,8 @@ test("M9E-10 主题兜底（#233 审查）：字色在白、深色里取对比�
   for (const hex of samples) assert.ok(toneContrast(hex) >= 4.5, `${hex} 上的字 ${toneContrast(hex).toFixed(2)}:1`);
   // 样式表里三种字色的取值和 core 里算亮度用的一致
   const defaults = /\.nzb-shell \{[^}]*\}/.exec(WIDGET_CSS)?.[0] ?? "";
-  assert.match(defaults, /--nzb-light: #ffffff; --nzb-dark: #1a1f29; --nzb-black: #000000;/);
-  assert.equal(toneOn("#1A1F29"), "light");
+  assert.match(defaults, /--nzb-light: #ffffff; --nzb-dark: #18181b; --nzb-black: #000000;/);
+  assert.equal(toneOn("#18181B"), "light");
 });
 
 test("M9E-10 主题变成 CSS 变量：themeCss 只写给了的项；默认值（样式表）的主色是 tokens.css 的 --color-brand，两组前景 / 背景都够 4.5:1", async () => {

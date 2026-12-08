@@ -3,7 +3,7 @@
  * - 规范文件齐全，各自写了该写的内容；
  * - 01-tokens.md 里抄的每个数值与 tokens.css 相同；对比度表与 contrast-check.mjs 现算的结果相同；
  * - contrast-check.mjs 能通过，并且颜色被改坏时确实会失败；
- * - 亮、暗两套颜色令牌齐全，手动指定亮色能盖过系统暗色。
+ * - 亮、暗两套颜色令牌齐全，手动指定亮色能盖过系统暗色；暖橙配色（M12-11，ADR 0119）亮、暗两段也齐全。
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -36,6 +36,9 @@ function blockAfter(css: string, selector: string): Map<string, string> {
 const light = blockAfter(tokensCss, ":root {");
 const darkSystem = blockAfter(tokensCss, ':root:not([data-theme="light"])');
 const darkManual = blockAfter(tokensCss, ':root[data-theme="dark"]');
+const warmLight = blockAfter(tokensCss, ':root[data-palette="warm"] {');
+const warmDarkSystem = blockAfter(tokensCss, ':root[data-palette="warm"]:not([data-theme="light"])');
+const warmDarkManual = blockAfter(tokensCss, ':root[data-palette="warm"][data-theme="dark"]');
 
 /** 把令牌值换算成文档里的写法：rem 换成 px（1rem = 16px），其余原样。 */
 function asDocumented(value: string): string {
@@ -79,12 +82,27 @@ test("亮、暗两套：每个颜色和阴影令牌在暗色里都有对应值�
   assert.match(tokensCss, /:root\[data-theme="dark"\]\s*\{\s*color-scheme:\s*dark;/);
 });
 
+test("暖橙配色：亮、暗两段都有全部颜色令牌、只放颜色；两段暗色逐项相同；亮色段写在中性暗色前面（否则暗色时会盖过中性暗色）", () => {
+  const colors = [...light.keys()].filter((name) => name.startsWith("--color-"));
+  for (const warm of [warmLight, warmDarkManual]) {
+    assert.deepEqual([...warm.keys()].sort(), [...colors].sort());
+  }
+  assert.deepEqual([...warmDarkSystem.entries()], [...warmDarkManual.entries()]);
+  assert.match(tokensCss, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\[data-palette="warm"\]:not\(\[data-theme="light"\]\)\s*\{/);
+  const warmLightAt = tokensCss.indexOf(':root[data-palette="warm"] {');
+  assert.ok(warmLightAt < tokensCss.indexOf(':root:not([data-theme="light"])'), "暖橙亮色段要在中性暗色（跟随系统）前面");
+  assert.ok(warmLightAt < tokensCss.indexOf(':root[data-theme="dark"]'), "暖橙亮色段要在中性暗色（手动）前面");
+  assert.notEqual(warmLight.get("--color-action"), light.get("--color-action"), "暖橙的主按钮和中性不同");
+});
+
 test("01-tokens.md 的颜色表与 tokens.css 逐项相同（亮、暗）", () => {
   let checked = 0;
-  for (const match of tokensDoc.matchAll(/^\| `(color-[a-z-]+)` \| `([^`]+)` \| `([^`]+)` \|/gm)) {
-    const [, name, lightValue, darkValue] = match;
+  for (const match of tokensDoc.matchAll(/^\| `(color-[a-z-]+)` \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \|/gm)) {
+    const [, name, lightValue, darkValue, warmLightValue, warmDarkValue] = match;
     assert.equal(light.get(`--${name}`), lightValue, `${name} 亮色：文档写的是 ${lightValue}`);
     assert.equal(darkManual.get(`--${name}`), darkValue, `${name} 暗色：文档写的是 ${darkValue}`);
+    assert.equal(warmLight.get(`--${name}`), warmLightValue, `${name} 暖橙亮色：文档写的是 ${warmLightValue}`);
+    assert.equal(warmDarkManual.get(`--${name}`), warmDarkValue, `${name} 暖橙暗色：文档写的是 ${warmDarkValue}`);
     checked += 1;
   }
   for (const match of tokensDoc.matchAll(/^\| `(success|warning|danger|info|neutral)` \| [^|]+ \| `(#\w+)` \/ `(#\w+)` \| `(#\w+)` \/ `(#\w+)` \| `(#\w+)` \/ `(#\w+)` \|/gm)) {
@@ -138,30 +156,32 @@ test("减少动态效果：三个时长令牌都变成 0", () => {
 test("contrast-check.mjs 通过；01-tokens.md 的对比度表与它现算的结果逐行相同", async () => {
   const result = await contrastCheck(DESIGN_DIR);
   assert.equal(result.code, 0, result.stderr);
-  assert.match(result.stdout, /全部通过：\d+ 组 × 2 套主题。/);
+  assert.match(result.stdout, /全部通过：\d+ 组 × 4 套主题。/);
 
+  const NUMBERS = String.raw`([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+)`;
+  const pairRow = new RegExp(String.raw`^\| \`([a-z-]+)\` \| \`([a-z-]+)\` \| [^|]+ \| ${NUMBERS} \|`, "gm");
   const computed = new Map<string, string[]>();
-  for (const match of result.stdout.matchAll(/^\| `([a-z-]+)` \| `([a-z-]+)` \| [^|]+ \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|/gm)) {
-    computed.set(`${match[1]} / ${match[2]}`, [match[3] ?? "", match[4] ?? "", match[5] ?? ""]);
+  for (const match of result.stdout.matchAll(pairRow)) {
+    computed.set(`${match[1]} / ${match[2]}`, match.slice(3, 8).map((value) => value ?? ""));
   }
   assert.ok(computed.size >= 60);
 
   let fixed = 0;
-  for (const match of tokensDoc.matchAll(/^\| `([a-z-]+)` \| `([a-z-]+)` \| [^|]+ \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|/gm)) {
+  for (const match of tokensDoc.matchAll(pairRow)) {
     const pair = `${match[1]} / ${match[2]}`;
-    assert.deepEqual([match[3], match[4], match[5]], computed.get(pair), `固定搭配 ${pair}：文档里的数值与脚本现算的不同`);
+    assert.deepEqual(match.slice(3, 8), computed.get(pair), `固定搭配 ${pair}：文档里的数值与脚本现算的不同`);
     fixed += 1;
   }
   assert.ok(fixed >= 26, `文档的固定搭配表只核对到 ${fixed} 行`);
 
   const surfaces = ["bg-page", "bg-surface", "bg-subtle", "bg-hover", "bg-selected"];
   let onSurfaces = 0;
-  for (const match of tokensDoc.matchAll(/^\| `([a-z-]+)` \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \/ ([\d.]+) \|/gm)) {
+  for (const match of tokensDoc.matchAll(/^\| `([a-z-]+)` \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \/ ([\d.]+) \/ ([\d.]+) \/ ([\d.]+) \|/gm)) {
     const rows = surfaces.map((surface) => computed.get(`${match[1]} / ${surface}`));
     assert.ok(rows.every(Boolean), `${match[1]} 没有在五种通用背景上都校验`);
     const lowest = (column: number): string => Math.min(...rows.map((row) => Number(row?.[column]))).toFixed(2);
-    assert.deepEqual([match[2], match[3]], [lowest(1), lowest(2)], `${match[1]} 的最低对比度`);
-    assert.deepEqual([match[4], match[5]], computed.get(`${match[1]} / bg-surface`)?.slice(1), `${match[1]} 在 bg-surface 上`);
+    assert.deepEqual(match.slice(2, 6), [lowest(1), lowest(2), lowest(3), lowest(4)], `${match[1]} 的最低对比度`);
+    assert.deepEqual(match.slice(6, 10), computed.get(`${match[1]} / bg-surface`)?.slice(1), `${match[1]} 在 bg-surface 上`);
     onSurfaces += 1;
   }
   assert.equal(onSurfaces, 8);
@@ -169,8 +189,11 @@ test("contrast-check.mjs 通过；01-tokens.md 的对比度表与它现算的结
 
 test("contrast-check.mjs 真的会拦：把颜色改到对比度不够、让两段暗色不一致、删掉一个暗色令牌，都以非 0 退出", async () => {
   const sabotages: [string, (css: string) => string, RegExp][] = [
-    ["亮色正文改成浅灰", (css) => css.replace("--color-text-primary: #1A1F29;", "--color-text-primary: #C0C4CC;"), /亮色 text-primary/],
-    ["只改手动暗色那一段的主色", (css) => css.replace(/(:root\[data-theme="dark"\][\s\S]*?--color-primary: )#4466E0;/, "$1#4466E1;"), /两段暗色不一致：--color-primary/],
+    ["亮色正文改成浅灰", (css) => css.replace("--color-text-primary: #18181B;", "--color-text-primary: #C0C4CC;"), /亮色 text-primary/],
+    ["只改手动暗色那一段的主色", (css) => css.replace(/(:root\[data-theme="dark"\][\s\S]*?--color-primary: )#5B9BE6;/, "$1#5B9BE7;"), /两段暗色不一致：--color-primary/],
+    ["暖橙主按钮改成亮橙配白字", (css) => css.replace(/(:root\[data-palette="warm"\] \{[\s\S]*?--color-action: )#C2410C;/, "$1#F97316;"), /暖橙亮色 on-action \/ action/],
+    ["只改暖橙手动暗色那一段的链接色", (css) => css.replace(/(:root\[data-palette="warm"\]\[data-theme="dark"\][\s\S]*?--color-text-link: )#FDBA74;/, "$1#FDBA75;"), /暖橙两段暗色不一致：--color-text-link/],
+    ["暖橙亮色少一个令牌", (css) => css.replace(/(:root\[data-palette="warm"\] \{[\s\S]*?)\s*--color-bg-hover: #F3EBE2;/, "$1"), /暖橙亮色缺少：--color-bg-hover/],
     ["手动暗色少一个令牌", (css) => css.replace(/(:root\[data-theme="dark"\][\s\S]*?)\s*--color-info-bg: #0E2C3D;/, "$1"), /--color-info-bg/],
     ["暗色的出错边框改暗", (css) => css.replaceAll("--color-danger-solid: #C9352A;", "--color-danger-solid: #3A1512;"), /暗色 danger-solid/],
   ];

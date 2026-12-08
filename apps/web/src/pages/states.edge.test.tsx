@@ -496,7 +496,7 @@ test("后端返回的姓名、邮箱、供应商名称里带 HTML 时只当文�
   const main = document.querySelector("main") as HTMLElement;
   assert.ok(main.textContent?.includes(payload), "原样作为文字显示");
   assert.ok(main.textContent?.includes(`${payload}供应商`));
-  assert.equal(document.querySelectorAll("img, script, b, svg[onload]").length, 0, "不应该出现由后端文字生成的标签");
+  assert.equal(document.querySelectorAll("img:not(.brand-mark):not(.brand__logo), script, b, svg[onload]").length, 0, "不应该出现由后端文字生成的标签（品牌图片除外）");
   assert.equal((globalThis as { __xss?: number }).__xss, undefined);
   assert.equal(document.querySelector(".menu-header__name")?.textContent, payload);
   assert.equal(document.querySelector(".account-button__avatar")?.textContent, "<", "头像只取姓名的第一个字符");
@@ -514,7 +514,7 @@ test("后端返回的错误说明里带 HTML 时也只当文字显示（提示�
   await openSetPassword({ pathname: "/accept-invite", hash: "#token=nzi_abc" });
   await submitNewPassword("设置密码并继续");
   assert.ok(await screen.findByText(payload));
-  assert.equal(document.querySelectorAll("img").length, 0);
+  assert.equal(document.querySelectorAll("img:not(.brand-mark):not(.brand__logo)").length, 0, "品牌图片以外不应该有图片");
   assert.equal((globalThis as { __xss?: number }).__xss, undefined);
 });
 

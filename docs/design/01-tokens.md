@@ -4,65 +4,82 @@
 
 ## 1. 颜色
 
+**两套配色 × 亮暗两色 = 4 套**（M12-11，ADR 0119）：
+
+- 默认「中性 + 品牌蓝」：黑白灰为主（参考 shadcn/ui），MoveGlobal 品牌蓝只用在选中、链接、复选框、聚焦环、图表；主按钮黑底白字。
+- 「暖橙」：`<html data-palette="warm">`，主按钮、选中、链接、图表都用暖橙，底色带一点暖白。**只在后台用**；官网、嵌入页、司机页、邮件固定中性（index.html 的内联脚本跳过这些路径）。
+- 亮色 / 暗色照旧由 `data-theme` 决定（不设 = 跟随系统），和配色互不影响。
+
+下表四列依次是：中性·亮（`:root`）、中性·暗、暖橙·亮、暖橙·暗。
+
 ### 1.1 背景
 
-| 令牌 | 亮色 | 暗色 | 用途 |
-| --- | --- | --- | --- |
-| `color-bg-page` | `#F4F5F7` | `#0F1217` | 页面底色 |
-| `color-bg-surface` | `#FFFFFF` | `#171B22` | 卡片、表格、对话框、输入框、侧边栏、顶栏 |
-| `color-bg-subtle` | `#ECEEF2` | `#1E232C` | 表头、分组标题条、只读字段、骨架屏 |
-| `color-bg-hover` | `#E3E6EB` | `#272D38` | 行、菜单项、次要按钮的悬停 |
-| `color-bg-selected` | `#E8ECFA` | `#1C2A55` | 选中的行、选中的导航项 |
-| `color-bg-disabled` | `#ECEEF2` | `#1E232C` | 禁用的控件 |
-| `color-bg-inverse` | `#1A1F29` | `#E6E9EE` | Toast、气泡提示 |
-| `color-bg-overlay` | `rgb(15 18 23 / 0.5)` | `rgb(0 0 0 / 0.6)` | 对话框、手机侧边栏后面的遮罩 |
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-bg-page` | `#FAFAFA` | `#09090B` | `#FFFAF5` | `#110C09` | 页面底色 |
+| `color-bg-surface` | `#FFFFFF` | `#141416` | `#FFFFFF` | `#1A1410` | 卡片、表格、对话框、输入框、侧边栏、顶栏 |
+| `color-bg-subtle` | `#F4F4F5` | `#1E1E22` | `#FAF4EE` | `#241C17` | 表头、分组标题条、只读字段、骨架屏 |
+| `color-bg-hover` | `#EDEDEF` | `#27272A` | `#F3EBE2` | `#2E241D` | 行、菜单项、次要按钮的悬停 |
+| `color-bg-selected` | `#EBF1FA` | `#16243A` | `#FFEDDD` | `#3A2315` | 选中的行、选中的导航项 |
+| `color-bg-disabled` | `#F4F4F5` | `#1E1E22` | `#FAF4EE` | `#241C17` | 禁用的控件 |
+| `color-bg-inverse` | `#18181B` | `#FAFAFA` | `#1C1917` | `#FAF6F2` | Toast、气泡提示 |
+| `color-bg-overlay` | `rgb(9 9 11 / 0.5)` | `rgb(0 0 0 / 0.6)` | `rgb(28 25 23 / 0.5)` | `rgb(0 0 0 / 0.6)` | 对话框、手机侧边栏后面的遮罩 |
 
 ### 1.2 文字
 
-| 令牌 | 亮色 | 暗色 | 用途 |
-| --- | --- | --- | --- |
-| `color-text-primary` | `#1A1F29` | `#E6E9EE` | 正文、标题、表格内容 |
-| `color-text-secondary` | `#4A5361` | `#B3BAC6` | 字段标签、表头、次要信息 |
-| `color-text-tertiary` | `#5C6574` | `#929BAA` | 辅助说明、占位文字、时间戳 |
-| `color-text-disabled` | `#9AA3B1` | `#5F6877` | 禁用控件的文字（只用于禁用态） |
-| `color-text-inverse` | `#FFFFFF` | `#1A1F29` | `color-bg-inverse` 上的文字 |
-| `color-text-link` | `#2A45B0` | `#A9BBFF` | 链接、文字按钮、选中导航项的文字 |
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-text-primary` | `#18181B` | `#FAFAFA` | `#1C1917` | `#FAF6F2` | 正文、标题、表格内容 |
+| `color-text-secondary` | `#52525B` | `#B4B4BC` | `#57534E` | `#C2B8AE` | 字段标签、次要信息 |
+| `color-text-tertiary` | `#686870` | `#8E8E98` | `#6C655F` | `#9C9188` | 表头、辅助说明、占位文字、时间戳 |
+| `color-text-disabled` | `#A1A1AA` | `#52525B` | `#A8A29E` | `#5C524A` | 禁用控件的文字（只用于禁用态） |
+| `color-text-inverse` | `#FFFFFF` | `#18181B` | `#FFFFFF` | `#1C1917` | `color-bg-inverse` 上的文字 |
+| `color-text-link` | `#1F5FA8` | `#8DB8F2` | `#B13D0A` | `#FDBA74` | 链接、文字按钮、选中导航项的文字 |
 
 ### 1.3 边框
 
-| 令牌 | 亮色 | 暗色 | 用途 |
-| --- | --- | --- | --- |
-| `color-border-default` | `#D6DAE1` | `#2D3440` | 分隔线、卡片和表格的边线（装饰性） |
-| `color-border-strong` | `#7C8696` | `#768092` | 输入框、选择器、复选框、次要按钮的边框（要让人看得出「这是个控件」） |
-| `color-border-focus` | `#2A45B0` | `#A9BBFF` | 聚焦环 |
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-border-default` | `#E4E4E7` | `#2A2A2F` | `#EDE5DC` | `#33291F` | 分隔线、卡片和表格的边线（装饰性，约等于参考站的 #e5e5e5） |
+| `color-border-strong` | `#8A8A93` | `#75757F` | `#8F877F` | `#827569` | 输入框、选择器、复选框、次要按钮的边框（要让人看得出「这是个控件」） |
+| `color-border-focus` | `#2B6CB0` | `#8DB8F2` | `#C2410C` | `#FDBA74` | 聚焦环 |
 
-### 1.4 主色
+### 1.4 主色（选中、链接、图表）
 
-| 令牌 | 亮色 | 暗色 | 用途 |
-| --- | --- | --- | --- |
-| `color-primary` | `#2A45B0` | `#4466E0` | 主按钮底色、选中的复选框和开关、进度条 |
-| `color-primary-hover` | `#223993` | `#4A6CE4` | 主按钮悬停 |
-| `color-primary-active` | `#1B2E78` | `#3A5AD6` | 主按钮按下 |
-| `color-on-primary` | `#FFFFFF` | `#FFFFFF` | 主色底上的文字和图标 |
-| `color-primary-subtle` | `#E8ECFA` | `#1C2A55` | 主色浅底（选中导航项、文字按钮悬停） |
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-primary` | `#1F5FA8` | `#5B9BE6` | `#C2410C` | `#F97316` | 选中的复选框和开关、当前菜单项的指示条、标签页下划线、进度条、图表主色、地图上的路线 |
+| `color-primary-hover` | `#1A5190` | `#74ABEA` | `#A3360A` | `#FB8A3C` | 主色底的悬停 |
+| `color-primary-active` | `#15437A` | `#4A8AD8` | `#862C08` | `#EA6A0C` | 主色底的按下 |
+| `color-on-primary` | `#FFFFFF` | `#09090B` | `#FFFFFF` | `#1C1917` | 主色底上的文字和图标（步骤编号、徽章数字） |
+| `color-primary-subtle` | `#EBF1FA` | `#16243A` | `#FFEDDD` | `#3A2315` | 主色浅底（选中导航项、文字按钮悬停） |
 
 暗色下不能把 `color-primary` 当文字颜色用，文字一律用 `color-text-link`。
 
-主色是偏靛的「藍色」（M6 起，ADR 0066），比原来的亮蓝更沉稳，亮、暗两套都比原来对比度更高。
+### 1.4.1 主操作按钮（M12-11）
 
-### 1.4.1 品牌
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-action` | `#18181B` | `#FAFAFA` | `#C2410C` | `#F97316` | 主按钮底色（中性：黑底；暖橙：橙底） |
+| `color-action-hover` | `#27272A` | `#E4E4E7` | `#A3360A` | `#FB8A3C` | 主按钮悬停 |
+| `color-action-active` | `#3F3F46` | `#D4D4D8` | `#862C08` | `#EA6A0C` | 主按钮按下 |
+| `color-on-action` | `#FFFFFF` | `#18181B` | `#FFFFFF` | `#1C1917` | 主按钮上的文字和图标 |
 
-| 令牌 | 亮色 | 暗色 | 用途 |
-| --- | --- | --- | --- |
-| `color-brand` | `#1B2A5C` | `#141C3D` | 品牌色带：登录页顶部、官网页眉、邮件页眉 |
-| `color-on-brand` | `#FFFFFF` | `#FFFFFF` | 色带上的品牌字标、标志、页面名称 |
-| `color-on-brand-muted` | `#C9D3F5` | `#B8C4EE` | 色带上的次要文字 |
+参考站的主按钮是黑底白字；「选中」用主色（品牌蓝 / 暖橙）。所以主按钮单独一组令牌，不再和选中状态共用 `color-primary`。暗色中性的主按钮反过来是白底黑字；暖橙暗色是亮橙底深色字（白字在亮橙上只有 2.8:1，不够 AA）。
 
-色带上只放品牌和页面名称，**不放按钮、输入框、其他链接**（聚焦环和控件颜色没有为深色底校验过）。需要放控件时，把控件放在 `bg-surface` 的小底板上。唯一的例外是品牌本身做成的链接（官网页眉的「NOZOMI 用车」回到预订页，M6-05）：它的聚焦环改用 `color-on-brand`（对 `color-brand` 亮 13.70、暗 16.62，见下表 `on-brand` / `brand`），不用默认的 `border-focus`（对色带只有 1.68）。
+### 1.4.2 品牌
+
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-brand` | `#0B1A2C` | `#0B1A2C` | `#0B1A2C` | `#0B1A2C` | 品牌色带：登录页顶部、官网页眉、邮件页眉（MoveGlobal 海军蓝，取自 moveglobal.io 的 `--mg-night`） |
+| `color-on-brand` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | 色带上的品牌标识、页面名称 |
+| `color-on-brand-muted` | `#B9C3CF` | `#B9C3CF` | `#B9C3CF` | `#B9C3CF` | 色带上的次要文字 |
+
+色带上只放品牌和页面名称，**不放按钮、输入框、其他链接**（聚焦环和控件颜色没有为深色底校验过）。需要放控件时，把控件放在 `bg-surface` 的小底板上。唯一的例外是品牌本身做成的链接（官网页眉回到预订页，M6-05）：它的聚焦环改用 `color-on-brand`，不用默认的 `border-focus`。
 
 ### 1.5 状态色
 
-每种状态三个令牌：`-text`（文字和图标）、`-bg`（浅底）、`-border`（浅底的描边，装饰性）。
+每种状态三个令牌：`-text`（文字和图标）、`-bg`（浅底）、`-border`（浅底的描边，装饰性）。成功、警告、危险、信息四种在两套配色里相同；中性状态跟着配色的灰走（暖橙里是暖灰），见本节末尾的表。
 
 | 状态 | 含义 | `-text` 亮 / 暗 | `-bg` 亮 / 暗 | `-border` 亮 / 暗 |
 | --- | --- | --- | --- | --- |
@@ -70,66 +87,77 @@
 | `warning` | 快到期、需要留意、待处理且有时限 | `#8A4B00` / `#F0BD5E` | `#FCEFD2` / `#38290B` | `#E5BE6A` / `#6B4E14` |
 | `danger` | 超时、失败、已拒绝、不可恢复的操作 | `#B42318` / `#FF9C91` | `#FDE8E6` / `#401815` | `#F0A9A2` / `#7A2D27` |
 | `info` | 进行中、提示说明 | `#0A5F86` / `#6EC5EE` | `#E0F0F9` / `#0E2C3D` | `#93C8E6` / `#1D5673` |
-| `neutral` | 草稿、未开始、已停用、已取消 | `#4A5361` / `#B3BAC6` | `#ECEEF2` / `#272D38` | `#D6DAE1` / `#3A4250` |
+| `neutral` | 草稿、未开始、已停用、已取消 | `#52525B` / `#B4B4BC` | `#F4F4F5` / `#27272A` | `#E4E4E7` / `#3F3F46` |
 
 危险色另有实底一组，用于危险按钮和出错输入框的边框：
 
-| 令牌 | 亮色 | 暗色 |
-| --- | --- | --- |
-| `color-danger-solid` | `#C4281C` | `#C9352A` |
-| `color-danger-solid-hover` | `#A32015` | `#CE3B30` |
-| `color-danger-solid-active` | `#861A11` | `#A82A20` |
-| `color-on-danger` | `#FFFFFF` | `#FFFFFF` |
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-danger-solid` | `#C4281C` | `#C9352A` | `#C4281C` | `#C9352A` | 危险按钮底色、出错输入框边框 |
+| `color-danger-solid-hover` | `#A32015` | `#CE3B30` | `#A32015` | `#CE3B30` | 危险按钮悬停 |
+| `color-danger-solid-active` | `#861A11` | `#A82A20` | `#861A11` | `#A82A20` | 危险按钮按下 |
+| `color-on-danger` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | 危险按钮文字 |
+
+中性状态在四套里的值：
+
+| 令牌 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `color-neutral-text` | `#52525B` | `#B4B4BC` | `#57534E` | `#C2B8AE` | 中性状态的文字 |
+| `color-neutral-bg` | `#F4F4F5` | `#27272A` | `#F5F0EA` | `#2E241D` | 中性状态的浅底 |
+| `color-neutral-border` | `#E4E4E7` | `#3F3F46` | `#E7DED4` | `#4A3D33` | 中性状态的描边 |
 
 ### 1.6 允许的搭配与对比度
 
-要求：正文和控件文字 ≥ 4.5:1，控件边框、聚焦环、图形 ≥ 3:1（WCAG 2.1 AA）。下表的数值由 `contrast-check.mjs` 从 `tokens.css` 算出，全部达标。
+要求：正文和控件文字 ≥ 4.5:1，控件边框、聚焦环、图形 ≥ 3:1（WCAG 2.1 AA）。下表的数值由 `contrast-check.mjs` 从 `tokens.css` 算出，4 套全部达标。
 
-**文字放在五种通用背景上**（`bg-page`、`bg-surface`、`bg-subtle`、`bg-hover`、`bg-selected` 任意一种都可以）。表中是五种背景里最低的那个值，都出现在 `bg-hover` 上：
+**文字放在五种通用背景上**（`bg-page`、`bg-surface`、`bg-subtle`、`bg-hover`、`bg-selected` 任意一种都可以）。表中是五种背景里最低的那个值：
 
-| 文字令牌 | 亮色最低 | 暗色最低 | 在 `bg-surface` 上（亮 / 暗） |
-| --- | --- | --- | --- |
-| `text-primary` | 13.20 | 11.36 | 16.51 / 14.19 |
-| `text-secondary` | 6.21 | 7.08 | 7.77 / 8.84 |
-| `text-tertiary` | 4.70 | 4.93 | 5.88 / 6.16 |
-| `text-link` | 6.51 | 7.40 | 8.15 / 9.24 |
-| `success-text` | 5.19 | 7.53 | 6.49 / 9.41 |
-| `warning-text` | 5.44 | 8.00 | 6.80 / 9.99 |
-| `danger-text` | 5.25 | 6.86 | 6.57 / 8.56 |
-| `info-text` | 5.61 | 7.17 | 7.01 / 8.95 |
+| 文字令牌 | 中性·亮最低 | 中性·暗最低 | 暖橙·亮最低 | 暖橙·暗最低 | 在 `bg-surface` 上（四套） |
+| --- | --- | --- | --- | --- | --- |
+| `text-primary` | 15.15 | 14.27 | 14.82 | 13.65 | 17.72 / 17.63 / 17.49 / 16.96 |
+| `text-secondary` | 6.61 | 7.23 | 6.46 | 7.52 | 7.73 / 8.93 / 7.63 / 9.35 |
+| `text-tertiary` | 4.72 | 4.59 | 4.86 | 4.76 | 5.52 / 5.67 / 5.73 / 5.92 |
+| `text-link` | 5.51 | 7.28 | 5.02 | 8.70 | 6.44 / 9.00 / 5.93 / 10.81 |
+| `success-text` | 5.55 | 8.11 | 5.50 | 7.99 | 6.49 / 10.02 / 6.49 / 9.94 |
+| `warning-text` | 5.82 | 8.61 | 5.76 | 8.49 | 6.80 / 10.64 / 6.80 / 10.55 |
+| `danger-text` | 5.62 | 7.39 | 5.57 | 7.28 | 6.57 / 9.13 / 6.57 / 9.05 |
+| `info-text` | 6.00 | 7.72 | 5.94 | 7.61 | 7.01 / 9.54 / 7.01 / 9.45 |
 
 **固定搭配**：
 
-| 前景 | 背景 | 用途 | 要求 | 亮色 | 暗色 |
-| --- | --- | --- | --- | --- | --- |
-| `on-primary` | `primary` | 主按钮文字 | 4.5 | 8.15 | 4.97 |
-| `on-primary` | `primary-hover` | 主按钮文字（悬停） | 4.5 | 10.12 | 4.61 |
-| `on-primary` | `primary-active` | 主按钮文字（按下） | 4.5 | 12.29 | 5.81 |
-| `on-danger` | `danger-solid` | 危险按钮文字 | 4.5 | 5.73 | 5.22 |
-| `on-danger` | `danger-solid-hover` | 危险按钮文字（悬停） | 4.5 | 7.57 | 4.89 |
-| `on-danger` | `danger-solid-active` | 危险按钮文字（按下） | 4.5 | 9.68 | 6.96 |
-| `text-link` | `primary-subtle` | 选中导航项 | 4.5 | 6.91 | 7.43 |
-| `success-text` | `success-bg` | 状态徽标、提示条 | 4.5 | 5.67 | 7.79 |
-| `warning-text` | `warning-bg` | 状态徽标、提示条 | 4.5 | 5.97 | 8.15 |
-| `danger-text` | `danger-bg` | 状态徽标、提示条 | 4.5 | 5.59 | 7.66 |
-| `info-text` | `info-bg` | 状态徽标、提示条 | 4.5 | 6.01 | 7.53 |
-| `neutral-text` | `neutral-bg` | 状态徽标 | 4.5 | 6.69 | 7.08 |
-| `text-primary` | `success-bg` | 提示条正文 | 4.5 | 14.42 | 11.75 |
-| `text-primary` | `warning-bg` | 提示条正文 | 4.5 | 14.48 | 11.58 |
-| `text-primary` | `danger-bg` | 提示条正文 | 4.5 | 14.04 | 12.69 |
-| `text-primary` | `info-bg` | 提示条正文 | 4.5 | 14.15 | 11.93 |
-| `text-inverse` | `bg-inverse` | Toast、气泡提示 | 4.5 | 16.51 | 13.57 |
-| `border-strong` | `bg-surface` | 输入框边框 | 3 | 3.68 | 4.34 |
-| `border-strong` | `bg-page` | 输入框边框 | 3 | 3.37 | 4.71 |
-| `border-focus` | `bg-surface` | 聚焦环 | 3 | 8.15 | 9.24 |
-| `border-focus` | `bg-page` | 聚焦环 | 3 | 7.47 | 10.04 |
-| `border-focus` | `bg-subtle` | 聚焦环 | 3 | 7.02 | 8.44 |
-| `danger-solid` | `bg-surface` | 出错输入框边框 | 3 | 5.73 | 3.31 |
-| `danger-solid` | `bg-page` | 出错输入框边框 | 3 | 5.25 | 3.60 |
-| `primary` | `bg-surface` | 选中的复选框、开关、进度条 | 3 | 8.15 | 3.47 |
-| `primary` | `bg-page` | 选中的复选框、开关、进度条 | 3 | 7.47 | 3.77 |
-| `on-brand` | `brand` | 品牌色带上的字标和页面名称 | 4.5 | 13.70 | 16.62 |
-| `on-brand-muted` | `brand` | 品牌色带上的次要文字 | 4.5 | 9.21 | 9.63 |
+| 前景 | 背景 | 用途 | 要求 | 中性·亮 | 中性·暗 | 暖橙·亮 | 暖橙·暗 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `on-primary` | `primary` | 主色底上的文字（步骤编号、徽章数字） | 4.5 | 6.44 | 6.89 | 5.18 | 6.24 |
+| `on-primary` | `primary-hover` | 主色底上的文字（悬停） | 4.5 | 8.00 | 8.30 | 6.80 | 7.33 |
+| `on-primary` | `primary-active` | 主色底上的文字（按下） | 4.5 | 9.93 | 5.61 | 8.83 | 5.47 |
+| `on-action` | `action` | 主按钮文字 | 4.5 | 17.72 | 16.97 | 5.18 | 6.24 |
+| `on-action` | `action-hover` | 主按钮文字（悬停） | 4.5 | 14.89 | 13.96 | 6.80 | 7.33 |
+| `on-action` | `action-active` | 主按钮文字（按下） | 4.5 | 10.44 | 11.99 | 8.83 | 5.47 |
+| `on-danger` | `danger-solid` | 危险按钮文字 | 4.5 | 5.73 | 5.22 | 5.73 | 5.22 |
+| `on-danger` | `danger-solid-hover` | 危险按钮文字（悬停） | 4.5 | 7.57 | 4.89 | 7.57 | 4.89 |
+| `on-danger` | `danger-solid-active` | 危险按钮文字（按下） | 4.5 | 9.68 | 6.96 | 9.68 | 6.96 |
+| `text-link` | `primary-subtle` | 选中导航项、主色浅底上的文字 | 4.5 | 5.67 | 7.62 | 5.20 | 8.70 |
+| `success-text` | `success-bg` | 状态徽标、提示条 | 4.5 | 5.67 | 7.79 | 5.67 | 7.79 |
+| `warning-text` | `warning-bg` | 状态徽标、提示条 | 4.5 | 5.97 | 8.15 | 5.97 | 8.15 |
+| `danger-text` | `danger-bg` | 状态徽标、提示条 | 4.5 | 5.59 | 7.66 | 5.59 | 7.66 |
+| `info-text` | `info-bg` | 状态徽标、提示条 | 4.5 | 6.01 | 7.53 | 6.01 | 7.53 |
+| `neutral-text` | `neutral-bg` | 状态徽标 | 4.5 | 7.03 | 7.23 | 6.73 | 7.76 |
+| `text-primary` | `success-bg` | 提示条正文 | 4.5 | 15.47 | 13.70 | 15.27 | 13.30 |
+| `text-primary` | `warning-bg` | 提示条正文 | 4.5 | 15.54 | 13.50 | 15.34 | 13.11 |
+| `text-primary` | `danger-bg` | 提示条正文 | 4.5 | 15.07 | 14.80 | 14.87 | 14.37 |
+| `text-primary` | `info-bg` | 提示条正文 | 4.5 | 15.19 | 13.91 | 14.99 | 13.50 |
+| `text-inverse` | `bg-inverse` | Toast、气泡提示 | 4.5 | 17.72 | 16.97 | 17.49 | 16.26 |
+| `border-strong` | `bg-surface` | 输入框边框 | 3 | 3.42 | 4.04 | 3.54 | 4.08 |
+| `border-strong` | `bg-page` | 输入框边框 | 3 | 3.28 | 4.37 | 3.41 | 4.35 |
+| `border-focus` | `bg-surface` | 聚焦环 | 3 | 5.42 | 9.00 | 5.18 | 10.81 |
+| `border-focus` | `bg-page` | 聚焦环 | 3 | 5.19 | 9.73 | 4.99 | 11.53 |
+| `border-focus` | `bg-subtle` | 聚焦环 | 3 | 4.93 | 8.13 | 4.74 | 9.93 |
+| `danger-solid` | `bg-surface` | 出错输入框边框 | 3 | 5.73 | 3.53 | 5.73 | 3.50 |
+| `danger-solid` | `bg-page` | 出错输入框边框 | 3 | 5.49 | 3.81 | 5.52 | 3.73 |
+| `primary` | `bg-surface` | 选中的复选框、开关、进度条 | 3 | 6.44 | 6.37 | 5.18 | 6.51 |
+| `primary` | `bg-page` | 选中的复选框、开关、进度条 | 3 | 6.17 | 6.89 | 4.99 | 6.93 |
+| `on-brand` | `brand` | 品牌色带上的字标和页面名称 | 4.5 | 17.52 | 17.52 | 17.52 | 17.52 |
+| `on-brand-muted` | `brand` | 品牌色带上的次要文字 | 4.5 | 9.82 | 9.82 | 9.82 | 9.82 |
 
 **不在表里的组合不要用。** 特别是：
 
@@ -204,19 +232,19 @@
 
 | 令牌 | 值 | 用途 |
 | --- | --- | --- |
-| `radius-sm` | 4px | 状态徽标、复选框、表格里的小控件 |
+| `radius-sm` | 4px | 复选框、表格里的小控件 |
 | `radius-md` | 8px | 按钮、输入框、选择器、提示条 |
-| `radius-lg` | 10px | 卡片、表格容器、下拉面板 |
+| `radius-lg` | 12px | 卡片、表格容器、下拉面板（M12-11 从 10px 改成 12px，参考站的卡片圆角） |
 | `radius-xl` | 16px | 对话框、登录卡片 |
-| `radius-full` | 9999px | 头像、圆点、开关 |
+| `radius-full` | 9999px | 头像、圆点、开关、状态徽标（M12-11 起是药丸形） |
 | `shadow-sm` | — | 吸顶的表头和顶栏滚动后 |
 | `shadow-md` | — | 下拉面板、气泡、Toast |
 | `shadow-lg` | — | 对话框、手机上滑出的侧边栏 |
-| `shadow-card` | — | 官网的报价卡片、后台首页的入口卡片（很轻，只让卡片「浮」起一点） |
+| `shadow-card` | — | 官网的报价卡片（很轻，只让卡片「浮」起一点）。M12-11 起后台卡片一律不用阴影，只用 1px 描边 |
 | `border-width` | 1px | 所有边框 |
 | `focus-ring-width` / `focus-ring-offset` | 2px / 2px | 聚焦环 |
 
-后台的表格和普通卡片不用阴影，用 `border-default` 描边；`shadow-card` 只给上一行列出的几种卡片，而且同时保留描边。暗色下阴影几乎看不见，浮层必须同时有 `border-default` 描边。
+后台的表格和卡片（含首页的数字卡片、入口卡片）都不用阴影，用 `border-default` 描边；`shadow-card` 只给上一行列出的卡片，而且同时保留描边。暗色下阴影几乎看不见，浮层必须同时有 `border-default` 描边。
 
 聚焦环统一写法（所有可聚焦元素）：
 
@@ -298,7 +326,7 @@
 | `control-height-md` | 32px | 44px | 默认 |
 | `control-height-lg` | 40px | 48px | 登录页、官网、司机 H5、页面主操作 |
 | `control-font-size` | 14px | 16px | 输入框、选择器的文字 |
-| `table-row-height` | 40px | 48px | 表格行最小高度 |
+| `table-row-height` | 44px | 48px | 表格行最小高度（M12-11 从 40px 改成 44px，行距更宽松） |
 
 触屏下的取值由 `tokens.css` 自动切换，组件里只引用令牌，不自己判断设备。
 

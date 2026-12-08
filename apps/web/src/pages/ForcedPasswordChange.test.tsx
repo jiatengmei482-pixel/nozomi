@@ -136,7 +136,7 @@ test("必须先改密码时：没有侧边栏和菜单按钮，账号菜单里�
   assertAbsent(document.querySelector(".sidebar"));
   assertAbsent(screen.queryByRole("button", { name: "打开菜单" }));
   assertAbsent(screen.queryByRole("link", { name: "首页" }));
-  assert.equal(document.querySelector(".topbar__brand")?.textContent, "NOZOMI供应商后台");
+  assert.equal(document.querySelector(".topbar__brand")?.textContent, "MoveGlobal供应商后台");
   assert.equal(document.querySelectorAll("main").length, 1);
   assert.ok(screen.getByRole("button", { name: "切换主题" }));
 

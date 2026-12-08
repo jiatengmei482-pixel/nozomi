@@ -254,7 +254,7 @@ test("手机上滑出的侧边栏：亮、暗两套都通过 axe 检查；Tab �
       expect(focused.ring, `${name}「${focused.name}」的聚焦环`).toBe("solid 2px");
       expect(focused.color, `${name}「${focused.name}」的聚焦环颜色`).toBe(focusColor);
     }
-    expect(seen.slice(0, 3)).toEqual(["跳到正文", "打开菜单", "切换主题"]);
+    expect(seen).toEqual(["跳到正文", "打开菜单", "配色", "切换主题"]);
   }
 
   await page.getByRole("button", { name: "打开菜单" }).focus();

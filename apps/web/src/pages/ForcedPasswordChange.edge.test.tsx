@@ -85,7 +85,7 @@ test("真实路由表：必须先改密码时，本后台各种写法的地址�
     stubApi({ "GET /platform/v1/auth/me": platformMe(true), "GET /tenant/v1/auth/me": tenantMe(true) });
     renderApp(start);
     await expectForced(start);
-    assert.equal(document.querySelector(".topbar__brand")?.textContent, portal === "platform" ? "NOZOMI运营后台" : "NOZOMI供应商后台", start);
+    assert.equal(document.querySelector(".topbar__brand")?.textContent, portal === "platform" ? "MoveGlobal运营后台" : "MoveGlobal供应商后台", start);
     assertAbsent(screen.queryByText("找不到这个页面"));
     assertAbsent(screen.queryByRole("heading", { level: 1, name: "首页" }));
     resetBrowser();
@@ -117,8 +117,8 @@ test("两个后台都登录着、各自的状态各自算：供应商后台必�
   resetBrowser();
 
   for (const [start, brand, email] of [
-    ["/platform", "NOZOMI运营后台", "owner@platform.example"],
-    ["/", "NOZOMI供应商后台", "admin@supplier.example"],
+    ["/platform", "MoveGlobal运营后台", "owner@platform.example"],
+    ["/", "MoveGlobal供应商后台", "admin@supplier.example"],
   ] as const) {
     signIn("platform", "platform-token");
     signIn("tenant", "tenant-token");

@@ -10,29 +10,29 @@ import type { MailHtmlLang } from "./mail.ts";
 
 /** 亮色主题用到的令牌（docs/design/tokens.css 的 `:root`）。 */
 export const MAIL_LIGHT_COLORS = {
-  "color-bg-page": "#F4F5F7",
+  "color-bg-page": "#FAFAFA",
   "color-bg-surface": "#FFFFFF",
-  "color-bg-subtle": "#ECEEF2",
-  "color-border-default": "#D6DAE1",
-  "color-text-primary": "#1A1F29",
-  "color-text-link": "#2A45B0",
-  "color-primary": "#2A45B0",
+  "color-bg-subtle": "#F4F4F5",
+  "color-border-default": "#E4E4E7",
+  "color-text-primary": "#18181B",
+  "color-text-link": "#1F5FA8",
+  "color-primary": "#1F5FA8",
   "color-on-primary": "#FFFFFF",
-  "color-brand": "#1B2A5C",
+  "color-brand": "#0B1A2C",
   "color-on-brand": "#FFFFFF",
 } as const;
 
 /** 暗色主题用到的令牌（docs/design/tokens.css 的 `@media (prefers-color-scheme: dark)`）。 */
 export const MAIL_DARK_COLORS = {
-  "color-bg-page": "#0F1217",
-  "color-bg-surface": "#171B22",
-  "color-bg-subtle": "#1E232C",
-  "color-border-default": "#2D3440",
-  "color-text-primary": "#E6E9EE",
-  "color-text-link": "#A9BBFF",
-  "color-primary": "#4466E0",
-  "color-on-primary": "#FFFFFF",
-  "color-brand": "#141C3D",
+  "color-bg-page": "#09090B",
+  "color-bg-surface": "#141416",
+  "color-bg-subtle": "#1E1E22",
+  "color-border-default": "#2A2A2F",
+  "color-text-primary": "#FAFAFA",
+  "color-text-link": "#8DB8F2",
+  "color-primary": "#5B9BE6",
+  "color-on-primary": "#09090B",
+  "color-brand": "#0B1A2C",
   "color-on-brand": "#FFFFFF",
 } as const satisfies Record<keyof typeof MAIL_LIGHT_COLORS, string>;
 

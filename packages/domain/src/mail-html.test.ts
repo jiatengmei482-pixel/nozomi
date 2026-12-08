@@ -113,7 +113,7 @@ test("整封邮件的结构：zh-Hans、亮暗两套、最宽 600px、表格布�
   assert.ok(!/https?:\/\//.test(html), "正文没有网址时，整封邮件不含任何网址");
 });
 
-/** tokens.css 里某一段（亮色 :root、系统暗色）的颜色令牌。 */
+/** tokens.css 里某一段（中性亮色 :root、中性系统暗色）的颜色令牌。 */
 function tokenSection(css: string, start: string, end: string): Map<string, string> {
   const from = css.indexOf(start);
   const to = css.indexOf(end, from);
@@ -123,7 +123,8 @@ function tokenSection(css: string, start: string, end: string): Map<string, stri
 
 test("颜色取自设计令牌：邮件里写死的十六进制与 docs/design/tokens.css 逐个一致，且都出现在 HTML 里", () => {
   const css = readFileSync(new URL("../../../docs/design/tokens.css", import.meta.url), "utf8");
-  const light = tokenSection(css, ":root {", "@media (prefers-color-scheme: dark)");
+  // 亮色到暖橙配色段为止（M12-11，ADR 0119：邮件固定中性，不用暖橙）
+  const light = tokenSection(css, ":root {", ':root[data-palette="warm"] {');
   const dark = tokenSection(css, "@media (prefers-color-scheme: dark)", ":root[data-theme=\"dark\"]");
   const html = render("正文\nhttps://a.example/\n123456");
   for (const [token, hex] of Object.entries(MAIL_LIGHT_COLORS)) {

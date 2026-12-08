@@ -5,7 +5,9 @@
  * - 前端只能通过 var(--xxx) 引用这里的令牌，不能在组件里写死颜色、字号、间距、圆角、阴影、层级。
  * - 主题：默认亮色；跟随系统 prefers-color-scheme；
  *   <html data-theme="light"> 或 <html data-theme="dark"> 可以手动覆盖两个方向。
- * - 暗色令牌出现两次（系统暗色、手动暗色），两段必须逐行相同。
+ * - 配色（M12-11，ADR 0119）：默认「中性 + 品牌蓝」；<html data-palette="warm"> 是「暖橙」（只在后台用，官网、嵌入页、司机页、邮件固定中性）。
+ *   暖橙有亮、暗两套，和明暗主题自由组合，共 4 套。
+ * - 暗色令牌出现两次（系统暗色、手动暗色），两段必须逐行相同；暖橙暗色同样两段逐行相同。
  *   改颜色后运行：node docs/design/contrast-check.mjs（校验两段一致 + 对比度达标）。
  */
 
@@ -14,39 +16,45 @@
   color-scheme: light;
 
   /* 背景 */
-  --color-bg-page: #F4F5F7;
+  --color-bg-page: #FAFAFA;
   --color-bg-surface: #FFFFFF;
-  --color-bg-subtle: #ECEEF2;
-  --color-bg-hover: #E3E6EB;
-  --color-bg-selected: #E8ECFA;
-  --color-bg-disabled: #ECEEF2;
-  --color-bg-inverse: #1A1F29;
-  --color-bg-overlay: rgb(15 18 23 / 0.5);
+  --color-bg-subtle: #F4F4F5;
+  --color-bg-hover: #EDEDEF;
+  --color-bg-selected: #EBF1FA;
+  --color-bg-disabled: #F4F4F5;
+  --color-bg-inverse: #18181B;
+  --color-bg-overlay: rgb(9 9 11 / 0.5);
 
   /* 文字 */
-  --color-text-primary: #1A1F29;
-  --color-text-secondary: #4A5361;
-  --color-text-tertiary: #5C6574;
-  --color-text-disabled: #9AA3B1;
+  --color-text-primary: #18181B;
+  --color-text-secondary: #52525B;
+  --color-text-tertiary: #686870;
+  --color-text-disabled: #A1A1AA;
   --color-text-inverse: #FFFFFF;
-  --color-text-link: #2A45B0;
+  --color-text-link: #1F5FA8;
 
   /* 边框 */
-  --color-border-default: #D6DAE1;
-  --color-border-strong: #7C8696;
-  --color-border-focus: #2A45B0;
+  --color-border-default: #E4E4E7;
+  --color-border-strong: #8A8A93;
+  --color-border-focus: #2B6CB0;
 
   /* 主色 */
-  --color-primary: #2A45B0;
-  --color-primary-hover: #223993;
-  --color-primary-active: #1B2E78;
+  --color-primary: #1F5FA8;
+  --color-primary-hover: #1A5190;
+  --color-primary-active: #15437A;
   --color-on-primary: #FFFFFF;
-  --color-primary-subtle: #E8ECFA;
+  --color-primary-subtle: #EBF1FA;
 
-  /* 品牌（M6，ADR 0066）：登录页顶部色带、官网和邮件的页眉。只放品牌标识和页面名称，不放操作控件 */
-  --color-brand: #1B2A5C;
+  /* 主操作按钮（M12-11，ADR 0119）：中性配色是黑底白字（参考 shadcn/ui），暖橙配色和主色相同。选中、链接、复选框、图表仍用上面的主色 */
+  --color-action: #18181B;
+  --color-action-hover: #27272A;
+  --color-action-active: #3F3F46;
+  --color-on-action: #FFFFFF;
+
+  /* 品牌（M6 ADR 0066；M12-11 ADR 0119 换成 MoveGlobal 海军蓝）：登录页顶部色带、官网和邮件的页眉。只放品牌标识和页面名称，不放操作控件。两套配色、亮暗都相同 */
+  --color-brand: #0B1A2C;
   --color-on-brand: #FFFFFF;
-  --color-on-brand-muted: #C9D3F5;
+  --color-on-brand-muted: #B9C3CF;
 
   /* 成功 */
   --color-success-text: #146C3A;
@@ -73,15 +81,15 @@
   --color-info-border: #93C8E6;
 
   /* 中性（未开始、草稿、已停用等不带倾向的状态） */
-  --color-neutral-text: #4A5361;
-  --color-neutral-bg: #ECEEF2;
-  --color-neutral-border: #D6DAE1;
+  --color-neutral-text: #52525B;
+  --color-neutral-bg: #F4F4F5;
+  --color-neutral-border: #E4E4E7;
 
   /* 阴影 */
-  --shadow-sm: 0 1px 2px rgb(20 30 70 / 0.08);
-  --shadow-md: 0 4px 16px rgb(20 30 70 / 0.12);
-  --shadow-lg: 0 16px 40px rgb(20 30 70 / 0.18);
-  --shadow-card: 0 1px 2px rgb(20 30 70 / 0.06), 0 2px 8px rgb(20 30 70 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
 
   /* 字体 */
   --font-family-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
@@ -127,7 +135,7 @@
   /* 圆角 */
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 10px;
+  --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-full: 9999px;
 
@@ -141,7 +149,7 @@
   --control-height-md: 32px;
   --control-height-lg: 40px;
   --control-font-size: var(--font-size-md);
-  --table-row-height: 40px;
+  --table-row-height: 44px;
 
   /* 布局 */
   --layout-sidebar-width: 232px;
@@ -186,35 +194,92 @@
   --easing-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
+/* ───────────── 暖橙配色·亮色（M12-11，ADR 0119）：<html data-palette="warm">，只在后台用 ─────────────
+ * 必须放在两段暗色前面：暗色时优先级相同、写在后面的暗色段、盖过这一段，再由下面的「暖橙·暗色」两段盖回暖橙。 */
+:root[data-palette="warm"] {
+  --color-bg-page: #FFFAF5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #FAF4EE;
+  --color-bg-hover: #F3EBE2;
+  --color-bg-selected: #FFEDDD;
+  --color-bg-disabled: #FAF4EE;
+  --color-bg-inverse: #1C1917;
+  --color-bg-overlay: rgb(28 25 23 / 0.5);
+  --color-text-primary: #1C1917;
+  --color-text-secondary: #57534E;
+  --color-text-tertiary: #6C655F;
+  --color-text-disabled: #A8A29E;
+  --color-text-inverse: #FFFFFF;
+  --color-text-link: #B13D0A;
+  --color-border-default: #EDE5DC;
+  --color-border-strong: #8F877F;
+  --color-border-focus: #C2410C;
+  --color-primary: #C2410C;
+  --color-primary-hover: #A3360A;
+  --color-primary-active: #862C08;
+  --color-on-primary: #FFFFFF;
+  --color-primary-subtle: #FFEDDD;
+  --color-action: #C2410C;
+  --color-action-hover: #A3360A;
+  --color-action-active: #862C08;
+  --color-on-action: #FFFFFF;
+  --color-brand: #0B1A2C;
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-muted: #B9C3CF;
+  --color-success-text: #146C3A;
+  --color-success-bg: #E2F4E8;
+  --color-success-border: #9AD1AE;
+  --color-warning-text: #8A4B00;
+  --color-warning-bg: #FCEFD2;
+  --color-warning-border: #E5BE6A;
+  --color-danger-text: #B42318;
+  --color-danger-bg: #FDE8E6;
+  --color-danger-border: #F0A9A2;
+  --color-danger-solid: #C4281C;
+  --color-danger-solid-hover: #A32015;
+  --color-danger-solid-active: #861A11;
+  --color-on-danger: #FFFFFF;
+  --color-info-text: #0A5F86;
+  --color-info-bg: #E0F0F9;
+  --color-info-border: #93C8E6;
+  --color-neutral-text: #57534E;
+  --color-neutral-bg: #F5F0EA;
+  --color-neutral-border: #E7DED4;
+}
+
 /* ───────────── 暗色：跟随系统（未手动指定亮色时） ───────────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg-page: #0F1217;
-    --color-bg-surface: #171B22;
-    --color-bg-subtle: #1E232C;
-    --color-bg-hover: #272D38;
-    --color-bg-selected: #1C2A55;
-    --color-bg-disabled: #1E232C;
-    --color-bg-inverse: #E6E9EE;
+    --color-bg-page: #09090B;
+    --color-bg-surface: #141416;
+    --color-bg-subtle: #1E1E22;
+    --color-bg-hover: #27272A;
+    --color-bg-selected: #16243A;
+    --color-bg-disabled: #1E1E22;
+    --color-bg-inverse: #FAFAFA;
     --color-bg-overlay: rgb(0 0 0 / 0.6);
-    --color-text-primary: #E6E9EE;
-    --color-text-secondary: #B3BAC6;
-    --color-text-tertiary: #929BAA;
-    --color-text-disabled: #5F6877;
-    --color-text-inverse: #1A1F29;
-    --color-text-link: #A9BBFF;
-    --color-border-default: #2D3440;
-    --color-border-strong: #768092;
-    --color-border-focus: #A9BBFF;
-    --color-primary: #4466E0;
-    --color-primary-hover: #4A6CE4;
-    --color-primary-active: #3A5AD6;
-    --color-on-primary: #FFFFFF;
-    --color-primary-subtle: #1C2A55;
-    --color-brand: #141C3D;
+    --color-text-primary: #FAFAFA;
+    --color-text-secondary: #B4B4BC;
+    --color-text-tertiary: #8E8E98;
+    --color-text-disabled: #52525B;
+    --color-text-inverse: #18181B;
+    --color-text-link: #8DB8F2;
+    --color-border-default: #2A2A2F;
+    --color-border-strong: #75757F;
+    --color-border-focus: #8DB8F2;
+    --color-primary: #5B9BE6;
+    --color-primary-hover: #74ABEA;
+    --color-primary-active: #4A8AD8;
+    --color-on-primary: #09090B;
+    --color-primary-subtle: #16243A;
+    --color-action: #FAFAFA;
+    --color-action-hover: #E4E4E7;
+    --color-action-active: #D4D4D8;
+    --color-on-action: #18181B;
+    --color-brand: #0B1A2C;
     --color-on-brand: #FFFFFF;
-    --color-on-brand-muted: #B8C4EE;
+    --color-on-brand-muted: #B9C3CF;
     --color-success-text: #6FD397;
     --color-success-bg: #12301F;
     --color-success-border: #245C3C;
@@ -231,44 +296,49 @@
     --color-info-text: #6EC5EE;
     --color-info-bg: #0E2C3D;
     --color-info-border: #1D5673;
-    --color-neutral-text: #B3BAC6;
-    --color-neutral-bg: #272D38;
-    --color-neutral-border: #3A4250;
+    --color-neutral-text: #B4B4BC;
+    --color-neutral-bg: #27272A;
+    --color-neutral-border: #3F3F46;
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
     --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-  }
+  
+}
 }
 
 /* ───────────── 暗色：手动指定（与上一段逐行相同） ───────────── */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg-page: #0F1217;
-  --color-bg-surface: #171B22;
-  --color-bg-subtle: #1E232C;
-  --color-bg-hover: #272D38;
-  --color-bg-selected: #1C2A55;
-  --color-bg-disabled: #1E232C;
-  --color-bg-inverse: #E6E9EE;
+  --color-bg-page: #09090B;
+  --color-bg-surface: #141416;
+  --color-bg-subtle: #1E1E22;
+  --color-bg-hover: #27272A;
+  --color-bg-selected: #16243A;
+  --color-bg-disabled: #1E1E22;
+  --color-bg-inverse: #FAFAFA;
   --color-bg-overlay: rgb(0 0 0 / 0.6);
-  --color-text-primary: #E6E9EE;
-  --color-text-secondary: #B3BAC6;
-  --color-text-tertiary: #929BAA;
-  --color-text-disabled: #5F6877;
-  --color-text-inverse: #1A1F29;
-  --color-text-link: #A9BBFF;
-  --color-border-default: #2D3440;
-  --color-border-strong: #768092;
-  --color-border-focus: #A9BBFF;
-  --color-primary: #4466E0;
-  --color-primary-hover: #4A6CE4;
-  --color-primary-active: #3A5AD6;
-  --color-on-primary: #FFFFFF;
-  --color-primary-subtle: #1C2A55;
-  --color-brand: #141C3D;
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #B4B4BC;
+  --color-text-tertiary: #8E8E98;
+  --color-text-disabled: #52525B;
+  --color-text-inverse: #18181B;
+  --color-text-link: #8DB8F2;
+  --color-border-default: #2A2A2F;
+  --color-border-strong: #75757F;
+  --color-border-focus: #8DB8F2;
+  --color-primary: #5B9BE6;
+  --color-primary-hover: #74ABEA;
+  --color-primary-active: #4A8AD8;
+  --color-on-primary: #09090B;
+  --color-primary-subtle: #16243A;
+  --color-action: #FAFAFA;
+  --color-action-hover: #E4E4E7;
+  --color-action-active: #D4D4D8;
+  --color-on-action: #18181B;
+  --color-brand: #0B1A2C;
   --color-on-brand: #FFFFFF;
-  --color-on-brand-muted: #B8C4EE;
+  --color-on-brand-muted: #B9C3CF;
   --color-success-text: #6FD397;
   --color-success-bg: #12301F;
   --color-success-border: #245C3C;
@@ -285,13 +355,120 @@
   --color-info-text: #6EC5EE;
   --color-info-bg: #0E2C3D;
   --color-info-border: #1D5673;
-  --color-neutral-text: #B3BAC6;
-  --color-neutral-bg: #272D38;
-  --color-neutral-border: #3A4250;
+  --color-neutral-text: #B4B4BC;
+  --color-neutral-bg: #27272A;
+  --color-neutral-border: #3F3F46;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+
+}
+
+/* ───────────── 暖橙配色·暗色：跟随系统（未手动指定亮色时） ───────────── */
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="warm"]:not([data-theme="light"]) {
+    --color-bg-page: #110C09;
+    --color-bg-surface: #1A1410;
+    --color-bg-subtle: #241C17;
+    --color-bg-hover: #2E241D;
+    --color-bg-selected: #3A2315;
+    --color-bg-disabled: #241C17;
+    --color-bg-inverse: #FAF6F2;
+    --color-bg-overlay: rgb(0 0 0 / 0.6);
+    --color-text-primary: #FAF6F2;
+    --color-text-secondary: #C2B8AE;
+    --color-text-tertiary: #9C9188;
+    --color-text-disabled: #5C524A;
+    --color-text-inverse: #1C1917;
+    --color-text-link: #FDBA74;
+    --color-border-default: #33291F;
+    --color-border-strong: #827569;
+    --color-border-focus: #FDBA74;
+    --color-primary: #F97316;
+    --color-primary-hover: #FB8A3C;
+    --color-primary-active: #EA6A0C;
+    --color-on-primary: #1C1917;
+    --color-primary-subtle: #3A2315;
+    --color-action: #F97316;
+    --color-action-hover: #FB8A3C;
+    --color-action-active: #EA6A0C;
+    --color-on-action: #1C1917;
+    --color-brand: #0B1A2C;
+    --color-on-brand: #FFFFFF;
+    --color-on-brand-muted: #B9C3CF;
+    --color-success-text: #6FD397;
+    --color-success-bg: #12301F;
+    --color-success-border: #245C3C;
+    --color-warning-text: #F0BD5E;
+    --color-warning-bg: #38290B;
+    --color-warning-border: #6B4E14;
+    --color-danger-text: #FF9C91;
+    --color-danger-bg: #401815;
+    --color-danger-border: #7A2D27;
+    --color-danger-solid: #C9352A;
+    --color-danger-solid-hover: #CE3B30;
+    --color-danger-solid-active: #A82A20;
+    --color-on-danger: #FFFFFF;
+    --color-info-text: #6EC5EE;
+    --color-info-bg: #0E2C3D;
+    --color-info-border: #1D5673;
+    --color-neutral-text: #C2B8AE;
+    --color-neutral-bg: #2E241D;
+    --color-neutral-border: #4A3D33;
+  }
+}
+
+/* ───────────── 暖橙配色·暗色：手动指定（与上一段逐行相同） ───────────── */
+:root[data-palette="warm"][data-theme="dark"] {
+  --color-bg-page: #110C09;
+  --color-bg-surface: #1A1410;
+  --color-bg-subtle: #241C17;
+  --color-bg-hover: #2E241D;
+  --color-bg-selected: #3A2315;
+  --color-bg-disabled: #241C17;
+  --color-bg-inverse: #FAF6F2;
+  --color-bg-overlay: rgb(0 0 0 / 0.6);
+  --color-text-primary: #FAF6F2;
+  --color-text-secondary: #C2B8AE;
+  --color-text-tertiary: #9C9188;
+  --color-text-disabled: #5C524A;
+  --color-text-inverse: #1C1917;
+  --color-text-link: #FDBA74;
+  --color-border-default: #33291F;
+  --color-border-strong: #827569;
+  --color-border-focus: #FDBA74;
+  --color-primary: #F97316;
+  --color-primary-hover: #FB8A3C;
+  --color-primary-active: #EA6A0C;
+  --color-on-primary: #1C1917;
+  --color-primary-subtle: #3A2315;
+  --color-action: #F97316;
+  --color-action-hover: #FB8A3C;
+  --color-action-active: #EA6A0C;
+  --color-on-action: #1C1917;
+  --color-brand: #0B1A2C;
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-muted: #B9C3CF;
+  --color-success-text: #6FD397;
+  --color-success-bg: #12301F;
+  --color-success-border: #245C3C;
+  --color-warning-text: #F0BD5E;
+  --color-warning-bg: #38290B;
+  --color-warning-border: #6B4E14;
+  --color-danger-text: #FF9C91;
+  --color-danger-bg: #401815;
+  --color-danger-border: #7A2D27;
+  --color-danger-solid: #C9352A;
+  --color-danger-solid-hover: #CE3B30;
+  --color-danger-solid-active: #A82A20;
+  --color-on-danger: #FFFFFF;
+  --color-info-text: #6EC5EE;
+  --color-info-bg: #0E2C3D;
+  --color-info-border: #1D5673;
+  --color-neutral-text: #C2B8AE;
+  --color-neutral-bg: #2E241D;
+  --color-neutral-border: #4A3D33;
 }
 
 /* ───────────── 触屏：放大点击区域，输入框 16px 防止 iOS 自动放大页面 ───────────── */

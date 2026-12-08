@@ -52,6 +52,7 @@ import { TENANT_ACCOUNT_SECURITY_PATH, TenantAccountSecurityPage } from "./pages
 import { TenantTicketDetailPage, TenantTicketListPage, TenantTicketNewPage } from "./pages/tickets/TenantTicketPages.tsx";
 import { TenantStatementDetailPage, TenantStatementListPage } from "./pages/statements/TenantStatementPages.tsx";
 import { Skeleton } from "./components/States.tsx";
+import { PaletteSync } from "./theme/PaletteSwitcher.tsx";
 
 /** 多日行程报价页（M9T-09）按需加载：单独成包，别的页面的首包里没有它 */
 const TripNewPage = lazy(() => import("./pages/book/trip/TripNewPage.tsx").then((module) => ({ default: module.TripNewPage })));
@@ -120,6 +121,7 @@ function TripPageLoading() {
 export function App() {
   return (
     <ToastProvider>
+      <PaletteSync />
       <Routes>
         {/* 司机 H5：司机没有账号，凭链接里的令牌（# 后面）；不在任何一个后台里 */}
         <Route path={DRIVER_PAGE_PATH} element={<DriverTripPage />} />
