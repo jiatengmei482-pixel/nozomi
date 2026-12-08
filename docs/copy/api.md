@@ -161,7 +161,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `health.5958ca4a` | 写死 | 超过 {ms} 毫秒未完成 | 文字 | [health.ts:29](../../apps/api/src/health.ts#L29) |
+| `health.5958ca4a` | 写死 | 超过 {ms} 毫秒未完成 | 文字 | [health.ts:25](../../apps/api/src/health.ts#L25) |
 
 ## 游标分页（pagination.ts）
 
@@ -2217,15 +2217,15 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `site.5b4aed8a` | 写死 | 官网暂未开放预订，请稍后再来 | 错误提示 | [site.ts:139](../../apps/api/src/services/site.ts#L139) |
-| `site.07e3200b` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱 | 错误提示 | [site.ts:143](../../apps/api/src/services/site.ts#L143) |
-| `site.20181878` | 写死 | 暂时发不了邮件，请联系客服找回订单 | 错误提示 | [site.ts:147](../../apps/api/src/services/site.ts#L147) |
-| `site.2a6cc074` | 写死 | 地点 | 错误提示 | [site.ts:448](../../apps/api/src/services/site.ts#L448) |
-| `site.65ebce5a` | 写死 | 城市不存在或暂不开放 | 提示 | [site.ts:488](../../apps/api/src/services/site.ts#L488)、765 行 |
-| `site.276319f5` | 写死 | 这个位置离城市太远，请在城市附近选点 | 提示 | [site.ts:638](../../apps/api/src/services/site.ts#L638) |
-| `site.27f09bde` | 写死 | 第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价 | 错误提示 | [site.ts:770](../../apps/api/src/services/site.ts#L770) |
-| `site.003064a0` | 写死 | 机场不存在、已停用，或者不在这个城市 | 提示 | [site.ts:967](../../apps/api/src/services/site.ts#L967) |
-| `site.35a599b0` | 写死 | 用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间 | 提示 | [site.ts:973](../../apps/api/src/services/site.ts#L973) |
+| `site.5b4aed8a` | 写死 | 官网暂未开放预订，请稍后再来 | 错误提示 | [site.ts:138](../../apps/api/src/services/site.ts#L138) |
+| `site.07e3200b` | 写死 | 订单链接无效或已过期，请在「查订单」填订单号和下单邮箱，我们会把新链接发到下单邮箱 | 错误提示 | [site.ts:142](../../apps/api/src/services/site.ts#L142) |
+| `site.20181878` | 写死 | 暂时发不了邮件，请联系客服找回订单 | 错误提示 | [site.ts:146](../../apps/api/src/services/site.ts#L146) |
+| `site.2a6cc074` | 写死 | 地点 | 错误提示 | [site.ts:446](../../apps/api/src/services/site.ts#L446) |
+| `site.65ebce5a` | 写死 | 城市不存在或暂不开放 | 提示 | [site.ts:486](../../apps/api/src/services/site.ts#L486)、763 行 |
+| `site.276319f5` | 写死 | 这个位置离城市太远，请在城市附近选点 | 提示 | [site.ts:636](../../apps/api/src/services/site.ts#L636) |
+| `site.27f09bde` | 写死 | 第 {leg} 段路线暂时算不出来，没法按行程报价，请联系客服人工报价 | 错误提示 | [site.ts:768](../../apps/api/src/services/site.ts#L768) |
+| `site.003064a0` | 写死 | 机场不存在、已停用，或者不在这个城市 | 提示 | [site.ts:965](../../apps/api/src/services/site.ts#L965) |
+| `site.35a599b0` | 写死 | 用车时间写成当地的 YYYY-MM-DDTHH:mm，并且是这个城市里存在的时间 | 提示 | [site.ts:971](../../apps/api/src/services/site.ts#L971) |
 
 ## 租户用户的登录、会话校验、退出、接受邀请（tenant-auth.ts）
 

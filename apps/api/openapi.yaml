@@ -19149,70 +19149,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /platform/v1/legal-settings:
-    get:
-      tags: [ 官网设置 ]
-      operationId: getLegalSettings
-      summary: 法律文案的待补项（M9E-24）
-      description: 需要操作 `site_settings.read`。`version` 为 0 表示还没有保存过。`required_for_launch` 为 true（正式环境）时，没填齐官网不开放预订。
-      security:
-        - platformToken: []
-      responses:
-        "200":
-          description: 现在的待补项
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/LegalSettings"
-    put:
-      tags: [ 官网设置 ]
-      operationId: updateLegalSettings
-      summary: 改法律文案的待补项（M9E-24）
-      description: |
-        需要操作 `site_settings.manage`（只归超级管理员）。整份提交：10 个键都要给，`null` 或空白是没填。
-        长度、邮箱（`contact_email`）、日期（`published_on`，YYYY-MM-DD）不对 400 `VALIDATION_FAILED`（路径 `/fields/<键>`，`reason` 是 `TOO_LONG` / `EMAIL_INVALID` / `DATE_INVALID`）。
-        保存过的要带 `If-Match`（版本号），对不上 409。写审计（`site_legal_settings` / `update`，前后的值）。
-      security:
-        - platformToken: []
-      parameters:
-        - name: If-Match
-          in: header
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [ fields ]
-              properties:
-                fields:
-                  $ref: "#/components/schemas/LegalFields"
-      responses:
-        "200":
-          description: 保存后的待补项
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/LegalSettings"
-        "400":
-          $ref: "#/components/responses/AreaInvalid"
-        "409":
-          description: 版本对不上（`VERSION_CONFLICT`）
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
   /site/v1/legal:
     get:
       tags: [ 官网 ]
       operationId: getSiteLegal
       summary: 三份法律文案用的待补项和平台当前的取消政策（M9E-24）
       description: |
-        不要登录；官网没开放时也能读。特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー三个页面用：
-        正文写在页面里，待补项没填的显示「未設定」；キャンセルポリシー的取消费表按 `cancellation_policy` 实时生成。按地址限速（`site_read`）。
+        不要登录；官网没开放时也能读。法律页用：正文写在页面里（照搬原站，M11-11）；キャンセル・返金規定的取消费表按 `cancellation_policy` 实时生成。
+        `fields`、`complete` 是以前存的待补项，ADR 0118 以后页面不再用、运营后台也不再能改，只为兼容保留。按地址限速（`site_read`）。
       responses:
         "200":
           description: 待补项和取消政策
@@ -21861,7 +21805,7 @@ components:
     HealthResponse:
       type: object
       additionalProperties: false
-      required: [ status, env, database, migrations, integrations, legal ]
+      required: [ status, env, database, migrations, integrations ]
       properties:
         status:
           type: string
@@ -21877,22 +21821,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/IntegrationStatus"
-        legal:
-          $ref: "#/components/schemas/LegalHealth"
-    LegalHealth:
-      type: object
-      additionalProperties: false
-      required: [ state, requiredForLaunch ]
-      description: |
-        法律文案的待补项（M9E-24，ADR 0107）。不影响 `status`：正式环境没填齐时官网自己不开放预订（`/site/v1/config` 的 `open` 为 false）。
-      properties:
-        state:
-          type: string
-          enum: [ complete, incomplete, unknown ]
-          description: "`complete` 都填了；`incomplete` 还有没填的；`unknown` 数据库不可用或没读出来"
-        requiredForLaunch:
-          type: boolean
-          description: 这个环境是不是要填齐才开放预订（只有正式环境为 true）
     DatabaseHealth:
       type: object
       additionalProperties: false
@@ -37499,33 +37427,6 @@ components:
         server_provider: { type: [ string, "null" ], maxLength: 2000, description: サーバー事業者 }
         server_provider_country: { type: [ string, "null" ], maxLength: 2000 }
         published_on: { type: [ string, "null" ], maxLength: 2000, description: 公開日（YYYY-MM-DD） }
-    LegalSettings:
-      type: object
-      additionalProperties: false
-      required: [ fields, missing, complete, required_for_launch, version, updated_at, updated_by ]
-      properties:
-        fields:
-          $ref: "#/components/schemas/LegalFields"
-        missing:
-          type: array
-          items:
-            type: string
-          description: 没填的键（按 `LEGAL_FIELDS` 的顺序）
-        complete:
-          type: boolean
-        required_for_launch:
-          type: boolean
-          description: 正式环境为 true：没填齐官网不开放预订
-        version:
-          type: integer
-          description: 0 表示还没有保存过
-        updated_at:
-          type: [ string, "null" ]
-          format: date-time
-        updated_by:
-          oneOf:
-            - $ref: "#/components/schemas/ManualQuotePerson"
-            - type: "null"
     SiteSettings:
       type: object
       additionalProperties: false

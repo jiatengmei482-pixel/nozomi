@@ -9,7 +9,6 @@ import {
   cancellationTableRows,
   feeLabelJa,
   legalDateJa,
-  legalFieldIssues,
   legalFieldsComplete,
   legalFieldsOf,
   missingLegalFields,
@@ -60,19 +59,6 @@ test("待补项：空白算没填，换行统一成 \\n", () => {
   assert.equal(normalizeLegalValue("   "), null);
   assert.equal(normalizeLegalValue(null), null);
   assert.equal(normalizeLegalValue(" 東京都\r\n03-0000-0000\r"), "東京都\n03-0000-0000");
-});
-
-test("校验：没填不算错；不认识的键、非字符串、超长、邮箱、日期", () => {
-  assert.deepEqual(legalFieldIssues(filled()), []);
-  assert.deepEqual(legalFieldIssues({ seller_name: null, contact_email: "" }), []);
-  assert.deepEqual(legalFieldIssues({ nope: "x" }), [{ key: "nope", reason: "UNKNOWN_FIELD" }]);
-  assert.deepEqual(legalFieldIssues({ seller_name: 1 }), [{ key: "seller_name", reason: "NOT_TEXT" }]);
-  assert.deepEqual(legalFieldIssues({ seller_name: "あ".repeat(201) }), [{ key: "seller_name", reason: "TOO_LONG" }]);
-  assert.deepEqual(legalFieldIssues({ seller_name: "あ".repeat(200) }), []);
-  assert.deepEqual(legalFieldIssues({ contact_email: "not-an-email" }), [{ key: "contact_email", reason: "EMAIL_INVALID" }]);
-  assert.deepEqual(legalFieldIssues({ published_on: "2026-02-30" }), [{ key: "published_on", reason: "DATE_INVALID" }]);
-  assert.deepEqual(legalFieldIssues({ published_on: "2026/12/01" }), [{ key: "published_on", reason: "DATE_INVALID" }]);
-  assert.deepEqual(legalFieldIssues({ published_on: "2028-02-29" }), []);
 });
 
 test("制定日：YYYY-MM-DD 写成「YYYY年M月D日」", () => {

@@ -555,24 +555,24 @@
 | `legal-pages.3c88f75f` | 写死 | サーバー事業者の所在国 | 名称 | [legal-pages.ts:49](../../packages/domain/src/legal-pages.ts#L49) |
 | `legal-pages.00a27e1f` | 写死 | プライバシーポリシー末尾「制定日」 | 文字 | [legal-pages.ts:50](../../packages/domain/src/legal-pages.ts#L50) |
 | `legal-pages.dd4f61d4` | 写死 | 公開日（制定日） | 名称 | [legal-pages.ts:50](../../packages/domain/src/legal-pages.ts#L50) |
-| `legal-pages.a7113fe6` | 写死 | 未設定 | 文字 | [legal-pages.ts:125](../../packages/domain/src/legal-pages.ts#L125) |
-| `legal-pages.1278d4a0` | 写死 | {…}年{…}月{…}日 | 文字 | [legal-pages.ts:131](../../packages/domain/src/legal-pages.ts#L131) |
-| `legal-pages.99401b6c` | 写死 | 空港送迎 | 文字 | [legal-pages.ts:137](../../packages/domain/src/legal-pages.ts#L137) |
-| `legal-pages.f5a369ac` | 写死 | 地点間送迎 | 文字 | [legal-pages.ts:138](../../packages/domain/src/legal-pages.ts#L138) |
-| `legal-pages.1a656f48` | 写死 | 貸切（チャーター） | 文字 | [legal-pages.ts:139](../../packages/domain/src/legal-pages.ts#L139) |
-| `legal-pages.328f534a` | 写死 | エコノミー | 文字 | [legal-pages.ts:143](../../packages/domain/src/legal-pages.ts#L143) |
-| `legal-pages.1e8c2e50` | 写死 | コンフォート | 文字 | [legal-pages.ts:144](../../packages/domain/src/legal-pages.ts#L144) |
-| `legal-pages.2dc177ac` | 写死 | ビジネス | 文字 | [legal-pages.ts:145](../../packages/domain/src/legal-pages.ts#L145) |
-| `legal-pages.287add8e` | 写死 | ラグジュアリー | 文字 | [legal-pages.ts:146](../../packages/domain/src/legal-pages.ts#L146) |
-| `legal-pages.fb83c488` | 写死 | マイクロバス（10 名以上） | 文字 | [legal-pages.ts:147](../../packages/domain/src/legal-pages.ts#L147) |
-| `legal-pages.87a9e260` | 写死 | 無料 | 名称 | [legal-pages.ts:169](../../packages/domain/src/legal-pages.ts#L169) |
-| `legal-pages.57dc59a2` | 写死 | ご利用時間にかかわらず | 文字 | [legal-pages.ts:180](../../packages/domain/src/legal-pages.ts#L180) |
-| `legal-pages.360ac408` | 写死 | {minHoursBefore} 時間前まで | 文字 | [legal-pages.ts:181](../../packages/domain/src/legal-pages.ts#L181) |
-| `legal-pages.e5f8a6f8` | 写死 | {upper} 時間前以降 | 文字 | [legal-pages.ts:183](../../packages/domain/src/legal-pages.ts#L183) |
-| `legal-pages.ee300d14` | 写死 | {upper} 時間前〜{minHoursBefore} 時間前 | 文字 | [legal-pages.ts:184](../../packages/domain/src/legal-pages.ts#L184) |
-| `legal-pages.ae66c061` | 写死 | ちょうど {minHoursBefore} 時間前は{…} | 文字 | [legal-pages.ts:227](../../packages/domain/src/legal-pages.ts#L227) |
-| `legal-pages.ea87828a` | 写死 | 全車種 | 名称 | [legal-pages.ts:233](../../packages/domain/src/legal-pages.ts#L233) |
-| `legal-pages.9ada6ac3` | 写死 | {…}{…}とします | 说明 | [legal-pages.ts:235](../../packages/domain/src/legal-pages.ts#L235) |
+| `legal-pages.a7113fe6` | 写死 | 未設定 | 文字 | [legal-pages.ts:85](../../packages/domain/src/legal-pages.ts#L85) |
+| `legal-pages.1278d4a0` | 写死 | {…}年{…}月{…}日 | 文字 | [legal-pages.ts:93](../../packages/domain/src/legal-pages.ts#L93) |
+| `legal-pages.99401b6c` | 写死 | 空港送迎 | 文字 | [legal-pages.ts:99](../../packages/domain/src/legal-pages.ts#L99) |
+| `legal-pages.f5a369ac` | 写死 | 地点間送迎 | 文字 | [legal-pages.ts:100](../../packages/domain/src/legal-pages.ts#L100) |
+| `legal-pages.1a656f48` | 写死 | 貸切（チャーター） | 文字 | [legal-pages.ts:101](../../packages/domain/src/legal-pages.ts#L101) |
+| `legal-pages.328f534a` | 写死 | エコノミー | 文字 | [legal-pages.ts:105](../../packages/domain/src/legal-pages.ts#L105) |
+| `legal-pages.1e8c2e50` | 写死 | コンフォート | 文字 | [legal-pages.ts:106](../../packages/domain/src/legal-pages.ts#L106) |
+| `legal-pages.2dc177ac` | 写死 | ビジネス | 文字 | [legal-pages.ts:107](../../packages/domain/src/legal-pages.ts#L107) |
+| `legal-pages.287add8e` | 写死 | ラグジュアリー | 文字 | [legal-pages.ts:108](../../packages/domain/src/legal-pages.ts#L108) |
+| `legal-pages.fb83c488` | 写死 | マイクロバス（10 名以上） | 文字 | [legal-pages.ts:109](../../packages/domain/src/legal-pages.ts#L109) |
+| `legal-pages.87a9e260` | 写死 | 無料 | 名称 | [legal-pages.ts:131](../../packages/domain/src/legal-pages.ts#L131) |
+| `legal-pages.57dc59a2` | 写死 | ご利用時間にかかわらず | 文字 | [legal-pages.ts:142](../../packages/domain/src/legal-pages.ts#L142) |
+| `legal-pages.360ac408` | 写死 | {minHoursBefore} 時間前まで | 文字 | [legal-pages.ts:143](../../packages/domain/src/legal-pages.ts#L143) |
+| `legal-pages.e5f8a6f8` | 写死 | {upper} 時間前以降 | 文字 | [legal-pages.ts:145](../../packages/domain/src/legal-pages.ts#L145) |
+| `legal-pages.ee300d14` | 写死 | {upper} 時間前〜{minHoursBefore} 時間前 | 文字 | [legal-pages.ts:146](../../packages/domain/src/legal-pages.ts#L146) |
+| `legal-pages.ae66c061` | 写死 | ちょうど {minHoursBefore} 時間前は{…} | 文字 | [legal-pages.ts:189](../../packages/domain/src/legal-pages.ts#L189) |
+| `legal-pages.ea87828a` | 写死 | 全車種 | 名称 | [legal-pages.ts:195](../../packages/domain/src/legal-pages.ts#L195) |
+| `legal-pages.9ada6ac3` | 写死 | {…}{…}とします | 说明 | [legal-pages.ts:197](../../packages/domain/src/legal-pages.ts#L197) |
 
 ## 「通过 WhatsApp 联系我们」预先写好的那一句（manual-quote-texts.ts）
 
