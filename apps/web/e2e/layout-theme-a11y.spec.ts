@@ -13,12 +13,15 @@ import { nextCode, secretOf } from "./mfa.ts";
 /** 页面底色的两套取值，直接从令牌文件读，不在测试里另抄一份。 */
 function pageBackground(): { light: string; dark: string } {
   const tokens = readFileSync(new URL("../../../docs/design/tokens.css", import.meta.url), "utf8");
-  const values = [...tokens.matchAll(/--color-bg-page:\s*#([0-9A-Fa-f]{6});/g)].map((match) => {
-    const hex = match[1] ?? "";
+  const first = (from: string): string | undefined => {
+    const hex = /--color-bg-page:\s*#([0-9A-Fa-f]{6});/.exec(tokens.slice(tokens.indexOf(from)))?.[1];
+    if (hex === undefined) return undefined;
     const channel = (start: number): number => Number.parseInt(hex.slice(start, start + 2), 16);
     return `rgb(${channel(0)}, ${channel(2)}, ${channel(4)})`;
-  });
-  const [light, dark] = values;
+  };
+  // 中性配色的亮色（:root）和暗色（跟随系统那一段）；暖橙配色段（M12-11）只在后台选了才用，这里不看
+  const light = first(":root {");
+  const dark = first(":root:not([data-theme=\"light\"])");
   if (!light || !dark) throw new Error("tokens.css 里没有找到 --color-bg-page 的亮、暗两个值");
   return { light, dark };
 }
@@ -323,7 +326,7 @@ test("手机：360×640 首屏完整看到品牌名、后台名称、两个输�
   await page.goto("/login");
   const button = page.getByRole("button", { name: "登录" });
   await expect(button).toBeVisible();
-  for (const locator of [page.getByText("NOZOMI"), page.getByRole("heading", { level: 1 }), page.getByLabel("邮箱"), page.getByLabel("密码", { exact: true }), button]) {
+  for (const locator of [page.getByRole("img", { name: "MoveGlobal" }), page.getByRole("heading", { level: 1 }), page.getByLabel("邮箱"), page.getByLabel("密码", { exact: true }), button]) {
     await expect(locator).toBeInViewport({ ratio: 1 });
   }
   expect(await page.evaluate(() => document.activeElement?.tagName), "手机上不自动聚焦，避免一打开就弹键盘").toBe("BODY");
