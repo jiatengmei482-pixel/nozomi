@@ -49,12 +49,12 @@
 }
 
 .button--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 
 .button--primary:active {
-  background: var(--color-primary-active);
+  background: var(--color-action-active);
 }
 
 .button--secondary {
@@ -87,7 +87,7 @@
 
 @media (hover: hover) {
   .button--primary:hover:not(:active) {
-    background: var(--color-primary-hover);
+    background: var(--color-action-hover);
   }
 
   .button--secondary:hover:not(:active) {
@@ -703,6 +703,12 @@ input[type="datetime-local"]:focus-within {
   border: var(--border-width) solid var(--color-border-default);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-5);
+  }
 }
 
 .card__title {

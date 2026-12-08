@@ -448,7 +448,7 @@ test("index.html 的内联主题脚本：本地存储不可用（抛错、不存
   assert.doesNotThrow(() => runInNewContext(`with (host) { ${inlineThemeScript()} }`, { host: throwingGetter, document: { documentElement: { dataset: {} } } }));
 });
 
-test("index.html 的内联主题脚本：只读一个键、只写 data-theme，不碰别的", () => {
+test("index.html 的内联主题脚本：只读明暗、配色两个键（M12-11），只写 data-theme / data-palette，地址只读不改，不碰别的", () => {
   const read: string[] = [];
   const script = inlineThemeScript();
   runThemeScript({
@@ -457,6 +457,8 @@ test("index.html 的内联主题脚本：只读一个键、只写 data-theme，�
       return "dark";
     },
   });
-  assert.deepEqual(read, ["nozomi.theme"]);
-  assert.doesNotMatch(script, /innerHTML|document\.write|eval|setAttribute|className|sessionStorage|cookie|fetch|location/);
+  assert.deepEqual(read, ["nozomi.theme", "nozomi.palette"]);
+  assert.doesNotMatch(script, /innerHTML|document\.write|eval|setAttribute|className|sessionStorage|cookie|fetch|location\s*=|location\.(href|assign|replace|search|hash)/);
+  assert.deepEqual([...script.matchAll(/dataset\.(\w+)\s*=/g)].map((match) => match[1]), ["theme", "palette"]);
+  assert.deepEqual([...script.matchAll(/location\.\w+/g)].map((match) => match[0]), ["location.pathname"]);
 });

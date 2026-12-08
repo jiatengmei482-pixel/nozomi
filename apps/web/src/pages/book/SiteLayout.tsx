@@ -78,7 +78,7 @@ export function SiteLayout({ children, attribution = true }: { children: ReactNo
     <div className="site" data-width={width}>
       <header className="site__header">
         <Link to={SITE_HOME_PATH} className="site__brand">
-          <Brand tone="on-brand" word="MoveGlobal" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
+          <Brand tone="on-brand" /> <span className="site__brand-service">{siteLayoutCopy("brandService", lang)}</span>
         </Link>
         <div className="site__theme">
           {SITE_LANG.open && <LanguageSwitcher />}

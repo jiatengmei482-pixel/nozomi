@@ -77,12 +77,14 @@
 }
 
 /* 侧边栏顶部：品牌（标志 + 字标）和后台名称排一行，高度与顶栏相同，下边线和顶栏的下边线对齐 */
+/* 侧栏顶部（M12-11）：MoveGlobal 标识一行，后台名称在下一行、和字标左对齐（并排放不下 232px 宽） */
 .sidebar__brand {
   display: flex;
   flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-0-5);
   min-height: var(--layout-topbar-height);
   padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
   border-bottom: var(--border-width) solid var(--color-border-default);
@@ -92,9 +94,9 @@
   font-size: var(--font-size-lg);
 }
 
+/* 左边让出 X 形标志的宽度：标志高 1.5em（字号 lg），宽高比 83 × 64，再加标志和字标之间的间距 */
 .sidebar__portal {
-  padding-left: var(--space-2);
-  border-left: var(--border-width) solid var(--color-border-default);
+  padding-left: calc(var(--font-size-lg) * 1.5 * 83 / 64 + var(--space-2));
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -464,7 +466,8 @@
   min-width: 0;
   /* 不带空格的长串（一长串字母数字的名字）也要能折行 */
   overflow-wrap: anywhere;
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
 }

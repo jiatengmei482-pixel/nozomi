@@ -298,7 +298,7 @@ function luminanceOf(channels: readonly [number, number, number]): number {
 }
 const ratio = (a: number, b: number): number => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 /** 三种字色的相对亮度：白、深色（tokens.css --color-text-primary，即 widget-style.ts 的 --nzb-dark）、纯黑 */
-const TONE_LUMINANCE = { light: 1, dark: luminanceOf([26, 31, 41]), black: 0 } as const;
+const TONE_LUMINANCE = { light: 1, dark: luminanceOf([24, 24, 27]), black: 0 } as const;
 /** 和白色的对比度（白色相对亮度为 1） */
 export const contrastWithWhite = (hex: string): number => 1.05 / (luminance(hex) + 0.05);
 

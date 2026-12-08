@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2108 条：写死 1385 条，已走 key 723 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2111 条：写死 1385 条，已走 key 726 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -92,69 +92,69 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AppShell.01310034` | 写死 | 首页 | 名称 | [AppShell.tsx:56](../../apps/web/src/components/AppShell.tsx#L56) |
-| `AppShell.7e535b95` | 写死 | 供应商 | 名称 | [AppShell.tsx:57](../../apps/web/src/components/AppShell.tsx#L57) |
-| `AppShell.e08e7115` | 写死 | 资质审核 | 名称 | [AppShell.tsx:58](../../apps/web/src/components/AppShell.tsx#L58) |
-| `AppShell.a19c6540` | 写死 | 商品 | 名称 | [AppShell.tsx:59](../../apps/web/src/components/AppShell.tsx#L59)、132 行 |
-| `AppShell.8e8916ae` | 写死 | 区域地图 | 名称 | [AppShell.tsx:61](../../apps/web/src/components/AppShell.tsx#L61) |
-| `AppShell.bfaf2057` | 写死 | 报价试算 | 名称 | [AppShell.tsx:62](../../apps/web/src/components/AppShell.tsx#L62) |
-| `AppShell.e3c8fb0c` | 写死 | 未覆盖需求 | 名称 | [AppShell.tsx:64](../../apps/web/src/components/AppShell.tsx#L64) |
-| `AppShell.60719d4e` | 写死 | 渠道 | 名称 | [AppShell.tsx:65](../../apps/web/src/components/AppShell.tsx#L65) |
-| `AppShell.67a9995d` | 写死 | 嵌入组件 | 名称 | [AppShell.tsx:67](../../apps/web/src/components/AppShell.tsx#L67) |
-| `AppShell.c66927a3` | 写死 | 待审核 | 名称 | [AppShell.tsx:70](../../apps/web/src/components/AppShell.tsx#L70) |
-| `AppShell.cfe8dbbc` | 写死 | 订单 | 名称 | [AppShell.tsx:71](../../apps/web/src/components/AppShell.tsx#L71)、135 行 |
-| `AppShell.109af5ce` | 写死 | 异常队列 | 名称 | [AppShell.tsx:73](../../apps/web/src/components/AppShell.tsx#L73) |
-| `AppShell.7fa647dc` | 写死 | 工单 | 名称 | [AppShell.tsx:74](../../apps/web/src/components/AppShell.tsx#L74)、140 行 |
-| `AppShell.b53b8857` | 写死 | 人工报价 | 名称 | [AppShell.tsx:76](../../apps/web/src/components/AppShell.tsx#L76) |
-| `AppShell.b73611c3` | 写死 | 救援 | 名称 | [AppShell.tsx:78](../../apps/web/src/components/AppShell.tsx#L78) |
-| `AppShell.a3db04c5` | 写死 | 取消政策 | 名称 | [AppShell.tsx:80](../../apps/web/src/components/AppShell.tsx#L80) |
-| `AppShell.5038b870` | 写死 | 赔付表 | 名称 | [AppShell.tsx:81](../../apps/web/src/components/AppShell.tsx#L81) |
-| `AppShell.bd3f682e` | 写死 | 推送记录 | 名称 | [AppShell.tsx:82](../../apps/web/src/components/AppShell.tsx#L82) |
-| `AppShell.470c7d40` | 写死 | 通知中心 | 名称 | [AppShell.tsx:85](../../apps/web/src/components/AppShell.tsx#L85) |
-| `AppShell.8ed83f31` | 写死 | 通知记录 | 名称 | [AppShell.tsx:85](../../apps/web/src/components/AppShell.tsx#L85) |
-| `AppShell.d0db52a4` | 写死 | 通知模板 | 名称 | [AppShell.tsx:85](../../apps/web/src/components/AppShell.tsx#L85) |
-| `AppShell.6efe1820` | 写死 | 财务结算 | 名称 | [AppShell.tsx:91](../../apps/web/src/components/AppShell.tsx#L91) |
-| `AppShell.d5adca56` | 写死 | 账单 | 名称 | [AppShell.tsx:94](../../apps/web/src/components/AppShell.tsx#L94)、141 行 |
-| `AppShell.51d3ff5c` | 写死 | 付款批次 | 名称 | [AppShell.tsx:95](../../apps/web/src/components/AppShell.tsx#L95) |
-| `AppShell.ebe03a25` | 写死 | 收款账户 | 名称 | [AppShell.tsx:96](../../apps/web/src/components/AppShell.tsx#L96) |
-| `AppShell.e7957cf6` | 写死 | 主数据 | 名称 | [AppShell.tsx:103](../../apps/web/src/components/AppShell.tsx#L103) |
-| `AppShell.1eb300ec` | 写死 | 城市 | 名称 | [AppShell.tsx:106](../../apps/web/src/components/AppShell.tsx#L106) |
-| `AppShell.6535f17c` | 写死 | 地点 | 名称 | [AppShell.tsx:107](../../apps/web/src/components/AppShell.tsx#L107) |
-| `AppShell.92f52517` | 写死 | 车型组 | 名称 | [AppShell.tsx:108](../../apps/web/src/components/AppShell.tsx#L108) |
-| `AppShell.761a98a3` | 写死 | 附加服务 | 名称 | [AppShell.tsx:109](../../apps/web/src/components/AppShell.tsx#L109) |
-| `AppShell.b46928ff` | 写死 | 汇率 | 名称 | [AppShell.tsx:110](../../apps/web/src/components/AppShell.tsx#L110) |
-| `AppShell.60a29c94` | 写死 | 共享区域 | 名称 | [AppShell.tsx:112](../../apps/web/src/components/AppShell.tsx#L112) |
-| `AppShell.e8459459` | 写死 | 平台员工 | 名称 | [AppShell.tsx:121](../../apps/web/src/components/AppShell.tsx#L121) |
-| `AppShell.6b18ae98` | 写死 | 角色 | 名称 | [AppShell.tsx:122](../../apps/web/src/components/AppShell.tsx#L122) |
-| `AppShell.0af0dd6e` | 写死 | 审计日志 | 名称 | [AppShell.tsx:123](../../apps/web/src/components/AppShell.tsx#L123) |
-| `AppShell.45520825` | 写死 | 系统状态 | 名称 | [AppShell.tsx:124](../../apps/web/src/components/AppShell.tsx#L124) |
-| `AppShell.c64fdcee` | 写死 | 官网设置 | 名称 | [AppShell.tsx:125](../../apps/web/src/components/AppShell.tsx#L125) |
-| `AppShell.2a2b543e` | 写死 | 系统设置 | 名称 | [AppShell.tsx:127](../../apps/web/src/components/AppShell.tsx#L127) |
-| `AppShell.dfc21b91` | 写死 | 区域 | 名称 | [AppShell.tsx:131](../../apps/web/src/components/AppShell.tsx#L131) |
-| `AppShell.1cab697b` | 写死 | 价格规则 | 名称 | [AppShell.tsx:132](../../apps/web/src/components/AppShell.tsx#L132) |
-| `AppShell.5f4e4bbc` | 写死 | 商品配置 | 名称 | [AppShell.tsx:134](../../apps/web/src/components/AppShell.tsx#L134) |
-| `AppShell.9b4d66d1` | 写死 | 救援单 | 名称 | [AppShell.tsx:137](../../apps/web/src/components/AppShell.tsx#L137) |
-| `AppShell.ad4fdf54` | 写死 | 违约金与扣款 | 名称 | [AppShell.tsx:138](../../apps/web/src/components/AppShell.tsx#L138) |
-| `AppShell.793c6011` | 写死 | 司机 | 名称 | [AppShell.tsx:142](../../apps/web/src/components/AppShell.tsx#L142) |
-| `AppShell.f80fa932` | 写死 | 车辆 | 名称 | [AppShell.tsx:142](../../apps/web/src/components/AppShell.tsx#L142) |
-| `AppShell.e2827c63` | 写死 | 车队 | 名称 | [AppShell.tsx:143](../../apps/web/src/components/AppShell.tsx#L143) |
-| `AppShell.fc7133ba` | 写死 | 企业资质 | 名称 | [AppShell.tsx:145](../../apps/web/src/components/AppShell.tsx#L145) |
-| `AppShell.46fde615` | 写死 | 履约评分 | 名称 | [AppShell.tsx:146](../../apps/web/src/components/AppShell.tsx#L146) |
-| `AppShell.45a8bc89` | 写死 | 企业信息 | 名称 | [AppShell.tsx:149](../../apps/web/src/components/AppShell.tsx#L149) |
-| `AppShell.5742515b` | 写死 | 调度对接（Webhook） | 名称 | [AppShell.tsx:150](../../apps/web/src/components/AppShell.tsx#L150) |
-| `AppShell.3e07b4d7` | 写死 | 通知 | 名称 | [AppShell.tsx:151](../../apps/web/src/components/AppShell.tsx#L151) |
-| `AppShell.af36ee85` | 写死 | 设置 | 名称 | [AppShell.tsx:153](../../apps/web/src/components/AppShell.tsx#L153) |
-| `AppShell.fcf8674c` | 写死 | {total} 条待办 | 读屏说明 | [AppShell.tsx:173](../../apps/web/src/components/AppShell.tsx#L173) |
-| `AppShell.058b52e5` | 写死 | 正在加载菜单 | 名称 | [AppShell.tsx:239](../../apps/web/src/components/AppShell.tsx#L239) |
-| `AppShell.a5c4c6aa` | 写死 | 主菜单 | 读屏说明 | [AppShell.tsx:250](../../apps/web/src/components/AppShell.tsx#L250)、370 行 |
-| `AppShell.d58e0b10` | 写死 | 账号菜单： | 正文 | [AppShell.tsx:276](../../apps/web/src/components/AppShell.tsx#L276) |
-| `AppShell.88dfce4a` | 写死 | 账号 | 正文 | [AppShell.tsx:277](../../apps/web/src/components/AppShell.tsx#L277) |
-| `AppShell.58fd34b7` | 写死 | 账号安全 | 正文 | [AppShell.tsx:292](../../apps/web/src/components/AppShell.tsx#L292) |
-| `AppShell.bf36130e` | 写死 | 修改密码 | 正文 | [AppShell.tsx:297](../../apps/web/src/components/AppShell.tsx#L297) |
-| `AppShell.83b97d24` | 写死 | 退出登录 | 正文 | [AppShell.tsx:311](../../apps/web/src/components/AppShell.tsx#L311) |
-| `AppShell.208f0c22` | 写死 | 跳到正文 | 链接 | [AppShell.tsx:361](../../apps/web/src/components/AppShell.tsx#L361) |
-| `AppShell.024405bd` | 写死 | 打开菜单 | 名称 | [AppShell.tsx:396](../../apps/web/src/components/AppShell.tsx#L396) |
-| `AppShell.4ef6b457` | 写死 | 当前位置 | 读屏说明 | [AppShell.tsx:406](../../apps/web/src/components/AppShell.tsx#L406) |
+| `AppShell.01310034` | 写死 | 首页 | 名称 | [AppShell.tsx:57](../../apps/web/src/components/AppShell.tsx#L57) |
+| `AppShell.7e535b95` | 写死 | 供应商 | 名称 | [AppShell.tsx:58](../../apps/web/src/components/AppShell.tsx#L58) |
+| `AppShell.e08e7115` | 写死 | 资质审核 | 名称 | [AppShell.tsx:59](../../apps/web/src/components/AppShell.tsx#L59) |
+| `AppShell.a19c6540` | 写死 | 商品 | 名称 | [AppShell.tsx:60](../../apps/web/src/components/AppShell.tsx#L60)、133 行 |
+| `AppShell.8e8916ae` | 写死 | 区域地图 | 名称 | [AppShell.tsx:62](../../apps/web/src/components/AppShell.tsx#L62) |
+| `AppShell.bfaf2057` | 写死 | 报价试算 | 名称 | [AppShell.tsx:63](../../apps/web/src/components/AppShell.tsx#L63) |
+| `AppShell.e3c8fb0c` | 写死 | 未覆盖需求 | 名称 | [AppShell.tsx:65](../../apps/web/src/components/AppShell.tsx#L65) |
+| `AppShell.60719d4e` | 写死 | 渠道 | 名称 | [AppShell.tsx:66](../../apps/web/src/components/AppShell.tsx#L66) |
+| `AppShell.67a9995d` | 写死 | 嵌入组件 | 名称 | [AppShell.tsx:68](../../apps/web/src/components/AppShell.tsx#L68) |
+| `AppShell.c66927a3` | 写死 | 待审核 | 名称 | [AppShell.tsx:71](../../apps/web/src/components/AppShell.tsx#L71) |
+| `AppShell.cfe8dbbc` | 写死 | 订单 | 名称 | [AppShell.tsx:72](../../apps/web/src/components/AppShell.tsx#L72)、136 行 |
+| `AppShell.109af5ce` | 写死 | 异常队列 | 名称 | [AppShell.tsx:74](../../apps/web/src/components/AppShell.tsx#L74) |
+| `AppShell.7fa647dc` | 写死 | 工单 | 名称 | [AppShell.tsx:75](../../apps/web/src/components/AppShell.tsx#L75)、141 行 |
+| `AppShell.b53b8857` | 写死 | 人工报价 | 名称 | [AppShell.tsx:77](../../apps/web/src/components/AppShell.tsx#L77) |
+| `AppShell.b73611c3` | 写死 | 救援 | 名称 | [AppShell.tsx:79](../../apps/web/src/components/AppShell.tsx#L79) |
+| `AppShell.a3db04c5` | 写死 | 取消政策 | 名称 | [AppShell.tsx:81](../../apps/web/src/components/AppShell.tsx#L81) |
+| `AppShell.5038b870` | 写死 | 赔付表 | 名称 | [AppShell.tsx:82](../../apps/web/src/components/AppShell.tsx#L82) |
+| `AppShell.bd3f682e` | 写死 | 推送记录 | 名称 | [AppShell.tsx:83](../../apps/web/src/components/AppShell.tsx#L83) |
+| `AppShell.470c7d40` | 写死 | 通知中心 | 名称 | [AppShell.tsx:86](../../apps/web/src/components/AppShell.tsx#L86) |
+| `AppShell.8ed83f31` | 写死 | 通知记录 | 名称 | [AppShell.tsx:86](../../apps/web/src/components/AppShell.tsx#L86) |
+| `AppShell.d0db52a4` | 写死 | 通知模板 | 名称 | [AppShell.tsx:86](../../apps/web/src/components/AppShell.tsx#L86) |
+| `AppShell.6efe1820` | 写死 | 财务结算 | 名称 | [AppShell.tsx:92](../../apps/web/src/components/AppShell.tsx#L92) |
+| `AppShell.d5adca56` | 写死 | 账单 | 名称 | [AppShell.tsx:95](../../apps/web/src/components/AppShell.tsx#L95)、142 行 |
+| `AppShell.51d3ff5c` | 写死 | 付款批次 | 名称 | [AppShell.tsx:96](../../apps/web/src/components/AppShell.tsx#L96) |
+| `AppShell.ebe03a25` | 写死 | 收款账户 | 名称 | [AppShell.tsx:97](../../apps/web/src/components/AppShell.tsx#L97) |
+| `AppShell.e7957cf6` | 写死 | 主数据 | 名称 | [AppShell.tsx:104](../../apps/web/src/components/AppShell.tsx#L104) |
+| `AppShell.1eb300ec` | 写死 | 城市 | 名称 | [AppShell.tsx:107](../../apps/web/src/components/AppShell.tsx#L107) |
+| `AppShell.6535f17c` | 写死 | 地点 | 名称 | [AppShell.tsx:108](../../apps/web/src/components/AppShell.tsx#L108) |
+| `AppShell.92f52517` | 写死 | 车型组 | 名称 | [AppShell.tsx:109](../../apps/web/src/components/AppShell.tsx#L109) |
+| `AppShell.761a98a3` | 写死 | 附加服务 | 名称 | [AppShell.tsx:110](../../apps/web/src/components/AppShell.tsx#L110) |
+| `AppShell.b46928ff` | 写死 | 汇率 | 名称 | [AppShell.tsx:111](../../apps/web/src/components/AppShell.tsx#L111) |
+| `AppShell.60a29c94` | 写死 | 共享区域 | 名称 | [AppShell.tsx:113](../../apps/web/src/components/AppShell.tsx#L113) |
+| `AppShell.e8459459` | 写死 | 平台员工 | 名称 | [AppShell.tsx:122](../../apps/web/src/components/AppShell.tsx#L122) |
+| `AppShell.6b18ae98` | 写死 | 角色 | 名称 | [AppShell.tsx:123](../../apps/web/src/components/AppShell.tsx#L123) |
+| `AppShell.0af0dd6e` | 写死 | 审计日志 | 名称 | [AppShell.tsx:124](../../apps/web/src/components/AppShell.tsx#L124) |
+| `AppShell.45520825` | 写死 | 系统状态 | 名称 | [AppShell.tsx:125](../../apps/web/src/components/AppShell.tsx#L125) |
+| `AppShell.c64fdcee` | 写死 | 官网设置 | 名称 | [AppShell.tsx:126](../../apps/web/src/components/AppShell.tsx#L126) |
+| `AppShell.2a2b543e` | 写死 | 系统设置 | 名称 | [AppShell.tsx:128](../../apps/web/src/components/AppShell.tsx#L128) |
+| `AppShell.dfc21b91` | 写死 | 区域 | 名称 | [AppShell.tsx:132](../../apps/web/src/components/AppShell.tsx#L132) |
+| `AppShell.1cab697b` | 写死 | 价格规则 | 名称 | [AppShell.tsx:133](../../apps/web/src/components/AppShell.tsx#L133) |
+| `AppShell.5f4e4bbc` | 写死 | 商品配置 | 名称 | [AppShell.tsx:135](../../apps/web/src/components/AppShell.tsx#L135) |
+| `AppShell.9b4d66d1` | 写死 | 救援单 | 名称 | [AppShell.tsx:138](../../apps/web/src/components/AppShell.tsx#L138) |
+| `AppShell.ad4fdf54` | 写死 | 违约金与扣款 | 名称 | [AppShell.tsx:139](../../apps/web/src/components/AppShell.tsx#L139) |
+| `AppShell.793c6011` | 写死 | 司机 | 名称 | [AppShell.tsx:143](../../apps/web/src/components/AppShell.tsx#L143) |
+| `AppShell.f80fa932` | 写死 | 车辆 | 名称 | [AppShell.tsx:143](../../apps/web/src/components/AppShell.tsx#L143) |
+| `AppShell.e2827c63` | 写死 | 车队 | 名称 | [AppShell.tsx:144](../../apps/web/src/components/AppShell.tsx#L144) |
+| `AppShell.fc7133ba` | 写死 | 企业资质 | 名称 | [AppShell.tsx:146](../../apps/web/src/components/AppShell.tsx#L146) |
+| `AppShell.46fde615` | 写死 | 履约评分 | 名称 | [AppShell.tsx:147](../../apps/web/src/components/AppShell.tsx#L147) |
+| `AppShell.45a8bc89` | 写死 | 企业信息 | 名称 | [AppShell.tsx:150](../../apps/web/src/components/AppShell.tsx#L150) |
+| `AppShell.5742515b` | 写死 | 调度对接（Webhook） | 名称 | [AppShell.tsx:151](../../apps/web/src/components/AppShell.tsx#L151) |
+| `AppShell.3e07b4d7` | 写死 | 通知 | 名称 | [AppShell.tsx:152](../../apps/web/src/components/AppShell.tsx#L152) |
+| `AppShell.af36ee85` | 写死 | 设置 | 名称 | [AppShell.tsx:154](../../apps/web/src/components/AppShell.tsx#L154) |
+| `AppShell.fcf8674c` | 写死 | {total} 条待办 | 读屏说明 | [AppShell.tsx:174](../../apps/web/src/components/AppShell.tsx#L174) |
+| `AppShell.058b52e5` | 写死 | 正在加载菜单 | 名称 | [AppShell.tsx:240](../../apps/web/src/components/AppShell.tsx#L240) |
+| `AppShell.a5c4c6aa` | 写死 | 主菜单 | 读屏说明 | [AppShell.tsx:251](../../apps/web/src/components/AppShell.tsx#L251)、371 行 |
+| `AppShell.d58e0b10` | 写死 | 账号菜单： | 正文 | [AppShell.tsx:277](../../apps/web/src/components/AppShell.tsx#L277) |
+| `AppShell.88dfce4a` | 写死 | 账号 | 正文 | [AppShell.tsx:278](../../apps/web/src/components/AppShell.tsx#L278) |
+| `AppShell.58fd34b7` | 写死 | 账号安全 | 正文 | [AppShell.tsx:293](../../apps/web/src/components/AppShell.tsx#L293) |
+| `AppShell.bf36130e` | 写死 | 修改密码 | 正文 | [AppShell.tsx:298](../../apps/web/src/components/AppShell.tsx#L298) |
+| `AppShell.83b97d24` | 写死 | 退出登录 | 正文 | [AppShell.tsx:312](../../apps/web/src/components/AppShell.tsx#L312) |
+| `AppShell.208f0c22` | 写死 | 跳到正文 | 链接 | [AppShell.tsx:362](../../apps/web/src/components/AppShell.tsx#L362) |
+| `AppShell.024405bd` | 写死 | 打开菜单 | 名称 | [AppShell.tsx:397](../../apps/web/src/components/AppShell.tsx#L397) |
+| `AppShell.4ef6b457` | 写死 | 当前位置 | 读屏说明 | [AppShell.tsx:407](../../apps/web/src/components/AppShell.tsx#L407) |
 
 ## 公开数据源的署名（Attribution.tsx）
 

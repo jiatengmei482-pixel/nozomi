@@ -1,8 +1,8 @@
 /**
  * 设计令牌校验：读取同目录的 tokens.css，检查
- *   1. 两段暗色令牌（跟随系统 / 手动指定）逐项相同；
- *   2. 亮色、暗色定义的颜色令牌名称完全一致；
- *   3. 下方列出的每一组前景-背景达到要求的对比度（WCAG 2.x 相对亮度算法）。
+ *   1. 两段暗色令牌（跟随系统 / 手动指定）逐项相同；暖橙配色的两段暗色同样逐项相同；
+ *   2. 亮色、暗色定义的颜色令牌名称完全一致；暖橙的亮、暗两段也有全部颜色令牌（M12-11，ADR 0119）；
+ *   3. 下方列出的每一组前景-背景在 4 套（中性亮、中性暗、暖橙亮、暖橙暗）里都达到要求的对比度（WCAG 2.x 相对亮度算法）。
  *
  * 用法：node docs/design/contrast-check.mjs
  * 全部通过时退出码为 0，并打印可直接贴进 01-tokens.md 的对比度表格；否则退出码为 1。
@@ -31,6 +31,9 @@ function blockAfter(selector) {
 const light = blockAfter(":root {");
 const darkSystem = blockAfter(':root:not([data-theme="light"])');
 const darkManual = blockAfter(':root[data-theme="dark"]');
+const warmLight = blockAfter(':root[data-palette="warm"] {');
+const warmDarkSystem = blockAfter(':root[data-palette="warm"]:not([data-theme="light"])');
+const warmDarkManual = blockAfter(':root[data-palette="warm"][data-theme="dark"]');
 
 const failures = [];
 
@@ -46,6 +49,21 @@ for (const name of light.keys()) {
 }
 for (const name of darkManual.keys()) {
   if (!light.has(name)) failures.push(`亮色缺少：${name}`);
+}
+for (const [name, value] of warmDarkSystem) {
+  if (warmDarkManual.get(name) !== value) failures.push(`暖橙两段暗色不一致：${name}`);
+}
+for (const name of warmDarkManual.keys()) {
+  if (!warmDarkSystem.has(name)) failures.push(`暖橙两段暗色不一致：${name}`);
+}
+for (const [label, warm] of [["暖橙亮色", warmLight], ["暖橙暗色", warmDarkManual]]) {
+  for (const name of light.keys()) {
+    if (name.startsWith("--color-") && !warm.has(name)) failures.push(`${label}缺少：${name}`);
+  }
+  for (const name of warm.keys()) {
+    if (!name.startsWith("--color-")) failures.push(`${label}只放颜色令牌：${name}`);
+    else if (!light.has(name)) failures.push(`亮色缺少：${name}`);
+  }
 }
 
 function luminance(hex) {
@@ -78,9 +96,12 @@ const textOnSurfaces = [
 /** [前景, 背景, 最低对比度, 用途] */
 const pairs = [
   ...textOnSurfaces.flatMap((fg) => surfaces.map((bg) => [fg, bg, TEXT, "文字"])),
-  ["on-primary", "primary", TEXT, "主按钮文字"],
-  ["on-primary", "primary-hover", TEXT, "主按钮文字（悬停）"],
-  ["on-primary", "primary-active", TEXT, "主按钮文字（按下）"],
+  ["on-primary", "primary", TEXT, "主色底上的文字（步骤编号、徽章数字）"],
+  ["on-primary", "primary-hover", TEXT, "主色底上的文字（悬停）"],
+  ["on-primary", "primary-active", TEXT, "主色底上的文字（按下）"],
+  ["on-action", "action", TEXT, "主按钮文字"],
+  ["on-action", "action-hover", TEXT, "主按钮文字（悬停）"],
+  ["on-action", "action-active", TEXT, "主按钮文字（按下）"],
   ["on-danger", "danger-solid", TEXT, "危险按钮文字"],
   ["on-danger", "danger-solid-hover", TEXT, "危险按钮文字（悬停）"],
   ["on-danger", "danger-solid-active", TEXT, "危险按钮文字（按下）"],
@@ -111,11 +132,14 @@ const pairs = [
 const themes = [
   ["亮色", light],
   ["暗色", darkManual],
+  ["暖橙亮色", warmLight],
+  ["暖橙暗色", warmDarkManual],
 ];
 
 function color(tokens, name, themeName) {
   const value = tokens.get(`--color-${name}`);
-  if (!value || !/^#[0-9a-fA-F]{6}$/.test(value)) {
+  if (value === undefined) return null; // 缺令牌已经在上面记成未通过
+  if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
     throw new Error(`${themeName} --color-${name} 不是 6 位十六进制颜色：${value}`);
   }
   return value;
@@ -123,21 +147,24 @@ function color(tokens, name, themeName) {
 
 const rows = pairs.map(([fg, bg, min, usage]) => {
   const ratios = themes.map(([themeName, tokens]) => {
-    const ratio = contrast(color(tokens, fg, themeName), color(tokens, bg, themeName));
+    const foreground = color(tokens, fg, themeName);
+    const background = color(tokens, bg, themeName);
+    if (foreground === null || background === null) return Number.NaN;
+    const ratio = contrast(foreground, background);
     if (ratio < min) {
       failures.push(`${themeName} ${fg} / ${bg} = ${ratio.toFixed(2)}，低于 ${min}`);
     }
     return ratio;
   });
-  return `| \`${fg}\` | \`${bg}\` | ${usage} | ${min} | ${ratios[0].toFixed(2)} | ${ratios[1].toFixed(2)} |`;
+  return `| \`${fg}\` | \`${bg}\` | ${usage} | ${min} | ${ratios.map((ratio) => ratio.toFixed(2)).join(" | ")} |`;
 });
 
-console.log("| 前景 | 背景 | 用途 | 要求 | 亮色 | 暗色 |");
-console.log("| --- | --- | --- | --- | --- | --- |");
+console.log("| 前景 | 背景 | 用途 | 要求 | 亮色 | 暗色 | 暖橙亮 | 暖橙暗 |");
+console.log("| --- | --- | --- | --- | --- | --- | --- | --- |");
 console.log(rows.join("\n"));
 
 if (failures.length > 0) {
   console.error(`\n未通过 ${failures.length} 项：\n${failures.join("\n")}`);
   process.exit(1);
 }
-console.log(`\n全部通过：${pairs.length} 组 × 2 套主题。`);
+console.log(`\n全部通过：${pairs.length} 组 × ${themes.length} 套主题。`);

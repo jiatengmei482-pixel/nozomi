@@ -1395,29 +1395,29 @@
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.15e5db6b,写死,请直接从主站的 {WIDGET_SCRIPT_PATH} 加载组件脚本（不要改名、转存或合并进别的文件）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,308,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.73a7857f,写死,mountBooking 需要 key（嵌入码）和 root（容器）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,312,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.995e2142,写死,mountBooking 找不到 root 指定的容器。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,317,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-style.ff39fd90,写死,"
+嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-style.e0f711b4,写死,"
 :host { all: initial; display: block; }
-.nzb-shell { all: initial; display: block; box-sizing: border-box; font-family: var(--nzb-font); container-type: inline-size; --nzb-pad: 24px; --nzb-light: #ffffff; --nzb-dark: #1a1f29; --nzb-black: #000000; --nzb-primary: #1b2a5c; --nzb-on-primary: var(--nzb-light); --nzb-ink: var(--nzb-primary); --nzb-mark: var(--nzb-primary); --nzb-accent: #f3e9d8; --nzb-on-accent: var(--nzb-dark); --nzb-radius: 24px; --nzb-radius-control: calc(var(--nzb-radius) / 2); --nzb-font: system-ui, -apple-system, ""Segoe UI"", ""PingFang SC"", ""Hiragino Sans"", ""Microsoft YaHei UI"", ""Noto Sans CJK SC"", ""Noto Sans SC"", ""Noto Sans JP"", sans-serif; }
-.nzb-shell[data-layout=""card""] { max-width: 600px; margin: 0 auto; padding: 12px; background: #eceef2b8; border-radius: calc(var(--nzb-radius) + 12px); }
-.nzb { all: initial; direction: ltr; display: block; text-align: start; box-sizing: border-box; font-family: var(--nzb-font); font-size: 15px; line-height: 1.5; color: #1a1f29; background: #ffffff; border-radius: var(--nzb-radius); box-shadow: 0 1px 2px #141e460f, 0 8px 24px #141e4614; padding: var(--nzb-pad); max-width: 100%; overflow-wrap: anywhere; }
+.nzb-shell { all: initial; display: block; box-sizing: border-box; font-family: var(--nzb-font); container-type: inline-size; --nzb-pad: 24px; --nzb-light: #ffffff; --nzb-dark: #18181b; --nzb-black: #000000; --nzb-primary: #0b1a2c; --nzb-on-primary: var(--nzb-light); --nzb-ink: var(--nzb-primary); --nzb-mark: var(--nzb-primary); --nzb-accent: #f3e9d8; --nzb-on-accent: var(--nzb-dark); --nzb-radius: 24px; --nzb-radius-control: calc(var(--nzb-radius) / 2); --nzb-font: system-ui, -apple-system, ""Segoe UI"", ""PingFang SC"", ""Hiragino Sans"", ""Microsoft YaHei UI"", ""Noto Sans CJK SC"", ""Noto Sans SC"", ""Noto Sans JP"", sans-serif; }
+.nzb-shell[data-layout=""card""] { max-width: 600px; margin: 0 auto; padding: 12px; background: #f4f4f5b8; border-radius: calc(var(--nzb-radius) + 12px); }
+.nzb { all: initial; direction: ltr; display: block; text-align: start; box-sizing: border-box; font-family: var(--nzb-font); font-size: 15px; line-height: 1.5; color: #18181b; background: #ffffff; border-radius: var(--nzb-radius); box-shadow: 0 1px 2px #141e460f, 0 8px 24px #141e4614; padding: var(--nzb-pad); max-width: 100%; overflow-wrap: anywhere; }
 .nzb *, .nzb *::before, .nzb *::after { box-sizing: border-box; }
 :where(.nzb) :where(button, input, select) { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; margin: 0; }
 .nzb-icon { width: 20px; height: 20px; flex: none; color: var(--nzb-ink); }
 .nzb-tabs { display: flex; margin: calc(var(--nzb-pad) * -1) calc(var(--nzb-pad) * -1) 20px; border-radius: var(--nzb-radius) var(--nzb-radius) 0 0; overflow: hidden; }
-.nzb-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px 20px; border: 0; border-bottom: 3px solid #e3e6eb; background: #f4f5f7; color: #1a1f29; text-align: start; cursor: pointer; }
-.nzb-tab:hover { background: #eceef2; }
+.nzb-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px 20px; border: 0; border-bottom: 3px solid #ededef; background: #fafafa; color: #18181b; text-align: start; cursor: pointer; }
+.nzb-tab:hover { background: #f4f4f5; }
 .nzb-tab[aria-selected=""true""] { background: #ffffff; color: var(--nzb-ink); border-bottom-color: var(--nzb-mark); }
 .nzb-tab-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.nzb-tab-sub { font-size: 13px; font-weight: 400; line-height: 1.3; color: #4a5361; }
+.nzb-tab-sub { font-size: 13px; font-weight: 400; line-height: 1.3; color: #52525b; }
 .nzb-form { display: flex; flex-direction: column; gap: 14px; margin: 0; }
 .nzb-field { display: block; min-width: 0; position: relative; }
-.nzb-label { display: block; margin: 0 0 6px; padding: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #4a5361; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nzb-label { display: block; margin: 0 0 6px; padding: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #52525b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nzb-control { position: relative; }
-.nzb-box { display: flex; align-items: center; gap: 10px; width: 100%; height: 56px; padding: 0 16px; border: 1px solid #7c8696; border-radius: var(--nzb-radius-control); background: #ffffff; color: #1a1f29; font-size: 16px; line-height: 24px; -webkit-appearance: none; appearance: none; text-align: start; }
-.nzb-box:hover { border-color: #4a5361; }
+.nzb-box { display: flex; align-items: center; gap: 10px; width: 100%; height: 56px; padding: 0 16px; border: 1px solid #8a8a93; border-radius: var(--nzb-radius-control); background: #ffffff; color: #18181b; font-size: 16px; line-height: 24px; -webkit-appearance: none; appearance: none; text-align: start; }
+.nzb-box:hover { border-color: #52525b; }
 .nzb-box:focus, .nzb-box:focus-within { outline: none; border-color: var(--nzb-ink); box-shadow: 0 0 0 1px var(--nzb-ink); }
 .nzb-place-input { padding-left: 38px; }
-.nzb-place-input::placeholder { color: #5c6574; opacity: 1; }
+.nzb-place-input::placeholder { color: #686870; opacity: 1; }
 .nzb-box[aria-invalid=""true""], .nzb-bare[aria-invalid=""true""] { border-color: #b42318; box-shadow: 0 0 0 1px #b42318; }
 .nzb-dot { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; color: #146c3a; pointer-events: none; }
 .nzb-dot-end { color: #c4281c; }
@@ -1425,7 +1425,7 @@
 .nzb-shown { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nzb-bare { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; background: #ffffff; color: inherit; font-size: 16px; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .nzb-bare:focus-visible { opacity: 1; }
-.nzb-shown[data-empty] { color: #5c6574; }
+.nzb-shown[data-empty] { color: #686870; }
 .nzb-when { margin: 0; padding: 0; border: 0; min-width: 0; }
 .nzb-when > legend { float: left; width: 100%; }
 .nzb-when > .nzb-box { clear: both; }
@@ -1436,29 +1436,29 @@
 .nzb-bare::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .nzb-bare::-webkit-date-and-time-value { text-align: start; }
 .nzb-bare::-webkit-datetime-edit { padding: 0; }
-.nzb-sep { flex: none; width: 1px; height: 24px; background: #d6dae1; }
+.nzb-sep { flex: none; width: 1px; height: 24px; background: #e4e4e7; }
 .nzb-trigger { height: 48px; cursor: pointer; }
 .nzb-trigger-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nzb-chevron { width: 20px; height: 20px; flex: none; color: #4a5361; pointer-events: none; }
+.nzb-chevron { width: 20px; height: 20px; flex: none; color: #52525b; pointer-events: none; }
 .nzb-select { padding-right: 44px; cursor: pointer; }
 .nzb-control > .nzb-chevron { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
-.nzb-swap { display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; position: relative; z-index: 1; width: 40px; height: 40px; margin: -32px 16px -32px 0; padding: 0; border: 1px solid #d6dae1; border-radius: 999px; background: #ffffff; color: var(--nzb-ink); cursor: pointer; box-shadow: 0 1px 2px #141e4614; }
-.nzb-swap:hover { border-color: #7c8696; background: #f4f5f7; }
-.nzb-swap[aria-disabled=""true""] { color: #9aa3b1; cursor: not-allowed; background: #ffffff; }
+.nzb-swap { display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; position: relative; z-index: 1; width: 40px; height: 40px; margin: -32px 16px -32px 0; padding: 0; border: 1px solid #e4e4e7; border-radius: 999px; background: #ffffff; color: var(--nzb-ink); cursor: pointer; box-shadow: 0 1px 2px #141e4614; }
+.nzb-swap:hover { border-color: #8a8a93; background: #fafafa; }
+.nzb-swap[aria-disabled=""true""] { color: #a1a1aa; cursor: not-allowed; background: #ffffff; }
 .nzb-swap-icon { width: 20px; height: 20px; transform: rotate(90deg); }
-.nzb-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(320px, 100%); padding: 16px; background: #ffffff; border: 1px solid #d6dae1; border-radius: var(--nzb-radius-control); box-shadow: 0 16px 40px #141e462e; }
+.nzb-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(320px, 100%); padding: 16px; background: #ffffff; border: 1px solid #e4e4e7; border-radius: var(--nzb-radius-control); box-shadow: 0 16px 40px #141e462e; }
 .nzb-pop[data-placement=""up""] { top: auto; bottom: calc(100% + 6px); }
 .nzb-pop[hidden] { display: none; }
 .nzb-step-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .nzb-step-label { font-weight: 600; }
 .nzb-stepper { display: flex; align-items: center; gap: 4px; }
-.nzb-step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #7c8696; border-radius: 999px; background: #ffffff; color: var(--nzb-ink); cursor: pointer; }
-.nzb-step:hover { background: #f4f5f7; }
-.nzb-step[aria-disabled=""true""] { border-color: #d6dae1; color: #9aa3b1; cursor: not-allowed; background: #ffffff; }
+.nzb-step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #8a8a93; border-radius: 999px; background: #ffffff; color: var(--nzb-ink); cursor: pointer; }
+.nzb-step:hover { background: #fafafa; }
+.nzb-step[aria-disabled=""true""] { border-color: #e4e4e7; color: #a1a1aa; cursor: not-allowed; background: #ffffff; }
 .nzb-step-icon { width: 20px; height: 20px; }
 .nzb-step-value { min-width: 32px; text-align: center; font-size: 17px; font-weight: 600; }
-.nzb-done { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: var(--nzb-radius-control); background: #eceef2; color: #1a1f29; font-weight: 600; cursor: pointer; }
-.nzb-done:hover { background: #e3e6eb; }
+.nzb-done { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: var(--nzb-radius-control); background: #f4f4f5; color: #18181b; font-weight: 600; cursor: pointer; }
+.nzb-done:hover { background: #ededef; }
 .nzb-extra { display: grid; gap: 12px; min-width: 0; }
 .nzb-extra-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .nzb-add { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--nzb-ink); font-weight: 600; cursor: pointer; }
@@ -1467,22 +1467,22 @@
 .nzb-waypoint { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: center; margin: 0; padding: 0; border: 0; min-width: 0; }
 .nzb-waypoint .nzb-place { grid-column: 1 / -1; }
 .nzb-waypoint .nzb-box { height: 48px; }
-.nzb-remove { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #4a5361; cursor: pointer; }
-.nzb-remove:hover { background: #eceef2; color: #1a1f29; }
+.nzb-remove { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #52525b; cursor: pointer; }
+.nzb-remove:hover { background: #f4f4f5; color: #18181b; }
 .nzb-remove-icon { width: 20px; height: 20px; }
-.nzb-hint { margin: 0; font-size: 13px; color: #4a5361; }
+.nzb-hint { margin: 0; font-size: 13px; color: #52525b; }
 .nzb-status:not(:empty) { margin-top: 6px; }
 .nzb-note { font-size: 12px; }
 .nzb-error { margin: 0; color: #b42318; font-weight: 600; min-height: 0; }
 .nzb-error:empty { display: none; }
-.nzb-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: 100%; display: flex; flex-direction: column; margin: 0; border: 1px solid #d6dae1; border-radius: var(--nzb-radius-control); background: #ffffff; box-shadow: 0 16px 40px #141e462e; max-height: 260px; overflow: hidden; }
+.nzb-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: 100%; display: flex; flex-direction: column; margin: 0; border: 1px solid #e4e4e7; border-radius: var(--nzb-radius-control); background: #ffffff; box-shadow: 0 16px 40px #141e462e; max-height: 260px; overflow: hidden; }
 .nzb-panel[hidden], .nzb-google[hidden] { display: none; }
 .nzb-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 4px 0; }
 .nzb-option { display: grid; padding: 10px 14px; cursor: pointer; }
-.nzb-option:hover, .nzb-option:focus { background: #e8ecfa; }
+.nzb-option:hover, .nzb-option:focus { background: #ebf1fa; }
 .nzb-option-name { font-weight: 500; }
-.nzb-option-address { font-size: 13px; color: #4a5361; }
-.nzb-google { flex: none; margin: 0; background: #ffffff; border-top: 1px solid #d5dae1; padding: 4px 12px; font-size: 12px; font-weight: 400; font-style: normal; letter-spacing: normal; text-transform: none; white-space: nowrap; color: #4a5361; text-align: right; }
+.nzb-option-address { font-size: 13px; color: #52525b; }
+.nzb-google { flex: none; margin: 0; background: #ffffff; border-top: 1px solid #e4e4e7; padding: 4px 12px; font-size: 12px; font-weight: 400; font-style: normal; letter-spacing: normal; text-transform: none; white-space: nowrap; color: #52525b; text-align: right; }
 .nzb-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 0 24px; border: 0; border-radius: var(--nzb-radius-control); background: var(--nzb-primary); color: var(--nzb-on-primary); font-size: 17px; font-weight: 700; cursor: pointer; }
 .nzb-primary:hover { filter: brightness(0.92); }
 .nzb-primary[aria-disabled=""true""] { opacity: 0.75; cursor: progress; filter: none; }
@@ -1494,19 +1494,19 @@
 .nzb-visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nzb-shell[data-layout=""bar""] .nzb[data-view=""form""] { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
 .nzb-shell[data-layout=""bar""] .nzb-tabs { display: inline-flex; gap: 4px; margin: 0; border-radius: 0; overflow: visible; vertical-align: bottom; }
-.nzb-shell[data-layout=""bar""] .nzb-tab { flex: none; min-height: 0; padding: 10px 22px 8px; border: 0; border-radius: 14px 14px 0 0; background: #eceef2; }
+.nzb-shell[data-layout=""bar""] .nzb-tab { flex: none; min-height: 0; padding: 10px 22px 8px; border: 0; border-radius: 14px 14px 0 0; background: #f4f4f5; }
 .nzb-shell[data-layout=""bar""] .nzb-tab[aria-selected=""true""] { background: var(--nzb-accent); color: var(--nzb-on-accent); box-shadow: inset 0 3px 0 var(--nzb-mark); }
 .nzb-shell[data-layout=""bar""] .nzb-tab[aria-selected=""true""] .nzb-tab-sub { color: inherit; }
 .nzb-shell[data-layout=""bar""] .nzb-tab-title { font-size: 15px; }
 .nzb-shell[data-layout=""bar""] .nzb-tab-sub { font-size: 12px; }
 .nzb-shell[data-layout=""bar""] .nzb-form { display: grid; grid-template-columns: minmax(280px, 1.3fr) minmax(0, 1.5fr) 40px minmax(0, 1.5fr) minmax(132px, 0.8fr) 56px; gap: 10px 8px; align-items: center; padding: 10px; background: #ffffff; border-radius: 0 var(--nzb-radius) var(--nzb-radius) var(--nzb-radius); box-shadow: 0 2px 6px #141e4614, 0 14px 32px #141e461f; }
-.nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field { height: 64px; padding: 7px 13px; border: 1px solid #7c8696; border-radius: var(--nzb-radius-control); background: #f4f5f7; }
+.nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field { height: 64px; padding: 7px 13px; border: 1px solid #8a8a93; border-radius: var(--nzb-radius-control); background: #fafafa; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field:focus-within { box-shadow: 0 0 0 2px var(--nzb-ink); }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field > .nzb-label { margin: 0 0 2px; font-size: 12px; line-height: 16px; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-box { height: 28px; padding: 0; gap: 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-place-input { padding-left: 22px; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-dot { left: 2px; }
-.nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-bare { background: #f4f5f7; }
+.nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-bare { background: #fafafa; }
 .nzb-shell[data-layout=""bar""] .nzb-date { color: #146c3a; font-weight: 600; }
 .nzb-shell[data-layout=""bar""] .nzb-trigger .nzb-chevron { display: none; }
 .nzb-trigger-short, .nzb-shell[data-layout=""bar""] .nzb-trigger-text { display: none; }
@@ -1517,12 +1517,12 @@
 .nzb-shell[data-layout=""bar""] .nzb-pop { left: auto; right: -14px; width: 300px; }
 .nzb-shell[data-layout=""bar""] .nzb-swap { align-self: center; margin: 0; }
 .nzb-shell[data-layout=""bar""] .nzb-swap-icon { transform: none; }
-.nzb-shell[data-layout=""bar""] .nzb-primary { grid-row: 1; grid-column: -2; width: 56px; min-height: 56px; height: 56px; padding: 0; border-radius: 999px; background: #7c8696; color: #ffffff; }
+.nzb-shell[data-layout=""bar""] .nzb-primary { grid-row: 1; grid-column: -2; width: 56px; min-height: 56px; height: 56px; padding: 0; border-radius: 999px; background: #8a8a93; color: #ffffff; }
 .nzb-shell[data-layout=""bar""] .nzb-primary[data-ready=""true""] { background: var(--nzb-primary); color: var(--nzb-on-primary); }
 .nzb-shell[data-layout=""bar""] .nzb-search-icon { display: block; }
 .nzb-shell[data-layout=""bar""] .nzb-submit-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nzb-shell[data-layout=""bar""] .nzb-extra, .nzb-shell[data-layout=""bar""] .nzb-error, .nzb-shell[data-layout=""bar""] .nzb-note { grid-column: 1 / -1; padding: 0 6px; }
-.nzb-shell[data-layout=""bar""] .nzb-extra { padding-top: 6px; border-top: 1px solid #e3e6eb; }
+.nzb-shell[data-layout=""bar""] .nzb-extra { padding-top: 6px; border-top: 1px solid #ededef; }
 .nzb-shell[data-layout=""bar""] .nzb-waypoint { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 44px; max-width: 820px; align-items: end; }
 .nzb-shell[data-layout=""bar""] .nzb-waypoint .nzb-place { grid-column: auto; }
 /* 横条不够宽时（M9E-11）：一行放不下时地址框会被挤到 50–180 px，日文、英文的占位文字被截断。
@@ -9017,69 +9017,69 @@
 前端公共组件和共用文案,账号信息（AccountLoadFailed.tsx）,AccountLoadFailed.ce0341d6,写死,加载失败,标题,title,apps/web/src/components/AccountLoadFailed.tsx,12,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 报价试算；运营后台 · 渠道
 前端公共组件和共用文案,账号信息（AccountLoadFailed.tsx）,AccountLoadFailed.d54bfbd2,写死,请检查网络后重试。,说明,description,apps/web/src/components/AccountLoadFailed.tsx,13,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 报价试算；运营后台 · 渠道
 前端公共组件和共用文案,账号信息（AccountLoadFailed.tsx）,AccountLoadFailed.04dd86e5,写死,重试,按钮,<Button>,apps/web/src/components/AccountLoadFailed.tsx,17,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 报价试算；运营后台 · 渠道
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.01310034,写死,首页,名称,label,apps/web/src/components/AppShell.tsx,56,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.7e535b95,写死,供应商,名称,label,apps/web/src/components/AppShell.tsx,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e08e7115,写死,资质审核,名称,label,apps/web/src/components/AppShell.tsx,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a19c6540,写死,商品,名称,label,apps/web/src/components/AppShell.tsx,59 132,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.8e8916ae,写死,区域地图,名称,label,apps/web/src/components/AppShell.tsx,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bfaf2057,写死,报价试算,名称,label,apps/web/src/components/AppShell.tsx,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e3c8fb0c,写死,未覆盖需求,名称,label,apps/web/src/components/AppShell.tsx,64,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.60719d4e,写死,渠道,名称,label,apps/web/src/components/AppShell.tsx,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.67a9995d,写死,嵌入组件,名称,label,apps/web/src/components/AppShell.tsx,67,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.c66927a3,写死,待审核,名称,label,apps/web/src/components/AppShell.tsx,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.cfe8dbbc,写死,订单,名称,label,apps/web/src/components/AppShell.tsx,71 135,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.109af5ce,写死,异常队列,名称,label,apps/web/src/components/AppShell.tsx,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.7fa647dc,写死,工单,名称,label,apps/web/src/components/AppShell.tsx,74 140,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b53b8857,写死,人工报价,名称,label,apps/web/src/components/AppShell.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b73611c3,写死,救援,名称,label,apps/web/src/components/AppShell.tsx,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a3db04c5,写死,取消政策,名称,label,apps/web/src/components/AppShell.tsx,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5038b870,写死,赔付表,名称,label,apps/web/src/components/AppShell.tsx,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bd3f682e,写死,推送记录,名称,label,apps/web/src/components/AppShell.tsx,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.470c7d40,写死,通知中心,名称,label,apps/web/src/components/AppShell.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.8ed83f31,写死,通知记录,名称,label,apps/web/src/components/AppShell.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d0db52a4,写死,通知模板,名称,label,apps/web/src/components/AppShell.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6efe1820,写死,财务结算,名称,label,apps/web/src/components/AppShell.tsx,91,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d5adca56,写死,账单,名称,label,apps/web/src/components/AppShell.tsx,94 141,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.51d3ff5c,写死,付款批次,名称,label,apps/web/src/components/AppShell.tsx,95,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.ebe03a25,写死,收款账户,名称,label,apps/web/src/components/AppShell.tsx,96,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e7957cf6,写死,主数据,名称,label,apps/web/src/components/AppShell.tsx,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.1eb300ec,写死,城市,名称,label,apps/web/src/components/AppShell.tsx,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6535f17c,写死,地点,名称,label,apps/web/src/components/AppShell.tsx,107,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.92f52517,写死,车型组,名称,label,apps/web/src/components/AppShell.tsx,108,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.761a98a3,写死,附加服务,名称,label,apps/web/src/components/AppShell.tsx,109,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b46928ff,写死,汇率,名称,label,apps/web/src/components/AppShell.tsx,110,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.60a29c94,写死,共享区域,名称,label,apps/web/src/components/AppShell.tsx,112,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e8459459,写死,平台员工,名称,label,apps/web/src/components/AppShell.tsx,121,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6b18ae98,写死,角色,名称,label,apps/web/src/components/AppShell.tsx,122,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.0af0dd6e,写死,审计日志,名称,label,apps/web/src/components/AppShell.tsx,123,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.45520825,写死,系统状态,名称,label,apps/web/src/components/AppShell.tsx,124,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.c64fdcee,写死,官网设置,名称,label,apps/web/src/components/AppShell.tsx,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.2a2b543e,写死,系统设置,名称,label,apps/web/src/components/AppShell.tsx,127,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.dfc21b91,写死,区域,名称,label,apps/web/src/components/AppShell.tsx,131,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.1cab697b,写死,价格规则,名称,label,apps/web/src/components/AppShell.tsx,132,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5f4e4bbc,写死,商品配置,名称,label,apps/web/src/components/AppShell.tsx,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.9b4d66d1,写死,救援单,名称,label,apps/web/src/components/AppShell.tsx,137,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.ad4fdf54,写死,违约金与扣款,名称,label,apps/web/src/components/AppShell.tsx,138,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.793c6011,写死,司机,名称,label,apps/web/src/components/AppShell.tsx,142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.f80fa932,写死,车辆,名称,label,apps/web/src/components/AppShell.tsx,142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e2827c63,写死,车队,名称,label,apps/web/src/components/AppShell.tsx,143,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.fc7133ba,写死,企业资质,名称,label,apps/web/src/components/AppShell.tsx,145,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.46fde615,写死,履约评分,名称,label,apps/web/src/components/AppShell.tsx,146,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.45a8bc89,写死,企业信息,名称,label,apps/web/src/components/AppShell.tsx,149,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5742515b,写死,调度对接（Webhook）,名称,label,apps/web/src/components/AppShell.tsx,150,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.3e07b4d7,写死,通知,名称,label,apps/web/src/components/AppShell.tsx,151,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.af36ee85,写死,设置,名称,label,apps/web/src/components/AppShell.tsx,153,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.fcf8674c,写死,{total} 条待办,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,173,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.058b52e5,写死,正在加载菜单,名称,label,apps/web/src/components/AppShell.tsx,239,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a5c4c6aa,写死,主菜单,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,250 370,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d58e0b10,写死,账号菜单：,正文,<span>,apps/web/src/components/AppShell.tsx,276,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.88dfce4a,写死,账号,正文,<span>,apps/web/src/components/AppShell.tsx,277,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.58fd34b7,写死,账号安全,正文,<span>,apps/web/src/components/AppShell.tsx,292,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bf36130e,写死,修改密码,正文,<span>,apps/web/src/components/AppShell.tsx,297,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.83b97d24,写死,退出登录,正文,<span>,apps/web/src/components/AppShell.tsx,311,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.208f0c22,写死,跳到正文,链接,<a>,apps/web/src/components/AppShell.tsx,361,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.024405bd,写死,打开菜单,名称,label,apps/web/src/components/AppShell.tsx,396,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.4ef6b457,写死,当前位置,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,406,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.01310034,写死,首页,名称,label,apps/web/src/components/AppShell.tsx,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.7e535b95,写死,供应商,名称,label,apps/web/src/components/AppShell.tsx,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e08e7115,写死,资质审核,名称,label,apps/web/src/components/AppShell.tsx,59,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a19c6540,写死,商品,名称,label,apps/web/src/components/AppShell.tsx,60 133,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.8e8916ae,写死,区域地图,名称,label,apps/web/src/components/AppShell.tsx,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bfaf2057,写死,报价试算,名称,label,apps/web/src/components/AppShell.tsx,63,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e3c8fb0c,写死,未覆盖需求,名称,label,apps/web/src/components/AppShell.tsx,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.60719d4e,写死,渠道,名称,label,apps/web/src/components/AppShell.tsx,66,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.67a9995d,写死,嵌入组件,名称,label,apps/web/src/components/AppShell.tsx,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.c66927a3,写死,待审核,名称,label,apps/web/src/components/AppShell.tsx,71,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.cfe8dbbc,写死,订单,名称,label,apps/web/src/components/AppShell.tsx,72 136,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.109af5ce,写死,异常队列,名称,label,apps/web/src/components/AppShell.tsx,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.7fa647dc,写死,工单,名称,label,apps/web/src/components/AppShell.tsx,75 141,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b53b8857,写死,人工报价,名称,label,apps/web/src/components/AppShell.tsx,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b73611c3,写死,救援,名称,label,apps/web/src/components/AppShell.tsx,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a3db04c5,写死,取消政策,名称,label,apps/web/src/components/AppShell.tsx,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5038b870,写死,赔付表,名称,label,apps/web/src/components/AppShell.tsx,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bd3f682e,写死,推送记录,名称,label,apps/web/src/components/AppShell.tsx,83,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.470c7d40,写死,通知中心,名称,label,apps/web/src/components/AppShell.tsx,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.8ed83f31,写死,通知记录,名称,label,apps/web/src/components/AppShell.tsx,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d0db52a4,写死,通知模板,名称,label,apps/web/src/components/AppShell.tsx,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6efe1820,写死,财务结算,名称,label,apps/web/src/components/AppShell.tsx,92,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d5adca56,写死,账单,名称,label,apps/web/src/components/AppShell.tsx,95 142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.51d3ff5c,写死,付款批次,名称,label,apps/web/src/components/AppShell.tsx,96,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.ebe03a25,写死,收款账户,名称,label,apps/web/src/components/AppShell.tsx,97,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e7957cf6,写死,主数据,名称,label,apps/web/src/components/AppShell.tsx,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.1eb300ec,写死,城市,名称,label,apps/web/src/components/AppShell.tsx,107,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6535f17c,写死,地点,名称,label,apps/web/src/components/AppShell.tsx,108,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.92f52517,写死,车型组,名称,label,apps/web/src/components/AppShell.tsx,109,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.761a98a3,写死,附加服务,名称,label,apps/web/src/components/AppShell.tsx,110,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.b46928ff,写死,汇率,名称,label,apps/web/src/components/AppShell.tsx,111,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.60a29c94,写死,共享区域,名称,label,apps/web/src/components/AppShell.tsx,113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e8459459,写死,平台员工,名称,label,apps/web/src/components/AppShell.tsx,122,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.6b18ae98,写死,角色,名称,label,apps/web/src/components/AppShell.tsx,123,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.0af0dd6e,写死,审计日志,名称,label,apps/web/src/components/AppShell.tsx,124,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.45520825,写死,系统状态,名称,label,apps/web/src/components/AppShell.tsx,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.c64fdcee,写死,官网设置,名称,label,apps/web/src/components/AppShell.tsx,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.2a2b543e,写死,系统设置,名称,label,apps/web/src/components/AppShell.tsx,128,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.dfc21b91,写死,区域,名称,label,apps/web/src/components/AppShell.tsx,132,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.1cab697b,写死,价格规则,名称,label,apps/web/src/components/AppShell.tsx,133,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5f4e4bbc,写死,商品配置,名称,label,apps/web/src/components/AppShell.tsx,135,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.9b4d66d1,写死,救援单,名称,label,apps/web/src/components/AppShell.tsx,138,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.ad4fdf54,写死,违约金与扣款,名称,label,apps/web/src/components/AppShell.tsx,139,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.793c6011,写死,司机,名称,label,apps/web/src/components/AppShell.tsx,143,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.f80fa932,写死,车辆,名称,label,apps/web/src/components/AppShell.tsx,143,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.e2827c63,写死,车队,名称,label,apps/web/src/components/AppShell.tsx,144,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.fc7133ba,写死,企业资质,名称,label,apps/web/src/components/AppShell.tsx,146,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.46fde615,写死,履约评分,名称,label,apps/web/src/components/AppShell.tsx,147,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.45a8bc89,写死,企业信息,名称,label,apps/web/src/components/AppShell.tsx,150,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.5742515b,写死,调度对接（Webhook）,名称,label,apps/web/src/components/AppShell.tsx,151,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.3e07b4d7,写死,通知,名称,label,apps/web/src/components/AppShell.tsx,152,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.af36ee85,写死,设置,名称,label,apps/web/src/components/AppShell.tsx,154,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.fcf8674c,写死,{total} 条待办,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,174,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.058b52e5,写死,正在加载菜单,名称,label,apps/web/src/components/AppShell.tsx,240,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.a5c4c6aa,写死,主菜单,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,251 371,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.d58e0b10,写死,账号菜单：,正文,<span>,apps/web/src/components/AppShell.tsx,277,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.88dfce4a,写死,账号,正文,<span>,apps/web/src/components/AppShell.tsx,278,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.58fd34b7,写死,账号安全,正文,<span>,apps/web/src/components/AppShell.tsx,293,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.bf36130e,写死,修改密码,正文,<span>,apps/web/src/components/AppShell.tsx,298,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.83b97d24,写死,退出登录,正文,<span>,apps/web/src/components/AppShell.tsx,312,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.208f0c22,写死,跳到正文,链接,<a>,apps/web/src/components/AppShell.tsx,362,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.024405bd,写死,打开菜单,名称,label,apps/web/src/components/AppShell.tsx,397,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,后台框架（AppShell.tsx）,AppShell.4ef6b457,写死,当前位置,读屏说明,aria-label,apps/web/src/components/AppShell.tsx,407,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.70663dd4,写死,GeoNames,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,14,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.adbdeeba,写死,CC BY 4.0,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,15,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
 前端公共组件和共用文案,公开数据源的署名（Attribution.tsx）,Attribution.7cd7ff21,写死,OurAirports,链接,<ExternalLink>,apps/web/src/components/Attribution.tsx,16,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 区域编辑；供应商后台 · 商品列表；供应商后台 · 商品编辑 等 12 个页面
@@ -11118,6 +11118,9 @@
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.a8d238bc,写死,{from} 至 {to},文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,62,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.55469bca,写死,从 {from} 起,文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.153587e9,写死,到 {to} 为止,文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.label,已走 key,配色,名称,ZH,apps/web/src/theme/palette-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.neutral,已走 key,中性,文字,ZH,apps/web/src/theme/palette-texts.ts,9,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.warm,已走 key,暖橙,文字,ZH,apps/web/src/theme/palette-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.2772cbce,写死,跟随系统,名称,label,apps/web/src/theme/theme.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.221df0ba,写死,亮色,名称,label,apps/web/src/theme/theme.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.36bf4150,写死,暗色,名称,label,apps/web/src/theme/theme.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面

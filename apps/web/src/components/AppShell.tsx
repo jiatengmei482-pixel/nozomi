@@ -15,6 +15,7 @@ import { type Portal, roleName } from "../lib/portal.ts";
 import { ACCOUNT_SECURITY_PATH, ROUTE_TEMPLATES_PAGE_PATH, TENANT_ACCOUNT_SECURITY_PATH } from "../lib/platform-paths.ts";
 import { routeTemplateText } from "../lib/route-template-texts.ts";
 import { platformAccountCan } from "../lib/use-master-access.ts";
+import { PaletteSwitcher } from "../theme/PaletteSwitcher.tsx";
 import { ThemeSwitcher } from "../theme/ThemeSwitcher.tsx";
 import { Brand } from "./Brand.tsx";
 import { IconButton } from "./Button.tsx";
@@ -420,6 +421,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
             </nav>
           )}
           <div className="topbar__actions">
+            <PaletteSwitcher />
             <ThemeSwitcher />
             <AccountMenu />
           </div>

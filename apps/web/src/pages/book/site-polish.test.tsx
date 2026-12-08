@@ -234,7 +234,14 @@ test("F10、F11：顶栏 DOM 顺序是品牌、语言和主题切换（M11-04）
   await screen.findByRole("heading", { level: 1, name: "预订用车" });
   const header = document.querySelector(".site__header") as HTMLElement;
   assert.deepEqual([...header.children].map((child) => child.className), ["site__brand", "site__theme", "site__nav"]);
-  const focusable = [...header.querySelectorAll<HTMLElement>("a, button")].map((element) => element.getAttribute("aria-label") ?? element.textContent);
+  // 可读的名字：aria-label，没有就是文字（图片换成它的替代文字，品牌 logo 是图片，M12-11）
+  const nameOf = (element: HTMLElement): string | null => {
+    if (element.hasAttribute("aria-label")) return element.getAttribute("aria-label");
+    const copy = element.cloneNode(true) as HTMLElement;
+    for (const image of copy.querySelectorAll("img")) image.replaceWith(image.getAttribute("alt") ?? "");
+    return copy.textContent;
+  };
+  const focusable = [...header.querySelectorAll<HTMLElement>("a, button")].map(nameOf);
   assert.deepEqual(focusable, ["MoveGlobal 用车", "语言：中文", "切换主题", "预订用车", "查订单"], "Tab 顺序：品牌 → 语言 → 主题 → 入口");
   const nav = screen.getByRole("navigation", { name: "官网" });
   assert.equal(within(nav).getByRole("link", { name: "预订用车" }).getAttribute("aria-current"), "page");

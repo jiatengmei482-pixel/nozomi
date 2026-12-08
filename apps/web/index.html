@@ -10,6 +10,7 @@
       try {
         var choice = localStorage.getItem("nozomi.theme");
         if (choice === "light" || choice === "dark") document.documentElement.dataset.theme = choice;
+        if (localStorage.getItem("nozomi.palette") === "warm" && !/^\/(book|legal|driver|embed)(\/|$)/.test(location.pathname)) document.documentElement.dataset.palette = "warm";
       } catch (_) {}
     </script>
   </head>

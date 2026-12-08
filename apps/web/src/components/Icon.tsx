@@ -30,6 +30,7 @@ export type IconName =
   | "link"
   | "chevron-left"
   | "check"
+  | "palette"
   | "database"
   | "plus"
   | "search"
@@ -132,6 +133,14 @@ const SHAPES: Readonly<Record<IconName, ReactNode>> = {
   link: <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" />,
   "chevron-left": <path d="M15 6l-6 6 6 6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" />
+      <circle cx="7.5" cy="11.5" r="1" />
+      <circle cx="10.5" cy="7.5" r="1" />
+      <circle cx="15" cy="8" r="1" />
+    </>
+  ),
   database: (
     <>
       <ellipse cx="12" cy="6" rx="8" ry="3" />
