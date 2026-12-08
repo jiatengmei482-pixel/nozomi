@@ -26,64 +26,64 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PlatformHomePage.049df415` | 写死 | 启用 | 名称 | [PlatformHomePage.tsx:37](../../apps/web/src/pages/PlatformHomePage.tsx#L37)、144 行 |
-| `PlatformHomePage.d2ddd7c2` | 写死 | 已停用 | 名称 | [PlatformHomePage.tsx:37](../../apps/web/src/pages/PlatformHomePage.tsx#L37) |
-| `PlatformHomePage.13af72a8` | 写死 | 首页 · NOZOMI {name} | 浏览器标题 | [PlatformHomePage.tsx:74](../../apps/web/src/pages/PlatformHomePage.tsx#L74) |
-| `PlatformHomePage.74bae8ab` | 写死 | 数量已更新 | 提示 | [PlatformHomePage.tsx:126](../../apps/web/src/pages/PlatformHomePage.tsx#L126) |
-| `PlatformHomePage.5bea57e8` | 写死 | {…} 个已上架的商品报不出价 | 文字 | [PlatformHomePage.tsx:142](../../apps/web/src/pages/PlatformHomePage.tsx#L142) |
-| `PlatformHomePage.247e01fc` | 写死 | 全部 | 名称 | [PlatformHomePage.tsx:144](../../apps/web/src/pages/PlatformHomePage.tsx#L144) |
-| `PlatformHomePage.31d3a114` | 写死 | 待审核 | 名称 | [PlatformHomePage.tsx:145](../../apps/web/src/pages/PlatformHomePage.tsx#L145)、214 行 |
-| `PlatformHomePage.c10ec145` | 写死 | {…} 条改动等你或同事审核 | 文字 | [PlatformHomePage.tsx:146](../../apps/web/src/pages/PlatformHomePage.tsx#L146) |
-| `PlatformHomePage.5050a22f` | 写死 | 已超时 | 名称 | [PlatformHomePage.tsx:147](../../apps/web/src/pages/PlatformHomePage.tsx#L147)、149 行 |
-| `PlatformHomePage.663351e8` | 写死 | 待处理和处理中 | 名称 | [PlatformHomePage.tsx:147](../../apps/web/src/pages/PlatformHomePage.tsx#L147) |
-| `PlatformHomePage.79ac9f3f` | 写死 | {…} 条异常已超过处理时限 | 文字 | [PlatformHomePage.tsx:148](../../apps/web/src/pages/PlatformHomePage.tsx#L148) |
-| `PlatformHomePage.6a77b7b6` | 写死 | 没有结论 | 名称 | [PlatformHomePage.tsx:149](../../apps/web/src/pages/PlatformHomePage.tsx#L149) |
-| `PlatformHomePage.74c35003` | 写死 | {…} 张工单超过了响应或结案期限 | 文字 | [PlatformHomePage.tsx:150](../../apps/web/src/pages/PlatformHomePage.tsx#L150) |
-| `PlatformHomePage.05e7cbef` | 写死 | 默认表（需求原表） | 文字 | [PlatformHomePage.tsx:151](../../apps/web/src/pages/PlatformHomePage.tsx#L151) |
-| `PlatformHomePage.cff6df2f` | 写死 | 第 {version} 版 | 文字 | [PlatformHomePage.tsx:151](../../apps/web/src/pages/PlatformHomePage.tsx#L151) |
-| `PlatformHomePage.13df0e54` | 写死 | 待复核 | 名称 | [PlatformHomePage.tsx:152](../../apps/web/src/pages/PlatformHomePage.tsx#L152) |
-| `PlatformHomePage.3086d920` | 写死 | 有异议 | 名称 | [PlatformHomePage.tsx:152](../../apps/web/src/pages/PlatformHomePage.tsx#L152) |
-| `PlatformHomePage.8eb1a509` | 写死 | 待确认 | 名称 | [PlatformHomePage.tsx:152](../../apps/web/src/pages/PlatformHomePage.tsx#L152) |
-| `PlatformHomePage.5e83c62f` | 写死 | {…} 张账单有异议，等答复 | 文字 | [PlatformHomePage.tsx:154](../../apps/web/src/pages/PlatformHomePage.tsx#L154) |
-| `PlatformHomePage.1eaa89d1` | 写死 | {…} 张账单已确认，等发起付款复核 | 文字 | [PlatformHomePage.tsx:155](../../apps/web/src/pages/PlatformHomePage.tsx#L155) |
-| `PlatformHomePage.69ee750e` | 写死 | 收账单中 | 名称 | [PlatformHomePage.tsx:157](../../apps/web/src/pages/PlatformHomePage.tsx#L157) |
-| `PlatformHomePage.a0396378` | 写死 | {…} 个机场待指定城市 | 文字 | [PlatformHomePage.tsx:165](../../apps/web/src/pages/PlatformHomePage.tsx#L165) |
-| `PlatformHomePage.07f37f95` | 写死 | 先新增城市，才能给机场指定城市 | 文字 | [PlatformHomePage.tsx:166](../../apps/web/src/pages/PlatformHomePage.tsx#L166) |
-| `PlatformHomePage.2d0ee085` | 写死 | 还没有汇率 | 文字 | [PlatformHomePage.tsx:169](../../apps/web/src/pages/PlatformHomePage.tsx#L169) |
-| `PlatformHomePage.36663a48` | 写死 | 更新于 {…} | 文字 | [PlatformHomePage.tsx:169](../../apps/web/src/pages/PlatformHomePage.tsx#L169) |
-| `PlatformHomePage.62f0f937` | 写死 | 还没有汇率，跨币种报价都报不出 | 文字 | [PlatformHomePage.tsx:171](../../apps/web/src/pages/PlatformHomePage.tsx#L171) |
-| `PlatformHomePage.13cbc29e` | 写死 | 有一批汇率变动超过 3%，待确认 | 文字 | [PlatformHomePage.tsx:172](../../apps/web/src/pages/PlatformHomePage.tsx#L172) |
-| `PlatformHomePage.8877d14a` | 写死 | {currency}（到 {…}） | 文字 | [PlatformHomePage.tsx:174](../../apps/web/src/pages/PlatformHomePage.tsx#L174) |
-| `PlatformHomePage.c9e4152a` | 写死 | 人工锁定中：{…} | 文字 | [PlatformHomePage.tsx:174](../../apps/web/src/pages/PlatformHomePage.tsx#L174) |
-| `PlatformHomePage.92f7385d` | 写死 | 首页 | 名称 | [PlatformHomePage.tsx:178](../../apps/web/src/pages/PlatformHomePage.tsx#L178)、179 行 |
-| `PlatformHomePage.41e99269` | 写死 | 数量没有加载出来 | 正文 | [PlatformHomePage.tsx:186](../../apps/web/src/pages/PlatformHomePage.tsx#L186) |
-| `PlatformHomePage.06a49210` | 写死 | 入口可以照常使用。请检查网络后重试。 | 正文 | [PlatformHomePage.tsx:187](../../apps/web/src/pages/PlatformHomePage.tsx#L187) |
-| `PlatformHomePage.5978a58b` | 写死 | 重试 | 按钮 | [PlatformHomePage.tsx:190](../../apps/web/src/pages/PlatformHomePage.tsx#L190) |
-| `PlatformHomePage.e17fa311` | 写死 | 汇率超过 48 小时没有更新，跨币种报价已暂停 | 正文 | [PlatformHomePage.tsx:196](../../apps/web/src/pages/PlatformHomePage.tsx#L196) |
-| `PlatformHomePage.62d26811` | 写死 | 现在这批汇率是 {…} 的。 {…} | 正文 | [PlatformHomePage.tsx:198](../../apps/web/src/pages/PlatformHomePage.tsx#L198) |
-| `PlatformHomePage.5ef4de36` | 写死 | 人工锁定的币种（{…}）和美元之间照常报价。 | 正文 | [PlatformHomePage.tsx:199](../../apps/web/src/pages/PlatformHomePage.tsx#L199) |
-| `PlatformHomePage.89c92c4e` | 写死 | 去汇率页处理 | 链接 | [PlatformHomePage.tsx:201](../../apps/web/src/pages/PlatformHomePage.tsx#L201) |
-| `PlatformHomePage.20659fc9` | 写死 | 这里暂时没有你可以使用的模块 | 标题 | [PlatformHomePage.tsx:204](../../apps/web/src/pages/PlatformHomePage.tsx#L204) |
-| `PlatformHomePage.c1b1237d` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [PlatformHomePage.tsx:204](../../apps/web/src/pages/PlatformHomePage.tsx#L204) |
-| `PlatformHomePage.b453887f` | 写死 | 运营 | 标题 | [PlatformHomePage.tsx:209](../../apps/web/src/pages/PlatformHomePage.tsx#L209) |
-| `PlatformHomePage.0653cd54` | 写死 | 正常 | 名称 | [PlatformHomePage.tsx:211](../../apps/web/src/pages/PlatformHomePage.tsx#L211) |
-| `PlatformHomePage.1b583e0c` | 写死 | 供应商 | 标题 | [PlatformHomePage.tsx:211](../../apps/web/src/pages/PlatformHomePage.tsx#L211) |
-| `PlatformHomePage.94e0ba6d` | 写死 | 已暂停 | 名称 | [PlatformHomePage.tsx:211](../../apps/web/src/pages/PlatformHomePage.tsx#L211) |
-| `PlatformHomePage.156f345f` | 写死 | 已上架 | 名称 | [PlatformHomePage.tsx:212](../../apps/web/src/pages/PlatformHomePage.tsx#L212) |
-| `PlatformHomePage.aa1bc7d4` | 写死 | 商品 | 标题 | [PlatformHomePage.tsx:212](../../apps/web/src/pages/PlatformHomePage.tsx#L212) |
-| `PlatformHomePage.931fdda1` | 写死 | 渠道 | 标题 | [PlatformHomePage.tsx:213](../../apps/web/src/pages/PlatformHomePage.tsx#L213) |
-| `PlatformHomePage.cb5b29c7` | 写死 | 异常队列 | 标题 | [PlatformHomePage.tsx:215](../../apps/web/src/pages/PlatformHomePage.tsx#L215) |
-| `PlatformHomePage.01cccd32` | 写死 | 工单 | 标题 | [PlatformHomePage.tsx:216](../../apps/web/src/pages/PlatformHomePage.tsx#L216) |
-| `PlatformHomePage.6a909927` | 写死 | 赔付表 | 标题 | [PlatformHomePage.tsx:217](../../apps/web/src/pages/PlatformHomePage.tsx#L217) |
-| `PlatformHomePage.17949d77` | 写死 | 财务结算 | 标题 | [PlatformHomePage.tsx:225](../../apps/web/src/pages/PlatformHomePage.tsx#L225) |
-| `PlatformHomePage.b19ee921` | 写死 | 账单 | 标题 | [PlatformHomePage.tsx:227](../../apps/web/src/pages/PlatformHomePage.tsx#L227) |
-| `PlatformHomePage.0eedaa68` | 写死 | 付款批次 | 标题 | [PlatformHomePage.tsx:228](../../apps/web/src/pages/PlatformHomePage.tsx#L228) |
-| `PlatformHomePage.20325465` | 写死 | 主数据 | 标题 | [PlatformHomePage.tsx:236](../../apps/web/src/pages/PlatformHomePage.tsx#L236) |
-| `PlatformHomePage.e1d85bd2` | 写死 | 城市 | 标题 | [PlatformHomePage.tsx:238](../../apps/web/src/pages/PlatformHomePage.tsx#L238) |
-| `PlatformHomePage.1e644b93` | 写死 | 地点 | 标题 | [PlatformHomePage.tsx:239](../../apps/web/src/pages/PlatformHomePage.tsx#L239) |
-| `PlatformHomePage.34f6c1f8` | 写死 | 车型组 | 标题 | [PlatformHomePage.tsx:240](../../apps/web/src/pages/PlatformHomePage.tsx#L240) |
-| `PlatformHomePage.27fdc9b3` | 写死 | 附加服务 | 标题 | [PlatformHomePage.tsx:241](../../apps/web/src/pages/PlatformHomePage.tsx#L241) |
-| `PlatformHomePage.7aedc92f` | 写死 | 汇率 | 标题 | [PlatformHomePage.tsx:242](../../apps/web/src/pages/PlatformHomePage.tsx#L242) |
+| `PlatformHomePage.049df415` | 写死 | 启用 | 名称 | [PlatformHomePage.tsx:67](../../apps/web/src/pages/PlatformHomePage.tsx#L67)、174 行 |
+| `PlatformHomePage.d2ddd7c2` | 写死 | 已停用 | 名称 | [PlatformHomePage.tsx:67](../../apps/web/src/pages/PlatformHomePage.tsx#L67) |
+| `PlatformHomePage.13af72a8` | 写死 | 首页 · NOZOMI {name} | 浏览器标题 | [PlatformHomePage.tsx:104](../../apps/web/src/pages/PlatformHomePage.tsx#L104) |
+| `PlatformHomePage.74bae8ab` | 写死 | 数量已更新 | 提示 | [PlatformHomePage.tsx:156](../../apps/web/src/pages/PlatformHomePage.tsx#L156) |
+| `PlatformHomePage.5bea57e8` | 写死 | {…} 个已上架的商品报不出价 | 文字 | [PlatformHomePage.tsx:172](../../apps/web/src/pages/PlatformHomePage.tsx#L172) |
+| `PlatformHomePage.247e01fc` | 写死 | 全部 | 名称 | [PlatformHomePage.tsx:174](../../apps/web/src/pages/PlatformHomePage.tsx#L174) |
+| `PlatformHomePage.31d3a114` | 写死 | 待审核 | 名称 | [PlatformHomePage.tsx:175](../../apps/web/src/pages/PlatformHomePage.tsx#L175)、194、253 行 |
+| `PlatformHomePage.c10ec145` | 写死 | {…} 条改动等你或同事审核 | 文字 | [PlatformHomePage.tsx:176](../../apps/web/src/pages/PlatformHomePage.tsx#L176) |
+| `PlatformHomePage.5050a22f` | 写死 | 已超时 | 名称 | [PlatformHomePage.tsx:177](../../apps/web/src/pages/PlatformHomePage.tsx#L177)、179 行 |
+| `PlatformHomePage.663351e8` | 写死 | 待处理和处理中 | 名称 | [PlatformHomePage.tsx:177](../../apps/web/src/pages/PlatformHomePage.tsx#L177) |
+| `PlatformHomePage.79ac9f3f` | 写死 | {…} 条异常已超过处理时限 | 文字 | [PlatformHomePage.tsx:178](../../apps/web/src/pages/PlatformHomePage.tsx#L178) |
+| `PlatformHomePage.6a77b7b6` | 写死 | 没有结论 | 名称 | [PlatformHomePage.tsx:179](../../apps/web/src/pages/PlatformHomePage.tsx#L179) |
+| `PlatformHomePage.74c35003` | 写死 | {…} 张工单超过了响应或结案期限 | 文字 | [PlatformHomePage.tsx:180](../../apps/web/src/pages/PlatformHomePage.tsx#L180) |
+| `PlatformHomePage.05e7cbef` | 写死 | 默认表（需求原表） | 文字 | [PlatformHomePage.tsx:181](../../apps/web/src/pages/PlatformHomePage.tsx#L181) |
+| `PlatformHomePage.cff6df2f` | 写死 | 第 {version} 版 | 文字 | [PlatformHomePage.tsx:181](../../apps/web/src/pages/PlatformHomePage.tsx#L181) |
+| `PlatformHomePage.13df0e54` | 写死 | 待复核 | 名称 | [PlatformHomePage.tsx:182](../../apps/web/src/pages/PlatformHomePage.tsx#L182) |
+| `PlatformHomePage.3086d920` | 写死 | 有异议 | 名称 | [PlatformHomePage.tsx:182](../../apps/web/src/pages/PlatformHomePage.tsx#L182) |
+| `PlatformHomePage.8eb1a509` | 写死 | 待确认 | 名称 | [PlatformHomePage.tsx:182](../../apps/web/src/pages/PlatformHomePage.tsx#L182) |
+| `PlatformHomePage.5e83c62f` | 写死 | {…} 张账单有异议，等答复 | 文字 | [PlatformHomePage.tsx:184](../../apps/web/src/pages/PlatformHomePage.tsx#L184) |
+| `PlatformHomePage.1eaa89d1` | 写死 | {…} 张账单已确认，等发起付款复核 | 文字 | [PlatformHomePage.tsx:185](../../apps/web/src/pages/PlatformHomePage.tsx#L185) |
+| `PlatformHomePage.69ee750e` | 写死 | 收账单中 | 名称 | [PlatformHomePage.tsx:187](../../apps/web/src/pages/PlatformHomePage.tsx#L187) |
+| `PlatformHomePage.cb5b29c7` | 写死 | 异常队列 | 名称 | [PlatformHomePage.tsx:195](../../apps/web/src/pages/PlatformHomePage.tsx#L195)、254 行 |
+| `PlatformHomePage.01cccd32` | 写死 | 工单 | 名称 | [PlatformHomePage.tsx:196](../../apps/web/src/pages/PlatformHomePage.tsx#L196)、255 行 |
+| `PlatformHomePage.a0396378` | 写死 | {…} 个机场待指定城市 | 文字 | [PlatformHomePage.tsx:202](../../apps/web/src/pages/PlatformHomePage.tsx#L202) |
+| `PlatformHomePage.07f37f95` | 写死 | 先新增城市，才能给机场指定城市 | 文字 | [PlatformHomePage.tsx:203](../../apps/web/src/pages/PlatformHomePage.tsx#L203) |
+| `PlatformHomePage.2d0ee085` | 写死 | 还没有汇率 | 文字 | [PlatformHomePage.tsx:206](../../apps/web/src/pages/PlatformHomePage.tsx#L206) |
+| `PlatformHomePage.36663a48` | 写死 | 更新于 {…} | 文字 | [PlatformHomePage.tsx:206](../../apps/web/src/pages/PlatformHomePage.tsx#L206) |
+| `PlatformHomePage.62f0f937` | 写死 | 还没有汇率，跨币种报价都报不出 | 文字 | [PlatformHomePage.tsx:208](../../apps/web/src/pages/PlatformHomePage.tsx#L208) |
+| `PlatformHomePage.13cbc29e` | 写死 | 有一批汇率变动超过 3%，待确认 | 文字 | [PlatformHomePage.tsx:209](../../apps/web/src/pages/PlatformHomePage.tsx#L209) |
+| `PlatformHomePage.8877d14a` | 写死 | {currency}（到 {…}） | 文字 | [PlatformHomePage.tsx:211](../../apps/web/src/pages/PlatformHomePage.tsx#L211) |
+| `PlatformHomePage.c9e4152a` | 写死 | 人工锁定中：{…} | 文字 | [PlatformHomePage.tsx:211](../../apps/web/src/pages/PlatformHomePage.tsx#L211) |
+| `PlatformHomePage.92f7385d` | 写死 | 首页 | 名称 | [PlatformHomePage.tsx:215](../../apps/web/src/pages/PlatformHomePage.tsx#L215)、216 行 |
+| `PlatformHomePage.41e99269` | 写死 | 数量没有加载出来 | 正文 | [PlatformHomePage.tsx:223](../../apps/web/src/pages/PlatformHomePage.tsx#L223) |
+| `PlatformHomePage.06a49210` | 写死 | 入口可以照常使用。请检查网络后重试。 | 正文 | [PlatformHomePage.tsx:224](../../apps/web/src/pages/PlatformHomePage.tsx#L224) |
+| `PlatformHomePage.5978a58b` | 写死 | 重试 | 按钮 | [PlatformHomePage.tsx:227](../../apps/web/src/pages/PlatformHomePage.tsx#L227) |
+| `PlatformHomePage.e17fa311` | 写死 | 汇率超过 48 小时没有更新，跨币种报价已暂停 | 正文 | [PlatformHomePage.tsx:233](../../apps/web/src/pages/PlatformHomePage.tsx#L233) |
+| `PlatformHomePage.62d26811` | 写死 | 现在这批汇率是 {…} 的。 {…} | 正文 | [PlatformHomePage.tsx:235](../../apps/web/src/pages/PlatformHomePage.tsx#L235) |
+| `PlatformHomePage.5ef4de36` | 写死 | 人工锁定的币种（{…}）和美元之间照常报价。 | 正文 | [PlatformHomePage.tsx:236](../../apps/web/src/pages/PlatformHomePage.tsx#L236) |
+| `PlatformHomePage.89c92c4e` | 写死 | 去汇率页处理 | 链接 | [PlatformHomePage.tsx:238](../../apps/web/src/pages/PlatformHomePage.tsx#L238) |
+| `PlatformHomePage.20659fc9` | 写死 | 这里暂时没有你可以使用的模块 | 标题 | [PlatformHomePage.tsx:241](../../apps/web/src/pages/PlatformHomePage.tsx#L241) |
+| `PlatformHomePage.c1b1237d` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [PlatformHomePage.tsx:241](../../apps/web/src/pages/PlatformHomePage.tsx#L241) |
+| `PlatformHomePage.b453887f` | 写死 | 运营 | 标题 | [PlatformHomePage.tsx:248](../../apps/web/src/pages/PlatformHomePage.tsx#L248) |
+| `PlatformHomePage.0653cd54` | 写死 | 正常 | 名称 | [PlatformHomePage.tsx:250](../../apps/web/src/pages/PlatformHomePage.tsx#L250) |
+| `PlatformHomePage.1b583e0c` | 写死 | 供应商 | 标题 | [PlatformHomePage.tsx:250](../../apps/web/src/pages/PlatformHomePage.tsx#L250) |
+| `PlatformHomePage.94e0ba6d` | 写死 | 已暂停 | 名称 | [PlatformHomePage.tsx:250](../../apps/web/src/pages/PlatformHomePage.tsx#L250) |
+| `PlatformHomePage.156f345f` | 写死 | 已上架 | 名称 | [PlatformHomePage.tsx:251](../../apps/web/src/pages/PlatformHomePage.tsx#L251) |
+| `PlatformHomePage.aa1bc7d4` | 写死 | 商品 | 标题 | [PlatformHomePage.tsx:251](../../apps/web/src/pages/PlatformHomePage.tsx#L251) |
+| `PlatformHomePage.931fdda1` | 写死 | 渠道 | 标题 | [PlatformHomePage.tsx:252](../../apps/web/src/pages/PlatformHomePage.tsx#L252) |
+| `PlatformHomePage.6a909927` | 写死 | 赔付表 | 标题 | [PlatformHomePage.tsx:256](../../apps/web/src/pages/PlatformHomePage.tsx#L256) |
+| `PlatformHomePage.17949d77` | 写死 | 财务结算 | 标题 | [PlatformHomePage.tsx:264](../../apps/web/src/pages/PlatformHomePage.tsx#L264) |
+| `PlatformHomePage.b19ee921` | 写死 | 账单 | 标题 | [PlatformHomePage.tsx:266](../../apps/web/src/pages/PlatformHomePage.tsx#L266) |
+| `PlatformHomePage.0eedaa68` | 写死 | 付款批次 | 标题 | [PlatformHomePage.tsx:267](../../apps/web/src/pages/PlatformHomePage.tsx#L267) |
+| `PlatformHomePage.20325465` | 写死 | 主数据 | 标题 | [PlatformHomePage.tsx:275](../../apps/web/src/pages/PlatformHomePage.tsx#L275) |
+| `PlatformHomePage.e1d85bd2` | 写死 | 城市 | 标题 | [PlatformHomePage.tsx:277](../../apps/web/src/pages/PlatformHomePage.tsx#L277) |
+| `PlatformHomePage.1e644b93` | 写死 | 地点 | 标题 | [PlatformHomePage.tsx:278](../../apps/web/src/pages/PlatformHomePage.tsx#L278) |
+| `PlatformHomePage.34f6c1f8` | 写死 | 车型组 | 标题 | [PlatformHomePage.tsx:279](../../apps/web/src/pages/PlatformHomePage.tsx#L279) |
+| `PlatformHomePage.27fdc9b3` | 写死 | 附加服务 | 标题 | [PlatformHomePage.tsx:280](../../apps/web/src/pages/PlatformHomePage.tsx#L280) |
+| `PlatformHomePage.7aedc92f` | 写死 | 汇率 | 标题 | [PlatformHomePage.tsx:281](../../apps/web/src/pages/PlatformHomePage.tsx#L281) |
 
 ## 供应商（列表、新建、详情）
 
