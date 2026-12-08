@@ -650,7 +650,7 @@ test("只读角色（客服）：首页卡片按权限裁剪；四个列表没�
   // 首页：客服不能看供应商，「运营」分区里是商品（M1-12）、渠道和待审核（M2-04）；主数据四张卡片和汇率卡片都在；提醒行去筛好的列表，没有「先新增城市」
   await expect(page.locator(".entry-card__title")).toHaveText(["商品", "渠道", "待审核", "异常队列", "工单", "赔付表", "城市", "地点", "车型组", "附加服务", "汇率"]);
   await expect(page.locator(".entry-card").getByRole("link", { name: "供应商" })).toHaveCount(0);
-  await expect(page.locator(".entry-card").filter({ hasText: "地点" }).locator("dl")).toBeVisible();
+  await expect(page.locator(".entry-card").filter({ hasText: "地点" }).locator("dl").first()).toBeVisible();
   const reminder = page.locator(".entry-card").filter({ hasText: "地点" }).locator(".entry-card__reminder");
   await expect(reminder).toHaveCount(1);
   await expect(reminder).toHaveAttribute("href", "/platform/master/places?city=none");
