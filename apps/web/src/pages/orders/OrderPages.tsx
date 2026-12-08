@@ -33,7 +33,7 @@ import { Button } from "../../components/Button.tsx";
 import { type Column, DataTable } from "../../components/DataTable.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { CopyButton, SelectField } from "../../components/FormFields.tsx";
-import { StateBlock } from "../../components/States.tsx";
+import { Skeleton, StateBlock } from "../../components/States.tsx";
 import { ORDER_STATUS_BADGES, StatusBadge } from "../../components/StatusBadge.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { OrderAddonsItem } from "../../components/OrderAddons.tsx";
@@ -400,7 +400,7 @@ export function OrderDetailPage() {
   if (account.status === "ready" && !canRead) return shell(NO_ACCESS);
   if (state.status === "not-found") return shell(<StateBlock tone="neutral" title="订单不存在" description="可能是链接写错了，或这张单不属于你们。" />);
   if (state.status === "error" && detail === null) return shell(<StateBlock tone="danger" title="订单没取到" description="请检查网络后刷新。" />);
-  if (detail === null || detail === undefined) return shell(<p className="table__muted">加载中…</p>);
+  if (detail === null || detail === undefined) return shell(<Skeleton lines={["medium", "long", "long", "short"]} />);
   const { order, records, events } = detail;
   const at = (iso: string | null): ReactNode => (iso === null ? "—" : <time dateTime={iso}>{formatInZone(iso, timeZone)}</time>);
   const linkActions = order.dispatch.driver !== null && canDispatch;

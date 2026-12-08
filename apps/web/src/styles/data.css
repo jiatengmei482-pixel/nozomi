@@ -399,6 +399,11 @@
   gap: var(--space-8);
 }
 
+/* 空着的提示区（role="alert" 的容器要一直在，读屏才念得出后来放进去的提示）不占间距（M12-14）：表单卡片顶上不留一大块白 */
+.form-card > :empty {
+  margin-bottom: calc(var(--space-8) * -1);
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -870,6 +875,40 @@
 .table .table__cell--wrap {
   min-width: 160px;
   max-width: 320px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 表格组件的长文字列（M12-14，监工 12-08 第 4 条）：单行，放不下时末尾省略号，悬停看全文（DataTable 给 title） */
+/*
+ * 里面的链接、上下两行的名字（.table__names）也各自单行省略；
+ * 裁剪的盒子四周留出聚焦环的位置（内边距 + 等量负外边距，排版不变），格子里的链接聚焦时环不被裁掉
+ */
+.table__truncate,
+.table__truncate > :not(.badge),
+.table__truncate > :not(.badge) > :not(.badge) {
+  min-width: 0;
+  margin: calc((var(--focus-ring-width) + var(--focus-ring-offset)) * -1);
+  padding: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table__truncate {
+  display: block;
+  max-width: 320px;
+}
+
+/* 直接放在格子里的一层不超过格子宽（再往里一层不写百分比宽度：外层是随内容伸缩的 inline-flex 时会互相依赖，名字被挤窄） */
+.table__truncate > :not(.badge) {
+  max-width: 100%;
+}
+
+/* 格子里有会弹出来的东西（下拉菜单、气泡提示、对话框）时不裁剪，不然弹出来的被切掉：照旧最宽 320px、折行（选择器写长是为了压过上面和手机卡片里的单行规则） */
+.table-wrap .table-scroll .table .table__truncate:has(.dropdown, .tooltip, [popover], dialog),
+.table-wrap .table-scroll .table .table__truncate:has(.dropdown, .tooltip, [popover], dialog) * {
+  overflow: visible;
   white-space: normal;
   overflow-wrap: anywhere;
 }

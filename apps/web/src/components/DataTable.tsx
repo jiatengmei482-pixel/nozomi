@@ -2,7 +2,7 @@
  * 表格（docs/design/02-components.md 第 5 节）：真正的 <table>，只在自己的容器里横向滚动，第一列固定在左侧。
  * 加载、出错、空三种状态都画在表格容器里（表头保留）；已有内容再次加载时保留旧内容并变淡。
  */
-import type { ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Button } from "./Button.tsx";
 import { StateBlock } from "./States.tsx";
 
@@ -11,13 +11,30 @@ export interface Column<T> {
   header: string;
   cell(row: T): ReactNode;
   align?: "end";
-  /** 允许折成两行的长文字列 */
+  /** 长文字列（M12-14）：单行放不下时末尾省略号，鼠标悬停看全文（title）；手机上改成卡片时照常折行 */
   wrap?: boolean;
   /**
    * 手机上表格改成卡片（外面包 `.card-table`）时，在值前面写出列名，如「创建时间：…」。
    * 卡片里有几个看不出含义的值（两个日期）时用；桌面上不显示，读屏照旧从表头读列名。
    */
   cardLabel?: boolean;
+}
+
+/** 单行省略的格子：把格子里的全部文字放进 title，悬停时看得到全文（内容是链接、徽标时也一样） */
+function Truncated({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (node === null) return;
+    const text = (node.textContent ?? "").trim();
+    if (text === "") node.removeAttribute("title");
+    else node.setAttribute("title", text);
+  });
+  return (
+    <span ref={ref} className="table__truncate">
+      {children}
+    </span>
+  );
 }
 
 export type TableState = "loading" | "error" | "forbidden" | "ready";
@@ -57,7 +74,7 @@ export function DataTable<T>({ label, columns, rows, rowKey, state, refreshing =
               rows.map((row) => (
                 <tr key={rowKey(row)}>
                   {columns.map((column, index) => {
-                    const className = [column.align === "end" ? "table__cell--end" : "", column.wrap ? "table__cell--wrap" : ""].filter(Boolean).join(" ") || undefined;
+                    const className = [column.align === "end" ? "table__cell--end" : "", column.wrap ? "table__cell--truncate" : ""].filter(Boolean).join(" ") || undefined;
                     const content = (
                       <>
                         {column.cardLabel && (
@@ -65,7 +82,7 @@ export function DataTable<T>({ label, columns, rows, rowKey, state, refreshing =
                             {column.header}：
                           </span>
                         )}
-                        {column.cell(row)}
+                        {column.wrap ? <Truncated>{column.cell(row)}</Truncated> : column.cell(row)}
                       </>
                     );
                     return index === 0 ? (

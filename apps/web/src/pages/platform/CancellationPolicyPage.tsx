@@ -13,7 +13,7 @@ import { usePortalSession } from "../../auth/PortalSession.tsx";
 import { Alert } from "../../components/Alert.tsx";
 import { AppShell, Page } from "../../components/AppShell.tsx";
 import { Button } from "../../components/Button.tsx";
-import { StateBlock } from "../../components/States.tsx";
+import { Skeleton, StateBlock } from "../../components/States.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { basisPointsText, percentTextToBasisPoints } from "../../lib/adjust-form.ts";
@@ -88,7 +88,7 @@ export function CancellationPolicyPage() {
   );
   if (account.status === "ready" && !canRead) return shell(NO_ACCESS);
   const policy = state.data?.policy ?? null;
-  if (policy === null) return shell(state.status === "error" ? <StateBlock tone="danger" title="取消政策没取到" description="请检查网络后刷新。" /> : <p className="table__muted">加载中…</p>);
+  if (policy === null) return shell(state.status === "error" ? <StateBlock tone="danger" title="取消政策没取到" description="请检查网络后刷新。" /> : <Skeleton lines={["medium", "long", "long", "short"]} />);
 
   const submit = async (): Promise<void> => {
     if (draft === null) return;
