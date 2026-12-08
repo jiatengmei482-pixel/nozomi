@@ -196,6 +196,19 @@
   position: relative;
 }
 
+/* 卡片里的长文字照常折行（M12-14）：表格里才单行省略 */
+.card-table .table__truncate,
+.card-table .table__truncate > :not(.badge),
+.card-table .table__truncate > :not(.badge) > :not(.badge) {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+}
+
+.card-table .table__truncate {
+  display: inline;
+}
+
 /* 卡片里「标签：值」的标签（DataTable 的 cardLabel）；不是卡片的表格和 ≥ 768px 都不显示 */
 .table__card-label {
   display: none;
@@ -247,6 +260,22 @@
   .card-table .table tbody tr > .table__cell--wrap {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  .card-table .table__truncate,
+  .card-table .table__truncate > :not(.badge),
+  .card-table .table__truncate > :not(.badge) > :not(.badge) {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .card-table .table__truncate {
+    display: block;
+    max-width: 320px;
+  }
+
+  .card-table .table__truncate > :not(.badge) {
+    max-width: 100%;
   }
 
   .card-table .table__card-label {

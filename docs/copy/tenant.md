@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3292 条：写死 3292 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3291 条：写死 3291 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 
@@ -13,7 +13,7 @@
 - [商品列表](#商品列表)（43 条）
 - [商品编辑](#商品编辑)（27 条）
 - [价格规则总览](#价格规则总览)（48 条）
-- [订单（列表、详情）](#订单列表详情)（189 条）
+- [订单（列表、详情）](#订单列表详情)（188 条）
 - [救援单和扣款](#救援单和扣款)（68 条）
 - [司机和车辆](#司机和车辆)（85 条）
 - [Webhook 设置（运营后台的推送记录也在这里）](#webhook-设置运营后台的推送记录也在这里)（65 条）
@@ -730,7 +730,6 @@
 | `OrderPages.a8d12965` | 写死 | 订单不存在 | 标题 | [OrderPages.tsx:401](../../apps/web/src/pages/orders/OrderPages.tsx#L401) |
 | `OrderPages.81ddf2a7` | 写死 | 订单没取到 | 标题 | [OrderPages.tsx:402](../../apps/web/src/pages/orders/OrderPages.tsx#L402) |
 | `OrderPages.d41fc828` | 写死 | 请检查网络后刷新。 | 说明 | [OrderPages.tsx:402](../../apps/web/src/pages/orders/OrderPages.tsx#L402) |
-| `OrderPages.bcdce718` | 写死 | 加载中… | 正文 | [OrderPages.tsx:403](../../apps/web/src/pages/orders/OrderPages.tsx#L403) |
 | `OrderPages.68799c4f` | 写死 | 生成链接 | 文字 | [OrderPages.tsx:414](../../apps/web/src/pages/orders/OrderPages.tsx#L414) |
 | `OrderPages.7e417072` | 写死 | 已吊销司机链接 | 提示 | [OrderPages.tsx:420](../../apps/web/src/pages/orders/OrderPages.tsx#L420) |
 | `OrderPages.9f131bb4` | 写死 | 吊销 | 文字 | [OrderPages.tsx:423](../../apps/web/src/pages/orders/OrderPages.tsx#L423) |

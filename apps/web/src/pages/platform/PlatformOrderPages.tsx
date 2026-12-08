@@ -50,7 +50,7 @@ import { FilterBar, useFilterParam } from "../../components/FilterBar.tsx";
 import { DateFilter, TextFilter } from "../../components/FilterFields.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { SelectField } from "../../components/FormFields.tsx";
-import { StateBlock } from "../../components/States.tsx";
+import { Skeleton, StateBlock } from "../../components/States.tsx";
 import { ORDER_STATUS_BADGES, StatusBadge } from "../../components/StatusBadge.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { OrderAddonsItem } from "../../components/OrderAddons.tsx";
@@ -619,7 +619,7 @@ export function PlatformOrderDetailPage() {
   );
   if (account.status === "ready" && !canRead) return shell(NO_ACCESS);
   if (state.status === "not-found") return shell(<StateBlock tone="neutral" title="订单不存在" description="可能是链接写错了。" />);
-  if (detail === null || detail === undefined) return shell(state.status === "error" ? <StateBlock tone="danger" title="订单没取到" description="请检查网络后刷新。" /> : <p className="table__muted">加载中…</p>);
+  if (detail === null || detail === undefined) return shell(state.status === "error" ? <StateBlock tone="danger" title="订单没取到" description="请检查网络后刷新。" /> : <Skeleton lines={["medium", "long", "long", "short"]} />);
   const { order } = detail;
   const zone = order.timezone;
   const done = (text: string): void => {

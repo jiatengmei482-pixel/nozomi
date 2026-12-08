@@ -1,6 +1,6 @@
 # 运营后台（第 1 / 3 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3959 条：写死 3929 条，已走 key 30 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3957 条：写死 3927 条，已走 key 30 条。列的意思见 [README](README.md)。
 
 本区域分 3 份：第 1 份 · [第 2 份](platform-2.md) · [第 3 份](platform-3.md)
 
@@ -17,8 +17,8 @@
 - [平台员工](#平台员工)（93 条）
 - [账号安全和角色](#账号安全和角色)（141 条）
 - [系统设置（审计日志、系统状态）](#系统设置审计日志系统状态)（258 条）
-- [订单（列表、详情）](#订单列表详情)（306 条）
-- [取消政策](#取消政策)（39 条）
+- [订单（列表、详情）](#订单列表详情)（305 条）
+- [取消政策](#取消政策)（38 条）
 
 ## 首页
 
@@ -1523,7 +1523,6 @@
 | `PlatformOrderPages.5470e4ab` | 写死 | 订单不存在 | 标题 | [PlatformOrderPages.tsx:621](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L621) |
 | `PlatformOrderPages.64fad53b` | 写死 | 可能是链接写错了。 | 说明 | [PlatformOrderPages.tsx:621](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L621) |
 | `PlatformOrderPages.d1d2b65e` | 写死 | 订单没取到 | 标题 | [PlatformOrderPages.tsx:622](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L622) |
-| `PlatformOrderPages.e9ef5413` | 写死 | 加载中… | 正文 | [PlatformOrderPages.tsx:622](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L622) |
 | `PlatformOrderPages.fbba91d0` | 写死 | 请检查网络后刷新。 | 说明 | [PlatformOrderPages.tsx:622](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L622) |
 | `PlatformOrderPages.00a3a4a4` | 写死 | 行程 | 标题 | [PlatformOrderPages.tsx:645](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L645)、651 行 |
 | `PlatformOrderPages.e6e60258` | 写死 | 用车时间（当地，{zone}） | 名称 | [PlatformOrderPages.tsx:650](../../apps/web/src/pages/platform/PlatformOrderPages.tsx#L650) |
@@ -1677,7 +1676,6 @@
 | `CancellationPolicyPage.2730d207` | 写死 | 取消政策 | 名称 | [CancellationPolicyPage.tsx:83](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L83) |
 | `CancellationPolicyPage.6747edb7` | 写死 | 订单 | 名称 | [CancellationPolicyPage.tsx:83](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L83) |
 | `CancellationPolicyPage.940671d4` | 写死 | 平台统一取消政策 | 标题 | [CancellationPolicyPage.tsx:84](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L84) |
-| `CancellationPolicyPage.0ba7185c` | 写死 | 加载中… | 正文 | [CancellationPolicyPage.tsx:91](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L91) |
 | `CancellationPolicyPage.226dbd57` | 写死 | 请检查网络后刷新。 | 说明 | [CancellationPolicyPage.tsx:91](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L91) |
 | `CancellationPolicyPage.9ec383e7` | 写死 | 取消政策没取到 | 标题 | [CancellationPolicyPage.tsx:91](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L91) |
 | `CancellationPolicyPage.b9864bd2` | 写死 | 有格子写得不对：小时数写整数（如 24），扣款比例写百分比（如 50） | 文字 | [CancellationPolicyPage.tsx:97](../../apps/web/src/pages/platform/CancellationPolicyPage.tsx#L97) |

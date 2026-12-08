@@ -189,18 +189,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `DataTable.96f27506` | 写死 | 加载中 | 正文 | [DataTable.tsx:100](../../apps/web/src/components/DataTable.tsx#L100) |
-| `DataTable.d7c78cf3` | 写死 | 加载失败 | 标题 | [DataTable.tsx:104](../../apps/web/src/components/DataTable.tsx#L104) |
-| `DataTable.4d23e600` | 写死 | 请检查网络后重试。 | 说明 | [DataTable.tsx:105](../../apps/web/src/components/DataTable.tsx#L105) |
-| `DataTable.8fbbfc70` | 写死 | 重试 | 按钮 | [DataTable.tsx:109](../../apps/web/src/components/DataTable.tsx#L109) |
-| `DataTable.94cf4993` | 写死 | 你没有权限查看这里 | 标题 | [DataTable.tsx:113](../../apps/web/src/components/DataTable.tsx#L113) |
-| `DataTable.9a1e7d2c` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [DataTable.tsx:113](../../apps/web/src/components/DataTable.tsx#L113) |
-| `DataTable.fa477f23` | 写死 | 分页 | 读屏说明 | [DataTable.tsx:135](../../apps/web/src/components/DataTable.tsx#L135) |
-| `DataTable.890a7f35` | 写死 | 共 {…} 条 | 正文 | [DataTable.tsx:137](../../apps/web/src/components/DataTable.tsx#L137) |
-| `DataTable.577c936c` | 写死 | 每页 | 表单标签 | [DataTable.tsx:140](../../apps/web/src/components/DataTable.tsx#L140) |
-| `DataTable.c42fdc76` | 写死 | 条 | 表单标签 | [DataTable.tsx:148](../../apps/web/src/components/DataTable.tsx#L148) |
-| `DataTable.d0e36479` | 写死 | 上一页 | 按钮 | [DataTable.tsx:153](../../apps/web/src/components/DataTable.tsx#L153) |
-| `DataTable.abf879fe` | 写死 | 下一页 | 按钮 | [DataTable.tsx:156](../../apps/web/src/components/DataTable.tsx#L156) |
+| `DataTable.96f27506` | 写死 | 加载中 | 正文 | [DataTable.tsx:117](../../apps/web/src/components/DataTable.tsx#L117) |
+| `DataTable.d7c78cf3` | 写死 | 加载失败 | 标题 | [DataTable.tsx:121](../../apps/web/src/components/DataTable.tsx#L121) |
+| `DataTable.4d23e600` | 写死 | 请检查网络后重试。 | 说明 | [DataTable.tsx:122](../../apps/web/src/components/DataTable.tsx#L122) |
+| `DataTable.8fbbfc70` | 写死 | 重试 | 按钮 | [DataTable.tsx:126](../../apps/web/src/components/DataTable.tsx#L126) |
+| `DataTable.94cf4993` | 写死 | 你没有权限查看这里 | 标题 | [DataTable.tsx:130](../../apps/web/src/components/DataTable.tsx#L130) |
+| `DataTable.9a1e7d2c` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [DataTable.tsx:130](../../apps/web/src/components/DataTable.tsx#L130) |
+| `DataTable.fa477f23` | 写死 | 分页 | 读屏说明 | [DataTable.tsx:152](../../apps/web/src/components/DataTable.tsx#L152) |
+| `DataTable.890a7f35` | 写死 | 共 {…} 条 | 正文 | [DataTable.tsx:154](../../apps/web/src/components/DataTable.tsx#L154) |
+| `DataTable.577c936c` | 写死 | 每页 | 表单标签 | [DataTable.tsx:157](../../apps/web/src/components/DataTable.tsx#L157) |
+| `DataTable.c42fdc76` | 写死 | 条 | 表单标签 | [DataTable.tsx:165](../../apps/web/src/components/DataTable.tsx#L165) |
+| `DataTable.d0e36479` | 写死 | 上一页 | 按钮 | [DataTable.tsx:170](../../apps/web/src/components/DataTable.tsx#L170) |
+| `DataTable.abf879fe` | 写死 | 下一页 | 按钮 | [DataTable.tsx:173](../../apps/web/src/components/DataTable.tsx#L173) |
 
 ## 对话框（Dialog.tsx）
 
