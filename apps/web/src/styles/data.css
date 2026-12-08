@@ -1256,7 +1256,8 @@
   line-height: var(--line-height-tight);
 }
 
-.page > .home-section + .home-section {
+.page > .home-section + .home-section,
+.home-layout__main > .home-section + .home-section {
   margin-top: var(--space-6);
 }
 
@@ -1267,7 +1268,8 @@
 }
 
 @media (min-width: 768px) {
-  .page > .home-section + .home-section {
+  .page > .home-section + .home-section,
+  .home-layout__main > .home-section + .home-section {
     margin-top: var(--space-8);
   }
 }
@@ -1359,42 +1361,73 @@ a.entry-card__title:focus-visible {
   transition: color var(--duration-fast);
 }
 
+/* 第一个数量（M12-13 跟进，参考站的大数字）：30px 等宽数字单独一行，说明在数字下面，小一号的第三级文字 */
 .entry-card__counts-row {
-  min-height: calc(var(--font-size-3xl) * var(--line-height-tight));
-}
-
-.entry-card__counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
+  min-height: calc(var(--font-size-4xl) * var(--line-height-tight) + var(--space-1) + var(--font-size-xs) * var(--line-height-normal));
 }
 
 .entry-card__count {
   display: flex;
-  flex-direction: row-reverse;
   align-items: baseline;
   gap: var(--space-1);
 }
 
+/* 数字在前、说明在后（dl 里 dt 要写在 dd 前面，看起来反过来） */
+.entry-card__count dd {
+  order: -1;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
 .entry-card__count dt {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
+}
+
+.entry-card__count--primary {
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 /* 数字用等宽字体（M12-13）：几张卡片上下对齐，跳数时不抖 */
-.entry-card__count dd {
-  color: var(--color-text-primary);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-3xl);
+.entry-card__count--primary dd {
+  font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
   line-height: var(--line-height-tight);
+}
+
+.entry-card__count--primary dt {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+}
+
+/* 其余数量：14px 小字排在卡片最底下，「0 已暂停 · 0 已超时」，同一行卡片的这一行对齐；有提醒时提醒跟在大数字下面 */
+.entry-card__minor-counts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: auto;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+.entry-card__minor-counts > .entry-card__count + .entry-card__count::before {
+  content: "·" / "";
+  order: -2;
+  margin-right: var(--space-1);
+  color: var(--color-text-tertiary);
+}
+
+.entry-card:has(> .entry-card__minor-counts) > .entry-card__reminder {
+  margin-top: 0;
 }
 
 .entry-card__skeleton {
   display: block;
   width: 60%;
-  height: calc(var(--font-size-3xl) * var(--line-height-tight));
+  height: calc(var(--font-size-4xl) * var(--line-height-tight));
   border-radius: var(--radius-sm);
   background: var(--color-bg-subtle);
   animation: skeleton-appear 1ms linear 300ms both;
@@ -1403,7 +1436,7 @@ a.entry-card__title:focus-visible {
 .entry-card__missing {
   color: var(--color-text-tertiary);
   font-family: var(--font-family-mono);
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-4xl);
   line-height: var(--line-height-tight);
 }
 
@@ -1439,6 +1472,88 @@ a.entry-card__title:focus-visible {
 .entry-card__reminder-icon {
   margin-top: var(--space-0-5);
   color: var(--color-warning-text);
+}
+
+/* 待办列（M12-13 跟进，参考站右侧待办）：桌面宽度 ≥ 1280 时左 2/3 卡片网格、右 1/3 待办；更窄时不显示（数量都在卡片上） */
+.home-todo {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .home-layout--todo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .home-todo {
+    display: block;
+  }
+}
+
+.page > .page__header + .home-layout,
+.page > .page__meta + .home-layout {
+  margin-top: var(--space-6);
+}
+
+.home-todo__list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  list-style: none;
+}
+
+.home-todo__list > li + li {
+  border-top: var(--border-width) solid var(--color-border-default);
+}
+
+.home-todo__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-height-lg);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: background-color var(--duration-fast);
+}
+
+.home-todo__row:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+@media (hover: hover) {
+  .home-todo__row:hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+.home-todo__count {
+  flex: none;
+  min-width: 28px;
+  padding: var(--space-0-5) var(--space-2);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.home-todo__count--due {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-weight: var(--font-weight-bold);
 }
 
 /* ───────────── 处理导入的机场 ───────────── */

@@ -308,7 +308,7 @@ test("首页：数量与接口一致、入口能进到各列表；只读角色�
   await signInAsAdmin(page);
   const card = (title: string) => page.locator(".entry-card").filter({ has: page.locator(".entry-card__title", { hasText: new RegExp(`^${title}$`) }) });
   // 先等登录后首页的那次统计请求结束，免得下面接住的是它（刷新后它的应答体已丢弃，读不出来）
-  await expect(card("城市").locator("dl")).toContainText("启用");
+  await expect(card("城市").locator("dl").first()).toContainText("启用");
   const summaryResponse = page.waitForResponse((response) => response.url().endsWith("/platform/v1/dashboard/summary") && response.status() === 200);
   await page.reload();
   const summary = (await (await summaryResponse).json()) as {
@@ -316,14 +316,15 @@ test("首页：数量与接口一致、入口能进到各列表；只读角色�
     master_data: { cities: { active: number; disabled: number }; places: { by_type: Record<string, { active: number; disabled: number }>; airports_without_city: number }; vehicle_groups: { active: number; disabled: number }; addons: { active: number; disabled: number } };
   };
   const format = (value: number): string => new Intl.NumberFormat("zh-Hans").format(value);
-  const line = (counts: { active: number; disabled: number }): string => `启用${format(counts.active)}已停用${format(counts.disabled)}`;
+  // 卡片上两个 <dl>：第一个数字（大字）和底部小字（M12-13 跟进）
+  const line = (counts: { active: number; disabled: number }): string[] => [`启用${format(counts.active)}`, `已停用${format(counts.disabled)}`];
   const types = summary.master_data.places.by_type;
   const places = { active: (types["airport"]?.active ?? 0) + (types["station"]?.active ?? 0) + (types["poi"]?.active ?? 0), disabled: (types["airport"]?.disabled ?? 0) + (types["station"]?.disabled ?? 0) + (types["poi"]?.disabled ?? 0) };
   await expect(card("城市").locator("dl")).toHaveText(line(summary.master_data.cities));
   await expect(card("地点").locator("dl")).toHaveText(line(places));
   await expect(card("车型组").locator("dl")).toHaveText(line(summary.master_data.vehicle_groups));
   await expect(card("附加服务").locator("dl")).toHaveText(line(summary.master_data.addons));
-  await expect(card("供应商").locator("dl")).toHaveText(`正常${format(summary.tenants.active)}已暂停${format(summary.tenants.suspended)}`);
+  await expect(card("供应商").locator("dl")).toHaveText([`正常${format(summary.tenants.active)}`, `已暂停${format(summary.tenants.suspended)}`]);
   await expect(card("供应商").getByRole("link", { name: "供应商", exact: true })).toHaveAttribute("href", "/platform/tenants");
   await expect(page.getByText("当前登录")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "主菜单" }).getByRole("link")).toHaveText(["首页", "供应商", "资质审核", "商品", "区域地图", "报价试算", "未覆盖需求", "渠道", "嵌入组件", "常用线路", "待审核", "订单", "异常队列", "工单", "人工报价", "救援", "取消政策", "赔付表", "推送记录", "账单", "付款批次", "收款账户", "城市", "地点", "车型组", "附加服务", "汇率", "共享区域", "功能区域"]);

@@ -4,7 +4,36 @@
  * 汇率超过 48 小时没更新（跨币种报价已暂停）时，页面顶部一条危险提示条（M2-03）。
  * M4-03 起「运营」分区加异常队列、工单、赔付表三张卡片，另加「财务结算」分区（账单、付款批次）。
  * 卡片的显示条件见 `platformHomeAccess`（和菜单、页面一致，含数据范围）。
+ * 桌面宽度 ≥ 1280 时右边多一列「待办」（M12-13 跟进）：待审核、异常队列、工单、账单待确认的数量，数据和卡片同一份。
  */
+
+export interface TodoRow {
+  label: string;
+  to: string;
+  /** 还没取到（或没取到）是 null，显示「—」 */
+  value: number | null;
+}
+
+/** 待办列：每行名称 + 右侧药丸数量，0 灰色、大于 0 警告色，整行点进去 */
+export function HomeTodo({ rows }: { rows: readonly TodoRow[] }) {
+  return (
+    <aside className="home-todo" aria-labelledby="home-todo">
+      <h2 className="home-section__title" id="home-todo">
+        {shellCopy("homeTodo")}
+      </h2>
+      <ul className="home-todo__list">
+        {rows.map((row) => (
+          <li key={row.to}>
+            <Link className="home-todo__row" to={row.to}>
+              <span className="home-todo__label">{row.label}</span>
+              <span className={row.value !== null && row.value > 0 ? "home-todo__count home-todo__count--due" : "home-todo__count"}>{row.value === null ? "—" : formatCount(row.value)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
 import type { PlatformAction } from "@nozomi/domain";
 import { TENANT_LIST_PATH, platformProductListPath } from "../lib/platform-paths.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -18,6 +47,7 @@ import { AppShell, Page } from "../components/AppShell.tsx";
 import { Button } from "../components/Button.tsx";
 import { EntryCard, type EntryCounts, type EntryReminder } from "../components/EntryCard.tsx";
 import { StateBlock } from "../components/States.tsx";
+import { shellCopy } from "../components/shell-texts.ts";
 import { masterListPath, masterNewPath, pendingAirportsPath, placeListPath } from "../lib/master-paths.ts";
 import { formatCount, formatLocalDateTime } from "../lib/master-display.ts";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
@@ -160,6 +190,13 @@ export function PlatformHomePage() {
   const master = summary?.master_data ?? null;
   const tenants = summary?.tenants ?? null;
 
+  const todoRows: TodoRow[] = [
+    ...(canSeeApprovals ? [{ label: "待审核", to: APPROVALS_PAGE_PATH, value: approvals.state.data }] : []),
+    ...(canSeeOrders ? [{ label: "异常队列", to: EXCEPTION_QUEUE_PATH, value: exceptions.state.data?.active ?? null }] : []),
+    ...(canSeeTickets ? [{ label: "工单", to: PLATFORM_TICKETS_PAGE, value: tickets.state.data?.active ?? null }] : []),
+    ...(canSeeStatements ? [{ label: shellCopy("homeTodoStatements"), to: `${STATEMENTS_PAGE}?status=issued`, value: statements.state.data?.issued ?? null }] : []),
+  ];
+
   const placeCounts = master && (["airport", "station", "poi"] as const).reduce((sum, type) => ({ active: sum.active + master.places.by_type[type].active, disabled: sum.disabled + master.places.by_type[type].disabled }), { active: 0, disabled: 0 });
   const waiting = master?.places.airports_without_city ?? 0;
   const placeReminders: EntryReminder[] = waiting > 0 ? [{ text: `${formatCount(waiting)} 个机场待指定城市`, to: canManageMaster ? pendingAirportsPath() : placeListPath("airport", { city: "none" }) }] : [];
@@ -202,47 +239,52 @@ export function PlatformHomePage() {
           </Alert>
         )}
         {!showMaster && !showTenants && !canSeeProducts && !canSeeChannels && !canSeeApprovals && !canSeeOrders && !canSeeTickets && !canSeeCompensation && !canSeeStatements && (state.status === "ready" || state.status === "forbidden") && <StateBlock tone="neutral" title="这里暂时没有你可以使用的模块" description="需要的话，请联系管理员开通。" />}
-        {(showTenants || canSeeProducts || canSeeChannels || canSeeApprovals || canSeeOrders || canSeeTickets || canSeeCompensation) && (
-          <section className="home-section" aria-labelledby="home-operations">
-            <h2 className="home-section__title" id="home-operations">
-              运营
-            </h2>
-            <div className="entry-grid">
-              {showTenants && <EntryCard title="供应商" icon="building" to={TENANT_LIST_PATH} counts={tenants ? { status: "ready", counts: [{ value: tenants.active, label: "正常" }, { value: tenants.suspended, label: "已暂停" }] } : pending} />}
-              {canSeeProducts && <EntryCard title="商品" icon="package" to={platformProductListPath({ status: "published" })} counts={productCounts ? { status: "ready", counts: [{ value: productCounts.published, label: "已上架" }] } : productsFailed ? { status: "failed" } : { status: "loading" }} reminders={productReminders} />}
-              {canSeeChannels && <EntryCard title="渠道" icon="link" to={CHANNELS_PAGE_PATH} counts={channelCounts} />}
-              {canSeeApprovals && <EntryCard title="待审核" icon="list-checks" to={APPROVALS_PAGE_PATH} counts={approvalCounts} reminders={approvalReminders} />}
-              {canSeeOrders && <EntryCard title="异常队列" icon="alert-triangle" to={EXCEPTION_QUEUE_PATH} counts={exceptionCounts} reminders={exceptionReminders} />}
-              {canSeeTickets && <EntryCard title="工单" icon="message" to={PLATFORM_TICKETS_PAGE} counts={ticketCounts} reminders={ticketReminders} />}
-              {canSeeCompensation && <EntryCard title="赔付表" icon="scale" to={COMPENSATION_TABLE_PAGE} counts={compensationCounts} />}
-            </div>
-          </section>
-        )}
-        {canSeeStatements && (
-          <section className="home-section" aria-labelledby="home-finance">
-            <h2 className="home-section__title" id="home-finance">
-              财务结算
-            </h2>
-            <div className="entry-grid">
-              <EntryCard title="账单" icon="receipt" to={STATEMENTS_PAGE} counts={statementCounts} reminders={statementReminders} />
-              <EntryCard title="付款批次" icon="banknote" to={PAYOUT_BATCHES_PAGE} counts={batchCounts} />
-            </div>
-          </section>
-        )}
-        {showMaster && (
-          <section className="home-section" aria-labelledby="home-master">
-            <h2 className="home-section__title" id="home-master">
-              主数据
-            </h2>
-            <div className="entry-grid">
-              <EntryCard title="城市" icon="city" to={masterListPath("cities")} counts={master ? statusCounts(master.cities) : pending} reminders={cityReminders} />
-              <EntryCard title="地点" icon="map-pin" to={masterListPath("places")} counts={placeCounts ? statusCounts(placeCounts) : pending} reminders={placeReminders} />
-              <EntryCard title="车型组" icon="bus" to={masterListPath("vehicle-groups")} counts={master ? statusCounts(master.vehicle_groups) : pending} />
-              <EntryCard title="附加服务" icon="plus-square" to={masterListPath("addons")} counts={master ? statusCounts(master.addons) : pending} />
-              <EntryCard title="汇率" icon="exchange" to={FX_PATH} counts={fxCounts} reminders={fxReminders} />
-            </div>
-          </section>
-        )}
+        <div className={todoRows.length > 0 ? "home-layout home-layout--todo" : "home-layout"}>
+          <div className="home-layout__main">
+            {(showTenants || canSeeProducts || canSeeChannels || canSeeApprovals || canSeeOrders || canSeeTickets || canSeeCompensation) && (
+              <section className="home-section" aria-labelledby="home-operations">
+                <h2 className="home-section__title" id="home-operations">
+                  运营
+                </h2>
+                <div className="entry-grid">
+                  {showTenants && <EntryCard title="供应商" icon="building" to={TENANT_LIST_PATH} counts={tenants ? { status: "ready", counts: [{ value: tenants.active, label: "正常" }, { value: tenants.suspended, label: "已暂停" }] } : pending} />}
+                  {canSeeProducts && <EntryCard title="商品" icon="package" to={platformProductListPath({ status: "published" })} counts={productCounts ? { status: "ready", counts: [{ value: productCounts.published, label: "已上架" }] } : productsFailed ? { status: "failed" } : { status: "loading" }} reminders={productReminders} />}
+                  {canSeeChannels && <EntryCard title="渠道" icon="link" to={CHANNELS_PAGE_PATH} counts={channelCounts} />}
+                  {canSeeApprovals && <EntryCard title="待审核" icon="list-checks" to={APPROVALS_PAGE_PATH} counts={approvalCounts} reminders={approvalReminders} />}
+                  {canSeeOrders && <EntryCard title="异常队列" icon="alert-triangle" to={EXCEPTION_QUEUE_PATH} counts={exceptionCounts} reminders={exceptionReminders} />}
+                  {canSeeTickets && <EntryCard title="工单" icon="message" to={PLATFORM_TICKETS_PAGE} counts={ticketCounts} reminders={ticketReminders} />}
+                  {canSeeCompensation && <EntryCard title="赔付表" icon="scale" to={COMPENSATION_TABLE_PAGE} counts={compensationCounts} />}
+                </div>
+              </section>
+            )}
+            {canSeeStatements && (
+              <section className="home-section" aria-labelledby="home-finance">
+                <h2 className="home-section__title" id="home-finance">
+                  财务结算
+                </h2>
+                <div className="entry-grid">
+                  <EntryCard title="账单" icon="receipt" to={STATEMENTS_PAGE} counts={statementCounts} reminders={statementReminders} />
+                  <EntryCard title="付款批次" icon="banknote" to={PAYOUT_BATCHES_PAGE} counts={batchCounts} />
+                </div>
+              </section>
+            )}
+            {showMaster && (
+              <section className="home-section" aria-labelledby="home-master">
+                <h2 className="home-section__title" id="home-master">
+                  主数据
+                </h2>
+                <div className="entry-grid">
+                  <EntryCard title="城市" icon="city" to={masterListPath("cities")} counts={master ? statusCounts(master.cities) : pending} reminders={cityReminders} />
+                  <EntryCard title="地点" icon="map-pin" to={masterListPath("places")} counts={placeCounts ? statusCounts(placeCounts) : pending} reminders={placeReminders} />
+                  <EntryCard title="车型组" icon="bus" to={masterListPath("vehicle-groups")} counts={master ? statusCounts(master.vehicle_groups) : pending} />
+                  <EntryCard title="附加服务" icon="plus-square" to={masterListPath("addons")} counts={master ? statusCounts(master.addons) : pending} />
+                  <EntryCard title="汇率" icon="exchange" to={FX_PATH} counts={fxCounts} reminders={fxReminders} />
+                </div>
+              </section>
+            )}
+          </div>
+          {todoRows.length > 0 && <HomeTodo rows={todoRows} />}
+        </div>
       </Page>
     </AppShell>
   );

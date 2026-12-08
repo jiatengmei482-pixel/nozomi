@@ -2,6 +2,8 @@
  * 端到端（M12-13）：两个后台的首页数字卡片，真实浏览器 → 前端 → 真实 API → 真实 PostgreSQL，不 mock 接口。
  * - 每张卡片标题左边一个浅色底圆角图标块，图标和侧栏同一模块的一样；
  * - 数字用等宽字体；提醒是药丸形；
+ * - （跟进）第一个数字 30px 单独一行、说明在下面，其余数字 14px 小字在底部；同一行卡片等高；
+ *   运营后台桌面 ≥ 1280 时右边 1/3 是待办列（名称 + 药丸数量，0 灰色），更窄时不显示；
  * - 设置了 E2E_SCREENSHOT_DIR 时存下截图（「逛一圈」那条在改前的版本上也能跑，PR 描述里的改前 / 改后用这里的图）。
  * 四套配色 × 亮暗的 axe 在 ui-palette.spec.ts 里（同样这两个首页）。
  */
@@ -52,7 +54,7 @@ async function cards(page: Page): Promise<{ title: string; tile: string | null; 
       const title = node.querySelector(".entry-card__title")?.textContent ?? "";
       const tile = node.querySelector(".entry-card__icon-tile svg")?.innerHTML ?? null;
       const menuItem = [...document.querySelectorAll(".sidebar--pinned .nav-item")].find((item) => item.textContent === title);
-      const number = node.querySelector(".entry-card__count dd");
+      const number = node.querySelector(".entry-card__count--primary dd") ?? node.querySelector(".entry-card__count dd");
       return { title, tile, menu: menuItem?.querySelector("svg")?.innerHTML ?? null, font: number ? getComputedStyle(number).fontFamily : null };
     }),
   );
@@ -104,5 +106,53 @@ test.describe("首页数字卡片", () => {
     expect(radius * 2).toBeGreaterThanOrEqual(height - 1);
     await reminder.click();
     await expect(page).toHaveURL(/\/areas\/new$/);
+  });
+
+  test("大数字和底部小字；同一行卡片等高；运营后台桌面右侧待办列（0 灰色，点进去是对应页面），1024 宽时不显示", async ({ page }) => {
+    const admin = adminCredentials();
+    await loginAs(page, "platform", admin.email, admin.password);
+    await settled(page);
+
+    const supplier = page.locator("main .entry-card").filter({ has: page.getByRole("link", { name: "供应商", exact: true }) });
+    const big = await supplier.locator(".entry-card__count--primary dd").evaluate((node) => ({ size: getComputedStyle(node).fontSize, weight: getComputedStyle(node).fontWeight }));
+    expect(big).toEqual({ size: "30px", weight: "600" });
+    const label = supplier.locator(".entry-card__count--primary dt");
+    await expect(label).toHaveText("正常");
+    expect(await label.evaluate((node) => getComputedStyle(node).fontSize)).toBe("12px");
+    const numberBox = await supplier.locator(".entry-card__count--primary dd").boundingBox();
+    const labelBox = await label.boundingBox();
+    expect(labelBox?.y ?? 0, "说明在数字下面").toBeGreaterThanOrEqual((numberBox?.y ?? 0) + (numberBox?.height ?? 0) - 1);
+    const minor = supplier.locator(".entry-card__minor-counts");
+    await expect(minor).toContainText("已暂停");
+    expect(await minor.locator("dd").first().evaluate((node) => getComputedStyle(node).fontSize)).toBe("14px");
+
+    // 同一行（顶边相同）的卡片高度一样，只有文字的卡（赔付表、汇率）也一样
+    const boxes = await page.locator("main .entry-card").evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()).map((box) => ({ top: Math.round(box.top), height: Math.round(box.height) })));
+    const rows = new Map<number, number[]>();
+    for (const box of boxes) rows.set(box.top, [...(rows.get(box.top) ?? []), box.height]);
+    for (const [top, heights] of rows) expect(new Set(heights).size, `顶边 ${top} 这一行的卡片等高：${heights.join(", ")}`).toBe(1);
+
+    const todo = page.getByRole("complementary", { name: "待办" });
+    await expect(todo).toBeVisible();
+    const grid = await page.locator(".home-layout__main").boundingBox();
+    const aside = await todo.boundingBox();
+    expect(aside?.x ?? 0, "待办在卡片右边").toBeGreaterThan((grid?.x ?? 0) + (grid?.width ?? 0));
+    expect((aside?.width ?? 0) / ((grid?.width ?? 1) + (aside?.width ?? 0))).toBeGreaterThan(0.28);
+    expect((aside?.width ?? 0) / ((grid?.width ?? 1) + (aside?.width ?? 0))).toBeLessThan(0.38);
+    const names = await todo.locator(".home-todo__label").allTextContents();
+    expect(names).toEqual(["待审核", "异常队列", "工单", "账单待确认"]);
+    for (const pill of await todo.locator(".home-todo__count").all()) {
+      const text = (await pill.textContent()) ?? "";
+      const due = await pill.evaluate((node) => node.classList.contains("home-todo__count--due"));
+      expect(due, `数量 ${text}`).toBe(text !== "0" && text !== "—");
+    }
+    await todo.getByRole("link").filter({ hasText: "账单待确认" }).click();
+    await expect(page).toHaveURL(/\/platform\/finance\/statements\?status=issued$/);
+
+    await page.goBack();
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await settled(page);
+    await expect(page.locator(".home-todo")).toBeHidden();
+    await page.setViewportSize(DESKTOP);
   });
 });

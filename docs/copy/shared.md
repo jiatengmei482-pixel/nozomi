@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2113 条：写死 1385 条，已走 key 728 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2115 条：写死 1385 条，已走 key 730 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -30,7 +30,7 @@
 - [Toast.tsx](#toasttsx)（1 条）
 - [包车行程（TripStops.tsx）](#包车行程tripstopstsx)（2 条）
 - [车型标识的 4 项（VehicleLabelFacts.tsx）](#车型标识的-4-项vehiclelabelfactstsx)（1 条）
-- [后台外壳（shell-texts.ts）](#后台外壳shell-textsts)（2 条）
+- [后台外壳（shell-texts.ts）](#后台外壳shell-textsts)（4 条）
 - [调价规则的表单模型和读回的话（adjust-form.ts）](#调价规则的表单模型和读回的话adjust-formts)（52 条）
 - [金额输入框里的字 → 一个干净的十进制写法（amount-input.ts）](#金额输入框里的字--一个干净的十进制写法amount-inputts)（6 条）
 - [区域地图（area-overview.ts）](#区域地图area-overviewts)（16 条）
@@ -220,7 +220,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 正文 | [EntryCard.tsx:59](../../apps/web/src/components/EntryCard.tsx#L59) |
+| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 正文 | [EntryCard.tsx:62](../../apps/web/src/components/EntryCard.tsx#L62) |
 
 ## 整个页面出错（ErrorBoundary.tsx）
 
@@ -461,6 +461,8 @@
 | --- | --- | --- | --- | --- |
 | `shell.collapseSidebar` | 已走 key | 收起菜单 | 文字 | [shell-texts.ts:8](../../apps/web/src/components/shell-texts.ts#L8) |
 | `shell.expandSidebar` | 已走 key | 展开菜单 | 文字 | [shell-texts.ts:9](../../apps/web/src/components/shell-texts.ts#L9) |
+| `shell.homeTodo` | 已走 key | 待办 | 文字 | [shell-texts.ts:10](../../apps/web/src/components/shell-texts.ts#L10) |
+| `shell.homeTodoStatements` | 已走 key | 账单待确认 | 文字 | [shell-texts.ts:11](../../apps/web/src/components/shell-texts.ts#L11) |
 
 ## 调价规则的表单模型和读回的话（adjust-form.ts）
 

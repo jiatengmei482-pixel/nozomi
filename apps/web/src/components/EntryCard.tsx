@@ -1,6 +1,7 @@
 /**
  * 入口卡片（docs/design/02-components.md 第 18 节）：首页上「进入某个模块 + 看一眼数量」。
  * 标题是链接，可点区域铺满整张卡片；提醒行是另一个链接，盖在上面单独可点。
+ * 第一个数量是大数字、说明在数字下面；其余数量用小字排在卡片最底下，提醒在它上面（M12-13 跟进）。
  */
 import { useId } from "react";
 import { Link } from "react-router";
@@ -32,6 +33,8 @@ export interface EntryCardProps {
 
 export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCardProps) {
   const countsId = useId();
+  const minorId = useId();
+  const minorCounts = counts.status === "ready" ? counts.counts.slice(1) : [];
   return (
     <div className={to !== undefined ? "entry-card entry-card--link" : "entry-card"}>
       <div className="entry-card__title-row">
@@ -42,7 +45,7 @@ export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCard
         )}
         {to !== undefined ? (
           <>
-            <Link className="entry-card__title" to={to} aria-describedby={countsId}>
+            <Link className="entry-card__title" to={to} aria-describedby={minorCounts.length > 0 ? `${countsId} ${minorId}` : countsId}>
               {title}
             </Link>
             <Icon name="chevron-right" className="entry-card__arrow" />
@@ -60,14 +63,12 @@ export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCard
           </span>
         )}
         {counts.status === "text" && <span className="entry-card__text">{counts.text}</span>}
-        {counts.status === "ready" && (
+        {counts.status === "ready" && counts.counts[0] !== undefined && (
           <dl className="entry-card__counts">
-            {counts.counts.map((count) => (
-              <div key={count.label} className="entry-card__count">
-                <dt>{count.label}</dt>
-                <dd>{formatCount(count.value)}</dd>
-              </div>
-            ))}
+            <div className="entry-card__count entry-card__count--primary">
+              <dt>{counts.counts[0].label}</dt>
+              <dd>{formatCount(counts.counts[0].value)}</dd>
+            </div>
           </dl>
         )}
       </div>
@@ -78,6 +79,16 @@ export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCard
           <Icon name="chevron-right" className="entry-card__reminder-icon" />
         </Link>
       ))}
+      {minorCounts.length > 0 && (
+        <dl id={minorId} className="entry-card__minor-counts">
+          {minorCounts.map((count) => (
+            <div key={count.label} className="entry-card__count">
+              <dt>{count.label}</dt>
+              <dd>{formatCount(count.value)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }

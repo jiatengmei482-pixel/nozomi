@@ -256,5 +256,5 @@ test("首页汇率卡片：有锁定时提示哪些币种锁定到什么时候�
   const card = (await within(main()).findByRole("link", { name: /^汇率/ })).closest(".entry-card") as HTMLElement;
   const reminder = await within(card).findByRole("link", { name: /人工锁定中：JPY（到 / });
   assert.equal(reminder.getAttribute("href"), "/platform/master/fx-rates");
-  assert.ok(await within(main()).findByRole("link", { name: /^待审核/ }));
+  assert.ok(await within(main()).findByRole("link", { name: "待审核" }));
 });

@@ -86,6 +86,8 @@ function open(path: string, role: string, routes: Route = () => null): ApiCall[]
 const written = (calls: ApiCall[]) => calls.filter((call) => call.method !== "GET");
 const main = (): HTMLElement => document.querySelector("main") as HTMLElement;
 const cardOf = (title: string): HTMLElement => (screen.getByText(title, { selector: ".entry-card__title" }).closest(".entry-card") as HTMLElement);
+/** 卡片上的全部数量：第一个大数字和底部小字两个 <dl> 连起来（M12-13 跟进） */
+const countsOf = (title: string): string => [...cardOf(title).querySelectorAll("dl")].map((list) => list.textContent).join("");
 
 /* ───────────── 首页与菜单 ───────────── */
 
@@ -100,14 +102,14 @@ test("首页：入口不等数量——卡片和链接立即出现；数量来�
   assertAbsent(screen.queryByText("当前登录"));
 
   pending.resolve(json(200, summary(97)));
-  await waitFor(() => assert.equal(cardOf("地点").querySelector("dl")?.textContent, "启用5已停用97"));
-  assert.equal(cardOf("城市").querySelector("dl")?.textContent, "启用0已停用3");
-  assert.equal(cardOf("车型组").querySelector("dl")?.textContent, "启用8已停用0", "0 也照常显示");
-  assert.equal(cardOf("供应商").querySelector("dl")?.textContent, "正常3已暂停1");
+  await waitFor(() => assert.equal(countsOf("地点"), "启用5已停用97"));
+  assert.equal(countsOf("城市"), "启用0已停用3");
+  assert.equal(countsOf("车型组"), "启用8已停用0", "0 也照常显示");
+  assert.equal(countsOf("供应商"), "正常3已暂停1");
   assert.equal(within(cardOf("供应商")).getByRole("link", { name: "供应商" }).getAttribute("href"), "/platform/tenants", "M1-10 起供应商卡片进列表");
   assert.equal(screen.getByRole("link", { name: "97 个机场待指定城市" }).getAttribute("href"), "/platform/master/places/pending");
   assert.equal(screen.getByRole("link", { name: "先新增城市，才能给机场指定城市" }).getAttribute("href"), "/platform/master/cities/new");
-  assert.equal(within(main()).getByRole("link", { name: "城市" }).getAttribute("aria-describedby"), cardOf("城市").querySelector(".entry-card__counts-row")?.id);
+  assert.deepEqual(within(main()).getByRole("link", { name: "城市" }).getAttribute("aria-describedby")?.split(" "), [cardOf("城市").querySelector(".entry-card__counts-row")?.id, cardOf("城市").querySelector(".entry-card__minor-counts")?.id], "描述是大数字和底部小字");
 });
 
 test("首页：只读角色的提醒行去筛好的列表，没有「先新增城市」；接口说不能看的模块没有卡片", async () => {
@@ -133,7 +135,7 @@ test("首页：数量加载失败——入口照常可用，数量显示「—�
   assert.ok(cardOf("城市").querySelector(".entry-card__missing"));
   assert.ok(within(main()).getByRole("link", { name: "城市" }));
   await userEvent.setup().click(screen.getByRole("button", { name: "重试" }));
-  await waitFor(() => assert.equal(cardOf("城市").querySelector("dl")?.textContent, "启用0已停用3"));
+  await waitFor(() => assert.equal(countsOf("城市"), "启用0已停用3"));
   assertAbsent(screen.queryByText("数量没有加载出来", { selector: "strong" }));
   assertAbsent(screen.queryByText(/个机场待指定城市/));
 });
