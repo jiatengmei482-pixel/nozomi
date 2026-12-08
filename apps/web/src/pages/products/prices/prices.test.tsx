@@ -782,7 +782,8 @@ test("首页：价格规则卡片的两个数只要概况（summary=1）；有�
   const calls = open("/", "admin", { overview: [overviewOf(), overviewOf({ product_id: "p2", has_active_price: false })], summary: { products: { draft: 2, published: 0, unpublished: 0 } } });
   const reminder = await screen.findByRole("link", { name: "1 个商品还没有设价格" });
   assert.equal(reminder.getAttribute("href"), "/price-rules?priced=no");
-  assert.match([...document.querySelectorAll(".entry-card")].map((card) => card.textContent).join("|"), /价格规则已设价格1还没有设1/);
+  // 有提醒时卡片里依次是：大数字、提醒、底部小字（M12-13 跟进）
+  assert.match([...document.querySelectorAll(".entry-card")].map((card) => card.textContent).join("|"), /价格规则已设价格11 个商品还没有设价格还没有设1/);
   assert.ok(calls.some((call) => call.path.endsWith("/tenant/v1/price-overview?summary=1")));
   assertAbsent(screen.queryByText(/个商品还没有上架/));
 
