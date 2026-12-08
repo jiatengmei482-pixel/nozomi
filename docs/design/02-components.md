@@ -358,20 +358,21 @@
 
 ```
 ┌──────────────────────────┐
-│ 地点                    › │   标题行：模块名 + 箭头
+│ [▣] 地点                › │   标题行：图标块 + 模块名 + 箭头
 │ 5 启用   ·   97 已停用     │   数量行
 │ ⚠ 97 个机场待指定城市  ›   │   提醒行（有才显示）
 └──────────────────────────┘
 ```
 
-- 容器：卡片样式（`03-layout.md` 第 2 节），内边距 `space-4` / `space-5`，三行之间间距 `space-3`（M6-03 由 `space-2` 放宽）；另加 `shadow-card`（ADR 0066，后台只有入口卡片带阴影，暗色下靠描边）。栅格用 `repeat(auto-fill, minmax(min(240px, 100%), 1fr))`，间距 `space-4`。同一行的卡片等高；提醒行贴卡片底部（`margin-top: auto`），同一行里有的卡片有提醒、有的没有时，提醒行上下对齐（M6-03）。
+- 容器：卡片样式（`03-layout.md` 第 2 节），内边距 `space-5`，三行之间间距 `space-4`（M12-13 由 `space-4` / `space-5`、`space-3` 放宽）；不带阴影，只用 1px 描边（M12-11，ADR 0119）。栅格用 `repeat(auto-fill, minmax(min(240px, 100%), 1fr))`，间距 `space-4`。同一行的卡片等高；提醒行贴卡片底部（`margin-top: auto`），同一行里有的卡片有提醒、有的没有时，提醒行上下对齐（M6-03）。
+- **图标块**（M12-13）：标题行最左边一个 36px 的圆角块（`radius-md`），底 `primary-subtle`，里面是和侧栏同一模块一样的 18px 线性图标（1.5 线宽，`text-link`，`aria-hidden`）。只是装饰，不进链接名字。
 - **标题行**：模块名是一个 `<a>`（`font-size-lg`，`font-weight-bold`，`text-primary`），右侧 16px 向右箭头（`text-tertiary`，`aria-hidden`）。链接用 `::after { position: absolute; inset: 0 }` 把可点区域铺满整张卡片（卡片 `position: relative`）。悬停：卡片边框换成 `border-strong`，模块名和箭头换成 `text-link`；聚焦环画在整张卡片上：在铺满卡片的 `::after` 层上画（`a.entry-card__title:focus-visible::after`），链接自身的环用 `a.entry-card__title:focus-visible { outline-color: transparent; }` 去掉，避免两圈环。这是 `01-tokens.md` 第 5 节列出的第三处聚焦环例外，样式检查白名单里有这个精确选择器；不能照搬到别的组件。
-- **数量行**：一到三组「数字 + 说明」，组与组之间用「·」分隔，放不下自动换行，组间距 `space-5`。数字 `font-size-3xl`（M6-03 由 `font-size-2xl` 放大一级，数字比模块名更醒目）、`font-weight-bold`、`text-primary`、等宽数字、带千分位；说明 `font-size-sm`、`text-secondary`，在数字右侧，间距 `space-1`。**数字的含义全靠说明文字表达，不用颜色区分「启用」和「停用」。** 数量行用 `<dl>`（说明是 `<dt>`，数字是 `<dd>`，视觉上数字在前）。
-- **提醒行**（有需要处理的事才显示，一张卡片最多两条）：底 `warning-bg`，边框 `warning-border`，圆角 `radius-md`，内边距 `space-1` / `space-2`；16px 三角警示图标（`warning-text`）+ 文字（`font-size-sm`，`text-primary`）+ 右侧向右箭头（`warning-text`；状态底色上不能用 `text-tertiary`）。它自己是一个 `<a>`，去到已经筛好的列表；要加 `position: relative`，这样它盖在标题链接铺开的那一层上面、能单独点到（不写 `z-index` 数字）。
+- **数量行**：一到三组「数字 + 说明」，组与组之间用「·」分隔，放不下自动换行，组间距 `space-5`。数字 `font-size-3xl`（M6-03 由 `font-size-2xl` 放大一级，数字比模块名更醒目）、`font-weight-bold`、`text-primary`、等宽字体 `font-family-mono`（M12-13）、带千分位；说明 `font-size-sm`、`text-secondary`，在数字右侧，间距 `space-1`。**数字的含义全靠说明文字表达，不用颜色区分「启用」和「停用」。** 数量行用 `<dl>`（说明是 `<dt>`，数字是 `<dd>`，视觉上数字在前）。
+- **提醒行**（有需要处理的事才显示，一张卡片最多两条）：药丸形（M12-13），宽度随文字、最宽到卡片宽；底 `warning-bg`，边框 `warning-border`，圆角 `radius-full`，内边距 `space-1` / `space-3`；16px 三角警示图标（`warning-text`）+ 文字（`font-size-sm`，`text-primary`）+ 右侧向右箭头（`warning-text`；状态底色上不能用 `text-tertiary`）。它自己是一个 `<a>`，去到已经筛好的列表；要加 `position: relative`，这样它盖在标题链接铺开的那一层上面、能单独点到（不写 `z-index` 数字）。
 - **还没有对应页面的模块**：只显示模块名和数量，模块名是普通文字不是链接，没有箭头，没有悬停效果。不写「即将上线」之类的话。
 - 状态：
   - 数量加载中：标题行照常显示并且可以点（入口不依赖数量）；数量行换成一条骨架灰块（高度与数字行相同，避免加载完跳动）；不显示提醒行。
-  - 数量加载失败：数量行显示「—」（`text-tertiary`，读屏读作「数量没有加载出来」）；入口照常可用；页面级另有一条提示条负责说明和重试。
+  - 数量加载失败：数量行显示「—」（`text-tertiary`、等宽字体，读屏读作「数量没有加载出来」）；入口照常可用；页面级另有一条提示条负责说明和重试。
   - 数量为 0：数字照常显示 0，不隐藏卡片，不换成别的文案。
 - 键盘：Tab 依次到达每张卡片的标题链接、提醒链接；Enter 进入。
 

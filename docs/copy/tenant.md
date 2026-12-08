@@ -54,7 +54,7 @@
 | `HomePage.9fd2d7b7` | 写死 | 首页 | 名称 | [HomePage.tsx:82](../../apps/web/src/pages/HomePage.tsx#L82)、84 行 |
 | `HomePage.2c3e61bc` | 写死 | 数量没有加载出来 | 正文 | [HomePage.tsx:101](../../apps/web/src/pages/HomePage.tsx#L101) |
 | `HomePage.1cb92910` | 写死 | 入口可以照常使用。请检查网络后重试。 | 正文 | [HomePage.tsx:102](../../apps/web/src/pages/HomePage.tsx#L102) |
-| `HomePage.4ac4ccbc` | 写死 | 重试 | 按钮 | [HomePage.tsx:105](../../apps/web/src/pages/HomePage.tsx#L105)、171 行 |
+| `HomePage.4ac4ccbc` | 写死 | 重试 | 按钮 | [HomePage.tsx:105](../../apps/web/src/pages/HomePage.tsx#L105)、172 行 |
 | `HomePage.7ae0e9a2` | 写死 | 商品配置 | 标题 | [HomePage.tsx:120](../../apps/web/src/pages/HomePage.tsx#L120) |
 | `HomePage.65226616` | 写死 | 区域 | 标题 | [HomePage.tsx:122](../../apps/web/src/pages/HomePage.tsx#L122) |
 | `HomePage.cf58a908` | 写死 | 还没有区域，先建一个 | 文字 | [HomePage.tsx:122](../../apps/web/src/pages/HomePage.tsx#L122) |
@@ -67,23 +67,23 @@
 | `HomePage.978c182b` | 写死 | 价格规则 | 标题 | [HomePage.tsx:124](../../apps/web/src/pages/HomePage.tsx#L124) |
 | `HomePage.5c204b96` | 写死 | 入驻和评分 | 标题 | [HomePage.tsx:132](../../apps/web/src/pages/HomePage.tsx#L132) |
 | `HomePage.28efbe69` | 写死 | 企业资质 | 标题 | [HomePage.tsx:136](../../apps/web/src/pages/HomePage.tsx#L136) |
-| `HomePage.f2a5a557` | 写死 | 填企业信息、上传资质，交齐后提交审核 | 文字 | [HomePage.tsx:139](../../apps/web/src/pages/HomePage.tsx#L139) |
-| `HomePage.202e5ecb` | 写死 | 比价用的分 {…}（近 90 天完成 {completed\_orders} 单） | 文字 | [HomePage.tsx:142](../../apps/web/src/pages/HomePage.tsx#L142) |
-| `HomePage.9423b18f` | 写死 | 履约评分 | 标题 | [HomePage.tsx:142](../../apps/web/src/pages/HomePage.tsx#L142) |
-| `HomePage.fc82d748` | 写死 | 还没有评分：完成不足 20 单时按默认 4.50 参与比价 | 文字 | [HomePage.tsx:142](../../apps/web/src/pages/HomePage.tsx#L142) |
-| `HomePage.8dd66062` | 写死 | 工单和账单 | 标题 | [HomePage.tsx:150](../../apps/web/src/pages/HomePage.tsx#L150) |
-| `HomePage.01851cab` | 写死 | 工单 | 标题 | [HomePage.tsx:152](../../apps/web/src/pages/HomePage.tsx#L152) |
-| `HomePage.2e5d1ac1` | 写死 | {awaiting} 张工单等你们回复（24 小时内，超时视为认可） | 文字 | [HomePage.tsx:152](../../apps/web/src/pages/HomePage.tsx#L152) |
-| `HomePage.520783e9` | 写死 | 没有结论 | 名称 | [HomePage.tsx:152](../../apps/web/src/pages/HomePage.tsx#L152) |
-| `HomePage.c4b24455` | 写死 | 等你们回复 | 名称 | [HomePage.tsx:152](../../apps/web/src/pages/HomePage.tsx#L152) |
-| `HomePage.26890cbb` | 写死 | 待确认 | 名称 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
-| `HomePage.6c7d90c9` | 写死 | 账单 | 标题 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
-| `HomePage.bc16b6a1` | 写死 | 待付款 | 名称 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
-| `HomePage.f9dc6a94` | 写死 | {toConfirm} 张账单待你们确认 | 文字 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
-| `HomePage.8d1a4077` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [HomePage.tsx:157](../../apps/web/src/pages/HomePage.tsx#L157) |
-| `HomePage.9b0e5b6c` | 写死 | 这里暂时没有你可以使用的模块 | 标题 | [HomePage.tsx:157](../../apps/web/src/pages/HomePage.tsx#L157) |
-| `HomePage.8dbd4ef9` | 写死 | 加载失败 | 标题 | [HomePage.tsx:166](../../apps/web/src/pages/HomePage.tsx#L166) |
-| `HomePage.17b829cf` | 写死 | 请检查网络后重试。 | 说明 | [HomePage.tsx:167](../../apps/web/src/pages/HomePage.tsx#L167) |
+| `HomePage.f2a5a557` | 写死 | 填企业信息、上传资质，交齐后提交审核 | 文字 | [HomePage.tsx:140](../../apps/web/src/pages/HomePage.tsx#L140) |
+| `HomePage.202e5ecb` | 写死 | 比价用的分 {…}（近 90 天完成 {completed\_orders} 单） | 文字 | [HomePage.tsx:143](../../apps/web/src/pages/HomePage.tsx#L143) |
+| `HomePage.9423b18f` | 写死 | 履约评分 | 标题 | [HomePage.tsx:143](../../apps/web/src/pages/HomePage.tsx#L143) |
+| `HomePage.fc82d748` | 写死 | 还没有评分：完成不足 20 单时按默认 4.50 参与比价 | 文字 | [HomePage.tsx:143](../../apps/web/src/pages/HomePage.tsx#L143) |
+| `HomePage.8dd66062` | 写死 | 工单和账单 | 标题 | [HomePage.tsx:151](../../apps/web/src/pages/HomePage.tsx#L151) |
+| `HomePage.01851cab` | 写死 | 工单 | 标题 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
+| `HomePage.2e5d1ac1` | 写死 | {awaiting} 张工单等你们回复（24 小时内，超时视为认可） | 文字 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
+| `HomePage.520783e9` | 写死 | 没有结论 | 名称 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
+| `HomePage.c4b24455` | 写死 | 等你们回复 | 名称 | [HomePage.tsx:153](../../apps/web/src/pages/HomePage.tsx#L153) |
+| `HomePage.26890cbb` | 写死 | 待确认 | 名称 | [HomePage.tsx:154](../../apps/web/src/pages/HomePage.tsx#L154) |
+| `HomePage.6c7d90c9` | 写死 | 账单 | 标题 | [HomePage.tsx:154](../../apps/web/src/pages/HomePage.tsx#L154) |
+| `HomePage.bc16b6a1` | 写死 | 待付款 | 名称 | [HomePage.tsx:154](../../apps/web/src/pages/HomePage.tsx#L154) |
+| `HomePage.f9dc6a94` | 写死 | {toConfirm} 张账单待你们确认 | 文字 | [HomePage.tsx:154](../../apps/web/src/pages/HomePage.tsx#L154) |
+| `HomePage.8d1a4077` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [HomePage.tsx:158](../../apps/web/src/pages/HomePage.tsx#L158) |
+| `HomePage.9b0e5b6c` | 写死 | 这里暂时没有你可以使用的模块 | 标题 | [HomePage.tsx:158](../../apps/web/src/pages/HomePage.tsx#L158) |
+| `HomePage.8dbd4ef9` | 写死 | 加载失败 | 标题 | [HomePage.tsx:167](../../apps/web/src/pages/HomePage.tsx#L167) |
+| `HomePage.17b829cf` | 写死 | 请检查网络后重试。 | 说明 | [HomePage.tsx:168](../../apps/web/src/pages/HomePage.tsx#L168) |
 | `OrderTodos.a060b407` | 写死 | 标记 | 文字 | [OrderTodos.tsx:28](../../apps/web/src/pages/orders/OrderTodos.tsx#L28) |
 | `OrderTodos.ad565aa9` | 写死 | 订单待办（{total}） | 标题 | [OrderTodos.tsx:35](../../apps/web/src/pages/orders/OrderTodos.tsx#L35) |
 | `OrderTodos.653bf49a` | 写死 | 有 {change\_requests} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。 | 提示 | [OrderTodos.tsx:38](../../apps/web/src/pages/orders/OrderTodos.tsx#L38) |

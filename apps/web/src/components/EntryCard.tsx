@@ -5,7 +5,7 @@
 import { useId } from "react";
 import { Link } from "react-router";
 import { formatCount } from "../lib/master-display.ts";
-import { Icon } from "./Icon.tsx";
+import { Icon, type IconName } from "./Icon.tsx";
 
 export interface EntryCount {
   value: number;
@@ -22,17 +22,24 @@ export type EntryCounts = { status: "loading" } | { status: "failed" } | { statu
 
 export interface EntryCardProps {
   title: string;
+  /** 标题左边浅色底圆角块里的线性图标（M12-13），和侧栏同一个模块的图标一样 */
+  icon?: IconName;
   /** 没有对应页面的模块不给地址：标题是普通文字，不可点 */
   to?: string;
   counts: EntryCounts;
   reminders?: readonly EntryReminder[];
 }
 
-export function EntryCard({ title, to, counts, reminders = [] }: EntryCardProps) {
+export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCardProps) {
   const countsId = useId();
   return (
     <div className={to !== undefined ? "entry-card entry-card--link" : "entry-card"}>
       <div className="entry-card__title-row">
+        {icon !== undefined && (
+          <span className="entry-card__icon-tile">
+            <Icon name={icon} />
+          </span>
+        )}
         {to !== undefined ? (
           <>
             <Link className="entry-card__title" to={to} aria-describedby={countsId}>
