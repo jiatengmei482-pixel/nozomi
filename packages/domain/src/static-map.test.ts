@@ -57,9 +57,9 @@ test("缓存键：样式版本 + 主题 + 尺寸 + 倍率 + 路线缓存键；�
   assert.throws(() => staticMapCacheKey(route.key, { ...SIZE, width: 1000 }), RangeError);
 });
 
-test("底图：两套都是灰色调（底色、道路、水面的 R、G、B 相差不超过 0x20）；亮色路线是品牌色 #1B2A5C，暗色换成 #A9BBFF；去掉兴趣点和公交", () => {
-  assert.equal(STATIC_MAP_PALETTES.light.route, "1B2A5C");
-  assert.equal(STATIC_MAP_PALETTES.dark.route, "A9BBFF");
+test("底图：两套都是灰色调（底色、道路、水面的 R、G、B 相差不超过 0x20）；亮色路线是品牌色 #0B1A2C，暗色换成 #8DB8F2；去掉兴趣点和公交", () => {
+  assert.equal(STATIC_MAP_PALETTES.light.route, "0B1A2C");
+  assert.equal(STATIC_MAP_PALETTES.dark.route, "8DB8F2");
   for (const palette of Object.values(STATIC_MAP_PALETTES)) {
     for (const color of [palette.base, palette.road, palette.highway, palette.water, palette.labelStroke]) {
       const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(color.slice(i, i + 2), 16)) as [number, number, number];
@@ -84,11 +84,11 @@ test("请求参数：尺寸、倍率、PNG、中文地名、样式、品牌色�
   assert.equal(params.get("maptype"), "roadmap");
   assert.equal(params.get("language"), "zh-CN");
   assert.deepEqual(params.getAll("style"), staticMapStyles("light"));
-  assert.equal(params.get("path"), `color:0x1B2A5Cff|weight:5|enc:${GOOGLE_EXAMPLE}`);
-  assert.deepEqual(params.getAll("markers"), ["size:mid|color:0x1B2A5C|label:A|38.50000,-120.20000", "size:mid|color:0x1B2A5C|label:B|43.25200,-126.45300"]);
+  assert.equal(params.get("path"), `color:0x0B1A2Cff|weight:5|enc:${GOOGLE_EXAMPLE}`);
+  assert.deepEqual(params.getAll("markers"), ["size:mid|color:0x0B1A2C|label:A|38.50000,-120.20000", "size:mid|color:0x0B1A2C|label:B|43.25200,-126.45300"]);
   assert.ok(!params.has("key"));
   const dark = new URLSearchParams(staticMapQuery(GOOGLE_EXAMPLE, { ...SIZE, theme: "dark" }) ?? "");
-  assert.match(dark.get("path") ?? "", /^color:0xA9BBFFff\|/);
+  assert.match(dark.get("path") ?? "", /^color:0x8DB8F2ff\|/);
   assert.deepEqual(dark.getAll("style"), staticMapStyles("dark"));
 });
 

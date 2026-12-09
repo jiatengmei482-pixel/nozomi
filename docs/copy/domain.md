@@ -1179,19 +1179,19 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `static-map.ec1b3684` | 写死 | 谷歌地图的密钥没有配置：官网路线图用原来的地图显示 | 文字 | [static-map.ts:245](../../packages/domain/src/static-map.ts#L245) |
-| `static-map.46fe3ff0` | 写死 | 今天调用谷歌静态地图的次数已到每日上限（费用控制），明天 0 点（东京时间）恢复；需要放宽请调整 GOOGLE\_STATIC\_MAPS\_DAILY\_LIMIT | 文字 | [static-map.ts:246](../../packages/domain/src/static-map.ts#L246) |
-| `static-map.414d8853` | 写死 | 谷歌地图的密钥无效：请在运营后台核对或更换 | 提示 | [static-map.ts:247](../../packages/domain/src/static-map.ts#L247) |
-| `static-map.25ca0380` | 写死 | 谷歌云项目没有启用 Maps Static API：官网路线图用原来的地图显示，需要时请在谷歌云后台开通 | 文字 | [static-map.ts:248](../../packages/domain/src/static-map.ts#L248) |
-| `static-map.d4ad1983` | 写死 | 谷歌地图的密钥设了限制（如只允许某些网站或 API），不允许这台服务器调用 Maps Static API | 文字 | [static-map.ts:249](../../packages/domain/src/static-map.ts#L249) |
-| `static-map.4006ae3d` | 写死 | 谷歌云项目没有绑定付款方式 | 文字 | [static-map.ts:250](../../packages/domain/src/static-map.ts#L250) |
-| `static-map.d4ac4519` | 写死 | 谷歌拒绝了这次调用（权限不够） | 文字 | [static-map.ts:251](../../packages/domain/src/static-map.ts#L251) |
-| `static-map.68a15f90` | 写死 | 谷歌静态地图的用量超过了上限或被限流，稍后自动重试 | 文字 | [static-map.ts:252](../../packages/domain/src/static-map.ts#L252) |
-| `static-map.bb0a74dc` | 写死 | 谷歌静态地图在时限内没有应答 | 文字 | [static-map.ts:253](../../packages/domain/src/static-map.ts#L253) |
-| `static-map.083fdafa` | 写死 | 连不上谷歌静态地图（网络不通） | 文字 | [static-map.ts:254](../../packages/domain/src/static-map.ts#L254) |
-| `static-map.135d0778` | 写死 | 谷歌静态地图暂时出错 | 文字 | [static-map.ts:255](../../packages/domain/src/static-map.ts#L255) |
-| `static-map.083273a7` | 写死 | 谷歌静态地图的应答看不懂（不是图片或跳转到了别处） | 文字 | [static-map.ts:256](../../packages/domain/src/static-map.ts#L256) |
-| `static-map.ddb91995` | 写死 | 谷歌静态地图给的图太大，没有使用 | 文字 | [static-map.ts:257](../../packages/domain/src/static-map.ts#L257) |
+| `static-map.ec1b3684` | 写死 | 谷歌地图的密钥没有配置：官网路线图用原来的地图显示 | 文字 | [static-map.ts:246](../../packages/domain/src/static-map.ts#L246) |
+| `static-map.46fe3ff0` | 写死 | 今天调用谷歌静态地图的次数已到每日上限（费用控制），明天 0 点（东京时间）恢复；需要放宽请调整 GOOGLE\_STATIC\_MAPS\_DAILY\_LIMIT | 文字 | [static-map.ts:247](../../packages/domain/src/static-map.ts#L247) |
+| `static-map.414d8853` | 写死 | 谷歌地图的密钥无效：请在运营后台核对或更换 | 提示 | [static-map.ts:248](../../packages/domain/src/static-map.ts#L248) |
+| `static-map.25ca0380` | 写死 | 谷歌云项目没有启用 Maps Static API：官网路线图用原来的地图显示，需要时请在谷歌云后台开通 | 文字 | [static-map.ts:249](../../packages/domain/src/static-map.ts#L249) |
+| `static-map.d4ad1983` | 写死 | 谷歌地图的密钥设了限制（如只允许某些网站或 API），不允许这台服务器调用 Maps Static API | 文字 | [static-map.ts:250](../../packages/domain/src/static-map.ts#L250) |
+| `static-map.4006ae3d` | 写死 | 谷歌云项目没有绑定付款方式 | 文字 | [static-map.ts:251](../../packages/domain/src/static-map.ts#L251) |
+| `static-map.d4ac4519` | 写死 | 谷歌拒绝了这次调用（权限不够） | 文字 | [static-map.ts:252](../../packages/domain/src/static-map.ts#L252) |
+| `static-map.68a15f90` | 写死 | 谷歌静态地图的用量超过了上限或被限流，稍后自动重试 | 文字 | [static-map.ts:253](../../packages/domain/src/static-map.ts#L253) |
+| `static-map.bb0a74dc` | 写死 | 谷歌静态地图在时限内没有应答 | 文字 | [static-map.ts:254](../../packages/domain/src/static-map.ts#L254) |
+| `static-map.083fdafa` | 写死 | 连不上谷歌静态地图（网络不通） | 文字 | [static-map.ts:255](../../packages/domain/src/static-map.ts#L255) |
+| `static-map.135d0778` | 写死 | 谷歌静态地图暂时出错 | 文字 | [static-map.ts:256](../../packages/domain/src/static-map.ts#L256) |
+| `static-map.083273a7` | 写死 | 谷歌静态地图的应答看不懂（不是图片或跳转到了别处） | 文字 | [static-map.ts:257](../../packages/domain/src/static-map.ts#L257) |
+| `static-map.ddb91995` | 写死 | 谷歌静态地图给的图太大，没有使用 | 文字 | [static-map.ts:258](../../packages/domain/src/static-map.ts#L258) |
 
 ## 供应商名称和企业信息的维护（tenant-profile.ts）
 

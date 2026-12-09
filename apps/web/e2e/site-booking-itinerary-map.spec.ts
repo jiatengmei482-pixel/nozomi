@@ -43,7 +43,7 @@ async function paintedMap(page: Page, url: URL): Promise<Buffer> {
       const canvas = new OffscreenCanvas(width * scale, height * scale);
       const g = canvas.getContext("2d") as OffscreenCanvasRenderingContext2D;
       g.scale(scale, scale);
-      g.fillStyle = dark ? "#1E232C" : "#F4F5F7";
+      g.fillStyle = dark ? "#1E1E22" : "#F4F4F5";
       g.fillRect(0, 0, width, height);
       g.strokeStyle = dark ? "#2D3440" : "#FFFFFF";
       g.lineWidth = 6;
@@ -54,14 +54,14 @@ async function paintedMap(page: Page, url: URL): Promise<Buffer> {
         g.stroke();
       }
       const at = (i: number) => ({ x: 40 + ((width - 80) * i) / Math.max(1, count - 1), y: height / 2 + (i % 2 === 0 ? -30 : 30) });
-      g.strokeStyle = dark ? "#A9BBFF" : "#1B2A5C";
+      g.strokeStyle = dark ? "#8DB8F2" : "#0B1A2C";
       g.lineWidth = 4;
       g.beginPath();
       for (let i = 0; i < count; i++) (i === 0 ? g.moveTo : g.lineTo).call(g, at(i).x, at(i).y);
       g.stroke();
       for (let i = 0; i < count; i++) {
         const end = i === 0 || i === count - 1;
-        g.fillStyle = dark ? "#A9BBFF" : "#2A45B0";
+        g.fillStyle = dark ? "#8DB8F2" : "#1F5FA8";
         g.beginPath();
         g.arc(at(i).x, at(i).y, end ? 12 : 9, 0, Math.PI * 2);
         g.fill();

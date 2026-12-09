@@ -7,24 +7,12 @@
  * - 完成以后没有「下一步」，也没有提示。
  * 「已经付过款」的订单由用例用迁移账号写进本次运行的 schema（虚构数据，运行结束随 schema 删除）；先造远期订单、派好车再挪时间。
  */
-import { randomInt, randomUUID } from "node:crypto";
-import { type APIRequestContext, type Page, expect, test } from "@playwright/test";
-import { createPool } from "../../api/src/db/pool.ts";
-import { createProductByApi, createSupplier, createWorld, expectAccessible, post } from "./catalog.ts";
+import { type Page, expect, test } from "@playwright/test";
+import { expectAccessible } from "./catalog.ts";
+import { dispatchedOrder, owner } from "./order-seed.ts";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-
-async function owner<T>(run: (client: ReturnType<typeof createPool>) => Promise<T>): Promise<T> {
-  const url = process.env["E2E_DATABASE_OWNER_URL"];
-  if (!url) throw new Error("global-setup 没有准备好数据库连接");
-  const client = createPool(url, { max: 1 });
-  try {
-    return await run(client);
-  } finally {
-    await client.end();
-  }
-}
 
 /** 东京当地时间 `YYYY-MM-DD HH:mm`，带秒的进到下一分钟。 */
 const tokyo = (ms: number): string => new Date(Math.ceil(ms / MINUTE) * MINUTE + 9 * HOUR).toISOString().slice(0, 16).replace("T", " ");
@@ -40,40 +28,6 @@ async function moveService(orderId: string, at: number): Promise<void> {
 
 const statusOf = (orderId: string): Promise<string | undefined> => owner(async (db) => (await db.query<{ status: string }>("select status from orders where id = $1", [orderId])).rows[0]?.status);
 const driverEvents = (orderId: string): Promise<number> => owner(async (db) => (await db.query("select 1 from order_events where order_id = $1 and actor = 'driver'", [orderId])).rowCount ?? 0);
-
-/** 远期（`serviceAt`）的已付款接机单，经真实接口派车，返回司机链接。 */
-async function dispatchedOrder(request: APIRequestContext, serviceAt: number): Promise<{ orderId: string; path: string }> {
-  const world = await createWorld(request);
-  const supplier = await createSupplier(request, world);
-  const product = await createProductByApi(request, supplier, world, "airport_transfer");
-  const local = new Date(serviceAt + 9 * HOUR).toISOString().slice(0, 16);
-  const alphabet = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-  const orderNo = `NZ${new Date().toISOString().slice(0, 10).replaceAll("-", "")}${Array.from({ length: 8 }, () => alphabet[randomInt(alphabet.length)]).join("")}`;
-  const orderId = await owner(async (db) => {
-    const inserted = await db.query<{ id: string }>(
-      `insert into orders (tenant_id, order_no, status, category, city_id, place_id, direction, product_id, product_version, vehicle_group_id, service_at, service_local, timezone, service_date,
-                           urgent, passengers, luggage, dropoff, addons, flight_no, passenger, settlement_minor, settlement_currency, settlement, free_wait_minutes, inventory_held,
-                           payment_due_at, confirmed_at, dispatch_due_at, created_at, updated_at)
-       values ($1, $2, 'confirmed', 'airport_transfer', $3, $4, 'pickup', $5, 1, $6, $7, $8, 'Asia/Tokyo', $9, false, 2, 1, $10::jsonb, '[]'::jsonb, 'NH211', $11::jsonb, 20000, 'JPY', $12::jsonb, 90, false,
-               now() + interval '30 minutes', now(), $7::timestamptz - interval '24 hours', now(), now()) returning id`,
-      [
-        supplier.tenant.tenantId, orderNo, world.city.id, world.airport.id, product.id, world.group.id, new Date(serviceAt), local, local.slice(0, 10),
-        JSON.stringify({ lng: 139.76, lat: 35.68, address: "东京站八重洲口" }),
-        JSON.stringify({ name: "王小明", phone: "+819012345678", email: "guest@e2e.example.com" }),
-        JSON.stringify({ currency: "JPY", roundingUnit: 1, totalMinor: 20000, baseMinor: 20000, adjustMinor: 0, urgentMinor: 0, nightMinor: 0, addonsMinor: 0, driverLanguageMinor: 0 }),
-      ],
-    );
-    return inserted.rows[0]?.id as string;
-  });
-  const headers = supplier.headers;
-  const create = async <T>(path: string, data: unknown): Promise<T> => post<T>(request, { ...headers, "idempotency-key": randomUUID() }, path, data, path);
-  const driver = await create<{ id: string }>("/tenant/v1/drivers", { name: "佐藤一郎", phone: `+8190${randomInt(10_000_000, 99_999_999)}`, languages: ["ja", "zh"], license_expires_on: "2035-01-01", driving_years: 12, gold: false });
-  const vehicle = await create<{ id: string }>("/tenant/v1/vehicles", { plate: `品川 300 あ ${randomInt(1000, 9999)}`, vehicle_group_id: world.group.id, model: "丰田埃尔法", color: "黑", seats: 7, mileage_km: 30000, plate_type: "business", insurance_expires_on: "2035-01-01", inspection_expires_on: "2035-01-01" });
-  const version = (await (await request.get(`/tenant/v1/orders/${orderId}`, { headers })).json()).order.version as number;
-  const assigned = await request.post(`/tenant/v1/orders/${orderId}/assign`, { headers: { ...headers, "if-match": `"${version}"` }, data: { driver_id: driver.id, vehicle_id: vehicle.id } });
-  expect(assigned.ok(), await assigned.text()).toBe(true);
-  return { orderId, path: ((await assigned.json()) as { driver_link: { path: string } }).driver_link.path };
-}
 
 async function noHorizontalOverflow(page: Page, what: string): Promise<void> {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

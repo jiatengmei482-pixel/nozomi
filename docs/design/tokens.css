@@ -147,7 +147,6 @@
   /* 控件尺寸（按钮、输入框、选择器共用；触屏下的取值见文件末尾） */
   --control-height-sm: 28px;
   --control-height-md: 36px;
-  --control-height-md-site: 32px;
   --control-height-lg: 40px;
   --control-font-size: var(--font-size-md);
   --table-row-height: 44px;
@@ -477,7 +476,6 @@
   :root {
     --control-height-sm: 36px;
     --control-height-md: 44px;
-    --control-height-md-site: 44px;
     --control-height-lg: 48px;
     --control-font-size: var(--font-size-lg);
     --table-row-height: 48px;
