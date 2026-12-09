@@ -209,3 +209,39 @@ test("新预订页右侧栏「经停点」的列表不另缩进，和其他项�
   assert.doesNotMatch(body, /padding-(left|inline-start)|margin-(left|inline-start)|text-indent/);
   for (const value of declarations(body, /^(gap|padding|margin)$/)) assert.match(value, /^(0|var\(--space-[0-9-]+\))$/, `经停点列表的 ${value} 不是令牌`);
 });
+
+test("monospace 字体只给订单号、编码、链接、密钥、原始数据；数字、金额、数量、评分用系统字体加 tabular-nums（M12-20）", () => {
+  const allowed = new Set([
+    ".paste__text",
+    ".mono",
+    ".field__static--mono",
+    ".combobox__option-detail",
+    ".dialog__subtitle",
+    ".pending__code",
+    ".link-dialog__link",
+    ".audit-raw",
+    ".audit-value__block",
+    ".secret-box",
+    ".mfa-secret__value, .recovery-codes code",
+    ".route-code",
+    ".code-block",
+    ".product-code",
+    ".import-table__row",
+    ".import-table__cell",
+    ".site-share__url",
+  ]);
+  const found = sheets.flatMap(({ name, css }) =>
+    [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter((match) => (match[2] ?? "").includes("--font-family-mono"))
+      .map((match) => ({ name, selector: (match[1] ?? "").trim().replace(/\s+/g, " ") })),
+  );
+  assert.deepEqual(
+    found.filter(({ selector }) => !allowed.has(selector)),
+    [],
+  );
+  for (const selector of [".entry-card__count dd", ".home-todo__count", ".score-summary .score-summary__value", ".input--mono", ".calendar__price", ".fx-mono"]) {
+    const rule = sheets.flatMap(({ css }) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]).find((match) => (match[1] ?? "").trim().replace(/\s+/g, " ") === selector);
+    assert.ok(rule, `${selector} 的规则还在`);
+    assert.match(rule[2] ?? "", /font-variant-numeric:\s*tabular-nums/, `${selector} 用 tabular-nums`);
+  }
+});

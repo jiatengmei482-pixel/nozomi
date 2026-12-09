@@ -189,9 +189,12 @@
   overflow-wrap: anywhere;
 }
 
-.field__static--mono,
-.input--mono {
+.field__static--mono {
   font-family: var(--font-family-mono);
+}
+
+.input--mono {
+  font-variant-numeric: tabular-nums;
 }
 
 .field__hint--info {
@@ -857,7 +860,6 @@
 
 .table tbody th:first-child {
   background: var(--color-bg-surface);
-  font-family: var(--font-family-mono);
 }
 
 @media (min-width: 480px) {
@@ -1377,7 +1379,6 @@ a.entry-card__title:focus-visible {
 .entry-card__count dd {
   order: -1;
   color: var(--color-text-primary);
-  font-family: var(--font-family-mono);
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
 }
@@ -1436,7 +1437,7 @@ a.entry-card__title:focus-visible {
 
 .entry-card__missing {
   color: var(--color-text-tertiary);
-  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--font-size-4xl);
   line-height: var(--line-height-tight);
 }
@@ -1544,7 +1545,6 @@ a.entry-card__title:focus-visible {
   border-radius: var(--radius-full);
   background: var(--color-bg-subtle);
   color: var(--color-text-secondary);
-  font-family: var(--font-family-mono);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   text-align: center;

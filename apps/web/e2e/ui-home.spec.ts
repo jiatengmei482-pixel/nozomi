@@ -1,7 +1,7 @@
 /**
  * 端到端（M12-13）：两个后台的首页数字卡片，真实浏览器 → 前端 → 真实 API → 真实 PostgreSQL，不 mock 接口。
  * - 每张卡片标题左边一个浅色底圆角图标块，图标和侧栏同一模块的一样；
- * - 数字用等宽字体；提醒是药丸形；
+ * - 数字用系统字体加等宽数字（tabular-nums），不用 monospace 字体（M12-20）；提醒是药丸形；
  * - （跟进）第一个数字 30px 单独一行、说明在下面，其余数字 14px 小字在底部；同一行卡片等高；
  *   运营后台桌面 ≥ 1280 时右边 1/3 是待办列（名称 + 药丸数量，0 灰色），更窄时不显示；
  * - 设置了 E2E_SCREENSHOT_DIR 时存下截图（「逛一圈」那条在改前的版本上也能跑，PR 描述里的改前 / 改后用这里的图）。
@@ -48,14 +48,14 @@ async function tour(page: Page, name: string): Promise<void> {
 }
 
 /** 每张卡片：标题、图标块里图标的形状（和侧栏同名菜单项的图标逐笔比对）、第一个数字的字体。 */
-async function cards(page: Page): Promise<{ title: string; tile: string | null; menu: string | null; font: string | null }[]> {
+async function cards(page: Page): Promise<{ title: string; tile: string | null; menu: string | null; font: { family: string; numeric: string } | null }[]> {
   return page.locator("main .entry-card").evaluateAll((nodes) =>
     nodes.map((node) => {
       const title = node.querySelector(".entry-card__title")?.textContent ?? "";
       const tile = node.querySelector(".entry-card__icon-tile svg")?.innerHTML ?? null;
       const menuItem = [...document.querySelectorAll(".sidebar--pinned .nav-item")].find((item) => item.textContent === title);
       const number = node.querySelector(".entry-card__count--primary dd") ?? node.querySelector(".entry-card__count dd");
-      return { title, tile, menu: menuItem?.querySelector("svg")?.innerHTML ?? null, font: number ? getComputedStyle(number).fontFamily : null };
+      return { title, tile, menu: menuItem?.querySelector("svg")?.innerHTML ?? null, font: number ? { family: getComputedStyle(number).fontFamily, numeric: getComputedStyle(number).fontVariantNumeric } : null };
     }),
   );
 }
@@ -75,16 +75,20 @@ test.describe("首页数字卡片", () => {
     await tour(page, "tenant-home");
   });
 
-  test("运营后台首页：每张卡片都有图标块，图标和侧栏同一模块一样；数字用等宽字体", async ({ page }) => {
+  test("运营后台首页：每张卡片都有图标块，图标和侧栏同一模块一样；数字用系统字体加等宽数字", async ({ page }) => {
     const admin = adminCredentials();
     await loginAs(page, "platform", admin.email, admin.password);
     await settled(page);
+    // 各分区的卡片随各自的数量接口陆续出来，骨架屏没了不等于卡片都到齐了
+    await expect.poll(() => page.locator("main .entry-card").count()).toBeGreaterThanOrEqual(10);
     const all = await cards(page);
-    expect(all.length).toBeGreaterThanOrEqual(10);
     for (const card of all) {
       expect(card.tile, `${card.title} 的图标块`).not.toBeNull();
       if (card.menu !== null) expect(card.tile, `${card.title} 和侧栏同一个图标`).toBe(card.menu);
-      if (card.font !== null) expect(card.font, `${card.title} 的数字`).toMatch(/mono/i);
+      if (card.font !== null) {
+        expect(card.font.family, `${card.title} 的数字不用 monospace 字体`).not.toMatch(/mono/i);
+        expect(card.font.numeric, `${card.title} 的数字等宽对齐`).toContain("tabular-nums");
+      }
     }
     const tile = page.locator("main .entry-card__icon-tile").first();
     const look = await tile.evaluate((node) => ({ width: node.getBoundingClientRect().width, radius: getComputedStyle(node).borderTopLeftRadius }));

@@ -181,7 +181,7 @@
 - `<html lang="zh-Hans">`，全局 `font-family: var(--font-family-sans)`。
 - 全局加一条 `:lang(ja) { font-family: var(--font-family-sans-ja); }`。中日文共用一批汉字编码，但字形不同；不标语言，日文会被显示成中文字形。
 - 中文界面里出现的日文内容（日文地址、日文商品标题、司机姓名等）在所在元素上加 `lang="ja"`；界面整体切到日文时改 `<html lang="ja">`。
-- 数字列、金额、时间加 `font-variant-numeric: tabular-nums`，让数字等宽对齐。
+- 数字列、金额、时间加 `font-variant-numeric: tabular-nums`，让数字等宽对齐。数字、金额、数量、汇率、评分（包括首页和履约评分的大数字）用系统字体加 `tabular-nums`，**不用** `font-family-mono`（M12-20）；`font-family-mono` 只给订单号、编码、验证码、链接、密钥、原始数据这类要逐字核对的内容。表格第一列（行头）本身不设字体，是编号、编码的那一列在格子里自己加 `.mono`。
 - 不用斜体（中文没有真斜体）；强调用 `font-weight-bold`。
 
 ## 3. 字号、行高、字重
