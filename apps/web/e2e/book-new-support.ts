@@ -73,8 +73,8 @@ export async function createAirport(request: APIRequestContext, world: World): P
   throw new Error("没有建出机场");
 }
 
-/** 上架接送机商品；`seat` 给了时商品提供这项附加服务（每件 1,000 日元）。 */
-export async function publishTransfer(request: APIRequestContext, supplier: Supplier, world: World, seat: Ref | null = null): Promise<void> {
+/** 上架接送机商品；`seat` 给了时商品提供这项附加服务（每件 1,000 日元）。返回商品编号。 */
+export async function publishTransfer(request: APIRequestContext, supplier: Supplier, world: World, seat: Ref | null = null): Promise<string> {
   const product = await createProductByApi(request, supplier, world, "airport_transfer");
   const rules = await request.put(`/tenant/v1/products/${product.id}/service-rules`, { headers: { ...supplier.headers, "if-match": `"${product.version}"` }, data: { ...RULES, addons: seat === null ? [] : [{ addon_id: seat.id, enabled: true, unit_price: 1000, first_free: false }] } });
   expect(rules.status(), await rules.text()).toBe(200);
@@ -89,6 +89,7 @@ export async function publishTransfer(request: APIRequestContext, supplier: Supp
   expect(price.status(), await price.text()).toBe(200);
   const published = await request.post(`/tenant/v1/products/${product.id}/publish`, { headers: supplier.headers });
   expect(published.status(), await published.text()).toBe(200);
+  return product.id;
 }
 
 /**

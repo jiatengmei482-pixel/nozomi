@@ -2255,11 +2255,19 @@
   display: none;
 }
 
+/* 桌面：和「价格规则」页签的筛选一样，说明在左、控件在右排一行（M12-16） */
 @media (min-width: 768px) {
   .calendar-filters {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .calendar-filters__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .calendar-filters__item > .input {
