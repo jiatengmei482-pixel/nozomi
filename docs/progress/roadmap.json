@@ -2550,13 +2550,13 @@
           "id": "M12-20",
           "title": "数字和金额不用 monospace 字体：首页和履约评分的大数字等改用系统字体 + tabular-nums，订单号、编码照旧",
           "role": "frontend",
-          "status": "doing",
+          "status": "review",
           "acceptance": [
             "首页（两个后台）卡片数字、待办数量、履约评分大数字、价格日历、调价试算、导入计数、汇率、数字输入框都用系统字体加 tabular-nums，不用 monospace 字体",
             "订单号、账单号、工单号、编码、验证码、链接、密钥、原始数据照旧用 monospace 字体；表格第一列本身不再设 monospace，编号、编码列在格子里自己加",
             "样式测试列出允许用 monospace 的选择器，新加的规则不在名单里就失败；改前 / 改后首页截图贴在 PR 描述"
           ],
-          "evidence": "",
+          "evidence": "PR #441；样式测试 12 个通过（新增 monospace 选择器名单）；首页和履约评分端到端 5 个通过（改前版本上字体断言失败）；改前 / 改后截图在 PR 描述",
           "updated": "2026-12-09"
         }
       ]
