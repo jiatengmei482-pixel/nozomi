@@ -2524,12 +2524,12 @@
           "id": "M12-18",
           "title": "全站 UI 美化 ⑧：嵌入预订组件和嵌入页（外观自动不变）、所有邮件的外框（中性 + 海军蓝页眉、MoveGlobal 标识）",
           "role": "frontend",
-          "status": "doing",
+          "status": "review",
           "acceptance": [
             "只改样式和布局：功能、文案（pnpm copy:export --check 无变化）、接口不变；改前 / 改后截图（桌面 1440、手机 390，后台加暖橙）贴在 PR 描述",
             "嵌入组件跟宿主的「外观自动」照旧"
           ],
-          "evidence": "",
+          "evidence": "PR #444（https://github.com/jiatengmei482-pixel/nozomi/pull/444）；新增端到端 e2e/ui-embed.spec.ts 2 条（组件三语言、卡片手机、嵌入预订页、邮件亮暗截图；外观自动、横条日期主色、320 宽不横向滚动），邮件单元测试 +1 条（圆角按令牌核对，共 11 条）",
           "updated": "2026-12-09"
         },
         {
