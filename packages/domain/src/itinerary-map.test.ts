@@ -86,7 +86,7 @@ test("标记：1–9 用谷歌内置的单字符 label，颜色同 --color-text-
   assert.equal(markers[0], `color:0x${ITINERARY_MARKER_COLORS.light}|label:1|35.68960,139.70060`);
   assert.equal(markers[1], `size:mid|color:0x${ITINERARY_MARKER_COLORS.light}|label:2|35.67960,139.68060`);
   assert.equal(markers[4], `color:0x${ITINERARY_MARKER_COLORS.light}|label:5|35.64960,139.62060`);
-  assert.deepEqual(ITINERARY_MARKER_COLORS, { light: "2A45B0", dark: "A9BBFF" }, "和 --color-text-link 的亮暗值一致");
+  assert.deepEqual(ITINERARY_MARKER_COLORS, { light: "1F5FA8", dark: "8DB8F2" }, "和 --color-text-link 的亮暗值一致");
   const dark = itineraryMarkers(line(3), "dark", SITE);
   assert.match(dark[0] as string, new RegExp(`^color:0x${ITINERARY_MARKER_COLORS.dark}\\|label:1\\|`));
   assert.match(dark[1] as string, new RegExp(`^size:mid\\|color:0x${ITINERARY_MARKER_COLORS.dark}\\|label:2\\|`));

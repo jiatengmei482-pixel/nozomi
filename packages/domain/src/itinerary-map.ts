@@ -91,11 +91,12 @@ export function itineraryPointsKey(points: readonly LatLng[]): ItineraryPointsKe
 }
 
 /**
- * 编号标记的颜色（不带 #）：和页面行程列表的编号同一个令牌 `--color-text-link`（亮色 #2A45B0、暗色 #A9BBFF），两边亮暗都对得上
+ * 编号标记的颜色（不带 #）：和页面行程列表的编号同一个令牌 `--color-text-link`（亮色 #1F5FA8、暗色 #8DB8F2，M12-17 跟着 ADR 0119 改），两边亮暗都对得上
  * （M9P-20 审查：暗色时列表和标记深浅不能反过来）。上车、下车是谷歌默认大小的标记（列表里是实心圆），经停是中号标记（列表里是空心圆）：
- * 除了颜色还有大小 / 填充的区别，旁边列表有文字。亮色 #2A45B0 在灰底 #F4F5F7 上、暗色 #A9BBFF 在 #1E232C 上都清楚；标记里的数字由谷歌画。
+ * 除了颜色还有大小 / 填充的区别，旁边列表有文字。亮色 #1F5FA8 在灰底 #F4F4F5 上、暗色 #8DB8F2 在 #1E1E22 上都清楚；标记里的数字由谷歌画。
+ * 10–12 号和「1·N」合并标记是本站的 PNG 图标（海军蓝底白字，scripts/map-markers-merged.py），亮暗共用一套。
  */
-export const ITINERARY_MARKER_COLORS: Readonly<Record<StaticMapTheme, string>> = { light: "2A45B0", dark: "A9BBFF" };
+export const ITINERARY_MARKER_COLORS: Readonly<Record<StaticMapTheme, string>> = { light: "1F5FA8", dark: "8DB8F2" };
 
 /** 第 `number` 号点的自定义图标网址（10–12）：`<官网地址>/map-markers/10.png`。 */
 export function markerIconUrl(siteBaseUrl: string, number: number): string {

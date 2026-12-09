@@ -14,8 +14,6 @@
   min-height: 100dvh;
   /* 官网的正文和控件文字一律 16px（01-tokens.md 第 3 节「官网的正文」；pages/site-booking.md 第 2 节） */
   --control-font-size: var(--font-size-lg);
-  /* 后台的控件默认高度 M12-12 改成了 36px；官网在 M12-17 统一改样式之前保持原来的 32px（触屏照样 44px） */
-  --control-height-md: var(--control-height-md-site);
   font-size: var(--font-size-lg);
 }
 
@@ -66,10 +64,10 @@
   grid-area: brand;
   justify-self: start;
   min-width: 0;
-  margin: var(--space-3) var(--space-4);
+  margin: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   color: var(--color-on-brand);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   line-height: var(--line-height-tight);
   text-decoration: none;
 }
@@ -83,20 +81,39 @@
   vertical-align: middle;
 }
 
+/*
+ * 「用车」（服务名）：手机上在标志下面单独一行、字小一号、不带竖线（M12-17）——并排时英文「Rides」放不下，会连着竖线一起掉到第二行行首；
+ * 固定两行，三种语言一样，色带高度和并排时差不多。480px 起和标志并排，中间一条竖线
+ */
 .site__brand-service {
-  margin-left: var(--space-1);
-  padding-left: var(--space-2);
-  border-left: var(--border-width) solid var(--color-on-brand-muted);
+  display: block;
+  margin-top: var(--space-0-5);
   color: var(--color-on-brand-muted);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  vertical-align: middle;
+}
+
+@media (min-width: 480px) {
+  .site__brand {
+    margin-block: var(--space-3);
+    font-size: var(--font-size-lg);
+  }
+
+  .site__brand-service {
+    display: inline;
+    margin: 0 0 0 var(--space-1);
+    padding-left: var(--space-2);
+    border-left: var(--border-width) solid var(--color-on-brand-muted);
+    font-size: var(--font-size-lg);
+    vertical-align: middle;
+  }
 }
 
 /* 主题切换垫 bg-surface 的小底板（同登录页）：内边距 = 聚焦环宽度 + 偏移，聚焦环整圈落在底板里 */
 .site__theme {
   grid-area: theme;
   display: flex;
-  margin: var(--space-2) var(--space-4);
+  margin: var(--space-1) var(--space-4);
   padding: var(--space-1);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
@@ -131,12 +148,16 @@
   }
 }
 
+/*
+ * 两个入口做成页签（M12-17，同后台的 .tab）：没选中是次要文字色、不带下划线，悬停变正文色；
+ * 当前页正文色、中粗，底下一条 2px 的指示条压在入口栏的底线上（F11：不只靠颜色区分）
+ */
 .site__nav {
   grid-area: nav;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-6);
-  padding: var(--space-1) var(--space-4);
+  padding: 0 var(--space-4);
   border-bottom: var(--border-width) solid var(--color-border-default);
   background: var(--color-bg-surface);
 }
@@ -144,17 +165,30 @@
 .site__nav-link {
   display: inline-flex;
   align-items: center;
-  min-height: var(--control-height-md);
-  color: var(--color-text-link);
+  min-height: var(--control-height-lg);
+  margin-bottom: calc(var(--border-width) * -1);
+  border-bottom: var(--focus-ring-width) solid transparent;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-fast);
 }
 
-/* 当前页的入口（F11）：正文色、加粗、粗下划线，不只靠颜色区分 */
+@media (hover: hover) {
+  .site__nav-link:hover:not([aria-current]) {
+    color: var(--color-text-primary);
+  }
+}
+
+.site__nav-link:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
 .site__nav-link[aria-current] {
+  border-bottom-color: var(--color-text-primary);
   color: var(--color-text-primary);
-  font-weight: var(--font-weight-bold);
-  text-decoration: underline;
-  text-decoration-thickness: var(--focus-ring-width);
-  text-underline-offset: var(--space-1);
+  font-weight: var(--font-weight-medium);
 }
 
 .site__main {
@@ -237,6 +271,11 @@
   z-index: var(--z-sticky);
   padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom));
   background: var(--color-bg-page);
+}
+
+/* 订单页各块里直接放的按钮（如「修改订单」）按内容宽，和「取消订单」等一样；要整行的按钮自己带 button--block（M12-17） */
+.site-section > .button:not(.button--block) {
+  align-self: flex-start;
 }
 
 .site-section .site-actions {

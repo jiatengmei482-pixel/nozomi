@@ -214,3 +214,16 @@ test("contrast-check.mjs 真的会拦：把颜色改到对比度不够、让两�
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("谷歌静态地图的底图、路线和编号标记颜色取自中性色令牌（M12-17）：令牌改了，这里不能还是旧值", async () => {
+  const { ITINERARY_MARKER_COLORS, STATIC_MAP_PALETTES } = await import("@nozomi/domain");
+  const hex = (tokens: Map<string, string>, name: string): string => (tokens.get(name) ?? "").replace("#", "").toUpperCase();
+  for (const [theme, tokens] of [["light", light], ["dark", darkSystem]] as const) {
+    const palette = STATIC_MAP_PALETTES[theme];
+    assert.equal(palette.base, hex(tokens, "--color-bg-subtle"), `${theme} 底色`);
+    assert.equal(palette.highway, hex(tokens, theme === "light" ? "--color-border-default" : "--color-neutral-border"), `${theme} 主干道`);
+    assert.equal(palette.label, hex(tokens, "--color-text-tertiary"), `${theme} 地名文字`);
+    assert.equal(palette.route, hex(tokens, theme === "light" ? "--color-brand" : "--color-text-link"), `${theme} 路线`);
+    assert.equal(ITINERARY_MARKER_COLORS[theme], hex(tokens, "--color-text-link"), `${theme} 编号标记`);
+  }
+});

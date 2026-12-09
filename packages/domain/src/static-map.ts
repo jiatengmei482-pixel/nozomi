@@ -23,7 +23,7 @@ export const STATIC_MAP_RULES = {
   minHeight: 150,
   maxHeight: 640,
   /** 底图样式的版本：改了下面的颜色或样式就加一，旧样式的缓存自然不再命中 */
-  styleVersion: 1,
+  styleVersion: 2,
   /** 一张图在库里保留多久：1 天（和浏览器缓存 `max-age=86400` 一样长） */
   cacheTtlMs: DAY_MS,
   /** 浏览器缓存多久（秒）：`Cache-Control: private, max-age=86400` */
@@ -54,14 +54,15 @@ export interface StaticMapPalette {
 }
 
 /**
- * 两套灰色调底图（ADR 0072）：
- * - 亮色：底色 `--color-bg-page` #F4F5F7，道路白色，主干道和水面用边框灰，文字 `--color-text-tertiary`；路线是品牌色 `--color-brand` #1B2A5C。
- * - 暗色：底色 `--color-bg-subtle` #1E232C，道路 `--color-border-default`、主干道 `--color-neutral-border`，水面 `--color-bg-page`；
- *   暗色的品牌色 #141C3D 在深灰上几乎看不见，路线换成同一色系的 #A9BBFF（暗色的 `--color-text-link` / `--color-border-focus`，在 #1E232C 上对比度约 8.4:1）。
+ * 两套灰色调底图（ADR 0072；M12-17 跟着 ADR 0119 的中性色令牌改）：
+ * - 亮色：底色 `--color-bg-subtle` #F4F4F5，道路白色，主干道和水面用边框灰 `--color-border-default` #E4E4E7，文字 `--color-text-tertiary` #686870；
+ *   路线是品牌色 `--color-brand` 海军蓝 #0B1A2C。
+ * - 暗色：底色 `--color-bg-subtle` #1E1E22，道路 `--color-border-default` #2A2A2F、主干道 `--color-neutral-border` #3F3F46，水面 `--color-bg-page` #09090B，
+ *   文字 `--color-text-tertiary` #8E8E98、描边 `--color-bg-surface` #141416；海军蓝在深灰上看不见，路线用暗色的 `--color-text-link` #8DB8F2（在 #1E1E22 上对比度约 8.6:1）。
  */
 export const STATIC_MAP_PALETTES: Readonly<Record<StaticMapTheme, StaticMapPalette>> = {
-  light: { route: "1B2A5C", base: "F4F5F7", road: "FFFFFF", highway: "D6DAE1", water: "D6DAE1", label: "5C6574", labelStroke: "FFFFFF" },
-  dark: { route: "A9BBFF", base: "1E232C", road: "2D3440", highway: "3A4250", water: "0F1217", label: "929BAA", labelStroke: "171B22" },
+  light: { route: "0B1A2C", base: "F4F4F5", road: "FFFFFF", highway: "E4E4E7", water: "E4E4E7", label: "686870", labelStroke: "FFFFFF" },
+  dark: { route: "8DB8F2", base: "1E1E22", road: "2A2A2F", highway: "3F3F46", water: "09090B", label: "8E8E98", labelStroke: "141416" },
 };
 
 /** 谷歌静态地图的 `style` 参数：灰色调、去掉兴趣点和公交图标，只留道路、水面和地名。 */
@@ -108,7 +109,7 @@ export function isStaticMapSize(size: StaticMapSize): boolean {
 
 /**
  * 图的缓存键：样式版本 + 主题 + 尺寸 + 倍率 + 路线缓存键（domain 的 `routeCacheKey`，起终点取整到 3 位小数）。
- * 例：`s1:light:320x200@2|v1:35.681,139.767>35.659,139.745`。
+ * 例：`s2:light:320x200@2|v1:35.681,139.767>35.659,139.745`。
  */
 export function staticMapCacheKey(routeKey: string, size: StaticMapSize): string {
   if (!isStaticMapSize(size)) throw new RangeError("静态地图的尺寸或倍率不在范围里");

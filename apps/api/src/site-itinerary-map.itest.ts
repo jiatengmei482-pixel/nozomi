@@ -168,14 +168,14 @@ test("出图：一次 computeRoutes 带中间点取折线，再调静态地图�
   assert.equal(params.get("size"), "320x200");
   assert.equal(params.get("scale"), "2");
   const rounded = points.map((p) => ({ lat: Number(p.lat.toFixed(3)), lng: Number(p.lng.toFixed(3)) }));
-  assert.equal(params.get("path"), `color:0x1B2A5Cff|weight:5|enc:${encode(rounded)}`);
+  assert.equal(params.get("path"), `color:0x0B1A2Cff|weight:5|enc:${encode(rounded)}`);
   const fmt = (p: LatLng): string => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`;
   assert.deepEqual(params.getAll("markers"), [
-    `color:0x2A45B0|label:1|${fmt(rounded[0] as LatLng)}`,
-    `size:mid|color:0x2A45B0|label:2|${fmt(rounded[1] as LatLng)}`,
-    `size:mid|color:0x2A45B0|label:3|${fmt(rounded[2] as LatLng)}`,
-    `size:mid|color:0x2A45B0|label:4|${fmt(rounded[3] as LatLng)}`,
-    `color:0x2A45B0|label:5|${fmt(rounded[4] as LatLng)}`,
+    `color:0x1F5FA8|label:1|${fmt(rounded[0] as LatLng)}`,
+    `size:mid|color:0x1F5FA8|label:2|${fmt(rounded[1] as LatLng)}`,
+    `size:mid|color:0x1F5FA8|label:3|${fmt(rounded[2] as LatLng)}`,
+    `size:mid|color:0x1F5FA8|label:4|${fmt(rounded[3] as LatLng)}`,
+    `color:0x1F5FA8|label:5|${fmt(rounded[4] as LatLng)}`,
   ]);
   assert.equal(params.get("key"), KEY, "密钥只在发给谷歌的网址里");
   assert.equal(await usage("static_map_api_usage"), staticBefore + 1, "计入静态地图的每日上限");
@@ -190,8 +190,8 @@ test("10 个经停（12 个点）：1–9 用 label，10–12 用官网 /map-mar
   const markers = mapParams().getAll("markers");
   assert.equal(markers.length, 12);
   for (let n = 1; n <= 9; n++) assert.match(markers[n - 1] as string, new RegExp(`\\|label:${n}\\|`));
-  assert.match(markers[0] as string, /^color:0xA9BBFF\|label:1\|/);
-  assert.match(markers[1] as string, /^size:mid\|color:0xA9BBFF\|label:2\|/);
+  assert.match(markers[0] as string, /^color:0x8DB8F2\|label:1\|/);
+  assert.match(markers[1] as string, /^size:mid\|color:0x8DB8F2\|label:2\|/);
   for (const n of [10, 11, 12]) assert.match(markers[n - 1] as string, new RegExp(`^anchor:center\\|icon:${SITE_URL}/map-markers/${n}\\.png\\|`));
   assert.equal(new Set(markers.flatMap((marker) => /icon:([^|]+)/.exec(marker)?.[1] ?? [])).size, 3);
 });
@@ -229,7 +229,7 @@ test("只有整条折线（没给逐段的）时照样画；取不到路线、�
   const whole = nextTrip(3);
   routes.respond({ body: { routes: [{ polyline: { encodedPolyline: encode(whole) } }] } });
   assert.equal((await itineraryMap(whole)).status, 200);
-  assert.equal(mapParams().get("path"), `color:0x1B2A5Cff|weight:5|enc:${encode(whole.map((p) => ({ lat: Number(p.lat.toFixed(3)), lng: Number(p.lng.toFixed(3)) })))}`);
+  assert.equal(mapParams().get("path"), `color:0x0B1A2Cff|weight:5|enc:${encode(whole.map((p) => ({ lat: Number(p.lat.toFixed(3)), lng: Number(p.lng.toFixed(3)) })))}`);
 
   reset();
   routes.respond({ body: {} });

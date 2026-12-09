@@ -127,8 +127,8 @@ test("出图：先取路线折线（Routes，和报价同一个取整的键）�
   assert.equal(params.get("scale"), "2");
   assert.equal(params.get("format"), "png");
   assert.deepEqual(params.getAll("style"), staticMapStyles("light"));
-  assert.equal(params.get("path"), `color:0x1B2A5Cff|weight:5|enc:${POLYLINE}`);
-  assert.deepEqual(params.getAll("markers"), ["size:mid|color:0x1B2A5C|label:A|38.50000,-120.20000", "size:mid|color:0x1B2A5C|label:B|43.25200,-126.45300"]);
+  assert.equal(params.get("path"), `color:0x0B1A2Cff|weight:5|enc:${POLYLINE}`);
+  assert.deepEqual(params.getAll("markers"), ["size:mid|color:0x0B1A2C|label:A|38.50000,-120.20000", "size:mid|color:0x0B1A2C|label:B|43.25200,-126.45300"]);
   assert.equal(params.get("key"), KEY, "密钥只在发给谷歌的网址里");
   assert.ok(request.path.endsWith(`&key=${KEY}`));
   assert.deepEqual(await usage(), { calls: 1, failures: 0, refused: 0 });
@@ -145,7 +145,7 @@ test("缓存：同一条路线 × 主题 × 尺寸 × 倍率不再调任何谷�
   assert.deepEqual([routeCalls(), maps.requests.length], [1, 1], "同一个 100 米格子：缓存命中");
   const dark = await routeMap({ ...pair, theme: "dark" });
   assert.equal(dark.status, 200);
-  assert.match(mapParams(1).get("path") ?? "", /^color:0xA9BBFFff\|weight:5\|enc:/);
+  assert.match(mapParams(1).get("path") ?? "", /^color:0x8DB8F2ff\|weight:5\|enc:/);
   assert.deepEqual(mapParams(1).getAll("style"), staticMapStyles("dark"));
   await routeMap({ ...pair, width: 640, height: 640 });
   await routeMap({ ...pair, scale: 1 });
@@ -153,7 +153,7 @@ test("缓存：同一条路线 × 主题 × 尺寸 × 倍率不再调任何谷�
   const rows = (await api.db.owner.query("select cache_key, content_type, octet_length(image)::int as size, expires_at - fetched_at as ttl from static_map_images where cache_key like $1 order by cache_key", [`%|v1:${pair.from.lat.toFixed(3)},139.600>%`])).rows;
   assert.deepEqual(
     rows.map((row) => row.cache_key.split("|")[0]),
-    ["s1:dark:320x200@2", "s1:light:320x200@1", "s1:light:320x200@2", "s1:light:640x640@2"],
+    ["s2:dark:320x200@2", "s2:light:320x200@1", "s2:light:320x200@2", "s2:light:640x640@2"],
   );
   assert.ok(rows.every((row) => row.content_type === "image/png" && row.size === FAKE_STATIC_MAP_PNG.length && row.ttl.days === 1));
 });
@@ -365,7 +365,7 @@ test("缓存过期：1 天后再调谷歌并覆盖那一行；写入时顺手删
   const res = await routeMap({ ...pair });
   assert.equal(res.status, 200);
   assert.equal(maps.requests.length, 2, "过期后重新调用");
-  const rows = (await api.db.owner.query("select fetched_at from static_map_images where cache_key like $1 and cache_key like 's1:light:320x200@2|%'", [`%|v1:${pair.from.lat.toFixed(3)},139.600>%`])).rows;
+  const rows = (await api.db.owner.query("select fetched_at from static_map_images where cache_key like $1 and cache_key like 's2:light:320x200@2|%'", [`%|v1:${pair.from.lat.toFixed(3)},139.600>%`])).rows;
   assert.equal(rows.length, 1);
   assert.equal(rows[0].fetched_at.getTime(), api.clock.now().getTime());
   assert.equal((await api.db.owner.query("select count(*)::int as n from static_map_images where cache_key = $1", [stale])).rows[0].n, 0, "过期的行被删掉");
