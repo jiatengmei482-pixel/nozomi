@@ -367,12 +367,12 @@
 - 容器：卡片样式（`03-layout.md` 第 2 节），内边距 `space-5`，三行之间间距 `space-4`（M12-13 由 `space-4` / `space-5`、`space-3` 放宽）；不带阴影，只用 1px 描边（M12-11，ADR 0119）。栅格用 `repeat(auto-fill, minmax(min(240px, 100%), 1fr))`，间距 `space-4`。同一行的卡片等高；提醒行贴卡片底部（`margin-top: auto`），同一行里有的卡片有提醒、有的没有时，提醒行上下对齐（M6-03）。
 - **图标块**（M12-13）：标题行最左边一个 36px 的圆角块（`radius-md`），底 `primary-subtle`，里面是和侧栏同一模块一样的 18px 线性图标（1.5 线宽，`text-link`，`aria-hidden`）。只是装饰，不进链接名字。
 - **标题行**：模块名是一个 `<a>`（`font-size-lg`，`font-weight-bold`，`text-primary`），右侧 16px 向右箭头（`text-tertiary`，`aria-hidden`）。链接用 `::after { position: absolute; inset: 0 }` 把可点区域铺满整张卡片（卡片 `position: relative`）。悬停：卡片边框换成 `border-strong`，模块名和箭头换成 `text-link`；聚焦环画在整张卡片上：在铺满卡片的 `::after` 层上画（`a.entry-card__title:focus-visible::after`），链接自身的环用 `a.entry-card__title:focus-visible { outline-color: transparent; }` 去掉，避免两圈环。这是 `01-tokens.md` 第 5 节列出的第三处聚焦环例外，样式检查白名单里有这个精确选择器；不能照搬到别的组件。
-- **数量行**（M12-13 跟进，参考站的大数字）：第一组「数字 + 说明」单独一行，数字 `font-size-4xl`（30px）、`font-weight-bold`、`text-primary`、等宽字体 `font-family-mono`、带千分位；说明在数字**下面**，`font-size-xs`、`text-tertiary`。第二组及以后放在卡片**最底下**一行（`margin-top: auto`，同一行卡片的这一行对齐）：数字和说明都是 `font-size-md`（数字等宽、`font-weight-medium`），组与组之间用「·」分隔（`text-tertiary`，读屏不读），放不下自动换行；有提醒时提醒跟在大数字下面、这一行在提醒下面。**数字的含义全靠说明文字表达，不用颜色区分「启用」和「停用」。** 两处都用 `<dl>`（说明是 `<dt>`，数字是 `<dd>`，视觉上数字在前）；标题链接的 `aria-describedby` 同时指向两处。
+- **数量行**（M12-13 跟进，参考站的大数字）：第一组「数字 + 说明」单独一行，数字 `font-size-4xl`（30px）、`font-weight-bold`、`text-primary`、系统字体加等宽数字（`tabular-nums`，不用 `font-family-mono`）、带千分位；说明在数字**下面**，`font-size-xs`、`text-tertiary`。第二组及以后放在卡片**最底下**一行（`margin-top: auto`，同一行卡片的这一行对齐）：数字和说明都是 `font-size-md`（等宽数字 `tabular-nums`、`font-weight-medium`），组与组之间用「·」分隔（`text-tertiary`，读屏不读），放不下自动换行；有提醒时提醒跟在大数字下面、这一行在提醒下面。**数字的含义全靠说明文字表达，不用颜色区分「启用」和「停用」。** 两处都用 `<dl>`（说明是 `<dt>`，数字是 `<dd>`，视觉上数字在前）；标题链接的 `aria-describedby` 同时指向两处。
 - **提醒行**（有需要处理的事才显示，一张卡片最多两条）：药丸形（M12-13），宽度随文字、最宽到卡片宽；底 `warning-bg`，边框 `warning-border`，圆角 `radius-full`，内边距 `space-1` / `space-3`；16px 三角警示图标（`warning-text`）+ 文字（`font-size-sm`，`text-primary`）+ 右侧向右箭头（`warning-text`；状态底色上不能用 `text-tertiary`）。它自己是一个 `<a>`，去到已经筛好的列表；要加 `position: relative`，这样它盖在标题链接铺开的那一层上面、能单独点到（不写 `z-index` 数字）。
 - **还没有对应页面的模块**：只显示模块名和数量，模块名是普通文字不是链接，没有箭头，没有悬停效果。不写「即将上线」之类的话。
 - 状态：
   - 数量加载中：标题行照常显示并且可以点（入口不依赖数量）；数量行换成一条骨架灰块（高度与数字行相同，避免加载完跳动）；不显示提醒行。
-  - 数量加载失败：数量行显示「—」（`text-tertiary`、等宽字体，读屏读作「数量没有加载出来」）；入口照常可用；页面级另有一条提示条负责说明和重试。
+  - 数量加载失败：数量行显示「—」（`text-tertiary`，读屏读作「数量没有加载出来」）；入口照常可用；页面级另有一条提示条负责说明和重试。
   - 数量为 0：数字照常显示 0，不隐藏卡片，不换成别的文案。
 - 键盘：Tab 依次到达每张卡片的标题链接、提醒链接；Enter 进入。
 - **待办列**（运营后台首页，M12-13 跟进）：桌面宽度 ≥ 1280 时首页分成左 2/3 卡片区、右 1/3 待办列（间距 `space-6`）；更窄时不显示（数量都在卡片上）。待办列标题「待办」同分区标题；下面一张卡片样式的列表，每行是整行链接：左边名称（`font-weight-medium`），右边药丸数量（等宽、`font-size-sm`、`radius-full`）。数量为 0 时灰色（`bg-subtle` 底、`text-secondary`），大于 0 时警告色（`warning-bg` / `warning-border` / `warning-text`，加粗），没取到写「—」。行高至少 `control-height-lg`，行间 1px 分隔线，悬停 `bg-hover`。行只放有权限看的：待审核、异常队列（待处理和处理中）、工单（没有结论）、账单待确认，点进去是对应页面（账单带 `?status=issued`）。
@@ -570,7 +570,7 @@
 
 - 是一张真正的 `<table>`，`<caption>`（只给读屏）写「{名字} 的顶点坐标」。列：序号（`<th scope="row">`，等宽数字，`text-secondary`）、纬度、经度、操作。**纬度在前、经度在后**（`04-data-display.md` 第 6 节）。表头吸在表格容器顶部。
 - 每个顶点一行。**首尾闭合的那个重复点不显示**：表里有几行，多边形就有几个顶点；最后一行自动连回第 1 行。
-- 纬度、经度各是一个输入框：`sm` 尺寸，等宽字体，`type="text"`、`inputmode="text"`、`autocomplete="off"`、`spellcheck="false"`；`aria-label="第 N 个点的纬度"`。规则与 `pages/master-data.md` 5.8 的坐标输入相同（失去焦点时整理成 6 位小数；出错文字相同）。
+- 纬度、经度各是一个输入框：`sm` 尺寸，等宽数字（`tabular-nums`），`type="text"`、`inputmode="text"`、`autocomplete="off"`、`spellcheck="false"`；`aria-label="第 N 个点的纬度"`。规则与 `pages/master-data.md` 5.8 的坐标输入相同（失去焦点时整理成 6 位小数；出错文字相同）。
 - **什么时候生效**：一个格子里的值在失去焦点或按 Enter 时生效（合法才生效），地图立即跟着变；正在打字的过程中不动地图。地图上拖了点，表里对应的格子立即跟着变。
 - **行与地图的对应**：焦点进入某一行时，地图上对应的顶点显示为「选中的顶点」，不在视野里就把地图移过去；在地图上点了某个顶点，表里对应的行滚到看得见的地方并加 `bg-selected` 底色（不抢焦点）。
 - **行尾两个只有图标的按钮**：「在第 N 个点后面加一个点」（加号；新行的初始值是这个点和下一个点的中点，焦点进入新行的纬度框）、「删除第 N 个点」（×）。只剩最少点数（多边形 3 个）时删除按钮禁用，`title` 写「至少保留 3 个点」。

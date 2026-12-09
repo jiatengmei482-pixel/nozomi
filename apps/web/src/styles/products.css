@@ -1436,7 +1436,6 @@
 .adjust-table tbody .adjust-table__number {
   display: inline-block;
   min-width: var(--space-6);
-  font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1855,7 +1854,6 @@
 }
 
 .adjust-trial .adjust-trial__amount {
-  font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
@@ -2045,7 +2043,6 @@
 }
 
 .calendar__num {
-  font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2075,7 +2072,6 @@
 
 .calendar__price {
   color: var(--color-text-primary);
-  font-family: var(--font-family-mono);
   font-size: var(--font-size-md);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-medium);
@@ -2878,7 +2874,6 @@ p.stock-day__status.stock-cell--sold_out {
 }
 
 .import-counts__number {
-  font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
 }
 

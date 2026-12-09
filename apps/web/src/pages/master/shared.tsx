@@ -49,7 +49,7 @@ export function CodeLink({ kind, id, code, state: given }: { kind: MasterKind; i
   const fallback = useReturnState();
   const state = given ?? fallback;
   return (
-    <Link className="link" to={masterEditPath(kind, id)} state={state}>
+    <Link className="link mono" to={masterEditPath(kind, id)} state={state}>
       {code}
     </Link>
   );

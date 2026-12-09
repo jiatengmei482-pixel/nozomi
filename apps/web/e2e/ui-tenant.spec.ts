@@ -1,7 +1,7 @@
 /**
  * 端到端（M12-15）：供应商后台的区域、地图、订单、财务、车队、设置页，真实浏览器 → 前端 → 真实 API → 真实 PostgreSQL，不 mock 接口。
  * - 用例自己建供应商（带一个区域、一个司机、一辆车），不靠库里已有的数据；
- * - 履约评分的「比价用的分」是 30px 等宽大数字；区域列表的筛选 1440 宽时排一行；卡片里说明文字和下面的表单隔开；区域地图左栏搜索框和下拉同高；
+ * - 履约评分的「比价用的分」是 30px 大数字（系统字体加等宽数字，M12-20 起不用 monospace 字体）；区域列表的筛选 1440 宽时排一行；卡片里说明文字和下面的表单隔开；区域地图左栏搜索框和下拉同高；
  * - 区域、订单、司机三页四套配色过 axe；
  * - 设置了 E2E_SCREENSHOT_DIR 时逐页存下截图（「逛一圈」那条在改前的版本上也能跑，PR 描述里的改前 / 改后用这里的图）；
  */
@@ -127,7 +127,9 @@ test.describe("供应商后台：区域、地图、订单、财务、车队、�
     await page.goto("/performance");
     await settled(page);
     const score = page.locator(".score-summary__value");
-    expect(await score.evaluate((node) => ({ size: getComputedStyle(node).fontSize, mono: /mono/i.test(getComputedStyle(node).fontFamily) }))).toEqual({ size: "30px", mono: true });
+    await expect(score).toBeVisible();
+    await shot(page, "performance-score-neutral-light-desktop");
+    expect(await score.evaluate((node) => ({ size: getComputedStyle(node).fontSize, mono: /mono/i.test(getComputedStyle(node).fontFamily), tabular: getComputedStyle(node).fontVariantNumeric.includes("tabular-nums") }))).toEqual({ size: "30px", mono: false, tabular: true });
 
     await page.goto("/areas");
     await settled(page);
