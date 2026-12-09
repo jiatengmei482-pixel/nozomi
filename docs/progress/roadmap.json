@@ -2501,11 +2501,11 @@
           "id": "M12-16",
           "title": "全站 UI 美化 ⑥：供应商后台商品分步配置、价格、库存（products.css）",
           "role": "frontend",
-          "status": "doing",
+          "status": "review",
           "acceptance": [
             "只改样式和布局：功能、文案（pnpm copy:export --check 无变化）、接口不变；改前 / 改后截图（桌面 1440、手机 390，后台加暖橙）贴在 PR 描述"
           ],
-          "evidence": "",
+          "evidence": "PR #442；端到端 ui-products.spec.ts 2 个通过（13 页截图、三页四套配色 axe、图标 / 标题外边距 / 日历筛选三项样式检查）；商品、价格、表格组件测试 152 个，样式测试 20 个通过；改前 / 改后截图在 PR 描述",
           "updated": "2026-12-09"
         },
         {
