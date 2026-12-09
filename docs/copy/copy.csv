@@ -1395,7 +1395,7 @@
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.15e5db6b,写死,请直接从主站的 {WIDGET_SCRIPT_PATH} 加载组件脚本（不要改名、转存或合并进别的文件）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,308,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.73a7857f,写死,mountBooking 需要 key（嵌入码）和 root（容器）。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,312,
 嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-booking.995e2142,写死,mountBooking 找不到 root 指定的容器。,文字,tellDeveloper(),apps/web/src/embed/widget-booking.ts,317,
-嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-style.e0f711b4,写死,"
+嵌入预订（合作网站上的组件和嵌入页）,嵌入组件脚本（合作网站页面上的询价框）,widget-style.13ea7352,写死,"
 :host { all: initial; display: block; }
 .nzb-shell { all: initial; display: block; box-sizing: border-box; font-family: var(--nzb-font); container-type: inline-size; --nzb-pad: 24px; --nzb-light: #ffffff; --nzb-dark: #18181b; --nzb-black: #000000; --nzb-primary: #0b1a2c; --nzb-on-primary: var(--nzb-light); --nzb-ink: var(--nzb-primary); --nzb-mark: var(--nzb-primary); --nzb-accent: #f3e9d8; --nzb-on-accent: var(--nzb-dark); --nzb-radius: 24px; --nzb-radius-control: calc(var(--nzb-radius) / 2); --nzb-font: system-ui, -apple-system, ""Segoe UI"", ""PingFang SC"", ""Hiragino Sans"", ""Microsoft YaHei UI"", ""Noto Sans CJK SC"", ""Noto Sans SC"", ""Noto Sans JP"", sans-serif; }
 .nzb-shell[data-layout=""card""] { max-width: 600px; margin: 0 auto; padding: 12px; background: #f4f4f5b8; border-radius: calc(var(--nzb-radius) + 12px); }
@@ -1507,7 +1507,7 @@
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-place-input { padding-left: 22px; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-dot { left: 2px; }
 .nzb-shell[data-layout=""bar""] .nzb-form > .nzb-field .nzb-bare { background: #fafafa; }
-.nzb-shell[data-layout=""bar""] .nzb-date { color: #146c3a; font-weight: 600; }
+.nzb-shell[data-layout=""bar""] .nzb-date { color: var(--nzb-ink); font-weight: 600; }
 .nzb-shell[data-layout=""bar""] .nzb-trigger .nzb-chevron { display: none; }
 .nzb-trigger-short, .nzb-shell[data-layout=""bar""] .nzb-trigger-text { display: none; }
 .nzb-shell[data-layout=""bar""] .nzb-trigger-short { display: block; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
