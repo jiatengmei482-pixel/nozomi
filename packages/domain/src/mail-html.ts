@@ -175,8 +175,8 @@ ${DARK_CSS}
 <body class="nz-page" style="margin:0;padding:0;background-color:${L["color-bg-page"]};font-family:${FONT_SANS};-webkit-text-size-adjust:100%;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nz-page" bgcolor="${L["color-bg-page"]}" style="background-color:${L["color-bg-page"]};">
 <tr><td class="nz-outer" align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nz-card" bgcolor="${L["color-bg-surface"]}" style="width:100%;max-width:600px;background-color:${L["color-bg-surface"]};border:1px solid ${L["color-border-default"]};border-radius:10px;border-collapse:separate;overflow:hidden;">
-<tr><td class="nz-brand" bgcolor="${L["color-brand"]}" style="background-color:${L["color-brand"]};padding:20px 32px;border-radius:10px 10px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nz-card" bgcolor="${L["color-bg-surface"]}" style="width:100%;max-width:600px;background-color:${L["color-bg-surface"]};border:1px solid ${L["color-border-default"]};border-radius:12px;border-collapse:separate;overflow:hidden;">
+<tr><td class="nz-brand" bgcolor="${L["color-brand"]}" style="background-color:${L["color-brand"]};padding:20px 32px;border-radius:12px 12px 0 0;">
 <span class="nz-wordmark" style="font-family:${FONT_SANS};font-size:20px;line-height:1.25;font-weight:700;letter-spacing:0.14em;color:${L["color-on-brand"]};">${MAIL_BRAND_WORDMARK}</span>
 </td></tr>
 <tr><td class="nz-body" style="padding:32px 32px 16px 32px;font-family:${FONT_SANS};font-size:16px;line-height:1.7;color:${L["color-text-primary"]};">

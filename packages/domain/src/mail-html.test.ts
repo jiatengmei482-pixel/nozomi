@@ -139,3 +139,19 @@ test("颜色取自设计令牌：邮件里写死的十六进制与 docs/design/t
   const allowed = new Set([...Object.values(MAIL_LIGHT_COLORS), ...Object.values(MAIL_DARK_COLORS)]);
   for (const hex of used) assert.ok(allowed.has(hex as never), `${hex} 不是令牌里的颜色`);
 });
+
+test("圆角取自设计令牌（M12-18）：卡片和页眉上沿是 --radius-lg，按钮和验证码底色块是 --radius-md", () => {
+  const css = readFileSync(new URL("../../../docs/design/tokens.css", import.meta.url), "utf8");
+  const radius = (name: string): string => {
+    const found = css.match(new RegExp(`--${name}:\\s*(\\d+px);`));
+    assert.ok(found, `tokens.css 里找不到 --${name}`);
+    return found[1] as string;
+  };
+  const html = render("正文\nhttps://a.example/\n123456");
+  const lg = radius("radius-lg");
+  const md = radius("radius-md");
+  assert.match(html, new RegExp(`class="nz-card"[^>]*border-radius:${lg};`));
+  assert.match(html, new RegExp(`class="nz-brand"[^>]*border-radius:${lg} ${lg} 0 0;`));
+  const used = new Set([...html.matchAll(/border-radius:([^;"]+)/g)].map((m) => m[1] as string));
+  assert.deepEqual([...used].sort(), [`${lg} ${lg} 0 0`, lg, md, "0 !important"].sort());
+});
