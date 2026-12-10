@@ -22,6 +22,135 @@
 官网（客人预订）,预订页（/book）,route-template-book.notFound,已走 key,没有找到这条线路，请检查链接是否完整；也可以选其他线路，或自己填写行程。,文字,ROUTE_TEMPLATE_BOOK_TEXTS,apps/web/src/lib/route-template-book-texts.ts,23,
 官网（客人预订）,预订页（/book）,route-template-book.failed,已走 key,线路暂时没有读出来，请稍后刷新页面重试；也可以自己填写行程。,提示,ROUTE_TEMPLATE_BOOK_TEXTS,apps/web/src/lib/route-template-book-texts.ts,24,
 官网（客人预订）,预订页（/book）,terminal-from-name.b735a89e,写死,"(\d{1,2}|[一二三四五六七八九])",文字,NUM,apps/web/src/lib/terminal-from-name.ts,12,
+官网（客人预订）,预订页（/book）,book-page.tripPickup,已走 key,接机,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,141,
+官网（客人预订）,预订页（/book）,book-page.tripDropoff,已走 key,送机,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,142,
+官网（客人预订）,预订页（/book）,book-page.tripPointToPoint,已走 key,点对点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,143,
+官网（客人预订）,预订页（/book）,book-page.pointPickup,已走 key,上车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,144,
+官网（客人预订）,预订页（/book）,book-page.pointDropoff,已走 key,下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,145,
+官网（客人预订）,预订页（/book）,book-page.pointFrom,已走 key,出发地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,146,
+官网（客人预订）,预订页（/book）,book-page.pointTo,已走 key,目的地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,147,
+官网（客人预订）,预订页（/book）,book-page.linkCode,已走 key,「{code}」,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,148,
+官网（客人预订）,预订页（/book）,book-page.listSeparator,已走 key,、,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,149,
+官网（客人预订）,预订页（/book）,book-page.andSeparator,已走 key,和,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,150,
+官网（客人预订）,预订页（/book）,book-page.linkMissing,已走 key,链接里的地点{codes}没有找到，请在下面重新选择{which}。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,151,
+官网（客人预订）,预订页（/book）,book-page.linkFailed,已走 key,链接里的地点{codes}暂时无法读取，请稍后刷新页面，或在下面直接选择。,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,152,
+官网（客人预订）,预订页（/book）,book-page.errFromCharter,已走 key,请从候选里选上车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,153,
+官网（客人预订）,预订页（/book）,book-page.errFrom,已走 key,请从候选里选出发地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,154,
+官网（客人预订）,预订页（/book）,book-page.noOnlineQuote,已走 key,这个地址暂时没有在线报价，请联系客服,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,155,
+官网（客人预订）,预订页（/book）,book-page.errToCharter,已走 key,请选择下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,156,
+官网（客人预订）,预订页（/book）,book-page.errTo,已走 key,请从候选里选目的地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,157,
+官网（客人预订）,预订页（/book）,book-page.errPackageHours,已走 key,请选择包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,158,
+官网（客人预订）,预订页（/book）,book-page.errWaypoints,已走 key,请把经停点填完整,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,159,
+官网（客人预订）,预订页（/book）,book-page.errDate,已走 key,请选择日期,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,160,
+官网（客人预订）,预订页（/book）,book-page.errTime,已走 key,请选择时间,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,161,
+官网（客人预订）,预订页（/book）,book-page.supportPhone,已走 key,客服电话：,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,162,
+官网（客人预订）,预订页（/book）,book-page.actionReadCities,已走 key,读取城市,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,163,
+官网（客人预订）,预订页（/book）,book-page.actionReadCharterHours,已走 key,读取包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,164,
+官网（客人预订）,预订页（/book）,book-page.actionQuote,已走 key,查询价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,165,
+官网（客人预订）,预订页（/book）,book-page.actionAddons,已走 key,计算附加服务,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,166,
+官网（客人预订）,预订页（/book）,book-page.actionSubmitOrder,已走 key,提交订单,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,167,
+官网（客人预订）,预订页（/book）,book-page.waypointNth,已走 key,第 {n} 个经停点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,168,
+官网（客人预订）,预订页（/book）,book-page.notesTooLong,已走 key,备注最多 {max} 个字，请删短一些。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,169,
+官网（客人预订）,预订页（/book）,book-page.notesFlightTooLong,已走 key,航班号和备注加起来最多 {max} 个字，请删短一些。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,170,
+官网（客人预订）,预订页（/book）,book-page.riderNameRequired,已走 key,请填写乘车人姓名,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,171,
+官网（客人预订）,预订页（/book）,book-page.riderPhoneRequired,已走 key,请填写乘车人的电话或 WhatsApp 号码，以 + 和国家码开头，如 +81 90-1234-5678,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,172,
+官网（客人预订）,预订页（/book）,book-page.fixFields,已走 key,有几项没有填好，请看标红的地方。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,173,
+官网（客人预订）,预订页（/book）,book-page.chooseVehicleFirst,已走 key,请先选择车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,174,
+官网（客人预订）,预订页（/book）,book-page.addonUnavailable,已走 key,这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,175,
+官网（客人预订）,预订页（/book）,book-page.stillPricing,已走 key,价格还在计算，请稍等再点「去付款」。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,176,
+官网（客人预订）,预订页（/book）,book-page.consentError,已走 key,需要同意保存支付方式才能下单,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,177,
+官网（客人预订）,预订页（/book）,book-page.consentNotice,已走 key,请先勾选同意保存银行卡，再点「去付款」。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,178,
+官网（客人预订）,预订页（/book）,book-page.submitFailedRetrySafe,已走 key,{failure}再点一次「去付款」不会重复下单。,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,179,
+官网（客人预订）,预订页（/book）,book-page.loadingPage,已走 key,正在打开预订页,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,180,
+官网（客人预订）,预订页（/book）,book-page.pageFailed,已走 key,页面没有打开,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,181,
+官网（客人预订）,预订页（/book）,book-page.retry,已走 key,重试,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,182,
+官网（客人预订）,预订页（/book）,book-page.notOpenTitle,已走 key,暂未开放预订,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,183,
+官网（客人预订）,预订页（/book）,book-page.notOpenBody,已走 key,官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,184,
+官网（客人预订）,预订页（/book）,book-page.citiesFailed,已走 key,城市列表加载失败，请刷新重试,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,185,
+官网（客人预订）,预订页（/book）,book-page.noCitiesTitle,已走 key,暂时没有可预订的城市,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,186,
+官网（客人预订）,预订页（/book）,book-page.noCitiesBody,已走 key,现在还没有可以在线预订用车的城市，请稍后再来。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,187,
+官网（客人预订）,预订页（/book）,book-page.timeArrival,已走 key,航班落地时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,188,
+官网（客人预订）,预订页（/book）,book-page.timeCharter,已走 key,上车时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,189,
+官网（客人预订）,预订页（/book）,book-page.timeTransfer,已走 key,用车时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,190,
+官网（客人预订）,预订页（/book）,book-page.charterItineraryHours,已走 key,包车 {hours} 小时（按行程）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,191,
+官网（客人预订）,预订页（/book）,book-page.charterItinerary,已走 key,包车（按行程）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,192,
+官网（客人预订）,预订页（/book）,book-page.charterHours,已走 key,包车 {hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,193,
+官网（客人预订）,预订页（/book）,book-page.charter,已走 key,包车,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,194,
+官网（客人预订）,预订页（/book）,book-page.whenLanding,已走 key,{time} 落地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,195,
+官网（客人预订）,预订页（/book）,book-page.stepsLabel,已走 key,预订步骤,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,196,
+官网（客人预订）,预订页（/book）,book-page.stepDone,已走 key,第 {number} 步：{name}（已完成，回到这一步）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,197,
+官网（客人预订）,预订页（/book）,book-page.stepCurrent,已走 key,第 {number} 步：{name}（当前）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,198,
+官网（客人预订）,预订页（/book）,book-page.stepTodo,已走 key,第 {number} 步：{name},文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,199,
+官网（客人预订）,预订页（/book）,book-page.tripTitle,已走 key,您的行程,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,200,
+官网（客人预订）,预订页（/book）,book-page.tripType,已走 key,用车类型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,201,
+官网（客人预订）,预订页（/book）,book-page.dropoffHint,已走 key,包车结束时在哪里下车，价格按上车和下车地点算。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,202,
+官网（客人预订）,预订页（/book）,book-page.legacyDropoffInfo,已走 key,请选择下车地点，包车现在按上车和下车地点报价。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,203,
+官网（客人预订）,预订页（/book）,book-page.noPackages,已走 key,这段行程的包车还没有可以在线预订的套餐，请联系客服,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,204,
+官网（客人预订）,预订页（/book）,book-page.packageHours,已走 key,包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,205,
+官网（客人预订）,预订页（/book）,book-page.manualHoursPlaceholder,已走 key,请选择大概的时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,206,
+官网（客人预订）,预订页（/book）,book-page.hoursOption,已走 key,{hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,207,
+官网（客人预订）,预订页（/book）,book-page.manualHoursHint,已走 key,没有在线报价时，选一个大概的时长，客服报价时会和您确认,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,208,
+官网（客人预订）,预订页（/book）,book-page.itineraryAutoTitle,已走 key,包车时长：按行程自动选套餐,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,209,
+官网（客人预订）,预订页（/book）,book-page.itineraryAutoBody,已走 key,有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,210,
+官网（客人预订）,预订页（/book）,book-page.upgradeHint,已走 key,想多留些时间可以选更长的套餐；不能选比预计用时短的,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,211,
+官网（客人预订）,预订页（/book）,book-page.packagesFailed,已走 key,包车时长加载失败，请刷新重试,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,212,
+官网（客人预订）,预订页（/book）,book-page.pickEndsFirst,已走 key,先选上车、下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,213,
+官网（客人预订）,预订页（/book）,book-page.chooseHours,已走 key,请选择时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,214,
+官网（客人预订）,预订页（/book）,book-page.loadingShort,已走 key,正在读取,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,215,
+官网（客人预订）,预订页（/book）,book-page.overageHint,已走 key,超出套餐的时长和公里服务后按实际收取,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,216,
+官网（客人预订）,预订页（/book）,book-page.dateLabel,已走 key,日期（当地）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,217,
+官网（客人预订）,预订页（/book）,book-page.localTimeHint,已走 key,{city}的当地时间,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,218,
+官网（客人预订）,预订页（/book）,book-page.nextVehicles,已走 key,下一步：选择车型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,219,
+官网（客人预订）,预订页（/book）,book-page.changeToHours,已走 key,改选 {hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,220,
+官网（客人预订）,预订页（/book）,book-page.vehiclesEmptyCharter,已走 key,选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。,空状态,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,221,
+官网（客人预订）,预订页（/book）,book-page.vehiclesEmpty,已走 key,填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。,空状态,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,222,
+官网（客人预订）,预订页（/book）,book-page.quoting,已走 key,正在查询价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,223,
+官网（客人预订）,预订页（/book）,book-page.noOnlineTitle,已走 key,没有在线报价,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,224,
+官网（客人预订）,预订页（/book）,book-page.quoteFailedTitle,已走 key,价格查询失败，请重试,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,225,
+官网（客人预订）,预订页（/book）,book-page.noVehicles,已走 key,没有可预订的车,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,226,
+官网（客人预订）,预订页（/book）,book-page.vehiclesNote,已走 key,按价格从低到高 · 座位不足的已隐藏。报价 30 分钟内有效（到当地时间 {time}），过了请重新查询。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,227,
+官网（客人预订）,预订页（/book）,book-page.scheduleTitle,已走 key,行程时间表,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,228,
+官网（客人预订）,预订页（/book）,book-page.vehiclesTitle,已走 key,选择车型,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,229,
+官网（客人预订）,预订页（/book）,book-page.back,已走 key,上一步,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,230,
+官网（客人预订）,预订页（/book）,book-page.nextContact,已走 key,下一步：填写乘客信息,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,231,
+官网（客人预订）,预订页（/book）,book-page.flightNo,已走 key,航班号,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,232,
+官网（客人预订）,预订页（/book）,book-page.signNameOptional,已走 key,举牌姓名（选填）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,233,
+官网（客人预订）,预订页（/book）,book-page.signNameHint,已走 key,司机在到达口举的牌子上写的名字，如 ZHANG SAN,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,234,
+官网（客人预订）,预订页（/book）,book-page.nextReview,已走 key,下一步：核对订单,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,235,
+官网（客人预订）,预订页（/book）,book-page.waypoints,已走 key,经停点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,236,
+官网（客人预订）,预订页（/book）,book-page.stopLine,已走 key,{number} {name}（停留 {stay}）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,237,
+官网（客人预订）,预订页（/book）,book-page.stopLineDeadline,已走 key,{number} {name}（停留 {stay}，{deadline}）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,238,
+官网（客人预订）,预订页（/book）,book-page.durationLabel,已走 key,行程时长,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,239,
+官网（客人预订）,预订页（/book）,book-page.whenArrivalLabel,已走 key,航班落地（当地时间）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,240,
+官网（客人预订）,预订页（/book）,book-page.whenLabel,已走 key,用车时间（当地时间）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,241,
+官网（客人预订）,预订页（/book）,book-page.travellersLabel,已走 key,乘客 / 行李,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,242,
+官网（客人预订）,预订页（/book）,book-page.booker,已走 key,预订人,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,243,
+官网（客人预订）,预订页（/book）,book-page.rider,已走 key,乘车人,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,244,
+官网（客人预订）,预订页（/book）,book-page.email,已走 key,邮箱,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,245,
+官网（客人预订）,预订页（/book）,book-page.phone,已走 key,手机号,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,246,
+官网（客人预订）,预订页（/book）,book-page.flightKind,已走 key,航班类型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,247,
+官网（客人预订）,预订页（/book）,book-page.freeWait,已走 key,免费等待,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,248,
+官网（客人预订）,预订页（/book）,book-page.freeWaitUnlimited,已走 key,不限时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,249,
+官网（客人预订）,预订页（/book）,book-page.freeWaitMinutes,已走 key,航班落地后 {minutes} 分钟,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,250,
+官网（客人预订）,预订页（/book）,book-page.riderPhone,已走 key,乘车人电话 / WhatsApp,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,251,
+官网（客人预订）,预订页（/book）,book-page.signName,已走 key,举牌姓名,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,252,
+官网（客人预订）,预订页（/book）,book-page.notes,已走 key,给司机的备注,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,253,
+官网（客人预订）,预订页（/book）,book-page.vehiclePriceTitle,已走 key,车型和价格,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,254,
+官网（客人预订）,预订页（/book）,book-page.recalculating,已走 key,正在重新计算…,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,255,
+官网（客人预订）,预订页（/book）,book-page.summaryHint,已走 key,每确认一步，这里会加上那一步的内容。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,256,
+官网（客人预订）,预订页（/book）,book-page.summaryTrip,已走 key,行程,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,257,
+官网（客人预订）,预订页（/book）,book-page.summaryPassenger,已走 key,乘客信息,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,258,
+官网（客人预订）,预订页（/book）,book-page.edit,已走 key,修改,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,259,
+官网（客人预订）,预订页（/book）,book-page.editTrip,已走 key,修改行程,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,260,
+官网（客人预订）,预订页（/book）,book-page.editVehicle,已走 key,修改车型和价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,261,
+官网（客人预订）,预订页（/book）,book-page.editPassenger,已走 key,修改乘客信息,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,262,
+官网（客人预订）,预订页（/book）,book-page.reviewTitle,已走 key,核对订单,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,263,
+官网（客人预订）,预订页（/book）,book-page.reviewRequoting,已走 key,正在重新查询价格…,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,264,
+官网（客人预订）,预订页（/book）,book-page.reviewNoQuote,已走 key,选的车型现在无法在线报价，请点「修改」重新选择车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,265,
+官网（客人预订）,预订页（/book）,book-page.legalLabel,已走 key,法律文案,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,266,
+官网（客人预订）,预订页（/book）,book-page.summaryTitle,已走 key,行程摘要,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,267,
+官网（客人预订）,预订页（/book）,book-page.summaryNothing,已走 key,还没有确认的内容,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,268,
+官网（客人预订）,预订页（/book）,book-page.labelWithColon,已走 key,{label}：,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,269,
 官网（客人预订）,订单页（查订单、管理订单）,feedback.title,已走 key,投诉和反馈,标题,FEEDBACK_TEXTS,apps/web/src/pages/book/feedback-texts.ts,62,
 官网（客人预订）,订单页（查订单、管理订单）,feedback.intro,已走 key,对这次用车不满意、东西落在车上，或者有别的问题，可以在这里告诉平台。平台核实后会在这里答复；投诉成立的按统一的赔付标准补偿。,说明,FEEDBACK_TEXTS,apps/web/src/pages/book/feedback-texts.ts,63,
 官网（客人预订）,订单页（查订单、管理订单）,feedback.loading,已走 key,正在读取已提交的反馈,文字,FEEDBACK_TEXTS,apps/web/src/pages/book/feedback-texts.ts,64,
@@ -948,135 +1077,6 @@
 官网（客人预订）,多个页面共用：官网的地图选点（book-form-texts.ts）,book-form.trap,已走 key,网站（请留空）,文字,ZH,apps/web/src/pages/book/book-form-texts.ts,38,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网的地图选点（book-form-texts.ts）,book-form.submitting,已走 key,正在提交,文字,ZH,apps/web/src/pages/book/book-form-texts.ts,39,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
 官网（客人预订）,多个页面共用：官网的地图选点（book-form-texts.ts）,book-form.submit,已走 key,提交,按钮,ZH,apps/web/src/pages/book/book-form-texts.ts,40,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 预订页（/book）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.tripPickup,已走 key,接机,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,141,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.tripDropoff,已走 key,送机,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,142,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.tripPointToPoint,已走 key,点对点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,143,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pointPickup,已走 key,上车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,144,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pointDropoff,已走 key,下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,145,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pointFrom,已走 key,出发地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,146,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pointTo,已走 key,目的地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,147,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.linkCode,已走 key,「{code}」,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,148,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.listSeparator,已走 key,、,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,149,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.andSeparator,已走 key,和,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,150,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.linkMissing,已走 key,链接里的地点{codes}没有找到，请在下面重新选择{which}。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,151,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.linkFailed,已走 key,链接里的地点{codes}暂时无法读取，请稍后刷新页面，或在下面直接选择。,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,152,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errFromCharter,已走 key,请从候选里选上车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,153,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errFrom,已走 key,请从候选里选出发地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,154,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noOnlineQuote,已走 key,这个地址暂时没有在线报价，请联系客服,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,155,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errToCharter,已走 key,请选择下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,156,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errTo,已走 key,请从候选里选目的地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,157,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errPackageHours,已走 key,请选择包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,158,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errWaypoints,已走 key,请把经停点填完整,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,159,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errDate,已走 key,请选择日期,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,160,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.errTime,已走 key,请选择时间,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,161,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.supportPhone,已走 key,客服电话：,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,162,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.actionReadCities,已走 key,读取城市,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,163,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.actionReadCharterHours,已走 key,读取包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,164,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.actionQuote,已走 key,查询价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,165,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.actionAddons,已走 key,计算附加服务,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,166,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.actionSubmitOrder,已走 key,提交订单,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,167,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.waypointNth,已走 key,第 {n} 个经停点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,168,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.notesTooLong,已走 key,备注最多 {max} 个字，请删短一些。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,169,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.notesFlightTooLong,已走 key,航班号和备注加起来最多 {max} 个字，请删短一些。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,170,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.riderNameRequired,已走 key,请填写乘车人姓名,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,171,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.riderPhoneRequired,已走 key,请填写乘车人的电话或 WhatsApp 号码，以 + 和国家码开头，如 +81 90-1234-5678,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,172,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.fixFields,已走 key,有几项没有填好，请看标红的地方。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,173,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.chooseVehicleFirst,已走 key,请先选择车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,174,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.addonUnavailable,已走 key,这个车型现在加不了所选的附加服务，请减少附加服务或换一个车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,175,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stillPricing,已走 key,价格还在计算，请稍等再点「去付款」。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,176,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.consentError,已走 key,需要同意保存支付方式才能下单,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,177,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.consentNotice,已走 key,请先勾选同意保存银行卡，再点「去付款」。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,178,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.submitFailedRetrySafe,已走 key,{failure}再点一次「去付款」不会重复下单。,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,179,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.loadingPage,已走 key,正在打开预订页,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,180,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pageFailed,已走 key,页面没有打开,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,181,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.retry,已走 key,重试,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,182,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.notOpenTitle,已走 key,暂未开放预订,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,183,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.notOpenBody,已走 key,官网的在线预订还没有开放，请稍后再来。已经下过单的客人可以点上方的「查订单」查看订单。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,184,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.citiesFailed,已走 key,城市列表加载失败，请刷新重试,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,185,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noCitiesTitle,已走 key,暂时没有可预订的城市,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,186,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noCitiesBody,已走 key,现在还没有可以在线预订用车的城市，请稍后再来。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,187,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.timeArrival,已走 key,航班落地时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,188,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.timeCharter,已走 key,上车时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,189,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.timeTransfer,已走 key,用车时间（当地）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,190,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.charterItineraryHours,已走 key,包车 {hours} 小时（按行程）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,191,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.charterItinerary,已走 key,包车（按行程）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,192,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.charterHours,已走 key,包车 {hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,193,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.charter,已走 key,包车,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,194,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.whenLanding,已走 key,{time} 落地,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,195,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stepsLabel,已走 key,预订步骤,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,196,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stepDone,已走 key,第 {number} 步：{name}（已完成，回到这一步）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,197,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stepCurrent,已走 key,第 {number} 步：{name}（当前）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,198,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stepTodo,已走 key,第 {number} 步：{name},文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,199,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.tripTitle,已走 key,您的行程,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,200,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.tripType,已走 key,用车类型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,201,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.dropoffHint,已走 key,包车结束时在哪里下车，价格按上车和下车地点算。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,202,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.legacyDropoffInfo,已走 key,请选择下车地点，包车现在按上车和下车地点报价。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,203,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noPackages,已走 key,这段行程的包车还没有可以在线预订的套餐，请联系客服,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,204,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.packageHours,已走 key,包车时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,205,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.manualHoursPlaceholder,已走 key,请选择大概的时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,206,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.hoursOption,已走 key,{hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,207,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.manualHoursHint,已走 key,没有在线报价时，选一个大概的时长，客服报价时会和您确认,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,208,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.itineraryAutoTitle,已走 key,包车时长：按行程自动选套餐,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,209,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.itineraryAutoBody,已走 key,有经停点时，按各段行驶时间和停留时长算出总时长，自动选合适的套餐。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,210,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.upgradeHint,已走 key,想多留些时间可以选更长的套餐；不能选比预计用时短的,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,211,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.packagesFailed,已走 key,包车时长加载失败，请刷新重试,提示,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,212,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.pickEndsFirst,已走 key,先选上车、下车地点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,213,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.chooseHours,已走 key,请选择时长,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,214,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.loadingShort,已走 key,正在读取,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,215,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.overageHint,已走 key,超出套餐的时长和公里服务后按实际收取,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,216,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.dateLabel,已走 key,日期（当地）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,217,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.localTimeHint,已走 key,{city}的当地时间,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,218,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.nextVehicles,已走 key,下一步：选择车型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,219,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.changeToHours,已走 key,改选 {hours} 小时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,220,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.vehiclesEmptyCharter,已走 key,选好上车地点、下车地点、包车时长、日期和时间后，这里会列出可乘坐的车型和价格。,空状态,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,221,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.vehiclesEmpty,已走 key,填好出发地、目的地、日期和时间后，这里会列出可乘坐的车型和一口价。,空状态,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,222,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.quoting,已走 key,正在查询价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,223,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noOnlineTitle,已走 key,没有在线报价,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,224,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.quoteFailedTitle,已走 key,价格查询失败，请重试,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,225,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.noVehicles,已走 key,没有可预订的车,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,226,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.vehiclesNote,已走 key,按价格从低到高 · 座位不足的已隐藏。报价 30 分钟内有效（到当地时间 {time}），过了请重新查询。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,227,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.scheduleTitle,已走 key,行程时间表,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,228,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.vehiclesTitle,已走 key,选择车型,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,229,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.back,已走 key,上一步,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,230,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.nextContact,已走 key,下一步：填写乘客信息,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,231,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.flightNo,已走 key,航班号,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,232,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.signNameOptional,已走 key,举牌姓名（选填）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,233,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.signNameHint,已走 key,司机在到达口举的牌子上写的名字，如 ZHANG SAN,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,234,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.nextReview,已走 key,下一步：核对订单,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,235,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.waypoints,已走 key,经停点,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,236,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stopLine,已走 key,{number} {name}（停留 {stay}）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,237,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.stopLineDeadline,已走 key,{number} {name}（停留 {stay}，{deadline}）,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,238,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.durationLabel,已走 key,行程时长,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,239,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.whenArrivalLabel,已走 key,航班落地（当地时间）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,240,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.whenLabel,已走 key,用车时间（当地时间）,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,241,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.travellersLabel,已走 key,乘客 / 行李,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,242,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.booker,已走 key,预订人,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,243,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.rider,已走 key,乘车人,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,244,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.email,已走 key,邮箱,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,245,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.phone,已走 key,手机号,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,246,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.flightKind,已走 key,航班类型,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,247,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.freeWait,已走 key,免费等待,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,248,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.freeWaitUnlimited,已走 key,不限时,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,249,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.freeWaitMinutes,已走 key,航班落地后 {minutes} 分钟,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,250,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.riderPhone,已走 key,乘车人电话 / WhatsApp,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,251,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.signName,已走 key,举牌姓名,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,252,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.notes,已走 key,给司机的备注,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,253,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.vehiclePriceTitle,已走 key,车型和价格,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,254,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.recalculating,已走 key,正在重新计算…,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,255,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.summaryHint,已走 key,每确认一步，这里会加上那一步的内容。,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,256,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.summaryTrip,已走 key,行程,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,257,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.summaryPassenger,已走 key,乘客信息,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,258,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.edit,已走 key,修改,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,259,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.editTrip,已走 key,修改行程,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,260,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.editVehicle,已走 key,修改车型和价格,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,261,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.editPassenger,已走 key,修改乘客信息,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,262,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.reviewTitle,已走 key,核对订单,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,263,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.reviewRequoting,已走 key,正在重新查询价格…,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,264,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.reviewNoQuote,已走 key,选的车型现在无法在线报价，请点「修改」重新选择车型。,文字,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,265,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.legalLabel,已走 key,法律文案,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,266,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.summaryTitle,已走 key,行程摘要,标题,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,267,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.summaryNothing,已走 key,还没有确认的内容,说明,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,268,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-官网（客人预订）,多个页面共用：预订页 /book 四步主组件（book-page-texts.ts）,book-page.labelWithColon,已走 key,{label}：,名称,BOOK_PAGE_TEXTS,apps/web/src/pages/book/new/book-page-texts.ts,269,官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.twoSentences,已走 key,{first}{second},文字,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,91,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.labelWithNote,已走 key,{label}（{note}）,名称,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,92,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 官网（客人预订）,多个页面共用：新预订页 /book 四步里的各个小块（book-parts-texts.ts）,book-parts.pageTitle,已走 key,预订用车 · MoveGlobal 用车,标题,ZH,apps/web/src/pages/book/new/book-parts-texts.ts,93,官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
