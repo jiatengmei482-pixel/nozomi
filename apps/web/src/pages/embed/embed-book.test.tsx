@@ -115,7 +115,8 @@ test("M12-01 界面语言（ADR 0109）：地址的 lang 优先于草稿；没�
     await screen.findByText(EMBED_TEXTS[shown].seller);
     const htmlLang = { zh: "zh-Hans", ja: "ja", en: "en" }[shown];
     assert.equal(document.querySelector("main")?.getAttribute("lang"), htmlLang, extra);
-    assert.equal(document.documentElement.lang, htmlLang, `${extra}：嵌入页文档的 <html lang> 跟嵌入页语言（M9E-18）`);
+    // <html lang> 在 effect 里设，文字出来时 effect 不一定已执行（M12-21：main CI 偶发拿到上一轮的 zh-Hans）
+    await waitFor(() => assert.equal(document.documentElement.lang, htmlLang, `${extra}：嵌入页文档的 <html lang> 跟嵌入页语言（M9E-18）`));
     await waitFor(() => assert.deepEqual(posted[0], [{ ns: "nozomi-booking", v: 1, ch: CH, type: "ready", lang: shown }, HOST], extra));
     cleanup();
     posted = [];
