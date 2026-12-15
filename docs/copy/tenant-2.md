@@ -36,50 +36,50 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ContentStep.0b81ccea` | 写死 | 接机指引 | 名称 | [ContentStep.tsx:66](../../apps/web/src/pages/products/ContentStep.tsx#L66) |
-| `ContentStep.c91e682f` | 写死 | 接站指引 | 名称 | [ContentStep.tsx:66](../../apps/web/src/pages/products/ContentStep.tsx#L66) |
-| `ContentStep.1b9ee26d` | 写死 | 简介 | 说明 | [ContentStep.tsx:67](../../apps/web/src/pages/products/ContentStep.tsx#L67) |
-| `ContentStep.83acfc64` | 写死 | 不含 | 文字 | [ContentStep.tsx:67](../../apps/web/src/pages/products/ContentStep.tsx#L67)、257 行 |
-| `ContentStep.8c5d04d8` | 写死 | 包含 | 文字 | [ContentStep.tsx:67](../../apps/web/src/pages/products/ContentStep.tsx#L67)、256 行 |
-| `ContentStep.d492f3b0` | 写死 | 标题 | 标题 | [ContentStep.tsx:67](../../apps/web/src/pages/products/ContentStep.tsx#L67)、241 行 |
-| `ContentStep.f55d418d` | 写死 | 行程路线 | 文字 | [ContentStep.tsx:67](../../apps/web/src/pages/products/ContentStep.tsx#L67) |
-| `ContentStep.e1654b13` | 写死 | ⑤ 商品详情 | 标题 | [ContentStep.tsx:92](../../apps/web/src/pages/products/ContentStep.tsx#L92)、145 行 |
-| `ContentStep.168d8874` | 写死 | {…}的{…} | 名称 | [ContentStep.tsx:103](../../apps/web/src/pages/products/ContentStep.tsx#L103) |
-| `ContentStep.8064a7e5` | 写死 | 内容 | 名称 | [ContentStep.tsx:103](../../apps/web/src/pages/products/ContentStep.tsx#L103) |
-| `ContentStep.4a83b914` | 写死 | {name}第 {…} 条 | 名称 | [ContentStep.tsx:105](../../apps/web/src/pages/products/ContentStep.tsx#L105) |
-| `ContentStep.1fc95f81` | 写死 | {label}最多 {max} 条 | 文字 | [ContentStep.tsx:112](../../apps/web/src/pages/products/ContentStep.tsx#L112) |
-| `ContentStep.635d02c8` | 写死 | {label}最多 {max} 个字 | 文字 | [ContentStep.tsx:112](../../apps/web/src/pages/products/ContentStep.tsx#L112) |
-| `ContentStep.293adaa2` | 写死 | 这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。 | 正文 | [ContentStep.tsx:145](../../apps/web/src/pages/products/ContentStep.tsx#L145) |
-| `ContentStep.627b3809` | 写死 | 保存并看上架检查 | 名称 | [ContentStep.tsx:145](../../apps/web/src/pages/products/ContentStep.tsx#L145) |
-| `ContentStep.f7fe81d3` | 写死 | 这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。 | 正文 | [ContentStep.tsx:145](../../apps/web/src/pages/products/ContentStep.tsx#L145) |
-| `ContentStep.1316b6a4` | 写死 | 没有填 | 文字 | [ContentStep.tsx:162](../../apps/web/src/pages/products/ContentStep.tsx#L162) |
-| `ContentStep.6a278691` | 写死 | 还没有标题，这种语言不会显示给客人 | 文字 | [ContentStep.tsx:164](../../apps/web/src/pages/products/ContentStep.tsx#L164) |
-| `ContentStep.d2c27798` | 写死 | 还差{guideName} | 文字 | [ContentStep.tsx:166](../../apps/web/src/pages/products/ContentStep.tsx#L166) |
-| `ContentStep.267bd9b2` | 写死 | 已填 | 文字 | [ContentStep.tsx:167](../../apps/web/src/pages/products/ContentStep.tsx#L167) |
-| `ContentStep.db7c396e` | 写死 | 上架前要填这一项。 | 正文 | [ContentStep.tsx:184](../../apps/web/src/pages/products/ContentStep.tsx#L184) |
-| `ContentStep.e815388c` | 写死 | {label}（选填） | 表单标签 | [ContentStep.tsx:192](../../apps/web/src/pages/products/ContentStep.tsx#L192) |
-| `ContentStep.ba409369` | 写死 | {name}{label}第 {…} 条 | 读屏说明 | [ContentStep.tsx:195](../../apps/web/src/pages/products/ContentStep.tsx#L195) |
-| `ContentStep.66fa85e3` | 写死 | 删除{name}{label}第 {…} 条 | 名称 | [ContentStep.tsx:196](../../apps/web/src/pages/products/ContentStep.tsx#L196) |
-| `ContentStep.cd303575` | 写死 | 添加一条 | 按钮 | [ContentStep.tsx:205](../../apps/web/src/pages/products/ContentStep.tsx#L205) |
-| `ContentStep.a9792a2a` | 写死 |  最多 {maxListItems} 条 | 正文 | [ContentStep.tsx:206](../../apps/web/src/pages/products/ContentStep.tsx#L206) |
-| `ContentStep.d9aa3e7d` | 写死 | 填写{name} | 按钮 | [ContentStep.tsx:233](../../apps/web/src/pages/products/ContentStep.tsx#L233) |
-| `ContentStep.b3cb5633` | 写死 | 上架前至少一种语言要填标题。 | 正文 | [ContentStep.tsx:250](../../apps/web/src/pages/products/ContentStep.tsx#L250) |
-| `ContentStep.14d1d034` | 写死 | 商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。 | 正文 | [ContentStep.tsx:253](../../apps/web/src/pages/products/ContentStep.tsx#L253) |
-| `ContentStep.3ffc8623` | 写死 | 商品的名字，客人和后台列表里看到的都是它。 | 正文 | [ContentStep.tsx:253](../../apps/web/src/pages/products/ContentStep.tsx#L253) |
-| `ContentStep.fccd9a8c` | 写死 | 简介（选填） | 文字 | [ContentStep.tsx:255](../../apps/web/src/pages/products/ContentStep.tsx#L255) |
-| `ContentStep.87d1e1d2` | 写死 | 价格里已经包含的。 | 文字 | [ContentStep.tsx:256](../../apps/web/src/pages/products/ContentStep.tsx#L256) |
-| `ContentStep.a366c35a` | 写死 | 价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。 | 文字 | [ContentStep.tsx:256](../../apps/web/src/pages/products/ContentStep.tsx#L256) |
-| `ContentStep.5f5b05d2` | 写死 | 价格里不包含、可能另收的。 | 文字 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
-| `ContentStep.77c8d59d` | 写死 | 价格里不包含、可能另收的，一条写一项。 | 文字 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
-| `ContentStep.b94db300` | 写死 | 推荐的行程或可以去的范围。 | 文字 | [ContentStep.tsx:258](../../apps/web/src/pages/products/ContentStep.tsx#L258) |
-| `ContentStep.dfdcc21b` | 写死 | 行程路线（选填） | 文字 | [ContentStep.tsx:258](../../apps/web/src/pages/products/ContentStep.tsx#L258) |
-| `ContentStep.48875ca6` | 写死 | 客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。 | 文字 | [ContentStep.tsx:259](../../apps/web/src/pages/products/ContentStep.tsx#L259) |
-| `ContentStep.ab2b6819` | 写死 | 清空{name} | 按钮 | [ContentStep.tsx:263](../../apps/web/src/pages/products/ContentStep.tsx#L263) |
-| `ContentStep.34062b1b` | 写死 | 还没有填任何一种语言的商品详情。 | 正文 | [ContentStep.tsx:274](../../apps/web/src/pages/products/ContentStep.tsx#L274) |
-| `ContentStep.62b3ae19` | 写死 | 清空{…}的全部内容？ | 标题 | [ContentStep.tsx:279](../../apps/web/src/pages/products/ContentStep.tsx#L279) |
-| `ContentStep.cc62144c` | 写死 | 取消 | 按钮 | [ContentStep.tsx:285](../../apps/web/src/pages/products/ContentStep.tsx#L285) |
-| `ContentStep.411cea84` | 写死 | 清空 | 按钮 | [ContentStep.tsx:296](../../apps/web/src/pages/products/ContentStep.tsx#L296) |
-| `ContentStep.d9121770` | 写死 | 保存后生效。 | 正文 | [ContentStep.tsx:300](../../apps/web/src/pages/products/ContentStep.tsx#L300) |
+| `ContentStep.0b81ccea` | 写死 | 接机指引 | 文字 | [ContentStep.tsx:70](../../apps/web/src/pages/products/ContentStep.tsx#L70) |
+| `ContentStep.c91e682f` | 写死 | 接站指引 | 文字 | [ContentStep.tsx:70](../../apps/web/src/pages/products/ContentStep.tsx#L70) |
+| `ContentStep.1b9ee26d` | 写死 | 简介 | 说明 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71) |
+| `ContentStep.83acfc64` | 写死 | 不含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、261 行 |
+| `ContentStep.8c5d04d8` | 写死 | 包含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、260 行 |
+| `ContentStep.d492f3b0` | 写死 | 标题 | 标题 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、244 行 |
+| `ContentStep.f55d418d` | 写死 | 行程路线 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71) |
+| `ContentStep.e1654b13` | 写死 | ⑤ 商品详情 | 文字 | [ContentStep.tsx:96](../../apps/web/src/pages/products/ContentStep.tsx#L96)、149 行 |
+| `ContentStep.168d8874` | 写死 | {…}的{…} | 名称 | [ContentStep.tsx:107](../../apps/web/src/pages/products/ContentStep.tsx#L107) |
+| `ContentStep.8064a7e5` | 写死 | 内容 | 名称 | [ContentStep.tsx:107](../../apps/web/src/pages/products/ContentStep.tsx#L107) |
+| `ContentStep.4a83b914` | 写死 | {name}第 {…} 条 | 文字 | [ContentStep.tsx:109](../../apps/web/src/pages/products/ContentStep.tsx#L109) |
+| `ContentStep.1fc95f81` | 写死 | {label}最多 {max} 条 | 文字 | [ContentStep.tsx:116](../../apps/web/src/pages/products/ContentStep.tsx#L116) |
+| `ContentStep.635d02c8` | 写死 | {label}最多 {max} 个字 | 文字 | [ContentStep.tsx:116](../../apps/web/src/pages/products/ContentStep.tsx#L116) |
+| `ContentStep.293adaa2` | 写死 | 这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。 | 文字 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
+| `ContentStep.627b3809` | 写死 | 保存并看上架检查 | 文字 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
+| `ContentStep.f7fe81d3` | 写死 | 这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。 | 正文 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
+| `ContentStep.1316b6a4` | 写死 | 没有填 | 文字 | [ContentStep.tsx:166](../../apps/web/src/pages/products/ContentStep.tsx#L166) |
+| `ContentStep.6a278691` | 写死 | 还没有标题，这种语言不会显示给客人 | 文字 | [ContentStep.tsx:168](../../apps/web/src/pages/products/ContentStep.tsx#L168) |
+| `ContentStep.d2c27798` | 写死 | 还差{guideName} | 文字 | [ContentStep.tsx:170](../../apps/web/src/pages/products/ContentStep.tsx#L170) |
+| `ContentStep.267bd9b2` | 写死 | 已填 | 文字 | [ContentStep.tsx:171](../../apps/web/src/pages/products/ContentStep.tsx#L171) |
+| `ContentStep.db7c396e` | 写死 | 上架前要填这一项。 | 文字 | [ContentStep.tsx:188](../../apps/web/src/pages/products/ContentStep.tsx#L188) |
+| `ContentStep.e815388c` | 写死 | {label}（选填） | 文字 | [ContentStep.tsx:196](../../apps/web/src/pages/products/ContentStep.tsx#L196) |
+| `ContentStep.ba409369` | 写死 | {name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:199](../../apps/web/src/pages/products/ContentStep.tsx#L199) |
+| `ContentStep.66fa85e3` | 写死 | 删除{name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:200](../../apps/web/src/pages/products/ContentStep.tsx#L200) |
+| `ContentStep.cd303575` | 写死 | 添加一条 | 文字 | [ContentStep.tsx:208](../../apps/web/src/pages/products/ContentStep.tsx#L208) |
+| `ContentStep.a9792a2a` | 写死 |  最多 {maxListItems} 条 | 文字 | [ContentStep.tsx:210](../../apps/web/src/pages/products/ContentStep.tsx#L210) |
+| `ContentStep.d9aa3e7d` | 写死 | 填写{name} | 文字 | [ContentStep.tsx:237](../../apps/web/src/pages/products/ContentStep.tsx#L237) |
+| `ContentStep.b3cb5633` | 写死 | 上架前至少一种语言要填标题。 | 文字 | [ContentStep.tsx:254](../../apps/web/src/pages/products/ContentStep.tsx#L254) |
+| `ContentStep.14d1d034` | 写死 | 商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。 | 文字 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
+| `ContentStep.3ffc8623` | 写死 | 商品的名字，客人和后台列表里看到的都是它。 | 正文 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
+| `ContentStep.fccd9a8c` | 写死 | 简介（选填） | 文字 | [ContentStep.tsx:259](../../apps/web/src/pages/products/ContentStep.tsx#L259) |
+| `ContentStep.87d1e1d2` | 写死 | 价格里已经包含的。 | 文字 | [ContentStep.tsx:260](../../apps/web/src/pages/products/ContentStep.tsx#L260) |
+| `ContentStep.a366c35a` | 写死 | 价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。 | 文字 | [ContentStep.tsx:260](../../apps/web/src/pages/products/ContentStep.tsx#L260) |
+| `ContentStep.5f5b05d2` | 写死 | 价格里不包含、可能另收的。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
+| `ContentStep.77c8d59d` | 写死 | 价格里不包含、可能另收的，一条写一项。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
+| `ContentStep.b94db300` | 写死 | 推荐的行程或可以去的范围。 | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
+| `ContentStep.dfdcc21b` | 写死 | 行程路线（选填） | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
+| `ContentStep.48875ca6` | 写死 | 客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。 | 文字 | [ContentStep.tsx:263](../../apps/web/src/pages/products/ContentStep.tsx#L263) |
+| `ContentStep.ab2b6819` | 写死 | 清空{name} | 文字 | [ContentStep.tsx:267](../../apps/web/src/pages/products/ContentStep.tsx#L267) |
+| `ContentStep.34062b1b` | 写死 | 还没有填任何一种语言的商品详情。 | 文字 | [ContentStep.tsx:278](../../apps/web/src/pages/products/ContentStep.tsx#L278) |
+| `ContentStep.62b3ae19` | 写死 | 清空{…}的全部内容？ | 文字 | [ContentStep.tsx:283](../../apps/web/src/pages/products/ContentStep.tsx#L283) |
+| `ContentStep.cc62144c` | 写死 | 取消 | 文字 | [ContentStep.tsx:288](../../apps/web/src/pages/products/ContentStep.tsx#L288) |
+| `ContentStep.411cea84` | 写死 | 清空 | 文字 | [ContentStep.tsx:299](../../apps/web/src/pages/products/ContentStep.tsx#L299) |
+| `ContentStep.d9121770` | 写死 | 保存后生效。 | 文字 | [ContentStep.tsx:304](../../apps/web/src/pages/products/ContentStep.tsx#L304) |
 
 ## 多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）
 
@@ -89,11 +89,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PlatformPolicyLines.f0867a08` | 写死 | 正在取平台的取消政策… | 正文 | [PlatformPolicyLines.tsx:15](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L15) |
-| `PlatformPolicyLines.4df724ee` | 写死 | 你的角色不能查看平台的取消政策。需要的话，请联系管理员调整角色的权限。 | 正文 | [PlatformPolicyLines.tsx:16](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L16) |
-| `PlatformPolicyLines.4c1a6b77` | 写死 | 平台的取消政策没有加载出来。 | 正文 | [PlatformPolicyLines.tsx:19](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L19) |
-| `PlatformPolicyLines.bfbffb97` | 写死 | 重试 | 按钮 | [PlatformPolicyLines.tsx:22](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L22) |
-| `PlatformPolicyLines.3ac5770e` | 写死 | 平台的取消政策 | 读屏说明 | [PlatformPolicyLines.tsx:27](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L27) |
+| `PlatformPolicyLines.f0867a08` | 写死 | 正在取平台的取消政策… | 文字 | [PlatformPolicyLines.tsx:19](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L19) |
+| `PlatformPolicyLines.4df724ee` | 写死 | 你的角色不能查看平台的取消政策。需要的话，请联系管理员调整角色的权限。 | 文字 | [PlatformPolicyLines.tsx:20](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L20) |
+| `PlatformPolicyLines.4c1a6b77` | 写死 | 平台的取消政策没有加载出来。 | 文字 | [PlatformPolicyLines.tsx:23](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L23) |
+| `PlatformPolicyLines.bfbffb97` | 写死 | 重试 | 文字 | [PlatformPolicyLines.tsx:25](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L25) |
+| `PlatformPolicyLines.3ac5770e` | 写死 | 平台的取消政策 | 文字 | [PlatformPolicyLines.tsx:31](../../apps/web/src/pages/products/PlatformPolicyLines.tsx#L31) |
 
 ## 多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）
 
@@ -103,26 +103,26 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ProductSteps.2097dfc6` | 写死 | 基础信息 | 名称 | [ProductSteps.tsx:24](../../apps/web/src/pages/products/ProductSteps.tsx#L24)、30 行 |
-| `ProductSteps.8eb29a70` | 写死 | 服务规则 | 名称 | [ProductSteps.tsx:25](../../apps/web/src/pages/products/ProductSteps.tsx#L25)、30 行 |
-| `ProductSteps.910ca964` | 写死 | 价格规则 | 名称 | [ProductSteps.tsx:26](../../apps/web/src/pages/products/ProductSteps.tsx#L26)、30 行 |
-| `ProductSteps.755ef754` | 写死 | 库存 | 名称 | [ProductSteps.tsx:27](../../apps/web/src/pages/products/ProductSteps.tsx#L27)、30 行 |
-| `ProductSteps.c56ee831` | 写死 | 商品详情 | 名称 | [ProductSteps.tsx:28](../../apps/web/src/pages/products/ProductSteps.tsx#L28)、30 行 |
-| `ProductSteps.12b22a93` | 写死 | 上架检查 | 文字 | [ProductSteps.tsx:30](../../apps/web/src/pages/products/ProductSteps.tsx#L30)、101 行 |
-| `ProductSteps.d1461154` | 写死 | 即将开放 | 文字 | [ProductSteps.tsx:31](../../apps/web/src/pages/products/ProductSteps.tsx#L31) |
-| `ProductSteps.607424c5` | 写死 | 未保存 | 文字 | [ProductSteps.tsx:71](../../apps/web/src/pages/products/ProductSteps.tsx#L71) |
-| `ProductSteps.788c3b3d` | 写死 | 先保存第 1 步 | 文字 | [ProductSteps.tsx:71](../../apps/web/src/pages/products/ProductSteps.tsx#L71)、83 行 |
-| `ProductSteps.d640601a` | 写死 | 从今天起没有库存 | 文字 | [ProductSteps.tsx:77](../../apps/web/src/pages/products/ProductSteps.tsx#L77) |
-| `ProductSteps.2d5b7860` | 写死 | 已完成 · {…} | 文字 | [ProductSteps.tsx:78](../../apps/web/src/pages/products/ProductSteps.tsx#L78) |
-| `ProductSteps.4280b144` | 写死 | 已完成 | 文字 | [ProductSteps.tsx:78](../../apps/web/src/pages/products/ProductSteps.tsx#L78)、80 行 |
-| `ProductSteps.01260917` | 写死 | 还差 {…} 项 | 文字 | [ProductSteps.tsx:80](../../apps/web/src/pages/products/ProductSteps.tsx#L80) |
-| `ProductSteps.b383c84a` | 写死 | 已上架 | 文字 | [ProductSteps.tsx:84](../../apps/web/src/pages/products/ProductSteps.tsx#L84) |
-| `ProductSteps.567156b8` | 写死 | 可以上架 | 文字 | [ProductSteps.tsx:87](../../apps/web/src/pages/products/ProductSteps.tsx#L87) |
-| `ProductSteps.a368322b` | 写死 | 还差 {length} 项 | 文字 | [ProductSteps.tsx:88](../../apps/web/src/pages/products/ProductSteps.tsx#L88) |
-| `ProductSteps.44418137` | 写死 | 等待开放 {length} 步 | 文字 | [ProductSteps.tsx:89](../../apps/web/src/pages/products/ProductSteps.tsx#L89) |
-| `ProductSteps.689573cf` | 写死 | 已完成 {done} / {length} | 文字 | [ProductSteps.tsx:103](../../apps/web/src/pages/products/ProductSteps.tsx#L103) |
-| `ProductSteps.be047df2` | 写死 | 配置步骤 | 标题 | [ProductSteps.tsx:103](../../apps/web/src/pages/products/ProductSteps.tsx#L103) |
-| `ProductSteps.cf571fec` | 写死 | {…}正在开发，开放后会出现在这里。现在可以先把其他几步配好。 | 说明 | [ProductSteps.tsx:103](../../apps/web/src/pages/products/ProductSteps.tsx#L103) |
+| `ProductSteps.2097dfc6` | 写死 | 基础信息 | 名称 | [ProductSteps.tsx:26](../../apps/web/src/pages/products/ProductSteps.tsx#L26)、32 行 |
+| `ProductSteps.8eb29a70` | 写死 | 服务规则 | 名称 | [ProductSteps.tsx:27](../../apps/web/src/pages/products/ProductSteps.tsx#L27)、32 行 |
+| `ProductSteps.910ca964` | 写死 | 价格规则 | 名称 | [ProductSteps.tsx:28](../../apps/web/src/pages/products/ProductSteps.tsx#L28)、32 行 |
+| `ProductSteps.755ef754` | 写死 | 库存 | 名称 | [ProductSteps.tsx:29](../../apps/web/src/pages/products/ProductSteps.tsx#L29)、32 行 |
+| `ProductSteps.c56ee831` | 写死 | 商品详情 | 名称 | [ProductSteps.tsx:30](../../apps/web/src/pages/products/ProductSteps.tsx#L30)、32 行 |
+| `ProductSteps.12b22a93` | 写死 | 上架检查 | 文字 | [ProductSteps.tsx:32](../../apps/web/src/pages/products/ProductSteps.tsx#L32)、112 行 |
+| `ProductSteps.d1461154` | 写死 | 即将开放 | 文字 | [ProductSteps.tsx:40](../../apps/web/src/pages/products/ProductSteps.tsx#L40) |
+| `ProductSteps.607424c5` | 写死 | 未保存 | 文字 | [ProductSteps.tsx:82](../../apps/web/src/pages/products/ProductSteps.tsx#L82) |
+| `ProductSteps.788c3b3d` | 写死 | 先保存第 1 步 | 文字 | [ProductSteps.tsx:82](../../apps/web/src/pages/products/ProductSteps.tsx#L82)、94 行 |
+| `ProductSteps.d640601a` | 写死 | 从今天起没有库存 | 文字 | [ProductSteps.tsx:88](../../apps/web/src/pages/products/ProductSteps.tsx#L88) |
+| `ProductSteps.2d5b7860` | 写死 | 已完成 · {…} | 文字 | [ProductSteps.tsx:89](../../apps/web/src/pages/products/ProductSteps.tsx#L89) |
+| `ProductSteps.4280b144` | 写死 | 已完成 | 文字 | [ProductSteps.tsx:89](../../apps/web/src/pages/products/ProductSteps.tsx#L89)、91 行 |
+| `ProductSteps.01260917` | 写死 | 还差 {…} 项 | 文字 | [ProductSteps.tsx:91](../../apps/web/src/pages/products/ProductSteps.tsx#L91) |
+| `ProductSteps.b383c84a` | 写死 | 已上架 | 文字 | [ProductSteps.tsx:95](../../apps/web/src/pages/products/ProductSteps.tsx#L95) |
+| `ProductSteps.567156b8` | 写死 | 可以上架 | 文字 | [ProductSteps.tsx:98](../../apps/web/src/pages/products/ProductSteps.tsx#L98) |
+| `ProductSteps.a368322b` | 写死 | 还差 {length} 项 | 文字 | [ProductSteps.tsx:99](../../apps/web/src/pages/products/ProductSteps.tsx#L99) |
+| `ProductSteps.44418137` | 写死 | 等待开放 {length} 步 | 文字 | [ProductSteps.tsx:100](../../apps/web/src/pages/products/ProductSteps.tsx#L100) |
+| `ProductSteps.689573cf` | 写死 | 已完成 {done} / {length} | 文字 | [ProductSteps.tsx:114](../../apps/web/src/pages/products/ProductSteps.tsx#L114) |
+| `ProductSteps.be047df2` | 写死 | 配置步骤 | 文字 | [ProductSteps.tsx:114](../../apps/web/src/pages/products/ProductSteps.tsx#L114) |
+| `ProductSteps.cf571fec` | 写死 | {…}正在开发，开放后会出现在这里。现在可以先把其他几步配好。 | 文字 | [ProductSteps.tsx:114](../../apps/web/src/pages/products/ProductSteps.tsx#L114) |
 
 ## 多个页面共用：上架检查（PublishStep.tsx）
 
@@ -132,81 +132,81 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PublishStep.949b8c5d` | 写死 | 不是出错：设价格的页面还在开发。开放后在那里设好至少 1 条启用的价格规则，这一项就会满足。 | 文字 | [PublishStep.tsx:32](../../apps/web/src/pages/products/PublishStep.tsx#L32) |
-| `PublishStep.17de6293` | 写死 | 只是提醒：城市热门地标清单里不在这个商品任何区域里的地标，客人在那里报不出价。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.445d8f9e` | 写死 | 不设就是不限量；想限制每天接多少单时才用。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.67322a8a` | 写死 | 节假日、旺季想调价时才用。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.d5a9c961` | 写死 | 只是提醒：最低套餐比所有启用的套餐都长时，这个商品报不出价。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.d6d2f06a` | 写死 | 只是提醒：勾选的报价区域超出运营区域的部分不会报价。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.ea934888` | 写死 | 只是提醒：同一层的区域互相重叠，或基础价区域和上下车加价区域重叠，重叠处按哪一个收不确定。 | 文字 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.ed6efabb` | 写死 | 只是提醒：加价表里有没填的格子，那个区域 × 车型组 × 套餐报不出价。 | 空状态 | [PublishStep.tsx:33](../../apps/web/src/pages/products/PublishStep.tsx#L33) |
-| `PublishStep.153e0308` | 写死 | 已上架「{…}」 | 提示 | [PublishStep.tsx:84](../../apps/web/src/pages/products/PublishStep.tsx#L84) |
-| `PublishStep.ae9f93f8` | 写死 | 上架没有成功。{…} | 文字 | [PublishStep.tsx:93](../../apps/web/src/pages/products/PublishStep.tsx#L93) |
-| `PublishStep.f98c63cd` | 写死 | 上架 | 文字 | [PublishStep.tsx:93](../../apps/web/src/pages/products/PublishStep.tsx#L93)、293、321 行 |
-| `PublishStep.d90ea805` | 写死 | 上架检查 | 标题 | [PublishStep.tsx:103](../../apps/web/src/pages/products/PublishStep.tsx#L103) |
-| `PublishStep.4d2945e1` | 写死 | 重新检查 | 按钮 | [PublishStep.tsx:107](../../apps/web/src/pages/products/PublishStep.tsx#L107) |
-| `PublishStep.510b778e` | 写死 | 正在检查 | 名称 | [PublishStep.tsx:116](../../apps/web/src/pages/products/PublishStep.tsx#L116) |
-| `PublishStep.008d059e` | 写死 | 检查结果没有加载出来 | 标题 | [PublishStep.tsx:119](../../apps/web/src/pages/products/PublishStep.tsx#L119) |
-| `PublishStep.67e440c0` | 写死 | 请检查网络后重试。 | 说明 | [PublishStep.tsx:120](../../apps/web/src/pages/products/PublishStep.tsx#L120) |
-| `PublishStep.460eb7ee` | 写死 | 重试 | 按钮 | [PublishStep.tsx:124](../../apps/web/src/pages/products/PublishStep.tsx#L124) |
-| `PublishStep.957a550e` | 写死 | 这些问题会让这个商品报不出价，请联系供应商尽快修改。 | 邮件正文 | [PublishStep.tsx:143](../../apps/web/src/pages/products/PublishStep.tsx#L143) |
-| `PublishStep.c8d6ff6d` | 写死 | 这些问题会让这个商品报不出价，请尽快修改。 | 邮件正文 | [PublishStep.tsx:143](../../apps/web/src/pages/products/PublishStep.tsx#L143) |
-| `PublishStep.e810c595` | 写死 | 已上架，但有 {failedCount} 项需要处理 | 标题 | [PublishStep.tsx:143](../../apps/web/src/pages/products/PublishStep.tsx#L143) |
-| `PublishStep.57f4d082` | 写死 | 这个商品正在参与报价和接单。供应商修改后大约 1 分钟生效。 | 邮件正文 | [PublishStep.tsx:144](../../apps/web/src/pages/products/PublishStep.tsx#L144) |
-| `PublishStep.799e65e4` | 写死 | 这个商品正在参与报价和接单。修改任何一步，保存后大约 1 分钟生效。 | 邮件正文 | [PublishStep.tsx:144](../../apps/web/src/pages/products/PublishStep.tsx#L144) |
-| `PublishStep.d3295a84` | 写死 | 已上架 | 标题 | [PublishStep.tsx:144](../../apps/web/src/pages/products/PublishStep.tsx#L144) |
-| `PublishStep.469da57c` | 写死 | 还不能上架：还有 {failedCount} 项要补 | 标题 | [PublishStep.tsx:146](../../apps/web/src/pages/products/PublishStep.tsx#L146) |
-| `PublishStep.4e3e5cd1` | 写死 | 去修改 | 邮件正文 | [PublishStep.tsx:146](../../apps/web/src/pages/products/PublishStep.tsx#L146)、186、187 行 |
-| `PublishStep.8817f64b` | 写死 | 去查看 | 邮件正文 | [PublishStep.tsx:146](../../apps/web/src/pages/products/PublishStep.tsx#L146)、186、187、208、209、215、266 行 |
-| `PublishStep.e7d862f8` | 写死 | 另外，{waiting}功能还没有开放，见下面的说明。 | 邮件正文 | [PublishStep.tsx:146](../../apps/web/src/pages/products/PublishStep.tsx#L146) |
-| `PublishStep.f0aa3ab3` | 写死 | 下面标了「{…}」的就是要补的。{…} | 邮件正文 | [PublishStep.tsx:146](../../apps/web/src/pages/products/PublishStep.tsx#L146) |
-| `PublishStep.a94ec65f` | 写死 | 你能配的都配好了，现在还不能上架 | 标题 | [PublishStep.tsx:150](../../apps/web/src/pages/products/PublishStep.tsx#L150) |
-| `PublishStep.61e41447` | 写死 | 这不是出错。 | 正文 | [PublishStep.tsx:153](../../apps/web/src/pages/products/PublishStep.tsx#L153) |
-| `PublishStep.6ffaebee` | 写死 | 上架还需要{waiting}，这个功能正在开发，还没有开放。开放后把它配好，就可以回到这里上架。已经配好的内容都保存着，不用重做。 | 正文 | [PublishStep.tsx:154](../../apps/web/src/pages/products/PublishStep.tsx#L154) |
-| `PublishStep.3dfee8b1` | 写死 | 可以上架了 | 标题 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
-| `PublishStep.ad843703` | 写死 | 必须的检查都通过了。 | 邮件正文 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
-| `PublishStep.d7968ec8` | 写死 | 必须的检查都通过了。点下面的「上架」，这个商品就开始参与报价和接单。 | 邮件正文 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
-| `PublishStep.32b7e46d` | 写死 | 有 {length} 处要留意 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
-| `PublishStep.915f871d` | 写死 | 已满足 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
-| `PublishStep.b6cb2fd4` | 写死 | 不是必须 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
-| `PublishStep.ce64edb0` | 写死 | 功能即将开放 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
-| `PublishStep.f7a016eb` | 写死 | 还差 {…} 项 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
-| `PublishStep.485d77e5` | 写死 | 现在是不限量，每天接多少单都可以。想限制每天接多少单时才用设。 | 说明 | [PublishStep.tsx:173](../../apps/web/src/pages/products/PublishStep.tsx#L173) |
-| `PublishStep.87d64bdf` | 写死 | 现在是限量，按每天设的库存接单。 | 说明 | [PublishStep.tsx:173](../../apps/web/src/pages/products/PublishStep.tsx#L173) |
-| `PublishStep.02d10ba4` | 写死 | 供应商需要补画覆盖它的运营区域 | 正文 | [PublishStep.tsx:198](../../apps/web/src/pages/products/PublishStep.tsx#L198) |
-| `PublishStep.60e2d6a9` | 写死 | 去看区域：{text} | 读屏说明 | [PublishStep.tsx:201](../../apps/web/src/pages/products/PublishStep.tsx#L201) |
-| `PublishStep.1c7fc3e2` | 写死 | 去看区域 | 链接 | [PublishStep.tsx:203](../../apps/web/src/pages/products/PublishStep.tsx#L203) |
-| `PublishStep.d87b03b8` | 写死 | 去设 | 读屏说明 | [PublishStep.tsx:208](../../apps/web/src/pages/products/PublishStep.tsx#L208)、209 行 |
-| `PublishStep.f650ae7a` | 写死 | 去填 | 读屏说明 | [PublishStep.tsx:208](../../apps/web/src/pages/products/PublishStep.tsx#L208)、209 行 |
-| `PublishStep.8fc0bf77` | 写死 | {…}调价规则「{label}」 | 读屏说明 | [PublishStep.tsx:215](../../apps/web/src/pages/products/PublishStep.tsx#L215) |
-| `PublishStep.bc9b7a62` | 写死 | 去改 | 读屏说明 | [PublishStep.tsx:215](../../apps/web/src/pages/products/PublishStep.tsx#L215)、266 行 |
-| `PublishStep.16df8d03` | 写死 | 看 | 链接 | [PublishStep.tsx:216](../../apps/web/src/pages/products/PublishStep.tsx#L216) |
-| `PublishStep.f02b44d5` | 写死 | 改 | 链接 | [PublishStep.tsx:216](../../apps/web/src/pages/products/PublishStep.tsx#L216) |
-| `PublishStep.59318ed7` | 写死 | 不是出错：这个功能还在开发。开放后在那里配好，这一项就会满足。 | 正文 | [PublishStep.tsx:228](../../apps/web/src/pages/products/PublishStep.tsx#L228) |
-| `PublishStep.f6be0a46` | 写死 | 功能还在开发。 | 正文 | [PublishStep.tsx:229](../../apps/web/src/pages/products/PublishStep.tsx#L229) |
-| `PublishStep.1aa1ba28` | 写死 | 还不能上架：还有 {failedCount} 项要补{…}。 | 说明 | [PublishStep.tsx:236](../../apps/web/src/pages/products/PublishStep.tsx#L236) |
-| `PublishStep.a4cffa8e` | 写死 | ，另有{waiting}功能未开放 | 说明 | [PublishStep.tsx:236](../../apps/web/src/pages/products/PublishStep.tsx#L236) |
-| `PublishStep.afd818fc` | 写死 | 还不能上架：{waiting}开放并配好以后才能上架。 | 说明 | [PublishStep.tsx:236](../../apps/web/src/pages/products/PublishStep.tsx#L236) |
-| `PublishStep.40d87709` | 写死 | 没有上架。 | 正文 | [PublishStep.tsx:246](../../apps/web/src/pages/products/PublishStep.tsx#L246) |
-| `PublishStep.c83da2d0` | 写死 | 检查结果和刚才不一样了，请看下面最新的结果。 | 正文 | [PublishStep.tsx:247](../../apps/web/src/pages/products/PublishStep.tsx#L247) |
-| `PublishStep.92c30842` | 写死 |  另外，库存是限量的，但从今天起没有一天有库存，这个商品现在卖不出去（见下面「库存」一项）。 | 正文 | [PublishStep.tsx:256](../../apps/web/src/pages/products/PublishStep.tsx#L256) |
-| `PublishStep.7a732259` | 写死 | 下单有效期已经过了（到 {saleTo} 为止），客人现在下不了单。它不影响上架。 | 正文 | [PublishStep.tsx:264](../../apps/web/src/pages/products/PublishStep.tsx#L264) |
-| `PublishStep.da21fb19` | 写死 | 上架前必须满足 | 标题 | [PublishStep.tsx:272](../../apps/web/src/pages/products/PublishStep.tsx#L272) |
-| `PublishStep.dc073515` | 写死 | 可以不设 | 标题 | [PublishStep.tsx:276](../../apps/web/src/pages/products/PublishStep.tsx#L276) |
-| `PublishStep.6760e675` | 写死 | 下架 | 按钮 | [PublishStep.tsx:286](../../apps/web/src/pages/products/PublishStep.tsx#L286) |
-| `PublishStep.afde856b` | 写死 | 下架后不再参与报价，已经接到的订单不受影响。 | 正文 | [PublishStep.tsx:287](../../apps/web/src/pages/products/PublishStep.tsx#L287) |
-| `PublishStep.43f9eb7c` | 写死 | 上架后开始参与报价和接单。 | 正文 | [PublishStep.tsx:295](../../apps/web/src/pages/products/PublishStep.tsx#L295) |
-| `PublishStep.d5f323d5` | 写死 | 回到列表 | 按钮 | [PublishStep.tsx:306](../../apps/web/src/pages/products/PublishStep.tsx#L306) |
-| `PublishStep.11161993` | 写死 | 上架「{name}」？ | 标题 | [PublishStep.tsx:311](../../apps/web/src/pages/products/PublishStep.tsx#L311) |
-| `PublishStep.290a4c18` | 写死 | 取消 | 按钮 | [PublishStep.tsx:318](../../apps/web/src/pages/products/PublishStep.tsx#L318) |
-| `PublishStep.953002f0` | 写死 | 上架中… | 文字 | [PublishStep.tsx:319](../../apps/web/src/pages/products/PublishStep.tsx#L319) |
-| `PublishStep.79c21c66` | 写死 | 上架后，这个商品开始参与报价和接单： | 正文 | [PublishStep.tsx:326](../../apps/web/src/pages/products/PublishStep.tsx#L326) |
-| `PublishStep.e21162a5` | 写死 | 销售端询价时，会按你设的价格报出结算价； | 正文 | [PublishStep.tsx:328](../../apps/web/src/pages/products/PublishStep.tsx#L328) |
-| `PublishStep.65249afe` | 写死 | 客人下单并付款后，订单直接派给你们， | 正文 | [PublishStep.tsx:330](../../apps/web/src/pages/products/PublishStep.tsx#L330) |
-| `PublishStep.73ce2578` | 写死 | 不能拒单 | 正文 | [PublishStep.tsx:330](../../apps/web/src/pages/products/PublishStep.tsx#L330) |
-| `PublishStep.7cbd9b27` | 写死 | 之后修改任何规则，保存后大约 1 分钟生效。 | 正文 | [PublishStep.tsx:332](../../apps/web/src/pages/products/PublishStep.tsx#L332) |
-| `PublishStep.1a4d4901` | 写死 | 现在上架也卖不出去 | 正文 | [PublishStep.tsx:338](../../apps/web/src/pages/products/PublishStep.tsx#L338) |
-| `PublishStep.23d3b062` | 写死 | ：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。 | 正文 | [PublishStep.tsx:338](../../apps/web/src/pages/products/PublishStep.tsx#L338) |
+| `PublishStep.949b8c5d` | 写死 | 不是出错：设价格的页面还在开发。开放后在那里设好至少 1 条启用的价格规则，这一项就会满足。 | 文字 | [PublishStep.tsx:34](../../apps/web/src/pages/products/PublishStep.tsx#L34) |
+| `PublishStep.17de6293` | 写死 | 只是提醒：城市热门地标清单里不在这个商品任何区域里的地标，客人在那里报不出价。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.445d8f9e` | 写死 | 不设就是不限量；想限制每天接多少单时才用。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.67322a8a` | 写死 | 节假日、旺季想调价时才用。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.d5a9c961` | 写死 | 只是提醒：最低套餐比所有启用的套餐都长时，这个商品报不出价。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.d6d2f06a` | 写死 | 只是提醒：勾选的报价区域超出运营区域的部分不会报价。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.ea934888` | 写死 | 只是提醒：同一层的区域互相重叠，或基础价区域和上下车加价区域重叠，重叠处按哪一个收不确定。 | 文字 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.ed6efabb` | 写死 | 只是提醒：加价表里有没填的格子，那个区域 × 车型组 × 套餐报不出价。 | 空状态 | [PublishStep.tsx:35](../../apps/web/src/pages/products/PublishStep.tsx#L35) |
+| `PublishStep.153e0308` | 写死 | 已上架「{…}」 | 文字 | [PublishStep.tsx:98](../../apps/web/src/pages/products/PublishStep.tsx#L98) |
+| `PublishStep.ae9f93f8` | 写死 | 上架没有成功。{…} | 文字 | [PublishStep.tsx:107](../../apps/web/src/pages/products/PublishStep.tsx#L107) |
+| `PublishStep.f98c63cd` | 写死 | 上架 | 文字 | [PublishStep.tsx:107](../../apps/web/src/pages/products/PublishStep.tsx#L107)、307、335 行 |
+| `PublishStep.d90ea805` | 写死 | 上架检查 | 文字 | [PublishStep.tsx:116](../../apps/web/src/pages/products/PublishStep.tsx#L116) |
+| `PublishStep.4d2945e1` | 写死 | 重新检查 | 文字 | [PublishStep.tsx:120](../../apps/web/src/pages/products/PublishStep.tsx#L120) |
+| `PublishStep.510b778e` | 写死 | 正在检查 | 文字 | [PublishStep.tsx:130](../../apps/web/src/pages/products/PublishStep.tsx#L130) |
+| `PublishStep.008d059e` | 写死 | 检查结果没有加载出来 | 文字 | [PublishStep.tsx:133](../../apps/web/src/pages/products/PublishStep.tsx#L133) |
+| `PublishStep.67e440c0` | 写死 | 请检查网络后重试。 | 文字 | [PublishStep.tsx:134](../../apps/web/src/pages/products/PublishStep.tsx#L134) |
+| `PublishStep.460eb7ee` | 写死 | 重试 | 文字 | [PublishStep.tsx:137](../../apps/web/src/pages/products/PublishStep.tsx#L137) |
+| `PublishStep.957a550e` | 写死 | 这些问题会让这个商品报不出价，请联系供应商尽快修改。 | 邮件正文 | [PublishStep.tsx:157](../../apps/web/src/pages/products/PublishStep.tsx#L157) |
+| `PublishStep.c8d6ff6d` | 写死 | 这些问题会让这个商品报不出价，请尽快修改。 | 文字 | [PublishStep.tsx:157](../../apps/web/src/pages/products/PublishStep.tsx#L157) |
+| `PublishStep.e810c595` | 写死 | 已上架，但有 {failedCount} 项需要处理 | 文字 | [PublishStep.tsx:157](../../apps/web/src/pages/products/PublishStep.tsx#L157) |
+| `PublishStep.57f4d082` | 写死 | 这个商品正在参与报价和接单。供应商修改后大约 1 分钟生效。 | 邮件正文 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
+| `PublishStep.799e65e4` | 写死 | 这个商品正在参与报价和接单。修改任何一步，保存后大约 1 分钟生效。 | 文字 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
+| `PublishStep.d3295a84` | 写死 | 已上架 | 文字 | [PublishStep.tsx:158](../../apps/web/src/pages/products/PublishStep.tsx#L158) |
+| `PublishStep.469da57c` | 写死 | 还不能上架：还有 {failedCount} 项要补 | 文字 | [PublishStep.tsx:160](../../apps/web/src/pages/products/PublishStep.tsx#L160) |
+| `PublishStep.4e3e5cd1` | 写死 | 去修改 | 文字 | [PublishStep.tsx:160](../../apps/web/src/pages/products/PublishStep.tsx#L160)、201、202 行 |
+| `PublishStep.8817f64b` | 写死 | 去查看 | 文字 | [PublishStep.tsx:160](../../apps/web/src/pages/products/PublishStep.tsx#L160)、201、202、223、224、230、281 行 |
+| `PublishStep.e7d862f8` | 写死 | 另外，{waiting}功能还没有开放，见下面的说明。 | 文字 | [PublishStep.tsx:160](../../apps/web/src/pages/products/PublishStep.tsx#L160) |
+| `PublishStep.f0aa3ab3` | 写死 | 下面标了「{…}」的就是要补的。{…} | 文字 | [PublishStep.tsx:160](../../apps/web/src/pages/products/PublishStep.tsx#L160) |
+| `PublishStep.a94ec65f` | 写死 | 你能配的都配好了，现在还不能上架 | 文字 | [PublishStep.tsx:164](../../apps/web/src/pages/products/PublishStep.tsx#L164) |
+| `PublishStep.61e41447` | 写死 | 这不是出错。 | 文字 | [PublishStep.tsx:167](../../apps/web/src/pages/products/PublishStep.tsx#L167) |
+| `PublishStep.6ffaebee` | 写死 | 上架还需要{waiting}，这个功能正在开发，还没有开放。开放后把它配好，就可以回到这里上架。已经配好的内容都保存着，不用重做。 | 文字 | [PublishStep.tsx:168](../../apps/web/src/pages/products/PublishStep.tsx#L168) |
+| `PublishStep.3dfee8b1` | 写死 | 可以上架了 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
+| `PublishStep.ad843703` | 写死 | 必须的检查都通过了。 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
+| `PublishStep.d7968ec8` | 写死 | 必须的检查都通过了。点下面的「上架」，这个商品就开始参与报价和接单。 | 文字 | [PublishStep.tsx:172](../../apps/web/src/pages/products/PublishStep.tsx#L172) |
+| `PublishStep.32b7e46d` | 写死 | 有 {length} 处要留意 | 文字 | [PublishStep.tsx:186](../../apps/web/src/pages/products/PublishStep.tsx#L186) |
+| `PublishStep.915f871d` | 写死 | 已满足 | 文字 | [PublishStep.tsx:186](../../apps/web/src/pages/products/PublishStep.tsx#L186) |
+| `PublishStep.b6cb2fd4` | 写死 | 不是必须 | 文字 | [PublishStep.tsx:186](../../apps/web/src/pages/products/PublishStep.tsx#L186) |
+| `PublishStep.ce64edb0` | 写死 | 功能即将开放 | 文字 | [PublishStep.tsx:186](../../apps/web/src/pages/products/PublishStep.tsx#L186) |
+| `PublishStep.f7a016eb` | 写死 | 还差 {…} 项 | 文字 | [PublishStep.tsx:186](../../apps/web/src/pages/products/PublishStep.tsx#L186) |
+| `PublishStep.485d77e5` | 写死 | 现在是不限量，每天接多少单都可以。想限制每天接多少单时才用设。 | 文字 | [PublishStep.tsx:188](../../apps/web/src/pages/products/PublishStep.tsx#L188) |
+| `PublishStep.87d64bdf` | 写死 | 现在是限量，按每天设的库存接单。 | 文字 | [PublishStep.tsx:188](../../apps/web/src/pages/products/PublishStep.tsx#L188) |
+| `PublishStep.02d10ba4` | 写死 | 供应商需要补画覆盖它的运营区域 | 正文 | [PublishStep.tsx:213](../../apps/web/src/pages/products/PublishStep.tsx#L213) |
+| `PublishStep.60e2d6a9` | 写死 | 去看区域：{text} | 文字 | [PublishStep.tsx:216](../../apps/web/src/pages/products/PublishStep.tsx#L216) |
+| `PublishStep.1c7fc3e2` | 写死 | 去看区域 | 文字 | [PublishStep.tsx:217](../../apps/web/src/pages/products/PublishStep.tsx#L217) |
+| `PublishStep.d87b03b8` | 写死 | 去设 | 文字 | [PublishStep.tsx:223](../../apps/web/src/pages/products/PublishStep.tsx#L223)、224 行 |
+| `PublishStep.f650ae7a` | 写死 | 去填 | 文字 | [PublishStep.tsx:223](../../apps/web/src/pages/products/PublishStep.tsx#L223)、224 行 |
+| `PublishStep.8fc0bf77` | 写死 | {…}调价规则「{label}」 | 文字 | [PublishStep.tsx:230](../../apps/web/src/pages/products/PublishStep.tsx#L230) |
+| `PublishStep.bc9b7a62` | 写死 | 去改 | 文字 | [PublishStep.tsx:230](../../apps/web/src/pages/products/PublishStep.tsx#L230)、281 行 |
+| `PublishStep.16df8d03` | 写死 | 看 | 文字 | [PublishStep.tsx:231](../../apps/web/src/pages/products/PublishStep.tsx#L231) |
+| `PublishStep.f02b44d5` | 写死 | 改 | 文字 | [PublishStep.tsx:231](../../apps/web/src/pages/products/PublishStep.tsx#L231) |
+| `PublishStep.59318ed7` | 写死 | 不是出错：这个功能还在开发。开放后在那里配好，这一项就会满足。 | 文字 | [PublishStep.tsx:243](../../apps/web/src/pages/products/PublishStep.tsx#L243) |
+| `PublishStep.f6be0a46` | 写死 | 功能还在开发。 | 文字 | [PublishStep.tsx:244](../../apps/web/src/pages/products/PublishStep.tsx#L244) |
+| `PublishStep.1aa1ba28` | 写死 | 还不能上架：还有 {failedCount} 项要补{…}。 | 说明 | [PublishStep.tsx:251](../../apps/web/src/pages/products/PublishStep.tsx#L251) |
+| `PublishStep.a4cffa8e` | 写死 | ，另有{waiting}功能未开放 | 说明 | [PublishStep.tsx:251](../../apps/web/src/pages/products/PublishStep.tsx#L251) |
+| `PublishStep.afd818fc` | 写死 | 还不能上架：{waiting}开放并配好以后才能上架。 | 说明 | [PublishStep.tsx:251](../../apps/web/src/pages/products/PublishStep.tsx#L251) |
+| `PublishStep.40d87709` | 写死 | 没有上架。 | 文字 | [PublishStep.tsx:261](../../apps/web/src/pages/products/PublishStep.tsx#L261) |
+| `PublishStep.c83da2d0` | 写死 | 检查结果和刚才不一样了，请看下面最新的结果。 | 文字 | [PublishStep.tsx:262](../../apps/web/src/pages/products/PublishStep.tsx#L262) |
+| `PublishStep.92c30842` | 写死 |  另外，库存是限量的，但从今天起没有一天有库存，这个商品现在卖不出去（见下面「库存」一项）。 | 文字 | [PublishStep.tsx:271](../../apps/web/src/pages/products/PublishStep.tsx#L271) |
+| `PublishStep.7a732259` | 写死 | 下单有效期已经过了（到 {saleTo} 为止），客人现在下不了单。它不影响上架。 | 文字 | [PublishStep.tsx:279](../../apps/web/src/pages/products/PublishStep.tsx#L279) |
+| `PublishStep.da21fb19` | 写死 | 上架前必须满足 | 文字 | [PublishStep.tsx:287](../../apps/web/src/pages/products/PublishStep.tsx#L287) |
+| `PublishStep.dc073515` | 写死 | 可以不设 | 文字 | [PublishStep.tsx:291](../../apps/web/src/pages/products/PublishStep.tsx#L291) |
+| `PublishStep.6760e675` | 写死 | 下架 | 文字 | [PublishStep.tsx:300](../../apps/web/src/pages/products/PublishStep.tsx#L300) |
+| `PublishStep.afde856b` | 写死 | 下架后不再参与报价，已经接到的订单不受影响。 | 文字 | [PublishStep.tsx:302](../../apps/web/src/pages/products/PublishStep.tsx#L302) |
+| `PublishStep.43f9eb7c` | 写死 | 上架后开始参与报价和接单。 | 文字 | [PublishStep.tsx:310](../../apps/web/src/pages/products/PublishStep.tsx#L310) |
+| `PublishStep.d5f323d5` | 写死 | 回到列表 | 文字 | [PublishStep.tsx:320](../../apps/web/src/pages/products/PublishStep.tsx#L320) |
+| `PublishStep.11161993` | 写死 | 上架「{name}」？ | 文字 | [PublishStep.tsx:326](../../apps/web/src/pages/products/PublishStep.tsx#L326) |
+| `PublishStep.290a4c18` | 写死 | 取消 | 文字 | [PublishStep.tsx:332](../../apps/web/src/pages/products/PublishStep.tsx#L332) |
+| `PublishStep.953002f0` | 写死 | 上架中… | 文字 | [PublishStep.tsx:334](../../apps/web/src/pages/products/PublishStep.tsx#L334) |
+| `PublishStep.79c21c66` | 写死 | 上架后，这个商品开始参与报价和接单： | 文字 | [PublishStep.tsx:341](../../apps/web/src/pages/products/PublishStep.tsx#L341) |
+| `PublishStep.e21162a5` | 写死 | 销售端询价时，会按你设的价格报出结算价； | 文字 | [PublishStep.tsx:343](../../apps/web/src/pages/products/PublishStep.tsx#L343) |
+| `PublishStep.65249afe` | 写死 | 客人下单并付款后，订单直接派给你们， | 文字 | [PublishStep.tsx:345](../../apps/web/src/pages/products/PublishStep.tsx#L345) |
+| `PublishStep.73ce2578` | 写死 | 不能拒单 | 文字 | [PublishStep.tsx:345](../../apps/web/src/pages/products/PublishStep.tsx#L345) |
+| `PublishStep.7cbd9b27` | 写死 | 之后修改任何规则，保存后大约 1 分钟生效。 | 文字 | [PublishStep.tsx:347](../../apps/web/src/pages/products/PublishStep.tsx#L347) |
+| `PublishStep.1a4d4901` | 写死 | 现在上架也卖不出去 | 文字 | [PublishStep.tsx:353](../../apps/web/src/pages/products/PublishStep.tsx#L353) |
+| `PublishStep.23d3b062` | 写死 | ：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。 | 文字 | [PublishStep.tsx:353](../../apps/web/src/pages/products/PublishStep.tsx#L353) |
 
 ## 多个页面共用：② 服务规则（ServiceRulesStep.tsx）
 
@@ -398,13 +398,13 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `StepLoadState.13371c83` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [StepLoadState.tsx:9](../../apps/web/src/pages/products/StepLoadState.tsx#L9) |
-| `StepLoadState.d1c7a815` | 写死 | 你没有权限查看这里 | 标题 | [StepLoadState.tsx:9](../../apps/web/src/pages/products/StepLoadState.tsx#L9) |
-| `StepLoadState.21ff2da3` | 写死 | 找不到这部分内容 | 标题 | [StepLoadState.tsx:10](../../apps/web/src/pages/products/StepLoadState.tsx#L10) |
-| `StepLoadState.a8a0764b` | 写死 | 这个商品可能已被删除，或链接有误。请回到商品列表再看。 | 说明 | [StepLoadState.tsx:10](../../apps/web/src/pages/products/StepLoadState.tsx#L10) |
-| `StepLoadState.87e86e52` | 写死 | 加载失败 | 标题 | [StepLoadState.tsx:14](../../apps/web/src/pages/products/StepLoadState.tsx#L14) |
-| `StepLoadState.e28c01d9` | 写死 | 请检查网络后重试。 | 说明 | [StepLoadState.tsx:15](../../apps/web/src/pages/products/StepLoadState.tsx#L15) |
-| `StepLoadState.39b7f1a9` | 写死 | 重试 | 按钮 | [StepLoadState.tsx:19](../../apps/web/src/pages/products/StepLoadState.tsx#L19) |
+| `StepLoadState.13371c83` | 写死 | 需要的话，请联系管理员开通。 | 文字 | [StepLoadState.tsx:13](../../apps/web/src/pages/products/StepLoadState.tsx#L13) |
+| `StepLoadState.d1c7a815` | 写死 | 你没有权限查看这里 | 文字 | [StepLoadState.tsx:13](../../apps/web/src/pages/products/StepLoadState.tsx#L13) |
+| `StepLoadState.21ff2da3` | 写死 | 找不到这部分内容 | 文字 | [StepLoadState.tsx:14](../../apps/web/src/pages/products/StepLoadState.tsx#L14) |
+| `StepLoadState.a8a0764b` | 写死 | 这个商品可能已被删除，或链接有误。请回到商品列表再看。 | 文字 | [StepLoadState.tsx:14](../../apps/web/src/pages/products/StepLoadState.tsx#L14) |
+| `StepLoadState.87e86e52` | 写死 | 加载失败 | 文字 | [StepLoadState.tsx:18](../../apps/web/src/pages/products/StepLoadState.tsx#L18) |
+| `StepLoadState.e28c01d9` | 写死 | 请检查网络后重试。 | 文字 | [StepLoadState.tsx:19](../../apps/web/src/pages/products/StepLoadState.tsx#L19) |
+| `StepLoadState.39b7f1a9` | 写死 | 重试 | 文字 | [StepLoadState.tsx:22](../../apps/web/src/pages/products/StepLoadState.tsx#L22) |
 
 ## 多个页面共用：一步的外壳（StepShell.tsx）
 
@@ -414,47 +414,47 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `StepShell.0d461f5a` | 写死 | 品类 | 文字 | [StepShell.tsx:22](../../apps/web/src/pages/products/StepShell.tsx#L22) |
-| `StepShell.bdaa3061` | 写死 | 接送点 | 文字 | [StepShell.tsx:22](../../apps/web/src/pages/products/StepShell.tsx#L22) |
-| `StepShell.d56b7ecd` | 写死 | 子品牌 | 文字 | [StepShell.tsx:22](../../apps/web/src/pages/products/StepShell.tsx#L22) |
-| `StepShell.dd023105` | 写死 | 城市 | 文字 | [StepShell.tsx:22](../../apps/web/src/pages/products/StepShell.tsx#L22) |
-| `StepShell.ef959434` | 写死 | 保存 | 文字 | [StepShell.tsx:130](../../apps/web/src/pages/products/StepShell.tsx#L130)、167、215 行 |
-| `StepShell.b5a93c33` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [StepShell.tsx:135](../../apps/web/src/pages/products/StepShell.tsx#L135)、138 行 |
-| `StepShell.f0ee6f27` | 写死 | 选的城市或接送点已经被平台停用，请换一个。 | 文字 | [StepShell.tsx:142](../../apps/web/src/pages/products/StepShell.tsx#L142) |
-| `StepShell.4e8bc9eb` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。 | 文字 | [StepShell.tsx:148](../../apps/web/src/pages/products/StepShell.tsx#L148) |
-| `StepShell.cac2b62a` | 写死 | 没有保存。 | 标题 | [StepShell.tsx:148](../../apps/web/src/pages/products/StepShell.tsx#L148) |
-| `StepShell.da8fcd76` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [StepShell.tsx:153](../../apps/web/src/pages/products/StepShell.tsx#L153) |
-| `StepShell.7bc82e3e` | 写死 | 有些内容 | 文字 | [StepShell.tsx:156](../../apps/web/src/pages/products/StepShell.tsx#L156) |
-| `StepShell.e4afd941` | 写死 | {…}创建后不能修改。请刷新页面后重试。 | 文字 | [StepShell.tsx:156](../../apps/web/src/pages/products/StepShell.tsx#L156) |
-| `StepShell.56492848` | 写死 | 没有修改权限 | 文字 | [StepShell.tsx:160](../../apps/web/src/pages/products/StepShell.tsx#L160) |
-| `StepShell.110cc7b0` | 写死 | 这个商品已经不存在 | 文字 | [StepShell.tsx:164](../../apps/web/src/pages/products/StepShell.tsx#L164) |
-| `StepShell.15d1d379` | 写死 | 找不到这个商品，它可能已被别人删除。 | 文字 | [StepShell.tsx:165](../../apps/web/src/pages/products/StepShell.tsx#L165) |
-| `StepShell.8646a441` | 写死 | 回到商品列表 | 链接 | [StepShell.tsx:165](../../apps/web/src/pages/products/StepShell.tsx#L165) |
-| `StepShell.e9436333` | 写死 | 已保存 | 文字 | [StepShell.tsx:194](../../apps/web/src/pages/products/StepShell.tsx#L194) |
-| `StepShell.866bde98` | 写死 | 已创建商品，现在是草稿 | 提示 | [StepShell.tsx:196](../../apps/web/src/pages/products/StepShell.tsx#L196) |
-| `StepShell.36225920` | 写死 | 请先载入最新内容 | 提示 | [StepShell.tsx:214](../../apps/web/src/pages/products/StepShell.tsx#L214) |
-| `StepShell.ba5d52a6` | 写死 | 保存草稿 | 名称 | [StepShell.tsx:215](../../apps/web/src/pages/products/StepShell.tsx#L215) |
-| `StepShell.1000b233` | 写死 | 有 {length} 处需要修改 | 正文 | [StepShell.tsx:228](../../apps/web/src/pages/products/StepShell.tsx#L228) |
-| `StepShell.359d9a3d` | 写死 | 这个商品刚被别人修改过，你在这一步的修改还没有保存。 | 正文 | [StepShell.tsx:240](../../apps/web/src/pages/products/StepShell.tsx#L240) |
-| `StepShell.802d026f` | 写死 | 这个商品刚被别人修改过，你的修改还没有保存。 | 正文 | [StepShell.tsx:240](../../apps/web/src/pages/products/StepShell.tsx#L240) |
-| `StepShell.22188611` | 写死 | 点下面的按钮载入最新的内容，你没保存的修改会留着。 | 正文 | [StepShell.tsx:241](../../apps/web/src/pages/products/StepShell.tsx#L241) |
-| `StepShell.b652f8cd` | 写死 | 请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。 | 正文 | [StepShell.tsx:241](../../apps/web/src/pages/products/StepShell.tsx#L241) |
-| `StepShell.614adee3` | 写死 | 已载入最新内容。 | 文字 | [StepShell.tsx:251](../../apps/web/src/pages/products/StepShell.tsx#L251) |
-| `StepShell.a2385c07` | 写死 | 已载入最新内容，你的修改还在，检查后再点保存。 | 文字 | [StepShell.tsx:251](../../apps/web/src/pages/products/StepShell.tsx#L251) |
-| `StepShell.b1c55bd9` | 写死 | 载入最新内容 | 按钮 | [StepShell.tsx:255](../../apps/web/src/pages/products/StepShell.tsx#L255) |
-| `StepShell.f124ec15` | 写死 | 载入最新内容，保留我的修改 | 按钮 | [StepShell.tsx:255](../../apps/web/src/pages/products/StepShell.tsx#L255) |
-| `StepShell.424f72b7` | 写死 | 回到列表 | 按钮 | [StepShell.tsx:290](../../apps/web/src/pages/products/StepShell.tsx#L290) |
-| `StepShell.74e80b26` | 写死 | 这一步已完成 | 正文 | [StepShell.tsx:298](../../apps/web/src/pages/products/StepShell.tsx#L298) |
-| `StepShell.9ee9df8e` | 写死 | 这一步还差 {count} 项 | 按钮 | [StepShell.tsx:309](../../apps/web/src/pages/products/StepShell.tsx#L309) |
-| `StepShell.b4f3ae8d` | 写死 |  · 有未保存的修改 | 正文 | [StepShell.tsx:312](../../apps/web/src/pages/products/StepShell.tsx#L312) |
-| `StepShell.cd87304e` | 写死 |  · 已上架，保存后约 1 分钟生效 | 正文 | [StepShell.tsx:313](../../apps/web/src/pages/products/StepShell.tsx#L313) |
-| `StepShell.356a64e9` | 写死 | 取消 | 按钮 | [StepShell.tsx:318](../../apps/web/src/pages/products/StepShell.tsx#L318) |
-| `StepShell.e0db4b91` | 写死 | 保存中… | 文字 | [StepShell.tsx:319](../../apps/web/src/pages/products/StepShell.tsx#L319)、322、361 行 |
-| `StepShell.d02b898c` | 写死 | 这一步有未保存的修改 | 标题 | [StepShell.tsx:329](../../apps/web/src/pages/products/StepShell.tsx#L329) |
-| `StepShell.a57e8cf8` | 写死 | 继续编辑 | 按钮 | [StepShell.tsx:343](../../apps/web/src/pages/products/StepShell.tsx#L343) |
-| `StepShell.7cb5d632` | 写死 | 不保存 | 按钮 | [StepShell.tsx:357](../../apps/web/src/pages/products/StepShell.tsx#L357) |
-| `StepShell.472343af` | 写死 | 保存并继续 | 按钮 | [StepShell.tsx:372](../../apps/web/src/pages/products/StepShell.tsx#L372) |
-| `StepShell.07a82f87` | 写死 | 要先保存吗？ | 正文 | [StepShell.tsx:376](../../apps/web/src/pages/products/StepShell.tsx#L376) |
+| `StepShell.0d461f5a` | 写死 | 品类 | 文字 | [StepShell.tsx:24](../../apps/web/src/pages/products/StepShell.tsx#L24) |
+| `StepShell.bdaa3061` | 写死 | 接送点 | 文字 | [StepShell.tsx:24](../../apps/web/src/pages/products/StepShell.tsx#L24) |
+| `StepShell.d56b7ecd` | 写死 | 子品牌 | 文字 | [StepShell.tsx:24](../../apps/web/src/pages/products/StepShell.tsx#L24) |
+| `StepShell.dd023105` | 写死 | 城市 | 文字 | [StepShell.tsx:24](../../apps/web/src/pages/products/StepShell.tsx#L24) |
+| `StepShell.ef959434` | 写死 | 保存 | 文字 | [StepShell.tsx:135](../../apps/web/src/pages/products/StepShell.tsx#L135)、172、220 行 |
+| `StepShell.b5a93c33` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [StepShell.tsx:140](../../apps/web/src/pages/products/StepShell.tsx#L140)、143 行 |
+| `StepShell.f0ee6f27` | 写死 | 选的城市或接送点已经被平台停用，请换一个。 | 文字 | [StepShell.tsx:147](../../apps/web/src/pages/products/StepShell.tsx#L147) |
+| `StepShell.4e8bc9eb` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。 | 文字 | [StepShell.tsx:153](../../apps/web/src/pages/products/StepShell.tsx#L153) |
+| `StepShell.cac2b62a` | 写死 | 没有保存。 | 文字 | [StepShell.tsx:153](../../apps/web/src/pages/products/StepShell.tsx#L153) |
+| `StepShell.da8fcd76` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [StepShell.tsx:158](../../apps/web/src/pages/products/StepShell.tsx#L158) |
+| `StepShell.7bc82e3e` | 写死 | 有些内容 | 文字 | [StepShell.tsx:161](../../apps/web/src/pages/products/StepShell.tsx#L161) |
+| `StepShell.e4afd941` | 写死 | {…}创建后不能修改。请刷新页面后重试。 | 文字 | [StepShell.tsx:161](../../apps/web/src/pages/products/StepShell.tsx#L161) |
+| `StepShell.56492848` | 写死 | 没有修改权限 | 文字 | [StepShell.tsx:165](../../apps/web/src/pages/products/StepShell.tsx#L165) |
+| `StepShell.110cc7b0` | 写死 | 这个商品已经不存在 | 文字 | [StepShell.tsx:169](../../apps/web/src/pages/products/StepShell.tsx#L169) |
+| `StepShell.15d1d379` | 写死 | 找不到这个商品，它可能已被别人删除。 | 文字 | [StepShell.tsx:170](../../apps/web/src/pages/products/StepShell.tsx#L170) |
+| `StepShell.8646a441` | 写死 | 回到商品列表 | 文字 | [StepShell.tsx:170](../../apps/web/src/pages/products/StepShell.tsx#L170) |
+| `StepShell.e9436333` | 写死 | 已保存 | 文字 | [StepShell.tsx:199](../../apps/web/src/pages/products/StepShell.tsx#L199) |
+| `StepShell.866bde98` | 写死 | 已创建商品，现在是草稿 | 文字 | [StepShell.tsx:201](../../apps/web/src/pages/products/StepShell.tsx#L201) |
+| `StepShell.36225920` | 写死 | 请先载入最新内容 | 文字 | [StepShell.tsx:219](../../apps/web/src/pages/products/StepShell.tsx#L219) |
+| `StepShell.ba5d52a6` | 写死 | 保存草稿 | 文字 | [StepShell.tsx:220](../../apps/web/src/pages/products/StepShell.tsx#L220) |
+| `StepShell.1000b233` | 写死 | 有 {length} 处需要修改 | 文字 | [StepShell.tsx:233](../../apps/web/src/pages/products/StepShell.tsx#L233) |
+| `StepShell.359d9a3d` | 写死 | 这个商品刚被别人修改过，你在这一步的修改还没有保存。 | 文字 | [StepShell.tsx:245](../../apps/web/src/pages/products/StepShell.tsx#L245) |
+| `StepShell.802d026f` | 写死 | 这个商品刚被别人修改过，你的修改还没有保存。 | 文字 | [StepShell.tsx:245](../../apps/web/src/pages/products/StepShell.tsx#L245) |
+| `StepShell.22188611` | 写死 | 点下面的按钮载入最新的内容，你没保存的修改会留着。 | 文字 | [StepShell.tsx:246](../../apps/web/src/pages/products/StepShell.tsx#L246) |
+| `StepShell.b652f8cd` | 写死 | 请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。 | 文字 | [StepShell.tsx:246](../../apps/web/src/pages/products/StepShell.tsx#L246) |
+| `StepShell.614adee3` | 写死 | 已载入最新内容。 | 文字 | [StepShell.tsx:256](../../apps/web/src/pages/products/StepShell.tsx#L256) |
+| `StepShell.a2385c07` | 写死 | 已载入最新内容，你的修改还在，检查后再点保存。 | 文字 | [StepShell.tsx:256](../../apps/web/src/pages/products/StepShell.tsx#L256) |
+| `StepShell.b1c55bd9` | 写死 | 载入最新内容 | 文字 | [StepShell.tsx:260](../../apps/web/src/pages/products/StepShell.tsx#L260) |
+| `StepShell.f124ec15` | 写死 | 载入最新内容，保留我的修改 | 文字 | [StepShell.tsx:260](../../apps/web/src/pages/products/StepShell.tsx#L260) |
+| `StepShell.424f72b7` | 写死 | 回到列表 | 文字 | [StepShell.tsx:294](../../apps/web/src/pages/products/StepShell.tsx#L294) |
+| `StepShell.74e80b26` | 写死 | 这一步已完成 | 文字 | [StepShell.tsx:303](../../apps/web/src/pages/products/StepShell.tsx#L303) |
+| `StepShell.9ee9df8e` | 写死 | 这一步还差 {count} 项 | 文字 | [StepShell.tsx:314](../../apps/web/src/pages/products/StepShell.tsx#L314) |
+| `StepShell.b4f3ae8d` | 写死 |  · 有未保存的修改 | 文字 | [StepShell.tsx:317](../../apps/web/src/pages/products/StepShell.tsx#L317) |
+| `StepShell.cd87304e` | 写死 |  · 已上架，保存后约 1 分钟生效 | 文字 | [StepShell.tsx:318](../../apps/web/src/pages/products/StepShell.tsx#L318) |
+| `StepShell.356a64e9` | 写死 | 取消 | 文字 | [StepShell.tsx:322](../../apps/web/src/pages/products/StepShell.tsx#L322) |
+| `StepShell.e0db4b91` | 写死 | 保存中… | 文字 | [StepShell.tsx:324](../../apps/web/src/pages/products/StepShell.tsx#L324)、327、366 行 |
+| `StepShell.d02b898c` | 写死 | 这一步有未保存的修改 | 文字 | [StepShell.tsx:334](../../apps/web/src/pages/products/StepShell.tsx#L334) |
+| `StepShell.a57e8cf8` | 写死 | 继续编辑 | 文字 | [StepShell.tsx:347](../../apps/web/src/pages/products/StepShell.tsx#L347) |
+| `StepShell.7cb5d632` | 写死 | 不保存 | 文字 | [StepShell.tsx:361](../../apps/web/src/pages/products/StepShell.tsx#L361) |
+| `StepShell.472343af` | 写死 | 保存并继续 | 文字 | [StepShell.tsx:376](../../apps/web/src/pages/products/StepShell.tsx#L376) |
+| `StepShell.07a82f87` | 写死 | 要先保存吗？ | 文字 | [StepShell.tsx:381](../../apps/web/src/pages/products/StepShell.tsx#L381) |
 
 ## 多个页面共用：导入价格 / 导入库存（ImportPage.tsx）
 
@@ -1800,21 +1800,21 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `useProductActions.6bfa43b5` | 写死 | 已下架「{…}」 | 提示 | [useProductActions.tsx:53](../../apps/web/src/pages/products/useProductActions.tsx#L53) |
-| `useProductActions.b9c083d6` | 写死 | 已删除草稿「{…}」 | 提示 | [useProductActions.tsx:58](../../apps/web/src/pages/products/useProductActions.tsx#L58) |
-| `useProductActions.25e2d7ac` | 写死 | 删除 | 文字 | [useProductActions.tsx:62](../../apps/web/src/pages/products/useProductActions.tsx#L62)、90、154 行 |
-| `useProductActions.90e63c68` | 写死 | 下架 | 文字 | [useProductActions.tsx:62](../../apps/web/src/pages/products/useProductActions.tsx#L62)、90、159 行 |
-| `useProductActions.aa55468f` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useProductActions.tsx:66](../../apps/web/src/pages/products/useProductActions.tsx#L66) |
-| `useProductActions.b75a82fa` | 写死 | 这个商品已经上过架，不再是草稿。不想卖的话可以下架。 | 文字 | [useProductActions.tsx:68](../../apps/web/src/pages/products/useProductActions.tsx#L68) |
-| `useProductActions.0e5f12ca` | 写死 | {verb}没有成功。{…} | 文字 | [useProductActions.tsx:75](../../apps/web/src/pages/products/useProductActions.tsx#L75) |
-| `useProductActions.4e3419f9` | 写死 | 删除草稿「{name}」？ | 标题 | [useProductActions.tsx:94](../../apps/web/src/pages/products/useProductActions.tsx#L94) |
-| `useProductActions.744fb7fb` | 写死 | 下架「{name}」？ | 标题 | [useProductActions.tsx:94](../../apps/web/src/pages/products/useProductActions.tsx#L94) |
-| `useProductActions.0bea47ee` | 写死 | 知道了 | 按钮 | [useProductActions.tsx:102](../../apps/web/src/pages/products/useProductActions.tsx#L102) |
-| `useProductActions.785a720a` | 写死 | 取消 | 按钮 | [useProductActions.tsx:107](../../apps/web/src/pages/products/useProductActions.tsx#L107) |
-| `useProductActions.2a8ce401` | 写死 | {verb}中… | 文字 | [useProductActions.tsx:108](../../apps/web/src/pages/products/useProductActions.tsx#L108) |
-| `useProductActions.21f602a6` | 写死 | 现在不能{verb}。 | 正文 | [useProductActions.tsx:118](../../apps/web/src/pages/products/useProductActions.tsx#L118) |
-| `useProductActions.88d4aab6` | 写死 | 删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。 | 正文 | [useProductActions.tsx:126](../../apps/web/src/pages/products/useProductActions.tsx#L126) |
-| `useProductActions.1d7fa69f` | 写死 | 下架后，这个商品不再参与报价，不会再有新订单。 | 正文 | [useProductActions.tsx:129](../../apps/web/src/pages/products/useProductActions.tsx#L129) |
-| `useProductActions.2d8bc7a7` | 写死 | 之后可以重新上架，重新上架时会再检查一遍。 | 正文 | [useProductActions.tsx:129](../../apps/web/src/pages/products/useProductActions.tsx#L129) |
-| `useProductActions.f75497ce` | 写死 | 已经接到的订单不受影响，仍然要照常履约。 | 正文 | [useProductActions.tsx:129](../../apps/web/src/pages/products/useProductActions.tsx#L129) |
-| `useProductActions.caefd175` | 写死 | 上架检查 | 正文 | [useProductActions.tsx:149](../../apps/web/src/pages/products/useProductActions.tsx#L149) |
+| `useProductActions.6bfa43b5` | 写死 | 已下架「{…}」 | 文字 | [useProductActions.tsx:57](../../apps/web/src/pages/products/useProductActions.tsx#L57) |
+| `useProductActions.b9c083d6` | 写死 | 已删除草稿「{…}」 | 文字 | [useProductActions.tsx:62](../../apps/web/src/pages/products/useProductActions.tsx#L62) |
+| `useProductActions.25e2d7ac` | 写死 | 删除 | 文字 | [useProductActions.tsx:66](../../apps/web/src/pages/products/useProductActions.tsx#L66)、94、160 行 |
+| `useProductActions.90e63c68` | 写死 | 下架 | 文字 | [useProductActions.tsx:66](../../apps/web/src/pages/products/useProductActions.tsx#L66)、94、165 行 |
+| `useProductActions.aa55468f` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useProductActions.tsx:70](../../apps/web/src/pages/products/useProductActions.tsx#L70) |
+| `useProductActions.b75a82fa` | 写死 | 这个商品已经上过架，不再是草稿。不想卖的话可以下架。 | 文字 | [useProductActions.tsx:72](../../apps/web/src/pages/products/useProductActions.tsx#L72) |
+| `useProductActions.0e5f12ca` | 写死 | {verb}没有成功。{…} | 文字 | [useProductActions.tsx:79](../../apps/web/src/pages/products/useProductActions.tsx#L79) |
+| `useProductActions.4e3419f9` | 写死 | 删除草稿「{name}」？ | 文字 | [useProductActions.tsx:98](../../apps/web/src/pages/products/useProductActions.tsx#L98) |
+| `useProductActions.744fb7fb` | 写死 | 下架「{name}」？ | 文字 | [useProductActions.tsx:98](../../apps/web/src/pages/products/useProductActions.tsx#L98) |
+| `useProductActions.0bea47ee` | 写死 | 知道了 | 文字 | [useProductActions.tsx:105](../../apps/web/src/pages/products/useProductActions.tsx#L105) |
+| `useProductActions.785a720a` | 写死 | 取消 | 文字 | [useProductActions.tsx:110](../../apps/web/src/pages/products/useProductActions.tsx#L110) |
+| `useProductActions.2a8ce401` | 写死 | {verb}中… | 文字 | [useProductActions.tsx:112](../../apps/web/src/pages/products/useProductActions.tsx#L112) |
+| `useProductActions.21f602a6` | 写死 | 现在不能{verb}。 | 文字 | [useProductActions.tsx:122](../../apps/web/src/pages/products/useProductActions.tsx#L122) |
+| `useProductActions.88d4aab6` | 写死 | 删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。 | 文字 | [useProductActions.tsx:130](../../apps/web/src/pages/products/useProductActions.tsx#L130) |
+| `useProductActions.1d7fa69f` | 写死 | 下架后，这个商品不再参与报价，不会再有新订单。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
+| `useProductActions.2d8bc7a7` | 写死 | 之后可以重新上架，重新上架时会再检查一遍。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
+| `useProductActions.f75497ce` | 写死 | 已经接到的订单不受影响，仍然要照常履约。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
+| `useProductActions.caefd175` | 写死 | 上架检查 | 文字 | [useProductActions.tsx:155](../../apps/web/src/pages/products/useProductActions.tsx#L155) |

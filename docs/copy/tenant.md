@@ -468,49 +468,49 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ProductListPage.b279a17f` | 写死 | （已停用） | 名称 | [ProductListPage.tsx:41](../../apps/web/src/pages/products/ProductListPage.tsx#L41) |
-| `ProductListPage.ebb3617d` | 写死 | 品类 | 名称 | [ProductListPage.tsx:46](../../apps/web/src/pages/products/ProductListPage.tsx#L46)、197 行 |
-| `ProductListPage.68a8b54d` | 写死 | 全部 | 名称 | [ProductListPage.tsx:48](../../apps/web/src/pages/products/ProductListPage.tsx#L48)、51、56、64 行 |
-| `ProductListPage.60b13a06` | 写死 | 城市 | 名称 | [ProductListPage.tsx:51](../../apps/web/src/pages/products/ProductListPage.tsx#L51)、200 行 |
-| `ProductListPage.f8888993` | 写死 | 状态 | 名称 | [ProductListPage.tsx:54](../../apps/web/src/pages/products/ProductListPage.tsx#L54)、240 行 |
-| `ProductListPage.095088bc` | 写死 | 子品牌 | 名称 | [ProductListPage.tsx:62](../../apps/web/src/pages/products/ProductListPage.tsx#L62)、224 行 |
-| `ProductListPage.39382849` | 写死 | 还差 {failed\_required} 项 | 文字 | [ProductListPage.tsx:74](../../apps/web/src/pages/products/ProductListPage.tsx#L74) |
-| `ProductListPage.e82c6c25` | 写死 | 等待开放 {unavailable\_required} 步 | 文字 | [ProductListPage.tsx:75](../../apps/web/src/pages/products/ProductListPage.tsx#L75) |
-| `ProductListPage.1eb759ae` | 写死 | 可以上架 | 文字 | [ProductListPage.tsx:76](../../apps/web/src/pages/products/ProductListPage.tsx#L76) |
-| `ProductListPage.edc29570` | 写死 | 已满足 | 文字 | [ProductListPage.tsx:76](../../apps/web/src/pages/products/ProductListPage.tsx#L76) |
-| `ProductListPage.b67a4154` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductListPage.tsx:81](../../apps/web/src/pages/products/ProductListPage.tsx#L81) |
-| `ProductListPage.e09e8248` | 写死 | 商品配置 | 名称 | [ProductListPage.tsx:165](../../apps/web/src/pages/products/ProductListPage.tsx#L165) |
-| `ProductListPage.ec39522b` | 写死 | 商品 | 名称 | [ProductListPage.tsx:165](../../apps/web/src/pages/products/ProductListPage.tsx#L165)、166、183 行 |
-| `ProductListPage.07a30520` | 写死 | 你没有权限查看这里 | 标题 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
-| `ProductListPage.1be97e81` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
-| `ProductListPage.cd60ff97` | 写死 | 新建商品 | 按钮 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
-| `ProductListPage.0f4318c0` | 写死 | 城市已停用 | 名称 | [ProductListPage.tsx:204](../../apps/web/src/pages/products/ProductListPage.tsx#L204) |
-| `ProductListPage.05491c45` | 写死 | 接送点 | 文字 | [ProductListPage.tsx:210](../../apps/web/src/pages/products/ProductListPage.tsx#L210) |
-| `ProductListPage.5c7e402f` | 写死 | 已停用 | 名称 | [ProductListPage.tsx:216](../../apps/web/src/pages/products/ProductListPage.tsx#L216) |
-| `ProductListPage.3812923e` | 写死 | 区域 | 文字 | [ProductListPage.tsx:225](../../apps/web/src/pages/products/ProductListPage.tsx#L225) |
-| `ProductListPage.a72cd5ad` | 写死 | 车型组 | 文字 | [ProductListPage.tsx:226](../../apps/web/src/pages/products/ProductListPage.tsx#L226) |
-| `ProductListPage.0fd93768` | 写死 | 上架准备 | 文字 | [ProductListPage.tsx:229](../../apps/web/src/pages/products/ProductListPage.tsx#L229) |
-| `ProductListPage.c0dc8d82` | 写死 | {text} 的上架检查：{text} | 读屏说明 | [ProductListPage.tsx:233](../../apps/web/src/pages/products/ProductListPage.tsx#L233) |
-| `ProductListPage.3788f9cb` | 写死 | 最近修改 | 文字 | [ProductListPage.tsx:241](../../apps/web/src/pages/products/ProductListPage.tsx#L241) |
-| `ProductListPage.3bf56f84` | 写死 | 操作 | 文字 | [ProductListPage.tsx:246](../../apps/web/src/pages/products/ProductListPage.tsx#L246) |
-| `ProductListPage.36e11392` | 写死 | 编辑 {name} | 读屏说明 | [ProductListPage.tsx:251](../../apps/web/src/pages/products/ProductListPage.tsx#L251) |
-| `ProductListPage.b94ca0f0` | 写死 | 编辑 | 按钮 | [ProductListPage.tsx:253](../../apps/web/src/pages/products/ProductListPage.tsx#L253) |
-| `ProductListPage.1f8092ec` | 写死 | {name} 的更多操作 | 名称 | [ProductListPage.tsx:254](../../apps/web/src/pages/products/ProductListPage.tsx#L254) |
-| `ProductListPage.eb60e3e6` | 写死 | 更多 | 文字 | [ProductListPage.tsx:254](../../apps/web/src/pages/products/ProductListPage.tsx#L254) |
-| `ProductListPage.4dd2b596` | 写死 | 没有符合条件的商品 | 标题 | [ProductListPage.tsx:267](../../apps/web/src/pages/products/ProductListPage.tsx#L267) |
-| `ProductListPage.519d92e2` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [ProductListPage.tsx:268](../../apps/web/src/pages/products/ProductListPage.tsx#L268) |
-| `ProductListPage.8f9b62eb` | 写死 | 清空筛选 | 按钮 | [ProductListPage.tsx:272](../../apps/web/src/pages/products/ProductListPage.tsx#L272) |
-| `ProductListPage.b9009131` | 写死 | 先建区域，再建商品 | 标题 | [ProductListPage.tsx:278](../../apps/web/src/pages/products/ProductListPage.tsx#L278) |
-| `ProductListPage.8c2baa5d` | 写死 | 商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…} | 说明 | [ProductListPage.tsx:279](../../apps/web/src/pages/products/ProductListPage.tsx#L279) |
-| `ProductListPage.9d5585fa` | 写死 | 请联系你们的管理员。 | 说明 | [ProductListPage.tsx:279](../../apps/web/src/pages/products/ProductListPage.tsx#L279) |
-| `ProductListPage.ff94c193` | 写死 | 新增区域 | 按钮 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
-| `ProductListPage.6435f40f` | 写死 | 还没有商品 | 标题 | [ProductListPage.tsx:291](../../apps/web/src/pages/products/ProductListPage.tsx#L291) |
-| `ProductListPage.b314fbc9` | 写死 | 商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。 | 说明 | [ProductListPage.tsx:291](../../apps/web/src/pages/products/ProductListPage.tsx#L291) |
-| `ProductListPage.2f2255ac` | 写死 | 已删除的区域 | 名称 | [ProductListPage.tsx:293](../../apps/web/src/pages/products/ProductListPage.tsx#L293) |
-| `ProductListPage.edb9afad` | 写死 | 按标题或商品编号搜索 | 名称 | [ProductListPage.tsx:298](../../apps/web/src/pages/products/ProductListPage.tsx#L298) |
-| `ProductListPage.ab18b6de` | 写死 | 区域：{areaLabel} | 标题 | [ProductListPage.tsx:303](../../apps/web/src/pages/products/ProductListPage.tsx#L303)、304 行 |
-| `ProductListPage.2a9fa6ee` | 写死 | 去掉条件「区域：{areaLabel}」 | 读屏说明 | [ProductListPage.tsx:305](../../apps/web/src/pages/products/ProductListPage.tsx#L305) |
-| `ProductListPage.c73c9318` | 写死 | 商品列表 | 名称 | [ProductListPage.tsx:311](../../apps/web/src/pages/products/ProductListPage.tsx#L311) |
+| `ProductListPage.b279a17f` | 写死 | （已停用） | 文字 | [ProductListPage.tsx:45](../../apps/web/src/pages/products/ProductListPage.tsx#L45) |
+| `ProductListPage.ebb3617d` | 写死 | 品类 | 文字 | [ProductListPage.tsx:50](../../apps/web/src/pages/products/ProductListPage.tsx#L50)、203 行 |
+| `ProductListPage.68a8b54d` | 写死 | 全部 | 文字 | [ProductListPage.tsx:52](../../apps/web/src/pages/products/ProductListPage.tsx#L52)、55、60、68 行 |
+| `ProductListPage.60b13a06` | 写死 | 城市 | 文字 | [ProductListPage.tsx:55](../../apps/web/src/pages/products/ProductListPage.tsx#L55)、206 行 |
+| `ProductListPage.f8888993` | 写死 | 状态 | 文字 | [ProductListPage.tsx:58](../../apps/web/src/pages/products/ProductListPage.tsx#L58)、246 行 |
+| `ProductListPage.095088bc` | 写死 | 子品牌 | 文字 | [ProductListPage.tsx:66](../../apps/web/src/pages/products/ProductListPage.tsx#L66)、230 行 |
+| `ProductListPage.39382849` | 写死 | 还差 {failed\_required} 项 | 文字 | [ProductListPage.tsx:78](../../apps/web/src/pages/products/ProductListPage.tsx#L78) |
+| `ProductListPage.e82c6c25` | 写死 | 等待开放 {unavailable\_required} 步 | 文字 | [ProductListPage.tsx:79](../../apps/web/src/pages/products/ProductListPage.tsx#L79) |
+| `ProductListPage.1eb759ae` | 写死 | 可以上架 | 文字 | [ProductListPage.tsx:80](../../apps/web/src/pages/products/ProductListPage.tsx#L80) |
+| `ProductListPage.edc29570` | 写死 | 已满足 | 文字 | [ProductListPage.tsx:80](../../apps/web/src/pages/products/ProductListPage.tsx#L80) |
+| `ProductListPage.b67a4154` | 写死 | 商品 · NOZOMI {name} | 文字 | [ProductListPage.tsx:87](../../apps/web/src/pages/products/ProductListPage.tsx#L87) |
+| `ProductListPage.e09e8248` | 写死 | 商品配置 | 文字 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
+| `ProductListPage.ec39522b` | 写死 | 商品 | 文字 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171)、172、189 行 |
+| `ProductListPage.07a30520` | 写死 | 你没有权限查看这里 | 文字 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
+| `ProductListPage.1be97e81` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
+| `ProductListPage.cd60ff97` | 写死 | 新建商品 | 文字 | [ProductListPage.tsx:182](../../apps/web/src/pages/products/ProductListPage.tsx#L182) |
+| `ProductListPage.0f4318c0` | 写死 | 城市已停用 | 文字 | [ProductListPage.tsx:210](../../apps/web/src/pages/products/ProductListPage.tsx#L210) |
+| `ProductListPage.05491c45` | 写死 | 接送点 | 文字 | [ProductListPage.tsx:216](../../apps/web/src/pages/products/ProductListPage.tsx#L216) |
+| `ProductListPage.5c7e402f` | 写死 | 已停用 | 文字 | [ProductListPage.tsx:222](../../apps/web/src/pages/products/ProductListPage.tsx#L222) |
+| `ProductListPage.3812923e` | 写死 | 区域 | 文字 | [ProductListPage.tsx:231](../../apps/web/src/pages/products/ProductListPage.tsx#L231) |
+| `ProductListPage.a72cd5ad` | 写死 | 车型组 | 文字 | [ProductListPage.tsx:232](../../apps/web/src/pages/products/ProductListPage.tsx#L232) |
+| `ProductListPage.0fd93768` | 写死 | 上架准备 | 文字 | [ProductListPage.tsx:235](../../apps/web/src/pages/products/ProductListPage.tsx#L235) |
+| `ProductListPage.c0dc8d82` | 写死 | {text} 的上架检查：{text} | 文字 | [ProductListPage.tsx:239](../../apps/web/src/pages/products/ProductListPage.tsx#L239) |
+| `ProductListPage.3788f9cb` | 写死 | 最近修改 | 文字 | [ProductListPage.tsx:247](../../apps/web/src/pages/products/ProductListPage.tsx#L247) |
+| `ProductListPage.3bf56f84` | 写死 | 操作 | 文字 | [ProductListPage.tsx:252](../../apps/web/src/pages/products/ProductListPage.tsx#L252) |
+| `ProductListPage.36e11392` | 写死 | 编辑 {name} | 文字 | [ProductListPage.tsx:257](../../apps/web/src/pages/products/ProductListPage.tsx#L257) |
+| `ProductListPage.b94ca0f0` | 写死 | 编辑 | 文字 | [ProductListPage.tsx:258](../../apps/web/src/pages/products/ProductListPage.tsx#L258) |
+| `ProductListPage.1f8092ec` | 写死 | {name} 的更多操作 | 文字 | [ProductListPage.tsx:260](../../apps/web/src/pages/products/ProductListPage.tsx#L260) |
+| `ProductListPage.eb60e3e6` | 写死 | 更多 | 文字 | [ProductListPage.tsx:260](../../apps/web/src/pages/products/ProductListPage.tsx#L260) |
+| `ProductListPage.4dd2b596` | 写死 | 没有符合条件的商品 | 文字 | [ProductListPage.tsx:273](../../apps/web/src/pages/products/ProductListPage.tsx#L273) |
+| `ProductListPage.519d92e2` | 写死 | 换个条件试试，或清空筛选。 | 文字 | [ProductListPage.tsx:274](../../apps/web/src/pages/products/ProductListPage.tsx#L274) |
+| `ProductListPage.8f9b62eb` | 写死 | 清空筛选 | 文字 | [ProductListPage.tsx:277](../../apps/web/src/pages/products/ProductListPage.tsx#L277) |
+| `ProductListPage.b9009131` | 写死 | 先建区域，再建商品 | 文字 | [ProductListPage.tsx:284](../../apps/web/src/pages/products/ProductListPage.tsx#L284) |
+| `ProductListPage.8c2baa5d` | 写死 | 商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…} | 文字 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
+| `ProductListPage.9d5585fa` | 写死 | 请联系你们的管理员。 | 文字 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
+| `ProductListPage.ff94c193` | 写死 | 新增区域 | 文字 | [ProductListPage.tsx:290](../../apps/web/src/pages/products/ProductListPage.tsx#L290) |
+| `ProductListPage.6435f40f` | 写死 | 还没有商品 | 文字 | [ProductListPage.tsx:297](../../apps/web/src/pages/products/ProductListPage.tsx#L297) |
+| `ProductListPage.b314fbc9` | 写死 | 商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。 | 文字 | [ProductListPage.tsx:297](../../apps/web/src/pages/products/ProductListPage.tsx#L297) |
+| `ProductListPage.2f2255ac` | 写死 | 已删除的区域 | 文字 | [ProductListPage.tsx:299](../../apps/web/src/pages/products/ProductListPage.tsx#L299) |
+| `ProductListPage.edb9afad` | 写死 | 按标题或商品编号搜索 | 文字 | [ProductListPage.tsx:304](../../apps/web/src/pages/products/ProductListPage.tsx#L304) |
+| `ProductListPage.ab18b6de` | 写死 | 区域：{areaLabel} | 文字 | [ProductListPage.tsx:309](../../apps/web/src/pages/products/ProductListPage.tsx#L309)、310 行 |
+| `ProductListPage.2a9fa6ee` | 写死 | 去掉条件「区域：{areaLabel}」 | 文字 | [ProductListPage.tsx:311](../../apps/web/src/pages/products/ProductListPage.tsx#L311) |
+| `ProductListPage.c73c9318` | 写死 | 商品列表 | 文字 | [ProductListPage.tsx:317](../../apps/web/src/pages/products/ProductListPage.tsx#L317) |
 
 ## 商品编辑
 
@@ -518,33 +518,33 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ProductEditorPage.8fc78af2` | 写死 | 商品 | 标题 | [ProductEditorPage.tsx:70](../../apps/web/src/pages/products/ProductEditorPage.tsx#L70)、107 行 |
-| `ProductEditorPage.e70493a1` | 写死 | 新建商品 | 标题 | [ProductEditorPage.tsx:70](../../apps/web/src/pages/products/ProductEditorPage.tsx#L70) |
-| `ProductEditorPage.604cdaf4` | 写死 | 导入库存 | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.6c09ca6c` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.8ee10ef8` | 写死 | 新建商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.ef449867` | 写死 | 导入价格 | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.38a6f419` | 写死 | 商品配置 | 名称 | [ProductEditorPage.tsx:107](../../apps/web/src/pages/products/ProductEditorPage.tsx#L107) |
-| `ProductEditorPage.ab8eb7dc` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [ProductEditorPage.tsx:115](../../apps/web/src/pages/products/ProductEditorPage.tsx#L115) |
-| `ProductEditorPage.aea86765` | 写死 | 你没有权限查看这里 | 标题 | [ProductEditorPage.tsx:115](../../apps/web/src/pages/products/ProductEditorPage.tsx#L115) |
-| `ProductEditorPage.747f42aa` | 写死 | 找不到这个商品 | 标题 | [ProductEditorPage.tsx:122](../../apps/web/src/pages/products/ProductEditorPage.tsx#L122) |
-| `ProductEditorPage.03e124d7` | 写死 | 它可能已被删除，或链接有误。 | 说明 | [ProductEditorPage.tsx:123](../../apps/web/src/pages/products/ProductEditorPage.tsx#L123) |
-| `ProductEditorPage.085e049b` | 写死 | 回到商品列表 | 按钮 | [ProductEditorPage.tsx:127](../../apps/web/src/pages/products/ProductEditorPage.tsx#L127) |
-| `ProductEditorPage.64c5f3b7` | 写死 | 加载失败 | 标题 | [ProductEditorPage.tsx:149](../../apps/web/src/pages/products/ProductEditorPage.tsx#L149) |
-| `ProductEditorPage.dc60b5c8` | 写死 | 请检查网络后重试。 | 说明 | [ProductEditorPage.tsx:150](../../apps/web/src/pages/products/ProductEditorPage.tsx#L150) |
-| `ProductEditorPage.5e6a9662` | 写死 | 重试 | 按钮 | [ProductEditorPage.tsx:154](../../apps/web/src/pages/products/ProductEditorPage.tsx#L154)、217 行 |
-| `ProductEditorPage.789bd22e` | 写死 | 城市 | 文字 | [ProductEditorPage.tsx:171](../../apps/web/src/pages/products/ProductEditorPage.tsx#L171) |
-| `ProductEditorPage.bbb6fb6f` | 写死 | 接送点 | 文字 | [ProductEditorPage.tsx:172](../../apps/web/src/pages/products/ProductEditorPage.tsx#L172) |
-| `ProductEditorPage.5e25e5cf` | 写死 | 子品牌 | 文字 | [ProductEditorPage.tsx:173](../../apps/web/src/pages/products/ProductEditorPage.tsx#L173) |
-| `ProductEditorPage.df95979a` | 写死 | 复制商品编号 | 名称 | [ProductEditorPage.tsx:184](../../apps/web/src/pages/products/ProductEditorPage.tsx#L184) |
-| `ProductEditorPage.61cdebb7` | 写死 | 最近修改 {…} | 正文 | [ProductEditorPage.tsx:187](../../apps/web/src/pages/products/ProductEditorPage.tsx#L187) |
-| `ProductEditorPage.6696061b` | 写死 | {…} 的更多操作 | 名称 | [ProductEditorPage.tsx:193](../../apps/web/src/pages/products/ProductEditorPage.tsx#L193) |
-| `ProductEditorPage.a0c24004` | 写死 | 更多 | 文字 | [ProductEditorPage.tsx:193](../../apps/web/src/pages/products/ProductEditorPage.tsx#L193) |
-| `ProductEditorPage.f11bd005` | 写死 | 你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。 | 提示 | [ProductEditorPage.tsx:205](../../apps/web/src/pages/products/ProductEditorPage.tsx#L205) |
-| `ProductEditorPage.573bd2bc` | 写死 | 这个商品的{kind}「{name}」已停用。 | 正文 | [ProductEditorPage.tsx:208](../../apps/web/src/pages/products/ProductEditorPage.tsx#L208) |
-| `ProductEditorPage.3a8f5f08` | 写死 | 请联系平台运营确认。 | 正文 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
-| `ProductEditorPage.fa9ffe05` | 写死 | 配置可以照常修改，但商品不能上架、不会参与报价。{…} | 正文 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
-| `ProductEditorPage.caccb3d1` | 写死 | 配置进度没有加载出来，不影响填写和保存。 | 正文 | [ProductEditorPage.tsx:214](../../apps/web/src/pages/products/ProductEditorPage.tsx#L214) |
+| `ProductEditorPage.8fc78af2` | 写死 | 商品 | 文字 | [ProductEditorPage.tsx:74](../../apps/web/src/pages/products/ProductEditorPage.tsx#L74)、111 行 |
+| `ProductEditorPage.e70493a1` | 写死 | 新建商品 | 文字 | [ProductEditorPage.tsx:74](../../apps/web/src/pages/products/ProductEditorPage.tsx#L74) |
+| `ProductEditorPage.604cdaf4` | 写死 | 导入库存 | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.6c09ca6c` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.8ee10ef8` | 写死 | 新建商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.ef449867` | 写死 | 导入价格 | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.38a6f419` | 写死 | 商品配置 | 文字 | [ProductEditorPage.tsx:111](../../apps/web/src/pages/products/ProductEditorPage.tsx#L111) |
+| `ProductEditorPage.ab8eb7dc` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [ProductEditorPage.tsx:119](../../apps/web/src/pages/products/ProductEditorPage.tsx#L119) |
+| `ProductEditorPage.aea86765` | 写死 | 你没有权限查看这里 | 文字 | [ProductEditorPage.tsx:119](../../apps/web/src/pages/products/ProductEditorPage.tsx#L119) |
+| `ProductEditorPage.747f42aa` | 写死 | 找不到这个商品 | 文字 | [ProductEditorPage.tsx:126](../../apps/web/src/pages/products/ProductEditorPage.tsx#L126) |
+| `ProductEditorPage.03e124d7` | 写死 | 它可能已被删除，或链接有误。 | 文字 | [ProductEditorPage.tsx:127](../../apps/web/src/pages/products/ProductEditorPage.tsx#L127) |
+| `ProductEditorPage.085e049b` | 写死 | 回到商品列表 | 文字 | [ProductEditorPage.tsx:130](../../apps/web/src/pages/products/ProductEditorPage.tsx#L130) |
+| `ProductEditorPage.64c5f3b7` | 写死 | 加载失败 | 文字 | [ProductEditorPage.tsx:153](../../apps/web/src/pages/products/ProductEditorPage.tsx#L153) |
+| `ProductEditorPage.dc60b5c8` | 写死 | 请检查网络后重试。 | 文字 | [ProductEditorPage.tsx:154](../../apps/web/src/pages/products/ProductEditorPage.tsx#L154) |
+| `ProductEditorPage.5e6a9662` | 写死 | 重试 | 文字 | [ProductEditorPage.tsx:157](../../apps/web/src/pages/products/ProductEditorPage.tsx#L157)、220 行 |
+| `ProductEditorPage.789bd22e` | 写死 | 城市 | 文字 | [ProductEditorPage.tsx:175](../../apps/web/src/pages/products/ProductEditorPage.tsx#L175) |
+| `ProductEditorPage.bbb6fb6f` | 写死 | 接送点 | 文字 | [ProductEditorPage.tsx:176](../../apps/web/src/pages/products/ProductEditorPage.tsx#L176) |
+| `ProductEditorPage.5e25e5cf` | 写死 | 子品牌 | 文字 | [ProductEditorPage.tsx:177](../../apps/web/src/pages/products/ProductEditorPage.tsx#L177) |
+| `ProductEditorPage.df95979a` | 写死 | 复制商品编号 | 文字 | [ProductEditorPage.tsx:188](../../apps/web/src/pages/products/ProductEditorPage.tsx#L188) |
+| `ProductEditorPage.61cdebb7` | 写死 | 最近修改 {…} | 文字 | [ProductEditorPage.tsx:191](../../apps/web/src/pages/products/ProductEditorPage.tsx#L191) |
+| `ProductEditorPage.6696061b` | 写死 | {…} 的更多操作 | 文字 | [ProductEditorPage.tsx:197](../../apps/web/src/pages/products/ProductEditorPage.tsx#L197) |
+| `ProductEditorPage.a0c24004` | 写死 | 更多 | 文字 | [ProductEditorPage.tsx:197](../../apps/web/src/pages/products/ProductEditorPage.tsx#L197) |
+| `ProductEditorPage.f11bd005` | 写死 | 你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。 | 文字 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
+| `ProductEditorPage.573bd2bc` | 写死 | 这个商品的{kind}「{name}」已停用。 | 文字 | [ProductEditorPage.tsx:212](../../apps/web/src/pages/products/ProductEditorPage.tsx#L212) |
+| `ProductEditorPage.3a8f5f08` | 写死 | 请联系平台运营确认。 | 文字 | [ProductEditorPage.tsx:213](../../apps/web/src/pages/products/ProductEditorPage.tsx#L213) |
+| `ProductEditorPage.fa9ffe05` | 写死 | 配置可以照常修改，但商品不能上架、不会参与报价。{…} | 文字 | [ProductEditorPage.tsx:213](../../apps/web/src/pages/products/ProductEditorPage.tsx#L213) |
+| `ProductEditorPage.caccb3d1` | 写死 | 配置进度没有加载出来，不影响填写和保存。 | 文字 | [ProductEditorPage.tsx:218](../../apps/web/src/pages/products/ProductEditorPage.tsx#L218) |
 
 ## 价格规则总览
 
@@ -1791,147 +1791,147 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `BasicStep.57c95b12` | 写死 | 机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。 | 说明 | [BasicStep.tsx:37](../../apps/web/src/pages/products/BasicStep.tsx#L37) |
-| `BasicStep.0c15419e` | 写死 | 市内任意两点之间，上车点和下车点都要在服务区域里。 | 说明 | [BasicStep.tsx:38](../../apps/web/src/pages/products/BasicStep.tsx#L38) |
-| `BasicStep.778c2f60` | 写死 | 按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。 | 说明 | [BasicStep.tsx:39](../../apps/web/src/pages/products/BasicStep.tsx#L39) |
-| `BasicStep.393736db` | 写死 | 现在有 {usableCount} 个可以选的区域 | 提示 | [BasicStep.tsx:155](../../apps/web/src/pages/products/BasicStep.tsx#L155) |
-| `BasicStep.6cd34035` | 写死 | 已清空：换了城市，原来选的接送点不能用了。 | 文字 | [BasicStep.tsx:172](../../apps/web/src/pages/products/BasicStep.tsx#L172) |
-| `BasicStep.2a9a4a83` | 写死 | 已清空：换了城市，原来选的区域不能用了。 | 文字 | [BasicStep.tsx:173](../../apps/web/src/pages/products/BasicStep.tsx#L173) |
-| `BasicStep.043fd808` | 写死 | 已去掉 {dropped} 个不适用于{…}的区域。 | 文字 | [BasicStep.tsx:184](../../apps/web/src/pages/products/BasicStep.tsx#L184) |
-| `BasicStep.419c1389` | 写死 | {text} 现在排第 {…}，共 {length} 个 | 提示 | [BasicStep.tsx:195](../../apps/web/src/pages/products/BasicStep.tsx#L195) |
-| `BasicStep.947daf90` | 写死 | 调度人：第 {…} 个调度人 | 名称 | [BasicStep.tsx:219](../../apps/web/src/pages/products/BasicStep.tsx#L219) |
-| `BasicStep.4c1601c0` | 写死 | {label}请填写姓名 | 文字 | [BasicStep.tsx:220](../../apps/web/src/pages/products/BasicStep.tsx#L220) |
-| `BasicStep.3b003157` | 写死 | {label}的姓名最多 {maxDispatcherNameLength} 个字 | 文字 | [BasicStep.tsx:221](../../apps/web/src/pages/products/BasicStep.tsx#L221) |
-| `BasicStep.aa2c5067` | 写死 | {label}请填写电话 | 文字 | [BasicStep.tsx:222](../../apps/web/src/pages/products/BasicStep.tsx#L222) |
-| `BasicStep.1e074582` | 写死 | {label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678 | 文字 | [BasicStep.tsx:223](../../apps/web/src/pages/products/BasicStep.tsx#L223) |
-| `BasicStep.bb19f61e` | 写死 | 子品牌：请选择子品牌 | 文字 | [BasicStep.tsx:230](../../apps/web/src/pages/products/BasicStep.tsx#L230) |
-| `BasicStep.6e10848d` | 写死 | 城市：请选择城市 | 文字 | [BasicStep.tsx:231](../../apps/web/src/pages/products/BasicStep.tsx#L231) |
-| `BasicStep.1426817a` | 写死 | 品类：请选择品类 | 文字 | [BasicStep.tsx:232](../../apps/web/src/pages/products/BasicStep.tsx#L232) |
-| `BasicStep.14f655a0` | 写死 | 接送点：请选择机场或车站 | 文字 | [BasicStep.tsx:233](../../apps/web/src/pages/products/BasicStep.tsx#L233) |
-| `BasicStep.3189084d` | 写死 | 车型组：请给「{text}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:236](../../apps/web/src/pages/products/BasicStep.tsx#L236) |
-| `BasicStep.65cc1950` | 写死 | 「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.a778d46f` | 写死 | 「{name}」不能给这个商品用（业务类型或城市不对）。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.b94f01f6` | 写死 | 「{name}」已经被删除。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.dcf86453` | 写死 | 「{name}」已经停用，不能新选。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.8d07874f` | 写死 | 服务区域 | 文字 | [BasicStep.tsx:296](../../apps/web/src/pages/products/BasicStep.tsx#L296)、568 行 |
-| `BasicStep.3ff22348` | 写死 | 「{name}」已被平台停用，不能新选。 | 文字 | [BasicStep.tsx:299](../../apps/web/src/pages/products/BasicStep.tsx#L299) |
-| `BasicStep.49ffc66a` | 写死 | 「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。 | 文字 | [BasicStep.tsx:299](../../apps/web/src/pages/products/BasicStep.tsx#L299) |
-| `BasicStep.ac309d25` | 写死 | 车型组 | 文字 | [BasicStep.tsx:300](../../apps/web/src/pages/products/BasicStep.tsx#L300)、744 行 |
-| `BasicStep.87f1806c` | 写死 | 第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线 | 文字 | [BasicStep.tsx:301](../../apps/web/src/pages/products/BasicStep.tsx#L301) |
-| `BasicStep.abbcfdd7` | 写死 | 调度人 | 文字 | [BasicStep.tsx:301](../../apps/web/src/pages/products/BasicStep.tsx#L301)、872 行 |
-| `BasicStep.b95fc26d` | 写死 | 城市 | 文字 | [BasicStep.tsx:302](../../apps/web/src/pages/products/BasicStep.tsx#L302)、405、502 行 |
-| `BasicStep.d1b60758` | 写死 | 这个城市已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:302](../../apps/web/src/pages/products/BasicStep.tsx#L302) |
-| `BasicStep.3a98c779` | 写死 | 这个接送点已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303) |
-| `BasicStep.840fe502` | 写死 | 这个接送点已经不在选的城市里了，请重新选。 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303) |
-| `BasicStep.bc2388ca` | 写死 | 接送点 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303)、410、528、533 行 |
-| `BasicStep.474ae44a` | 写死 | 这个子品牌已停用，请换一个。 | 文字 | [BasicStep.tsx:304](../../apps/web/src/pages/products/BasicStep.tsx#L304) |
-| `BasicStep.491f2ce7` | 写死 | 子品牌 | 文字 | [BasicStep.tsx:304](../../apps/web/src/pages/products/BasicStep.tsx#L304)、397、461 行 |
-| `BasicStep.0c279cad` | 写死 | 还没有子品牌 | 文字 | [BasicStep.tsx:354](../../apps/web/src/pages/products/BasicStep.tsx#L354) |
-| `BasicStep.144ee8b6` | 写死 | 四 | 文字 | [BasicStep.tsx:361](../../apps/web/src/pages/products/BasicStep.tsx#L361) |
-| `BasicStep.eea64b35` | 写死 | 三 | 文字 | [BasicStep.tsx:361](../../apps/web/src/pages/products/BasicStep.tsx#L361) |
-| `BasicStep.39121ddb` | 写死 | 保存并下一步 | 名称 | [BasicStep.tsx:365](../../apps/web/src/pages/products/BasicStep.tsx#L365) |
-| `BasicStep.4fd337ed` | 写死 | ① 基础信息 | 标题 | [BasicStep.tsx:365](../../apps/web/src/pages/products/BasicStep.tsx#L365) |
-| `BasicStep.96440d75` | 写死 | 上架前要填这一项。 | 正文 | [BasicStep.tsx:368](../../apps/web/src/pages/products/BasicStep.tsx#L368) |
-| `BasicStep.996196c1` | 写死 | 这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。 | 正文 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
-| `BasicStep.0fadd86d` | 写死 | 去填标题 | 按钮 | [BasicStep.tsx:381](../../apps/web/src/pages/products/BasicStep.tsx#L381) |
-| `BasicStep.039aa4d9` | 写死 | 知道了 | 按钮 | [BasicStep.tsx:384](../../apps/web/src/pages/products/BasicStep.tsx#L384) |
-| `BasicStep.6619af1f` | 写死 | 创建后不能修改的内容 | 标题 | [BasicStep.tsx:391](../../apps/web/src/pages/products/BasicStep.tsx#L391) |
-| `BasicStep.2370959a` | 写死 | 这几项创建后不能修改。要换，请新建一个商品。 | 正文 | [BasicStep.tsx:394](../../apps/web/src/pages/products/BasicStep.tsx#L394) |
-| `BasicStep.6072d551` | 写死 | 这几项是供应商创建商品时选定的，创建后不能修改。 | 正文 | [BasicStep.tsx:394](../../apps/web/src/pages/products/BasicStep.tsx#L394) |
-| `BasicStep.5586ba2a` | 写死 | 品类 | 正文 | [BasicStep.tsx:401](../../apps/web/src/pages/products/BasicStep.tsx#L401)、523 行 |
-| `BasicStep.2ae12c53` | 写死 | 这{lockedCount}项创建后不能修改。 | 正文 | [BasicStep.tsx:419](../../apps/web/src/pages/products/BasicStep.tsx#L419) |
-| `BasicStep.91fc2a0f` | 写死 | 选错了只能删掉这个草稿重新建，请先确认。 | 正文 | [BasicStep.tsx:420](../../apps/web/src/pages/products/BasicStep.tsx#L420) |
-| `BasicStep.12c5a147` | 写死 | 子品牌没有加载出来。 | 正文 | [BasicStep.tsx:427](../../apps/web/src/pages/products/BasicStep.tsx#L427) |
-| `BasicStep.a157c08a` | 写死 | 重试 | 按钮 | [BasicStep.tsx:429](../../apps/web/src/pages/products/BasicStep.tsx#L429)、585、757 行 |
-| `BasicStep.f1e9cd98` | 写死 | 正在加载子品牌… | 正文 | [BasicStep.tsx:432](../../apps/web/src/pages/products/BasicStep.tsx#L432) |
-| `BasicStep.1242889f` | 写死 | 还没有子品牌。 | 正文 | [BasicStep.tsx:441](../../apps/web/src/pages/products/BasicStep.tsx#L441) |
-| `BasicStep.58ac90a0` | 写死 | 商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。 | 正文 | [BasicStep.tsx:441](../../apps/web/src/pages/products/BasicStep.tsx#L441) |
-| `BasicStep.6975751c` | 写死 | 新建子品牌 | 按钮 | [BasicStep.tsx:446](../../apps/web/src/pages/products/BasicStep.tsx#L446)、468 行 |
-| `BasicStep.8081d4ea` | 写死 | 还没有子品牌，暂时不能新建商品。 | 正文 | [BasicStep.tsx:451](../../apps/web/src/pages/products/BasicStep.tsx#L451) |
-| `BasicStep.dadec296` | 写死 | 请联系你们的管理员新建子品牌。 | 正文 | [BasicStep.tsx:451](../../apps/web/src/pages/products/BasicStep.tsx#L451) |
-| `BasicStep.3f7a59d0` | 写死 | 请选择 | 选项 | [BasicStep.tsx:487](../../apps/web/src/pages/products/BasicStep.tsx#L487)、841 行 |
-| `BasicStep.93a1cd20` | 写死 | 请选择子品牌 | 提示 | [BasicStep.tsx:493](../../apps/web/src/pages/products/BasicStep.tsx#L493) |
-| `BasicStep.046f24a8` | 写死 | 这个商品的金额都用 {currency} 填写，创建后不能修改。 | 正文 | [BasicStep.tsx:495](../../apps/web/src/pages/products/BasicStep.tsx#L495) |
-| `BasicStep.6806abeb` | 写死 | 子品牌决定这个商品所有金额的币种，创建后不能修改。 | 正文 | [BasicStep.tsx:495](../../apps/web/src/pages/products/BasicStep.tsx#L495) |
-| `BasicStep.b28c1cbf` | 写死 | 有区域的城市 | 文字 | [BasicStep.tsx:509](../../apps/web/src/pages/products/BasicStep.tsx#L509) |
-| `BasicStep.f0de2a0a` | 写死 | 其他城市 | 文字 | [BasicStep.tsx:509](../../apps/web/src/pages/products/BasicStep.tsx#L509) |
-| `BasicStep.fe502194` | 写死 | 输入城市名称或编码查找 | 输入框占位 | [BasicStep.tsx:512](../../apps/web/src/pages/products/BasicStep.tsx#L512) |
-| `BasicStep.b8192995` | 写死 | 平台还没有启用中的城市 | 空状态 | [BasicStep.tsx:513](../../apps/web/src/pages/products/BasicStep.tsx#L513) |
-| `BasicStep.070248c3` | 写死 | 请选择城市 | 提示 | [BasicStep.tsx:516](../../apps/web/src/pages/products/BasicStep.tsx#L516) |
-| `BasicStep.7727afb4` | 写死 | 商品属于一个城市，时间规则都按这个城市的当地时间算。 | 说明 | [BasicStep.tsx:517](../../apps/web/src/pages/products/BasicStep.tsx#L517) |
-| `BasicStep.ccbf19fc` | 写死 | 国家：{…} | 正文 | [BasicStep.tsx:520](../../apps/web/src/pages/products/BasicStep.tsx#L520) |
-| `BasicStep.600ae126` | 写死 | 请选择品类 | 提示 | [BasicStep.tsx:523](../../apps/web/src/pages/products/BasicStep.tsx#L523) |
-| `BasicStep.0496f7fd` | 写死 | 请先选择城市 | 说明 | [BasicStep.tsx:528](../../apps/web/src/pages/products/BasicStep.tsx#L528) |
-| `BasicStep.a0062ba9` | 写死 | 输入名称或三字代码查找 | 输入框占位 | [BasicStep.tsx:538](../../apps/web/src/pages/products/BasicStep.tsx#L538) |
-| `BasicStep.9189023d` | 写死 | 这个城市还没有可选的机场或车站 | 空状态 | [BasicStep.tsx:539](../../apps/web/src/pages/products/BasicStep.tsx#L539) |
-| `BasicStep.7f7c7145` | 写死 | 请选择机场或车站 | 提示 | [BasicStep.tsx:543](../../apps/web/src/pages/products/BasicStep.tsx#L543) |
-| `BasicStep.623a5434` | 写死 | 一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。 | 说明 | [BasicStep.tsx:544](../../apps/web/src/pages/products/BasicStep.tsx#L544) |
-| `BasicStep.c21a8056` | 写死 | 平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。 | 正文 | [BasicStep.tsx:553](../../apps/web/src/pages/products/BasicStep.tsx#L553) |
-| `BasicStep.6b38f594` | 写死 | 服务范围与联系人 | 标题 | [BasicStep.tsx:563](../../apps/web/src/pages/products/BasicStep.tsx#L563) |
-| `BasicStep.0c09b167` | 写死 | 先选城市和品类，这里会列出可以用的区域。 | 正文 | [BasicStep.tsx:573](../../apps/web/src/pages/products/BasicStep.tsx#L573) |
-| `BasicStep.20b0cc27` | 写死 | 正在加载区域… | 正文 | [BasicStep.tsx:579](../../apps/web/src/pages/products/BasicStep.tsx#L579) |
-| `BasicStep.a446be82` | 写死 | 区域没有加载出来。 | 正文 | [BasicStep.tsx:583](../../apps/web/src/pages/products/BasicStep.tsx#L583) |
-| `BasicStep.6660825a` | 写死 | 商品要选它在哪些区域里接单，请先去画一个。 | 正文 | [BasicStep.tsx:595](../../apps/web/src/pages/products/BasicStep.tsx#L595) |
-| `BasicStep.c99c4018` | 写死 | 你们还没有区域。 | 正文 | [BasicStep.tsx:595](../../apps/web/src/pages/products/BasicStep.tsx#L595) |
-| `BasicStep.adf744df` | 写死 | 请先在这个城市画一个区域。 | 正文 | [BasicStep.tsx:599](../../apps/web/src/pages/products/BasicStep.tsx#L599) |
-| `BasicStep.cbc75d8a` | 写死 | 「{cityName}」下还没有区域。 | 正文 | [BasicStep.tsx:599](../../apps/web/src/pages/products/BasicStep.tsx#L599) |
-| `BasicStep.fa72bc0b` | 写死 | 「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。 | 正文 | [BasicStep.tsx:603](../../apps/web/src/pages/products/BasicStep.tsx#L603) |
-| `BasicStep.68ab2980` | 写死 | 运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。 | 正文 | [BasicStep.tsx:604](../../apps/web/src/pages/products/BasicStep.tsx#L604) |
-| `BasicStep.033ffcf3` | 写死 | 「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。 | 正文 | [BasicStep.tsx:608](../../apps/web/src/pages/products/BasicStep.tsx#L608) |
-| `BasicStep.576cbdb7` | 写死 | 区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。 | 正文 | [BasicStep.tsx:609](../../apps/web/src/pages/products/BasicStep.tsx#L609) |
-| `BasicStep.31084b80` | 写死 | 「{cityName}」下能用的 {length} 个区域都已停用。 | 正文 | [BasicStep.tsx:613](../../apps/web/src/pages/products/BasicStep.tsx#L613) |
-| `BasicStep.41ab13ed` | 写死 | 请先启用，或新增一个。 | 正文 | [BasicStep.tsx:613](../../apps/web/src/pages/products/BasicStep.tsx#L613) |
-| `BasicStep.efcfac1a` | 写死 | 请联系你们的管理员。 | 正文 | [BasicStep.tsx:616](../../apps/web/src/pages/products/BasicStep.tsx#L616) |
-| `BasicStep.9f7be5fd` | 写死 | 新增区域 | 按钮 | [BasicStep.tsx:622](../../apps/web/src/pages/products/BasicStep.tsx#L622) |
-| `BasicStep.1ca6ff75` | 写死 | 去区域列表 | 按钮 | [BasicStep.tsx:627](../../apps/web/src/pages/products/BasicStep.tsx#L627) |
-| `BasicStep.b100611d` | 写死 | 重新读取 | 按钮 | [BasicStep.tsx:638](../../apps/web/src/pages/products/BasicStep.tsx#L638) |
-| `BasicStep.d01a675f` | 写死 | 添加区域 | 按钮 | [BasicStep.tsx:645](../../apps/web/src/pages/products/BasicStep.tsx#L645) |
-| `BasicStep.c4e131ac` | 写死 | 按名称搜索 | 名称 | [BasicStep.tsx:646](../../apps/web/src/pages/products/BasicStep.tsx#L646) |
-| `BasicStep.c420a810` | 写死 | 营运区 {operate\_polygon\_count} 块 · 禁行区 {forbid\_polygon\_count} 块 | 说明 | [BasicStep.tsx:653](../../apps/web/src/pages/products/BasicStep.tsx#L653) |
-| `BasicStep.2a783055` | 写死 | 最多 {maxAreas} 个 | 文字 | [BasicStep.tsx:657](../../apps/web/src/pages/products/BasicStep.tsx#L657) |
-| `BasicStep.3133441d` | 写死 | 没有可以选的区域 | 空状态 | [BasicStep.tsx:658](../../apps/web/src/pages/products/BasicStep.tsx#L658) |
-| `BasicStep.64eeae8f` | 写死 | 去新增区域 | 链接 | [BasicStep.tsx:663](../../apps/web/src/pages/products/BasicStep.tsx#L663) |
-| `BasicStep.a918fcb1` | 写死 | 还没有选区域 | 正文 | [BasicStep.tsx:675](../../apps/web/src/pages/products/BasicStep.tsx#L675) |
-| `BasicStep.ac9f31fc` | 写死 | 已停用 | 名称 | [BasicStep.tsx:701](../../apps/web/src/pages/products/BasicStep.tsx#L701) |
-| `BasicStep.60dddc9d` | 写死 | 把 {name} 上移 | 名称 | [BasicStep.tsx:705](../../apps/web/src/pages/products/BasicStep.tsx#L705) |
-| `BasicStep.a1d49a91` | 写死 | 把 {name} 下移 | 名称 | [BasicStep.tsx:706](../../apps/web/src/pages/products/BasicStep.tsx#L706) |
-| `BasicStep.a42c7d35` | 写死 | 移除 {name} | 名称 | [BasicStep.tsx:707](../../apps/web/src/pages/products/BasicStep.tsx#L707)、814 行 |
-| `BasicStep.295e8631` | 写死 | 有 {disabledAreas} 个区域已停用。 | 正文 | [BasicStep.tsx:728](../../apps/web/src/pages/products/BasicStep.tsx#L728) |
-| `BasicStep.8125ff9c` | 写死 | 上架前要把它们重新启用，或在这里移除。 | 正文 | [BasicStep.tsx:729](../../apps/web/src/pages/products/BasicStep.tsx#L729) |
-| `BasicStep.715235ad` | 写死 | 只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。 | 正文 | [BasicStep.tsx:735](../../apps/web/src/pages/products/BasicStep.tsx#L735) |
-| `BasicStep.87efc489` | 写死 | 供应商给这个商品选的区域，排在前面的优先。 | 正文 | [BasicStep.tsx:735](../../apps/web/src/pages/products/BasicStep.tsx#L735) |
-| `BasicStep.0211f1dd` | 写死 | 现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。 | 正文 | [BasicStep.tsx:736](../../apps/web/src/pages/products/BasicStep.tsx#L736) |
-| `BasicStep.5beed051` | 写死 | 正在加载车型组… | 正文 | [BasicStep.tsx:751](../../apps/web/src/pages/products/BasicStep.tsx#L751) |
-| `BasicStep.75ad0be1` | 写死 | 车型组没有加载出来。 | 正文 | [BasicStep.tsx:755](../../apps/web/src/pages/products/BasicStep.tsx#L755) |
-| `BasicStep.5d7d1a64` | 写死 | 平台还没有启用的车型组，暂时不能选。请联系平台运营。 | 正文 | [BasicStep.tsx:761](../../apps/web/src/pages/products/BasicStep.tsx#L761) |
-| `BasicStep.debd7722` | 写死 | 添加车型组 | 按钮 | [BasicStep.tsx:765](../../apps/web/src/pages/products/BasicStep.tsx#L765) |
-| `BasicStep.20785d06` | 写死 | 按名称或编码搜索 | 名称 | [BasicStep.tsx:766](../../apps/web/src/pages/products/BasicStep.tsx#L766) |
-| `BasicStep.7d3aa045` | 写死 | {…} · {seats} 座 | 正文 | [BasicStep.tsx:775](../../apps/web/src/pages/products/BasicStep.tsx#L775)、809 行 |
-| `BasicStep.d5a11772` | 写死 | 最多 {maxVehicleGroups} 个 | 文字 | [BasicStep.tsx:782](../../apps/web/src/pages/products/BasicStep.tsx#L782) |
-| `BasicStep.89fb57ec` | 写死 | 没有可以选的车型组 | 空状态 | [BasicStep.tsx:783](../../apps/web/src/pages/products/BasicStep.tsx#L783) |
-| `BasicStep.66e350c1` | 写死 | 还没有选车型组 | 正文 | [BasicStep.tsx:794](../../apps/web/src/pages/products/BasicStep.tsx#L794) |
-| `BasicStep.a22776a0` | 写死 | 平台已停用 | 名称 | [BasicStep.tsx:810](../../apps/web/src/pages/products/BasicStep.tsx#L810) |
-| `BasicStep.20f07ed5` | 写死 | 人数 / 行李数：{…} | 正文 | [BasicStep.tsx:820](../../apps/web/src/pages/products/BasicStep.tsx#L820) |
-| `BasicStep.abd09a01` | 写死 | 人数 / 行李数 | 正文 | [BasicStep.tsx:825](../../apps/web/src/pages/products/BasicStep.tsx#L825) |
-| `BasicStep.34122b24` | 写死 | {name} 的人数 / 行李数 | 读屏说明 | [BasicStep.tsx:831](../../apps/web/src/pages/products/BasicStep.tsx#L831) |
-| `BasicStep.e4e5ef99` | 写死 | {…}（平台已取消） | 选项 | [BasicStep.tsx:840](../../apps/web/src/pages/products/BasicStep.tsx#L840) |
-| `BasicStep.727d5da8` | 写死 | 请给「{name}」选一个「人数 / 行李数」组合 | 提示 | [BasicStep.tsx:850](../../apps/web/src/pages/products/BasicStep.tsx#L850) |
-| `BasicStep.6e2be048` | 写死 | 原来选的组合平台已经取消，上架前请重新选择。 | 正文 | [BasicStep.tsx:851](../../apps/web/src/pages/products/BasicStep.tsx#L851) |
-| `BasicStep.e3a1da35` | 写死 | 有 {disabledGroups} 个车型组已被平台停用。 | 正文 | [BasicStep.tsx:862](../../apps/web/src/pages/products/BasicStep.tsx#L862) |
-| `BasicStep.9fbcd182` | 写死 | 上架前要在这里移除。 | 正文 | [BasicStep.tsx:863](../../apps/web/src/pages/products/BasicStep.tsx#L863) |
-| `BasicStep.9e98922e` | 写死 | 供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:866](../../apps/web/src/pages/products/BasicStep.tsx#L866) |
-| `BasicStep.b7944ce8` | 写死 | 选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:866](../../apps/web/src/pages/products/BasicStep.tsx#L866) |
-| `BasicStep.7b11c9ea` | 写死 | 还没有调度人 | 正文 | [BasicStep.tsx:876](../../apps/web/src/pages/products/BasicStep.tsx#L876) |
-| `BasicStep.807c0bb4` | 写死 | 姓名 | 正文 | [BasicStep.tsx:899](../../apps/web/src/pages/products/BasicStep.tsx#L899) |
-| `BasicStep.3b758901` | 写死 | 第 {…} 个调度人的姓名 | 读屏说明 | [BasicStep.tsx:900](../../apps/web/src/pages/products/BasicStep.tsx#L900) |
-| `BasicStep.7d8ca2a5` | 写死 | 电话 | 正文 | [BasicStep.tsx:903](../../apps/web/src/pages/products/BasicStep.tsx#L903) |
-| `BasicStep.365305ed` | 写死 | 第 {…} 个调度人的电话 | 读屏说明 | [BasicStep.tsx:904](../../apps/web/src/pages/products/BasicStep.tsx#L904) |
-| `BasicStep.d3bb1d31` | 写死 | 删除第 {…} 个调度人 | 名称 | [BasicStep.tsx:906](../../apps/web/src/pages/products/BasicStep.tsx#L906) |
-| `BasicStep.934b398f` | 写死 | 添加调度人 | 按钮 | [BasicStep.tsx:915](../../apps/web/src/pages/products/BasicStep.tsx#L915) |
-| `BasicStep.ddb7d05a` | 写死 |  最多 {maxDispatchers} 个 | 正文 | [BasicStep.tsx:916](../../apps/web/src/pages/products/BasicStep.tsx#L916) |
-| `BasicStep.784ba285` | 写死 | 第 {…} 个调度人的电话和第 {…} 个相同。 | 正文 | [BasicStep.tsx:922](../../apps/web/src/pages/products/BasicStep.tsx#L922) |
-| `BasicStep.2de9d87d` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。 | 正文 | [BasicStep.tsx:923](../../apps/web/src/pages/products/BasicStep.tsx#L923) |
-| `BasicStep.40ab3df1` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。 | 正文 | [BasicStep.tsx:923](../../apps/web/src/pages/products/BasicStep.tsx#L923) |
+| `BasicStep.57c95b12` | 写死 | 机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。 | 说明 | [BasicStep.tsx:44](../../apps/web/src/pages/products/BasicStep.tsx#L44) |
+| `BasicStep.0c15419e` | 写死 | 市内任意两点之间，上车点和下车点都要在服务区域里。 | 说明 | [BasicStep.tsx:45](../../apps/web/src/pages/products/BasicStep.tsx#L45) |
+| `BasicStep.778c2f60` | 写死 | 按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。 | 说明 | [BasicStep.tsx:46](../../apps/web/src/pages/products/BasicStep.tsx#L46) |
+| `BasicStep.393736db` | 写死 | 现在有 {usableCount} 个可以选的区域 | 文字 | [BasicStep.tsx:167](../../apps/web/src/pages/products/BasicStep.tsx#L167) |
+| `BasicStep.6cd34035` | 写死 | 已清空：换了城市，原来选的接送点不能用了。 | 文字 | [BasicStep.tsx:184](../../apps/web/src/pages/products/BasicStep.tsx#L184) |
+| `BasicStep.2a9a4a83` | 写死 | 已清空：换了城市，原来选的区域不能用了。 | 文字 | [BasicStep.tsx:185](../../apps/web/src/pages/products/BasicStep.tsx#L185) |
+| `BasicStep.043fd808` | 写死 | 已去掉 {dropped} 个不适用于{…}的区域。 | 文字 | [BasicStep.tsx:196](../../apps/web/src/pages/products/BasicStep.tsx#L196) |
+| `BasicStep.419c1389` | 写死 | {text} 现在排第 {…}，共 {length} 个 | 文字 | [BasicStep.tsx:207](../../apps/web/src/pages/products/BasicStep.tsx#L207) |
+| `BasicStep.947daf90` | 写死 | 调度人：第 {…} 个调度人 | 文字 | [BasicStep.tsx:231](../../apps/web/src/pages/products/BasicStep.tsx#L231) |
+| `BasicStep.4c1601c0` | 写死 | {label}请填写姓名 | 文字 | [BasicStep.tsx:232](../../apps/web/src/pages/products/BasicStep.tsx#L232) |
+| `BasicStep.3b003157` | 写死 | {label}的姓名最多 {maxDispatcherNameLength} 个字 | 文字 | [BasicStep.tsx:233](../../apps/web/src/pages/products/BasicStep.tsx#L233) |
+| `BasicStep.aa2c5067` | 写死 | {label}请填写电话 | 文字 | [BasicStep.tsx:234](../../apps/web/src/pages/products/BasicStep.tsx#L234) |
+| `BasicStep.1e074582` | 写死 | {label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678 | 文字 | [BasicStep.tsx:235](../../apps/web/src/pages/products/BasicStep.tsx#L235) |
+| `BasicStep.bb19f61e` | 写死 | 子品牌：请选择子品牌 | 文字 | [BasicStep.tsx:242](../../apps/web/src/pages/products/BasicStep.tsx#L242) |
+| `BasicStep.6e10848d` | 写死 | 城市：请选择城市 | 文字 | [BasicStep.tsx:243](../../apps/web/src/pages/products/BasicStep.tsx#L243) |
+| `BasicStep.1426817a` | 写死 | 品类：请选择品类 | 文字 | [BasicStep.tsx:244](../../apps/web/src/pages/products/BasicStep.tsx#L244) |
+| `BasicStep.14f655a0` | 写死 | 接送点：请选择机场或车站 | 文字 | [BasicStep.tsx:245](../../apps/web/src/pages/products/BasicStep.tsx#L245) |
+| `BasicStep.3189084d` | 写死 | 车型组：请给「{text}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:248](../../apps/web/src/pages/products/BasicStep.tsx#L248) |
+| `BasicStep.65cc1950` | 写死 | 「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.a778d46f` | 写死 | 「{name}」不能给这个商品用（业务类型或城市不对）。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.b94f01f6` | 写死 | 「{name}」已经被删除。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.dcf86453` | 写死 | 「{name}」已经停用，不能新选。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.8d07874f` | 写死 | 服务区域 | 文字 | [BasicStep.tsx:308](../../apps/web/src/pages/products/BasicStep.tsx#L308)、579 行 |
+| `BasicStep.3ff22348` | 写死 | 「{name}」已被平台停用，不能新选。 | 文字 | [BasicStep.tsx:311](../../apps/web/src/pages/products/BasicStep.tsx#L311) |
+| `BasicStep.49ffc66a` | 写死 | 「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。 | 文字 | [BasicStep.tsx:311](../../apps/web/src/pages/products/BasicStep.tsx#L311) |
+| `BasicStep.ac309d25` | 写死 | 车型组 | 文字 | [BasicStep.tsx:312](../../apps/web/src/pages/products/BasicStep.tsx#L312)、755 行 |
+| `BasicStep.87f1806c` | 写死 | 第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线 | 文字 | [BasicStep.tsx:313](../../apps/web/src/pages/products/BasicStep.tsx#L313) |
+| `BasicStep.abbcfdd7` | 写死 | 调度人 | 文字 | [BasicStep.tsx:313](../../apps/web/src/pages/products/BasicStep.tsx#L313)、883 行 |
+| `BasicStep.b95fc26d` | 写死 | 城市 | 文字 | [BasicStep.tsx:314](../../apps/web/src/pages/products/BasicStep.tsx#L314)、417、514 行 |
+| `BasicStep.d1b60758` | 写死 | 这个城市已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:314](../../apps/web/src/pages/products/BasicStep.tsx#L314) |
+| `BasicStep.3a98c779` | 写死 | 这个接送点已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315) |
+| `BasicStep.840fe502` | 写死 | 这个接送点已经不在选的城市里了，请重新选。 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315) |
+| `BasicStep.bc2388ca` | 写死 | 接送点 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315)、422、540、545 行 |
+| `BasicStep.474ae44a` | 写死 | 这个子品牌已停用，请换一个。 | 文字 | [BasicStep.tsx:316](../../apps/web/src/pages/products/BasicStep.tsx#L316) |
+| `BasicStep.491f2ce7` | 写死 | 子品牌 | 文字 | [BasicStep.tsx:316](../../apps/web/src/pages/products/BasicStep.tsx#L316)、409、472 行 |
+| `BasicStep.0c279cad` | 写死 | 还没有子品牌 | 文字 | [BasicStep.tsx:366](../../apps/web/src/pages/products/BasicStep.tsx#L366) |
+| `BasicStep.144ee8b6` | 写死 | 四 | 文字 | [BasicStep.tsx:373](../../apps/web/src/pages/products/BasicStep.tsx#L373) |
+| `BasicStep.eea64b35` | 写死 | 三 | 文字 | [BasicStep.tsx:373](../../apps/web/src/pages/products/BasicStep.tsx#L373) |
+| `BasicStep.39121ddb` | 写死 | 保存并下一步 | 文字 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
+| `BasicStep.4fd337ed` | 写死 | ① 基础信息 | 文字 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
+| `BasicStep.96440d75` | 写死 | 上架前要填这一项。 | 文字 | [BasicStep.tsx:380](../../apps/web/src/pages/products/BasicStep.tsx#L380) |
+| `BasicStep.996196c1` | 写死 | 这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。 | 文字 | [BasicStep.tsx:389](../../apps/web/src/pages/products/BasicStep.tsx#L389) |
+| `BasicStep.0fadd86d` | 写死 | 去填标题 | 文字 | [BasicStep.tsx:392](../../apps/web/src/pages/products/BasicStep.tsx#L392) |
+| `BasicStep.039aa4d9` | 写死 | 知道了 | 文字 | [BasicStep.tsx:395](../../apps/web/src/pages/products/BasicStep.tsx#L395) |
+| `BasicStep.6619af1f` | 写死 | 创建后不能修改的内容 | 文字 | [BasicStep.tsx:402](../../apps/web/src/pages/products/BasicStep.tsx#L402) |
+| `BasicStep.2370959a` | 写死 | 这几项创建后不能修改。要换，请新建一个商品。 | 文字 | [BasicStep.tsx:406](../../apps/web/src/pages/products/BasicStep.tsx#L406) |
+| `BasicStep.6072d551` | 写死 | 这几项是供应商创建商品时选定的，创建后不能修改。 | 正文 | [BasicStep.tsx:406](../../apps/web/src/pages/products/BasicStep.tsx#L406) |
+| `BasicStep.5586ba2a` | 写死 | 品类 | 文字 | [BasicStep.tsx:413](../../apps/web/src/pages/products/BasicStep.tsx#L413)、535 行 |
+| `BasicStep.2ae12c53` | 写死 | 这{lockedCount}项创建后不能修改。 | 文字 | [BasicStep.tsx:431](../../apps/web/src/pages/products/BasicStep.tsx#L431) |
+| `BasicStep.91fc2a0f` | 写死 | 选错了只能删掉这个草稿重新建，请先确认。 | 文字 | [BasicStep.tsx:432](../../apps/web/src/pages/products/BasicStep.tsx#L432) |
+| `BasicStep.12c5a147` | 写死 | 子品牌没有加载出来。 | 文字 | [BasicStep.tsx:438](../../apps/web/src/pages/products/BasicStep.tsx#L438) |
+| `BasicStep.a157c08a` | 写死 | 重试 | 文字 | [BasicStep.tsx:440](../../apps/web/src/pages/products/BasicStep.tsx#L440)、596、768 行 |
+| `BasicStep.f1e9cd98` | 写死 | 正在加载子品牌… | 文字 | [BasicStep.tsx:444](../../apps/web/src/pages/products/BasicStep.tsx#L444) |
+| `BasicStep.1242889f` | 写死 | 还没有子品牌。 | 文字 | [BasicStep.tsx:453](../../apps/web/src/pages/products/BasicStep.tsx#L453) |
+| `BasicStep.58ac90a0` | 写死 | 商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。 | 文字 | [BasicStep.tsx:453](../../apps/web/src/pages/products/BasicStep.tsx#L453) |
+| `BasicStep.6975751c` | 写死 | 新建子品牌 | 文字 | [BasicStep.tsx:457](../../apps/web/src/pages/products/BasicStep.tsx#L457)、479 行 |
+| `BasicStep.8081d4ea` | 写死 | 还没有子品牌，暂时不能新建商品。 | 文字 | [BasicStep.tsx:463](../../apps/web/src/pages/products/BasicStep.tsx#L463) |
+| `BasicStep.dadec296` | 写死 | 请联系你们的管理员新建子品牌。 | 文字 | [BasicStep.tsx:463](../../apps/web/src/pages/products/BasicStep.tsx#L463) |
+| `BasicStep.3f7a59d0` | 写死 | 请选择 | 文字 | [BasicStep.tsx:499](../../apps/web/src/pages/products/BasicStep.tsx#L499)、853 行 |
+| `BasicStep.93a1cd20` | 写死 | 请选择子品牌 | 文字 | [BasicStep.tsx:505](../../apps/web/src/pages/products/BasicStep.tsx#L505) |
+| `BasicStep.046f24a8` | 写死 | 这个商品的金额都用 {currency} 填写，创建后不能修改。 | 文字 | [BasicStep.tsx:507](../../apps/web/src/pages/products/BasicStep.tsx#L507) |
+| `BasicStep.6806abeb` | 写死 | 子品牌决定这个商品所有金额的币种，创建后不能修改。 | 文字 | [BasicStep.tsx:507](../../apps/web/src/pages/products/BasicStep.tsx#L507) |
+| `BasicStep.b28c1cbf` | 写死 | 有区域的城市 | 文字 | [BasicStep.tsx:521](../../apps/web/src/pages/products/BasicStep.tsx#L521) |
+| `BasicStep.f0de2a0a` | 写死 | 其他城市 | 文字 | [BasicStep.tsx:521](../../apps/web/src/pages/products/BasicStep.tsx#L521) |
+| `BasicStep.fe502194` | 写死 | 输入城市名称或编码查找 | 文字 | [BasicStep.tsx:524](../../apps/web/src/pages/products/BasicStep.tsx#L524) |
+| `BasicStep.b8192995` | 写死 | 平台还没有启用中的城市 | 文字 | [BasicStep.tsx:525](../../apps/web/src/pages/products/BasicStep.tsx#L525) |
+| `BasicStep.070248c3` | 写死 | 请选择城市 | 文字 | [BasicStep.tsx:528](../../apps/web/src/pages/products/BasicStep.tsx#L528) |
+| `BasicStep.7727afb4` | 写死 | 商品属于一个城市，时间规则都按这个城市的当地时间算。 | 文字 | [BasicStep.tsx:529](../../apps/web/src/pages/products/BasicStep.tsx#L529) |
+| `BasicStep.ccbf19fc` | 写死 | 国家：{…} | 文字 | [BasicStep.tsx:532](../../apps/web/src/pages/products/BasicStep.tsx#L532) |
+| `BasicStep.600ae126` | 写死 | 请选择品类 | 文字 | [BasicStep.tsx:535](../../apps/web/src/pages/products/BasicStep.tsx#L535) |
+| `BasicStep.0496f7fd` | 写死 | 请先选择城市 | 文字 | [BasicStep.tsx:540](../../apps/web/src/pages/products/BasicStep.tsx#L540) |
+| `BasicStep.a0062ba9` | 写死 | 输入名称或三字代码查找 | 文字 | [BasicStep.tsx:550](../../apps/web/src/pages/products/BasicStep.tsx#L550) |
+| `BasicStep.9189023d` | 写死 | 这个城市还没有可选的机场或车站 | 文字 | [BasicStep.tsx:551](../../apps/web/src/pages/products/BasicStep.tsx#L551) |
+| `BasicStep.7f7c7145` | 写死 | 请选择机场或车站 | 文字 | [BasicStep.tsx:555](../../apps/web/src/pages/products/BasicStep.tsx#L555) |
+| `BasicStep.623a5434` | 写死 | 一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。 | 文字 | [BasicStep.tsx:556](../../apps/web/src/pages/products/BasicStep.tsx#L556) |
+| `BasicStep.c21a8056` | 写死 | 平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。 | 文字 | [BasicStep.tsx:565](../../apps/web/src/pages/products/BasicStep.tsx#L565) |
+| `BasicStep.6b38f594` | 写死 | 服务范围与联系人 | 文字 | [BasicStep.tsx:574](../../apps/web/src/pages/products/BasicStep.tsx#L574) |
+| `BasicStep.0c09b167` | 写死 | 先选城市和品类，这里会列出可以用的区域。 | 文字 | [BasicStep.tsx:585](../../apps/web/src/pages/products/BasicStep.tsx#L585) |
+| `BasicStep.20b0cc27` | 写死 | 正在加载区域… | 文字 | [BasicStep.tsx:591](../../apps/web/src/pages/products/BasicStep.tsx#L591) |
+| `BasicStep.a446be82` | 写死 | 区域没有加载出来。 | 文字 | [BasicStep.tsx:594](../../apps/web/src/pages/products/BasicStep.tsx#L594) |
+| `BasicStep.6660825a` | 写死 | 商品要选它在哪些区域里接单，请先去画一个。 | 文字 | [BasicStep.tsx:607](../../apps/web/src/pages/products/BasicStep.tsx#L607) |
+| `BasicStep.c99c4018` | 写死 | 你们还没有区域。 | 文字 | [BasicStep.tsx:607](../../apps/web/src/pages/products/BasicStep.tsx#L607) |
+| `BasicStep.adf744df` | 写死 | 请先在这个城市画一个区域。 | 文字 | [BasicStep.tsx:611](../../apps/web/src/pages/products/BasicStep.tsx#L611) |
+| `BasicStep.cbc75d8a` | 写死 | 「{cityName}」下还没有区域。 | 文字 | [BasicStep.tsx:611](../../apps/web/src/pages/products/BasicStep.tsx#L611) |
+| `BasicStep.fa72bc0b` | 写死 | 「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。 | 文字 | [BasicStep.tsx:615](../../apps/web/src/pages/products/BasicStep.tsx#L615) |
+| `BasicStep.68ab2980` | 写死 | 运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。 | 文字 | [BasicStep.tsx:616](../../apps/web/src/pages/products/BasicStep.tsx#L616) |
+| `BasicStep.033ffcf3` | 写死 | 「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。 | 文字 | [BasicStep.tsx:620](../../apps/web/src/pages/products/BasicStep.tsx#L620) |
+| `BasicStep.576cbdb7` | 写死 | 区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。 | 文字 | [BasicStep.tsx:621](../../apps/web/src/pages/products/BasicStep.tsx#L621) |
+| `BasicStep.31084b80` | 写死 | 「{cityName}」下能用的 {length} 个区域都已停用。 | 文字 | [BasicStep.tsx:625](../../apps/web/src/pages/products/BasicStep.tsx#L625) |
+| `BasicStep.41ab13ed` | 写死 | 请先启用，或新增一个。 | 文字 | [BasicStep.tsx:625](../../apps/web/src/pages/products/BasicStep.tsx#L625) |
+| `BasicStep.efcfac1a` | 写死 | 请联系你们的管理员。 | 文字 | [BasicStep.tsx:628](../../apps/web/src/pages/products/BasicStep.tsx#L628) |
+| `BasicStep.9f7be5fd` | 写死 | 新增区域 | 文字 | [BasicStep.tsx:633](../../apps/web/src/pages/products/BasicStep.tsx#L633) |
+| `BasicStep.1ca6ff75` | 写死 | 去区域列表 | 文字 | [BasicStep.tsx:638](../../apps/web/src/pages/products/BasicStep.tsx#L638) |
+| `BasicStep.b100611d` | 写死 | 重新读取 | 文字 | [BasicStep.tsx:649](../../apps/web/src/pages/products/BasicStep.tsx#L649) |
+| `BasicStep.d01a675f` | 写死 | 添加区域 | 文字 | [BasicStep.tsx:657](../../apps/web/src/pages/products/BasicStep.tsx#L657) |
+| `BasicStep.c4e131ac` | 写死 | 按名称搜索 | 文字 | [BasicStep.tsx:658](../../apps/web/src/pages/products/BasicStep.tsx#L658) |
+| `BasicStep.c420a810` | 写死 | 营运区 {operate\_polygon\_count} 块 · 禁行区 {forbid\_polygon\_count} 块 | 文字 | [BasicStep.tsx:665](../../apps/web/src/pages/products/BasicStep.tsx#L665) |
+| `BasicStep.2a783055` | 写死 | 最多 {maxAreas} 个 | 文字 | [BasicStep.tsx:669](../../apps/web/src/pages/products/BasicStep.tsx#L669) |
+| `BasicStep.3133441d` | 写死 | 没有可以选的区域 | 文字 | [BasicStep.tsx:670](../../apps/web/src/pages/products/BasicStep.tsx#L670) |
+| `BasicStep.64eeae8f` | 写死 | 去新增区域 | 文字 | [BasicStep.tsx:674](../../apps/web/src/pages/products/BasicStep.tsx#L674) |
+| `BasicStep.a918fcb1` | 写死 | 还没有选区域 | 文字 | [BasicStep.tsx:687](../../apps/web/src/pages/products/BasicStep.tsx#L687) |
+| `BasicStep.ac9f31fc` | 写死 | 已停用 | 文字 | [BasicStep.tsx:713](../../apps/web/src/pages/products/BasicStep.tsx#L713) |
+| `BasicStep.60dddc9d` | 写死 | 把 {name} 上移 | 文字 | [BasicStep.tsx:717](../../apps/web/src/pages/products/BasicStep.tsx#L717) |
+| `BasicStep.a1d49a91` | 写死 | 把 {name} 下移 | 文字 | [BasicStep.tsx:718](../../apps/web/src/pages/products/BasicStep.tsx#L718) |
+| `BasicStep.a42c7d35` | 写死 | 移除 {name} | 文字 | [BasicStep.tsx:719](../../apps/web/src/pages/products/BasicStep.tsx#L719)、826 行 |
+| `BasicStep.295e8631` | 写死 | 有 {disabledAreas} 个区域已停用。 | 文字 | [BasicStep.tsx:740](../../apps/web/src/pages/products/BasicStep.tsx#L740) |
+| `BasicStep.8125ff9c` | 写死 | 上架前要把它们重新启用，或在这里移除。 | 文字 | [BasicStep.tsx:741](../../apps/web/src/pages/products/BasicStep.tsx#L741) |
+| `BasicStep.715235ad` | 写死 | 只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。 | 文字 | [BasicStep.tsx:747](../../apps/web/src/pages/products/BasicStep.tsx#L747) |
+| `BasicStep.87efc489` | 写死 | 供应商给这个商品选的区域，排在前面的优先。 | 正文 | [BasicStep.tsx:747](../../apps/web/src/pages/products/BasicStep.tsx#L747) |
+| `BasicStep.0211f1dd` | 写死 | 现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。 | 文字 | [BasicStep.tsx:748](../../apps/web/src/pages/products/BasicStep.tsx#L748) |
+| `BasicStep.5beed051` | 写死 | 正在加载车型组… | 文字 | [BasicStep.tsx:763](../../apps/web/src/pages/products/BasicStep.tsx#L763) |
+| `BasicStep.75ad0be1` | 写死 | 车型组没有加载出来。 | 文字 | [BasicStep.tsx:766](../../apps/web/src/pages/products/BasicStep.tsx#L766) |
+| `BasicStep.5d7d1a64` | 写死 | 平台还没有启用的车型组，暂时不能选。请联系平台运营。 | 文字 | [BasicStep.tsx:773](../../apps/web/src/pages/products/BasicStep.tsx#L773) |
+| `BasicStep.debd7722` | 写死 | 添加车型组 | 文字 | [BasicStep.tsx:777](../../apps/web/src/pages/products/BasicStep.tsx#L777) |
+| `BasicStep.20785d06` | 写死 | 按名称或编码搜索 | 文字 | [BasicStep.tsx:778](../../apps/web/src/pages/products/BasicStep.tsx#L778) |
+| `BasicStep.7d3aa045` | 写死 | {…} · {seats} 座 | 文字 | [BasicStep.tsx:787](../../apps/web/src/pages/products/BasicStep.tsx#L787)、821 行 |
+| `BasicStep.d5a11772` | 写死 | 最多 {maxVehicleGroups} 个 | 文字 | [BasicStep.tsx:794](../../apps/web/src/pages/products/BasicStep.tsx#L794) |
+| `BasicStep.89fb57ec` | 写死 | 没有可以选的车型组 | 文字 | [BasicStep.tsx:795](../../apps/web/src/pages/products/BasicStep.tsx#L795) |
+| `BasicStep.66e350c1` | 写死 | 还没有选车型组 | 文字 | [BasicStep.tsx:806](../../apps/web/src/pages/products/BasicStep.tsx#L806) |
+| `BasicStep.a22776a0` | 写死 | 平台已停用 | 文字 | [BasicStep.tsx:822](../../apps/web/src/pages/products/BasicStep.tsx#L822) |
+| `BasicStep.20f07ed5` | 写死 | 人数 / 行李数：{…} | 文字 | [BasicStep.tsx:832](../../apps/web/src/pages/products/BasicStep.tsx#L832) |
+| `BasicStep.abd09a01` | 写死 | 人数 / 行李数 | 文字 | [BasicStep.tsx:836](../../apps/web/src/pages/products/BasicStep.tsx#L836) |
+| `BasicStep.34122b24` | 写死 | {name} 的人数 / 行李数 | 文字 | [BasicStep.tsx:843](../../apps/web/src/pages/products/BasicStep.tsx#L843) |
+| `BasicStep.e4e5ef99` | 写死 | {…}（平台已取消） | 文字 | [BasicStep.tsx:852](../../apps/web/src/pages/products/BasicStep.tsx#L852) |
+| `BasicStep.727d5da8` | 写死 | 请给「{name}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:862](../../apps/web/src/pages/products/BasicStep.tsx#L862) |
+| `BasicStep.6e2be048` | 写死 | 原来选的组合平台已经取消，上架前请重新选择。 | 文字 | [BasicStep.tsx:863](../../apps/web/src/pages/products/BasicStep.tsx#L863) |
+| `BasicStep.e3a1da35` | 写死 | 有 {disabledGroups} 个车型组已被平台停用。 | 文字 | [BasicStep.tsx:874](../../apps/web/src/pages/products/BasicStep.tsx#L874) |
+| `BasicStep.9fbcd182` | 写死 | 上架前要在这里移除。 | 文字 | [BasicStep.tsx:875](../../apps/web/src/pages/products/BasicStep.tsx#L875) |
+| `BasicStep.9e98922e` | 写死 | 供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:878](../../apps/web/src/pages/products/BasicStep.tsx#L878) |
+| `BasicStep.b7944ce8` | 写死 | 选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 文字 | [BasicStep.tsx:878](../../apps/web/src/pages/products/BasicStep.tsx#L878) |
+| `BasicStep.7b11c9ea` | 写死 | 还没有调度人 | 文字 | [BasicStep.tsx:888](../../apps/web/src/pages/products/BasicStep.tsx#L888) |
+| `BasicStep.807c0bb4` | 写死 | 姓名 | 文字 | [BasicStep.tsx:911](../../apps/web/src/pages/products/BasicStep.tsx#L911) |
+| `BasicStep.3b758901` | 写死 | 第 {…} 个调度人的姓名 | 文字 | [BasicStep.tsx:912](../../apps/web/src/pages/products/BasicStep.tsx#L912) |
+| `BasicStep.7d8ca2a5` | 写死 | 电话 | 文字 | [BasicStep.tsx:915](../../apps/web/src/pages/products/BasicStep.tsx#L915) |
+| `BasicStep.365305ed` | 写死 | 第 {…} 个调度人的电话 | 文字 | [BasicStep.tsx:916](../../apps/web/src/pages/products/BasicStep.tsx#L916) |
+| `BasicStep.d3bb1d31` | 写死 | 删除第 {…} 个调度人 | 文字 | [BasicStep.tsx:918](../../apps/web/src/pages/products/BasicStep.tsx#L918) |
+| `BasicStep.934b398f` | 写死 | 添加调度人 | 文字 | [BasicStep.tsx:926](../../apps/web/src/pages/products/BasicStep.tsx#L926) |
+| `BasicStep.ddb7d05a` | 写死 |  最多 {maxDispatchers} 个 | 文字 | [BasicStep.tsx:928](../../apps/web/src/pages/products/BasicStep.tsx#L928) |
+| `BasicStep.784ba285` | 写死 | 第 {…} 个调度人的电话和第 {…} 个相同。 | 文字 | [BasicStep.tsx:934](../../apps/web/src/pages/products/BasicStep.tsx#L934) |
+| `BasicStep.2de9d87d` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。 | 文字 | [BasicStep.tsx:935](../../apps/web/src/pages/products/BasicStep.tsx#L935) |
+| `BasicStep.40ab3df1` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。 | 正文 | [BasicStep.tsx:935](../../apps/web/src/pages/products/BasicStep.tsx#L935) |
 
 ## 多个页面共用：新建子品牌（BrandDialog.tsx）
 
@@ -1941,20 +1941,20 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `BrandDialog.93f397f4` | 写死 | 请填写名称 | 提示 | [BrandDialog.tsx:29](../../apps/web/src/pages/products/BrandDialog.tsx#L29) |
-| `BrandDialog.f0737711` | 写死 | 名称最多 {maxBrandNameLength} 个字 | 提示 | [BrandDialog.tsx:30](../../apps/web/src/pages/products/BrandDialog.tsx#L30) |
-| `BrandDialog.a9a40c56` | 写死 | 已经有同名的子品牌，请换一个名字 | 提示 | [BrandDialog.tsx:31](../../apps/web/src/pages/products/BrandDialog.tsx#L31) |
-| `BrandDialog.98275106` | 写死 | 请选择结算币种 | 提示 | [BrandDialog.tsx:33](../../apps/web/src/pages/products/BrandDialog.tsx#L33) |
-| `BrandDialog.1e385f3e` | 写死 | 已新建子品牌「{name}」 | 提示 | [BrandDialog.tsx:64](../../apps/web/src/pages/products/BrandDialog.tsx#L64) |
-| `BrandDialog.c41f5ae1` | 写死 | 你没有权限新建子品牌。请联系你们的管理员。 | 文字 | [BrandDialog.tsx:71](../../apps/web/src/pages/products/BrandDialog.tsx#L71) |
-| `BrandDialog.e758ef99` | 写死 | 新建 | 文字 | [BrandDialog.tsx:72](../../apps/web/src/pages/products/BrandDialog.tsx#L72)、93 行 |
-| `BrandDialog.834c07b6` | 写死 | 新建子品牌 | 标题 | [BrandDialog.tsx:82](../../apps/web/src/pages/products/BrandDialog.tsx#L82) |
-| `BrandDialog.5e6f59cd` | 写死 | 取消 | 按钮 | [BrandDialog.tsx:90](../../apps/web/src/pages/products/BrandDialog.tsx#L90) |
-| `BrandDialog.c2ccfd74` | 写死 | 新建中… | 文字 | [BrandDialog.tsx:91](../../apps/web/src/pages/products/BrandDialog.tsx#L91) |
-| `BrandDialog.03977e6e` | 写死 | 名称 | 表单标签 | [BrandDialog.tsx:102](../../apps/web/src/pages/products/BrandDialog.tsx#L102) |
-| `BrandDialog.d6cb39c9` | 写死 | 你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。 | 正文 | [BrandDialog.tsx:123](../../apps/web/src/pages/products/BrandDialog.tsx#L123) |
-| `BrandDialog.2eadf784` | 写死 | 结算币种 | 表单标签 | [BrandDialog.tsx:129](../../apps/web/src/pages/products/BrandDialog.tsx#L129) |
-| `BrandDialog.a97099dd` | 写死 | 请选择 | 选项 | [BrandDialog.tsx:134](../../apps/web/src/pages/products/BrandDialog.tsx#L134) |
-| `BrandDialog.6319145b` | 写死 | 这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。 | 正文 | [BrandDialog.tsx:143](../../apps/web/src/pages/products/BrandDialog.tsx#L143) |
-| `BrandDialog.5b267f9b` | 写死 | 币种创建后不能修改。 | 正文 | [BrandDialog.tsx:147](../../apps/web/src/pages/products/BrandDialog.tsx#L147) |
-| `BrandDialog.d717ca52` | 写死 | 选错了只能另建一个子品牌。 | 正文 | [BrandDialog.tsx:148](../../apps/web/src/pages/products/BrandDialog.tsx#L148) |
+| `BrandDialog.93f397f4` | 写死 | 请填写名称 | 文字 | [BrandDialog.tsx:33](../../apps/web/src/pages/products/BrandDialog.tsx#L33) |
+| `BrandDialog.f0737711` | 写死 | 名称最多 {maxBrandNameLength} 个字 | 文字 | [BrandDialog.tsx:34](../../apps/web/src/pages/products/BrandDialog.tsx#L34) |
+| `BrandDialog.a9a40c56` | 写死 | 已经有同名的子品牌，请换一个名字 | 文字 | [BrandDialog.tsx:35](../../apps/web/src/pages/products/BrandDialog.tsx#L35) |
+| `BrandDialog.98275106` | 写死 | 请选择结算币种 | 文字 | [BrandDialog.tsx:37](../../apps/web/src/pages/products/BrandDialog.tsx#L37) |
+| `BrandDialog.1e385f3e` | 写死 | 已新建子品牌「{name}」 | 文字 | [BrandDialog.tsx:68](../../apps/web/src/pages/products/BrandDialog.tsx#L68) |
+| `BrandDialog.c41f5ae1` | 写死 | 你没有权限新建子品牌。请联系你们的管理员。 | 文字 | [BrandDialog.tsx:75](../../apps/web/src/pages/products/BrandDialog.tsx#L75) |
+| `BrandDialog.e758ef99` | 写死 | 新建 | 文字 | [BrandDialog.tsx:76](../../apps/web/src/pages/products/BrandDialog.tsx#L76)、96 行 |
+| `BrandDialog.834c07b6` | 写死 | 新建子品牌 | 文字 | [BrandDialog.tsx:86](../../apps/web/src/pages/products/BrandDialog.tsx#L86) |
+| `BrandDialog.5e6f59cd` | 写死 | 取消 | 文字 | [BrandDialog.tsx:93](../../apps/web/src/pages/products/BrandDialog.tsx#L93) |
+| `BrandDialog.c2ccfd74` | 写死 | 新建中… | 文字 | [BrandDialog.tsx:95](../../apps/web/src/pages/products/BrandDialog.tsx#L95) |
+| `BrandDialog.03977e6e` | 写死 | 名称 | 文字 | [BrandDialog.tsx:105](../../apps/web/src/pages/products/BrandDialog.tsx#L105) |
+| `BrandDialog.d6cb39c9` | 写死 | 你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。 | 文字 | [BrandDialog.tsx:127](../../apps/web/src/pages/products/BrandDialog.tsx#L127) |
+| `BrandDialog.2eadf784` | 写死 | 结算币种 | 文字 | [BrandDialog.tsx:132](../../apps/web/src/pages/products/BrandDialog.tsx#L132) |
+| `BrandDialog.a97099dd` | 写死 | 请选择 | 文字 | [BrandDialog.tsx:138](../../apps/web/src/pages/products/BrandDialog.tsx#L138) |
+| `BrandDialog.6319145b` | 写死 | 这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。 | 文字 | [BrandDialog.tsx:147](../../apps/web/src/pages/products/BrandDialog.tsx#L147) |
+| `BrandDialog.5b267f9b` | 写死 | 币种创建后不能修改。 | 文字 | [BrandDialog.tsx:151](../../apps/web/src/pages/products/BrandDialog.tsx#L151) |
+| `BrandDialog.d717ca52` | 写死 | 选错了只能另建一个子品牌。 | 文字 | [BrandDialog.tsx:152](../../apps/web/src/pages/products/BrandDialog.tsx#L152) |

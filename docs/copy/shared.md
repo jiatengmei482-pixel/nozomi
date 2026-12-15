@@ -378,8 +378,8 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `StepNav.fdaa1174` | 写死 | 第 {number} 步， | 正文 | [StepNav.tsx:49](../../apps/web/src/components/StepNav.tsx#L49) |
-| `StepNav.bb3b3b4e` | 写死 | 第 {number} 步，共 {length} 步 · {name}{statusText} | 说明 | [StepNav.tsx:76](../../apps/web/src/components/StepNav.tsx#L76) |
+| `StepNav.fdaa1174` | 写死 | 第 {number} 步， | 文字 | [StepNav.tsx:52](../../apps/web/src/components/StepNav.tsx#L52) |
+| `StepNav.bb3b3b4e` | 写死 | 第 {number} 步，共 {length} 步 · {name}{statusText} | 文字 | [StepNav.tsx:80](../../apps/web/src/components/StepNav.tsx#L80) |
 
 ## 输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）
 
@@ -1569,8 +1569,8 @@
 | `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
 | `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:139](../../apps/web/src/lib/master-display.ts#L139) |
 | `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:140](../../apps/web/src/lib/master-display.ts#L140) |
-| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:196](../../apps/web/src/lib/master-display.ts#L196) |
-| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:198](../../apps/web/src/lib/master-display.ts#L198) |
+| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:197](../../apps/web/src/lib/master-display.ts#L197) |
+| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:199](../../apps/web/src/lib/master-display.ts#L199) |
 
 ## 两步验证的文案（mfa-display.ts）
 

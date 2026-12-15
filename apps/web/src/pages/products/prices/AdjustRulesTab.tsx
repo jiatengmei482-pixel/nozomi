@@ -22,7 +22,7 @@ import { cycleText, exactMoneyText, firstAndCount, reachWarning, ruleFromBody, s
 import { displayName } from "../../../lib/master-display.ts";
 import { type PriceContext, activePriceRules, directionName, isStationPlace } from "../../../lib/price-form.ts";
 import { moneyText } from "../../../lib/product-display.ts";
-import { PRODUCT_FORBIDDEN_TEXT, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
+import { productForbiddenText, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
 import { useLeaveGuard } from "../../../lib/use-leave-guard.ts";
 import { focusAnchor } from "../frame.ts";
 import { type InputSource, clearStepChange, inputSourceOf, markStepChange } from "../step-title.tsx";
@@ -150,7 +150,7 @@ export function AdjustRulesTab({ shared, loadStatus }: { shared: PricesShared; l
     }
     if (err instanceof ApiError && err.code === "CONCURRENT_UPDATE") return setNotice({ kind: "warning", text: `同时有其他人在修改相关的数据，${what}。请再试一次。` });
     if (err instanceof ApiError && err.code === "PUBLISH_CHECK_FAILED") return setNotice({ kind: "danger", title: `${what}。`, text: "这个商品已上架，改成这样就不满足上架的条件了。" });
-    if (err instanceof ApiError && err.status === 403) return setNotice({ kind: "danger", text: PRODUCT_FORBIDDEN_TEXT });
+    if (err instanceof ApiError && err.status === 403) return setNotice({ kind: "danger", text: productForbiddenText() });
     if (err instanceof ApiError && err.status === 404) {
       shared.reloadAdjusts();
       return setNotice({ kind: "warning", title: "找不到这条调价规则，它可能已被别人删除。", text: "已经载入最新的列表。" });

@@ -29,7 +29,7 @@ import { StateBlock } from "../../../components/States.tsx";
 import { fileInvalidText, fileSizeText, inventoryConflictText, inventoryRowText, localFileIssue, priceConflictText, priceRowText } from "../../../lib/inventory-form.ts";
 import { isStationPlace } from "../../../lib/price-form.ts";
 import { CURRENCY_NAMES, checkItemName, checkReasons, isUnavailable } from "../../../lib/product-display.ts";
-import { PRODUCT_FORBIDDEN_TEXT } from "../../../lib/product-failure.ts";
+import { productForbiddenText } from "../../../lib/product-failure.ts";
 import { inventoryPath, pricePath } from "../../../lib/product-paths.ts";
 import type { ProductFrame } from "../frame.ts";
 import { inputSourceOf, markStepChange } from "../step-title.tsx";
@@ -161,7 +161,7 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
       if (err instanceof CancelledError) return setPickNote("已取消，没有改动任何东西。");
       if (handleAuthFailure(err)) return;
       if (err instanceof ApiError && (err.code === "IMPORT_FILE_INVALID" || err.status === 413)) return setPickProblem({ text: invalidFileText(err), retry: false });
-      if (err instanceof ApiError && err.status === 403) return setPickProblem({ text: PRODUCT_FORBIDDEN_TEXT, retry: false });
+      if (err instanceof ApiError && err.status === 403) return setPickProblem({ text: productForbiddenText, retry: false });
       if (err instanceof ApiError && err.status === 404) return setPickProblem({ text: "找不到这个商品，它可能已被别人删除。", retry: false });
       setPickProblem({ text: "没有检查成功，请检查网络后重试。", retry: true });
     } finally {
@@ -253,7 +253,7 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
         case "CONCURRENT_UPDATE":
           return setRejection({ kind: "warning", text: "同时有其他人在修改，这次没有导入。请再点一次「确认导入」。" });
         default:
-          if (err.status === 403) return setRejection({ kind: "danger", text: PRODUCT_FORBIDDEN_TEXT });
+          if (err.status === 403) return setRejection({ kind: "danger", text: productForbiddenText() });
           if (err.status === 404) return setRejection({ kind: "danger", text: "找不到这个商品，它可能已被别人删除。" });
           if (err.status >= 500 || err.code === "UNKNOWN") return setRejection({ kind: "danger", title: "不确定有没有导入成功。", text: "请检查网络后再点一次「确认导入」——重复点不会导入两次。" });
           return setRejection({ kind: "danger", title: "没有导入。", text: "系统暂时无法导入，请稍后再试。" });

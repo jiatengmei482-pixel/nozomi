@@ -2167,76 +2167,76 @@
 供应商后台,区域地图（运营后台也用）,AreaOverviewPage.9637b55a,写死,导入,文字,"tx(""Import"")",apps/web/src/pages/areas/AreaOverviewPage.tsx,508,
 供应商后台,区域地图（运营后台也用）,AreaOverviewPage.5eccd295,写死,拖放 .geojson 文件到这里，或点击导入,文字,tx(),apps/web/src/pages/areas/AreaOverviewPage.tsx,525,
 供应商后台,区域地图（运营后台也用）,AreaOverviewPage.be31fdd7,写死,导入为一个新区域：在新增区域页核对图形、选城市、起名字后保存。文件只在浏览器里读，不上传。,文字,tx(),apps/web/src/pages/areas/AreaOverviewPage.tsx,526,
-供应商后台,商品列表,ProductListPage.b279a17f,写死,（已停用）,名称,label,apps/web/src/pages/products/ProductListPage.tsx,41,
-供应商后台,商品列表,ProductListPage.ebb3617d,写死,品类,名称,label,apps/web/src/pages/products/ProductListPage.tsx,46 197,
-供应商后台,商品列表,ProductListPage.68a8b54d,写死,全部,名称,label,apps/web/src/pages/products/ProductListPage.tsx,48 51 56 64,
-供应商后台,商品列表,ProductListPage.60b13a06,写死,城市,名称,label,apps/web/src/pages/products/ProductListPage.tsx,51 200,
-供应商后台,商品列表,ProductListPage.f8888993,写死,状态,名称,label,apps/web/src/pages/products/ProductListPage.tsx,54 240,
-供应商后台,商品列表,ProductListPage.095088bc,写死,子品牌,名称,label,apps/web/src/pages/products/ProductListPage.tsx,62 224,
-供应商后台,商品列表,ProductListPage.39382849,写死,还差 {failed_required} 项,文字,text,apps/web/src/pages/products/ProductListPage.tsx,74,
-供应商后台,商品列表,ProductListPage.e82c6c25,写死,等待开放 {unavailable_required} 步,文字,text,apps/web/src/pages/products/ProductListPage.tsx,75,
-供应商后台,商品列表,ProductListPage.1eb759ae,写死,可以上架,文字,text,apps/web/src/pages/products/ProductListPage.tsx,76,
-供应商后台,商品列表,ProductListPage.edc29570,写死,已满足,文字,text,apps/web/src/pages/products/ProductListPage.tsx,76,
-供应商后台,商品列表,ProductListPage.b67a4154,写死,商品 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductListPage.tsx,81,
-供应商后台,商品列表,ProductListPage.e09e8248,写死,商品配置,名称,label,apps/web/src/pages/products/ProductListPage.tsx,165,
-供应商后台,商品列表,ProductListPage.ec39522b,写死,商品,名称,pageName,apps/web/src/pages/products/ProductListPage.tsx,165 166 183,
-供应商后台,商品列表,ProductListPage.07a30520,写死,你没有权限查看这里,标题,title,apps/web/src/pages/products/ProductListPage.tsx,171,
-供应商后台,商品列表,ProductListPage.1be97e81,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/products/ProductListPage.tsx,171,
-供应商后台,商品列表,ProductListPage.cd60ff97,写死,新建商品,按钮,<LinkButton>,apps/web/src/pages/products/ProductListPage.tsx,177,
-供应商后台,商品列表,ProductListPage.0f4318c0,写死,城市已停用,名称,label,apps/web/src/pages/products/ProductListPage.tsx,204,
-供应商后台,商品列表,ProductListPage.05491c45,写死,接送点,文字,header,apps/web/src/pages/products/ProductListPage.tsx,210,
-供应商后台,商品列表,ProductListPage.5c7e402f,写死,已停用,名称,label,apps/web/src/pages/products/ProductListPage.tsx,216,
-供应商后台,商品列表,ProductListPage.3812923e,写死,区域,文字,header,apps/web/src/pages/products/ProductListPage.tsx,225,
-供应商后台,商品列表,ProductListPage.a72cd5ad,写死,车型组,文字,header,apps/web/src/pages/products/ProductListPage.tsx,226,
-供应商后台,商品列表,ProductListPage.0fd93768,写死,上架准备,文字,header,apps/web/src/pages/products/ProductListPage.tsx,229,
-供应商后台,商品列表,ProductListPage.c0dc8d82,写死,{text} 的上架检查：{text},读屏说明,aria-label,apps/web/src/pages/products/ProductListPage.tsx,233,
-供应商后台,商品列表,ProductListPage.3788f9cb,写死,最近修改,文字,header,apps/web/src/pages/products/ProductListPage.tsx,241,
-供应商后台,商品列表,ProductListPage.3bf56f84,写死,操作,文字,header,apps/web/src/pages/products/ProductListPage.tsx,246,
-供应商后台,商品列表,ProductListPage.36e11392,写死,编辑 {name},读屏说明,aria-label,apps/web/src/pages/products/ProductListPage.tsx,251,
-供应商后台,商品列表,ProductListPage.b94ca0f0,写死,编辑,按钮,<LinkButton>,apps/web/src/pages/products/ProductListPage.tsx,253,
-供应商后台,商品列表,ProductListPage.1f8092ec,写死,{name} 的更多操作,名称,label,apps/web/src/pages/products/ProductListPage.tsx,254,
-供应商后台,商品列表,ProductListPage.eb60e3e6,写死,更多,文字,buttonContent,apps/web/src/pages/products/ProductListPage.tsx,254,
-供应商后台,商品列表,ProductListPage.4dd2b596,写死,没有符合条件的商品,标题,title,apps/web/src/pages/products/ProductListPage.tsx,267,
-供应商后台,商品列表,ProductListPage.519d92e2,写死,换个条件试试，或清空筛选。,说明,description,apps/web/src/pages/products/ProductListPage.tsx,268,
-供应商后台,商品列表,ProductListPage.8f9b62eb,写死,清空筛选,按钮,<Button>,apps/web/src/pages/products/ProductListPage.tsx,272,
-供应商后台,商品列表,ProductListPage.b9009131,写死,先建区域，再建商品,标题,title,apps/web/src/pages/products/ProductListPage.tsx,278,
-供应商后台,商品列表,ProductListPage.8c2baa5d,写死,商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…},说明,description,apps/web/src/pages/products/ProductListPage.tsx,279,
-供应商后台,商品列表,ProductListPage.9d5585fa,写死,请联系你们的管理员。,说明,description,apps/web/src/pages/products/ProductListPage.tsx,279,
-供应商后台,商品列表,ProductListPage.ff94c193,写死,新增区域,按钮,<LinkButton>,apps/web/src/pages/products/ProductListPage.tsx,285,
-供应商后台,商品列表,ProductListPage.6435f40f,写死,还没有商品,标题,title,apps/web/src/pages/products/ProductListPage.tsx,291,
-供应商后台,商品列表,ProductListPage.b314fbc9,写死,商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。,说明,description,apps/web/src/pages/products/ProductListPage.tsx,291,
-供应商后台,商品列表,ProductListPage.2f2255ac,写死,已删除的区域,名称,areaLabel,apps/web/src/pages/products/ProductListPage.tsx,293,
-供应商后台,商品列表,ProductListPage.edb9afad,写死,按标题或商品编号搜索,名称,label,apps/web/src/pages/products/ProductListPage.tsx,298,
-供应商后台,商品列表,ProductListPage.ab18b6de,写死,区域：{areaLabel},标题,title,apps/web/src/pages/products/ProductListPage.tsx,303 304,
-供应商后台,商品列表,ProductListPage.2a9fa6ee,写死,去掉条件「区域：{areaLabel}」,读屏说明,aria-label,apps/web/src/pages/products/ProductListPage.tsx,305,
-供应商后台,商品列表,ProductListPage.c73c9318,写死,商品列表,名称,label,apps/web/src/pages/products/ProductListPage.tsx,311,
-供应商后台,商品编辑,ProductEditorPage.8fc78af2,写死,商品,标题,pageTitle,apps/web/src/pages/products/ProductEditorPage.tsx,70 107,
-供应商后台,商品编辑,ProductEditorPage.e70493a1,写死,新建商品,标题,pageTitle,apps/web/src/pages/products/ProductEditorPage.tsx,70,
-供应商后台,商品编辑,ProductEditorPage.604cdaf4,写死,导入库存,浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,71,
-供应商后台,商品编辑,ProductEditorPage.6c09ca6c,写死,商品 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,71,
-供应商后台,商品编辑,ProductEditorPage.8ee10ef8,写死,新建商品 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,71,
-供应商后台,商品编辑,ProductEditorPage.ef449867,写死,导入价格,浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,71,
-供应商后台,商品编辑,ProductEditorPage.38a6f419,写死,商品配置,名称,label,apps/web/src/pages/products/ProductEditorPage.tsx,107,
-供应商后台,商品编辑,ProductEditorPage.ab8eb7dc,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/products/ProductEditorPage.tsx,115,
-供应商后台,商品编辑,ProductEditorPage.aea86765,写死,你没有权限查看这里,标题,title,apps/web/src/pages/products/ProductEditorPage.tsx,115,
-供应商后台,商品编辑,ProductEditorPage.747f42aa,写死,找不到这个商品,标题,title,apps/web/src/pages/products/ProductEditorPage.tsx,122,
-供应商后台,商品编辑,ProductEditorPage.03e124d7,写死,它可能已被删除，或链接有误。,说明,description,apps/web/src/pages/products/ProductEditorPage.tsx,123,
-供应商后台,商品编辑,ProductEditorPage.085e049b,写死,回到商品列表,按钮,<LinkButton>,apps/web/src/pages/products/ProductEditorPage.tsx,127,
-供应商后台,商品编辑,ProductEditorPage.64c5f3b7,写死,加载失败,标题,title,apps/web/src/pages/products/ProductEditorPage.tsx,149,
-供应商后台,商品编辑,ProductEditorPage.dc60b5c8,写死,请检查网络后重试。,说明,description,apps/web/src/pages/products/ProductEditorPage.tsx,150,
-供应商后台,商品编辑,ProductEditorPage.5e6a9662,写死,重试,按钮,<Button>,apps/web/src/pages/products/ProductEditorPage.tsx,154 217,
-供应商后台,商品编辑,ProductEditorPage.789bd22e,写死,城市,文字,kind,apps/web/src/pages/products/ProductEditorPage.tsx,171,
-供应商后台,商品编辑,ProductEditorPage.bbb6fb6f,写死,接送点,文字,kind,apps/web/src/pages/products/ProductEditorPage.tsx,172,
-供应商后台,商品编辑,ProductEditorPage.5e25e5cf,写死,子品牌,文字,kind,apps/web/src/pages/products/ProductEditorPage.tsx,173,
-供应商后台,商品编辑,ProductEditorPage.df95979a,写死,复制商品编号,名称,label,apps/web/src/pages/products/ProductEditorPage.tsx,184,
-供应商后台,商品编辑,ProductEditorPage.61cdebb7,写死,最近修改 {…},正文,<span>,apps/web/src/pages/products/ProductEditorPage.tsx,187,
-供应商后台,商品编辑,ProductEditorPage.6696061b,写死,{…} 的更多操作,名称,label,apps/web/src/pages/products/ProductEditorPage.tsx,193,
-供应商后台,商品编辑,ProductEditorPage.a0c24004,写死,更多,文字,buttonContent,apps/web/src/pages/products/ProductEditorPage.tsx,193,
-供应商后台,商品编辑,ProductEditorPage.f11bd005,写死,你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。,提示,<Alert>,apps/web/src/pages/products/ProductEditorPage.tsx,205,
-供应商后台,商品编辑,ProductEditorPage.573bd2bc,写死,这个商品的{kind}「{name}」已停用。,正文,<strong>,apps/web/src/pages/products/ProductEditorPage.tsx,208,
-供应商后台,商品编辑,ProductEditorPage.3a8f5f08,写死,请联系平台运营确认。,正文,<span>,apps/web/src/pages/products/ProductEditorPage.tsx,209,
-供应商后台,商品编辑,ProductEditorPage.fa9ffe05,写死,配置可以照常修改，但商品不能上架、不会参与报价。{…},正文,<span>,apps/web/src/pages/products/ProductEditorPage.tsx,209,
-供应商后台,商品编辑,ProductEditorPage.caccb3d1,写死,配置进度没有加载出来，不影响填写和保存。,正文,<span>,apps/web/src/pages/products/ProductEditorPage.tsx,214,
+供应商后台,商品列表,ProductListPage.b279a17f,写死,（已停用）,文字,"tx(""(disabled)"")",apps/web/src/pages/products/ProductListPage.tsx,45,
+供应商后台,商品列表,ProductListPage.ebb3617d,写死,品类,文字,"tx(""Category"")",apps/web/src/pages/products/ProductListPage.tsx,50 203,
+供应商后台,商品列表,ProductListPage.68a8b54d,写死,全部,文字,"tx(""All"")",apps/web/src/pages/products/ProductListPage.tsx,52 55 60 68,
+供应商后台,商品列表,ProductListPage.60b13a06,写死,城市,文字,"tx(""City"")",apps/web/src/pages/products/ProductListPage.tsx,55 206,
+供应商后台,商品列表,ProductListPage.f8888993,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/products/ProductListPage.tsx,58 246,
+供应商后台,商品列表,ProductListPage.095088bc,写死,子品牌,文字,"tx(""Sub-brand"")",apps/web/src/pages/products/ProductListPage.tsx,66 230,
+供应商后台,商品列表,ProductListPage.39382849,写死,还差 {failed_required} 项,文字,zhEn(),apps/web/src/pages/products/ProductListPage.tsx,78,
+供应商后台,商品列表,ProductListPage.e82c6c25,写死,等待开放 {unavailable_required} 步,文字,zhEn(),apps/web/src/pages/products/ProductListPage.tsx,79,
+供应商后台,商品列表,ProductListPage.1eb759ae,写死,可以上架,文字,"zhEn(""Readytolist"")",apps/web/src/pages/products/ProductListPage.tsx,80,
+供应商后台,商品列表,ProductListPage.edc29570,写死,已满足,文字,"zhEn(""Allmet"")",apps/web/src/pages/products/ProductListPage.tsx,80,
+供应商后台,商品列表,ProductListPage.b67a4154,写死,商品 · NOZOMI {name},文字,"tx(""Products·NOZOMISupplierconsole"")",apps/web/src/pages/products/ProductListPage.tsx,87,
+供应商后台,商品列表,ProductListPage.e09e8248,写死,商品配置,文字,"tx(""Productsetup"")",apps/web/src/pages/products/ProductListPage.tsx,171,
+供应商后台,商品列表,ProductListPage.ec39522b,写死,商品,文字,"tx(""Products"")",apps/web/src/pages/products/ProductListPage.tsx,171 172 189,
+供应商后台,商品列表,ProductListPage.07a30520,写死,你没有权限查看这里,文字,"tx(""Youdon'thaveaccesstothispage"")",apps/web/src/pages/products/ProductListPage.tsx,177,
+供应商后台,商品列表,ProductListPage.1be97e81,写死,需要的话，请联系你们的管理员开通。,文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,177,
+供应商后台,商品列表,ProductListPage.cd60ff97,写死,新建商品,文字,"tx(""Newproduct"")",apps/web/src/pages/products/ProductListPage.tsx,182,
+供应商后台,商品列表,ProductListPage.0f4318c0,写死,城市已停用,文字,"tx(""Citydisabled"")",apps/web/src/pages/products/ProductListPage.tsx,210,
+供应商后台,商品列表,ProductListPage.05491c45,写死,接送点,文字,"tx(""Pickuppoint"")",apps/web/src/pages/products/ProductListPage.tsx,216,
+供应商后台,商品列表,ProductListPage.5c7e402f,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/ProductListPage.tsx,222,
+供应商后台,商品列表,ProductListPage.3812923e,写死,区域,文字,"tx(""Areas"")",apps/web/src/pages/products/ProductListPage.tsx,231,
+供应商后台,商品列表,ProductListPage.a72cd5ad,写死,车型组,文字,"tx(""Vehiclegroups"")",apps/web/src/pages/products/ProductListPage.tsx,232,
+供应商后台,商品列表,ProductListPage.0fd93768,写死,上架准备,文字,"tx(""Listingreadiness"")",apps/web/src/pages/products/ProductListPage.tsx,235,
+供应商后台,商品列表,ProductListPage.c0dc8d82,写死,{text} 的上架检查：{text},文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,239,
+供应商后台,商品列表,ProductListPage.3788f9cb,写死,最近修改,文字,"tx(""Lastmodified"")",apps/web/src/pages/products/ProductListPage.tsx,247,
+供应商后台,商品列表,ProductListPage.3bf56f84,写死,操作,文字,"tx(""Actions"")",apps/web/src/pages/products/ProductListPage.tsx,252,
+供应商后台,商品列表,ProductListPage.36e11392,写死,编辑 {name},文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,257,
+供应商后台,商品列表,ProductListPage.b94ca0f0,写死,编辑,文字,"tx(""Edit"")",apps/web/src/pages/products/ProductListPage.tsx,258,
+供应商后台,商品列表,ProductListPage.1f8092ec,写死,{name} 的更多操作,文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,260,
+供应商后台,商品列表,ProductListPage.eb60e3e6,写死,更多,文字,"tx(""More"")",apps/web/src/pages/products/ProductListPage.tsx,260,
+供应商后台,商品列表,ProductListPage.4dd2b596,写死,没有符合条件的商品,文字,"tx(""Nomatchingproducts"")",apps/web/src/pages/products/ProductListPage.tsx,273,
+供应商后台,商品列表,ProductListPage.519d92e2,写死,换个条件试试，或清空筛选。,文字,"tx(""Tryotherfilters,orclearthem."")",apps/web/src/pages/products/ProductListPage.tsx,274,
+供应商后台,商品列表,ProductListPage.8f9b62eb,写死,清空筛选,文字,"tx(""Clearfilters"")",apps/web/src/pages/products/ProductListPage.tsx,277,
+供应商后台,商品列表,ProductListPage.b9009131,写死,先建区域，再建商品,文字,"tx(""Createanareabeforeproducts"")",apps/web/src/pages/products/ProductListPage.tsx,284,
+供应商后台,商品列表,ProductListPage.8c2baa5d,写死,商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…},文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,285,
+供应商后台,商品列表,ProductListPage.9d5585fa,写死,请联系你们的管理员。,文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,285,
+供应商后台,商品列表,ProductListPage.ff94c193,写死,新增区域,文字,"tx(""Newarea"")",apps/web/src/pages/products/ProductListPage.tsx,290,
+供应商后台,商品列表,ProductListPage.6435f40f,写死,还没有商品,文字,"tx(""Noproductsyet"")",apps/web/src/pages/products/ProductListPage.tsx,297,
+供应商后台,商品列表,ProductListPage.b314fbc9,写死,商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。,文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,297,
+供应商后台,商品列表,ProductListPage.2f2255ac,写死,已删除的区域,文字,"tx(""Deletedarea"")",apps/web/src/pages/products/ProductListPage.tsx,299,
+供应商后台,商品列表,ProductListPage.edb9afad,写死,按标题或商品编号搜索,文字,"tx(""Searchbytitleorproductcode"")",apps/web/src/pages/products/ProductListPage.tsx,304,
+供应商后台,商品列表,ProductListPage.ab18b6de,写死,区域：{areaLabel},文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,309 310,
+供应商后台,商品列表,ProductListPage.2a9fa6ee,写死,去掉条件「区域：{areaLabel}」,文字,tx(),apps/web/src/pages/products/ProductListPage.tsx,311,
+供应商后台,商品列表,ProductListPage.c73c9318,写死,商品列表,文字,"tx(""Productlist"")",apps/web/src/pages/products/ProductListPage.tsx,317,
+供应商后台,商品编辑,ProductEditorPage.8fc78af2,写死,商品,文字,"tx(""Product"")",apps/web/src/pages/products/ProductEditorPage.tsx,74 111,
+供应商后台,商品编辑,ProductEditorPage.e70493a1,写死,新建商品,文字,"tx(""Newproduct"")",apps/web/src/pages/products/ProductEditorPage.tsx,74,
+供应商后台,商品编辑,ProductEditorPage.604cdaf4,写死,导入库存,浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,75,
+供应商后台,商品编辑,ProductEditorPage.6c09ca6c,写死,商品 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,75,
+供应商后台,商品编辑,ProductEditorPage.8ee10ef8,写死,新建商品 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,75,
+供应商后台,商品编辑,ProductEditorPage.ef449867,写死,导入价格,浏览器标题,useDocumentTitle(),apps/web/src/pages/products/ProductEditorPage.tsx,75,
+供应商后台,商品编辑,ProductEditorPage.38a6f419,写死,商品配置,文字,"tx(""Productsetup"")",apps/web/src/pages/products/ProductEditorPage.tsx,111,
+供应商后台,商品编辑,ProductEditorPage.ab8eb7dc,写死,需要的话，请联系你们的管理员开通。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,119,
+供应商后台,商品编辑,ProductEditorPage.aea86765,写死,你没有权限查看这里,文字,"tx(""Youdon'thaveaccesstothispage"")",apps/web/src/pages/products/ProductEditorPage.tsx,119,
+供应商后台,商品编辑,ProductEditorPage.747f42aa,写死,找不到这个商品,文字,"tx(""Productnotfound"")",apps/web/src/pages/products/ProductEditorPage.tsx,126,
+供应商后台,商品编辑,ProductEditorPage.03e124d7,写死,它可能已被删除，或链接有误。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,127,
+供应商后台,商品编辑,ProductEditorPage.085e049b,写死,回到商品列表,文字,"tx(""Backtoproductlist"")",apps/web/src/pages/products/ProductEditorPage.tsx,130,
+供应商后台,商品编辑,ProductEditorPage.64c5f3b7,写死,加载失败,文字,"tx(""Couldnotload"")",apps/web/src/pages/products/ProductEditorPage.tsx,153,
+供应商后台,商品编辑,ProductEditorPage.dc60b5c8,写死,请检查网络后重试。,文字,"tx(""Checkyournetworkandtryagain."")",apps/web/src/pages/products/ProductEditorPage.tsx,154,
+供应商后台,商品编辑,ProductEditorPage.5e6a9662,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/ProductEditorPage.tsx,157 220,
+供应商后台,商品编辑,ProductEditorPage.789bd22e,写死,城市,文字,"tx(""city"")",apps/web/src/pages/products/ProductEditorPage.tsx,175,
+供应商后台,商品编辑,ProductEditorPage.bbb6fb6f,写死,接送点,文字,"tx(""pickuppoint"")",apps/web/src/pages/products/ProductEditorPage.tsx,176,
+供应商后台,商品编辑,ProductEditorPage.5e25e5cf,写死,子品牌,文字,"tx(""sub-brand"")",apps/web/src/pages/products/ProductEditorPage.tsx,177,
+供应商后台,商品编辑,ProductEditorPage.df95979a,写死,复制商品编号,文字,"tx(""Copyproductcode"")",apps/web/src/pages/products/ProductEditorPage.tsx,188,
+供应商后台,商品编辑,ProductEditorPage.61cdebb7,写死,最近修改 {…},文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,191,
+供应商后台,商品编辑,ProductEditorPage.6696061b,写死,{…} 的更多操作,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,197,
+供应商后台,商品编辑,ProductEditorPage.a0c24004,写死,更多,文字,"tx(""More"")",apps/web/src/pages/products/ProductEditorPage.tsx,197,
+供应商后台,商品编辑,ProductEditorPage.f11bd005,写死,你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,209,
+供应商后台,商品编辑,ProductEditorPage.573bd2bc,写死,这个商品的{kind}「{name}」已停用。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,212,
+供应商后台,商品编辑,ProductEditorPage.3a8f5f08,写死,请联系平台运营确认。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,213,
+供应商后台,商品编辑,ProductEditorPage.fa9ffe05,写死,配置可以照常修改，但商品不能上架、不会参与报价。{…},文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,213,
+供应商后台,商品编辑,ProductEditorPage.caccb3d1,写死,配置进度没有加载出来，不影响填写和保存。,文字,tx(),apps/web/src/pages/products/ProductEditorPage.tsx,218,
 供应商后台,价格规则总览,PriceOverviewPage.589204af,写死,品类,名称,label,apps/web/src/pages/prices/PriceOverviewPage.tsx,44 142,
 供应商后台,价格规则总览,PriceOverviewPage.a47a39ec,写死,全部,名称,label,apps/web/src/pages/prices/PriceOverviewPage.tsx,46 53,
 供应商后台,价格规则总览,PriceOverviewPage.30e7ad32,写死,状态,名称,label,apps/web/src/pages/prices/PriceOverviewPage.tsx,51 144,
@@ -3300,308 +3300,308 @@
 供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.e6326eec,写死,浏览器显示不了这种格式，请下载后查看。,文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,153,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.48a3e009,写死,下载{kind}原图{which},文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,155,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.0aa62ada,写死,系统时间,文字,"tx(""systemtime"")",apps/web/src/pages/orders/EvidencePhoto.tsx,164,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.57c95b12,写死,机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,37,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c15419e,写死,市内任意两点之间，上车点和下车点都要在服务区域里。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,38,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.778c2f60,写死,按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,39,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.393736db,写死,现在有 {usableCount} 个可以选的区域,提示,setAnnounce(),apps/web/src/pages/products/BasicStep.tsx,155,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6cd34035,写死,已清空：换了城市，原来选的接送点不能用了。,文字,,apps/web/src/pages/products/BasicStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2a9a4a83,写死,已清空：换了城市，原来选的区域不能用了。,文字,,apps/web/src/pages/products/BasicStep.tsx,173,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.043fd808,写死,已去掉 {dropped} 个不适用于{…}的区域。,文字,areas,apps/web/src/pages/products/BasicStep.tsx,184,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.419c1389,写死,{text} 现在排第 {…}，共 {length} 个,提示,setAnnounce(),apps/web/src/pages/products/BasicStep.tsx,195,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.947daf90,写死,调度人：第 {…} 个调度人,名称,label,apps/web/src/pages/products/BasicStep.tsx,219,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.4c1601c0,写死,{label}请填写姓名,文字,text,apps/web/src/pages/products/BasicStep.tsx,220,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3b003157,写死,{label}的姓名最多 {maxDispatcherNameLength} 个字,文字,text,apps/web/src/pages/products/BasicStep.tsx,221,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.aa2c5067,写死,{label}请填写电话,文字,text,apps/web/src/pages/products/BasicStep.tsx,222,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1e074582,写死,{label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678,文字,text,apps/web/src/pages/products/BasicStep.tsx,223,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.bb19f61e,写死,子品牌：请选择子品牌,文字,text,apps/web/src/pages/products/BasicStep.tsx,230,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6e10848d,写死,城市：请选择城市,文字,text,apps/web/src/pages/products/BasicStep.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1426817a,写死,品类：请选择品类,文字,text,apps/web/src/pages/products/BasicStep.tsx,232,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.14f655a0,写死,接送点：请选择机场或车站,文字,text,apps/web/src/pages/products/BasicStep.tsx,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3189084d,写死,车型组：请给「{text}」选一个「人数 / 行李数」组合,文字,text,apps/web/src/pages/products/BasicStep.tsx,236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.65cc1950,写死,「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。,文字,text,apps/web/src/pages/products/BasicStep.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a778d46f,写死,「{name}」不能给这个商品用（业务类型或城市不对）。,文字,text,apps/web/src/pages/products/BasicStep.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b94f01f6,写死,「{name}」已经被删除。,文字,text,apps/web/src/pages/products/BasicStep.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.dcf86453,写死,「{name}」已经停用，不能新选。,文字,text,apps/web/src/pages/products/BasicStep.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8d07874f,写死,服务区域,文字,"put(""areas"")",apps/web/src/pages/products/BasicStep.tsx,296 568,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3ff22348,写死,「{name}」已被平台停用，不能新选。,文字,text,apps/web/src/pages/products/BasicStep.tsx,299,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.49ffc66a,写死,「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。,文字,text,apps/web/src/pages/products/BasicStep.tsx,299,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ac309d25,写死,车型组,文字,"put(""vehicle-groups"")",apps/web/src/pages/products/BasicStep.tsx,300 744,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.87f1806c,写死,第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线,文字,"put(""dispatchers"")",apps/web/src/pages/products/BasicStep.tsx,301,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.abbcfdd7,写死,调度人,文字,"put(""dispatchers"")",apps/web/src/pages/products/BasicStep.tsx,301 872,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b95fc26d,写死,城市,文字,"put(""city"")",apps/web/src/pages/products/BasicStep.tsx,302 405 502,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d1b60758,写死,这个城市已经被平台停用，请换一个。,文字,"put(""city"")",apps/web/src/pages/products/BasicStep.tsx,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3a98c779,写死,这个接送点已经被平台停用，请换一个。,文字,"put(""poi"")",apps/web/src/pages/products/BasicStep.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.840fe502,写死,这个接送点已经不在选的城市里了，请重新选。,文字,"put(""poi"")",apps/web/src/pages/products/BasicStep.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.bc2388ca,写死,接送点,文字,"put(""poi"")",apps/web/src/pages/products/BasicStep.tsx,303 410 528 533,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.474ae44a,写死,这个子品牌已停用，请换一个。,文字,"put(""brand"")",apps/web/src/pages/products/BasicStep.tsx,304,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.491f2ce7,写死,子品牌,文字,"put(""brand"")",apps/web/src/pages/products/BasicStep.tsx,304 397 461,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c279cad,写死,还没有子品牌,文字,blocked,apps/web/src/pages/products/BasicStep.tsx,354,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.144ee8b6,写死,四,文字,lockedCount,apps/web/src/pages/products/BasicStep.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.eea64b35,写死,三,文字,lockedCount,apps/web/src/pages/products/BasicStep.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.39121ddb,写死,保存并下一步,名称,label,apps/web/src/pages/products/BasicStep.tsx,365,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.4fd337ed,写死,① 基础信息,标题,title,apps/web/src/pages/products/BasicStep.tsx,365,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.96440d75,写死,上架前要填这一项。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,368,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.996196c1,写死,这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,377,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0fadd86d,写死,去填标题,按钮,<LinkButton>,apps/web/src/pages/products/BasicStep.tsx,381,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.039aa4d9,写死,知道了,按钮,<Button>,apps/web/src/pages/products/BasicStep.tsx,384,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6619af1f,写死,创建后不能修改的内容,标题,<h3>,apps/web/src/pages/products/BasicStep.tsx,391,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2370959a,写死,这几项创建后不能修改。要换，请新建一个商品。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6072d551,写死,这几项是供应商创建商品时选定的，创建后不能修改。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5586ba2a,写死,品类,正文,<dt>,apps/web/src/pages/products/BasicStep.tsx,401 523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2ae12c53,写死,这{lockedCount}项创建后不能修改。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,419,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.91fc2a0f,写死,选错了只能删掉这个草稿重新建，请先确认。,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,420,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.12c5a147,写死,子品牌没有加载出来。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,427,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a157c08a,写死,重试,按钮,<Button>,apps/web/src/pages/products/BasicStep.tsx,429 585 757,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.f1e9cd98,写死,正在加载子品牌…,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,432,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1242889f,写死,还没有子品牌。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,441,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.58ac90a0,写死,商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,441,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6975751c,写死,新建子品牌,按钮,<Button>,apps/web/src/pages/products/BasicStep.tsx,446 468,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8081d4ea,写死,还没有子品牌，暂时不能新建商品。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,451,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.dadec296,写死,请联系你们的管理员新建子品牌。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,451,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3f7a59d0,写死,请选择,选项,<option>,apps/web/src/pages/products/BasicStep.tsx,487 841,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.93a1cd20,写死,请选择子品牌,提示,errors,apps/web/src/pages/products/BasicStep.tsx,493,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.046f24a8,写死,这个商品的金额都用 {currency} 填写，创建后不能修改。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,495,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6806abeb,写死,子品牌决定这个商品所有金额的币种，创建后不能修改。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,495,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b28c1cbf,写死,有区域的城市,文字,option(),apps/web/src/pages/products/BasicStep.tsx,509,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.f0de2a0a,写死,其他城市,文字,option(),apps/web/src/pages/products/BasicStep.tsx,509,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.fe502194,写死,输入城市名称或编码查找,输入框占位,placeholder,apps/web/src/pages/products/BasicStep.tsx,512,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b8192995,写死,平台还没有启用中的城市,空状态,emptyText,apps/web/src/pages/products/BasicStep.tsx,513,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.070248c3,写死,请选择城市,提示,errors,apps/web/src/pages/products/BasicStep.tsx,516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7727afb4,写死,商品属于一个城市，时间规则都按这个城市的当地时间算。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ccbf19fc,写死,国家：{…},正文,<p>,apps/web/src/pages/products/BasicStep.tsx,520,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.600ae126,写死,请选择品类,提示,errors,apps/web/src/pages/products/BasicStep.tsx,523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0496f7fd,写死,请先选择城市,说明,hint,apps/web/src/pages/products/BasicStep.tsx,528,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a0062ba9,写死,输入名称或三字代码查找,输入框占位,placeholder,apps/web/src/pages/products/BasicStep.tsx,538,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9189023d,写死,这个城市还没有可选的机场或车站,空状态,emptyText,apps/web/src/pages/products/BasicStep.tsx,539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7f7c7145,写死,请选择机场或车站,提示,errors,apps/web/src/pages/products/BasicStep.tsx,543,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.623a5434,写死,一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c21a8056,写死,平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,553,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6b38f594,写死,服务范围与联系人,标题,<h3>,apps/web/src/pages/products/BasicStep.tsx,563,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c09b167,写死,先选城市和品类，这里会列出可以用的区域。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,573,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20b0cc27,写死,正在加载区域…,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a446be82,写死,区域没有加载出来。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,583,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6660825a,写死,商品要选它在哪些区域里接单，请先去画一个。,正文,<<>>,apps/web/src/pages/products/BasicStep.tsx,595,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c99c4018,写死,你们还没有区域。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,595,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.adf744df,写死,请先在这个城市画一个区域。,正文,<<>>,apps/web/src/pages/products/BasicStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.cbc75d8a,写死,「{cityName}」下还没有区域。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.fa72bc0b,写死,「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,603,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.68ab2980,写死,运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。,正文,<<>>,apps/web/src/pages/products/BasicStep.tsx,604,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.033ffcf3,写死,「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,608,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.576cbdb7,写死,区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。,正文,<<>>,apps/web/src/pages/products/BasicStep.tsx,609,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.31084b80,写死,「{cityName}」下能用的 {length} 个区域都已停用。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,613,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.41ab13ed,写死,请先启用，或新增一个。,正文,<<>>,apps/web/src/pages/products/BasicStep.tsx,613,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.efcfac1a,写死,请联系你们的管理员。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,616,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9f7be5fd,写死,新增区域,按钮,<LinkButton>,apps/web/src/pages/products/BasicStep.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1ca6ff75,写死,去区域列表,按钮,<LinkButton>,apps/web/src/pages/products/BasicStep.tsx,627,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b100611d,写死,重新读取,按钮,<Button>,apps/web/src/pages/products/BasicStep.tsx,638,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d01a675f,写死,添加区域,按钮,buttonLabel,apps/web/src/pages/products/BasicStep.tsx,645,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c4e131ac,写死,按名称搜索,名称,searchLabel,apps/web/src/pages/products/BasicStep.tsx,646,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c420a810,写死,营运区 {operate_polygon_count} 块 · 禁行区 {forbid_polygon_count} 块,说明,note,apps/web/src/pages/products/BasicStep.tsx,653,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2a783055,写死,最多 {maxAreas} 个,文字,fullText,apps/web/src/pages/products/BasicStep.tsx,657,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3133441d,写死,没有可以选的区域,空状态,emptyText,apps/web/src/pages/products/BasicStep.tsx,658,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.64eeae8f,写死,去新增区域,链接,<Link>,apps/web/src/pages/products/BasicStep.tsx,663,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a918fcb1,写死,还没有选区域,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,675,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ac9f31fc,写死,已停用,名称,label,apps/web/src/pages/products/BasicStep.tsx,701,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.60dddc9d,写死,把 {name} 上移,名称,label,apps/web/src/pages/products/BasicStep.tsx,705,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a1d49a91,写死,把 {name} 下移,名称,label,apps/web/src/pages/products/BasicStep.tsx,706,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a42c7d35,写死,移除 {name},名称,label,apps/web/src/pages/products/BasicStep.tsx,707 814,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.295e8631,写死,有 {disabledAreas} 个区域已停用。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,728,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8125ff9c,写死,上架前要把它们重新启用，或在这里移除。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,729,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.715235ad,写死,只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,735,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.87efc489,写死,供应商给这个商品选的区域，排在前面的优先。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,735,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0211f1dd,写死,现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,736,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5beed051,写死,正在加载车型组…,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,751,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.75ad0be1,写死,车型组没有加载出来。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,755,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5d7d1a64,写死,平台还没有启用的车型组，暂时不能选。请联系平台运营。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,761,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.debd7722,写死,添加车型组,按钮,buttonLabel,apps/web/src/pages/products/BasicStep.tsx,765,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20785d06,写死,按名称或编码搜索,名称,searchLabel,apps/web/src/pages/products/BasicStep.tsx,766,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7d3aa045,写死,{…} · {seats} 座,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,775 809,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d5a11772,写死,最多 {maxVehicleGroups} 个,文字,fullText,apps/web/src/pages/products/BasicStep.tsx,782,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.89fb57ec,写死,没有可以选的车型组,空状态,emptyText,apps/web/src/pages/products/BasicStep.tsx,783,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.66e350c1,写死,还没有选车型组,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,794,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a22776a0,写死,平台已停用,名称,label,apps/web/src/pages/products/BasicStep.tsx,810,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20f07ed5,写死,人数 / 行李数：{…},正文,<span>,apps/web/src/pages/products/BasicStep.tsx,820,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.abd09a01,写死,人数 / 行李数,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,825,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.34122b24,写死,{name} 的人数 / 行李数,读屏说明,aria-label,apps/web/src/pages/products/BasicStep.tsx,831,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.e4e5ef99,写死,{…}（平台已取消）,选项,<option>,apps/web/src/pages/products/BasicStep.tsx,840,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.727d5da8,写死,请给「{name}」选一个「人数 / 行李数」组合,提示,errors,apps/web/src/pages/products/BasicStep.tsx,850,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6e2be048,写死,原来选的组合平台已经取消，上架前请重新选择。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,851,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.e3a1da35,写死,有 {disabledGroups} 个车型组已被平台停用。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,862,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9fbcd182,写死,上架前要在这里移除。,正文,<strong>,apps/web/src/pages/products/BasicStep.tsx,863,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9e98922e,写死,供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,866,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b7944ce8,写死,选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,866,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7b11c9ea,写死,还没有调度人,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,876,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.807c0bb4,写死,姓名,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,899,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3b758901,写死,第 {…} 个调度人的姓名,读屏说明,aria-label,apps/web/src/pages/products/BasicStep.tsx,900,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7d8ca2a5,写死,电话,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,903,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.365305ed,写死,第 {…} 个调度人的电话,读屏说明,aria-label,apps/web/src/pages/products/BasicStep.tsx,904,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d3bb1d31,写死,删除第 {…} 个调度人,名称,label,apps/web/src/pages/products/BasicStep.tsx,906,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.934b398f,写死,添加调度人,按钮,<Button>,apps/web/src/pages/products/BasicStep.tsx,915,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ddb7d05a,写死, 最多 {maxDispatchers} 个,正文,<span>,apps/web/src/pages/products/BasicStep.tsx,916,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.784ba285,写死,第 {…} 个调度人的电话和第 {…} 个相同。,正文,<Warning>,apps/web/src/pages/products/BasicStep.tsx,922,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2de9d87d,写死,接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,923,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.40ab3df1,写死,接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,923,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.93f397f4,写死,请填写名称,提示,nameErrors,apps/web/src/pages/products/BrandDialog.tsx,29,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.f0737711,写死,名称最多 {maxBrandNameLength} 个字,提示,nameErrors,apps/web/src/pages/products/BrandDialog.tsx,30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.a9a40c56,写死,已经有同名的子品牌，请换一个名字,提示,nameErrors,apps/web/src/pages/products/BrandDialog.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.98275106,写死,请选择结算币种,提示,currencyErrors,apps/web/src/pages/products/BrandDialog.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.1e385f3e,写死,已新建子品牌「{name}」,提示,toast(),apps/web/src/pages/products/BrandDialog.tsx,64,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.c41f5ae1,写死,你没有权限新建子品牌。请联系你们的管理员。,文字,setFailure(),apps/web/src/pages/products/BrandDialog.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.e758ef99,写死,新建,文字,saveFailureText(),apps/web/src/pages/products/BrandDialog.tsx,72 93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.834c07b6,写死,新建子品牌,标题,title,apps/web/src/pages/products/BrandDialog.tsx,82,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.5e6f59cd,写死,取消,按钮,<Button>,apps/web/src/pages/products/BrandDialog.tsx,90,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.c2ccfd74,写死,新建中…,文字,loadingText,apps/web/src/pages/products/BrandDialog.tsx,91,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.03977e6e,写死,名称,表单标签,<label>,apps/web/src/pages/products/BrandDialog.tsx,102,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.d6cb39c9,写死,你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。,正文,<p>,apps/web/src/pages/products/BrandDialog.tsx,123,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.2eadf784,写死,结算币种,表单标签,<label>,apps/web/src/pages/products/BrandDialog.tsx,129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.a97099dd,写死,请选择,选项,<option>,apps/web/src/pages/products/BrandDialog.tsx,134,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.6319145b,写死,这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。,正文,<p>,apps/web/src/pages/products/BrandDialog.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.5b267f9b,写死,币种创建后不能修改。,正文,<strong>,apps/web/src/pages/products/BrandDialog.tsx,147,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.d717ca52,写死,选错了只能另建一个子品牌。,正文,<span>,apps/web/src/pages/products/BrandDialog.tsx,148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.0b81ccea,写死,接机指引,名称,guideName,apps/web/src/pages/products/ContentStep.tsx,66,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.c91e682f,写死,接站指引,名称,guideName,apps/web/src/pages/products/ContentStep.tsx,66,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1b9ee26d,写死,简介,说明,summary,apps/web/src/pages/products/ContentStep.tsx,67,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.83acfc64,写死,不含,文字,excludes,apps/web/src/pages/products/ContentStep.tsx,67 257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8c5d04d8,写死,包含,文字,includes,apps/web/src/pages/products/ContentStep.tsx,67 256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d492f3b0,写死,标题,标题,title,apps/web/src/pages/products/ContentStep.tsx,67 241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f55d418d,写死,行程路线,文字,itinerary,apps/web/src/pages/products/ContentStep.tsx,67,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e1654b13,写死,⑤ 商品详情,标题,<h2>,apps/web/src/pages/products/ContentStep.tsx,92 145,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.168d8874,写死,{…}的{…},名称,name,apps/web/src/pages/products/ContentStep.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8064a7e5,写死,内容,名称,name,apps/web/src/pages/products/ContentStep.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.4a83b914,写死,{name}第 {…} 条,名称,label,apps/web/src/pages/products/ContentStep.tsx,105,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1fc95f81,写死,{label}最多 {max} 条,文字,text,apps/web/src/pages/products/ContentStep.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.635d02c8,写死,{label}最多 {max} 个字,文字,text,apps/web/src/pages/products/ContentStep.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.293adaa2,写死,这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,145,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.627b3809,写死,保存并看上架检查,名称,label,apps/web/src/pages/products/ContentStep.tsx,145,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f7fe81d3,写死,这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,145,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1316b6a4,写死,没有填,文字,text,apps/web/src/pages/products/ContentStep.tsx,162,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.6a278691,写死,还没有标题，这种语言不会显示给客人,文字,text,apps/web/src/pages/products/ContentStep.tsx,164,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d2c27798,写死,还差{guideName},文字,text,apps/web/src/pages/products/ContentStep.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.267bd9b2,写死,已填,文字,text,apps/web/src/pages/products/ContentStep.tsx,167,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.db7c396e,写死,上架前要填这一项。,正文,<span>,apps/web/src/pages/products/ContentStep.tsx,184,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e815388c,写死,{label}（选填）,表单标签,<legend>,apps/web/src/pages/products/ContentStep.tsx,192,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ba409369,写死,{name}{label}第 {…} 条,读屏说明,aria-label,apps/web/src/pages/products/ContentStep.tsx,195,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.66fa85e3,写死,删除{name}{label}第 {…} 条,名称,label,apps/web/src/pages/products/ContentStep.tsx,196,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cd303575,写死,添加一条,按钮,<Button>,apps/web/src/pages/products/ContentStep.tsx,205,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a9792a2a,写死, 最多 {maxListItems} 条,正文,<span>,apps/web/src/pages/products/ContentStep.tsx,206,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9aa3e7d,写死,填写{name},按钮,<Button>,apps/web/src/pages/products/ContentStep.tsx,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b3cb5633,写死,上架前至少一种语言要填标题。,正文,<span>,apps/web/src/pages/products/ContentStep.tsx,250,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.14d1d034,写死,商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,253,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.3ffc8623,写死,商品的名字，客人和后台列表里看到的都是它。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,253,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.fccd9a8c,写死,简介（选填）,文字,"area("""")",apps/web/src/pages/products/ContentStep.tsx,255,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.87d1e1d2,写死,价格里已经包含的。,文字,"list(""includes"")",apps/web/src/pages/products/ContentStep.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a366c35a,写死,价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。,文字,"list(""includes"")",apps/web/src/pages/products/ContentStep.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.5f5b05d2,写死,价格里不包含、可能另收的。,文字,"list(""excludes"")",apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.77c8d59d,写死,价格里不包含、可能另收的，一条写一项。,文字,"list(""excludes"")",apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b94db300,写死,推荐的行程或可以去的范围。,文字,area(),apps/web/src/pages/products/ContentStep.tsx,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.dfdcc21b,写死,行程路线（选填）,文字,area(),apps/web/src/pages/products/ContentStep.tsx,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.48875ca6,写死,客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。,文字,area(),apps/web/src/pages/products/ContentStep.tsx,259,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ab2b6819,写死,清空{name},按钮,<Button>,apps/web/src/pages/products/ContentStep.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.34062b1b,写死,还没有填任何一种语言的商品详情。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,274,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.62b3ae19,写死,清空{…}的全部内容？,标题,title,apps/web/src/pages/products/ContentStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cc62144c,写死,取消,按钮,<Button>,apps/web/src/pages/products/ContentStep.tsx,285,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.411cea84,写死,清空,按钮,<Button>,apps/web/src/pages/products/ContentStep.tsx,296,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9121770,写死,保存后生效。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,300,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.f0867a08,写死,正在取平台的取消政策…,正文,<p>,apps/web/src/pages/products/PlatformPolicyLines.tsx,15,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4df724ee,写死,你的角色不能查看平台的取消政策。需要的话，请联系管理员调整角色的权限。,正文,<p>,apps/web/src/pages/products/PlatformPolicyLines.tsx,16,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4c1a6b77,写死,平台的取消政策没有加载出来。,正文,<p>,apps/web/src/pages/products/PlatformPolicyLines.tsx,19,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.bfbffb97,写死,重试,按钮,<Button>,apps/web/src/pages/products/PlatformPolicyLines.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.3ac5770e,写死,平台的取消政策,读屏说明,aria-label,apps/web/src/pages/products/PlatformPolicyLines.tsx,27,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.2097dfc6,写死,基础信息,名称,name,apps/web/src/pages/products/ProductSteps.tsx,24 30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.8eb29a70,写死,服务规则,名称,name,apps/web/src/pages/products/ProductSteps.tsx,25 30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.910ca964,写死,价格规则,名称,name,apps/web/src/pages/products/ProductSteps.tsx,26 30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.755ef754,写死,库存,名称,name,apps/web/src/pages/products/ProductSteps.tsx,27 30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.c56ee831,写死,商品详情,名称,name,apps/web/src/pages/products/ProductSteps.tsx,28 30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.12b22a93,写死,上架检查,文字,publish,apps/web/src/pages/products/ProductSteps.tsx,30 101,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.d1461154,写死,即将开放,文字,text,apps/web/src/pages/products/ProductSteps.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.607424c5,写死,未保存,文字,text,apps/web/src/pages/products/ProductSteps.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.788c3b3d,写死,先保存第 1 步,文字,text,apps/web/src/pages/products/ProductSteps.tsx,71 83,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.d640601a,写死,从今天起没有库存,文字,text,apps/web/src/pages/products/ProductSteps.tsx,77,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.2d5b7860,写死,已完成 · {…},文字,text,apps/web/src/pages/products/ProductSteps.tsx,78,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.4280b144,写死,已完成,文字,text,apps/web/src/pages/products/ProductSteps.tsx,78 80,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.01260917,写死,还差 {…} 项,文字,text,apps/web/src/pages/products/ProductSteps.tsx,80,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.b383c84a,写死,已上架,文字,text,apps/web/src/pages/products/ProductSteps.tsx,84,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.567156b8,写死,可以上架,文字,text,apps/web/src/pages/products/ProductSteps.tsx,87,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.a368322b,写死,还差 {length} 项,文字,text,apps/web/src/pages/products/ProductSteps.tsx,88,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.44418137,写死,等待开放 {length} 步,文字,text,apps/web/src/pages/products/ProductSteps.tsx,89,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.689573cf,写死,已完成 {done} / {length},文字,progress,apps/web/src/pages/products/ProductSteps.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.be047df2,写死,配置步骤,标题,title,apps/web/src/pages/products/ProductSteps.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.cf571fec,写死,{…}正在开发，开放后会出现在这里。现在可以先把其他几步配好。,说明,note,apps/web/src/pages/products/ProductSteps.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.949b8c5d,写死,不是出错：设价格的页面还在开发。开放后在那里设好至少 1 条启用的价格规则，这一项就会满足。,文字,price_rules,apps/web/src/pages/products/PublishStep.tsx,32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.17de6293,写死,只是提醒：城市热门地标清单里不在这个商品任何区域里的地标，客人在那里报不出价。,文字,charter_coverage,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.445d8f9e,写死,不设就是不限量；想限制每天接多少单时才用。,文字,inventory,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.67322a8a,写死,节假日、旺季想调价时才用。,文字,adjust_rules,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d5a9c961,写死,只是提醒：最低套餐比所有启用的套餐都长时，这个商品报不出价。,文字,charter_min_package,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d6d2f06a,写死,只是提醒：勾选的报价区域超出运营区域的部分不会报价。,文字,area_coverage,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ea934888,写死,只是提醒：同一层的区域互相重叠，或基础价区域和上下车加价区域重叠，重叠处按哪一个收不确定。,文字,charter_layer_overlap,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ed6efabb,写死,只是提醒：加价表里有没填的格子，那个区域 × 车型组 × 套餐报不出价。,空状态,charter_empty_cells,apps/web/src/pages/products/PublishStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.153e0308,写死,已上架「{…}」,提示,toast(),apps/web/src/pages/products/PublishStep.tsx,84,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ae9f93f8,写死,上架没有成功。{…},文字,setFailure(),apps/web/src/pages/products/PublishStep.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f98c63cd,写死,上架,文字,saveFailureText(),apps/web/src/pages/products/PublishStep.tsx,93 293 321,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d90ea805,写死,上架检查,标题,<StepTitle>,apps/web/src/pages/products/PublishStep.tsx,103,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.4d2945e1,写死,重新检查,按钮,<Button>,apps/web/src/pages/products/PublishStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.510b778e,写死,正在检查,名称,label,apps/web/src/pages/products/PublishStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.008d059e,写死,检查结果没有加载出来,标题,title,apps/web/src/pages/products/PublishStep.tsx,119,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.67e440c0,写死,请检查网络后重试。,说明,description,apps/web/src/pages/products/PublishStep.tsx,120,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.460eb7ee,写死,重试,按钮,<Button>,apps/web/src/pages/products/PublishStep.tsx,124,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.957a550e,写死,这些问题会让这个商品报不出价，请联系供应商尽快修改。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.c8d6ff6d,写死,这些问题会让这个商品报不出价，请尽快修改。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e810c595,写死,已上架，但有 {failedCount} 项需要处理,标题,title,apps/web/src/pages/products/PublishStep.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.57f4d082,写死,这个商品正在参与报价和接单。供应商修改后大约 1 分钟生效。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,144,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.799e65e4,写死,这个商品正在参与报价和接单。修改任何一步，保存后大约 1 分钟生效。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,144,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d3295a84,写死,已上架,标题,title,apps/web/src/pages/products/PublishStep.tsx,144,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.469da57c,写死,还不能上架：还有 {failedCount} 项要补,标题,title,apps/web/src/pages/products/PublishStep.tsx,146,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.4e3e5cd1,写死,去修改,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,146 186 187,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.8817f64b,写死,去查看,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,146 186 187 208 209 215 266,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e7d862f8,写死,另外，{waiting}功能还没有开放，见下面的说明。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,146,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f0aa3ab3,写死,下面标了「{…}」的就是要补的。{…},邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,146,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.a94ec65f,写死,你能配的都配好了，现在还不能上架,标题,title,apps/web/src/pages/products/PublishStep.tsx,150,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.61e41447,写死,这不是出错。,正文,<strong>,apps/web/src/pages/products/PublishStep.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.6ffaebee,写死,上架还需要{waiting}，这个功能正在开发，还没有开放。开放后把它配好，就可以回到这里上架。已经配好的内容都保存着，不用重做。,正文,<<>>,apps/web/src/pages/products/PublishStep.tsx,154,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.3dfee8b1,写死,可以上架了,标题,title,apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ad843703,写死,必须的检查都通过了。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d7968ec8,写死,必须的检查都通过了。点下面的「上架」，这个商品就开始参与报价和接单。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.32b7e46d,写死,有 {length} 处要留意,文字,stateText,apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.915f871d,写死,已满足,文字,stateText,apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.b6cb2fd4,写死,不是必须,文字,stateText,apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ce64edb0,写死,功能即将开放,文字,stateText,apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f7a016eb,写死,还差 {…} 项,文字,stateText,apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.485d77e5,写死,现在是不限量，每天接多少单都可以。想限制每天接多少单时才用设。,说明,optionalNote,apps/web/src/pages/products/PublishStep.tsx,173,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.87d64bdf,写死,现在是限量，按每天设的库存接单。,说明,optionalNote,apps/web/src/pages/products/PublishStep.tsx,173,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.02d10ba4,写死,供应商需要补画覆盖它的运营区域,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,198,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.60e2d6a9,写死,去看区域：{text},读屏说明,aria-label,apps/web/src/pages/products/PublishStep.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1c7fc3e2,写死,去看区域,链接,<Link>,apps/web/src/pages/products/PublishStep.tsx,203,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d87b03b8,写死,去设,读屏说明,aria-label,apps/web/src/pages/products/PublishStep.tsx,208 209,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f650ae7a,写死,去填,读屏说明,aria-label,apps/web/src/pages/products/PublishStep.tsx,208 209,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.8fc0bf77,写死,{…}调价规则「{label}」,读屏说明,aria-label,apps/web/src/pages/products/PublishStep.tsx,215,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.bc9b7a62,写死,去改,读屏说明,aria-label,apps/web/src/pages/products/PublishStep.tsx,215 266,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.16df8d03,写死,看,链接,<Link>,apps/web/src/pages/products/PublishStep.tsx,216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f02b44d5,写死,改,链接,<Link>,apps/web/src/pages/products/PublishStep.tsx,216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.59318ed7,写死,不是出错：这个功能还在开发。开放后在那里配好，这一项就会满足。,正文,<p>,apps/web/src/pages/products/PublishStep.tsx,228,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f6be0a46,写死,功能还在开发。,正文,<p>,apps/web/src/pages/products/PublishStep.tsx,229,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1aa1ba28,写死,还不能上架：还有 {failedCount} 项要补{…}。,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.a4cffa8e,写死,，另有{waiting}功能未开放,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.afd818fc,写死,还不能上架：{waiting}开放并配好以后才能上架。,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.40d87709,写死,没有上架。,正文,<strong>,apps/web/src/pages/products/PublishStep.tsx,246,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.c83da2d0,写死,检查结果和刚才不一样了，请看下面最新的结果。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,247,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.92c30842,写死, 另外，库存是限量的，但从今天起没有一天有库存，这个商品现在卖不出去（见下面「库存」一项）。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7a732259,写死,下单有效期已经过了（到 {saleTo} 为止），客人现在下不了单。它不影响上架。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,264,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.da21fb19,写死,上架前必须满足,标题,<h3>,apps/web/src/pages/products/PublishStep.tsx,272,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.dc073515,写死,可以不设,标题,<h3>,apps/web/src/pages/products/PublishStep.tsx,276,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.6760e675,写死,下架,按钮,<Button>,apps/web/src/pages/products/PublishStep.tsx,286,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.afde856b,写死,下架后不再参与报价，已经接到的订单不受影响。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.43f9eb7c,写死,上架后开始参与报价和接单。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d5f323d5,写死,回到列表,按钮,<LinkButton>,apps/web/src/pages/products/PublishStep.tsx,306,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.11161993,写死,上架「{name}」？,标题,title,apps/web/src/pages/products/PublishStep.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.290a4c18,写死,取消,按钮,<Button>,apps/web/src/pages/products/PublishStep.tsx,318,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.953002f0,写死,上架中…,文字,loadingText,apps/web/src/pages/products/PublishStep.tsx,319,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.79c21c66,写死,上架后，这个商品开始参与报价和接单：,正文,<p>,apps/web/src/pages/products/PublishStep.tsx,326,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e21162a5,写死,销售端询价时，会按你设的价格报出结算价；,正文,<li>,apps/web/src/pages/products/PublishStep.tsx,328,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.65249afe,写死,客人下单并付款后，订单直接派给你们，,正文,<li>,apps/web/src/pages/products/PublishStep.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.73ce2578,写死,不能拒单,正文,<strong>,apps/web/src/pages/products/PublishStep.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7cbd9b27,写死,之后修改任何规则，保存后大约 1 分钟生效。,正文,<li>,apps/web/src/pages/products/PublishStep.tsx,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1a4d4901,写死,现在上架也卖不出去,正文,<strong>,apps/web/src/pages/products/PublishStep.tsx,338,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.23d3b062,写死,：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,338,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.57c95b12,写死,机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,44,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c15419e,写死,市内任意两点之间，上车点和下车点都要在服务区域里。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,45,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.778c2f60,写死,按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,46,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.393736db,写死,现在有 {usableCount} 个可以选的区域,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,167,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6cd34035,写死,已清空：换了城市，原来选的接送点不能用了。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,184,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2a9a4a83,写死,已清空：换了城市，原来选的区域不能用了。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,185,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.043fd808,写死,已去掉 {dropped} 个不适用于{…}的区域。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,196,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.419c1389,写死,{text} 现在排第 {…}，共 {length} 个,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,207,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.947daf90,写死,调度人：第 {…} 个调度人,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.4c1601c0,写死,{label}请填写姓名,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,232,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3b003157,写死,{label}的姓名最多 {maxDispatcherNameLength} 个字,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.aa2c5067,写死,{label}请填写电话,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,234,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1e074582,写死,{label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,235,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.bb19f61e,写死,子品牌：请选择子品牌,文字,"tx(""Sub-brand:chooseasub-brand"")",apps/web/src/pages/products/BasicStep.tsx,242,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6e10848d,写死,城市：请选择城市,文字,"tx(""City:chooseacity"")",apps/web/src/pages/products/BasicStep.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1426817a,写死,品类：请选择品类,文字,"tx(""Category:chooseacategory"")",apps/web/src/pages/products/BasicStep.tsx,244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.14f655a0,写死,接送点：请选择机场或车站,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,245,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3189084d,写死,车型组：请给「{text}」选一个「人数 / 行李数」组合,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,248,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.65cc1950,写死,「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。,文字,text,apps/web/src/pages/products/BasicStep.tsx,307,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a778d46f,写死,「{name}」不能给这个商品用（业务类型或城市不对）。,文字,text,apps/web/src/pages/products/BasicStep.tsx,307,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b94f01f6,写死,「{name}」已经被删除。,文字,text,apps/web/src/pages/products/BasicStep.tsx,307,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.dcf86453,写死,「{name}」已经停用，不能新选。,文字,text,apps/web/src/pages/products/BasicStep.tsx,307,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8d07874f,写死,服务区域,文字,"tx(""Serviceareas"")",apps/web/src/pages/products/BasicStep.tsx,308 579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3ff22348,写死,「{name}」已被平台停用，不能新选。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.49ffc66a,写死,「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ac309d25,写死,车型组,文字,"tx(""Vehiclegroups"")",apps/web/src/pages/products/BasicStep.tsx,312 755,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.87f1806c,写死,第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,313,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.abbcfdd7,写死,调度人,文字,"tx(""Dispatchers"")",apps/web/src/pages/products/BasicStep.tsx,313 883,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b95fc26d,写死,城市,文字,"tx(""City"")",apps/web/src/pages/products/BasicStep.tsx,314 417 514,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d1b60758,写死,这个城市已经被平台停用，请换一个。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,314,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3a98c779,写死,这个接送点已经被平台停用，请换一个。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.840fe502,写死,这个接送点已经不在选的城市里了，请重新选。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.bc2388ca,写死,接送点,文字,"tx(""Pickuppoint"")",apps/web/src/pages/products/BasicStep.tsx,315 422 540 545,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.474ae44a,写死,这个子品牌已停用，请换一个。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,316,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.491f2ce7,写死,子品牌,文字,"tx(""Sub-brand"")",apps/web/src/pages/products/BasicStep.tsx,316 409 472,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c279cad,写死,还没有子品牌,文字,"tx(""Nosub-brandyet"")",apps/web/src/pages/products/BasicStep.tsx,366,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.144ee8b6,写死,四,文字,"tx(""four"")",apps/web/src/pages/products/BasicStep.tsx,373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.eea64b35,写死,三,文字,"tx(""three"")",apps/web/src/pages/products/BasicStep.tsx,373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.39121ddb,写死,保存并下一步,文字,"tx(""Saveandnext"")",apps/web/src/pages/products/BasicStep.tsx,377,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.4fd337ed,写死,① 基础信息,文字,"tx(""①Basics"")",apps/web/src/pages/products/BasicStep.tsx,377,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.96440d75,写死,上架前要填这一项。,文字,"tx(""Fillthisinbeforelisting."")",apps/web/src/pages/products/BasicStep.tsx,380,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.996196c1,写死,这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,389,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0fadd86d,写死,去填标题,文字,"tx(""Fillinthetitle"")",apps/web/src/pages/products/BasicStep.tsx,392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.039aa4d9,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/products/BasicStep.tsx,395,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6619af1f,写死,创建后不能修改的内容,文字,"tx(""Fixedaftercreation"")",apps/web/src/pages/products/BasicStep.tsx,402,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2370959a,写死,这几项创建后不能修改。要换，请新建一个商品。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,406,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6072d551,写死,这几项是供应商创建商品时选定的，创建后不能修改。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,406,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5586ba2a,写死,品类,文字,"tx(""Category"")",apps/web/src/pages/products/BasicStep.tsx,413 535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2ae12c53,写死,这{lockedCount}项创建后不能修改。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,431,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.91fc2a0f,写死,选错了只能删掉这个草稿重新建，请先确认。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,432,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.12c5a147,写死,子品牌没有加载出来。,文字,"tx(""Sub-brandscouldnotbeloaded."")",apps/web/src/pages/products/BasicStep.tsx,438,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a157c08a,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/BasicStep.tsx,440 596 768,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.f1e9cd98,写死,正在加载子品牌…,文字,"tx(""Loadingsub-brands…"")",apps/web/src/pages/products/BasicStep.tsx,444,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1242889f,写死,还没有子品牌。,文字,"tx(""Nosub-brandyet."")",apps/web/src/pages/products/BasicStep.tsx,453,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.58ac90a0,写死,商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,453,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6975751c,写死,新建子品牌,文字,"tx(""Newsub-brand"")",apps/web/src/pages/products/BasicStep.tsx,457 479,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8081d4ea,写死,还没有子品牌，暂时不能新建商品。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,463,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.dadec296,写死,请联系你们的管理员新建子品牌。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,463,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3f7a59d0,写死,请选择,文字,"tx(""Choose"")",apps/web/src/pages/products/BasicStep.tsx,499 853,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.93a1cd20,写死,请选择子品牌,文字,"tx(""Chooseasub-brand"")",apps/web/src/pages/products/BasicStep.tsx,505,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.046f24a8,写死,这个商品的金额都用 {currency} 填写，创建后不能修改。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,507,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6806abeb,写死,子品牌决定这个商品所有金额的币种，创建后不能修改。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,507,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b28c1cbf,写死,有区域的城市,文字,"tx(""Citieswithareas"")",apps/web/src/pages/products/BasicStep.tsx,521,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.f0de2a0a,写死,其他城市,文字,"tx(""Othercities"")",apps/web/src/pages/products/BasicStep.tsx,521,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.fe502194,写死,输入城市名称或编码查找,文字,"tx(""Typeacitynameorcodetosearch"")",apps/web/src/pages/products/BasicStep.tsx,524,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b8192995,写死,平台还没有启用中的城市,文字,"tx(""Theplatformhasnoactivecitiesyet"")",apps/web/src/pages/products/BasicStep.tsx,525,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.070248c3,写死,请选择城市,文字,"tx(""Chooseacity"")",apps/web/src/pages/products/BasicStep.tsx,528,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7727afb4,写死,商品属于一个城市，时间规则都按这个城市的当地时间算。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,529,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ccbf19fc,写死,国家：{…},文字,tx(),apps/web/src/pages/products/BasicStep.tsx,532,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.600ae126,写死,请选择品类,文字,"tx(""Chooseacategory"")",apps/web/src/pages/products/BasicStep.tsx,535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0496f7fd,写死,请先选择城市,文字,"tx(""Chooseacityfirst"")",apps/web/src/pages/products/BasicStep.tsx,540,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a0062ba9,写死,输入名称或三字代码查找,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,550,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9189023d,写死,这个城市还没有可选的机场或车站,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,551,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7f7c7145,写死,请选择机场或车站,文字,"tx(""Chooseanairportorstation"")",apps/web/src/pages/products/BasicStep.tsx,555,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.623a5434,写死,一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,556,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c21a8056,写死,平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,565,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6b38f594,写死,服务范围与联系人,文字,"tx(""Servicerangeandcontacts"")",apps/web/src/pages/products/BasicStep.tsx,574,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c09b167,写死,先选城市和品类，这里会列出可以用的区域。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,585,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20b0cc27,写死,正在加载区域…,文字,"tx(""Loadingareas…"")",apps/web/src/pages/products/BasicStep.tsx,591,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a446be82,写死,区域没有加载出来。,文字,"tx(""Areascouldnotbeloaded."")",apps/web/src/pages/products/BasicStep.tsx,594,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6660825a,写死,商品要选它在哪些区域里接单，请先去画一个。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,607,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c99c4018,写死,你们还没有区域。,文字,"tx(""Youhavenoareasyet."")",apps/web/src/pages/products/BasicStep.tsx,607,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.adf744df,写死,请先在这个城市画一个区域。,文字,"tx(""Drawanareainthiscityfirst."")",apps/web/src/pages/products/BasicStep.tsx,611,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.cbc75d8a,写死,「{cityName}」下还没有区域。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,611,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.fa72bc0b,写死,「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,615,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.68ab2980,写死,运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,616,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.033ffcf3,写死,「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,620,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.576cbdb7,写死,区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,621,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.31084b80,写死,「{cityName}」下能用的 {length} 个区域都已停用。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,625,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.41ab13ed,写死,请先启用，或新增一个。,文字,"tx(""Enableonefirst,oraddanewone."")",apps/web/src/pages/products/BasicStep.tsx,625,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.efcfac1a,写死,请联系你们的管理员。,文字,"tx(""Contactyouradministrator."")",apps/web/src/pages/products/BasicStep.tsx,628,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9f7be5fd,写死,新增区域,文字,"tx(""Newarea"")",apps/web/src/pages/products/BasicStep.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.1ca6ff75,写死,去区域列表,文字,"tx(""Gotoarealist"")",apps/web/src/pages/products/BasicStep.tsx,638,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b100611d,写死,重新读取,文字,"tx(""Reload"")",apps/web/src/pages/products/BasicStep.tsx,649,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d01a675f,写死,添加区域,文字,"tx(""Addarea"")",apps/web/src/pages/products/BasicStep.tsx,657,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c4e131ac,写死,按名称搜索,文字,"tx(""Searchbyname"")",apps/web/src/pages/products/BasicStep.tsx,658,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.c420a810,写死,营运区 {operate_polygon_count} 块 · 禁行区 {forbid_polygon_count} 块,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,665,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2a783055,写死,最多 {maxAreas} 个,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,669,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3133441d,写死,没有可以选的区域,文字,"tx(""Noareastochoose"")",apps/web/src/pages/products/BasicStep.tsx,670,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.64eeae8f,写死,去新增区域,文字,"tx(""Addanarea"")",apps/web/src/pages/products/BasicStep.tsx,674,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a918fcb1,写死,还没有选区域,文字,"tx(""Noareasselectedyet"")",apps/web/src/pages/products/BasicStep.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ac9f31fc,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/BasicStep.tsx,713,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.60dddc9d,写死,把 {name} 上移,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,717,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a1d49a91,写死,把 {name} 下移,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,718,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a42c7d35,写死,移除 {name},文字,tx(),apps/web/src/pages/products/BasicStep.tsx,719 826,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.295e8631,写死,有 {disabledAreas} 个区域已停用。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,740,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.8125ff9c,写死,上架前要把它们重新启用，或在这里移除。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,741,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.715235ad,写死,只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.87efc489,写死,供应商给这个商品选的区域，排在前面的优先。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0211f1dd,写死,现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,748,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5beed051,写死,正在加载车型组…,文字,"tx(""Loadingvehiclegroups…"")",apps/web/src/pages/products/BasicStep.tsx,763,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.75ad0be1,写死,车型组没有加载出来。,文字,"tx(""Vehiclegroupscouldnotbeloaded."")",apps/web/src/pages/products/BasicStep.tsx,766,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.5d7d1a64,写死,平台还没有启用的车型组，暂时不能选。请联系平台运营。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,773,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.debd7722,写死,添加车型组,文字,"tx(""Addvehiclegroup"")",apps/web/src/pages/products/BasicStep.tsx,777,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20785d06,写死,按名称或编码搜索,文字,"tx(""Searchbynameorcode"")",apps/web/src/pages/products/BasicStep.tsx,778,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7d3aa045,写死,{…} · {seats} 座,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,787 821,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d5a11772,写死,最多 {maxVehicleGroups} 个,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,794,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.89fb57ec,写死,没有可以选的车型组,文字,"tx(""Novehiclegroupstochoose"")",apps/web/src/pages/products/BasicStep.tsx,795,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.66e350c1,写死,还没有选车型组,文字,"tx(""Novehiclegroupsselectedyet"")",apps/web/src/pages/products/BasicStep.tsx,806,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.a22776a0,写死,平台已停用,文字,"tx(""Disabledbyplatform"")",apps/web/src/pages/products/BasicStep.tsx,822,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.20f07ed5,写死,人数 / 行李数：{…},文字,tx(),apps/web/src/pages/products/BasicStep.tsx,832,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.abd09a01,写死,人数 / 行李数,文字,"tx(""Passengers/bags"")",apps/web/src/pages/products/BasicStep.tsx,836,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.34122b24,写死,{name} 的人数 / 行李数,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,843,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.e4e5ef99,写死,{…}（平台已取消）,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,852,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.727d5da8,写死,请给「{name}」选一个「人数 / 行李数」组合,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,862,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.6e2be048,写死,原来选的组合平台已经取消，上架前请重新选择。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,863,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.e3a1da35,写死,有 {disabledGroups} 个车型组已被平台停用。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,874,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9fbcd182,写死,上架前要在这里移除。,文字,"tx(""Removethemherebeforelisting."")",apps/web/src/pages/products/BasicStep.tsx,875,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.9e98922e,写死,供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,878,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.b7944ce8,写死,选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,878,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7b11c9ea,写死,还没有调度人,文字,"tx(""Nodispatchersyet"")",apps/web/src/pages/products/BasicStep.tsx,888,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.807c0bb4,写死,姓名,文字,"tx(""Name"")",apps/web/src/pages/products/BasicStep.tsx,911,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.3b758901,写死,第 {…} 个调度人的姓名,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,912,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.7d8ca2a5,写死,电话,文字,"tx(""Phone"")",apps/web/src/pages/products/BasicStep.tsx,915,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.365305ed,写死,第 {…} 个调度人的电话,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,916,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.d3bb1d31,写死,删除第 {…} 个调度人,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,918,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.934b398f,写死,添加调度人,文字,"tx(""Adddispatcher"")",apps/web/src/pages/products/BasicStep.tsx,926,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.ddb7d05a,写死, 最多 {maxDispatchers} 个,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,928,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.784ba285,写死,第 {…} 个调度人的电话和第 {…} 个相同。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,934,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.2de9d87d,写死,接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。,文字,tx(),apps/web/src/pages/products/BasicStep.tsx,935,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.40ab3df1,写死,接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。,正文,<p>,apps/web/src/pages/products/BasicStep.tsx,935,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.93f397f4,写死,请填写名称,文字,"tx(""Enteraname"")",apps/web/src/pages/products/BrandDialog.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.f0737711,写死,名称最多 {maxBrandNameLength} 个字,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,34,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.a9a40c56,写死,已经有同名的子品牌，请换一个名字,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.98275106,写死,请选择结算币种,文字,"tx(""Chooseasettlementcurrency"")",apps/web/src/pages/products/BrandDialog.tsx,37,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.1e385f3e,写死,已新建子品牌「{name}」,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,68,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.c41f5ae1,写死,你没有权限新建子品牌。请联系你们的管理员。,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,75,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.e758ef99,写死,新建,文字,"tx(""Create"")",apps/web/src/pages/products/BrandDialog.tsx,76 96,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.834c07b6,写死,新建子品牌,文字,"tx(""Newsub-brand"")",apps/web/src/pages/products/BrandDialog.tsx,86,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.5e6f59cd,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/BrandDialog.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.c2ccfd74,写死,新建中…,文字,"tx(""Creating…"")",apps/web/src/pages/products/BrandDialog.tsx,95,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.03977e6e,写死,名称,文字,"tx(""Name"")",apps/web/src/pages/products/BrandDialog.tsx,105,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.d6cb39c9,写死,你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,127,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.2eadf784,写死,结算币种,文字,"tx(""Settlementcurrency"")",apps/web/src/pages/products/BrandDialog.tsx,132,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.a97099dd,写死,请选择,文字,"tx(""Choose"")",apps/web/src/pages/products/BrandDialog.tsx,138,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.6319145b,写死,这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,147,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.5b267f9b,写死,币种创建后不能修改。,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,151,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建子品牌（BrandDialog.tsx）,BrandDialog.d717ca52,写死,选错了只能另建一个子品牌。,文字,tx(),apps/web/src/pages/products/BrandDialog.tsx,152,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.0b81ccea,写死,接机指引,文字,"tx(""Airportpickupguide"")",apps/web/src/pages/products/ContentStep.tsx,70,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.c91e682f,写死,接站指引,文字,"tx(""Stationpickupguide"")",apps/web/src/pages/products/ContentStep.tsx,70,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1b9ee26d,写死,简介,说明,summary,apps/web/src/pages/products/ContentStep.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.83acfc64,写死,不含,文字,excludes,apps/web/src/pages/products/ContentStep.tsx,71 261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8c5d04d8,写死,包含,文字,includes,apps/web/src/pages/products/ContentStep.tsx,71 260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d492f3b0,写死,标题,标题,title,apps/web/src/pages/products/ContentStep.tsx,71 244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f55d418d,写死,行程路线,文字,itinerary,apps/web/src/pages/products/ContentStep.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e1654b13,写死,⑤ 商品详情,文字,"tx(""⑤Productdetails"")",apps/web/src/pages/products/ContentStep.tsx,96 149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.168d8874,写死,{…}的{…},名称,name,apps/web/src/pages/products/ContentStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8064a7e5,写死,内容,名称,name,apps/web/src/pages/products/ContentStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.4a83b914,写死,{name}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,109,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1fc95f81,写死,{label}最多 {max} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.635d02c8,写死,{label}最多 {max} 个字,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.293adaa2,写死,这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.627b3809,写死,保存并看上架检查,文字,"tx(""Saveandviewlistingcheck"")",apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f7fe81d3,写死,这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1316b6a4,写死,没有填,文字,"tx(""Notfilled"")",apps/web/src/pages/products/ContentStep.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.6a278691,写死,还没有标题，这种语言不会显示给客人,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,168,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d2c27798,写死,还差{guideName},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.267bd9b2,写死,已填,文字,"tx(""Filled"")",apps/web/src/pages/products/ContentStep.tsx,171,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.db7c396e,写死,上架前要填这一项。,文字,"tx(""Fillthisinbeforelisting."")",apps/web/src/pages/products/ContentStep.tsx,188,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e815388c,写死,{label}（选填）,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,196,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ba409369,写死,{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.66fa85e3,写死,删除{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cd303575,写死,添加一条,文字,"tx(""Additem"")",apps/web/src/pages/products/ContentStep.tsx,208,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a9792a2a,写死, 最多 {maxListItems} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,210,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9aa3e7d,写死,填写{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,237,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b3cb5633,写死,上架前至少一种语言要填标题。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,254,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.14d1d034,写死,商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.3ffc8623,写死,商品的名字，客人和后台列表里看到的都是它。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.fccd9a8c,写死,简介（选填）,文字,"tx(""Summary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,259,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.87d1e1d2,写死,价格里已经包含的。,文字,"list(""includes"")",apps/web/src/pages/products/ContentStep.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a366c35a,写死,价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.5f5b05d2,写死,价格里不包含、可能另收的。,文字,"list(""excludes"")",apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.77c8d59d,写死,价格里不包含、可能另收的，一条写一项。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b94db300,写死,推荐的行程或可以去的范围。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.dfdcc21b,写死,行程路线（选填）,文字,"tx(""Itinerary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.48875ca6,写死,客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ab2b6819,写死,清空{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.34062b1b,写死,还没有填任何一种语言的商品详情。,文字,"tx(""Noproductdetailsinanylanguageyet."")",apps/web/src/pages/products/ContentStep.tsx,278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.62b3ae19,写死,清空{…}的全部内容？,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,283,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cc62144c,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/ContentStep.tsx,288,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.411cea84,写死,清空,文字,"tx(""Clear"")",apps/web/src/pages/products/ContentStep.tsx,299,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9121770,写死,保存后生效。,文字,"tx(""Takeseffectwhensaved."")",apps/web/src/pages/products/ContentStep.tsx,304,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.f0867a08,写死,正在取平台的取消政策…,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,19,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4df724ee,写死,你的角色不能查看平台的取消政策。需要的话，请联系管理员调整角色的权限。,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,20,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4c1a6b77,写死,平台的取消政策没有加载出来。,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,23,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.bfbffb97,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/PlatformPolicyLines.tsx,25,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.3ac5770e,写死,平台的取消政策,文字,"tx(""Platformcancellationpolicy"")",apps/web/src/pages/products/PlatformPolicyLines.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.2097dfc6,写死,基础信息,名称,name,apps/web/src/pages/products/ProductSteps.tsx,26 32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.8eb29a70,写死,服务规则,名称,name,apps/web/src/pages/products/ProductSteps.tsx,27 32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.910ca964,写死,价格规则,名称,name,apps/web/src/pages/products/ProductSteps.tsx,28 32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.755ef754,写死,库存,名称,name,apps/web/src/pages/products/ProductSteps.tsx,29 32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.c56ee831,写死,商品详情,名称,name,apps/web/src/pages/products/ProductSteps.tsx,30 32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.12b22a93,写死,上架检查,文字,publish,apps/web/src/pages/products/ProductSteps.tsx,32 112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.d1461154,写死,即将开放,文字,text,apps/web/src/pages/products/ProductSteps.tsx,40,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.607424c5,写死,未保存,文字,"tx(""Notsaved"")",apps/web/src/pages/products/ProductSteps.tsx,82,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.788c3b3d,写死,先保存第 1 步,文字,"tx(""Savestep1first"")",apps/web/src/pages/products/ProductSteps.tsx,82 94,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.d640601a,写死,从今天起没有库存,文字,"tx(""Nostockfromtoday"")",apps/web/src/pages/products/ProductSteps.tsx,88,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.2d5b7860,写死,已完成 · {…},文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,89,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.4280b144,写死,已完成,文字,"tx(""Done"")",apps/web/src/pages/products/ProductSteps.tsx,89 91,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.01260917,写死,还差 {…} 项,文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,91,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.b383c84a,写死,已上架,文字,"tx(""Listed"")",apps/web/src/pages/products/ProductSteps.tsx,95,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.567156b8,写死,可以上架,文字,"tx(""Readytolist"")",apps/web/src/pages/products/ProductSteps.tsx,98,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.a368322b,写死,还差 {length} 项,文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,99,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.44418137,写死,等待开放 {length} 步,文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,100,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.689573cf,写死,已完成 {done} / {length},文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,114,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.be047df2,写死,配置步骤,文字,"tx(""Setupsteps"")",apps/web/src/pages/products/ProductSteps.tsx,114,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）,ProductSteps.cf571fec,写死,{…}正在开发，开放后会出现在这里。现在可以先把其他几步配好。,文字,tx(),apps/web/src/pages/products/ProductSteps.tsx,114,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.949b8c5d,写死,不是出错：设价格的页面还在开发。开放后在那里设好至少 1 条启用的价格规则，这一项就会满足。,文字,price_rules,apps/web/src/pages/products/PublishStep.tsx,34,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.17de6293,写死,只是提醒：城市热门地标清单里不在这个商品任何区域里的地标，客人在那里报不出价。,文字,charter_coverage,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.445d8f9e,写死,不设就是不限量；想限制每天接多少单时才用。,文字,inventory,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.67322a8a,写死,节假日、旺季想调价时才用。,文字,adjust_rules,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d5a9c961,写死,只是提醒：最低套餐比所有启用的套餐都长时，这个商品报不出价。,文字,charter_min_package,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d6d2f06a,写死,只是提醒：勾选的报价区域超出运营区域的部分不会报价。,文字,area_coverage,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ea934888,写死,只是提醒：同一层的区域互相重叠，或基础价区域和上下车加价区域重叠，重叠处按哪一个收不确定。,文字,charter_layer_overlap,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ed6efabb,写死,只是提醒：加价表里有没填的格子，那个区域 × 车型组 × 套餐报不出价。,空状态,charter_empty_cells,apps/web/src/pages/products/PublishStep.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.153e0308,写死,已上架「{…}」,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,98,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ae9f93f8,写死,上架没有成功。{…},文字,tx(),apps/web/src/pages/products/PublishStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f98c63cd,写死,上架,文字,saveFailureText(),apps/web/src/pages/products/PublishStep.tsx,107 307 335,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d90ea805,写死,上架检查,文字,"tx(""Listingcheck"")",apps/web/src/pages/products/PublishStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.4d2945e1,写死,重新检查,文字,"tx(""Checkagain"")",apps/web/src/pages/products/PublishStep.tsx,120,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.510b778e,写死,正在检查,文字,"tx(""Checking"")",apps/web/src/pages/products/PublishStep.tsx,130,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.008d059e,写死,检查结果没有加载出来,文字,"tx(""Checkresultscouldnotbeloaded"")",apps/web/src/pages/products/PublishStep.tsx,133,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.67e440c0,写死,请检查网络后重试。,文字,"tx(""Checkyournetworkandtryagain."")",apps/web/src/pages/products/PublishStep.tsx,134,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.460eb7ee,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/PublishStep.tsx,137,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.957a550e,写死,这些问题会让这个商品报不出价，请联系供应商尽快修改。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.c8d6ff6d,写死,这些问题会让这个商品报不出价，请尽快修改。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e810c595,写死,已上架，但有 {failedCount} 项需要处理,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.57f4d082,写死,这个商品正在参与报价和接单。供应商修改后大约 1 分钟生效。,邮件正文,body,apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.799e65e4,写死,这个商品正在参与报价和接单。修改任何一步，保存后大约 1 分钟生效。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d3295a84,写死,已上架,文字,"tx(""Listed"")",apps/web/src/pages/products/PublishStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.469da57c,写死,还不能上架：还有 {failedCount} 项要补,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,160,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.4e3e5cd1,写死,去修改,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,160 201 202,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.8817f64b,写死,去查看,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,160 201 202 223 224 230 281,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e7d862f8,写死,另外，{waiting}功能还没有开放，见下面的说明。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,160,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f0aa3ab3,写死,下面标了「{…}」的就是要补的。{…},文字,tx(),apps/web/src/pages/products/PublishStep.tsx,160,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.a94ec65f,写死,你能配的都配好了，现在还不能上架,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,164,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.61e41447,写死,这不是出错。,文字,"tx(""Thisisnotanerror."")",apps/web/src/pages/products/PublishStep.tsx,167,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.6ffaebee,写死,上架还需要{waiting}，这个功能正在开发，还没有开放。开放后把它配好，就可以回到这里上架。已经配好的内容都保存着，不用重做。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,168,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.3dfee8b1,写死,可以上架了,文字,"tx(""Readytolist"")",apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ad843703,写死,必须的检查都通过了。,文字,"tx(""Allrequiredcheckspassed."")",apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d7968ec8,写死,必须的检查都通过了。点下面的「上架」，这个商品就开始参与报价和接单。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.32b7e46d,写死,有 {length} 处要留意,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,186,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.915f871d,写死,已满足,文字,"tx(""Met"")",apps/web/src/pages/products/PublishStep.tsx,186,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.b6cb2fd4,写死,不是必须,文字,"tx(""Optional"")",apps/web/src/pages/products/PublishStep.tsx,186,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.ce64edb0,写死,功能即将开放,文字,"tx(""Comingsoon"")",apps/web/src/pages/products/PublishStep.tsx,186,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f7a016eb,写死,还差 {…} 项,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,186,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.485d77e5,写死,现在是不限量，每天接多少单都可以。想限制每天接多少单时才用设。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,188,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.87d64bdf,写死,现在是限量，按每天设的库存接单。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,188,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.02d10ba4,写死,供应商需要补画覆盖它的运营区域,正文,<span>,apps/web/src/pages/products/PublishStep.tsx,213,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.60e2d6a9,写死,去看区域：{text},文字,tx(),apps/web/src/pages/products/PublishStep.tsx,216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1c7fc3e2,写死,去看区域,文字,"tx(""Viewarea"")",apps/web/src/pages/products/PublishStep.tsx,217,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d87b03b8,写死,去设,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,223 224,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f650ae7a,写死,去填,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,223 224,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.8fc0bf77,写死,{…}调价规则「{label}」,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,230,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.bc9b7a62,写死,去改,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,230 281,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.16df8d03,写死,看,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f02b44d5,写死,改,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.59318ed7,写死,不是出错：这个功能还在开发。开放后在那里配好，这一项就会满足。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.f6be0a46,写死,功能还在开发。,文字,"tx(""Thefeatureisindevelopment."")",apps/web/src/pages/products/PublishStep.tsx,244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1aa1ba28,写死,还不能上架：还有 {failedCount} 项要补{…}。,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.a4cffa8e,写死,，另有{waiting}功能未开放,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.afd818fc,写死,还不能上架：{waiting}开放并配好以后才能上架。,说明,blockedNote,apps/web/src/pages/products/PublishStep.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.40d87709,写死,没有上架。,文字,"tx(""Notlisted."")",apps/web/src/pages/products/PublishStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.c83da2d0,写死,检查结果和刚才不一样了，请看下面最新的结果。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.92c30842,写死, 另外，库存是限量的，但从今天起没有一天有库存，这个商品现在卖不出去（见下面「库存」一项）。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,271,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7a732259,写死,下单有效期已经过了（到 {saleTo} 为止），客人现在下不了单。它不影响上架。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.da21fb19,写死,上架前必须满足,文字,"tx(""Requiredbeforelisting"")",apps/web/src/pages/products/PublishStep.tsx,287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.dc073515,写死,可以不设,文字,"tx(""Optional"")",apps/web/src/pages/products/PublishStep.tsx,291,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.6760e675,写死,下架,文字,"tx(""Unlist"")",apps/web/src/pages/products/PublishStep.tsx,300,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.afde856b,写死,下架后不再参与报价，已经接到的订单不受影响。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.43f9eb7c,写死,上架后开始参与报价和接单。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,310,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.d5f323d5,写死,回到列表,文字,"tx(""Backtolist"")",apps/web/src/pages/products/PublishStep.tsx,320,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.11161993,写死,上架「{name}」？,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,326,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.290a4c18,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/PublishStep.tsx,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.953002f0,写死,上架中…,文字,"tx(""Listing…"")",apps/web/src/pages/products/PublishStep.tsx,334,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.79c21c66,写死,上架后，这个商品开始参与报价和接单：,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,341,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.e21162a5,写死,销售端询价时，会按你设的价格报出结算价；,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,343,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.65249afe,写死,客人下单并付款后，订单直接派给你们，,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,345,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.73ce2578,写死,不能拒单,文字,"tx(""can’tbedeclined"")",apps/web/src/pages/products/PublishStep.tsx,345,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7cbd9b27,写死,之后修改任何规则，保存后大约 1 分钟生效。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1a4d4901,写死,现在上架也卖不出去,文字,"tx(""Listingnowwon’tsell"")",apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.23d3b062,写死,：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b5bf86c3,写死,按次,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ce66f14a,写死,用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.712c5279,写死,按用车时间和夜间时段重叠的小时数加收。包车一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -3775,54 +3775,54 @@
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.af0f5e86,写死,供应商,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.bcd1e61c,写死,超时、超公里等服务后才知道的费用，由{…}在服务结束后,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e38087aa,写死,你们,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.13371c83,写死,需要的话，请联系管理员开通。,说明,description,apps/web/src/pages/products/StepLoadState.tsx,9,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.d1c7a815,写死,你没有权限查看这里,标题,title,apps/web/src/pages/products/StepLoadState.tsx,9,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.21ff2da3,写死,找不到这部分内容,标题,title,apps/web/src/pages/products/StepLoadState.tsx,10,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.a8a0764b,写死,这个商品可能已被删除，或链接有误。请回到商品列表再看。,说明,description,apps/web/src/pages/products/StepLoadState.tsx,10,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.87e86e52,写死,加载失败,标题,title,apps/web/src/pages/products/StepLoadState.tsx,14,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.e28c01d9,写死,请检查网络后重试。,说明,description,apps/web/src/pages/products/StepLoadState.tsx,15,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.39b7f1a9,写死,重试,按钮,<Button>,apps/web/src/pages/products/StepLoadState.tsx,19,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.0d461f5a,写死,品类,文字,category,apps/web/src/pages/products/StepShell.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.bdaa3061,写死,接送点,文字,poi_id,apps/web/src/pages/products/StepShell.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.d56b7ecd,写死,子品牌,文字,brand_id,apps/web/src/pages/products/StepShell.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.dd023105,写死,城市,文字,city_id,apps/web/src/pages/products/StepShell.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.ef959434,写死,保存,文字,saveFailureText(),apps/web/src/pages/products/StepShell.tsx,130 167 215,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b5a93c33,写死,提交的内容不符合要求，请检查后重试。,文字,text,apps/web/src/pages/products/StepShell.tsx,135 138,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.f0ee6f27,写死,选的城市或接送点已经被平台停用，请换一个。,文字,text,apps/web/src/pages/products/StepShell.tsx,142,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.4e8bc9eb,写死,这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。,文字,text,apps/web/src/pages/products/StepShell.tsx,148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.cac2b62a,写死,没有保存。,标题,title,apps/web/src/pages/products/StepShell.tsx,148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.da8fcd76,写死,同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。,文字,text,apps/web/src/pages/products/StepShell.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.7bc82e3e,写死,有些内容,文字,text,apps/web/src/pages/products/StepShell.tsx,156,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e4afd941,写死,{…}创建后不能修改。请刷新页面后重试。,文字,text,apps/web/src/pages/products/StepShell.tsx,156,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.56492848,写死,没有修改权限,文字,setLocked(),apps/web/src/pages/products/StepShell.tsx,160,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.110cc7b0,写死,这个商品已经不存在,文字,setLocked(),apps/web/src/pages/products/StepShell.tsx,164,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.15d1d379,写死,找不到这个商品，它可能已被别人删除。,文字,text,apps/web/src/pages/products/StepShell.tsx,165,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.8646a441,写死,回到商品列表,链接,<Link>,apps/web/src/pages/products/StepShell.tsx,165,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e9436333,写死,已保存,文字,successText,apps/web/src/pages/products/StepShell.tsx,194,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.866bde98,写死,已创建商品，现在是草稿,提示,toast(),apps/web/src/pages/products/StepShell.tsx,196,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.36225920,写死,请先载入最新内容,提示,reason,apps/web/src/pages/products/StepShell.tsx,214,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.ba5d52a6,写死,保存草稿,名称,saveLabel,apps/web/src/pages/products/StepShell.tsx,215,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.1000b233,写死,有 {length} 处需要修改,正文,<strong>,apps/web/src/pages/products/StepShell.tsx,228,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.359d9a3d,写死,这个商品刚被别人修改过，你在这一步的修改还没有保存。,正文,<strong>,apps/web/src/pages/products/StepShell.tsx,240,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.802d026f,写死,这个商品刚被别人修改过，你的修改还没有保存。,正文,<strong>,apps/web/src/pages/products/StepShell.tsx,240,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.22188611,写死,点下面的按钮载入最新的内容，你没保存的修改会留着。,正文,<span>,apps/web/src/pages/products/StepShell.tsx,241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b652f8cd,写死,请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。,正文,<span>,apps/web/src/pages/products/StepShell.tsx,241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.614adee3,写死,已载入最新内容。,文字,text,apps/web/src/pages/products/StepShell.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.a2385c07,写死,已载入最新内容，你的修改还在，检查后再点保存。,文字,text,apps/web/src/pages/products/StepShell.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b1c55bd9,写死,载入最新内容,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,255,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.f124ec15,写死,载入最新内容，保留我的修改,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,255,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.424f72b7,写死,回到列表,按钮,<LinkButton>,apps/web/src/pages/products/StepShell.tsx,290,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.74e80b26,写死,这一步已完成,正文,<span>,apps/web/src/pages/products/StepShell.tsx,298,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.9ee9df8e,写死,这一步还差 {count} 项,按钮,<button>,apps/web/src/pages/products/StepShell.tsx,309,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b4f3ae8d,写死, · 有未保存的修改,正文,<span>,apps/web/src/pages/products/StepShell.tsx,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.cd87304e,写死, · 已上架，保存后约 1 分钟生效,正文,<span>,apps/web/src/pages/products/StepShell.tsx,313,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.356a64e9,写死,取消,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,318,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e0db4b91,写死,保存中…,文字,loadingText,apps/web/src/pages/products/StepShell.tsx,319 322 361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.d02b898c,写死,这一步有未保存的修改,标题,title,apps/web/src/pages/products/StepShell.tsx,329,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.a57e8cf8,写死,继续编辑,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,343,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.7cb5d632,写死,不保存,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,357,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.472343af,写死,保存并继续,按钮,<Button>,apps/web/src/pages/products/StepShell.tsx,372,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.07a82f87,写死,要先保存吗？,正文,<p>,apps/web/src/pages/products/StepShell.tsx,376,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.13371c83,写死,需要的话，请联系管理员开通。,文字,tx(),apps/web/src/pages/products/StepLoadState.tsx,13,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.d1c7a815,写死,你没有权限查看这里,文字,"tx(""Youdon'thaveaccesstothispage"")",apps/web/src/pages/products/StepLoadState.tsx,13,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.21ff2da3,写死,找不到这部分内容,文字,"tx(""Contentnotfound"")",apps/web/src/pages/products/StepLoadState.tsx,14,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.a8a0764b,写死,这个商品可能已被删除，或链接有误。请回到商品列表再看。,文字,tx(),apps/web/src/pages/products/StepLoadState.tsx,14,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.87e86e52,写死,加载失败,文字,"tx(""Couldnotload"")",apps/web/src/pages/products/StepLoadState.tsx,18,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.e28c01d9,写死,请检查网络后重试。,文字,"tx(""Checkyournetworkandtryagain."")",apps/web/src/pages/products/StepLoadState.tsx,19,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.39b7f1a9,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/StepLoadState.tsx,22,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.0d461f5a,写死,品类,文字,category,apps/web/src/pages/products/StepShell.tsx,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.bdaa3061,写死,接送点,文字,poi_id,apps/web/src/pages/products/StepShell.tsx,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.d56b7ecd,写死,子品牌,文字,brand_id,apps/web/src/pages/products/StepShell.tsx,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.dd023105,写死,城市,文字,city_id,apps/web/src/pages/products/StepShell.tsx,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.ef959434,写死,保存,文字,"tx(""Save"")",apps/web/src/pages/products/StepShell.tsx,135 172 220,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b5a93c33,写死,提交的内容不符合要求，请检查后重试。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,140 143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.f0ee6f27,写死,选的城市或接送点已经被平台停用，请换一个。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,147,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.4e8bc9eb,写死,这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.cac2b62a,写死,没有保存。,文字,"tx(""Notsaved."")",apps/web/src/pages/products/StepShell.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.da8fcd76,写死,同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.7bc82e3e,写死,有些内容,文字,tx(),apps/web/src/pages/products/StepShell.tsx,161,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e4afd941,写死,{…}创建后不能修改。请刷新页面后重试。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,161,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.56492848,写死,没有修改权限,文字,"tx(""Nopermissiontochange"")",apps/web/src/pages/products/StepShell.tsx,165,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.110cc7b0,写死,这个商品已经不存在,文字,"tx(""Thisproductnolongerexists"")",apps/web/src/pages/products/StepShell.tsx,169,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.15d1d379,写死,找不到这个商品，它可能已被别人删除。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.8646a441,写死,回到商品列表,文字,"tx(""Backtoproductlist"")",apps/web/src/pages/products/StepShell.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e9436333,写死,已保存,文字,"tx(""Saved"")",apps/web/src/pages/products/StepShell.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.866bde98,写死,已创建商品，现在是草稿,文字,"tx(""Productcreatedasadraft"")",apps/web/src/pages/products/StepShell.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.36225920,写死,请先载入最新内容,文字,"tx(""Loadthelatestcontentfirst"")",apps/web/src/pages/products/StepShell.tsx,219,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.ba5d52a6,写死,保存草稿,文字,"tx(""Savedraft"")",apps/web/src/pages/products/StepShell.tsx,220,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.1000b233,写死,有 {length} 处需要修改,文字,tx(),apps/web/src/pages/products/StepShell.tsx,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.359d9a3d,写死,这个商品刚被别人修改过，你在这一步的修改还没有保存。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,245,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.802d026f,写死,这个商品刚被别人修改过，你的修改还没有保存。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,245,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.22188611,写死,点下面的按钮载入最新的内容，你没保存的修改会留着。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,246,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b652f8cd,写死,请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,246,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.614adee3,写死,已载入最新内容。,文字,"tx(""Loadedthelatestcontent."")",apps/web/src/pages/products/StepShell.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.a2385c07,写死,已载入最新内容，你的修改还在，检查后再点保存。,文字,tx(),apps/web/src/pages/products/StepShell.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b1c55bd9,写死,载入最新内容,文字,"tx(""Loadlatestcontent"")",apps/web/src/pages/products/StepShell.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.f124ec15,写死,载入最新内容，保留我的修改,文字,"tx(""Loadlatest,keepmychanges"")",apps/web/src/pages/products/StepShell.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.424f72b7,写死,回到列表,文字,"tx(""Backtolist"")",apps/web/src/pages/products/StepShell.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.74e80b26,写死,这一步已完成,文字,"tx(""Thisstepisdone"")",apps/web/src/pages/products/StepShell.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.9ee9df8e,写死,这一步还差 {count} 项,文字,tx(),apps/web/src/pages/products/StepShell.tsx,314,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.b4f3ae8d,写死, · 有未保存的修改,文字,"tx(""·Unsavedchanges"")",apps/web/src/pages/products/StepShell.tsx,317,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.cd87304e,写死, · 已上架，保存后约 1 分钟生效,文字,tx(),apps/web/src/pages/products/StepShell.tsx,318,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.356a64e9,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/StepShell.tsx,322,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.e0db4b91,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/products/StepShell.tsx,324 327 366,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.d02b898c,写死,这一步有未保存的修改,文字,"tx(""Thisstephasunsavedchanges"")",apps/web/src/pages/products/StepShell.tsx,334,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.a57e8cf8,写死,继续编辑,文字,"tx(""Keepediting"")",apps/web/src/pages/products/StepShell.tsx,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.7cb5d632,写死,不保存,文字,"tx(""Don'tsave"")",apps/web/src/pages/products/StepShell.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.472343af,写死,保存并继续,文字,"tx(""Saveandcontinue"")",apps/web/src/pages/products/StepShell.tsx,376,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：一步的外壳（StepShell.tsx）,StepShell.07a82f87,写死,要先保存吗？,文字,"tx(""Savefirst?"")",apps/web/src/pages/products/StepShell.tsx,381,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：导入价格 / 导入库存（ImportPage.tsx）,ImportPage.4beef6bf,写死,冲突,文字,conflict,apps/web/src/pages/products/inventory/ImportPage.tsx,61 62,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：导入价格 / 导入库存（ImportPage.tsx）,ImportPage.5f118a35,写死,新增,文字,add,apps/web/src/pages/products/inventory/ImportPage.tsx,61,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：导入价格 / 导入库存（ImportPage.tsx）,ImportPage.75ab44b2,写死,没变,文字,same,apps/web/src/pages/products/inventory/ImportPage.tsx,61 62,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -5042,24 +5042,24 @@
 供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e12c92f6,写死,换成复制过去的,正文,<span>,apps/web/src/pages/products/prices/RouteDialogs.tsx,355,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.9a4bf374,写死,没有可以填的线路价。,正文,<p>,apps/web/src/pages/products/prices/RouteDialogs.tsx,360,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.5245dd5a,写死,加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存。,正文,<p>,apps/web/src/pages/products/prices/RouteDialogs.tsx,362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.6bfa43b5,写死,已下架「{…}」,提示,toast(),apps/web/src/pages/products/useProductActions.tsx,53,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.b9c083d6,写死,已删除草稿「{…}」,提示,toast(),apps/web/src/pages/products/useProductActions.tsx,58,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.25e2d7ac,写死,删除,文字,verb,apps/web/src/pages/products/useProductActions.tsx,62 90 154,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.90e63c68,写死,下架,文字,verb,apps/web/src/pages/products/useProductActions.tsx,62 90 159,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.aa55468f,写死,「{name}」已经被别人删除了。,文字,setNotice(),apps/web/src/pages/products/useProductActions.tsx,66,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.b75a82fa,写死,这个商品已经上过架，不再是草稿。不想卖的话可以下架。,文字,text,apps/web/src/pages/products/useProductActions.tsx,68,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.0e5f12ca,写死,{verb}没有成功。{…},文字,text,apps/web/src/pages/products/useProductActions.tsx,75,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.4e3419f9,写死,删除草稿「{name}」？,标题,title,apps/web/src/pages/products/useProductActions.tsx,94,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.744fb7fb,写死,下架「{name}」？,标题,title,apps/web/src/pages/products/useProductActions.tsx,94,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.0bea47ee,写死,知道了,按钮,<Button>,apps/web/src/pages/products/useProductActions.tsx,102,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.785a720a,写死,取消,按钮,<Button>,apps/web/src/pages/products/useProductActions.tsx,107,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.2a8ce401,写死,{verb}中…,文字,loadingText,apps/web/src/pages/products/useProductActions.tsx,108,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.21f602a6,写死,现在不能{verb}。,正文,<strong>,apps/web/src/pages/products/useProductActions.tsx,118,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.88d4aab6,写死,删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。,正文,<p>,apps/web/src/pages/products/useProductActions.tsx,126,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.1d7fa69f,写死,下架后，这个商品不再参与报价，不会再有新订单。,正文,<p>,apps/web/src/pages/products/useProductActions.tsx,129,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.2d8bc7a7,写死,之后可以重新上架，重新上架时会再检查一遍。,正文,<p>,apps/web/src/pages/products/useProductActions.tsx,129,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.f75497ce,写死,已经接到的订单不受影响，仍然要照常履约。,正文,<strong>,apps/web/src/pages/products/useProductActions.tsx,129,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.caefd175,写死,上架检查,正文,<span>,apps/web/src/pages/products/useProductActions.tsx,149,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.6bfa43b5,写死,已下架「{…}」,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,57,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.b9c083d6,写死,已删除草稿「{…}」,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,62,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.25e2d7ac,写死,删除,文字,"tx(""Delete"")",apps/web/src/pages/products/useProductActions.tsx,66 94 160,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.90e63c68,写死,下架,文字,"tx(""Unlist"")",apps/web/src/pages/products/useProductActions.tsx,66 94 165,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.aa55468f,写死,「{name}」已经被别人删除了。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,70,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.b75a82fa,写死,这个商品已经上过架，不再是草稿。不想卖的话可以下架。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,72,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.0e5f12ca,写死,{verb}没有成功。{…},文字,tx(),apps/web/src/pages/products/useProductActions.tsx,79,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.4e3419f9,写死,删除草稿「{name}」？,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,98,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.744fb7fb,写死,下架「{name}」？,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,98,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.0bea47ee,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/products/useProductActions.tsx,105,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.785a720a,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/useProductActions.tsx,110,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.2a8ce401,写死,{verb}中…,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,112,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.21f602a6,写死,现在不能{verb}。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,122,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.88d4aab6,写死,删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,130,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.1d7fa69f,写死,下架后，这个商品不再参与报价，不会再有新订单。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,133,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.2d8bc7a7,写死,之后可以重新上架，重新上架时会再检查一遍。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,133,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.f75497ce,写死,已经接到的订单不受影响，仍然要照常履约。,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,133,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.caefd175,写死,上架检查,文字,"tx(""Listingcheck"")",apps/web/src/pages/products/useProductActions.tsx,155,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 运营后台,首页,PlatformHomePage.049df415,写死,启用,名称,label,apps/web/src/pages/PlatformHomePage.tsx,67 174,
 运营后台,首页,PlatformHomePage.d2ddd7c2,写死,已停用,名称,label,apps/web/src/pages/PlatformHomePage.tsx,67,
 运营后台,首页,PlatformHomePage.13af72a8,写死,首页 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/PlatformHomePage.tsx,104,
@@ -9156,8 +9156,8 @@
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3fe1e24b,写死,等待投递,名称,label,apps/web/src/components/StatusBadge.tsx,114,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.4eadd8df,写死,成功,名称,label,apps/web/src/components/StatusBadge.tsx,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,116,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.fdaa1174,写死,第 {number} 步，,正文,<span>,apps/web/src/components/StepNav.tsx,49,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.bb3b3b4e,写死,第 {number} 步，共 {length} 步 · {name}{statusText},说明,summary,apps/web/src/components/StepNav.tsx,76,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.fdaa1174,写死,第 {number} 步，,文字,zhEn(),apps/web/src/components/StepNav.tsx,52,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.bb3b3b4e,写死,第 {number} 步，共 {length} 步 · {name}{statusText},文字,zhEn(),apps/web/src/components/StepNav.tsx,80,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.524a6063,写死,密码,文字,,apps/web/src/components/TextField.tsx,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
 前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.bb381edc,写死,隐藏{noun},文字,t(),apps/web/src/components/TextField.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
 前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.d6cbe837,写死,显示{noun},文字,t(),apps/web/src/components/TextField.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
@@ -10077,8 +10077,8 @@
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.9d7cf241,写死,按数量收，例如每个座椅,文字,per_item,apps/web/src/lib/master-display.ts,138,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.dc29f913,写死,按乘客人数收,文字,per_person,apps/web/src/lib/master-display.ts,139,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.476b72cd,写死,按服务时长收,文字,per_duration,apps/web/src/lib/master-display.ts,140,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.e2dff6c5,写死,没有名称或三字代码里带「{query}」的接送点。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,196,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ba3dc59c,写死,没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,198,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.e2dff6c5,写死,没有名称或三字代码里带「{query}」的接送点。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,197,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ba3dc59c,写死,没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,199,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.d9a7f74a,写死,请输入验证器上显示的 6 位数字,文字,zhEn(),apps/web/src/lib/mfa-display.ts,14,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.ece5d222,写死,恢复码是 16 个字母和数字（可以不带连字符）,文字,zhEn(),apps/web/src/lib/mfa-display.ts,18,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.a348d5fa,写死,动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,29,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
@@ -10804,79 +10804,79 @@
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.f382ada0,写死,{route}{…}；不足 1 公里按 1 公里,文字,lines.push(),apps/web/src/lib/pricing-basis-display.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.097f7e69,写死,起步价 {start_price} + {km} 公里 × {per_km} = {fee}（已含在基础价里）,文字,lines.push(),apps/web/src/lib/pricing-basis-display.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.ba95043f,写死,{route}；不足 1 公里按 1 公里,文字,lines.push(),apps/web/src/lib/pricing-basis-display.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.5d953017,写死,未命名的{…}商品,文字,text,apps/web/src/lib/product-display.ts,33,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.64072e32,写死,港元,文字,HKD,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.80691f68,写死,人民币,文字,CNY,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a089e7fb,写死,日元,文字,JPY,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a3208885,写死,新加坡元,文字,SGD,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e6d6d344,写死,新台币,文字,TWD,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e96cd5dc,写死,美元,文字,USD,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.efd5fee2,写死,韩元,文字,KRW,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f9488bb2,写死,泰铢,文字,THB,apps/web/src/lib/product-display.ts,36,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cc80f529,写死,中文,文字,zh,apps/web/src/lib/product-display.ts,39,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.146494cf,写死,{passengers} 人 {luggage} 件,文字,comboText(),apps/web/src/lib/product-display.ts,56,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0e11520a,写死,请填金额，只能是数字，不能是负数,提示,message,apps/web/src/lib/product-display.ts,95,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0a4f2588,写死,{currency} 最多 {digits} 位小数,提示,message,apps/web/src/lib/product-display.ts,101,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.1c6929d9,写死,{…}没有小数，请填整数,提示,message,apps/web/src/lib/product-display.ts,101,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.aee81116,写死,这种币种,提示,message,apps/web/src/lib/product-display.ts,101,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.83a37f86,写死,金额太大了，请检查是不是多打了几个零,提示,message,apps/web/src/lib/product-display.ts,102,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.aa26a9a0,写死,其他检查,名称,checkItemName(),apps/web/src/lib/product-display.ts,111,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.bb5c8816,写死,供应商需要的话把它画进基础价、行程加价或上下车加价区域,文字,需要的话到区域页面把它画进基础价、行程加价或上下车加价区域,apps/web/src/lib/product-display.ts,157,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f7c96864,写死,供应商的管理员可以在供应商后台重新启用,文字,请联系你们的管理员,apps/web/src/lib/product-display.ts,158,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.03ab7ae9,写死,需要平台在主数据里处理,文字,请联系平台运营,apps/web/src/lib/product-display.ts,159,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.90c48f5c,写死,需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品,文字,请联系平台运营，或在它现在的城市新建一个商品,apps/web/src/lib/product-display.ts,160,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.ca78ed5b,写死,需要的话到区域页面把它画进基础价、行程加价或上下车加价区域,说明,CHARTER_COVERAGE_NOTE,apps/web/src/lib/product-display.ts,168,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.abf4f618,写死,接站指引,文字,guide,apps/web/src/lib/product-display.ts,178,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f084ec31,写死,接机指引,文字,guide,apps/web/src/lib/product-display.ts,178,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.c619c76d,写死,子品牌「{brandName}」已停用,文字,one(),apps/web/src/lib/product-display.ts,190,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.dfb77e09,写死,请联系你们的管理员,文字,one(),apps/web/src/lib/product-display.ts,190,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.1cd12486,写死,请联系平台运营,文字,one(),apps/web/src/lib/product-display.ts,191 192 193,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9486b2c0,写死,城市「{cityName}」已被平台停用,文字,one(),apps/web/src/lib/product-display.ts,191,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a52cfc7c,写死,这个商品没有接送点,文字,one(),apps/web/src/lib/product-display.ts,192,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.4e2b2287,写死,接送点「{…}」已被平台停用,文字,one(),apps/web/src/lib/product-display.ts,193,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.2500ce7a,写死,请联系平台运营，或在它现在的城市新建一个商品,文字,one(),apps/web/src/lib/product-display.ts,195,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cce0e1ad,写死,接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了,文字,one(),apps/web/src/lib/product-display.ts,195,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.7197c537,写死,还没有选服务区域,文字,"one(""areas"")",apps/web/src/lib/product-display.ts,196,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0194aae4,写死,选的服务区域里有 {disabled} 个已停用，请重新启用或移除,文字,"one(""areas"")",apps/web/src/lib/product-display.ts,198,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.57cecc5e,写死,选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除,文字,"one(""areas"")",apps/web/src/lib/product-display.ts,199,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cf1cc4b1,写死,还没有选车型组,文字,"one(""vehicle-groups"")",apps/web/src/lib/product-display.ts,200,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.8823ccd0,写死,选的车型组里有 {…} 个已被平台停用，请移除,文字,"one(""vehicle-groups"")",apps/web/src/lib/product-display.ts,201,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3d439485,写死,有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择,文字,"one(""vehicle-groups"")",apps/web/src/lib/product-display.ts,202,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.c194a2ac,写死,还没有填调度人,文字,"one(""dispatchers"")",apps/web/src/lib/product-display.ts,203,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.02cb3c77,写死,还没有填服务时间,文字,"one(""service-time"")",apps/web/src/lib/product-display.ts,205,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.78ebdb20,写死,还没有填提前预订时长,文字,"one(""lead-time"")",apps/web/src/lib/product-display.ts,206,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.13c90eef,写死,加急预订：还没有填加急阶梯,文字,"one(""urgent"")",apps/web/src/lib/product-display.ts,207,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0e15cf05,写死,夜间加价：时段、计费方式、金额还没有填齐,文字,"one(""night"")",apps/web/src/lib/product-display.ts,208,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.6aef50b4,写死,还没有保存过免费等待（打开服务规则，确认后保存即可）,文字,"one(""free-wait"")",apps/web/src/lib/product-display.ts,209,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.d01d140c,写死,勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选,文字,"one(""addons"")",apps/web/src/lib/product-display.ts,210,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.63ea7949,写死,免费等待比平台规定的最少时间短（平台调整过标准），请改长,文字,"one(""free-wait"")",apps/web/src/lib/product-display.ts,211,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.b8babf02,写死,还没有填标题（至少一种语言）,文字,"one(""title"")",apps/web/src/lib/product-display.ts,213,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cecfef24,写死,{…}还没有填{guide},文字,one(),apps/web/src/lib/product-display.ts,215,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.caa66304,写死,还没有设价格（至少要有 1 条启用、没过期的价格）,文字,"one("""")",apps/web/src/lib/product-display.ts,218,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3c9c95d1,写死,现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格,文字,"one("""")",apps/web/src/lib/product-display.ts,219,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.09eb7230,写死,价格都停用了，至少要启用 1 条,文字,"one("""")",apps/web/src/lib/product-display.ts,220,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.ae138201,写死,价格都过期了，请把生效日期延长，或加一段新的,文字,"one("""")",apps/web/src/lib/product-display.ts,221,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.054a6c30,写死,调价规则「{name}」会把价格调到不大于 0，这些价格报不出来,文字,one(),apps/web/src/lib/product-display.ts,230,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e5cb4da6,写死,有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来,文字,"one(""adjust"")",apps/web/src/lib/product-display.ts,233,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.55b13861,写死,几条调价规则,文字,names,apps/web/src/lib/product-display.ts,241,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.24827e6f,写死,（最早是 {…}{…}{…}）,文字,when,apps/web/src/lib/product-display.ts,242,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.26717e81,写死,，今后一年里有 {…} 天,文字,when,apps/web/src/lib/product-display.ts,242,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9f1f811c,写死,有 {…} 条价格,文字,prices,apps/web/src/lib/product-display.ts,243,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.da8110aa,写死,有的价格,文字,prices,apps/web/src/lib/product-display.ts,243,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0ac4d0a4,写死,{names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来,文字,text,apps/web/src/lib/product-display.ts,245,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3a7d9aff,写死,{names}同时生效时{when}，{prices}调完不大于 0，报不出来,文字,text,apps/web/src/lib/product-display.ts,245,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e98ccd45,写死,第 {…} 条,名称,label,apps/web/src/lib/product-display.ts,246,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f03e63e3,写死,库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。,文字,"one("""")",apps/web/src/lib/product-display.ts,249,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.d428556d,写死,热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价,文字,one(),apps/web/src/lib/product-display.ts,259,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.97fa24c1,写死,有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价,文字,one(),apps/web/src/lib/product-display.ts,262,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0db53618,写死,一部分,文字,text,apps/web/src/lib/product-display.ts,271,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.470aed49,写死,报价区域{…}有{…}不在任何运营区域里，那部分不会报价,文字,text,apps/web/src/lib/product-display.ts,271,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9252469d,写死,有一项不符合要求,文字,text,apps/web/src/lib/product-display.ts,278,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
-前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.6bbfa92c,写死,你没有权限修改商品。需要的话，请联系你们的管理员开通。,文字,PRODUCT_FORBIDDEN_TEXT,apps/web/src/lib/product-failure.ts,4,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
-前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.848a9d1e,写死,你填写的内容还在。,文字,tail,apps/web/src/lib/product-failure.ts,8,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
-前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.730474a3,写死,网络连接失败，请检查网络后重试。{tail},提示,saveFailureText(),apps/web/src/lib/product-failure.ts,9,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
-前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.975363e3,写死,系统暂时无法{action}，请稍后再试。{tail},提示,saveFailureText(),apps/web/src/lib/product-failure.ts,10,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
-前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.6dcd041f,写死,这一项不符合要求，请检查后重试,提示,message,apps/web/src/lib/product-failure.ts,28,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.5d953017,写死,未命名的{…}商品,文字,text,apps/web/src/lib/product-display.ts,34,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.64072e32,写死,港元,文字,HKD,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.80691f68,写死,人民币,文字,CNY,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a089e7fb,写死,日元,文字,JPY,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a3208885,写死,新加坡元,文字,SGD,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e6d6d344,写死,新台币,文字,TWD,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e96cd5dc,写死,美元,文字,USD,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.efd5fee2,写死,韩元,文字,KRW,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f9488bb2,写死,泰铢,文字,THB,apps/web/src/lib/product-display.ts,51,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cc80f529,写死,中文,文字,zh,apps/web/src/lib/product-display.ts,54,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.146494cf,写死,{passengers} 人 {luggage} 件,文字,comboText(),apps/web/src/lib/product-display.ts,71,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0e11520a,写死,请填金额，只能是数字，不能是负数,提示,message,apps/web/src/lib/product-display.ts,111,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0a4f2588,写死,{currency} 最多 {digits} 位小数,提示,message,apps/web/src/lib/product-display.ts,118,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.1c6929d9,写死,{…}没有小数，请填整数,提示,message,apps/web/src/lib/product-display.ts,118,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.aee81116,写死,这种币种,提示,message,apps/web/src/lib/product-display.ts,118,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.83a37f86,写死,金额太大了，请检查是不是多打了几个零,提示,message,apps/web/src/lib/product-display.ts,119,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.aa26a9a0,写死,其他检查,名称,checkItemName(),apps/web/src/lib/product-display.ts,131,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.bb5c8816,写死,供应商需要的话把它画进基础价、行程加价或上下车加价区域,文字,需要的话到区域页面把它画进基础价、行程加价或上下车加价区域,apps/web/src/lib/product-display.ts,177,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f7c96864,写死,供应商的管理员可以在供应商后台重新启用,文字,请联系你们的管理员,apps/web/src/lib/product-display.ts,178,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.03ab7ae9,写死,需要平台在主数据里处理,文字,请联系平台运营,apps/web/src/lib/product-display.ts,179,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.90c48f5c,写死,需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品,文字,请联系平台运营，或在它现在的城市新建一个商品,apps/web/src/lib/product-display.ts,180,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.ca78ed5b,写死,需要的话到区域页面把它画进基础价、行程加价或上下车加价区域,说明,CHARTER_COVERAGE_NOTE,apps/web/src/lib/product-display.ts,188,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.abf4f618,写死,接站指引,文字,guide,apps/web/src/lib/product-display.ts,200,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f084ec31,写死,接机指引,文字,guide,apps/web/src/lib/product-display.ts,200,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.dfb77e09,写死,请联系你们的管理员,文字,"t(""Contactyouradministrator"")",apps/web/src/lib/product-display.ts,201,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.1cd12486,写死,请联系平台运营,文字,"t(""Contactplatformoperations"")",apps/web/src/lib/product-display.ts,202,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.c619c76d,写死,子品牌「{brandName}」已停用,文字,t(),apps/web/src/lib/product-display.ts,215,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9486b2c0,写死,城市「{cityName}」已被平台停用,文字,t(),apps/web/src/lib/product-display.ts,216,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.a52cfc7c,写死,这个商品没有接送点,文字,"t(""Thisproducthasnopickuppoint"")",apps/web/src/lib/product-display.ts,217,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.4e2b2287,写死,接送点「{…}」已被平台停用,文字,t(),apps/web/src/lib/product-display.ts,218,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.2500ce7a,写死,请联系平台运营，或在它现在的城市新建一个商品,文字,t(),apps/web/src/lib/product-display.ts,220,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cce0e1ad,写死,接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了,文字,t(),apps/web/src/lib/product-display.ts,220,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.7197c537,写死,还没有选服务区域,文字,"t(""Noserviceareaselectedyet"")",apps/web/src/lib/product-display.ts,221,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0194aae4,写死,选的服务区域里有 {disabled} 个已停用，请重新启用或移除,文字,t(),apps/web/src/lib/product-display.ts,223,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.57cecc5e,写死,选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除,文字,t(),apps/web/src/lib/product-display.ts,224,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cf1cc4b1,写死,还没有选车型组,文字,"t(""Novehiclegroupselectedyet"")",apps/web/src/lib/product-display.ts,225,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.8823ccd0,写死,选的车型组里有 {…} 个已被平台停用，请移除,文字,t(),apps/web/src/lib/product-display.ts,226,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3d439485,写死,有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择,文字,t(),apps/web/src/lib/product-display.ts,227,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.c194a2ac,写死,还没有填调度人,文字,"t(""Nodispatcherenteredyet"")",apps/web/src/lib/product-display.ts,228,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.02cb3c77,写死,还没有填服务时间,文字,"t(""Servicehoursnotenteredyet"")",apps/web/src/lib/product-display.ts,230,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.78ebdb20,写死,还没有填提前预订时长,文字,"t(""Bookingleadtimenotenteredyet"")",apps/web/src/lib/product-display.ts,231,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.13c90eef,写死,加急预订：还没有填加急阶梯,文字,"t(""Urgentbooking:tiersnotenteredyet"")",apps/web/src/lib/product-display.ts,232,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0e15cf05,写死,夜间加价：时段、计费方式、金额还没有填齐,文字,t(),apps/web/src/lib/product-display.ts,233,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.6aef50b4,写死,还没有保存过免费等待（打开服务规则，确认后保存即可）,文字,t(),apps/web/src/lib/product-display.ts,234,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.d01d140c,写死,勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选,文字,t(),apps/web/src/lib/product-display.ts,235,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.63ea7949,写死,免费等待比平台规定的最少时间短（平台调整过标准），请改长,文字,t(),apps/web/src/lib/product-display.ts,236,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.b8babf02,写死,还没有填标题（至少一种语言）,文字,"t(""Notitleyet(atleastonelanguage)"")",apps/web/src/lib/product-display.ts,238,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.cecfef24,写死,{…}还没有填{guide},文字,t(),apps/web/src/lib/product-display.ts,240,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.caa66304,写死,还没有设价格（至少要有 1 条启用、没过期的价格）,文字,t(),apps/web/src/lib/product-display.ts,243,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3c9c95d1,写死,现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格,文字,t(),apps/web/src/lib/product-display.ts,244,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.09eb7230,写死,价格都停用了，至少要启用 1 条,文字,t(),apps/web/src/lib/product-display.ts,245,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.ae138201,写死,价格都过期了，请把生效日期延长，或加一段新的,文字,t(),apps/web/src/lib/product-display.ts,246,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.054a6c30,写死,调价规则「{name}」会把价格调到不大于 0，这些价格报不出来,文字,t(),apps/web/src/lib/product-display.ts,255,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e5cb4da6,写死,有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来,文字,t(),apps/web/src/lib/product-display.ts,258,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.55b13861,写死,几条调价规则,文字,names,apps/web/src/lib/product-display.ts,274,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.24827e6f,写死,（最早是 {…}{…}{…}）,文字,when,apps/web/src/lib/product-display.ts,275,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.26717e81,写死,，今后一年里有 {…} 天,文字,when,apps/web/src/lib/product-display.ts,275,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9f1f811c,写死,有 {…} 条价格,文字,prices,apps/web/src/lib/product-display.ts,276,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.da8110aa,写死,有的价格,文字,prices,apps/web/src/lib/product-display.ts,276,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0ac4d0a4,写死,{names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来,文字,text,apps/web/src/lib/product-display.ts,278,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.3a7d9aff,写死,{names}同时生效时{when}，{prices}调完不大于 0，报不出来,文字,text,apps/web/src/lib/product-display.ts,278,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.e98ccd45,写死,第 {…} 条,名称,label,apps/web/src/lib/product-display.ts,279,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.f03e63e3,写死,库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。,文字,t(),apps/web/src/lib/product-display.ts,282,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.d428556d,写死,热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价,文字,t(),apps/web/src/lib/product-display.ts,292,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.97fa24c1,写死,有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价,文字,t(),apps/web/src/lib/product-display.ts,295,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.0db53618,写死,一部分,文字,text,apps/web/src/lib/product-display.ts,304,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.470aed49,写死,报价区域{…}有{…}不在任何运营区域里，那部分不会报价,文字,text,apps/web/src/lib/product-display.ts,304,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品在界面上怎么写（product-display.ts）,product-display.9252469d,写死,有一项不符合要求,文字,text,apps/web/src/lib/product-display.ts,311,供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 32 个页面
+前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.6bbfa92c,写死,你没有权限修改商品。需要的话，请联系你们的管理员开通。,文字,PRODUCT_FORBIDDEN_TEXT,apps/web/src/lib/product-failure.ts,5,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
+前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.848a9d1e,写死,你填写的内容还在。,文字,tail,apps/web/src/lib/product-failure.ts,16,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
+前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.730474a3,写死,网络连接失败，请检查网络后重试。{tail},提示,saveFailureText(),apps/web/src/lib/product-failure.ts,17,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
+前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.975363e3,写死,系统暂时无法{action}，请稍后再试。{tail},提示,saveFailureText(),apps/web/src/lib/product-failure.ts,18,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
+前端公共组件和共用文案,商品各页面共用的出错文字（product-failure.ts）,product-failure.6dcd041f,写死,这一项不符合要求，请检查后重试,提示,message,apps/web/src/lib/product-failure.ts,36,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）；运营后台 · 待审核；运营后台 · 报价试算 等 9 个页面
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.6a4d05d4,写死,如 JP、KR。决定要交哪些资质。,说明,hint,apps/web/src/lib/profile-display.ts,11,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.caecf589,写死,{country_code}（两位代码）,名称,label,apps/web/src/lib/profile-display.ts,11,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.f9b8c2d0,写死,和营业执照、登记簿上的一致。,说明,hint,apps/web/src/lib/profile-display.ts,12,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）

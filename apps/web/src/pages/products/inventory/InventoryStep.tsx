@@ -43,7 +43,7 @@ import {
 } from "../../../lib/inventory-form.ts";
 import { displayName } from "../../../lib/master-display.ts";
 import { addMonths, daysInRange, isMonth, monthDates, monthOf, monthTitle, sameDayIn, weekdayName } from "../../../lib/price-calendar.ts";
-import { PRODUCT_FORBIDDEN_TEXT, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
+import { productForbiddenText, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
 import { importPath, productPath } from "../../../lib/product-paths.ts";
 import { tidyDate } from "../../../lib/time-input.ts";
 import { useLoad } from "../../../lib/use-load.ts";
@@ -156,7 +156,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
     if (err.code === "VALIDATION_FAILED") return { kind: "issues", issues: serverIssues(err).map((issue) => ({ path: issue.path, reason: issue.reason })) };
     if (err.code === "CONCURRENT_UPDATE") return { kind: "text", text: `同时有其他人在修改，这次没有${action}成功。请再点一次。` };
     if (err.code === "PUBLISH_CHECK_FAILED") return { kind: "text", text: "这个商品已上架，改成这样就不满足上架的条件了。" };
-    if (err.status === 403) return { kind: "text", text: PRODUCT_FORBIDDEN_TEXT };
+    if (err.status === 403) return { kind: "text", text: productForbiddenText() };
     if (err.status === 404) return { kind: "text", text: "找不到这个商品，它可能已被别人删除。" };
     return { kind: "text", text: saveFailureText(err, action, true) };
   };

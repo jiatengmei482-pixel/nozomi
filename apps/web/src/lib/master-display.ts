@@ -146,8 +146,9 @@ export function placeCategoryName(category: PlaceCategory | null): string {
 export function flightScopeName(scope: FlightScope | null): string {
   return scope === null ? "—" : FLIGHT_SCOPE_NAMES[scope];
 }
-export function vehicleGradeName(grade: VehicleGrade): string {
-  return VEHICLE_GRADE_NAMES[grade];
+const VEHICLE_GRADE_NAMES_EN: Readonly<Record<VehicleGrade, string>> = { economy: "Economy", comfort: "Comfort", business: "Business", luxury: "Luxury" };
+export function vehicleGradeName(grade: VehicleGrade, lang: ConsoleLang = documentConsoleLang()): string {
+  return (lang === "en" ? VEHICLE_GRADE_NAMES_EN : VEHICLE_GRADE_NAMES)[grade];
 }
 
 const countFormat = new Intl.NumberFormat("zh-Hans");

@@ -2,6 +2,8 @@
  * 一步的外壳：标题、页面级提示、吸底的操作区、保存、保存被拒、别人先改了、离开或换步骤时的确认。
  * 每一步只管自己的字段和「怎么提交」；这里管所有步骤都一样的事（docs/design/pages/tenant-products.md 3.3、3.4、第 8 节）。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ApiError } from "../../api/client.ts";
@@ -13,13 +15,14 @@ import { Dialog } from "../../components/Dialog.tsx";
 import { Icon } from "../../components/Icon.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { CHECK_STEP, checkItemName, checkReasons, isUnavailable } from "../../lib/product-display.ts";
-import { PRODUCT_FORBIDDEN_TEXT, type ServerIssue, saveFailureText, serverIssues } from "../../lib/product-failure.ts";
+import { productForbiddenText, type ServerIssue, saveFailureText, serverIssues } from "../../lib/product-failure.ts";
 import { PRODUCT_LIST_PATH, type ProductStepSlug, productPath } from "../../lib/product-paths.ts";
 import { useLeaveGuard } from "../../lib/use-leave-guard.ts";
 import { type ProductFrame, type StepProblem, focusAnchor } from "./frame.ts";
 import { type InputSource, StepTitle, clearStepChange, inputSourceOf, markStepChange, useStepTitleFocus } from "./step-title.tsx";
 
 const LOCKED_FIELD_NAMES: Readonly<Record<string, string>> = { brand_id: "子品牌", city_id: "城市", category: "品类", poi_id: "接送点" };
+const LOCKED_FIELD_NAMES_EN: Readonly<Record<string, string>> = { brand_id: "Sub-brand", city_id: "City", category: "Category", poi_id: "Pickup point" };
 
 export interface StepController {
   /** 当前内容和上次取到（或保存成功）时不同 */
@@ -86,6 +89,8 @@ export function StepShell({
   intro?: ReactNode;
   children(view: StepView): ReactNode;
 }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const navigate = useNavigate();
   const location = useLocation();
   const toast = useToast();
@@ -127,44 +132,44 @@ export function StepShell({
   const rejected = (err: unknown): void => {
     if (handleAuthFailure(err)) return;
     if (controller.handleRejection?.(err) === true) return;
-    if (!(err instanceof ApiError)) return setNotice({ kind: "danger", text: saveFailureText(err, "保存", true) });
+    if (!(err instanceof ApiError)) return setNotice({ kind: "danger", text: saveFailureText(err, tx("保存", "Save"), true) });
     switch (err.code) {
       case "VALIDATION_FAILED": {
         const placed = controller.placeServerIssues(serverIssues(err));
         if (placed.length > 0) return showProblems(placed);
-        return setNotice({ kind: "danger", text: "提交的内容不符合要求，请检查后重试。" });
+        return setNotice({ kind: "danger", text: tx("提交的内容不符合要求，请检查后重试。", "What you submitted doesn't meet the requirements. Check it and try again.") });
       }
       case "BAD_REQUEST":
-        return setNotice({ kind: "danger", text: "提交的内容不符合要求，请检查后重试。" });
+        return setNotice({ kind: "danger", text: tx("提交的内容不符合要求，请检查后重试。", "What you submitted doesn't meet the requirements. Check it and try again.") });
       case "MASTER_DATA_NOT_READY": {
         const reason = typeof err.details["reason"] === "string" ? err.details["reason"] : "";
         const placed = controller.placeServerIssues([{ path: reason === "PICKUP_PLACE_DISABLED" || reason === "PICKUP_PLACE_OTHER_CITY" ? "/poi_id" : "/city_id", reason: reason === "" ? "CITY_DISABLED" : reason, message: "", detail: {} }]);
-        return placed.length > 0 ? showProblems(placed) : setNotice({ kind: "danger", text: "选的城市或接送点已经被平台停用，请换一个。" });
+        return placed.length > 0 ? showProblems(placed) : setNotice({ kind: "danger", text: tx("选的城市或接送点已经被平台停用，请换一个。", "The selected city or pickup point has been disabled by the platform. Choose another.") });
       }
       case "PUBLISH_CHECK_FAILED": {
         const items = Array.isArray(err.details["items"]) ? (err.details["items"] as PublishCheckItemBody[]) : [];
         const context = frame.checkContext;
-        const reasons = context === null ? [] : items.filter((item) => item.required && !item.passed && !isUnavailable(item)).flatMap((item) => checkReasons(item, context).map((reason) => ({ text: `${checkItemName(item.key)}：${reason.text}`, target: CHECK_STEP[item.key as keyof typeof CHECK_STEP] === slug && reason.anchor ? reason.anchor : "" })));
-        return setNotice({ kind: "danger", title: "没有保存。", text: "这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。", items: reasons });
+        const reasons = context === null ? [] : items.filter((item) => item.required && !item.passed && !isUnavailable(item)).flatMap((item) => checkReasons(item, context).map((reason) => ({ text: lang === "en" ? `${checkItemName(item.key)}: ${reason.text}` : `${checkItemName(item.key)}：${reason.text}`, target: CHECK_STEP[item.key as keyof typeof CHECK_STEP] === slug && reason.anchor ? reason.anchor : "" })));
+        return setNotice({ kind: "danger", title: tx("没有保存。", "Not saved."), text: tx("这个商品已上架，改成这样就不满足上架的条件了。请补齐后再保存；要大改，请先下架。", "This product is listed, and with these changes it would no longer meet the listing conditions. Complete them before saving; for big changes, unlist it first."), items: reasons });
       }
       case "VERSION_CONFLICT":
         return setConflict(true);
       case "CONCURRENT_UPDATE":
-        return setNotice({ kind: "warning", text: "同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。" });
+        return setNotice({ kind: "warning", text: tx("同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。", "Someone else was changing related data at the same time, so this save didn't go through. Click Save again.") });
       case "FIELD_LOCKED": {
-        const fields = Array.isArray(err.details["fields"]) ? (err.details["fields"] as unknown[]).map((field) => LOCKED_FIELD_NAMES[String(field)]).filter((name): name is string => name !== undefined) : [];
-        return setNotice({ kind: "danger", text: `${fields.length > 0 ? fields.join("、") : "有些内容"}创建后不能修改。请刷新页面后重试。` });
+        const fields = Array.isArray(err.details["fields"]) ? (err.details["fields"] as unknown[]).map((field) => (lang === "en" ? LOCKED_FIELD_NAMES_EN : LOCKED_FIELD_NAMES)[String(field)]).filter((name): name is string => name !== undefined) : [];
+        return setNotice({ kind: "danger", text: tx(`${fields.length > 0 ? fields.join("、") : "有些内容"}创建后不能修改。请刷新页面后重试。`, `${fields.length > 0 ? fields.join(", ") : "Some fields"} can’t be changed after creation. Refresh the page and try again.`) });
       }
       default:
         if (err.status === 403) {
-          setLocked("没有修改权限");
-          return setNotice({ kind: "danger", text: PRODUCT_FORBIDDEN_TEXT });
+          setLocked(tx("没有修改权限", "No permission to change"));
+          return setNotice({ kind: "danger", text: productForbiddenText() });
         }
         if (err.status === 404) {
-          setLocked("这个商品已经不存在");
-          return setNotice({ kind: "danger", text: "找不到这个商品，它可能已被别人删除。", action: <Link className="link" to={PRODUCT_LIST_PATH}>回到商品列表</Link> });
+          setLocked(tx("这个商品已经不存在", "This product no longer exists"));
+          return setNotice({ kind: "danger", text: tx("找不到这个商品，它可能已被别人删除。", "This product was not found; someone may have deleted it."), action: <Link className="link" to={PRODUCT_LIST_PATH}>{tx("回到商品列表", "Back to product list")}</Link> });
         }
-        return setNotice({ kind: "danger", text: saveFailureText(err, "保存", true) });
+        return setNotice({ kind: "danger", text: saveFailureText(err, tx("保存", "Save"), true) });
     }
   };
 
@@ -191,9 +196,9 @@ export function StepShell({
     }
     setSaving(then === "stay" ? "stay" : then === "next" ? "next" : "leave");
     try {
-      const successText = controller.successText?.() ?? "已保存";
+      const successText = controller.successText?.() ?? tx("已保存", "Saved");
       const id = await controller.submit();
-      toast(created ? "已创建商品，现在是草稿" : successText);
+      toast(created ? tx("已创建商品，现在是草稿", "Product created as a draft") : successText);
       setAttempted(false);
       const to = destination(id);
       if (to !== null) go(to, created ? { replace: true, state: { created: true } } : {});
@@ -211,8 +216,8 @@ export function StepShell({
 
   const busy = saving !== null;
   const disabled = conflict || locked !== null || (controller.blocked ?? null) !== null;
-  const reason = conflict ? "请先载入最新内容" : (locked ?? controller.blocked ?? null);
-  const saveLabel = status === "draft" ? "保存草稿" : "保存";
+  const reason = conflict ? tx("请先载入最新内容", "Load the latest content first") : (locked ?? controller.blocked ?? null);
+  const saveLabel = status === "draft" ? tx("保存草稿", "Save draft") : tx("保存", "Save");
   const view: StepView = { busy, attempted, hint };
 
   return (
@@ -225,7 +230,7 @@ export function StepShell({
       <div role="alert" className="step__alerts">
         {problems.length > 0 && (
           <Alert kind="danger">
-            <strong className="alert__title">{`有 ${problems.length} 处需要修改`}</strong>
+            <strong className="alert__title">{tx(`有 ${problems.length} 处需要修改`, `${problems.length} issue(s) to fix`)}</strong>
             <span className="error-summary__list">
               {problems.map((problem, index) => (
                 <button key={index} type="button" className="link error-summary__item" onClick={() => focusAnchor(problem.target)}>
@@ -237,8 +242,8 @@ export function StepShell({
         )}
         {conflict && (
           <Alert kind="warning">
-            <strong className="alert__title">{controller.keepsEditsOnReload ? "这个商品刚被别人修改过，你的修改还没有保存。" : "这个商品刚被别人修改过，你在这一步的修改还没有保存。"}</strong>
-            <span>{controller.keepsEditsOnReload ? "点下面的按钮载入最新的内容，你没保存的修改会留着。" : "请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。"}</span>
+            <strong className="alert__title">{controller.keepsEditsOnReload ? tx("这个商品刚被别人修改过，你的修改还没有保存。", "Someone else just changed this product; your changes have not been saved.") : tx("这个商品刚被别人修改过，你在这一步的修改还没有保存。", "Someone else just changed this product; your changes in this step have not been saved.")}</strong>
+            <span>{controller.keepsEditsOnReload ? tx("点下面的按钮载入最新的内容，你没保存的修改会留着。", "Click the button below to load the latest content; your unsaved changes are kept.") : tx("请先载入最新内容，再重新修改。载入后，你在这一步还没保存的修改会丢失。", "Load the latest content first, then edit again. Unsaved changes in this step will be lost when loading.")}</span>
             <span className="alert__actions">
               <Button
                 size="sm"
@@ -248,11 +253,11 @@ export function StepShell({
                   setConflict(false);
                   setProblems([]);
                   setAttempted(false);
-                  setNotice({ kind: "info", text: controller.keepsEditsOnReload ? "已载入最新内容，你的修改还在，检查后再点保存。" : "已载入最新内容。" });
+                  setNotice({ kind: "info", text: controller.keepsEditsOnReload ? tx("已载入最新内容，你的修改还在，检查后再点保存。", "Loaded the latest content; your changes are still here. Check them, then click Save.") : tx("已载入最新内容。", "Loaded the latest content.") });
                   focusTitle(heading.current, inputSourceOf(event));
                 }}
               >
-                {controller.keepsEditsOnReload ? "载入最新内容，保留我的修改" : "载入最新内容"}
+                {controller.keepsEditsOnReload ? tx("载入最新内容，保留我的修改", "Load latest, keep my changes") : tx("载入最新内容", "Load latest content")}
               </Button>
             </span>
           </Alert>
@@ -286,7 +291,7 @@ export function StepShell({
       {frame.readOnly ? (
         <div>
           <LinkButton to={frame.listPath} state={frame.listState}>
-            回到列表
+            {tx("回到列表", "Back to list")}
           </LinkButton>
         </div>
       ) : (
@@ -295,7 +300,7 @@ export function StepShell({
             {controller.summary !== undefined ? (
               controller.summary
             ) : controller.missing.count === 0 ? (
-              "这一步已完成"
+              tx("这一步已完成", "This step is done")
             ) : (
               <button
                 type="button"
@@ -306,27 +311,27 @@ export function StepShell({
                 }}
               >
                 <Icon name="alert-triangle" />
-                {`这一步还差 ${controller.missing.count} 项`}
+                {tx(`这一步还差 ${controller.missing.count} 项`, `${controller.missing.count} item(s) missing in this step`)}
               </button>
             )}
-            {controller.summary === undefined && controller.dirty ? " · 有未保存的修改" : ""}
-            {status === "published" ? " · 已上架，保存后约 1 分钟生效" : ""}
+            {controller.summary === undefined && controller.dirty ? tx(" · 有未保存的修改", " · Unsaved changes") : ""}
+            {status === "published" ? tx(" · 已上架，保存后约 1 分钟生效", " · Listed; changes take effect about 1 minute after saving") : ""}
             {reason !== null ? ` · ${reason}` : ""}
           </span>
           <Button variant="text" disabled={busy} onClick={cancel}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
-          <Button variant="secondary" disabled={disabled || (busy && saving !== "stay")} loading={saving === "stay"} loadingText="保存中…" onClick={(event) => void save("stay", inputSourceOf(event))}>
+          <Button variant="secondary" disabled={disabled || (busy && saving !== "stay")} loading={saving === "stay"} loadingText={tx("保存中…", "Saving…")} onClick={(event) => void save("stay", inputSourceOf(event))}>
             {saveLabel}
           </Button>
-          <Button variant="primary" disabled={disabled || (busy && saving !== "next")} loading={saving === "next"} loadingText="保存中…" onClick={(event) => void save("next", inputSourceOf(event))}>
+          <Button variant="primary" disabled={disabled || (busy && saving !== "next")} loading={saving === "next"} loadingText={tx("保存中…", "Saving…")} onClick={(event) => void save("next", inputSourceOf(event))}>
             {next.label}
           </Button>
         </div>
       )}
       <Dialog
         open={leaving !== null}
-        title="这一步有未保存的修改"
+        title={tx("这一步有未保存的修改", "This step has unsaved changes")}
         busy={saving === "leave"}
         onClose={() => {
           // 留下：被拦下的那次点击记下的换步没有发生
@@ -339,7 +344,7 @@ export function StepShell({
                 clearStepChange();
                 setLeaving(null);
               }}>
-              继续编辑
+              {tx("继续编辑", "Keep editing")}
             </Button>
             <Button
               variant="secondary"
@@ -353,12 +358,12 @@ export function StepShell({
                 void navigate(to, to === frame.listPath ? { state: frame.listState } : {});
               }}
             >
-              不保存
+              {tx("不保存", "Don't save")}
             </Button>
             <Button
               variant="primary"
               loading={saving === "leave"}
-              loadingText="保存中…"
+              loadingText={tx("保存中…", "Saving…")}
               disabled={disabled}
               onClick={(event) => {
                 const to = leaving;
@@ -368,12 +373,12 @@ export function StepShell({
                 if (to !== null) void save(to, inputSourceOf(event));
               }}
             >
-              保存并继续
+              {tx("保存并继续", "Save and continue")}
             </Button>
           </>
         }
       >
-        <p>要先保存吗？</p>
+        <p>{tx("要先保存吗？", "Save first?")}</p>
       </Dialog>
     </div>
   );

@@ -3,6 +3,8 @@
  * 供应商后台的新建 / 编辑页和运营后台的只读查看页（docs/design/pages/platform-products.md）共用这一份：
  * 步骤和它们的完成情况、各步骤的内容组件都是同一套，差别只在 `frame`（只读、数据从哪来、链接指向哪）。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { type ConsoleLang, documentConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { INVENTORY_MODE_NAMES } from "@nozomi/domain";
 import type { ReactNode } from "react";
 import type { Product, PublishCheckResult } from "../../api/products.ts";
@@ -28,6 +30,13 @@ export const PRODUCT_STEPS: readonly { key: string; name: string; slug: ProductS
   { key: "content", name: "商品详情", slug: "content", check: "content" },
 ];
 export const PRODUCT_STEP_TITLES: Readonly<Record<ProductStepSlug, string>> = { basic: "基础信息", "service-rules": "服务规则", prices: "价格规则", inventory: "库存", content: "商品详情", publish: "上架检查" };
+const PRODUCT_STEP_NAMES_EN: Readonly<Record<string, string>> = { basic: "Basics", "service-rules": "Service rules", "price-rules": "Price rules", inventory: "Inventory", content: "Product details" };
+export const PRODUCT_STEP_TITLES_EN: Readonly<Record<ProductStepSlug, string>> = { basic: "Basics", "service-rules": "Service rules", prices: "Price rules", inventory: "Inventory", content: "Product details", publish: "Listing check" };
+
+/** 步骤名（供应商后台选 English 时英文，M13-10）。 */
+export function productStepTitle(slug: ProductStepSlug, lang: ConsoleLang = documentConsoleLang()): string {
+  return (lang === "en" ? PRODUCT_STEP_TITLES_EN : PRODUCT_STEP_TITLES)[slug];
+}
 const SOON: StepStatus = { icon: "clock", tone: "muted", text: "即将开放" };
 const UNKNOWN: StepStatus = { icon: null, tone: "muted", text: "—" };
 
@@ -64,43 +73,45 @@ export interface ProductStepsProps {
 }
 
 export function ProductSteps({ frame, isNew = false, current, rest, checkStatus, onReloadCheck, placeholder, inventory }: ProductStepsProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { product, check, checkContext: context, inventoryMode } = frame;
   const checkFailed = !isNew && check === null && checkStatus === "error";
   const stepStatus = (entry: (typeof PRODUCT_STEPS)[number]): StepStatus | "loading" => {
-    if (entry.slug === null) return SOON;
-    if (isNew) return entry.key === "basic" ? { icon: "circle", tone: "muted", text: "未保存" } : { icon: "lock", tone: "muted", text: "先保存第 1 步" };
+    if (entry.slug === null) return lang === "en" ? { ...SOON, text: "Coming soon" } : SOON;
+    if (isNew) return entry.key === "basic" ? { icon: "circle", tone: "muted", text: tx("未保存", "Not saved") } : { icon: "lock", tone: "muted", text: tx("先保存第 1 步", "Save step 1 first") };
     if (check === null || context === null) return checkFailed ? UNKNOWN : "loading";
     const item = check.items.find((candidate) => candidate.key === entry.check);
     if (!item) return UNKNOWN;
     // 库存不是必须的：不限量 / 限量都算完成；限量但从今天起没有库存时提醒（不拦上架）
     if (entry.key === "inventory") {
-      if (item.issues.some((issue) => issue.reason === "NO_INVENTORY_AHEAD")) return { icon: "alert-triangle", tone: "warning", text: "从今天起没有库存" };
-      return { icon: "check", tone: "success", text: inventoryMode === null ? "已完成" : `已完成 · ${INVENTORY_MODE_NAMES[inventoryMode]}` };
+      if (item.issues.some((issue) => issue.reason === "NO_INVENTORY_AHEAD")) return { icon: "alert-triangle", tone: "warning", text: tx("从今天起没有库存", "No stock from today") };
+      return { icon: "check", tone: "success", text: inventoryMode === null ? tx("已完成", "Done") : tx(`已完成 · ${INVENTORY_MODE_NAMES[inventoryMode]}`, `Done · ${inventoryMode === "unlimited" ? "Unlimited" : "Limited"}`) };
     }
-    return item.passed ? { icon: "check", tone: "success", text: "已完成" } : { icon: "alert-triangle", tone: "warning", text: `还差 ${Math.max(1, checkItemGap(item, context))} 项` };
+    return item.passed ? { icon: "check", tone: "success", text: tx("已完成", "Done") } : { icon: "alert-triangle", tone: "warning", text: tx(`还差 ${Math.max(1, checkItemGap(item, context))} 项`, `${Math.max(1, checkItemGap(item, context))} item(s) missing`) };
   };
   const publishStatus = (): StepStatus | "loading" => {
-    if (isNew) return { icon: "lock", tone: "muted", text: "先保存第 1 步" };
-    if (product?.status === "published") return { icon: "check", tone: "success", text: "已上架" };
+    if (isNew) return { icon: "lock", tone: "muted", text: tx("先保存第 1 步", "Save step 1 first") };
+    if (product?.status === "published") return { icon: "check", tone: "success", text: tx("已上架", "Listed") };
     if (check === null) return checkFailed ? UNKNOWN : "loading";
     const overview = checkOverview(check);
-    if (overview.canPublish) return { icon: "check", tone: "success", text: "可以上架" };
-    if (overview.failed.length > 0) return { icon: "alert-triangle", tone: "warning", text: `还差 ${overview.failed.length} 项` };
-    return { icon: "clock", tone: "info", text: `等待开放 ${overview.unavailable.length} 步` };
+    if (overview.canPublish) return { icon: "check", tone: "success", text: tx("可以上架", "Ready to list") };
+    if (overview.failed.length > 0) return { icon: "alert-triangle", tone: "warning", text: tx(`还差 ${overview.failed.length} 项`, `${overview.failed.length} item(s) missing`) };
+    return { icon: "clock", tone: "info", text: tx(`等待开放 ${overview.unavailable.length} 步`, `${overview.unavailable.length} step(s) not yet available`) };
   };
   const paths = frame.source.paths;
   const steps: StepEntry[] = PRODUCT_STEPS.map((entry, index) => ({
     key: entry.key,
     number: index + 1,
-    name: entry.name,
+    name: lang === "en" ? (PRODUCT_STEP_NAMES_EN[entry.key] ?? entry.name) : entry.name,
     current: entry.slug === current,
     status: stepStatus(entry),
     ...(entry.slug !== null && product ? { to: paths.step(product.id, entry.slug) } : {}),
   }));
-  const done = steps.filter((entry) => entry.status !== "loading" && entry.status.text.startsWith("已完成")).length;
-  const closing: StepEntry[] = [{ key: "publish", name: "上架检查", current: current === "publish", status: publishStatus(), ...(product ? { to: paths.step(product.id, "publish") } : {}) }];
-  const soon = PRODUCT_STEPS.filter((entry) => entry.slug === null).map((entry) => `「${entry.name}」`);
-  const nav = <StepNav title="配置步骤" progress={`已完成 ${done} / ${PRODUCT_STEPS.length}`} steps={steps} closing={closing} {...(soon.length > 0 ? { note: `${soon.join("")}正在开发，开放后会出现在这里。现在可以先把其他几步配好。` } : {})} />;
+  const done = steps.filter((entry) => entry.status !== "loading" && entry.status.text.startsWith(tx("已完成", "Done"))).length;
+  const closing: StepEntry[] = [{ key: "publish", name: tx("上架检查", "Listing check"), current: current === "publish", status: publishStatus(), ...(product ? { to: paths.step(product.id, "publish") } : {}) }];
+  const soon = PRODUCT_STEPS.filter((entry) => entry.slug === null).map((entry) => (lang === "en" ? `“${PRODUCT_STEP_NAMES_EN[entry.key] ?? entry.name}” ` : `「${entry.name}」`));
+  const nav = <StepNav title={tx("配置步骤", "Setup steps")} progress={tx(`已完成 ${done} / ${PRODUCT_STEPS.length}`, `${done} / ${PRODUCT_STEPS.length} done`)} steps={steps} closing={closing} {...(soon.length > 0 ? { note: tx(`${soon.join("")}正在开发，开放后会出现在这里。现在可以先把其他几步配好。`, `${soon.join("")}is in development and will appear here once available. You can set up the other steps now.`) } : {})} />;
 
   let content: ReactNode;
   if (isNew) content = <BasicStep key="new" frame={frame} />;
