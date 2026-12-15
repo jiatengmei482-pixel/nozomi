@@ -189,6 +189,23 @@ async function expectEnglishPage(path: string, api: string, heading: string, bod
   assert.doesNotMatch(visibleAndSpokenText(), HAN, heading);
 }
 
+test("诊断：中文工单列表能打开", async () => {
+  process.stderr.write("DIAG zh start\n");
+  openApp("/tickets", "tenant", "admin", ({ method, url }) => (method === "GET" && url.pathname === "/tenant/v1/tickets" ? json(200, { items: [], next_cursor: null }) : method === "GET" && url.pathname === "/tenant/v1/auth/me" ? null : apiError(500, "INTERNAL", "服务器出错")));
+  process.stderr.write("DIAG zh rendered\n");
+  await waitFor(() => assert.ok(h1Texts().includes("工单"), h1Texts().join(" / ")));
+  process.stderr.write("DIAG zh h1\n");
+});
+
+test("诊断：English 工单列表 h1", async () => {
+  process.stderr.write("DIAG en start\n");
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  openApp("/tickets", "tenant", "admin", ({ method, url }) => (method === "GET" && url.pathname === "/tenant/v1/tickets" ? json(200, { items: [], next_cursor: null }) : method === "GET" && url.pathname === "/tenant/v1/auth/me" ? null : apiError(500, "INTERNAL", "服务器出错")));
+  process.stderr.write("DIAG en rendered\n");
+  await waitFor(() => assert.ok(h1Texts().includes("Tickets"), h1Texts().join(" / ")));
+  process.stderr.write("DIAG en h1\n");
+});
+
 test("选了 English：工单列表（还没有工单时）一个汉字都没有（M13-06）", async () => {
   await expectEnglishPage("/tickets", "/tenant/v1/tickets", "Tickets");
 });
