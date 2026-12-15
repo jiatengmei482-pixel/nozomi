@@ -5,6 +5,8 @@
  * 图形、控制点、图例全部是这里自己画的 SVG / HTML，颜色只用设计令牌；
  * 图形的状态和操作在 lib/area-editor.ts（纯函数），这里只把指针事件翻译成那边的操作。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { AREA_LIMITS, type AreaOverlapPiece, type AreaPolygonKind, type AreaRole, type Position, haversineMeters, normalizeRing } from "@nozomi/domain";
 import L from "leaflet";
 import { type Dispatch, type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -54,6 +56,7 @@ const CLOSE_PIXELS = 12;
 const HATCH_SPACING = 6;
 const LABEL_SHIFT = 0.6;
 const PROBE_LABELS = { operate: "在营运区内", forbid: "在禁行区内", outside: "不在营运区内" } as const;
+const PROBE_LABELS_EN = { operate: "In a service zone", forbid: "In an excluded zone", outside: "Not in a service zone" } as const;
 
 interface Pixel {
   x: number;
@@ -82,6 +85,8 @@ function isPlaced(position: Position): boolean {
 }
 
 export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, newKind, onToolDone, onProbe, probe, cityCenter, fitSignal, outside = [], role = "both", labelOf = shapeName, hideLegend = false }: AreaMapProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const containerRef = useRef<HTMLDivElement>(null);
   const clipId = `area-clip-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const mapRef = useRef<L.Map | null>(null);
@@ -263,7 +268,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
     else if (shape.circle) {
       const radius = Math.round(haversineMeters({ lat: shape.circle.lat, lng: shape.circle.lng }, { lat: position[1], lng: position[0] }));
       const radiusM = Math.min(AREA_LIMITS.maxRadiusM, Math.max(AREA_LIMITS.minRadiusM, radius));
-      setRadiusHint(`半径 ${metersToKmText(radiusM)} 公里`);
+      setRadiusHint(tx(`半径 ${metersToKmText(radiusM)} 公里`, `Radius ${metersToKmText(radiusM)} km`));
       dispatch({ type: "setCircle", key: target.key, circle: { ...shape.circle, radiusM }, live: true });
     }
   };
@@ -294,18 +299,18 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
 
   const hint =
     tool === "polygon"
-      ? "点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。"
+      ? tx("点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。", "Click the map to add points; double-click, press Enter or click the first point to finish; Backspace removes the last point; Esc cancels.")
       : tool === "circle"
         ? draft.length === 0
-          ? "点一下定圆心；Esc 取消。"
-          : "再点一下定半径；Esc 取消。"
+          ? tx("点一下定圆心；Esc 取消。", "Click to set the center; Esc cancels.")
+          : tx("再点一下定半径；Esc 取消。", "Click again to set the radius; Esc cancels.")
         : tool === "probe"
-          ? "点一个位置来自测；Esc 取消。"
+          ? tx("点一个位置来自测；Esc 取消。", "Click a location to test; Esc cancels.")
           : null;
 
   return (
     <div className={tool === "select" ? "area-map" : "area-map area-map--drawing"}>
-      <div ref={containerRef} className="area-map__canvas" role="application" aria-label="地图：拖动平移，滚轮或加减号缩放" />
+      <div ref={containerRef} className="area-map__canvas" role="application" aria-label={tx("地图：拖动平移，滚轮或加减号缩放", "Map: drag to pan, scroll or use plus/minus to zoom")} />
       {ready && map && (
         <svg className="area-map__overlay" aria-hidden={readOnly || undefined}>
           <defs>
@@ -364,7 +369,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
                     cy={(a.y + b.y) / 2}
                     r={5}
                     role="img"
-                    aria-label={`在第 ${index + 1} 个点后面加一个点`}
+                    aria-label={tx(`在第 ${index + 1} 个点后面加一个点`, `Add a point after point ${index + 1}`)}
                     onPointerDown={(event) => {
                       const position = eventPosition(event);
                       if (!position) return;
@@ -379,13 +384,13 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
                   />
                 );
               })}
-              {selectedEntry.ring.map((point, index) => (isPlaced(point) ? handle(`v-${index}`, project(point), "area-handle", `第 ${index + 1} 个点`, { kind: "vertex", key: selectedEntry.shape.key, index }) : null))}
+              {selectedEntry.ring.map((point, index) => (isPlaced(point) ? handle(`v-${index}`, project(point), "area-handle", tx(`第 ${index + 1} 个点`, `Point ${index + 1}`), { kind: "vertex", key: selectedEntry.shape.key, index }) : null))}
             </g>
           )}
           {!readOnly && tool === "select" && selectedEntry?.shape.circle && (
             <g>
-              {handle("c", project([selectedEntry.shape.circle.lng, selectedEntry.shape.circle.lat]), "area-handle", "圆心", { kind: "center", key: selectedEntry.shape.key })}
-              {handle("r", project(selectedEntry.ring[16] ?? selectedEntry.ring[0] ?? [0, 0]), "area-handle area-handle--radius", "半径", { kind: "radius", key: selectedEntry.shape.key })}
+              {handle("c", project([selectedEntry.shape.circle.lng, selectedEntry.shape.circle.lat]), "area-handle", tx("圆心", "Center"), { kind: "center", key: selectedEntry.shape.key })}
+              {handle("r", project(selectedEntry.ring[16] ?? selectedEntry.ring[0] ?? [0, 0]), "area-handle area-handle--radius", tx("半径", "Radius"), { kind: "radius", key: selectedEntry.shape.key })}
             </g>
           )}
           {tool === "polygon" && draft.length > 0 && (
@@ -400,7 +405,7 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
           {draftCircle && (
             <g>
               <circle className={`area-stroke area-stroke--${newKind} area-stroke--draft`} cx={draftCircle.center.x} cy={draftCircle.center.y} r={Math.hypot(draftCircle.edge.x - draftCircle.center.x, draftCircle.edge.y - draftCircle.center.y)} />
-              <text className="area-label area-label--selected" x={draftCircle.edge.x + 10} y={draftCircle.edge.y}>{`半径 ${metersToKmText(Math.min(AREA_LIMITS.maxRadiusM, Math.max(AREA_LIMITS.minRadiusM, draftCircle.meters)))} 公里`}</text>
+              <text className="area-label area-label--selected" x={draftCircle.edge.x + 10} y={draftCircle.edge.y}>{tx(`半径 ${metersToKmText(Math.min(AREA_LIMITS.maxRadiusM, Math.max(AREA_LIMITS.minRadiusM, draftCircle.meters)))} 公里`, `Radius ${metersToKmText(Math.min(AREA_LIMITS.maxRadiusM, Math.max(AREA_LIMITS.minRadiusM, draftCircle.meters)))} km`)}</text>
             </g>
           )}
           {tool === "circle" && draft[0] && <circle className="area-handle area-handle--static" cx={project(draft[0]).x} cy={project(draft[0]).y} r={4} />}
@@ -408,23 +413,23 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
             <g className="area-probe">
               <circle className="area-probe__pin" cx={project([probe.point.lng, probe.point.lat]).x} cy={project([probe.point.lng, probe.point.lat]).y} r={7} />
               <text className="area-label area-label--selected" x={project([probe.point.lng, probe.point.lat]).x + 12} y={project([probe.point.lng, probe.point.lat]).y + 4}>
-                {PROBE_LABELS[probe.location.result]}
+                {(lang === "en" ? PROBE_LABELS_EN : PROBE_LABELS)[probe.location.result]}
               </text>
             </g>
           )}
         </svg>
       )}
       <div className="area-map__controls">
-        <button type="button" className="icon-button area-map__control" aria-label="放大" onClick={() => mapRef.current?.zoomIn()}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("放大", "Zoom in")} onClick={() => mapRef.current?.zoomIn()}>
           <Icon name="plus" />
         </button>
-        <button type="button" className="icon-button area-map__control" aria-label="缩小" onClick={() => mapRef.current?.zoomOut()}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("缩小", "Zoom out")} onClick={() => mapRef.current?.zoomOut()}>
           <Icon name="minus" />
         </button>
-        <button type="button" className="icon-button area-map__control" aria-label="看全部图形" disabled={drawable.length === 0} onClick={fitAll}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("看全部图形", "Show all shapes")} disabled={drawable.length === 0} onClick={fitAll}>
           <Icon name="map" />
         </button>
-        <button type="button" className="icon-button area-map__control" aria-label="回到城市中心" disabled={cityCenter === null} onClick={() => cityCenter && mapRef.current?.setView([cityCenter.lat, cityCenter.lng], CITY_ZOOM)}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("回到城市中心", "Back to city center")} disabled={cityCenter === null} onClick={() => cityCenter && mapRef.current?.setView([cityCenter.lat, cityCenter.lng], CITY_ZOOM)}>
           <Icon name="target" />
         </button>
       </div>
@@ -433,21 +438,21 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
           {radiusHint ?? hint}
         </p>
       )}
-      {tileTrouble && <p className="area-map__hint area-map__hint--trouble">底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。</p>}
+      {tileTrouble && <p className="area-map__hint area-map__hint--trouble">{tx("底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。", "The base map could not be loaded. Shapes are still shown, and you can do everything with the coordinate table on the left.")}</p>}
       <div className="area-map__footer">
         {!hideLegend && (
-        <ul className="area-map__legend" aria-label="图例">
+        <ul className="area-map__legend" aria-label={tx("图例", "Legend")}>
           <li>
             <Swatch kind="operate" />
-            <strong>营运区</strong> {operateLegendText(role)}
+            <strong>{tx("营运区", "Service zone")}</strong> {operateLegendText(role, lang)}
           </li>
           <li>
             <Swatch kind="forbid" />
-            <strong>禁行区</strong> 不报价，优先于营运区
+            <strong>{tx("禁行区", "Excluded zone")}</strong>{tx(" 不报价，优先于营运区", " No quote; takes priority over service zones")}
           </li>
           <li>
             <Swatch kind="overlap" />
-            <strong>重叠的地方</strong> 按禁行区算
+            <strong>{tx("重叠的地方", "Overlap")}</strong>{tx(" 按禁行区算", " Counts as excluded")}
           </li>
           {outsidePath !== "" && (
             <li>
@@ -455,13 +460,13 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
                 <path className="area-outside" d="M2,2H22V12H2Z" />
                 <path className="area-hatch area-hatch--outside" d="M6,2L2,6M12,2L2,12M18,2L8,12M22,4L14,12M22,10L20,12" />
               </svg>
-              <strong>超出运营区域</strong> 这部分不会报价
+              <strong>{tx("超出运营区域", "Outside operating areas")}</strong>{tx(" 这部分不会报价", " This part does not quote")}
             </li>
           )}
           {probe && (
             <li>
               <Swatch kind="probe" />
-              自测的位置
+              {tx("自测的位置", "Test location")}
             </li>
           )}
         </ul>

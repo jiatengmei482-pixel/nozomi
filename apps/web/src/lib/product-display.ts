@@ -2,6 +2,7 @@
  * 商品在界面上怎么写：显示名、状态徽标、币种、金额的输入和显示、「人数 / 行李数」、上架检查每条原因的定稿文字。
  * 规则本身（校验、缺项、上架检查）全在 @nozomi/domain，这里只管文字。
  */
+import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
 import { GROUPING_PROBLEM, otherCurrencyProblem, tidyAmountText } from "./amount-input.ts";
 import { CURRENCIES, type CurrencyCode, type LocalizedText, MASTER_DATA_LANGUAGES, PRODUCT_CATEGORY_NAMES, PRODUCT_LIMITS, PRODUCT_STATUS_NAMES, PUBLISH_CHECK_NAMES, type ProductStatus, type PublishCheckKey, type ServiceCategory, formatMajor, isCurrencyCode, scaledInteger } from "@nozomi/domain";
 import type { PublishCheckIssue, PublishCheckItemBody, PublishCheckResult } from "../api/products.ts";
@@ -17,6 +18,13 @@ export const PRODUCT_STATUS_BADGES: Readonly<Record<ProductStatus, BadgeSpec>> =
   // 只有测试环境的 QA 测试供应商会有（M8-26，ADR 0078）
   qa_listed: { tone: "info", label: PRODUCT_STATUS_NAMES.qa_listed },
 };
+
+const PRODUCT_STATUS_EN: Readonly<Record<ProductStatus, string>> = { draft: "Draft", published: "Listed", unpublished: "Unlisted", qa_listed: "QA listed" };
+
+/** 商品状态（供应商后台选 English 时英文，M13-09）。 */
+export function productStatusBadge(status: ProductStatus, lang: ConsoleLang = documentConsoleLang()): BadgeSpec {
+  return lang === "en" ? { tone: PRODUCT_STATUS_BADGES[status].tone, label: PRODUCT_STATUS_EN[status] } : PRODUCT_STATUS_BADGES[status];
+}
 
 /** 商品的显示名：详情里的标题；还没填时是「未命名的{品类}商品」。 */
 export function productName(product: { title: LocalizedText; category: ServiceCategory }): DisplayText & { unnamed: boolean } {

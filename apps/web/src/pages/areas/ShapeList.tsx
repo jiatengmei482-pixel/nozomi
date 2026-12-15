@@ -2,6 +2,8 @@
  * 图形列表与坐标表（docs/design/02-components.md 第 23 节、tenant-areas.md 第 5、8 节）：
  * 不靠地图也能完成全部操作——逐点输入、加点、删点、改圆心和半径、改名、删除、复制和粘贴坐标。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { AREA_LIMITS, AREA_POLYGON_KIND_NAMES, type AreaPolygonKind, type AreaShapeWarning, type Position } from "@nozomi/domain";
 import { type Dispatch, useEffect, useId, useRef, useState } from "react";
 import { Alert } from "../../components/Alert.tsx";
@@ -22,6 +24,7 @@ const EMPTY_POINT: Position = [Number.NaN, Number.NaN];
 const METERS_PER_DEGREE = 111_320;
 const MOVE_LIMIT_M = 100_000;
 const MOVE_RANGE_TEXT = `请填 -${MOVE_LIMIT_M} 到 ${MOVE_LIMIT_M} 之间的整数（米）`;
+const MOVE_RANGE_TEXT_EN = `Enter a whole number from -${MOVE_LIMIT_M} to ${MOVE_LIMIT_M} (meters)`;
 
 /** 「向北 / 向东多少米」的一格：留空是 0；不是这个范围里的整数返回 null。 */
 function readMeters(text: string): number | null {
@@ -66,7 +69,8 @@ function NumberCell({ label, value, invalid, readOnly, onChange, onBegin }: { la
   );
 }
 
-function summary(shape: EditorShape): string {
+function summary(shape: EditorShape, lang: ConsoleLang): string {
+  if (lang === "en") return shape.circle ? `Circle · radius ${metersToKmText(shape.circle.radiusM)} km` : `Polygon · ${shape.ring.length} points`;
   return shape.circle ? `圆 · 半径 ${metersToKmText(shape.circle.radiusM)} 公里` : `多边形 · ${shape.ring.length} 个点`;
 }
 
@@ -87,6 +91,8 @@ export interface ShapeListProps {
 }
 
 export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName, warnings, serverProblems, areaProblems, onPaste }: ShapeListProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const toast = useToast();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const [renaming, setRenaming] = useState<{ key: string; text: string } | null>(null);
@@ -117,34 +123,34 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
 
   const group = (kind: AreaPolygonKind) => {
     const shapes = state.shapes.filter((shape) => shape.kind === kind);
-    const kindName = `${AREA_POLYGON_KIND_NAMES[kind]}区`;
+    const kindName = lang === "en" ? (kind === "operate" ? "Service zones" : "Excluded zones") : `${AREA_POLYGON_KIND_NAMES[kind]}区`;
     const missing = kind === "operate" && attempted ? areaProblems.filter((problem) => problem.reason === "NO_OPERATE_POLYGON") : [];
     return (
       <section className="shape-group" key={kind} data-field={kind === "operate" ? "polygons" : undefined}>
         <div className="shape-group__header">
-          <h3 className="shape-group__title">{`${kindName}（${shapes.length}）`}</h3>
+          <h3 className="shape-group__title">{tx(`${kindName}（${shapes.length}）`, `${kindName} (${shapes.length})`)}</h3>
           {!readOnly && (
-            <Dropdown buttonClassName="button button--secondary button--sm" buttonContent={`添加${kindName}`} align="end">
+            <Dropdown buttonClassName="button button--secondary button--sm" buttonContent={tx(`添加${kindName}`, kind === "operate" ? "Add service zone" : "Add excluded zone")} align="end">
               <button type="button" role="menuitem" className="menu-item" disabled={full || busy} onClick={() => dispatch({ type: "addPolygon", kind, ring: [EMPTY_POINT, EMPTY_POINT, EMPTY_POINT] })}>
-                <span className="menu-item__text">逐点输入坐标</span>
+                <span className="menu-item__text">{tx("逐点输入坐标", "Enter coordinates point by point")}</span>
               </button>
               <button type="button" role="menuitem" className="menu-item" disabled={full || busy} onClick={() => dispatch({ type: "addCircle", kind, circle: { lat: Number.NaN, lng: Number.NaN, radiusM: 0 } })}>
-                <span className="menu-item__text">输入圆心和半径</span>
+                <span className="menu-item__text">{tx("输入圆心和半径", "Enter center and radius")}</span>
               </button>
               <button type="button" role="menuitem" className="menu-item" disabled={full || busy} onClick={() => onPaste(kind)}>
-                <span className="menu-item__text">粘贴坐标（WKT / GeoJSON）</span>
+                <span className="menu-item__text">{tx("粘贴坐标（WKT / GeoJSON）", "Paste coordinates (WKT / GeoJSON)")}</span>
               </button>
             </Dropdown>
           )}
         </div>
         <FieldErrors id={`${baseId}-${kind}-missing`} errors={missing.map((problem) => areaProblemText(problem.reason) ?? "")} />
-        {shapes.length === 0 && missing.length === 0 && <p className="field__hint">{kind === "operate" ? "还没有营运区。在地图上画一块，或点「添加营运区」。" : "没有禁行区。需要排除某块地方时再加。"}</p>}
+        {shapes.length === 0 && missing.length === 0 && <p className="field__hint">{kind === "operate" ? tx("还没有营运区。在地图上画一块，或点「添加营运区」。", "No service zones yet. Draw one on the map, or click “Add service zone”.") : tx("没有禁行区。需要排除某块地方时再加。", "No excluded zones. Add one when you need to exclude a place.")}</p>}
         <ul className="shape-list">
           {shapes.map((shape) => {
-            const name = shapeName(shape);
+            const name = shapeName(shape, lang);
             const open = expanded.has(shape.key);
-            const problems = [...shapeProblems(shape).map(shapeProblemText), ...(serverProblems[shape.key] ?? [])];
-            const notes = (warnings.get(shape.key) ?? []).map((warning) => warningText(warning, cityName, "forbid" in warning ? shapeName(validShapeAt(state.shapes, warning.forbid) ?? shape) : ""));
+            const problems = [...shapeProblems(shape).map((problem) => shapeProblemText(problem, lang)), ...(serverProblems[shape.key] ?? [])];
+            const notes = (warnings.get(shape.key) ?? []).map((warning) => warningText(warning, cityName, "forbid" in warning ? shapeName(validShapeAt(state.shapes, warning.forbid) ?? shape, lang) : "", lang));
             const invalidPoint = shapeProblems(shape).find((problem) => problem.reason === "INVALID_COORDINATE");
             const panelId = `${baseId}-${shape.key}`;
             return (
@@ -162,34 +168,34 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
                   >
                     <Icon name={open ? "chevron-down" : "chevron-right"} />
                     <span className="shape__name">{name}</span>
-                    <span className="shape__summary">{summary(shape)}</span>
+                    <span className="shape__summary">{summary(shape, lang)}</span>
                   </button>
-                  {problems.length > 0 && <span className="shape__flag shape__flag--danger">{`有 ${problems.length} 处需要修改`}</span>}
-                  {problems.length === 0 && notes.length > 0 && <span className="shape__flag shape__flag--warning">有提醒</span>}
-                  <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="more" />} label={`${name} 的更多操作`} align="end">
+                  {problems.length > 0 && <span className="shape__flag shape__flag--danger">{tx(`有 ${problems.length} 处需要修改`, `${problems.length} issue(s) to fix`)}</span>}
+                  {problems.length === 0 && notes.length > 0 && <span className="shape__flag shape__flag--warning">{tx("有提醒", "Has warnings")}</span>}
+                  <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="more" />} label={tx(`${name} 的更多操作`, `More actions for ${name}`)} align="end">
                     {!readOnly && (
                       <button type="button" role="menuitem" className="menu-item" onClick={() => setRenaming({ key: shape.key, text: shape.label })}>
-                        <span className="menu-item__text">改备注名</span>
+                        <span className="menu-item__text">{tx("改备注名", "Rename label")}</span>
                       </button>
                     )}
                     <button type="button" role="menuitem" className="menu-item" onClick={() => copy(shape)}>
-                      <span className="menu-item__text">复制坐标（GeoJSON）</span>
+                      <span className="menu-item__text">{tx("复制坐标（GeoJSON）", "Copy coordinates (GeoJSON)")}</span>
                     </button>
                     {!readOnly && (
                       <>
                         <button type="button" role="menuitem" className="menu-item" onClick={() => onPaste(shape.kind, shape.key)}>
-                          <span className="menu-item__text">粘贴坐标替换</span>
+                          <span className="menu-item__text">{tx("粘贴坐标替换", "Replace by pasting coordinates")}</span>
                         </button>
                         {shape.circle && (
                           <button type="button" role="menuitem" className="menu-item" onClick={() => dispatch({ type: "convertCircle", key: shape.key })}>
-                            <span className="menu-item__text">转成多边形</span>
+                            <span className="menu-item__text">{tx("转成多边形", "Convert to polygon")}</span>
                           </button>
                         )}
                         <button type="button" role="menuitem" className="menu-item" onClick={() => dispatch({ type: "setKind", key: shape.key, kind: shape.kind === "operate" ? "forbid" : "operate" })}>
-                          <span className="menu-item__text">{shape.kind === "operate" ? "改成禁行区" : "改成营运区"}</span>
+                          <span className="menu-item__text">{shape.kind === "operate" ? tx("改成禁行区", "Change to excluded zone") : tx("改成营运区", "Change to service zone")}</span>
                         </button>
                         <button type="button" role="menuitem" className="menu-item" onClick={() => setMoving({ key: shape.key, name, north: "", east: "" })}>
-                          <span className="menu-item__text">整体移动…</span>
+                          <span className="menu-item__text">{tx("整体移动…", "Move whole shape…")}</span>
                         </button>
                         <button
                           type="button"
@@ -197,10 +203,10 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
                           className="menu-item menu-item--danger"
                           onClick={() => {
                             dispatch({ type: "remove", key: shape.key });
-                            toast(`已删除${name}`, { label: "恢复", onAction: () => dispatch({ type: "undo" }) });
+                            toast(tx(`已删除${name}`, `Deleted ${name}`), { label: tx("恢复", "Restore"), onAction: () => dispatch({ type: "undo" }) });
                           }}
                         >
-                          <span className="menu-item__text">删除这一块</span>
+                          <span className="menu-item__text">{tx("删除这一块", "Delete this shape")}</span>
                         </button>
                       </>
                     )}
@@ -211,24 +217,24 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
                     {shape.circle ? (
                       <div className="coords coords--circle">
                         <label className="coords__label">
-                          圆心纬度
-                          <NumberCell onBegin={begin} label={`${name} 圆心纬度`} value={shape.circle.lat} invalid={invalidPoint !== undefined} readOnly={readOnly || busy} onChange={(lat) => dispatch({ type: "setCircle", key: shape.key, circle: { ...(shape.circle as NonNullable<EditorShape["circle"]>), lat }, live: true })} />
+                          {tx("圆心纬度", "Center latitude")}
+                          <NumberCell onBegin={begin} label={tx(`${name} 圆心纬度`, `${name} center latitude`)} value={shape.circle.lat} invalid={invalidPoint !== undefined} readOnly={readOnly || busy} onChange={(lat) => dispatch({ type: "setCircle", key: shape.key, circle: { ...(shape.circle as NonNullable<EditorShape["circle"]>), lat }, live: true })} />
                         </label>
                         <label className="coords__label">
-                          圆心经度
-                          <NumberCell onBegin={begin} label={`${name} 圆心经度`} value={shape.circle.lng} invalid={invalidPoint !== undefined} readOnly={readOnly || busy} onChange={(lng) => dispatch({ type: "setCircle", key: shape.key, circle: { ...(shape.circle as NonNullable<EditorShape["circle"]>), lng }, live: true })} />
+                          {tx("圆心经度", "Center longitude")}
+                          <NumberCell onBegin={begin} label={tx(`${name} 圆心经度`, `${name} center longitude`)} value={shape.circle.lng} invalid={invalidPoint !== undefined} readOnly={readOnly || busy} onChange={(lng) => dispatch({ type: "setCircle", key: shape.key, circle: { ...(shape.circle as NonNullable<EditorShape["circle"]>), lng }, live: true })} />
                         </label>
                         <RadiusCell onBegin={begin} name={name} radiusM={shape.circle.radiusM} readOnly={readOnly || busy} onChange={(radiusM) => dispatch({ type: "setCircle", key: shape.key, circle: { ...(shape.circle as NonNullable<EditorShape["circle"]>), radiusM }, live: true })} />
-                        {!readOnly && <p className="field__hint">在「更多」里可以转成多边形：转了以后可以逐点修改，但不能再按圆心和半径来改。</p>}
+                        {!readOnly && <p className="field__hint">{tx("在「更多」里可以转成多边形：转了以后可以逐点修改，但不能再按圆心和半径来改。", "You can convert it to a polygon under “More”: after that you can edit point by point, but no longer by center and radius.")}</p>}
                       </div>
                     ) : (
                       <table className="coords">
                         <thead>
                           <tr>
                             <th scope="col">#</th>
-                            <th scope="col">纬度</th>
-                            <th scope="col">经度</th>
-                            {!readOnly && <th scope="col"><span className="visually-hidden">操作</span></th>}
+                            <th scope="col">{tx("纬度", "Latitude")}</th>
+                            <th scope="col">{tx("经度", "Longitude")}</th>
+                            {!readOnly && <th scope="col"><span className="visually-hidden">{tx("操作", "Actions")}</span></th>}
                           </tr>
                         </thead>
                         <tbody>
@@ -238,17 +244,17 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
                               <tr key={index}>
                                 <th scope="row">{index + 1}</th>
                                 <td>
-                                  <NumberCell onBegin={begin} label={`${name} 第 ${index + 1} 个点的纬度`} value={point[1]} invalid={bad} readOnly={readOnly || busy} onChange={(lat) => dispatch({ type: "movePoint", key: shape.key, index, position: [point[0], lat], live: true })} />
+                                  <NumberCell onBegin={begin} label={tx(`${name} 第 ${index + 1} 个点的纬度`, `${name} point ${index + 1} latitude`)} value={point[1]} invalid={bad} readOnly={readOnly || busy} onChange={(lat) => dispatch({ type: "movePoint", key: shape.key, index, position: [point[0], lat], live: true })} />
                                 </td>
                                 <td>
-                                  <NumberCell onBegin={begin} label={`${name} 第 ${index + 1} 个点的经度`} value={point[0]} invalid={bad} readOnly={readOnly || busy} onChange={(lng) => dispatch({ type: "movePoint", key: shape.key, index, position: [lng, point[1]], live: true })} />
+                                  <NumberCell onBegin={begin} label={tx(`${name} 第 ${index + 1} 个点的经度`, `${name} point ${index + 1} longitude`)} value={point[0]} invalid={bad} readOnly={readOnly || busy} onChange={(lng) => dispatch({ type: "movePoint", key: shape.key, index, position: [lng, point[1]], live: true })} />
                                 </td>
                                 {!readOnly && (
                                   <td className="coords__actions">
-                                    <button type="button" className="icon-button" aria-label={`在 ${name} 第 ${index + 1} 个点后面加一个点`} disabled={busy || shape.ring.length >= AREA_LIMITS.maxRingVertices} onClick={() => dispatch({ type: "insertPoint", key: shape.key, after: index, position: EMPTY_POINT })}>
+                                    <button type="button" className="icon-button" aria-label={tx(`在 ${name} 第 ${index + 1} 个点后面加一个点`, `Add a point after ${name} point ${index + 1}`)} disabled={busy || shape.ring.length >= AREA_LIMITS.maxRingVertices} onClick={() => dispatch({ type: "insertPoint", key: shape.key, after: index, position: EMPTY_POINT })}>
                                       <Icon name="plus" />
                                     </button>
-                                    <button type="button" className="icon-button" aria-label={`删除 ${name} 第 ${index + 1} 个点`} title={shape.ring.length <= AREA_LIMITS.minRingVertices ? `至少保留 ${AREA_LIMITS.minRingVertices} 个点` : undefined} disabled={busy || shape.ring.length <= AREA_LIMITS.minRingVertices} onClick={() => dispatch({ type: "removePoint", key: shape.key, index })}>
+                                    <button type="button" className="icon-button" aria-label={tx(`删除 ${name} 第 ${index + 1} 个点`, `Delete ${name} point ${index + 1}`)} title={shape.ring.length <= AREA_LIMITS.minRingVertices ? tx(`至少保留 ${AREA_LIMITS.minRingVertices} 个点`, `Keep at least ${AREA_LIMITS.minRingVertices} points`) : undefined} disabled={busy || shape.ring.length <= AREA_LIMITS.minRingVertices} onClick={() => dispatch({ type: "removePoint", key: shape.key, index })}>
                                       <Icon name="x" />
                                     </button>
                                   </td>
@@ -280,38 +286,38 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
   return (
     <>
       {overLimit.length > 0 && <Alert kind="danger">{overLimit.map((problem) => areaProblemText(problem.reason, problem as Record<string, unknown>)).join(" ")}</Alert>}
-      {full && !readOnly && <p className="field__hint">{`一个区域最多 ${AREA_LIMITS.maxPolygons} 块图形`}</p>}
+      {full && !readOnly && <p className="field__hint">{tx(`一个区域最多 ${AREA_LIMITS.maxPolygons} 块图形`, `An area can have at most ${AREA_LIMITS.maxPolygons} shapes`)}</p>}
       {group("operate")}
       {group("forbid")}
       {copier.dialog}
       <Dialog
         open={moving !== null}
-        title={moving ? `整体移动「${moving.name}」` : ""}
+        title={moving ? tx(`整体移动「${moving.name}」`, `Move “${moving.name}”`) : ""}
         onClose={() => setMoving(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setMoving(null)}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
             <Button variant="primary" disabled={moveBy === null || moveBy.north === null || moveBy.east === null || (moveBy.north === 0 && moveBy.east === 0)} onClick={applyMove}>
-              移动
+              {tx("移动", "Move")}
             </Button>
           </>
         }
       >
         <div className="form">
-          <TextField label="向北移动（米）" inputMode="numeric" autoComplete="off" data-autofocus value={moving?.north ?? ""} hint="往南移填负数，例如 -200。不动就留空。" errors={moving && readMeters(moving.north) === null ? [MOVE_RANGE_TEXT] : []} onChange={(event) => setMoving(moving ? { ...moving, north: event.target.value } : null)} />
-          <TextField label="向东移动（米）" inputMode="numeric" autoComplete="off" value={moving?.east ?? ""} hint="往西移填负数。" errors={moving && readMeters(moving.east) === null ? [MOVE_RANGE_TEXT] : []} onChange={(event) => setMoving(moving ? { ...moving, east: event.target.value } : null)} />
+          <TextField label={tx("向北移动（米）", "Move north (meters)")} inputMode="numeric" autoComplete="off" data-autofocus value={moving?.north ?? ""} hint={tx("往南移填负数，例如 -200。不动就留空。", "Use a negative number to move south, e.g. -200. Leave empty to stay.")} errors={moving && readMeters(moving.north) === null ? [lang === "en" ? MOVE_RANGE_TEXT_EN : MOVE_RANGE_TEXT] : []} onChange={(event) => setMoving(moving ? { ...moving, north: event.target.value } : null)} />
+          <TextField label={tx("向东移动（米）", "Move east (meters)")} inputMode="numeric" autoComplete="off" value={moving?.east ?? ""} hint={tx("往西移填负数。", "Use a negative number to move west.")} errors={moving && readMeters(moving.east) === null ? [lang === "en" ? MOVE_RANGE_TEXT_EN : MOVE_RANGE_TEXT] : []} onChange={(event) => setMoving(moving ? { ...moving, east: event.target.value } : null)} />
         </div>
       </Dialog>
       <Dialog
         open={renaming !== null}
-        title="改备注名"
+        title={tx("改备注名", "Rename label")}
         onClose={() => setRenaming(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setRenaming(null)}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
             <Button
               variant="primary"
@@ -321,18 +327,18 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
                 setRenaming(null);
               }}
             >
-              确定
+              {tx("确定", "OK")}
             </Button>
           </>
         }
       >
         <TextField
-          label="备注名（选填）"
+          label={tx("备注名（选填）", "Label (optional)")}
           autoComplete="off"
           data-autofocus
           value={renaming?.text ?? ""}
-          hint="例如「皇居周边」。会接在自动编号后面显示。"
-          errors={(renaming?.text.trim().length ?? 0) > AREA_LIMITS.maxLabelLength ? [`备注名最多 ${AREA_LIMITS.maxLabelLength} 个字`] : []}
+          hint={tx("例如「皇居周边」。会接在自动编号后面显示。", "e.g. “Around the Imperial Palace”. Shown after the automatic number.")}
+          errors={(renaming?.text.trim().length ?? 0) > AREA_LIMITS.maxLabelLength ? [tx(`备注名最多 ${AREA_LIMITS.maxLabelLength} 个字`, `Labels can have at most ${AREA_LIMITS.maxLabelLength} characters`)] : []}
           onChange={(event) => setRenaming(renaming ? { ...renaming, text: event.target.value } : null)}
         />
       </Dialog>
@@ -341,6 +347,8 @@ export function ShapeList({ state, dispatch, readOnly, busy, attempted, cityName
 }
 
 function RadiusCell({ name, radiusM, readOnly, onChange, onBegin }: { name: string; radiusM: number; readOnly: boolean; onChange(radiusM: number): void; onBegin(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const shown = radiusM > 0 ? metersToKmText(radiusM) : "";
   const [text, setText] = useState(shown);
   const editing = useRef(false);
@@ -349,13 +357,13 @@ function RadiusCell({ name, radiusM, readOnly, onChange, onBegin }: { name: stri
   }, [shown]);
   return (
     <label className="coords__label">
-      半径（公里）
+      {tx("半径（公里）", "Radius (km)")}
       <input
         className="input coords__input"
         type="text"
         inputMode="decimal"
         autoComplete="off"
-        aria-label={`${name} 半径（公里）`}
+        aria-label={tx(`${name} 半径（公里）`, `${name} radius (km)`)}
         readOnly={readOnly}
         value={text}
         onFocus={() => {

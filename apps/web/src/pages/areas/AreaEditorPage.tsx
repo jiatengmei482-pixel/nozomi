@@ -2,6 +2,8 @@
  * 新增 / 编辑区域（docs/design/pages/tenant-areas.md 第 3–10 节）：选城市、起名字，画出营运区和禁行区，自测，保存。
  * DOM 顺序固定：基本信息 → 绘制工具条 → 地图 → 图形列表与坐标表 → 自测 → 操作区；没有地图也能完成全部操作。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { AREA_BIZ_TYPES, AREA_BIZ_TYPE_NAMES, AREA_LIMITS, AREA_ROLES, type AreaBizType, type AreaPolygonKind, type AreaRole, type LocalizedText, hasVisibleText } from "@nozomi/domain";
 import { Component, type FormEvent, type ReactNode, useEffect, useMemo, useReducer, useRef, useState, lazy, Suspense } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
@@ -27,9 +29,9 @@ import { areaProblemText, ringProblemText, shapeProblemText } from "../../lib/ar
 import { type AreaDraft, clearAreaDraft, draftTimeText, readAreaDraft, writeAreaDraft } from "../../lib/area-draft.ts";
 import { AREA_LIST_PATH, AREA_MAP_PATH, areaEditPath } from "../../lib/area-paths.ts";
 import { areaRing } from "../../lib/area-overview.ts";
-import { AREA_ROLE_FIELD_HINT, AREA_ROLE_OPTIONS, type OutsideImpact, editingOutside, outsideRejectedText, outsideText, readOutsideImpacts, roleInUseText, roleName, roleOf } from "../../lib/area-roles.ts";
+import { type OutsideImpact, areaRoleFieldHint, areaRoleOptions, bizTypeName, editingOutside, outsideRejectedText, outsideText, readOutsideImpacts, roleInUseText, roleName, roleOf } from "../../lib/area-roles.ts";
 import { PRODUCT_LIST_PATH } from "../../lib/product-paths.ts";
-import { INPUT_LANGUAGES, MASTER_STATUS_BADGES, cleanLocalized, countryLabel, displayName, formatLocalDateTime, sameLocalized, shortName } from "../../lib/master-display.ts";
+import { INPUT_LANGUAGES, cleanLocalized, masterStatusBadge, countryLabel, displayName, formatLocalDateTime, sameLocalized, shortName } from "../../lib/master-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useCopyText } from "../../lib/use-copy-text.tsx";
 import { useLeaveGuard } from "../../lib/use-leave-guard.ts";
@@ -45,7 +47,7 @@ import { SharedAreaDialog } from "./SharedAreaDialog.tsx";
 import { type ProbeResult, SelfTest } from "./SelfTest.tsx";
 import { OutsideImpacts } from "./OutsideImpacts.tsx";
 import { ShapeList } from "./ShapeList.tsx";
-import { AREA_FORBIDDEN_TEXT, AreaMoreItems, useAreaActions } from "./useAreaActions.tsx";
+import { AREA_FORBIDDEN_TEXT, AREA_FORBIDDEN_TEXT_EN, AreaMoreItems, useAreaActions } from "./useAreaActions.tsx";
 import { SubtractDialog } from "./SubtractDialog.tsx";
 import { AreaUsage } from "./AreaUsage.tsx";
 import { editingOverlaps, km2Text, overlapLine, productLabel } from "../../lib/area-layers.ts";
@@ -61,8 +63,20 @@ const KIND_OPTIONS: readonly { value: AreaPolygonKind; label: string }[] = [
   { value: "operate", label: "营运区" },
   { value: "forbid", label: "禁行区" },
 ];
+const BIZ_HINTS_EN: Readonly<Record<AreaBizType, string>> = {
+  general: "Usable by all three product types.",
+  airport_transfer: "Airport transfer products only. Only the end that is not the airport (or station) must be in a service zone.",
+  point_to_point: "Point-to-point products only. Both pickup and drop-off must be in a service zone.",
+  charter: "Charter products only. Only the pickup must be in a service zone.",
+};
+const BIZ_OPTIONS_EN = AREA_BIZ_TYPES.map((value) => ({ value, label: bizTypeName(value, "en"), hint: BIZ_HINTS_EN[value] }));
+const KIND_OPTIONS_EN: typeof KIND_OPTIONS = [
+  { value: "operate", label: "Service zone" },
+  { value: "forbid", label: "Excluded zone" },
+];
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PRESERVED = "你画的图形和填的内容都还在。";
+const PRESERVED_EN = " Your shapes and entries are still here.";
 /** 内容变化后多久写入草稿（规范：1 秒内）。 */
 const DRAFT_DELAY_MS = 600;
 
@@ -107,6 +121,8 @@ export function AreaEditorPage() {
   const navigate = useNavigate();
   const toast = useToast();
   const { portal, token, account, handleAuthFailure } = usePortalSession();
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const canRead = useTenantCan("area.read");
   const canManage = useTenantCan("area.manage");
   const canSeeProducts = useTenantCan("product.read");
@@ -183,7 +199,7 @@ export function AreaEditorPage() {
     setFitSignal((value) => value + 1);
     if (conflict) {
       setConflict(false);
-      setNotice({ kind: "info", text: "已载入最新内容。" });
+      setNotice({ kind: "info", text: tx("已载入最新内容。", "Loaded the latest content.") });
     }
   }, [area, areaKey, adopted, conflict]);
 
@@ -241,14 +257,14 @@ export function AreaEditorPage() {
         kind: "danger",
         text:
           code === "SHARED_AREA_UNAVAILABLE"
-            ? "来源区域已经不在共享库里了，你的区域保持现在的形状。"
+            ? tx("来源区域已经不在共享库里了，你的区域保持现在的形状。", "The source area is no longer in the shared library; your area keeps its current shape.")
             : code === "VERSION_CONFLICT"
-              ? "这个区域刚被改过，请先刷新页面再切换。"
+              ? tx("这个区域刚被改过，请先刷新页面再切换。", "This area was just changed. Refresh the page before switching.")
               : code === "PRICING_AREA_OUTSIDE_OPERATING" || code === "AREA_IN_USE"
-                ? "切换后会让已上架商品的报价区域超出运营区域，没有切换。请先调整运营区域。"
+                ? tx("切换后会让已上架商品的报价区域超出运营区域，没有切换。请先调整运营区域。", "Switching would put listed products’ pricing areas outside operating areas, so it was not switched. Adjust the operating areas first.")
                 : err instanceof NetworkError
-                  ? "网络连接失败，请检查网络后重试。"
-                  : "系统暂时无法切换，请稍后再试。",
+                  ? tx("网络连接失败，请检查网络后重试。", "Network connection failed. Check your network and try again.")
+                  : tx("系统暂时无法切换，请稍后再试。", "The system could not switch right now. Please try again later."),
       });
     } finally {
       setSyncing(false);
@@ -281,8 +297,8 @@ export function AreaEditorPage() {
   const city = area?.city ?? cities.state.data?.find((entry) => entry.id === cityId) ?? null;
   const cityName = city ? displayName(city.name).text : "";
   const shown = area ? displayName(area.name) : null;
-  const pageTitle = mode === "new" ? "新增区域" : (shown?.text ?? "区域");
-  useDocumentTitle(mode === "new" ? `新增区域 · NOZOMI ${portal.name}` : `${pageTitle} · 区域 · NOZOMI ${portal.name}`);
+  const pageTitle = mode === "new" ? tx("新增区域", "New area") : (shown?.text ?? tx("区域", "Area"));
+  useDocumentTitle(mode === "new" ? tx(`新增区域 · NOZOMI ${portal.name}`, "New area · NOZOMI Supplier console") : tx(`${pageTitle} · 区域 · NOZOMI ${portal.name}`, `${pageTitle} · Areas · NOZOMI Supplier console`));
 
   const shapesDirty = !sameShapes(editor.shapes, initial.shapes);
   const dirty = !readOnly && (shapesDirty || !sameLocalized(name, initial.name) || bizType !== initial.bizType || role !== initial.role || (mode === "new" && cityId !== prefilledCity));
@@ -369,12 +385,12 @@ export function AreaEditorPage() {
 
   // 提交时要改的地方：城市 → 名称 → 图形（按列表从上到下）
   const problems: Problem[] = [];
-  if (mode === "new" && cityId === null) problems.push({ target: { field: "city" }, text: "城市：请选择城市" });
-  if (!INPUT_LANGUAGES.some(({ key }) => hasVisibleText(name[key] ?? ""))) problems.push({ target: { field: "name" }, text: "名称：请至少填一种语言的名称" });
+  if (mode === "new" && cityId === null) problems.push({ target: { field: "city" }, text: tx("城市：请选择城市", "City: choose a city") });
+  if (!INPUT_LANGUAGES.some(({ key }) => hasVisibleText(name[key] ?? ""))) problems.push({ target: { field: "name" }, text: tx("名称：请至少填一种语言的名称", "Name: enter a name in at least one language") });
   const longNames = INPUT_LANGUAGES.filter(({ key }) => (name[key] ?? "").trim().length > AREA_LIMITS.maxNameLength);
-  for (const language of longNames) problems.push({ target: { field: "name" }, text: `名称：${language.label}名称最多 ${AREA_LIMITS.maxNameLength} 个字` });
+  for (const language of longNames) problems.push({ target: { field: "name" }, text: tx(`名称：${language.label}名称最多 ${AREA_LIMITS.maxNameLength} 个字`, `Name: names can have at most ${AREA_LIMITS.maxNameLength} characters (${language.key})`) });
   for (const problem of overall) problems.push({ target: { field: "polygons" }, text: areaProblemText(problem.reason, problem as Record<string, unknown>) ?? "" });
-  for (const shape of editor.shapes) for (const problem of shapeProblems(shape)) problems.push({ target: { shape: shape.key }, text: `${shapeName(shape)}：${shapeProblemText(problem)}` });
+  for (const shape of editor.shapes) for (const problem of shapeProblems(shape)) problems.push({ target: { shape: shape.key }, text: tx(`${shapeName(shape)}：${shapeProblemText(problem)}`, `${shapeName(shape, "en")}: ${shapeProblemText(problem, "en")}`) });
 
   const jump = (target: Problem["target"]): void => {
     if ("shape" in target) {
@@ -393,8 +409,8 @@ export function AreaEditorPage() {
 
   const fail = (err: unknown): void => {
     if (handleAuthFailure(err)) return;
-    if (err instanceof NetworkError) return setNotice({ kind: "danger", text: `网络连接失败，请检查网络后重试。${PRESERVED}` });
-    if (!(err instanceof ApiError)) return setNotice({ kind: "danger", text: `系统暂时无法保存，请稍后再试。${PRESERVED}` });
+    if (err instanceof NetworkError) return setNotice({ kind: "danger", text: tx(`网络连接失败，请检查网络后重试。${PRESERVED}`, `Network connection failed. Check your network and try again.${PRESERVED_EN}`) });
+    if (!(err instanceof ApiError)) return setNotice({ kind: "danger", text: tx(`系统暂时无法保存，请稍后再试。${PRESERVED}`, `The system could not save right now. Please try again later.${PRESERVED_EN}`) });
     switch (err.code) {
       case "VALIDATION_FAILED": {
         const issues = Array.isArray(err.details["issues"]) ? (err.details["issues"] as { path?: unknown; message?: unknown; reason?: unknown; detail?: unknown }[]) : [];
@@ -405,11 +421,11 @@ export function AreaEditorPage() {
           const path = typeof issue.path === "string" ? issue.path : "";
           const reason = typeof issue.reason === "string" ? issue.reason : "";
           const detail = typeof issue.detail === "object" && issue.detail !== null ? (issue.detail as Record<string, unknown>) : {};
-          const fallback = typeof issue.message === "string" && /[一-鿿]/.test(issue.message) ? issue.message : "这一项不符合要求，请检查后重试";
+          const fallback = lang === "en" ? "This item doesn’t meet the requirements. Check it and try again" : typeof issue.message === "string" && /[一-鿿]/.test(issue.message) ? issue.message : "这一项不符合要求，请检查后重试";
           const polygon = /^\/polygons\/(\d+)/.exec(path);
           const shape = polygon ? editor.shapes[Number(polygon[1])] : undefined;
-          if (shape) byShape[shape.key] = [...(byShape[shape.key] ?? []), ringProblemText(reason, detail) ?? fallback];
-          else if (path === "/polygons") fields["polygons"] = [...(fields["polygons"] ?? []), areaProblemText(reason, detail) ?? fallback];
+          if (shape) byShape[shape.key] = [...(byShape[shape.key] ?? []), ringProblemText(reason, detail, lang) ?? fallback];
+          else if (path === "/polygons") fields["polygons"] = [...(fields["polygons"] ?? []), areaProblemText(reason, detail, lang) ?? fallback];
           else if (path.startsWith("/name")) fields["name"] = [...(fields["name"] ?? []), fallback];
           else if (path === "/city_id") fields["city"] = [...(fields["city"] ?? []), fallback];
           else if (path === "/biz_type") fields["bizType"] = [...(fields["bizType"] ?? []), fallback];
@@ -422,36 +438,36 @@ export function AreaEditorPage() {
         const firstField = Object.keys(fields)[0];
         if (firstField !== undefined) jump({ field: firstField });
         else if (firstShape !== undefined) jump({ shape: firstShape });
-        if (unplaced > 0 || (firstField === undefined && firstShape === undefined)) setNotice({ kind: "danger", text: "提交的内容不符合要求，请检查后重试。" });
+        if (unplaced > 0 || (firstField === undefined && firstShape === undefined)) setNotice({ kind: "danger", text: tx("提交的内容不符合要求，请检查后重试。", "What you submitted doesn’t meet the requirements. Check it and try again.") });
         return;
       }
       case "BAD_REQUEST":
-        return setNotice({ kind: "danger", text: "提交的内容不符合要求，请检查后重试。" });
+        return setNotice({ kind: "danger", text: tx("提交的内容不符合要求，请检查后重试。", "What you submitted doesn’t meet the requirements. Check it and try again.") });
       case "AREA_NAME_TAKEN":
-        setFieldErrors({ name: [`${cityName === "" ? "这个城市" : cityName}已经有同名的区域了，请换一个名称。`] });
+        setFieldErrors({ name: [tx(`${cityName === "" ? "这个城市" : cityName}已经有同名的区域了，请换一个名称。`, `${cityName === "" ? "This city" : cityName} already has an area with this name. Choose another name.`)] });
         return jump({ field: "name" });
       case "VERSION_CONFLICT":
         setConflict(true);
         return setNotice({
           kind: "warning",
-          title: "这个区域刚被别人修改过，你的修改还没有保存。",
-          text: "两边的修改不能自动合并。你可以先把自己画的图形复制出来，再载入最新内容，然后把要保留的部分粘贴回去。",
+          title: tx("这个区域刚被别人修改过，你的修改还没有保存。", "Someone else just changed this area; your changes have not been saved."),
+          text: tx("两边的修改不能自动合并。你可以先把自己画的图形复制出来，再载入最新内容，然后把要保留的部分粘贴回去。", "The two sets of changes can’t be merged automatically. Copy out your shapes first, load the latest content, then paste back what you want to keep."),
           action: (
             <>
               <Button
                 size="sm"
                 onClick={() => copier.copy(shapesToGeoJson(latestShapes.current))}
               >
-                复制我画的图形
+                {tx("复制我画的图形", "Copy my shapes")}
               </Button>
               <Button size="sm" onClick={loaded.reload}>
-                载入最新内容
+                {tx("载入最新内容", "Load latest content")}
               </Button>
             </>
           ),
         });
       case "CONCURRENT_UPDATE":
-        return setNotice({ kind: "warning", text: "同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。" });
+        return setNotice({ kind: "warning", text: tx("同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。", "Someone else was changing related data at the same time, so this save didn’t go through. Click Save again.") });
       case "AREA_IN_USE":
         // 改成运营区域，但有商品把它当报价区域用着（M8-20）
         setFieldErrors({ role: [roleInUseText(err.details)] });
@@ -461,29 +477,29 @@ export function AreaEditorPage() {
         return setNotice({ kind: "danger", title: said.title, text: `${said.text}${PRESERVED}`, outside: readOutsideImpacts(err.details) });
       }
       case "IDEMPOTENCY_KEY_REUSED":
-        return setNotice({ kind: "warning", text: "这次保存和刚才那一次撞在了一起。请刷新页面后重试。" });
+        return setNotice({ kind: "warning", text: tx("这次保存和刚才那一次撞在了一起。请刷新页面后重试。", "This save collided with the previous one. Refresh the page and try again.") });
       case "MASTER_DATA_NOT_READY":
         cities.reload();
-        setFieldErrors({ city: ["这个城市已经被平台停用，不能在它下面新增区域。请换一个城市。"] });
+        setFieldErrors({ city: [tx("这个城市已经被平台停用，不能在它下面新增区域。请换一个城市。", "This city has been disabled by the platform, so new areas can’t be added under it. Choose another city.")] });
         return jump({ field: "city" });
       case "FIELD_LOCKED":
         if (Array.isArray(err.details["fields"]) && (err.details["fields"] as unknown[]).includes("biz_type")) {
           setBizType(initial.bizType);
           setBizLocked(true);
-          setFieldErrors({ bizType: ["已有商品在用这个区域，不能改业务类型。"] });
+          setFieldErrors({ bizType: [tx("已有商品在用这个区域，不能改业务类型。", "Products already use this area, so its business type can’t be changed.")] });
           return jump({ field: "bizType" });
         }
-        return setNotice({ kind: "danger", text: "城市创建后不能修改。请刷新页面后重试。" });
+        return setNotice({ kind: "danger", text: tx("城市创建后不能修改。请刷新页面后重试。", "The city can’t be changed after creation. Refresh the page and try again.") });
       default:
         if (err.status === 403) {
-          setBlocked("没有修改权限");
-          return setNotice({ kind: "danger", text: AREA_FORBIDDEN_TEXT });
+          setBlocked(tx("没有修改权限", "No permission to change"));
+          return setNotice({ kind: "danger", text: lang === "en" ? AREA_FORBIDDEN_TEXT_EN : AREA_FORBIDDEN_TEXT });
         }
         if (err.status === 404) {
-          setBlocked("这个区域已经不存在");
-          return setNotice({ kind: "danger", text: "找不到这个区域，它可能已被别人删除。你画的图形还在：可以在每一块的「更多」里复制坐标，再新增一个区域粘贴进去。" });
+          setBlocked(tx("这个区域已经不存在", "This area no longer exists"));
+          return setNotice({ kind: "danger", text: tx("找不到这个区域，它可能已被别人删除。你画的图形还在：可以在每一块的「更多」里复制坐标，再新增一个区域粘贴进去。", "This area was not found; someone may have deleted it. Your shapes are still here: copy coordinates from each shape’s “More” menu, then create a new area and paste them in.") });
         }
-        return setNotice({ kind: "danger", text: `系统暂时无法保存，请稍后再试。${PRESERVED}` });
+        return setNotice({ kind: "danger", text: tx(`系统暂时无法保存，请稍后再试。${PRESERVED}`, `The system could not save right now. Please try again later.${PRESERVED_EN}`) });
     }
   };
 
@@ -530,7 +546,7 @@ export function AreaEditorPage() {
     try {
       const body = { name: cleanLocalized(name), biz_type: bizType, role, polygons: toPolygonInputs(editor.shapes) };
       const saved: AreaSaved = mode === "edit" && area ? await updateArea(token, area.id, area.version, body) : await createOrAdopt({ city_id: cityId ?? "", ...body });
-      toast(mode === "edit" ? `已保存「${shortName(displayName(saved.name).text)}」` : `已新增区域「${shortName(displayName(saved.name).text)}」`);
+      toast(mode === "edit" ? tx(`已保存「${shortName(displayName(saved.name).text)}」`, `Saved “${shortName(displayName(saved.name, lang).text)}”`) : tx(`已新增区域「${shortName(displayName(saved.name).text)}」`, `Created area “${shortName(displayName(saved.name, lang).text)}”`));
       dropDraft();
       const overlapsAfter = saved.charter_layer_overlaps ?? [];
       if (mode === "edit" && overlapsAfter.length > 0) {
@@ -542,8 +558,8 @@ export function AreaEditorPage() {
         siblings.reload();
         setNotice({
           kind: "warning",
-          title: `已保存。用到这个区域的包车商品里有 ${overlapsAfter.length} 处三层区域重叠`,
-          text: "报价时一个点只能有一个答案：同一层的区域、基础价区域和上下车加价区域都不能重叠。可以用「从本区域减去另一个区域」切掉重叠的部分，再保存一次。",
+          title: tx(`已保存。用到这个区域的包车商品里有 ${overlapsAfter.length} 处三层区域重叠`, `Saved. Charter products using this area have ${overlapsAfter.length} overlap(s) between area layers`),
+          text: tx("报价时一个点只能有一个答案：同一层的区域、基础价区域和上下车加价区域都不能重叠。可以用「从本区域减去另一个区域」切掉重叠的部分，再保存一次。", "A point can have only one price: same-layer areas, and base price areas with pickup/drop-off surcharge areas, must not overlap. Use “Subtract another area from this one” to cut away the overlap, then save again."),
           lines: overlapsAfter.map((entry) => overlapLine({ productLabel: productLabel({ title: entry.product_title, category: "charter", code: entry.product_code }), otherName: displayName(entry.other_area_name).text, layer: entry.layer, areaM2: entry.overlap_km2 * 1_000_000 })),
         });
         return;
@@ -557,7 +573,7 @@ export function AreaEditorPage() {
     }
   };
 
-  const trail = [{ label: "商品配置" }, { label: "区域", to: AREA_LIST_PATH }];
+  const trail = [{ label: tx("商品配置", "Product setup") }, { label: tx("区域", "Areas"), to: AREA_LIST_PATH }];
   const shell = (content: ReactNode, header: { action?: ReactNode; meta?: ReactNode } = {}): ReactNode => (
     <AppShell pageName={pageTitle} trail={trail}>
       <Page title={pageTitle} {...(shown ? { titleLang: shown.lang } : {})} width="content" {...header}>
@@ -565,24 +581,24 @@ export function AreaEditorPage() {
       </Page>
     </AppShell>
   );
-  const forbidden = <StateBlock tone="neutral" title="你没有权限查看这里" description="需要的话，请联系你们的管理员开通。" />;
+  const forbidden = <StateBlock tone="neutral" title={tx("你没有权限查看这里", "You don't have access to this page")} description={tx("需要的话，请联系你们的管理员开通。", "Ask your administrator for access if needed.")} />;
   const backButton = (
     <LinkButton variant="primary" to={AREA_LIST_PATH}>
-      回到区域列表
+      {tx("回到区域列表", "Back to area list")}
     </LinkButton>
   );
   if (account.status === "ready" && (!canRead || (mode === "new" && !canManage))) return shell(forbidden);
-  if (!validId || loaded.state.status === "not-found") return shell(<StateBlock tone="neutral" title="找不到这个区域" description="它可能已被删除，或链接有误。" action={backButton} />);
+  if (!validId || loaded.state.status === "not-found") return shell(<StateBlock tone="neutral" title={tx("找不到这个区域", "Area not found")} description={tx("它可能已被删除，或链接有误。", "It may have been deleted, or the link is wrong.")} action={backButton} />);
   if (loaded.state.status === "forbidden") return shell(forbidden);
   if (mode === "edit" && area === null && loaded.state.status === "error") {
     return shell(
       <section className="card">
         <StateBlock
-          title="加载失败"
-          description="请检查网络后重试。"
+          title={tx("加载失败", "Could not load")}
+          description={tx("请检查网络后重试。", "Check your network and try again.")}
           action={
             <Button variant="secondary" onClick={loaded.reload}>
-              重试
+              {tx("重试", "Try again")}
             </Button>
           }
         />
@@ -603,22 +619,22 @@ export function AreaEditorPage() {
   const mapUsable = tiles !== null && !mapBroken;
   const full = editor.shapes.length >= AREA_LIMITS.maxPolygons;
   const canDraw = !readOnly && !submitting && city !== null && !full;
-  const nameErrors = [...(fieldErrors["name"] ?? []), ...(attempted ? problems.filter((problem) => "field" in problem.target && problem.target.field === "name").map((problem) => problem.text.replace(/^名称：/, "")) : [])];
+  const nameErrors = [...(fieldErrors["name"] ?? []), ...(attempted ? problems.filter((problem) => "field" in problem.target && problem.target.field === "name").map((problem) => problem.text.replace(/^(名称：|Name: )/, "")) : [])];
   const blockingCount = problems.length;
   const header =
     mode === "edit" && area
       ? {
           meta: (
             <>
-              <StatusBadge {...MASTER_STATUS_BADGES[area.status]} />
-              <span>{displayName(area.city.name).text}</span>
-              <span>{`最近修改 ${formatLocalDateTime(area.updated_at)}`}</span>
+              <StatusBadge {...masterStatusBadge(area.status, lang)} />
+              <span>{displayName(area.city.name, lang).text}</span>
+              <span>{tx(`最近修改 ${formatLocalDateTime(area.updated_at)}`, `Last modified ${formatLocalDateTime(area.updated_at)}`)}</span>
             </>
           ),
           ...(canManage
             ? {
                 action: (
-                  <Dropdown buttonClassName="button button--secondary button--md" buttonContent="更多" label={`${pageTitle} 的更多操作`} align="end">
+                  <Dropdown buttonClassName="button button--secondary button--md" buttonContent={tx("更多", "More")} label={tx(`${pageTitle} 的更多操作`, `More actions for ${pageTitle}`)} align="end">
                     <AreaMoreItems area={area} actions={actions} />
                   </Dropdown>
                 ),
@@ -630,11 +646,11 @@ export function AreaEditorPage() {
   return shell(
     <div ref={rootRef} className="area-editor">
       {actions.notice}
-      {readOnly && <Alert kind="info">你可以查看区域，但不能修改。需要修改的话，请联系你们的管理员开通。</Alert>}
+      {readOnly && <Alert kind="info">{tx("你可以查看区域，但不能修改。需要修改的话，请联系你们的管理员开通。", "You can view areas but not change them. Ask your administrator for access if you need to.")}</Alert>}
       <div role="alert">
         {attempted && blockingCount > 0 && (
           <Alert kind="danger">
-            <strong className="alert__title">{`有 ${blockingCount} 处需要修改`}</strong>
+            <strong className="alert__title">{tx(`有 ${blockingCount} 处需要修改`, `${blockingCount} issue(s) to fix`)}</strong>
             <span className="error-summary__list">
               {problems.map((problem, index) => (
                 <button key={index} type="button" className="link error-summary__item" onClick={() => jump(problem.target)}>
@@ -664,12 +680,12 @@ export function AreaEditorPage() {
       {mode === "edit" && area?.shared_source && (area.shared_source.latest_shape_version ?? 0) > area.shared_source.shape_version && (
         <div role="status">
           <Alert kind="info">
-            <strong className="alert__title">共享库里这个区域有新版本的形状</strong>
-            <span>{`你引用的是第 ${area.shared_source.shape_version} 版，库里现在是第 ${area.shared_source.latest_shape_version} 版。切换后你的形状换成新的（名称、业务类型、用途不变，会做和保存一样的检查）；不切换就保持现在的形状。`}</span>
+            <strong className="alert__title">{tx("共享库里这个区域有新版本的形状", "A newer shape of this area is in the shared library")}</strong>
+            <span>{tx(`你引用的是第 ${area.shared_source.shape_version} 版，库里现在是第 ${area.shared_source.latest_shape_version} 版。切换后你的形状换成新的（名称、业务类型、用途不变，会做和保存一样的检查）；不切换就保持现在的形状。`, `You use version ${area.shared_source.shape_version}; the library now has version ${area.shared_source.latest_shape_version}. Switching replaces your shape with the new one (name, business type and purpose stay the same, with the same checks as saving); otherwise your current shape stays.`)}</span>
             {!readOnly && (
               <span className="alert__actions">
-                <Button size="sm" loading={syncing} loadingText="切换中…" onClick={() => void syncShared()}>
-                  切换到新版本
+                <Button size="sm" loading={syncing} loadingText={tx("切换中…", "Switching…")} onClick={() => void syncShared()}>
+                  {tx("切换到新版本", "Switch to new version")}
                 </Button>
               </span>
             )}
@@ -677,17 +693,17 @@ export function AreaEditorPage() {
         </div>
       )}
       {mode === "edit" && area?.shared_source && area.shared_source.latest_shape_version === null && (
-        <p className="field__hint">这个区域引用自共享库；来源已不在库里，你的区域照常可用。</p>
+        <p className="field__hint">{tx("这个区域引用自共享库；来源已不在库里，你的区域照常可用。", "This area came from the shared library; the source is no longer there, but your area works as usual.")}</p>
       )}
       {mode === "new" && similar.length > 0 && (
         <div role="status">
           <Alert kind="info">
-            <strong className="alert__title">共享库里已有相似的区域</strong>
-            <span>可以直接引用，不用自己画；引用后是你自己的区域，还能再改。</span>
+            <strong className="alert__title">{tx("共享库里已有相似的区域", "Similar areas already exist in the shared library")}</strong>
+            <span>{tx("可以直接引用，不用自己画；引用后是你自己的区域，还能再改。", "You can use one directly instead of drawing; it becomes your own area and you can still edit it.")}</span>
             <span className="alert__actions">
               {similar.map((item) => (
                 <Button key={item.id} size="sm" onClick={() => setSharingPick(item)}>
-                  {`引用「${displayName(item.name).text}」${item.reasons.includes("name") ? "（同名）" : "（范围重叠）"}`}
+                  {tx(`引用「${displayName(item.name).text}」${item.reasons.includes("name") ? "（同名）" : "（范围重叠）"}`, `Use “${displayName(item.name, lang).text}”${item.reasons.includes("name") ? " (same name)" : " (overlapping)"}`)}
                 </Button>
               ))}
             </span>
@@ -713,11 +729,11 @@ export function AreaEditorPage() {
       {foundDraft !== null && (
         <div role="status">
           <Alert kind="info">
-            <strong className="alert__title">{`有一份上次没保存的修改（${draftTimeText(foundDraft.savedAt)}）。`}</strong>
-            <span>恢复后可以接着改、再保存；不要了就丢弃。决定之前，现在的修改不会另存草稿。</span>
+            <strong className="alert__title">{tx(`有一份上次没保存的修改（${draftTimeText(foundDraft.savedAt)}）。`, `There are unsaved changes from last time (${draftTimeText(foundDraft.savedAt)}).`)}</strong>
+            <span>{tx("恢复后可以接着改、再保存；不要了就丢弃。决定之前，现在的修改不会另存草稿。", "Restore to continue editing and save; discard it if you don't need it. Until you decide, current changes are not saved as a draft.")}</span>
             <span className="alert__actions">
               <Button size="sm" onClick={restoreDraft}>
-                恢复
+                {tx("恢复", "Restore")}
               </Button>
               <Button
                 size="sm"
@@ -727,7 +743,7 @@ export function AreaEditorPage() {
                   setDraftDecided(true);
                 }}
               >
-                丢弃
+                {tx("丢弃", "Discard")}
               </Button>
             </span>
           </Alert>
@@ -736,26 +752,26 @@ export function AreaEditorPage() {
       <div className={mode === "edit" ? "area-editor__layout area-editor__layout--usage" : "area-editor__layout"}>
         <section className="card area-editor__basic" aria-labelledby="area-basic-title">
           <h2 className="card__title" id="area-basic-title">
-            基本信息
+            {tx("基本信息", "Basics")}
           </h2>
           <form className="form" noValidate onSubmit={(event) => void save(event)}>
             <div data-field="city">
               {mode === "edit" || readOnly ? (
-                <StaticField label="城市" hint="创建后不能修改。要换城市，请新增一个区域。">
+                <StaticField label={tx("城市", "City")} hint={tx("创建后不能修改。要换城市，请新增一个区域。", "Can't be changed after creation. To use another city, create a new area.")}>
                   {city ? `${cityName}（${city.code}）` : "—"}
                 </StaticField>
               ) : (
                 <Combobox
-                  label="城市"
+                  label={tx("城市", "City")}
                   required
                   options={(cities.state.data ?? []).map((entry) => ({ value: entry.id, label: displayName(entry.name).text, detail: entry.code, keywords: `${Object.values(entry.name).join(" ")} ${countryLabel(entry.country_code)}` }))}
                   value={cityId}
-                  placeholder="输入城市名称或编码查找"
-                  emptyText="平台还没有启用中的城市"
+                  placeholder={tx("输入城市名称或编码查找", "Type a city name or code to search")}
+                  emptyText={tx("平台还没有启用中的城市", "The platform has no active cities yet")}
                   loading={cities.state.data === null && cities.state.status === "loading"}
                   loadFailed={cities.state.data === null && cities.state.status === "error"}
-                  errors={[...(fieldErrors["city"] ?? []), ...(attempted && cityId === null ? ["请选择城市"] : [])]}
-                  hint="区域属于一个城市，创建后不能修改。"
+                  errors={[...(fieldErrors["city"] ?? []), ...(attempted && cityId === null ? [tx("请选择城市", "Choose a city")] : [])]}
+                  hint={tx("区域属于一个城市，创建后不能修改。", "An area belongs to one city, which can't be changed after creation.")}
                   onChange={(next) => {
                     setCityId(next);
                     setFieldErrors(({ city: _city, ...rest }) => rest);
@@ -765,13 +781,13 @@ export function AreaEditorPage() {
             </div>
             <div data-field="name">
               <LocalizedInput
-                legend="名称"
+                legend={tx("名称", "Name")}
                 required
                 readOnly={readOnly}
                 busy={submitting}
                 value={name}
                 errors={nameErrors}
-                hint="给自己人看的名字，建商品时按它来选区域。例如「东京 23 区」「成田机场周边」。"
+                hint={tx("给自己人看的名字，建商品时按它来选区域。例如「东京 23 区」「成田机场周边」。", "An internal name used to pick the area when creating products, e.g. “Tokyo 23 wards”, “Around Narita Airport”.")}
                 onChange={(next) => {
                   setName(next);
                   setFieldErrors(({ name: _name, ...rest }) => rest);
@@ -781,36 +797,36 @@ export function AreaEditorPage() {
             <div data-field="bizType">
 {usedBy > 0 || bizLocked ? (
                 <div className="field">
-                  <span className="field__label">业务类型</span>
-                  <p className="field__static">{AREA_BIZ_TYPE_NAMES[bizType]}</p>
+                  <span className="field__label">{tx("业务类型", "Business type")}</span>
+                  <p className="field__static">{bizTypeName(bizType, lang)}</p>
                   <FieldErrors id="biz-type-error" errors={fieldErrors["bizType"] ?? []} />
                   <p className="field__hint">
-                    {usedBy > 0 ? `已有 ${usedBy} 个商品在用这个区域，不能改业务类型。` : "已有商品在用这个区域，不能改业务类型。"}
+                    {usedBy > 0 ? tx(`已有 ${usedBy} 个商品在用这个区域，不能改业务类型。`, `${usedBy} product(s) already use this area, so its business type can’t be changed.`) : tx("已有商品在用这个区域，不能改业务类型。", "Products already use this area, so its business type can’t be changed.")}
                     {area && canSeeProducts && (
                       <>
                         {" "}
                         <Link className="link" to={`${PRODUCT_LIST_PATH}?area=${area.id}`}>
-                          查看这些商品
+                          {tx("查看这些商品", "View these products")}
                         </Link>
                       </>
                     )}
                   </p>
                 </div>
               ) : (
-                <RadioGroup<AreaBizType> legend="业务类型" name="biz-type" required readOnly={readOnly} disabled={submitting} options={BIZ_OPTIONS} value={bizType} errors={fieldErrors["bizType"] ?? []} hint="建商品时，只能选到业务类型和商品品类相同的区域，或「通用」的区域。不管哪一类，上车点或下车点只要落在禁行区，就不报价。" onChange={setBizType} />
+                <RadioGroup<AreaBizType> legend={tx("业务类型", "Business type")} name="biz-type" required readOnly={readOnly} disabled={submitting} options={lang === "en" ? BIZ_OPTIONS_EN : BIZ_OPTIONS} value={bizType} errors={fieldErrors["bizType"] ?? []} hint={tx("建商品时，只能选到业务类型和商品品类相同的区域，或「通用」的区域。不管哪一类，上车点或下车点只要落在禁行区，就不报价。", "When creating products, only areas with the same business type as the product category, or “General” areas, can be selected. In any case, no quote is given if the pickup or drop-off falls in an excluded zone.")} onChange={setBizType} />
               )}
             </div>
             <div data-field="role">
               <RadioGroup<AreaRole>
-                legend="用途"
+                legend={tx("用途", "Purpose")}
                 name="area-role"
                 required
                 readOnly={readOnly}
                 disabled={submitting}
-                options={AREA_ROLE_OPTIONS}
+                options={areaRoleOptions(lang)}
                 value={role}
                 errors={fieldErrors["role"] ?? []}
-                hint={AREA_ROLE_FIELD_HINT}
+                hint={areaRoleFieldHint(lang)}
                 onChange={(next) => {
                   setRole(next);
                   setFieldErrors(({ role: _role, ...rest }) => rest);
@@ -818,12 +834,12 @@ export function AreaEditorPage() {
               />
               {roleChangeBlocked && (
                 <p className="field__hint field__hint--warning">
-                  {`已有 ${usedBy} 个商品勾选了这个区域。运营区域不带价格，改成运营区域前要先在这些商品里换掉它，否则保存不了。`}
+                  {tx(`已有 ${usedBy} 个商品勾选了这个区域。运营区域不带价格，改成运营区域前要先在这些商品里换掉它，否则保存不了。`, `${usedBy} product(s) selected this area. Operating areas carry no price, so replace it in those products before changing it to an operating area, or it can’t be saved.`)}
                   {area && canSeeProducts && (
                     <>
                       {" "}
                       <Link className="link" to={`${PRODUCT_LIST_PATH}?area=${area.id}`}>
-                        查看这些商品
+                        {tx("查看这些商品", "View these products")}
                       </Link>
                     </>
                   )}
@@ -832,8 +848,8 @@ export function AreaEditorPage() {
               {outsideM2 > 0 && (
                 <div role="status" data-outside-warning="">
                   <Alert kind="warning">
-                    <strong className="alert__title">{`${outsideText(outsideM2)}。`}</strong>
-                    <span>{mapUsable ? "地图上用警告色斜线标出了这部分。" : ""}只是提醒，可以保存。要在那里报价，请把运营区域画大一些，或新增一个覆盖它的运营区域。</span>
+                    <strong className="alert__title">{`${outsideText(outsideM2, lang)}${tx("。", ".")}`}</strong>
+                    <span>{mapUsable ? tx("地图上用警告色斜线标出了这部分。", "This part is hatched in the warning color on the map. ") : ""}{tx("只是提醒，可以保存。要在那里报价，请把运营区域画大一些，或新增一个覆盖它的运营区域。", "This is only a reminder; you can save. To quote there, draw the operating area larger or add an operating area covering it.")}</span>
                   </Alert>
                 </div>
               )}
@@ -857,28 +873,28 @@ export function AreaEditorPage() {
 
         <div className="area-editor__map">
           {!readOnly && (
-            <div className="draw-bar" role="toolbar" aria-label="绘制工具">
+            <div className="draw-bar" role="toolbar" aria-label={tx("绘制工具", "Drawing tools")}>
               <div className="draw-bar__tools">
                 <Button size="sm" aria-pressed={tool === "select"} onClick={() => setTool("select")}>
-                  选择
+                  {tx("选择", "Select")}
                 </Button>
                 <Button size="sm" aria-pressed={tool === "polygon"} disabled={!canDraw || !mapUsable} onClick={() => setTool("polygon")}>
-                  画多边形
+                  {tx("画多边形", "Draw polygon")}
                 </Button>
                 <Button size="sm" aria-pressed={tool === "circle"} disabled={!canDraw || !mapUsable} onClick={() => setTool("circle")}>
-                  画圆
+                  {tx("画圆", "Draw circle")}
                 </Button>
                 <Button size="sm" disabled={readOnly || submitting || full} onClick={() => setPaste({ kind: newKind })}>
-                  粘贴坐标
+                  {tx("粘贴坐标", "Paste coordinates")}
                 </Button>
                 <Button size="sm" disabled={readOnly || submitting || !editor.shapes.some((shape) => shape.kind === "operate")} onClick={() => setSubtracting(true)}>
-                  从本区域减去另一个区域
+                  {tx("从本区域减去另一个区域", "Subtract another area from this one")}
                 </Button>
               </div>
               <fieldset className="draw-bar__kind">
-                <legend className="visually-hidden">新图形是</legend>
-                <span aria-hidden="true">新图形是</span>
-                {KIND_OPTIONS.map((option) => (
+                <legend className="visually-hidden">{tx("新图形是", "New shape is")}</legend>
+                <span aria-hidden="true">{tx("新图形是", "New shape is")}</span>
+                {(lang === "en" ? KIND_OPTIONS_EN : KIND_OPTIONS).map((option) => (
                   <label key={option.value} className="choice">
                     <input type="radio" name="new-kind" value={option.value} checked={newKind === option.value} onChange={() => setNewKind(option.value)} />
                     <Swatch kind={option.value} />
@@ -889,22 +905,22 @@ export function AreaEditorPage() {
               <div className="draw-bar__tools">
                 <Button size="sm" disabled={editor.past.length === 0 || submitting} onClick={() => dispatch({ type: "undo" })}>
                   <Icon name="undo" />
-                  撤销
+                  {tx("撤销", "Undo")}
                 </Button>
                 <Button size="sm" disabled={editor.future.length === 0 || submitting} onClick={() => dispatch({ type: "redo" })}>
                   <Icon name="redo" />
-                  重做
+                  {tx("重做", "Redo")}
                 </Button>
               </div>
-              {city === null && <p className="field__hint">请先选择城市</p>}
-              {full && <p className="field__hint">{`一个区域最多 ${AREA_LIMITS.maxPolygons} 块图形`}</p>}
+              {city === null && <p className="field__hint">{tx("请先选择城市", "Choose a city first")}</p>}
+              {full && <p className="field__hint">{tx(`一个区域最多 ${AREA_LIMITS.maxPolygons} 块图形`, `An area can have at most ${AREA_LIMITS.maxPolygons} shapes`)}</p>}
             </div>
           )}
           {city === null ? (
-            <p className="area-map-placeholder">先选城市，地图会移到那里。</p>
+            <p className="area-map-placeholder">{tx("先选城市，地图会移到那里。", "Choose a city first; the map will move there.")}</p>
           ) : mapConfig.state.status === "loading" && mapConfig.state.data === null ? (
             <p className="area-map-placeholder" role="status">
-              正在加载地图…
+              {tx("正在加载地图…", "Loading map…")}
             </p>
           ) : mapUsable && tiles ? (
             <MapBoundary onBroken={() => setMapBroken(true)}>
@@ -928,13 +944,13 @@ export function AreaEditorPage() {
               </Suspense>
             </MapBoundary>
           ) : (
-            <p className="area-map-placeholder">{tiles === null && mapConfig.state.status === "ready" ? "这个环境没有配置地图底图。" : "地图没有加载出来。"}用「图形」里的坐标表、粘贴坐标和自测，可以完成全部操作。</p>
+            <p className="area-map-placeholder">{tiles === null && mapConfig.state.status === "ready" ? tx("这个环境没有配置地图底图。", "No base map is configured in this environment. ") : tx("地图没有加载出来。", "The map could not be loaded. ")}{tx("用「图形」里的坐标表、粘贴坐标和自测，可以完成全部操作。", "You can do everything with the coordinate table under “Shapes”, pasting coordinates and the test.")}</p>
           )}
         </div>
 
         <section className="card area-editor__shapes" aria-labelledby="area-shapes-title">
           <h2 className="card__title" id="area-shapes-title">
-            图形
+            {tx("图形", "Shapes")}
           </h2>
           <ShapeList
             state={editor}
@@ -960,7 +976,7 @@ export function AreaEditorPage() {
 
         <section className="card area-editor__probe" aria-labelledby="area-probe-title">
           <h2 className="card__title" id="area-probe-title">
-            自测
+            {tx("自测", "Test")}
           </h2>
           <SelfTest
             shapes={editor.shapes}
@@ -980,16 +996,16 @@ export function AreaEditorPage() {
         {!readOnly && (
           <div className="form-bar area-editor__bar">
             <span className="form-bar__note area-editor__summary">
-              {`营运区 ${editor.shapes.filter((shape) => shape.kind === "operate").length} 块 · 禁行区 ${editor.shapes.filter((shape) => shape.kind === "forbid").length} 块`}
-              {dirty ? " · 有未保存的修改" : ""}
-              {conflict ? " · 请先载入最新内容" : ""}
+              {tx(`营运区 ${editor.shapes.filter((shape) => shape.kind === "operate").length} 块 · 禁行区 ${editor.shapes.filter((shape) => shape.kind === "forbid").length} 块`, `${editor.shapes.filter((shape) => shape.kind === "operate").length} service zone(s) · ${editor.shapes.filter((shape) => shape.kind === "forbid").length} excluded zone(s)`)}
+              {dirty ? tx(" · 有未保存的修改", " · Unsaved changes") : ""}
+              {conflict ? tx(" · 请先载入最新内容", " · Load the latest content first") : ""}
               {blocked !== null ? ` · ${blocked}` : ""}
             </span>
             <Button variant="text" disabled={submitting} onClick={() => (dirty ? setLeaving("") : goBack())}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
-            <Button variant="primary" disabled={conflict || blocked !== null} loading={submitting} loadingText="保存中…" onClick={() => void save()}>
-              保存
+            <Button variant="primary" disabled={conflict || blocked !== null} loading={submitting} loadingText={tx("保存中…", "Saving…")} onClick={() => void save()}>
+              {tx("保存", "Save")}
             </Button>
           </div>
         )}
@@ -999,7 +1015,7 @@ export function AreaEditorPage() {
       <Attributions sources={placeSources(false)} />
       {readOnly && (
         <div>
-          <LinkButton to={backTo}>回到列表</LinkButton>
+          <LinkButton to={backTo}>{tx("回到列表", "Back to list")}</LinkButton>
         </div>
       )}
       {actions.dialog}
@@ -1015,7 +1031,7 @@ export function AreaEditorPage() {
             setSubtracting(false);
             dispatch({ type: "subtract", removeKeys: result.removeKeys, rings: result.rings });
             setFitSignal((value) => value + 1);
-            toast(`已从本区域减去「${shortName(otherName)}」，切掉${km2Text(result.removedM2)}。保存后生效`);
+            toast(tx(`已从本区域减去「${shortName(otherName)}」，切掉${km2Text(result.removedM2)}。保存后生效`, `Subtracted “${shortName(otherName)}” from this area, cutting away ${km2Text(result.removedM2, "en")}. Takes effect when saved`));
           }}
         />
       )}
@@ -1029,11 +1045,11 @@ export function AreaEditorPage() {
             if (replaceKey !== undefined) {
               const ring = parsed.polygons[0]?.outer ?? [];
               dispatch({ type: "replaceRing", key: replaceKey, ring });
-              toast("已替换");
+              toast(tx("已替换", "Replaced"));
             } else {
               dispatch({ type: "addParsed", kind, parsed });
               const count = (parsed.polygons as readonly PastedPolygon[]).reduce((sum, polygon) => sum + 1 + ((polygon.kind ?? kind) === "operate" ? polygon.holes.length : 0), 0);
-              toast(`已添加 ${count} 块图形`);
+              toast(tx(`已添加 ${count} 块图形`, `Added ${count} shape(s)`));
             }
             setFitSignal((value) => value + 1);
           }}
@@ -1041,38 +1057,38 @@ export function AreaEditorPage() {
       )}
       <Dialog
         open={confirmingShapes}
-        title="保存对图形的修改？"
+        title={tx("保存对图形的修改？", "Save changes to shapes?")}
         onClose={() => setConfirmingShapes(false)}
         footer={
           <>
             <Button variant="secondary" data-autofocus onClick={() => setConfirmingShapes(false)}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
             <Button variant="primary" onClick={() => void save(undefined, true)}>
-              保存
+              {tx("保存", "Save")}
             </Button>
           </>
         }
       >
         <p>
-          有 <strong>{`${publishedUsers} 个已上架的商品`}</strong>在用这个区域。保存后，这些商品的报价范围会跟着变，大约 1 分钟内生效。
+          {tx("有 ", "")}<strong>{tx(`${publishedUsers} 个已上架的商品`, `${publishedUsers} listed product(s)`)}</strong>{tx("在用这个区域。保存后，这些商品的报价范围会跟着变，大约 1 分钟内生效。", " use this area. After saving, their quoting range changes too, within about 1 minute.")}
         </p>
         {area && canSeeProducts && (
           <p>
             <Link className="link" to={`${PRODUCT_LIST_PATH}?area=${area.id}&status=published`}>
-              查看这些商品
+              {tx("查看这些商品", "View these products")}
             </Link>
           </p>
         )}
       </Dialog>
       <Dialog
         open={leaving !== null}
-        title="有未保存的修改，确定离开吗？"
+        title={tx("有未保存的修改，确定离开吗？", "You have unsaved changes. Leave anyway?")}
         onClose={() => setLeaving(null)}
         footer={
           <>
             <Button variant="secondary" data-autofocus onClick={() => setLeaving(null)}>
-              继续编辑
+              {tx("继续编辑", "Keep editing")}
             </Button>
             <Button
               variant="danger"
@@ -1085,12 +1101,12 @@ export function AreaEditorPage() {
                 else void navigate(to);
               }}
             >
-              离开
+              {tx("离开", "Leave")}
             </Button>
           </>
         }
       >
-        <p>离开后，这次画的图形和改的内容不会保存。</p>
+        <p>{tx("离开后，这次画的图形和改的内容不会保存。", "If you leave, the shapes you drew and changes you made won't be saved.")}</p>
       </Dialog>
     </div>,
     header,

@@ -17,7 +17,7 @@ const PRODUCTS = [product("c1", { base: ["tokyo"], itinerary: ["hakone", "hakone
 test("区域在哪些商品里当哪一层：包车写 ①②③，接送机、点对点写服务区域；没用到的不列", () => {
   const uses = areaUses("yokohama", PRODUCTS);
   assert.deepEqual(uses.map((use) => [use.product.product_id, use.layers]), [["c1", ["pickup_dropoff"]], ["c2", ["base"]], ["t1", ["base"]]]);
-  assert.deepEqual(uses.map(useLayerText), ["③ 上下车加价区域", "① 基础价区域", "服务区域"]);
+  assert.deepEqual(uses.map((use) => useLayerText(use)), ["③ 上下车加价区域", "① 基础价区域", "服务区域"]);
   assert.deepEqual(areaUses("nowhere", PRODUCTS), []);
 });
 

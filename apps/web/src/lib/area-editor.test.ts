@@ -33,10 +33,10 @@ test("添加图形：自动编号按类型各数各的，删除后不重排；�
     { type: "addPolygon", kind: "forbid", ring: INNER },
     { type: "addCircle", kind: "operate", circle: { lat: 35.7, lng: 139.7, radiusM: 3000 } },
   ]);
-  assert.deepEqual(state.shapes.map(shapeName), ["营运 1", "禁行 1", "营运 2"]);
+  assert.deepEqual(state.shapes.map((shape) => shapeName(shape)), ["营运 1", "禁行 1", "营运 2"]);
   assert.equal(state.selected, state.shapes[2]?.key);
   state = run([{ type: "remove", key: state.shapes[0]?.key ?? "" }, { type: "addPolygon", kind: "operate", ring: SQUARE }, { type: "setLabel", key: "s2", label: " 皇居周边 " }], state);
-  assert.deepEqual(state.shapes.map(shapeName), ["禁行 1 · 皇居周边", "营运 2", "营运 3"]);
+  assert.deepEqual(state.shapes.map((shape) => shapeName(shape)), ["禁行 1 · 皇居周边", "营运 2", "营运 3"]);
 });
 
 test("改点：移动、插入、删除；少于 3 个点不再删；坐标保留 6 位小数", () => {
@@ -88,7 +88,7 @@ test("粘贴进来的图形：整次是一步撤销；带洞的加为营运区�
   assert.equal(state.selected, state.shapes[0]?.key);
   assert.equal(editorReducer(state, { type: "undo" }).shapes.length, 0);
   state = run([{ type: "addParsed", kind: "forbid", parsed: parseShapeText("POLYGON((139.61 35.61, 139.65 35.61, 139.65 35.65, 139.61 35.61))") }], state);
-  assert.deepEqual(state.shapes.map(shapeName), ["营运 1", "禁行 1", "禁行 2"]);
+  assert.deepEqual(state.shapes.map((shape) => shapeName(shape)), ["营运 1", "禁行 1", "禁行 2"]);
 });
 
 test("从接口载入：圆按圆来改，多边形去掉闭合的那个点；原样提交回去时带上编号", () => {
@@ -97,7 +97,7 @@ test("从接口载入：圆按圆来改，多边形去掉闭合的那个点；�
     { id: "b", kind: "forbid", seq: 5, label: "皇居周边", source: "circle", circle: { center: { lat: 35.7, lng: 139.7 }, radius_m: 1500 }, geometry: { type: "Polygon", coordinates: [[]] } },
   ];
   const state = run([{ type: "load", polygons }]);
-  assert.deepEqual(state.shapes.map(shapeName), ["营运 2", "禁行 5 · 皇居周边"]);
+  assert.deepEqual(state.shapes.map((shape) => shapeName(shape)), ["营运 2", "禁行 5 · 皇居周边"]);
   assert.equal(state.shapes[0]?.ring.length, 4);
   assert.equal(state.past.length, 0);
   const inputs = toPolygonInputs(state.shapes);
@@ -120,13 +120,13 @@ test("问题：没有营运区、边交叉、点太少、半径不合规——�
   assert.deepEqual(areaProblems([]), [{ reason: "NO_OPERATE_POLYGON" }]);
   assert.equal(areaProblemText("NO_OPERATE_POLYGON"), "至少要有一块营运区。在地图上画一块，或点「添加营运区」。");
   const bowtie = run([{ type: "addPolygon", kind: "operate", ring: [[139.6, 35.6], [139.8, 35.8], [139.8, 35.6], [139.6, 35.8]] }]);
-  assert.deepEqual(shapeProblems(bowtie.shapes[0]!).map(shapeProblemText), ["第 1–2 个点之间的边，和第 3–4 个点之间的边交叉了。挪动这几个点，让边不再交叉。"]);
+  assert.deepEqual(shapeProblems(bowtie.shapes[0]!).map((problem) => shapeProblemText(problem)), ["第 1–2 个点之间的边，和第 3–4 个点之间的边交叉了。挪动这几个点，让边不再交叉。"]);
   assert.deepEqual(areaProblems(bowtie.shapes), [], "有营运区，只是它自己有问题：不再另报「至少要有一块营运区」");
   assert.equal(hasBlockingProblems(bowtie.shapes), true);
   const two = run([{ type: "addPolygon", kind: "operate", ring: SQUARE.slice(0, 2) }]);
-  assert.deepEqual(shapeProblems(two.shapes[0]!).map(shapeProblemText), ["至少要 3 个点才能围成一个范围，现在只有 2 个。"]);
+  assert.deepEqual(shapeProblems(two.shapes[0]!).map((problem) => shapeProblemText(problem)), ["至少要 3 个点才能围成一个范围，现在只有 2 个。"]);
   const tiny = run([{ type: "addCircle", kind: "operate", circle: { lat: 35.7, lng: 139.7, radiusM: 50 } }]);
-  assert.deepEqual(shapeProblems(tiny.shapes[0]!).map(shapeProblemText), ["半径要在 0.1 到 100 公里之间"]);
+  assert.deepEqual(shapeProblems(tiny.shapes[0]!).map((problem) => shapeProblemText(problem)), ["半径要在 0.1 到 100 公里之间"]);
   assert.equal(ringProblemText("DUPLICATE_POINT", { a: 2, b: 3 }), "第 2 个点和第 3 个点在同一个位置，请删掉其中一个。");
   assert.equal(ringProblemText("SOMETHING_NEW"), null);
   assert.equal(hasBlockingProblems(run([{ type: "addPolygon", kind: "operate", ring: SQUARE }]).shapes), false);

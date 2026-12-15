@@ -1,6 +1,7 @@
 /**
  * 主数据各种值在界面上的写法（docs/design/04-data-display.md 第 6 节）。全站只有这一处，页面不各自决定。
  */
+import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
 import {
   type AddonChargeUnit,
   type FlightScope,
@@ -63,8 +64,8 @@ export function sampleModelNames(models: readonly LocalizedText[], lang: "zh" | 
 }
 
 /** 显示名之外其余语言的名称。 */
-export function otherNames(name: LocalizedText | null | undefined): DisplayText[] {
-  const shown = displayName(name);
+export function otherNames(name: LocalizedText | null | undefined, lang?: "zh" | "ja" | "en"): DisplayText[] {
+  const shown = displayName(name, lang);
   return DISPLAY_ORDER.flatMap((key) => {
     const text = name?.[key];
     return text !== undefined && hasVisibleText(text) && !(text === shown.text && HTML_LANG[key] === shown.lang) ? [{ text, lang: HTML_LANG[key] }] : [];
@@ -75,6 +76,11 @@ export const MASTER_STATUS_BADGES: Readonly<Record<MasterDataStatus, BadgeSpec>>
   active: { tone: "success", label: "启用" },
   disabled: { tone: "neutral", label: "已停用" },
 };
+
+/** 启用 / 已停用（供应商后台选 English 时英文，M13-09）。 */
+export function masterStatusBadge(status: MasterDataStatus, lang: ConsoleLang = documentConsoleLang()): BadgeSpec {
+  return lang === "en" ? { tone: MASTER_STATUS_BADGES[status].tone, label: status === "active" ? "Active" : "Disabled" } : MASTER_STATUS_BADGES[status];
+}
 
 let regionNames: Intl.DisplayNames | null = null;
 /** 中文国名；取不到名字的返回 null。 */

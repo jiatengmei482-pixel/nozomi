@@ -657,74 +657,74 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `product-display.5d953017` | 写死 | 未命名的{…}商品 | 文字 | [product-display.ts:25](../../apps/web/src/lib/product-display.ts#L25) |
-| `product-display.64072e32` | 写死 | 港元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.80691f68` | 写死 | 人民币 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.a089e7fb` | 写死 | 日元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.a3208885` | 写死 | 新加坡元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.e6d6d344` | 写死 | 新台币 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.e96cd5dc` | 写死 | 美元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.efd5fee2` | 写死 | 韩元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.f9488bb2` | 写死 | 泰铢 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.cc80f529` | 写死 | 中文 | 文字 | [product-display.ts:31](../../apps/web/src/lib/product-display.ts#L31) |
-| `product-display.146494cf` | 写死 | {passengers} 人 {luggage} 件 | 文字 | [product-display.ts:48](../../apps/web/src/lib/product-display.ts#L48) |
-| `product-display.0e11520a` | 写死 | 请填金额，只能是数字，不能是负数 | 提示 | [product-display.ts:87](../../apps/web/src/lib/product-display.ts#L87) |
-| `product-display.0a4f2588` | 写死 | {currency} 最多 {digits} 位小数 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.1c6929d9` | 写死 | {…}没有小数，请填整数 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.aee81116` | 写死 | 这种币种 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.83a37f86` | 写死 | 金额太大了，请检查是不是多打了几个零 | 提示 | [product-display.ts:94](../../apps/web/src/lib/product-display.ts#L94) |
-| `product-display.aa26a9a0` | 写死 | 其他检查 | 名称 | [product-display.ts:103](../../apps/web/src/lib/product-display.ts#L103) |
-| `product-display.bb5c8816` | 写死 | 供应商需要的话把它画进基础价、行程加价或上下车加价区域 | 文字 | [product-display.ts:149](../../apps/web/src/lib/product-display.ts#L149) |
-| `product-display.f7c96864` | 写死 | 供应商的管理员可以在供应商后台重新启用 | 文字 | [product-display.ts:150](../../apps/web/src/lib/product-display.ts#L150) |
-| `product-display.03ab7ae9` | 写死 | 需要平台在主数据里处理 | 文字 | [product-display.ts:151](../../apps/web/src/lib/product-display.ts#L151) |
-| `product-display.90c48f5c` | 写死 | 需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品 | 文字 | [product-display.ts:152](../../apps/web/src/lib/product-display.ts#L152) |
-| `product-display.ca78ed5b` | 写死 | 需要的话到区域页面把它画进基础价、行程加价或上下车加价区域 | 说明 | [product-display.ts:160](../../apps/web/src/lib/product-display.ts#L160) |
-| `product-display.abf4f618` | 写死 | 接站指引 | 文字 | [product-display.ts:170](../../apps/web/src/lib/product-display.ts#L170) |
-| `product-display.f084ec31` | 写死 | 接机指引 | 文字 | [product-display.ts:170](../../apps/web/src/lib/product-display.ts#L170) |
-| `product-display.c619c76d` | 写死 | 子品牌「{brandName}」已停用 | 文字 | [product-display.ts:182](../../apps/web/src/lib/product-display.ts#L182) |
-| `product-display.dfb77e09` | 写死 | 请联系你们的管理员 | 文字 | [product-display.ts:182](../../apps/web/src/lib/product-display.ts#L182) |
-| `product-display.1cd12486` | 写死 | 请联系平台运营 | 文字 | [product-display.ts:183](../../apps/web/src/lib/product-display.ts#L183)、184、185 行 |
-| `product-display.9486b2c0` | 写死 | 城市「{cityName}」已被平台停用 | 文字 | [product-display.ts:183](../../apps/web/src/lib/product-display.ts#L183) |
-| `product-display.a52cfc7c` | 写死 | 这个商品没有接送点 | 文字 | [product-display.ts:184](../../apps/web/src/lib/product-display.ts#L184) |
-| `product-display.4e2b2287` | 写死 | 接送点「{…}」已被平台停用 | 文字 | [product-display.ts:185](../../apps/web/src/lib/product-display.ts#L185) |
-| `product-display.2500ce7a` | 写死 | 请联系平台运营，或在它现在的城市新建一个商品 | 文字 | [product-display.ts:187](../../apps/web/src/lib/product-display.ts#L187) |
-| `product-display.cce0e1ad` | 写死 | 接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了 | 文字 | [product-display.ts:187](../../apps/web/src/lib/product-display.ts#L187) |
-| `product-display.7197c537` | 写死 | 还没有选服务区域 | 文字 | [product-display.ts:188](../../apps/web/src/lib/product-display.ts#L188) |
-| `product-display.0194aae4` | 写死 | 选的服务区域里有 {disabled} 个已停用，请重新启用或移除 | 文字 | [product-display.ts:190](../../apps/web/src/lib/product-display.ts#L190) |
-| `product-display.57cecc5e` | 写死 | 选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除 | 文字 | [product-display.ts:191](../../apps/web/src/lib/product-display.ts#L191) |
-| `product-display.cf1cc4b1` | 写死 | 还没有选车型组 | 文字 | [product-display.ts:192](../../apps/web/src/lib/product-display.ts#L192) |
-| `product-display.8823ccd0` | 写死 | 选的车型组里有 {…} 个已被平台停用，请移除 | 文字 | [product-display.ts:193](../../apps/web/src/lib/product-display.ts#L193) |
-| `product-display.3d439485` | 写死 | 有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择 | 文字 | [product-display.ts:194](../../apps/web/src/lib/product-display.ts#L194) |
-| `product-display.c194a2ac` | 写死 | 还没有填调度人 | 文字 | [product-display.ts:195](../../apps/web/src/lib/product-display.ts#L195) |
-| `product-display.02cb3c77` | 写死 | 还没有填服务时间 | 文字 | [product-display.ts:197](../../apps/web/src/lib/product-display.ts#L197) |
-| `product-display.78ebdb20` | 写死 | 还没有填提前预订时长 | 文字 | [product-display.ts:198](../../apps/web/src/lib/product-display.ts#L198) |
-| `product-display.13c90eef` | 写死 | 加急预订：还没有填加急阶梯 | 文字 | [product-display.ts:199](../../apps/web/src/lib/product-display.ts#L199) |
-| `product-display.0e15cf05` | 写死 | 夜间加价：时段、计费方式、金额还没有填齐 | 文字 | [product-display.ts:200](../../apps/web/src/lib/product-display.ts#L200) |
-| `product-display.6aef50b4` | 写死 | 还没有保存过免费等待（打开服务规则，确认后保存即可） | 文字 | [product-display.ts:201](../../apps/web/src/lib/product-display.ts#L201) |
-| `product-display.d01d140c` | 写死 | 勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选 | 文字 | [product-display.ts:202](../../apps/web/src/lib/product-display.ts#L202) |
-| `product-display.63ea7949` | 写死 | 免费等待比平台规定的最少时间短（平台调整过标准），请改长 | 文字 | [product-display.ts:203](../../apps/web/src/lib/product-display.ts#L203) |
-| `product-display.b8babf02` | 写死 | 还没有填标题（至少一种语言） | 文字 | [product-display.ts:205](../../apps/web/src/lib/product-display.ts#L205) |
-| `product-display.cecfef24` | 写死 | {…}还没有填{guide} | 文字 | [product-display.ts:207](../../apps/web/src/lib/product-display.ts#L207) |
-| `product-display.caa66304` | 写死 | 还没有设价格（至少要有 1 条启用、没过期的价格） | 文字 | [product-display.ts:210](../../apps/web/src/lib/product-display.ts#L210) |
-| `product-display.3c9c95d1` | 写死 | 现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格 | 文字 | [product-display.ts:211](../../apps/web/src/lib/product-display.ts#L211) |
-| `product-display.09eb7230` | 写死 | 价格都停用了，至少要启用 1 条 | 文字 | [product-display.ts:212](../../apps/web/src/lib/product-display.ts#L212) |
-| `product-display.ae138201` | 写死 | 价格都过期了，请把生效日期延长，或加一段新的 | 文字 | [product-display.ts:213](../../apps/web/src/lib/product-display.ts#L213) |
-| `product-display.054a6c30` | 写死 | 调价规则「{name}」会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:222](../../apps/web/src/lib/product-display.ts#L222) |
-| `product-display.e5cb4da6` | 写死 | 有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:225](../../apps/web/src/lib/product-display.ts#L225) |
-| `product-display.55b13861` | 写死 | 几条调价规则 | 文字 | [product-display.ts:233](../../apps/web/src/lib/product-display.ts#L233) |
-| `product-display.24827e6f` | 写死 | （最早是 {…}{…}{…}） | 文字 | [product-display.ts:234](../../apps/web/src/lib/product-display.ts#L234) |
-| `product-display.26717e81` | 写死 | ，今后一年里有 {…} 天 | 文字 | [product-display.ts:234](../../apps/web/src/lib/product-display.ts#L234) |
-| `product-display.9f1f811c` | 写死 | 有 {…} 条价格 | 文字 | [product-display.ts:235](../../apps/web/src/lib/product-display.ts#L235) |
-| `product-display.da8110aa` | 写死 | 有的价格 | 文字 | [product-display.ts:235](../../apps/web/src/lib/product-display.ts#L235) |
-| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:237](../../apps/web/src/lib/product-display.ts#L237) |
-| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:237](../../apps/web/src/lib/product-display.ts#L237) |
-| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:238](../../apps/web/src/lib/product-display.ts#L238) |
-| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:241](../../apps/web/src/lib/product-display.ts#L241) |
-| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:251](../../apps/web/src/lib/product-display.ts#L251) |
-| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:254](../../apps/web/src/lib/product-display.ts#L254) |
-| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:263](../../apps/web/src/lib/product-display.ts#L263) |
-| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:263](../../apps/web/src/lib/product-display.ts#L263) |
-| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:270](../../apps/web/src/lib/product-display.ts#L270) |
+| `product-display.5d953017` | 写死 | 未命名的{…}商品 | 文字 | [product-display.ts:33](../../apps/web/src/lib/product-display.ts#L33) |
+| `product-display.64072e32` | 写死 | 港元 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.80691f68` | 写死 | 人民币 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.a089e7fb` | 写死 | 日元 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.a3208885` | 写死 | 新加坡元 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.e6d6d344` | 写死 | 新台币 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.e96cd5dc` | 写死 | 美元 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.efd5fee2` | 写死 | 韩元 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.f9488bb2` | 写死 | 泰铢 | 文字 | [product-display.ts:36](../../apps/web/src/lib/product-display.ts#L36) |
+| `product-display.cc80f529` | 写死 | 中文 | 文字 | [product-display.ts:39](../../apps/web/src/lib/product-display.ts#L39) |
+| `product-display.146494cf` | 写死 | {passengers} 人 {luggage} 件 | 文字 | [product-display.ts:56](../../apps/web/src/lib/product-display.ts#L56) |
+| `product-display.0e11520a` | 写死 | 请填金额，只能是数字，不能是负数 | 提示 | [product-display.ts:95](../../apps/web/src/lib/product-display.ts#L95) |
+| `product-display.0a4f2588` | 写死 | {currency} 最多 {digits} 位小数 | 提示 | [product-display.ts:101](../../apps/web/src/lib/product-display.ts#L101) |
+| `product-display.1c6929d9` | 写死 | {…}没有小数，请填整数 | 提示 | [product-display.ts:101](../../apps/web/src/lib/product-display.ts#L101) |
+| `product-display.aee81116` | 写死 | 这种币种 | 提示 | [product-display.ts:101](../../apps/web/src/lib/product-display.ts#L101) |
+| `product-display.83a37f86` | 写死 | 金额太大了，请检查是不是多打了几个零 | 提示 | [product-display.ts:102](../../apps/web/src/lib/product-display.ts#L102) |
+| `product-display.aa26a9a0` | 写死 | 其他检查 | 名称 | [product-display.ts:111](../../apps/web/src/lib/product-display.ts#L111) |
+| `product-display.bb5c8816` | 写死 | 供应商需要的话把它画进基础价、行程加价或上下车加价区域 | 文字 | [product-display.ts:157](../../apps/web/src/lib/product-display.ts#L157) |
+| `product-display.f7c96864` | 写死 | 供应商的管理员可以在供应商后台重新启用 | 文字 | [product-display.ts:158](../../apps/web/src/lib/product-display.ts#L158) |
+| `product-display.03ab7ae9` | 写死 | 需要平台在主数据里处理 | 文字 | [product-display.ts:159](../../apps/web/src/lib/product-display.ts#L159) |
+| `product-display.90c48f5c` | 写死 | 需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品 | 文字 | [product-display.ts:160](../../apps/web/src/lib/product-display.ts#L160) |
+| `product-display.ca78ed5b` | 写死 | 需要的话到区域页面把它画进基础价、行程加价或上下车加价区域 | 说明 | [product-display.ts:168](../../apps/web/src/lib/product-display.ts#L168) |
+| `product-display.abf4f618` | 写死 | 接站指引 | 文字 | [product-display.ts:178](../../apps/web/src/lib/product-display.ts#L178) |
+| `product-display.f084ec31` | 写死 | 接机指引 | 文字 | [product-display.ts:178](../../apps/web/src/lib/product-display.ts#L178) |
+| `product-display.c619c76d` | 写死 | 子品牌「{brandName}」已停用 | 文字 | [product-display.ts:190](../../apps/web/src/lib/product-display.ts#L190) |
+| `product-display.dfb77e09` | 写死 | 请联系你们的管理员 | 文字 | [product-display.ts:190](../../apps/web/src/lib/product-display.ts#L190) |
+| `product-display.1cd12486` | 写死 | 请联系平台运营 | 文字 | [product-display.ts:191](../../apps/web/src/lib/product-display.ts#L191)、192、193 行 |
+| `product-display.9486b2c0` | 写死 | 城市「{cityName}」已被平台停用 | 文字 | [product-display.ts:191](../../apps/web/src/lib/product-display.ts#L191) |
+| `product-display.a52cfc7c` | 写死 | 这个商品没有接送点 | 文字 | [product-display.ts:192](../../apps/web/src/lib/product-display.ts#L192) |
+| `product-display.4e2b2287` | 写死 | 接送点「{…}」已被平台停用 | 文字 | [product-display.ts:193](../../apps/web/src/lib/product-display.ts#L193) |
+| `product-display.2500ce7a` | 写死 | 请联系平台运营，或在它现在的城市新建一个商品 | 文字 | [product-display.ts:195](../../apps/web/src/lib/product-display.ts#L195) |
+| `product-display.cce0e1ad` | 写死 | 接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了 | 文字 | [product-display.ts:195](../../apps/web/src/lib/product-display.ts#L195) |
+| `product-display.7197c537` | 写死 | 还没有选服务区域 | 文字 | [product-display.ts:196](../../apps/web/src/lib/product-display.ts#L196) |
+| `product-display.0194aae4` | 写死 | 选的服务区域里有 {disabled} 个已停用，请重新启用或移除 | 文字 | [product-display.ts:198](../../apps/web/src/lib/product-display.ts#L198) |
+| `product-display.57cecc5e` | 写死 | 选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除 | 文字 | [product-display.ts:199](../../apps/web/src/lib/product-display.ts#L199) |
+| `product-display.cf1cc4b1` | 写死 | 还没有选车型组 | 文字 | [product-display.ts:200](../../apps/web/src/lib/product-display.ts#L200) |
+| `product-display.8823ccd0` | 写死 | 选的车型组里有 {…} 个已被平台停用，请移除 | 文字 | [product-display.ts:201](../../apps/web/src/lib/product-display.ts#L201) |
+| `product-display.3d439485` | 写死 | 有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择 | 文字 | [product-display.ts:202](../../apps/web/src/lib/product-display.ts#L202) |
+| `product-display.c194a2ac` | 写死 | 还没有填调度人 | 文字 | [product-display.ts:203](../../apps/web/src/lib/product-display.ts#L203) |
+| `product-display.02cb3c77` | 写死 | 还没有填服务时间 | 文字 | [product-display.ts:205](../../apps/web/src/lib/product-display.ts#L205) |
+| `product-display.78ebdb20` | 写死 | 还没有填提前预订时长 | 文字 | [product-display.ts:206](../../apps/web/src/lib/product-display.ts#L206) |
+| `product-display.13c90eef` | 写死 | 加急预订：还没有填加急阶梯 | 文字 | [product-display.ts:207](../../apps/web/src/lib/product-display.ts#L207) |
+| `product-display.0e15cf05` | 写死 | 夜间加价：时段、计费方式、金额还没有填齐 | 文字 | [product-display.ts:208](../../apps/web/src/lib/product-display.ts#L208) |
+| `product-display.6aef50b4` | 写死 | 还没有保存过免费等待（打开服务规则，确认后保存即可） | 文字 | [product-display.ts:209](../../apps/web/src/lib/product-display.ts#L209) |
+| `product-display.d01d140c` | 写死 | 勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选 | 文字 | [product-display.ts:210](../../apps/web/src/lib/product-display.ts#L210) |
+| `product-display.63ea7949` | 写死 | 免费等待比平台规定的最少时间短（平台调整过标准），请改长 | 文字 | [product-display.ts:211](../../apps/web/src/lib/product-display.ts#L211) |
+| `product-display.b8babf02` | 写死 | 还没有填标题（至少一种语言） | 文字 | [product-display.ts:213](../../apps/web/src/lib/product-display.ts#L213) |
+| `product-display.cecfef24` | 写死 | {…}还没有填{guide} | 文字 | [product-display.ts:215](../../apps/web/src/lib/product-display.ts#L215) |
+| `product-display.caa66304` | 写死 | 还没有设价格（至少要有 1 条启用、没过期的价格） | 文字 | [product-display.ts:218](../../apps/web/src/lib/product-display.ts#L218) |
+| `product-display.3c9c95d1` | 写死 | 现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格 | 文字 | [product-display.ts:219](../../apps/web/src/lib/product-display.ts#L219) |
+| `product-display.09eb7230` | 写死 | 价格都停用了，至少要启用 1 条 | 文字 | [product-display.ts:220](../../apps/web/src/lib/product-display.ts#L220) |
+| `product-display.ae138201` | 写死 | 价格都过期了，请把生效日期延长，或加一段新的 | 文字 | [product-display.ts:221](../../apps/web/src/lib/product-display.ts#L221) |
+| `product-display.054a6c30` | 写死 | 调价规则「{name}」会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:230](../../apps/web/src/lib/product-display.ts#L230) |
+| `product-display.e5cb4da6` | 写死 | 有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:233](../../apps/web/src/lib/product-display.ts#L233) |
+| `product-display.55b13861` | 写死 | 几条调价规则 | 文字 | [product-display.ts:241](../../apps/web/src/lib/product-display.ts#L241) |
+| `product-display.24827e6f` | 写死 | （最早是 {…}{…}{…}） | 文字 | [product-display.ts:242](../../apps/web/src/lib/product-display.ts#L242) |
+| `product-display.26717e81` | 写死 | ，今后一年里有 {…} 天 | 文字 | [product-display.ts:242](../../apps/web/src/lib/product-display.ts#L242) |
+| `product-display.9f1f811c` | 写死 | 有 {…} 条价格 | 文字 | [product-display.ts:243](../../apps/web/src/lib/product-display.ts#L243) |
+| `product-display.da8110aa` | 写死 | 有的价格 | 文字 | [product-display.ts:243](../../apps/web/src/lib/product-display.ts#L243) |
+| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:245](../../apps/web/src/lib/product-display.ts#L245) |
+| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:245](../../apps/web/src/lib/product-display.ts#L245) |
+| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:246](../../apps/web/src/lib/product-display.ts#L246) |
+| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:249](../../apps/web/src/lib/product-display.ts#L249) |
+| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:259](../../apps/web/src/lib/product-display.ts#L259) |
+| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:262](../../apps/web/src/lib/product-display.ts#L262) |
+| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:271](../../apps/web/src/lib/product-display.ts#L271) |
+| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:271](../../apps/web/src/lib/product-display.ts#L271) |
+| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:278](../../apps/web/src/lib/product-display.ts#L278) |
 
 ## 商品各页面共用的出错文字（product-failure.ts）
 

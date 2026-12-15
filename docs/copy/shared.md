@@ -228,16 +228,16 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `FormFields.a6da98be` | 写死 | 已复制 | 文字 | [FormFields.tsx:281](../../apps/web/src/components/FormFields.tsx#L281) |
-| `FormFields.98433987` | 写死 | 编码 {…} | 表单标签 | [FormFields.tsx:317](../../apps/web/src/components/FormFields.tsx#L317) |
-| `FormFields.b913bde3` | 写死 | 复制编码 | 名称 | [FormFields.tsx:346](../../apps/web/src/components/FormFields.tsx#L346) |
-| `FormFields.d6473f92` | 写死 | 编码创建后不能修改。 | 正文 | [FormFields.tsx:350](../../apps/web/src/components/FormFields.tsx#L350) |
-| `FormFields.54fc7b07` | 写死 | 纬度 | 名称 | [FormFields.tsx:380](../../apps/web/src/components/FormFields.tsx#L380)、446 行 |
-| `FormFields.d65b4dc5` | 写死 | 经度 | 名称 | [FormFields.tsx:380](../../apps/web/src/components/FormFields.tsx#L380)、447 行 |
-| `FormFields.3694193a` | 写死 | 请输入{name} | 文字 | [FormFields.tsx:382](../../apps/web/src/components/FormFields.tsx#L382) |
-| `FormFields.82c87c10` | 写死 | {name}要填数字，例如 {…} | 文字 | [FormFields.tsx:383](../../apps/web/src/components/FormFields.tsx#L383) |
-| `FormFields.7690ad76` | 写死 | {name}必须在 -{limit} 到 {limit} 之间 | 文字 | [FormFields.tsx:385](../../apps/web/src/components/FormFields.tsx#L385) |
-| `FormFields.0d8b6a93` | 写死 | 看起来是经度在前，已自动对调。请核对。 | 正文 | [FormFields.tsx:449](../../apps/web/src/components/FormFields.tsx#L449) |
+| `FormFields.a6da98be` | 写死 | 已复制 | 文字 | [FormFields.tsx:289](../../apps/web/src/components/FormFields.tsx#L289) |
+| `FormFields.98433987` | 写死 | 编码 {…} | 表单标签 | [FormFields.tsx:325](../../apps/web/src/components/FormFields.tsx#L325) |
+| `FormFields.b913bde3` | 写死 | 复制编码 | 名称 | [FormFields.tsx:354](../../apps/web/src/components/FormFields.tsx#L354) |
+| `FormFields.d6473f92` | 写死 | 编码创建后不能修改。 | 正文 | [FormFields.tsx:358](../../apps/web/src/components/FormFields.tsx#L358) |
+| `FormFields.54fc7b07` | 写死 | 纬度 | 名称 | [FormFields.tsx:388](../../apps/web/src/components/FormFields.tsx#L388)、462 行 |
+| `FormFields.d65b4dc5` | 写死 | 经度 | 名称 | [FormFields.tsx:388](../../apps/web/src/components/FormFields.tsx#L388)、463 行 |
+| `FormFields.3694193a` | 写死 | 请输入{name} | 文字 | [FormFields.tsx:397](../../apps/web/src/components/FormFields.tsx#L397) |
+| `FormFields.82c87c10` | 写死 | {name}要填数字，例如 {…} | 文字 | [FormFields.tsx:398](../../apps/web/src/components/FormFields.tsx#L398) |
+| `FormFields.7690ad76` | 写死 | {name}必须在 -{limit} 到 {limit} 之间 | 文字 | [FormFields.tsx:400](../../apps/web/src/components/FormFields.tsx#L400) |
+| `FormFields.0d8b6a93` | 写死 | 看起来是经度在前，已自动对调。请核对。 | 文字 | [FormFields.tsx:465](../../apps/web/src/components/FormFields.tsx#L465) |
 
 ## 两步验证的几块界面（MfaParts.tsx）
 
@@ -525,22 +525,22 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `area-overview.fc88e57f` | 写死 | 圆 · 半径 {…} 公里 | 说明 | [area-overview.ts:23](../../apps/web/src/lib/area-overview.ts#L23) |
-| `area-overview.b665931f` | 写死 | 多边形 · {points} 个点 | 说明 | [area-overview.ts:24](../../apps/web/src/lib/area-overview.ts#L24) |
-| `area-overview.67a2c1ed` | 写死 | 营运区 {length} 块 · 禁行区 {length} 块 · 共 {points} 个点 | 说明 | [area-overview.ts:25](../../apps/web/src/lib/area-overview.ts#L25) |
-| `area-overview.74d20f1c` | 写死 | 与{shown}等 {length} 个区域重叠 | 文字 | [area-overview.ts:32](../../apps/web/src/lib/area-overview.ts#L32) |
-| `area-overview.ad8c0562` | 写死 | 与{shown}重叠 | 文字 | [area-overview.ts:32](../../apps/web/src/lib/area-overview.ts#L32) |
-| `area-overview.8c9dddcd` | 写死 | 约 {…} 平方米 | 文字 | [area-overview.ts:37](../../apps/web/src/lib/area-overview.ts#L37) |
-| `area-overview.2a74ad9b` | 写死 | 约 {…} 平方公里 | 文字 | [area-overview.ts:39](../../apps/web/src/lib/area-overview.ts#L39) |
-| `area-overview.af0b7407` | 写死 | 系统 | 文字 | [area-overview.ts:94](../../apps/web/src/lib/area-overview.ts#L94) |
-| `area-overview.4e69ef9c` | 写死 | 已删除的账号 | 文字 | [area-overview.ts:95](../../apps/web/src/lib/area-overview.ts#L95) |
-| `area-overview.5a302e6c` | 写死 | 营运 | 名称 | [area-overview.ts:114](../../apps/web/src/lib/area-overview.ts#L114) |
-| `area-overview.b296cf1d` | 写死 | 禁行 | 名称 | [area-overview.ts:114](../../apps/web/src/lib/area-overview.ts#L114) |
-| `area-overview.016ab07c` | 写死 | 区域地图-{…}-{…}-{…}.geojson | 名称 | [area-overview.ts:126](../../apps/web/src/lib/area-overview.ts#L126) |
-| `area-overview.21a5723c` | 写死 | 只能导入 .geojson 或 .json 文件。 | 提示 | [area-overview.ts:139](../../apps/web/src/lib/area-overview.ts#L139) |
-| `area-overview.5c1d7556` | 写死 | 文件超过 2 MB，读不了。 | 提示 | [area-overview.ts:140](../../apps/web/src/lib/area-overview.ts#L140) |
-| `area-overview.b8c9f4ba` | 写死 | 这个文件读不出文字内容。 | 提示 | [area-overview.ts:141](../../apps/web/src/lib/area-overview.ts#L141) |
-| `area-overview.0f9a6924` | 写死 | 这个文件里有 {areas} 个区域。一次只能导入一个区域：请在区域地图里只导出一个区域，或把文件拆开。 | 提示 | [area-overview.ts:143](../../apps/web/src/lib/area-overview.ts#L143) |
+| `area-overview.fc88e57f` | 写死 | 圆 · 半径 {…} 公里 | 说明 | [area-overview.ts:25](../../apps/web/src/lib/area-overview.ts#L25) |
+| `area-overview.b665931f` | 写死 | 多边形 · {points} 个点 | 说明 | [area-overview.ts:26](../../apps/web/src/lib/area-overview.ts#L26) |
+| `area-overview.67a2c1ed` | 写死 | 营运区 {length} 块 · 禁行区 {length} 块 · 共 {points} 个点 | 说明 | [area-overview.ts:27](../../apps/web/src/lib/area-overview.ts#L27) |
+| `area-overview.74d20f1c` | 写死 | 与{shown}等 {length} 个区域重叠 | 文字 | [area-overview.ts:38](../../apps/web/src/lib/area-overview.ts#L38) |
+| `area-overview.ad8c0562` | 写死 | 与{shown}重叠 | 文字 | [area-overview.ts:38](../../apps/web/src/lib/area-overview.ts#L38) |
+| `area-overview.8c9dddcd` | 写死 | 约 {…} 平方米 | 文字 | [area-overview.ts:44](../../apps/web/src/lib/area-overview.ts#L44) |
+| `area-overview.2a74ad9b` | 写死 | 约 {…} 平方公里 | 文字 | [area-overview.ts:46](../../apps/web/src/lib/area-overview.ts#L46) |
+| `area-overview.af0b7407` | 写死 | 系统 | 文字 | [area-overview.ts:102](../../apps/web/src/lib/area-overview.ts#L102) |
+| `area-overview.4e69ef9c` | 写死 | 已删除的账号 | 文字 | [area-overview.ts:103](../../apps/web/src/lib/area-overview.ts#L103) |
+| `area-overview.5a302e6c` | 写死 | 营运 | 名称 | [area-overview.ts:122](../../apps/web/src/lib/area-overview.ts#L122) |
+| `area-overview.b296cf1d` | 写死 | 禁行 | 名称 | [area-overview.ts:122](../../apps/web/src/lib/area-overview.ts#L122) |
+| `area-overview.016ab07c` | 写死 | 区域地图-{…}-{…}-{…}.geojson | 名称 | [area-overview.ts:134](../../apps/web/src/lib/area-overview.ts#L134) |
+| `area-overview.21a5723c` | 写死 | 只能导入 .geojson 或 .json 文件。 | 提示 | [area-overview.ts:155](../../apps/web/src/lib/area-overview.ts#L155) |
+| `area-overview.5c1d7556` | 写死 | 文件超过 2 MB，读不了。 | 提示 | [area-overview.ts:156](../../apps/web/src/lib/area-overview.ts#L156) |
+| `area-overview.b8c9f4ba` | 写死 | 这个文件读不出文字内容。 | 提示 | [area-overview.ts:157](../../apps/web/src/lib/area-overview.ts#L157) |
+| `area-overview.0f9a6924` | 写死 | 这个文件里有 {areas} 个区域。一次只能导入一个区域：请在区域地图里只导出一个区域，或把文件拆开。 | 提示 | [area-overview.ts:159](../../apps/web/src/lib/area-overview.ts#L159) |
 
 ## 区域的用途（area-roles.ts）
 
@@ -550,25 +550,25 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `area-roles.0c35ae4b` | 写死 | 只决定这一单能不能接，不带价格。可以画得很大（例如整个服务城市）；商品不勾选它，也不给它填价格。 | 说明 | [area-roles.ts:19](../../apps/web/src/lib/area-roles.ts#L19) |
-| `area-roles.1e4fc4aa` | 写死 | 商品勾选后给它填价格或加价。要画在运营区域里面：超出运营区域的那部分不会报价。 | 说明 | [area-roles.ts:20](../../apps/web/src/lib/area-roles.ts#L20) |
-| `area-roles.5d834978` | 写死 | 这块地方就是接单范围，也按它定价。只想画一个区域、按一个价时选它（以前画的区域都是这一种）。 | 说明 | [area-roles.ts:21](../../apps/web/src/lib/area-roles.ts#L21) |
-| `area-roles.0dbccebe` | 写死 | 可以报价 | 标题 | [area-roles.ts:29](../../apps/web/src/lib/area-roles.ts#L29) |
-| `area-roles.1d076167` | 写死 | 能接单的范围，不带价格 | 标题 | [area-roles.ts:29](../../apps/web/src/lib/area-roles.ts#L29) |
-| `area-roles.46d730ae` | 写死 | 一个地点要同时在你的某个运营区域里、又在商品勾选的报价区域里，这个商品才报价。没勾选的地方不会被按别处的价格报出去。 | 说明 | [area-roles.ts:32](../../apps/web/src/lib/area-roles.ts#L32) |
-| `area-roles.0c9f9582` | 写死 | 另有 {count} 个运营区域没有列出：运营区域只决定能不能接单，不带价格，所以不能给商品勾选。要在那里报价，请画一个报价区域（或把它改成「运营 + 报价」）。 | 文字 | [area-roles.ts:42](../../apps/web/src/lib/area-roles.ts#L42) |
-| `area-roles.c7145dec` | 写死 | 这个报价区域有{…}不在任何运营区域里，那部分不会报价 | 文字 | [area-roles.ts:47](../../apps/web/src/lib/area-roles.ts#L47) |
-| `area-roles.03c7b89a` | 写死 | 商品 {productCode} | 文字 | [area-roles.ts:116](../../apps/web/src/lib/area-roles.ts#L116) |
-| `area-roles.73de2a5b` | 写死 | 一个已上架的商品 | 文字 | [area-roles.ts:116](../../apps/web/src/lib/area-roles.ts#L116) |
-| `area-roles.60694713` | 写死 | {product}：报价区域{…}将有{…}不在任何运营区域里 | 文字 | [area-roles.ts:117](../../apps/web/src/lib/area-roles.ts#L117) |
-| `area-roles.32c5a5e5` | 写死 | 保存 | 文字 | [area-roles.ts:122](../../apps/web/src/lib/area-roles.ts#L122) |
-| `area-roles.bb7a98aa` | 写死 | 停用 | 文字 | [area-roles.ts:122](../../apps/web/src/lib/area-roles.ts#L122) |
-| `area-roles.ebff1ff4` | 写死 | 删除 | 文字 | [area-roles.ts:122](../../apps/web/src/lib/area-roles.ts#L122) |
-| `area-roles.232f20a8` | 写死 | 现在不能{verb}：已上架的商品会有地方报不出价。 | 标题 | [area-roles.ts:124](../../apps/web/src/lib/area-roles.ts#L124) |
-| `area-roles.7e828e68` | 写死 | {verb}之后，下面这些已上架商品勾选的报价区域会有一部分不在任何运营区域里，那部分将报不出价。请先补画（或启用）覆盖它们的运营区域，或先把这些商品下架。 | 文字 | [area-roles.ts:125](../../apps/web/src/lib/area-roles.ts#L125) |
-| `area-roles.5206ebb7` | 写死 | 有商品 | 文字 | [area-roles.ts:132](../../apps/web/src/lib/area-roles.ts#L132) |
-| `area-roles.658b9226` | 写死 | 有 {count} 个商品 | 文字 | [area-roles.ts:132](../../apps/web/src/lib/area-roles.ts#L132) |
-| `area-roles.9c753585` | 写死 | {who}把这个区域当报价区域用着（服务区域、包车区域加价或点对点线路价），不能改成运营区域：运营区域不带价格。请先在这些商品里换掉它，或改选「运营 + 报价」。 | 文字 | [area-roles.ts:133](../../apps/web/src/lib/area-roles.ts#L133) |
+| `area-roles.0c35ae4b` | 写死 | 只决定这一单能不能接，不带价格。可以画得很大（例如整个服务城市）；商品不勾选它，也不给它填价格。 | 说明 | [area-roles.ts:43](../../apps/web/src/lib/area-roles.ts#L43) |
+| `area-roles.1e4fc4aa` | 写死 | 商品勾选后给它填价格或加价。要画在运营区域里面：超出运营区域的那部分不会报价。 | 说明 | [area-roles.ts:44](../../apps/web/src/lib/area-roles.ts#L44) |
+| `area-roles.5d834978` | 写死 | 这块地方就是接单范围，也按它定价。只想画一个区域、按一个价时选它（以前画的区域都是这一种）。 | 说明 | [area-roles.ts:45](../../apps/web/src/lib/area-roles.ts#L45) |
+| `area-roles.0dbccebe` | 写死 | 可以报价 | 标题 | [area-roles.ts:54](../../apps/web/src/lib/area-roles.ts#L54) |
+| `area-roles.1d076167` | 写死 | 能接单的范围，不带价格 | 标题 | [area-roles.ts:54](../../apps/web/src/lib/area-roles.ts#L54) |
+| `area-roles.46d730ae` | 写死 | 一个地点要同时在你的某个运营区域里、又在商品勾选的报价区域里，这个商品才报价。没勾选的地方不会被按别处的价格报出去。 | 说明 | [area-roles.ts:63](../../apps/web/src/lib/area-roles.ts#L63) |
+| `area-roles.0c9f9582` | 写死 | 另有 {count} 个运营区域没有列出：运营区域只决定能不能接单，不带价格，所以不能给商品勾选。要在那里报价，请画一个报价区域（或把它改成「运营 + 报价」）。 | 文字 | [area-roles.ts:74](../../apps/web/src/lib/area-roles.ts#L74) |
+| `area-roles.c7145dec` | 写死 | 这个报价区域有{…}不在任何运营区域里，那部分不会报价 | 文字 | [area-roles.ts:80](../../apps/web/src/lib/area-roles.ts#L80) |
+| `area-roles.03c7b89a` | 写死 | 商品 {productCode} | 文字 | [area-roles.ts:150](../../apps/web/src/lib/area-roles.ts#L150) |
+| `area-roles.73de2a5b` | 写死 | 一个已上架的商品 | 文字 | [area-roles.ts:150](../../apps/web/src/lib/area-roles.ts#L150) |
+| `area-roles.60694713` | 写死 | {product}：报价区域{…}将有{…}不在任何运营区域里 | 文字 | [area-roles.ts:151](../../apps/web/src/lib/area-roles.ts#L151) |
+| `area-roles.32c5a5e5` | 写死 | 保存 | 文字 | [area-roles.ts:163](../../apps/web/src/lib/area-roles.ts#L163) |
+| `area-roles.bb7a98aa` | 写死 | 停用 | 文字 | [area-roles.ts:163](../../apps/web/src/lib/area-roles.ts#L163) |
+| `area-roles.ebff1ff4` | 写死 | 删除 | 文字 | [area-roles.ts:163](../../apps/web/src/lib/area-roles.ts#L163) |
+| `area-roles.232f20a8` | 写死 | 现在不能{verb}：已上架的商品会有地方报不出价。 | 标题 | [area-roles.ts:165](../../apps/web/src/lib/area-roles.ts#L165) |
+| `area-roles.7e828e68` | 写死 | {verb}之后，下面这些已上架商品勾选的报价区域会有一部分不在任何运营区域里，那部分将报不出价。请先补画（或启用）覆盖它们的运营区域，或先把这些商品下架。 | 文字 | [area-roles.ts:166](../../apps/web/src/lib/area-roles.ts#L166) |
+| `area-roles.5206ebb7` | 写死 | 有商品 | 文字 | [area-roles.ts:174](../../apps/web/src/lib/area-roles.ts#L174) |
+| `area-roles.658b9226` | 写死 | 有 {count} 个商品 | 文字 | [area-roles.ts:174](../../apps/web/src/lib/area-roles.ts#L174) |
+| `area-roles.9c753585` | 写死 | {who}把这个区域当报价区域用着（服务区域、包车区域加价或点对点线路价），不能改成运营区域：运营区域不带价格。请先在这些商品里换掉它，或改选「运营 + 报价」。 | 文字 | [area-roles.ts:175](../../apps/web/src/lib/area-roles.ts#L175) |
 
 ## 包车「区域加价」块的表格模型（area-surcharge.ts）
 
@@ -1542,35 +1542,35 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `master-display.7dd41fc5` | 写死 | 中文 | 名称 | [master-display.ts:25](../../apps/web/src/lib/master-display.ts#L25) |
-| `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:26](../../apps/web/src/lib/master-display.ts#L26) |
-| `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
-| `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:28](../../apps/web/src/lib/master-display.ts#L28) |
-| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:75](../../apps/web/src/lib/master-display.ts#L75) |
-| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:76](../../apps/web/src/lib/master-display.ts#L76) |
-| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
-| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
-| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
-| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
-| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:125](../../apps/web/src/lib/master-display.ts#L125) |
-| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
-| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
-| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:126](../../apps/web/src/lib/master-display.ts#L126) |
-| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:127](../../apps/web/src/lib/master-display.ts#L127) |
-| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:127](../../apps/web/src/lib/master-display.ts#L127) |
-| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
-| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
-| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:128](../../apps/web/src/lib/master-display.ts#L128) |
-| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
-| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
-| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
-| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:129](../../apps/web/src/lib/master-display.ts#L129) |
-| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
-| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
-| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
-| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:190](../../apps/web/src/lib/master-display.ts#L190) |
-| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:192](../../apps/web/src/lib/master-display.ts#L192) |
+| `master-display.7dd41fc5` | 写死 | 中文 | 名称 | [master-display.ts:26](../../apps/web/src/lib/master-display.ts#L26) |
+| `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
+| `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:28](../../apps/web/src/lib/master-display.ts#L28) |
+| `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:29](../../apps/web/src/lib/master-display.ts#L29) |
+| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:76](../../apps/web/src/lib/master-display.ts#L76) |
+| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:77](../../apps/web/src/lib/master-display.ts#L77) |
+| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
+| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
+| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
+| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
+| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
+| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
+| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:137](../../apps/web/src/lib/master-display.ts#L137) |
+| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
+| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:139](../../apps/web/src/lib/master-display.ts#L139) |
+| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:140](../../apps/web/src/lib/master-display.ts#L140) |
+| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:196](../../apps/web/src/lib/master-display.ts#L196) |
+| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:198](../../apps/web/src/lib/master-display.ts#L198) |
 
 ## 两步验证的文案（mfa-display.ts）
 
