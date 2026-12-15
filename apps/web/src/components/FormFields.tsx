@@ -3,6 +3,8 @@
  * 下拉、单选组、复选框组、只读的一行、多语言输入组、编码字段、坐标输入。
  * 只读时（没有修改权限的角色、创建后不能改的字段）单选和下拉显示成一行文字，不显示成一组灰掉的选项。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type ClipboardEvent, type ReactNode, type Ref, useId, useState } from "react";
 import type { LocalizedText } from "@nozomi/domain";
 import { INPUT_LANGUAGES } from "../lib/master-display.ts";
@@ -268,6 +270,7 @@ export function LocalizedInput({ legend, value, onChange, errors = [], languageE
 /** 「复制」图标按钮：复制后发 Toast「已复制」。 */
 export function CopyButton({ text, label }: { text: string; label: string }) {
   const toast = useToast();
+  const lang = useConsoleLang();
   return (
     <button
       type="button"
@@ -275,7 +278,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       aria-label={label}
       onClick={() => {
         void navigator.clipboard?.writeText(text).then(
-          () => toast("已复制"),
+          () => toast(zhEn(lang, "已复制", "Copied")),
           () => undefined,
         );
       }}

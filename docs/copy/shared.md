@@ -162,18 +162,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `DataTable.96f27506` | 写死 | 加载中 | 正文 | [DataTable.tsx:117](../../apps/web/src/components/DataTable.tsx#L117) |
-| `DataTable.d7c78cf3` | 写死 | 加载失败 | 标题 | [DataTable.tsx:121](../../apps/web/src/components/DataTable.tsx#L121) |
-| `DataTable.4d23e600` | 写死 | 请检查网络后重试。 | 说明 | [DataTable.tsx:122](../../apps/web/src/components/DataTable.tsx#L122) |
-| `DataTable.8fbbfc70` | 写死 | 重试 | 按钮 | [DataTable.tsx:126](../../apps/web/src/components/DataTable.tsx#L126) |
-| `DataTable.94cf4993` | 写死 | 你没有权限查看这里 | 标题 | [DataTable.tsx:130](../../apps/web/src/components/DataTable.tsx#L130) |
-| `DataTable.9a1e7d2c` | 写死 | 需要的话，请联系管理员开通。 | 说明 | [DataTable.tsx:130](../../apps/web/src/components/DataTable.tsx#L130) |
-| `DataTable.fa477f23` | 写死 | 分页 | 读屏说明 | [DataTable.tsx:152](../../apps/web/src/components/DataTable.tsx#L152) |
-| `DataTable.890a7f35` | 写死 | 共 {…} 条 | 正文 | [DataTable.tsx:154](../../apps/web/src/components/DataTable.tsx#L154) |
-| `DataTable.577c936c` | 写死 | 每页 | 表单标签 | [DataTable.tsx:157](../../apps/web/src/components/DataTable.tsx#L157) |
-| `DataTable.c42fdc76` | 写死 | 条 | 表单标签 | [DataTable.tsx:165](../../apps/web/src/components/DataTable.tsx#L165) |
-| `DataTable.d0e36479` | 写死 | 上一页 | 按钮 | [DataTable.tsx:170](../../apps/web/src/components/DataTable.tsx#L170) |
-| `DataTable.abf879fe` | 写死 | 下一页 | 按钮 | [DataTable.tsx:173](../../apps/web/src/components/DataTable.tsx#L173) |
+| `DataTable.96f27506` | 写死 | 加载中 | 文字 | [DataTable.tsx:120](../../apps/web/src/components/DataTable.tsx#L120) |
+| `DataTable.d7c78cf3` | 写死 | 加载失败 | 文字 | [DataTable.tsx:125](../../apps/web/src/components/DataTable.tsx#L125) |
+| `DataTable.4d23e600` | 写死 | 请检查网络后重试。 | 文字 | [DataTable.tsx:126](../../apps/web/src/components/DataTable.tsx#L126) |
+| `DataTable.8fbbfc70` | 写死 | 重试 | 文字 | [DataTable.tsx:129](../../apps/web/src/components/DataTable.tsx#L129) |
+| `DataTable.94cf4993` | 写死 | 你没有权限查看这里 | 文字 | [DataTable.tsx:134](../../apps/web/src/components/DataTable.tsx#L134) |
+| `DataTable.9a1e7d2c` | 写死 | 需要的话，请联系管理员开通。 | 文字 | [DataTable.tsx:134](../../apps/web/src/components/DataTable.tsx#L134) |
+| `DataTable.fa477f23` | 写死 | 分页 | 文字 | [DataTable.tsx:158](../../apps/web/src/components/DataTable.tsx#L158) |
+| `DataTable.890a7f35` | 写死 | 共 {…} 条 | 文字 | [DataTable.tsx:160](../../apps/web/src/components/DataTable.tsx#L160) |
+| `DataTable.577c936c` | 写死 | 每页 | 文字 | [DataTable.tsx:162](../../apps/web/src/components/DataTable.tsx#L162) |
+| `DataTable.c42fdc76` | 写死 | 条 | 文字 | [DataTable.tsx:170](../../apps/web/src/components/DataTable.tsx#L170) |
+| `DataTable.d0e36479` | 写死 | 上一页 | 文字 | [DataTable.tsx:175](../../apps/web/src/components/DataTable.tsx#L175) |
+| `DataTable.abf879fe` | 写死 | 下一页 | 文字 | [DataTable.tsx:178](../../apps/web/src/components/DataTable.tsx#L178) |
 
 ## 对话框（Dialog.tsx）
 
@@ -228,16 +228,16 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `FormFields.a6da98be` | 写死 | 已复制 | 提示 | [FormFields.tsx:278](../../apps/web/src/components/FormFields.tsx#L278) |
-| `FormFields.98433987` | 写死 | 编码 {…} | 表单标签 | [FormFields.tsx:314](../../apps/web/src/components/FormFields.tsx#L314) |
-| `FormFields.b913bde3` | 写死 | 复制编码 | 名称 | [FormFields.tsx:343](../../apps/web/src/components/FormFields.tsx#L343) |
-| `FormFields.d6473f92` | 写死 | 编码创建后不能修改。 | 正文 | [FormFields.tsx:347](../../apps/web/src/components/FormFields.tsx#L347) |
-| `FormFields.54fc7b07` | 写死 | 纬度 | 名称 | [FormFields.tsx:377](../../apps/web/src/components/FormFields.tsx#L377)、443 行 |
-| `FormFields.d65b4dc5` | 写死 | 经度 | 名称 | [FormFields.tsx:377](../../apps/web/src/components/FormFields.tsx#L377)、444 行 |
-| `FormFields.3694193a` | 写死 | 请输入{name} | 文字 | [FormFields.tsx:379](../../apps/web/src/components/FormFields.tsx#L379) |
-| `FormFields.82c87c10` | 写死 | {name}要填数字，例如 {…} | 文字 | [FormFields.tsx:380](../../apps/web/src/components/FormFields.tsx#L380) |
-| `FormFields.7690ad76` | 写死 | {name}必须在 -{limit} 到 {limit} 之间 | 文字 | [FormFields.tsx:382](../../apps/web/src/components/FormFields.tsx#L382) |
-| `FormFields.0d8b6a93` | 写死 | 看起来是经度在前，已自动对调。请核对。 | 正文 | [FormFields.tsx:446](../../apps/web/src/components/FormFields.tsx#L446) |
+| `FormFields.a6da98be` | 写死 | 已复制 | 文字 | [FormFields.tsx:281](../../apps/web/src/components/FormFields.tsx#L281) |
+| `FormFields.98433987` | 写死 | 编码 {…} | 表单标签 | [FormFields.tsx:317](../../apps/web/src/components/FormFields.tsx#L317) |
+| `FormFields.b913bde3` | 写死 | 复制编码 | 名称 | [FormFields.tsx:346](../../apps/web/src/components/FormFields.tsx#L346) |
+| `FormFields.d6473f92` | 写死 | 编码创建后不能修改。 | 正文 | [FormFields.tsx:350](../../apps/web/src/components/FormFields.tsx#L350) |
+| `FormFields.54fc7b07` | 写死 | 纬度 | 名称 | [FormFields.tsx:380](../../apps/web/src/components/FormFields.tsx#L380)、446 行 |
+| `FormFields.d65b4dc5` | 写死 | 经度 | 名称 | [FormFields.tsx:380](../../apps/web/src/components/FormFields.tsx#L380)、447 行 |
+| `FormFields.3694193a` | 写死 | 请输入{name} | 文字 | [FormFields.tsx:382](../../apps/web/src/components/FormFields.tsx#L382) |
+| `FormFields.82c87c10` | 写死 | {name}要填数字，例如 {…} | 文字 | [FormFields.tsx:383](../../apps/web/src/components/FormFields.tsx#L383) |
+| `FormFields.7690ad76` | 写死 | {name}必须在 -{limit} 到 {limit} 之间 | 文字 | [FormFields.tsx:385](../../apps/web/src/components/FormFields.tsx#L385) |
+| `FormFields.0d8b6a93` | 写死 | 看起来是经度在前，已自动对调。请核对。 | 正文 | [FormFields.tsx:449](../../apps/web/src/components/FormFields.tsx#L449) |
 
 ## 两步验证的几块界面（MfaParts.tsx）
 
@@ -366,9 +366,9 @@
 | `StatusBadge.e86d1303` | 写死 | 已清退 | 名称 | [StatusBadge.tsx:26](../../apps/web/src/components/StatusBadge.tsx#L26) |
 | `StatusBadge.5a3411df` | 写死 | 测试 | 名称 | [StatusBadge.tsx:36](../../apps/web/src/components/StatusBadge.tsx#L36) |
 | `StatusBadge.9258cebe` | 写死 | 待派车 | 名称 | [StatusBadge.tsx:50](../../apps/web/src/components/StatusBadge.tsx#L50) |
-| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:76](../../apps/web/src/components/StatusBadge.tsx#L76) |
-| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:77](../../apps/web/src/components/StatusBadge.tsx#L77) |
-| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:78](../../apps/web/src/components/StatusBadge.tsx#L78) |
+| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:107](../../apps/web/src/components/StatusBadge.tsx#L107) |
+| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:108](../../apps/web/src/components/StatusBadge.tsx#L108) |
+| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:109](../../apps/web/src/components/StatusBadge.tsx#L109) |
 
 ## 步骤导航（StepNav.tsx）
 
@@ -1101,51 +1101,51 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `dispatch-display.78300f91` | 写死 | 司机的邮箱 | 文字 | [dispatch-display.ts:30](../../apps/web/src/lib/dispatch-display.ts#L30) |
-| `dispatch-display.b5f07fdd` | 写死 | 已自动发到 {to}（邮件服务器已接收）。司机没有回应的话，请再联系他。 | 文字 | [dispatch-display.ts:33](../../apps/web/src/lib/dispatch-display.ts#L33) |
-| `dispatch-display.548815ac` | 写死 | 邮件发送还没有配置好，请先复制链接手动发给司机 | 文字 | [dispatch-display.ts:35](../../apps/web/src/lib/dispatch-display.ts#L35) |
-| `dispatch-display.74a6a2de` | 写死 | {…}。配置好后系统会发到 {to}。 | 文字 | [dispatch-display.ts:35](../../apps/web/src/lib/dispatch-display.ts#L35) |
-| `dispatch-display.62fc9099` | 写死 | 暂时没发出去，系统会自动重试（发到 {to}）。着急的话请复制链接手动发。 | 文字 | [dispatch-display.ts:36](../../apps/web/src/lib/dispatch-display.ts#L36) |
-| `dispatch-display.57fb0d18` | 写死 | 正在自动发到 {to}，等待邮件服务器接收。 | 文字 | [dispatch-display.ts:37](../../apps/web/src/lib/dispatch-display.ts#L37) |
-| `dispatch-display.2fa0190b` | 写死 | 请复制链接手动发给司机 | 文字 | [dispatch-display.ts:39](../../apps/web/src/lib/dispatch-display.ts#L39) |
-| `dispatch-display.965eaafd` | 写死 | 发送失败：{…} | 文字 | [dispatch-display.ts:39](../../apps/web/src/lib/dispatch-display.ts#L39) |
-| `dispatch-display.a0d68984` | 写死 | 当前设置是手动发送，请复制链接发给司机。 | 文字 | [dispatch-display.ts:41](../../apps/web/src/lib/dispatch-display.ts#L41) |
-| `dispatch-display.513059f2` | 写死 | 这位司机没有邮箱，请复制链接手动发。需要自动发的话，到「车队 → 司机」补上邮箱。 | 文字 | [dispatch-display.ts:43](../../apps/web/src/lib/dispatch-display.ts#L43) |
-| `dispatch-display.dad520ec` | 写死 | 司机的邮箱改过了，之前那封邮件里的链接已作废。请点「重发邮件」发到 {to}，或复制链接手动发。 | 文字 | [dispatch-display.ts:45](../../apps/web/src/lib/dispatch-display.ts#L45) |
-| `dispatch-display.b5140a54` | 写死 | 这条链接还没有发邮件。可以点「重发邮件」发到 {to}，或复制链接手动发。 | 文字 | [dispatch-display.ts:46](../../apps/web/src/lib/dispatch-display.ts#L46) |
-| `dispatch-display.b97ca5bc` | 写死 | 现在没有有效的司机链接，要先重新生成才能发。 | 文字 | [dispatch-display.ts:48](../../apps/web/src/lib/dispatch-display.ts#L48) |
-| `dispatch-display.00044525` | 写死 | 机场 | 文字 | [dispatch-display.ts:74](../../apps/web/src/lib/dispatch-display.ts#L74) |
-| `dispatch-display.0f012dcf` | 写死 | 包车 | 文字 | [dispatch-display.ts:76](../../apps/web/src/lib/dispatch-display.ts#L76)、85 行 |
-| `dispatch-display.930520a5` | 写死 | 包车 {package\_hours} 小时 | 文字 | [dispatch-display.ts:76](../../apps/web/src/lib/dispatch-display.ts#L76) |
-| `dispatch-display.91cbc5dd` | 写死 | {head} · 上车：{from} | 文字 | [dispatch-display.ts:78](../../apps/web/src/lib/dispatch-display.ts#L78) |
-| `dispatch-display.18f29a93` | 写死 | 点对点 | 文字 | [dispatch-display.ts:85](../../apps/web/src/lib/dispatch-display.ts#L85) |
-| `dispatch-display.63a3c075` | 写死 | 接送机 | 文字 | [dispatch-display.ts:85](../../apps/web/src/lib/dispatch-display.ts#L85) |
-| `dispatch-display.0324eb3b` | 写死 | 送机 | 名称 | [dispatch-display.ts:89](../../apps/web/src/lib/dispatch-display.ts#L89) |
-| `dispatch-display.9e462641` | 写死 | 接机 | 名称 | [dispatch-display.ts:89](../../apps/web/src/lib/dispatch-display.ts#L89) |
-| `dispatch-display.a548af54` | 写死 | {package\_hours} 小时 | 文字 | [dispatch-display.ts:95](../../apps/web/src/lib/dispatch-display.ts#L95) |
-| `dispatch-display.6a4b60aa` | 写死 | 测试事件 | 名称 | [dispatch-display.ts:108](../../apps/web/src/lib/dispatch-display.ts#L108) |
-| `dispatch-display.4598af70` | 写死 | 5 秒内没有应答 | 文字 | [dispatch-display.ts:114](../../apps/web/src/lib/dispatch-display.ts#L114) |
-| `dispatch-display.412e467b` | 写死 | 对方返回的不是 2xx | 文字 | [dispatch-display.ts:115](../../apps/web/src/lib/dispatch-display.ts#L115) |
-| `dispatch-display.07920953` | 写死 | 对方返回了重定向（不跟随） | 文字 | [dispatch-display.ts:116](../../apps/web/src/lib/dispatch-display.ts#L116) |
-| `dispatch-display.ca9066b2` | 写死 | 连不上对方 | 提示 | [dispatch-display.ts:117](../../apps/web/src/lib/dispatch-display.ts#L117) |
-| `dispatch-display.1516aa4e` | 写死 | HTTPS 证书有问题 | 提示 | [dispatch-display.ts:118](../../apps/web/src/lib/dispatch-display.ts#L118) |
-| `dispatch-display.0272db14` | 写死 | 域名解析不了 | 提示 | [dispatch-display.ts:119](../../apps/web/src/lib/dispatch-display.ts#L119) |
-| `dispatch-display.a3a9d2c7` | 写死 | 地址指向内网或本机，不允许推送 | 文字 | [dispatch-display.ts:120](../../apps/web/src/lib/dispatch-display.ts#L120) |
-| `dispatch-display.68c34a9c` | 写死 | 接收地址不正确 | 提示 | [dispatch-display.ts:121](../../apps/web/src/lib/dispatch-display.ts#L121) |
-| `dispatch-display.e8a8300b` | 写死 | 签名密钥读不出来，请换一把新的 | 文字 | [dispatch-display.ts:122](../../apps/web/src/lib/dispatch-display.ts#L122) |
-| `dispatch-display.dff036cc` | 写死 | Webhook 已删除或暂停 | 文字 | [dispatch-display.ts:123](../../apps/web/src/lib/dispatch-display.ts#L123) |
-| `dispatch-display.bfe55662` | 写死 | 乘客信息解不开，没有发送，请联系平台 | 提示 | [dispatch-display.ts:124](../../apps/web/src/lib/dispatch-display.ts#L124) |
-| `dispatch-display.3ff72bf5` | 写死 | {…} 天 | 文字 | [dispatch-display.ts:135](../../apps/web/src/lib/dispatch-display.ts#L135) |
-| `dispatch-display.29f6f408` | 写死 | {…} 小时 | 文字 | [dispatch-display.ts:136](../../apps/web/src/lib/dispatch-display.ts#L136) |
-| `dispatch-display.9fece990` | 写死 | {…} 分钟 | 文字 | [dispatch-display.ts:137](../../apps/web/src/lib/dispatch-display.ts#L137) |
-| `dispatch-display.7ce78b3d` | 写死 | {seconds} 秒 | 文字 | [dispatch-display.ts:138](../../apps/web/src/lib/dispatch-display.ts#L138) |
-| `dispatch-display.befab289` | 写死 | 这条推送正在发送，稍后刷新查看结果 | 文字 | [dispatch-display.ts:155](../../apps/web/src/lib/dispatch-display.ts#L155) |
-| `dispatch-display.2994c1aa` | 写死 | 供应商的 Webhook 设置已删除或暂停，没有发送 | 文字 | [dispatch-display.ts:156](../../apps/web/src/lib/dispatch-display.ts#L156) |
-| `dispatch-display.20927102` | 写死 | 重推了，对方还是没收到 | 文字 | [dispatch-display.ts:157](../../apps/web/src/lib/dispatch-display.ts#L157) |
-| `dispatch-display.859291d0` | 写死 | 已重推成功 | 文字 | [dispatch-display.ts:157](../../apps/web/src/lib/dispatch-display.ts#L157) |
-| `dispatch-display.8c53a778` | 写死 | {minutes} 分钟 | 文字 | [dispatch-display.ts:166](../../apps/web/src/lib/dispatch-display.ts#L166) |
-| `dispatch-display.dcd14161` | 写死 | 不限 | 文字 | [dispatch-display.ts:166](../../apps/web/src/lib/dispatch-display.ts#L166) |
-| `dispatch-display.d44304b3` | 写死 | 商品设的「不限时」 | 文字 | [dispatch-display.ts:172](../../apps/web/src/lib/dispatch-display.ts#L172) |
+| `dispatch-display.78300f91` | 写死 | 司机的邮箱 | 文字 | [dispatch-display.ts:32](../../apps/web/src/lib/dispatch-display.ts#L32) |
+| `dispatch-display.b5f07fdd` | 写死 | 已自动发到 {to}（邮件服务器已接收）。司机没有回应的话，请再联系他。 | 文字 | [dispatch-display.ts:35](../../apps/web/src/lib/dispatch-display.ts#L35) |
+| `dispatch-display.548815ac` | 写死 | 邮件发送还没有配置好，请先复制链接手动发给司机 | 文字 | [dispatch-display.ts:37](../../apps/web/src/lib/dispatch-display.ts#L37) |
+| `dispatch-display.74a6a2de` | 写死 | {…}。配置好后系统会发到 {to}。 | 文字 | [dispatch-display.ts:37](../../apps/web/src/lib/dispatch-display.ts#L37) |
+| `dispatch-display.62fc9099` | 写死 | 暂时没发出去，系统会自动重试（发到 {to}）。着急的话请复制链接手动发。 | 文字 | [dispatch-display.ts:38](../../apps/web/src/lib/dispatch-display.ts#L38) |
+| `dispatch-display.57fb0d18` | 写死 | 正在自动发到 {to}，等待邮件服务器接收。 | 文字 | [dispatch-display.ts:39](../../apps/web/src/lib/dispatch-display.ts#L39) |
+| `dispatch-display.2fa0190b` | 写死 | 请复制链接手动发给司机 | 文字 | [dispatch-display.ts:41](../../apps/web/src/lib/dispatch-display.ts#L41) |
+| `dispatch-display.965eaafd` | 写死 | 发送失败：{…} | 文字 | [dispatch-display.ts:41](../../apps/web/src/lib/dispatch-display.ts#L41) |
+| `dispatch-display.a0d68984` | 写死 | 当前设置是手动发送，请复制链接发给司机。 | 文字 | [dispatch-display.ts:43](../../apps/web/src/lib/dispatch-display.ts#L43) |
+| `dispatch-display.513059f2` | 写死 | 这位司机没有邮箱，请复制链接手动发。需要自动发的话，到「车队 → 司机」补上邮箱。 | 文字 | [dispatch-display.ts:45](../../apps/web/src/lib/dispatch-display.ts#L45) |
+| `dispatch-display.dad520ec` | 写死 | 司机的邮箱改过了，之前那封邮件里的链接已作废。请点「重发邮件」发到 {to}，或复制链接手动发。 | 文字 | [dispatch-display.ts:47](../../apps/web/src/lib/dispatch-display.ts#L47) |
+| `dispatch-display.b5140a54` | 写死 | 这条链接还没有发邮件。可以点「重发邮件」发到 {to}，或复制链接手动发。 | 文字 | [dispatch-display.ts:48](../../apps/web/src/lib/dispatch-display.ts#L48) |
+| `dispatch-display.b97ca5bc` | 写死 | 现在没有有效的司机链接，要先重新生成才能发。 | 文字 | [dispatch-display.ts:50](../../apps/web/src/lib/dispatch-display.ts#L50) |
+| `dispatch-display.00044525` | 写死 | 机场 | 文字 | [dispatch-display.ts:101](../../apps/web/src/lib/dispatch-display.ts#L101) |
+| `dispatch-display.0f012dcf` | 写死 | 包车 | 文字 | [dispatch-display.ts:103](../../apps/web/src/lib/dispatch-display.ts#L103)、113 行 |
+| `dispatch-display.930520a5` | 写死 | 包车 {package\_hours} 小时 | 文字 | [dispatch-display.ts:103](../../apps/web/src/lib/dispatch-display.ts#L103) |
+| `dispatch-display.91cbc5dd` | 写死 | {head} · 上车：{from} | 文字 | [dispatch-display.ts:106](../../apps/web/src/lib/dispatch-display.ts#L106) |
+| `dispatch-display.18f29a93` | 写死 | 点对点 | 文字 | [dispatch-display.ts:113](../../apps/web/src/lib/dispatch-display.ts#L113) |
+| `dispatch-display.63a3c075` | 写死 | 接送机 | 文字 | [dispatch-display.ts:113](../../apps/web/src/lib/dispatch-display.ts#L113) |
+| `dispatch-display.0324eb3b` | 写死 | 送机 | 名称 | [dispatch-display.ts:120](../../apps/web/src/lib/dispatch-display.ts#L120) |
+| `dispatch-display.9e462641` | 写死 | 接机 | 名称 | [dispatch-display.ts:120](../../apps/web/src/lib/dispatch-display.ts#L120) |
+| `dispatch-display.a548af54` | 写死 | {package\_hours} 小时 | 文字 | [dispatch-display.ts:126](../../apps/web/src/lib/dispatch-display.ts#L126) |
+| `dispatch-display.6a4b60aa` | 写死 | 测试事件 | 名称 | [dispatch-display.ts:139](../../apps/web/src/lib/dispatch-display.ts#L139) |
+| `dispatch-display.4598af70` | 写死 | 5 秒内没有应答 | 文字 | [dispatch-display.ts:146](../../apps/web/src/lib/dispatch-display.ts#L146) |
+| `dispatch-display.412e467b` | 写死 | 对方返回的不是 2xx | 文字 | [dispatch-display.ts:147](../../apps/web/src/lib/dispatch-display.ts#L147) |
+| `dispatch-display.07920953` | 写死 | 对方返回了重定向（不跟随） | 文字 | [dispatch-display.ts:148](../../apps/web/src/lib/dispatch-display.ts#L148) |
+| `dispatch-display.ca9066b2` | 写死 | 连不上对方 | 提示 | [dispatch-display.ts:149](../../apps/web/src/lib/dispatch-display.ts#L149) |
+| `dispatch-display.1516aa4e` | 写死 | HTTPS 证书有问题 | 提示 | [dispatch-display.ts:150](../../apps/web/src/lib/dispatch-display.ts#L150) |
+| `dispatch-display.0272db14` | 写死 | 域名解析不了 | 提示 | [dispatch-display.ts:151](../../apps/web/src/lib/dispatch-display.ts#L151) |
+| `dispatch-display.a3a9d2c7` | 写死 | 地址指向内网或本机，不允许推送 | 文字 | [dispatch-display.ts:152](../../apps/web/src/lib/dispatch-display.ts#L152) |
+| `dispatch-display.68c34a9c` | 写死 | 接收地址不正确 | 提示 | [dispatch-display.ts:153](../../apps/web/src/lib/dispatch-display.ts#L153) |
+| `dispatch-display.e8a8300b` | 写死 | 签名密钥读不出来，请换一把新的 | 文字 | [dispatch-display.ts:154](../../apps/web/src/lib/dispatch-display.ts#L154) |
+| `dispatch-display.dff036cc` | 写死 | Webhook 已删除或暂停 | 文字 | [dispatch-display.ts:155](../../apps/web/src/lib/dispatch-display.ts#L155) |
+| `dispatch-display.bfe55662` | 写死 | 乘客信息解不开，没有发送，请联系平台 | 提示 | [dispatch-display.ts:156](../../apps/web/src/lib/dispatch-display.ts#L156) |
+| `dispatch-display.3ff72bf5` | 写死 | {…} 天 | 文字 | [dispatch-display.ts:188](../../apps/web/src/lib/dispatch-display.ts#L188) |
+| `dispatch-display.29f6f408` | 写死 | {…} 小时 | 文字 | [dispatch-display.ts:189](../../apps/web/src/lib/dispatch-display.ts#L189) |
+| `dispatch-display.9fece990` | 写死 | {…} 分钟 | 文字 | [dispatch-display.ts:190](../../apps/web/src/lib/dispatch-display.ts#L190) |
+| `dispatch-display.7ce78b3d` | 写死 | {seconds} 秒 | 文字 | [dispatch-display.ts:191](../../apps/web/src/lib/dispatch-display.ts#L191) |
+| `dispatch-display.befab289` | 写死 | 这条推送正在发送，稍后刷新查看结果 | 文字 | [dispatch-display.ts:208](../../apps/web/src/lib/dispatch-display.ts#L208) |
+| `dispatch-display.2994c1aa` | 写死 | 供应商的 Webhook 设置已删除或暂停，没有发送 | 文字 | [dispatch-display.ts:209](../../apps/web/src/lib/dispatch-display.ts#L209) |
+| `dispatch-display.20927102` | 写死 | 重推了，对方还是没收到 | 文字 | [dispatch-display.ts:210](../../apps/web/src/lib/dispatch-display.ts#L210) |
+| `dispatch-display.859291d0` | 写死 | 已重推成功 | 文字 | [dispatch-display.ts:210](../../apps/web/src/lib/dispatch-display.ts#L210) |
+| `dispatch-display.8c53a778` | 写死 | {minutes} 分钟 | 文字 | [dispatch-display.ts:220](../../apps/web/src/lib/dispatch-display.ts#L220) |
+| `dispatch-display.dcd14161` | 写死 | 不限 | 文字 | [dispatch-display.ts:220](../../apps/web/src/lib/dispatch-display.ts#L220) |
+| `dispatch-display.d44304b3` | 写死 | 商品设的「不限时」 | 文字 | [dispatch-display.ts:226](../../apps/web/src/lib/dispatch-display.ts#L226) |
 
 ## distance.ts
 
@@ -1794,33 +1794,33 @@
 | `no-show-evidence.25d272e2` | 写死 | 举牌照片 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
 | `no-show-evidence.6c198a43` | 写死 | 联系截图 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
 | `no-show-evidence.e4276d38` | 写死 | 到达屏 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
-| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:45](../../apps/web/src/lib/no-show-evidence.ts#L45) |
-| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:45](../../apps/web/src/lib/no-show-evidence.ts#L45) |
-| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:63](../../apps/web/src/lib/no-show-evidence.ts#L63) |
-| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:64](../../apps/web/src/lib/no-show-evidence.ts#L64) |
-| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:64](../../apps/web/src/lib/no-show-evidence.ts#L64) |
-| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:73](../../apps/web/src/lib/no-show-evidence.ts#L73) |
-| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:82](../../apps/web/src/lib/no-show-evidence.ts#L82) |
-| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
-| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
-| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:85](../../apps/web/src/lib/no-show-evidence.ts#L85) |
-| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:85](../../apps/web/src/lib/no-show-evidence.ts#L85) |
-| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:90](../../apps/web/src/lib/no-show-evidence.ts#L90) |
-| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:91](../../apps/web/src/lib/no-show-evidence.ts#L91) |
-| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
-| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
-| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:110](../../apps/web/src/lib/no-show-evidence.ts#L110) |
-| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:113](../../apps/web/src/lib/no-show-evidence.ts#L113) |
-| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:113](../../apps/web/src/lib/no-show-evidence.ts#L113) |
-| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:118](../../apps/web/src/lib/no-show-evidence.ts#L118) |
-| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:118](../../apps/web/src/lib/no-show-evidence.ts#L118) |
-| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:122](../../apps/web/src/lib/no-show-evidence.ts#L122) |
-| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:123](../../apps/web/src/lib/no-show-evidence.ts#L123) |
-| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:127](../../apps/web/src/lib/no-show-evidence.ts#L127) |
-| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:127](../../apps/web/src/lib/no-show-evidence.ts#L127) |
-| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
-| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
-| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:147](../../apps/web/src/lib/no-show-evidence.ts#L147) |
+| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
+| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
+| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:65](../../apps/web/src/lib/no-show-evidence.ts#L65) |
+| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
+| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
+| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:75](../../apps/web/src/lib/no-show-evidence.ts#L75) |
+| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
+| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
+| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
+| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
+| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
+| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
+| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:93](../../apps/web/src/lib/no-show-evidence.ts#L93) |
+| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
+| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
+| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:112](../../apps/web/src/lib/no-show-evidence.ts#L112) |
+| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
+| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
+| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
+| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
+| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:124](../../apps/web/src/lib/no-show-evidence.ts#L124) |
+| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:125](../../apps/web/src/lib/no-show-evidence.ts#L125) |
+| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
+| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
+| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
+| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
+| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
 
 ## 通知中心页面上的显示（notification-display.ts）
 

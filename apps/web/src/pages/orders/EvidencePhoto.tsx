@@ -5,6 +5,8 @@
  * 画在 canvas 上，不用 `<img src="blob:…">`：全站内容安全策略的 img-src 不放行 blob:（ADR 0054），用 img 在任何环境都显示不出来。
  * 解不出来的格式（手机拍的 HEIC，很多浏览器不支持）写明并给下载链接，不能让人以为没有照片。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type OrderFile, getOrderFile } from "../../api/dispatch.ts";
 import { usePortalSession } from "../../auth/PortalSession.tsx";
@@ -121,9 +123,11 @@ export function EvidencePhoto({ orderId, file, timeZone, portal = "tenant", auto
   useEffect(() => {
     onProblem?.(file.id, problem);
   }, [onProblem, file.id, problem]);
-  const kind = fileKindName(file.kind);
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
+  const kind = fileKindName(file.kind, lang);
   const time = formatInZone(file.uploaded_at, timeZone);
-  const which = ordinal === null ? "" : `（第 ${ordinal} 张）`;
+  const which = ordinal === null ? "" : tx(`（第 ${ordinal} 张）`, ` (#${ordinal})`);
   const open = (): void => {
     setWanted(true);
     // 按钮马上要消失：焦点放到这张照片的容器上，键盘和读屏用户不用从页面最前面重新走
@@ -134,21 +138,21 @@ export function EvidencePhoto({ orderId, file, timeZone, portal = "tenant", auto
     setAttempt((value) => value + 1);
   };
   const body = (): ReactNode => {
-    if (!wanted) return <Button size="sm" onClick={open}>{`查看${kind}${which}`}</Button>;
+    if (!wanted) return <Button size="sm" onClick={open}>{tx(`查看${kind}${which}`, `View ${kind}${which}`)}</Button>;
     if (failed) {
       return (
         <>
-          <span className="table__muted">照片读不出来</span>
-          <Button size="sm" onClick={retry}>{`重新取${kind}${which}`}</Button>
+          <span className="table__muted">{tx("照片读不出来", "The photo could not be read")}</span>
+          <Button size="sm" onClick={retry}>{tx(`重新取${kind}${which}`, `Reload ${kind}${which}`)}</Button>
         </>
       );
     }
-    if (loaded === null) return <span className="table__muted">加载中…</span>;
+    if (loaded === null) return <span className="table__muted">{tx("加载中…", "Loading…")}</span>;
     return (
       <>
-        {loaded.bitmap !== null && !drawFailed ? <PhotoCanvas bitmap={loaded.bitmap} label={`${kind}，系统时间 ${time}`} onFailed={markDrawFailed} /> : <span className="table__muted">浏览器显示不了这种格式，请下载后查看。</span>}
+        {loaded.bitmap !== null && !drawFailed ? <PhotoCanvas bitmap={loaded.bitmap} label={tx(`${kind}，系统时间 ${time}`, `${kind}, system time ${time}`)} onFailed={markDrawFailed} /> : <span className="table__muted">{tx("浏览器显示不了这种格式，请下载后查看。", "Your browser cannot show this format. Download it to view.")}</span>}
         <a className="link" href={loaded.url} download>
-          {`下载${kind}原图${which}`}
+          {tx(`下载${kind}原图${which}`, `Download original ${kind}${which}`)}
         </a>
       </>
     );
@@ -157,7 +161,7 @@ export function EvidencePhoto({ orderId, file, timeZone, portal = "tenant", auto
     <figure ref={container} tabIndex={-1} className="evidence-photo">
       {body()}
       <figcaption>
-        {kind} · 系统时间 <time dateTime={file.uploaded_at}>{time}</time>
+        {kind} · {tx("系统时间", "system time")} <time dateTime={file.uploaded_at}>{time}</time>
       </figcaption>
     </figure>
   );

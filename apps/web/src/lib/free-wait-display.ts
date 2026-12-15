@@ -64,19 +64,28 @@ const minutesText = FREE_WAIT_TEXTS.minutes;
  * 供应商审批一条改单时的提示（ADR 0097 Q3：以供应商同意、改单生效的这一刻为准）：改了航班号 / 航班类型的接机，
  * 还没派司机写「同意后免费等待 60 → 90 分钟」或「同意后免费等待不变」，已派司机写「已派车：同意后免费等待不变」。其他改单为 null。
  */
-export function changeFreeWaitPreview(order: ArrivalOrderShape & { dispatch: { driver: unknown } }, after: Record<string, unknown>): string | null {
+/** 供应商后台选 English 时的同一组提示（M13-04） */
+const PREVIEW_EN = {
+  minutes: (minutes: number | null): string => (minutes === null ? "unlimited" : `${minutes} minutes`),
+  dispatched: (current: string): string => `Already dispatched: free waiting stays the same after you accept (${current})`,
+  unchanged: (current: string): string => `Free waiting stays the same after you accept (${current})`,
+  change: (from: string, to: string): string => `After you accept, free waiting changes ${from} → ${to}`,
+};
+
+export function changeFreeWaitPreview(order: ArrivalOrderShape & { dispatch: { driver: unknown } }, after: Record<string, unknown>, lang: "zh" | "en" = "zh"): string | null {
+  const texts = lang === "en" ? { minutes: PREVIEW_EN.minutes, dispatched: PREVIEW_EN.dispatched, unchanged: PREVIEW_EN.unchanged, change: PREVIEW_EN.change } : { minutes: minutesText, dispatched: FREE_WAIT_TEXTS.previewDispatched, unchanged: FREE_WAIT_TEXTS.previewUnchanged, change: FREE_WAIT_TEXTS.previewChange };
   const touchesFlight = Object.hasOwn(after, "flight_no") || Object.hasOwn(after, "flight_kind");
   if (!touchesFlight) return null;
   const flightNo = Object.hasOwn(after, "flight_no") ? ((after["flight_no"] as string | null) ?? null) : order.flight_no;
   const arrivalNow = arrivalOf(order, order.flight_no);
   const arrivalAfter = arrivalOf(order, flightNo);
   if (!arrivalNow && !arrivalAfter) return null;
-  if (!relockAllowed({ status: order.status, driverId: order.dispatch.driver === null ? null : "assigned" })) return FREE_WAIT_TEXTS.previewDispatched(minutesText(order.free_wait_minutes));
+  if (!relockAllowed({ status: order.status, driverId: order.dispatch.driver === null ? null : "assigned" })) return texts.dispatched(texts.minutes(order.free_wait_minutes));
   const product = productFreeWait(order);
   const kind = Object.hasOwn(after, "flight_kind") ? ((after["flight_kind"] as FlightKind | null) ?? null) : (order.flight_kind ?? null);
   const next = arrivalAfter ? lockArrivalFreeWait(product, kind).minutes : product !== null && product.mode === "limited" ? product.minutes : null;
-  if (next === order.free_wait_minutes) return FREE_WAIT_TEXTS.previewUnchanged(minutesText(next));
-  return typeof next === "number" && typeof order.free_wait_minutes === "number" ? FREE_WAIT_TEXTS.previewChange(String(order.free_wait_minutes), minutesText(next)) : FREE_WAIT_TEXTS.previewChange(minutesText(order.free_wait_minutes), minutesText(next));
+  if (next === order.free_wait_minutes) return texts.unchanged(texts.minutes(next));
+  return typeof next === "number" && typeof order.free_wait_minutes === "number" ? texts.change(String(order.free_wait_minutes), texts.minutes(next)) : texts.change(texts.minutes(order.free_wait_minutes), texts.minutes(next));
 }
 
 /**

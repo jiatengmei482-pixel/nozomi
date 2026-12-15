@@ -194,7 +194,7 @@ export function WebhookSettingsPage() {
           <CheckboxGroup legend="暂停" name="webhook-paused" readOnly={!canManage} options={[{ value: "paused", label: "暂停推送（暂停期间新事件不排队）" }]} value={paused ? ["paused"] : []} onChange={(value) => setPaused(value.includes("paused"))} />
           {current !== null && <p className="field__hint">{`签名密钥末 4 位：${current.secret_hint}（${formatLocalDateTime(current.secret_created_at)} 生成）`}</p>}
           {data !== null && data !== undefined && (
-            <p className="field__hint">{`失败后按 ${data.rules.retry_delays_seconds.map(durationText).join("、")} 重试，共 ${data.rules.max_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。`}</p>
+            <p className="field__hint">{`失败后按 ${data.rules.retry_delays_seconds.map((seconds) => durationText(seconds)).join("、")} 重试，共 ${data.rules.max_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。`}</p>
           )}
           {canManage && (
             <div className="form__actions">

@@ -334,67 +334,67 @@
 | `order-money-display.3d386e54` | 写死 | 包车 | 文字 | [order-money-display.ts:35](../../apps/web/src/lib/order-money-display.ts#L35) |
 | `order-money-display.4f3a0131` | 写死 | 接送机 | 文字 | [order-money-display.ts:35](../../apps/web/src/lib/order-money-display.ts#L35) |
 | `order-money-display.d4a33ffa` | 写死 | 点对点 | 文字 | [order-money-display.ts:35](../../apps/web/src/lib/order-money-display.ts#L35) |
-| `order-money-display.572ea3a2` | 写死 | 扣 {…} | 文字 | [order-money-display.ts:42](../../apps/web/src/lib/order-money-display.ts#L42) |
-| `order-money-display.d4eb74ec` | 写死 | 免费 | 文字 | [order-money-display.ts:42](../../apps/web/src/lib/order-money-display.ts#L42) |
-| `order-money-display.0959ff13` | 写死 | 用车前 ≥ {min\_hours\_before} 小时 | 文字 | [order-money-display.ts:52](../../apps/web/src/lib/order-money-display.ts#L52) |
-| `order-money-display.2d9a593f` | 写死 | {min\_hours\_before}–{upper} 小时 | 文字 | [order-money-display.ts:52](../../apps/web/src/lib/order-money-display.ts#L52) |
-| `order-money-display.6f9d571b` | 写死 | &lt; {upper} 小时 | 文字 | [order-money-display.ts:52](../../apps/web/src/lib/order-money-display.ts#L52) |
-| `order-money-display.a5b1cc1b` | 写死 | 任何时候 | 文字 | [order-money-display.ts:52](../../apps/web/src/lib/order-money-display.ts#L52) |
-| `order-money-display.24fd9dac` | 写死 | 改派 | 文字 | [order-money-display.ts:65](../../apps/web/src/lib/order-money-display.ts#L65) |
-| `order-money-display.bf4b5c67` | 写死 | 改单 | 文字 | [order-money-display.ts:66](../../apps/web/src/lib/order-money-display.ts#L66) |
-| `order-money-display.2e5e89f9` | 写死 | 客人申请修改 | 文字 | [order-money-display.ts:67](../../apps/web/src/lib/order-money-display.ts#L67) |
-| `order-money-display.e8400a15` | 写死 | 修改调整中 | 文字 | [order-money-display.ts:68](../../apps/web/src/lib/order-money-display.ts#L68) |
-| `order-money-display.181827e7` | 写死 | 修改被拒绝 | 文字 | [order-money-display.ts:69](../../apps/web/src/lib/order-money-display.ts#L69) |
-| `order-money-display.f49cefff` | 写死 | 修改没有确认 | 文字 | [order-money-display.ts:70](../../apps/web/src/lib/order-money-display.ts#L70) |
-| `order-money-display.1893fcbf` | 写死 | 审核通过 | 文字 | [order-money-display.ts:71](../../apps/web/src/lib/order-money-display.ts#L71) |
-| `order-money-display.1aa94b36` | 写死 | 发起救援 | 文字 | [order-money-display.ts:72](../../apps/web/src/lib/order-money-display.ts#L72) |
-| `order-money-display.69d8abef` | 写死 | 转给救援供应商 | 文字 | [order-money-display.ts:73](../../apps/web/src/lib/order-money-display.ts#L73) |
-| `order-money-display.37eef5b7` | 写死 | 救援接单 | 文字 | [order-money-display.ts:74](../../apps/web/src/lib/order-money-display.ts#L74) |
-| `order-money-display.9c51dee9` | 写死 | 客人报告司机未到 | 文字 | [order-money-display.ts:75](../../apps/web/src/lib/order-money-display.ts#L75) |
-| `order-money-display.f71f903a` | 写死 | 客人对加收提异议 | 文字 | [order-money-display.ts:76](../../apps/web/src/lib/order-money-display.ts#L76) |
-| `order-money-display.c9bc73c9` | 写死 | 还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。 | 文字 | [order-money-display.ts:80](../../apps/web/src/lib/order-money-display.ts#L80) |
-| `order-money-display.89b2e753` | 写死 | 还没有状态变化的记录。 | 文字 | [order-money-display.ts:83](../../apps/web/src/lib/order-money-display.ts#L83) |
-| `order-money-display.cf3ae3f4` | 写死 | 客人取消了订单 | 提示 | [order-money-display.ts:95](../../apps/web/src/lib/order-money-display.ts#L95) |
-| `order-money-display.bb67509e` | 写死 | 正在建付款 | 文字 | [order-money-display.ts:104](../../apps/web/src/lib/order-money-display.ts#L104) |
-| `order-money-display.1e606310` | 写死 | 等客人付款 | 文字 | [order-money-display.ts:105](../../apps/web/src/lib/order-money-display.ts#L105) |
-| `order-money-display.3743b00e` | 写死 | 付款处理中 | 文字 | [order-money-display.ts:106](../../apps/web/src/lib/order-money-display.ts#L106) |
-| `order-money-display.43629250` | 写死 | 已付款 | 文字 | [order-money-display.ts:107](../../apps/web/src/lib/order-money-display.ts#L107) |
-| `order-money-display.aa99e28a` | 写死 | 已作废（没有付款） | 文字 | [order-money-display.ts:108](../../apps/web/src/lib/order-money-display.ts#L108) |
-| `order-money-display.2b765973` | 写死 | 扣款失败 | 提示 | [order-money-display.ts:109](../../apps/web/src/lib/order-money-display.ts#L109)、167 行 |
-| `order-money-display.9bc45dc3` | 写死 | 补差价中 | 名称 | [order-money-display.ts:117](../../apps/web/src/lib/order-money-display.ts#L117) |
-| `order-money-display.655672ba` | 写死 | 修改待确认 | 名称 | [order-money-display.ts:118](../../apps/web/src/lib/order-money-display.ts#L118) |
-| `order-money-display.8ccd9c48` | 写死 | 调整中 | 名称 | [order-money-display.ts:119](../../apps/web/src/lib/order-money-display.ts#L119) |
-| `order-money-display.4298f1a1` | 写死 | 已生效 | 名称 | [order-money-display.ts:120](../../apps/web/src/lib/order-money-display.ts#L120) |
-| `order-money-display.4aa55b6e` | 写死 | 已拒绝 | 名称 | [order-money-display.ts:121](../../apps/web/src/lib/order-money-display.ts#L121) |
-| `order-money-display.af26098a` | 写死 | 超时没确认 | 名称 | [order-money-display.ts:122](../../apps/web/src/lib/order-money-display.ts#L122) |
-| `order-money-display.95bcab28` | 写死 | 差价没扣到 | 名称 | [order-money-display.ts:123](../../apps/web/src/lib/order-money-display.ts#L123) |
-| `order-money-display.b12e9fe6` | 写死 | 已作废 | 名称 | [order-money-display.ts:124](../../apps/web/src/lib/order-money-display.ts#L124) |
-| `order-money-display.9bbbc8d4` | 写死 | 客人申请修改，等你处理 | 文字 | [order-money-display.ts:129](../../apps/web/src/lib/order-money-display.ts#L129) |
-| `order-money-display.d47500cf` | 写死 | 客人改了联系信息，已生效 | 文字 | [order-money-display.ts:130](../../apps/web/src/lib/order-money-display.ts#L130) |
-| `order-money-display.f576427f` | 写死 | 修改已生效 | 文字 | [order-money-display.ts:131](../../apps/web/src/lib/order-money-display.ts#L131) |
-| `order-money-display.daf48ea1` | 写死 | 修改没有通过（超时或平台代为拒绝） | 文字 | [order-money-display.ts:132](../../apps/web/src/lib/order-money-display.ts#L132) |
-| `order-money-display.ab2e8623` | 写死 | 订单已取消 | 文字 | [order-money-display.ts:133](../../apps/web/src/lib/order-money-display.ts#L133) |
-| `order-money-display.d4a453dd` | 写死 | 订单进入救援改派 | 文字 | [order-money-display.ts:134](../../apps/web/src/lib/order-money-display.ts#L134) |
-| `order-money-display.d14cda0c` | 写死 | 需调整司机：{driver\_name} 没有邮箱，系统通知不到，请马上联系他。 | 文字 | [order-money-display.ts:155](../../apps/web/src/lib/order-money-display.ts#L155) |
-| `order-money-display.80e720dc` | 写死 | 需调整司机：你们设置了手动发送，系统没有给 {driver\_name} 发邮件，请马上联系他。 | 文字 | [order-money-display.ts:156](../../apps/web/src/lib/order-money-display.ts#L156) |
-| `order-money-display.80e8cde8` | 写死 | 需调整司机：系统已发邮件给 {driver\_name}，请确认他已经知道。 | 文字 | [order-money-display.ts:157](../../apps/web/src/lib/order-money-display.ts#L157) |
-| `order-money-display.ac94679e` | 写死 | 异议期内 | 名称 | [order-money-display.ts:161](../../apps/web/src/lib/order-money-display.ts#L161) |
-| `order-money-display.7d3ae224` | 写死 | 待平台审核 | 名称 | [order-money-display.ts:162](../../apps/web/src/lib/order-money-display.ts#L162) |
-| `order-money-display.3ce19fa7` | 写死 | 客人有异议 | 名称 | [order-money-display.ts:163](../../apps/web/src/lib/order-money-display.ts#L163) |
-| `order-money-display.031bb4df` | 写死 | 等扣款 | 名称 | [order-money-display.ts:164](../../apps/web/src/lib/order-money-display.ts#L164) |
-| `order-money-display.83cd4c9a` | 写死 | 扣款中 | 名称 | [order-money-display.ts:165](../../apps/web/src/lib/order-money-display.ts#L165) |
-| `order-money-display.db2c1c1d` | 写死 | 已扣款 | 名称 | [order-money-display.ts:166](../../apps/web/src/lib/order-money-display.ts#L166) |
-| `order-money-display.6b8e768d` | 写死 | 已驳回 | 名称 | [order-money-display.ts:168](../../apps/web/src/lib/order-money-display.ts#L168) |
-| `order-money-display.b072f360` | 写死 | 已撤回 | 名称 | [order-money-display.ts:169](../../apps/web/src/lib/order-money-display.ts#L169) |
-| `order-money-display.4b3c69fd` | 写死 | 等着发 | 名称 | [order-money-display.ts:173](../../apps/web/src/lib/order-money-display.ts#L173) |
-| `order-money-display.24ca5573` | 写死 | 处理中 | 名称 | [order-money-display.ts:174](../../apps/web/src/lib/order-money-display.ts#L174) |
-| `order-money-display.ebe735bd` | 写死 | 已退 | 名称 | [order-money-display.ts:175](../../apps/web/src/lib/order-money-display.ts#L175) |
-| `order-money-display.b8c46cc8` | 写死 | 失败 | 名称 | [order-money-display.ts:176](../../apps/web/src/lib/order-money-display.ts#L176) |
-| `order-money-display.8029b075` | 写死 | 客人提了异议 | 文字 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
-| `order-money-display.e651eb19` | 写死 | 没有凭证 | 文字 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
-| `order-money-display.fdb57ff6` | 写死 | 超过对外价 50% | 文字 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
-| `order-money-display.317d9e19` | 写死 | 国际航班 | 文字 | [order-money-display.ts:217](../../apps/web/src/lib/order-money-display.ts#L217) |
-| `order-money-display.f7f8c380` | 写死 | 国内航班 | 文字 | [order-money-display.ts:217](../../apps/web/src/lib/order-money-display.ts#L217) |
+| `order-money-display.572ea3a2` | 写死 | 扣 {…} | 文字 | [order-money-display.ts:44](../../apps/web/src/lib/order-money-display.ts#L44) |
+| `order-money-display.d4eb74ec` | 写死 | 免费 | 文字 | [order-money-display.ts:44](../../apps/web/src/lib/order-money-display.ts#L44) |
+| `order-money-display.0959ff13` | 写死 | 用车前 ≥ {min\_hours\_before} 小时 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
+| `order-money-display.2d9a593f` | 写死 | {min\_hours\_before}–{upper} 小时 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
+| `order-money-display.6f9d571b` | 写死 | &lt; {upper} 小时 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
+| `order-money-display.a5b1cc1b` | 写死 | 任何时候 | 文字 | [order-money-display.ts:63](../../apps/web/src/lib/order-money-display.ts#L63) |
+| `order-money-display.24fd9dac` | 写死 | 改派 | 文字 | [order-money-display.ts:88](../../apps/web/src/lib/order-money-display.ts#L88) |
+| `order-money-display.bf4b5c67` | 写死 | 改单 | 文字 | [order-money-display.ts:89](../../apps/web/src/lib/order-money-display.ts#L89) |
+| `order-money-display.2e5e89f9` | 写死 | 客人申请修改 | 文字 | [order-money-display.ts:90](../../apps/web/src/lib/order-money-display.ts#L90) |
+| `order-money-display.e8400a15` | 写死 | 修改调整中 | 文字 | [order-money-display.ts:91](../../apps/web/src/lib/order-money-display.ts#L91) |
+| `order-money-display.181827e7` | 写死 | 修改被拒绝 | 文字 | [order-money-display.ts:92](../../apps/web/src/lib/order-money-display.ts#L92) |
+| `order-money-display.f49cefff` | 写死 | 修改没有确认 | 文字 | [order-money-display.ts:93](../../apps/web/src/lib/order-money-display.ts#L93) |
+| `order-money-display.1893fcbf` | 写死 | 审核通过 | 文字 | [order-money-display.ts:94](../../apps/web/src/lib/order-money-display.ts#L94) |
+| `order-money-display.1aa94b36` | 写死 | 发起救援 | 文字 | [order-money-display.ts:95](../../apps/web/src/lib/order-money-display.ts#L95) |
+| `order-money-display.69d8abef` | 写死 | 转给救援供应商 | 文字 | [order-money-display.ts:96](../../apps/web/src/lib/order-money-display.ts#L96) |
+| `order-money-display.37eef5b7` | 写死 | 救援接单 | 文字 | [order-money-display.ts:97](../../apps/web/src/lib/order-money-display.ts#L97) |
+| `order-money-display.9c51dee9` | 写死 | 客人报告司机未到 | 文字 | [order-money-display.ts:98](../../apps/web/src/lib/order-money-display.ts#L98) |
+| `order-money-display.f71f903a` | 写死 | 客人对加收提异议 | 文字 | [order-money-display.ts:99](../../apps/web/src/lib/order-money-display.ts#L99) |
+| `order-money-display.c9bc73c9` | 写死 | 还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。 | 文字 | [order-money-display.ts:103](../../apps/web/src/lib/order-money-display.ts#L103) |
+| `order-money-display.89b2e753` | 写死 | 还没有状态变化的记录。 | 文字 | [order-money-display.ts:106](../../apps/web/src/lib/order-money-display.ts#L106) |
+| `order-money-display.cf3ae3f4` | 写死 | 客人取消了订单 | 提示 | [order-money-display.ts:118](../../apps/web/src/lib/order-money-display.ts#L118) |
+| `order-money-display.bb67509e` | 写死 | 正在建付款 | 文字 | [order-money-display.ts:127](../../apps/web/src/lib/order-money-display.ts#L127) |
+| `order-money-display.1e606310` | 写死 | 等客人付款 | 文字 | [order-money-display.ts:128](../../apps/web/src/lib/order-money-display.ts#L128) |
+| `order-money-display.3743b00e` | 写死 | 付款处理中 | 文字 | [order-money-display.ts:129](../../apps/web/src/lib/order-money-display.ts#L129) |
+| `order-money-display.43629250` | 写死 | 已付款 | 文字 | [order-money-display.ts:130](../../apps/web/src/lib/order-money-display.ts#L130) |
+| `order-money-display.aa99e28a` | 写死 | 已作废（没有付款） | 文字 | [order-money-display.ts:131](../../apps/web/src/lib/order-money-display.ts#L131) |
+| `order-money-display.2b765973` | 写死 | 扣款失败 | 提示 | [order-money-display.ts:132](../../apps/web/src/lib/order-money-display.ts#L132)、190 行 |
+| `order-money-display.9bc45dc3` | 写死 | 补差价中 | 名称 | [order-money-display.ts:140](../../apps/web/src/lib/order-money-display.ts#L140) |
+| `order-money-display.655672ba` | 写死 | 修改待确认 | 名称 | [order-money-display.ts:141](../../apps/web/src/lib/order-money-display.ts#L141) |
+| `order-money-display.8ccd9c48` | 写死 | 调整中 | 名称 | [order-money-display.ts:142](../../apps/web/src/lib/order-money-display.ts#L142) |
+| `order-money-display.4298f1a1` | 写死 | 已生效 | 名称 | [order-money-display.ts:143](../../apps/web/src/lib/order-money-display.ts#L143) |
+| `order-money-display.4aa55b6e` | 写死 | 已拒绝 | 名称 | [order-money-display.ts:144](../../apps/web/src/lib/order-money-display.ts#L144) |
+| `order-money-display.af26098a` | 写死 | 超时没确认 | 名称 | [order-money-display.ts:145](../../apps/web/src/lib/order-money-display.ts#L145) |
+| `order-money-display.95bcab28` | 写死 | 差价没扣到 | 名称 | [order-money-display.ts:146](../../apps/web/src/lib/order-money-display.ts#L146) |
+| `order-money-display.b12e9fe6` | 写死 | 已作废 | 名称 | [order-money-display.ts:147](../../apps/web/src/lib/order-money-display.ts#L147) |
+| `order-money-display.9bbbc8d4` | 写死 | 客人申请修改，等你处理 | 文字 | [order-money-display.ts:152](../../apps/web/src/lib/order-money-display.ts#L152) |
+| `order-money-display.d47500cf` | 写死 | 客人改了联系信息，已生效 | 文字 | [order-money-display.ts:153](../../apps/web/src/lib/order-money-display.ts#L153) |
+| `order-money-display.f576427f` | 写死 | 修改已生效 | 文字 | [order-money-display.ts:154](../../apps/web/src/lib/order-money-display.ts#L154) |
+| `order-money-display.daf48ea1` | 写死 | 修改没有通过（超时或平台代为拒绝） | 文字 | [order-money-display.ts:155](../../apps/web/src/lib/order-money-display.ts#L155) |
+| `order-money-display.ab2e8623` | 写死 | 订单已取消 | 文字 | [order-money-display.ts:156](../../apps/web/src/lib/order-money-display.ts#L156) |
+| `order-money-display.d4a453dd` | 写死 | 订单进入救援改派 | 文字 | [order-money-display.ts:157](../../apps/web/src/lib/order-money-display.ts#L157) |
+| `order-money-display.d14cda0c` | 写死 | 需调整司机：{driver\_name} 没有邮箱，系统通知不到，请马上联系他。 | 文字 | [order-money-display.ts:178](../../apps/web/src/lib/order-money-display.ts#L178) |
+| `order-money-display.80e720dc` | 写死 | 需调整司机：你们设置了手动发送，系统没有给 {driver\_name} 发邮件，请马上联系他。 | 文字 | [order-money-display.ts:179](../../apps/web/src/lib/order-money-display.ts#L179) |
+| `order-money-display.80e8cde8` | 写死 | 需调整司机：系统已发邮件给 {driver\_name}，请确认他已经知道。 | 文字 | [order-money-display.ts:180](../../apps/web/src/lib/order-money-display.ts#L180) |
+| `order-money-display.ac94679e` | 写死 | 异议期内 | 名称 | [order-money-display.ts:184](../../apps/web/src/lib/order-money-display.ts#L184) |
+| `order-money-display.7d3ae224` | 写死 | 待平台审核 | 名称 | [order-money-display.ts:185](../../apps/web/src/lib/order-money-display.ts#L185) |
+| `order-money-display.3ce19fa7` | 写死 | 客人有异议 | 名称 | [order-money-display.ts:186](../../apps/web/src/lib/order-money-display.ts#L186) |
+| `order-money-display.031bb4df` | 写死 | 等扣款 | 名称 | [order-money-display.ts:187](../../apps/web/src/lib/order-money-display.ts#L187) |
+| `order-money-display.83cd4c9a` | 写死 | 扣款中 | 名称 | [order-money-display.ts:188](../../apps/web/src/lib/order-money-display.ts#L188) |
+| `order-money-display.db2c1c1d` | 写死 | 已扣款 | 名称 | [order-money-display.ts:189](../../apps/web/src/lib/order-money-display.ts#L189) |
+| `order-money-display.6b8e768d` | 写死 | 已驳回 | 名称 | [order-money-display.ts:191](../../apps/web/src/lib/order-money-display.ts#L191) |
+| `order-money-display.b072f360` | 写死 | 已撤回 | 名称 | [order-money-display.ts:192](../../apps/web/src/lib/order-money-display.ts#L192) |
+| `order-money-display.4b3c69fd` | 写死 | 等着发 | 名称 | [order-money-display.ts:196](../../apps/web/src/lib/order-money-display.ts#L196) |
+| `order-money-display.24ca5573` | 写死 | 处理中 | 名称 | [order-money-display.ts:197](../../apps/web/src/lib/order-money-display.ts#L197) |
+| `order-money-display.ebe735bd` | 写死 | 已退 | 名称 | [order-money-display.ts:198](../../apps/web/src/lib/order-money-display.ts#L198) |
+| `order-money-display.b8c46cc8` | 写死 | 失败 | 名称 | [order-money-display.ts:199](../../apps/web/src/lib/order-money-display.ts#L199) |
+| `order-money-display.8029b075` | 写死 | 客人提了异议 | 文字 | [order-money-display.ts:207](../../apps/web/src/lib/order-money-display.ts#L207) |
+| `order-money-display.e651eb19` | 写死 | 没有凭证 | 文字 | [order-money-display.ts:207](../../apps/web/src/lib/order-money-display.ts#L207) |
+| `order-money-display.fdb57ff6` | 写死 | 超过对外价 50% | 文字 | [order-money-display.ts:207](../../apps/web/src/lib/order-money-display.ts#L207) |
+| `order-money-display.317d9e19` | 写死 | 国际航班 | 文字 | [order-money-display.ts:255](../../apps/web/src/lib/order-money-display.ts#L255) |
+| `order-money-display.f7f8c380` | 写死 | 国内航班 | 文字 | [order-money-display.ts:255](../../apps/web/src/lib/order-money-display.ts#L255) |
 
 ## 付款组件的接入点（payment-driver.ts）
 
@@ -1069,7 +1069,7 @@
 
 ## 供应商后台的界面文字（tenant-console-texts.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/tenant-console-texts.ts`
 

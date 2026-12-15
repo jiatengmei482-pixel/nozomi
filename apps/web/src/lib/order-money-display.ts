@@ -34,18 +34,29 @@ export function platformOrderPath(id: string): string {
 
 export const POLICY_CATEGORY_NAMES: Readonly<Record<ServiceCategory, string>> = { airport_transfer: "接送机", point_to_point: "点对点", charter: "包车" };
 
-export function levelName(level: VehicleLevel): string {
-  return VEHICLE_LEVEL_NAMES[level];
+const VEHICLE_LEVEL_NAMES_EN: Readonly<Record<VehicleLevel, string>> = { economy: "Economy", comfort: "Comfort", business: "Business", luxury: "Luxury", minibus: "Minibus (10+ seats)" };
+
+export function levelName(level: VehicleLevel, lang: ConsoleLang = "zh"): string {
+  return (lang === "en" ? VEHICLE_LEVEL_NAMES_EN : VEHICLE_LEVEL_NAMES)[level];
 }
 
 const percent = (bp: number): string => `${Number.isInteger(bp / 100) ? bp / 100 : (bp / 100).toFixed(2)}%`;
-const feeText = (bp: number): string => (bp === 0 ? "免费" : `扣 ${percent(bp)}`);
+const feeText = (bp: number, lang: ConsoleLang = "zh"): string => (lang === "en" ? (bp === 0 ? "free" : `${percent(bp)} charged`) : bp === 0 ? "免费" : `扣 ${percent(bp)}`);
 
 /**
  * 一条阶梯写成一句话：「用车前 ≥ 48 小时 免费；24–48 小时 扣 50%；< 24 小时 扣 100%」。
  * 每档的意思是「距用车不少于 N 小时」；后一档的上限就是前一档的下限。
  */
-export function tiersText(tiers: readonly CancelTier[]): string {
+export function tiersText(tiers: readonly CancelTier[], lang: ConsoleLang = "zh"): string {
+  if (lang === "en") {
+    return tiers
+      .map((tier, index) => {
+        const upper = index === 0 ? null : (tiers[index - 1] as CancelTier).min_hours_before;
+        const range = upper === null ? (tier.min_hours_before === 0 ? "Any time" : `≥ ${tier.min_hours_before} h before pickup`) : tier.min_hours_before === 0 ? `< ${upper} h` : `${tier.min_hours_before}–${upper} h`;
+        return `${range} ${feeText(tier.fee_bp, lang)}`;
+      })
+      .join("; ");
+  }
   return tiers
     .map((tier, index) => {
       const upper = index === 0 ? null : (tiers[index - 1] as CancelTier).min_hours_before;
@@ -55,8 +66,20 @@ export function tiersText(tiers: readonly CancelTier[]): string {
     .join("；");
 }
 
-export function cancelReasonName(reason: OrderCancelReason | string | null): string {
+const ORDER_CANCEL_REASON_NAMES_EN: Readonly<Record<string, string>> = {
+  PAYMENT_TIMEOUT: "Not paid in time; cancelled automatically",
+  PAYMENT_CANCELED: "Payment was cancelled",
+  GUEST_REQUEST: "Cancelled by the customer (charged per the cancellation policy)",
+  CHANGE_NOT_CONFIRMED: "The date change was not confirmed by the supplier; free cancellation for the customer",
+  FLIGHT_CANCELLED: "Flight cancelled (with proof); free cancellation",
+  FORCE_MAJEURE: "Force majeure; free cancellation",
+  SUPPLIER_FAULT: "Supplier's fault; free cancellation",
+  PLATFORM_FAULT: "Platform's fault; free cancellation",
+};
+
+export function cancelReasonName(reason: OrderCancelReason | string | null, lang: ConsoleLang = "zh"): string {
   if (reason === null) return "—";
+  if (lang === "en") return ORDER_CANCEL_REASON_NAMES_EN[reason] ?? reason;
   return ORDER_CANCEL_REASON_NAMES[reason as OrderCancelReason] ?? reason;
 }
 
@@ -182,6 +205,21 @@ export function extraTypeName(type: ExtraChargeType, lang: GuestLang = "zh"): st
 }
 
 export const REVIEW_REASON_NAMES: Readonly<Record<string, string>> = { OVER_THRESHOLD: "超过对外价 50%", NO_EVIDENCE: "没有凭证", DISPUTED: "客人提了异议" };
+export const REVIEW_REASON_NAMES_EN: Readonly<Record<string, string>> = { OVER_THRESHOLD: "over 50% of the selling price", NO_EVIDENCE: "no evidence", DISPUTED: "the customer disputed it" };
+
+/** 改单、加收的状态徽标：英文（M13-04） */
+const CHANGE_STATUS_EN: Readonly<Record<string, string>> = { awaiting_payment: "Awaiting payment of the difference", pending_confirmation: "Change pending", adjusting: "Adjusting", applied: "In effect", rejected: "Rejected", expired: "Not confirmed in time", failed: "Difference not charged", cancelled: "Void" };
+const EXTRA_STATUS_EN: Readonly<Record<string, string>> = { in_window: "In dispute window", review: "Awaiting platform review", disputed: "Disputed by customer", approved: "Awaiting charge", charging: "Charging", charged: "Charged", charge_failed: "Charge failed", rejected: "Rejected", withdrawn: "Withdrawn" };
+
+export function changeStatusBadge(status: keyof typeof CHANGE_STATUS_BADGES, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = CHANGE_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: CHANGE_STATUS_EN[status] ?? badge.label } : badge;
+}
+
+export function extraStatusBadge(status: keyof typeof EXTRA_STATUS_BADGES, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = EXTRA_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: EXTRA_STATUS_EN[status] ?? badge.label } : badge;
+}
 
 /**
  * 这一单能加收的类型：和后端同一份规则（domain `extraChargeTypesFor`）。接送机、点对点是一口价，只有付费等待、加停靠点、加附加服务；
@@ -207,14 +245,14 @@ export function changeFieldName(field: string, lang: GuestLang = "zh"): string {
 export const CHANGE_FIELD_NAMES: Readonly<Record<string, string>> = Object.fromEntries(CHANGE_FIELDS.map((field) => [field, changeFieldName(field)]));
 
 /** 改单里一个字段的值写成文字（改前改后对比用）。 */
-export function changeValueText(field: string, value: unknown, timeZone: string): string {
+export function changeValueText(field: string, value: unknown, timeZone: string, lang: ConsoleLang = "zh"): string {
   if (value === null || value === undefined || value === "") return "—";
-  if (field === "service_time" && typeof value === "string") return new Intl.DateTimeFormat("zh-CN", { timeZone, dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+  if (field === "service_time" && typeof value === "string") return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "zh-CN", { timeZone, dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
   if (field === "passenger" && typeof value === "object") {
     const passenger = value as { name?: string; phone?: string; email?: string };
     return [passenger.name, passenger.phone, passenger.email].filter(Boolean).join(" · ");
   }
-  if (field === "flight_kind" && typeof value === "string") return value === "international" ? "国际航班" : value === "domestic" ? "国内航班" : value;
+  if (field === "flight_kind" && typeof value === "string") return lang === "en" ? (value === "international" ? "International flight" : value === "domestic" ? "Domestic flight" : value) : value === "international" ? "国际航班" : value === "domestic" ? "国内航班" : value;
   if (field === "messaging" && typeof value === "object") {
     const messaging = value as { app?: string; handle?: string };
     return `${messaging.app ?? ""}：${messaging.handle ?? ""}`;
