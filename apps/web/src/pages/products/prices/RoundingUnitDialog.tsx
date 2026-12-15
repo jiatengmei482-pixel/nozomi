@@ -2,10 +2,9 @@
  * 修改取整单位（docs/design/pages/tenant-prices.md 第 7 节）。取整单位存在子品牌上，这个子品牌下的所有商品共用；只有管理员能改。
  * 选项来自 @nozomi/domain 的 roundingUnitOptions，例子用 roundToUnit 现算。
  */
-import { productStatusBadge } from "../../../lib/product-display.ts";
 import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
 import { zhEn } from "../../../lib/console-lang.ts";
-import { PRODUCT_STATUS_NAMES, isCurrencyCode, roundToUnit, roundingUnitOptions } from "@nozomi/domain";
+import { PRODUCT_STATUS_NAMES, type ProductStatus, isCurrencyCode, roundToUnit, roundingUnitOptions } from "@nozomi/domain";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ApiError } from "../../../api/client.ts";
@@ -16,7 +15,7 @@ import { Alert } from "../../../components/Alert.tsx";
 import { Button } from "../../../components/Button.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { useToast } from "../../../components/Toast.tsx";
-import { moneyText } from "../../../lib/product-display.ts";
+import { moneyText, productStatusBadge } from "../../../lib/product-display.ts";
 import { saveFailureText } from "../../../lib/product-failure.ts";
 import { pricePath } from "../../../lib/product-paths.ts";
 
@@ -126,7 +125,7 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
                 <span className="error-summary__list">
                   {blocked.map((entry) => (
                     <Link key={entry.id} className="link error-summary__item" to={pricePath(entry.id)} onClick={onClose}>
-                      {tx(`${entry.code}（${(PRODUCT_STATUS_NAMES as Record<string, string>)[entry.status] ?? "商品"}）：${entry.prices.toLocaleString("en-US")} 条价格`, `${entry.code} (${productStatusBadge(entry.status as never).label}): ${entry.prices.toLocaleString("en-US")} prices`)}
+                      {tx(`${entry.code}（${(PRODUCT_STATUS_NAMES as Record<string, string>)[entry.status] ?? "商品"}）：${entry.prices.toLocaleString("en-US")} 条价格`, `${entry.code} (${(PRODUCT_STATUS_NAMES as Record<string, string>)[entry.status] === undefined ? "product" : productStatusBadge(entry.status as ProductStatus).label}): ${entry.prices.toLocaleString("en-US")} prices`)}
                     </Link>
                   ))}
                   {productCount !== null && productCount > blocked.length && <span>{tx(`还有 ${(productCount - blocked.length).toLocaleString("en-US")} 个商品`, `${(productCount - blocked.length).toLocaleString("en-US")} more products`)}</span>}

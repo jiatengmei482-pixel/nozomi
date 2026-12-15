@@ -20,6 +20,7 @@ import {
   type RouteDraft,
   INCLUDED_KM_HELP,
   KM_PRICE_HELP,
+  KM_PRICE_HELP_EN,
   RETURN_HELP,
   copyDraftIssues,
   copyGroupOptions,
@@ -123,8 +124,6 @@ const MILEAGE_UNITS_EN: Readonly<Partial<Record<PriceField, string>>> = { startK
 const MILEAGE_UNITS: Readonly<Partial<Record<PriceField, string>>> = { startKm: "公里", startMin: "分钟", perKm: " / 公里", perMin: " / 分钟" };
 
 export function AddRouteDialog(props: {
-  const lang = useConsoleLang();
-  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   draft: RouteDraft | null;
   setDraft(next: RouteDraft | null): void;
   rows: readonly PriceRow[];
@@ -138,6 +137,8 @@ export function AddRouteDialog(props: {
   pending: number;
   onSubmit(draft: RouteDraft): void;
 }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { draft, setDraft, context, groups } = props;
   const currency = context.currency;
   const issues = draft && draft.attempted ? routeDraftIssues(draft, context) : {};
@@ -198,7 +199,7 @@ export function AddRouteDialog(props: {
               <AmountField id="route-price" label={tx("价格", "Price")} required value={draft.values.base} currency={currency} unit={currency} error={issues.base} hint={tx(`${props.areaName(draft.route.from)}上车、${props.areaName(draft.route.to)}下车，每单收多少`, `Per order, pickup in ${props.areaName(draft.route.from)} and drop-off in ${props.areaName(draft.route.to)}`)} onChange={(value) => set("base", value)} autoFocus />
               <AmountField id="route-return" label={tx(`返程价格（${back}）`, `Return price (${back})`)} required={false} value={draft.returnPrice} currency={currency} unit={currency} error={issues.returnPrice} hint={tx(`选填。${RETURN_HELP}`, `Optional. ${RETURN_HELP_EN}`)} onChange={(value) => setDraft({ ...draft, returnPrice: value })} />
               <AmountField id="route-incl-km" label={tx("含公里数", "Included km")} required={false} value={draft.values.inclKm} currency={null} unit={tx("公里", "km")} error={issues.inclKm} hint={tx(`选填，和「超出每公里」一起填。${INCLUDED_KM_HELP}`, `Optional; fill with “Per extra km”. ${INCLUDED_KM_HELP_EN}`)} onChange={(value) => set("inclKm", value)} />
-              <AmountField id="route-km-price" label={tx("超出每公里", "Per extra km")} required={false} value={draft.values.kmPrice} currency={currency} unit={tx(`${currency} / 公里`, `${currency} / km`)} error={issues.kmPrice} hint={KM_PRICE_HELP} onChange={(value) => set("kmPrice", value)} />
+              <AmountField id="route-km-price" label={tx("超出每公里", "Per extra km")} required={false} value={draft.values.kmPrice} currency={currency} unit={tx(`${currency} / 公里`, `${currency} / km`)} error={issues.kmPrice} hint={tx(KM_PRICE_HELP, KM_PRICE_HELP_EN)} onChange={(value) => set("kmPrice", value)} />
             </>
           ) : (
             <>
@@ -254,8 +255,6 @@ export function AddRouteDialog(props: {
 }
 
 export function CopyRouteDialog(props: {
-  const lang = useConsoleLang();
-  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   draft: CopyDraft | null;
   setDraft(next: CopyDraft | null): void;
   rows: readonly PriceRow[];
@@ -268,6 +267,8 @@ export function CopyRouteDialog(props: {
   pending: number;
   onSubmit(draft: CopyDraft): void;
 }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { draft, setDraft, context } = props;
   const currency = context.currency;
   const issues = draft ? copyDraftIssues(draft, currency) : {};

@@ -4671,73 +4671,73 @@
 供应商后台,多个页面共用：「价格规则」页签里的「计程价」小块（DistancePriceBlock.tsx）,DistancePriceBlock.994bb53d,写死,删除这条计程价？,标题,title,apps/web/src/pages/products/prices/DistancePriceBlock.tsx,359,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「价格规则」页签里的「计程价」小块（DistancePriceBlock.tsx）,DistancePriceBlock.3ea02cff,写死,删除中…,文字,loadingText,apps/web/src/pages/products/prices/DistancePriceBlock.tsx,367,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「价格规则」页签里的「计程价」小块（DistancePriceBlock.tsx）,DistancePriceBlock.6ef73742,写死,「{…}」起步价 {…}、每公里 {…}（{…}）。删除后立即生效：这段日期里两端都不在报价区域、或只有一端在的请求，这个车型组不再报价。,正文,<p>,apps/web/src/pages/products/prices/DistancePriceBlock.tsx,373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.0ee91476,写死,（已删除的区域）,文字,nameOf(),apps/web/src/pages/products/prices/LayerTables.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.605df69c,写死,（区域）,文字,nameOf(),apps/web/src/pages/products/prices/LayerTables.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.b3733b06,写死,已移除的车型组,名称,groupName(),apps/web/src/pages/products/prices/LayerTables.tsx,151,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2fc65375,写死,{hours} 小时,文字,packageText(),apps/web/src/pages/products/prices/LayerTables.tsx,152,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c5c9f96c,写死, · {packageHours} 小时,名称,rowLabel(),apps/web/src/pages/products/prices/LayerTables.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6a49f608,写死,已添加,说明,optionNote(),apps/web/src/pages/products/prices/LayerTables.tsx,161,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.73a7628c,写死,请先选一个区域,错误提示,setPickError(),apps/web/src/pages/products/prices/LayerTables.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.7220769d,写死,已添加「{…}」，在下面按车型组填{title}，还没有保存,提示,props.announce(),apps/web/src/pages/products/prices/LayerTables.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.52bf57d4,写死,已去掉「{…}」,提示,props.announce(),apps/web/src/pages/products/prices/LayerTables.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.388b07a2,写死,{…} 的{…},读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,209,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.062d90ce,写死,一直有效,正文,<span>,apps/web/src/pages/products/prices/LayerTables.tsx,229 239,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.13c1d048,写死,{…} 的生效日期{…},读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,237,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.4b89fcd6,写死,到,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,237 395,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.91230f6b,写死,从,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,237,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ae117545,写死,年-月-日,输入框占位,placeholder,apps/web/src/pages/products/prices/LayerTables.tsx,239,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1129172b,写死,已停用,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,276 536,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.251cc187,写死,启用这一条：{label},读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,276,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.d42e70d6,写死,启用,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,276 396 522 536,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2877f366,写死,撤销删除,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,286 287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.482e9367,写死,删除,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,286 287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.86ebb14c,写死,清空这一行：{label},读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,290,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f2891f06,写死,清空,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,292,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.b9b31ed9,写死,{missing} 格没填,正文,<span>,apps/web/src/pages/products/prices/LayerTables.tsx,308,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.527c9ab0,写死,没有保存：区域重叠。,正文,<strong>,apps/web/src/pages/products/prices/LayerTables.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.a09893f8,写死,区域没有加载出来。,正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,328,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6f9334a3,写死,重试,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ec669495,写死,选择要设{title}的区域,表单标签,<label>,apps/web/src/pages/products/prices/LayerTables.tsx,336,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.3b9ebd09,写死,加载中…,选项,<option>,apps/web/src/pages/products/prices/LayerTables.tsx,350,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ea4518a3,写死,选择区域,选项,<option>,apps/web/src/pages/products/prices/LayerTables.tsx,350,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.fdff0e14,写死,确认添加,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f4fde097,写死,没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。,正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,369,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f67bb299,写死,新增自定义区域,链接,<NewTabLink>,apps/web/src/pages/products/prices/LayerTables.tsx,374,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2169daee,写死,在上面选一个区域添加。,正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,382,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.5b53499e,写死,还没有{title}的区域。{…},正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,382,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c88d50c1,写死,{title}（{currency}，结算价）：每个区域 × 车型组一行，{emptyCell},正文,<caption>,apps/web/src/pages/products/prices/LayerTables.tsx,386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.466069cf,写死,车型组,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,389 477 515,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c2ad3fea,写死,套餐,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,390 478 516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8ccaea8f,写死,生效日期 从,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8fe96664,写死,状态,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,397,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.050cd09c,写死,操作,正文,<span>,apps/web/src/pages/products/prices/LayerTables.tsx,400,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f52252b3,写死,{areaMissing} 格没填,正文,<span>,apps/web/src/pages/products/prices/LayerTables.tsx,419,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.d117ac30,写死,和别的区域重叠，见上面,正文,<span>,apps/web/src/pages/products/prices/LayerTables.tsx,426,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.61ca7431,写死,去掉「{…}」,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,429,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.eb5a004b,写死,去掉,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,431,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8149ad98,写死,{…} · {package_km} 公里 · 超时 {…} / 小时 · 超公里 {…} / 公里{…}{…},文字,termsText(),apps/web/src/pages/products/prices/LayerTables.tsx,448,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.be2cd80d,写死, · 已停用,文字,termsText(),apps/web/src/pages/products/prices/LayerTables.tsx,448,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f980ea00,写死, · 到 {valid_to},文字,termsText(),apps/web/src/pages/products/prices/LayerTables.tsx,448,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.189a59ff,写死,收起明细,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,466,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.e54a20c9,写死,看明细,按钮,<Button>,apps/web/src/pages/products/prices/LayerTables.tsx,466,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.99fd3b7f,写死,迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。,正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,469,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.7ee7d175,写死,迁移差异明细,读屏说明,aria-label,apps/web/src/pages/products/prices/LayerTables.tsx,471,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1ae57186,写死,迁移差异（{currency}，结算价）：区域、车型组、套餐、旧值、整商品值,正文,<caption>,apps/web/src/pages/products/prices/LayerTables.tsx,473,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6406369b,写死,区域,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,476 514,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.36e4b3af,写死,旧值,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,479,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.73e47afa,写死,整商品值,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,480,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.9e73e2ac,写死,{package_hours} 小时,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,488 530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1539b896,写死,{…}（{valid_from} 起）,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,489,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.4153b6ac,写死,没有整商品套餐价,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,490,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ae06aaad,写死,{legacyTitle}（{length} 条）,正文,<summary>,apps/web/src/pages/products/prices/LayerTables.tsx,507,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.83e39251,写死,迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。,正文,<p>,apps/web/src/pages/products/prices/LayerTables.tsx,508,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.056e0a48,写死,套餐公里,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.313ed4a8,写死,套餐价（{currency}）,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,518,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.60a84923,写死,超时每小时（{currency}）,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,519,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.5b2ee110,写死,超公里每公里（{currency}）,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,520,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.90e16d5c,写死,生效日期,表头,<th>,apps/web/src/pages/products/prices/LayerTables.tsx,521,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6c73f8cd,写死,{valid_from} 起,正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.cc94f3b0,写死,{valid_from} 至 {valid_to},正文,<td>,apps/web/src/pages/products/prices/LayerTables.tsx,535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.0ee91476,写死,（已删除的区域）,文字,"tx(""(deletedarea)"")",apps/web/src/pages/products/prices/LayerTables.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.605df69c,写死,（区域）,文字,"tx(""(area)"")",apps/web/src/pages/products/prices/LayerTables.tsx,153,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.b3733b06,写死,已移除的车型组,文字,"tx(""Removedvehiclegroup"")",apps/web/src/pages/products/prices/LayerTables.tsx,155,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2fc65375,写死,{hours} 小时,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,156,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c5c9f96c,写死, · {packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6a49f608,写死,已添加,文字,"tx(""Added"")",apps/web/src/pages/products/prices/LayerTables.tsx,165,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.73a7628c,写死,请先选一个区域,文字,"tx(""Chooseanareafirst"")",apps/web/src/pages/products/prices/LayerTables.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.7220769d,写死,已添加「{…}」，在下面按车型组填{title}，还没有保存,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,176,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.52bf57d4,写死,已去掉「{…}」,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,185,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.388b07a2,写死,{…} 的{…},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,213,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.062d90ce,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/LayerTables.tsx,233 243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.13c1d048,写死,{…} 的生效日期{…},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.4b89fcd6,写死,到,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,241 399,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.91230f6b,写死,从,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ae117545,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/LayerTables.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1129172b,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/prices/LayerTables.tsx,280 545,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.251cc187,写死,启用这一条：{label},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,280,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.d42e70d6,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/LayerTables.tsx,280 400 531 545,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2877f366,写死,撤销删除,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,290 291,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.482e9367,写死,删除,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,290 291,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.86ebb14c,写死,清空这一行：{label},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f2891f06,写死,清空,文字,"tx(""Clear"")",apps/web/src/pages/products/prices/LayerTables.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.b9b31ed9,写死,{missing} 格没填,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.527c9ab0,写死,没有保存：区域重叠。,文字,"tx(""Notsaved:areasoverlap."")",apps/web/src/pages/products/prices/LayerTables.tsx,319,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.a09893f8,写死,区域没有加载出来。,文字,"tx(""Areascouldn'tbeloaded."")",apps/web/src/pages/products/prices/LayerTables.tsx,331,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6f9334a3,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/prices/LayerTables.tsx,333,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ec669495,写死,选择要设{title}的区域,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,340,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.3b9ebd09,写死,加载中…,文字,"tx(""Loading…"")",apps/web/src/pages/products/prices/LayerTables.tsx,354,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ea4518a3,写死,选择区域,文字,"tx(""Chooseanarea"")",apps/web/src/pages/products/prices/LayerTables.tsx,354,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.fdff0e14,写死,确认添加,文字,"tx(""Add"")",apps/web/src/pages/products/prices/LayerTables.tsx,365,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f4fde097,写死,没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f67bb299,写死,新增自定义区域,文字,"tx(""Newcustomarea"")",apps/web/src/pages/products/prices/LayerTables.tsx,377,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.2169daee,写死,在上面选一个区域添加。,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.5b53499e,写死,还没有{title}的区域。{…},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c88d50c1,写死,{title}（{currency}，结算价）：每个区域 × 车型组一行，{emptyCell},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,390,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.466069cf,写死,车型组,文字,"tx(""Vehiclegroup"")",apps/web/src/pages/products/prices/LayerTables.tsx,393 484 524,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.c2ad3fea,写死,套餐,文字,"tx(""Package"")",apps/web/src/pages/products/prices/LayerTables.tsx,394 485 525,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8ccaea8f,写死,生效日期 从,文字,"tx(""Validfrom"")",apps/web/src/pages/products/prices/LayerTables.tsx,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8fe96664,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/products/prices/LayerTables.tsx,401,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.050cd09c,写死,操作,文字,"tx(""Actions"")",apps/web/src/pages/products/prices/LayerTables.tsx,404,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f52252b3,写死,{areaMissing} 格没填,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,423,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.d117ac30,写死,和别的区域重叠，见上面,文字,"tx(""Overlapsanotherarea;seeabove"")",apps/web/src/pages/products/prices/LayerTables.tsx,429,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.61ca7431,写死,去掉「{…}」,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,433,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.eb5a004b,写死,去掉,文字,"tx(""Remove"")",apps/web/src/pages/products/prices/LayerTables.tsx,434,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.8149ad98,写死,{…} · {package_km} 公里 · 超时 {…} / 小时 · 超公里 {…} / 公里{…}{…},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,453,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.be2cd80d,写死, · 已停用,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,453,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.f980ea00,写死, · 到 {valid_to},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,453,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.189a59ff,写死,收起明细,文字,"tx(""Hidedetails"")",apps/web/src/pages/products/prices/LayerTables.tsx,473,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.e54a20c9,写死,看明细,文字,"tx(""Showdetails"")",apps/web/src/pages/products/prices/LayerTables.tsx,473,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.99fd3b7f,写死,迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,476,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.7ee7d175,写死,迁移差异明细,文字,"tx(""Migrationdifferences"")",apps/web/src/pages/products/prices/LayerTables.tsx,478,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1ae57186,写死,迁移差异（{currency}，结算价）：区域、车型组、套餐、旧值、整商品值,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,480,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6406369b,写死,区域,文字,"tx(""Area"")",apps/web/src/pages/products/prices/LayerTables.tsx,483 523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.36e4b3af,写死,旧值,文字,"tx(""Oldvalue"")",apps/web/src/pages/products/prices/LayerTables.tsx,486,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.73e47afa,写死,整商品值,文字,"tx(""Product-widevalue"")",apps/web/src/pages/products/prices/LayerTables.tsx,487,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.9e73e2ac,写死,{package_hours} 小时,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,495 539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.1539b896,写死,{…}（{valid_from} 起）,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,496,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.4153b6ac,写死,没有整商品套餐价,文字,"tx(""Noproduct-widepackageprice"")",apps/web/src/pages/products/prices/LayerTables.tsx,497,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.ae06aaad,写死,{legacyTitle}（{length} 条）,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.83e39251,写死,迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.056e0a48,写死,套餐公里,文字,"tx(""Packagekm"")",apps/web/src/pages/products/prices/LayerTables.tsx,526,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.313ed4a8,写死,套餐价（{currency}）,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,527,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.60a84923,写死,超时每小时（{currency}）,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,528,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.5b2ee110,写死,超公里每公里（{currency}）,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,529,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.90e16d5c,写死,生效日期,文字,"tx(""Validdates"")",apps/web/src/pages/products/prices/LayerTables.tsx,530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6c73f8cd,写死,{valid_from} 起,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.cc94f3b0,写死,{valid_from} 至 {valid_to},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.88095fcc,写死,分钟,文字,startMin,apps/web/src/pages/products/prices/PriceRulesTab.tsx,92,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f192cd57,写死,公里,文字,startKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,92,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.15689e20,写死, / 公里,文字,perKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -4965,83 +4965,83 @@
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.322148b1,写死,{…}当地时间,正文,<strong>,apps/web/src/pages/products/prices/PricesStep.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.c4efbc28,写死,· 日期按,正文,<<>>,apps/web/src/pages/products/prices/PricesStep.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.5bff6ed4,写死,价格规则的分区,文字,"tx(""Pricerulesections"")",apps/web/src/pages/products/prices/PricesStep.tsx,171,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.9e063bfd,写死,子品牌的设置没有加载出来，请关闭后重试。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,49,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.5d0b165a,写死,已保存取整单位，有 {…} 条价格取整后的数变了,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,62,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.6c42cabb,写死,已保存取整单位,文字,"tx(""Roundingunitsaved"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,62,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.ff2b7076,写死,这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,73,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.e6c15c05,写死,这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,75,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.173cce70,写死,不能改成 {…}：这个子品牌下有{…}价格取整后会变成 0，报不出价{…}。请选小一点的取整单位，或先把这些价格改大。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,90,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.2583362d,写死, {…} 条,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,90,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.c5b0d599,写死,（其中 {…} 个商品已上架）,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,90,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.db2ee582,写死,你没有权限修改取整单位。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,91,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.3fa9958f,写死,保存,文字,"tx(""Save"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,92 115,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b9883295,写死,不另外取整（{…}）,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,98,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.59b67fb1,写死,修改取整单位,文字,"tx(""Changeroundingunit"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,105,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b220b72e,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b04bf365,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,114,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.752f2d08,写死,商品,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.829d90db,写死,{code}（{…}）：{…} 条价格,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.2ccecb6b,写死,还有 {…} 个商品,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,132,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.ad045bfb,写死,这是子品牌「{brandName}」的设置。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,139,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.001fa72c,写死,这个子品牌下的所有商品都会跟着变，已上架的商品也一样。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,140,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.14500740,写死,取整到,文字,"tx(""Roundto"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,144,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.3e8bb210,写死,调价后的结算价只按币种的最小单位四舍五入，不另外取整。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.7f2882e4,写死,例：{…} → {…}；{…} → {…}。四舍五入，正好一半时往大的取。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.999beef7,写死,上车区域,文字,"tx(""Pickuparea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,47,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e03e39a6,写死,选择区域,文字,"tx(""Chooseanarea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,49 64,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.c126106b,写死,下车区域,文字,"tx(""Drop-offarea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,62,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.ef1a7665,写死,{name}（同一个区域用区域价）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,67,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.04e680f4,写死,分钟,文字,startMin,apps/web/src/pages/products/prices/RouteDialogs.tsx,123,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1e6664d9,写死,公里,文字,startKm,apps/web/src/pages/products/prices/RouteDialogs.tsx,123 200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.aa5bb970,写死, / 公里,文字,perKm,apps/web/src/pages/products/prices/RouteDialogs.tsx,123,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e969b250,写死, / 分钟,文字,perMin,apps/web/src/pages/products/prices/RouteDialogs.tsx,123,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.39cff38c,写死,新增线路价：{name},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,161,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.128be64c,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,167 300,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.3326288b,写死,添加到表里,文字,"tx(""Addtotable"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.52534087,写死,车型组,文字,"tx(""Vehiclegroups"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,178,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.3ddd48c7,写死,（已有线路价）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f701a3e7,写死,计价方式,文字,"tx(""Pricing"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,187,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6c0962ab,写死,一口价,文字,"tx(""Fixedprice"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,191,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6f4936d9,写死,{…}上车、{…}下车，每单收多少,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,198,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.972a1d93,写死,价格,文字,"tx(""Price"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,198 326,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6df9beb8,写死,返程价格（{back}）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8e139b87,写死,选填。{RETURN_HELP},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.4adc0f61,写死,含公里数,文字,"tx(""Includedkm"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.a7beac20,写死,选填，和「超出每公里」一起填。{INCLUDED_KM_HELP},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1a1f272a,写死,{currency} / 公里,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.85ed340c,写死,超出每公里,文字,"tx(""Perextrakm"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.31f3bd22,写死,选填,文字,"tx(""Optional"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,215,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f2bd55a8,写死,不足 1 公里按比例,文字,"tx(""Proratedbelow1km"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,215,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.57cab1ab,写死,里程 + 时长的线路价没有返程价格和含公里数。要反方向，添加后在这条线路上点「建返程」（复制成反方向）。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,220,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.90fd5992,写死,生效日期,文字,"tx(""Validdates"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,224,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.b89cef07,写死,从,文字,"tx(""From"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,226,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.ecea91db,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,227,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.017c0732,写死,到,文字,"tx(""To"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,230,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.790516ed,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.d0892a61,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,238,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8d60d881,写死,去程里有 {overlapOut} 条,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,242,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8fbdfbcc,写死,返程里有 {overlapBack} 条,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,242,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.2070b483,写死,会和已有的线路价日期重叠。仍然可以添加，到表里再改日期。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.15998097,写死,这次会加 {total} 条，加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,249,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.5980d2f0,写死,复制线路：{…} → {…},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.c5ad1fb4,写死,复制线路,文字,"tx(""Copyroute"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.7ca5a063,写死,复制,文字,"tx(""Copy"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1687c298,写死,复制到,文字,"tx(""Copyto"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.cb7d0834,写死,换成反方向,文字,"tx(""Reversedirection"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.11c0d45a,写死,复制哪些车型组,文字,"tx(""Vehiclegroupstocopy"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,324,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.be18f981,写死,原样复制,文字,"tx(""Copyasis"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,329,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.4bc565c5,写死,复制时上调,文字,"tx(""Raisewhencopying"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.2bca9499,写死,复制时下调,文字,"tx(""Lowerwhencopying"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,331,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.0665205e,写死,按比例,文字,"tx(""Bypercentage"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,343,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.194e6fef,写死,按金额,文字,"tx(""Byamount"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8ded26be,写死,调整的金额（{currency}）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,350,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f0380641,写死,调整的百分比,文字,"tx(""Adjustmentpercentage"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,350,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.415771ad,写死,只调价格（起步价）；含公里数、超出每公里和其他的数原样复制。生效日期、启用也原样。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,358,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f090b1ad,写死,目标线路已经有价格时,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e428b830,写死,跳过,文字,"tx(""Skip"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,364,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e12c92f6,写死,换成复制过去的,文字,"tx(""Replacewiththecopiedone"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,368,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.9a4bf374,写死,没有可以填的线路价。,文字,"tx(""Noroutepricestofillin."")",apps/web/src/pages/products/prices/RouteDialogs.tsx,373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.5245dd5a,写死,加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,375,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.9e063bfd,写死,子品牌的设置没有加载出来，请关闭后重试。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,48,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.5d0b165a,写死,已保存取整单位，有 {…} 条价格取整后的数变了,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,61,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.6c42cabb,写死,已保存取整单位,文字,"tx(""Roundingunitsaved"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,61,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.ff2b7076,写死,这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,72,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.e6c15c05,写死,这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,74,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.173cce70,写死,不能改成 {…}：这个子品牌下有{…}价格取整后会变成 0，报不出价{…}。请选小一点的取整单位，或先把这些价格改大。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,89,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.2583362d,写死, {…} 条,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,89,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.c5b0d599,写死,（其中 {…} 个商品已上架）,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,89,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.db2ee582,写死,你没有权限修改取整单位。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,90,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.3fa9958f,写死,保存,文字,"tx(""Save"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,91 114,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b9883295,写死,不另外取整（{…}）,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,97,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.59b67fb1,写死,修改取整单位,文字,"tx(""Changeroundingunit"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,104,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b220b72e,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,111,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.b04bf365,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,113,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.752f2d08,写死,商品,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,128,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.829d90db,写死,{code}（{…}）：{…} 条价格,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,128,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.2ccecb6b,写死,还有 {…} 个商品,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,131,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.ad045bfb,写死,这是子品牌「{brandName}」的设置。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,138,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.001fa72c,写死,这个子品牌下的所有商品都会跟着变，已上架的商品也一样。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,139,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.14500740,写死,取整到,文字,"tx(""Roundto"")",apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.3e8bb210,写死,调价后的结算价只按币种的最小单位四舍五入，不另外取整。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,156,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：修改取整单位（RoundingUnitDialog.tsx）,RoundingUnitDialog.7f2882e4,写死,例：{…} → {…}；{…} → {…}。四舍五入，正好一半时往大的取。,文字,tx(),apps/web/src/pages/products/prices/RoundingUnitDialog.tsx,156,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.999beef7,写死,上车区域,文字,"tx(""Pickuparea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,48,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e03e39a6,写死,选择区域,文字,"tx(""Chooseanarea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,50 65,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.c126106b,写死,下车区域,文字,"tx(""Drop-offarea"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,63,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.ef1a7665,写死,{name}（同一个区域用区域价）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,68,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.04e680f4,写死,分钟,文字,startMin,apps/web/src/pages/products/prices/RouteDialogs.tsx,124,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1e6664d9,写死,公里,文字,startKm,apps/web/src/pages/products/prices/RouteDialogs.tsx,124 201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.aa5bb970,写死, / 公里,文字,perKm,apps/web/src/pages/products/prices/RouteDialogs.tsx,124,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e969b250,写死, / 分钟,文字,perMin,apps/web/src/pages/products/prices/RouteDialogs.tsx,124,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.39cff38c,写死,新增线路价：{name},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,162,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.128be64c,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,168 301,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.3326288b,写死,添加到表里,文字,"tx(""Addtotable"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,171,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.52534087,写死,车型组,文字,"tx(""Vehiclegroups"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,179,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.3ddd48c7,写死,（已有线路价）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,182,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f701a3e7,写死,计价方式,文字,"tx(""Pricing"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,188,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6c0962ab,写死,一口价,文字,"tx(""Fixedprice"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,192,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6f4936d9,写死,{…}上车、{…}下车，每单收多少,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.972a1d93,写死,价格,文字,"tx(""Price"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,199 327,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.6df9beb8,写死,返程价格（{back}）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8e139b87,写死,选填。{RETURN_HELP},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.4adc0f61,写死,含公里数,文字,"tx(""Includedkm"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.a7beac20,写死,选填，和「超出每公里」一起填。{INCLUDED_KM_HELP},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1a1f272a,写死,{currency} / 公里,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,202,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.85ed340c,写死,超出每公里,文字,"tx(""Perextrakm"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,202,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.31f3bd22,写死,选填,文字,"tx(""Optional"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f2bd55a8,写死,不足 1 公里按比例,文字,"tx(""Proratedbelow1km"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.57cab1ab,写死,里程 + 时长的线路价没有返程价格和含公里数。要反方向，添加后在这条线路上点「建返程」（复制成反方向）。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,221,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.90fd5992,写死,生效日期,文字,"tx(""Validdates"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,225,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.b89cef07,写死,从,文字,"tx(""From"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,227,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.ecea91db,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,228,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.017c0732,写死,到,文字,"tx(""To"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,231,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.790516ed,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,232,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.d0892a61,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,239,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8d60d881,写死,去程里有 {overlapOut} 条,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8fbdfbcc,写死,返程里有 {overlapBack} 条,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,243,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.2070b483,写死,会和已有的线路价日期重叠。仍然可以添加，到表里再改日期。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.15998097,写死,这次会加 {total} 条，加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,250,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.5980d2f0,写死,复制线路：{…} → {…},文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.c5ad1fb4,写死,复制线路,文字,"tx(""Copyroute"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,295,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.7ca5a063,写死,复制,文字,"tx(""Copy"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,304,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.1687c298,写死,复制到,文字,"tx(""Copyto"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.cb7d0834,写死,换成反方向,文字,"tx(""Reversedirection"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,316,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.11c0d45a,写死,复制哪些车型组,文字,"tx(""Vehiclegroupstocopy"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,325,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.be18f981,写死,原样复制,文字,"tx(""Copyasis"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.4bc565c5,写死,复制时上调,文字,"tx(""Raisewhencopying"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,331,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.2bca9499,写死,复制时下调,文字,"tx(""Lowerwhencopying"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.0665205e,写死,按比例,文字,"tx(""Bypercentage"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,344,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.194e6fef,写死,按金额,文字,"tx(""Byamount"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,348,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.8ded26be,写死,调整的金额（{currency}）,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,351,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f0380641,写死,调整的百分比,文字,"tx(""Adjustmentpercentage"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,351,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.415771ad,写死,只调价格（起步价）；含公里数、超出每公里和其他的数原样复制。生效日期、启用也原样。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,359,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.f090b1ad,写死,目标线路已经有价格时,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e428b830,写死,跳过,文字,"tx(""Skip"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,365,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.e12c92f6,写死,换成复制过去的,文字,"tx(""Replacewiththecopiedone"")",apps/web/src/pages/products/prices/RouteDialogs.tsx,369,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.9a4bf374,写死,没有可以填的线路价。,文字,"tx(""Noroutepricestofillin."")",apps/web/src/pages/products/prices/RouteDialogs.tsx,374,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）,RouteDialogs.5245dd5a,写死,加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存。,文字,tx(),apps/web/src/pages/products/prices/RouteDialogs.tsx,376,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.6bfa43b5,写死,已下架「{…}」,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,57,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.b9c083d6,写死,已删除草稿「{…}」,文字,tx(),apps/web/src/pages/products/useProductActions.tsx,62,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品的下架（useProductActions.tsx）,useProductActions.25e2d7ac,写死,删除,文字,"tx(""Delete"")",apps/web/src/pages/products/useProductActions.tsx,66 94 160,供应商后台 · 商品列表；供应商后台 · 商品编辑；运营后台 · 商品（只读查看）

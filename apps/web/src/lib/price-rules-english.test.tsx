@@ -1,0 +1,62 @@
+/**
+ * 商品价格规则选 English 时（M13-12，ADR 0120）：价格页用到的说明文字函数按 `<html lang>` 出英文，
+ * 而且 `TenantLangRoot` 在第一次渲染前就把 `<html lang>` 换好，切换语言后的第一次渲染不会还是中文。
+ */
+import { afterEach, test } from "node:test";
+import assert from "node:assert/strict";
+import { render, screen } from "@testing-library/react";
+import { resetBrowser } from "../testing/harness.tsx";
+import { SURCHARGE_FIELD_NAMES, surchargeSentence } from "./area-surcharge.ts";
+import { charterAirportText } from "./charter-airport-copy.ts";
+import { LAYER_FIELD_NAMES, LAYER_TEXT, migrationDiffText, missingCellsText } from "./charter-layers.ts";
+import { TenantLangRoot } from "./console-lang-context.tsx";
+import { CONSOLE_LANG_STORAGE_KEY } from "./console-lang-store.ts";
+import { documentConsoleLang } from "./console-lang.ts";
+
+const HAN = /[㐀-鿿]/u;
+
+afterEach(() => {
+  document.documentElement.lang = "";
+  resetBrowser();
+});
+
+test("<html lang> 是 en 时：区域加价、三层区域、机场套餐的后台文字是英文", () => {
+  document.documentElement.lang = "en";
+  const texts = [
+    SURCHARGE_FIELD_NAMES.pickup,
+    SURCHARGE_FIELD_NAMES.waypoint,
+    surchargeSentence("Fuji", 0, 300000, "JPY", 500000),
+    surchargeSentence("Fuji", 100000, 0, "JPY"),
+    LAYER_TEXT.itineraryTitle,
+    LAYER_TEXT.baseAreaRow,
+    LAYER_FIELD_NAMES.amount,
+    missingCellsText(3),
+    migrationDiffText(2),
+    charterAirportText("tenant.charterAirport.prices.lead"),
+    charterAirportText("tenant.charterAirport.fixBelow", { count: 2 }),
+    charterAirportText("order.charterScenario.included"),
+  ];
+  for (const text of texts) assert.doesNotMatch(text, HAN, text);
+  assert.equal(missingCellsText(3), "3 empty cells");
+});
+
+test("没有选 English 时照旧是中文；客人页面的机场套餐文字不跟后台语言走", () => {
+  assert.equal(SURCHARGE_FIELD_NAMES.pickup, "上车加价");
+  assert.equal(missingCellsText(3), "3 格没填");
+  document.documentElement.lang = "en";
+  assert.match(charterAirportText("charter.scenario.airportStart", { airport: "成田机场", hours: 5 }), HAN);
+});
+
+test("TenantLangRoot：存着 English 时第一次渲染就是英文，卸载后 <html lang> 换回原来的值", () => {
+  document.documentElement.lang = "zh-Hans";
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  const Probe = () => <p>{documentConsoleLang()}</p>;
+  const view = render(
+    <TenantLangRoot>
+      <Probe />
+    </TenantLangRoot>,
+  );
+  assert.ok(screen.getByText("en"));
+  view.unmount();
+  assert.equal(document.documentElement.lang, "zh-Hans");
+});
