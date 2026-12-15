@@ -877,91 +877,91 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `FleetPages.1cc67be4` | 写死 | 车队 | 名称 | [FleetPages.tsx:31](../../apps/web/src/pages/fleet/FleetPages.tsx#L31) |
-| `FleetPages.1a5b7836` | 写死 | 中文 | 文字 | [FleetPages.tsx:32](../../apps/web/src/pages/fleet/FleetPages.tsx#L32) |
-| `FleetPages.13b44268` | 写死 | 30 天内到期 | 名称 | [FleetPages.tsx:36](../../apps/web/src/pages/fleet/FleetPages.tsx#L36) |
-| `FleetPages.a763e906` | 写死 | 已过期 | 名称 | [FleetPages.tsx:37](../../apps/web/src/pages/fleet/FleetPages.tsx#L37) |
-| `FleetPages.60efe36c` | 写死 | 格式不对 | 文字 | [FleetPages.tsx:57](../../apps/web/src/pages/fleet/FleetPages.tsx#L57) |
-| `FleetPages.3f8b8a31` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [FleetPages.tsx:62](../../apps/web/src/pages/fleet/FleetPages.tsx#L62) |
-| `FleetPages.cd92d564` | 写死 | 你没有权限查看这里 | 标题 | [FleetPages.tsx:62](../../apps/web/src/pages/fleet/FleetPages.tsx#L62) |
-| `FleetPages.fd0c28af` | 写死 | 请填写姓名 | 文字 | [FleetPages.tsx:95](../../apps/web/src/pages/fleet/FleetPages.tsx#L95) |
-| `FleetPages.9eac9be2` | 写死 | 请填写电话 | 文字 | [FleetPages.tsx:96](../../apps/web/src/pages/fleet/FleetPages.tsx#L96) |
-| `FleetPages.f3d62a3d` | 写死 | 至少选一种语言 | 文字 | [FleetPages.tsx:97](../../apps/web/src/pages/fleet/FleetPages.tsx#L97) |
-| `FleetPages.dfb516ba` | 写死 | 请填写驾照到期日 | 文字 | [FleetPages.tsx:98](../../apps/web/src/pages/fleet/FleetPages.tsx#L98) |
-| `FleetPages.d4c8b266` | 写死 | 驾龄写整数年 | 文字 | [FleetPages.tsx:99](../../apps/web/src/pages/fleet/FleetPages.tsx#L99) |
-| `FleetPages.3f6f5340` | 写死 | 已经有一位司机登记了这个电话 | 文字 | [FleetPages.tsx:111](../../apps/web/src/pages/fleet/FleetPages.tsx#L111) |
-| `FleetPages.9e0fe476` | 写死 | 这位司机的资料刚被别人改过，请关掉后刷新再改。 | 文字 | [FleetPages.tsx:112](../../apps/web/src/pages/fleet/FleetPages.tsx#L112) |
-| `FleetPages.e7b39079` | 写死 | 保存 | 文字 | [FleetPages.tsx:113](../../apps/web/src/pages/fleet/FleetPages.tsx#L113)、128、324、339 行 |
-| `FleetPages.39cb9fdf` | 写死 | 新增司机 | 标题 | [FleetPages.tsx:120](../../apps/web/src/pages/fleet/FleetPages.tsx#L120)、214 行 |
-| `FleetPages.d8421408` | 写死 | 修改司机：{name} | 标题 | [FleetPages.tsx:120](../../apps/web/src/pages/fleet/FleetPages.tsx#L120) |
-| `FleetPages.eb0b8150` | 写死 | 取消 | 按钮 | [FleetPages.tsx:125](../../apps/web/src/pages/fleet/FleetPages.tsx#L125)、336 行 |
-| `FleetPages.c521532d` | 写死 | 保存中… | 文字 | [FleetPages.tsx:126](../../apps/web/src/pages/fleet/FleetPages.tsx#L126)、337 行 |
-| `FleetPages.880a754d` | 写死 | 姓名 | 名称 | [FleetPages.tsx:134](../../apps/web/src/pages/fleet/FleetPages.tsx#L134)、177 行 |
-| `FleetPages.5f09ef52` | 写死 | 手机 | 名称 | [FleetPages.tsx:135](../../apps/web/src/pages/fleet/FleetPages.tsx#L135)、178 行 |
-| `FleetPages.bc7bbee8` | 写死 | 写国际格式，带国家码，如 +81 90-1234-5678（客人来自不同国家） | 说明 | [FleetPages.tsx:135](../../apps/web/src/pages/fleet/FleetPages.tsx#L135) |
-| `FleetPages.6f14a491` | 写死 | 自动发送司机链接用。链接能看到客人信息，请填司机本人的邮箱；改了地址，之前发出去的邮件链接会作废 | 说明 | [FleetPages.tsx:136](../../apps/web/src/pages/fleet/FleetPages.tsx#L136) |
-| `FleetPages.d83a5c24` | 写死 | 邮箱（选填） | 名称 | [FleetPages.tsx:136](../../apps/web/src/pages/fleet/FleetPages.tsx#L136) |
-| `FleetPages.7071389a` | 写死 | 会说的语言 | 标题 | [FleetPages.tsx:137](../../apps/web/src/pages/fleet/FleetPages.tsx#L137) |
-| `FleetPages.25eb997b` | 写死 | 驾照到期日 | 名称 | [FleetPages.tsx:138](../../apps/web/src/pages/fleet/FleetPages.tsx#L138) |
-| `FleetPages.e4f3d1f9` | 写死 | 到期后不能被派单；到期前 30 天会提示 | 说明 | [FleetPages.tsx:138](../../apps/web/src/pages/fleet/FleetPages.tsx#L138) |
-| `FleetPages.15803a9d` | 写死 | 驾龄（年，选填） | 名称 | [FleetPages.tsx:139](../../apps/web/src/pages/fleet/FleetPages.tsx#L139) |
-| `FleetPages.4ec45110` | 写死 | 金牌司机 | 标题 | [FleetPages.tsx:140](../../apps/web/src/pages/fleet/FleetPages.tsx#L140) |
-| `FleetPages.ca2a6a3f` | 写死 | 是金牌司机（驾龄 10 年以上、从业 5 年以上、连续 3 年无主动责任事故） | 名称 | [FleetPages.tsx:140](../../apps/web/src/pages/fleet/FleetPages.tsx#L140) |
-| `FleetPages.8ff40f3e` | 写死 | 状态 | 名称 | [FleetPages.tsx:141](../../apps/web/src/pages/fleet/FleetPages.tsx#L141)、182、220、355、402、440 行 |
-| `FleetPages.1455bb0b` | 写死 | 司机 · NOZOMI {name} | 浏览器标题 | [FleetPages.tsx:149](../../apps/web/src/pages/fleet/FleetPages.tsx#L149) |
-| `FleetPages.3b4f56f4` | 写死 | 司机 | 名称 | [FleetPages.tsx:160](../../apps/web/src/pages/fleet/FleetPages.tsx#L160)、161、206、208、223 行 |
-| `FleetPages.b371773e` | 写死 | 已停用 {name} | 提示 | [FleetPages.tsx:169](../../apps/web/src/pages/fleet/FleetPages.tsx#L169) |
-| `FleetPages.79a03c0c` | 写死 | 停用 | 文字 | [FleetPages.tsx:172](../../apps/web/src/pages/fleet/FleetPages.tsx#L172)、196、220、390、416 行 |
-| `FleetPages.c59c43f9` | 写死 | 金牌 | 正文 | [FleetPages.tsx:177](../../apps/web/src/pages/fleet/FleetPages.tsx#L177) |
-| `FleetPages.157438af` | 写死 | 邮箱 | 文字 | [FleetPages.tsx:179](../../apps/web/src/pages/fleet/FleetPages.tsx#L179) |
-| `FleetPages.391e8424` | 写死 | 语言 | 文字 | [FleetPages.tsx:180](../../apps/web/src/pages/fleet/FleetPages.tsx#L180) |
-| `FleetPages.c2fd2e39` | 写死 | 驾照到期 | 文字 | [FleetPages.tsx:181](../../apps/web/src/pages/fleet/FleetPages.tsx#L181) |
-| `FleetPages.91166087` | 写死 | 操作 | 文字 | [FleetPages.tsx:187](../../apps/web/src/pages/fleet/FleetPages.tsx#L187)、407 行 |
-| `FleetPages.4473eabe` | 写死 | 修改 | 按钮 | [FleetPages.tsx:192](../../apps/web/src/pages/fleet/FleetPages.tsx#L192)、412 行 |
-| `FleetPages.54c7e400` | 写死 | 派车时只能选在职、驾照在用车日有效、会说客人要求的语言的司机。司机不需要账号：派车后系统给他生成一个专用链接。 | 正文 | [FleetPages.tsx:218](../../apps/web/src/pages/fleet/FleetPages.tsx#L218) |
-| `FleetPages.6545bb48` | 写死 | 全部 | 名称 | [FleetPages.tsx:220](../../apps/web/src/pages/fleet/FleetPages.tsx#L220)、440 行 |
-| `FleetPages.c754b340` | 写死 | 在职 | 名称 | [FleetPages.tsx:220](../../apps/web/src/pages/fleet/FleetPages.tsx#L220) |
-| `FleetPages.49bf47c7` | 写死 | 点右上角「新增司机」登记第一位司机。 | 说明 | [FleetPages.tsx:229](../../apps/web/src/pages/fleet/FleetPages.tsx#L229) |
-| `FleetPages.eb4bb359` | 写死 | 管理员或调度登记司机后会显示在这里。 | 说明 | [FleetPages.tsx:229](../../apps/web/src/pages/fleet/FleetPages.tsx#L229) |
-| `FleetPages.f8ebe6a9` | 写死 | 还没有司机 | 标题 | [FleetPages.tsx:229](../../apps/web/src/pages/fleet/FleetPages.tsx#L229) |
-| `FleetPages.bdb82d7b` | 写死 | 已保存 {name} | 提示 | [FleetPages.tsx:238](../../apps/web/src/pages/fleet/FleetPages.tsx#L238) |
-| `FleetPages.cd58dd6b` | 写死 | 请填写车牌 | 文字 | [FleetPages.tsx:292](../../apps/web/src/pages/fleet/FleetPages.tsx#L292) |
-| `FleetPages.606df3de` | 写死 | 请选择车型组 | 文字 | [FleetPages.tsx:293](../../apps/web/src/pages/fleet/FleetPages.tsx#L293) |
-| `FleetPages.b4de4544` | 写死 | 请填写品牌车型 | 文字 | [FleetPages.tsx:294](../../apps/web/src/pages/fleet/FleetPages.tsx#L294) |
-| `FleetPages.031ff78d` | 写死 | 座位数写整数 | 文字 | [FleetPages.tsx:295](../../apps/web/src/pages/fleet/FleetPages.tsx#L295) |
-| `FleetPages.71e8809f` | 写死 | 里程写整数公里 | 文字 | [FleetPages.tsx:296](../../apps/web/src/pages/fleet/FleetPages.tsx#L296) |
-| `FleetPages.93adaadc` | 写死 | 请填写保险到期日 | 文字 | [FleetPages.tsx:297](../../apps/web/src/pages/fleet/FleetPages.tsx#L297) |
-| `FleetPages.9edef4ba` | 写死 | 请填写车检到期日 | 文字 | [FleetPages.tsx:298](../../apps/web/src/pages/fleet/FleetPages.tsx#L298) |
-| `FleetPages.e8a31e2e` | 写死 | 非营业牌照的车不能设为「可用」（不能收费载客） | 文字 | [FleetPages.tsx:299](../../apps/web/src/pages/fleet/FleetPages.tsx#L299) |
-| `FleetPages.a747af13` | 写死 | 已经登记过这个车牌 | 文字 | [FleetPages.tsx:322](../../apps/web/src/pages/fleet/FleetPages.tsx#L322) |
-| `FleetPages.faf07107` | 写死 | 这辆车的资料刚被别人改过，请关掉后刷新再改。 | 文字 | [FleetPages.tsx:323](../../apps/web/src/pages/fleet/FleetPages.tsx#L323) |
-| `FleetPages.3e9bfe89` | 写死 | 新增车辆 | 标题 | [FleetPages.tsx:331](../../apps/web/src/pages/fleet/FleetPages.tsx#L331)、434 行 |
-| `FleetPages.d3e9488a` | 写死 | 修改车辆：{plate} | 标题 | [FleetPages.tsx:331](../../apps/web/src/pages/fleet/FleetPages.tsx#L331) |
-| `FleetPages.2c83f377` | 写死 | 车牌 | 名称 | [FleetPages.tsx:345](../../apps/web/src/pages/fleet/FleetPages.tsx#L345)、395 行 |
-| `FleetPages.562ce15a` | 写死 | 请选择 | 名称 | [FleetPages.tsx:346](../../apps/web/src/pages/fleet/FleetPages.tsx#L346) |
-| `FleetPages.664fb876` | 写死 | 车型组 | 名称 | [FleetPages.tsx:346](../../apps/web/src/pages/fleet/FleetPages.tsx#L346)、396 行 |
-| `FleetPages.a8041c51` | 写死 | 如：丰田埃尔法 | 输入框占位 | [FleetPages.tsx:348](../../apps/web/src/pages/fleet/FleetPages.tsx#L348) |
-| `FleetPages.e9375824` | 写死 | 品牌车型 | 名称 | [FleetPages.tsx:348](../../apps/web/src/pages/fleet/FleetPages.tsx#L348) |
-| `FleetPages.04c829aa` | 写死 | 颜色（选填） | 名称 | [FleetPages.tsx:349](../../apps/web/src/pages/fleet/FleetPages.tsx#L349) |
-| `FleetPages.f526aecc` | 写死 | 座位数（含司机） | 名称 | [FleetPages.tsx:350](../../apps/web/src/pages/fleet/FleetPages.tsx#L350) |
-| `FleetPages.a2a1d802` | 写死 | 累计里程（公里） | 名称 | [FleetPages.tsx:351](../../apps/web/src/pages/fleet/FleetPages.tsx#L351) |
-| `FleetPages.be492c79` | 写死 | 小于 5 万公里自动算新车 | 说明 | [FleetPages.tsx:351](../../apps/web/src/pages/fleet/FleetPages.tsx#L351) |
-| `FleetPages.51f93d1d` | 写死 | 牌照 | 名称 | [FleetPages.tsx:352](../../apps/web/src/pages/fleet/FleetPages.tsx#L352)、399 行 |
-| `FleetPages.5f88cc88` | 写死 | 保险到期日 | 名称 | [FleetPages.tsx:353](../../apps/web/src/pages/fleet/FleetPages.tsx#L353) |
-| `FleetPages.3aef2a53` | 写死 | 车检到期日 | 名称 | [FleetPages.tsx:354](../../apps/web/src/pages/fleet/FleetPages.tsx#L354) |
-| `FleetPages.55610ee6` | 写死 | 车辆 · NOZOMI {name} | 浏览器标题 | [FleetPages.tsx:364](../../apps/web/src/pages/fleet/FleetPages.tsx#L364) |
-| `FleetPages.6d0306b3` | 写死 | 车辆 | 名称 | [FleetPages.tsx:378](../../apps/web/src/pages/fleet/FleetPages.tsx#L378)、379、426、428、443 行 |
-| `FleetPages.15a6535b` | 写死 | 已停用 {plate} | 提示 | [FleetPages.tsx:387](../../apps/web/src/pages/fleet/FleetPages.tsx#L387) |
-| `FleetPages.ada5e32e` | 写死 | 新车 | 正文 | [FleetPages.tsx:395](../../apps/web/src/pages/fleet/FleetPages.tsx#L395) |
-| `FleetPages.ab61b2c3` | 写死 | 车型 | 文字 | [FleetPages.tsx:397](../../apps/web/src/pages/fleet/FleetPages.tsx#L397) |
-| `FleetPages.5d5bc13c` | 写死 | 座位 | 文字 | [FleetPages.tsx:398](../../apps/web/src/pages/fleet/FleetPages.tsx#L398) |
-| `FleetPages.afdff01a` | 写死 | 保险到期 | 文字 | [FleetPages.tsx:400](../../apps/web/src/pages/fleet/FleetPages.tsx#L400) |
-| `FleetPages.2dbfc8fc` | 写死 | 车检到期 | 文字 | [FleetPages.tsx:401](../../apps/web/src/pages/fleet/FleetPages.tsx#L401) |
-| `FleetPages.8ca0e9e0` | 写死 | 派车时只能选可用、营业牌照、保险和车检在用车日有效、车型组不低于订单的车辆。 | 正文 | [FleetPages.tsx:438](../../apps/web/src/pages/fleet/FleetPages.tsx#L438) |
-| `FleetPages.13f0b78d` | 写死 | 管理员或调度登记车辆后会显示在这里。 | 说明 | [FleetPages.tsx:449](../../apps/web/src/pages/fleet/FleetPages.tsx#L449) |
-| `FleetPages.1e985a1f` | 写死 | 还没有车辆 | 标题 | [FleetPages.tsx:449](../../apps/web/src/pages/fleet/FleetPages.tsx#L449) |
-| `FleetPages.f617c93f` | 写死 | 点右上角「新增车辆」登记第一辆车。 | 说明 | [FleetPages.tsx:449](../../apps/web/src/pages/fleet/FleetPages.tsx#L449) |
-| `FleetPages.2c4587f8` | 写死 | 已保存 {plate} | 提示 | [FleetPages.tsx:459](../../apps/web/src/pages/fleet/FleetPages.tsx#L459) |
+| `FleetPages.1cc67be4` | 写死 | 车队 | 文字 | [FleetPages.tsx:33](../../apps/web/src/pages/fleet/FleetPages.tsx#L33) |
+| `FleetPages.1a5b7836` | 写死 | 中文 | 文字 | [FleetPages.tsx:34](../../apps/web/src/pages/fleet/FleetPages.tsx#L34) |
+| `FleetPages.13b44268` | 写死 | 30 天内到期 | 名称 | [FleetPages.tsx:40](../../apps/web/src/pages/fleet/FleetPages.tsx#L40) |
+| `FleetPages.a763e906` | 写死 | 已过期 | 名称 | [FleetPages.tsx:41](../../apps/web/src/pages/fleet/FleetPages.tsx#L41) |
+| `FleetPages.60efe36c` | 写死 | 格式不对 | 文字 | [FleetPages.tsx:63](../../apps/web/src/pages/fleet/FleetPages.tsx#L63) |
+| `FleetPages.3f8b8a31` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [FleetPages.tsx:69](../../apps/web/src/pages/fleet/FleetPages.tsx#L69) |
+| `FleetPages.cd92d564` | 写死 | 你没有权限查看这里 | 文字 | [FleetPages.tsx:69](../../apps/web/src/pages/fleet/FleetPages.tsx#L69) |
+| `FleetPages.fd0c28af` | 写死 | 请填写姓名 | 文字 | [FleetPages.tsx:104](../../apps/web/src/pages/fleet/FleetPages.tsx#L104) |
+| `FleetPages.9eac9be2` | 写死 | 请填写电话 | 文字 | [FleetPages.tsx:105](../../apps/web/src/pages/fleet/FleetPages.tsx#L105) |
+| `FleetPages.f3d62a3d` | 写死 | 至少选一种语言 | 文字 | [FleetPages.tsx:106](../../apps/web/src/pages/fleet/FleetPages.tsx#L106) |
+| `FleetPages.dfb516ba` | 写死 | 请填写驾照到期日 | 文字 | [FleetPages.tsx:107](../../apps/web/src/pages/fleet/FleetPages.tsx#L107) |
+| `FleetPages.d4c8b266` | 写死 | 驾龄写整数年 | 文字 | [FleetPages.tsx:108](../../apps/web/src/pages/fleet/FleetPages.tsx#L108) |
+| `FleetPages.3f6f5340` | 写死 | 已经有一位司机登记了这个电话 | 文字 | [FleetPages.tsx:120](../../apps/web/src/pages/fleet/FleetPages.tsx#L120) |
+| `FleetPages.9e0fe476` | 写死 | 这位司机的资料刚被别人改过，请关掉后刷新再改。 | 文字 | [FleetPages.tsx:121](../../apps/web/src/pages/fleet/FleetPages.tsx#L121) |
+| `FleetPages.e7b39079` | 写死 | 保存 | 文字 | [FleetPages.tsx:122](../../apps/web/src/pages/fleet/FleetPages.tsx#L122)、136、337、351 行 |
+| `FleetPages.39cb9fdf` | 写死 | 新增司机 | 文字 | [FleetPages.tsx:129](../../apps/web/src/pages/fleet/FleetPages.tsx#L129)、224 行 |
+| `FleetPages.d8421408` | 写死 | 修改司机：{name} | 文字 | [FleetPages.tsx:129](../../apps/web/src/pages/fleet/FleetPages.tsx#L129) |
+| `FleetPages.eb0b8150` | 写死 | 取消 | 文字 | [FleetPages.tsx:133](../../apps/web/src/pages/fleet/FleetPages.tsx#L133)、348 行 |
+| `FleetPages.c521532d` | 写死 | 保存中… | 文字 | [FleetPages.tsx:135](../../apps/web/src/pages/fleet/FleetPages.tsx#L135)、350 行 |
+| `FleetPages.880a754d` | 写死 | 姓名 | 文字 | [FleetPages.tsx:143](../../apps/web/src/pages/fleet/FleetPages.tsx#L143)、188 行 |
+| `FleetPages.5f09ef52` | 写死 | 手机 | 文字 | [FleetPages.tsx:144](../../apps/web/src/pages/fleet/FleetPages.tsx#L144)、189 行 |
+| `FleetPages.bc7bbee8` | 写死 | 写国际格式，带国家码，如 +81 90-1234-5678（客人来自不同国家） | 文字 | [FleetPages.tsx:144](../../apps/web/src/pages/fleet/FleetPages.tsx#L144) |
+| `FleetPages.6f14a491` | 写死 | 自动发送司机链接用。链接能看到客人信息，请填司机本人的邮箱；改了地址，之前发出去的邮件链接会作废 | 文字 | [FleetPages.tsx:145](../../apps/web/src/pages/fleet/FleetPages.tsx#L145) |
+| `FleetPages.d83a5c24` | 写死 | 邮箱（选填） | 文字 | [FleetPages.tsx:145](../../apps/web/src/pages/fleet/FleetPages.tsx#L145) |
+| `FleetPages.7071389a` | 写死 | 会说的语言 | 文字 | [FleetPages.tsx:146](../../apps/web/src/pages/fleet/FleetPages.tsx#L146) |
+| `FleetPages.25eb997b` | 写死 | 驾照到期日 | 文字 | [FleetPages.tsx:147](../../apps/web/src/pages/fleet/FleetPages.tsx#L147) |
+| `FleetPages.e4f3d1f9` | 写死 | 到期后不能被派单；到期前 30 天会提示 | 文字 | [FleetPages.tsx:147](../../apps/web/src/pages/fleet/FleetPages.tsx#L147) |
+| `FleetPages.15803a9d` | 写死 | 驾龄（年，选填） | 文字 | [FleetPages.tsx:148](../../apps/web/src/pages/fleet/FleetPages.tsx#L148) |
+| `FleetPages.4ec45110` | 写死 | 金牌司机 | 文字 | [FleetPages.tsx:149](../../apps/web/src/pages/fleet/FleetPages.tsx#L149) |
+| `FleetPages.ca2a6a3f` | 写死 | 是金牌司机（驾龄 10 年以上、从业 5 年以上、连续 3 年无主动责任事故） | 文字 | [FleetPages.tsx:149](../../apps/web/src/pages/fleet/FleetPages.tsx#L149) |
+| `FleetPages.8ff40f3e` | 写死 | 状态 | 文字 | [FleetPages.tsx:150](../../apps/web/src/pages/fleet/FleetPages.tsx#L150)、193、231、368、417、455 行 |
+| `FleetPages.1455bb0b` | 写死 | 司机 · NOZOMI {name} | 文字 | [FleetPages.tsx:160](../../apps/web/src/pages/fleet/FleetPages.tsx#L160) |
+| `FleetPages.3b4f56f4` | 写死 | 司机 | 文字 | [FleetPages.tsx:171](../../apps/web/src/pages/fleet/FleetPages.tsx#L171)、172、217、219、234 行 |
+| `FleetPages.b371773e` | 写死 | 已停用 {name} | 文字 | [FleetPages.tsx:180](../../apps/web/src/pages/fleet/FleetPages.tsx#L180) |
+| `FleetPages.79a03c0c` | 写死 | 停用 | 文字 | [FleetPages.tsx:183](../../apps/web/src/pages/fleet/FleetPages.tsx#L183)、206、231、405、430 行 |
+| `FleetPages.c59c43f9` | 写死 | 金牌 | 文字 | [FleetPages.tsx:188](../../apps/web/src/pages/fleet/FleetPages.tsx#L188) |
+| `FleetPages.157438af` | 写死 | 邮箱 | 文字 | [FleetPages.tsx:190](../../apps/web/src/pages/fleet/FleetPages.tsx#L190) |
+| `FleetPages.391e8424` | 写死 | 语言 | 文字 | [FleetPages.tsx:191](../../apps/web/src/pages/fleet/FleetPages.tsx#L191) |
+| `FleetPages.c2fd2e39` | 写死 | 驾照到期 | 文字 | [FleetPages.tsx:192](../../apps/web/src/pages/fleet/FleetPages.tsx#L192) |
+| `FleetPages.91166087` | 写死 | 操作 | 文字 | [FleetPages.tsx:198](../../apps/web/src/pages/fleet/FleetPages.tsx#L198)、422 行 |
+| `FleetPages.4473eabe` | 写死 | 修改 | 文字 | [FleetPages.tsx:202](../../apps/web/src/pages/fleet/FleetPages.tsx#L202)、426 行 |
+| `FleetPages.54c7e400` | 写死 | 派车时只能选在职、驾照在用车日有效、会说客人要求的语言的司机。司机不需要账号：派车后系统给他生成一个专用链接。 | 文字 | [FleetPages.tsx:229](../../apps/web/src/pages/fleet/FleetPages.tsx#L229) |
+| `FleetPages.6545bb48` | 写死 | 全部 | 文字 | [FleetPages.tsx:231](../../apps/web/src/pages/fleet/FleetPages.tsx#L231)、455 行 |
+| `FleetPages.c754b340` | 写死 | 在职 | 文字 | [FleetPages.tsx:231](../../apps/web/src/pages/fleet/FleetPages.tsx#L231) |
+| `FleetPages.49bf47c7` | 写死 | 点右上角「新增司机」登记第一位司机。 | 文字 | [FleetPages.tsx:240](../../apps/web/src/pages/fleet/FleetPages.tsx#L240) |
+| `FleetPages.eb4bb359` | 写死 | 管理员或调度登记司机后会显示在这里。 | 文字 | [FleetPages.tsx:240](../../apps/web/src/pages/fleet/FleetPages.tsx#L240) |
+| `FleetPages.f8ebe6a9` | 写死 | 还没有司机 | 文字 | [FleetPages.tsx:240](../../apps/web/src/pages/fleet/FleetPages.tsx#L240) |
+| `FleetPages.bdb82d7b` | 写死 | 已保存 {name} | 文字 | [FleetPages.tsx:249](../../apps/web/src/pages/fleet/FleetPages.tsx#L249) |
+| `FleetPages.cd58dd6b` | 写死 | 请填写车牌 | 文字 | [FleetPages.tsx:305](../../apps/web/src/pages/fleet/FleetPages.tsx#L305) |
+| `FleetPages.606df3de` | 写死 | 请选择车型组 | 文字 | [FleetPages.tsx:306](../../apps/web/src/pages/fleet/FleetPages.tsx#L306) |
+| `FleetPages.b4de4544` | 写死 | 请填写品牌车型 | 文字 | [FleetPages.tsx:307](../../apps/web/src/pages/fleet/FleetPages.tsx#L307) |
+| `FleetPages.031ff78d` | 写死 | 座位数写整数 | 文字 | [FleetPages.tsx:308](../../apps/web/src/pages/fleet/FleetPages.tsx#L308) |
+| `FleetPages.71e8809f` | 写死 | 里程写整数公里 | 文字 | [FleetPages.tsx:309](../../apps/web/src/pages/fleet/FleetPages.tsx#L309) |
+| `FleetPages.93adaadc` | 写死 | 请填写保险到期日 | 文字 | [FleetPages.tsx:310](../../apps/web/src/pages/fleet/FleetPages.tsx#L310) |
+| `FleetPages.9edef4ba` | 写死 | 请填写车检到期日 | 文字 | [FleetPages.tsx:311](../../apps/web/src/pages/fleet/FleetPages.tsx#L311) |
+| `FleetPages.e8a31e2e` | 写死 | 非营业牌照的车不能设为「可用」（不能收费载客） | 文字 | [FleetPages.tsx:312](../../apps/web/src/pages/fleet/FleetPages.tsx#L312) |
+| `FleetPages.a747af13` | 写死 | 已经登记过这个车牌 | 文字 | [FleetPages.tsx:335](../../apps/web/src/pages/fleet/FleetPages.tsx#L335) |
+| `FleetPages.faf07107` | 写死 | 这辆车的资料刚被别人改过，请关掉后刷新再改。 | 文字 | [FleetPages.tsx:336](../../apps/web/src/pages/fleet/FleetPages.tsx#L336) |
+| `FleetPages.3e9bfe89` | 写死 | 新增车辆 | 文字 | [FleetPages.tsx:344](../../apps/web/src/pages/fleet/FleetPages.tsx#L344)、448 行 |
+| `FleetPages.d3e9488a` | 写死 | 修改车辆：{plate} | 文字 | [FleetPages.tsx:344](../../apps/web/src/pages/fleet/FleetPages.tsx#L344) |
+| `FleetPages.2c83f377` | 写死 | 车牌 | 文字 | [FleetPages.tsx:358](../../apps/web/src/pages/fleet/FleetPages.tsx#L358)、410 行 |
+| `FleetPages.562ce15a` | 写死 | 请选择 | 文字 | [FleetPages.tsx:359](../../apps/web/src/pages/fleet/FleetPages.tsx#L359) |
+| `FleetPages.664fb876` | 写死 | 车型组 | 文字 | [FleetPages.tsx:359](../../apps/web/src/pages/fleet/FleetPages.tsx#L359)、411 行 |
+| `FleetPages.a8041c51` | 写死 | 如：丰田埃尔法 | 文字 | [FleetPages.tsx:361](../../apps/web/src/pages/fleet/FleetPages.tsx#L361) |
+| `FleetPages.e9375824` | 写死 | 品牌车型 | 文字 | [FleetPages.tsx:361](../../apps/web/src/pages/fleet/FleetPages.tsx#L361) |
+| `FleetPages.04c829aa` | 写死 | 颜色（选填） | 文字 | [FleetPages.tsx:362](../../apps/web/src/pages/fleet/FleetPages.tsx#L362) |
+| `FleetPages.f526aecc` | 写死 | 座位数（含司机） | 文字 | [FleetPages.tsx:363](../../apps/web/src/pages/fleet/FleetPages.tsx#L363) |
+| `FleetPages.a2a1d802` | 写死 | 累计里程（公里） | 文字 | [FleetPages.tsx:364](../../apps/web/src/pages/fleet/FleetPages.tsx#L364) |
+| `FleetPages.be492c79` | 写死 | 小于 5 万公里自动算新车 | 文字 | [FleetPages.tsx:364](../../apps/web/src/pages/fleet/FleetPages.tsx#L364) |
+| `FleetPages.51f93d1d` | 写死 | 牌照 | 文字 | [FleetPages.tsx:365](../../apps/web/src/pages/fleet/FleetPages.tsx#L365)、414 行 |
+| `FleetPages.5f88cc88` | 写死 | 保险到期日 | 文字 | [FleetPages.tsx:366](../../apps/web/src/pages/fleet/FleetPages.tsx#L366) |
+| `FleetPages.3aef2a53` | 写死 | 车检到期日 | 文字 | [FleetPages.tsx:367](../../apps/web/src/pages/fleet/FleetPages.tsx#L367) |
+| `FleetPages.55610ee6` | 写死 | 车辆 · NOZOMI {name} | 文字 | [FleetPages.tsx:379](../../apps/web/src/pages/fleet/FleetPages.tsx#L379) |
+| `FleetPages.6d0306b3` | 写死 | 车辆 | 文字 | [FleetPages.tsx:393](../../apps/web/src/pages/fleet/FleetPages.tsx#L393)、394、441、443、458 行 |
+| `FleetPages.15a6535b` | 写死 | 已停用 {plate} | 文字 | [FleetPages.tsx:402](../../apps/web/src/pages/fleet/FleetPages.tsx#L402) |
+| `FleetPages.ada5e32e` | 写死 | 新车 | 文字 | [FleetPages.tsx:410](../../apps/web/src/pages/fleet/FleetPages.tsx#L410) |
+| `FleetPages.ab61b2c3` | 写死 | 车型 | 文字 | [FleetPages.tsx:412](../../apps/web/src/pages/fleet/FleetPages.tsx#L412) |
+| `FleetPages.5d5bc13c` | 写死 | 座位 | 文字 | [FleetPages.tsx:413](../../apps/web/src/pages/fleet/FleetPages.tsx#L413) |
+| `FleetPages.afdff01a` | 写死 | 保险到期 | 文字 | [FleetPages.tsx:415](../../apps/web/src/pages/fleet/FleetPages.tsx#L415) |
+| `FleetPages.2dbfc8fc` | 写死 | 车检到期 | 文字 | [FleetPages.tsx:416](../../apps/web/src/pages/fleet/FleetPages.tsx#L416) |
+| `FleetPages.8ca0e9e0` | 写死 | 派车时只能选可用、营业牌照、保险和车检在用车日有效、车型组不低于订单的车辆。 | 文字 | [FleetPages.tsx:453](../../apps/web/src/pages/fleet/FleetPages.tsx#L453) |
+| `FleetPages.13f0b78d` | 写死 | 管理员或调度登记车辆后会显示在这里。 | 文字 | [FleetPages.tsx:464](../../apps/web/src/pages/fleet/FleetPages.tsx#L464) |
+| `FleetPages.1e985a1f` | 写死 | 还没有车辆 | 文字 | [FleetPages.tsx:464](../../apps/web/src/pages/fleet/FleetPages.tsx#L464) |
+| `FleetPages.f617c93f` | 写死 | 点右上角「新增车辆」登记第一辆车。 | 文字 | [FleetPages.tsx:464](../../apps/web/src/pages/fleet/FleetPages.tsx#L464) |
+| `FleetPages.2c4587f8` | 写死 | 已保存 {plate} | 文字 | [FleetPages.tsx:474](../../apps/web/src/pages/fleet/FleetPages.tsx#L474) |
 
 ## Webhook 设置（运营后台的推送记录也在这里）
 
