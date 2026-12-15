@@ -9,7 +9,10 @@ import { userEvent } from "@testing-library/user-event";
 import { Outlet, Route } from "react-router";
 import { CONSOLE_LANG_STORAGE_KEY } from "../lib/console-lang-store.ts";
 import { TenantLangRoot } from "../lib/console-lang-context.tsx";
-import { renderAt, resetBrowser } from "../testing/harness.tsx";
+import type { ReactNode } from "react";
+import { PortalSession } from "../auth/PortalSession.tsx";
+import { apiError, json, renderAt, resetBrowser, signIn, stubApiWith } from "../testing/harness.tsx";
+import { HomePage } from "./HomePage.tsx";
 import { LoginPage } from "./LoginPage.tsx";
 import { SetPasswordPage } from "./SetPasswordPage.tsx";
 
@@ -84,4 +87,41 @@ test("选了 English：邀请链接、重置链接失效时的页面也没有汉
     assert.doesNotMatch(visibleAndSpokenText(), HAN, path);
     unmount();
   }
+});
+
+/* ───────────── 后台外壳和首页（M13-01、M13-03） ───────────── */
+
+const stamps = { created_at: "2026-01-01T00:00:00.000Z", updated_at: "2026-01-01T00:00:00.000Z" };
+
+function tenantShell(page: ReactNode) {
+  return (
+    <Route
+      element={
+        <TenantLangRoot>
+          <PortalSession portal="tenant">
+            <Outlet />
+          </PortalSession>
+        </TenantLangRoot>
+      }
+    >
+      <Route path="/" element={page} />
+    </Route>
+  );
+}
+
+test("选了 English：首页（接口都失败时）、侧边栏菜单、顶栏一个汉字都没有；供应商自己的名称原样显示", async () => {
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  signIn("tenant");
+  stubApiWith(({ method, url }) => {
+    if (method === "GET" && url.pathname === "/tenant/v1/auth/me") {
+      return json(200, { user: { id: "u1", email: "admin@supplier.example", name: "Taro Admin", role: "admin", status: "active", ...stamps }, tenant: { id: "t1", name: "Acme Cars", status: "suspended", suspension_reasons: ["document_expired"], observation_reasons: [], ...stamps }, permissions: [] });
+    }
+    return apiError(500, "INTERNAL", "服务器出错");
+  });
+  renderAt("/", tenantShell(<HomePage />));
+  assert.ok(await screen.findByRole("heading", { level: 1, name: "Home" }));
+  await screen.findByText("Acme Cars");
+  await waitFor(() => assert.ok(screen.getAllByText("Counts could not be loaded").length > 0));
+  assert.ok(screen.getByText(/Suspended\./));
+  assert.doesNotMatch(visibleAndSpokenText(), HAN);
 });

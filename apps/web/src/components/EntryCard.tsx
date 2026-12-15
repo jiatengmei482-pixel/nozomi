@@ -3,6 +3,8 @@
  * 标题是链接，可点区域铺满整张卡片；提醒行是另一个链接，盖在上面单独可点。
  * 第一个数量是大数字、说明在数字下面；其余数量用小字排在卡片最底下，提醒在它上面（M12-13 跟进）。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { useId } from "react";
 import { Link } from "react-router";
 import { formatCount } from "../lib/master-display.ts";
@@ -32,6 +34,7 @@ export interface EntryCardProps {
 }
 
 export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCardProps) {
+  const lang = useConsoleLang();
   const countsId = useId();
   const minorId = useId();
   const minorCounts = counts.status === "ready" ? counts.counts.slice(1) : [];
@@ -59,7 +62,7 @@ export function EntryCard({ title, icon, to, counts, reminders = [] }: EntryCard
         {counts.status === "failed" && (
           <span className="entry-card__missing">
             <span aria-hidden="true">—</span>
-            <span className="visually-hidden">数量没有加载出来</span>
+            <span className="visually-hidden">{zhEn(lang, "数量没有加载出来", "Counts could not be loaded")}</span>
           </span>
         )}
         {counts.status === "text" && <span className="entry-card__text">{counts.text}</span>}

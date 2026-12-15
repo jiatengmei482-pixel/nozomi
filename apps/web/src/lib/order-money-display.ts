@@ -1,6 +1,7 @@
 /**
  * 取消、改单、事后加收、取消政策在页面上的说法（M3-03，ADR 0029）。
  */
+import type { ConsoleLang } from "./console-lang.ts";
 import {
   EXTRA_CHARGE_TYPE_NAMES,
   type ExtraChargeStatus,
@@ -133,9 +134,24 @@ export const ORDER_TODO_NAMES: Readonly<Record<OrderTodo["kind"], string>> = {
   rescue_started: "订单进入救援改派",
 };
 
+/** 英文（供应商后台选 English 时，M13-03） */
+export const ORDER_TODO_NAMES_EN: Readonly<Record<OrderTodo["kind"], string>> = {
+  change_request: "The customer asked for a change; your decision is needed",
+  contact_changed: "The customer changed their contact details (already in effect)",
+  change_applied: "The change is in effect",
+  change_expired: "The change was not accepted (timed out or declined by the platform)",
+  order_cancelled: "The order was cancelled",
+  rescue_started: "The order was moved to rescue reassignment",
+};
+
 /** 这条待办里司机那边要怎么办；不用管司机时返回 null。 */
-export function orderTodoDriverText(todo: Pick<OrderTodo, "needs_driver_adjustment" | "driver_name" | "driver_notice">): string | null {
+export function orderTodoDriverText(todo: Pick<OrderTodo, "needs_driver_adjustment" | "driver_name" | "driver_notice">, lang: ConsoleLang = "zh"): string | null {
   if (!todo.needs_driver_adjustment || todo.driver_name === null) return null;
+  if (lang === "en") {
+    if (todo.driver_notice === "no_email") return `Driver needs updating: ${todo.driver_name} has no email, so the system cannot notify them. Contact them right away.`;
+    if (todo.driver_notice === "manual") return `Driver needs updating: you chose to send notices manually, so no email went to ${todo.driver_name}. Contact them right away.`;
+    return `Driver needs updating: the system has emailed ${todo.driver_name}. Make sure they have seen it.`;
+  }
   if (todo.driver_notice === "no_email") return `需调整司机：${todo.driver_name} 没有邮箱，系统通知不到，请马上联系他。`;
   if (todo.driver_notice === "manual") return `需调整司机：你们设置了手动发送，系统没有给 ${todo.driver_name} 发邮件，请马上联系他。`;
   return `需调整司机：系统已发邮件给 ${todo.driver_name}，请确认他已经知道。`;

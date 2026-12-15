@@ -193,7 +193,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 正文 | [EntryCard.tsx:62](../../apps/web/src/components/EntryCard.tsx#L62) |
+| `EntryCard.2ecd72dd` | 写死 | 数量没有加载出来 | 文字 | [EntryCard.tsx:65](../../apps/web/src/components/EntryCard.tsx#L65) |
 
 ## 整个页面出错（ErrorBoundary.tsx）
 
@@ -357,18 +357,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `StatusBadge.57f30f43` | 写死 | 申请中 | 名称 | [StatusBadge.tsx:18](../../apps/web/src/components/StatusBadge.tsx#L18) |
-| `StatusBadge.f9f52900` | 写死 | 审核中 | 名称 | [StatusBadge.tsx:19](../../apps/web/src/components/StatusBadge.tsx#L19) |
-| `StatusBadge.3bd96d52` | 写死 | 已签约 | 名称 | [StatusBadge.tsx:20](../../apps/web/src/components/StatusBadge.tsx#L20) |
-| `StatusBadge.d86cab9f` | 写死 | 试运营 | 名称 | [StatusBadge.tsx:21](../../apps/web/src/components/StatusBadge.tsx#L21) |
-| `StatusBadge.7541b915` | 写死 | 正常 | 名称 | [StatusBadge.tsx:22](../../apps/web/src/components/StatusBadge.tsx#L22) |
-| `StatusBadge.9fcd1b76` | 写死 | 已暂停 | 名称 | [StatusBadge.tsx:23](../../apps/web/src/components/StatusBadge.tsx#L23) |
-| `StatusBadge.e86d1303` | 写死 | 已清退 | 名称 | [StatusBadge.tsx:24](../../apps/web/src/components/StatusBadge.tsx#L24) |
-| `StatusBadge.5a3411df` | 写死 | 测试 | 名称 | [StatusBadge.tsx:28](../../apps/web/src/components/StatusBadge.tsx#L28) |
-| `StatusBadge.9258cebe` | 写死 | 待派车 | 名称 | [StatusBadge.tsx:42](../../apps/web/src/components/StatusBadge.tsx#L42) |
-| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:68](../../apps/web/src/components/StatusBadge.tsx#L68) |
-| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:69](../../apps/web/src/components/StatusBadge.tsx#L69) |
-| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:70](../../apps/web/src/components/StatusBadge.tsx#L70) |
+| `StatusBadge.57f30f43` | 写死 | 申请中 | 名称 | [StatusBadge.tsx:20](../../apps/web/src/components/StatusBadge.tsx#L20) |
+| `StatusBadge.f9f52900` | 写死 | 审核中 | 名称 | [StatusBadge.tsx:21](../../apps/web/src/components/StatusBadge.tsx#L21) |
+| `StatusBadge.3bd96d52` | 写死 | 已签约 | 名称 | [StatusBadge.tsx:22](../../apps/web/src/components/StatusBadge.tsx#L22) |
+| `StatusBadge.d86cab9f` | 写死 | 试运营 | 名称 | [StatusBadge.tsx:23](../../apps/web/src/components/StatusBadge.tsx#L23) |
+| `StatusBadge.7541b915` | 写死 | 正常 | 名称 | [StatusBadge.tsx:24](../../apps/web/src/components/StatusBadge.tsx#L24) |
+| `StatusBadge.9fcd1b76` | 写死 | 已暂停 | 名称 | [StatusBadge.tsx:25](../../apps/web/src/components/StatusBadge.tsx#L25) |
+| `StatusBadge.e86d1303` | 写死 | 已清退 | 名称 | [StatusBadge.tsx:26](../../apps/web/src/components/StatusBadge.tsx#L26) |
+| `StatusBadge.5a3411df` | 写死 | 测试 | 名称 | [StatusBadge.tsx:36](../../apps/web/src/components/StatusBadge.tsx#L36) |
+| `StatusBadge.9258cebe` | 写死 | 待派车 | 名称 | [StatusBadge.tsx:50](../../apps/web/src/components/StatusBadge.tsx#L50) |
+| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:76](../../apps/web/src/components/StatusBadge.tsx#L76) |
+| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:77](../../apps/web/src/components/StatusBadge.tsx#L77) |
+| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:78](../../apps/web/src/components/StatusBadge.tsx#L78) |
 
 ## 步骤导航（StepNav.tsx）
 
@@ -1071,7 +1071,7 @@
 
 ## 供应商后台的界面语言（console-lang.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/console-lang.ts`
 
