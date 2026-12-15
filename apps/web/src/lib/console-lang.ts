@@ -1,0 +1,22 @@
+/**
+ * 供应商后台的界面语言（M13-01，ADR 0120）：中文、英文两种。纯函数，不碰 DOM。
+ * 默认中文；供应商在顶栏选了英文就记在浏览器里（`console-lang-store.ts`），下次打开还是英文。
+ * 不按浏览器语言自动切换（业主 2026-12-15 只要英文；日本供应商的浏览器多是日文，自动切到英文反而看不懂）。
+ */
+export const CONSOLE_LANGS = ["zh", "en"] as const;
+export type ConsoleLang = (typeof CONSOLE_LANGS)[number];
+
+/** `<html lang>` 的值 */
+export const CONSOLE_HTML_LANG: Readonly<Record<ConsoleLang, string>> = { zh: "zh-Hans", en: "en" };
+
+/** 语言切换里每种语言的名称：用它自己的文字写，看不懂当前语言的人也认得出 */
+export const CONSOLE_LANG_NAMES: Readonly<Record<ConsoleLang, string>> = { zh: "中文", en: "English" };
+
+export function isConsoleLang(value: unknown): value is ConsoleLang {
+  return CONSOLE_LANGS.includes(value as ConsoleLang);
+}
+
+/** 存着的值 → 界面语言：没存、存了别的值都是中文 */
+export function pickConsoleLang(stored: unknown): ConsoleLang {
+  return isConsoleLang(stored) ? stored : "zh";
+}

@@ -13,7 +13,15 @@ const ZH = {
 
 export type ShellTextKey = keyof typeof ZH;
 
-export const SHELL_TEXTS: Readonly<Record<ShellLang, Partial<Record<ShellTextKey, string>>>> = { zh: ZH, ja: {}, en: {} };
+/** 英文：供应商后台选了英文时用（M13-01） */
+const EN: Partial<Record<ShellTextKey, string>> = {
+  collapseSidebar: "Collapse menu",
+  expandSidebar: "Expand menu",
+  homeTodo: "To-do",
+  homeTodoStatements: "Statements to confirm",
+};
+
+export const SHELL_TEXTS: Readonly<Record<ShellLang, Partial<Record<ShellTextKey, string>>>> = { zh: ZH, ja: {}, en: EN };
 
 export function shellCopy(key: ShellTextKey, lang: ShellLang = "zh"): string {
   return SHELL_TEXTS[lang][key] ?? ZH[key];

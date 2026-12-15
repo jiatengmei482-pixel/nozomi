@@ -26,9 +26,12 @@ export function useChooseGuestLang(): (lang: GuestLang) => void {
   return useContext(GuestLangContext).choose;
 }
 
-/** 固定一种语言（嵌入页、测试用）：不读地址、不存 */
-export function GuestLangProvider({ lang, children }: { lang: GuestLang; children: ReactNode }) {
-  const value = useMemo<GuestLangValue>(() => ({ lang, choose: () => undefined }), [lang]);
+/**
+ * 固定一种语言（嵌入页、测试用）：不读地址、不存。
+ * 供应商后台（M13-01）也用它把选好的语言交给共用组件（主题切换、日期格式等），`choose` 由后台自己存。
+ */
+export function GuestLangProvider({ lang, choose, children }: { lang: GuestLang; choose?: (lang: GuestLang) => void; children: ReactNode }) {
+  const value = useMemo<GuestLangValue>(() => ({ lang, choose: choose ?? (() => undefined) }), [lang, choose]);
   return <GuestLangContext.Provider value={value}>{children}</GuestLangContext.Provider>;
 }
 

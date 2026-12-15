@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2115 条：写死 1385 条，已走 key 730 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2173 条：写死 1360 条，已走 key 813 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
@@ -24,6 +24,7 @@
 - [运营后台「常用线路」（route-template-texts.ts）](#运营后台常用线路route-template-textsts)（147 条）
 - [② 服务规则的表单模型（service-rules-form.ts）](#②-服务规则的表单模型service-rules-formts)（48 条）
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
+- [供应商后台的界面文字（tenant-console-texts.ts）](#供应商后台的界面文字tenant-console-textsts)（79 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
 - [配色切换（palette-texts.ts）](#配色切换palette-textsts)（3 条）
 - [主题（theme.ts）](#主题themets)（3 条）
@@ -930,6 +931,94 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `stripe-js.659ad8de` | 写死 | Stripe.js 没有加载出来 | 文字 | [stripe-js.ts:67](../../apps/web/src/lib/stripe-js.ts#L67) |
+
+## 供应商后台的界面文字（tenant-console-texts.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/tenant-console-texts.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `tenant-console.portalName` | 已走 key | 供应商后台 | 名称 | [tenant-console-texts.ts:8](../../apps/web/src/lib/tenant-console-texts.ts#L8) |
+| `tenant-console.skipToMain` | 已走 key | 跳到正文 | 文字 | [tenant-console-texts.ts:10](../../apps/web/src/lib/tenant-console-texts.ts#L10) |
+| `tenant-console.mainMenu` | 已走 key | 主菜单 | 文字 | [tenant-console-texts.ts:11](../../apps/web/src/lib/tenant-console-texts.ts#L11) |
+| `tenant-console.openMenu` | 已走 key | 打开菜单 | 文字 | [tenant-console-texts.ts:12](../../apps/web/src/lib/tenant-console-texts.ts#L12) |
+| `tenant-console.breadcrumb` | 已走 key | 当前位置 | 文字 | [tenant-console-texts.ts:13](../../apps/web/src/lib/tenant-console-texts.ts#L13) |
+| `tenant-console.loadingMenu` | 已走 key | 正在加载菜单 | 文字 | [tenant-console-texts.ts:14](../../apps/web/src/lib/tenant-console-texts.ts#L14) |
+| `tenant-console.accountMenu` | 已走 key | 账号菜单： | 文字 | [tenant-console-texts.ts:15](../../apps/web/src/lib/tenant-console-texts.ts#L15) |
+| `tenant-console.account` | 已走 key | 账号 | 文字 | [tenant-console-texts.ts:16](../../apps/web/src/lib/tenant-console-texts.ts#L16) |
+| `tenant-console.accountSecurity` | 已走 key | 账号安全 | 文字 | [tenant-console-texts.ts:17](../../apps/web/src/lib/tenant-console-texts.ts#L17) |
+| `tenant-console.changePassword` | 已走 key | 修改密码 | 文字 | [tenant-console-texts.ts:18](../../apps/web/src/lib/tenant-console-texts.ts#L18) |
+| `tenant-console.signOut` | 已走 key | 退出登录 | 文字 | [tenant-console-texts.ts:19](../../apps/web/src/lib/tenant-console-texts.ts#L19) |
+| `tenant-console.todoCount` | 已走 key | {n} 条待办 | 文字 | [tenant-console-texts.ts:20](../../apps/web/src/lib/tenant-console-texts.ts#L20) |
+| `tenant-console.langLabel` | 已走 key | 界面语言 | 名称 | [tenant-console-texts.ts:22](../../apps/web/src/lib/tenant-console-texts.ts#L22) |
+| `tenant-console.navHome` | 已走 key | 首页 | 文字 | [tenant-console-texts.ts:24](../../apps/web/src/lib/tenant-console-texts.ts#L24) |
+| `tenant-console.navCatalog` | 已走 key | 商品配置 | 文字 | [tenant-console-texts.ts:25](../../apps/web/src/lib/tenant-console-texts.ts#L25) |
+| `tenant-console.navAreas` | 已走 key | 区域 | 文字 | [tenant-console-texts.ts:26](../../apps/web/src/lib/tenant-console-texts.ts#L26) |
+| `tenant-console.navProducts` | 已走 key | 商品 | 文字 | [tenant-console-texts.ts:27](../../apps/web/src/lib/tenant-console-texts.ts#L27) |
+| `tenant-console.navPriceRules` | 已走 key | 价格规则 | 文字 | [tenant-console-texts.ts:28](../../apps/web/src/lib/tenant-console-texts.ts#L28) |
+| `tenant-console.navOrders` | 已走 key | 订单 | 文字 | [tenant-console-texts.ts:29](../../apps/web/src/lib/tenant-console-texts.ts#L29) |
+| `tenant-console.navRescueOffers` | 已走 key | 救援单 | 文字 | [tenant-console-texts.ts:30](../../apps/web/src/lib/tenant-console-texts.ts#L30) |
+| `tenant-console.navDeductions` | 已走 key | 违约金与扣款 | 文字 | [tenant-console-texts.ts:31](../../apps/web/src/lib/tenant-console-texts.ts#L31) |
+| `tenant-console.navTickets` | 已走 key | 工单 | 文字 | [tenant-console-texts.ts:32](../../apps/web/src/lib/tenant-console-texts.ts#L32) |
+| `tenant-console.navStatements` | 已走 key | 账单 | 文字 | [tenant-console-texts.ts:33](../../apps/web/src/lib/tenant-console-texts.ts#L33) |
+| `tenant-console.navFleet` | 已走 key | 车队 | 文字 | [tenant-console-texts.ts:34](../../apps/web/src/lib/tenant-console-texts.ts#L34) |
+| `tenant-console.navDrivers` | 已走 key | 司机 | 文字 | [tenant-console-texts.ts:35](../../apps/web/src/lib/tenant-console-texts.ts#L35) |
+| `tenant-console.navVehicles` | 已走 key | 车辆 | 文字 | [tenant-console-texts.ts:36](../../apps/web/src/lib/tenant-console-texts.ts#L36) |
+| `tenant-console.navCompany` | 已走 key | 企业资质 | 文字 | [tenant-console-texts.ts:37](../../apps/web/src/lib/tenant-console-texts.ts#L37) |
+| `tenant-console.navPerformance` | 已走 key | 履约评分 | 文字 | [tenant-console-texts.ts:38](../../apps/web/src/lib/tenant-console-texts.ts#L38) |
+| `tenant-console.navSettings` | 已走 key | 设置 | 文字 | [tenant-console-texts.ts:39](../../apps/web/src/lib/tenant-console-texts.ts#L39) |
+| `tenant-console.navCompanyInfo` | 已走 key | 企业信息 | 文字 | [tenant-console-texts.ts:40](../../apps/web/src/lib/tenant-console-texts.ts#L40) |
+| `tenant-console.navWebhook` | 已走 key | 调度对接（Webhook） | 文字 | [tenant-console-texts.ts:41](../../apps/web/src/lib/tenant-console-texts.ts#L41) |
+| `tenant-console.navNotifications` | 已走 key | 通知 | 文字 | [tenant-console-texts.ts:42](../../apps/web/src/lib/tenant-console-texts.ts#L42) |
+| `tenant-console.roleAdmin` | 已走 key | 管理员 | 说明 | [tenant-console-texts.ts:44](../../apps/web/src/lib/tenant-console-texts.ts#L44) |
+| `tenant-console.rolePricing` | 已走 key | 商品价格 | 文字 | [tenant-console-texts.ts:45](../../apps/web/src/lib/tenant-console-texts.ts#L45) |
+| `tenant-console.roleDispatch` | 已走 key | 调度 | 文字 | [tenant-console-texts.ts:46](../../apps/web/src/lib/tenant-console-texts.ts#L46) |
+| `tenant-console.roleFinance` | 已走 key | 财务 | 文字 | [tenant-console-texts.ts:47](../../apps/web/src/lib/tenant-console-texts.ts#L47) |
+| `tenant-console.roleReadonly` | 已走 key | 只读 | 文字 | [tenant-console-texts.ts:48](../../apps/web/src/lib/tenant-console-texts.ts#L48) |
+| `tenant-console.portalName~2` | 已走 key | Supplier console | 名称 | [tenant-console-texts.ts:54](../../apps/web/src/lib/tenant-console-texts.ts#L54) |
+| `tenant-console.skipToMain~2` | 已走 key | Skip to main content | 文字 | [tenant-console-texts.ts:55](../../apps/web/src/lib/tenant-console-texts.ts#L55) |
+| `tenant-console.mainMenu~2` | 已走 key | Main menu | 文字 | [tenant-console-texts.ts:56](../../apps/web/src/lib/tenant-console-texts.ts#L56) |
+| `tenant-console.openMenu~2` | 已走 key | Open menu | 文字 | [tenant-console-texts.ts:57](../../apps/web/src/lib/tenant-console-texts.ts#L57) |
+| `tenant-console.breadcrumb~2` | 已走 key | You are here | 文字 | [tenant-console-texts.ts:58](../../apps/web/src/lib/tenant-console-texts.ts#L58) |
+| `tenant-console.loadingMenu~2` | 已走 key | Loading menu | 文字 | [tenant-console-texts.ts:59](../../apps/web/src/lib/tenant-console-texts.ts#L59) |
+| `tenant-console.accountMenu~2` | 已走 key | Account menu:  | 文字 | [tenant-console-texts.ts:60](../../apps/web/src/lib/tenant-console-texts.ts#L60) |
+| `tenant-console.account~2` | 已走 key | Account | 文字 | [tenant-console-texts.ts:61](../../apps/web/src/lib/tenant-console-texts.ts#L61) |
+| `tenant-console.accountSecurity~2` | 已走 key | Account security | 文字 | [tenant-console-texts.ts:62](../../apps/web/src/lib/tenant-console-texts.ts#L62) |
+| `tenant-console.changePassword~2` | 已走 key | Change password | 文字 | [tenant-console-texts.ts:63](../../apps/web/src/lib/tenant-console-texts.ts#L63) |
+| `tenant-console.signOut~2` | 已走 key | Sign out | 文字 | [tenant-console-texts.ts:64](../../apps/web/src/lib/tenant-console-texts.ts#L64) |
+| `tenant-console.todoCount~2` | 已走 key | {n} to-dos | 文字 | [tenant-console-texts.ts:65](../../apps/web/src/lib/tenant-console-texts.ts#L65) |
+| `tenant-console.langLabel~2` | 已走 key | Language | 名称 | [tenant-console-texts.ts:66](../../apps/web/src/lib/tenant-console-texts.ts#L66) |
+| `tenant-console.navHome~2` | 已走 key | Home | 文字 | [tenant-console-texts.ts:67](../../apps/web/src/lib/tenant-console-texts.ts#L67) |
+| `tenant-console.navCatalog~2` | 已走 key | Catalog | 文字 | [tenant-console-texts.ts:68](../../apps/web/src/lib/tenant-console-texts.ts#L68) |
+| `tenant-console.navAreas~2` | 已走 key | Areas | 文字 | [tenant-console-texts.ts:69](../../apps/web/src/lib/tenant-console-texts.ts#L69) |
+| `tenant-console.navProducts~2` | 已走 key | Products | 文字 | [tenant-console-texts.ts:70](../../apps/web/src/lib/tenant-console-texts.ts#L70) |
+| `tenant-console.navPriceRules~2` | 已走 key | Price rules | 文字 | [tenant-console-texts.ts:71](../../apps/web/src/lib/tenant-console-texts.ts#L71) |
+| `tenant-console.navOrders~2` | 已走 key | Orders | 文字 | [tenant-console-texts.ts:72](../../apps/web/src/lib/tenant-console-texts.ts#L72) |
+| `tenant-console.navRescueOffers~2` | 已走 key | Rescue offers | 文字 | [tenant-console-texts.ts:73](../../apps/web/src/lib/tenant-console-texts.ts#L73) |
+| `tenant-console.navDeductions~2` | 已走 key | Penalties &amp; deductions | 文字 | [tenant-console-texts.ts:74](../../apps/web/src/lib/tenant-console-texts.ts#L74) |
+| `tenant-console.navTickets~2` | 已走 key | Tickets | 文字 | [tenant-console-texts.ts:75](../../apps/web/src/lib/tenant-console-texts.ts#L75) |
+| `tenant-console.navStatements~2` | 已走 key | Statements | 文字 | [tenant-console-texts.ts:76](../../apps/web/src/lib/tenant-console-texts.ts#L76) |
+| `tenant-console.navFleet~2` | 已走 key | Fleet | 文字 | [tenant-console-texts.ts:77](../../apps/web/src/lib/tenant-console-texts.ts#L77) |
+| `tenant-console.navDrivers~2` | 已走 key | Drivers | 文字 | [tenant-console-texts.ts:78](../../apps/web/src/lib/tenant-console-texts.ts#L78) |
+| `tenant-console.navVehicles~2` | 已走 key | Vehicles | 文字 | [tenant-console-texts.ts:79](../../apps/web/src/lib/tenant-console-texts.ts#L79) |
+| `tenant-console.navCompany~2` | 已走 key | Company documents | 文字 | [tenant-console-texts.ts:80](../../apps/web/src/lib/tenant-console-texts.ts#L80) |
+| `tenant-console.navPerformance~2` | 已走 key | Performance | 文字 | [tenant-console-texts.ts:81](../../apps/web/src/lib/tenant-console-texts.ts#L81) |
+| `tenant-console.navSettings~2` | 已走 key | Settings | 文字 | [tenant-console-texts.ts:82](../../apps/web/src/lib/tenant-console-texts.ts#L82) |
+| `tenant-console.navCompanyInfo~2` | 已走 key | Company profile | 文字 | [tenant-console-texts.ts:83](../../apps/web/src/lib/tenant-console-texts.ts#L83) |
+| `tenant-console.navWebhook~2` | 已走 key | Dispatch integration (Webhook) | 文字 | [tenant-console-texts.ts:84](../../apps/web/src/lib/tenant-console-texts.ts#L84) |
+| `tenant-console.navNotifications~2` | 已走 key | Notifications | 文字 | [tenant-console-texts.ts:85](../../apps/web/src/lib/tenant-console-texts.ts#L85) |
+| `tenant-console.roleAdmin~2` | 已走 key | Admin | 说明 | [tenant-console-texts.ts:86](../../apps/web/src/lib/tenant-console-texts.ts#L86) |
+| `tenant-console.rolePricing~2` | 已走 key | Products &amp; pricing | 文字 | [tenant-console-texts.ts:87](../../apps/web/src/lib/tenant-console-texts.ts#L87) |
+| `tenant-console.roleDispatch~2` | 已走 key | Dispatcher | 文字 | [tenant-console-texts.ts:88](../../apps/web/src/lib/tenant-console-texts.ts#L88) |
+| `tenant-console.roleFinance~2` | 已走 key | Finance | 文字 | [tenant-console-texts.ts:89](../../apps/web/src/lib/tenant-console-texts.ts#L89) |
+| `tenant-console.roleReadonly~2` | 已走 key | Read-only | 文字 | [tenant-console-texts.ts:90](../../apps/web/src/lib/tenant-console-texts.ts#L90) |
+| `tenant-console.roleKeys.admin` | 已走 key | roleAdmin | 文字 | [tenant-console-texts.ts:102](../../apps/web/src/lib/tenant-console-texts.ts#L102) |
+| `tenant-console.roleKeys.pricing` | 已走 key | rolePricing | 文字 | [tenant-console-texts.ts:103](../../apps/web/src/lib/tenant-console-texts.ts#L103) |
+| `tenant-console.roleKeys.dispatch` | 已走 key | roleDispatch | 文字 | [tenant-console-texts.ts:104](../../apps/web/src/lib/tenant-console-texts.ts#L104) |
+| `tenant-console.roleKeys.finance` | 已走 key | roleFinance | 文字 | [tenant-console-texts.ts:105](../../apps/web/src/lib/tenant-console-texts.ts#L105) |
+| `tenant-console.roleKeys.readonly` | 已走 key | roleReadonly | 文字 | [tenant-console-texts.ts:106](../../apps/web/src/lib/tenant-console-texts.ts#L106) |
 
 ## 时刻、日期的输入整理和「读回来的话」（time-input.ts）
 
