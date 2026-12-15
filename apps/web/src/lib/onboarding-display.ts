@@ -5,6 +5,7 @@
 import type { CompanyOverview, DocumentRequirement, DocumentStatus, NoticeKind, RequirementState, ScoreComponentKey, StatusTrigger, TenantIssue, TenantNotice, TenantStatusEvent } from "../api/onboarding.ts";
 import type { ObservationReason, SuspensionReason, Tenant, TenantStatus } from "../api/types.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
+import type { ConsoleLang } from "./console-lang.ts";
 
 export const TENANT_STATUS_NAMES: Readonly<Record<TenantStatus, string>> = {
   applying: "申请中",
@@ -15,6 +16,32 @@ export const TENANT_STATUS_NAMES: Readonly<Record<TenantStatus, string>> = {
   suspended: "已暂停",
   terminated: "已清退",
 };
+
+/** 英文（供应商后台选 English 时，M13-03 起；ADR 0120） */
+export const TENANT_STATUS_NAMES_EN: Readonly<Record<TenantStatus, string>> = {
+  applying: "Applying",
+  reviewing: "Under review",
+  signed: "Signed",
+  trial: "Trial",
+  active: "Active",
+  suspended: "Suspended",
+  terminated: "Terminated",
+};
+
+export function tenantStatusName(status: TenantStatus, lang: ConsoleLang = "zh"): string {
+  return (lang === "en" ? TENANT_STATUS_NAMES_EN : TENANT_STATUS_NAMES)[status];
+}
+
+const TENANT_STATUS_HINTS_EN: Readonly<Record<TenantStatus, string>> = {
+  applying: "Fill in your company details and upload your documents, then submit them for review.",
+  reviewing: "Your documents are under review. You can sign once they are approved and the contract is in effect.",
+  signed: "You can create areas and products but cannot publish yet. Trial starts after the test order is completed.",
+  trial: "You can publish and take part in price comparison, with up to 10 orders a day. After 30 days, 20 completed orders and no major complaints, you become active automatically.",
+  active: "You take part in price comparison with no daily order limit.",
+  suspended: "Your products are not offered and you cannot take new orders; orders already accepted must still be fulfilled.",
+  terminated: "You can only view history and cannot make changes.",
+};
+const TEST_TENANT_SIGNED_HINT_EN = "Test suppliers are for acceptance testing only: you can create areas and products, but they are not published or offered. The status stays Signed.";
 
 /** 每个状态一句话：现在能做什么。 */
 export const TENANT_STATUS_HINTS: Readonly<Record<TenantStatus, string>> = {
@@ -31,7 +58,8 @@ export const TENANT_STATUS_HINTS: Readonly<Record<TenantStatus, string>> = {
 export const TEST_TENANT_SIGNED_HINT = "测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。";
 
 /** 某个供应商现在能做什么：一般同 `TENANT_STATUS_HINTS`，测试供应商已签约时换成 `TEST_TENANT_SIGNED_HINT`。 */
-export function tenantStatusHint(tenant: Pick<Tenant, "status" | "is_test_tenant">): string {
+export function tenantStatusHint(tenant: Pick<Tenant, "status" | "is_test_tenant">, lang: ConsoleLang = "zh"): string {
+  if (lang === "en") return tenant.status === "signed" && tenant.is_test_tenant === true ? TEST_TENANT_SIGNED_HINT_EN : TENANT_STATUS_HINTS_EN[tenant.status];
   return tenant.status === "signed" && tenant.is_test_tenant === true ? TEST_TENANT_SIGNED_HINT : TENANT_STATUS_HINTS[tenant.status];
 }
 
@@ -64,12 +92,26 @@ export const OBSERVATION_REASON_NAMES: Readonly<Record<ObservationReason, string
   driver_no_show: "近 30 天司机未到 2 次",
 };
 
-export function suspensionText(reasons: readonly string[]): string {
-  return reasons.map((reason) => SUSPENSION_REASON_NAMES[reason as SuspensionReason] ?? reason).join("、");
+const SUSPENSION_REASON_NAMES_EN: Readonly<Record<SuspensionReason, string>> = {
+  manual: "suspended by the platform",
+  document_expired: "a required document has expired",
+  score_below_red_line: "performance score below 3.50",
+  driver_no_show: "3 driver no-shows in the last 30 days",
+};
+
+const OBSERVATION_REASON_NAMES_EN: Readonly<Record<ObservationReason, string>> = {
+  score_below_threshold: "performance score below 4.00",
+  driver_no_show: "2 driver no-shows in the last 30 days",
+};
+
+export function suspensionText(reasons: readonly string[], lang: ConsoleLang = "zh"): string {
+  const names: Readonly<Record<string, string>> = lang === "en" ? SUSPENSION_REASON_NAMES_EN : SUSPENSION_REASON_NAMES;
+  return reasons.map((reason) => names[reason] ?? reason).join(lang === "en" ? "; " : "、");
 }
 
-export function observationText(reasons: readonly string[]): string {
-  return reasons.map((reason) => OBSERVATION_REASON_NAMES[reason as ObservationReason] ?? reason).join("、");
+export function observationText(reasons: readonly string[], lang: ConsoleLang = "zh"): string {
+  const names: Readonly<Record<string, string>> = lang === "en" ? OBSERVATION_REASON_NAMES_EN : OBSERVATION_REASON_NAMES;
+  return reasons.map((reason) => names[reason] ?? reason).join(lang === "en" ? "; " : "、");
 }
 
 export const REQUIREMENT_BADGES: Readonly<Record<RequirementState, BadgeSpec>> = {
@@ -179,18 +221,24 @@ export function scoreText(centi: number | null): string {
 }
 
 /** 基点 → 「95.0%」。 */
-export function rateText(bp: number | null): string {
-  return bp === null ? "没有数据" : `${(bp / 100).toFixed(1)}%`;
+export function rateText(bp: number | null, lang: ConsoleLang = "zh"): string {
+  return bp === null ? (lang === "en" ? "No data" : "没有数据") : `${(bp / 100).toFixed(1)}%`;
 }
 
 /** 一项指标的值：评价是均分，其余是比率。 */
-export function componentValueText(key: ScoreComponentKey, value: number | null): string {
-  if (value === null) return "没有数据";
+export function componentValueText(key: ScoreComponentKey, value: number | null, lang: ConsoleLang = "zh"): string {
+  if (value === null) return lang === "en" ? "No data" : "没有数据";
+  if (lang === "en") return key === "rating" ? scoreText(value) : rateText(value, lang);
   return key === "rating" ? `${scoreText(value)} 分` : rateText(value);
 }
 
 /** 供应商主体上现在要提醒的事：暂停的原因、观察期。没有为 null。 */
-export function standingNotice(tenant: Pick<Tenant, "status" | "suspension_reasons" | "observation_reasons">): { kind: "warning" | "info"; title: string; text: string } | null {
+export function standingNotice(tenant: Pick<Tenant, "status" | "suspension_reasons" | "observation_reasons">, lang: ConsoleLang = "zh"): { kind: "warning" | "info"; title: string; text: string } | null {
+  if (lang === "en") {
+    if (tenant.status === "suspended") return { kind: "warning", title: "Suspended.", text: `Reason: ${suspensionText(tenant.suspension_reasons ?? [], lang)}. ${TENANT_STATUS_HINTS_EN.suspended}` };
+    if ((tenant.observation_reasons ?? []).length > 0) return { kind: "info", title: "Under observation.", text: `Reason: ${observationText(tenant.observation_reasons, lang)}. While under observation, your ranking price in comparisons is your selling price × 1.05, so you win fewer orders. It ends automatically once the reason is resolved.` };
+    return null;
+  }
   if (tenant.status === "suspended") return { kind: "warning", title: "已暂停。", text: `原因：${suspensionText(tenant.suspension_reasons ?? [])}。${TENANT_STATUS_HINTS.suspended}` };
   if ((tenant.observation_reasons ?? []).length > 0) return { kind: "info", title: "在观察期。", text: `原因：${observationText(tenant.observation_reasons)}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。` };
   return null;
@@ -205,8 +253,17 @@ const NOTICE_TEXT: Readonly<Record<NoticeKind, (data: Record<string, unknown>, t
   observation_ended: () => "已退出观察期。",
 };
 
-export function noticeText(notice: TenantNotice, typeNames: Readonly<Record<string, string>>): string {
-  return NOTICE_TEXT[notice.kind](notice.data, typeNames);
+const NOTICE_TEXT_EN: Readonly<Record<NoticeKind, (data: Record<string, unknown>, typeNames: Readonly<Record<string, string>>) => string>> = {
+  document_expiring: (data, names) => `${names[String(data["type"])] ?? "A document"} expires on ${String(data["expires_on"])} (${String(data["days_left"])} days left). Please upload a new one soon.`,
+  document_expired: (data, names) => `${names[String(data["type"])] ?? "A document"} expired on ${String(data["expires_on"])}.${data["required"] === true ? " It is required, so your company has been suspended. It resumes automatically once a new one is approved." : ""}`,
+  document_reviewed: (data, names) => `${names[String(data["type"])] ?? "A document"} ${data["status"] === "approved" ? "was approved" : data["status"] === "rejected" ? `was rejected: ${String(data["reason"] ?? "")}` : `needs more information: ${String(data["reason"] ?? "")}`}`,
+  status_changed: (data) => `Status changed to “${TENANT_STATUS_NAMES_EN[data["to"] as TenantStatus] ?? String(data["to"])}”${data["to"] === "suspended" && Array.isArray(data["suspension_reasons"]) ? ` (${suspensionText(data["suspension_reasons"] as string[], "en")})` : ""}`,
+  observation_started: (data) => `Under observation: ${observationText(Array.isArray(data["reasons"]) ? (data["reasons"] as string[]) : [], "en")}. Please fix this soon.`,
+  observation_ended: () => "Observation has ended.",
+};
+
+export function noticeText(notice: TenantNotice, typeNames: Readonly<Record<string, string>>, lang: ConsoleLang = "zh"): string {
+  return (lang === "en" ? NOTICE_TEXT_EN : NOTICE_TEXT)[notice.kind](notice.data, typeNames);
 }
 
 /** 文件大小：「1.2 MB」「320 KB」。 */

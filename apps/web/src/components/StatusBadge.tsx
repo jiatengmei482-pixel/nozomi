@@ -2,6 +2,8 @@
  * 状态徽标（docs/design/02-components.md 第 7 节）：颜色 + 圆点 + 写出状态名的文字。
  * 每个业务对象的「状态 → 颜色 → 文字」对照表集中放在这个文件里，页面不各自决定。
  */
+import type { ConsoleLang } from "../lib/console-lang.ts";
+import { tenantStatusName } from "../lib/onboarding-display.ts";
 import { DRIVER_STATUS_NAMES, type DriverStatus, ORDER_STATUS_NAMES, type OrderStatus, VEHICLE_STATUS_NAMES, type VehicleStatus } from "@nozomi/domain";
 import type { TenantStatus } from "../api/types.ts";
 
@@ -23,6 +25,12 @@ export const TENANT_STATUS_BADGES: Readonly<Record<TenantStatus, BadgeSpec>> = {
   suspended: { tone: "warning", label: "已暂停" },
   terminated: { tone: "neutral", label: "已清退" },
 };
+
+/** 供应商状态的徽标，按界面语言（M13-03）；运营后台不传语言，照旧中文 */
+export function tenantStatusBadge(status: TenantStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = TENANT_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: tenantStatusName(status, "en") } : badge;
+}
 
 /** QA 测试供应商（ADR 0077，接口字段 is_test_tenant）：中性色，放在名称旁边，和状态徽标分开。 */
 export const TEST_TENANT_BADGE: BadgeSpec = { tone: "neutral", label: "测试" };

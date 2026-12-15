@@ -1770,53 +1770,53 @@
 登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.e6035bfd,写死,请再输入一次新密码,文字,"zhEn(""Enterthenewpasswordagain"")",apps/web/src/lib/validation.ts,43,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
 登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.ef42b5ef,写死,两次输入的密码不一致,文字,"zhEn(""Thepasswordsdonotmatch"")",apps/web/src/lib/validation.ts,44,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
 登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.8ab07748,写死,至少 {PASSWORD_MIN_LENGTH} 个字符，包含小写字母、大写字母、数字、符号中的至少三类，不能包含邮箱名。,说明,PASSWORD_RULES_HINT,apps/web/src/lib/validation.ts,49,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-供应商后台,首页,HomePage.e5cff651,写死,首页 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/HomePage.tsx,32,
-供应商后台,首页,HomePage.3693faae,写死,已上架,名称,label,apps/web/src/pages/HomePage.tsx,44,
-供应商后台,首页,HomePage.7f0319bc,写死,草稿,名称,label,apps/web/src/pages/HomePage.tsx,44,
-供应商后台,首页,HomePage.f564902d,写死,已下架,名称,label,apps/web/src/pages/HomePage.tsx,44,
-供应商后台,首页,HomePage.0f26baf5,写死,已设价格,名称,label,apps/web/src/pages/HomePage.tsx,53,
-供应商后台,首页,HomePage.1c13044a,写死,还没有设,名称,label,apps/web/src/pages/HomePage.tsx,53,
-供应商后台,首页,HomePage.3b55f5b2,写死,已停用,名称,label,apps/web/src/pages/HomePage.tsx,63,
-供应商后台,首页,HomePage.e1b4b06e,写死,启用,名称,label,apps/web/src/pages/HomePage.tsx,63,
-供应商后台,首页,HomePage.9fd2d7b7,写死,首页,名称,pageName,apps/web/src/pages/HomePage.tsx,82 84,
-供应商后台,首页,HomePage.2c3e61bc,写死,数量没有加载出来,正文,<strong>,apps/web/src/pages/HomePage.tsx,101,
-供应商后台,首页,HomePage.1cb92910,写死,入口可以照常使用。请检查网络后重试。,正文,<span>,apps/web/src/pages/HomePage.tsx,102,
-供应商后台,首页,HomePage.4ac4ccbc,写死,重试,按钮,<Button>,apps/web/src/pages/HomePage.tsx,105 172,
-供应商后台,首页,HomePage.7ae0e9a2,写死,商品配置,标题,<h2>,apps/web/src/pages/HomePage.tsx,120,
-供应商后台,首页,HomePage.65226616,写死,区域,标题,title,apps/web/src/pages/HomePage.tsx,122,
-供应商后台,首页,HomePage.cf58a908,写死,还没有区域，先建一个,文字,text,apps/web/src/pages/HomePage.tsx,122,
-供应商后台,首页,HomePage.18ad69fd,写死,{…} 个商品还没有上架,文字,text,apps/web/src/pages/HomePage.tsx,123,
-供应商后台,首页,HomePage.a4adceac,写死,还没有商品，先建一个,文字,text,apps/web/src/pages/HomePage.tsx,123,
-供应商后台,首页,HomePage.b69bbe7e,写死,{…} 个已上架的商品从今天起没有库存,文字,text,apps/web/src/pages/HomePage.tsx,123,
-供应商后台,首页,HomePage.d697415b,写死,商品,标题,title,apps/web/src/pages/HomePage.tsx,123,
-供应商后台,首页,HomePage.22d98e05,写死,{…} 个商品还没有设价格,文字,text,apps/web/src/pages/HomePage.tsx,124,
-供应商后台,首页,HomePage.4a7b40d6,写死,{…} 个已上架的商品已经没有可用的价格,文字,text,apps/web/src/pages/HomePage.tsx,124,
-供应商后台,首页,HomePage.978c182b,写死,价格规则,标题,title,apps/web/src/pages/HomePage.tsx,124,
-供应商后台,首页,HomePage.5c204b96,写死,入驻和评分,标题,<h2>,apps/web/src/pages/HomePage.tsx,132,
-供应商后台,首页,HomePage.28efbe69,写死,企业资质,标题,title,apps/web/src/pages/HomePage.tsx,136,
-供应商后台,首页,HomePage.f2a5a557,写死,填企业信息、上传资质，交齐后提交审核,文字,text,apps/web/src/pages/HomePage.tsx,140,
-供应商后台,首页,HomePage.202e5ecb,写死,比价用的分 {…}（近 90 天完成 {completed_orders} 单）,文字,text,apps/web/src/pages/HomePage.tsx,143,
-供应商后台,首页,HomePage.9423b18f,写死,履约评分,标题,title,apps/web/src/pages/HomePage.tsx,143,
-供应商后台,首页,HomePage.fc82d748,写死,还没有评分：完成不足 20 单时按默认 4.50 参与比价,文字,text,apps/web/src/pages/HomePage.tsx,143,
-供应商后台,首页,HomePage.8dd66062,写死,工单和账单,标题,<h2>,apps/web/src/pages/HomePage.tsx,151,
-供应商后台,首页,HomePage.01851cab,写死,工单,标题,title,apps/web/src/pages/HomePage.tsx,153,
-供应商后台,首页,HomePage.2e5d1ac1,写死,{awaiting} 张工单等你们回复（24 小时内，超时视为认可）,文字,text,apps/web/src/pages/HomePage.tsx,153,
-供应商后台,首页,HomePage.520783e9,写死,没有结论,名称,label,apps/web/src/pages/HomePage.tsx,153,
-供应商后台,首页,HomePage.c4b24455,写死,等你们回复,名称,label,apps/web/src/pages/HomePage.tsx,153,
-供应商后台,首页,HomePage.26890cbb,写死,待确认,名称,label,apps/web/src/pages/HomePage.tsx,154,
-供应商后台,首页,HomePage.6c7d90c9,写死,账单,标题,title,apps/web/src/pages/HomePage.tsx,154,
-供应商后台,首页,HomePage.bc16b6a1,写死,待付款,名称,label,apps/web/src/pages/HomePage.tsx,154,
-供应商后台,首页,HomePage.f9dc6a94,写死,{toConfirm} 张账单待你们确认,文字,text,apps/web/src/pages/HomePage.tsx,154,
-供应商后台,首页,HomePage.8d1a4077,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/HomePage.tsx,158,
-供应商后台,首页,HomePage.9b0e5b6c,写死,这里暂时没有你可以使用的模块,标题,title,apps/web/src/pages/HomePage.tsx,158,
-供应商后台,首页,HomePage.8dbd4ef9,写死,加载失败,标题,title,apps/web/src/pages/HomePage.tsx,167,
-供应商后台,首页,HomePage.17b829cf,写死,请检查网络后重试。,说明,description,apps/web/src/pages/HomePage.tsx,168,
-供应商后台,首页,OrderTodos.a060b407,写死,标记,文字,failureText(),apps/web/src/pages/orders/OrderTodos.tsx,28,
-供应商后台,首页,OrderTodos.ad565aa9,写死,订单待办（{total}）,标题,<h2>,apps/web/src/pages/orders/OrderTodos.tsx,35,
-供应商后台,首页,OrderTodos.653bf49a,写死,有 {change_requests} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。,提示,<Alert>,apps/web/src/pages/orders/OrderTodos.tsx,38,
-供应商后台,首页,OrderTodos.60e1a180,写死, {…}{…}，用车时间 {…},正文,<li>,apps/web/src/pages/orders/OrderTodos.tsx,48,
-供应商后台,首页,OrderTodos.9d536c9d,写死,，请在 {…} 之前处理,正文,<li>,apps/web/src/pages/orders/OrderTodos.tsx,49,
-供应商后台,首页,OrderTodos.0ba7b0ca,写死,知道了,按钮,<Button>,apps/web/src/pages/orders/OrderTodos.tsx,54,
+供应商后台,首页,HomePage.e5cff651,写死,首页 · NOZOMI {name},文字,t(),apps/web/src/pages/HomePage.tsx,37,
+供应商后台,首页,HomePage.3693faae,写死,已上架,文字,"t(""Published"")",apps/web/src/pages/HomePage.tsx,49,
+供应商后台,首页,HomePage.7f0319bc,写死,草稿,文字,"t(""Draft"")",apps/web/src/pages/HomePage.tsx,49,
+供应商后台,首页,HomePage.f564902d,写死,已下架,文字,"t(""Unpublished"")",apps/web/src/pages/HomePage.tsx,49,
+供应商后台,首页,HomePage.0f26baf5,写死,已设价格,文字,"t(""Priced"")",apps/web/src/pages/HomePage.tsx,58,
+供应商后台,首页,HomePage.1c13044a,写死,还没有设,文字,"t(""Notpriced"")",apps/web/src/pages/HomePage.tsx,58,
+供应商后台,首页,HomePage.3b55f5b2,写死,已停用,文字,"t(""Disabled"")",apps/web/src/pages/HomePage.tsx,68,
+供应商后台,首页,HomePage.e1b4b06e,写死,启用,文字,"t(""Active"")",apps/web/src/pages/HomePage.tsx,68,
+供应商后台,首页,HomePage.9fd2d7b7,写死,首页,文字,"t(""Home"")",apps/web/src/pages/HomePage.tsx,87 89,
+供应商后台,首页,HomePage.2c3e61bc,写死,数量没有加载出来,文字,"t(""Countscouldnotbeloaded"")",apps/web/src/pages/HomePage.tsx,106,
+供应商后台,首页,HomePage.1cb92910,写死,入口可以照常使用。请检查网络后重试。,文字,t(),apps/web/src/pages/HomePage.tsx,107,
+供应商后台,首页,HomePage.4ac4ccbc,写死,重试,文字,"t(""Tryagain"")",apps/web/src/pages/HomePage.tsx,109 176,
+供应商后台,首页,HomePage.7ae0e9a2,写死,商品配置,文字,"t(""Catalog"")",apps/web/src/pages/HomePage.tsx,124,
+供应商后台,首页,HomePage.65226616,写死,区域,文字,"t(""Areas"")",apps/web/src/pages/HomePage.tsx,127,
+供应商后台,首页,HomePage.cf58a908,写死,还没有区域，先建一个,文字,"t(""Noareasyet.Createonefirst"")",apps/web/src/pages/HomePage.tsx,127,
+供应商后台,首页,HomePage.18ad69fd,写死,{…} 个商品还没有上架,文字,t(),apps/web/src/pages/HomePage.tsx,128,
+供应商后台,首页,HomePage.a4adceac,写死,还没有商品，先建一个,文字,"t(""Noproductsyet.Createonefirst"")",apps/web/src/pages/HomePage.tsx,128,
+供应商后台,首页,HomePage.b69bbe7e,写死,{…} 个已上架的商品从今天起没有库存,文字,t(),apps/web/src/pages/HomePage.tsx,128,
+供应商后台,首页,HomePage.d697415b,写死,商品,文字,"t(""Products"")",apps/web/src/pages/HomePage.tsx,128,
+供应商后台,首页,HomePage.22d98e05,写死,{…} 个商品还没有设价格,文字,t(),apps/web/src/pages/HomePage.tsx,129,
+供应商后台,首页,HomePage.4a7b40d6,写死,{…} 个已上架的商品已经没有可用的价格,文字,t(),apps/web/src/pages/HomePage.tsx,129,
+供应商后台,首页,HomePage.978c182b,写死,价格规则,文字,"t(""Pricerules"")",apps/web/src/pages/HomePage.tsx,129,
+供应商后台,首页,HomePage.5c204b96,写死,入驻和评分,文字,"t(""Onboardingandperformance"")",apps/web/src/pages/HomePage.tsx,136,
+供应商后台,首页,HomePage.28efbe69,写死,企业资质,文字,"t(""Companydocuments"")",apps/web/src/pages/HomePage.tsx,141,
+供应商后台,首页,HomePage.f2a5a557,写死,填企业信息、上传资质，交齐后提交审核,文字,t(),apps/web/src/pages/HomePage.tsx,145,
+供应商后台,首页,HomePage.202e5ecb,写死,比价用的分 {…}（近 90 天完成 {completed_orders} 单）,文字,t(),apps/web/src/pages/HomePage.tsx,148,
+供应商后台,首页,HomePage.9423b18f,写死,履约评分,文字,"t(""Performance"")",apps/web/src/pages/HomePage.tsx,148,
+供应商后台,首页,HomePage.fc82d748,写死,还没有评分：完成不足 20 单时按默认 4.50 参与比价,文字,t(),apps/web/src/pages/HomePage.tsx,148,
+供应商后台,首页,HomePage.8dd66062,写死,工单和账单,文字,"t(""Ticketsandstatements"")",apps/web/src/pages/HomePage.tsx,155,
+供应商后台,首页,HomePage.01851cab,写死,工单,文字,"t(""Tickets"")",apps/web/src/pages/HomePage.tsx,158,
+供应商后台,首页,HomePage.2e5d1ac1,写死,{awaiting} 张工单等你们回复（24 小时内，超时视为认可）,文字,t(),apps/web/src/pages/HomePage.tsx,158,
+供应商后台,首页,HomePage.520783e9,写死,没有结论,文字,"t(""Open"")",apps/web/src/pages/HomePage.tsx,158,
+供应商后台,首页,HomePage.c4b24455,写死,等你们回复,文字,"t(""Awaitingyourreply"")",apps/web/src/pages/HomePage.tsx,158,
+供应商后台,首页,HomePage.26890cbb,写死,待确认,文字,"t(""Toconfirm"")",apps/web/src/pages/HomePage.tsx,159,
+供应商后台,首页,HomePage.6c7d90c9,写死,账单,文字,"t(""Statements"")",apps/web/src/pages/HomePage.tsx,159,
+供应商后台,首页,HomePage.bc16b6a1,写死,待付款,文字,"t(""Tobepaid"")",apps/web/src/pages/HomePage.tsx,159,
+供应商后台,首页,HomePage.f9dc6a94,写死,{toConfirm} 张账单待你们确认,文字,t(),apps/web/src/pages/HomePage.tsx,159,
+供应商后台,首页,HomePage.8d1a4077,写死,需要的话，请联系你们的管理员开通。,文字,t(),apps/web/src/pages/HomePage.tsx,163,
+供应商后台,首页,HomePage.9b0e5b6c,写死,这里暂时没有你可以使用的模块,文字,"t(""Thereisnothinghereyoucanuseyet"")",apps/web/src/pages/HomePage.tsx,163,
+供应商后台,首页,HomePage.8dbd4ef9,写死,加载失败,文字,"t(""Couldnotload"")",apps/web/src/pages/HomePage.tsx,172,
+供应商后台,首页,HomePage.17b829cf,写死,请检查网络后重试。,文字,"t(""Checkyournetworkandtryagain."")",apps/web/src/pages/HomePage.tsx,173,
+供应商后台,首页,OrderTodos.a060b407,写死,标记,文字,failureText(),apps/web/src/pages/orders/OrderTodos.tsx,32,
+供应商后台,首页,OrderTodos.ad565aa9,写死,订单待办（{total}）,文字,t(),apps/web/src/pages/orders/OrderTodos.tsx,39,
+供应商后台,首页,OrderTodos.653bf49a,写死,有 {change_requests} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。,文字,t(),apps/web/src/pages/orders/OrderTodos.tsx,42,
+供应商后台,首页,OrderTodos.60e1a180,写死, {…}{…}，用车时间 {…},正文,<li>,apps/web/src/pages/orders/OrderTodos.tsx,52,
+供应商后台,首页,OrderTodos.9d536c9d,写死,，请在 {…} 之前处理,文字,t(),apps/web/src/pages/orders/OrderTodos.tsx,53,
+供应商后台,首页,OrderTodos.0ba7b0ca,写死,知道了,文字,"t(""Gotit"")",apps/web/src/pages/orders/OrderTodos.tsx,57,
 供应商后台,区域列表,AreaListPage.d6e8bb52,写死,（已停用）,名称,cityLabel(),apps/web/src/pages/areas/AreaListPage.tsx,36,
 供应商后台,区域列表,AreaListPage.2abf561d,写死,城市,名称,label,apps/web/src/pages/areas/AreaListPage.tsx,47 194,
 供应商后台,区域列表,AreaListPage.6c4eb318,写死,全部,名称,clearLabel,apps/web/src/pages/areas/AreaListPage.tsx,47 52 59 67,
@@ -9078,7 +9078,7 @@
 前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d0e36479,写死,上一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,170,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
 前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.abf879fe,写死,下一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,173,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
 前端公共组件和共用文案,对话框（Dialog.tsx）,Dialog.fa130520,写死,关闭,文字,"zhEn(""Close"")",apps/web/src/components/Dialog.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 42 个页面
-前端公共组件和共用文案,入口卡片（EntryCard.tsx）,EntryCard.2ecd72dd,写死,数量没有加载出来,正文,<span>,apps/web/src/components/EntryCard.tsx,62,供应商后台 · 首页；运营后台 · 首页
+前端公共组件和共用文案,入口卡片（EntryCard.tsx）,EntryCard.2ecd72dd,写死,数量没有加载出来,文字,"zhEn(""Countscouldnotbeloaded"")",apps/web/src/components/EntryCard.tsx,65,供应商后台 · 首页；运营后台 · 首页
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.6a679327,写死,页面出了点问题,标题,title,apps/web/src/components/ErrorBoundary.tsx,19,
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.0b313a9f,写死,请刷新重试。如果一直这样，请联系管理员。,说明,description,apps/web/src/components/ErrorBoundary.tsx,20,
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.ac27ee6a,写死,刷新页面,按钮,<Button>,apps/web/src/components/ErrorBoundary.tsx,24,
@@ -9145,18 +9145,18 @@
 前端公共组件和共用文案,多选面板（PickerPanel.tsx）,PickerPanel.7c369f31,写死,没有匹配的选项,正文,<p>,apps/web/src/components/PickerPanel.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,多选面板（PickerPanel.tsx）,PickerPanel.0853af68,写死,完成,按钮,<Button>,apps/web/src/components/PickerPanel.tsx,97,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,加载状态与错误状态（States.tsx）,States.5ccffd11,写死,加载中,文字,"zhEn(""Loading"")",apps/web/src/components/States.tsx,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.57f30f43,写死,申请中,名称,label,apps/web/src/components/StatusBadge.tsx,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.f9f52900,写死,审核中,名称,label,apps/web/src/components/StatusBadge.tsx,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3bd96d52,写死,已签约,名称,label,apps/web/src/components/StatusBadge.tsx,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.d86cab9f,写死,试运营,名称,label,apps/web/src/components/StatusBadge.tsx,21,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.7541b915,写死,正常,名称,label,apps/web/src/components/StatusBadge.tsx,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.9fcd1b76,写死,已暂停,名称,label,apps/web/src/components/StatusBadge.tsx,23,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.e86d1303,写死,已清退,名称,label,apps/web/src/components/StatusBadge.tsx,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.5a3411df,写死,测试,名称,label,apps/web/src/components/StatusBadge.tsx,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.9258cebe,写死,待派车,名称,label,apps/web/src/components/StatusBadge.tsx,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3fe1e24b,写死,等待投递,名称,label,apps/web/src/components/StatusBadge.tsx,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.4eadd8df,写死,成功,名称,label,apps/web/src/components/StatusBadge.tsx,69,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.57f30f43,写死,申请中,名称,label,apps/web/src/components/StatusBadge.tsx,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.f9f52900,写死,审核中,名称,label,apps/web/src/components/StatusBadge.tsx,21,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3bd96d52,写死,已签约,名称,label,apps/web/src/components/StatusBadge.tsx,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.d86cab9f,写死,试运营,名称,label,apps/web/src/components/StatusBadge.tsx,23,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.7541b915,写死,正常,名称,label,apps/web/src/components/StatusBadge.tsx,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.9fcd1b76,写死,已暂停,名称,label,apps/web/src/components/StatusBadge.tsx,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.e86d1303,写死,已清退,名称,label,apps/web/src/components/StatusBadge.tsx,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.5a3411df,写死,测试,名称,label,apps/web/src/components/StatusBadge.tsx,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.9258cebe,写死,待派车,名称,label,apps/web/src/components/StatusBadge.tsx,50,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3fe1e24b,写死,等待投递,名称,label,apps/web/src/components/StatusBadge.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.4eadd8df,写死,成功,名称,label,apps/web/src/components/StatusBadge.tsx,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.fdaa1174,写死,第 {number} 步，,正文,<span>,apps/web/src/components/StepNav.tsx,49,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.bb3b3b4e,写死,第 {number} 步，共 {length} 步 · {name}{statusText},说明,summary,apps/web/src/components/StepNav.tsx,76,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.524a6063,写死,密码,文字,,apps/web/src/components/TextField.tsx,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
@@ -9694,7 +9694,7 @@
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.2840064a,写死,上下车加价的区域,文字,where,apps/web/src/lib/charter-layers.ts,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.3b6df015,写死,行程加价的区域,文字,where,apps/web/src/lib/charter-layers.ts,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.8d1610e7,写死,「{a}」和「{b}」{area}：同一个商品的{where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分,文字,layerOverlapSentence(),apps/web/src/lib/charter-layers.ts,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,供应商后台的界面语言（console-lang.ts）,console-lang.d64a0226,写死,中文,文字,zh,apps/web/src/lib/console-lang.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面语言（console-lang.ts）,console-lang.d64a0226,写死,中文,文字,zh,apps/web/src/lib/console-lang.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 63 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.copied,已走 key,已复制,文字,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,12,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.failedTitle,已走 key,没有复制成功,标题,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,13,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.done,已走 key,我已经复制好了,文字,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,14,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
@@ -10295,103 +10295,103 @@
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4017873f,写死,即时通讯,文字,text,apps/web/src/lib/no-show-evidence.ts,147,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6813e606,写死,打电话,文字,text,apps/web/src/lib/no-show-evidence.ts,147,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,通知中心页面上的显示（notification-display.ts）,notification-display.notificationLocale,已走 key,简体中文,文字,NOTIFICATION_LOCALE_TEXTS,apps/web/src/lib/notification-display.ts,25,供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5b36d6f5,写死,申请中,文字,applying,apps/web/src/lib/onboarding-display.ts,10,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9813f8b5,写死,审核中,文字,reviewing,apps/web/src/lib/onboarding-display.ts,11 77 100,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3fb17163,写死,已签约,文字,signed,apps/web/src/lib/onboarding-display.ts,12,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.de38d56d,写死,试运营,文字,trial,apps/web/src/lib/onboarding-display.ts,13,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d35ccea7,写死,正常,文字,active,apps/web/src/lib/onboarding-display.ts,14,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.29834ae8,写死,已暂停,文字,suspended,apps/web/src/lib/onboarding-display.ts,15,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f09f3366,写死,已清退,文字,terminated,apps/web/src/lib/onboarding-display.ts,16,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6d98d040,写死,填企业信息、上传资质，交齐后提交审核。,文字,applying,apps/web/src/lib/onboarding-display.ts,21,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.7bce0098,写死,资质正在审核。审核通过、合同生效后签约。,文字,reviewing,apps/web/src/lib/onboarding-display.ts,22,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.afdc19d4,写死,可以建区域和商品，还不能上架。完成测试单后开始试运营。,文字,signed,apps/web/src/lib/onboarding-display.ts,23,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.68796df7,写死,可以上架、参与比价，每天最多接 10 单。满 30 天、完成 20 单且没有重大投诉后自动转正式。,文字,trial,apps/web/src/lib/onboarding-display.ts,24,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3263b647,写死,正常参与比价，没有每日订单上限。,文字,active,apps/web/src/lib/onboarding-display.ts,25,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.60a391ee,写死,商品不参与比价、不能接新订单；已经接下的订单照常履约。,文字,suspended,apps/web/src/lib/onboarding-display.ts,26,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f81731af,写死,只能查看历史，不能再修改。,文字,terminated,apps/web/src/lib/onboarding-display.ts,27,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.33be6af0,写死,测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。,说明,TEST_TENANT_SIGNED_HINT,apps/web/src/lib/onboarding-display.ts,31,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.b4d707d6,写死,有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,45,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.b4d8ca07,写死,有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,45,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4bccd583,写死,有资质被驳回或要求补充，请按平台的意见重新提交。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,46,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ddd7f7f5,写死,有资质被驳回或要求补充，需要供应商重新提交。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,46,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.11d4a7be,写死,资质正在审核（合同已生效）。审核通过后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,50,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2e5b9087,写死,资质已全部审核通过。等合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,51,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fa997d3e,写死,资质已全部审核通过。合同生效后可以签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,51,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.79a3c565,写死,资质已全部审核通过、合同已生效，可以签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,52,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9afbcace,写死,资质已全部审核通过、合同已生效，等平台签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,52,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9a1a694a,写死,人工暂停,文字,manual,apps/web/src/lib/onboarding-display.ts,56,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.495b342a,写死,必交资质已到期,文字,document_expired,apps/web/src/lib/onboarding-display.ts,57,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2ecc222b,写死,履约评分低于 3.50,文字,score_below_red_line,apps/web/src/lib/onboarding-display.ts,58,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f9e7cdc7,写死,近 30 天司机未到 3 次,文字,driver_no_show,apps/web/src/lib/onboarding-display.ts,59,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.7a5e0002,写死,履约评分低于 4.00,文字,score_below_threshold,apps/web/src/lib/onboarding-display.ts,63,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1262bd11,写死,近 30 天司机未到 2 次,文字,driver_no_show,apps/web/src/lib/onboarding-display.ts,64,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d6ac239a,写死,未提交,名称,label,apps/web/src/lib/onboarding-display.ts,76,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.58355f8e,写死,已驳回,名称,label,apps/web/src/lib/onboarding-display.ts,78 102,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.961c93b5,写死,要求补充,名称,label,apps/web/src/lib/onboarding-display.ts,79 103,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6b605d50,写死,已通过,名称,label,apps/web/src/lib/onboarding-display.ts,80 101,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6c7cc3a4,写死,快到期,名称,label,apps/web/src/lib/onboarding-display.ts,81,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fbc8dea8,写死,已到期,名称,label,apps/web/src/lib/onboarding-display.ts,82,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d61f7bb6,写死,{pending}（审核中）,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,92,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c4308415,写死,无到期日,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,93,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3487b1d9,写死,（还有 {days_left} 天）,文字,current,apps/web/src/lib/onboarding-display.ts,95,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4cfce67e,写死,{current}；新的一份 {pending}（审核中）,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,96,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f47fbb31,写死,已被新证件取代,名称,label,apps/web/src/lib/onboarding-display.ts,104,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6bf163c2,写死,提交审核,按钮,submit,apps/web/src/lib/onboarding-display.ts,108,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ce9fde3d,写死,退回补充,文字,return,apps/web/src/lib/onboarding-display.ts,109,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.bb4c8ab0,写死,签约,文字,sign,apps/web/src/lib/onboarding-display.ts,110,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.eeefbca5,写死,开始试运营,文字,start_trial,apps/web/src/lib/onboarding-display.ts,111,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a16db382,写死,转为正式,文字,promote,apps/web/src/lib/onboarding-display.ts,112,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3f6c1a85,写死,暂停,文字,suspend,apps/web/src/lib/onboarding-display.ts,113,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.928d2aa4,写死,恢复,文字,resume,apps/web/src/lib/onboarding-display.ts,114,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.41c47b7d,写死,清退,文字,terminate,apps/web/src/lib/onboarding-display.ts,115,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.e284d13f,写死,观察期变化,文字,observation,apps/web/src/lib/onboarding-display.ts,116,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fe16ffe3,写死,供应商,文字,tenant_user,apps/web/src/lib/onboarding-display.ts,120,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.dc59b8b7,写死,平台,文字,platform_user,apps/web/src/lib/onboarding-display.ts,121,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2ddb4b72,写死,系统（每日检查）,文字,system,apps/web/src/lib/onboarding-display.ts,122,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.83a1fbff,写死,暂停原因：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,131,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2d858bd6,写死,消除：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,132,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a3a093bd,写死,进入观察期：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,133,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2f1bb423,写死,退出观察期,文字,parts.push(),apps/web/src/lib/onboarding-display.ts,134,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.88112577,写死,观察原因：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,135,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.53dd7474,写死,还没有提交,文字,DOCUMENT_MISSING,apps/web/src/lib/onboarding-display.ts,140,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.30cff10e,写死,被驳回或要求补充，要重新提交一份,文字,DOCUMENT_NEEDS_RESUBMISSION,apps/web/src/lib/onboarding-display.ts,141,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c841f98f,写死,已到期，要换一份在有效期内的,文字,DOCUMENT_EXPIRED,apps/web/src/lib/onboarding-display.ts,142,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.25ba19c4,写死,还没有审核通过,文字,DOCUMENT_NOT_APPROVED,apps/web/src/lib/onboarding-display.ts,143,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5cb6c59d,写死,还没有已生效的合同,文字,CONTRACT_NOT_EFFECTIVE,apps/web/src/lib/onboarding-display.ts,144,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4086499d,写死,还没有通过上架校验的商品,文字,NO_PUBLISHABLE_PRODUCT,apps/web/src/lib/onboarding-display.ts,145,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1a996f10,写死,必交资质不全或已到期,提示,DOCUMENTS_INVALID,apps/web/src/lib/onboarding-display.ts,146,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c0a7cca5,写死,必填,提示,REQUIRED,apps/web/src/lib/onboarding-display.ts,147,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.e14a8d59,写死,所在国家,文字,country_code,apps/web/src/lib/onboarding-display.ts,151,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d82ccedd,写死,法定名称,名称,legal_name,apps/web/src/lib/onboarding-display.ts,152,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1c59c290,写死,登记号,文字,registration_no,apps/web/src/lib/onboarding-display.ts,153,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fedd06ae,写死,地址,文字,address,apps/web/src/lib/onboarding-display.ts,154,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9e2416c0,写死,联系人,名称,contact_name,apps/web/src/lib/onboarding-display.ts,155,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2bd1fe96,写死,联系电话,文字,contact_phone,apps/web/src/lib/onboarding-display.ts,156,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c3cd034b,写死,联系邮箱,文字,contact_email,apps/web/src/lib/onboarding-display.ts,157,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.024a90e0,写死,合同,文字,what,apps/web/src/lib/onboarding-display.ts,163,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.57a5217e,写死,资质,文字,what,apps/web/src/lib/onboarding-display.ts,163 200 201 202,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a34833c7,写死,商品,文字,what,apps/web/src/lib/onboarding-display.ts,163,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.bbfaf1ca,写死,测试单说明,文字,what,apps/web/src/lib/onboarding-display.ts,163,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.0ea06297,写死,按时派车率,文字,dispatch,apps/web/src/lib/onboarding-display.ts,169,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.8ef1e6bc,写死,准时到达率,文字,arrival,apps/web/src/lib/onboarding-display.ts,170,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.12246bc4,写死,客人评价均分,文字,rating,apps/web/src/lib/onboarding-display.ts,171,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9412380e,写死,投诉率,文字,complaint,apps/web/src/lib/onboarding-display.ts,172,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9331c396,写死,履约失败率,提示,failure,apps/web/src/lib/onboarding-display.ts,173,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.504c3363,写死,没有数据,文字,rateText(),apps/web/src/lib/onboarding-display.ts,183 188,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.029098e4,写死,{…} 分,文字,componentValueText(),apps/web/src/lib/onboarding-display.ts,189,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.47f385c7,写死,原因：{…}。{suspended},文字,text,apps/web/src/lib/onboarding-display.ts,194,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ef1cfe75,写死,已暂停。,标题,title,apps/web/src/lib/onboarding-display.ts,194,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4100b59a,写死,原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。,文字,text,apps/web/src/lib/onboarding-display.ts,195,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f7783c2b,写死,在观察期。,标题,title,apps/web/src/lib/onboarding-display.ts,195,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.900622ef,写死,{…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。,文字,,apps/web/src/lib/onboarding-display.ts,200,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.86432336,写死,这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。,文字,,apps/web/src/lib/onboarding-display.ts,201,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ff8146c3,写死,{…}已于 {…} 到期。{…},文字,,apps/web/src/lib/onboarding-display.ts,201,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3f7be88a,写死,被驳回：{…},文字,,apps/web/src/lib/onboarding-display.ts,202,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5c22ed60,写死,需要补充：{…},文字,,apps/web/src/lib/onboarding-display.ts,202,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fee19762,写死,已审核通过,文字,,apps/web/src/lib/onboarding-display.ts,202,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6c52b218,写死,状态变为「{…}」{…},文字,,apps/web/src/lib/onboarding-display.ts,203,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.83da06ee,写死,进入观察期：{…}。请尽快整改。,文字,,apps/web/src/lib/onboarding-display.ts,204,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.422ff445,写死,已退出观察期。,文字,,apps/web/src/lib/onboarding-display.ts,205,供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5b36d6f5,写死,申请中,文字,applying,apps/web/src/lib/onboarding-display.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9813f8b5,写死,审核中,文字,reviewing,apps/web/src/lib/onboarding-display.ts,12 119 142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3fb17163,写死,已签约,文字,signed,apps/web/src/lib/onboarding-display.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.de38d56d,写死,试运营,文字,trial,apps/web/src/lib/onboarding-display.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d35ccea7,写死,正常,文字,active,apps/web/src/lib/onboarding-display.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.29834ae8,写死,已暂停,文字,suspended,apps/web/src/lib/onboarding-display.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f09f3366,写死,已清退,文字,terminated,apps/web/src/lib/onboarding-display.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6d98d040,写死,填企业信息、上传资质，交齐后提交审核。,文字,applying,apps/web/src/lib/onboarding-display.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.7bce0098,写死,资质正在审核。审核通过、合同生效后签约。,文字,reviewing,apps/web/src/lib/onboarding-display.ts,49,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.afdc19d4,写死,可以建区域和商品，还不能上架。完成测试单后开始试运营。,文字,signed,apps/web/src/lib/onboarding-display.ts,50,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.68796df7,写死,可以上架、参与比价，每天最多接 10 单。满 30 天、完成 20 单且没有重大投诉后自动转正式。,文字,trial,apps/web/src/lib/onboarding-display.ts,51,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3263b647,写死,正常参与比价，没有每日订单上限。,文字,active,apps/web/src/lib/onboarding-display.ts,52,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.60a391ee,写死,商品不参与比价、不能接新订单；已经接下的订单照常履约。,文字,suspended,apps/web/src/lib/onboarding-display.ts,53,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f81731af,写死,只能查看历史，不能再修改。,文字,terminated,apps/web/src/lib/onboarding-display.ts,54,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.33be6af0,写死,测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。,说明,TEST_TENANT_SIGNED_HINT,apps/web/src/lib/onboarding-display.ts,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.b4d707d6,写死,有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.b4d8ca07,写死,有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4bccd583,写死,有资质被驳回或要求补充，请按平台的意见重新提交。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ddd7f7f5,写死,有资质被驳回或要求补充，需要供应商重新提交。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.11d4a7be,写死,资质正在审核（合同已生效）。审核通过后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2e5b9087,写死,资质已全部审核通过。等合同生效后签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fa997d3e,写死,资质已全部审核通过。合同生效后可以签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.79a3c565,写死,资质已全部审核通过、合同已生效，可以签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9afbcace,写死,资质已全部审核通过、合同已生效，等平台签约。,说明,progressHint(),apps/web/src/lib/onboarding-display.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9a1a694a,写死,人工暂停,文字,manual,apps/web/src/lib/onboarding-display.ts,84,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.495b342a,写死,必交资质已到期,文字,document_expired,apps/web/src/lib/onboarding-display.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2ecc222b,写死,履约评分低于 3.50,文字,score_below_red_line,apps/web/src/lib/onboarding-display.ts,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f9e7cdc7,写死,近 30 天司机未到 3 次,文字,driver_no_show,apps/web/src/lib/onboarding-display.ts,87,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.7a5e0002,写死,履约评分低于 4.00,文字,score_below_threshold,apps/web/src/lib/onboarding-display.ts,91,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1262bd11,写死,近 30 天司机未到 2 次,文字,driver_no_show,apps/web/src/lib/onboarding-display.ts,92,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d6ac239a,写死,未提交,名称,label,apps/web/src/lib/onboarding-display.ts,118,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.58355f8e,写死,已驳回,名称,label,apps/web/src/lib/onboarding-display.ts,120 144,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.961c93b5,写死,要求补充,名称,label,apps/web/src/lib/onboarding-display.ts,121 145,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6b605d50,写死,已通过,名称,label,apps/web/src/lib/onboarding-display.ts,122 143,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6c7cc3a4,写死,快到期,名称,label,apps/web/src/lib/onboarding-display.ts,123,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fbc8dea8,写死,已到期,名称,label,apps/web/src/lib/onboarding-display.ts,124,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d61f7bb6,写死,{pending}（审核中）,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c4308415,写死,无到期日,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,135,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3487b1d9,写死,（还有 {days_left} 天）,文字,current,apps/web/src/lib/onboarding-display.ts,137,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4cfce67e,写死,{current}；新的一份 {pending}（审核中）,文字,requirementExpiryText(),apps/web/src/lib/onboarding-display.ts,138,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f47fbb31,写死,已被新证件取代,名称,label,apps/web/src/lib/onboarding-display.ts,146,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6bf163c2,写死,提交审核,按钮,submit,apps/web/src/lib/onboarding-display.ts,150,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ce9fde3d,写死,退回补充,文字,return,apps/web/src/lib/onboarding-display.ts,151,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.bb4c8ab0,写死,签约,文字,sign,apps/web/src/lib/onboarding-display.ts,152,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.eeefbca5,写死,开始试运营,文字,start_trial,apps/web/src/lib/onboarding-display.ts,153,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a16db382,写死,转为正式,文字,promote,apps/web/src/lib/onboarding-display.ts,154,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3f6c1a85,写死,暂停,文字,suspend,apps/web/src/lib/onboarding-display.ts,155,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.928d2aa4,写死,恢复,文字,resume,apps/web/src/lib/onboarding-display.ts,156,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.41c47b7d,写死,清退,文字,terminate,apps/web/src/lib/onboarding-display.ts,157,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.e284d13f,写死,观察期变化,文字,observation,apps/web/src/lib/onboarding-display.ts,158,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fe16ffe3,写死,供应商,文字,tenant_user,apps/web/src/lib/onboarding-display.ts,162,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.dc59b8b7,写死,平台,文字,platform_user,apps/web/src/lib/onboarding-display.ts,163,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2ddb4b72,写死,系统（每日检查）,文字,system,apps/web/src/lib/onboarding-display.ts,164,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.83a1fbff,写死,暂停原因：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,173,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2d858bd6,写死,消除：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,174,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a3a093bd,写死,进入观察期：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,175,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2f1bb423,写死,退出观察期,文字,parts.push(),apps/web/src/lib/onboarding-display.ts,176,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.88112577,写死,观察原因：{…},文字,parts.push(),apps/web/src/lib/onboarding-display.ts,177,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.53dd7474,写死,还没有提交,文字,DOCUMENT_MISSING,apps/web/src/lib/onboarding-display.ts,182,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.30cff10e,写死,被驳回或要求补充，要重新提交一份,文字,DOCUMENT_NEEDS_RESUBMISSION,apps/web/src/lib/onboarding-display.ts,183,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c841f98f,写死,已到期，要换一份在有效期内的,文字,DOCUMENT_EXPIRED,apps/web/src/lib/onboarding-display.ts,184,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.25ba19c4,写死,还没有审核通过,文字,DOCUMENT_NOT_APPROVED,apps/web/src/lib/onboarding-display.ts,185,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5cb6c59d,写死,还没有已生效的合同,文字,CONTRACT_NOT_EFFECTIVE,apps/web/src/lib/onboarding-display.ts,186,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4086499d,写死,还没有通过上架校验的商品,文字,NO_PUBLISHABLE_PRODUCT,apps/web/src/lib/onboarding-display.ts,187,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1a996f10,写死,必交资质不全或已到期,提示,DOCUMENTS_INVALID,apps/web/src/lib/onboarding-display.ts,188,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c0a7cca5,写死,必填,提示,REQUIRED,apps/web/src/lib/onboarding-display.ts,189,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.e14a8d59,写死,所在国家,文字,country_code,apps/web/src/lib/onboarding-display.ts,193,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.d82ccedd,写死,法定名称,名称,legal_name,apps/web/src/lib/onboarding-display.ts,194,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.1c59c290,写死,登记号,文字,registration_no,apps/web/src/lib/onboarding-display.ts,195,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fedd06ae,写死,地址,文字,address,apps/web/src/lib/onboarding-display.ts,196,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9e2416c0,写死,联系人,名称,contact_name,apps/web/src/lib/onboarding-display.ts,197,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.2bd1fe96,写死,联系电话,文字,contact_phone,apps/web/src/lib/onboarding-display.ts,198,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.c3cd034b,写死,联系邮箱,文字,contact_email,apps/web/src/lib/onboarding-display.ts,199,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.024a90e0,写死,合同,文字,what,apps/web/src/lib/onboarding-display.ts,205,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.57a5217e,写死,资质,文字,what,apps/web/src/lib/onboarding-display.ts,205 248 249 250,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.a34833c7,写死,商品,文字,what,apps/web/src/lib/onboarding-display.ts,205,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.bbfaf1ca,写死,测试单说明,文字,what,apps/web/src/lib/onboarding-display.ts,205,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.0ea06297,写死,按时派车率,文字,dispatch,apps/web/src/lib/onboarding-display.ts,211,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.8ef1e6bc,写死,准时到达率,文字,arrival,apps/web/src/lib/onboarding-display.ts,212,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.12246bc4,写死,客人评价均分,文字,rating,apps/web/src/lib/onboarding-display.ts,213,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9412380e,写死,投诉率,文字,complaint,apps/web/src/lib/onboarding-display.ts,214,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9331c396,写死,履约失败率,提示,failure,apps/web/src/lib/onboarding-display.ts,215,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.504c3363,写死,没有数据,文字,rateText(),apps/web/src/lib/onboarding-display.ts,225 230,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.029098e4,写死,{…} 分,文字,componentValueText(),apps/web/src/lib/onboarding-display.ts,232,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.47f385c7,写死,原因：{…}。{suspended},文字,text,apps/web/src/lib/onboarding-display.ts,242,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ef1cfe75,写死,已暂停。,标题,title,apps/web/src/lib/onboarding-display.ts,242,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.4100b59a,写死,原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。,文字,text,apps/web/src/lib/onboarding-display.ts,243,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.f7783c2b,写死,在观察期。,标题,title,apps/web/src/lib/onboarding-display.ts,243,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.900622ef,写死,{…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。,文字,,apps/web/src/lib/onboarding-display.ts,248,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.86432336,写死,这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。,文字,,apps/web/src/lib/onboarding-display.ts,249,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.ff8146c3,写死,{…}已于 {…} 到期。{…},文字,,apps/web/src/lib/onboarding-display.ts,249,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3f7be88a,写死,被驳回：{…},文字,,apps/web/src/lib/onboarding-display.ts,250,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5c22ed60,写死,需要补充：{…},文字,,apps/web/src/lib/onboarding-display.ts,250,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.fee19762,写死,已审核通过,文字,,apps/web/src/lib/onboarding-display.ts,250,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.6c52b218,写死,状态变为「{…}」{…},文字,,apps/web/src/lib/onboarding-display.ts,251,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.83da06ee,写死,进入观察期：{…}。请尽快整改。,文字,,apps/web/src/lib/onboarding-display.ts,252,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.422ff445,写死,已退出观察期。,文字,,apps/web/src/lib/onboarding-display.ts,253,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.3dbaff4f,写死,（已删除的区域）,文字,DELETED_AREA,apps/web/src/lib/order-area-price-display.ts,72,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.31822b45,写死,区域价 · {…},文字,pricingRouteText(),apps/web/src/lib/order-area-price-display.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.525c83f4,写死,区域价,文字,pricingRouteText(),apps/web/src/lib/order-area-price-display.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
@@ -10551,70 +10551,70 @@
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.extraType.toll,已走 key,高速费（凭票实报）,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,187,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.extraType.parking,已走 key,停车费（凭票实报）,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,188,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.orderItinerary,已走 key,全程约 {km}，预计 {duration}（含停留）,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,189,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3d386e54,写死,包车,文字,charter,apps/web/src/lib/order-money-display.ts,34,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4f3a0131,写死,接送机,文字,airport_transfer,apps/web/src/lib/order-money-display.ts,34,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a33ffa,写死,点对点,文字,point_to_point,apps/web/src/lib/order-money-display.ts,34,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.572ea3a2,写死,扣 {…},文字,feeText(),apps/web/src/lib/order-money-display.ts,41,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4eb74ec,写死,免费,文字,feeText(),apps/web/src/lib/order-money-display.ts,41,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.0959ff13,写死,用车前 ≥ {min_hours_before} 小时,文字,range,apps/web/src/lib/order-money-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2d9a593f,写死,{min_hours_before}–{upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6f9d571b,写死,< {upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.a5b1cc1b,写死,任何时候,文字,range,apps/web/src/lib/order-money-display.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24fd9dac,写死,改派,文字,REASSIGNED,apps/web/src/lib/order-money-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bf4b5c67,写死,改单,文字,CHANGED,apps/web/src/lib/order-money-display.ts,65,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2e5e89f9,写死,客人申请修改,文字,CHANGE_REQUESTED,apps/web/src/lib/order-money-display.ts,66,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e8400a15,写死,修改调整中,文字,CHANGE_ADJUSTING,apps/web/src/lib/order-money-display.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.181827e7,写死,修改被拒绝,文字,CHANGE_REJECTED,apps/web/src/lib/order-money-display.ts,68,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f49cefff,写死,修改没有确认,文字,CHANGE_EXPIRED,apps/web/src/lib/order-money-display.ts,69,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1893fcbf,写死,审核通过,文字,NO_SHOW_APPROVED,apps/web/src/lib/order-money-display.ts,70,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1aa94b36,写死,发起救援,文字,RESCUE_TRIGGERED,apps/web/src/lib/order-money-display.ts,71,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.69d8abef,写死,转给救援供应商,文字,RESCUED,apps/web/src/lib/order-money-display.ts,72,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.37eef5b7,写死,救援接单,文字,RESCUE_ASSIGNED,apps/web/src/lib/order-money-display.ts,73,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9c51dee9,写死,客人报告司机未到,文字,DRIVER_MISSING_REPORTED,apps/web/src/lib/order-money-display.ts,74,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f71f903a,写死,客人对加收提异议,文字,EXTRA_CHARGE_DISPUTED,apps/web/src/lib/order-money-display.ts,75,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.c9bc73c9,写死,还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。,文字,ORDER_NO_PAYMENTS_TEXT,apps/web/src/lib/order-money-display.ts,79,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.89b2e753,写死,还没有状态变化的记录。,文字,ORDER_NO_EVENTS_TEXT,apps/web/src/lib/order-money-display.ts,82,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.cf3ae3f4,写死,客人取消了订单,提示,orderCancelReasonText(),apps/web/src/lib/order-money-display.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bb67509e,写死,正在建付款,文字,creating,apps/web/src/lib/order-money-display.ts,103,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1e606310,写死,等客人付款,文字,requires_payment,apps/web/src/lib/order-money-display.ts,104,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3743b00e,写死,付款处理中,文字,processing,apps/web/src/lib/order-money-display.ts,105,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.43629250,写死,已付款,文字,succeeded,apps/web/src/lib/order-money-display.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.aa99e28a,写死,已作废（没有付款）,文字,canceled,apps/web/src/lib/order-money-display.ts,107,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2b765973,写死,扣款失败,提示,failed,apps/web/src/lib/order-money-display.ts,108 151,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bc45dc3,写死,补差价中,名称,label,apps/web/src/lib/order-money-display.ts,116,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.655672ba,写死,修改待确认,名称,label,apps/web/src/lib/order-money-display.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8ccd9c48,写死,调整中,名称,label,apps/web/src/lib/order-money-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4298f1a1,写死,已生效,名称,label,apps/web/src/lib/order-money-display.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4aa55b6e,写死,已拒绝,名称,label,apps/web/src/lib/order-money-display.ts,120,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.af26098a,写死,超时没确认,名称,label,apps/web/src/lib/order-money-display.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.95bcab28,写死,差价没扣到,名称,label,apps/web/src/lib/order-money-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b12e9fe6,写死,已作废,名称,label,apps/web/src/lib/order-money-display.ts,123,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bbbc8d4,写死,客人申请修改，等你处理,文字,change_request,apps/web/src/lib/order-money-display.ts,128,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d47500cf,写死,客人改了联系信息，已生效,文字,contact_changed,apps/web/src/lib/order-money-display.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f576427f,写死,修改已生效,文字,change_applied,apps/web/src/lib/order-money-display.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.daf48ea1,写死,修改没有通过（超时或平台代为拒绝）,文字,change_expired,apps/web/src/lib/order-money-display.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ab2e8623,写死,订单已取消,文字,order_cancelled,apps/web/src/lib/order-money-display.ts,132,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a453dd,写死,订单进入救援改派,文字,rescue_started,apps/web/src/lib/order-money-display.ts,133,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d14cda0c,写死,需调整司机：{driver_name} 没有邮箱，系统通知不到，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e720dc,写死,需调整司机：你们设置了手动发送，系统没有给 {driver_name} 发邮件，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e8cde8,写死,需调整司机：系统已发邮件给 {driver_name}，请确认他已经知道。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ac94679e,写死,异议期内,名称,label,apps/web/src/lib/order-money-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.7d3ae224,写死,待平台审核,名称,label,apps/web/src/lib/order-money-display.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3ce19fa7,写死,客人有异议,名称,label,apps/web/src/lib/order-money-display.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.031bb4df,写死,等扣款,名称,label,apps/web/src/lib/order-money-display.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.83cd4c9a,写死,扣款中,名称,label,apps/web/src/lib/order-money-display.ts,149,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.db2c1c1d,写死,已扣款,名称,label,apps/web/src/lib/order-money-display.ts,150,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6b8e768d,写死,已驳回,名称,label,apps/web/src/lib/order-money-display.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b072f360,写死,已撤回,名称,label,apps/web/src/lib/order-money-display.ts,153,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4b3c69fd,写死,等着发,名称,label,apps/web/src/lib/order-money-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24ca5573,写死,处理中,名称,label,apps/web/src/lib/order-money-display.ts,158,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ebe735bd,写死,已退,名称,label,apps/web/src/lib/order-money-display.ts,159,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b8c46cc8,写死,失败,名称,label,apps/web/src/lib/order-money-display.ts,160,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8029b075,写死,客人提了异议,文字,DISPUTED,apps/web/src/lib/order-money-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e651eb19,写死,没有凭证,文字,NO_EVIDENCE,apps/web/src/lib/order-money-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.fdb57ff6,写死,超过对外价 50%,文字,OVER_THRESHOLD,apps/web/src/lib/order-money-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.317d9e19,写死,国际航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,201,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f7f8c380,写死,国内航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,201,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3d386e54,写死,包车,文字,charter,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4f3a0131,写死,接送机,文字,airport_transfer,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a33ffa,写死,点对点,文字,point_to_point,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.572ea3a2,写死,扣 {…},文字,feeText(),apps/web/src/lib/order-money-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4eb74ec,写死,免费,文字,feeText(),apps/web/src/lib/order-money-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.0959ff13,写死,用车前 ≥ {min_hours_before} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2d9a593f,写死,{min_hours_before}–{upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6f9d571b,写死,< {upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.a5b1cc1b,写死,任何时候,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24fd9dac,写死,改派,文字,REASSIGNED,apps/web/src/lib/order-money-display.ts,65,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bf4b5c67,写死,改单,文字,CHANGED,apps/web/src/lib/order-money-display.ts,66,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2e5e89f9,写死,客人申请修改,文字,CHANGE_REQUESTED,apps/web/src/lib/order-money-display.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e8400a15,写死,修改调整中,文字,CHANGE_ADJUSTING,apps/web/src/lib/order-money-display.ts,68,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.181827e7,写死,修改被拒绝,文字,CHANGE_REJECTED,apps/web/src/lib/order-money-display.ts,69,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f49cefff,写死,修改没有确认,文字,CHANGE_EXPIRED,apps/web/src/lib/order-money-display.ts,70,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1893fcbf,写死,审核通过,文字,NO_SHOW_APPROVED,apps/web/src/lib/order-money-display.ts,71,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1aa94b36,写死,发起救援,文字,RESCUE_TRIGGERED,apps/web/src/lib/order-money-display.ts,72,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.69d8abef,写死,转给救援供应商,文字,RESCUED,apps/web/src/lib/order-money-display.ts,73,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.37eef5b7,写死,救援接单,文字,RESCUE_ASSIGNED,apps/web/src/lib/order-money-display.ts,74,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9c51dee9,写死,客人报告司机未到,文字,DRIVER_MISSING_REPORTED,apps/web/src/lib/order-money-display.ts,75,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f71f903a,写死,客人对加收提异议,文字,EXTRA_CHARGE_DISPUTED,apps/web/src/lib/order-money-display.ts,76,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.c9bc73c9,写死,还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。,文字,ORDER_NO_PAYMENTS_TEXT,apps/web/src/lib/order-money-display.ts,80,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.89b2e753,写死,还没有状态变化的记录。,文字,ORDER_NO_EVENTS_TEXT,apps/web/src/lib/order-money-display.ts,83,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.cf3ae3f4,写死,客人取消了订单,提示,orderCancelReasonText(),apps/web/src/lib/order-money-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bb67509e,写死,正在建付款,文字,creating,apps/web/src/lib/order-money-display.ts,104,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1e606310,写死,等客人付款,文字,requires_payment,apps/web/src/lib/order-money-display.ts,105,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3743b00e,写死,付款处理中,文字,processing,apps/web/src/lib/order-money-display.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.43629250,写死,已付款,文字,succeeded,apps/web/src/lib/order-money-display.ts,107,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.aa99e28a,写死,已作废（没有付款）,文字,canceled,apps/web/src/lib/order-money-display.ts,108,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2b765973,写死,扣款失败,提示,failed,apps/web/src/lib/order-money-display.ts,109 167,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bc45dc3,写死,补差价中,名称,label,apps/web/src/lib/order-money-display.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.655672ba,写死,修改待确认,名称,label,apps/web/src/lib/order-money-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8ccd9c48,写死,调整中,名称,label,apps/web/src/lib/order-money-display.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4298f1a1,写死,已生效,名称,label,apps/web/src/lib/order-money-display.ts,120,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4aa55b6e,写死,已拒绝,名称,label,apps/web/src/lib/order-money-display.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.af26098a,写死,超时没确认,名称,label,apps/web/src/lib/order-money-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.95bcab28,写死,差价没扣到,名称,label,apps/web/src/lib/order-money-display.ts,123,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b12e9fe6,写死,已作废,名称,label,apps/web/src/lib/order-money-display.ts,124,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bbbc8d4,写死,客人申请修改，等你处理,文字,change_request,apps/web/src/lib/order-money-display.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d47500cf,写死,客人改了联系信息，已生效,文字,contact_changed,apps/web/src/lib/order-money-display.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f576427f,写死,修改已生效,文字,change_applied,apps/web/src/lib/order-money-display.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.daf48ea1,写死,修改没有通过（超时或平台代为拒绝）,文字,change_expired,apps/web/src/lib/order-money-display.ts,132,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ab2e8623,写死,订单已取消,文字,order_cancelled,apps/web/src/lib/order-money-display.ts,133,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a453dd,写死,订单进入救援改派,文字,rescue_started,apps/web/src/lib/order-money-display.ts,134,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d14cda0c,写死,需调整司机：{driver_name} 没有邮箱，系统通知不到，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e720dc,写死,需调整司机：你们设置了手动发送，系统没有给 {driver_name} 发邮件，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,156,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e8cde8,写死,需调整司机：系统已发邮件给 {driver_name}，请确认他已经知道。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ac94679e,写死,异议期内,名称,label,apps/web/src/lib/order-money-display.ts,161,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.7d3ae224,写死,待平台审核,名称,label,apps/web/src/lib/order-money-display.ts,162,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3ce19fa7,写死,客人有异议,名称,label,apps/web/src/lib/order-money-display.ts,163,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.031bb4df,写死,等扣款,名称,label,apps/web/src/lib/order-money-display.ts,164,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.83cd4c9a,写死,扣款中,名称,label,apps/web/src/lib/order-money-display.ts,165,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.db2c1c1d,写死,已扣款,名称,label,apps/web/src/lib/order-money-display.ts,166,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6b8e768d,写死,已驳回,名称,label,apps/web/src/lib/order-money-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b072f360,写死,已撤回,名称,label,apps/web/src/lib/order-money-display.ts,169,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4b3c69fd,写死,等着发,名称,label,apps/web/src/lib/order-money-display.ts,173,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24ca5573,写死,处理中,名称,label,apps/web/src/lib/order-money-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ebe735bd,写死,已退,名称,label,apps/web/src/lib/order-money-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b8c46cc8,写死,失败,名称,label,apps/web/src/lib/order-money-display.ts,176,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8029b075,写死,客人提了异议,文字,DISPUTED,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e651eb19,写死,没有凭证,文字,NO_EVIDENCE,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.fdb57ff6,写死,超过对外价 50%,文字,OVER_THRESHOLD,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.317d9e19,写死,国际航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,217,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f7f8c380,写死,国内航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,217,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.e6c6c3cb,写死,地址里还有订单令牌,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,210,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.673c3899,写死,Stripe.js 没有加载出来,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,215,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.3f0070eb,写死,查不到这笔付款,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,219,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
