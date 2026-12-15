@@ -802,74 +802,74 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantRescuePages.1f49de07` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [TenantRescuePages.tsx:30](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L30) |
-| `TenantRescuePages.90bf2ee9` | 写死 | 你没有权限查看这里 | 标题 | [TenantRescuePages.tsx:30](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L30) |
-| `TenantRescuePages.961b73d4` | 写死 | 请写明为什么接不了（平台会据此安排救援） | 文字 | [TenantRescuePages.tsx:63](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L63) |
-| `TenantRescuePages.d4b33ef1` | 写死 | 已声明无法履约：平台正在安排救援，违约金 {…}% | 文字 | [TenantRescuePages.tsx:70](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L70) |
-| `TenantRescuePages.2e19956f` | 写死 | 声明 | 文字 | [TenantRescuePages.tsx:72](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L72) |
-| `TenantRescuePages.0e11c4a7` | 写死 | 确认声明 | 按钮 | [TenantRescuePages.tsx:78](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L78) |
-| `TenantRescuePages.a55047f0` | 写死 | 声明无法履约 | 标题 | [TenantRescuePages.tsx:78](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L78) |
-| `TenantRescuePages.b2d0696e` | 写死 | 再想想 | 按钮 | [TenantRescuePages.tsx:78](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L78) |
-| `TenantRescuePages.2bf013f4` | 写死 | 声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。 | 正文 | [TenantRescuePages.tsx:79](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L79) |
-| `TenantRescuePages.074f1a15` | 写死 | 按现在声明的违约金 | 名称 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
-| `TenantRescuePages.6cef48db` | 写死 | 另外承担 | 名称 | [TenantRescuePages.tsx:83](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L83) |
-| `TenantRescuePages.aec38ce1` | 写死 | 救援差价：救援供应商的结算价比这一单的结算价高出的部分（低了记 0） | 正文 | [TenantRescuePages.tsx:83](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L83) |
-| `TenantRescuePages.f8995827` | 写死 | 违约金阶梯（按声明时离用车多久）：用车前 24 小时以上 0；2–24 小时 30%；不到 2 小时 100%。不可抗力经平台认定可以免除。现在只记账，结算时从账单里扣。 | 正文 | [TenantRescuePages.tsx:86](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L86) |
-| `TenantRescuePages.1afded76` | 写死 | 如「车辆故障，当天没有备用车」 | 说明 | [TenantRescuePages.tsx:87](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L87) |
-| `TenantRescuePages.612c36fc` | 写死 | 原因 | 名称 | [TenantRescuePages.tsx:87](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L87)、124 行 |
-| `TenantRescuePages.cdd9b856` | 写死 | 应扣款项 | 读屏说明 | [TenantRescuePages.tsx:95](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L95)、276 行 |
-| `TenantRescuePages.080b370b` | 写死 | ；免除说明：{waive\_reason} | 正文 | [TenantRescuePages.tsx:100](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L100)、300 行 |
-| `TenantRescuePages.65cca457` | 写死 | 救援单 | 标题 | [TenantRescuePages.tsx:113](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L113)、208、209 行 |
-| `TenantRescuePages.22364c67` | 写死 | {…} 接单 | 正文 | [TenantRescuePages.tsx:114](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L114) |
-| `TenantRescuePages.5ddfd706` | 写死 | 这一单是你们接的救援单（{…}），按普通订单履约，结算价是救援单上的价。 | 正文 | [TenantRescuePages.tsx:114](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L114) |
-| `TenantRescuePages.812c701c` | 写死 | 救援改派 | 标题 | [TenantRescuePages.tsx:120](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L120) |
-| `TenantRescuePages.2976de42` | 写死 | 情形 | 名称 | [TenantRescuePages.tsx:122](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L122) |
-| `TenantRescuePages.40730c86` | 写死 | 时间 | 名称 | [TenantRescuePages.tsx:123](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L123) |
-| `TenantRescuePages.bbbd6eef` | 写死 | 违约金 | 名称 | [TenantRescuePages.tsx:125](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L125) |
-| `TenantRescuePages.03ee1a0f` | 写死 | 订单已取消 | 正文 | [TenantRescuePages.tsx:126](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L126) |
-| `TenantRescuePages.2e46e61b` | 写死 | 平台正在安排救援 | 正文 | [TenantRescuePages.tsx:126](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L126) |
-| `TenantRescuePages.39f9fa69` | 写死 | 进展 | 名称 | [TenantRescuePages.tsx:126](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L126) |
-| `TenantRescuePages.cf14ba91` | 写死 | 已改派给别的供应商 | 正文 | [TenantRescuePages.tsx:126](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L126) |
-| `TenantRescuePages.036d30fa` | 写死 | 平台已认定，应扣款项全部免除 | 正文 | [TenantRescuePages.tsx:127](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L127) |
-| `TenantRescuePages.0be1c468` | 写死 | 不可抗力 | 名称 | [TenantRescuePages.tsx:127](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L127) |
-| `TenantRescuePages.ee1c5c7e` | 写死 | 应扣款项现在只记账，结算时从你们的账单里扣。 | 正文 | [TenantRescuePages.tsx:131](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L131) |
-| `TenantRescuePages.4ea1dfb5` | 写死 | 看全部违约金与扣款 | 链接 | [TenantRescuePages.tsx:134](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L134) |
-| `TenantRescuePages.588b767e` | 写死 | 行程 | 名称 | [TenantRescuePages.tsx:168](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L168) |
-| `TenantRescuePages.d82fcb29` | 写死 | 人数行李 | 名称 | [TenantRescuePages.tsx:169](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L169) |
-| `TenantRescuePages.dc7cb3a7` | 写死 | {passengers} 人 {luggage} 件行李 | 正文 | [TenantRescuePages.tsx:169](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L169) |
-| `TenantRescuePages.aa053df0` | 写死 | 结算价 | 名称 | [TenantRescuePages.tsx:170](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L170) |
-| `TenantRescuePages.7704bf27` | 写死 | 接单期限 | 名称 | [TenantRescuePages.tsx:171](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L171) |
-| `TenantRescuePages.64bc09fa` | 写死 | 拒绝原因 | 名称 | [TenantRescuePages.tsx:172](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L172) |
-| `TenantRescuePages.7f8ce0a8` | 写死 | 去订单派车 | 链接 | [TenantRescuePages.tsx:177](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L177) |
-| `TenantRescuePages.232d8910` | 写死 | 接单 | 文字 | [TenantRescuePages.tsx:181](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L181)、183 行 |
-| `TenantRescuePages.93827ed1` | 写死 | 已接单：去订单里派车 | 文字 | [TenantRescuePages.tsx:181](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L181) |
-| `TenantRescuePages.3e3ea81b` | 写死 | 拒绝 | 按钮 | [TenantRescuePages.tsx:186](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L186)、191 行 |
-| `TenantRescuePages.7a7484a7` | 写死 | 不拒绝 | 按钮 | [TenantRescuePages.tsx:191](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L191) |
-| `TenantRescuePages.e954bbab` | 写死 | 已拒绝 | 文字 | [TenantRescuePages.tsx:191](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L191) |
-| `TenantRescuePages.f241c66f` | 写死 | 拒绝救援单 | 标题 | [TenantRescuePages.tsx:191](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L191) |
-| `TenantRescuePages.77a544b1` | 写死 | 拒绝不计入你们的履约失败，平台会顺延给下一家。 | 正文 | [TenantRescuePages.tsx:192](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L192) |
-| `TenantRescuePages.b502e8dc` | 写死 | 原因（选填） | 名称 | [TenantRescuePages.tsx:193](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L193) |
-| `TenantRescuePages.7b167304` | 写死 | 救援单 · NOZOMI {name} | 浏览器标题 | [TenantRescuePages.tsx:202](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L202) |
-| `TenantRescuePages.afa90533` | 写死 | 别的供应商接不了的单，平台按报价排序发给你们。救援单是唯一要主动接的订单：15 分钟内（用车前 2 小时内 5 分钟）不接就顺延给下一家。接单前看不到乘客信息，接了在订单里看。 | 正文 | [TenantRescuePages.tsx:218](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L218) |
-| `TenantRescuePages.b7e5128c` | 写死 | 救援单没取到 | 标题 | [TenantRescuePages.tsx:219](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L219) |
-| `TenantRescuePages.f70571b5` | 写死 | 请检查网络后刷新。 | 说明 | [TenantRescuePages.tsx:219](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L219)、270 行 |
-| `TenantRescuePages.664b4032` | 写死 | 还没有救援单 | 标题 | [TenantRescuePages.tsx:220](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L220) |
-| `TenantRescuePages.a64dd2ff` | 写死 | 平台发来时这里会出现（订阅了 Webhook 的也会收到 rescue.offered）。 | 说明 | [TenantRescuePages.tsx:220](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L220) |
-| `TenantRescuePages.6b2dd44e` | 写死 | 以前的救援单 | 标题 | [TenantRescuePages.tsx:235](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L235) |
-| `TenantRescuePages.c13b9a25` | 写死 | 看订单 | 链接 | [TenantRescuePages.tsx:244](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L244) |
-| `TenantRescuePages.a2d1f98b` | 写死 | 违约金与扣款 · NOZOMI {name} | 浏览器标题 | [TenantRescuePages.tsx:257](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L257) |
-| `TenantRescuePages.c4a67bf2` | 写死 | 违约金与扣款 | 名称 | [TenantRescuePages.tsx:261](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L261)、262 行 |
-| `TenantRescuePages.fc5538bc` | 写死 | 你们没有履约、由平台救援改派的订单要承担违约金和救援差价；客人投诉成立、责任在你们的，按统一赔付表承担客人赔付（结算价 × 同一比例），司机未到另承担客人的替代交通报销（工单里能看到判定）。这些在账单里扣；不可抗力经平台认定的、申诉成立的已免除。 | 正文 | [TenantRescuePages.tsx:269](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L269) |
-| `TenantRescuePages.a8bb0c9d` | 写死 | 没取到 | 标题 | [TenantRescuePages.tsx:270](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L270) |
-| `TenantRescuePages.6229b1da` | 写死 | 没有被救援改派过、也没有判定由你们承担赔付的订单。 | 说明 | [TenantRescuePages.tsx:271](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L271) |
-| `TenantRescuePages.e8ca80a4` | 写死 | 没有应扣款项 | 标题 | [TenantRescuePages.tsx:271](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L271) |
-| `TenantRescuePages.52548e13` | 写死 | 应扣款项表 | 读屏说明 | [TenantRescuePages.tsx:274](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L274) |
-| `TenantRescuePages.02194c8e` | 写死 | 订单号 | 表头 | [TenantRescuePages.tsx:279](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L279) |
-| `TenantRescuePages.f6061d25` | 写死 | 款项 | 表头 | [TenantRescuePages.tsx:280](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L280) |
-| `TenantRescuePages.06cba45f` | 写死 | 金额 | 表头 | [TenantRescuePages.tsx:281](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L281) |
-| `TenantRescuePages.432fe6f0` | 写死 | 状态 | 表头 | [TenantRescuePages.tsx:282](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L282) |
-| `TenantRescuePages.4f36c522` | 写死 | 怎么算的 | 表头 | [TenantRescuePages.tsx:283](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L283) |
-| `TenantRescuePages.767b45b1` | 写死 | 记账时间 | 表头 | [TenantRescuePages.tsx:284](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L284) |
+| `TenantRescuePages.1f49de07` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [TenantRescuePages.tsx:32](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L32) |
+| `TenantRescuePages.90bf2ee9` | 写死 | 你没有权限查看这里 | 文字 | [TenantRescuePages.tsx:32](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L32) |
+| `TenantRescuePages.961b73d4` | 写死 | 请写明为什么接不了（平台会据此安排救援） | 文字 | [TenantRescuePages.tsx:67](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L67) |
+| `TenantRescuePages.d4b33ef1` | 写死 | 已声明无法履约：平台正在安排救援，违约金 {…}% | 文字 | [TenantRescuePages.tsx:74](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L74) |
+| `TenantRescuePages.2e19956f` | 写死 | 声明 | 文字 | [TenantRescuePages.tsx:76](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L76) |
+| `TenantRescuePages.0e11c4a7` | 写死 | 确认声明 | 按钮 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
+| `TenantRescuePages.a55047f0` | 写死 | 声明无法履约 | 文字 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
+| `TenantRescuePages.b2d0696e` | 写死 | 再想想 | 文字 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
+| `TenantRescuePages.2bf013f4` | 写死 | 声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。 | 文字 | [TenantRescuePages.tsx:83](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L83) |
+| `TenantRescuePages.074f1a15` | 写死 | 按现在声明的违约金 | 文字 | [TenantRescuePages.tsx:86](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L86) |
+| `TenantRescuePages.6cef48db` | 写死 | 另外承担 | 文字 | [TenantRescuePages.tsx:87](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L87) |
+| `TenantRescuePages.aec38ce1` | 写死 | 救援差价：救援供应商的结算价比这一单的结算价高出的部分（低了记 0） | 文字 | [TenantRescuePages.tsx:87](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L87) |
+| `TenantRescuePages.f8995827` | 写死 | 违约金阶梯（按声明时离用车多久）：用车前 24 小时以上 0；2–24 小时 30%；不到 2 小时 100%。不可抗力经平台认定可以免除。现在只记账，结算时从账单里扣。 | 文字 | [TenantRescuePages.tsx:90](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L90) |
+| `TenantRescuePages.1afded76` | 写死 | 如「车辆故障，当天没有备用车」 | 文字 | [TenantRescuePages.tsx:91](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L91) |
+| `TenantRescuePages.612c36fc` | 写死 | 原因 | 文字 | [TenantRescuePages.tsx:91](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L91)、132 行 |
+| `TenantRescuePages.cdd9b856` | 写死 | 应扣款项 | 文字 | [TenantRescuePages.tsx:101](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L101)、290 行 |
+| `TenantRescuePages.080b370b` | 写死 | ；免除说明：{waive\_reason} | 文字 | [TenantRescuePages.tsx:106](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L106)、314 行 |
+| `TenantRescuePages.65cca457` | 写死 | 救援单 | 文字 | [TenantRescuePages.tsx:121](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L121)、220、221 行 |
+| `TenantRescuePages.22364c67` | 写死 | {…} 接单 | 正文 | [TenantRescuePages.tsx:122](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L122) |
+| `TenantRescuePages.5ddfd706` | 写死 | 这一单是你们接的救援单（{…}），按普通订单履约，结算价是救援单上的价。 | 正文 | [TenantRescuePages.tsx:122](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L122) |
+| `TenantRescuePages.812c701c` | 写死 | 救援改派 | 文字 | [TenantRescuePages.tsx:128](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L128) |
+| `TenantRescuePages.2976de42` | 写死 | 情形 | 文字 | [TenantRescuePages.tsx:130](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L130) |
+| `TenantRescuePages.40730c86` | 写死 | 时间 | 文字 | [TenantRescuePages.tsx:131](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L131) |
+| `TenantRescuePages.bbbd6eef` | 写死 | 违约金 | 文字 | [TenantRescuePages.tsx:133](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L133) |
+| `TenantRescuePages.03ee1a0f` | 写死 | 订单已取消 | 文字 | [TenantRescuePages.tsx:134](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L134) |
+| `TenantRescuePages.2e46e61b` | 写死 | 平台正在安排救援 | 文字 | [TenantRescuePages.tsx:134](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L134) |
+| `TenantRescuePages.39f9fa69` | 写死 | 进展 | 文字 | [TenantRescuePages.tsx:134](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L134) |
+| `TenantRescuePages.cf14ba91` | 写死 | 已改派给别的供应商 | 文字 | [TenantRescuePages.tsx:134](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L134) |
+| `TenantRescuePages.036d30fa` | 写死 | 平台已认定，应扣款项全部免除 | 文字 | [TenantRescuePages.tsx:135](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L135) |
+| `TenantRescuePages.0be1c468` | 写死 | 不可抗力 | 文字 | [TenantRescuePages.tsx:135](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L135) |
+| `TenantRescuePages.ee1c5c7e` | 写死 | 应扣款项现在只记账，结算时从你们的账单里扣。 | 文字 | [TenantRescuePages.tsx:139](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L139) |
+| `TenantRescuePages.4ea1dfb5` | 写死 | 看全部违约金与扣款 | 文字 | [TenantRescuePages.tsx:141](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L141) |
+| `TenantRescuePages.588b767e` | 写死 | 行程 | 文字 | [TenantRescuePages.tsx:178](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L178) |
+| `TenantRescuePages.d82fcb29` | 写死 | 人数行李 | 文字 | [TenantRescuePages.tsx:179](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L179) |
+| `TenantRescuePages.dc7cb3a7` | 写死 | {passengers} 人 {luggage} 件行李 | 正文 | [TenantRescuePages.tsx:179](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L179) |
+| `TenantRescuePages.aa053df0` | 写死 | 结算价 | 文字 | [TenantRescuePages.tsx:180](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L180) |
+| `TenantRescuePages.7704bf27` | 写死 | 接单期限 | 文字 | [TenantRescuePages.tsx:181](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L181) |
+| `TenantRescuePages.64bc09fa` | 写死 | 拒绝原因 | 文字 | [TenantRescuePages.tsx:182](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L182) |
+| `TenantRescuePages.7f8ce0a8` | 写死 | 去订单派车 | 文字 | [TenantRescuePages.tsx:186](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L186) |
+| `TenantRescuePages.232d8910` | 写死 | 接单 | 文字 | [TenantRescuePages.tsx:191](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L191)、192 行 |
+| `TenantRescuePages.93827ed1` | 写死 | 已接单：去订单里派车 | 文字 | [TenantRescuePages.tsx:191](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L191) |
+| `TenantRescuePages.3e3ea81b` | 写死 | 拒绝 | 文字 | [TenantRescuePages.tsx:195](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L195)、201 行 |
+| `TenantRescuePages.7a7484a7` | 写死 | 不拒绝 | 文字 | [TenantRescuePages.tsx:201](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L201) |
+| `TenantRescuePages.e954bbab` | 写死 | 已拒绝 | 文字 | [TenantRescuePages.tsx:201](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L201) |
+| `TenantRescuePages.f241c66f` | 写死 | 拒绝救援单 | 文字 | [TenantRescuePages.tsx:201](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L201) |
+| `TenantRescuePages.77a544b1` | 写死 | 拒绝不计入你们的履约失败，平台会顺延给下一家。 | 文字 | [TenantRescuePages.tsx:202](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L202) |
+| `TenantRescuePages.b502e8dc` | 写死 | 原因（选填） | 文字 | [TenantRescuePages.tsx:203](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L203) |
+| `TenantRescuePages.7b167304` | 写死 | 救援单 · NOZOMI {name} | 文字 | [TenantRescuePages.tsx:214](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L214) |
+| `TenantRescuePages.afa90533` | 写死 | 别的供应商接不了的单，平台按报价排序发给你们。救援单是唯一要主动接的订单：15 分钟内（用车前 2 小时内 5 分钟）不接就顺延给下一家。接单前看不到乘客信息，接了在订单里看。 | 文字 | [TenantRescuePages.tsx:230](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L230) |
+| `TenantRescuePages.b7e5128c` | 写死 | 救援单没取到 | 文字 | [TenantRescuePages.tsx:231](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L231) |
+| `TenantRescuePages.f70571b5` | 写死 | 请检查网络后刷新。 | 文字 | [TenantRescuePages.tsx:231](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L231)、284 行 |
+| `TenantRescuePages.664b4032` | 写死 | 还没有救援单 | 文字 | [TenantRescuePages.tsx:232](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L232) |
+| `TenantRescuePages.a64dd2ff` | 写死 | 平台发来时这里会出现（订阅了 Webhook 的也会收到 rescue.offered）。 | 文字 | [TenantRescuePages.tsx:232](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L232) |
+| `TenantRescuePages.6b2dd44e` | 写死 | 以前的救援单 | 文字 | [TenantRescuePages.tsx:247](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L247) |
+| `TenantRescuePages.c13b9a25` | 写死 | 看订单 | 文字 | [TenantRescuePages.tsx:255](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L255) |
+| `TenantRescuePages.a2d1f98b` | 写死 | 违约金与扣款 · NOZOMI {name} | 文字 | [TenantRescuePages.tsx:271](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L271) |
+| `TenantRescuePages.c4a67bf2` | 写死 | 违约金与扣款 | 文字 | [TenantRescuePages.tsx:275](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L275)、276 行 |
+| `TenantRescuePages.fc5538bc` | 写死 | 你们没有履约、由平台救援改派的订单要承担违约金和救援差价；客人投诉成立、责任在你们的，按统一赔付表承担客人赔付（结算价 × 同一比例），司机未到另承担客人的替代交通报销（工单里能看到判定）。这些在账单里扣；不可抗力经平台认定的、申诉成立的已免除。 | 文字 | [TenantRescuePages.tsx:283](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L283) |
+| `TenantRescuePages.a8bb0c9d` | 写死 | 没取到 | 文字 | [TenantRescuePages.tsx:284](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L284) |
+| `TenantRescuePages.6229b1da` | 写死 | 没有被救援改派过、也没有判定由你们承担赔付的订单。 | 文字 | [TenantRescuePages.tsx:285](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L285) |
+| `TenantRescuePages.e8ca80a4` | 写死 | 没有应扣款项 | 文字 | [TenantRescuePages.tsx:285](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L285) |
+| `TenantRescuePages.52548e13` | 写死 | 应扣款项表 | 文字 | [TenantRescuePages.tsx:288](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L288) |
+| `TenantRescuePages.02194c8e` | 写死 | 订单号 | 文字 | [TenantRescuePages.tsx:293](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L293) |
+| `TenantRescuePages.f6061d25` | 写死 | 款项 | 文字 | [TenantRescuePages.tsx:294](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L294) |
+| `TenantRescuePages.06cba45f` | 写死 | 金额 | 文字 | [TenantRescuePages.tsx:295](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L295) |
+| `TenantRescuePages.432fe6f0` | 写死 | 状态 | 文字 | [TenantRescuePages.tsx:296](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L296) |
+| `TenantRescuePages.4f36c522` | 写死 | 怎么算的 | 文字 | [TenantRescuePages.tsx:297](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L297) |
+| `TenantRescuePages.767b45b1` | 写死 | 记账时间 | 文字 | [TenantRescuePages.tsx:298](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L298) |
 
 ## 司机和车辆
 
@@ -1041,78 +1041,78 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `NotificationPages.829ac61e` | 写死 | 你没有权限查看这里 | 标题 | [NotificationPages.tsx:41](../../apps/web/src/pages/notifications/NotificationPages.tsx#L41) |
-| `NotificationPages.c733bc03` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [NotificationPages.tsx:41](../../apps/web/src/pages/notifications/NotificationPages.tsx#L41) |
-| `NotificationPages.48d71ded` | 写死 | 时间 | 文字 | [NotificationPages.tsx:60](../../apps/web/src/pages/notifications/NotificationPages.tsx#L60) |
-| `NotificationPages.43a76c4e` | 写死 | 事件 | 文字 | [NotificationPages.tsx:61](../../apps/web/src/pages/notifications/NotificationPages.tsx#L61)、143、182 行 |
-| `NotificationPages.615461b6` | 写死 | 接收方 | 文字 | [NotificationPages.tsx:62](../../apps/web/src/pages/notifications/NotificationPages.tsx#L62)、142、183 行 |
-| `NotificationPages.83fa310f` | 写死 | 收件人 | 文字 | [NotificationPages.tsx:63](../../apps/web/src/pages/notifications/NotificationPages.tsx#L63) |
-| `NotificationPages.7baf818e` | 写死 | 订单 | 文字 | [NotificationPages.tsx:64](../../apps/web/src/pages/notifications/NotificationPages.tsx#L64) |
-| `NotificationPages.2fe04dbe` | 写死 | 状态 | 文字 | [NotificationPages.tsx:65](../../apps/web/src/pages/notifications/NotificationPages.tsx#L65)、141、322 行 |
-| `NotificationPages.62513ed4` | 写死 | 尝试 | 文字 | [NotificationPages.tsx:66](../../apps/web/src/pages/notifications/NotificationPages.tsx#L66) |
-| `NotificationPages.aad911c0` | 写死 | 说明 | 文字 | [NotificationPages.tsx:69](../../apps/web/src/pages/notifications/NotificationPages.tsx#L69) |
-| `NotificationPages.cacfdd2f` | 写死 | {…} 邮件服务器已接收 | 正文 | [NotificationPages.tsx:73](../../apps/web/src/pages/notifications/NotificationPages.tsx#L73) |
-| `NotificationPages.05e7200a` | 写死 | 下次发送 {…} | 正文 | [NotificationPages.tsx:74](../../apps/web/src/pages/notifications/NotificationPages.tsx#L74) |
-| `NotificationPages.5311d2d1` | 写死 | 过了 {…} 不再发送 | 正文 | [NotificationPages.tsx:75](../../apps/web/src/pages/notifications/NotificationPages.tsx#L75) |
-| `NotificationPages.6642f9f9` | 写死 | 操作 | 文字 | [NotificationPages.tsx:79](../../apps/web/src/pages/notifications/NotificationPages.tsx#L79) |
-| `NotificationPages.5856372b` | 写死 | 通知记录 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:85](../../apps/web/src/pages/notifications/NotificationPages.tsx#L85) |
-| `NotificationPages.48ebd2e4` | 写死 | 通知记录 | 名称 | [NotificationPages.tsx:102](../../apps/web/src/pages/notifications/NotificationPages.tsx#L102)、103、157 行 |
-| `NotificationPages.bbac638b` | 写死 | 通知中心 | 名称 | [NotificationPages.tsx:102](../../apps/web/src/pages/notifications/NotificationPages.tsx#L102)、176 行 |
-| `NotificationPages.66eb95be` | 写死 | 还是没有发出去：{…} | 提示 | [NotificationPages.tsx:117](../../apps/web/src/pages/notifications/NotificationPages.tsx#L117) |
-| `NotificationPages.9d4b7dd2` | 写死 | 请稍后再试 | 提示 | [NotificationPages.tsx:117](../../apps/web/src/pages/notifications/NotificationPages.tsx#L117) |
-| `NotificationPages.f95d5d0c` | 写死 | 已发送：邮件服务器已接收 | 提示 | [NotificationPages.tsx:117](../../apps/web/src/pages/notifications/NotificationPages.tsx#L117) |
-| `NotificationPages.1f678b0d` | 写死 | 重试 | 文字 | [NotificationPages.tsx:120](../../apps/web/src/pages/notifications/NotificationPages.tsx#L120)、158 行 |
-| `NotificationPages.39750b72` | 写死 | 每一条通知的发送情况。「已发送」表示邮件服务器已接收，不等于已进收件箱。收件人已打码，这里不显示邮件内容。 | 正文 | [NotificationPages.tsx:129](../../apps/web/src/pages/notifications/NotificationPages.tsx#L129) |
-| `NotificationPages.74662400` | 写死 | 看通知模板 | 链接 | [NotificationPages.tsx:129](../../apps/web/src/pages/notifications/NotificationPages.tsx#L129) |
-| `NotificationPages.05fe71a2` | 写死 | {waiting} 条通知在等待， | 提示 | [NotificationPages.tsx:132](../../apps/web/src/pages/notifications/NotificationPages.tsx#L132) |
-| `NotificationPages.1dc2058f` | 写死 | 通知会先留着， | 提示 | [NotificationPages.tsx:132](../../apps/web/src/pages/notifications/NotificationPages.tsx#L132) |
-| `NotificationPages.28b970a6` | 写死 | 邮件发送还没有配置，所以现在一封都发不出去。下单、付款、派车不受影响；{…}配好后自动发送，过了有效期的不再发送。请超级管理员在「系统设置 → 系统状态」填写。 | 提示 | [NotificationPages.tsx:132](../../apps/web/src/pages/notifications/NotificationPages.tsx#L132) |
-| `NotificationPages.b1a06fe5` | 写死 | 有 {failed\_events} 个通知事件内容有问题，没能生成发送记录，这些通知发不出去。请把这句话转给技术查服务日志（notification.expand\_failed）。 | 提示 | [NotificationPages.tsx:134](../../apps/web/src/pages/notifications/NotificationPages.tsx#L134) |
-| `NotificationPages.36a54944` | 写死 | 看全部 | 按钮 | [NotificationPages.tsx:137](../../apps/web/src/pages/notifications/NotificationPages.tsx#L137)、316 行 |
-| `NotificationPages.d6684571` | 写死 | 只看这一单的通知。 | 提示 | [NotificationPages.tsx:137](../../apps/web/src/pages/notifications/NotificationPages.tsx#L137)、316 行 |
-| `NotificationPages.05cd9e12` | 写死 | 全部 | 名称 | [NotificationPages.tsx:141](../../apps/web/src/pages/notifications/NotificationPages.tsx#L141)、142、143、324 行 |
-| `NotificationPages.2aae0c0c` | 写死 | 订单号 | 名称 | [NotificationPages.tsx:152](../../apps/web/src/pages/notifications/NotificationPages.tsx#L152) |
-| `NotificationPages.854f11f6` | 写死 | 查找 | 按钮 | [NotificationPages.tsx:153](../../apps/web/src/pages/notifications/NotificationPages.tsx#L153) |
-| `NotificationPages.363073d7` | 写死 | 发送中… | 文字 | [NotificationPages.tsx:158](../../apps/web/src/pages/notifications/NotificationPages.tsx#L158) |
-| `NotificationPages.081b7659` | 写死 | 没有通知记录 | 标题 | [NotificationPages.tsx:163](../../apps/web/src/pages/notifications/NotificationPages.tsx#L163) |
-| `NotificationPages.9d5efbd1` | 写死 | 下单、派车等事情发生后，通知记录会显示在这里。 | 说明 | [NotificationPages.tsx:163](../../apps/web/src/pages/notifications/NotificationPages.tsx#L163) |
-| `NotificationPages.e7c5d5d0` | 写死 | 共 {total} 条，这里显示最新的 {length} 条；按订单号或状态筛选可以找到更早的。 | 正文 | [NotificationPages.tsx:165](../../apps/web/src/pages/notifications/NotificationPages.tsx#L165) |
-| `NotificationPages.47544321` | 写死 | 通知模板 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:172](../../apps/web/src/pages/notifications/NotificationPages.tsx#L172) |
-| `NotificationPages.c506be38` | 写死 | 通知模板 | 名称 | [NotificationPages.tsx:176](../../apps/web/src/pages/notifications/NotificationPages.tsx#L176)、177、192 行 |
-| `NotificationPages.62f59b1d` | 写死 | 语言 | 文字 | [NotificationPages.tsx:184](../../apps/web/src/pages/notifications/NotificationPages.tsx#L184) |
-| `NotificationPages.1dc3aea4` | 写死 | 通道 | 文字 | [NotificationPages.tsx:185](../../apps/web/src/pages/notifications/NotificationPages.tsx#L185) |
-| `NotificationPages.9efd0922` | 写死 | 邮件 | 文字 | [NotificationPages.tsx:185](../../apps/web/src/pages/notifications/NotificationPages.tsx#L185) |
-| `NotificationPages.b55879f7` | 写死 | 主题 | 文字 | [NotificationPages.tsx:186](../../apps/web/src/pages/notifications/NotificationPages.tsx#L186) |
-| `NotificationPages.a28a882e` | 写死 | 正文 | 文字 | [NotificationPages.tsx:187](../../apps/web/src/pages/notifications/NotificationPages.tsx#L187) |
-| `NotificationPages.b2868d33` | 写死 | 按事件、接收方、语言、通道各一份。{{order\_no}} 这样的写法是发送时才填的内容。模板现在由开发维护，这里只能看，要改文案请告诉开发。 | 正文 | [NotificationPages.tsx:191](../../apps/web/src/pages/notifications/NotificationPages.tsx#L191) |
-| `NotificationPages.909f5069` | 写死 | 没有模板 | 标题 | [NotificationPages.tsx:192](../../apps/web/src/pages/notifications/NotificationPages.tsx#L192) |
-| `NotificationPages.684e6ef4` | 写死 | 开始和结束要一起填；都留空就是不设免打扰 | 文字 | [NotificationPages.tsx:207](../../apps/web/src/pages/notifications/NotificationPages.tsx#L207) |
-| `NotificationPages.52bc6c56` | 写死 | 开始和结束不能是同一个时间 | 文字 | [NotificationPages.tsx:213](../../apps/web/src/pages/notifications/NotificationPages.tsx#L213) |
-| `NotificationPages.8a4bcbec` | 写死 | 时间要写成 22:00 这样 | 文字 | [NotificationPages.tsx:213](../../apps/web/src/pages/notifications/NotificationPages.tsx#L213) |
-| `NotificationPages.feeddaba` | 写死 | 已保存 | 提示 | [NotificationPages.tsx:220](../../apps/web/src/pages/notifications/NotificationPages.tsx#L220)、260 行 |
-| `NotificationPages.1a7f7b54` | 写死 | 别人刚改过，请刷新页面后再改 | 文字 | [NotificationPages.tsx:223](../../apps/web/src/pages/notifications/NotificationPages.tsx#L223)、263 行 |
-| `NotificationPages.2e235988` | 写死 | 保存 | 文字 | [NotificationPages.tsx:223](../../apps/web/src/pages/notifications/NotificationPages.tsx#L223)、238、263 行 |
-| `NotificationPages.989c1d6e` | 写死 | 免打扰时段 | 标题 | [NotificationPages.tsx:230](../../apps/web/src/pages/notifications/NotificationPages.tsx#L230) |
-| `NotificationPages.d70ec45c` | 写死 | 这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。 | 正文 | [NotificationPages.tsx:231](../../apps/web/src/pages/notifications/NotificationPages.tsx#L231) |
-| `NotificationPages.2a0d5f88` | 写死 | 开始 | 名称 | [NotificationPages.tsx:234](../../apps/web/src/pages/notifications/NotificationPages.tsx#L234) |
-| `NotificationPages.38ff9979` | 写死 | 结束 | 名称 | [NotificationPages.tsx:235](../../apps/web/src/pages/notifications/NotificationPages.tsx#L235) |
-| `NotificationPages.edb594aa` | 写死 | 保存中… | 文字 | [NotificationPages.tsx:238](../../apps/web/src/pages/notifications/NotificationPages.tsx#L238)、277 行 |
-| `NotificationPages.055b5636` | 写死 | 只有管理员能改。 | 正文 | [NotificationPages.tsx:241](../../apps/web/src/pages/notifications/NotificationPages.tsx#L241) |
-| `NotificationPages.cc43a412` | 写死 | 司机链接发送方式 | 标题 | [NotificationPages.tsx:270](../../apps/web/src/pages/notifications/NotificationPages.tsx#L270) |
-| `NotificationPages.a4294089` | 写死 | 选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。 | 正文 | [NotificationPages.tsx:271](../../apps/web/src/pages/notifications/NotificationPages.tsx#L271) |
-| `NotificationPages.56634f21` | 写死 | 发送方式 | 名称 | [NotificationPages.tsx:275](../../apps/web/src/pages/notifications/NotificationPages.tsx#L275) |
-| `NotificationPages.ce76c9b7` | 写死 | 更新发送方式 | 按钮 | [NotificationPages.tsx:277](../../apps/web/src/pages/notifications/NotificationPages.tsx#L277) |
-| `NotificationPages.12f31d55` | 写死 | 现在是「{…}」。只有管理员能改。 | 正文 | [NotificationPages.tsx:281](../../apps/web/src/pages/notifications/NotificationPages.tsx#L281) |
-| `NotificationPages.d300f25b` | 写死 | 通知 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:289](../../apps/web/src/pages/notifications/NotificationPages.tsx#L289) |
-| `NotificationPages.3afd4c49` | 写死 | 设置 | 名称 | [NotificationPages.tsx:298](../../apps/web/src/pages/notifications/NotificationPages.tsx#L298) |
-| `NotificationPages.c802bc5f` | 写死 | 通知 | 名称 | [NotificationPages.tsx:298](../../apps/web/src/pages/notifications/NotificationPages.tsx#L298)、299 行 |
-| `NotificationPages.cc3cabb3` | 写死 | 新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。 | 正文 | [NotificationPages.tsx:305](../../apps/web/src/pages/notifications/NotificationPages.tsx#L305) |
-| `NotificationPages.2d57c9d4` | 写死 | 免打扰设置没有读出来，请刷新页面再试。 | 提示 | [NotificationPages.tsx:306](../../apps/web/src/pages/notifications/NotificationPages.tsx#L306) |
-| `NotificationPages.bbcb09ab` | 写死 | 发送记录 | 标题 | [NotificationPages.tsx:311](../../apps/web/src/pages/notifications/NotificationPages.tsx#L311)、334 行 |
-| `NotificationPages.f30977e7` | 写死 | 「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。 | 正文 | [NotificationPages.tsx:313](../../apps/web/src/pages/notifications/NotificationPages.tsx#L313) |
-| `NotificationPages.4957ff8f` | 写死 | 有新订单等事情时，发送记录会显示在这里。 | 说明 | [NotificationPages.tsx:340](../../apps/web/src/pages/notifications/NotificationPages.tsx#L340) |
-| `NotificationPages.ff7c33d4` | 写死 | 还没有发给你们的通知 | 标题 | [NotificationPages.tsx:340](../../apps/web/src/pages/notifications/NotificationPages.tsx#L340) |
-| `NotificationPages.1c72a798` | 写死 | 共 {total} 条，这里显示最新的 {length} 条；按状态筛选或从订单进来可以找到更早的。 | 正文 | [NotificationPages.tsx:342](../../apps/web/src/pages/notifications/NotificationPages.tsx#L342) |
+| `NotificationPages.829ac61e` | 写死 | 你没有权限查看这里 | 标题 | [NotificationPages.tsx:43](../../apps/web/src/pages/notifications/NotificationPages.tsx#L43) |
+| `NotificationPages.c733bc03` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [NotificationPages.tsx:43](../../apps/web/src/pages/notifications/NotificationPages.tsx#L43) |
+| `NotificationPages.48d71ded` | 写死 | 时间 | 文字 | [NotificationPages.tsx:64](../../apps/web/src/pages/notifications/NotificationPages.tsx#L64) |
+| `NotificationPages.43a76c4e` | 写死 | 事件 | 文字 | [NotificationPages.tsx:65](../../apps/web/src/pages/notifications/NotificationPages.tsx#L65)、149、188 行 |
+| `NotificationPages.615461b6` | 写死 | 接收方 | 文字 | [NotificationPages.tsx:66](../../apps/web/src/pages/notifications/NotificationPages.tsx#L66)、148、189 行 |
+| `NotificationPages.83fa310f` | 写死 | 收件人 | 文字 | [NotificationPages.tsx:67](../../apps/web/src/pages/notifications/NotificationPages.tsx#L67) |
+| `NotificationPages.7baf818e` | 写死 | 订单 | 文字 | [NotificationPages.tsx:68](../../apps/web/src/pages/notifications/NotificationPages.tsx#L68) |
+| `NotificationPages.2fe04dbe` | 写死 | 状态 | 文字 | [NotificationPages.tsx:69](../../apps/web/src/pages/notifications/NotificationPages.tsx#L69)、147、337 行 |
+| `NotificationPages.62513ed4` | 写死 | 尝试 | 文字 | [NotificationPages.tsx:70](../../apps/web/src/pages/notifications/NotificationPages.tsx#L70) |
+| `NotificationPages.aad911c0` | 写死 | 说明 | 文字 | [NotificationPages.tsx:73](../../apps/web/src/pages/notifications/NotificationPages.tsx#L73) |
+| `NotificationPages.cacfdd2f` | 写死 | {…} 邮件服务器已接收 | 文字 | [NotificationPages.tsx:77](../../apps/web/src/pages/notifications/NotificationPages.tsx#L77) |
+| `NotificationPages.05e7200a` | 写死 | 下次发送 {…} | 文字 | [NotificationPages.tsx:78](../../apps/web/src/pages/notifications/NotificationPages.tsx#L78) |
+| `NotificationPages.5311d2d1` | 写死 | 过了 {…} 不再发送 | 文字 | [NotificationPages.tsx:79](../../apps/web/src/pages/notifications/NotificationPages.tsx#L79) |
+| `NotificationPages.6642f9f9` | 写死 | 操作 | 文字 | [NotificationPages.tsx:83](../../apps/web/src/pages/notifications/NotificationPages.tsx#L83) |
+| `NotificationPages.5856372b` | 写死 | 通知记录 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:91](../../apps/web/src/pages/notifications/NotificationPages.tsx#L91) |
+| `NotificationPages.48ebd2e4` | 写死 | 通知记录 | 名称 | [NotificationPages.tsx:108](../../apps/web/src/pages/notifications/NotificationPages.tsx#L108)、109、163 行 |
+| `NotificationPages.bbac638b` | 写死 | 通知中心 | 名称 | [NotificationPages.tsx:108](../../apps/web/src/pages/notifications/NotificationPages.tsx#L108)、182 行 |
+| `NotificationPages.66eb95be` | 写死 | 还是没有发出去：{…} | 提示 | [NotificationPages.tsx:123](../../apps/web/src/pages/notifications/NotificationPages.tsx#L123) |
+| `NotificationPages.9d4b7dd2` | 写死 | 请稍后再试 | 提示 | [NotificationPages.tsx:123](../../apps/web/src/pages/notifications/NotificationPages.tsx#L123) |
+| `NotificationPages.f95d5d0c` | 写死 | 已发送：邮件服务器已接收 | 提示 | [NotificationPages.tsx:123](../../apps/web/src/pages/notifications/NotificationPages.tsx#L123) |
+| `NotificationPages.1f678b0d` | 写死 | 重试 | 文字 | [NotificationPages.tsx:126](../../apps/web/src/pages/notifications/NotificationPages.tsx#L126)、164 行 |
+| `NotificationPages.39750b72` | 写死 | 每一条通知的发送情况。「已发送」表示邮件服务器已接收，不等于已进收件箱。收件人已打码，这里不显示邮件内容。 | 正文 | [NotificationPages.tsx:135](../../apps/web/src/pages/notifications/NotificationPages.tsx#L135) |
+| `NotificationPages.74662400` | 写死 | 看通知模板 | 链接 | [NotificationPages.tsx:135](../../apps/web/src/pages/notifications/NotificationPages.tsx#L135) |
+| `NotificationPages.05fe71a2` | 写死 | {waiting} 条通知在等待， | 提示 | [NotificationPages.tsx:138](../../apps/web/src/pages/notifications/NotificationPages.tsx#L138) |
+| `NotificationPages.1dc2058f` | 写死 | 通知会先留着， | 提示 | [NotificationPages.tsx:138](../../apps/web/src/pages/notifications/NotificationPages.tsx#L138) |
+| `NotificationPages.28b970a6` | 写死 | 邮件发送还没有配置，所以现在一封都发不出去。下单、付款、派车不受影响；{…}配好后自动发送，过了有效期的不再发送。请超级管理员在「系统设置 → 系统状态」填写。 | 提示 | [NotificationPages.tsx:138](../../apps/web/src/pages/notifications/NotificationPages.tsx#L138) |
+| `NotificationPages.b1a06fe5` | 写死 | 有 {failed\_events} 个通知事件内容有问题，没能生成发送记录，这些通知发不出去。请把这句话转给技术查服务日志（notification.expand\_failed）。 | 提示 | [NotificationPages.tsx:140](../../apps/web/src/pages/notifications/NotificationPages.tsx#L140) |
+| `NotificationPages.36a54944` | 写死 | 看全部 | 按钮 | [NotificationPages.tsx:143](../../apps/web/src/pages/notifications/NotificationPages.tsx#L143)、331 行 |
+| `NotificationPages.d6684571` | 写死 | 只看这一单的通知。 | 提示 | [NotificationPages.tsx:143](../../apps/web/src/pages/notifications/NotificationPages.tsx#L143)、331 行 |
+| `NotificationPages.05cd9e12` | 写死 | 全部 | 名称 | [NotificationPages.tsx:147](../../apps/web/src/pages/notifications/NotificationPages.tsx#L147)、148、149、339 行 |
+| `NotificationPages.2aae0c0c` | 写死 | 订单号 | 名称 | [NotificationPages.tsx:158](../../apps/web/src/pages/notifications/NotificationPages.tsx#L158) |
+| `NotificationPages.854f11f6` | 写死 | 查找 | 按钮 | [NotificationPages.tsx:159](../../apps/web/src/pages/notifications/NotificationPages.tsx#L159) |
+| `NotificationPages.363073d7` | 写死 | 发送中… | 文字 | [NotificationPages.tsx:164](../../apps/web/src/pages/notifications/NotificationPages.tsx#L164) |
+| `NotificationPages.081b7659` | 写死 | 没有通知记录 | 标题 | [NotificationPages.tsx:169](../../apps/web/src/pages/notifications/NotificationPages.tsx#L169) |
+| `NotificationPages.9d5efbd1` | 写死 | 下单、派车等事情发生后，通知记录会显示在这里。 | 说明 | [NotificationPages.tsx:169](../../apps/web/src/pages/notifications/NotificationPages.tsx#L169) |
+| `NotificationPages.e7c5d5d0` | 写死 | 共 {total} 条，这里显示最新的 {length} 条；按订单号或状态筛选可以找到更早的。 | 正文 | [NotificationPages.tsx:171](../../apps/web/src/pages/notifications/NotificationPages.tsx#L171) |
+| `NotificationPages.47544321` | 写死 | 通知模板 · NOZOMI {name} | 浏览器标题 | [NotificationPages.tsx:178](../../apps/web/src/pages/notifications/NotificationPages.tsx#L178) |
+| `NotificationPages.c506be38` | 写死 | 通知模板 | 名称 | [NotificationPages.tsx:182](../../apps/web/src/pages/notifications/NotificationPages.tsx#L182)、183、198 行 |
+| `NotificationPages.62f59b1d` | 写死 | 语言 | 文字 | [NotificationPages.tsx:190](../../apps/web/src/pages/notifications/NotificationPages.tsx#L190) |
+| `NotificationPages.1dc3aea4` | 写死 | 通道 | 文字 | [NotificationPages.tsx:191](../../apps/web/src/pages/notifications/NotificationPages.tsx#L191) |
+| `NotificationPages.9efd0922` | 写死 | 邮件 | 文字 | [NotificationPages.tsx:191](../../apps/web/src/pages/notifications/NotificationPages.tsx#L191) |
+| `NotificationPages.b55879f7` | 写死 | 主题 | 文字 | [NotificationPages.tsx:192](../../apps/web/src/pages/notifications/NotificationPages.tsx#L192) |
+| `NotificationPages.a28a882e` | 写死 | 正文 | 文字 | [NotificationPages.tsx:193](../../apps/web/src/pages/notifications/NotificationPages.tsx#L193) |
+| `NotificationPages.b2868d33` | 写死 | 按事件、接收方、语言、通道各一份。{{order\_no}} 这样的写法是发送时才填的内容。模板现在由开发维护，这里只能看，要改文案请告诉开发。 | 正文 | [NotificationPages.tsx:197](../../apps/web/src/pages/notifications/NotificationPages.tsx#L197) |
+| `NotificationPages.909f5069` | 写死 | 没有模板 | 标题 | [NotificationPages.tsx:198](../../apps/web/src/pages/notifications/NotificationPages.tsx#L198) |
+| `NotificationPages.684e6ef4` | 写死 | 开始和结束要一起填；都留空就是不设免打扰 | 文字 | [NotificationPages.tsx:218](../../apps/web/src/pages/notifications/NotificationPages.tsx#L218) |
+| `NotificationPages.52bc6c56` | 写死 | 开始和结束不能是同一个时间 | 文字 | [NotificationPages.tsx:224](../../apps/web/src/pages/notifications/NotificationPages.tsx#L224) |
+| `NotificationPages.8a4bcbec` | 写死 | 时间要写成 22:00 这样 | 文字 | [NotificationPages.tsx:224](../../apps/web/src/pages/notifications/NotificationPages.tsx#L224) |
+| `NotificationPages.feeddaba` | 写死 | 已保存 | 文字 | [NotificationPages.tsx:231](../../apps/web/src/pages/notifications/NotificationPages.tsx#L231)、273 行 |
+| `NotificationPages.1a7f7b54` | 写死 | 别人刚改过，请刷新页面后再改 | 文字 | [NotificationPages.tsx:234](../../apps/web/src/pages/notifications/NotificationPages.tsx#L234)、276 行 |
+| `NotificationPages.2e235988` | 写死 | 保存 | 文字 | [NotificationPages.tsx:234](../../apps/web/src/pages/notifications/NotificationPages.tsx#L234)、249、276 行 |
+| `NotificationPages.989c1d6e` | 写死 | 免打扰时段 | 文字 | [NotificationPages.tsx:241](../../apps/web/src/pages/notifications/NotificationPages.tsx#L241) |
+| `NotificationPages.d70ec45c` | 写死 | 这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。 | 文字 | [NotificationPages.tsx:242](../../apps/web/src/pages/notifications/NotificationPages.tsx#L242) |
+| `NotificationPages.2a0d5f88` | 写死 | 开始 | 文字 | [NotificationPages.tsx:245](../../apps/web/src/pages/notifications/NotificationPages.tsx#L245) |
+| `NotificationPages.38ff9979` | 写死 | 结束 | 文字 | [NotificationPages.tsx:246](../../apps/web/src/pages/notifications/NotificationPages.tsx#L246) |
+| `NotificationPages.edb594aa` | 写死 | 保存中… | 文字 | [NotificationPages.tsx:249](../../apps/web/src/pages/notifications/NotificationPages.tsx#L249)、290 行 |
+| `NotificationPages.055b5636` | 写死 | 只有管理员能改。 | 文字 | [NotificationPages.tsx:252](../../apps/web/src/pages/notifications/NotificationPages.tsx#L252) |
+| `NotificationPages.cc43a412` | 写死 | 司机链接发送方式 | 文字 | [NotificationPages.tsx:283](../../apps/web/src/pages/notifications/NotificationPages.tsx#L283) |
+| `NotificationPages.a4294089` | 写死 | 选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。 | 文字 | [NotificationPages.tsx:284](../../apps/web/src/pages/notifications/NotificationPages.tsx#L284) |
+| `NotificationPages.56634f21` | 写死 | 发送方式 | 文字 | [NotificationPages.tsx:288](../../apps/web/src/pages/notifications/NotificationPages.tsx#L288) |
+| `NotificationPages.ce76c9b7` | 写死 | 更新发送方式 | 文字 | [NotificationPages.tsx:290](../../apps/web/src/pages/notifications/NotificationPages.tsx#L290) |
+| `NotificationPages.12f31d55` | 写死 | 现在是「{…}」。只有管理员能改。 | 正文 | [NotificationPages.tsx:294](../../apps/web/src/pages/notifications/NotificationPages.tsx#L294) |
+| `NotificationPages.d300f25b` | 写死 | 通知 · NOZOMI {name} | 文字 | [NotificationPages.tsx:304](../../apps/web/src/pages/notifications/NotificationPages.tsx#L304) |
+| `NotificationPages.3afd4c49` | 写死 | 设置 | 文字 | [NotificationPages.tsx:313](../../apps/web/src/pages/notifications/NotificationPages.tsx#L313) |
+| `NotificationPages.c802bc5f` | 写死 | 通知 | 文字 | [NotificationPages.tsx:313](../../apps/web/src/pages/notifications/NotificationPages.tsx#L313)、314 行 |
+| `NotificationPages.cc3cabb3` | 写死 | 新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。 | 文字 | [NotificationPages.tsx:320](../../apps/web/src/pages/notifications/NotificationPages.tsx#L320) |
+| `NotificationPages.2d57c9d4` | 写死 | 免打扰设置没有读出来，请刷新页面再试。 | 文字 | [NotificationPages.tsx:321](../../apps/web/src/pages/notifications/NotificationPages.tsx#L321) |
+| `NotificationPages.bbcb09ab` | 写死 | 发送记录 | 文字 | [NotificationPages.tsx:326](../../apps/web/src/pages/notifications/NotificationPages.tsx#L326)、349 行 |
+| `NotificationPages.f30977e7` | 写死 | 「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。 | 文字 | [NotificationPages.tsx:328](../../apps/web/src/pages/notifications/NotificationPages.tsx#L328) |
+| `NotificationPages.4957ff8f` | 写死 | 有新订单等事情时，发送记录会显示在这里。 | 文字 | [NotificationPages.tsx:355](../../apps/web/src/pages/notifications/NotificationPages.tsx#L355) |
+| `NotificationPages.ff7c33d4` | 写死 | 还没有发给你们的通知 | 文字 | [NotificationPages.tsx:355](../../apps/web/src/pages/notifications/NotificationPages.tsx#L355) |
+| `NotificationPages.1c72a798` | 写死 | 共 {total} 条，这里显示最新的 {length} 条；按状态筛选或从订单进来可以找到更早的。 | 文字 | [NotificationPages.tsx:357](../../apps/web/src/pages/notifications/NotificationPages.tsx#L357) |
 
 ## 公司
 
@@ -1270,89 +1270,89 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantTicketPages.18f0bdee` | 写死 | 工单 · NOZOMI {name} | 浏览器标题 | [TenantTicketPages.tsx:51](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L51) |
-| `TenantTicketPages.8eb5785e` | 写死 | 工单 | 名称 | [TenantTicketPages.tsx:61](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L61)、62、79、137、228、231、437 行 |
-| `TenantTicketPages.0698bea5` | 写死 | 类型 | 文字 | [TenantTicketPages.tsx:92](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L92)、286、475 行 |
-| `TenantTicketPages.78e76a3c` | 写死 | 状态 | 文字 | [TenantTicketPages.tsx:95](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L95)、121 行 |
-| `TenantTicketPages.c06a1a62` | 写死 | 等你们回复 | 名称 | [TenantTicketPages.tsx:101](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L101)、282 行 |
-| `TenantTicketPages.885d8cb3` | 写死 | 订单号 | 文字 | [TenantTicketPages.tsx:107](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L107) |
-| `TenantTicketPages.41aadfd9` | 写死 | 回复期限 | 文字 | [TenantTicketPages.tsx:108](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L108) |
-| `TenantTicketPages.8fb92f93` | 写死 | 创建时间 | 文字 | [TenantTicketPages.tsx:109](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L109)、289 行 |
-| `TenantTicketPages.2325deb8` | 写死 | 没有符合条件的工单 | 标题 | [TenantTicketPages.tsx:112](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L112) |
-| `TenantTicketPages.c2854f2b` | 写死 | 清空筛选 | 按钮 | [TenantTicketPages.tsx:112](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L112)、133 行 |
-| `TenantTicketPages.da53d52a` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [TenantTicketPages.tsx:112](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L112) |
-| `TenantTicketPages.7ea5ee0a` | 写死 | 客人投诉、no-show 审核、履约问题会以工单的形式出现在这里；平台征求你们意见时要在 24 小时内回复。失物招领可以在订单详情里发起。 | 说明 | [TenantTicketPages.tsx:114](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L114) |
-| `TenantTicketPages.d732b31a` | 写死 | 还没有工单 | 标题 | [TenantTicketPages.tsx:114](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L114) |
-| `TenantTicketPages.e1f65206` | 写死 | 平台征求你们意见的工单要在 24 小时内回复并说明情况，超时视为认可。对你们不利的判定，判定后 7 天内可以申诉一次，由另一位平台员工复核。 | 正文 | [TenantTicketPages.tsx:119](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L119) |
-| `TenantTicketPages.007cf7c7` | 写死 | 全部 | 名称 | [TenantTicketPages.tsx:121](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L121) |
-| `TenantTicketPages.b15d3011` | 写死 | 没有结论的 | 名称 | [TenantTicketPages.tsx:121](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L121) |
-| `TenantTicketPages.ef81e1b2` | 写死 | 只看一张订单的 | 正文 | [TenantTicketPages.tsx:124](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L124) |
-| `TenantTicketPages.b47200da` | 写死 | 去掉条件「只看一张订单的」 | 读屏说明 | [TenantTicketPages.tsx:125](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L125) |
-| `TenantTicketPages.3b79fc45` | 写死 | 请写为什么不同意这个判定，附上能说明情况的事实 | 错误提示 | [TenantTicketPages.tsx:166](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L166) |
-| `TenantTicketPages.054d1183` | 写死 | 对工单 {ticket\_no} 的判定申诉 | 邮件主题 | [TenantTicketPages.tsx:173](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L173) |
-| `TenantTicketPages.002d72b3` | 写死 | 申诉 | 文字 | [TenantTicketPages.tsx:177](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L177)、370 行 |
-| `TenantTicketPages.09c8c93d` | 写死 | {…}你写的内容还在。 | 文字 | [TenantTicketPages.tsx:177](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L177)、256 行 |
-| `TenantTicketPages.533c90bd` | 写死 | 对这个判定申诉 | 标题 | [TenantTicketPages.tsx:185](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L185) |
-| `TenantTicketPages.6c2141b3` | 写死 | 取消 | 按钮 | [TenantTicketPages.tsx:193](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L193)、491 行 |
-| `TenantTicketPages.9ad29769` | 写死 | 知道了 | 按钮 | [TenantTicketPages.tsx:193](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L193) |
-| `TenantTicketPages.ecc17607` | 写死 | 提交中… | 文字 | [TenantTicketPages.tsx:196](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L196)、492 行 |
-| `TenantTicketPages.ada468bc` | 写死 | 提交申诉 | 按钮 | [TenantTicketPages.tsx:198](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L198) |
-| `TenantTicketPages.a925841c` | 写死 | 每张判定只能申诉一次（判定后 7 天内，到 {…}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。 | 正文 | [TenantTicketPages.tsx:206](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L206) |
-| `TenantTicketPages.139ea8fb` | 写死 | 如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」 | 说明 | [TenantTicketPages.tsx:207](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L207) |
-| `TenantTicketPages.fe9a3caa` | 写死 | 为什么不同意 | 名称 | [TenantTicketPages.tsx:207](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L207) |
-| `TenantTicketPages.e57e5375` | 写死 | 工单 {ticket\_no} | 标题 | [TenantTicketPages.tsx:228](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L228) |
-| `TenantTicketPages.14784a57` | 写死 | 找不到这张工单 | 标题 | [TenantTicketPages.tsx:236](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L236) |
-| `TenantTicketPages.b5fa970f` | 写死 | 可能是链接写错了，或这张工单和你们无关。 | 说明 | [TenantTicketPages.tsx:236](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L236) |
-| `TenantTicketPages.2f15e3e7` | 写死 | 加载失败 | 标题 | [TenantTicketPages.tsx:238](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L238) |
-| `TenantTicketPages.42a0a6fe` | 写死 | 请检查网络后重试。 | 说明 | [TenantTicketPages.tsx:238](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L238) |
-| `TenantTicketPages.acc7ad08` | 写死 | 重试 | 按钮 | [TenantTicketPages.tsx:238](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L238) |
-| `TenantTicketPages.9ba470bf` | 写死 | 请写回复的内容 | 错误提示 | [TenantTicketPages.tsx:246](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L246) |
-| `TenantTicketPages.dff18e9a` | 写死 | 已回复平台 | 提示 | [TenantTicketPages.tsx:254](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L254) |
-| `TenantTicketPages.05876a0e` | 写死 | 回复 | 文字 | [TenantTicketPages.tsx:256](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L256)、326 行 |
-| `TenantTicketPages.8199597a` | 写死 | 平台在等你们回复 | 正文 | [TenantTicketPages.tsx:265](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L265) |
-| `TenantTicketPages.ad163dd7` | 写死 | 请在 {…} 之前回复并说明情况；超时视为认可。 | 正文 | [TenantTicketPages.tsx:266](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L266) |
-| `TenantTicketPages.37f069af` | 写死 | 这个判定对你们不利，可以申诉一次 | 正文 | [TenantTicketPages.tsx:271](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L271) |
-| `TenantTicketPages.84ae2810` | 写死 | 判定后 7 天内（到 {…}）。 | 正文 | [TenantTicketPages.tsx:272](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L272) |
-| `TenantTicketPages.cea5b7e0` | 写死 | 谁提出的 | 名称 | [TenantTicketPages.tsx:287](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L287) |
-| `TenantTicketPages.b9b61e8e` | 写死 | 订单 | 名称 | [TenantTicketPages.tsx:288](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L288) |
-| `TenantTicketPages.84a9b188` | 写死 | 申诉的是 | 名称 | [TenantTicketPages.tsx:293](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L293) |
-| `TenantTicketPages.923e07e6` | 写死 | 原来的工单 | 链接 | [TenantTicketPages.tsx:296](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L296) |
-| `TenantTicketPages.51c773a9` | 写死 | 和平台的对话 | 标题 | [TenantTicketPages.tsx:304](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L304) |
-| `TenantTicketPages.8d55dcf2` | 写死 | 还没有对话。 | 正文 | [TenantTicketPages.tsx:306](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L306) |
-| `TenantTicketPages.1b75ce31` | 写死 | 说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。 | 说明 | [TenantTicketPages.tsx:322](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L322) |
-| `TenantTicketPages.827400f1` | 写死 | 回复平台 | 名称 | [TenantTicketPages.tsx:322](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L322) |
-| `TenantTicketPages.9cef28b1` | 写死 | 发送中… | 文字 | [TenantTicketPages.tsx:324](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L324) |
-| `TenantTicketPages.c845b8be` | 写死 | 你可以查看，但没有回复工单的权限。 | 正文 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
-| `TenantTicketPages.11bbe359` | 写死 | 判定 | 读屏说明 | [TenantTicketPages.tsx:333](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L333)、337 行 |
-| `TenantTicketPages.35a4eb4d` | 写死 | 还没有判定。 | 正文 | [TenantTicketPages.tsx:339](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L339) |
-| `TenantTicketPages.e611ead1` | 写死 | 结论 | 名称 | [TenantTicketPages.tsx:342](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L342) |
-| `TenantTicketPages.afbe0f83` | 写死 | 责任方 | 名称 | [TenantTicketPages.tsx:343](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L343) |
-| `TenantTicketPages.b2eb3948` | 写死 | 你们 | 正文 | [TenantTicketPages.tsx:343](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L343) |
-| `TenantTicketPages.24119fc7` | 写死 | 判定时间 | 名称 | [TenantTicketPages.tsx:344](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L344) |
-| `TenantTicketPages.2c8aa19f` | 写死 | 说明 | 名称 | [TenantTicketPages.tsx:348](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L348)、487 行 |
-| `TenantTicketPages.c14268ff` | 写死 | 可以申诉到 | 名称 | [TenantTicketPages.tsx:353](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L353) |
-| `TenantTicketPages.f43a7e52` | 写死 | 已申诉： | 正文 | [TenantTicketPages.tsx:361](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L361) |
-| `TenantTicketPages.6697f200` | 写死 | 你们承担的款项 | 标题 | [TenantTicketPages.tsx:378](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L378) |
-| `TenantTicketPages.17c2199f` | 写死 | ；免除说明：{waive\_reason} | 正文 | [TenantTicketPages.tsx:386](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L386) |
-| `TenantTicketPages.e55fbc99` | 写死 | 在账单里扣。全部款项见 | 正文 | [TenantTicketPages.tsx:392](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L392) |
-| `TenantTicketPages.7c516de5` | 写死 | 违约金与扣款 | 链接 | [TenantTicketPages.tsx:394](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L394) |
-| `TenantTicketPages.187bcc9c` | 写死 | 已提交申诉「{ticket\_no}」 | 提示 | [TenantTicketPages.tsx:410](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L410) |
-| `TenantTicketPages.6fd1963f` | 写死 | 发起工单 · NOZOMI {name} | 浏览器标题 | [TenantTicketPages.tsx:424](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L424) |
-| `TenantTicketPages.500a6603` | 写死 | 发起工单 | 名称 | [TenantTicketPages.tsx:437](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L437)、438、460、494 行 |
-| `TenantTicketPages.4e1ef02f` | 写死 | 请从订单详情发起 | 标题 | [TenantTicketPages.tsx:444](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L444) |
-| `TenantTicketPages.7665fdc4` | 写死 | 去订单 | 按钮 | [TenantTicketPages.tsx:444](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L444) |
-| `TenantTicketPages.c34e1569` | 写死 | 工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。 | 说明 | [TenantTicketPages.tsx:444](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L444) |
-| `TenantTicketPages.2772f587` | 写死 | 请选择类型 | 文字 | [TenantTicketPages.tsx:448](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L448) |
-| `TenantTicketPages.8a1cab95` | 写死 | 请写标题 | 文字 | [TenantTicketPages.tsx:449](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L449) |
-| `TenantTicketPages.dbda70b4` | 写死 | 请写清楚是什么事 | 文字 | [TenantTicketPages.tsx:450](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L450) |
-| `TenantTicketPages.b769aee2` | 写死 | 已发起工单「{ticket\_no}」 | 提示 | [TenantTicketPages.tsx:457](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L457) |
-| `TenantTicketPages.7e40d99f` | 写死 | {…}你填写的内容还在。 | 文字 | [TenantTicketPages.tsx:460](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L460) |
-| `TenantTicketPages.9423fb69` | 写死 | 找不到这张订单，或它不是你们的。 | 文字 | [TenantTicketPages.tsx:460](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L460) |
-| `TenantTicketPages.84893982` | 写死 | 订单： | 正文 | [TenantTicketPages.tsx:469](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L469) |
-| `TenantTicketPages.3ada1af2` | 写死 | 回到订单详情 | 链接 | [TenantTicketPages.tsx:472](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L472) |
-| `TenantTicketPages.80decde9` | 写死 | 客人把东西落在车上：写清楚是什么、现在在哪、怎么归还 | 说明 | [TenantTicketPages.tsx:480](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L480) |
-| `TenantTicketPages.b3a6f568` | 写死 | 需要平台跟进的其他事 | 说明 | [TenantTicketPages.tsx:481](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L481) |
-| `TenantTicketPages.b6ffb369` | 写死 | 标题 | 名称 | [TenantTicketPages.tsx:486](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L486) |
+| `TenantTicketPages.18f0bdee` | 写死 | 工单 · NOZOMI {name} | 文字 | [TenantTicketPages.tsx:55](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L55) |
+| `TenantTicketPages.8eb5785e` | 写死 | 工单 | 文字 | [TenantTicketPages.tsx:65](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L65)、66、83、141、236、239、447 行 |
+| `TenantTicketPages.0698bea5` | 写死 | 类型 | 文字 | [TenantTicketPages.tsx:96](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L96)、294、485 行 |
+| `TenantTicketPages.78e76a3c` | 写死 | 状态 | 文字 | [TenantTicketPages.tsx:99](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L99)、125 行 |
+| `TenantTicketPages.c06a1a62` | 写死 | 等你们回复 | 文字 | [TenantTicketPages.tsx:105](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L105)、290 行 |
+| `TenantTicketPages.885d8cb3` | 写死 | 订单号 | 文字 | [TenantTicketPages.tsx:111](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L111) |
+| `TenantTicketPages.41aadfd9` | 写死 | 回复期限 | 文字 | [TenantTicketPages.tsx:112](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L112) |
+| `TenantTicketPages.8fb92f93` | 写死 | 创建时间 | 文字 | [TenantTicketPages.tsx:113](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L113)、297 行 |
+| `TenantTicketPages.2325deb8` | 写死 | 没有符合条件的工单 | 文字 | [TenantTicketPages.tsx:116](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L116) |
+| `TenantTicketPages.c2854f2b` | 写死 | 清空筛选 | 文字 | [TenantTicketPages.tsx:116](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L116)、136 行 |
+| `TenantTicketPages.da53d52a` | 写死 | 换个条件试试，或清空筛选。 | 文字 | [TenantTicketPages.tsx:116](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L116) |
+| `TenantTicketPages.7ea5ee0a` | 写死 | 客人投诉、no-show 审核、履约问题会以工单的形式出现在这里；平台征求你们意见时要在 24 小时内回复。失物招领可以在订单详情里发起。 | 文字 | [TenantTicketPages.tsx:118](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L118) |
+| `TenantTicketPages.d732b31a` | 写死 | 还没有工单 | 文字 | [TenantTicketPages.tsx:118](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L118) |
+| `TenantTicketPages.e1f65206` | 写死 | 平台征求你们意见的工单要在 24 小时内回复并说明情况，超时视为认可。对你们不利的判定，判定后 7 天内可以申诉一次，由另一位平台员工复核。 | 文字 | [TenantTicketPages.tsx:123](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L123) |
+| `TenantTicketPages.007cf7c7` | 写死 | 全部 | 文字 | [TenantTicketPages.tsx:125](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L125) |
+| `TenantTicketPages.b15d3011` | 写死 | 没有结论的 | 文字 | [TenantTicketPages.tsx:125](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L125) |
+| `TenantTicketPages.ef81e1b2` | 写死 | 只看一张订单的 | 文字 | [TenantTicketPages.tsx:128](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L128) |
+| `TenantTicketPages.b47200da` | 写死 | 去掉条件「只看一张订单的」 | 文字 | [TenantTicketPages.tsx:129](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L129) |
+| `TenantTicketPages.3b79fc45` | 写死 | 请写为什么不同意这个判定，附上能说明情况的事实 | 文字 | [TenantTicketPages.tsx:172](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L172) |
+| `TenantTicketPages.054d1183` | 写死 | 对工单 {ticket\_no} 的判定申诉 | 文字 | [TenantTicketPages.tsx:179](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L179) |
+| `TenantTicketPages.002d72b3` | 写死 | 申诉 | 文字 | [TenantTicketPages.tsx:183](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L183)、378 行 |
+| `TenantTicketPages.09c8c93d` | 写死 | {…}你写的内容还在。 | 文字 | [TenantTicketPages.tsx:183](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L183)、264 行 |
+| `TenantTicketPages.533c90bd` | 写死 | 对这个判定申诉 | 文字 | [TenantTicketPages.tsx:191](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L191) |
+| `TenantTicketPages.6c2141b3` | 写死 | 取消 | 文字 | [TenantTicketPages.tsx:199](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L199)、500 行 |
+| `TenantTicketPages.9ad29769` | 写死 | 知道了 | 文字 | [TenantTicketPages.tsx:199](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L199) |
+| `TenantTicketPages.ecc17607` | 写死 | 提交中… | 文字 | [TenantTicketPages.tsx:202](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L202)、502 行 |
+| `TenantTicketPages.ada468bc` | 写死 | 提交申诉 | 文字 | [TenantTicketPages.tsx:203](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L203) |
+| `TenantTicketPages.a925841c` | 写死 | 每张判定只能申诉一次（判定后 7 天内，到 {…}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。 | 文字 | [TenantTicketPages.tsx:212](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L212) |
+| `TenantTicketPages.139ea8fb` | 写死 | 如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」 | 说明 | [TenantTicketPages.tsx:213](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L213) |
+| `TenantTicketPages.fe9a3caa` | 写死 | 为什么不同意 | 文字 | [TenantTicketPages.tsx:213](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L213) |
+| `TenantTicketPages.e57e5375` | 写死 | 工单 {ticket\_no} | 文字 | [TenantTicketPages.tsx:236](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L236) |
+| `TenantTicketPages.14784a57` | 写死 | 找不到这张工单 | 文字 | [TenantTicketPages.tsx:244](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L244) |
+| `TenantTicketPages.b5fa970f` | 写死 | 可能是链接写错了，或这张工单和你们无关。 | 文字 | [TenantTicketPages.tsx:244](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L244) |
+| `TenantTicketPages.2f15e3e7` | 写死 | 加载失败 | 文字 | [TenantTicketPages.tsx:246](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L246) |
+| `TenantTicketPages.42a0a6fe` | 写死 | 请检查网络后重试。 | 文字 | [TenantTicketPages.tsx:246](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L246) |
+| `TenantTicketPages.acc7ad08` | 写死 | 重试 | 文字 | [TenantTicketPages.tsx:246](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L246) |
+| `TenantTicketPages.9ba470bf` | 写死 | 请写回复的内容 | 文字 | [TenantTicketPages.tsx:254](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L254) |
+| `TenantTicketPages.dff18e9a` | 写死 | 已回复平台 | 文字 | [TenantTicketPages.tsx:262](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L262) |
+| `TenantTicketPages.05876a0e` | 写死 | 回复 | 文字 | [TenantTicketPages.tsx:264](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L264)、333 行 |
+| `TenantTicketPages.8199597a` | 写死 | 平台在等你们回复 | 文字 | [TenantTicketPages.tsx:273](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L273) |
+| `TenantTicketPages.ad163dd7` | 写死 | 请在 {…} 之前回复并说明情况；超时视为认可。 | 文字 | [TenantTicketPages.tsx:274](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L274) |
+| `TenantTicketPages.37f069af` | 写死 | 这个判定对你们不利，可以申诉一次 | 文字 | [TenantTicketPages.tsx:279](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L279) |
+| `TenantTicketPages.84ae2810` | 写死 | 判定后 7 天内（到 {…}）。 | 文字 | [TenantTicketPages.tsx:280](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L280) |
+| `TenantTicketPages.cea5b7e0` | 写死 | 谁提出的 | 文字 | [TenantTicketPages.tsx:295](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L295) |
+| `TenantTicketPages.b9b61e8e` | 写死 | 订单 | 文字 | [TenantTicketPages.tsx:296](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L296) |
+| `TenantTicketPages.84a9b188` | 写死 | 申诉的是 | 文字 | [TenantTicketPages.tsx:301](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L301) |
+| `TenantTicketPages.923e07e6` | 写死 | 原来的工单 | 文字 | [TenantTicketPages.tsx:303](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L303) |
+| `TenantTicketPages.51c773a9` | 写死 | 和平台的对话 | 文字 | [TenantTicketPages.tsx:311](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L311) |
+| `TenantTicketPages.8d55dcf2` | 写死 | 还没有对话。 | 文字 | [TenantTicketPages.tsx:314](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L314) |
+| `TenantTicketPages.1b75ce31` | 写死 | 说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。 | 说明 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
+| `TenantTicketPages.827400f1` | 写死 | 回复平台 | 文字 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
+| `TenantTicketPages.9cef28b1` | 写死 | 发送中… | 文字 | [TenantTicketPages.tsx:332](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L332) |
+| `TenantTicketPages.c845b8be` | 写死 | 你可以查看，但没有回复工单的权限。 | 文字 | [TenantTicketPages.tsx:338](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L338) |
+| `TenantTicketPages.11bbe359` | 写死 | 判定 | 文字 | [TenantTicketPages.tsx:341](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L341)、344 行 |
+| `TenantTicketPages.35a4eb4d` | 写死 | 还没有判定。 | 文字 | [TenantTicketPages.tsx:347](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L347) |
+| `TenantTicketPages.e611ead1` | 写死 | 结论 | 文字 | [TenantTicketPages.tsx:350](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L350) |
+| `TenantTicketPages.afbe0f83` | 写死 | 责任方 | 文字 | [TenantTicketPages.tsx:351](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L351) |
+| `TenantTicketPages.b2eb3948` | 写死 | 你们 | 文字 | [TenantTicketPages.tsx:351](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L351) |
+| `TenantTicketPages.24119fc7` | 写死 | 判定时间 | 文字 | [TenantTicketPages.tsx:352](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L352) |
+| `TenantTicketPages.2c8aa19f` | 写死 | 说明 | 文字 | [TenantTicketPages.tsx:356](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L356)、497 行 |
+| `TenantTicketPages.c14268ff` | 写死 | 可以申诉到 | 文字 | [TenantTicketPages.tsx:361](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L361) |
+| `TenantTicketPages.f43a7e52` | 写死 | 已申诉： | 文字 | [TenantTicketPages.tsx:369](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L369) |
+| `TenantTicketPages.6697f200` | 写死 | 你们承担的款项 | 文字 | [TenantTicketPages.tsx:385](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L385) |
+| `TenantTicketPages.17c2199f` | 写死 | ；免除说明：{waive\_reason} | 文字 | [TenantTicketPages.tsx:394](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L394) |
+| `TenantTicketPages.e55fbc99` | 写死 | 在账单里扣。全部款项见 | 文字 | [TenantTicketPages.tsx:399](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L399) |
+| `TenantTicketPages.7c516de5` | 写死 | 违约金与扣款 | 文字 | [TenantTicketPages.tsx:401](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L401) |
+| `TenantTicketPages.187bcc9c` | 写死 | 已提交申诉「{ticket\_no}」 | 文字 | [TenantTicketPages.tsx:418](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L418) |
+| `TenantTicketPages.6fd1963f` | 写死 | 发起工单 · NOZOMI {name} | 文字 | [TenantTicketPages.tsx:434](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L434) |
+| `TenantTicketPages.500a6603` | 写死 | 发起工单 | 文字 | [TenantTicketPages.tsx:447](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L447)、448、470、503 行 |
+| `TenantTicketPages.4e1ef02f` | 写死 | 请从订单详情发起 | 文字 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
+| `TenantTicketPages.7665fdc4` | 写死 | 去订单 | 按钮 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
+| `TenantTicketPages.c34e1569` | 写死 | 工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。 | 说明 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
+| `TenantTicketPages.2772f587` | 写死 | 请选择类型 | 文字 | [TenantTicketPages.tsx:458](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L458) |
+| `TenantTicketPages.8a1cab95` | 写死 | 请写标题 | 文字 | [TenantTicketPages.tsx:459](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L459) |
+| `TenantTicketPages.dbda70b4` | 写死 | 请写清楚是什么事 | 文字 | [TenantTicketPages.tsx:460](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L460) |
+| `TenantTicketPages.b769aee2` | 写死 | 已发起工单「{ticket\_no}」 | 文字 | [TenantTicketPages.tsx:467](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L467) |
+| `TenantTicketPages.7e40d99f` | 写死 | {…}你填写的内容还在。 | 文字 | [TenantTicketPages.tsx:470](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L470) |
+| `TenantTicketPages.9423fb69` | 写死 | 找不到这张订单，或它不是你们的。 | 文字 | [TenantTicketPages.tsx:470](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L470) |
+| `TenantTicketPages.84893982` | 写死 | 订单： | 文字 | [TenantTicketPages.tsx:479](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L479) |
+| `TenantTicketPages.3ada1af2` | 写死 | 回到订单详情 | 文字 | [TenantTicketPages.tsx:481](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L481) |
+| `TenantTicketPages.80decde9` | 写死 | 客人把东西落在车上：写清楚是什么、现在在哪、怎么归还 | 文字 | [TenantTicketPages.tsx:490](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L490) |
+| `TenantTicketPages.b3a6f568` | 写死 | 需要平台跟进的其他事 | 文字 | [TenantTicketPages.tsx:491](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L491) |
+| `TenantTicketPages.b6ffb369` | 写死 | 标题 | 文字 | [TenantTicketPages.tsx:496](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L496) |
 
 ## 账单
 

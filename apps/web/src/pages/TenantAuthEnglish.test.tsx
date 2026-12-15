@@ -12,6 +12,7 @@ import { TenantLangRoot } from "../lib/console-lang-context.tsx";
 import type { ReactNode } from "react";
 import { PortalSession } from "../auth/PortalSession.tsx";
 import { apiError, json, renderAt, resetBrowser, signIn, stubApiWith } from "../testing/harness.tsx";
+import { openApp } from "../testing/order-center-fixtures.tsx";
 import { HomePage } from "./HomePage.tsx";
 import { OrderListPage } from "./orders/OrderPages.tsx";
 import { DriverListPage, VehicleListPage } from "./fleet/FleetPages.tsx";
@@ -163,4 +164,42 @@ test("选了 English：司机、车辆列表（还没有登记时）一个汉字
     unmount();
     resetBrowser();
   }
+});
+
+/** 后台页面的接口：auth/me 是管理员，`path` 回空列表，别的都失败（和订单、司机那几条一样） */
+/** 还在加载的元素（没有就是空字符串）。断言里只放文字：把页面元素交给断言，失败时测试框架会去序列化整个页面，占满内存 */
+const busyHtml = (): string => document.querySelector('[aria-busy="true"]')?.outerHTML.slice(0, 300) ?? "";
+
+/** 页面上所有 h1 的文字 */
+const h1Texts = (): string[] => [...document.querySelectorAll("h1")].map((node) => node.textContent ?? "");
+
+/**
+ * 在整个应用里打开 `path`（和中文的页面测试一样用 openApp：真实的路由和外壳），`api` 回空列表，别的接口都失败；
+ * 等 h1 出来、加载结束后看页面上有没有汉字。
+ */
+async function expectEnglishPage(path: string, api: string, heading: string, body: Record<string, unknown> = { items: [], next_cursor: null }): Promise<void> {
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  openApp(path, "tenant", "admin", ({ method, url }) => {
+    if (method === "GET" && url.pathname === "/tenant/v1/auth/me") {
+      return json(200, { user: { id: "u1", email: "admin@supplier.example", name: "Taro Admin", role: "admin", status: "active", ...stamps }, tenant: { id: "t1", name: "Acme Cars", status: "active", ...stamps }, permissions: [], must_change_password: false, second_factor: { status: "verified", enrolled: true, enabled_at: stamps.created_at, required: true, recovery_codes_remaining: 10 } });
+    }
+    if (method === "GET" && url.pathname === api) return json(200, body);
+    return apiError(500, "INTERNAL", "服务器出错");
+  });
+  // 只看 h1 的文字：按角色找（findByRole）找不到时要把整页的角色都列出来，页面大时又慢又占内存
+  await waitFor(() => assert.ok(h1Texts().includes(heading), `${heading}: ${h1Texts().join(" / ")}`));
+  await waitFor(() => assert.equal(busyHtml(), "", heading));
+  assert.doesNotMatch(visibleAndSpokenText(), HAN, heading);
+}
+
+test("选了 English：工单列表（还没有工单时）一个汉字都没有（M13-06）", async () => {
+  await expectEnglishPage("/tickets", "/tenant/v1/tickets", "Tickets");
+});
+
+test("选了 English：救援单（还没有时）一个汉字都没有（M13-06）", async () => {
+  await expectEnglishPage("/rescue-offers", "/tenant/v1/rescue-offers", "Rescue offers");
+});
+
+test("选了 English：违约金与扣款（还没有时）一个汉字都没有（M13-06）", async () => {
+  await expectEnglishPage("/deductions", "/tenant/v1/deductions", "Penalties and deductions");
 });

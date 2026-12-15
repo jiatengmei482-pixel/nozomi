@@ -2473,74 +2473,74 @@
 供应商后台,订单（列表、详情）,OrderPages.ed31e339,写死,已派车,文字,"tx(""Dispatched"")",apps/web/src/pages/orders/OrderPages.tsx,650,
 供应商后台,订单（列表、详情）,OrderPages.f74209ac,写死,已改派,文字,"tx(""Reassigned"")",apps/web/src/pages/orders/OrderPages.tsx,650,
 供应商后台,订单（列表、详情）,OrderPages.bbbae7c7,写死,订单 {order_no},文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,669,
-供应商后台,救援单和扣款,TenantRescuePages.1f49de07,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/rescues/TenantRescuePages.tsx,30,
-供应商后台,救援单和扣款,TenantRescuePages.90bf2ee9,写死,你没有权限查看这里,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,30,
-供应商后台,救援单和扣款,TenantRescuePages.961b73d4,写死,请写明为什么接不了（平台会据此安排救援）,文字,setProblem(),apps/web/src/pages/rescues/TenantRescuePages.tsx,63,
-供应商后台,救援单和扣款,TenantRescuePages.d4b33ef1,写死,已声明无法履约：平台正在安排救援，违约金 {…}%,文字,onDone(),apps/web/src/pages/rescues/TenantRescuePages.tsx,70,
-供应商后台,救援单和扣款,TenantRescuePages.2e19956f,写死,声明,文字,failureText(),apps/web/src/pages/rescues/TenantRescuePages.tsx,72,
-供应商后台,救援单和扣款,TenantRescuePages.0e11c4a7,写死,确认声明,按钮,<Button>,apps/web/src/pages/rescues/TenantRescuePages.tsx,78,
-供应商后台,救援单和扣款,TenantRescuePages.a55047f0,写死,声明无法履约,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,78,
-供应商后台,救援单和扣款,TenantRescuePages.b2d0696e,写死,再想想,按钮,<Button>,apps/web/src/pages/rescues/TenantRescuePages.tsx,78,
-供应商后台,救援单和扣款,TenantRescuePages.2bf013f4,写死,声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,79,
-供应商后台,救援单和扣款,TenantRescuePages.074f1a15,写死,按现在声明的违约金,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,82,
-供应商后台,救援单和扣款,TenantRescuePages.6cef48db,写死,另外承担,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,83,
-供应商后台,救援单和扣款,TenantRescuePages.aec38ce1,写死,救援差价：救援供应商的结算价比这一单的结算价高出的部分（低了记 0）,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,83,
-供应商后台,救援单和扣款,TenantRescuePages.f8995827,写死,违约金阶梯（按声明时离用车多久）：用车前 24 小时以上 0；2–24 小时 30%；不到 2 小时 100%。不可抗力经平台认定可以免除。现在只记账，结算时从账单里扣。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,86,
-供应商后台,救援单和扣款,TenantRescuePages.1afded76,写死,如「车辆故障，当天没有备用车」,说明,hint,apps/web/src/pages/rescues/TenantRescuePages.tsx,87,
-供应商后台,救援单和扣款,TenantRescuePages.612c36fc,写死,原因,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,87 124,
-供应商后台,救援单和扣款,TenantRescuePages.cdd9b856,写死,应扣款项,读屏说明,aria-label,apps/web/src/pages/rescues/TenantRescuePages.tsx,95 276,
-供应商后台,救援单和扣款,TenantRescuePages.080b370b,写死,；免除说明：{waive_reason},正文,<span>,apps/web/src/pages/rescues/TenantRescuePages.tsx,100 300,
-供应商后台,救援单和扣款,TenantRescuePages.65cca457,写死,救援单,标题,<h2>,apps/web/src/pages/rescues/TenantRescuePages.tsx,113 208 209,
-供应商后台,救援单和扣款,TenantRescuePages.22364c67,写死,{…} 接单,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,114,
-供应商后台,救援单和扣款,TenantRescuePages.5ddfd706,写死,这一单是你们接的救援单（{…}），按普通订单履约，结算价是救援单上的价。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,114,
-供应商后台,救援单和扣款,TenantRescuePages.812c701c,写死,救援改派,标题,<h2>,apps/web/src/pages/rescues/TenantRescuePages.tsx,120,
-供应商后台,救援单和扣款,TenantRescuePages.2976de42,写死,情形,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,122,
-供应商后台,救援单和扣款,TenantRescuePages.40730c86,写死,时间,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,123,
-供应商后台,救援单和扣款,TenantRescuePages.bbbd6eef,写死,违约金,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,125,
-供应商后台,救援单和扣款,TenantRescuePages.03ee1a0f,写死,订单已取消,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,126,
-供应商后台,救援单和扣款,TenantRescuePages.2e46e61b,写死,平台正在安排救援,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,126,
-供应商后台,救援单和扣款,TenantRescuePages.39f9fa69,写死,进展,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,126,
-供应商后台,救援单和扣款,TenantRescuePages.cf14ba91,写死,已改派给别的供应商,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,126,
-供应商后台,救援单和扣款,TenantRescuePages.036d30fa,写死,平台已认定，应扣款项全部免除,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,127,
-供应商后台,救援单和扣款,TenantRescuePages.0be1c468,写死,不可抗力,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,127,
-供应商后台,救援单和扣款,TenantRescuePages.ee1c5c7e,写死,应扣款项现在只记账，结算时从你们的账单里扣。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,131,
-供应商后台,救援单和扣款,TenantRescuePages.4ea1dfb5,写死,看全部违约金与扣款,链接,<Link>,apps/web/src/pages/rescues/TenantRescuePages.tsx,134,
-供应商后台,救援单和扣款,TenantRescuePages.588b767e,写死,行程,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,168,
-供应商后台,救援单和扣款,TenantRescuePages.d82fcb29,写死,人数行李,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,169,
-供应商后台,救援单和扣款,TenantRescuePages.dc7cb3a7,写死,{passengers} 人 {luggage} 件行李,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,169,
-供应商后台,救援单和扣款,TenantRescuePages.aa053df0,写死,结算价,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,170,
-供应商后台,救援单和扣款,TenantRescuePages.7704bf27,写死,接单期限,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,171,
-供应商后台,救援单和扣款,TenantRescuePages.64bc09fa,写死,拒绝原因,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,172,
-供应商后台,救援单和扣款,TenantRescuePages.7f8ce0a8,写死,去订单派车,链接,<Link>,apps/web/src/pages/rescues/TenantRescuePages.tsx,177,
-供应商后台,救援单和扣款,TenantRescuePages.232d8910,写死,接单,文字,run(),apps/web/src/pages/rescues/TenantRescuePages.tsx,181 183,
-供应商后台,救援单和扣款,TenantRescuePages.93827ed1,写死,已接单：去订单里派车,文字,run(),apps/web/src/pages/rescues/TenantRescuePages.tsx,181,
-供应商后台,救援单和扣款,TenantRescuePages.3e3ea81b,写死,拒绝,按钮,<Button>,apps/web/src/pages/rescues/TenantRescuePages.tsx,186 191,
-供应商后台,救援单和扣款,TenantRescuePages.7a7484a7,写死,不拒绝,按钮,<Button>,apps/web/src/pages/rescues/TenantRescuePages.tsx,191,
-供应商后台,救援单和扣款,TenantRescuePages.e954bbab,写死,已拒绝,文字,run(),apps/web/src/pages/rescues/TenantRescuePages.tsx,191,
-供应商后台,救援单和扣款,TenantRescuePages.f241c66f,写死,拒绝救援单,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,191,
-供应商后台,救援单和扣款,TenantRescuePages.77a544b1,写死,拒绝不计入你们的履约失败，平台会顺延给下一家。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,192,
-供应商后台,救援单和扣款,TenantRescuePages.b502e8dc,写死,原因（选填）,名称,label,apps/web/src/pages/rescues/TenantRescuePages.tsx,193,
-供应商后台,救援单和扣款,TenantRescuePages.7b167304,写死,救援单 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/rescues/TenantRescuePages.tsx,202,
-供应商后台,救援单和扣款,TenantRescuePages.afa90533,写死,别的供应商接不了的单，平台按报价排序发给你们。救援单是唯一要主动接的订单：15 分钟内（用车前 2 小时内 5 分钟）不接就顺延给下一家。接单前看不到乘客信息，接了在订单里看。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,218,
-供应商后台,救援单和扣款,TenantRescuePages.b7e5128c,写死,救援单没取到,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,219,
-供应商后台,救援单和扣款,TenantRescuePages.f70571b5,写死,请检查网络后刷新。,说明,description,apps/web/src/pages/rescues/TenantRescuePages.tsx,219 270,
-供应商后台,救援单和扣款,TenantRescuePages.664b4032,写死,还没有救援单,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,220,
-供应商后台,救援单和扣款,TenantRescuePages.a64dd2ff,写死,平台发来时这里会出现（订阅了 Webhook 的也会收到 rescue.offered）。,说明,description,apps/web/src/pages/rescues/TenantRescuePages.tsx,220,
-供应商后台,救援单和扣款,TenantRescuePages.6b2dd44e,写死,以前的救援单,标题,<h2>,apps/web/src/pages/rescues/TenantRescuePages.tsx,235,
-供应商后台,救援单和扣款,TenantRescuePages.c13b9a25,写死,看订单,链接,<Link>,apps/web/src/pages/rescues/TenantRescuePages.tsx,244,
-供应商后台,救援单和扣款,TenantRescuePages.a2d1f98b,写死,违约金与扣款 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/rescues/TenantRescuePages.tsx,257,
-供应商后台,救援单和扣款,TenantRescuePages.c4a67bf2,写死,违约金与扣款,名称,pageName,apps/web/src/pages/rescues/TenantRescuePages.tsx,261 262,
-供应商后台,救援单和扣款,TenantRescuePages.fc5538bc,写死,你们没有履约、由平台救援改派的订单要承担违约金和救援差价；客人投诉成立、责任在你们的，按统一赔付表承担客人赔付（结算价 × 同一比例），司机未到另承担客人的替代交通报销（工单里能看到判定）。这些在账单里扣；不可抗力经平台认定的、申诉成立的已免除。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,269,
-供应商后台,救援单和扣款,TenantRescuePages.a8bb0c9d,写死,没取到,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,270,
-供应商后台,救援单和扣款,TenantRescuePages.6229b1da,写死,没有被救援改派过、也没有判定由你们承担赔付的订单。,说明,description,apps/web/src/pages/rescues/TenantRescuePages.tsx,271,
-供应商后台,救援单和扣款,TenantRescuePages.e8ca80a4,写死,没有应扣款项,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,271,
-供应商后台,救援单和扣款,TenantRescuePages.52548e13,写死,应扣款项表,读屏说明,aria-label,apps/web/src/pages/rescues/TenantRescuePages.tsx,274,
-供应商后台,救援单和扣款,TenantRescuePages.02194c8e,写死,订单号,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,279,
-供应商后台,救援单和扣款,TenantRescuePages.f6061d25,写死,款项,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,280,
-供应商后台,救援单和扣款,TenantRescuePages.06cba45f,写死,金额,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,281,
-供应商后台,救援单和扣款,TenantRescuePages.432fe6f0,写死,状态,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,282,
-供应商后台,救援单和扣款,TenantRescuePages.4f36c522,写死,怎么算的,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,283,
-供应商后台,救援单和扣款,TenantRescuePages.767b45b1,写死,记账时间,表头,<th>,apps/web/src/pages/rescues/TenantRescuePages.tsx,284,
+供应商后台,救援单和扣款,TenantRescuePages.1f49de07,写死,需要的话，请联系你们的管理员开通。,文字,zhEn(),apps/web/src/pages/rescues/TenantRescuePages.tsx,32,
+供应商后台,救援单和扣款,TenantRescuePages.90bf2ee9,写死,你没有权限查看这里,文字,"zhEn(""Youdonothaveaccesstothispage"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,32,
+供应商后台,救援单和扣款,TenantRescuePages.961b73d4,写死,请写明为什么接不了（平台会据此安排救援）,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,67,
+供应商后台,救援单和扣款,TenantRescuePages.d4b33ef1,写死,已声明无法履约：平台正在安排救援，违约金 {…}%,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,74,
+供应商后台,救援单和扣款,TenantRescuePages.2e19956f,写死,声明,文字,failureText(),apps/web/src/pages/rescues/TenantRescuePages.tsx,76,
+供应商后台,救援单和扣款,TenantRescuePages.0e11c4a7,写死,确认声明,按钮,<Button>,apps/web/src/pages/rescues/TenantRescuePages.tsx,82,
+供应商后台,救援单和扣款,TenantRescuePages.a55047f0,写死,声明无法履约,文字,"tx(""Declareunabletofulfil"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,82,
+供应商后台,救援单和扣款,TenantRescuePages.b2d0696e,写死,再想想,文字,"tx(""Notnow"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,82,
+供应商后台,救援单和扣款,TenantRescuePages.2bf013f4,写死,声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,83,
+供应商后台,救援单和扣款,TenantRescuePages.074f1a15,写死,按现在声明的违约金,文字,"tx(""Penaltyifyoudeclarenow"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,86,
+供应商后台,救援单和扣款,TenantRescuePages.6cef48db,写死,另外承担,文字,"tx(""Youalsobear"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,87,
+供应商后台,救援单和扣款,TenantRescuePages.aec38ce1,写死,救援差价：救援供应商的结算价比这一单的结算价高出的部分（低了记 0）,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,87,
+供应商后台,救援单和扣款,TenantRescuePages.f8995827,写死,违约金阶梯（按声明时离用车多久）：用车前 24 小时以上 0；2–24 小时 30%；不到 2 小时 100%。不可抗力经平台认定可以免除。现在只记账，结算时从账单里扣。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,90,
+供应商后台,救援单和扣款,TenantRescuePages.1afded76,写死,如「车辆故障，当天没有备用车」,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,91,
+供应商后台,救援单和扣款,TenantRescuePages.612c36fc,写死,原因,文字,"tx(""Reason"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,91 132,
+供应商后台,救援单和扣款,TenantRescuePages.cdd9b856,写死,应扣款项,文字,"tx(""Deductions"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,101 290,
+供应商后台,救援单和扣款,TenantRescuePages.080b370b,写死,；免除说明：{waive_reason},文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,106 314,
+供应商后台,救援单和扣款,TenantRescuePages.65cca457,写死,救援单,文字,"tx(""Rescueoffers"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,121 220 221,
+供应商后台,救援单和扣款,TenantRescuePages.22364c67,写死,{…} 接单,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,122,
+供应商后台,救援单和扣款,TenantRescuePages.5ddfd706,写死,这一单是你们接的救援单（{…}），按普通订单履约，结算价是救援单上的价。,正文,<p>,apps/web/src/pages/rescues/TenantRescuePages.tsx,122,
+供应商后台,救援单和扣款,TenantRescuePages.812c701c,写死,救援改派,文字,"tx(""Rescuereassignment"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,128,
+供应商后台,救援单和扣款,TenantRescuePages.2976de42,写死,情形,文字,"tx(""Situation"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,130,
+供应商后台,救援单和扣款,TenantRescuePages.40730c86,写死,时间,文字,"tx(""Time"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,131,
+供应商后台,救援单和扣款,TenantRescuePages.bbbd6eef,写死,违约金,文字,"tx(""Penalty"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,133,
+供应商后台,救援单和扣款,TenantRescuePages.03ee1a0f,写死,订单已取消,文字,"tx(""Ordercancelled"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,134,
+供应商后台,救援单和扣款,TenantRescuePages.2e46e61b,写死,平台正在安排救援,文字,"tx(""Theplatformisarrangingarescue"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,134,
+供应商后台,救援单和扣款,TenantRescuePages.39f9fa69,写死,进展,文字,"tx(""Progress"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,134,
+供应商后台,救援单和扣款,TenantRescuePages.cf14ba91,写死,已改派给别的供应商,文字,"tx(""Reassignedtoanothersupplier"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,134,
+供应商后台,救援单和扣款,TenantRescuePages.036d30fa,写死,平台已认定，应扣款项全部免除,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,135,
+供应商后台,救援单和扣款,TenantRescuePages.0be1c468,写死,不可抗力,文字,"tx(""Forcemajeure"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,135,
+供应商后台,救援单和扣款,TenantRescuePages.ee1c5c7e,写死,应扣款项现在只记账，结算时从你们的账单里扣。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,139,
+供应商后台,救援单和扣款,TenantRescuePages.4ea1dfb5,写死,看全部违约金与扣款,文字,"tx(""Seeallpenaltiesanddeductions"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,141,
+供应商后台,救援单和扣款,TenantRescuePages.588b767e,写死,行程,文字,"tx(""Trip"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,178,
+供应商后台,救援单和扣款,TenantRescuePages.d82fcb29,写死,人数行李,文字,"tx(""Passengersandluggage"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,179,
+供应商后台,救援单和扣款,TenantRescuePages.dc7cb3a7,写死,{passengers} 人 {luggage} 件行李,正文,<Detail>,apps/web/src/pages/rescues/TenantRescuePages.tsx,179,
+供应商后台,救援单和扣款,TenantRescuePages.aa053df0,写死,结算价,文字,"tx(""Settlement"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,180,
+供应商后台,救援单和扣款,TenantRescuePages.7704bf27,写死,接单期限,文字,"tx(""Acceptby"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,181,
+供应商后台,救援单和扣款,TenantRescuePages.64bc09fa,写死,拒绝原因,文字,"tx(""Reasonfordeclining"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,182,
+供应商后台,救援单和扣款,TenantRescuePages.7f8ce0a8,写死,去订单派车,文字,"tx(""Gototheordertodispatch"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,186,
+供应商后台,救援单和扣款,TenantRescuePages.232d8910,写死,接单,文字,"tx(""Accept"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,191 192,
+供应商后台,救援单和扣款,TenantRescuePages.93827ed1,写死,已接单：去订单里派车,文字,"tx(""Accepted.Gototheordertodispatch."")",apps/web/src/pages/rescues/TenantRescuePages.tsx,191,
+供应商后台,救援单和扣款,TenantRescuePages.3e3ea81b,写死,拒绝,文字,"tx(""Decline"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,195 201,
+供应商后台,救援单和扣款,TenantRescuePages.7a7484a7,写死,不拒绝,文字,"tx(""Keepit"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,201,
+供应商后台,救援单和扣款,TenantRescuePages.e954bbab,写死,已拒绝,文字,run(),apps/web/src/pages/rescues/TenantRescuePages.tsx,201,
+供应商后台,救援单和扣款,TenantRescuePages.f241c66f,写死,拒绝救援单,文字,"tx(""Declinerescueoffer"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,201,
+供应商后台,救援单和扣款,TenantRescuePages.77a544b1,写死,拒绝不计入你们的履约失败，平台会顺延给下一家。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,202,
+供应商后台,救援单和扣款,TenantRescuePages.b502e8dc,写死,原因（选填）,文字,"tx(""Reason(optional)"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,203,
+供应商后台,救援单和扣款,TenantRescuePages.7b167304,写死,救援单 · NOZOMI {name},文字,"tx(""Rescueoffers·NOZOMISupplierconsole"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,214,
+供应商后台,救援单和扣款,TenantRescuePages.afa90533,写死,别的供应商接不了的单，平台按报价排序发给你们。救援单是唯一要主动接的订单：15 分钟内（用车前 2 小时内 5 分钟）不接就顺延给下一家。接单前看不到乘客信息，接了在订单里看。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,230,
+供应商后台,救援单和扣款,TenantRescuePages.b7e5128c,写死,救援单没取到,文字,"tx(""Couldnotloadrescueoffers"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,231,
+供应商后台,救援单和扣款,TenantRescuePages.f70571b5,写死,请检查网络后刷新。,文字,"tx(""Checkyournetworkandrefresh."")",apps/web/src/pages/rescues/TenantRescuePages.tsx,231 284,
+供应商后台,救援单和扣款,TenantRescuePages.664b4032,写死,还没有救援单,文字,"tx(""Norescueoffersyet"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,232,
+供应商后台,救援单和扣款,TenantRescuePages.a64dd2ff,写死,平台发来时这里会出现（订阅了 Webhook 的也会收到 rescue.offered）。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,232,
+供应商后台,救援单和扣款,TenantRescuePages.6b2dd44e,写死,以前的救援单,文字,"tx(""Pastrescueoffers"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,247,
+供应商后台,救援单和扣款,TenantRescuePages.c13b9a25,写死,看订单,文字,"tx(""Vieworder"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,255,
+供应商后台,救援单和扣款,TenantRescuePages.a2d1f98b,写死,违约金与扣款 · NOZOMI {name},文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,271,
+供应商后台,救援单和扣款,TenantRescuePages.c4a67bf2,写死,违约金与扣款,文字,"tx(""Penaltiesanddeductions"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,275 276,
+供应商后台,救援单和扣款,TenantRescuePages.fc5538bc,写死,你们没有履约、由平台救援改派的订单要承担违约金和救援差价；客人投诉成立、责任在你们的，按统一赔付表承担客人赔付（结算价 × 同一比例），司机未到另承担客人的替代交通报销（工单里能看到判定）。这些在账单里扣；不可抗力经平台认定的、申诉成立的已免除。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,283,
+供应商后台,救援单和扣款,TenantRescuePages.a8bb0c9d,写死,没取到,文字,"tx(""Couldnotload"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,284,
+供应商后台,救援单和扣款,TenantRescuePages.6229b1da,写死,没有被救援改派过、也没有判定由你们承担赔付的订单。,文字,tx(),apps/web/src/pages/rescues/TenantRescuePages.tsx,285,
+供应商后台,救援单和扣款,TenantRescuePages.e8ca80a4,写死,没有应扣款项,文字,"tx(""Nodeductions"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,285,
+供应商后台,救援单和扣款,TenantRescuePages.52548e13,写死,应扣款项表,文字,"tx(""Deductionstable"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,288,
+供应商后台,救援单和扣款,TenantRescuePages.02194c8e,写死,订单号,文字,"tx(""Orderno."")",apps/web/src/pages/rescues/TenantRescuePages.tsx,293,
+供应商后台,救援单和扣款,TenantRescuePages.f6061d25,写死,款项,文字,"tx(""Item"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,294,
+供应商后台,救援单和扣款,TenantRescuePages.06cba45f,写死,金额,文字,"tx(""Amount"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,295,
+供应商后台,救援单和扣款,TenantRescuePages.432fe6f0,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,296,
+供应商后台,救援单和扣款,TenantRescuePages.4f36c522,写死,怎么算的,文字,"tx(""Howitiscalculated"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,297,
+供应商后台,救援单和扣款,TenantRescuePages.767b45b1,写死,记账时间,文字,"tx(""Recordedat"")",apps/web/src/pages/rescues/TenantRescuePages.tsx,298,
 供应商后台,司机和车辆,FleetPages.1cc67be4,写死,车队,文字,"zhEn(""Fleet"")",apps/web/src/pages/fleet/FleetPages.tsx,33,
 供应商后台,司机和车辆,FleetPages.1a5b7836,写死,中文,文字,zh,apps/web/src/pages/fleet/FleetPages.tsx,34,
 供应商后台,司机和车辆,FleetPages.13b44268,写死,30 天内到期,名称,label,apps/web/src/pages/fleet/FleetPages.tsx,40,
@@ -2691,78 +2691,78 @@
 供应商后台,Webhook 设置（运营后台的推送记录也在这里）,WebhookPages.68904c40,写死,供应商设置了 Webhook 后，推送记录会显示在这里。,说明,description,apps/web/src/pages/webhooks/WebhookPages.tsx,290,
 供应商后台,Webhook 设置（运营后台的推送记录也在这里）,WebhookPages.7cb170b8,写死,没有失败的推送,标题,title,apps/web/src/pages/webhooks/WebhookPages.tsx,290,
 供应商后台,Webhook 设置（运营后台的推送记录也在这里）,WebhookPages.bee63e45,写死,没有推送记录,标题,title,apps/web/src/pages/webhooks/WebhookPages.tsx,290,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.829ac61e,写死,你没有权限查看这里,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,41,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c733bc03,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/notifications/NotificationPages.tsx,41,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.48d71ded,写死,时间,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,60,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.43a76c4e,写死,事件,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,61 143 182,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.615461b6,写死,接收方,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,62 142 183,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.83fa310f,写死,收件人,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,63,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.7baf818e,写死,订单,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,64,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2fe04dbe,写死,状态,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,65 141 322,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.62513ed4,写死,尝试,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,66,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.aad911c0,写死,说明,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,69,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cacfdd2f,写死,{…} 邮件服务器已接收,正文,<span>,apps/web/src/pages/notifications/NotificationPages.tsx,73,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05e7200a,写死,下次发送 {…},正文,<span>,apps/web/src/pages/notifications/NotificationPages.tsx,74,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.5311d2d1,写死,过了 {…} 不再发送,正文,<span>,apps/web/src/pages/notifications/NotificationPages.tsx,75,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.6642f9f9,写死,操作,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,79,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.5856372b,写死,通知记录 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,85,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.48ebd2e4,写死,通知记录,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,102 103 157,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.bbac638b,写死,通知中心,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,102 176,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.66eb95be,写死,还是没有发出去：{…},提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,117,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9d4b7dd2,写死,请稍后再试,提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,117,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.f95d5d0c,写死,已发送：邮件服务器已接收,提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,117,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1f678b0d,写死,重试,文字,failureText(),apps/web/src/pages/notifications/NotificationPages.tsx,120 158,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.39750b72,写死,每一条通知的发送情况。「已发送」表示邮件服务器已接收，不等于已进收件箱。收件人已打码，这里不显示邮件内容。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,129,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.74662400,写死,看通知模板,链接,<Link>,apps/web/src/pages/notifications/NotificationPages.tsx,129,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05fe71a2,写死,{waiting} 条通知在等待，,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,132,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1dc2058f,写死,通知会先留着，,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,132,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.28b970a6,写死,邮件发送还没有配置，所以现在一封都发不出去。下单、付款、派车不受影响；{…}配好后自动发送，过了有效期的不再发送。请超级管理员在「系统设置 → 系统状态」填写。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,132,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b1a06fe5,写死,有 {failed_events} 个通知事件内容有问题，没能生成发送记录，这些通知发不出去。请把这句话转给技术查服务日志（notification.expand_failed）。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,134,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.36a54944,写死,看全部,按钮,<Button>,apps/web/src/pages/notifications/NotificationPages.tsx,137 316,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d6684571,写死,只看这一单的通知。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,137 316,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05cd9e12,写死,全部,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,141 142 143 324,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2aae0c0c,写死,订单号,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,152,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.854f11f6,写死,查找,按钮,<Button>,apps/web/src/pages/notifications/NotificationPages.tsx,153,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.363073d7,写死,发送中…,文字,loadingText,apps/web/src/pages/notifications/NotificationPages.tsx,158,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.081b7659,写死,没有通知记录,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,163,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9d5efbd1,写死,下单、派车等事情发生后，通知记录会显示在这里。,说明,description,apps/web/src/pages/notifications/NotificationPages.tsx,163,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.e7c5d5d0,写死,共 {total} 条，这里显示最新的 {length} 条；按订单号或状态筛选可以找到更早的。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,165,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.47544321,写死,通知模板 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,172,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c506be38,写死,通知模板,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,176 177 192,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.62f59b1d,写死,语言,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,184,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1dc3aea4,写死,通道,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,185,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9efd0922,写死,邮件,文字,NotificationTemplatesPage(),apps/web/src/pages/notifications/NotificationPages.tsx,185,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b55879f7,写死,主题,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,186,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.a28a882e,写死,正文,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,187,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b2868d33,写死,按事件、接收方、语言、通道各一份。{{order_no}} 这样的写法是发送时才填的内容。模板现在由开发维护，这里只能看，要改文案请告诉开发。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,191,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.909f5069,写死,没有模板,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,192,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.684e6ef4,写死,开始和结束要一起填；都留空就是不设免打扰,文字,setProblem(),apps/web/src/pages/notifications/NotificationPages.tsx,207,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.52bc6c56,写死,开始和结束不能是同一个时间,文字,setProblem(),apps/web/src/pages/notifications/NotificationPages.tsx,213,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.8a4bcbec,写死,时间要写成 22:00 这样,文字,setProblem(),apps/web/src/pages/notifications/NotificationPages.tsx,213,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.feeddaba,写死,已保存,提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,220 260,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1a7f7b54,写死,别人刚改过，请刷新页面后再改,文字,setProblem(),apps/web/src/pages/notifications/NotificationPages.tsx,223 263,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2e235988,写死,保存,文字,failureText(),apps/web/src/pages/notifications/NotificationPages.tsx,223 238 263,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.989c1d6e,写死,免打扰时段,标题,<h2>,apps/web/src/pages/notifications/NotificationPages.tsx,230,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d70ec45c,写死,这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,231,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2a0d5f88,写死,开始,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,234,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.38ff9979,写死,结束,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,235,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.edb594aa,写死,保存中…,文字,loadingText,apps/web/src/pages/notifications/NotificationPages.tsx,238 277,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.055b5636,写死,只有管理员能改。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,241,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cc43a412,写死,司机链接发送方式,标题,<h2>,apps/web/src/pages/notifications/NotificationPages.tsx,270,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.a4294089,写死,选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,271,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.56634f21,写死,发送方式,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,275,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.ce76c9b7,写死,更新发送方式,按钮,<Button>,apps/web/src/pages/notifications/NotificationPages.tsx,277,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.12f31d55,写死,现在是「{…}」。只有管理员能改。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,281,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d300f25b,写死,通知 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,289,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.3afd4c49,写死,设置,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,298,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c802bc5f,写死,通知,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,298 299,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cc3cabb3,写死,新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,305,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2d57c9d4,写死,免打扰设置没有读出来，请刷新页面再试。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,306,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.bbcb09ab,写死,发送记录,标题,<h2>,apps/web/src/pages/notifications/NotificationPages.tsx,311 334,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.f30977e7,写死,「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,313,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.4957ff8f,写死,有新订单等事情时，发送记录会显示在这里。,说明,description,apps/web/src/pages/notifications/NotificationPages.tsx,340,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.ff7c33d4,写死,还没有发给你们的通知,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,340,
-供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1c72a798,写死,共 {total} 条，这里显示最新的 {length} 条；按状态筛选或从订单进来可以找到更早的。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,342,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.829ac61e,写死,你没有权限查看这里,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,43,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c733bc03,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/notifications/NotificationPages.tsx,43,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.48d71ded,写死,时间,文字,"tx(""Time"")",apps/web/src/pages/notifications/NotificationPages.tsx,64,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.43a76c4e,写死,事件,文字,"tx(""Event"")",apps/web/src/pages/notifications/NotificationPages.tsx,65 149 188,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.615461b6,写死,接收方,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,66 148 189,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.83fa310f,写死,收件人,文字,"tx(""Recipient"")",apps/web/src/pages/notifications/NotificationPages.tsx,67,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.7baf818e,写死,订单,文字,"tx(""Order"")",apps/web/src/pages/notifications/NotificationPages.tsx,68,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2fe04dbe,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/notifications/NotificationPages.tsx,69 147 337,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.62513ed4,写死,尝试,文字,"tx(""Attempts"")",apps/web/src/pages/notifications/NotificationPages.tsx,70,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.aad911c0,写死,说明,文字,"tx(""Details"")",apps/web/src/pages/notifications/NotificationPages.tsx,73,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cacfdd2f,写死,{…} 邮件服务器已接收,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,77,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05e7200a,写死,下次发送 {…},文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,78,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.5311d2d1,写死,过了 {…} 不再发送,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,79,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.6642f9f9,写死,操作,文字,"tx(""Actions"")",apps/web/src/pages/notifications/NotificationPages.tsx,83,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.5856372b,写死,通知记录 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,91,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.48ebd2e4,写死,通知记录,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,108 109 163,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.bbac638b,写死,通知中心,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,108 182,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.66eb95be,写死,还是没有发出去：{…},提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,123,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9d4b7dd2,写死,请稍后再试,提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,123,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.f95d5d0c,写死,已发送：邮件服务器已接收,提示,toast(),apps/web/src/pages/notifications/NotificationPages.tsx,123,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1f678b0d,写死,重试,文字,failureText(),apps/web/src/pages/notifications/NotificationPages.tsx,126 164,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.39750b72,写死,每一条通知的发送情况。「已发送」表示邮件服务器已接收，不等于已进收件箱。收件人已打码，这里不显示邮件内容。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,135,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.74662400,写死,看通知模板,链接,<Link>,apps/web/src/pages/notifications/NotificationPages.tsx,135,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05fe71a2,写死,{waiting} 条通知在等待，,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,138,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1dc2058f,写死,通知会先留着，,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,138,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.28b970a6,写死,邮件发送还没有配置，所以现在一封都发不出去。下单、付款、派车不受影响；{…}配好后自动发送，过了有效期的不再发送。请超级管理员在「系统设置 → 系统状态」填写。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,138,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b1a06fe5,写死,有 {failed_events} 个通知事件内容有问题，没能生成发送记录，这些通知发不出去。请把这句话转给技术查服务日志（notification.expand_failed）。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,140,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.36a54944,写死,看全部,按钮,<Button>,apps/web/src/pages/notifications/NotificationPages.tsx,143 331,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d6684571,写死,只看这一单的通知。,提示,<Alert>,apps/web/src/pages/notifications/NotificationPages.tsx,143 331,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.05cd9e12,写死,全部,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,147 148 149 339,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2aae0c0c,写死,订单号,名称,label,apps/web/src/pages/notifications/NotificationPages.tsx,158,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.854f11f6,写死,查找,按钮,<Button>,apps/web/src/pages/notifications/NotificationPages.tsx,159,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.363073d7,写死,发送中…,文字,loadingText,apps/web/src/pages/notifications/NotificationPages.tsx,164,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.081b7659,写死,没有通知记录,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,169,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9d5efbd1,写死,下单、派车等事情发生后，通知记录会显示在这里。,说明,description,apps/web/src/pages/notifications/NotificationPages.tsx,169,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.e7c5d5d0,写死,共 {total} 条，这里显示最新的 {length} 条；按订单号或状态筛选可以找到更早的。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,171,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.47544321,写死,通知模板 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/notifications/NotificationPages.tsx,178,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c506be38,写死,通知模板,名称,pageName,apps/web/src/pages/notifications/NotificationPages.tsx,182 183 198,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.62f59b1d,写死,语言,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,190,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1dc3aea4,写死,通道,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,191,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.9efd0922,写死,邮件,文字,NotificationTemplatesPage(),apps/web/src/pages/notifications/NotificationPages.tsx,191,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b55879f7,写死,主题,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,192,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.a28a882e,写死,正文,文字,header,apps/web/src/pages/notifications/NotificationPages.tsx,193,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.b2868d33,写死,按事件、接收方、语言、通道各一份。{{order_no}} 这样的写法是发送时才填的内容。模板现在由开发维护，这里只能看，要改文案请告诉开发。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,197,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.909f5069,写死,没有模板,标题,title,apps/web/src/pages/notifications/NotificationPages.tsx,198,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.684e6ef4,写死,开始和结束要一起填；都留空就是不设免打扰,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,218,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.52bc6c56,写死,开始和结束不能是同一个时间,文字,"tx(""Startandendcannotbethesametime"")",apps/web/src/pages/notifications/NotificationPages.tsx,224,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.8a4bcbec,写死,时间要写成 22:00 这样,文字,"tx(""Writetimeslike22:00"")",apps/web/src/pages/notifications/NotificationPages.tsx,224,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.feeddaba,写死,已保存,文字,"tx(""Saved"")",apps/web/src/pages/notifications/NotificationPages.tsx,231 273,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1a7f7b54,写死,别人刚改过，请刷新页面后再改,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,234 276,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2e235988,写死,保存,文字,failureText(),apps/web/src/pages/notifications/NotificationPages.tsx,234 249 276,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.989c1d6e,写死,免打扰时段,文字,"tx(""Quiethours"")",apps/web/src/pages/notifications/NotificationPages.tsx,241,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d70ec45c,写死,这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,242,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2a0d5f88,写死,开始,文字,"tx(""Start"")",apps/web/src/pages/notifications/NotificationPages.tsx,245,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.38ff9979,写死,结束,文字,"tx(""End"")",apps/web/src/pages/notifications/NotificationPages.tsx,246,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.edb594aa,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/notifications/NotificationPages.tsx,249 290,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.055b5636,写死,只有管理员能改。,文字,"tx(""Onlyadministratorscanchangethis."")",apps/web/src/pages/notifications/NotificationPages.tsx,252,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cc43a412,写死,司机链接发送方式,文字,"tx(""Howdriverlinksaresent"")",apps/web/src/pages/notifications/NotificationPages.tsx,283,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.a4294089,写死,选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,284,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.56634f21,写死,发送方式,文字,"tx(""Sendingmethod"")",apps/web/src/pages/notifications/NotificationPages.tsx,288,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.ce76c9b7,写死,更新发送方式,文字,"tx(""Updatesendingmethod"")",apps/web/src/pages/notifications/NotificationPages.tsx,290,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.12f31d55,写死,现在是「{…}」。只有管理员能改。,正文,<p>,apps/web/src/pages/notifications/NotificationPages.tsx,294,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.d300f25b,写死,通知 · NOZOMI {name},文字,"tx(""Notifications·NOZOMISupplierconsole"")",apps/web/src/pages/notifications/NotificationPages.tsx,304,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.3afd4c49,写死,设置,文字,"tx(""Settings"")",apps/web/src/pages/notifications/NotificationPages.tsx,313,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.c802bc5f,写死,通知,文字,"tx(""Notifications"")",apps/web/src/pages/notifications/NotificationPages.tsx,313 314,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.cc3cabb3,写死,新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,320,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.2d57c9d4,写死,免打扰设置没有读出来，请刷新页面再试。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,321,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.bbcb09ab,写死,发送记录,文字,"tx(""Sentlog"")",apps/web/src/pages/notifications/NotificationPages.tsx,326 349,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.f30977e7,写死,「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,328,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.4957ff8f,写死,有新订单等事情时，发送记录会显示在这里。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,355,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.ff7c33d4,写死,还没有发给你们的通知,文字,"tx(""Nonotificationssenttoyouyet"")",apps/web/src/pages/notifications/NotificationPages.tsx,355,
+供应商后台,通知（运营后台的通知中心、通知模板也在这里）,NotificationPages.1c72a798,写死,共 {total} 条，这里显示最新的 {length} 条；按状态筛选或从订单进来可以找到更早的。,文字,tx(),apps/web/src/pages/notifications/NotificationPages.tsx,357,
 供应商后台,公司,CompanyPage.11137b14,写死,所在国家（两位代码）,名称,label,apps/web/src/pages/company/CompanyPage.tsx,48,
 供应商后台,公司,CompanyPage.7b355912,写死,如 JP、KR。决定要交哪些资质。,说明,hint,apps/web/src/pages/company/CompanyPage.tsx,48,
 供应商后台,公司,CompanyPage.894dd651,写死,和营业执照、登记簿上的一致。,说明,hint,apps/web/src/pages/company/CompanyPage.tsx,49,
@@ -2892,89 +2892,89 @@
 供应商后台,服务表现,PerformancePage.26349321,写死,加载失败,标题,title,apps/web/src/pages/company/PerformancePage.tsx,40,
 供应商后台,服务表现,PerformancePage.65e7ea65,写死,请检查网络后重试。,说明,description,apps/web/src/pages/company/PerformancePage.tsx,41,
 供应商后台,服务表现,PerformancePage.402ce02d,写死,重试,按钮,<Button>,apps/web/src/pages/company/PerformancePage.tsx,45,
-供应商后台,工单,TenantTicketPages.18f0bdee,写死,工单 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/tickets/TenantTicketPages.tsx,51,
-供应商后台,工单,TenantTicketPages.8eb5785e,写死,工单,名称,pageName,apps/web/src/pages/tickets/TenantTicketPages.tsx,61 62 79 137 228 231 437,
-供应商后台,工单,TenantTicketPages.0698bea5,写死,类型,文字,header,apps/web/src/pages/tickets/TenantTicketPages.tsx,92 286 475,
-供应商后台,工单,TenantTicketPages.78e76a3c,写死,状态,文字,header,apps/web/src/pages/tickets/TenantTicketPages.tsx,95 121,
-供应商后台,工单,TenantTicketPages.c06a1a62,写死,等你们回复,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,101 282,
-供应商后台,工单,TenantTicketPages.885d8cb3,写死,订单号,文字,header,apps/web/src/pages/tickets/TenantTicketPages.tsx,107,
-供应商后台,工单,TenantTicketPages.41aadfd9,写死,回复期限,文字,header,apps/web/src/pages/tickets/TenantTicketPages.tsx,108,
-供应商后台,工单,TenantTicketPages.8fb92f93,写死,创建时间,文字,header,apps/web/src/pages/tickets/TenantTicketPages.tsx,109 289,
-供应商后台,工单,TenantTicketPages.2325deb8,写死,没有符合条件的工单,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,112,
-供应商后台,工单,TenantTicketPages.c2854f2b,写死,清空筛选,按钮,<Button>,apps/web/src/pages/tickets/TenantTicketPages.tsx,112 133,
-供应商后台,工单,TenantTicketPages.da53d52a,写死,换个条件试试，或清空筛选。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,112,
-供应商后台,工单,TenantTicketPages.7ea5ee0a,写死,客人投诉、no-show 审核、履约问题会以工单的形式出现在这里；平台征求你们意见时要在 24 小时内回复。失物招领可以在订单详情里发起。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,114,
-供应商后台,工单,TenantTicketPages.d732b31a,写死,还没有工单,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,114,
-供应商后台,工单,TenantTicketPages.e1f65206,写死,平台征求你们意见的工单要在 24 小时内回复并说明情况，超时视为认可。对你们不利的判定，判定后 7 天内可以申诉一次，由另一位平台员工复核。,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,119,
-供应商后台,工单,TenantTicketPages.007cf7c7,写死,全部,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,121,
-供应商后台,工单,TenantTicketPages.b15d3011,写死,没有结论的,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,121,
-供应商后台,工单,TenantTicketPages.ef81e1b2,写死,只看一张订单的,正文,<span>,apps/web/src/pages/tickets/TenantTicketPages.tsx,124,
-供应商后台,工单,TenantTicketPages.b47200da,写死,去掉条件「只看一张订单的」,读屏说明,aria-label,apps/web/src/pages/tickets/TenantTicketPages.tsx,125,
-供应商后台,工单,TenantTicketPages.3b79fc45,写死,请写为什么不同意这个判定，附上能说明情况的事实,错误提示,setError(),apps/web/src/pages/tickets/TenantTicketPages.tsx,166,
-供应商后台,工单,TenantTicketPages.054d1183,写死,对工单 {ticket_no} 的判定申诉,邮件主题,subject,apps/web/src/pages/tickets/TenantTicketPages.tsx,173,
-供应商后台,工单,TenantTicketPages.002d72b3,写死,申诉,文字,failureText(),apps/web/src/pages/tickets/TenantTicketPages.tsx,177 370,
-供应商后台,工单,TenantTicketPages.09c8c93d,写死,{…}你写的内容还在。,文字,text,apps/web/src/pages/tickets/TenantTicketPages.tsx,177 256,
-供应商后台,工单,TenantTicketPages.533c90bd,写死,对这个判定申诉,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,185,
-供应商后台,工单,TenantTicketPages.6c2141b3,写死,取消,按钮,<Button>,apps/web/src/pages/tickets/TenantTicketPages.tsx,193 491,
-供应商后台,工单,TenantTicketPages.9ad29769,写死,知道了,按钮,<Button>,apps/web/src/pages/tickets/TenantTicketPages.tsx,193,
-供应商后台,工单,TenantTicketPages.ecc17607,写死,提交中…,文字,loadingText,apps/web/src/pages/tickets/TenantTicketPages.tsx,196 492,
-供应商后台,工单,TenantTicketPages.ada468bc,写死,提交申诉,按钮,<Button>,apps/web/src/pages/tickets/TenantTicketPages.tsx,198,
-供应商后台,工单,TenantTicketPages.a925841c,写死,每张判定只能申诉一次（判定后 7 天内，到 {…}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,206,
-供应商后台,工单,TenantTicketPages.139ea8fb,写死,如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,207,
-供应商后台,工单,TenantTicketPages.fe9a3caa,写死,为什么不同意,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,207,
-供应商后台,工单,TenantTicketPages.e57e5375,写死,工单 {ticket_no},标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,228,
-供应商后台,工单,TenantTicketPages.14784a57,写死,找不到这张工单,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,236,
-供应商后台,工单,TenantTicketPages.b5fa970f,写死,可能是链接写错了，或这张工单和你们无关。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,236,
-供应商后台,工单,TenantTicketPages.2f15e3e7,写死,加载失败,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,238,
-供应商后台,工单,TenantTicketPages.42a0a6fe,写死,请检查网络后重试。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,238,
-供应商后台,工单,TenantTicketPages.acc7ad08,写死,重试,按钮,<Button>,apps/web/src/pages/tickets/TenantTicketPages.tsx,238,
-供应商后台,工单,TenantTicketPages.9ba470bf,写死,请写回复的内容,错误提示,setReplyError(),apps/web/src/pages/tickets/TenantTicketPages.tsx,246,
-供应商后台,工单,TenantTicketPages.dff18e9a,写死,已回复平台,提示,toast(),apps/web/src/pages/tickets/TenantTicketPages.tsx,254,
-供应商后台,工单,TenantTicketPages.05876a0e,写死,回复,文字,failureText(),apps/web/src/pages/tickets/TenantTicketPages.tsx,256 326,
-供应商后台,工单,TenantTicketPages.8199597a,写死,平台在等你们回复,正文,<strong>,apps/web/src/pages/tickets/TenantTicketPages.tsx,265,
-供应商后台,工单,TenantTicketPages.ad163dd7,写死,请在 {…} 之前回复并说明情况；超时视为认可。,正文,<span>,apps/web/src/pages/tickets/TenantTicketPages.tsx,266,
-供应商后台,工单,TenantTicketPages.37f069af,写死,这个判定对你们不利，可以申诉一次,正文,<strong>,apps/web/src/pages/tickets/TenantTicketPages.tsx,271,
-供应商后台,工单,TenantTicketPages.84ae2810,写死,判定后 7 天内（到 {…}）。,正文,<span>,apps/web/src/pages/tickets/TenantTicketPages.tsx,272,
-供应商后台,工单,TenantTicketPages.cea5b7e0,写死,谁提出的,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,287,
-供应商后台,工单,TenantTicketPages.b9b61e8e,写死,订单,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,288,
-供应商后台,工单,TenantTicketPages.84a9b188,写死,申诉的是,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,293,
-供应商后台,工单,TenantTicketPages.923e07e6,写死,原来的工单,链接,<Link>,apps/web/src/pages/tickets/TenantTicketPages.tsx,296,
-供应商后台,工单,TenantTicketPages.51c773a9,写死,和平台的对话,标题,<h2>,apps/web/src/pages/tickets/TenantTicketPages.tsx,304,
-供应商后台,工单,TenantTicketPages.8d55dcf2,写死,还没有对话。,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,306,
-供应商后台,工单,TenantTicketPages.1b75ce31,写死,说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,322,
-供应商后台,工单,TenantTicketPages.827400f1,写死,回复平台,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,322,
-供应商后台,工单,TenantTicketPages.9cef28b1,写死,发送中…,文字,loadingText,apps/web/src/pages/tickets/TenantTicketPages.tsx,324,
-供应商后台,工单,TenantTicketPages.c845b8be,写死,你可以查看，但没有回复工单的权限。,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,330,
-供应商后台,工单,TenantTicketPages.11bbe359,写死,判定,读屏说明,aria-label,apps/web/src/pages/tickets/TenantTicketPages.tsx,333 337,
-供应商后台,工单,TenantTicketPages.35a4eb4d,写死,还没有判定。,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,339,
-供应商后台,工单,TenantTicketPages.e611ead1,写死,结论,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,342,
-供应商后台,工单,TenantTicketPages.afbe0f83,写死,责任方,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,343,
-供应商后台,工单,TenantTicketPages.b2eb3948,写死,你们,正文,<Detail>,apps/web/src/pages/tickets/TenantTicketPages.tsx,343,
-供应商后台,工单,TenantTicketPages.24119fc7,写死,判定时间,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,344,
-供应商后台,工单,TenantTicketPages.2c8aa19f,写死,说明,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,348 487,
-供应商后台,工单,TenantTicketPages.c14268ff,写死,可以申诉到,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,353,
-供应商后台,工单,TenantTicketPages.f43a7e52,写死,已申诉：,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,361,
-供应商后台,工单,TenantTicketPages.6697f200,写死,你们承担的款项,标题,<h2>,apps/web/src/pages/tickets/TenantTicketPages.tsx,378,
-供应商后台,工单,TenantTicketPages.17c2199f,写死,；免除说明：{waive_reason},正文,<span>,apps/web/src/pages/tickets/TenantTicketPages.tsx,386,
-供应商后台,工单,TenantTicketPages.e55fbc99,写死,在账单里扣。全部款项见,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,392,
-供应商后台,工单,TenantTicketPages.7c516de5,写死,违约金与扣款,链接,<Link>,apps/web/src/pages/tickets/TenantTicketPages.tsx,394,
-供应商后台,工单,TenantTicketPages.187bcc9c,写死,已提交申诉「{ticket_no}」,提示,toast(),apps/web/src/pages/tickets/TenantTicketPages.tsx,410,
-供应商后台,工单,TenantTicketPages.6fd1963f,写死,发起工单 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/tickets/TenantTicketPages.tsx,424,
-供应商后台,工单,TenantTicketPages.500a6603,写死,发起工单,名称,pageName,apps/web/src/pages/tickets/TenantTicketPages.tsx,437 438 460 494,
-供应商后台,工单,TenantTicketPages.4e1ef02f,写死,请从订单详情发起,标题,title,apps/web/src/pages/tickets/TenantTicketPages.tsx,444,
-供应商后台,工单,TenantTicketPages.7665fdc4,写死,去订单,按钮,<LinkButton>,apps/web/src/pages/tickets/TenantTicketPages.tsx,444,
-供应商后台,工单,TenantTicketPages.c34e1569,写死,工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,444,
-供应商后台,工单,TenantTicketPages.2772f587,写死,请选择类型,文字,,apps/web/src/pages/tickets/TenantTicketPages.tsx,448,
-供应商后台,工单,TenantTicketPages.8a1cab95,写死,请写标题,文字,,apps/web/src/pages/tickets/TenantTicketPages.tsx,449,
-供应商后台,工单,TenantTicketPages.dbda70b4,写死,请写清楚是什么事,文字,,apps/web/src/pages/tickets/TenantTicketPages.tsx,450,
-供应商后台,工单,TenantTicketPages.b769aee2,写死,已发起工单「{ticket_no}」,提示,toast(),apps/web/src/pages/tickets/TenantTicketPages.tsx,457,
-供应商后台,工单,TenantTicketPages.7e40d99f,写死,{…}你填写的内容还在。,文字,setProblem(),apps/web/src/pages/tickets/TenantTicketPages.tsx,460,
-供应商后台,工单,TenantTicketPages.9423fb69,写死,找不到这张订单，或它不是你们的。,文字,setProblem(),apps/web/src/pages/tickets/TenantTicketPages.tsx,460,
-供应商后台,工单,TenantTicketPages.84893982,写死,订单：,正文,<p>,apps/web/src/pages/tickets/TenantTicketPages.tsx,469,
-供应商后台,工单,TenantTicketPages.3ada1af2,写死,回到订单详情,链接,<Link>,apps/web/src/pages/tickets/TenantTicketPages.tsx,472,
-供应商后台,工单,TenantTicketPages.80decde9,写死,客人把东西落在车上：写清楚是什么、现在在哪、怎么归还,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,480,
-供应商后台,工单,TenantTicketPages.b3a6f568,写死,需要平台跟进的其他事,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,481,
-供应商后台,工单,TenantTicketPages.b6ffb369,写死,标题,名称,label,apps/web/src/pages/tickets/TenantTicketPages.tsx,486,
+供应商后台,工单,TenantTicketPages.18f0bdee,写死,工单 · NOZOMI {name},文字,"tx(""Tickets·NOZOMISupplierconsole"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,55,
+供应商后台,工单,TenantTicketPages.8eb5785e,写死,工单,文字,"tx(""Tickets"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,65 66 83 141 236 239 447,
+供应商后台,工单,TenantTicketPages.0698bea5,写死,类型,文字,"tx(""Type"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,96 294 485,
+供应商后台,工单,TenantTicketPages.78e76a3c,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,99 125,
+供应商后台,工单,TenantTicketPages.c06a1a62,写死,等你们回复,文字,"tx(""Awaitingyourreply"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,105 290,
+供应商后台,工单,TenantTicketPages.885d8cb3,写死,订单号,文字,"tx(""Orderno."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,111,
+供应商后台,工单,TenantTicketPages.41aadfd9,写死,回复期限,文字,"tx(""Replyby"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,112,
+供应商后台,工单,TenantTicketPages.8fb92f93,写死,创建时间,文字,"tx(""Created"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,113 297,
+供应商后台,工单,TenantTicketPages.2325deb8,写死,没有符合条件的工单,文字,"tx(""Nomatchingtickets"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,116,
+供应商后台,工单,TenantTicketPages.c2854f2b,写死,清空筛选,文字,"tx(""Clearfilters"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,116 136,
+供应商后台,工单,TenantTicketPages.da53d52a,写死,换个条件试试，或清空筛选。,文字,"tx(""Trydifferentfilters,orclearthem."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,116,
+供应商后台,工单,TenantTicketPages.7ea5ee0a,写死,客人投诉、no-show 审核、履约问题会以工单的形式出现在这里；平台征求你们意见时要在 24 小时内回复。失物招领可以在订单详情里发起。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,118,
+供应商后台,工单,TenantTicketPages.d732b31a,写死,还没有工单,文字,"tx(""Noticketsyet"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,118,
+供应商后台,工单,TenantTicketPages.e1f65206,写死,平台征求你们意见的工单要在 24 小时内回复并说明情况，超时视为认可。对你们不利的判定，判定后 7 天内可以申诉一次，由另一位平台员工复核。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,123,
+供应商后台,工单,TenantTicketPages.007cf7c7,写死,全部,文字,"tx(""All"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,125,
+供应商后台,工单,TenantTicketPages.b15d3011,写死,没有结论的,文字,"tx(""Open"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,125,
+供应商后台,工单,TenantTicketPages.ef81e1b2,写死,只看一张订单的,文字,"tx(""Onlyoneorder"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,128,
+供应商后台,工单,TenantTicketPages.b47200da,写死,去掉条件「只看一张订单的」,文字,"tx(""Removefilter“Onlyoneorder”"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,129,
+供应商后台,工单,TenantTicketPages.3b79fc45,写死,请写为什么不同意这个判定，附上能说明情况的事实,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,172,
+供应商后台,工单,TenantTicketPages.054d1183,写死,对工单 {ticket_no} 的判定申诉,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,179,
+供应商后台,工单,TenantTicketPages.002d72b3,写死,申诉,文字,failureText(),apps/web/src/pages/tickets/TenantTicketPages.tsx,183 378,
+供应商后台,工单,TenantTicketPages.09c8c93d,写死,{…}你写的内容还在。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,183 264,
+供应商后台,工单,TenantTicketPages.533c90bd,写死,对这个判定申诉,文字,"tx(""Appealthisdecision"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,191,
+供应商后台,工单,TenantTicketPages.6c2141b3,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,199 500,
+供应商后台,工单,TenantTicketPages.9ad29769,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,199,
+供应商后台,工单,TenantTicketPages.ecc17607,写死,提交中…,文字,"tx(""Submitting…"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,202 502,
+供应商后台,工单,TenantTicketPages.ada468bc,写死,提交申诉,文字,"tx(""Submitappeal"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,203,
+供应商后台,工单,TenantTicketPages.a925841c,写死,每张判定只能申诉一次（判定后 7 天内，到 {…}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,212,
+供应商后台,工单,TenantTicketPages.139ea8fb,写死,如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,213,
+供应商后台,工单,TenantTicketPages.fe9a3caa,写死,为什么不同意,文字,"tx(""Whyyoudisagree"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,213,
+供应商后台,工单,TenantTicketPages.e57e5375,写死,工单 {ticket_no},文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,236,
+供应商后台,工单,TenantTicketPages.14784a57,写死,找不到这张工单,文字,"tx(""Ticketnotfound"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,244,
+供应商后台,工单,TenantTicketPages.b5fa970f,写死,可能是链接写错了，或这张工单和你们无关。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,244,
+供应商后台,工单,TenantTicketPages.2f15e3e7,写死,加载失败,文字,"tx(""Couldnotload"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,246,
+供应商后台,工单,TenantTicketPages.42a0a6fe,写死,请检查网络后重试。,文字,"tx(""Checkyournetworkandtryagain."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,246,
+供应商后台,工单,TenantTicketPages.acc7ad08,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,246,
+供应商后台,工单,TenantTicketPages.9ba470bf,写死,请写回复的内容,文字,"tx(""Enteryourreply"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,254,
+供应商后台,工单,TenantTicketPages.dff18e9a,写死,已回复平台,文字,"tx(""Replysenttotheplatform"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,262,
+供应商后台,工单,TenantTicketPages.05876a0e,写死,回复,文字,failureText(),apps/web/src/pages/tickets/TenantTicketPages.tsx,264 333,
+供应商后台,工单,TenantTicketPages.8199597a,写死,平台在等你们回复,文字,"tx(""Theplatformiswaitingforyourreply"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,273,
+供应商后台,工单,TenantTicketPages.ad163dd7,写死,请在 {…} 之前回复并说明情况；超时视为认可。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,274,
+供应商后台,工单,TenantTicketPages.37f069af,写死,这个判定对你们不利，可以申诉一次,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,279,
+供应商后台,工单,TenantTicketPages.84ae2810,写死,判定后 7 天内（到 {…}）。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,280,
+供应商后台,工单,TenantTicketPages.cea5b7e0,写死,谁提出的,文字,"tx(""Raisedby"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,295,
+供应商后台,工单,TenantTicketPages.b9b61e8e,写死,订单,文字,"tx(""Order"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,296,
+供应商后台,工单,TenantTicketPages.84a9b188,写死,申诉的是,文字,"tx(""Appealing"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,301,
+供应商后台,工单,TenantTicketPages.923e07e6,写死,原来的工单,文字,"tx(""Originalticket"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,303,
+供应商后台,工单,TenantTicketPages.51c773a9,写死,和平台的对话,文字,"tx(""Conversationwiththeplatform"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,311,
+供应商后台,工单,TenantTicketPages.8d55dcf2,写死,还没有对话。,文字,"tx(""Nomessagesyet."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,314,
+供应商后台,工单,TenantTicketPages.1b75ce31,写死,说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。,说明,hint,apps/web/src/pages/tickets/TenantTicketPages.tsx,330,
+供应商后台,工单,TenantTicketPages.827400f1,写死,回复平台,文字,"tx(""Replytotheplatform"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,330,
+供应商后台,工单,TenantTicketPages.9cef28b1,写死,发送中…,文字,"tx(""Sending…"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,332,
+供应商后台,工单,TenantTicketPages.c845b8be,写死,你可以查看，但没有回复工单的权限。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,338,
+供应商后台,工单,TenantTicketPages.11bbe359,写死,判定,文字,"tx(""Decision"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,341 344,
+供应商后台,工单,TenantTicketPages.35a4eb4d,写死,还没有判定。,文字,"tx(""Nodecisionyet."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,347,
+供应商后台,工单,TenantTicketPages.e611ead1,写死,结论,文字,"tx(""Outcome"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,350,
+供应商后台,工单,TenantTicketPages.afbe0f83,写死,责任方,文字,"tx(""Liableparty"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,351,
+供应商后台,工单,TenantTicketPages.b2eb3948,写死,你们,文字,"tx(""You"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,351,
+供应商后台,工单,TenantTicketPages.24119fc7,写死,判定时间,文字,"tx(""Decidedat"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,352,
+供应商后台,工单,TenantTicketPages.2c8aa19f,写死,说明,文字,"tx(""Notes"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,356 497,
+供应商后台,工单,TenantTicketPages.c14268ff,写死,可以申诉到,文字,"tx(""Appealuntil"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,361,
+供应商后台,工单,TenantTicketPages.f43a7e52,写死,已申诉：,文字,"tx(""Appealed:"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,369,
+供应商后台,工单,TenantTicketPages.6697f200,写死,你们承担的款项,文字,"tx(""Amountsyoubear"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,385,
+供应商后台,工单,TenantTicketPages.17c2199f,写死,；免除说明：{waive_reason},文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,394,
+供应商后台,工单,TenantTicketPages.e55fbc99,写死,在账单里扣。全部款项见,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,399,
+供应商后台,工单,TenantTicketPages.7c516de5,写死,违约金与扣款,文字,"tx(""Penaltiesanddeductions"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,401,
+供应商后台,工单,TenantTicketPages.187bcc9c,写死,已提交申诉「{ticket_no}」,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,418,
+供应商后台,工单,TenantTicketPages.6fd1963f,写死,发起工单 · NOZOMI {name},文字,"tx(""Openaticket·NOZOMISupplierconsole"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,434,
+供应商后台,工单,TenantTicketPages.500a6603,写死,发起工单,文字,"tx(""Openaticket"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,447 448 470 503,
+供应商后台,工单,TenantTicketPages.4e1ef02f,写死,请从订单详情发起,文字,"tx(""Openitfromtheorderdetails"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,454,
+供应商后台,工单,TenantTicketPages.7665fdc4,写死,去订单,按钮,<LinkButton>,apps/web/src/pages/tickets/TenantTicketPages.tsx,454,
+供应商后台,工单,TenantTicketPages.c34e1569,写死,工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。,说明,description,apps/web/src/pages/tickets/TenantTicketPages.tsx,454,
+供应商后台,工单,TenantTicketPages.2772f587,写死,请选择类型,文字,"tx(""Chooseatype"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,458,
+供应商后台,工单,TenantTicketPages.8a1cab95,写死,请写标题,文字,"tx(""Enteratitle"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,459,
+供应商后台,工单,TenantTicketPages.dbda70b4,写死,请写清楚是什么事,文字,"tx(""Describewhathappened"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,460,
+供应商后台,工单,TenantTicketPages.b769aee2,写死,已发起工单「{ticket_no}」,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,467,
+供应商后台,工单,TenantTicketPages.7e40d99f,写死,{…}你填写的内容还在。,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,470,
+供应商后台,工单,TenantTicketPages.9423fb69,写死,找不到这张订单，或它不是你们的。,文字,"tx(""Ordernotfound,oritisnotyours."")",apps/web/src/pages/tickets/TenantTicketPages.tsx,470,
+供应商后台,工单,TenantTicketPages.84893982,写死,订单：,文字,"tx(""Order:"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,479,
+供应商后台,工单,TenantTicketPages.3ada1af2,写死,回到订单详情,文字,"tx(""Backtoorderdetails"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,481,
+供应商后台,工单,TenantTicketPages.80decde9,写死,客人把东西落在车上：写清楚是什么、现在在哪、怎么归还,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,490,
+供应商后台,工单,TenantTicketPages.b3a6f568,写死,需要平台跟进的其他事,文字,tx(),apps/web/src/pages/tickets/TenantTicketPages.tsx,491,
+供应商后台,工单,TenantTicketPages.b6ffb369,写死,标题,文字,"tx(""Title"")",apps/web/src/pages/tickets/TenantTicketPages.tsx,496,
 供应商后台,账单,TenantStatementPages.5ba28b31,写死,系统,文字,system,apps/web/src/pages/statements/TenantStatementPages.tsx,35,
 供应商后台,账单,TenantStatementPages.6f2966e9,写死,你们,文字,tenant_user,apps/web/src/pages/statements/TenantStatementPages.tsx,35,
 供应商后台,账单,TenantStatementPages.a2f61cd6,写死,平台,文字,platform_user,apps/web/src/pages/statements/TenantStatementPages.tsx,35,
@@ -10294,7 +10294,7 @@
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.3ed4e3c4,写死,（不在免费等待内）,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4017873f,写死,即时通讯,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6813e606,写死,打电话,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,通知中心页面上的显示（notification-display.ts）,notification-display.notificationLocale,已走 key,简体中文,文字,NOTIFICATION_LOCALE_TEXTS,apps/web/src/lib/notification-display.ts,25,供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,通知中心页面上的显示（notification-display.ts）,notification-display.notificationLocale,已走 key,简体中文,文字,NOTIFICATION_LOCALE_TEXTS,apps/web/src/lib/notification-display.ts,50,供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5b36d6f5,写死,申请中,文字,applying,apps/web/src/lib/onboarding-display.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9813f8b5,写死,审核中,文字,reviewing,apps/web/src/lib/onboarding-display.ts,12 119 142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.3fb17163,写死,已签约,文字,signed,apps/web/src/lib/onboarding-display.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
@@ -10410,59 +10410,59 @@
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.b3df0780,写死,未超出套餐时长,文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,235,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.e09552b8,写死,预计用时（含缓冲）{…}，,文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,235,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）,order-area-price-display.fadf9511,写死,超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…},文字,itineraryOverageLines(),apps/web/src/lib/order-area-price-display.ts,236,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.28020208,写死,已超时,名称,label,apps/web/src/lib/order-center-display.ts,135,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b903fc32,写死,人工处理完,文字,resolved,apps/web/src/lib/order-center-display.ts,137,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c57c361c,写死,条件已解除（系统关闭）,文字,cleared,apps/web/src/lib/order-center-display.ts,137,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.69a03116,写死,取消后才付到钱,按钮,paid_after_cancel,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6c6642a6,写死,退款失败,提示,refund_failed,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.a495df15,写死,客人拒付,文字,chargeback,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f2c70f03,写死,事后加收扣款失败,提示,charge_failed,apps/web/src/lib/order-center-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f07a42c,写死,工单赔付,文字,compensation,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.680910d1,写死,取消,文字,cancellation,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f9a72806,写死,改期退差价,文字,change,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.0b5d3512,写死,改期补差价,文字,change,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9ada6773,写死,事后加收,文字,extra_charge,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e4de012a,写死,下单付款,文字,order,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e65cb1e,写死,派车截止,文字,add(),apps/web/src/lib/order-center-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e199186,写死,司机应到,文字,add(),apps/web/src/lib/order-center-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4f3f725c,写死,客人报告司机没到,文字,add(),apps/web/src/lib/order-center-display.ts,158,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.819859e2,写死,用车时间,文字,add(),apps/web/src/lib/order-center-display.ts,162 186,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c42a8dbd,写死,推送的事件,文字,add(),apps/web/src/lib/order-center-display.ts,165,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.af61ca4a,写死,最后一次失败,文字,add(),apps/web/src/lib/order-center-display.ts,166,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1f342135,写死,对方的应答,文字,add(),apps/web/src/lib/order-center-display.ts,167,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.337c1aa2,写死,供应商提交 no-show,文字,add(),apps/web/src/lib/order-center-display.ts,170,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f717b8cd,写死,加收类型,文字,add(),apps/web/src/lib/order-center-display.ts,173,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.75a3f85c,写死,转人工的原因,文字,add(),apps/web/src/lib/order-center-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5afcdc28,写死,客人异议期到,文字,add(),apps/web/src/lib/order-center-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.53d91f88,写死,原因,文字,add(),apps/web/src/lib/order-center-display.ts,178,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f42e20c7,写死,退款用途,文字,add(),apps/web/src/lib/order-center-display.ts,179,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d2510542,写死,收款,文字,add(),apps/web/src/lib/order-center-display.ts,180,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.07ba1505,写死,金额,文字,add(),apps/web/src/lib/order-center-display.ts,181,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5dfd81ff,写死,已退,文字,add(),apps/web/src/lib/order-center-display.ts,182,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e0c813d5,写死,救援情形,文字,add(),apps/web/src/lib/order-center-display.ts,185,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e288667b,写死,你,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,195 267,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d7ffc32a,写死,（已停用的同事）,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,196,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.7017a51f,写死,供应商,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,203 227 229 254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.76419952,写死,租户,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,203,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f8e8a53,写死,等供应商回复,名称,label,apps/web/src/lib/order-center-display.ts,208,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1c34b49a,写死,系统,文字,system,apps/web/src/lib/order-center-display.ts,227 260,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.206698be,写死,渠道,文字,channel,apps/web/src/lib/order-center-display.ts,227 256,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.8b8db200,写死,客人,文字,guest,apps/web/src/lib/order-center-display.ts,227 258,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.990d7f03,写死,客服,文字,platform,apps/web/src/lib/order-center-display.ts,227,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.571c561c,写死,平台,文字,platform,apps/web/src/lib/order-center-display.ts,229 252,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5fc5152a,写死,驳回（按未履约处理）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.faaaf88b,写死,通过（客人未出现）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,234,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b1fd3f52,写死,成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,235,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.bc304548,写死,不成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,236,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.582c00dc,写死,已处理,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,237,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e7736389,写死,通过,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,238,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.3e7bba26,写死,待财务另付,文字,pending,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.753e6fcd,写死,不用另付,文字,none,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f4a00c8b,写死,已另付,文字,paid,apps/web/src/lib/order-center-display.ts,246,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2da2b5d0,写死,平台员工,文字,authorText(),apps/web/src/lib/order-center-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9f49836f,写死,你们,文字,authorText(),apps/web/src/lib/order-center-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b04fb95e,写死,（同事）,名称,colleagueName(),apps/web/src/lib/order-center-display.ts,268,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
-前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6d50e5ad,写死,（已超时）,文字,dueText(),apps/web/src/lib/order-center-display.ts,274,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.28020208,写死,已超时,名称,label,apps/web/src/lib/order-center-display.ts,136,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b903fc32,写死,人工处理完,文字,resolved,apps/web/src/lib/order-center-display.ts,138,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c57c361c,写死,条件已解除（系统关闭）,文字,cleared,apps/web/src/lib/order-center-display.ts,138,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.69a03116,写死,取消后才付到钱,按钮,paid_after_cancel,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6c6642a6,写死,退款失败,提示,refund_failed,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.a495df15,写死,客人拒付,文字,chargeback,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f2c70f03,写死,事后加收扣款失败,提示,charge_failed,apps/web/src/lib/order-center-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f07a42c,写死,工单赔付,文字,compensation,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.680910d1,写死,取消,文字,cancellation,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f9a72806,写死,改期退差价,文字,change,apps/web/src/lib/order-center-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.0b5d3512,写死,改期补差价,文字,change,apps/web/src/lib/order-center-display.ts,142,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9ada6773,写死,事后加收,文字,extra_charge,apps/web/src/lib/order-center-display.ts,142,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e4de012a,写死,下单付款,文字,order,apps/web/src/lib/order-center-display.ts,142,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e65cb1e,写死,派车截止,文字,add(),apps/web/src/lib/order-center-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4e199186,写死,司机应到,文字,add(),apps/web/src/lib/order-center-display.ts,158,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.4f3f725c,写死,客人报告司机没到,文字,add(),apps/web/src/lib/order-center-display.ts,159,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.819859e2,写死,用车时间,文字,add(),apps/web/src/lib/order-center-display.ts,163 187,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.c42a8dbd,写死,推送的事件,文字,add(),apps/web/src/lib/order-center-display.ts,166,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.af61ca4a,写死,最后一次失败,文字,add(),apps/web/src/lib/order-center-display.ts,167,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1f342135,写死,对方的应答,文字,add(),apps/web/src/lib/order-center-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.337c1aa2,写死,供应商提交 no-show,文字,add(),apps/web/src/lib/order-center-display.ts,171,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f717b8cd,写死,加收类型,文字,add(),apps/web/src/lib/order-center-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.75a3f85c,写死,转人工的原因,文字,add(),apps/web/src/lib/order-center-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5afcdc28,写死,客人异议期到,文字,add(),apps/web/src/lib/order-center-display.ts,176,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.53d91f88,写死,原因,文字,add(),apps/web/src/lib/order-center-display.ts,179,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f42e20c7,写死,退款用途,文字,add(),apps/web/src/lib/order-center-display.ts,180,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d2510542,写死,收款,文字,add(),apps/web/src/lib/order-center-display.ts,181,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.07ba1505,写死,金额,文字,add(),apps/web/src/lib/order-center-display.ts,182,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5dfd81ff,写死,已退,文字,add(),apps/web/src/lib/order-center-display.ts,183,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e0c813d5,写死,救援情形,文字,add(),apps/web/src/lib/order-center-display.ts,186,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e288667b,写死,你,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,196 284,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.d7ffc32a,写死,（已停用的同事）,文字,assigneeText(),apps/web/src/lib/order-center-display.ts,197,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.7017a51f,写死,供应商,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,215 239 241 271,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.76419952,写死,租户,文字,TICKET_TYPE_NAMES[type].replace(),apps/web/src/lib/order-center-display.ts,215,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2f8e8a53,写死,等供应商回复,名称,label,apps/web/src/lib/order-center-display.ts,220,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.1c34b49a,写死,系统,文字,system,apps/web/src/lib/order-center-display.ts,239 277,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.206698be,写死,渠道,文字,channel,apps/web/src/lib/order-center-display.ts,239 273,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.8b8db200,写死,客人,文字,guest,apps/web/src/lib/order-center-display.ts,239 275,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.990d7f03,写死,客服,文字,platform,apps/web/src/lib/order-center-display.ts,239,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.571c561c,写死,平台,文字,platform,apps/web/src/lib/order-center-display.ts,241 269,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.5fc5152a,写死,驳回（按未履约处理）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,250,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.faaaf88b,写死,通过（客人未出现）,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,250,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b1fd3f52,写死,成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,251,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.bc304548,写死,不成立,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,252,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.582c00dc,写死,已处理,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,253,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.e7736389,写死,通过,名称,outcomeName(),apps/web/src/lib/order-center-display.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.3e7bba26,写死,待财务另付,文字,pending,apps/web/src/lib/order-center-display.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.753e6fcd,写死,不用另付,文字,none,apps/web/src/lib/order-center-display.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.f4a00c8b,写死,已另付,文字,paid,apps/web/src/lib/order-center-display.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.2da2b5d0,写死,平台员工,文字,authorText(),apps/web/src/lib/order-center-display.ts,269,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.9f49836f,写死,你们,文字,authorText(),apps/web/src/lib/order-center-display.ts,271,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.b04fb95e,写死,（同事）,名称,colleagueName(),apps/web/src/lib/order-center-display.ts,285,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
+前端公共组件和共用文案,订单中心（order-center-display.ts）,order-center-display.6d50e5ad,写死,（已超时）,文字,dueText(),apps/web/src/lib/order-center-display.ts,291,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 订单（列表、详情） 等 23 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.pending_payment,已走 key,待付款,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.confirmed,已走 key,已确认,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,官网订单页（order-display-texts.ts）,order-display.status.assigned,已走 key,已派车,文字,ORDER_DISPLAY_TEXTS,apps/web/src/lib/order-display-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
@@ -10895,37 +10895,37 @@
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.82aa5a8b,写死,这条申请已经有结论了。请刷新页面。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,57,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.d3932321,写死,已清退，不能再修改。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,59,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
 前端公共组件和共用文案,企业信息和资料修改申请（profile-display.ts）,profile-display.3d2d3e76,写死,你没有权限做这个操作。,文字,profileProblem(),apps/web/src/lib/profile-display.ts,61,供应商后台 · 企业信息；运营后台 · 供应商（列表、新建、详情）
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.12436dcb,写死,原结算价的 30%（用车前 2–24 小时）,文字,partial,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.aafc70c9,写死,原结算价的 100%,文字,full,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e8d00203,写死,0（用车前 24 小时以上）,文字,none,apps/web/src/lib/rescue-display.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.854d27a3,写死,{…}：原结算价 {…} × {…}%,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,74,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e17f04cc,写死,工单 {ticket_no},文字,ticket,apps/web/src/lib/rescue-display.ts,76,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.65dd2b87,写死, + 车型差价 {…},文字,difference,apps/web/src/lib/rescue-display.ts,83,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.08baf9f8,写死,（按订单报价时的汇率换成结算币种）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.d8a994c4,写死,{…}：客人凭票报销的替代交通，全部由供应商承担{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,85,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.06a9faa2,写死,原结算价 {…},文字,subtrahend,apps/web/src/lib/rescue-display.ts,89,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.3d653cb7,写死,救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}）,文字,subtrahend,apps/web/src/lib/rescue-display.ts,89,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.0735c95f,写死,救援结算价{…} {…} − {subtrahend}{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.4e512230,写死,（按两边报价时的汇率换算）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e188d4a3,写死,，为负记 0,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.33828273,写死,找不到下单时的报价,文字,QUOTE_NOT_FOUND,apps/web/src/lib/rescue-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.74ceb28e,写死,原订单的商品已经不在了,文字,PRODUCT_NOT_FOUND,apps/web/src/lib/rescue-display.ts,96,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.6cd78b59,写死,原商品的结算币种变了,文字,CURRENCY_CHANGED,apps/web/src/lib/rescue-display.ts,97,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.234e3bae,写死,原商品按现在的规则报不出这个车型,文字,NOT_AVAILABLE,apps/web/src/lib/rescue-display.ts,98,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.af394755,写死,重算时出错,提示,ERROR,apps/web/src/lib/rescue-display.ts,99,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.835f1a3e,写死,原商品按现在的规则报不出（{reason}）,文字,baseFallbackText(),apps/web/src/lib/rescue-display.ts,103,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8b589246,写死,按原结算价 {…},文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,114,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8a9153b8,写死,订单上的加价合计 {…}，按现在的规则重算 {…},文字,totals,apps/web/src/lib/rescue-display.ts,115,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.32c5b925,写死,{…}，就是原结算价（加价重算失败：{…}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,116,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e296ba6f,写死,{…}，就是原结算价（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.574da017,写死,{…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.a90feff2,写死,已过期,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2c998ddd,写死,还剩 {…} 秒,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2ff3af19,写死,还剩 {minutes} 分钟,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.31d4137c,写死,供应商来电说接不了：写清楚是谁、什么时候说的、什么原因,文字,tenant_declared,apps/web/src/lib/rescue-display.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.f633e4bf,写死,用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起）,文字,dispatch_overdue,apps/web/src/lib/rescue-display.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.db778ff2,写死,到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次,文字,driver_no_show,apps/web/src/lib/rescue-display.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
-前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.30e90267,写死,供应商在暂停中、这是它的未来订单,文字,tenant_suspended,apps/web/src/lib/rescue-display.ts,149,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.12436dcb,写死,原结算价的 30%（用车前 2–24 小时）,文字,partial,apps/web/src/lib/rescue-display.ts,82,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.aafc70c9,写死,原结算价的 100%,文字,full,apps/web/src/lib/rescue-display.ts,82,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e8d00203,写死,0（用车前 24 小时以上）,文字,none,apps/web/src/lib/rescue-display.ts,82,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.854d27a3,写死,{…}：原结算价 {…} × {…}%,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e17f04cc,写死,工单 {ticket_no},文字,ticket,apps/web/src/lib/rescue-display.ts,108,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.65dd2b87,写死, + 车型差价 {…},文字,difference,apps/web/src/lib/rescue-display.ts,115,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.08baf9f8,写死,（按订单报价时的汇率换成结算币种）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.d8a994c4,写死,{…}：客人凭票报销的替代交通，全部由供应商承担{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.06a9faa2,写死,原结算价 {…},文字,subtrahend,apps/web/src/lib/rescue-display.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.3d653cb7,写死,救援差价基准 {…}（原结算价 {…} + 加价重算多出的 {…}）,文字,subtrahend,apps/web/src/lib/rescue-display.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.0735c95f,写死,救援结算价{…} {…} − {subtrahend}{…},文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.4e512230,写死,（按两边报价时的汇率换算）,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e188d4a3,写死,，为负记 0,文字,deductionBasisText(),apps/web/src/lib/rescue-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.33828273,写死,找不到下单时的报价,文字,QUOTE_NOT_FOUND,apps/web/src/lib/rescue-display.ts,127,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.74ceb28e,写死,原订单的商品已经不在了,文字,PRODUCT_NOT_FOUND,apps/web/src/lib/rescue-display.ts,128,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.6cd78b59,写死,原商品的结算币种变了,文字,CURRENCY_CHANGED,apps/web/src/lib/rescue-display.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.234e3bae,写死,原商品按现在的规则报不出这个车型,文字,NOT_AVAILABLE,apps/web/src/lib/rescue-display.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.af394755,写死,重算时出错,提示,ERROR,apps/web/src/lib/rescue-display.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.835f1a3e,写死,原商品按现在的规则报不出（{reason}）,文字,baseFallbackText(),apps/web/src/lib/rescue-display.ts,135,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8b589246,写死,按原结算价 {…},文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.8a9153b8,写死,订单上的加价合计 {…}，按现在的规则重算 {…},文字,totals,apps/web/src/lib/rescue-display.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.32c5b925,写死,{…}，就是原结算价（加价重算失败：{…}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.e296ba6f,写死,{…}，就是原结算价（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,150,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.574da017,写死,{…} = 原结算价 {…} + 加价重算多出的 {…}（{totals}）,文字,deductionBaseText(),apps/web/src/lib/rescue-display.ts,151,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.a90feff2,写死,已过期,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,171,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2c998ddd,写死,还剩 {…} 秒,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.2ff3af19,写死,还剩 {minutes} 分钟,文字,offerRemainingText(),apps/web/src/lib/rescue-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.31d4137c,写死,供应商来电说接不了：写清楚是谁、什么时候说的、什么原因,文字,tenant_declared,apps/web/src/lib/rescue-display.ts,179,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.f633e4bf,写死,用车前 6 小时仍未派车（系统每分钟会自动发起；没到时间不能发起）,文字,dispatch_overdue,apps/web/src/lib/rescue-display.ts,180,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.db778ff2,写死,到点 15 分钟司机仍未到达、联系不上：写清楚联系了谁、几次,文字,driver_no_show,apps/web/src/lib/rescue-display.ts,181,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
+前端公共组件和共用文案,救援改派与违约金在页面上的说法（rescue-display.ts）,rescue-display.30e90267,写死,供应商在暂停中、这是它的未来订单,文字,tenant_suspended,apps/web/src/lib/rescue-display.ts,182,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.9c96caa7,写死,给「从哪个区域上车、到哪个区域下车」单独定价，只管这一个方向。,说明,ROUTE_LEAD,apps/web/src/lib/route-prices.ts,24,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.ef192a53,写死,有线路价的线路就用线路价，不再和区域价比谁低；没有线路价的线路照常用上面的区域价。,说明,ROUTE_LEAD_2,apps/web/src/lib/route-prices.ts,25,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,点对点「线路价」（route-prices.ts）,route-prices.8944f3dc,写死,填了会同时建反方向的线路价，车型组、含公里数、生效日期、启用都和去程一样。建好以后是两条独立的价格，各自改、停用、删除。,说明,RETURN_HELP,apps/web/src/lib/route-prices.ts,26,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
