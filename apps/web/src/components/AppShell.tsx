@@ -23,6 +23,9 @@ import { IconButton } from "./Button.tsx";
 import { Dropdown } from "./Dropdown.tsx";
 import { Icon, type IconName } from "./Icon.tsx";
 import { shellCopy } from "./shell-texts.ts";
+import type { ConsoleLang } from "../lib/console-lang.ts";
+import { ConsoleLangSwitcher, useConsoleLang } from "../lib/console-lang-context.tsx";
+import { type TenantConsoleTextKey, tenantConsoleCopy, tenantRoleLabel } from "../lib/tenant-console-texts.ts";
 import { readSidebarCollapsed, saveSidebarCollapsed } from "./sidebar-collapse.ts";
 import { Skeleton } from "./States.tsx";
 import { functionalAreaText } from "../lib/functional-area-texts.ts";
@@ -56,8 +59,10 @@ export type NavEntry = NavLeaf | NavGroup;
  * 菜单只列已经做出来、当前角色有权限看的页面（docs/design/pages/platform-home.md 第 2 节）：
  * 每一项的条件都要包含那个页面自己要求的查看权限，不能出现点进去显示「你没有权限查看这里」的菜单项（AppShell.nav.test.tsx 遍历权限组合核对）。
  */
-export function navEntries(portal: Portal, home: string, role: string | null, platformCan: (action: PlatformAction) => boolean): NavEntry[] {
-  const entries: NavEntry[] = [{ to: home, label: "首页", icon: "home" }];
+export function navEntries(portal: Portal, home: string, role: string | null, platformCan: (action: PlatformAction) => boolean, lang: ConsoleLang = "zh"): NavEntry[] {
+  // 供应商后台的菜单名按界面语言（M13-01）；运营后台只有中文
+  const t = (key: TenantConsoleTextKey): string => tenantConsoleCopy(key, portal === "tenant" ? lang : "zh");
+  const entries: NavEntry[] = [{ to: home, label: t("navHome"), icon: "home" }];
   if (portal === "platform" && platformCan("tenant.read")) entries.push({ to: "/platform/tenants", label: "供应商", icon: "building", prefix: true });
   if (portal === "platform" && platformCan("tenant.read")) entries.push({ to: "/platform/tenant-documents", label: "资质审核", icon: "shield-check", prefix: true });
   if (portal === "platform" && platformCan("product.read")) entries.push({ to: "/platform/products", label: "商品", icon: "package", prefix: true });
@@ -132,31 +137,36 @@ export function navEntries(portal: Portal, home: string, role: string | null, pl
   }
   if (portal === "tenant" && role !== null && isTenantRole(role)) {
     const children = [
-      ...(tenantRoleCan(role, "area.read") ? [{ to: "/areas", label: "区域", icon: "map" as const, prefix: true }] : []),
-      ...(tenantRoleCan(role, "product.read") ? [{ to: "/products", label: "商品", icon: "package" as const, prefix: true }, { to: "/price-rules", label: "价格规则", icon: "tag" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "area.read") ? [{ to: "/areas", label: t("navAreas"), icon: "map" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "product.read") ? [{ to: "/products", label: t("navProducts"), icon: "package" as const, prefix: true }, { to: "/price-rules", label: t("navPriceRules"), icon: "tag" as const, prefix: true }] : []),
     ];
-    if (children.length > 0) entries.push({ key: "catalog", label: "商品配置", icon: "layers", children });
-    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/orders", label: "订单", icon: "clipboard", prefix: true, todoBadge: true });
+    if (children.length > 0) entries.push({ key: "catalog", label: t("navCatalog"), icon: "layers", children });
+    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/orders", label: t("navOrders"), icon: "clipboard", prefix: true, todoBadge: true });
     // 救援改派（M3-04）：救援单给调度（接单的人），违约金与扣款给看订单的人（含财务）
-    if (tenantRoleCan(role, "order.dispatch")) entries.push({ to: "/rescue-offers", label: "救援单", icon: "life-buoy", prefix: true });
-    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/deductions", label: "违约金与扣款", icon: "minus-circle", prefix: true });
+    if (tenantRoleCan(role, "order.dispatch")) entries.push({ to: "/rescue-offers", label: t("navRescueOffers"), icon: "life-buoy", prefix: true });
+    if (tenantRoleCan(role, "order.read")) entries.push({ to: "/deductions", label: t("navDeductions"), icon: "minus-circle", prefix: true });
     // 工单、账单（M4-03）
-    if (tenantRoleCan(role, "ticket.read")) entries.push({ to: "/tickets", label: "工单", icon: "message", prefix: true });
-    if (tenantRoleCan(role, "statement.read")) entries.push({ to: "/statements", label: "账单", icon: "receipt", prefix: true });
-    const fleet = tenantRoleCan(role, "fleet.read") ? [{ to: "/fleet/drivers", label: "司机", icon: "users" as const, prefix: true }, { to: "/fleet/vehicles", label: "车辆", icon: "car" as const, prefix: true }] : [];
-    if (fleet.length > 0) entries.push({ key: "fleet", label: "车队", icon: "bus", children: fleet });
+    if (tenantRoleCan(role, "ticket.read")) entries.push({ to: "/tickets", label: t("navTickets"), icon: "message", prefix: true });
+    if (tenantRoleCan(role, "statement.read")) entries.push({ to: "/statements", label: t("navStatements"), icon: "receipt", prefix: true });
+    const fleet = tenantRoleCan(role, "fleet.read") ? [{ to: "/fleet/drivers", label: t("navDrivers"), icon: "users" as const, prefix: true }, { to: "/fleet/vehicles", label: t("navVehicles"), icon: "car" as const, prefix: true }] : [];
+    if (fleet.length > 0) entries.push({ key: "fleet", label: t("navFleet"), icon: "bus", children: fleet });
     // 企业资质（M4-01）：管理员、财务、只读；履约评分每个角色都能看
-    if (tenantRoleCan(role, "company.read")) entries.push({ to: "/company", label: "企业资质", icon: "shield-check", prefix: true });
-    if (tenantRoleCan(role, "performance.read")) entries.push({ to: "/performance", label: "履约评分", icon: "award", prefix: true });
+    if (tenantRoleCan(role, "company.read")) entries.push({ to: "/company", label: t("navCompany"), icon: "shield-check", prefix: true });
+    if (tenantRoleCan(role, "performance.read")) entries.push({ to: "/performance", label: t("navPerformance"), icon: "award", prefix: true });
     const settings = [
       // 企业信息（M4-34）：对外显示名称、联系方式；改名称、法定名称、登记号的申请
-      ...(tenantRoleCan(role, "company.read") ? [{ to: "/settings/company", label: "企业信息", icon: "briefcase" as const, prefix: true }] : []),
-      ...(tenantRoleCan(role, "webhook.read") ? [{ to: "/settings/webhook", label: "调度对接（Webhook）", icon: "plug" as const, prefix: true }] : []),
-      ...(tenantRoleCan(role, "notification.read") ? [{ to: "/settings/notifications", label: "通知", icon: "bell" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "company.read") ? [{ to: "/settings/company", label: t("navCompanyInfo"), icon: "briefcase" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "webhook.read") ? [{ to: "/settings/webhook", label: t("navWebhook"), icon: "plug" as const, prefix: true }] : []),
+      ...(tenantRoleCan(role, "notification.read") ? [{ to: "/settings/notifications", label: t("navNotifications"), icon: "bell" as const, prefix: true }] : []),
     ];
-    if (settings.length > 0) entries.push({ key: "tenant-settings", label: "设置", icon: "settings", children: settings, collapsedByDefault: true });
+    if (settings.length > 0) entries.push({ key: "tenant-settings", label: t("navSettings"), icon: "settings", children: settings, collapsedByDefault: true });
   }
   return entries;
+}
+
+/** 侧边栏、顶栏上的后台名称：供应商后台按界面语言（M13-01），运营后台照旧 */
+function portalLabel(portal: Portal, name: string, lang: ConsoleLang): string {
+  return portal === "tenant" ? tenantConsoleCopy("portalName", lang) : name;
 }
 
 function isCurrent(leaf: NavLeaf, pathname: string): boolean {
@@ -170,11 +180,12 @@ const expandedGroups = new Set<string>();
 
 /** 订单菜单的角标：待办数量（ADR 0060）。取不到就不显示，不影响菜单。每个页面有自己的 AppShell，翻页时会重新取。 */
 function OrderTodoBadge() {
+  const lang = useConsoleLang();
   const { state } = useLoad<OrderTodos>("nav-order-todos", listOrderTodos);
   const total = state.data?.total ?? 0;
   if (total === 0) return null;
   return (
-    <span className="nav-item__badge" role="img" aria-label={`${total} 条待办`}>
+    <span className="nav-item__badge" role="img" aria-label={tenantConsoleCopy("todoCount", lang, { n: total })}>
       {total > 99 ? "99+" : total}
     </span>
   );
@@ -233,10 +244,11 @@ function NavGroupItem({ group, rail = false, onNavigate }: { group: NavGroup; ra
 
 function SidebarContent({ rail = false, onNavigate }: { rail?: boolean; onNavigate?: () => void }) {
   const { portal, account, navigationAllowed } = usePortalSession();
+  const lang = useConsoleLang();
   const brand = (
     <div className="sidebar__brand">
       <Brand className="sidebar__brand-name" />
-      <span className="sidebar__portal">{portal.name}</span>
+      <span className="sidebar__portal">{portalLabel(portal.key, portal.name, lang)}</span>
     </div>
   );
   if (!navigationAllowed) {
@@ -246,18 +258,18 @@ function SidebarContent({ rail = false, onNavigate }: { rail?: boolean; onNaviga
         {brand}
         {account.status === "loading" && (
           <div className="sidebar__nav">
-            <Skeleton lines={["long"]} label="正在加载菜单" />
+            <Skeleton lines={["long"]} label={tenantConsoleCopy("loadingMenu", lang)} />
           </div>
         )}
       </>
     );
   }
   const ready = account.status === "ready" ? account.account : null;
-  const entries = navEntries(portal.key, portal.paths.home, ready?.role ?? null, (action) => ready !== null && platformAccountCan(ready, action));
+  const entries = navEntries(portal.key, portal.paths.home, ready?.role ?? null, (action) => ready !== null && platformAccountCan(ready, action), lang);
   return (
     <>
       {brand}
-      <nav aria-label="主菜单" className="sidebar__nav">
+      <nav aria-label={tenantConsoleCopy("mainMenu", lang)} className="sidebar__nav">
         <ul className="sidebar__list">
           {entries.map((entry) => (
             <li key={"key" in entry ? entry.key : entry.to}>{"key" in entry ? <NavGroupItem group={entry} rail={rail} onNavigate={onNavigate} /> : <NavLeafLink leaf={entry} rail={rail} onNavigate={onNavigate} />}</li>
@@ -271,8 +283,9 @@ function SidebarContent({ rail = false, onNavigate }: { rail?: boolean; onNaviga
 function AccountMenu() {
   const { portal, account, signOut, mustChangePassword } = usePortalSession();
   const [signingOut, setSigningOut] = useState(false);
+  const lang = useConsoleLang();
   const ready = account.status === "ready" ? account.account : null;
-  const role = ready ? (roleName(portal.key, ready.role) ?? ready.roleName ?? "—") : null;
+  const role = ready ? ((portal.key === "tenant" ? tenantRoleLabel(ready.role, lang) : null) ?? roleName(portal.key, ready.role) ?? ready.roleName ?? "—") : null;
 
   return (
     <Dropdown
@@ -283,8 +296,8 @@ function AccountMenu() {
           <span className="account-button__avatar" aria-hidden="true">
             {ready ? [...ready.name][0] : ""}
           </span>
-          <span className="visually-hidden">账号菜单：</span>
-          <span className="account-button__name">{ready ? ready.name : "账号"}</span>
+          <span className="visually-hidden">{tenantConsoleCopy("accountMenu", lang)}</span>
+          <span className="account-button__name">{ready ? ready.name : tenantConsoleCopy("account", lang)}</span>
           {role && <span className="account-button__role">{role}</span>}
           <Icon name="chevron-down" />
         </>
@@ -299,12 +312,12 @@ function AccountMenu() {
       )}
       {!mustChangePassword && (
         <Link role="menuitem" className="menu-item" to={portal.key === "platform" ? ACCOUNT_SECURITY_PATH : TENANT_ACCOUNT_SECURITY_PATH}>
-          <span className="menu-item__text">账号安全</span>
+          <span className="menu-item__text">{tenantConsoleCopy("accountSecurity", lang)}</span>
         </Link>
       )}
       {!mustChangePassword && (
         <Link role="menuitem" className="menu-item" to={portal.paths.changePassword}>
-          <span className="menu-item__text">修改密码</span>
+          <span className="menu-item__text">{tenantConsoleCopy("changePassword", lang)}</span>
         </Link>
       )}
       <button
@@ -318,7 +331,7 @@ function AccountMenu() {
           void signOut();
         }}
       >
-        <span className="menu-item__text">退出登录</span>
+        <span className="menu-item__text">{tenantConsoleCopy("signOut", lang)}</span>
       </button>
     </Dropdown>
   );
@@ -335,6 +348,7 @@ export interface Crumb {
  */
 export function AppShell({ pageName, trail = [], children }: { pageName: string; trail?: readonly Crumb[]; children: ReactNode }) {
   const { portal, lastShellPath, mustChangePassword } = usePortalSession();
+  const lang = useConsoleLang();
   const location = useLocation();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -373,7 +387,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
   return (
     <div className={mustChangePassword ? "shell shell--restricted" : railed ? "shell shell--railed" : "shell"}>
       <a className="skip-link" href="#main">
-        跳到正文
+        {tenantConsoleCopy("skipToMain", lang)}
       </a>
       {!mustChangePassword && (
         <>
@@ -383,7 +397,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
           <dialog
             ref={drawerRef}
             className="sidebar sidebar--drawer"
-            aria-label="主菜单"
+            aria-label={tenantConsoleCopy("mainMenu", lang)}
             onClose={() => {
               setDrawerOpen(false);
               menuButtonRef.current?.focus();
@@ -403,13 +417,13 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
           {mustChangePassword ? (
             <span className="topbar__brand">
               <Brand className="topbar__brand-name" />
-              <span className="topbar__portal">{portal.name}</span>
+              <span className="topbar__portal">{portalLabel(portal.key, portal.name, lang)}</span>
             </span>
           ) : (
             <IconButton
               ref={menuButtonRef}
               icon="menu"
-              label="打开菜单"
+              label={tenantConsoleCopy("openMenu", lang)}
               tooltipAlign="start"
               className="topbar__menu-button"
               aria-expanded={drawerOpen}
@@ -419,7 +433,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
           {!mustChangePassword && (
             <IconButton
               icon="sidebar"
-              label={shellCopy(railed ? "expandSidebar" : "collapseSidebar")}
+              label={shellCopy(railed ? "expandSidebar" : "collapseSidebar", lang)}
               tooltipAlign="start"
               className="topbar__rail-button"
               onClick={toggleRail}
@@ -428,7 +442,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
           {mustChangePassword ? (
             <span className="breadcrumb" />
           ) : (
-            <nav aria-label="当前位置" className="breadcrumb">
+            <nav aria-label={tenantConsoleCopy("breadcrumb", lang)} className="breadcrumb">
               {trail.map((crumb) => (
                 <span key={crumb.label} className="breadcrumb__ancestor">
                   {crumb.to !== undefined ? (
@@ -445,6 +459,7 @@ export function AppShell({ pageName, trail = [], children }: { pageName: string;
             </nav>
           )}
           <div className="topbar__actions">
+            {portal.key === "tenant" && <ConsoleLangSwitcher />}
             <PaletteSwitcher />
             <ThemeSwitcher />
             <AccountMenu />

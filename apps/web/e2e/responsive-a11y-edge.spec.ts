@@ -243,7 +243,7 @@ test("手机上滑出的侧边栏：亮、暗两套都通过 axe 检查；Tab �
       return `rgb(${channel(1)}, ${channel(3)}, ${channel(5)})`;
     });
     const seen: string[] = [];
-    for (let step = 0; step < 4; step += 1) {
+    for (let step = 0; step < 5; step += 1) {
       await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => {
         const element = document.activeElement as HTMLElement;
@@ -254,7 +254,8 @@ test("手机上滑出的侧边栏：亮、暗两套都通过 axe 检查；Tab �
       expect(focused.ring, `${name}「${focused.name}」的聚焦环`).toBe("solid 2px");
       expect(focused.color, `${name}「${focused.name}」的聚焦环颜色`).toBe(focusColor);
     }
-    expect(seen).toEqual(["跳到正文", "打开菜单", "配色", "切换主题"]);
+    // 供应商后台顶栏多一个界面语言切换（M13-01）
+    expect(seen).toEqual(["跳到正文", "打开菜单", "界面语言", "配色", "切换主题"]);
   }
 
   await page.getByRole("button", { name: "打开菜单" }).focus();

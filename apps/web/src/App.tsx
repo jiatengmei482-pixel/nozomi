@@ -53,6 +53,7 @@ import { TenantTicketDetailPage, TenantTicketListPage, TenantTicketNewPage } fro
 import { TenantStatementDetailPage, TenantStatementListPage } from "./pages/statements/TenantStatementPages.tsx";
 import { Skeleton } from "./components/States.tsx";
 import { PaletteSync } from "./theme/PaletteSwitcher.tsx";
+import { TenantLangRoot } from "./lib/console-lang-context.tsx";
 
 /** 多日行程报价页（M9T-09）按需加载：单独成包，别的页面的首包里没有它 */
 const TripNewPage = lazy(() => import("./pages/book/trip/TripNewPage.tsx").then((module) => ({ default: module.TripNewPage })));
@@ -60,7 +61,7 @@ const TripNewPage = lazy(() => import("./pages/book/trip/TripNewPage.tsx").then(
 function portalRoutes(portal: Portal) {
   const { paths } = PORTALS[portal];
   const everythingElse = `${paths.home === "/" ? "" : paths.home}/*`;
-  return (
+  const routes = (
     <>
       <Route path={paths.login} element={<LoginPage key={portal} portal={portal} />} />
       <Route path={paths.acceptInvite} element={<SetPasswordPage key={`${portal}-invite`} portal={portal} kind="invite" />} />
@@ -109,6 +110,20 @@ function portalRoutes(portal: Portal) {
         <Route path={everythingElse} element={<NotFoundPage />} />
       </Route>
     </>
+  );
+  // 供应商后台的界面语言（M13-01，ADR 0120）：登录、设密码、后台各页都在里面；运营后台只有中文，不包
+  return portal === "tenant" ? (
+    <Route
+      element={
+        <TenantLangRoot>
+          <Outlet />
+        </TenantLangRoot>
+      }
+    >
+      {routes}
+    </Route>
+  ) : (
+    routes
   );
 }
 
