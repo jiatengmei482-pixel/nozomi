@@ -12,7 +12,10 @@ const ZH = {
 
 export type PaletteTextKey = keyof typeof ZH;
 
-export const PALETTE_TEXTS: Readonly<Record<PaletteLang, Partial<Record<PaletteTextKey, string>>>> = { zh: ZH, ja: {}, en: {} };
+/** 英文：供应商后台选 English 时（M13-02） */
+const EN: Partial<Record<PaletteTextKey, string>> = { label: "Color palette", neutral: "Neutral", warm: "Warm orange" };
+
+export const PALETTE_TEXTS: Readonly<Record<PaletteLang, Partial<Record<PaletteTextKey, string>>>> = { zh: ZH, ja: {}, en: EN };
 
 export function paletteCopy(key: PaletteTextKey, lang: PaletteLang = "zh"): string {
   return PALETTE_TEXTS[lang][key] ?? ZH[key];

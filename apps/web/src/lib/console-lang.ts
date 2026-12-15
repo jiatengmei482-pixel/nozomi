@@ -20,3 +20,11 @@ export function isConsoleLang(value: unknown): value is ConsoleLang {
 export function pickConsoleLang(stored: unknown): ConsoleLang {
   return isConsoleLang(stored) ? stored : "zh";
 }
+
+/**
+ * 一处文字的中英文两种说法（M13 各页用）：中文照旧写在原处，英文紧跟在后面，选 English 时用英文。
+ * 运营后台和没包 `TenantLangRoot` 的地方 lang 一律是 zh，所以共用组件加了英文也不影响运营后台。
+ */
+export function zhEn(lang: ConsoleLang, zh: string, en: string): string {
+  return lang === "en" ? en : zh;
+}

@@ -28,6 +28,15 @@ export const PASSWORD_ISSUE_MESSAGES: Readonly<Record<PasswordIssue, string>> = 
   PASSWORD_CONTAINS_EMAIL: "密码不能包含邮箱名",
 };
 
+/** 英文说明：供应商后台选 English 时用（M13-02，ADR 0120） */
+export const PASSWORD_ISSUE_MESSAGES_EN: Readonly<Record<PasswordIssue, string>> = {
+  PASSWORD_TOO_SHORT: `Use at least ${PASSWORD_MIN_LENGTH} characters`,
+  PASSWORD_TOO_LONG: `Use at most ${PASSWORD_MAX_LENGTH} characters`,
+  PASSWORD_TOO_FEW_CHARACTER_CLASSES: "Use at least three of: lowercase letters, uppercase letters, numbers, symbols",
+  PASSWORD_TOO_REPETITIVE: `Use at least ${MIN_DISTINCT_CHARACTERS} different characters`,
+  PASSWORD_CONTAINS_EMAIL: "The password must not contain your email name",
+};
+
 function characterClassCount(password: string): number {
   const classes = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/];
   return classes.filter((pattern) => pattern.test(password)).length;

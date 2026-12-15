@@ -6,10 +6,12 @@
  * `className`（可选）加在最外层，给借用这套版式的页面（司机页 M6-04）调自己的尺寸；不传时和原来完全一样。
  */
 import type { ReactNode } from "react";
+import { ConsoleLangSwitcher } from "../lib/console-lang-context.tsx";
 import { ThemeSwitcher } from "../theme/ThemeSwitcher.tsx";
 import { Brand } from "./Brand.tsx";
 
-export function AuthLayout({ children, className }: { children: ReactNode; className?: string }) {
+/** `langSwitcher`：供应商后台的登录、设密码页在主题切换旁边放界面语言切换（M13-02） */
+export function AuthLayout({ children, className, langSwitcher = false }: { children: ReactNode; className?: string; langSwitcher?: boolean }) {
   return (
     <div className={className === undefined ? "auth-page" : `auth-page ${className}`}>
       <header className="auth-page__header">
@@ -19,6 +21,7 @@ export function AuthLayout({ children, className }: { children: ReactNode; class
       </header>
       <main className="auth-card">{children}</main>
       <div className="auth-page__theme">
+        {langSwitcher && <ConsoleLangSwitcher />}
         <ThemeSwitcher />
       </div>
     </div>

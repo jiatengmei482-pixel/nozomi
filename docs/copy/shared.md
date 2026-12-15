@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2173 条：写死 1360 条，已走 key 813 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2233 条：写死 1360 条，已走 key 873 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -57,12 +57,10 @@
 - [包车行程地图和编号（itinerary-texts.ts）](#包车行程地图和编号itinerary-textsts)（54 条）
 - [主数据各种值在界面上的写法（master-display.ts）](#主数据各种值在界面上的写法master-displayts)（29 条）
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
-- [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（80 条）
+- [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（137 条）
 - [司机未到的固定补偿（no-show-compensation-texts.ts）](#司机未到的固定补偿no-show-compensation-textsts)（25 条）
 - [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（38 条）
 - [通知中心页面上的显示（notification-display.ts）](#通知中心页面上的显示notification-displayts)（1 条）
-- [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
-- [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
 
 ## 登录相关接口的客户端（client.ts）
 
@@ -185,7 +183,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `Dialog.fa130520` | 写死 | 关闭 | 读屏说明 | [Dialog.tsx:82](../../apps/web/src/components/Dialog.tsx#L82) |
+| `Dialog.fa130520` | 写死 | 关闭 | 文字 | [Dialog.tsx:85](../../apps/web/src/components/Dialog.tsx#L85) |
 
 ## 入口卡片（EntryCard.tsx）
 
@@ -249,22 +247,22 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `MfaParts.22e05160` | 写死 | 动态码 | 文字 | [MfaParts.tsx:16](../../apps/web/src/components/MfaParts.tsx#L16) |
-| `MfaParts.728aa5b4` | 写死 | 打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。 | 说明 | [MfaParts.tsx:32](../../apps/web/src/components/MfaParts.tsx#L32) |
-| `MfaParts.235fff1f` | 写死 | 在手机上装一个验证器 App（如 Google Authenticator、Microsoft Authenticator，或你在用的密码管理器）。 | 正文 | [MfaParts.tsx:56](../../apps/web/src/components/MfaParts.tsx#L56) |
-| `MfaParts.59a91f15` | 写死 | 用它扫下面的二维码。扫不了的话，选「手动输入」，把下面的密钥输进去。 | 正文 | [MfaParts.tsx:58](../../apps/web/src/components/MfaParts.tsx#L58) |
-| `MfaParts.fabca725` | 写死 | 绑定两步验证的二维码 | 名称 | [MfaParts.tsx:60](../../apps/web/src/components/MfaParts.tsx#L60) |
-| `MfaParts.61d370ba` | 写死 | 密钥 | 正文 | [MfaParts.tsx:63](../../apps/web/src/components/MfaParts.tsx#L63) |
-| `MfaParts.24246ea4` | 写死 | 输入 App 里显示的 6 位数字，完成绑定。 | 正文 | [MfaParts.tsx:67](../../apps/web/src/components/MfaParts.tsx#L67) |
-| `MfaParts.9e9c201c` | 写死 | 正在绑定… | 文字 | [MfaParts.tsx:71](../../apps/web/src/components/MfaParts.tsx#L71) |
-| `MfaParts.3c3d23e9` | 写死 | 完成绑定 | 按钮 | [MfaParts.tsx:73](../../apps/web/src/components/MfaParts.tsx#L73) |
-| `MfaParts.f5ccbc17` | 写死 | 继续 | 文字 | [MfaParts.tsx:79](../../apps/web/src/components/MfaParts.tsx#L79) |
-| `MfaParts.b072191b` | 写死 | 这些恢复码只显示这一次。 | 正文 | [MfaParts.tsx:97](../../apps/web/src/components/MfaParts.tsx#L97) |
-| `MfaParts.b7c407c6` | 写死 | 手机丢了或验证器打不开时，登录时可以用其中一个代替动态码，每个只能用一次。请现在就存在只有你自己能打开的地方。 | 正文 | [MfaParts.tsx:98](../../apps/web/src/components/MfaParts.tsx#L98) |
-| `MfaParts.e42a6660` | 写死 | 恢复码 | 读屏说明 | [MfaParts.tsx:100](../../apps/web/src/components/MfaParts.tsx#L100) |
-| `MfaParts.f884ebbe` | 写死 | 复制 | 按钮 | [MfaParts.tsx:110](../../apps/web/src/components/MfaParts.tsx#L110) |
-| `MfaParts.d3440557` | 写死 | 存成文件 | 按钮 | [MfaParts.tsx:113](../../apps/web/src/components/MfaParts.tsx#L113) |
-| `MfaParts.f5a2d882` | 写死 | 我已经把恢复码存好了 | 正文 | [MfaParts.tsx:117](../../apps/web/src/components/MfaParts.tsx#L117) |
+| `MfaParts.22e05160` | 写死 | 动态码 | 文字 | [MfaParts.tsx:23](../../apps/web/src/components/MfaParts.tsx#L23) |
+| `MfaParts.728aa5b4` | 写死 | 打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。 | 文字 | [MfaParts.tsx:35](../../apps/web/src/components/MfaParts.tsx#L35) |
+| `MfaParts.235fff1f` | 写死 | 在手机上装一个验证器 App（如 Google Authenticator、Microsoft Authenticator，或你在用的密码管理器）。 | 文字 | [MfaParts.tsx:61](../../apps/web/src/components/MfaParts.tsx#L61) |
+| `MfaParts.59a91f15` | 写死 | 用它扫下面的二维码。扫不了的话，选「手动输入」，把下面的密钥输进去。 | 文字 | [MfaParts.tsx:63](../../apps/web/src/components/MfaParts.tsx#L63) |
+| `MfaParts.fabca725` | 写死 | 绑定两步验证的二维码 | 文字 | [MfaParts.tsx:65](../../apps/web/src/components/MfaParts.tsx#L65) |
+| `MfaParts.61d370ba` | 写死 | 密钥 | 文字 | [MfaParts.tsx:68](../../apps/web/src/components/MfaParts.tsx#L68) |
+| `MfaParts.24246ea4` | 写死 | 输入 App 里显示的 6 位数字，完成绑定。 | 文字 | [MfaParts.tsx:72](../../apps/web/src/components/MfaParts.tsx#L72) |
+| `MfaParts.9e9c201c` | 写死 | 正在绑定… | 文字 | [MfaParts.tsx:76](../../apps/web/src/components/MfaParts.tsx#L76) |
+| `MfaParts.3c3d23e9` | 写死 | 完成绑定 | 文字 | [MfaParts.tsx:77](../../apps/web/src/components/MfaParts.tsx#L77) |
+| `MfaParts.b072191b` | 写死 | 这些恢复码只显示这一次。 | 文字 | [MfaParts.tsx:104](../../apps/web/src/components/MfaParts.tsx#L104) |
+| `MfaParts.b7c407c6` | 写死 | 手机丢了或验证器打不开时，登录时可以用其中一个代替动态码，每个只能用一次。请现在就存在只有你自己能打开的地方。 | 文字 | [MfaParts.tsx:105](../../apps/web/src/components/MfaParts.tsx#L105) |
+| `MfaParts.e42a6660` | 写死 | 恢复码 | 文字 | [MfaParts.tsx:107](../../apps/web/src/components/MfaParts.tsx#L107) |
+| `MfaParts.f884ebbe` | 写死 | 复制 | 文字 | [MfaParts.tsx:116](../../apps/web/src/components/MfaParts.tsx#L116) |
+| `MfaParts.d3440557` | 写死 | 存成文件 | 文字 | [MfaParts.tsx:119](../../apps/web/src/components/MfaParts.tsx#L119) |
+| `MfaParts.f5a2d882` | 写死 | 我已经把恢复码存好了 | 文字 | [MfaParts.tsx:124](../../apps/web/src/components/MfaParts.tsx#L124) |
+| `MfaParts.f5ccbc17` | 写死 | 继续 | 文字 | [MfaParts.tsx:128](../../apps/web/src/components/MfaParts.tsx#L128) |
 
 ## 月历与日期范围选择（MonthGrid.tsx）
 
@@ -349,7 +347,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `States.5ccffd11` | 写死 | 加载中 | 文字 | [States.tsx:8](../../apps/web/src/components/States.tsx#L8) |
+| `States.5ccffd11` | 写死 | 加载中 | 文字 | [States.tsx:15](../../apps/web/src/components/States.tsx#L15) |
 
 ## 状态徽标（StatusBadge.tsx）
 
@@ -391,9 +389,9 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TextField.524a6063` | 写死 | 密码 | 文字 | [TextField.tsx:70](../../apps/web/src/components/TextField.tsx#L70) |
-| `TextField.bb381edc` | 写死 | 隐藏{noun} | 读屏说明 | [TextField.tsx:97](../../apps/web/src/components/TextField.tsx#L97)、106 行 |
-| `TextField.d6cbe837` | 写死 | 显示{noun} | 读屏说明 | [TextField.tsx:97](../../apps/web/src/components/TextField.tsx#L97)、106 行 |
+| `TextField.524a6063` | 写死 | 密码 | 文字 | [TextField.tsx:73](../../apps/web/src/components/TextField.tsx#L73) |
+| `TextField.bb381edc` | 写死 | 隐藏{noun} | 文字 | [TextField.tsx:76](../../apps/web/src/components/TextField.tsx#L76) |
+| `TextField.d6cbe837` | 写死 | 显示{noun} | 文字 | [TextField.tsx:76](../../apps/web/src/components/TextField.tsx#L76) |
 
 ## Toast.tsx
 
@@ -403,7 +401,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `Toast.ec4c8907` | 写死 | 关闭提示 | 读屏说明 | [Toast.tsx:58](../../apps/web/src/components/Toast.tsx#L58) |
+| `Toast.ec4c8907` | 写死 | 关闭提示 | 文字 | [Toast.tsx:61](../../apps/web/src/components/Toast.tsx#L61) |
 
 ## 包车行程（TripStops.tsx）
 
@@ -1073,7 +1071,7 @@
 
 ## 供应商后台的界面语言（console-lang.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 城市；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/console-lang.ts`
 
@@ -1168,11 +1166,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `failure.94a2f0fa` | 写死 | 网络连接失败，请检查网络后重试。 | 提示 | [failure.ts:6](../../apps/web/src/lib/failure.ts#L6) |
-| `failure.a3fdf8f1` | 写死 | 尝试次数过多，请稍后再试。 | 文字 | [failure.ts:11](../../apps/web/src/lib/failure.ts#L11) |
-| `failure.ff8e0e81` | 写死 | 尝试次数过多，请 {…} 分钟后再试。 | 文字 | [failure.ts:13](../../apps/web/src/lib/failure.ts#L13) |
-| `failure.b0342f9c` | 写死 | 提交的内容不符合要求，请检查后重试。 | 提示 | [failure.ts:45](../../apps/web/src/lib/failure.ts#L45) |
-| `failure.d818495f` | 写死 | 系统暂时无法{action}，请稍后再试。 | 提示 | [failure.ts:47](../../apps/web/src/lib/failure.ts#L47) |
+| `failure.94a2f0fa` | 写死 | 网络连接失败，请检查网络后重试。 | 提示 | [failure.ts:8](../../apps/web/src/lib/failure.ts#L8) |
+| `failure.a3fdf8f1` | 写死 | 尝试次数过多，请稍后再试。 | 文字 | [failure.ts:18](../../apps/web/src/lib/failure.ts#L18) |
+| `failure.a243c760` | 写死 | 尝试次数过多，请 {minutes} 分钟后再试。 | 文字 | [failure.ts:21](../../apps/web/src/lib/failure.ts#L21) |
+| `failure.b0342f9c` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [failure.ts:53](../../apps/web/src/lib/failure.ts#L53) |
+| `failure.d818495f` | 写死 | 系统暂时无法{action}，请稍后再试。 | 文字 | [failure.ts:57](../../apps/web/src/lib/failure.ts#L57) |
 
 ## 免费等待按航班定（free-wait-display.ts）
 
@@ -1582,20 +1580,20 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `mfa-display.d9a7f74a` | 写死 | 请输入验证器上显示的 6 位数字 | 文字 | [mfa-display.ts:13](../../apps/web/src/lib/mfa-display.ts#L13) |
-| `mfa-display.ece5d222` | 写死 | 恢复码是 16 个字母和数字（可以不带连字符） | 文字 | [mfa-display.ts:17](../../apps/web/src/lib/mfa-display.ts#L17) |
-| `mfa-display.a348d5fa` | 写死 | 动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。 | 提示 | [mfa-display.ts:27](../../apps/web/src/lib/mfa-display.ts#L27) |
-| `mfa-display.77e32d6d` | 写死 | 这个动态码刚刚用过了。请等验证器上出现下一个（最多 30 秒）再输入。 | 提示 | [mfa-display.ts:29](../../apps/web/src/lib/mfa-display.ts#L29) |
-| `mfa-display.dbd7e5a9` | 写死 | 这个二维码已经过期（15 分钟），请重新生成一个再扫。 | 提示 | [mfa-display.ts:31](../../apps/web/src/lib/mfa-display.ts#L31) |
-| `mfa-display.c37edbc7` | 写死 | 平台还没有配置好两步验证需要的加密密钥，现在不能绑定或验证。请联系技术人员。 | 提示 | [mfa-display.ts:33](../../apps/web/src/lib/mfa-display.ts#L33) |
-| `mfa-display.63294e87` | 写死 | 读不出你的两步验证密钥。请联系超级管理员重置你的两步验证，然后重新绑定。 | 提示 | [mfa-display.ts:35](../../apps/web/src/lib/mfa-display.ts#L35) |
-| `mfa-display.66883ba0` | 写死 | 请先输入现在验证器上的动态码（或一个恢复码），确认是你本人。 | 提示 | [mfa-display.ts:37](../../apps/web/src/lib/mfa-display.ts#L37) |
-| `mfa-display.270264db` | 写死 | 系统暂时无法完成两步验证，请稍后再试。 | 提示 | [mfa-display.ts:42](../../apps/web/src/lib/mfa-display.ts#L42) |
-| `mfa-display.7f412dc0` | 写死 | NOZOMI 运营后台 · 两步验证恢复码 | 文字 | [mfa-display.ts:48](../../apps/web/src/lib/mfa-display.ts#L48) |
-| `mfa-display.b36384da` | 写死 | 账号：{email} | 文字 | [mfa-display.ts:49](../../apps/web/src/lib/mfa-display.ts#L49) |
-| `mfa-display.039066b8` | 写死 | 生成时间：{…} | 文字 | [mfa-display.ts:50](../../apps/web/src/lib/mfa-display.ts#L50) |
-| `mfa-display.c1ebe351` | 写死 | 手机丢了或验证器打不开时，登录时可以用其中一个代替动态码。每个只能用一次。 | 文字 | [mfa-display.ts:52](../../apps/web/src/lib/mfa-display.ts#L52) |
-| `mfa-display.44911451` | 写死 | 请存在只有你自己能打开的地方（密码管理器、打印出来锁好），不要发给任何人。 | 文字 | [mfa-display.ts:53](../../apps/web/src/lib/mfa-display.ts#L53) |
+| `mfa-display.d9a7f74a` | 写死 | 请输入验证器上显示的 6 位数字 | 文字 | [mfa-display.ts:14](../../apps/web/src/lib/mfa-display.ts#L14) |
+| `mfa-display.ece5d222` | 写死 | 恢复码是 16 个字母和数字（可以不带连字符） | 文字 | [mfa-display.ts:18](../../apps/web/src/lib/mfa-display.ts#L18) |
+| `mfa-display.a348d5fa` | 写死 | 动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。 | 提示 | [mfa-display.ts:29](../../apps/web/src/lib/mfa-display.ts#L29) |
+| `mfa-display.77e32d6d` | 写死 | 这个动态码刚刚用过了。请等验证器上出现下一个（最多 30 秒）再输入。 | 提示 | [mfa-display.ts:31](../../apps/web/src/lib/mfa-display.ts#L31) |
+| `mfa-display.dbd7e5a9` | 写死 | 这个二维码已经过期（15 分钟），请重新生成一个再扫。 | 提示 | [mfa-display.ts:33](../../apps/web/src/lib/mfa-display.ts#L33) |
+| `mfa-display.c37edbc7` | 写死 | 平台还没有配置好两步验证需要的加密密钥，现在不能绑定或验证。请联系技术人员。 | 提示 | [mfa-display.ts:35](../../apps/web/src/lib/mfa-display.ts#L35) |
+| `mfa-display.63294e87` | 写死 | 读不出你的两步验证密钥。请联系超级管理员重置你的两步验证，然后重新绑定。 | 提示 | [mfa-display.ts:37](../../apps/web/src/lib/mfa-display.ts#L37) |
+| `mfa-display.66883ba0` | 写死 | 请先输入现在验证器上的动态码（或一个恢复码），确认是你本人。 | 提示 | [mfa-display.ts:39](../../apps/web/src/lib/mfa-display.ts#L39) |
+| `mfa-display.270264db` | 写死 | 系统暂时无法完成两步验证，请稍后再试。 | 提示 | [mfa-display.ts:44](../../apps/web/src/lib/mfa-display.ts#L44) |
+| `mfa-display.7f412dc0` | 写死 | NOZOMI 运营后台 · 两步验证恢复码 | 文字 | [mfa-display.ts:73](../../apps/web/src/lib/mfa-display.ts#L73) |
+| `mfa-display.b36384da` | 写死 | 账号：{email} | 文字 | [mfa-display.ts:74](../../apps/web/src/lib/mfa-display.ts#L74) |
+| `mfa-display.039066b8` | 写死 | 生成时间：{…} | 文字 | [mfa-display.ts:75](../../apps/web/src/lib/mfa-display.ts#L75) |
+| `mfa-display.c1ebe351` | 写死 | 手机丢了或验证器打不开时，登录时可以用其中一个代替动态码。每个只能用一次。 | 文字 | [mfa-display.ts:77](../../apps/web/src/lib/mfa-display.ts#L77) |
+| `mfa-display.44911451` | 写死 | 请存在只有你自己能打开的地方（密码管理器、打印出来锁好），不要发给任何人。 | 文字 | [mfa-display.ts:78](../../apps/web/src/lib/mfa-display.ts#L78) |
 
 ## 供应商账号两步验证（mfa-texts.ts）
 
@@ -1685,6 +1683,63 @@
 | `mfa.approvalDiffAfter` | 已走 key | 清掉（按需要重新绑定） | 文字 | [mfa-texts.ts:93](../../apps/web/src/lib/mfa-texts.ts#L93) |
 | `mfa.enrollmentRequiredError` | 已走 key | 这个操作要先开启两步验证：请先在「账号安全」里绑定验证器，再回来操作。 | 提示 | [mfa-texts.ts:94](../../apps/web/src/lib/mfa-texts.ts#L94) |
 | `mfa.requiredByTenantError` | 已走 key | 你们已经填了收款账户，所有账号都必须开启两步验证，不能关闭。 | 提示 | [mfa-texts.ts:95](../../apps/web/src/lib/mfa-texts.ts#L95) |
+| `mfa.docTitleEnroll~2` | 已走 key | Set up two-step verification · NOZOMI Supplier console | 标题 | [mfa-texts.ts:102](../../apps/web/src/lib/mfa-texts.ts#L102) |
+| `mfa.docTitleVerify~2` | 已走 key | Two-step verification · NOZOMI Supplier console | 标题 | [mfa-texts.ts:103](../../apps/web/src/lib/mfa-texts.ts#L103) |
+| `mfa.verifyIntro~2` | 已走 key | This account uses two-step verification: enter the code from your authenticator app each time you sign in. | 说明 | [mfa-texts.ts:104](../../apps/web/src/lib/mfa-texts.ts#L104) |
+| `mfa.enrollIntro~2` | 已走 key | Your company has added a payout account, so every supplier console account must use two-step verification. From now on you sign in with your password plus a 6-digit code from an authenticator app on your phone. You only need to set this up once. | 说明 | [mfa-texts.ts:105](../../apps/web/src/lib/mfa-texts.ts#L105) |
+| `mfa.lostHelp~2` | 已走 key | Lost both your phone and your recovery codes? Contact platform support. After checking your identity they will reset your two-step verification. | 说明 | [mfa-texts.ts:106](../../apps/web/src/lib/mfa-texts.ts#L106) |
+| `mfa.codeHint~2` | 已走 key | Open the authenticator app on your phone and enter the 6 digits now shown for “NOZOMI Supplier console”. | 说明 | [mfa-texts.ts:107](../../apps/web/src/lib/mfa-texts.ts#L107) |
+| `mfa.recoveryFileTitle~2` | 已走 key | NOZOMI Supplier console · Two-step verification recovery codes | 标题 | [mfa-texts.ts:108](../../apps/web/src/lib/mfa-texts.ts#L108) |
+| `mfa.pageTitle~2` | 已走 key | Account security | 标题 | [mfa-texts.ts:109](../../apps/web/src/lib/mfa-texts.ts#L109) |
+| `mfa.docTitle~2` | 已走 key | Account security · NOZOMI Supplier console | 标题 | [mfa-texts.ts:110](../../apps/web/src/lib/mfa-texts.ts#L110) |
+| `mfa.cardTitle~2` | 已走 key | Two-step verification | 标题 | [mfa-texts.ts:111](../../apps/web/src/lib/mfa-texts.ts#L111) |
+| `mfa.introRequired~2` | 已走 key | Your company has added a payout account, so every supplier console account must use two-step verification. It cannot be turned off. | 说明 | [mfa-texts.ts:112](../../apps/web/src/lib/mfa-texts.ts#L112) |
+| `mfa.introOptional~2` | 已走 key | When it is on, you enter a code from an authenticator app on your phone in addition to your password each time you sign in. Once a payout account is added, every account must turn it on; submitting or changing the payout account also needs a code. | 说明 | [mfa-texts.ts:113](../../apps/web/src/lib/mfa-texts.ts#L113) |
+| `mfa.statusLabel~2` | 已走 key | Status | 名称 | [mfa-texts.ts:114](../../apps/web/src/lib/mfa-texts.ts#L114) |
+| `mfa.statusOn~2` | 已走 key | On | 文字 | [mfa-texts.ts:115](../../apps/web/src/lib/mfa-texts.ts#L115) |
+| `mfa.statusOff~2` | 已走 key | Off | 文字 | [mfa-texts.ts:116](../../apps/web/src/lib/mfa-texts.ts#L116) |
+| `mfa.enabledAtLabel~2` | 已走 key | Set up on | 名称 | [mfa-texts.ts:117](../../apps/web/src/lib/mfa-texts.ts#L117) |
+| `mfa.remainingLabel~2` | 已走 key | Recovery codes left | 名称 | [mfa-texts.ts:118](../../apps/web/src/lib/mfa-texts.ts#L118) |
+| `mfa.remainingValue~2` | 已走 key | {n} | 文字 | [mfa-texts.ts:119](../../apps/web/src/lib/mfa-texts.ts#L119) |
+| `mfa.lowCodes~2` | 已走 key | Only {n} recovery codes are left. We recommend generating a new set. | 文字 | [mfa-texts.ts:120](../../apps/web/src/lib/mfa-texts.ts#L120) |
+| `mfa.noCodes~2` | 已走 key | You have used all your recovery codes. If you lose your phone, only the platform can reset you. Generate a new set now. | 文字 | [mfa-texts.ts:121](../../apps/web/src/lib/mfa-texts.ts#L121) |
+| `mfa.enable~2` | 已走 key | Turn on two-step verification | 文字 | [mfa-texts.ts:122](../../apps/web/src/lib/mfa-texts.ts#L122) |
+| `mfa.rebind~2` | 已走 key | Change phone (set up the authenticator again) | 文字 | [mfa-texts.ts:123](../../apps/web/src/lib/mfa-texts.ts#L123) |
+| `mfa.regenerate~2` | 已走 key | Generate new recovery codes | 文字 | [mfa-texts.ts:124](../../apps/web/src/lib/mfa-texts.ts#L124) |
+| `mfa.disable~2` | 已走 key | Turn off two-step verification | 文字 | [mfa-texts.ts:125](../../apps/web/src/lib/mfa-texts.ts#L125) |
+| `mfa.confirmTitleRebind~2` | 已走 key | Change phone: confirm it is you | 标题 | [mfa-texts.ts:126](../../apps/web/src/lib/mfa-texts.ts#L126) |
+| `mfa.confirmTitleCodes~2` | 已走 key | New recovery codes: confirm it is you | 标题 | [mfa-texts.ts:127](../../apps/web/src/lib/mfa-texts.ts#L127) |
+| `mfa.confirmTitleDisable~2` | 已走 key | Turn off two-step verification: confirm it is you | 标题 | [mfa-texts.ts:128](../../apps/web/src/lib/mfa-texts.ts#L128) |
+| `mfa.confirmBodyRebind~2` | 已走 key | Enter the code now shown in your authenticator (or a recovery code if you lost the old phone). The old authenticator keeps working until the new one is set up. | 文字 | [mfa-texts.ts:129](../../apps/web/src/lib/mfa-texts.ts#L129) |
+| `mfa.confirmBodyCodes~2` | 已走 key | Enter the code now shown in your authenticator (or a recovery code). After this, all your old recovery codes stop working. | 文字 | [mfa-texts.ts:130](../../apps/web/src/lib/mfa-texts.ts#L130) |
+| `mfa.confirmBodyDisable~2` | 已走 key | Enter the code now shown in your authenticator (or a recovery code). After this, signing in only needs your password. | 文字 | [mfa-texts.ts:131](../../apps/web/src/lib/mfa-texts.ts#L131) |
+| `mfa.useRecovery~2` | 已走 key | Use a recovery code | 文字 | [mfa-texts.ts:132](../../apps/web/src/lib/mfa-texts.ts#L132) |
+| `mfa.useCode~2` | 已走 key | Use the authenticator code | 文字 | [mfa-texts.ts:133](../../apps/web/src/lib/mfa-texts.ts#L133) |
+| `mfa.recoveryLabel~2` | 已走 key | Recovery code | 名称 | [mfa-texts.ts:134](../../apps/web/src/lib/mfa-texts.ts#L134) |
+| `mfa.confirm~2` | 已走 key | Confirm | 按钮 | [mfa-texts.ts:135](../../apps/web/src/lib/mfa-texts.ts#L135) |
+| `mfa.confirming~2` | 已走 key | Confirming… | 文字 | [mfa-texts.ts:136](../../apps/web/src/lib/mfa-texts.ts#L136) |
+| `mfa.cancel~2` | 已走 key | Cancel | 按钮 | [mfa-texts.ts:137](../../apps/web/src/lib/mfa-texts.ts#L137) |
+| `mfa.enrollTitle~2` | 已走 key | Set up the authenticator | 标题 | [mfa-texts.ts:138](../../apps/web/src/lib/mfa-texts.ts#L138) |
+| `mfa.rebindTitle~2` | 已走 key | Set up the new authenticator | 标题 | [mfa-texts.ts:139](../../apps/web/src/lib/mfa-texts.ts#L139) |
+| `mfa.codesTitle~2` | 已走 key | Recovery codes | 标题 | [mfa-texts.ts:140](../../apps/web/src/lib/mfa-texts.ts#L140) |
+| `mfa.done~2` | 已走 key | Done | 文字 | [mfa-texts.ts:141](../../apps/web/src/lib/mfa-texts.ts#L141) |
+| `mfa.toastEnabled~2` | 已走 key | Two-step verification is on. You have been signed out on other devices. | 文字 | [mfa-texts.ts:142](../../apps/web/src/lib/mfa-texts.ts#L142) |
+| `mfa.toastRebind~2` | 已走 key | The new authenticator is set up. You have been signed out on other devices. | 文字 | [mfa-texts.ts:143](../../apps/web/src/lib/mfa-texts.ts#L143) |
+| `mfa.toastDisabled~2` | 已走 key | Two-step verification is off | 文字 | [mfa-texts.ts:144](../../apps/web/src/lib/mfa-texts.ts#L144) |
+| `mfa.loadFailed~2` | 已走 key | Could not load | 提示 | [mfa-texts.ts:145](../../apps/web/src/lib/mfa-texts.ts#L145) |
+| `mfa.loadFailedHint~2` | 已走 key | Check your network and try again. | 说明 | [mfa-texts.ts:146](../../apps/web/src/lib/mfa-texts.ts#L146) |
+| `mfa.retry~2` | 已走 key | Try again | 文字 | [mfa-texts.ts:147](../../apps/web/src/lib/mfa-texts.ts#L147) |
+| `mfa.menuLabel~2` | 已走 key | Account security | 名称 | [mfa-texts.ts:148](../../apps/web/src/lib/mfa-texts.ts#L148) |
+| `mfa.stepUpLabel~2` | 已走 key | Two-step verification code | 名称 | [mfa-texts.ts:149](../../apps/web/src/lib/mfa-texts.ts#L149) |
+| `mfa.payoutStepUpHint~2` | 已走 key | Changing the payout account needs one more check that it is you: enter the 6 digits now shown in your authenticator. | 说明 | [mfa-texts.ts:150](../../apps/web/src/lib/mfa-texts.ts#L150) |
+| `mfa.payoutEnrollFirstTitle~2` | 已走 key | Turn on two-step verification before submitting a payout account. | 标题 | [mfa-texts.ts:151](../../apps/web/src/lib/mfa-texts.ts#L151) |
+| `mfa.payoutEnrollFirstBody~2` | 已走 key | The payout account decides where we pay you, so submitting or changing it needs an authenticator code. After you submit it, every account of your company must use two-step verification to sign in. | 文字 | [mfa-texts.ts:152](../../apps/web/src/lib/mfa-texts.ts#L152) |
+| `mfa.goEnroll~2` | 已走 key | Turn on two-step verification | 文字 | [mfa-texts.ts:153](../../apps/web/src/lib/mfa-texts.ts#L153) |
+| `mfa.passwordStepUpHint~2` | 已走 key | This account uses two-step verification: changing the password also needs the code from your authenticator. | 说明 | [mfa-texts.ts:154](../../apps/web/src/lib/mfa-texts.ts#L154) |
+| `mfa.stepUpUseRecovery~2` | 已走 key | Phone not with you? Use a recovery code | 文字 | [mfa-texts.ts:155](../../apps/web/src/lib/mfa-texts.ts#L155) |
+| `mfa.stepUpRecoveryHint~2` | 已走 key | Enter one of the recovery codes you saved. Each code works only once. | 说明 | [mfa-texts.ts:156](../../apps/web/src/lib/mfa-texts.ts#L156) |
+| `mfa.enrollmentRequiredError~2` | 已走 key | Turn on two-step verification first: set up an authenticator under “Account security”, then come back. | 提示 | [mfa-texts.ts:157](../../apps/web/src/lib/mfa-texts.ts#L157) |
+| `mfa.requiredByTenantError~2` | 已走 key | Your company has added a payout account, so every account must use two-step verification. It cannot be turned off. | 提示 | [mfa-texts.ts:158](../../apps/web/src/lib/mfa-texts.ts#L158) |
 
 ## 司机未到的固定补偿（no-show-compensation-texts.ts）
 
@@ -1776,136 +1831,3 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:25](../../apps/web/src/lib/notification-display.ts#L25) |
-
-## 供应商入驻（onboarding-display.ts）
-
-用在：供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
-
-文件：`apps/web/src/lib/onboarding-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `onboarding-display.5b36d6f5` | 写死 | 申请中 | 文字 | [onboarding-display.ts:10](../../apps/web/src/lib/onboarding-display.ts#L10) |
-| `onboarding-display.9813f8b5` | 写死 | 审核中 | 文字 | [onboarding-display.ts:11](../../apps/web/src/lib/onboarding-display.ts#L11)、77、100 行 |
-| `onboarding-display.3fb17163` | 写死 | 已签约 | 文字 | [onboarding-display.ts:12](../../apps/web/src/lib/onboarding-display.ts#L12) |
-| `onboarding-display.de38d56d` | 写死 | 试运营 | 文字 | [onboarding-display.ts:13](../../apps/web/src/lib/onboarding-display.ts#L13) |
-| `onboarding-display.d35ccea7` | 写死 | 正常 | 文字 | [onboarding-display.ts:14](../../apps/web/src/lib/onboarding-display.ts#L14) |
-| `onboarding-display.29834ae8` | 写死 | 已暂停 | 文字 | [onboarding-display.ts:15](../../apps/web/src/lib/onboarding-display.ts#L15) |
-| `onboarding-display.f09f3366` | 写死 | 已清退 | 文字 | [onboarding-display.ts:16](../../apps/web/src/lib/onboarding-display.ts#L16) |
-| `onboarding-display.6d98d040` | 写死 | 填企业信息、上传资质，交齐后提交审核。 | 文字 | [onboarding-display.ts:21](../../apps/web/src/lib/onboarding-display.ts#L21) |
-| `onboarding-display.7bce0098` | 写死 | 资质正在审核。审核通过、合同生效后签约。 | 文字 | [onboarding-display.ts:22](../../apps/web/src/lib/onboarding-display.ts#L22) |
-| `onboarding-display.afdc19d4` | 写死 | 可以建区域和商品，还不能上架。完成测试单后开始试运营。 | 文字 | [onboarding-display.ts:23](../../apps/web/src/lib/onboarding-display.ts#L23) |
-| `onboarding-display.68796df7` | 写死 | 可以上架、参与比价，每天最多接 10 单。满 30 天、完成 20 单且没有重大投诉后自动转正式。 | 文字 | [onboarding-display.ts:24](../../apps/web/src/lib/onboarding-display.ts#L24) |
-| `onboarding-display.3263b647` | 写死 | 正常参与比价，没有每日订单上限。 | 文字 | [onboarding-display.ts:25](../../apps/web/src/lib/onboarding-display.ts#L25) |
-| `onboarding-display.60a391ee` | 写死 | 商品不参与比价、不能接新订单；已经接下的订单照常履约。 | 文字 | [onboarding-display.ts:26](../../apps/web/src/lib/onboarding-display.ts#L26) |
-| `onboarding-display.f81731af` | 写死 | 只能查看历史，不能再修改。 | 文字 | [onboarding-display.ts:27](../../apps/web/src/lib/onboarding-display.ts#L27) |
-| `onboarding-display.33be6af0` | 写死 | 测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。 | 说明 | [onboarding-display.ts:31](../../apps/web/src/lib/onboarding-display.ts#L31) |
-| `onboarding-display.b4d707d6` | 写死 | 有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:45](../../apps/web/src/lib/onboarding-display.ts#L45) |
-| `onboarding-display.b4d8ca07` | 写死 | 有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:45](../../apps/web/src/lib/onboarding-display.ts#L45) |
-| `onboarding-display.4bccd583` | 写死 | 有资质被驳回或要求补充，请按平台的意见重新提交。 | 说明 | [onboarding-display.ts:46](../../apps/web/src/lib/onboarding-display.ts#L46) |
-| `onboarding-display.ddd7f7f5` | 写死 | 有资质被驳回或要求补充，需要供应商重新提交。 | 说明 | [onboarding-display.ts:46](../../apps/web/src/lib/onboarding-display.ts#L46) |
-| `onboarding-display.11d4a7be` | 写死 | 资质正在审核（合同已生效）。审核通过后签约。 | 说明 | [onboarding-display.ts:50](../../apps/web/src/lib/onboarding-display.ts#L50) |
-| `onboarding-display.2e5b9087` | 写死 | 资质已全部审核通过。等合同生效后签约。 | 说明 | [onboarding-display.ts:51](../../apps/web/src/lib/onboarding-display.ts#L51) |
-| `onboarding-display.fa997d3e` | 写死 | 资质已全部审核通过。合同生效后可以签约。 | 说明 | [onboarding-display.ts:51](../../apps/web/src/lib/onboarding-display.ts#L51) |
-| `onboarding-display.79a3c565` | 写死 | 资质已全部审核通过、合同已生效，可以签约。 | 说明 | [onboarding-display.ts:52](../../apps/web/src/lib/onboarding-display.ts#L52) |
-| `onboarding-display.9afbcace` | 写死 | 资质已全部审核通过、合同已生效，等平台签约。 | 说明 | [onboarding-display.ts:52](../../apps/web/src/lib/onboarding-display.ts#L52) |
-| `onboarding-display.9a1a694a` | 写死 | 人工暂停 | 文字 | [onboarding-display.ts:56](../../apps/web/src/lib/onboarding-display.ts#L56) |
-| `onboarding-display.495b342a` | 写死 | 必交资质已到期 | 文字 | [onboarding-display.ts:57](../../apps/web/src/lib/onboarding-display.ts#L57) |
-| `onboarding-display.2ecc222b` | 写死 | 履约评分低于 3.50 | 文字 | [onboarding-display.ts:58](../../apps/web/src/lib/onboarding-display.ts#L58) |
-| `onboarding-display.f9e7cdc7` | 写死 | 近 30 天司机未到 3 次 | 文字 | [onboarding-display.ts:59](../../apps/web/src/lib/onboarding-display.ts#L59) |
-| `onboarding-display.7a5e0002` | 写死 | 履约评分低于 4.00 | 文字 | [onboarding-display.ts:63](../../apps/web/src/lib/onboarding-display.ts#L63) |
-| `onboarding-display.1262bd11` | 写死 | 近 30 天司机未到 2 次 | 文字 | [onboarding-display.ts:64](../../apps/web/src/lib/onboarding-display.ts#L64) |
-| `onboarding-display.d6ac239a` | 写死 | 未提交 | 名称 | [onboarding-display.ts:76](../../apps/web/src/lib/onboarding-display.ts#L76) |
-| `onboarding-display.58355f8e` | 写死 | 已驳回 | 名称 | [onboarding-display.ts:78](../../apps/web/src/lib/onboarding-display.ts#L78)、102 行 |
-| `onboarding-display.961c93b5` | 写死 | 要求补充 | 名称 | [onboarding-display.ts:79](../../apps/web/src/lib/onboarding-display.ts#L79)、103 行 |
-| `onboarding-display.6b605d50` | 写死 | 已通过 | 名称 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80)、101 行 |
-| `onboarding-display.6c7cc3a4` | 写死 | 快到期 | 名称 | [onboarding-display.ts:81](../../apps/web/src/lib/onboarding-display.ts#L81) |
-| `onboarding-display.fbc8dea8` | 写死 | 已到期 | 名称 | [onboarding-display.ts:82](../../apps/web/src/lib/onboarding-display.ts#L82) |
-| `onboarding-display.d61f7bb6` | 写死 | {pending}（审核中） | 文字 | [onboarding-display.ts:92](../../apps/web/src/lib/onboarding-display.ts#L92) |
-| `onboarding-display.c4308415` | 写死 | 无到期日 | 文字 | [onboarding-display.ts:93](../../apps/web/src/lib/onboarding-display.ts#L93) |
-| `onboarding-display.3487b1d9` | 写死 | （还有 {days\_left} 天） | 文字 | [onboarding-display.ts:95](../../apps/web/src/lib/onboarding-display.ts#L95) |
-| `onboarding-display.4cfce67e` | 写死 | {current}；新的一份 {pending}（审核中） | 文字 | [onboarding-display.ts:96](../../apps/web/src/lib/onboarding-display.ts#L96) |
-| `onboarding-display.f47fbb31` | 写死 | 已被新证件取代 | 名称 | [onboarding-display.ts:104](../../apps/web/src/lib/onboarding-display.ts#L104) |
-| `onboarding-display.6bf163c2` | 写死 | 提交审核 | 按钮 | [onboarding-display.ts:108](../../apps/web/src/lib/onboarding-display.ts#L108) |
-| `onboarding-display.ce9fde3d` | 写死 | 退回补充 | 文字 | [onboarding-display.ts:109](../../apps/web/src/lib/onboarding-display.ts#L109) |
-| `onboarding-display.bb4c8ab0` | 写死 | 签约 | 文字 | [onboarding-display.ts:110](../../apps/web/src/lib/onboarding-display.ts#L110) |
-| `onboarding-display.eeefbca5` | 写死 | 开始试运营 | 文字 | [onboarding-display.ts:111](../../apps/web/src/lib/onboarding-display.ts#L111) |
-| `onboarding-display.a16db382` | 写死 | 转为正式 | 文字 | [onboarding-display.ts:112](../../apps/web/src/lib/onboarding-display.ts#L112) |
-| `onboarding-display.3f6c1a85` | 写死 | 暂停 | 文字 | [onboarding-display.ts:113](../../apps/web/src/lib/onboarding-display.ts#L113) |
-| `onboarding-display.928d2aa4` | 写死 | 恢复 | 文字 | [onboarding-display.ts:114](../../apps/web/src/lib/onboarding-display.ts#L114) |
-| `onboarding-display.41c47b7d` | 写死 | 清退 | 文字 | [onboarding-display.ts:115](../../apps/web/src/lib/onboarding-display.ts#L115) |
-| `onboarding-display.e284d13f` | 写死 | 观察期变化 | 文字 | [onboarding-display.ts:116](../../apps/web/src/lib/onboarding-display.ts#L116) |
-| `onboarding-display.fe16ffe3` | 写死 | 供应商 | 文字 | [onboarding-display.ts:120](../../apps/web/src/lib/onboarding-display.ts#L120) |
-| `onboarding-display.dc59b8b7` | 写死 | 平台 | 文字 | [onboarding-display.ts:121](../../apps/web/src/lib/onboarding-display.ts#L121) |
-| `onboarding-display.2ddb4b72` | 写死 | 系统（每日检查） | 文字 | [onboarding-display.ts:122](../../apps/web/src/lib/onboarding-display.ts#L122) |
-| `onboarding-display.83a1fbff` | 写死 | 暂停原因：{…} | 文字 | [onboarding-display.ts:131](../../apps/web/src/lib/onboarding-display.ts#L131) |
-| `onboarding-display.2d858bd6` | 写死 | 消除：{…} | 文字 | [onboarding-display.ts:132](../../apps/web/src/lib/onboarding-display.ts#L132) |
-| `onboarding-display.a3a093bd` | 写死 | 进入观察期：{…} | 文字 | [onboarding-display.ts:133](../../apps/web/src/lib/onboarding-display.ts#L133) |
-| `onboarding-display.2f1bb423` | 写死 | 退出观察期 | 文字 | [onboarding-display.ts:134](../../apps/web/src/lib/onboarding-display.ts#L134) |
-| `onboarding-display.88112577` | 写死 | 观察原因：{…} | 文字 | [onboarding-display.ts:135](../../apps/web/src/lib/onboarding-display.ts#L135) |
-| `onboarding-display.53dd7474` | 写死 | 还没有提交 | 文字 | [onboarding-display.ts:140](../../apps/web/src/lib/onboarding-display.ts#L140) |
-| `onboarding-display.30cff10e` | 写死 | 被驳回或要求补充，要重新提交一份 | 文字 | [onboarding-display.ts:141](../../apps/web/src/lib/onboarding-display.ts#L141) |
-| `onboarding-display.c841f98f` | 写死 | 已到期，要换一份在有效期内的 | 文字 | [onboarding-display.ts:142](../../apps/web/src/lib/onboarding-display.ts#L142) |
-| `onboarding-display.25ba19c4` | 写死 | 还没有审核通过 | 文字 | [onboarding-display.ts:143](../../apps/web/src/lib/onboarding-display.ts#L143) |
-| `onboarding-display.5cb6c59d` | 写死 | 还没有已生效的合同 | 文字 | [onboarding-display.ts:144](../../apps/web/src/lib/onboarding-display.ts#L144) |
-| `onboarding-display.4086499d` | 写死 | 还没有通过上架校验的商品 | 文字 | [onboarding-display.ts:145](../../apps/web/src/lib/onboarding-display.ts#L145) |
-| `onboarding-display.1a996f10` | 写死 | 必交资质不全或已到期 | 提示 | [onboarding-display.ts:146](../../apps/web/src/lib/onboarding-display.ts#L146) |
-| `onboarding-display.c0a7cca5` | 写死 | 必填 | 提示 | [onboarding-display.ts:147](../../apps/web/src/lib/onboarding-display.ts#L147) |
-| `onboarding-display.e14a8d59` | 写死 | 所在国家 | 文字 | [onboarding-display.ts:151](../../apps/web/src/lib/onboarding-display.ts#L151) |
-| `onboarding-display.d82ccedd` | 写死 | 法定名称 | 名称 | [onboarding-display.ts:152](../../apps/web/src/lib/onboarding-display.ts#L152) |
-| `onboarding-display.1c59c290` | 写死 | 登记号 | 文字 | [onboarding-display.ts:153](../../apps/web/src/lib/onboarding-display.ts#L153) |
-| `onboarding-display.fedd06ae` | 写死 | 地址 | 文字 | [onboarding-display.ts:154](../../apps/web/src/lib/onboarding-display.ts#L154) |
-| `onboarding-display.9e2416c0` | 写死 | 联系人 | 名称 | [onboarding-display.ts:155](../../apps/web/src/lib/onboarding-display.ts#L155) |
-| `onboarding-display.2bd1fe96` | 写死 | 联系电话 | 文字 | [onboarding-display.ts:156](../../apps/web/src/lib/onboarding-display.ts#L156) |
-| `onboarding-display.c3cd034b` | 写死 | 联系邮箱 | 文字 | [onboarding-display.ts:157](../../apps/web/src/lib/onboarding-display.ts#L157) |
-| `onboarding-display.024a90e0` | 写死 | 合同 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
-| `onboarding-display.57a5217e` | 写死 | 资质 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163)、200、201、202 行 |
-| `onboarding-display.a34833c7` | 写死 | 商品 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
-| `onboarding-display.bbfaf1ca` | 写死 | 测试单说明 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
-| `onboarding-display.0ea06297` | 写死 | 按时派车率 | 文字 | [onboarding-display.ts:169](../../apps/web/src/lib/onboarding-display.ts#L169) |
-| `onboarding-display.8ef1e6bc` | 写死 | 准时到达率 | 文字 | [onboarding-display.ts:170](../../apps/web/src/lib/onboarding-display.ts#L170) |
-| `onboarding-display.12246bc4` | 写死 | 客人评价均分 | 文字 | [onboarding-display.ts:171](../../apps/web/src/lib/onboarding-display.ts#L171) |
-| `onboarding-display.9412380e` | 写死 | 投诉率 | 文字 | [onboarding-display.ts:172](../../apps/web/src/lib/onboarding-display.ts#L172) |
-| `onboarding-display.9331c396` | 写死 | 履约失败率 | 提示 | [onboarding-display.ts:173](../../apps/web/src/lib/onboarding-display.ts#L173) |
-| `onboarding-display.504c3363` | 写死 | 没有数据 | 文字 | [onboarding-display.ts:183](../../apps/web/src/lib/onboarding-display.ts#L183)、188 行 |
-| `onboarding-display.029098e4` | 写死 | {…} 分 | 文字 | [onboarding-display.ts:189](../../apps/web/src/lib/onboarding-display.ts#L189) |
-| `onboarding-display.47f385c7` | 写死 | 原因：{…}。{suspended} | 文字 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
-| `onboarding-display.ef1cfe75` | 写死 | 已暂停。 | 标题 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
-| `onboarding-display.4100b59a` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。 | 文字 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
-| `onboarding-display.f7783c2b` | 写死 | 在观察期。 | 标题 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
-| `onboarding-display.900622ef` | 写死 | {…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。 | 文字 | [onboarding-display.ts:200](../../apps/web/src/lib/onboarding-display.ts#L200) |
-| `onboarding-display.86432336` | 写死 | 这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。 | 文字 | [onboarding-display.ts:201](../../apps/web/src/lib/onboarding-display.ts#L201) |
-| `onboarding-display.ff8146c3` | 写死 | {…}已于 {…} 到期。{…} | 文字 | [onboarding-display.ts:201](../../apps/web/src/lib/onboarding-display.ts#L201) |
-| `onboarding-display.3f7be88a` | 写死 | 被驳回：{…} | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
-| `onboarding-display.5c22ed60` | 写死 | 需要补充：{…} | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
-| `onboarding-display.fee19762` | 写死 | 已审核通过 | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
-| `onboarding-display.6c52b218` | 写死 | 状态变为「{…}」{…} | 文字 | [onboarding-display.ts:203](../../apps/web/src/lib/onboarding-display.ts#L203) |
-| `onboarding-display.83da06ee` | 写死 | 进入观察期：{…}。请尽快整改。 | 文字 | [onboarding-display.ts:204](../../apps/web/src/lib/onboarding-display.ts#L204) |
-| `onboarding-display.422ff445` | 写死 | 已退出观察期。 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205) |
-
-## 订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）
-
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
-
-文件：`apps/web/src/lib/order-area-price-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `order-area-price-display.3dbaff4f` | 写死 | （已删除的区域） | 文字 | [order-area-price-display.ts:72](../../apps/web/src/lib/order-area-price-display.ts#L72) |
-| `order-area-price-display.31822b45` | 写死 | 区域价 · {…} | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
-| `order-area-price-display.525c83f4` | 写死 | 区域价 | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
-| `order-area-price-display.a830ec93` | 写死 | 线路价 · 下车区域 {to} | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
-| `order-area-price-display.fba66766` | 写死 | 线路价 | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
-| `order-area-price-display.883b397c` | 写死 | 线路价 · {…} → {…} | 文字 | [order-area-price-display.ts:82](../../apps/web/src/lib/order-area-price-display.ts#L82) |
-| `order-area-price-display.ecbdf417` | 写死 | 每公里 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:100](../../apps/web/src/lib/order-area-price-display.ts#L100) |
-| `order-area-price-display.05cbe51b` | 写死 | 下车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
-| `order-area-price-display.70f793ca` | 写死 | 上车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
-| `order-area-price-display.8e166cb3` | 写死 | 在服务区域里，不加价 | 文字 | [order-area-price-display.ts:119](../../apps/web/src/lib/order-area-price-display.ts#L119) |
-| `order-area-price-display.03c72dce` | 写死 | 经停 | 名称 | [order-area-price-display.ts:124](../../apps/web/src/lib/order-area-price-display.ts#L124) |
-| `order-area-price-display.835880d7` | 写死 | {…}：{…} · 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:135](../../apps/web/src/lib/order-area-price-display.ts#L135)、136 行 |
-| `order-area-price-display.979089bd` | 写死 | {…}：{…} · 加 {…} | 文字 | [order-area-price-display.ts:146](../../apps/web/src/lib/order-area-price-display.ts#L146)、147 行 |
-| `order-area-price-display.46dd5f56` | 写死 | 预计超出 {…}，未预收，服务后按实际提交 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.50b7cdb3` | 写死 | 超时：{…}预计 {…}（含停留），套餐 {…}，{…} | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.b3df0780` | 写死 | 未超出套餐时长 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.e09552b8` | 写死 | 预计用时（含缓冲）{…}， | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.fadf9511` | 写死 | 超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…} | 文字 | [order-area-price-display.ts:236](../../apps/web/src/lib/order-area-price-display.ts#L236) |

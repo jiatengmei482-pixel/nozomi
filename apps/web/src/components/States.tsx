@@ -3,13 +3,16 @@
  */
 import type { ReactNode } from "react";
 import { Icon } from "./Icon.tsx";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 
 /** 骨架屏：按最终布局画灰块。灰块对读屏隐藏，另放一个只给读屏的「加载中」。 */
-export function Skeleton({ lines, label = "加载中" }: { lines: readonly ("short" | "medium" | "long" | "control")[]; label?: string }) {
+export function Skeleton({ lines, label }: { lines: readonly ("short" | "medium" | "long" | "control")[]; label?: string }) {
+  const lang = useConsoleLang();
   return (
     <div className="skeleton" aria-busy="true">
       <span className="visually-hidden" role="status">
-        {label}
+        {label ?? zhEn(lang, "加载中", "Loading")}
       </span>
       <div className="skeleton__blocks" aria-hidden="true">
         {lines.map((kind, index) => (

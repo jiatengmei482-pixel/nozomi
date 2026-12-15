@@ -6,6 +6,7 @@
  */
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./Icon.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 
 const STAY_MS = 4_000;
 const MAX_VISIBLE = 3;
@@ -33,6 +34,8 @@ export function useToast(): ShowToast {
 }
 
 function ToastView({ item, onDone }: { item: ToastItem; onDone(): void }) {
+  // 提示条挂在整个应用最外层，拿不到供应商后台的语言上下文：看 <html lang>（供应商后台选 English 时是 en，M13-02）
+  const lang = document.documentElement.lang === "en" ? "en" : "zh";
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused) return;
@@ -55,7 +58,7 @@ function ToastView({ item, onDone }: { item: ToastItem; onDone(): void }) {
           {item.action.label}
         </button>
       )}
-      <button type="button" className="toast__close" aria-label="关闭提示" onClick={onDone}>
+      <button type="button" className="toast__close" aria-label={zhEn(lang, "关闭提示", "Dismiss")} onClick={onDone}>
         <Icon name="x" />
       </button>
     </div>

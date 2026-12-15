@@ -8,7 +8,7 @@
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Dropdown } from "../components/Dropdown.tsx";
 import { Icon } from "../components/Icon.tsx";
-import { CONSOLE_HTML_LANG, CONSOLE_LANGS, CONSOLE_LANG_NAMES, type ConsoleLang, isConsoleLang, pickConsoleLang } from "./console-lang.ts";
+import { CONSOLE_HTML_LANG, CONSOLE_LANGS, CONSOLE_LANG_NAMES, type ConsoleLang, isConsoleLang, pickConsoleLang, zhEn } from "./console-lang.ts";
 import { loadConsoleLang, saveConsoleLang } from "./console-lang-store.ts";
 import { GuestLangProvider, useChooseGuestLang, useGuestLang } from "./guest-lang-context.tsx";
 import { tenantConsoleCopy } from "./tenant-console-texts.ts";
@@ -65,4 +65,10 @@ export function ConsoleLangSwitcher() {
       ))}
     </Dropdown>
   );
+}
+
+/** 组件里取「中文、英文二选一」的函数：`const t = useZhEn(); t("登录", "Sign in")` */
+export function useZhEn(): (zh: string, en: string) => string {
+  const lang = useConsoleLang();
+  return useCallback((zh: string, en: string) => zhEn(lang, zh, en), [lang]);
 }

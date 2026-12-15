@@ -1,11 +1,13 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2173 条：写死 1360 条，已走 key 813 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2233 条：写死 1360 条，已走 key 873 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
 ## 页面
 
+- [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
+- [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
 - [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
 - [官网订单页（order-display-texts.ts）](#官网订单页order-display-textsts)（88 条）
 - [取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）](#取消改单事后加收取消政策在页面上的说法order-money-displayts)（64 条）
@@ -26,8 +28,141 @@
 - [Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）](#stripejs-的加载和本站用到的那一小部分类型stripe-jsts)（1 条）
 - [供应商后台的界面文字（tenant-console-texts.ts）](#供应商后台的界面文字tenant-console-textsts)（79 条）
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
-- [配色切换（palette-texts.ts）](#配色切换palette-textsts)（3 条）
+- [配色切换（palette-texts.ts）](#配色切换palette-textsts)（6 条）
 - [主题（theme.ts）](#主题themets)（3 条）
+
+## 供应商入驻（onboarding-display.ts）
+
+用在：供应商后台 · 公司；供应商后台 · 服务表现；供应商后台 · 首页；运营后台 · 供应商（列表、新建、详情）；运营后台 · 资质审核
+
+文件：`apps/web/src/lib/onboarding-display.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `onboarding-display.5b36d6f5` | 写死 | 申请中 | 文字 | [onboarding-display.ts:10](../../apps/web/src/lib/onboarding-display.ts#L10) |
+| `onboarding-display.9813f8b5` | 写死 | 审核中 | 文字 | [onboarding-display.ts:11](../../apps/web/src/lib/onboarding-display.ts#L11)、77、100 行 |
+| `onboarding-display.3fb17163` | 写死 | 已签约 | 文字 | [onboarding-display.ts:12](../../apps/web/src/lib/onboarding-display.ts#L12) |
+| `onboarding-display.de38d56d` | 写死 | 试运营 | 文字 | [onboarding-display.ts:13](../../apps/web/src/lib/onboarding-display.ts#L13) |
+| `onboarding-display.d35ccea7` | 写死 | 正常 | 文字 | [onboarding-display.ts:14](../../apps/web/src/lib/onboarding-display.ts#L14) |
+| `onboarding-display.29834ae8` | 写死 | 已暂停 | 文字 | [onboarding-display.ts:15](../../apps/web/src/lib/onboarding-display.ts#L15) |
+| `onboarding-display.f09f3366` | 写死 | 已清退 | 文字 | [onboarding-display.ts:16](../../apps/web/src/lib/onboarding-display.ts#L16) |
+| `onboarding-display.6d98d040` | 写死 | 填企业信息、上传资质，交齐后提交审核。 | 文字 | [onboarding-display.ts:21](../../apps/web/src/lib/onboarding-display.ts#L21) |
+| `onboarding-display.7bce0098` | 写死 | 资质正在审核。审核通过、合同生效后签约。 | 文字 | [onboarding-display.ts:22](../../apps/web/src/lib/onboarding-display.ts#L22) |
+| `onboarding-display.afdc19d4` | 写死 | 可以建区域和商品，还不能上架。完成测试单后开始试运营。 | 文字 | [onboarding-display.ts:23](../../apps/web/src/lib/onboarding-display.ts#L23) |
+| `onboarding-display.68796df7` | 写死 | 可以上架、参与比价，每天最多接 10 单。满 30 天、完成 20 单且没有重大投诉后自动转正式。 | 文字 | [onboarding-display.ts:24](../../apps/web/src/lib/onboarding-display.ts#L24) |
+| `onboarding-display.3263b647` | 写死 | 正常参与比价，没有每日订单上限。 | 文字 | [onboarding-display.ts:25](../../apps/web/src/lib/onboarding-display.ts#L25) |
+| `onboarding-display.60a391ee` | 写死 | 商品不参与比价、不能接新订单；已经接下的订单照常履约。 | 文字 | [onboarding-display.ts:26](../../apps/web/src/lib/onboarding-display.ts#L26) |
+| `onboarding-display.f81731af` | 写死 | 只能查看历史，不能再修改。 | 文字 | [onboarding-display.ts:27](../../apps/web/src/lib/onboarding-display.ts#L27) |
+| `onboarding-display.33be6af0` | 写死 | 测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。 | 说明 | [onboarding-display.ts:31](../../apps/web/src/lib/onboarding-display.ts#L31) |
+| `onboarding-display.b4d707d6` | 写死 | 有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:45](../../apps/web/src/lib/onboarding-display.ts#L45) |
+| `onboarding-display.b4d8ca07` | 写死 | 有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:45](../../apps/web/src/lib/onboarding-display.ts#L45) |
+| `onboarding-display.4bccd583` | 写死 | 有资质被驳回或要求补充，请按平台的意见重新提交。 | 说明 | [onboarding-display.ts:46](../../apps/web/src/lib/onboarding-display.ts#L46) |
+| `onboarding-display.ddd7f7f5` | 写死 | 有资质被驳回或要求补充，需要供应商重新提交。 | 说明 | [onboarding-display.ts:46](../../apps/web/src/lib/onboarding-display.ts#L46) |
+| `onboarding-display.11d4a7be` | 写死 | 资质正在审核（合同已生效）。审核通过后签约。 | 说明 | [onboarding-display.ts:50](../../apps/web/src/lib/onboarding-display.ts#L50) |
+| `onboarding-display.2e5b9087` | 写死 | 资质已全部审核通过。等合同生效后签约。 | 说明 | [onboarding-display.ts:51](../../apps/web/src/lib/onboarding-display.ts#L51) |
+| `onboarding-display.fa997d3e` | 写死 | 资质已全部审核通过。合同生效后可以签约。 | 说明 | [onboarding-display.ts:51](../../apps/web/src/lib/onboarding-display.ts#L51) |
+| `onboarding-display.79a3c565` | 写死 | 资质已全部审核通过、合同已生效，可以签约。 | 说明 | [onboarding-display.ts:52](../../apps/web/src/lib/onboarding-display.ts#L52) |
+| `onboarding-display.9afbcace` | 写死 | 资质已全部审核通过、合同已生效，等平台签约。 | 说明 | [onboarding-display.ts:52](../../apps/web/src/lib/onboarding-display.ts#L52) |
+| `onboarding-display.9a1a694a` | 写死 | 人工暂停 | 文字 | [onboarding-display.ts:56](../../apps/web/src/lib/onboarding-display.ts#L56) |
+| `onboarding-display.495b342a` | 写死 | 必交资质已到期 | 文字 | [onboarding-display.ts:57](../../apps/web/src/lib/onboarding-display.ts#L57) |
+| `onboarding-display.2ecc222b` | 写死 | 履约评分低于 3.50 | 文字 | [onboarding-display.ts:58](../../apps/web/src/lib/onboarding-display.ts#L58) |
+| `onboarding-display.f9e7cdc7` | 写死 | 近 30 天司机未到 3 次 | 文字 | [onboarding-display.ts:59](../../apps/web/src/lib/onboarding-display.ts#L59) |
+| `onboarding-display.7a5e0002` | 写死 | 履约评分低于 4.00 | 文字 | [onboarding-display.ts:63](../../apps/web/src/lib/onboarding-display.ts#L63) |
+| `onboarding-display.1262bd11` | 写死 | 近 30 天司机未到 2 次 | 文字 | [onboarding-display.ts:64](../../apps/web/src/lib/onboarding-display.ts#L64) |
+| `onboarding-display.d6ac239a` | 写死 | 未提交 | 名称 | [onboarding-display.ts:76](../../apps/web/src/lib/onboarding-display.ts#L76) |
+| `onboarding-display.58355f8e` | 写死 | 已驳回 | 名称 | [onboarding-display.ts:78](../../apps/web/src/lib/onboarding-display.ts#L78)、102 行 |
+| `onboarding-display.961c93b5` | 写死 | 要求补充 | 名称 | [onboarding-display.ts:79](../../apps/web/src/lib/onboarding-display.ts#L79)、103 行 |
+| `onboarding-display.6b605d50` | 写死 | 已通过 | 名称 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80)、101 行 |
+| `onboarding-display.6c7cc3a4` | 写死 | 快到期 | 名称 | [onboarding-display.ts:81](../../apps/web/src/lib/onboarding-display.ts#L81) |
+| `onboarding-display.fbc8dea8` | 写死 | 已到期 | 名称 | [onboarding-display.ts:82](../../apps/web/src/lib/onboarding-display.ts#L82) |
+| `onboarding-display.d61f7bb6` | 写死 | {pending}（审核中） | 文字 | [onboarding-display.ts:92](../../apps/web/src/lib/onboarding-display.ts#L92) |
+| `onboarding-display.c4308415` | 写死 | 无到期日 | 文字 | [onboarding-display.ts:93](../../apps/web/src/lib/onboarding-display.ts#L93) |
+| `onboarding-display.3487b1d9` | 写死 | （还有 {days\_left} 天） | 文字 | [onboarding-display.ts:95](../../apps/web/src/lib/onboarding-display.ts#L95) |
+| `onboarding-display.4cfce67e` | 写死 | {current}；新的一份 {pending}（审核中） | 文字 | [onboarding-display.ts:96](../../apps/web/src/lib/onboarding-display.ts#L96) |
+| `onboarding-display.f47fbb31` | 写死 | 已被新证件取代 | 名称 | [onboarding-display.ts:104](../../apps/web/src/lib/onboarding-display.ts#L104) |
+| `onboarding-display.6bf163c2` | 写死 | 提交审核 | 按钮 | [onboarding-display.ts:108](../../apps/web/src/lib/onboarding-display.ts#L108) |
+| `onboarding-display.ce9fde3d` | 写死 | 退回补充 | 文字 | [onboarding-display.ts:109](../../apps/web/src/lib/onboarding-display.ts#L109) |
+| `onboarding-display.bb4c8ab0` | 写死 | 签约 | 文字 | [onboarding-display.ts:110](../../apps/web/src/lib/onboarding-display.ts#L110) |
+| `onboarding-display.eeefbca5` | 写死 | 开始试运营 | 文字 | [onboarding-display.ts:111](../../apps/web/src/lib/onboarding-display.ts#L111) |
+| `onboarding-display.a16db382` | 写死 | 转为正式 | 文字 | [onboarding-display.ts:112](../../apps/web/src/lib/onboarding-display.ts#L112) |
+| `onboarding-display.3f6c1a85` | 写死 | 暂停 | 文字 | [onboarding-display.ts:113](../../apps/web/src/lib/onboarding-display.ts#L113) |
+| `onboarding-display.928d2aa4` | 写死 | 恢复 | 文字 | [onboarding-display.ts:114](../../apps/web/src/lib/onboarding-display.ts#L114) |
+| `onboarding-display.41c47b7d` | 写死 | 清退 | 文字 | [onboarding-display.ts:115](../../apps/web/src/lib/onboarding-display.ts#L115) |
+| `onboarding-display.e284d13f` | 写死 | 观察期变化 | 文字 | [onboarding-display.ts:116](../../apps/web/src/lib/onboarding-display.ts#L116) |
+| `onboarding-display.fe16ffe3` | 写死 | 供应商 | 文字 | [onboarding-display.ts:120](../../apps/web/src/lib/onboarding-display.ts#L120) |
+| `onboarding-display.dc59b8b7` | 写死 | 平台 | 文字 | [onboarding-display.ts:121](../../apps/web/src/lib/onboarding-display.ts#L121) |
+| `onboarding-display.2ddb4b72` | 写死 | 系统（每日检查） | 文字 | [onboarding-display.ts:122](../../apps/web/src/lib/onboarding-display.ts#L122) |
+| `onboarding-display.83a1fbff` | 写死 | 暂停原因：{…} | 文字 | [onboarding-display.ts:131](../../apps/web/src/lib/onboarding-display.ts#L131) |
+| `onboarding-display.2d858bd6` | 写死 | 消除：{…} | 文字 | [onboarding-display.ts:132](../../apps/web/src/lib/onboarding-display.ts#L132) |
+| `onboarding-display.a3a093bd` | 写死 | 进入观察期：{…} | 文字 | [onboarding-display.ts:133](../../apps/web/src/lib/onboarding-display.ts#L133) |
+| `onboarding-display.2f1bb423` | 写死 | 退出观察期 | 文字 | [onboarding-display.ts:134](../../apps/web/src/lib/onboarding-display.ts#L134) |
+| `onboarding-display.88112577` | 写死 | 观察原因：{…} | 文字 | [onboarding-display.ts:135](../../apps/web/src/lib/onboarding-display.ts#L135) |
+| `onboarding-display.53dd7474` | 写死 | 还没有提交 | 文字 | [onboarding-display.ts:140](../../apps/web/src/lib/onboarding-display.ts#L140) |
+| `onboarding-display.30cff10e` | 写死 | 被驳回或要求补充，要重新提交一份 | 文字 | [onboarding-display.ts:141](../../apps/web/src/lib/onboarding-display.ts#L141) |
+| `onboarding-display.c841f98f` | 写死 | 已到期，要换一份在有效期内的 | 文字 | [onboarding-display.ts:142](../../apps/web/src/lib/onboarding-display.ts#L142) |
+| `onboarding-display.25ba19c4` | 写死 | 还没有审核通过 | 文字 | [onboarding-display.ts:143](../../apps/web/src/lib/onboarding-display.ts#L143) |
+| `onboarding-display.5cb6c59d` | 写死 | 还没有已生效的合同 | 文字 | [onboarding-display.ts:144](../../apps/web/src/lib/onboarding-display.ts#L144) |
+| `onboarding-display.4086499d` | 写死 | 还没有通过上架校验的商品 | 文字 | [onboarding-display.ts:145](../../apps/web/src/lib/onboarding-display.ts#L145) |
+| `onboarding-display.1a996f10` | 写死 | 必交资质不全或已到期 | 提示 | [onboarding-display.ts:146](../../apps/web/src/lib/onboarding-display.ts#L146) |
+| `onboarding-display.c0a7cca5` | 写死 | 必填 | 提示 | [onboarding-display.ts:147](../../apps/web/src/lib/onboarding-display.ts#L147) |
+| `onboarding-display.e14a8d59` | 写死 | 所在国家 | 文字 | [onboarding-display.ts:151](../../apps/web/src/lib/onboarding-display.ts#L151) |
+| `onboarding-display.d82ccedd` | 写死 | 法定名称 | 名称 | [onboarding-display.ts:152](../../apps/web/src/lib/onboarding-display.ts#L152) |
+| `onboarding-display.1c59c290` | 写死 | 登记号 | 文字 | [onboarding-display.ts:153](../../apps/web/src/lib/onboarding-display.ts#L153) |
+| `onboarding-display.fedd06ae` | 写死 | 地址 | 文字 | [onboarding-display.ts:154](../../apps/web/src/lib/onboarding-display.ts#L154) |
+| `onboarding-display.9e2416c0` | 写死 | 联系人 | 名称 | [onboarding-display.ts:155](../../apps/web/src/lib/onboarding-display.ts#L155) |
+| `onboarding-display.2bd1fe96` | 写死 | 联系电话 | 文字 | [onboarding-display.ts:156](../../apps/web/src/lib/onboarding-display.ts#L156) |
+| `onboarding-display.c3cd034b` | 写死 | 联系邮箱 | 文字 | [onboarding-display.ts:157](../../apps/web/src/lib/onboarding-display.ts#L157) |
+| `onboarding-display.024a90e0` | 写死 | 合同 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
+| `onboarding-display.57a5217e` | 写死 | 资质 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163)、200、201、202 行 |
+| `onboarding-display.a34833c7` | 写死 | 商品 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
+| `onboarding-display.bbfaf1ca` | 写死 | 测试单说明 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
+| `onboarding-display.0ea06297` | 写死 | 按时派车率 | 文字 | [onboarding-display.ts:169](../../apps/web/src/lib/onboarding-display.ts#L169) |
+| `onboarding-display.8ef1e6bc` | 写死 | 准时到达率 | 文字 | [onboarding-display.ts:170](../../apps/web/src/lib/onboarding-display.ts#L170) |
+| `onboarding-display.12246bc4` | 写死 | 客人评价均分 | 文字 | [onboarding-display.ts:171](../../apps/web/src/lib/onboarding-display.ts#L171) |
+| `onboarding-display.9412380e` | 写死 | 投诉率 | 文字 | [onboarding-display.ts:172](../../apps/web/src/lib/onboarding-display.ts#L172) |
+| `onboarding-display.9331c396` | 写死 | 履约失败率 | 提示 | [onboarding-display.ts:173](../../apps/web/src/lib/onboarding-display.ts#L173) |
+| `onboarding-display.504c3363` | 写死 | 没有数据 | 文字 | [onboarding-display.ts:183](../../apps/web/src/lib/onboarding-display.ts#L183)、188 行 |
+| `onboarding-display.029098e4` | 写死 | {…} 分 | 文字 | [onboarding-display.ts:189](../../apps/web/src/lib/onboarding-display.ts#L189) |
+| `onboarding-display.47f385c7` | 写死 | 原因：{…}。{suspended} | 文字 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
+| `onboarding-display.ef1cfe75` | 写死 | 已暂停。 | 标题 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
+| `onboarding-display.4100b59a` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。 | 文字 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
+| `onboarding-display.f7783c2b` | 写死 | 在观察期。 | 标题 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
+| `onboarding-display.900622ef` | 写死 | {…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。 | 文字 | [onboarding-display.ts:200](../../apps/web/src/lib/onboarding-display.ts#L200) |
+| `onboarding-display.86432336` | 写死 | 这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。 | 文字 | [onboarding-display.ts:201](../../apps/web/src/lib/onboarding-display.ts#L201) |
+| `onboarding-display.ff8146c3` | 写死 | {…}已于 {…} 到期。{…} | 文字 | [onboarding-display.ts:201](../../apps/web/src/lib/onboarding-display.ts#L201) |
+| `onboarding-display.3f7be88a` | 写死 | 被驳回：{…} | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
+| `onboarding-display.5c22ed60` | 写死 | 需要补充：{…} | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
+| `onboarding-display.fee19762` | 写死 | 已审核通过 | 文字 | [onboarding-display.ts:202](../../apps/web/src/lib/onboarding-display.ts#L202) |
+| `onboarding-display.6c52b218` | 写死 | 状态变为「{…}」{…} | 文字 | [onboarding-display.ts:203](../../apps/web/src/lib/onboarding-display.ts#L203) |
+| `onboarding-display.83da06ee` | 写死 | 进入观察期：{…}。请尽快整改。 | 文字 | [onboarding-display.ts:204](../../apps/web/src/lib/onboarding-display.ts#L204) |
+| `onboarding-display.422ff445` | 写死 | 已退出观察期。 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205) |
+
+## 订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）
+
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 旧预订地址跳转；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+
+文件：`apps/web/src/lib/order-area-price-display.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `order-area-price-display.3dbaff4f` | 写死 | （已删除的区域） | 文字 | [order-area-price-display.ts:72](../../apps/web/src/lib/order-area-price-display.ts#L72) |
+| `order-area-price-display.31822b45` | 写死 | 区域价 · {…} | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
+| `order-area-price-display.525c83f4` | 写死 | 区域价 | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
+| `order-area-price-display.a830ec93` | 写死 | 线路价 · 下车区域 {to} | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
+| `order-area-price-display.fba66766` | 写死 | 线路价 | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
+| `order-area-price-display.883b397c` | 写死 | 线路价 · {…} → {…} | 文字 | [order-area-price-display.ts:82](../../apps/web/src/lib/order-area-price-display.ts#L82) |
+| `order-area-price-display.ecbdf417` | 写死 | 每公里 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:100](../../apps/web/src/lib/order-area-price-display.ts#L100) |
+| `order-area-price-display.05cbe51b` | 写死 | 下车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
+| `order-area-price-display.70f793ca` | 写死 | 上车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
+| `order-area-price-display.8e166cb3` | 写死 | 在服务区域里，不加价 | 文字 | [order-area-price-display.ts:119](../../apps/web/src/lib/order-area-price-display.ts#L119) |
+| `order-area-price-display.03c72dce` | 写死 | 经停 | 名称 | [order-area-price-display.ts:124](../../apps/web/src/lib/order-area-price-display.ts#L124) |
+| `order-area-price-display.835880d7` | 写死 | {…}：{…} · 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:135](../../apps/web/src/lib/order-area-price-display.ts#L135)、136 行 |
+| `order-area-price-display.979089bd` | 写死 | {…}：{…} · 加 {…} | 文字 | [order-area-price-display.ts:146](../../apps/web/src/lib/order-area-price-display.ts#L146)、147 行 |
+| `order-area-price-display.46dd5f56` | 写死 | 预计超出 {…}，未预收，服务后按实际提交 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
+| `order-area-price-display.50b7cdb3` | 写死 | 超时：{…}预计 {…}（含停留），套餐 {…}，{…} | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
+| `order-area-price-display.b3df0780` | 写死 | 未超出套餐时长 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
+| `order-area-price-display.e09552b8` | 写死 | 预计用时（含缓冲）{…}， | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
+| `order-area-price-display.fadf9511` | 写死 | 超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…} | 文字 | [order-area-price-display.ts:236](../../apps/web/src/lib/order-area-price-display.ts#L236) |
 
 ## 订单中心（order-center-display.ts）
 
@@ -934,7 +1069,7 @@
 
 ## 供应商后台的界面文字（tenant-console-texts.ts）
 
-用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
+用在：供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑；供应商后台 · 司机和车辆；供应商后台 · 商品列表；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款；供应商后台 · 服务表现；供应商后台 · 订单（列表、详情）；供应商后台 · 账单；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；供应商后台 · 首页；司机页 · 司机任务页；官网（客人预订） · 多日行程报价页（/book/trip）；官网（客人预订） · 官网外框（页头、页脚、出错页）；官网（客人预订） · 法律文案（特定商取引法に基づく表記、キャンセルポリシー、プライバシーポリシー）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 找不到页面；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）；运营后台 · 主数据 · 地点；运营后台 · 主数据 · 车型组和附加服务；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 主数据编辑（共用表单）；运营后台 · 人工报价；运营后台 · 供应商（列表、新建、详情）；运营后台 · 共享区域去重；运营后台 · 取消政策；运营后台 · 商品（只读查看）；运营后台 · 处理导入的机场；运营后台 · 官网设置；运营后台 · 嵌入组件；运营后台 · 工单详情；运营后台 · 工单（列表、新建）；运营后台 · 常用线路（列表、新建、详情）；运营后台 · 平台员工；运营后台 · 异常队列；运营后台 · 待审核；运营后台 · 报价试算；运营后台 · 收款账户审核和银行文件；运营后台 · 救援；运营后台 · 未覆盖需求；运营后台 · 汇率；运营后台 · 渠道；运营后台 · 系统设置（审计日志、系统状态）；运营后台 · 订单（列表、详情）；运营后台 · 财务结算（账单、付款批次）；运营后台 · 账号安全和角色；运营后台 · 资质审核；运营后台 · 赔付表；运营后台 · 首页
 
 文件：`apps/web/src/lib/tenant-console-texts.ts`
 
@@ -1052,6 +1187,9 @@
 | `palette.label` | 已走 key | 配色 | 名称 | [palette-texts.ts:8](../../apps/web/src/theme/palette-texts.ts#L8) |
 | `palette.neutral` | 已走 key | 中性 | 文字 | [palette-texts.ts:9](../../apps/web/src/theme/palette-texts.ts#L9) |
 | `palette.warm` | 已走 key | 暖橙 | 文字 | [palette-texts.ts:10](../../apps/web/src/theme/palette-texts.ts#L10) |
+| `palette.label~2` | 已走 key | Color palette | 名称 | [palette-texts.ts:16](../../apps/web/src/theme/palette-texts.ts#L16) |
+| `palette.neutral~2` | 已走 key | Neutral | 文字 | [palette-texts.ts:16](../../apps/web/src/theme/palette-texts.ts#L16) |
+| `palette.warm~2` | 已走 key | Warm orange | 文字 | [palette-texts.ts:16](../../apps/web/src/theme/palette-texts.ts#L16) |
 
 ## 主题（theme.ts）
 

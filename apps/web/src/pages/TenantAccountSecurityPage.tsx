@@ -18,7 +18,8 @@ import { TextField } from "../components/TextField.tsx";
 import { useToast } from "../components/Toast.tsx";
 import { formatLocalDateTime } from "../lib/master-display.ts";
 import { codeProblem, mfaFailureText, recoveryCodeProblem } from "../lib/mfa-display.ts";
-import { mfaCopy } from "../lib/mfa-texts.ts";
+import { type MfaTextKey, mfaCopy } from "../lib/mfa-texts.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
 import { useLoad } from "../lib/use-load.ts";
 
@@ -32,7 +33,10 @@ const CONFIRM_BODY = { rebind: "confirmBodyRebind", codes: "confirmBodyCodes", d
 
 export function TenantAccountSecurityPage() {
   const { account, token, handleAuthFailure, reloadAccount } = usePortalSession();
-  useDocumentTitle(mfaCopy("docTitle"));
+  const lang = useConsoleLang();
+  /** 文案按界面语言（M13-02） */
+  const copy = (key: MfaTextKey, params: Readonly<Record<string, string | number>> = {}): string => mfaCopy(key, params, lang);
+  useDocumentTitle(copy("docTitle"));
   const toast = useToast();
   const me = useLoad("tenant-account-security-me", (session) => fetchMe("tenant", session));
   const [step, setStep] = useState<Step>({ kind: "idle" });
@@ -54,7 +58,7 @@ export function TenantAccountSecurityPage() {
   };
   const fail = (err: unknown): void => {
     if (handleAuthFailure(err)) return;
-    setProblem(mfaFailureText(err));
+    setProblem(mfaFailureText(err, lang));
   };
   const run = async (action: () => Promise<void>): Promise<void> => {
     setWorking(true);
@@ -70,12 +74,12 @@ export function TenantAccountSecurityPage() {
 
   const enable = (): Promise<void> => run(async () => setStep({ kind: "enroll", started: await startFactorEnrollment("tenant", token, null), rebind: false }));
 
-  const identityProblem = !attempted ? null : useRecovery ? recoveryCodeProblem(recovery) : codeProblem(code);
+  const identityProblem = !attempted ? null : useRecovery ? recoveryCodeProblem(recovery, lang) : codeProblem(code, lang);
   const confirmIdentity = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     if (step.kind !== "confirm-identity" || working) return;
     setAttempted(true);
-    if ((useRecovery ? recoveryCodeProblem(recovery) : codeProblem(code)) !== null) return;
+    if ((useRecovery ? recoveryCodeProblem(recovery, lang) : codeProblem(code, lang)) !== null) return;
     const factor: Factor = useRecovery ? { recovery_code: recovery.trim() } : { code };
     const purpose = step.purpose;
     await run(async () => {
@@ -87,7 +91,7 @@ export function TenantAccountSecurityPage() {
       } else {
         await disableTenantMfa(token, factor);
         close();
-        toast(mfaCopy("toastDisabled"));
+        toast(copy("toastDisabled"));
         me.reload();
         reloadAccount();
       }
@@ -100,15 +104,15 @@ export function TenantAccountSecurityPage() {
     run(async () => {
       const result = await confirmFactorEnrollment("tenant", token, newCode);
       setStep({ kind: "codes", codes: result.recovery_codes, at: new Date() });
-      toast(mfaCopy(rebind ? "toastRebind" : "toastEnabled"));
+      toast(copy(rebind ? "toastRebind" : "toastEnabled"));
       me.reload();
       reloadAccount();
     });
 
   const factor = me.state.data?.second_factor ?? null;
   const shell = (content: ReactNode): ReactNode => (
-    <AppShell pageName={mfaCopy("pageTitle")}>
-      <Page title={mfaCopy("pageTitle")} width="form">
+    <AppShell pageName={copy("pageTitle")}>
+      <Page title={copy("pageTitle")} width="form">
         {content}
       </Page>
     </AppShell>
@@ -117,11 +121,11 @@ export function TenantAccountSecurityPage() {
     return shell(
       me.state.status === "error" ? (
         <StateBlock
-          title={mfaCopy("loadFailed")}
-          description={mfaCopy("loadFailedHint")}
+          title={copy("loadFailed")}
+          description={copy("loadFailedHint")}
           action={
             <Button variant="secondary" onClick={me.reload}>
-              {mfaCopy("retry")}
+              {copy("retry")}
             </Button>
           }
         />
@@ -138,31 +142,31 @@ export function TenantAccountSecurityPage() {
       <Dialog
         open
         size="form"
-        title={mfaCopy(CONFIRM_TITLE[step.purpose])}
+        title={copy(CONFIRM_TITLE[step.purpose])}
         busy={working}
         onClose={close}
         footer={
           <Button variant="text" onClick={close} disabled={working}>
-            {mfaCopy("cancel")}
+            {copy("cancel")}
           </Button>
         }
       >
         <form className="form" noValidate onSubmit={(event) => void confirmIdentity(event)}>
           <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
-          <p>{mfaCopy(CONFIRM_BODY[step.purpose])}</p>
+          <p>{copy(CONFIRM_BODY[step.purpose])}</p>
           {useRecovery ? (
-            <TextField label={mfaCopy("recoveryLabel")} autoComplete="off" autoCapitalize="none" spellCheck={false} value={recovery} onChange={(event) => setRecovery(event.target.value)} errors={identityProblem ? [identityProblem] : []} />
+            <TextField label={copy("recoveryLabel")} autoComplete="off" autoCapitalize="none" spellCheck={false} value={recovery} onChange={(event) => setRecovery(event.target.value)} errors={identityProblem ? [identityProblem] : []} />
           ) : (
-            <CodeField value={code} onChange={setCode} errors={identityProblem ? [identityProblem] : []} disabled={working} hint={mfaCopy("codeHint")} />
+            <CodeField value={code} onChange={setCode} errors={identityProblem ? [identityProblem] : []} disabled={working} hint={copy("codeHint")} />
           )}
           <p>
             <button type="button" className="link link--button" onClick={() => setUseRecovery(!useRecovery)}>
-              {mfaCopy(useRecovery ? "useCode" : "useRecovery")}
+              {copy(useRecovery ? "useCode" : "useRecovery")}
             </button>
           </p>
           <div className="form__actions">
-            <Button type="submit" variant="primary" loading={working} loadingText={mfaCopy("confirming")}>
-              {mfaCopy("confirm")}
+            <Button type="submit" variant="primary" loading={working} loadingText={copy("confirming")}>
+              {copy("confirm")}
             </Button>
           </div>
         </form>
@@ -174,22 +178,22 @@ export function TenantAccountSecurityPage() {
       <Dialog
         open
         size="form"
-        title={mfaCopy(rebind ? "rebindTitle" : "enrollTitle")}
+        title={copy(rebind ? "rebindTitle" : "enrollTitle")}
         busy={working}
         onClose={close}
         footer={
           <Button variant="text" onClick={close} disabled={working}>
-            {mfaCopy("cancel")}
+            {copy("cancel")}
           </Button>
         }
       >
-        <EnrollmentForm started={step.started} working={working} problem={problem} onConfirm={(value) => void confirmEnroll(value, rebind)} codeHint={mfaCopy("codeHint")} />
+        <EnrollmentForm started={step.started} working={working} problem={problem} onConfirm={(value) => void confirmEnroll(value, rebind)} codeHint={copy("codeHint")} />
       </Dialog>
     );
   } else if (step.kind === "codes") {
     dialog = (
-      <Dialog open size="form" title={mfaCopy("codesTitle")} sealed onClose={close}>
-        <RecoveryCodesBlock email={email} codes={step.codes} issuedAt={step.at} onDone={close} doneLabel={mfaCopy("done")} fileTitle={mfaCopy("recoveryFileTitle")} />
+      <Dialog open size="form" title={copy("codesTitle")} sealed onClose={close}>
+        <RecoveryCodesBlock email={email} codes={step.codes} issuedAt={step.at} onDone={close} doneLabel={copy("done")} fileTitle={copy("recoveryFileTitle")} />
       </Dialog>
     );
   }
@@ -198,9 +202,9 @@ export function TenantAccountSecurityPage() {
     <>
       <section className="card" aria-labelledby="mfa-title">
         <h2 className="card__title" id="mfa-title">
-          {mfaCopy("cardTitle")}
+          {copy("cardTitle")}
         </h2>
-        <p className="page-intro">{mfaCopy(factor.required ? "introRequired" : "introOptional")}</p>
+        <p className="page-intro">{copy(factor.required ? "introRequired" : "introOptional")}</p>
         {!factor.enrolled && problem !== null && step.kind === "idle" && (
           <div role="alert">
             <Alert kind="danger">{problem}</Alert>
@@ -208,45 +212,45 @@ export function TenantAccountSecurityPage() {
         )}
         <dl className="details">
           <div>
-            <dt>{mfaCopy("statusLabel")}</dt>
-            <dd>{factor.enrolled ? <StatusBadge tone="success" label={mfaCopy("statusOn")} /> : <StatusBadge tone="neutral" label={mfaCopy("statusOff")} />}</dd>
+            <dt>{copy("statusLabel")}</dt>
+            <dd>{factor.enrolled ? <StatusBadge tone="success" label={copy("statusOn")} /> : <StatusBadge tone="neutral" label={copy("statusOff")} />}</dd>
           </div>
           {factor.enrolled && (
             <>
               <div>
-                <dt>{mfaCopy("enabledAtLabel")}</dt>
+                <dt>{copy("enabledAtLabel")}</dt>
                 <dd>{factor.enabled_at ? formatLocalDateTime(factor.enabled_at) : "—"}</dd>
               </div>
               <div>
-                <dt>{mfaCopy("remainingLabel")}</dt>
-                <dd>{mfaCopy("remainingValue", { n: remaining })}</dd>
+                <dt>{copy("remainingLabel")}</dt>
+                <dd>{copy("remainingValue", { n: remaining })}</dd>
               </div>
             </>
           )}
         </dl>
-        {factor.enrolled && remaining <= 3 && <Alert kind="warning">{remaining === 0 ? mfaCopy("noCodes") : mfaCopy("lowCodes", { n: remaining })}</Alert>}
+        {factor.enrolled && remaining <= 3 && <Alert kind="warning">{remaining === 0 ? copy("noCodes") : copy("lowCodes", { n: remaining })}</Alert>}
         <div className="card__actions">
           {!factor.enrolled ? (
             <Button variant="primary" loading={working && step.kind === "idle"} onClick={() => void enable()}>
-              {mfaCopy("enable")}
+              {copy("enable")}
             </Button>
           ) : (
             <>
               <Button variant="secondary" onClick={() => setStep({ kind: "confirm-identity", purpose: "rebind" })}>
-                {mfaCopy("rebind")}
+                {copy("rebind")}
               </Button>
               <Button variant="secondary" onClick={() => setStep({ kind: "confirm-identity", purpose: "codes" })}>
-                {mfaCopy("regenerate")}
+                {copy("regenerate")}
               </Button>
               {!factor.required && (
                 <Button variant="secondary" className="button--danger-text" onClick={() => setStep({ kind: "confirm-identity", purpose: "disable" })}>
-                  {mfaCopy("disable")}
+                  {copy("disable")}
                 </Button>
               )}
             </>
           )}
         </div>
-        {factor.enrolled && <p className="field__hint">{mfaCopy("lostHelp")}</p>}
+        {factor.enrolled && <p className="field__hint">{copy("lostHelp")}</p>}
       </section>
       {dialog}
     </>,

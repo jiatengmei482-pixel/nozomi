@@ -47,6 +47,9 @@
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-sm);
+  /* 供应商后台多一个界面语言切换（M13-02）：两个按钮横排 */
+  display: flex;
+  gap: var(--space-1);
 }
 
 .auth-card {
