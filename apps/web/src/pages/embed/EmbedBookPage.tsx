@@ -16,9 +16,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { ApiError } from "../../api/client.ts";
 import { type BookingDraft, getSiteBookingDraft, getSiteOrder } from "../../api/site.ts";
-import { LegalLinks } from "../../components/LegalLinks.tsx";
 import { withSiteLang } from "../../lib/guest-lang.ts";
-import { bookPageCopy } from "../book/new/book-page-texts.ts";
 import { NewTabLink } from "../../components/NewTabLink.tsx";
 import { type BookingErrorCode, type BookingStep, EMBED_BOOK_ORDER_PATH, mainSiteBookingUrl } from "../../embed/booking-protocol.ts";
 import { embedOrderFor, forgetEmbedOrder, rememberEmbedOrder } from "../../embed/embed-order-store.ts";
@@ -35,15 +33,13 @@ type Load = { kind: "loading" } | { kind: "ready"; draft: BookingDraft; sourceMa
 
 const STEP_NAMES: Readonly<Record<BookStep, BookingStep>> = { 1: "trip", 2: "vehicle", 3: "passenger", 4: "review" };
 
-/** 嵌入页顶部：标题、卖方（Q14）和三份法律文案的链接（M9E-24） */
+/** 嵌入页顶部：标题、卖方（Q14）。法律页链接不放顶部（业主 2026-12-10，M12-22），只在核对付款那一步、下单前显示 */
 export function EmbedHeader({ children }: { children?: ReactNode }) {
-  const { t, lang } = useEmbedFrame();
+  const { t } = useEmbedFrame();
   return (
     <header className="embed-book__head">
       <h1 className="embed-book__title">{t.title}</h1>
       <p className="embed-book__seller">{t.seller}</p>
-      {/* 五个法律页（M9E-24，M11-11）：主站的地址，新标签页打开；链接名按嵌入页语言（监工 2026-12-07） */}
-      <LegalLinks newTab label={bookPageCopy("legalLabel", lang)} />
       {children}
     </header>
   );

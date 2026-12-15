@@ -16,7 +16,6 @@ import { EmbedApp, isEmbedBookDocument } from "./EmbedApp.tsx";
 import { DRAFT_TIMEOUT } from "./EmbedBookPage.tsx";
 import { EMBED_FRAME } from "./EmbedFrame.tsx";
 import { EMBED_TEXTS } from "./embed-texts.ts";
-import { guestUiCopy } from "../../lib/guest-ui-texts.ts";
 import { PAGE_LANGUAGE } from "../../embed/widget-core.ts";
 
 const DRAFT = "D".repeat(43);
@@ -233,30 +232,14 @@ for (const target of ["/login", "/platform", "/platform/orders", "/tenant", "/bo
   });
 }
 
-test("嵌入页顶部（M9E-24）：卖方说明下面五个法律页的链接（M11-11 起五个），名称按嵌入页语言（监工 2026-12-07）、主站地址、新标签页打开", async () => {
-  const names = {
-    ja: ["特定商取引法に基づく表示", "キャンセル・返金規定", "プライバシーポリシー", "お客様の個人情報の取扱いについて", "サービス利用規約"],
-    zh: ["特定商交易法标示", "取消政策", "隐私政策", "个人信息处理说明", "服务条款"],
-    en: ["Legal notice (Specified Commercial Transactions Act)", "Cancellation policy", "Privacy policy", "Handling of Personal Information", "Terms of Service"],
-  } as const;
+test("嵌入页顶部（M12-22，业主 2026-12-10）：只有标题和卖方说明，不放法律页链接（法律页在核对付款那一步、下单前显示）", async () => {
   for (const lang of ["ja", "zh", "en"] as const) {
     stubApiWith(() => apiError(404, "BOOKING_DRAFT_NOT_FOUND", "链接已过期"));
     open(url(`&lang=${lang}`));
     const head = (await screen.findByText(EMBED_TEXTS[lang].seller)).closest("header") as HTMLElement;
-    const list = within(head).getByRole("list", { name: { ja: "規約・ポリシー", zh: "法律文案", en: "Legal" }[lang] });
-    assert.equal(list.getAttribute("lang"), { ja: "ja", zh: "zh-Hans", en: "en" }[lang]);
-    const links = within(list).getAllByRole("link");
-    assert.deepEqual(
-      links.map((link) => [link.textContent?.replace(guestUiCopy("newTab", lang), ""), link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]),
-      [
-        [names[lang][0], "/legal/tokushoho", "_blank", "noopener"],
-        [names[lang][1], "/legal/cancellation", "_blank", "noopener"],
-        [names[lang][2], "/legal/privacy", "_blank", "noopener"],
-        [names[lang][3], "/legal/personal-info", "_blank", "noopener"],
-        [names[lang][4], "/legal/terms", "_blank", "noopener"],
-      ],
-      lang,
-    );
+    assert.equal(within(head).queryByRole("list", { name: { ja: "規約・ポリシー", zh: "法律文案", en: "Legal" }[lang] }), null, lang);
+    assert.equal(head.querySelector('a[href^="/legal/"]'), null, `${lang}：顶部没有法律页链接`);
     cleanup();
   }
 });
+
