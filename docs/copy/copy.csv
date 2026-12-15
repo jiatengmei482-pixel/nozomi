@@ -3602,179 +3602,181 @@
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7cbd9b27,写死,之后修改任何规则，保存后大约 1 分钟生效。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1a4d4901,写死,现在上架也卖不出去,文字,"tx(""Listingnowwon’tsell"")",apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.23d3b062,写死,：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b5bf86c3,写死,按次,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ce66f14a,写死,用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,30,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.712c5279,写死,按用车时间和夜间时段重叠的小时数加收。包车一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eeb3cd7c,写死,按小时,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,31,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5a274e6b,写死, / 个,文字,per_item,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5c64e323,写死, / 小时,文字,per_duration,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fd070ba6,写死, / 人,文字,per_person,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.23ccc731,写死,包车按行程计价,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,80,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1c1ae6d2,写死,客人填了经停点时，平台按「行驶时间 + 各经停停留 + 经停数 × 每站默认占用 + 整单缓冲」算预计用时，自动选够用的套餐。预计用时只用来选套餐，不直接算钱。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,82,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7cdd44da,写死,经停点默认占用,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,86,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1e8f7ddb,写死,建议 {stopOccupancyMinutes},文字,"input(""itinerary-stop-occupancy"")",apps/web/src/pages/products/ServiceRulesStep.tsx,88,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6a8fad47,写死,经停点默认占用（分钟）,文字,"input(""itinerary-stop-occupancy"")",apps/web/src/pages/products/ServiceRulesStep.tsx,88,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b9bbdde3,写死,分钟,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,89 101 126 635,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.9cee619c,写死,每个经停点额外算的时间（停车、步行、上下车），和客人填的停留分开算。0 到 {maxStopOccupancyMinutes} 分钟，空着 = 0（不加）。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,92,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c0acf465,写死,建议 {stopOccupancyMinutes} 分钟,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8522adb1,写死,整单缓冲,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,98,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2ed07703,写死,建议 {bufferMinutes},文字,"input(""itinerary-buffer"")",apps/web/src/pages/products/ServiceRulesStep.tsx,100,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.800ee02f,写死,整单缓冲（分钟）,文字,"input(""itinerary-buffer"")",apps/web/src/pages/products/ServiceRulesStep.tsx,100,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5d422754,写死,整单额外加的时间，给路上耽搁留余量。0 到 {maxBufferMinutes} 分钟，填 0 = 关闭。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,104,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ecd4b3b0,写死,建议 {bufferMinutes} 分钟，填 0 关闭,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,105,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a0deeb95,写死,最低套餐（选填）,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,110,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.69340154,写死,最低套餐（小时）,文字,"input(""itinerary-min-package"")",apps/web/src/pages/products/ServiceRulesStep.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.cb78c51b,写死,不限,文字,"input(""itinerary-min-package"")",apps/web/src/pages/products/ServiceRulesStep.tsx,112 357 445,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.23dafa03,写死,小时,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,113 406,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ad469f10,写死,这个商品最短卖几小时，空着 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e913cf59,写死,这个商品最短卖几小时，留空 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fb95190e,写死,可设为 {minPackageHours} 小时,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,117,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.96a64d59,写死,最低套餐 {min_package_hours} 小时比这个商品所有启用的套餐都长（最长 {longest_package_hours} 小时），这个商品将报不出价。,正文,<Warning>,apps/web/src/pages/products/ServiceRulesStep.tsx,118,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.47edbc44,写死,超限提醒：预计用时,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,123,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6e6f5669,写死,超限提醒：预计用时（分钟）,文字,"input(""itinerary-warn-minutes"")",apps/web/src/pages/products/ServiceRulesStep.tsx,125,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.cfdd7e72,写死,预计用时超过它时，在客人的行程时间表下方提醒缩减行程，客人仍可下单。{minWarnMinutes} 到 {maxWarnMinutes} 分钟，默认 {warnMinutes}（12 小时）。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1685a7a8,写死,超限提醒：全程,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,134,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.513bcae6,写死,超限提醒：全程（公里）,文字,"input(""itinerary-warn-km"")",apps/web/src/pages/products/ServiceRulesStep.tsx,136,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.54958d21,写死,公里,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,137,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5bd74f7d,写死,全程超过它时提醒（会产生较多超公里费），客人仍可下单。{minWarnKm} 到 {maxWarnKm} 公里，默认 {warnKm}。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,140,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.03db8be0,写死,下车点行程加价,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,143,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f256f234,写死,收下车点行程加价,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,146,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.4d5dbdc0,写死,没有市外经停时，下车点所在行程区域收一次行程加价。默认开。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e4abfb7d,写死,② 服务规则,标题,<h2>,apps/web/src/pages/products/ServiceRulesStep.tsx,211 287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.12f57427,写死,{minutes} 分钟,文字,legacyWait,apps/web/src/pages/products/ServiceRulesStep.tsx,228,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e88f4bb1,写死,不限时,文字,legacyWait,apps/web/src/pages/products/ServiceRulesStep.tsx,228 641,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.39418d25,写死,「{…}」平台已停用或不再适用，请取消勾选。,文字,,apps/web/src/pages/products/ServiceRulesStep.tsx,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.17b097d2,写死,不能少于平台规定的 {…} 分钟,文字,,apps/web/src/pages/products/ServiceRulesStep.tsx,253,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f38fa50f,写死,全天 24 小时,文字,serviceReadback,apps/web/src/pages/products/ServiceRulesStep.tsx,266 389,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1439af1e,写死,上车点,文字,general,apps/web/src/pages/products/ServiceRulesStep.tsx,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.39ac9195,写死,送机,文字,dropoff,apps/web/src/pages/products/ServiceRulesStep.tsx,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.432dbbd0,写死,送站,文字,dropoff,apps/web/src/pages/products/ServiceRulesStep.tsx,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7a21dd3d,写死,接站,文字,pickup,apps/web/src/pages/products/ServiceRulesStep.tsx,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e74551f3,写死,接机,文字,pickup,apps/web/src/pages/products/ServiceRulesStep.tsx,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.af4d6ca6,写死,平台规定最少 {minimum} 分钟,文字,least,apps/web/src/pages/products/ServiceRulesStep.tsx,278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1700095b,写死,从航班实际落地起算。,文字,from,apps/web/src/pages/products/ServiceRulesStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.339bebd1,写死,从约定的上车时间起算。,文字,from,apps/web/src/pages/products/ServiceRulesStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.925affa0,写死,从列车计划到达时间起算。,文字,from,apps/web/src/pages/products/ServiceRulesStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e32ceda2,写死,保存并下一步,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,288,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.01f72f1f,写死,这一页的时间都按,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b457721f,写死,{…}当地时间,正文,<strong>,apps/web/src/pages/products/ServiceRulesStep.tsx,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8ba4094b,写死,填写和计算,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a305c44b,写死,{…}{…}。金额都是结算价，币种,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f1df7f6f,写死,显示和计算,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,294,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c61696b7,写死,上架前要填这一项。,正文,<Warning>,apps/web/src/pages/products/ServiceRulesStep.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.97aac394,写死,从,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,332 364,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8f3146d7,写死,{name}从,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,333,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5e32bdd7,写死,到,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,336 368,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e98cfc57,写死,次日,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,338,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d7cf0fb0,写死,{name}到,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,339,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.84c54d2f,写死,预订规则,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,349,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8c83eedd,写死,下单有效期,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,352,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.76d2667c,写死,指定日期,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,357,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0f5cede4,写死,下单有效期从,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,365,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ba6d1455,写死,年-月-日,输入框占位,placeholder,apps/web/src/pages/products/ServiceRulesStep.tsx,365 369,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0aa51bb0,写死,下单有效期到,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,369,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1c0e0f62,写死,下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。,正文,<Warning>,apps/web/src/pages/products/ServiceRulesStep.tsx,374,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6e31addb,写死,日期写成 2026-01-31 这样；两格都留空 = 不限。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,376,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7b871514,写死,在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,378,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.74c556b5,写死,服务时间,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,384 386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.02715b1d,写死,每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e1eca463,写死,提前预订时长,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,402,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.3b7f12e0,写死,提前预订时长（小时）,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,405,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5294faa9,写死,{…}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,411,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a3e14d6e,写死,至少提前多久下单。例如 24：,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,411,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f91974b8,写死,至少提前多久下单。例如填 24：,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,411,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.84d7ffdc,写死,备注（选填）,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,417,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.13d2dd49,写死,预订规则的补充说明，是供应商给自己人写的备忘。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,420,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.da736412,写死,预订规则的补充说明，给自己人看的备忘。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,420,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a77d9630,写死,加急预订,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,428,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a7c3f2dd,写死,允许加急预订,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,432,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a4c7d00d,写死,提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,434,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0e05c49f,写死,提前预订时长是 0，客人随时可以订，用不到加急预订。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,435,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.9f89c152,写死,保存后，这里填的内容会清除。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,436 542,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.347a6818,写死,每日加急库存,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,443 445,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0cc9a50b,写死,单 / 天,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,446,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.95a3a039,写死,空着 = 不限。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,449,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a3b78613,写死,留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,449,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.927b857b,写死,加急阶梯,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,454,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ab924b58,写死,提前不足（小时）,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,461,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a0a54d91,写死,第 {…} 档：提前不足多少小时,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,462,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6b561e7e,写死,加收（{currency}）,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,465,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f4668fb5,写死,第 {…} 档：加收的金额,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,466,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79683841,写死,删除第 {…} 档,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,468,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.df4984ed,写死,加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,475,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0d6105f0,写死,去修改提前预订时长,链接,<a>,apps/web/src/pages/products/ServiceRulesStep.tsx,487,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.59be3aa7,写死,添加一档,按钮,<Button>,apps/web/src/pages/products/ServiceRulesStep.tsx,495,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.4415e6b0,写死,先填上面的提前预订时长，这里会算出每一段怎么收。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,500,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.01a65be3,写死,提前预订时长是 {lead} 小时。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,504,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.de8dee79,写死,提前不足 {to} 小时下单,文字,range,apps/web/src/pages/products/ServiceRulesStep.tsx,507,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eb5eca24,写死,提前 {from} 到 {to} 小时下单,文字,range,apps/web/src/pages/products/ServiceRulesStep.tsx,507,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.954086ef,写死,{range}：加收 {…},正文,<li>,apps/web/src/pages/products/ServiceRulesStep.tsx,509,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c29916c1,写死,不接,正文,<strong>,apps/web/src/pages/products/ServiceRulesStep.tsx,515,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1005a17b,写死,（不在任何一档里）。,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1217568a,写死,（不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2860e78e,写死,夜间加价,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.64deb9fd,写死,收夜间加价,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.81e710da,写死,用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,541,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a535071b,写死,用车时间落在夜间时段里时，在结算价上另加一笔。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,541,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d18e3aad,写死,夜间时段,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,549 551,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.472ea585,写死,计费方式,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,560,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8cd9f219,写死,金额,表单标签,<label>,apps/web/src/pages/products/ServiceRulesStep.tsx,577,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79d8c338,写死,{currency} / 小时,文字,"money(""night-amount"")",apps/web/src/pages/products/ServiceRulesStep.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.916d7474,写死,夜间加价的金额,文字,"money(""night-amount"")",apps/web/src/pages/products/ServiceRulesStep.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e5bb8ed4,写死,免费等待,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,590,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5f03d5d7,写死,{fixedWait} 分钟,正文,<strong>,apps/web/src/pages/products/ServiceRulesStep.tsx,596,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.61f87eca,写死,平台统一 · 不能修改,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,597 676 802,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.96533967,写死,所有供应商相同,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.99e30109,写死,这里不用设置,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b96ffeb1,写死,包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.443724a5,写死,供应商下次保存这一步时会改成 0。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,600,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a5c4e8fc,写死,保存这一步时会改成 0。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,600,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d5202458,写死,以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…},正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,600,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1fe04c9c,写死,平台规定了最少要等多久，你可以设得更长，不能更短。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,604,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.303d9d12,写死,司机到了以后免费等客人多久。{…},正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,604,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7b50c46a,写死,平台规定了最少要等多久，供应商可以设得更长，不能更短。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,604,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2e0d85dc,写死,下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,605,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c11bc265,写死,{…}：等若干分钟,读屏说明,aria-label,apps/web/src/pages/products/ServiceRulesStep.tsx,630,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2fb06f7b,写死,{…}免费等待的分钟数,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.782b1428,写死,等,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.92721587,写死,一直等到客人出现，不收等待费。,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,641,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c67b59ab,写死,取消规则,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,675,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a16099c8,写死,所有供应商相同，这里不用设置。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,678,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b2d2b9ed,写死,客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定，{…},正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,678,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e41a8a35,写死,所有供应商相同。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,678,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.68cf5665,写死,附加服务,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,685,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2c1b1a53,写死,客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c8a7c30b,写死,客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79052a95,写死,正在加载附加服务…,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,690,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fb757e0d,写死,附加服务没有加载出来。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,694,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.072ed2fd,写死,重试,按钮,<Button>,apps/web/src/pages/products/ServiceRulesStep.tsx,696,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f6951474,写死,平台还没有适用于{…}的附加服务。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,700,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5d7b86e7,写死,平台已停用,文字,stale,apps/web/src/pages/products/ServiceRulesStep.tsx,707,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7efa3fba,写死,不再适用,文字,stale,apps/web/src/pages/products/ServiceRulesStep.tsx,707,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1f19d990,写死,单价,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,724,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.88c52105,写死,{name}的单价,文字,money(),apps/web/src/pages/products/ServiceRulesStep.tsx,725,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c375a825,写死,免费提供,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,726,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1bf5abfa,写死,客人加选的第一个不收钱，从第二个起按单价收。,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,734,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f723c822,写死,第一个免费,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,734,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b052b814,写死,上架前请取消勾选。,正文,<Warning>,apps/web/src/pages/products/ServiceRulesStep.tsx,740,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e5b7340f,写死,包车的超时费、超公里费在「价格规则」里设置。{CHARTER_SUPPLIER_PRICE_NOTE},正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,748,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.89bd26f9,写死,司机语言,表单标签,<legend>,apps/web/src/pages/products/ServiceRulesStep.tsx,751,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b1b08b17,写死,客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,752,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c8a560fb,写死,客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,752,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0838d32c,写死,语言,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,759 764,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.366df042,写死,第 {…} 行：语言,读屏说明,aria-label,apps/web/src/pages/products/ServiceRulesStep.tsx,765,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d634f1ac,写死,请选择,选项,<option>,apps/web/src/pages/products/ServiceRulesStep.tsx,766,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f8f9b0d6,写死,单价（{currency}）,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,776,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.93fcf88d,写死,第 {…} 行：单价,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,777,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5aa681fa,写死,删除第 {…} 行语言,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,779,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.dc4d8654,写死,添加语言,按钮,<Button>,apps/web/src/pages/products/ServiceRulesStep.tsx,789,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5b1a5fd2,写死,都加上了,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,790,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.34c8c412,写死,服务后加收的费用,标题,<h3>,apps/web/src/pages/products/ServiceRulesStep.tsx,801,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.28e4b5df,写死,平台的订单不收现金。,正文,<strong>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.adae9f27,写死,{…} 24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.af0f5e86,写死,供应商,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.bcd1e61c,写死,超时、超公里等服务后才知道的费用，由{…}在服务结束后,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e38087aa,写死,你们,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,805,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b5bf86c3,写死,按次,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ce66f14a,写死,用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.712c5279,写死,按用车时间和夜间时段重叠的小时数加收。包车一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eeb3cd7c,写死,按小时,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5a274e6b,写死, / 个,文字,per_item,apps/web/src/pages/products/ServiceRulesStep.tsx,41,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5c64e323,写死, / 小时,文字,per_duration,apps/web/src/pages/products/ServiceRulesStep.tsx,41,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fd070ba6,写死, / 人,文字,per_person,apps/web/src/pages/products/ServiceRulesStep.tsx,41,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.23ccc731,写死,包车按行程计价,文字,"tx(""Charterpricingbyitinerary"")",apps/web/src/pages/products/ServiceRulesStep.tsx,91,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1c1ae6d2,写死,客人填了经停点时，平台按「行驶时间 + 各经停停留 + 经停数 × 每站默认占用 + 整单缓冲」算预计用时，自动选够用的套餐。预计用时只用来选套餐，不直接算钱。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,94,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7cdd44da,写死,经停点默认占用,文字,"tx(""Defaulttimeperstop"")",apps/web/src/pages/products/ServiceRulesStep.tsx,97,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1e8f7ddb,写死,建议 {stopOccupancyMinutes},文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,100,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6a8fad47,写死,经停点默认占用（分钟）,文字,"tx(""Defaulttimeperstop(minutes)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,100,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b9bbdde3,写死,分钟,文字,"tx(""min"")",apps/web/src/pages/products/ServiceRulesStep.tsx,101 113 138 657,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.9cee619c,写死,每个经停点额外算的时间（停车、步行、上下车），和客人填的停留分开算。0 到 {maxStopOccupancyMinutes} 分钟，空着 = 0（不加）。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,104,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c0acf465,写死,建议 {stopOccupancyMinutes} 分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,105,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8522adb1,写死,整单缓冲,文字,"tx(""Orderbuffer"")",apps/web/src/pages/products/ServiceRulesStep.tsx,109,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2ed07703,写死,建议 {bufferMinutes},文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.800ee02f,写死,整单缓冲（分钟）,文字,"tx(""Orderbuffer(minutes)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,112,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5d422754,写死,整单额外加的时间，给路上耽搁留余量。0 到 {maxBufferMinutes} 分钟，填 0 = 关闭。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ecd4b3b0,写死,建议 {bufferMinutes} 分钟，填 0 关闭,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,117,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a0deeb95,写死,最低套餐（选填）,文字,"tx(""Minimumpackage(optional)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,121,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.69340154,写死,最低套餐（小时）,文字,"tx(""Minimumpackage(hours)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,124,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.cb78c51b,写死,不限,文字,"tx(""Nominimum"")",apps/web/src/pages/products/ServiceRulesStep.tsx,124 380 468,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.23dafa03,写死,小时,文字,"tx(""h"")",apps/web/src/pages/products/ServiceRulesStep.tsx,125 429,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ad469f10,写死,这个商品最短卖几小时，空着 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,128,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e913cf59,写死,这个商品最短卖几小时，留空 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,128,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fb95190e,写死,可设为 {minPackageHours} 小时,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.96a64d59,写死,最低套餐 {min_package_hours} 小时比这个商品所有启用的套餐都长（最长 {longest_package_hours} 小时），这个商品将报不出价。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,130,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.47edbc44,写死,超限提醒：预计用时,文字,"tx(""Over-limitreminder:estimatedduration"")",apps/web/src/pages/products/ServiceRulesStep.tsx,134,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6e6f5669,写死,超限提醒：预计用时（分钟）,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,137,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.cfdd7e72,写死,预计用时超过它时，在客人的行程时间表下方提醒缩减行程，客人仍可下单。{minWarnMinutes} 到 {maxWarnMinutes} 分钟，默认 {warnMinutes}（12 小时）。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,141,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1685a7a8,写死,超限提醒：全程,文字,"tx(""Over-limitreminder:totaldistance"")",apps/web/src/pages/products/ServiceRulesStep.tsx,145,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.513bcae6,写死,超限提醒：全程（公里）,文字,"tx(""Over-limitreminder:totaldistance(km)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.54958d21,写死,公里,文字,"tx(""km"")",apps/web/src/pages/products/ServiceRulesStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5bd74f7d,写死,全程超过它时提醒（会产生较多超公里费），客人仍可下单。{minWarnKm} 到 {maxWarnKm} 公里，默认 {warnKm}。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,152,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.03db8be0,写死,下车点行程加价,文字,"tx(""Drop-offitinerarysurcharge"")",apps/web/src/pages/products/ServiceRulesStep.tsx,155,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f256f234,写死,收下车点行程加价,文字,"tx(""Chargedrop-offitinerarysurcharge"")",apps/web/src/pages/products/ServiceRulesStep.tsx,158,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.4d5dbdc0,写死,没有市外经停时，下车点所在行程区域收一次行程加价。默认开。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,161,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e4abfb7d,写死,② 服务规则,文字,"tx(""②Servicerules"")",apps/web/src/pages/products/ServiceRulesStep.tsx,225 301,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.12f57427,写死,{minutes} 分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,242,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e88f4bb1,写死,不限时,文字,"tx(""Unlimited"")",apps/web/src/pages/products/ServiceRulesStep.tsx,242 663,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.39418d25,写死,「{…}」平台已停用或不再适用，请取消勾选。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,265,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.17b097d2,写死,不能少于平台规定的 {…} 分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f38fa50f,写死,全天 24 小时,文字,"tx(""24hours"")",apps/web/src/pages/products/ServiceRulesStep.tsx,280 412,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1439af1e,写死,上车点,文字,"tx(""Pickuppoint"")",apps/web/src/pages/products/ServiceRulesStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.39ac9195,写死,送机,文字,"tx(""Airportdrop-off"")",apps/web/src/pages/products/ServiceRulesStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.432dbbd0,写死,送站,文字,"tx(""Stationdrop-off"")",apps/web/src/pages/products/ServiceRulesStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7a21dd3d,写死,接站,文字,"tx(""Stationpickup"")",apps/web/src/pages/products/ServiceRulesStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e74551f3,写死,接机,文字,"tx(""Airportpickup"")",apps/web/src/pages/products/ServiceRulesStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.af4d6ca6,写死,平台规定最少 {minimum} 分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,292,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1700095b,写死,从航班实际落地起算。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.339bebd1,写死,从约定的上车时间起算。,文字,"tx(""Countedfromtheagreedpickuptime."")",apps/web/src/pages/products/ServiceRulesStep.tsx,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.925affa0,写死,从列车计划到达时间起算。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e32ceda2,写死,保存并下一步,文字,"tx(""Saveandnext"")",apps/web/src/pages/products/ServiceRulesStep.tsx,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.3552e25e,写死,Times on this page are in,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,309,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.574091d1,写死,{…}. Amounts are settlement prices in,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,310,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.01f72f1f,写死,这一页的时间都按,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,314,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b457721f,写死,{…}当地时间,正文,<strong>,apps/web/src/pages/products/ServiceRulesStep.tsx,314,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8ba4094b,写死,填写和计算,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a305c44b,写死,{…}{…}。金额都是结算价，币种,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f1df7f6f,写死,显示和计算,正文,<<>>,apps/web/src/pages/products/ServiceRulesStep.tsx,315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c61696b7,写死,上架前要填这一项。,文字,"tx(""Fillthisinbeforelisting."")",apps/web/src/pages/products/ServiceRulesStep.tsx,326,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.97aac394,写死,从,文字,"tx(""From"")",apps/web/src/pages/products/ServiceRulesStep.tsx,355 387,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8f3146d7,写死,{name}从,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,356,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5e32bdd7,写死,到,文字,"tx(""To"")",apps/web/src/pages/products/ServiceRulesStep.tsx,359 391,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e98cfc57,写死,次日,文字,"tx(""nextday"")",apps/web/src/pages/products/ServiceRulesStep.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d7cf0fb0,写死,{name}到,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.84c54d2f,写死,预订规则,文字,"tx(""Bookingrules"")",apps/web/src/pages/products/ServiceRulesStep.tsx,371,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8c83eedd,写死,下单有效期,文字,"tx(""Bookingperiod"")",apps/web/src/pages/products/ServiceRulesStep.tsx,375,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.76d2667c,写死,指定日期,文字,"tx(""Specificdates"")",apps/web/src/pages/products/ServiceRulesStep.tsx,380,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0f5cede4,写死,下单有效期从,文字,"tx(""Bookingperiodfrom"")",apps/web/src/pages/products/ServiceRulesStep.tsx,388,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ba6d1455,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/ServiceRulesStep.tsx,388 392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0aa51bb0,写死,下单有效期到,文字,"tx(""Bookingperiodto"")",apps/web/src/pages/products/ServiceRulesStep.tsx,392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1c0e0f62,写死,下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,397,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6e31addb,写死,日期写成 2026-01-31 这样；两格都留空 = 不限。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,399,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7b871514,写死,在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,401,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.74c556b5,写死,服务时间,文字,"tx(""Servicehours"")",apps/web/src/pages/products/ServiceRulesStep.tsx,406 409,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.02715b1d,写死,每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,419,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e1eca463,写死,提前预订时长,文字,"tx(""Bookingleadtime"")",apps/web/src/pages/products/ServiceRulesStep.tsx,424,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.3b7f12e0,写死,提前预订时长（小时）,文字,"tx(""Bookingleadtime(hours)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,428,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5294faa9,写死,{…}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,434,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a3e14d6e,写死,至少提前多久下单。例如 24：,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,434,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f91974b8,写死,至少提前多久下单。例如填 24：,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,434,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.84d7ffdc,写死,备注（选填）,文字,"tx(""Notes(optional)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,439,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.13d2dd49,写死,预订规则的补充说明，是供应商给自己人写的备忘。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,443,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.da736412,写死,预订规则的补充说明，给自己人看的备忘。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,443,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a77d9630,写死,加急预订,文字,"tx(""Urgentbooking"")",apps/web/src/pages/products/ServiceRulesStep.tsx,450,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a7c3f2dd,写死,允许加急预订,文字,"tx(""Allowurgentbookings"")",apps/web/src/pages/products/ServiceRulesStep.tsx,455,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a4c7d00d,写死,提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,457,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0e05c49f,写死,提前预订时长是 0，客人随时可以订，用不到加急预订。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,458,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.9f89c152,写死,保存后，这里填的内容会清除。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,459 565,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.347a6818,写死,每日加急库存,文字,"tx(""Dailyurgentquota"")",apps/web/src/pages/products/ServiceRulesStep.tsx,465 468,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0cc9a50b,写死,单 / 天,文字,"tx(""orders/day"")",apps/web/src/pages/products/ServiceRulesStep.tsx,469,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.95a3a039,写死,空着 = 不限。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,472,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a3b78613,写死,留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,472,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.927b857b,写死,加急阶梯,文字,"tx(""Urgenttiers"")",apps/web/src/pages/products/ServiceRulesStep.tsx,476,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ab924b58,写死,提前不足（小时）,文字,"tx(""Lessthan(hours)"")",apps/web/src/pages/products/ServiceRulesStep.tsx,484,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a0a54d91,写死,第 {…} 档：提前不足多少小时,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,485,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.6b561e7e,写死,加收（{currency}）,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,488,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f4668fb5,写死,第 {…} 档：加收的金额,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,489,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79683841,写死,删除第 {…} 档,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,491,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.df4984ed,写死,加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,498,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0d6105f0,写死,去修改提前预订时长,文字,"tx(""Editbookingleadtime"")",apps/web/src/pages/products/ServiceRulesStep.tsx,509,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.59be3aa7,写死,添加一档,文字,"tx(""Addtier"")",apps/web/src/pages/products/ServiceRulesStep.tsx,517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.4415e6b0,写死,先填上面的提前预订时长，这里会算出每一段怎么收。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.01a65be3,写死,提前预订时长是 {lead} 小时。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,527,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.de8dee79,写死,提前不足 {to} 小时下单,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eb5eca24,写死,提前 {from} 到 {to} 小时下单,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.954086ef,写死,{range}：加收 {…},文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,532,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c29916c1,写死,不接,文字,"tx(""Notaccepted"")",apps/web/src/pages/products/ServiceRulesStep.tsx,538,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1005a17b,写死,（不在任何一档里）。,正文,<span>,apps/web/src/pages/products/ServiceRulesStep.tsx,539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1217568a,写死,（不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2860e78e,写死,夜间加价,文字,"tx(""Nightsurcharge"")",apps/web/src/pages/products/ServiceRulesStep.tsx,557,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.64deb9fd,写死,收夜间加价,文字,"tx(""Chargenightsurcharge"")",apps/web/src/pages/products/ServiceRulesStep.tsx,562,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.81e710da,写死,用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,564,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a535071b,写死,用车时间落在夜间时段里时，在结算价上另加一笔。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,564,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d18e3aad,写死,夜间时段,文字,"tx(""Nightwindow"")",apps/web/src/pages/products/ServiceRulesStep.tsx,571 574,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.472ea585,写死,计费方式,文字,"tx(""Chargingmethod"")",apps/web/src/pages/products/ServiceRulesStep.tsx,582,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.8cd9f219,写死,金额,文字,"tx(""Amount"")",apps/web/src/pages/products/ServiceRulesStep.tsx,599,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79d8c338,写死,{currency} / 小时,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,602,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.916d7474,写死,夜间加价的金额,文字,"tx(""Nightsurchargeamount"")",apps/web/src/pages/products/ServiceRulesStep.tsx,602,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e5bb8ed4,写死,免费等待,文字,"tx(""Freewaiting"")",apps/web/src/pages/products/ServiceRulesStep.tsx,612,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5f03d5d7,写死,{fixedWait} 分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,619,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.61f87eca,写死,平台统一 · 不能修改,文字,"tx(""Platformstandard·fixed"")",apps/web/src/pages/products/ServiceRulesStep.tsx,620 699 825,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.96533967,写死,所有供应商相同,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.99e30109,写死,这里不用设置,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b96ffeb1,写死,包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.443724a5,写死,供应商下次保存这一步时会改成 0。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,623,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a5c4e8fc,写死,保存这一步时会改成 0。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,623,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d5202458,写死,以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…},文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,623,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1fe04c9c,写死,平台规定了最少要等多久，你可以设得更长，不能更短。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,627,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.436eba81,写死,司机到了以后免费等客人多久。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,627,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7b50c46a,写死,平台规定了最少要等多久，供应商可以设得更长，不能更短。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,627,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2e0d85dc,写死,下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,628,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c11bc265,写死,{…}：等若干分钟,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,653,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.782b1428,写死,等,文字,"tx(""Wait"")",apps/web/src/pages/products/ServiceRulesStep.tsx,655,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2fb06f7b,写死,{…}免费等待的分钟数,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,656,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.92721587,写死,一直等到客人出现，不收等待费。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,664,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c67b59ab,写死,取消规则,文字,"tx(""Cancellationrules"")",apps/web/src/pages/products/ServiceRulesStep.tsx,697,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1e11731f,写死,客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定，,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,701,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.a16099c8,写死,所有供应商相同，这里不用设置。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,701,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e41a8a35,写死,所有供应商相同。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,701,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.68cf5665,写死,附加服务,文字,"tx(""Extras"")",apps/web/src/pages/products/ServiceRulesStep.tsx,707,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.2c1b1a53,写死,客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,710,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c8a7c30b,写死,客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,710,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.79052a95,写死,正在加载附加服务…,文字,"tx(""Loadingextras…"")",apps/web/src/pages/products/ServiceRulesStep.tsx,713,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fb757e0d,写死,附加服务没有加载出来。,文字,"tx(""Extrascouldnotbeloaded."")",apps/web/src/pages/products/ServiceRulesStep.tsx,716,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.072ed2fd,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/ServiceRulesStep.tsx,718,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f6951474,写死,平台还没有适用于{…}的附加服务。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,723,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5d7b86e7,写死,平台已停用,文字,"tx(""Disabledbyplatform"")",apps/web/src/pages/products/ServiceRulesStep.tsx,730,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.7efa3fba,写死,不再适用,文字,"tx(""Nolongerapplies"")",apps/web/src/pages/products/ServiceRulesStep.tsx,730,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1f19d990,写死,单价,文字,"tx(""Price"")",apps/web/src/pages/products/ServiceRulesStep.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.88c52105,写死,{name}的单价,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,748,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c375a825,写死,免费提供,文字,"tx(""Free"")",apps/web/src/pages/products/ServiceRulesStep.tsx,749,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f723c822,写死,第一个免费,文字,"tx(""Firstonefree"")",apps/web/src/pages/products/ServiceRulesStep.tsx,756,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.1bf5abfa,写死,客人加选的第一个不收钱，从第二个起按单价收。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,757,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b052b814,写死,上架前请取消勾选。,文字,"tx(""Unselectbeforelisting."")",apps/web/src/pages/products/ServiceRulesStep.tsx,763,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e5b7340f,写死,包车的超时费、超公里费在「价格规则」里设置。{CHARTER_SUPPLIER_PRICE_NOTE},文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,771,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.89bd26f9,写死,司机语言,文字,"tx(""Driverlanguages"")",apps/web/src/pages/products/ServiceRulesStep.tsx,774,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b1b08b17,写死,客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,775,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.c8a560fb,写死,客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,775,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0838d32c,写死,语言,文字,"tx(""Language"")",apps/web/src/pages/products/ServiceRulesStep.tsx,782 787,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.366df042,写死,第 {…} 行：语言,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,788,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.d634f1ac,写死,请选择,文字,"tx(""Choose"")",apps/web/src/pages/products/ServiceRulesStep.tsx,789,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.f8f9b0d6,写死,单价（{currency}）,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,799,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.93fcf88d,写死,第 {…} 行：单价,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,800,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5aa681fa,写死,删除第 {…} 行语言,文字,tx(),apps/web/src/pages/products/ServiceRulesStep.tsx,802,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.dc4d8654,写死,添加语言,文字,"tx(""Addlanguage"")",apps/web/src/pages/products/ServiceRulesStep.tsx,811,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.0fd17285,写死, 都加上了,文字,"tx(""Alladded"")",apps/web/src/pages/products/ServiceRulesStep.tsx,813,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.34c8c412,写死,服务后加收的费用,文字,"tx(""Feeschargedafterservice"")",apps/web/src/pages/products/ServiceRulesStep.tsx,823,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.28e4b5df,写死,平台的订单不收现金。,文字,"tx(""Platformordersdon’ttakecash."")",apps/web/src/pages/products/ServiceRulesStep.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.59300d5f,写死, 24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。,文字,"tx("""")",apps/web/src/pages/products/ServiceRulesStep.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.af0f5e86,写死,供应商,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.bcd1e61c,写死,超时、超公里等服务后才知道的费用，由{…}在服务结束后,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.e38087aa,写死,你们,正文,<p>,apps/web/src/pages/products/ServiceRulesStep.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.13371c83,写死,需要的话，请联系管理员开通。,文字,tx(),apps/web/src/pages/products/StepLoadState.tsx,13,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.d1c7a815,写死,你没有权限查看这里,文字,"tx(""Youdon'thaveaccesstothispage"")",apps/web/src/pages/products/StepLoadState.tsx,13,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）,StepLoadState.21ff2da3,写死,找不到这部分内容,文字,"tx(""Contentnotfound"")",apps/web/src/pages/products/StepLoadState.tsx,14,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -11101,54 +11103,54 @@
 前端公共组件和共用文案,运营后台「常用线路」（route-template-texts.ts）,route-template.suggestedStartFormat,已走 key,写成 HH:MM（00:00–23:59），如 09:00,文字,ZH,apps/web/src/lib/route-template-texts.ts,160,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,运营后台「常用线路」（route-template-texts.ts）,route-template.sortRange,已走 key,排序号要是 {min} 到 {max} 之间的整数,文字,ZH,apps/web/src/lib/route-template-texts.ts,161,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,运营后台「常用线路」（route-template-texts.ts）,route-template.invalid,已走 key,这一项的写法不对，请检查,提示,ZH,apps/web/src/lib/route-template-texts.ts,162,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.73d13b84,写死,请填时间，例如 {example},文字,text,apps/web/src/lib/service-rules-form.ts,161 162,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9520a269,写死,请填 00:00 到 23:59 之间的时间,文字,text,apps/web/src/lib/service-rules-form.ts,161 162,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5f501170,写死,下单有效期：这不是一个日期，请按 2026-10-08 的格式填写,文字,text,apps/web/src/lib/service-rules-form.ts,221,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1a9db6c3,写死,下单有效期：结束日期不能早于开始日期,文字,text,apps/web/src/lib/service-rules-form.ts,225,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.29878308,写死,开始和结束不能相同。全天都接单请勾「全天 24 小时」,文字,"readWindow(""08:00"")",apps/web/src/lib/service-rules-form.ts,229,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.ddd1a125,写死,服务时间,文字,"readWindow(""08:00"")",apps/web/src/lib/service-rules-form.ts,229,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.e0df5637,写死,提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数,文字,text,apps/web/src/lib/service-rules-form.ts,234,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.8e94639a,写死,备注最多 {maxNoteLength} 个字,文字,text,apps/web/src/lib/service-rules-form.ts,237,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9fd4dca1,写死,每日加急库存：要停掉加急，请取消勾选「允许加急预订」,文字,text,apps/web/src/lib/service-rules-form.ts,244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d1e5306c,写死,每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限,文字,text,apps/web/src/lib/service-rules-form.ts,247,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.4ed1a621,写死,加急阶梯第 {…} 档,名称,label,apps/web/src/lib/service-rules-form.ts,252,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.de5846d0,写死,{label}：请填写小时数,文字,text,apps/web/src/lib/service-rules-form.ts,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.41fe6320,写死,{label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时,文字,text,apps/web/src/lib/service-rules-form.ts,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.421e92ff,写死,{label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大,文字,text,apps/web/src/lib/service-rules-form.ts,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.bc2af467,写死,{label}：请填 1 到 {limit} 之间的整数,文字,text,apps/web/src/lib/service-rules-form.ts,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.79ef7271,写死,第 {…} 档和第 {…} 档的小时数相同,文字,text,apps/web/src/lib/service-rules-form.ts,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5e5c5cb3,写死,{label}：请填写加收的金额，不加收请填 0,文字,text,apps/web/src/lib/service-rules-form.ts,264,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.2ca8ce81,写死,开始和结束不能相同,文字,"readWindow(""22:00"")",apps/web/src/lib/service-rules-form.ts,274,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.876c71a6,写死,夜间时段,文字,"readWindow(""22:00"")",apps/web/src/lib/service-rules-form.ts,274,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d596c608,写死,夜间加价的金额,文字,"amount(""night-amount"")",apps/web/src/lib/service-rules-form.ts,275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.107191bb,写死,免费等待：{…},文字,text,apps/web/src/lib/service-rules-form.ts,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9175444d,写死,不能少于平台规定的 {minimum} 分钟,文字,text,apps/web/src/lib/service-rules-form.ts,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.c11416b8,写死,"请填 {minimum} 到 1,440 之间的整数",文字,text,apps/web/src/lib/service-rules-form.ts,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1bb97377,写死,附加服务「{…}」,名称,label,apps/web/src/lib/service-rules-form.ts,298,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.8f4bdd3b,写死,{label}：请填单价，免费提供请填 0,文字,text,apps/web/src/lib/service-rules-form.ts,300,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.ad13869b,写死,司机语言第 {…} 行：请选择语言,文字,text,apps/web/src/lib/service-rules-form.ts,313,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.57b54599,写死,司机语言：{name}已经在第 {…} 行了,文字,text,apps/web/src/lib/service-rules-form.ts,314,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9bb7f569,写死,司机语言第 {…} 行：请填单价，免费提供请填 0,文字,text,apps/web/src/lib/service-rules-form.ts,316,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d74c4bc1,写死,司机语言第 {…} 行,文字,amount(),apps/web/src/lib/service-rules-form.ts,317,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5ea260df,写死,{label}：请填 0 到 {max} 之间的整数（分钟）,文字,text,apps/web/src/lib/service-rules-form.ts,328,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.0c6571a1,写死,经停点默认占用,文字,"minutes(""itinerary-stop-occupancy"")",apps/web/src/lib/service-rules-form.ts,331,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.3a0958bf,写死,整单缓冲,文字,"minutes(""itinerary-buffer"")",apps/web/src/lib/service-rules-form.ts,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.72e3bcb8,写死,最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空,文字,text,apps/web/src/lib/service-rules-form.ts,337,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.dd6febf1,写死,{label}：请填 {min} 到 {max} 之间的整数（{unit}）,文字,text,apps/web/src/lib/service-rules-form.ts,344,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.2ccf8751,写死,分钟,文字,"ranged(""itinerary-warn-minutes"")",apps/web/src/lib/service-rules-form.ts,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.eb469252,写死,预计用时提醒线,文字,"ranged(""itinerary-warn-minutes"")",apps/web/src/lib/service-rules-form.ts,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.f41f7b2d,写死,全程提醒线,文字,"ranged(""itinerary-warn-km"")",apps/web/src/lib/service-rules-form.ts,348,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.fb43adfb,写死,公里,文字,"ranged(""itinerary-warn-km"")",apps/web/src/lib/service-rules-form.ts,348,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1baf9869,写死,加急阶梯：请填 1 到 {…} 之间的整数,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,384,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.54b8991f,写死,加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,384,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.98702c23,写死,提前预订时长,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,384,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b9fe5258,写死,免费等待：不能少于平台规定的 {…} 分钟,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b3f973ba,写死,免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,388,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.bba81998,写死,请填 {…} 到 {…} 之间的数,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,390,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.96733c27,写死,最多 {…} 条,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.fd720179,写死,最多 {…} 个字,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.400556ea,写死,有重复的内容,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b6b40d97,写死,这一项不符合要求，请检查后重试,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.73d13b84,写死,请填时间，例如 {example},文字,tx(),apps/web/src/lib/service-rules-form.ts,165 166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9520a269,写死,请填 00:00 到 23:59 之间的时间,文字,tx(),apps/web/src/lib/service-rules-form.ts,165 166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5f501170,写死,下单有效期：这不是一个日期，请按 2026-10-08 的格式填写,文字,tx(),apps/web/src/lib/service-rules-form.ts,225,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1a9db6c3,写死,下单有效期：结束日期不能早于开始日期,文字,tx(),apps/web/src/lib/service-rules-form.ts,229,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.29878308,写死,开始和结束不能相同。全天都接单请勾「全天 24 小时」,文字,tx(),apps/web/src/lib/service-rules-form.ts,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.ddd1a125,写死,服务时间,文字,"tx(""Servicehours"")",apps/web/src/lib/service-rules-form.ts,233,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.e0df5637,写死,提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数,文字,tx(),apps/web/src/lib/service-rules-form.ts,238,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.8e94639a,写死,备注最多 {maxNoteLength} 个字,文字,tx(),apps/web/src/lib/service-rules-form.ts,241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9fd4dca1,写死,每日加急库存：要停掉加急，请取消勾选「允许加急预订」,文字,tx(),apps/web/src/lib/service-rules-form.ts,248,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d1e5306c,写死,每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限,文字,tx(),apps/web/src/lib/service-rules-form.ts,251,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.4ed1a621,写死,加急阶梯第 {…} 档,文字,tx(),apps/web/src/lib/service-rules-form.ts,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.de5846d0,写死,{label}：请填写小时数,文字,tx(),apps/web/src/lib/service-rules-form.ts,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.41fe6320,写死,{label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时,文字,tx(),apps/web/src/lib/service-rules-form.ts,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.421e92ff,写死,{label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大,文字,tx(),apps/web/src/lib/service-rules-form.ts,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.bc2af467,写死,{label}：请填 1 到 {limit} 之间的整数,文字,tx(),apps/web/src/lib/service-rules-form.ts,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.79ef7271,写死,第 {…} 档和第 {…} 档的小时数相同,文字,tx(),apps/web/src/lib/service-rules-form.ts,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5e5c5cb3,写死,{label}：请填写加收的金额，不加收请填 0,文字,tx(),apps/web/src/lib/service-rules-form.ts,268,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.2ca8ce81,写死,开始和结束不能相同,文字,"tx(""Startandendcan'tbethesame"")",apps/web/src/lib/service-rules-form.ts,278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.876c71a6,写死,夜间时段,文字,"tx(""Nightwindow"")",apps/web/src/lib/service-rules-form.ts,278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d596c608,写死,夜间加价的金额,文字,"tx(""Nightsurchargeamount"")",apps/web/src/lib/service-rules-form.ts,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.107191bb,写死,免费等待：{…},文字,tx(),apps/web/src/lib/service-rules-form.ts,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9175444d,写死,不能少于平台规定的 {minimum} 分钟,文字,tx(),apps/web/src/lib/service-rules-form.ts,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.c11416b8,写死,"请填 {minimum} 到 1,440 之间的整数",文字,tx(),apps/web/src/lib/service-rules-form.ts,293,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1bb97377,写死,附加服务「{…}」,文字,tx(),apps/web/src/lib/service-rules-form.ts,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.8f4bdd3b,写死,{label}：请填单价，免费提供请填 0,文字,tx(),apps/web/src/lib/service-rules-form.ts,304,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.ad13869b,写死,司机语言第 {…} 行：请选择语言,文字,tx(),apps/web/src/lib/service-rules-form.ts,317,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.57b54599,写死,司机语言：{name}已经在第 {…} 行了,文字,tx(),apps/web/src/lib/service-rules-form.ts,318,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.9bb7f569,写死,司机语言第 {…} 行：请填单价，免费提供请填 0,文字,tx(),apps/web/src/lib/service-rules-form.ts,320,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.d74c4bc1,写死,司机语言第 {…} 行,文字,tx(),apps/web/src/lib/service-rules-form.ts,321,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.5ea260df,写死,{label}：请填 0 到 {max} 之间的整数（分钟）,文字,tx(),apps/web/src/lib/service-rules-form.ts,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.0c6571a1,写死,经停点默认占用,文字,"tx(""Defaulttimeperstop"")",apps/web/src/lib/service-rules-form.ts,335,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.3a0958bf,写死,整单缓冲,文字,"tx(""Orderbuffer"")",apps/web/src/lib/service-rules-form.ts,336,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.72e3bcb8,写死,最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空,文字,tx(),apps/web/src/lib/service-rules-form.ts,341,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.dd6febf1,写死,{label}：请填 {min} 到 {max} 之间的整数（{unit}）,文字,tx(),apps/web/src/lib/service-rules-form.ts,348,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.2ccf8751,写死,分钟,文字,"tx(""minutes"")",apps/web/src/lib/service-rules-form.ts,351,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.eb469252,写死,预计用时提醒线,文字,"tx(""Estimateddurationreminder"")",apps/web/src/lib/service-rules-form.ts,351,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.f41f7b2d,写死,全程提醒线,文字,"tx(""Totaldistancereminder"")",apps/web/src/lib/service-rules-form.ts,352,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.fb43adfb,写死,公里,文字,"tx(""km"")",apps/web/src/lib/service-rules-form.ts,352,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.1baf9869,写死,加急阶梯：请填 1 到 {…} 之间的整数,文字,tx(),apps/web/src/lib/service-rules-form.ts,388,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.54b8991f,写死,加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时,文字,tx(),apps/web/src/lib/service-rules-form.ts,388,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.98702c23,写死,提前预订时长,文字,tx(),apps/web/src/lib/service-rules-form.ts,388,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b9fe5258,写死,免费等待：不能少于平台规定的 {…} 分钟,文字,tx(),apps/web/src/lib/service-rules-form.ts,390,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b3f973ba,写死,免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改,文字,tx(),apps/web/src/lib/service-rules-form.ts,392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.bba81998,写死,请填 {…} 到 {…} 之间的数,文字,tx(),apps/web/src/lib/service-rules-form.ts,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.96733c27,写死,最多 {…} 条,文字,tx(),apps/web/src/lib/service-rules-form.ts,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.fd720179,写死,最多 {…} 个字,文字,tx(),apps/web/src/lib/service-rules-form.ts,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.400556ea,写死,有重复的内容,文字,"tx(""Duplicatecontent"")",apps/web/src/lib/service-rules-form.ts,400,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b6b40d97,写死,这一项不符合要求，请检查后重试,文字,tx(),apps/web/src/lib/service-rules-form.ts,402,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）,stripe-js.659ad8de,写死,Stripe.js 没有加载出来,文字,super(),apps/web/src/lib/stripe-js.ts,67,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName,已走 key,供应商后台,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
 前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain,已走 key,跳到正文,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
@@ -11229,18 +11231,18 @@
 前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.dispatch,已走 key,roleDispatch,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
 前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.finance,已走 key,roleFinance,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,105,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
 前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.readonly,已走 key,roleReadonly,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.4a478b10,写死,{rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.831c767b,写死,{hours} 小时 {rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.e637ea0b,写死,{hours} 小时,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.d31ec9ba,写死,全天 24 小时,文字,windowReadback(),apps/web/src/lib/time-input.ts,47,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.86017af9,写死,每天 {start}–{end}，共 {…},文字,windowReadback(),apps/web/src/lib/time-input.ts,48,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.33687955,写死,每天 {start}–次日 {end}，共 {…}{…},文字,windowReadback(),apps/web/src/lib/time-input.ts,49,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.78499a50,写死,（跨午夜）,文字,windowReadback(),apps/web/src/lib/time-input.ts,49,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.5925e5c1,写死,'= {days} 天 {rest} 小时,说明,leadTimeReadback(),apps/web/src/lib/time-input.ts,57,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.8bc2dc5c,写死,'= {days} 天,说明,leadTimeReadback(),apps/web/src/lib/time-input.ts,57,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.a8d238bc,写死,{from} 至 {to},文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,62,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.55469bca,写死,从 {from} 起,文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.153587e9,写死,到 {to} 为止,文字,dateRangeReadback(),apps/web/src/lib/time-input.ts,64,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.4a478b10,写死,{rest} 分钟,文字,tx(),apps/web/src/lib/time-input.ts,36,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.831c767b,写死,{hours} 小时 {rest} 分钟,文字,tx(),apps/web/src/lib/time-input.ts,36,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.e637ea0b,写死,{hours} 小时,文字,tx(),apps/web/src/lib/time-input.ts,36,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.d31ec9ba,写死,全天 24 小时,文字,"tx(""24hours"")",apps/web/src/lib/time-input.ts,51,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.86017af9,写死,每天 {start}–{end}，共 {…},文字,tx(),apps/web/src/lib/time-input.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.33687955,写死,每天 {start}–次日 {end}，共 {…}{…},文字,tx(),apps/web/src/lib/time-input.ts,53,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.78499a50,写死,（跨午夜）,文字,tx(),apps/web/src/lib/time-input.ts,53,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.5925e5c1,写死,'= {days} 天 {rest} 小时,文字,tx(),apps/web/src/lib/time-input.ts,61,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.8bc2dc5c,写死,'= {days} 天,文字,tx(),apps/web/src/lib/time-input.ts,61,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.a8d238bc,写死,{from} 至 {to},文字,tx(),apps/web/src/lib/time-input.ts,66,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.55469bca,写死,从 {from} 起,文字,tx(),apps/web/src/lib/time-input.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.153587e9,写死,到 {to} 为止,文字,tx(),apps/web/src/lib/time-input.ts,68,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.label,已走 key,配色,名称,ZH,apps/web/src/theme/palette-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.neutral,已走 key,中性,文字,ZH,apps/web/src/theme/palette-texts.ts,9,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.warm,已走 key,暖橙,文字,ZH,apps/web/src/theme/palette-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面

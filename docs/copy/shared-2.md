@@ -1008,54 +1008,54 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `service-rules-form.73d13b84` | 写死 | 请填时间，例如 {example} | 文字 | [service-rules-form.ts:161](../../apps/web/src/lib/service-rules-form.ts#L161)、162 行 |
-| `service-rules-form.9520a269` | 写死 | 请填 00:00 到 23:59 之间的时间 | 文字 | [service-rules-form.ts:161](../../apps/web/src/lib/service-rules-form.ts#L161)、162 行 |
-| `service-rules-form.5f501170` | 写死 | 下单有效期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [service-rules-form.ts:221](../../apps/web/src/lib/service-rules-form.ts#L221) |
-| `service-rules-form.1a9db6c3` | 写死 | 下单有效期：结束日期不能早于开始日期 | 文字 | [service-rules-form.ts:225](../../apps/web/src/lib/service-rules-form.ts#L225) |
-| `service-rules-form.29878308` | 写死 | 开始和结束不能相同。全天都接单请勾「全天 24 小时」 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
-| `service-rules-form.ddd1a125` | 写死 | 服务时间 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
-| `service-rules-form.e0df5637` | 写死 | 提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数 | 文字 | [service-rules-form.ts:234](../../apps/web/src/lib/service-rules-form.ts#L234) |
-| `service-rules-form.8e94639a` | 写死 | 备注最多 {maxNoteLength} 个字 | 文字 | [service-rules-form.ts:237](../../apps/web/src/lib/service-rules-form.ts#L237) |
-| `service-rules-form.9fd4dca1` | 写死 | 每日加急库存：要停掉加急，请取消勾选「允许加急预订」 | 文字 | [service-rules-form.ts:244](../../apps/web/src/lib/service-rules-form.ts#L244) |
-| `service-rules-form.d1e5306c` | 写死 | 每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限 | 文字 | [service-rules-form.ts:247](../../apps/web/src/lib/service-rules-form.ts#L247) |
-| `service-rules-form.4ed1a621` | 写死 | 加急阶梯第 {…} 档 | 名称 | [service-rules-form.ts:252](../../apps/web/src/lib/service-rules-form.ts#L252) |
-| `service-rules-form.de5846d0` | 写死 | {label}：请填写小时数 | 文字 | [service-rules-form.ts:256](../../apps/web/src/lib/service-rules-form.ts#L256) |
-| `service-rules-form.41fe6320` | 写死 | {label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.421e92ff` | 写死 | {label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.bc2af467` | 写死 | {label}：请填 1 到 {limit} 之间的整数 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.79ef7271` | 写死 | 第 {…} 档和第 {…} 档的小时数相同 | 文字 | [service-rules-form.ts:258](../../apps/web/src/lib/service-rules-form.ts#L258) |
-| `service-rules-form.5e5c5cb3` | 写死 | {label}：请填写加收的金额，不加收请填 0 | 文字 | [service-rules-form.ts:264](../../apps/web/src/lib/service-rules-form.ts#L264) |
-| `service-rules-form.2ca8ce81` | 写死 | 开始和结束不能相同 | 文字 | [service-rules-form.ts:274](../../apps/web/src/lib/service-rules-form.ts#L274) |
-| `service-rules-form.876c71a6` | 写死 | 夜间时段 | 文字 | [service-rules-form.ts:274](../../apps/web/src/lib/service-rules-form.ts#L274) |
-| `service-rules-form.d596c608` | 写死 | 夜间加价的金额 | 文字 | [service-rules-form.ts:275](../../apps/web/src/lib/service-rules-form.ts#L275) |
-| `service-rules-form.107191bb` | 写死 | 免费等待：{…} | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.9175444d` | 写死 | 不能少于平台规定的 {minimum} 分钟 | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.c11416b8` | 写死 | 请填 {minimum} 到 1,440 之间的整数 | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.1bb97377` | 写死 | 附加服务「{…}」 | 名称 | [service-rules-form.ts:298](../../apps/web/src/lib/service-rules-form.ts#L298) |
-| `service-rules-form.8f4bdd3b` | 写死 | {label}：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:300](../../apps/web/src/lib/service-rules-form.ts#L300) |
-| `service-rules-form.ad13869b` | 写死 | 司机语言第 {…} 行：请选择语言 | 文字 | [service-rules-form.ts:313](../../apps/web/src/lib/service-rules-form.ts#L313) |
-| `service-rules-form.57b54599` | 写死 | 司机语言：{name}已经在第 {…} 行了 | 文字 | [service-rules-form.ts:314](../../apps/web/src/lib/service-rules-form.ts#L314) |
-| `service-rules-form.9bb7f569` | 写死 | 司机语言第 {…} 行：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:316](../../apps/web/src/lib/service-rules-form.ts#L316) |
-| `service-rules-form.d74c4bc1` | 写死 | 司机语言第 {…} 行 | 文字 | [service-rules-form.ts:317](../../apps/web/src/lib/service-rules-form.ts#L317) |
-| `service-rules-form.5ea260df` | 写死 | {label}：请填 0 到 {max} 之间的整数（分钟） | 文字 | [service-rules-form.ts:328](../../apps/web/src/lib/service-rules-form.ts#L328) |
-| `service-rules-form.0c6571a1` | 写死 | 经停点默认占用 | 文字 | [service-rules-form.ts:331](../../apps/web/src/lib/service-rules-form.ts#L331) |
-| `service-rules-form.3a0958bf` | 写死 | 整单缓冲 | 文字 | [service-rules-form.ts:332](../../apps/web/src/lib/service-rules-form.ts#L332) |
-| `service-rules-form.72e3bcb8` | 写死 | 最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空 | 文字 | [service-rules-form.ts:337](../../apps/web/src/lib/service-rules-form.ts#L337) |
-| `service-rules-form.dd6febf1` | 写死 | {label}：请填 {min} 到 {max} 之间的整数（{unit}） | 文字 | [service-rules-form.ts:344](../../apps/web/src/lib/service-rules-form.ts#L344) |
-| `service-rules-form.2ccf8751` | 写死 | 分钟 | 文字 | [service-rules-form.ts:347](../../apps/web/src/lib/service-rules-form.ts#L347) |
-| `service-rules-form.eb469252` | 写死 | 预计用时提醒线 | 文字 | [service-rules-form.ts:347](../../apps/web/src/lib/service-rules-form.ts#L347) |
-| `service-rules-form.f41f7b2d` | 写死 | 全程提醒线 | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
-| `service-rules-form.fb43adfb` | 写死 | 公里 | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
-| `service-rules-form.1baf9869` | 写死 | 加急阶梯：请填 1 到 {…} 之间的整数 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.54b8991f` | 写死 | 加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.98702c23` | 写死 | 提前预订时长 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.b9fe5258` | 写死 | 免费等待：不能少于平台规定的 {…} 分钟 | 文字 | [service-rules-form.ts:386](../../apps/web/src/lib/service-rules-form.ts#L386) |
-| `service-rules-form.b3f973ba` | 写死 | 免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
-| `service-rules-form.bba81998` | 写死 | 请填 {…} 到 {…} 之间的数 | 文字 | [service-rules-form.ts:390](../../apps/web/src/lib/service-rules-form.ts#L390) |
-| `service-rules-form.96733c27` | 写死 | 最多 {…} 条 | 文字 | [service-rules-form.ts:392](../../apps/web/src/lib/service-rules-form.ts#L392) |
-| `service-rules-form.fd720179` | 写死 | 最多 {…} 个字 | 文字 | [service-rules-form.ts:394](../../apps/web/src/lib/service-rules-form.ts#L394) |
-| `service-rules-form.400556ea` | 写死 | 有重复的内容 | 文字 | [service-rules-form.ts:396](../../apps/web/src/lib/service-rules-form.ts#L396) |
-| `service-rules-form.b6b40d97` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [service-rules-form.ts:398](../../apps/web/src/lib/service-rules-form.ts#L398) |
+| `service-rules-form.73d13b84` | 写死 | 请填时间，例如 {example} | 文字 | [service-rules-form.ts:165](../../apps/web/src/lib/service-rules-form.ts#L165)、166 行 |
+| `service-rules-form.9520a269` | 写死 | 请填 00:00 到 23:59 之间的时间 | 文字 | [service-rules-form.ts:165](../../apps/web/src/lib/service-rules-form.ts#L165)、166 行 |
+| `service-rules-form.5f501170` | 写死 | 下单有效期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [service-rules-form.ts:225](../../apps/web/src/lib/service-rules-form.ts#L225) |
+| `service-rules-form.1a9db6c3` | 写死 | 下单有效期：结束日期不能早于开始日期 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
+| `service-rules-form.29878308` | 写死 | 开始和结束不能相同。全天都接单请勾「全天 24 小时」 | 文字 | [service-rules-form.ts:233](../../apps/web/src/lib/service-rules-form.ts#L233) |
+| `service-rules-form.ddd1a125` | 写死 | 服务时间 | 文字 | [service-rules-form.ts:233](../../apps/web/src/lib/service-rules-form.ts#L233) |
+| `service-rules-form.e0df5637` | 写死 | 提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数 | 文字 | [service-rules-form.ts:238](../../apps/web/src/lib/service-rules-form.ts#L238) |
+| `service-rules-form.8e94639a` | 写死 | 备注最多 {maxNoteLength} 个字 | 文字 | [service-rules-form.ts:241](../../apps/web/src/lib/service-rules-form.ts#L241) |
+| `service-rules-form.9fd4dca1` | 写死 | 每日加急库存：要停掉加急，请取消勾选「允许加急预订」 | 文字 | [service-rules-form.ts:248](../../apps/web/src/lib/service-rules-form.ts#L248) |
+| `service-rules-form.d1e5306c` | 写死 | 每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限 | 文字 | [service-rules-form.ts:251](../../apps/web/src/lib/service-rules-form.ts#L251) |
+| `service-rules-form.4ed1a621` | 写死 | 加急阶梯第 {…} 档 | 文字 | [service-rules-form.ts:256](../../apps/web/src/lib/service-rules-form.ts#L256) |
+| `service-rules-form.de5846d0` | 写死 | {label}：请填写小时数 | 文字 | [service-rules-form.ts:260](../../apps/web/src/lib/service-rules-form.ts#L260) |
+| `service-rules-form.41fe6320` | 写死 | {label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.421e92ff` | 写死 | {label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.bc2af467` | 写死 | {label}：请填 1 到 {limit} 之间的整数 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.79ef7271` | 写死 | 第 {…} 档和第 {…} 档的小时数相同 | 文字 | [service-rules-form.ts:262](../../apps/web/src/lib/service-rules-form.ts#L262) |
+| `service-rules-form.5e5c5cb3` | 写死 | {label}：请填写加收的金额，不加收请填 0 | 文字 | [service-rules-form.ts:268](../../apps/web/src/lib/service-rules-form.ts#L268) |
+| `service-rules-form.2ca8ce81` | 写死 | 开始和结束不能相同 | 文字 | [service-rules-form.ts:278](../../apps/web/src/lib/service-rules-form.ts#L278) |
+| `service-rules-form.876c71a6` | 写死 | 夜间时段 | 文字 | [service-rules-form.ts:278](../../apps/web/src/lib/service-rules-form.ts#L278) |
+| `service-rules-form.d596c608` | 写死 | 夜间加价的金额 | 文字 | [service-rules-form.ts:279](../../apps/web/src/lib/service-rules-form.ts#L279) |
+| `service-rules-form.107191bb` | 写死 | 免费等待：{…} | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.9175444d` | 写死 | 不能少于平台规定的 {minimum} 分钟 | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.c11416b8` | 写死 | 请填 {minimum} 到 1,440 之间的整数 | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.1bb97377` | 写死 | 附加服务「{…}」 | 文字 | [service-rules-form.ts:302](../../apps/web/src/lib/service-rules-form.ts#L302) |
+| `service-rules-form.8f4bdd3b` | 写死 | {label}：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:304](../../apps/web/src/lib/service-rules-form.ts#L304) |
+| `service-rules-form.ad13869b` | 写死 | 司机语言第 {…} 行：请选择语言 | 文字 | [service-rules-form.ts:317](../../apps/web/src/lib/service-rules-form.ts#L317) |
+| `service-rules-form.57b54599` | 写死 | 司机语言：{name}已经在第 {…} 行了 | 文字 | [service-rules-form.ts:318](../../apps/web/src/lib/service-rules-form.ts#L318) |
+| `service-rules-form.9bb7f569` | 写死 | 司机语言第 {…} 行：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:320](../../apps/web/src/lib/service-rules-form.ts#L320) |
+| `service-rules-form.d74c4bc1` | 写死 | 司机语言第 {…} 行 | 文字 | [service-rules-form.ts:321](../../apps/web/src/lib/service-rules-form.ts#L321) |
+| `service-rules-form.5ea260df` | 写死 | {label}：请填 0 到 {max} 之间的整数（分钟） | 文字 | [service-rules-form.ts:332](../../apps/web/src/lib/service-rules-form.ts#L332) |
+| `service-rules-form.0c6571a1` | 写死 | 经停点默认占用 | 文字 | [service-rules-form.ts:335](../../apps/web/src/lib/service-rules-form.ts#L335) |
+| `service-rules-form.3a0958bf` | 写死 | 整单缓冲 | 文字 | [service-rules-form.ts:336](../../apps/web/src/lib/service-rules-form.ts#L336) |
+| `service-rules-form.72e3bcb8` | 写死 | 最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空 | 文字 | [service-rules-form.ts:341](../../apps/web/src/lib/service-rules-form.ts#L341) |
+| `service-rules-form.dd6febf1` | 写死 | {label}：请填 {min} 到 {max} 之间的整数（{unit}） | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
+| `service-rules-form.2ccf8751` | 写死 | 分钟 | 文字 | [service-rules-form.ts:351](../../apps/web/src/lib/service-rules-form.ts#L351) |
+| `service-rules-form.eb469252` | 写死 | 预计用时提醒线 | 文字 | [service-rules-form.ts:351](../../apps/web/src/lib/service-rules-form.ts#L351) |
+| `service-rules-form.f41f7b2d` | 写死 | 全程提醒线 | 文字 | [service-rules-form.ts:352](../../apps/web/src/lib/service-rules-form.ts#L352) |
+| `service-rules-form.fb43adfb` | 写死 | 公里 | 文字 | [service-rules-form.ts:352](../../apps/web/src/lib/service-rules-form.ts#L352) |
+| `service-rules-form.1baf9869` | 写死 | 加急阶梯：请填 1 到 {…} 之间的整数 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.54b8991f` | 写死 | 加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.98702c23` | 写死 | 提前预订时长 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.b9fe5258` | 写死 | 免费等待：不能少于平台规定的 {…} 分钟 | 文字 | [service-rules-form.ts:390](../../apps/web/src/lib/service-rules-form.ts#L390) |
+| `service-rules-form.b3f973ba` | 写死 | 免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改 | 文字 | [service-rules-form.ts:392](../../apps/web/src/lib/service-rules-form.ts#L392) |
+| `service-rules-form.bba81998` | 写死 | 请填 {…} 到 {…} 之间的数 | 文字 | [service-rules-form.ts:394](../../apps/web/src/lib/service-rules-form.ts#L394) |
+| `service-rules-form.96733c27` | 写死 | 最多 {…} 条 | 文字 | [service-rules-form.ts:396](../../apps/web/src/lib/service-rules-form.ts#L396) |
+| `service-rules-form.fd720179` | 写死 | 最多 {…} 个字 | 文字 | [service-rules-form.ts:398](../../apps/web/src/lib/service-rules-form.ts#L398) |
+| `service-rules-form.400556ea` | 写死 | 有重复的内容 | 文字 | [service-rules-form.ts:400](../../apps/web/src/lib/service-rules-form.ts#L400) |
+| `service-rules-form.b6b40d97` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [service-rules-form.ts:402](../../apps/web/src/lib/service-rules-form.ts#L402) |
 
 ## Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）
 
@@ -1163,18 +1163,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `time-input.4a478b10` | 写死 | {rest} 分钟 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.831c767b` | 写死 | {hours} 小时 {rest} 分钟 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.e637ea0b` | 写死 | {hours} 小时 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.d31ec9ba` | 写死 | 全天 24 小时 | 文字 | [time-input.ts:47](../../apps/web/src/lib/time-input.ts#L47) |
-| `time-input.86017af9` | 写死 | 每天 {start}–{end}，共 {…} | 文字 | [time-input.ts:48](../../apps/web/src/lib/time-input.ts#L48) |
-| `time-input.33687955` | 写死 | 每天 {start}–次日 {end}，共 {…}{…} | 文字 | [time-input.ts:49](../../apps/web/src/lib/time-input.ts#L49) |
-| `time-input.78499a50` | 写死 | （跨午夜） | 文字 | [time-input.ts:49](../../apps/web/src/lib/time-input.ts#L49) |
-| `time-input.5925e5c1` | 写死 | = {days} 天 {rest} 小时 | 说明 | [time-input.ts:57](../../apps/web/src/lib/time-input.ts#L57) |
-| `time-input.8bc2dc5c` | 写死 | = {days} 天 | 说明 | [time-input.ts:57](../../apps/web/src/lib/time-input.ts#L57) |
-| `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:62](../../apps/web/src/lib/time-input.ts#L62) |
-| `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:63](../../apps/web/src/lib/time-input.ts#L63) |
-| `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:64](../../apps/web/src/lib/time-input.ts#L64) |
+| `time-input.4a478b10` | 写死 | {rest} 分钟 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.831c767b` | 写死 | {hours} 小时 {rest} 分钟 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.e637ea0b` | 写死 | {hours} 小时 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.d31ec9ba` | 写死 | 全天 24 小时 | 文字 | [time-input.ts:51](../../apps/web/src/lib/time-input.ts#L51) |
+| `time-input.86017af9` | 写死 | 每天 {start}–{end}，共 {…} | 文字 | [time-input.ts:52](../../apps/web/src/lib/time-input.ts#L52) |
+| `time-input.33687955` | 写死 | 每天 {start}–次日 {end}，共 {…}{…} | 文字 | [time-input.ts:53](../../apps/web/src/lib/time-input.ts#L53) |
+| `time-input.78499a50` | 写死 | （跨午夜） | 文字 | [time-input.ts:53](../../apps/web/src/lib/time-input.ts#L53) |
+| `time-input.5925e5c1` | 写死 | = {days} 天 {rest} 小时 | 文字 | [time-input.ts:61](../../apps/web/src/lib/time-input.ts#L61) |
+| `time-input.8bc2dc5c` | 写死 | = {days} 天 | 文字 | [time-input.ts:61](../../apps/web/src/lib/time-input.ts#L61) |
+| `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:66](../../apps/web/src/lib/time-input.ts#L66) |
+| `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:67](../../apps/web/src/lib/time-input.ts#L67) |
+| `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:68](../../apps/web/src/lib/time-input.ts#L68) |
 
 ## 配色切换（palette-texts.ts）
 

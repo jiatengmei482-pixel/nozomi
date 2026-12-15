@@ -2,7 +2,11 @@
  * 时刻、日期的输入整理和「读回来的话」（docs/design/02-components.md 第 27 节、tenant-products.md 5.3、5.4）。
  * 判断规则用 @nozomi/domain 的同一批函数；这里只管把用户敲的字整理成标准写法、把规则换成人话。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { MINUTES_PER_DAY, type UrgentTier, checkBookingWindow, isLocalDate, parseTimeOfDay } from "@nozomi/domain";
+
+/** 供应商后台选 English 时的文案（M13-10）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 const halfWidth = (text: string): string => text.replace(/[０-９：．／－]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0xfee0));
 
@@ -29,7 +33,7 @@ export function tidyDate(text: string): string | null {
 function durationText(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  return rest === 0 ? `${hours} 小时` : hours === 0 ? `${rest} 分钟` : `${hours} 小时 ${rest} 分钟`;
+  return rest === 0 ? tx(`${hours} 小时`, `${hours} h`) : hours === 0 ? tx(`${rest} 分钟`, `${rest} min`) : tx(`${hours} 小时 ${rest} 分钟`, `${hours} h ${rest} min`);
 }
 
 /** 结束早于（或等于零点）开始 = 跨到第二天。 */
@@ -44,9 +48,9 @@ export function windowReadback(start: string, end: string): string | null {
   const from = parseTimeOfDay(start);
   const to = parseTimeOfDay(end, { allowEndOfDay: true });
   if (from === null || to === null || from === to) return null;
-  if (from === 0 && to === MINUTES_PER_DAY) return "全天 24 小时";
-  if (to > from) return `每天 ${start}–${end}，共 ${durationText(to - from)}`;
-  return `每天 ${start}–次日 ${end}，共 ${durationText(MINUTES_PER_DAY - from + to)}${to === 0 ? "" : "（跨午夜）"}`;
+  if (from === 0 && to === MINUTES_PER_DAY) return tx("全天 24 小时", "24 hours");
+  if (to > from) return tx(`每天 ${start}–${end}，共 ${durationText(to - from)}`, `Daily ${start}–${end}, ${durationText(to - from)} in all`);
+  return tx(`每天 ${start}–次日 ${end}，共 ${durationText(MINUTES_PER_DAY - from + to)}${to === 0 ? "" : "（跨午夜）"}`, `Daily ${start}–${end} next day, ${durationText(MINUTES_PER_DAY - from + to)} in all${to === 0 ? "" : " (crosses midnight)"}`);
 }
 
 /** 提前预订时长的换算：不小于 24 小时才写。 */
@@ -54,14 +58,14 @@ export function leadTimeReadback(hours: number): string | null {
   if (!Number.isInteger(hours) || hours < 24) return null;
   const days = Math.floor(hours / 24);
   const rest = hours % 24;
-  return rest === 0 ? `= ${days} 天` : `= ${days} 天 ${rest} 小时`;
+  return rest === 0 ? tx(`= ${days} 天`, `= ${days} days`) : tx(`= ${days} 天 ${rest} 小时`, `= ${days} days ${rest} h`);
 }
 
 /** 日期范围读回来的话。 */
 export function dateRangeReadback(from: string | null, to: string | null): string | null {
-  if (from !== null && to !== null) return `${from} 至 ${to}`;
-  if (from !== null) return `从 ${from} 起`;
-  return to !== null ? `到 ${to} 为止` : null;
+  if (from !== null && to !== null) return tx(`${from} 至 ${to}`, `${from} to ${to}`);
+  if (from !== null) return tx(`从 ${from} 起`, `From ${from}`);
+  return to !== null ? tx(`到 ${to} 为止`, `Until ${to}`) : null;
 }
 
 export interface UrgentSegment {

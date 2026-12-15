@@ -1,6 +1,6 @@
 # 供应商后台（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3290 条：写死 3290 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3292 条：写死 3292 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](tenant.md) · 第 2 份
 
@@ -10,7 +10,7 @@
 - [多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）](#多个页面共用商品服务规则里的取消规则platformpolicylinestsx)（5 条）
 - [多个页面共用：商品的步骤导航和当前步骤（ProductSteps.tsx）](#多个页面共用商品的步骤导航和当前步骤productstepstsx)（20 条）
 - [多个页面共用：上架检查（PublishStep.tsx）](#多个页面共用上架检查publishsteptsx)（75 条）
-- [多个页面共用：② 服务规则（ServiceRulesStep.tsx）](#多个页面共用②-服务规则servicerulessteptsx)（173 条）
+- [多个页面共用：② 服务规则（ServiceRulesStep.tsx）](#多个页面共用②-服务规则servicerulessteptsx)（175 条）
 - [多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）](#多个页面共用商品配置各步骤内容还没到手时显示什么steploadstatetsx)（7 条）
 - [多个页面共用：一步的外壳（StepShell.tsx）](#多个页面共用一步的外壳stepshelltsx)（41 条）
 - [多个页面共用：导入价格 / 导入库存（ImportPage.tsx）](#多个页面共用导入价格--导入库存importpagetsx)（130 条）
@@ -216,179 +216,181 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ServiceRulesStep.b5bf86c3` | 写死 | 按次 | 名称 | [ServiceRulesStep.tsx:30](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L30) |
-| `ServiceRulesStep.ce66f14a` | 写死 | 用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。 | 说明 | [ServiceRulesStep.tsx:30](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L30) |
-| `ServiceRulesStep.712c5279` | 写死 | 按用车时间和夜间时段重叠的小时数加收。包车一般用这种。 | 说明 | [ServiceRulesStep.tsx:31](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L31) |
-| `ServiceRulesStep.eeb3cd7c` | 写死 | 按小时 | 名称 | [ServiceRulesStep.tsx:31](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L31) |
-| `ServiceRulesStep.5a274e6b` | 写死 |  / 个 | 文字 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
-| `ServiceRulesStep.5c64e323` | 写死 |  / 小时 | 文字 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
-| `ServiceRulesStep.fd070ba6` | 写死 |  / 人 | 文字 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
-| `ServiceRulesStep.23ccc731` | 写死 | 包车按行程计价 | 标题 | [ServiceRulesStep.tsx:80](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L80) |
-| `ServiceRulesStep.1c1ae6d2` | 写死 | 客人填了经停点时，平台按「行驶时间 + 各经停停留 + 经停数 × 每站默认占用 + 整单缓冲」算预计用时，自动选够用的套餐。预计用时只用来选套餐，不直接算钱。 | 正文 | [ServiceRulesStep.tsx:82](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L82) |
-| `ServiceRulesStep.7cdd44da` | 写死 | 经停点默认占用 | 表单标签 | [ServiceRulesStep.tsx:86](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L86) |
-| `ServiceRulesStep.1e8f7ddb` | 写死 | 建议 {stopOccupancyMinutes} | 文字 | [ServiceRulesStep.tsx:88](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L88) |
-| `ServiceRulesStep.6a8fad47` | 写死 | 经停点默认占用（分钟） | 文字 | [ServiceRulesStep.tsx:88](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L88) |
-| `ServiceRulesStep.b9bbdde3` | 写死 | 分钟 | 正文 | [ServiceRulesStep.tsx:89](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L89)、101、126、635 行 |
-| `ServiceRulesStep.9cee619c` | 写死 | 每个经停点额外算的时间（停车、步行、上下车），和客人填的停留分开算。0 到 {maxStopOccupancyMinutes} 分钟，空着 = 0（不加）。 | 正文 | [ServiceRulesStep.tsx:92](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L92) |
-| `ServiceRulesStep.c0acf465` | 写死 | 建议 {stopOccupancyMinutes} 分钟 | 正文 | [ServiceRulesStep.tsx:93](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L93) |
-| `ServiceRulesStep.8522adb1` | 写死 | 整单缓冲 | 表单标签 | [ServiceRulesStep.tsx:98](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L98) |
-| `ServiceRulesStep.2ed07703` | 写死 | 建议 {bufferMinutes} | 文字 | [ServiceRulesStep.tsx:100](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L100) |
-| `ServiceRulesStep.800ee02f` | 写死 | 整单缓冲（分钟） | 文字 | [ServiceRulesStep.tsx:100](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L100) |
-| `ServiceRulesStep.5d422754` | 写死 | 整单额外加的时间，给路上耽搁留余量。0 到 {maxBufferMinutes} 分钟，填 0 = 关闭。 | 正文 | [ServiceRulesStep.tsx:104](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L104) |
-| `ServiceRulesStep.ecd4b3b0` | 写死 | 建议 {bufferMinutes} 分钟，填 0 关闭 | 正文 | [ServiceRulesStep.tsx:105](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L105) |
-| `ServiceRulesStep.a0deeb95` | 写死 | 最低套餐（选填） | 表单标签 | [ServiceRulesStep.tsx:110](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L110) |
-| `ServiceRulesStep.69340154` | 写死 | 最低套餐（小时） | 文字 | [ServiceRulesStep.tsx:112](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L112) |
-| `ServiceRulesStep.cb78c51b` | 写死 | 不限 | 文字 | [ServiceRulesStep.tsx:112](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L112)、357、445 行 |
-| `ServiceRulesStep.23dafa03` | 写死 | 小时 | 正文 | [ServiceRulesStep.tsx:113](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L113)、406 行 |
-| `ServiceRulesStep.ad469f10` | 写死 | 这个商品最短卖几小时，空着 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 正文 | [ServiceRulesStep.tsx:116](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L116) |
-| `ServiceRulesStep.e913cf59` | 写死 | 这个商品最短卖几小时，留空 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 正文 | [ServiceRulesStep.tsx:116](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L116) |
-| `ServiceRulesStep.fb95190e` | 写死 | 可设为 {minPackageHours} 小时 | 正文 | [ServiceRulesStep.tsx:117](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L117) |
-| `ServiceRulesStep.96a64d59` | 写死 | 最低套餐 {min\_package\_hours} 小时比这个商品所有启用的套餐都长（最长 {longest\_package\_hours} 小时），这个商品将报不出价。 | 正文 | [ServiceRulesStep.tsx:118](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L118) |
-| `ServiceRulesStep.47edbc44` | 写死 | 超限提醒：预计用时 | 表单标签 | [ServiceRulesStep.tsx:123](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L123) |
-| `ServiceRulesStep.6e6f5669` | 写死 | 超限提醒：预计用时（分钟） | 文字 | [ServiceRulesStep.tsx:125](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L125) |
-| `ServiceRulesStep.cfdd7e72` | 写死 | 预计用时超过它时，在客人的行程时间表下方提醒缩减行程，客人仍可下单。{minWarnMinutes} 到 {maxWarnMinutes} 分钟，默认 {warnMinutes}（12 小时）。 | 正文 | [ServiceRulesStep.tsx:129](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L129) |
-| `ServiceRulesStep.1685a7a8` | 写死 | 超限提醒：全程 | 表单标签 | [ServiceRulesStep.tsx:134](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L134) |
-| `ServiceRulesStep.513bcae6` | 写死 | 超限提醒：全程（公里） | 文字 | [ServiceRulesStep.tsx:136](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L136) |
-| `ServiceRulesStep.54958d21` | 写死 | 公里 | 正文 | [ServiceRulesStep.tsx:137](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L137) |
-| `ServiceRulesStep.5bd74f7d` | 写死 | 全程超过它时提醒（会产生较多超公里费），客人仍可下单。{minWarnKm} 到 {maxWarnKm} 公里，默认 {warnKm}。 | 正文 | [ServiceRulesStep.tsx:140](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L140) |
-| `ServiceRulesStep.03db8be0` | 写死 | 下车点行程加价 | 表单标签 | [ServiceRulesStep.tsx:143](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L143) |
-| `ServiceRulesStep.f256f234` | 写死 | 收下车点行程加价 | 正文 | [ServiceRulesStep.tsx:146](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L146) |
-| `ServiceRulesStep.4d5dbdc0` | 写死 | 没有市外经停时，下车点所在行程区域收一次行程加价。默认开。 | 正文 | [ServiceRulesStep.tsx:149](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L149) |
-| `ServiceRulesStep.e4abfb7d` | 写死 | ② 服务规则 | 标题 | [ServiceRulesStep.tsx:211](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L211)、287 行 |
-| `ServiceRulesStep.12f57427` | 写死 | {minutes} 分钟 | 文字 | [ServiceRulesStep.tsx:228](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L228) |
-| `ServiceRulesStep.e88f4bb1` | 写死 | 不限时 | 文字 | [ServiceRulesStep.tsx:228](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L228)、641 行 |
-| `ServiceRulesStep.39418d25` | 写死 | 「{…}」平台已停用或不再适用，请取消勾选。 | 文字 | [ServiceRulesStep.tsx:251](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L251) |
-| `ServiceRulesStep.17b097d2` | 写死 | 不能少于平台规定的 {…} 分钟 | 文字 | [ServiceRulesStep.tsx:253](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L253) |
-| `ServiceRulesStep.f38fa50f` | 写死 | 全天 24 小时 | 文字 | [ServiceRulesStep.tsx:266](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L266)、389 行 |
-| `ServiceRulesStep.1439af1e` | 写死 | 上车点 | 文字 | [ServiceRulesStep.tsx:275](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L275) |
-| `ServiceRulesStep.39ac9195` | 写死 | 送机 | 文字 | [ServiceRulesStep.tsx:275](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L275) |
-| `ServiceRulesStep.432dbbd0` | 写死 | 送站 | 文字 | [ServiceRulesStep.tsx:275](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L275) |
-| `ServiceRulesStep.7a21dd3d` | 写死 | 接站 | 文字 | [ServiceRulesStep.tsx:275](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L275) |
-| `ServiceRulesStep.e74551f3` | 写死 | 接机 | 文字 | [ServiceRulesStep.tsx:275](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L275) |
-| `ServiceRulesStep.af4d6ca6` | 写死 | 平台规定最少 {minimum} 分钟 | 文字 | [ServiceRulesStep.tsx:278](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L278) |
-| `ServiceRulesStep.1700095b` | 写死 | 从航班实际落地起算。 | 文字 | [ServiceRulesStep.tsx:279](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L279) |
-| `ServiceRulesStep.339bebd1` | 写死 | 从约定的上车时间起算。 | 文字 | [ServiceRulesStep.tsx:279](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L279) |
-| `ServiceRulesStep.925affa0` | 写死 | 从列车计划到达时间起算。 | 文字 | [ServiceRulesStep.tsx:279](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L279) |
-| `ServiceRulesStep.e32ceda2` | 写死 | 保存并下一步 | 名称 | [ServiceRulesStep.tsx:288](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L288) |
-| `ServiceRulesStep.01f72f1f` | 写死 | 这一页的时间都按 | 正文 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
-| `ServiceRulesStep.b457721f` | 写死 | {…}当地时间 | 正文 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
-| `ServiceRulesStep.8ba4094b` | 写死 | 填写和计算 | 正文 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.a305c44b` | 写死 | {…}{…}。金额都是结算价，币种 | 正文 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.f1df7f6f` | 写死 | 显示和计算 | 正文 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.c61696b7` | 写死 | 上架前要填这一项。 | 正文 | [ServiceRulesStep.tsx:303](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L303) |
-| `ServiceRulesStep.97aac394` | 写死 | 从 | 正文 | [ServiceRulesStep.tsx:332](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L332)、364 行 |
-| `ServiceRulesStep.8f3146d7` | 写死 | {name}从 | 名称 | [ServiceRulesStep.tsx:333](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L333) |
-| `ServiceRulesStep.5e32bdd7` | 写死 | 到 | 正文 | [ServiceRulesStep.tsx:336](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L336)、368 行 |
-| `ServiceRulesStep.e98cfc57` | 写死 | 次日 | 正文 | [ServiceRulesStep.tsx:338](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L338) |
-| `ServiceRulesStep.d7cf0fb0` | 写死 | {name}到 | 名称 | [ServiceRulesStep.tsx:339](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L339) |
-| `ServiceRulesStep.84c54d2f` | 写死 | 预订规则 | 标题 | [ServiceRulesStep.tsx:349](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L349) |
-| `ServiceRulesStep.8c83eedd` | 写死 | 下单有效期 | 表单标签 | [ServiceRulesStep.tsx:352](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L352) |
-| `ServiceRulesStep.76d2667c` | 写死 | 指定日期 | 正文 | [ServiceRulesStep.tsx:357](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L357) |
-| `ServiceRulesStep.0f5cede4` | 写死 | 下单有效期从 | 名称 | [ServiceRulesStep.tsx:365](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L365) |
-| `ServiceRulesStep.ba6d1455` | 写死 | 年-月-日 | 输入框占位 | [ServiceRulesStep.tsx:365](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L365)、369 行 |
-| `ServiceRulesStep.0aa51bb0` | 写死 | 下单有效期到 | 名称 | [ServiceRulesStep.tsx:369](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L369) |
-| `ServiceRulesStep.1c0e0f62` | 写死 | 下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。 | 正文 | [ServiceRulesStep.tsx:374](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L374) |
-| `ServiceRulesStep.6e31addb` | 写死 | 日期写成 2026-01-31 这样；两格都留空 = 不限。 | 正文 | [ServiceRulesStep.tsx:376](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L376) |
-| `ServiceRulesStep.7b871514` | 写死 | 在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。 | 正文 | [ServiceRulesStep.tsx:378](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L378) |
-| `ServiceRulesStep.74c556b5` | 写死 | 服务时间 | 表单标签 | [ServiceRulesStep.tsx:384](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L384)、386 行 |
-| `ServiceRulesStep.02715b1d` | 写死 | 每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。 | 正文 | [ServiceRulesStep.tsx:396](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L396) |
-| `ServiceRulesStep.e1eca463` | 写死 | 提前预订时长 | 表单标签 | [ServiceRulesStep.tsx:402](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L402) |
-| `ServiceRulesStep.3b7f12e0` | 写死 | 提前预订时长（小时） | 名称 | [ServiceRulesStep.tsx:405](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L405) |
-| `ServiceRulesStep.5294faa9` | 写死 | {…}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。 | 正文 | [ServiceRulesStep.tsx:411](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L411) |
-| `ServiceRulesStep.a3e14d6e` | 写死 | 至少提前多久下单。例如 24： | 正文 | [ServiceRulesStep.tsx:411](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L411) |
-| `ServiceRulesStep.f91974b8` | 写死 | 至少提前多久下单。例如填 24： | 正文 | [ServiceRulesStep.tsx:411](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L411) |
-| `ServiceRulesStep.84d7ffdc` | 写死 | 备注（选填） | 表单标签 | [ServiceRulesStep.tsx:417](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L417) |
-| `ServiceRulesStep.13d2dd49` | 写死 | 预订规则的补充说明，是供应商给自己人写的备忘。 | 正文 | [ServiceRulesStep.tsx:420](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L420) |
-| `ServiceRulesStep.da736412` | 写死 | 预订规则的补充说明，给自己人看的备忘。 | 正文 | [ServiceRulesStep.tsx:420](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L420) |
-| `ServiceRulesStep.a77d9630` | 写死 | 加急预订 | 标题 | [ServiceRulesStep.tsx:428](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L428) |
-| `ServiceRulesStep.a7c3f2dd` | 写死 | 允许加急预订 | 正文 | [ServiceRulesStep.tsx:432](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L432) |
-| `ServiceRulesStep.a4c7d00d` | 写死 | 提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。 | 正文 | [ServiceRulesStep.tsx:434](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L434) |
-| `ServiceRulesStep.0e05c49f` | 写死 | 提前预订时长是 0，客人随时可以订，用不到加急预订。 | 正文 | [ServiceRulesStep.tsx:435](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L435) |
-| `ServiceRulesStep.9f89c152` | 写死 | 保存后，这里填的内容会清除。 | 正文 | [ServiceRulesStep.tsx:436](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L436)、542 行 |
-| `ServiceRulesStep.347a6818` | 写死 | 每日加急库存 | 表单标签 | [ServiceRulesStep.tsx:443](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L443)、445 行 |
-| `ServiceRulesStep.0cc9a50b` | 写死 | 单 / 天 | 正文 | [ServiceRulesStep.tsx:446](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L446) |
-| `ServiceRulesStep.95a3a039` | 写死 | 空着 = 不限。 | 正文 | [ServiceRulesStep.tsx:449](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L449) |
-| `ServiceRulesStep.a3b78613` | 写死 | 留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。 | 正文 | [ServiceRulesStep.tsx:449](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L449) |
-| `ServiceRulesStep.927b857b` | 写死 | 加急阶梯 | 表单标签 | [ServiceRulesStep.tsx:454](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L454) |
-| `ServiceRulesStep.ab924b58` | 写死 | 提前不足（小时） | 正文 | [ServiceRulesStep.tsx:461](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L461) |
-| `ServiceRulesStep.a0a54d91` | 写死 | 第 {…} 档：提前不足多少小时 | 名称 | [ServiceRulesStep.tsx:462](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L462) |
-| `ServiceRulesStep.6b561e7e` | 写死 | 加收（{currency}） | 正文 | [ServiceRulesStep.tsx:465](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L465) |
-| `ServiceRulesStep.f4668fb5` | 写死 | 第 {…} 档：加收的金额 | 名称 | [ServiceRulesStep.tsx:466](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L466) |
-| `ServiceRulesStep.79683841` | 写死 | 删除第 {…} 档 | 名称 | [ServiceRulesStep.tsx:468](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L468) |
-| `ServiceRulesStep.df4984ed` | 写死 | 加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。 | 正文 | [ServiceRulesStep.tsx:475](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L475) |
-| `ServiceRulesStep.0d6105f0` | 写死 | 去修改提前预订时长 | 链接 | [ServiceRulesStep.tsx:487](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L487) |
-| `ServiceRulesStep.59be3aa7` | 写死 | 添加一档 | 按钮 | [ServiceRulesStep.tsx:495](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L495) |
-| `ServiceRulesStep.4415e6b0` | 写死 | 先填上面的提前预订时长，这里会算出每一段怎么收。 | 正文 | [ServiceRulesStep.tsx:500](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L500) |
-| `ServiceRulesStep.01a65be3` | 写死 | 提前预订时长是 {lead} 小时。 | 正文 | [ServiceRulesStep.tsx:504](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L504) |
-| `ServiceRulesStep.de8dee79` | 写死 | 提前不足 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:507](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L507) |
-| `ServiceRulesStep.eb5eca24` | 写死 | 提前 {from} 到 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:507](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L507) |
-| `ServiceRulesStep.954086ef` | 写死 | {range}：加收 {…} | 正文 | [ServiceRulesStep.tsx:509](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L509) |
-| `ServiceRulesStep.c29916c1` | 写死 | 不接 | 正文 | [ServiceRulesStep.tsx:515](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L515) |
-| `ServiceRulesStep.1005a17b` | 写死 | （不在任何一档里）。 | 正文 | [ServiceRulesStep.tsx:516](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L516) |
-| `ServiceRulesStep.1217568a` | 写死 | （不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」 | 正文 | [ServiceRulesStep.tsx:516](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L516) |
-| `ServiceRulesStep.2860e78e` | 写死 | 夜间加价 | 标题 | [ServiceRulesStep.tsx:535](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L535) |
-| `ServiceRulesStep.64deb9fd` | 写死 | 收夜间加价 | 正文 | [ServiceRulesStep.tsx:539](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L539) |
-| `ServiceRulesStep.81e710da` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。 | 正文 | [ServiceRulesStep.tsx:541](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L541) |
-| `ServiceRulesStep.a535071b` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。 | 正文 | [ServiceRulesStep.tsx:541](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L541) |
-| `ServiceRulesStep.d18e3aad` | 写死 | 夜间时段 | 表单标签 | [ServiceRulesStep.tsx:549](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L549)、551 行 |
-| `ServiceRulesStep.472ea585` | 写死 | 计费方式 | 表单标签 | [ServiceRulesStep.tsx:560](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L560) |
-| `ServiceRulesStep.8cd9f219` | 写死 | 金额 | 表单标签 | [ServiceRulesStep.tsx:577](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L577) |
-| `ServiceRulesStep.79d8c338` | 写死 | {currency} / 小时 | 文字 | [ServiceRulesStep.tsx:579](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L579) |
-| `ServiceRulesStep.916d7474` | 写死 | 夜间加价的金额 | 文字 | [ServiceRulesStep.tsx:579](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L579) |
-| `ServiceRulesStep.e5bb8ed4` | 写死 | 免费等待 | 标题 | [ServiceRulesStep.tsx:590](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L590) |
-| `ServiceRulesStep.5f03d5d7` | 写死 | {fixedWait} 分钟 | 正文 | [ServiceRulesStep.tsx:596](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L596) |
-| `ServiceRulesStep.61f87eca` | 写死 | 平台统一 · 不能修改 | 正文 | [ServiceRulesStep.tsx:597](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L597)、676、802 行 |
-| `ServiceRulesStep.96533967` | 写死 | 所有供应商相同 | 正文 | [ServiceRulesStep.tsx:599](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L599) |
-| `ServiceRulesStep.99e30109` | 写死 | 这里不用设置 | 正文 | [ServiceRulesStep.tsx:599](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L599) |
-| `ServiceRulesStep.b96ffeb1` | 写死 | 包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。 | 正文 | [ServiceRulesStep.tsx:599](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L599) |
-| `ServiceRulesStep.443724a5` | 写死 | 供应商下次保存这一步时会改成 0。 | 正文 | [ServiceRulesStep.tsx:600](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L600) |
-| `ServiceRulesStep.a5c4e8fc` | 写死 | 保存这一步时会改成 0。 | 正文 | [ServiceRulesStep.tsx:600](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L600) |
-| `ServiceRulesStep.d5202458` | 写死 | 以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…} | 正文 | [ServiceRulesStep.tsx:600](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L600) |
-| `ServiceRulesStep.1fe04c9c` | 写死 | 平台规定了最少要等多久，你可以设得更长，不能更短。 | 正文 | [ServiceRulesStep.tsx:604](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L604) |
-| `ServiceRulesStep.303d9d12` | 写死 | 司机到了以后免费等客人多久。{…} | 正文 | [ServiceRulesStep.tsx:604](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L604) |
-| `ServiceRulesStep.7b50c46a` | 写死 | 平台规定了最少要等多久，供应商可以设得更长，不能更短。 | 正文 | [ServiceRulesStep.tsx:604](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L604) |
-| `ServiceRulesStep.2e0d85dc` | 写死 | 下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。 | 正文 | [ServiceRulesStep.tsx:605](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L605) |
-| `ServiceRulesStep.c11bc265` | 写死 | {…}：等若干分钟 | 读屏说明 | [ServiceRulesStep.tsx:630](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L630) |
-| `ServiceRulesStep.2fb06f7b` | 写死 | {…}免费等待的分钟数 | 名称 | [ServiceRulesStep.tsx:633](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L633) |
-| `ServiceRulesStep.782b1428` | 写死 | 等 | 正文 | [ServiceRulesStep.tsx:633](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L633) |
-| `ServiceRulesStep.92721587` | 写死 | 一直等到客人出现，不收等待费。 | 正文 | [ServiceRulesStep.tsx:641](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L641) |
-| `ServiceRulesStep.c67b59ab` | 写死 | 取消规则 | 标题 | [ServiceRulesStep.tsx:675](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L675) |
-| `ServiceRulesStep.a16099c8` | 写死 | 所有供应商相同，这里不用设置。 | 正文 | [ServiceRulesStep.tsx:678](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L678) |
-| `ServiceRulesStep.b2d2b9ed` | 写死 | 客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定，{…} | 正文 | [ServiceRulesStep.tsx:678](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L678) |
-| `ServiceRulesStep.e41a8a35` | 写死 | 所有供应商相同。 | 正文 | [ServiceRulesStep.tsx:678](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L678) |
-| `ServiceRulesStep.68cf5665` | 写死 | 附加服务 | 标题 | [ServiceRulesStep.tsx:685](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L685) |
-| `ServiceRulesStep.2c1b1a53` | 写死 | 客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。 | 正文 | [ServiceRulesStep.tsx:687](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L687) |
-| `ServiceRulesStep.c8a7c30b` | 写死 | 客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。 | 正文 | [ServiceRulesStep.tsx:687](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L687) |
-| `ServiceRulesStep.79052a95` | 写死 | 正在加载附加服务… | 正文 | [ServiceRulesStep.tsx:690](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L690) |
-| `ServiceRulesStep.fb757e0d` | 写死 | 附加服务没有加载出来。 | 正文 | [ServiceRulesStep.tsx:694](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L694) |
-| `ServiceRulesStep.072ed2fd` | 写死 | 重试 | 按钮 | [ServiceRulesStep.tsx:696](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L696) |
-| `ServiceRulesStep.f6951474` | 写死 | 平台还没有适用于{…}的附加服务。 | 正文 | [ServiceRulesStep.tsx:700](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L700) |
-| `ServiceRulesStep.5d7b86e7` | 写死 | 平台已停用 | 文字 | [ServiceRulesStep.tsx:707](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L707) |
-| `ServiceRulesStep.7efa3fba` | 写死 | 不再适用 | 文字 | [ServiceRulesStep.tsx:707](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L707) |
-| `ServiceRulesStep.1f19d990` | 写死 | 单价 | 正文 | [ServiceRulesStep.tsx:724](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L724) |
-| `ServiceRulesStep.88c52105` | 写死 | {name}的单价 | 文字 | [ServiceRulesStep.tsx:725](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L725) |
-| `ServiceRulesStep.c375a825` | 写死 | 免费提供 | 正文 | [ServiceRulesStep.tsx:726](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L726) |
-| `ServiceRulesStep.1bf5abfa` | 写死 | 客人加选的第一个不收钱，从第二个起按单价收。 | 正文 | [ServiceRulesStep.tsx:734](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L734) |
-| `ServiceRulesStep.f723c822` | 写死 | 第一个免费 | 正文 | [ServiceRulesStep.tsx:734](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L734) |
-| `ServiceRulesStep.b052b814` | 写死 | 上架前请取消勾选。 | 正文 | [ServiceRulesStep.tsx:740](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L740) |
-| `ServiceRulesStep.e5b7340f` | 写死 | 包车的超时费、超公里费在「价格规则」里设置。{CHARTER\_SUPPLIER\_PRICE\_NOTE} | 正文 | [ServiceRulesStep.tsx:748](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L748) |
-| `ServiceRulesStep.89bd26f9` | 写死 | 司机语言 | 表单标签 | [ServiceRulesStep.tsx:751](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L751) |
-| `ServiceRulesStep.b1b08b17` | 写死 | 客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。 | 正文 | [ServiceRulesStep.tsx:752](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L752) |
-| `ServiceRulesStep.c8a560fb` | 写死 | 客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。 | 正文 | [ServiceRulesStep.tsx:752](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L752) |
-| `ServiceRulesStep.0838d32c` | 写死 | 语言 | 正文 | [ServiceRulesStep.tsx:759](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L759)、764 行 |
-| `ServiceRulesStep.366df042` | 写死 | 第 {…} 行：语言 | 读屏说明 | [ServiceRulesStep.tsx:765](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L765) |
-| `ServiceRulesStep.d634f1ac` | 写死 | 请选择 | 选项 | [ServiceRulesStep.tsx:766](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L766) |
-| `ServiceRulesStep.f8f9b0d6` | 写死 | 单价（{currency}） | 正文 | [ServiceRulesStep.tsx:776](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L776) |
-| `ServiceRulesStep.93fcf88d` | 写死 | 第 {…} 行：单价 | 名称 | [ServiceRulesStep.tsx:777](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L777) |
-| `ServiceRulesStep.5aa681fa` | 写死 | 删除第 {…} 行语言 | 名称 | [ServiceRulesStep.tsx:779](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L779) |
-| `ServiceRulesStep.dc4d8654` | 写死 | 添加语言 | 按钮 | [ServiceRulesStep.tsx:789](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L789) |
-| `ServiceRulesStep.5b1a5fd2` | 写死 | 都加上了 | 正文 | [ServiceRulesStep.tsx:790](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L790) |
-| `ServiceRulesStep.34c8c412` | 写死 | 服务后加收的费用 | 标题 | [ServiceRulesStep.tsx:801](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L801) |
-| `ServiceRulesStep.28e4b5df` | 写死 | 平台的订单不收现金。 | 正文 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
-| `ServiceRulesStep.adae9f27` | 写死 | {…} 24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。 | 正文 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
-| `ServiceRulesStep.af0f5e86` | 写死 | 供应商 | 正文 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
-| `ServiceRulesStep.bcd1e61c` | 写死 | 超时、超公里等服务后才知道的费用，由{…}在服务结束后 | 正文 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
-| `ServiceRulesStep.e38087aa` | 写死 | 你们 | 正文 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
+| `ServiceRulesStep.b5bf86c3` | 写死 | 按次 | 名称 | [ServiceRulesStep.tsx:32](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L32) |
+| `ServiceRulesStep.ce66f14a` | 写死 | 用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。 | 说明 | [ServiceRulesStep.tsx:32](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L32) |
+| `ServiceRulesStep.712c5279` | 写死 | 按用车时间和夜间时段重叠的小时数加收。包车一般用这种。 | 说明 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
+| `ServiceRulesStep.eeb3cd7c` | 写死 | 按小时 | 名称 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
+| `ServiceRulesStep.5a274e6b` | 写死 |  / 个 | 文字 | [ServiceRulesStep.tsx:41](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L41) |
+| `ServiceRulesStep.5c64e323` | 写死 |  / 小时 | 文字 | [ServiceRulesStep.tsx:41](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L41) |
+| `ServiceRulesStep.fd070ba6` | 写死 |  / 人 | 文字 | [ServiceRulesStep.tsx:41](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L41) |
+| `ServiceRulesStep.23ccc731` | 写死 | 包车按行程计价 | 文字 | [ServiceRulesStep.tsx:91](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L91) |
+| `ServiceRulesStep.1c1ae6d2` | 写死 | 客人填了经停点时，平台按「行驶时间 + 各经停停留 + 经停数 × 每站默认占用 + 整单缓冲」算预计用时，自动选够用的套餐。预计用时只用来选套餐，不直接算钱。 | 文字 | [ServiceRulesStep.tsx:94](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L94) |
+| `ServiceRulesStep.7cdd44da` | 写死 | 经停点默认占用 | 文字 | [ServiceRulesStep.tsx:97](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L97) |
+| `ServiceRulesStep.1e8f7ddb` | 写死 | 建议 {stopOccupancyMinutes} | 文字 | [ServiceRulesStep.tsx:100](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L100) |
+| `ServiceRulesStep.6a8fad47` | 写死 | 经停点默认占用（分钟） | 文字 | [ServiceRulesStep.tsx:100](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L100) |
+| `ServiceRulesStep.b9bbdde3` | 写死 | 分钟 | 文字 | [ServiceRulesStep.tsx:101](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L101)、113、138、657 行 |
+| `ServiceRulesStep.9cee619c` | 写死 | 每个经停点额外算的时间（停车、步行、上下车），和客人填的停留分开算。0 到 {maxStopOccupancyMinutes} 分钟，空着 = 0（不加）。 | 文字 | [ServiceRulesStep.tsx:104](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L104) |
+| `ServiceRulesStep.c0acf465` | 写死 | 建议 {stopOccupancyMinutes} 分钟 | 文字 | [ServiceRulesStep.tsx:105](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L105) |
+| `ServiceRulesStep.8522adb1` | 写死 | 整单缓冲 | 文字 | [ServiceRulesStep.tsx:109](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L109) |
+| `ServiceRulesStep.2ed07703` | 写死 | 建议 {bufferMinutes} | 文字 | [ServiceRulesStep.tsx:112](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L112) |
+| `ServiceRulesStep.800ee02f` | 写死 | 整单缓冲（分钟） | 文字 | [ServiceRulesStep.tsx:112](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L112) |
+| `ServiceRulesStep.5d422754` | 写死 | 整单额外加的时间，给路上耽搁留余量。0 到 {maxBufferMinutes} 分钟，填 0 = 关闭。 | 文字 | [ServiceRulesStep.tsx:116](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L116) |
+| `ServiceRulesStep.ecd4b3b0` | 写死 | 建议 {bufferMinutes} 分钟，填 0 关闭 | 文字 | [ServiceRulesStep.tsx:117](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L117) |
+| `ServiceRulesStep.a0deeb95` | 写死 | 最低套餐（选填） | 文字 | [ServiceRulesStep.tsx:121](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L121) |
+| `ServiceRulesStep.69340154` | 写死 | 最低套餐（小时） | 文字 | [ServiceRulesStep.tsx:124](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L124) |
+| `ServiceRulesStep.cb78c51b` | 写死 | 不限 | 文字 | [ServiceRulesStep.tsx:124](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L124)、380、468 行 |
+| `ServiceRulesStep.23dafa03` | 写死 | 小时 | 文字 | [ServiceRulesStep.tsx:125](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L125)、429 行 |
+| `ServiceRulesStep.ad469f10` | 写死 | 这个商品最短卖几小时，空着 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 正文 | [ServiceRulesStep.tsx:128](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L128) |
+| `ServiceRulesStep.e913cf59` | 写死 | 这个商品最短卖几小时，留空 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 文字 | [ServiceRulesStep.tsx:128](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L128) |
+| `ServiceRulesStep.fb95190e` | 写死 | 可设为 {minPackageHours} 小时 | 文字 | [ServiceRulesStep.tsx:129](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L129) |
+| `ServiceRulesStep.96a64d59` | 写死 | 最低套餐 {min\_package\_hours} 小时比这个商品所有启用的套餐都长（最长 {longest\_package\_hours} 小时），这个商品将报不出价。 | 文字 | [ServiceRulesStep.tsx:130](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L130) |
+| `ServiceRulesStep.47edbc44` | 写死 | 超限提醒：预计用时 | 文字 | [ServiceRulesStep.tsx:134](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L134) |
+| `ServiceRulesStep.6e6f5669` | 写死 | 超限提醒：预计用时（分钟） | 文字 | [ServiceRulesStep.tsx:137](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L137) |
+| `ServiceRulesStep.cfdd7e72` | 写死 | 预计用时超过它时，在客人的行程时间表下方提醒缩减行程，客人仍可下单。{minWarnMinutes} 到 {maxWarnMinutes} 分钟，默认 {warnMinutes}（12 小时）。 | 文字 | [ServiceRulesStep.tsx:141](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L141) |
+| `ServiceRulesStep.1685a7a8` | 写死 | 超限提醒：全程 | 文字 | [ServiceRulesStep.tsx:145](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L145) |
+| `ServiceRulesStep.513bcae6` | 写死 | 超限提醒：全程（公里） | 文字 | [ServiceRulesStep.tsx:148](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L148) |
+| `ServiceRulesStep.54958d21` | 写死 | 公里 | 文字 | [ServiceRulesStep.tsx:149](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L149) |
+| `ServiceRulesStep.5bd74f7d` | 写死 | 全程超过它时提醒（会产生较多超公里费），客人仍可下单。{minWarnKm} 到 {maxWarnKm} 公里，默认 {warnKm}。 | 文字 | [ServiceRulesStep.tsx:152](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L152) |
+| `ServiceRulesStep.03db8be0` | 写死 | 下车点行程加价 | 文字 | [ServiceRulesStep.tsx:155](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L155) |
+| `ServiceRulesStep.f256f234` | 写死 | 收下车点行程加价 | 文字 | [ServiceRulesStep.tsx:158](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L158) |
+| `ServiceRulesStep.4d5dbdc0` | 写死 | 没有市外经停时，下车点所在行程区域收一次行程加价。默认开。 | 文字 | [ServiceRulesStep.tsx:161](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L161) |
+| `ServiceRulesStep.e4abfb7d` | 写死 | ② 服务规则 | 文字 | [ServiceRulesStep.tsx:225](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L225)、301 行 |
+| `ServiceRulesStep.12f57427` | 写死 | {minutes} 分钟 | 文字 | [ServiceRulesStep.tsx:242](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L242) |
+| `ServiceRulesStep.e88f4bb1` | 写死 | 不限时 | 文字 | [ServiceRulesStep.tsx:242](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L242)、663 行 |
+| `ServiceRulesStep.39418d25` | 写死 | 「{…}」平台已停用或不再适用，请取消勾选。 | 文字 | [ServiceRulesStep.tsx:265](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L265) |
+| `ServiceRulesStep.17b097d2` | 写死 | 不能少于平台规定的 {…} 分钟 | 文字 | [ServiceRulesStep.tsx:267](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L267) |
+| `ServiceRulesStep.f38fa50f` | 写死 | 全天 24 小时 | 文字 | [ServiceRulesStep.tsx:280](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L280)、412 行 |
+| `ServiceRulesStep.1439af1e` | 写死 | 上车点 | 文字 | [ServiceRulesStep.tsx:289](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L289) |
+| `ServiceRulesStep.39ac9195` | 写死 | 送机 | 文字 | [ServiceRulesStep.tsx:289](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L289) |
+| `ServiceRulesStep.432dbbd0` | 写死 | 送站 | 文字 | [ServiceRulesStep.tsx:289](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L289) |
+| `ServiceRulesStep.7a21dd3d` | 写死 | 接站 | 文字 | [ServiceRulesStep.tsx:289](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L289) |
+| `ServiceRulesStep.e74551f3` | 写死 | 接机 | 文字 | [ServiceRulesStep.tsx:289](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L289) |
+| `ServiceRulesStep.af4d6ca6` | 写死 | 平台规定最少 {minimum} 分钟 | 文字 | [ServiceRulesStep.tsx:292](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L292) |
+| `ServiceRulesStep.1700095b` | 写死 | 从航班实际落地起算。 | 文字 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
+| `ServiceRulesStep.339bebd1` | 写死 | 从约定的上车时间起算。 | 文字 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
+| `ServiceRulesStep.925affa0` | 写死 | 从列车计划到达时间起算。 | 文字 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
+| `ServiceRulesStep.e32ceda2` | 写死 | 保存并下一步 | 文字 | [ServiceRulesStep.tsx:302](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L302) |
+| `ServiceRulesStep.3552e25e` | 写死 | Times on this page are in | 正文 | [ServiceRulesStep.tsx:309](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L309) |
+| `ServiceRulesStep.574091d1` | 写死 | {…}. Amounts are settlement prices in | 正文 | [ServiceRulesStep.tsx:310](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L310) |
+| `ServiceRulesStep.01f72f1f` | 写死 | 这一页的时间都按 | 正文 | [ServiceRulesStep.tsx:314](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L314) |
+| `ServiceRulesStep.b457721f` | 写死 | {…}当地时间 | 正文 | [ServiceRulesStep.tsx:314](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L314) |
+| `ServiceRulesStep.8ba4094b` | 写死 | 填写和计算 | 正文 | [ServiceRulesStep.tsx:315](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L315) |
+| `ServiceRulesStep.a305c44b` | 写死 | {…}{…}。金额都是结算价，币种 | 正文 | [ServiceRulesStep.tsx:315](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L315) |
+| `ServiceRulesStep.f1df7f6f` | 写死 | 显示和计算 | 正文 | [ServiceRulesStep.tsx:315](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L315) |
+| `ServiceRulesStep.c61696b7` | 写死 | 上架前要填这一项。 | 文字 | [ServiceRulesStep.tsx:326](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L326) |
+| `ServiceRulesStep.97aac394` | 写死 | 从 | 文字 | [ServiceRulesStep.tsx:355](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L355)、387 行 |
+| `ServiceRulesStep.8f3146d7` | 写死 | {name}从 | 文字 | [ServiceRulesStep.tsx:356](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L356) |
+| `ServiceRulesStep.5e32bdd7` | 写死 | 到 | 文字 | [ServiceRulesStep.tsx:359](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L359)、391 行 |
+| `ServiceRulesStep.e98cfc57` | 写死 | 次日 | 文字 | [ServiceRulesStep.tsx:361](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L361) |
+| `ServiceRulesStep.d7cf0fb0` | 写死 | {name}到 | 文字 | [ServiceRulesStep.tsx:362](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L362) |
+| `ServiceRulesStep.84c54d2f` | 写死 | 预订规则 | 文字 | [ServiceRulesStep.tsx:371](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L371) |
+| `ServiceRulesStep.8c83eedd` | 写死 | 下单有效期 | 文字 | [ServiceRulesStep.tsx:375](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L375) |
+| `ServiceRulesStep.76d2667c` | 写死 | 指定日期 | 文字 | [ServiceRulesStep.tsx:380](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L380) |
+| `ServiceRulesStep.0f5cede4` | 写死 | 下单有效期从 | 文字 | [ServiceRulesStep.tsx:388](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L388) |
+| `ServiceRulesStep.ba6d1455` | 写死 | 年-月-日 | 文字 | [ServiceRulesStep.tsx:388](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L388)、392 行 |
+| `ServiceRulesStep.0aa51bb0` | 写死 | 下单有效期到 | 文字 | [ServiceRulesStep.tsx:392](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L392) |
+| `ServiceRulesStep.1c0e0f62` | 写死 | 下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。 | 文字 | [ServiceRulesStep.tsx:397](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L397) |
+| `ServiceRulesStep.6e31addb` | 写死 | 日期写成 2026-01-31 这样；两格都留空 = 不限。 | 文字 | [ServiceRulesStep.tsx:399](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L399) |
+| `ServiceRulesStep.7b871514` | 写死 | 在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。 | 文字 | [ServiceRulesStep.tsx:401](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L401) |
+| `ServiceRulesStep.74c556b5` | 写死 | 服务时间 | 文字 | [ServiceRulesStep.tsx:406](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L406)、409 行 |
+| `ServiceRulesStep.02715b1d` | 写死 | 每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。 | 文字 | [ServiceRulesStep.tsx:419](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L419) |
+| `ServiceRulesStep.e1eca463` | 写死 | 提前预订时长 | 文字 | [ServiceRulesStep.tsx:424](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L424) |
+| `ServiceRulesStep.3b7f12e0` | 写死 | 提前预订时长（小时） | 文字 | [ServiceRulesStep.tsx:428](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L428) |
+| `ServiceRulesStep.5294faa9` | 写死 | {…}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。 | 正文 | [ServiceRulesStep.tsx:434](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L434) |
+| `ServiceRulesStep.a3e14d6e` | 写死 | 至少提前多久下单。例如 24： | 正文 | [ServiceRulesStep.tsx:434](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L434) |
+| `ServiceRulesStep.f91974b8` | 写死 | 至少提前多久下单。例如填 24： | 文字 | [ServiceRulesStep.tsx:434](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L434) |
+| `ServiceRulesStep.84d7ffdc` | 写死 | 备注（选填） | 文字 | [ServiceRulesStep.tsx:439](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L439) |
+| `ServiceRulesStep.13d2dd49` | 写死 | 预订规则的补充说明，是供应商给自己人写的备忘。 | 正文 | [ServiceRulesStep.tsx:443](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L443) |
+| `ServiceRulesStep.da736412` | 写死 | 预订规则的补充说明，给自己人看的备忘。 | 文字 | [ServiceRulesStep.tsx:443](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L443) |
+| `ServiceRulesStep.a77d9630` | 写死 | 加急预订 | 文字 | [ServiceRulesStep.tsx:450](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L450) |
+| `ServiceRulesStep.a7c3f2dd` | 写死 | 允许加急预订 | 文字 | [ServiceRulesStep.tsx:455](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L455) |
+| `ServiceRulesStep.a4c7d00d` | 写死 | 提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。 | 文字 | [ServiceRulesStep.tsx:457](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L457) |
+| `ServiceRulesStep.0e05c49f` | 写死 | 提前预订时长是 0，客人随时可以订，用不到加急预订。 | 文字 | [ServiceRulesStep.tsx:458](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L458) |
+| `ServiceRulesStep.9f89c152` | 写死 | 保存后，这里填的内容会清除。 | 文字 | [ServiceRulesStep.tsx:459](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L459)、565 行 |
+| `ServiceRulesStep.347a6818` | 写死 | 每日加急库存 | 文字 | [ServiceRulesStep.tsx:465](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L465)、468 行 |
+| `ServiceRulesStep.0cc9a50b` | 写死 | 单 / 天 | 文字 | [ServiceRulesStep.tsx:469](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L469) |
+| `ServiceRulesStep.95a3a039` | 写死 | 空着 = 不限。 | 正文 | [ServiceRulesStep.tsx:472](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L472) |
+| `ServiceRulesStep.a3b78613` | 写死 | 留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。 | 文字 | [ServiceRulesStep.tsx:472](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L472) |
+| `ServiceRulesStep.927b857b` | 写死 | 加急阶梯 | 文字 | [ServiceRulesStep.tsx:476](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L476) |
+| `ServiceRulesStep.ab924b58` | 写死 | 提前不足（小时） | 文字 | [ServiceRulesStep.tsx:484](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L484) |
+| `ServiceRulesStep.a0a54d91` | 写死 | 第 {…} 档：提前不足多少小时 | 文字 | [ServiceRulesStep.tsx:485](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L485) |
+| `ServiceRulesStep.6b561e7e` | 写死 | 加收（{currency}） | 文字 | [ServiceRulesStep.tsx:488](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L488) |
+| `ServiceRulesStep.f4668fb5` | 写死 | 第 {…} 档：加收的金额 | 文字 | [ServiceRulesStep.tsx:489](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L489) |
+| `ServiceRulesStep.79683841` | 写死 | 删除第 {…} 档 | 文字 | [ServiceRulesStep.tsx:491](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L491) |
+| `ServiceRulesStep.df4984ed` | 写死 | 加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。 | 文字 | [ServiceRulesStep.tsx:498](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L498) |
+| `ServiceRulesStep.0d6105f0` | 写死 | 去修改提前预订时长 | 文字 | [ServiceRulesStep.tsx:509](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L509) |
+| `ServiceRulesStep.59be3aa7` | 写死 | 添加一档 | 文字 | [ServiceRulesStep.tsx:517](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L517) |
+| `ServiceRulesStep.4415e6b0` | 写死 | 先填上面的提前预订时长，这里会算出每一段怎么收。 | 文字 | [ServiceRulesStep.tsx:523](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L523) |
+| `ServiceRulesStep.01a65be3` | 写死 | 提前预订时长是 {lead} 小时。 | 文字 | [ServiceRulesStep.tsx:527](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L527) |
+| `ServiceRulesStep.de8dee79` | 写死 | 提前不足 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:530](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L530) |
+| `ServiceRulesStep.eb5eca24` | 写死 | 提前 {from} 到 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:530](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L530) |
+| `ServiceRulesStep.954086ef` | 写死 | {range}：加收 {…} | 文字 | [ServiceRulesStep.tsx:532](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L532) |
+| `ServiceRulesStep.c29916c1` | 写死 | 不接 | 文字 | [ServiceRulesStep.tsx:538](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L538) |
+| `ServiceRulesStep.1005a17b` | 写死 | （不在任何一档里）。 | 正文 | [ServiceRulesStep.tsx:539](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L539) |
+| `ServiceRulesStep.1217568a` | 写死 | （不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」 | 文字 | [ServiceRulesStep.tsx:539](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L539) |
+| `ServiceRulesStep.2860e78e` | 写死 | 夜间加价 | 文字 | [ServiceRulesStep.tsx:557](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L557) |
+| `ServiceRulesStep.64deb9fd` | 写死 | 收夜间加价 | 文字 | [ServiceRulesStep.tsx:562](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L562) |
+| `ServiceRulesStep.81e710da` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。 | 文字 | [ServiceRulesStep.tsx:564](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L564) |
+| `ServiceRulesStep.a535071b` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。 | 正文 | [ServiceRulesStep.tsx:564](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L564) |
+| `ServiceRulesStep.d18e3aad` | 写死 | 夜间时段 | 文字 | [ServiceRulesStep.tsx:571](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L571)、574 行 |
+| `ServiceRulesStep.472ea585` | 写死 | 计费方式 | 文字 | [ServiceRulesStep.tsx:582](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L582) |
+| `ServiceRulesStep.8cd9f219` | 写死 | 金额 | 文字 | [ServiceRulesStep.tsx:599](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L599) |
+| `ServiceRulesStep.79d8c338` | 写死 | {currency} / 小时 | 文字 | [ServiceRulesStep.tsx:602](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L602) |
+| `ServiceRulesStep.916d7474` | 写死 | 夜间加价的金额 | 文字 | [ServiceRulesStep.tsx:602](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L602) |
+| `ServiceRulesStep.e5bb8ed4` | 写死 | 免费等待 | 文字 | [ServiceRulesStep.tsx:612](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L612) |
+| `ServiceRulesStep.5f03d5d7` | 写死 | {fixedWait} 分钟 | 文字 | [ServiceRulesStep.tsx:619](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L619) |
+| `ServiceRulesStep.61f87eca` | 写死 | 平台统一 · 不能修改 | 文字 | [ServiceRulesStep.tsx:620](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L620)、699、825 行 |
+| `ServiceRulesStep.96533967` | 写死 | 所有供应商相同 | 文字 | [ServiceRulesStep.tsx:622](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L622) |
+| `ServiceRulesStep.99e30109` | 写死 | 这里不用设置 | 文字 | [ServiceRulesStep.tsx:622](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L622) |
+| `ServiceRulesStep.b96ffeb1` | 写死 | 包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。 | 文字 | [ServiceRulesStep.tsx:622](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L622) |
+| `ServiceRulesStep.443724a5` | 写死 | 供应商下次保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
+| `ServiceRulesStep.a5c4e8fc` | 写死 | 保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
+| `ServiceRulesStep.d5202458` | 写死 | 以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…} | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
+| `ServiceRulesStep.1fe04c9c` | 写死 | 平台规定了最少要等多久，你可以设得更长，不能更短。 | 文字 | [ServiceRulesStep.tsx:627](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L627) |
+| `ServiceRulesStep.436eba81` | 写死 | 司机到了以后免费等客人多久。 | 文字 | [ServiceRulesStep.tsx:627](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L627) |
+| `ServiceRulesStep.7b50c46a` | 写死 | 平台规定了最少要等多久，供应商可以设得更长，不能更短。 | 正文 | [ServiceRulesStep.tsx:627](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L627) |
+| `ServiceRulesStep.2e0d85dc` | 写死 | 下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。 | 文字 | [ServiceRulesStep.tsx:628](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L628) |
+| `ServiceRulesStep.c11bc265` | 写死 | {…}：等若干分钟 | 文字 | [ServiceRulesStep.tsx:653](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L653) |
+| `ServiceRulesStep.782b1428` | 写死 | 等 | 文字 | [ServiceRulesStep.tsx:655](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L655) |
+| `ServiceRulesStep.2fb06f7b` | 写死 | {…}免费等待的分钟数 | 文字 | [ServiceRulesStep.tsx:656](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L656) |
+| `ServiceRulesStep.92721587` | 写死 | 一直等到客人出现，不收等待费。 | 文字 | [ServiceRulesStep.tsx:664](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L664) |
+| `ServiceRulesStep.c67b59ab` | 写死 | 取消规则 | 文字 | [ServiceRulesStep.tsx:697](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L697) |
+| `ServiceRulesStep.1e11731f` | 写死 | 客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定， | 文字 | [ServiceRulesStep.tsx:701](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L701) |
+| `ServiceRulesStep.a16099c8` | 写死 | 所有供应商相同，这里不用设置。 | 文字 | [ServiceRulesStep.tsx:701](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L701) |
+| `ServiceRulesStep.e41a8a35` | 写死 | 所有供应商相同。 | 正文 | [ServiceRulesStep.tsx:701](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L701) |
+| `ServiceRulesStep.68cf5665` | 写死 | 附加服务 | 文字 | [ServiceRulesStep.tsx:707](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L707) |
+| `ServiceRulesStep.2c1b1a53` | 写死 | 客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。 | 文字 | [ServiceRulesStep.tsx:710](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L710) |
+| `ServiceRulesStep.c8a7c30b` | 写死 | 客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。 | 正文 | [ServiceRulesStep.tsx:710](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L710) |
+| `ServiceRulesStep.79052a95` | 写死 | 正在加载附加服务… | 文字 | [ServiceRulesStep.tsx:713](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L713) |
+| `ServiceRulesStep.fb757e0d` | 写死 | 附加服务没有加载出来。 | 文字 | [ServiceRulesStep.tsx:716](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L716) |
+| `ServiceRulesStep.072ed2fd` | 写死 | 重试 | 文字 | [ServiceRulesStep.tsx:718](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L718) |
+| `ServiceRulesStep.f6951474` | 写死 | 平台还没有适用于{…}的附加服务。 | 文字 | [ServiceRulesStep.tsx:723](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L723) |
+| `ServiceRulesStep.5d7b86e7` | 写死 | 平台已停用 | 文字 | [ServiceRulesStep.tsx:730](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L730) |
+| `ServiceRulesStep.7efa3fba` | 写死 | 不再适用 | 文字 | [ServiceRulesStep.tsx:730](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L730) |
+| `ServiceRulesStep.1f19d990` | 写死 | 单价 | 文字 | [ServiceRulesStep.tsx:747](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L747) |
+| `ServiceRulesStep.88c52105` | 写死 | {name}的单价 | 文字 | [ServiceRulesStep.tsx:748](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L748) |
+| `ServiceRulesStep.c375a825` | 写死 | 免费提供 | 文字 | [ServiceRulesStep.tsx:749](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L749) |
+| `ServiceRulesStep.f723c822` | 写死 | 第一个免费 | 文字 | [ServiceRulesStep.tsx:756](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L756) |
+| `ServiceRulesStep.1bf5abfa` | 写死 | 客人加选的第一个不收钱，从第二个起按单价收。 | 文字 | [ServiceRulesStep.tsx:757](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L757) |
+| `ServiceRulesStep.b052b814` | 写死 | 上架前请取消勾选。 | 文字 | [ServiceRulesStep.tsx:763](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L763) |
+| `ServiceRulesStep.e5b7340f` | 写死 | 包车的超时费、超公里费在「价格规则」里设置。{CHARTER\_SUPPLIER\_PRICE\_NOTE} | 文字 | [ServiceRulesStep.tsx:771](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L771) |
+| `ServiceRulesStep.89bd26f9` | 写死 | 司机语言 | 文字 | [ServiceRulesStep.tsx:774](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L774) |
+| `ServiceRulesStep.b1b08b17` | 写死 | 客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。 | 正文 | [ServiceRulesStep.tsx:775](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L775) |
+| `ServiceRulesStep.c8a560fb` | 写死 | 客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。 | 文字 | [ServiceRulesStep.tsx:775](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L775) |
+| `ServiceRulesStep.0838d32c` | 写死 | 语言 | 文字 | [ServiceRulesStep.tsx:782](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L782)、787 行 |
+| `ServiceRulesStep.366df042` | 写死 | 第 {…} 行：语言 | 文字 | [ServiceRulesStep.tsx:788](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L788) |
+| `ServiceRulesStep.d634f1ac` | 写死 | 请选择 | 文字 | [ServiceRulesStep.tsx:789](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L789) |
+| `ServiceRulesStep.f8f9b0d6` | 写死 | 单价（{currency}） | 文字 | [ServiceRulesStep.tsx:799](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L799) |
+| `ServiceRulesStep.93fcf88d` | 写死 | 第 {…} 行：单价 | 文字 | [ServiceRulesStep.tsx:800](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L800) |
+| `ServiceRulesStep.5aa681fa` | 写死 | 删除第 {…} 行语言 | 文字 | [ServiceRulesStep.tsx:802](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L802) |
+| `ServiceRulesStep.dc4d8654` | 写死 | 添加语言 | 文字 | [ServiceRulesStep.tsx:811](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L811) |
+| `ServiceRulesStep.0fd17285` | 写死 |  都加上了 | 文字 | [ServiceRulesStep.tsx:813](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L813) |
+| `ServiceRulesStep.34c8c412` | 写死 | 服务后加收的费用 | 文字 | [ServiceRulesStep.tsx:823](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L823) |
+| `ServiceRulesStep.28e4b5df` | 写死 | 平台的订单不收现金。 | 文字 | [ServiceRulesStep.tsx:828](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L828) |
+| `ServiceRulesStep.59300d5f` | 写死 |  24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。 | 文字 | [ServiceRulesStep.tsx:828](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L828) |
+| `ServiceRulesStep.af0f5e86` | 写死 | 供应商 | 正文 | [ServiceRulesStep.tsx:828](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L828) |
+| `ServiceRulesStep.bcd1e61c` | 写死 | 超时、超公里等服务后才知道的费用，由{…}在服务结束后 | 正文 | [ServiceRulesStep.tsx:828](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L828) |
+| `ServiceRulesStep.e38087aa` | 写死 | 你们 | 正文 | [ServiceRulesStep.tsx:828](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L828) |
 
 ## 多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）
 
