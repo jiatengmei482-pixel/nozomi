@@ -150,9 +150,9 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `Combobox.b508d16b` | 写死 | 加载中… | 正文 | [Combobox.tsx:213](../../apps/web/src/components/Combobox.tsx#L213) |
-| `Combobox.d779dd45` | 写死 | 加载失败 | 正文 | [Combobox.tsx:214](../../apps/web/src/components/Combobox.tsx#L214) |
-| `Combobox.082f7821` | 写死 | 没有匹配的选项 | 正文 | [Combobox.tsx:215](../../apps/web/src/components/Combobox.tsx#L215) |
+| `Combobox.b508d16b` | 写死 | 加载中… | 文字 | [Combobox.tsx:217](../../apps/web/src/components/Combobox.tsx#L217) |
+| `Combobox.d779dd45` | 写死 | 加载失败 | 文字 | [Combobox.tsx:218](../../apps/web/src/components/Combobox.tsx#L218) |
+| `Combobox.082f7821` | 写死 | 没有匹配的选项 | 文字 | [Combobox.tsx:219](../../apps/web/src/components/Combobox.tsx#L219) |
 
 ## 表格（DataTable.tsx）
 
@@ -213,12 +213,12 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `FilterBar.aa18ec31` | 写死 | 清除搜索 | 读屏说明 | [FilterBar.tsx:81](../../apps/web/src/components/FilterBar.tsx#L81) |
-| `FilterBar.4cf5dbd1` | 写死 | 筛选 · {activeCount} | 按钮 | [FilterBar.tsx:155](../../apps/web/src/components/FilterBar.tsx#L155) |
-| `FilterBar.5f2a4bc4` | 写死 | 筛选 | 按钮 | [FilterBar.tsx:155](../../apps/web/src/components/FilterBar.tsx#L155)、166 行 |
-| `FilterBar.fe407cd8` | 写死 | 清空筛选 | 按钮 | [FilterBar.tsx:162](../../apps/web/src/components/FilterBar.tsx#L162) |
-| `FilterBar.be082903` | 写死 | 清空 | 按钮 | [FilterBar.tsx:172](../../apps/web/src/components/FilterBar.tsx#L172) |
-| `FilterBar.55df5c83` | 写死 | 查看结果 | 按钮 | [FilterBar.tsx:175](../../apps/web/src/components/FilterBar.tsx#L175) |
+| `FilterBar.aa18ec31` | 写死 | 清除搜索 | 文字 | [FilterBar.tsx:85](../../apps/web/src/components/FilterBar.tsx#L85) |
+| `FilterBar.4cf5dbd1` | 写死 | 筛选 · {activeCount} | 文字 | [FilterBar.tsx:161](../../apps/web/src/components/FilterBar.tsx#L161) |
+| `FilterBar.5f2a4bc4` | 写死 | 筛选 | 文字 | [FilterBar.tsx:161](../../apps/web/src/components/FilterBar.tsx#L161)、172 行 |
+| `FilterBar.fe407cd8` | 写死 | 清空筛选 | 文字 | [FilterBar.tsx:167](../../apps/web/src/components/FilterBar.tsx#L167) |
+| `FilterBar.be082903` | 写死 | 清空 | 文字 | [FilterBar.tsx:177](../../apps/web/src/components/FilterBar.tsx#L177) |
+| `FilterBar.55df5c83` | 写死 | 查看结果 | 文字 | [FilterBar.tsx:180](../../apps/web/src/components/FilterBar.tsx#L180) |
 
 ## 表单里除了普通输入框以外的字段部件（FormFields.tsx）
 
