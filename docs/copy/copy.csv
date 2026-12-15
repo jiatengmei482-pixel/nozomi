@@ -3461,47 +3461,47 @@
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.0b81ccea,写死,接机指引,文字,"tx(""Airportpickupguide"")",apps/web/src/pages/products/ContentStep.tsx,70,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.c91e682f,写死,接站指引,文字,"tx(""Stationpickupguide"")",apps/web/src/pages/products/ContentStep.tsx,70,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1b9ee26d,写死,简介,说明,summary,apps/web/src/pages/products/ContentStep.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.83acfc64,写死,不含,文字,excludes,apps/web/src/pages/products/ContentStep.tsx,71 261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8c5d04d8,写死,包含,文字,includes,apps/web/src/pages/products/ContentStep.tsx,71 260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d492f3b0,写死,标题,标题,title,apps/web/src/pages/products/ContentStep.tsx,71 244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.83acfc64,写死,不含,文字,excludes,apps/web/src/pages/products/ContentStep.tsx,71 262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8c5d04d8,写死,包含,文字,includes,apps/web/src/pages/products/ContentStep.tsx,71 261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d492f3b0,写死,标题,标题,title,apps/web/src/pages/products/ContentStep.tsx,71 245,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f55d418d,写死,行程路线,文字,itinerary,apps/web/src/pages/products/ContentStep.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e1654b13,写死,⑤ 商品详情,文字,"tx(""⑤Productdetails"")",apps/web/src/pages/products/ContentStep.tsx,96 149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e1654b13,写死,⑤ 商品详情,文字,"tx(""⑤Productdetails"")",apps/web/src/pages/products/ContentStep.tsx,96 150,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.168d8874,写死,{…}的{…},名称,name,apps/web/src/pages/products/ContentStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.8064a7e5,写死,内容,名称,name,apps/web/src/pages/products/ContentStep.tsx,107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.4a83b914,写死,{name}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,109,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1fc95f81,写死,{label}最多 {max} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.635d02c8,写死,{label}最多 {max} 个字,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,116,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.293adaa2,写死,这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.627b3809,写死,保存并看上架检查,文字,"tx(""Saveandviewlistingcheck"")",apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f7fe81d3,写死,这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1316b6a4,写死,没有填,文字,"tx(""Notfilled"")",apps/web/src/pages/products/ContentStep.tsx,166,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.6a278691,写死,还没有标题，这种语言不会显示给客人,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,168,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d2c27798,写死,还差{guideName},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,170,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.267bd9b2,写死,已填,文字,"tx(""Filled"")",apps/web/src/pages/products/ContentStep.tsx,171,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.db7c396e,写死,上架前要填这一项。,文字,"tx(""Fillthisinbeforelisting."")",apps/web/src/pages/products/ContentStep.tsx,188,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e815388c,写死,{label}（选填）,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,196,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ba409369,写死,{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.66fa85e3,写死,删除{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cd303575,写死,添加一条,文字,"tx(""Additem"")",apps/web/src/pages/products/ContentStep.tsx,208,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a9792a2a,写死, 最多 {maxListItems} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,210,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9aa3e7d,写死,填写{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,237,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b3cb5633,写死,上架前至少一种语言要填标题。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,254,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.14d1d034,写死,商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.3ffc8623,写死,商品的名字，客人和后台列表里看到的都是它。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,257,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.fccd9a8c,写死,简介（选填）,文字,"tx(""Summary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,259,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.87d1e1d2,写死,价格里已经包含的。,文字,"list(""includes"")",apps/web/src/pages/products/ContentStep.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a366c35a,写死,价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.5f5b05d2,写死,价格里不包含、可能另收的。,文字,"list(""excludes"")",apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.77c8d59d,写死,价格里不包含、可能另收的，一条写一项。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b94db300,写死,推荐的行程或可以去的范围。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.dfdcc21b,写死,行程路线（选填）,文字,"tx(""Itinerary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.48875ca6,写死,客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ab2b6819,写死,清空{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.34062b1b,写死,还没有填任何一种语言的商品详情。,文字,"tx(""Noproductdetailsinanylanguageyet."")",apps/web/src/pages/products/ContentStep.tsx,278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.62b3ae19,写死,清空{…}的全部内容？,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,283,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cc62144c,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/ContentStep.tsx,288,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.411cea84,写死,清空,文字,"tx(""Clear"")",apps/web/src/pages/products/ContentStep.tsx,299,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9121770,写死,保存后生效。,文字,"tx(""Takeseffectwhensaved."")",apps/web/src/pages/products/ContentStep.tsx,304,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.293adaa2,写死,这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,150,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.627b3809,写死,保存并看上架检查,文字,"tx(""Saveandviewlistingcheck"")",apps/web/src/pages/products/ContentStep.tsx,150,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.f7fe81d3,写死,这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,150,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.1316b6a4,写死,没有填,文字,"tx(""Notfilled"")",apps/web/src/pages/products/ContentStep.tsx,167,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.6a278691,写死,还没有标题，这种语言不会显示给客人,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,169,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d2c27798,写死,还差{guideName},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,171,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.267bd9b2,写死,已填,文字,"tx(""Filled"")",apps/web/src/pages/products/ContentStep.tsx,172,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.db7c396e,写死,上架前要填这一项。,文字,"tx(""Fillthisinbeforelisting."")",apps/web/src/pages/products/ContentStep.tsx,189,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.e815388c,写死,{label}（选填）,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,197,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ba409369,写死,{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,200,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.66fa85e3,写死,删除{name}{label}第 {…} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,201,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cd303575,写死,添加一条,文字,"tx(""Additem"")",apps/web/src/pages/products/ContentStep.tsx,209,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a9792a2a,写死, 最多 {maxListItems} 条,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,211,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9aa3e7d,写死,填写{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,238,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b3cb5633,写死,上架前至少一种语言要填标题。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,255,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.14d1d034,写死,商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.3ffc8623,写死,商品的名字，客人和后台列表里看到的都是它。,正文,<p>,apps/web/src/pages/products/ContentStep.tsx,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.fccd9a8c,写死,简介（选填）,文字,"tx(""Summary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.87d1e1d2,写死,价格里已经包含的。,文字,"list(""includes"")",apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.a366c35a,写死,价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.5f5b05d2,写死,价格里不包含、可能另收的。,文字,"list(""excludes"")",apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.77c8d59d,写死,价格里不包含、可能另收的，一条写一项。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.b94db300,写死,推荐的行程或可以去的范围。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.dfdcc21b,写死,行程路线（选填）,文字,"tx(""Itinerary(optional)"")",apps/web/src/pages/products/ContentStep.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.48875ca6,写死,客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,264,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.ab2b6819,写死,清空{name},文字,tx(),apps/web/src/pages/products/ContentStep.tsx,268,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.34062b1b,写死,还没有填任何一种语言的商品详情。,文字,"tx(""Noproductdetailsinanylanguageyet."")",apps/web/src/pages/products/ContentStep.tsx,279,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.62b3ae19,写死,清空{…}的全部内容？,文字,tx(),apps/web/src/pages/products/ContentStep.tsx,284,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.cc62144c,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/ContentStep.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.411cea84,写死,清空,文字,"tx(""Clear"")",apps/web/src/pages/products/ContentStep.tsx,300,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：⑤ 商品详情（ContentStep.tsx）,ContentStep.d9121770,写死,保存后生效。,文字,"tx(""Takeseffectwhensaved."")",apps/web/src/pages/products/ContentStep.tsx,305,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.f0867a08,写死,正在取平台的取消政策…,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,19,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4df724ee,写死,你的角色不能查看平台的取消政策。需要的话，请联系管理员调整角色的权限。,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,20,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）,PlatformPolicyLines.4c1a6b77,写死,平台的取消政策没有加载出来。,文字,tx(),apps/web/src/pages/products/PlatformPolicyLines.tsx,23,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）

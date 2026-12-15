@@ -37,3 +37,12 @@ test("取出后端返回的密码规则说明，格式不对的条目忽略", ()
   assert.deepEqual(weakPasswordMessages(err), ["密码不能包含邮箱名"]);
   assert.deepEqual(weakPasswordMessages(new ApiError(400, "WEAK_PASSWORD", "", {}, null)), []);
 });
+
+test("选 English 时按错误代码说英文，不露出后端的中文说明（M13-11）", () => {
+  const taken = new ApiError(409, "VEHICLE_PLATE_TAKEN", "已经登记过这个车牌", {}, null);
+  assert.equal(failureText(taken, "保存", "en"), "This license plate is already registered.");
+  assert.equal(failureText(taken, "保存"), "已经登记过这个车牌");
+  const unknown = new ApiError(409, "SOMETHING_NEW", "新的中文说明", {}, null);
+  assert.equal(failureText(unknown, "保存", "en"), "The request was not accepted (SOMETHING_NEW).");
+  assert.doesNotMatch(failureText(new ApiError(409, "STATEMENT_CONFIRM_PERIOD_OVER", "确认期已过", {}, null), "确认", "en"), /[一-鿿]/u);
+});

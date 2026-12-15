@@ -39,47 +39,47 @@
 | `ContentStep.0b81ccea` | 写死 | 接机指引 | 文字 | [ContentStep.tsx:70](../../apps/web/src/pages/products/ContentStep.tsx#L70) |
 | `ContentStep.c91e682f` | 写死 | 接站指引 | 文字 | [ContentStep.tsx:70](../../apps/web/src/pages/products/ContentStep.tsx#L70) |
 | `ContentStep.1b9ee26d` | 写死 | 简介 | 说明 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71) |
-| `ContentStep.83acfc64` | 写死 | 不含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、261 行 |
-| `ContentStep.8c5d04d8` | 写死 | 包含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、260 行 |
-| `ContentStep.d492f3b0` | 写死 | 标题 | 标题 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、244 行 |
+| `ContentStep.83acfc64` | 写死 | 不含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、262 行 |
+| `ContentStep.8c5d04d8` | 写死 | 包含 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、261 行 |
+| `ContentStep.d492f3b0` | 写死 | 标题 | 标题 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71)、245 行 |
 | `ContentStep.f55d418d` | 写死 | 行程路线 | 文字 | [ContentStep.tsx:71](../../apps/web/src/pages/products/ContentStep.tsx#L71) |
-| `ContentStep.e1654b13` | 写死 | ⑤ 商品详情 | 文字 | [ContentStep.tsx:96](../../apps/web/src/pages/products/ContentStep.tsx#L96)、149 行 |
+| `ContentStep.e1654b13` | 写死 | ⑤ 商品详情 | 文字 | [ContentStep.tsx:96](../../apps/web/src/pages/products/ContentStep.tsx#L96)、150 行 |
 | `ContentStep.168d8874` | 写死 | {…}的{…} | 名称 | [ContentStep.tsx:107](../../apps/web/src/pages/products/ContentStep.tsx#L107) |
 | `ContentStep.8064a7e5` | 写死 | 内容 | 名称 | [ContentStep.tsx:107](../../apps/web/src/pages/products/ContentStep.tsx#L107) |
 | `ContentStep.4a83b914` | 写死 | {name}第 {…} 条 | 文字 | [ContentStep.tsx:109](../../apps/web/src/pages/products/ContentStep.tsx#L109) |
 | `ContentStep.1fc95f81` | 写死 | {label}最多 {max} 条 | 文字 | [ContentStep.tsx:116](../../apps/web/src/pages/products/ContentStep.tsx#L116) |
 | `ContentStep.635d02c8` | 写死 | {label}最多 {max} 个字 | 文字 | [ContentStep.tsx:116](../../apps/web/src/pages/products/ContentStep.tsx#L116) |
-| `ContentStep.293adaa2` | 写死 | 这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。 | 文字 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
-| `ContentStep.627b3809` | 写死 | 保存并看上架检查 | 文字 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
-| `ContentStep.f7fe81d3` | 写死 | 这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。 | 正文 | [ContentStep.tsx:149](../../apps/web/src/pages/products/ContentStep.tsx#L149) |
-| `ContentStep.1316b6a4` | 写死 | 没有填 | 文字 | [ContentStep.tsx:166](../../apps/web/src/pages/products/ContentStep.tsx#L166) |
-| `ContentStep.6a278691` | 写死 | 还没有标题，这种语言不会显示给客人 | 文字 | [ContentStep.tsx:168](../../apps/web/src/pages/products/ContentStep.tsx#L168) |
-| `ContentStep.d2c27798` | 写死 | 还差{guideName} | 文字 | [ContentStep.tsx:170](../../apps/web/src/pages/products/ContentStep.tsx#L170) |
-| `ContentStep.267bd9b2` | 写死 | 已填 | 文字 | [ContentStep.tsx:171](../../apps/web/src/pages/products/ContentStep.tsx#L171) |
-| `ContentStep.db7c396e` | 写死 | 上架前要填这一项。 | 文字 | [ContentStep.tsx:188](../../apps/web/src/pages/products/ContentStep.tsx#L188) |
-| `ContentStep.e815388c` | 写死 | {label}（选填） | 文字 | [ContentStep.tsx:196](../../apps/web/src/pages/products/ContentStep.tsx#L196) |
-| `ContentStep.ba409369` | 写死 | {name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:199](../../apps/web/src/pages/products/ContentStep.tsx#L199) |
-| `ContentStep.66fa85e3` | 写死 | 删除{name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:200](../../apps/web/src/pages/products/ContentStep.tsx#L200) |
-| `ContentStep.cd303575` | 写死 | 添加一条 | 文字 | [ContentStep.tsx:208](../../apps/web/src/pages/products/ContentStep.tsx#L208) |
-| `ContentStep.a9792a2a` | 写死 |  最多 {maxListItems} 条 | 文字 | [ContentStep.tsx:210](../../apps/web/src/pages/products/ContentStep.tsx#L210) |
-| `ContentStep.d9aa3e7d` | 写死 | 填写{name} | 文字 | [ContentStep.tsx:237](../../apps/web/src/pages/products/ContentStep.tsx#L237) |
-| `ContentStep.b3cb5633` | 写死 | 上架前至少一种语言要填标题。 | 文字 | [ContentStep.tsx:254](../../apps/web/src/pages/products/ContentStep.tsx#L254) |
-| `ContentStep.14d1d034` | 写死 | 商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。 | 文字 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
-| `ContentStep.3ffc8623` | 写死 | 商品的名字，客人和后台列表里看到的都是它。 | 正文 | [ContentStep.tsx:257](../../apps/web/src/pages/products/ContentStep.tsx#L257) |
-| `ContentStep.fccd9a8c` | 写死 | 简介（选填） | 文字 | [ContentStep.tsx:259](../../apps/web/src/pages/products/ContentStep.tsx#L259) |
-| `ContentStep.87d1e1d2` | 写死 | 价格里已经包含的。 | 文字 | [ContentStep.tsx:260](../../apps/web/src/pages/products/ContentStep.tsx#L260) |
-| `ContentStep.a366c35a` | 写死 | 价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。 | 文字 | [ContentStep.tsx:260](../../apps/web/src/pages/products/ContentStep.tsx#L260) |
-| `ContentStep.5f5b05d2` | 写死 | 价格里不包含、可能另收的。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
-| `ContentStep.77c8d59d` | 写死 | 价格里不包含、可能另收的，一条写一项。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
-| `ContentStep.b94db300` | 写死 | 推荐的行程或可以去的范围。 | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
-| `ContentStep.dfdcc21b` | 写死 | 行程路线（选填） | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
-| `ContentStep.48875ca6` | 写死 | 客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。 | 文字 | [ContentStep.tsx:263](../../apps/web/src/pages/products/ContentStep.tsx#L263) |
-| `ContentStep.ab2b6819` | 写死 | 清空{name} | 文字 | [ContentStep.tsx:267](../../apps/web/src/pages/products/ContentStep.tsx#L267) |
-| `ContentStep.34062b1b` | 写死 | 还没有填任何一种语言的商品详情。 | 文字 | [ContentStep.tsx:278](../../apps/web/src/pages/products/ContentStep.tsx#L278) |
-| `ContentStep.62b3ae19` | 写死 | 清空{…}的全部内容？ | 文字 | [ContentStep.tsx:283](../../apps/web/src/pages/products/ContentStep.tsx#L283) |
-| `ContentStep.cc62144c` | 写死 | 取消 | 文字 | [ContentStep.tsx:288](../../apps/web/src/pages/products/ContentStep.tsx#L288) |
-| `ContentStep.411cea84` | 写死 | 清空 | 文字 | [ContentStep.tsx:299](../../apps/web/src/pages/products/ContentStep.tsx#L299) |
-| `ContentStep.d9121770` | 写死 | 保存后生效。 | 文字 | [ContentStep.tsx:304](../../apps/web/src/pages/products/ContentStep.tsx#L304) |
+| `ContentStep.293adaa2` | 写死 | 这里的内容会显示给客人。至少要有一种语言填了标题；客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按你设的规则自动生成，不用在这里写。 | 文字 | [ContentStep.tsx:150](../../apps/web/src/pages/products/ContentStep.tsx#L150) |
+| `ContentStep.627b3809` | 写死 | 保存并看上架检查 | 文字 | [ContentStep.tsx:150](../../apps/web/src/pages/products/ContentStep.tsx#L150) |
+| `ContentStep.f7fe81d3` | 写死 | 这里的内容会显示给客人：客人用哪种语言看这个商品，就看到哪种语言的内容。使用条款、取消政策、附加费用这些文字以后由平台的模版按服务规则自动生成。 | 正文 | [ContentStep.tsx:150](../../apps/web/src/pages/products/ContentStep.tsx#L150) |
+| `ContentStep.1316b6a4` | 写死 | 没有填 | 文字 | [ContentStep.tsx:167](../../apps/web/src/pages/products/ContentStep.tsx#L167) |
+| `ContentStep.6a278691` | 写死 | 还没有标题，这种语言不会显示给客人 | 文字 | [ContentStep.tsx:169](../../apps/web/src/pages/products/ContentStep.tsx#L169) |
+| `ContentStep.d2c27798` | 写死 | 还差{guideName} | 文字 | [ContentStep.tsx:171](../../apps/web/src/pages/products/ContentStep.tsx#L171) |
+| `ContentStep.267bd9b2` | 写死 | 已填 | 文字 | [ContentStep.tsx:172](../../apps/web/src/pages/products/ContentStep.tsx#L172) |
+| `ContentStep.db7c396e` | 写死 | 上架前要填这一项。 | 文字 | [ContentStep.tsx:189](../../apps/web/src/pages/products/ContentStep.tsx#L189) |
+| `ContentStep.e815388c` | 写死 | {label}（选填） | 文字 | [ContentStep.tsx:197](../../apps/web/src/pages/products/ContentStep.tsx#L197) |
+| `ContentStep.ba409369` | 写死 | {name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:200](../../apps/web/src/pages/products/ContentStep.tsx#L200) |
+| `ContentStep.66fa85e3` | 写死 | 删除{name}{label}第 {…} 条 | 文字 | [ContentStep.tsx:201](../../apps/web/src/pages/products/ContentStep.tsx#L201) |
+| `ContentStep.cd303575` | 写死 | 添加一条 | 文字 | [ContentStep.tsx:209](../../apps/web/src/pages/products/ContentStep.tsx#L209) |
+| `ContentStep.a9792a2a` | 写死 |  最多 {maxListItems} 条 | 文字 | [ContentStep.tsx:211](../../apps/web/src/pages/products/ContentStep.tsx#L211) |
+| `ContentStep.d9aa3e7d` | 写死 | 填写{name} | 文字 | [ContentStep.tsx:238](../../apps/web/src/pages/products/ContentStep.tsx#L238) |
+| `ContentStep.b3cb5633` | 写死 | 上架前至少一种语言要填标题。 | 文字 | [ContentStep.tsx:255](../../apps/web/src/pages/products/ContentStep.tsx#L255) |
+| `ContentStep.14d1d034` | 写死 | 商品的名字，也是你们在后台列表里看到的名字。例如「羽田机场接送」「东京市内包车」。 | 文字 | [ContentStep.tsx:258](../../apps/web/src/pages/products/ContentStep.tsx#L258) |
+| `ContentStep.3ffc8623` | 写死 | 商品的名字，客人和后台列表里看到的都是它。 | 正文 | [ContentStep.tsx:258](../../apps/web/src/pages/products/ContentStep.tsx#L258) |
+| `ContentStep.fccd9a8c` | 写死 | 简介（选填） | 文字 | [ContentStep.tsx:260](../../apps/web/src/pages/products/ContentStep.tsx#L260) |
+| `ContentStep.87d1e1d2` | 写死 | 价格里已经包含的。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
+| `ContentStep.a366c35a` | 写死 | 价格里已经包含的，一条写一项。例如「高速费」「停车费」「举牌接机」。 | 文字 | [ContentStep.tsx:261](../../apps/web/src/pages/products/ContentStep.tsx#L261) |
+| `ContentStep.5f5b05d2` | 写死 | 价格里不包含、可能另收的。 | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
+| `ContentStep.77c8d59d` | 写死 | 价格里不包含、可能另收的，一条写一项。 | 文字 | [ContentStep.tsx:262](../../apps/web/src/pages/products/ContentStep.tsx#L262) |
+| `ContentStep.b94db300` | 写死 | 推荐的行程或可以去的范围。 | 文字 | [ContentStep.tsx:263](../../apps/web/src/pages/products/ContentStep.tsx#L263) |
+| `ContentStep.dfdcc21b` | 写死 | 行程路线（选填） | 文字 | [ContentStep.tsx:263](../../apps/web/src/pages/products/ContentStep.tsx#L263) |
+| `ContentStep.48875ca6` | 写死 | 客人到达后怎么找到司机：在哪个出口、司机举什么牌、找不到时打哪个电话。 | 文字 | [ContentStep.tsx:264](../../apps/web/src/pages/products/ContentStep.tsx#L264) |
+| `ContentStep.ab2b6819` | 写死 | 清空{name} | 文字 | [ContentStep.tsx:268](../../apps/web/src/pages/products/ContentStep.tsx#L268) |
+| `ContentStep.34062b1b` | 写死 | 还没有填任何一种语言的商品详情。 | 文字 | [ContentStep.tsx:279](../../apps/web/src/pages/products/ContentStep.tsx#L279) |
+| `ContentStep.62b3ae19` | 写死 | 清空{…}的全部内容？ | 文字 | [ContentStep.tsx:284](../../apps/web/src/pages/products/ContentStep.tsx#L284) |
+| `ContentStep.cc62144c` | 写死 | 取消 | 文字 | [ContentStep.tsx:289](../../apps/web/src/pages/products/ContentStep.tsx#L289) |
+| `ContentStep.411cea84` | 写死 | 清空 | 文字 | [ContentStep.tsx:300](../../apps/web/src/pages/products/ContentStep.tsx#L300) |
+| `ContentStep.d9121770` | 写死 | 保存后生效。 | 文字 | [ContentStep.tsx:305](../../apps/web/src/pages/products/ContentStep.tsx#L305) |
 
 ## 多个页面共用：商品「服务规则」里的取消规则（PlatformPolicyLines.tsx）
 

@@ -38,7 +38,7 @@ export function mfaFailureText(err: unknown, lang: ConsoleLang = "zh"): string {
       case "MFA_CODE_REQUIRED":
         return "请先输入现在验证器上的动态码（或一个恢复码），确认是你本人。";
       default:
-        if (err.status < 500 && err.message !== "") return err.message;
+        if (err.status < 500 && err.message !== "") return lang === "en" ? apiErrorEnglish(err) : err.message;
     }
   }
   return "系统暂时无法完成两步验证，请稍后再试。";

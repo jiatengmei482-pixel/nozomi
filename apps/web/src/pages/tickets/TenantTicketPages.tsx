@@ -27,7 +27,7 @@ import { TextAreaField } from "../../components/TextAreaField.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { orderPath } from "../../lib/dispatch-display.ts";
-import { failureText } from "../../lib/failure.ts";
+import { apiErrorEnglish, failureText } from "../../lib/failure.ts";
 import { formatLocalDateTime } from "../../lib/master-display.ts";
 import { LIABLE_PARTY_NAMES, PRIORITY_BADGES, TENANT_TICKETS_PAGE, TICKET_SOURCE_NAMES, TICKET_SOURCE_NAMES_EN, TICKET_STATUS_BADGES, authorText, ticketStatusBadge, moneyLabel, outcomeName, tenantTicketPath, ticketTypeName } from "../../lib/order-center-display.ts";
 import { DEDUCTIONS_PATH, deductionBasisText, deductionKindName, deductionStatusBadge } from "../../lib/rescue-display.ts";
@@ -261,7 +261,7 @@ export function TenantTicketDetailPage() {
       setReply("");
       toast(tx("已回复平台", "Reply sent to the platform"));
     } catch (err) {
-      if (!handleAuthFailure(err)) setReplyError(err instanceof ApiError && err.status < 500 && err.code !== "VALIDATION_FAILED" ? err.message : tx(`${failureText(err, "回复", lang)}你写的内容还在。`, `${failureText(err, "回复", lang)} What you wrote is still here.`));
+      if (!handleAuthFailure(err)) setReplyError(err instanceof ApiError && err.status < 500 && err.code !== "VALIDATION_FAILED" ? (lang === "en" ? apiErrorEnglish(err) : err.message) : tx(`${failureText(err, "回复", lang)}你写的内容还在。`, `${failureText(err, "回复", lang)} What you wrote is still here.`));
     } finally {
       setSending(false);
     }
