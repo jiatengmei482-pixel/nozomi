@@ -1,11 +1,13 @@
 # 前端公共组件和共用文案（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2233 条：写死 1360 条，已走 key 873 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2323 条：写死 1360 条，已走 key 963 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](shared.md) · 第 2 份
 
 ## 页面
 
+- [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（38 条）
+- [通知中心页面上的显示（notification-display.ts）](#通知中心页面上的显示notification-displayts)（1 条）
 - [供应商入驻（onboarding-display.ts）](#供应商入驻onboarding-displayts)（97 条）
 - [订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）](#订单详情行程卡片里的区域价说明order-area-price-displayts)（18 条）
 - [订单中心（order-center-display.ts）](#订单中心order-center-displayts)（53 条）
@@ -30,6 +32,63 @@
 - [时刻、日期的输入整理和「读回来的话」（time-input.ts）](#时刻日期的输入整理和读回来的话time-inputts)（12 条）
 - [配色切换（palette-texts.ts）](#配色切换palette-textsts)（6 条）
 - [主题（theme.ts）](#主题themets)（3 条）
+
+## 运营审核 no-show 时看的证据（no-show-evidence.ts）
+
+用在：供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+
+文件：`apps/web/src/lib/no-show-evidence.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `no-show-evidence.505f256b` | 写死 | ？没有核对记录 | 文字 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
+| `no-show-evidence.6e02be68` | 写死 | ✗ 不满足 | 提示 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
+| `no-show-evidence.97ac5fe0` | 写死 | ✓ 满足 | 文字 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
+| `no-show-evidence.0d8c3337` | 写死 | 审核通过 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
+| `no-show-evidence.78bd53c6` | 写死 | 审核驳回 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
+| `no-show-evidence.aeacdc89` | 写死 | 等平台审核 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
+| `no-show-evidence.orderFileKind.guestReceipt` | 已走 key | 客人的交通费收据 | 文字 | [no-show-evidence.ts:36](../../apps/web/src/lib/no-show-evidence.ts#L36) |
+| `no-show-evidence.0f10e46d` | 写死 | 票据 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.25d272e2` | 写死 | 举牌照片 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.6c198a43` | 写死 | 联系截图 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.e4276d38` | 写死 | 到达屏 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
+| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
+| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
+| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:65](../../apps/web/src/lib/no-show-evidence.ts#L65) |
+| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
+| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
+| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:75](../../apps/web/src/lib/no-show-evidence.ts#L75) |
+| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
+| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
+| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
+| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
+| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
+| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
+| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:93](../../apps/web/src/lib/no-show-evidence.ts#L93) |
+| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
+| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
+| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:112](../../apps/web/src/lib/no-show-evidence.ts#L112) |
+| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
+| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
+| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
+| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
+| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:124](../../apps/web/src/lib/no-show-evidence.ts#L124) |
+| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:125](../../apps/web/src/lib/no-show-evidence.ts#L125) |
+| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
+| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
+| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
+| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
+| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
+
+## 通知中心页面上的显示（notification-display.ts）
+
+用在：供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
+
+文件：`apps/web/src/lib/notification-display.ts`
+
+| key | 状态 | 中文 | 类型 | 位置 |
+| --- | --- | --- | --- | --- |
+| `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:50](../../apps/web/src/lib/notification-display.ts#L50) |
 
 ## 供应商入驻（onboarding-display.ts）
 

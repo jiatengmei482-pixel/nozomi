@@ -1,6 +1,6 @@
 # 前端公共组件和共用文案（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2233 条：写死 1360 条，已走 key 873 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 2323 条：写死 1360 条，已走 key 963 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](shared-2.md)
 
@@ -41,7 +41,7 @@
 - [预订页（book-display-texts.ts）](#预订页book-display-textsts)（61 条）
 - [预订页（book-new.ts）](#预订页book-newts)（1 条）
 - [渠道、加价规则、双人复核在页面上的写法（channel-display.ts）](#渠道加价规则双人复核在页面上的写法channel-displayts)（160 条）
-- [包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）](#包车机场开始--机场结束套餐的固定文案charter-airport-copyts)（106 条）
+- [包车机场开始 / 机场结束套餐的固定文案（charter-airport-copy.ts）](#包车机场开始--机场结束套餐的固定文案charter-airport-copyts)（196 条）
 - [包车三层区域的价格页模型（charter-layers.ts）](#包车三层区域的价格页模型charter-layersts)（32 条）
 - [供应商后台的界面语言（console-lang.ts）](#供应商后台的界面语言console-langts)（1 条）
 - [「复制」没复制成功时的提示（copy-text-texts.ts）](#复制没复制成功时的提示copy-text-textsts)（5 条）
@@ -59,8 +59,6 @@
 - [两步验证的文案（mfa-display.ts）](#两步验证的文案mfa-displayts)（14 条）
 - [供应商账号两步验证（mfa-texts.ts）](#供应商账号两步验证mfa-textsts)（137 条）
 - [司机未到的固定补偿（no-show-compensation-texts.ts）](#司机未到的固定补偿no-show-compensation-textsts)（25 条）
-- [运营审核 no-show 时看的证据（no-show-evidence.ts）](#运营审核-no-show-时看的证据no-show-evidencets)（38 条）
-- [通知中心页面上的显示（notification-display.ts）](#通知中心页面上的显示notification-displayts)（1 条）
 
 ## 登录相关接口的客户端（client.ts）
 
@@ -1027,6 +1025,96 @@
 | `tenant.charterAirport.prices.expiring` | 已走 key | {date} 到期 | 文字 | [charter-airport-copy.ts:116](../../apps/web/src/lib/charter-airport-copy.ts#L116) |
 | `tenant.charterAirport.prices.overlap` | 已走 key | 和这一格别的日期的价格重叠 | 文字 | [charter-airport-copy.ts:117](../../apps/web/src/lib/charter-airport-copy.ts#L117) |
 | `tenant.charterAirport.prices.ineffective` | 已走 key | 绑定已停用，报价时不生效 | 文字 | [charter-airport-copy.ts:118](../../apps/web/src/lib/charter-airport-copy.ts#L118) |
+| `order.charterScenario.airportStart~2` | 已走 key | {airport} pickup | 文字 | [charter-airport-copy.ts:168](../../apps/web/src/lib/charter-airport-copy.ts#L168) |
+| `order.charterScenario.airportEnd~2` | 已走 key | {airport} drop-off | 文字 | [charter-airport-copy.ts:169](../../apps/web/src/lib/charter-airport-copy.ts#L169) |
+| `order.charterScenario.own~2` | 已走 key | Priced separately, includes the {end} surcharge | 文字 | [charter-airport-copy.ts:170](../../apps/web/src/lib/charter-airport-copy.ts#L170) |
+| `order.charterScenario.inherit~2` | 已走 key | Uses the regular package price | 文字 | [charter-airport-copy.ts:171](../../apps/web/src/lib/charter-airport-copy.ts#L171) |
+| `order.charterScenario.line~2` | 已走 key | Airport package: {what} ({how}) | 文字 | [charter-airport-copy.ts:172](../../apps/web/src/lib/charter-airport-copy.ts#L172) |
+| `order.charterScenario.endPickup~2` | 已走 key | pickup | 文字 | [charter-airport-copy.ts:173](../../apps/web/src/lib/charter-airport-copy.ts#L173) |
+| `order.charterScenario.endDropoff~2` | 已走 key | drop-off | 文字 | [charter-airport-copy.ts:174](../../apps/web/src/lib/charter-airport-copy.ts#L174) |
+| `order.charterScenario.included~2` | 已走 key | Included in the airport package, no extra charge | 文字 | [charter-airport-copy.ts:175](../../apps/web/src/lib/charter-airport-copy.ts#L175) |
+| `tenant.charterAirport.title~2` | 已走 key | Airport packages | 标题 | [charter-airport-copy.ts:176](../../apps/web/src/lib/charter-airport-copy.ts#L176) |
+| `tenant.charterAirport.lead~2` | 已走 key | Pickup inside an airport area bound here = starts with airport pickup; drop-off inside = ends with airport drop-off. The fourth table on the prices page, “Airport package prices”, can price by airport. Airport areas only decide whether pickup or drop-off is at the airport, and must lie entirely within this product’s service areas or pickup/drop-off surcharge areas. | 说明 | [charter-airport-copy.ts:177](../../apps/web/src/lib/charter-airport-copy.ts#L177) |
+| `tenant.charterAirport.leadPlatform~2` | 已走 key | Pickup inside these airport areas = starts with airport pickup; drop-off inside = ends with airport drop-off. See the fourth table on the prices page for airport package prices. | 说明 | [charter-airport-copy.ts:178](../../apps/web/src/lib/charter-airport-copy.ts#L178) |
+| `tenant.charterAirport.notMigrated~2` | 已走 key | Available after migrating to the three area layers | 文字 | [charter-airport-copy.ts:179](../../apps/web/src/lib/charter-airport-copy.ts#L179) |
+| `tenant.charterAirport.group.airportStart~2` | 已走 key | Airport start (starts with airport pickup) | 文字 | [charter-airport-copy.ts:180](../../apps/web/src/lib/charter-airport-copy.ts#L180) |
+| `tenant.charterAirport.group.airportEnd~2` | 已走 key | Airport end (ends with airport drop-off) | 文字 | [charter-airport-copy.ts:181](../../apps/web/src/lib/charter-airport-copy.ts#L181) |
+| `tenant.charterAirport.scenario~2` | 已走 key | Scenario | 文字 | [charter-airport-copy.ts:182](../../apps/web/src/lib/charter-airport-copy.ts#L182) |
+| `tenant.charterAirport.status~2` | 已走 key | Status | 文字 | [charter-airport-copy.ts:183](../../apps/web/src/lib/charter-airport-copy.ts#L183) |
+| `tenant.charterAirport.scenario.airportStart~2` | 已走 key | Airport start | 文字 | [charter-airport-copy.ts:184](../../apps/web/src/lib/charter-airport-copy.ts#L184) |
+| `tenant.charterAirport.scenario.airportEnd~2` | 已走 key | Airport end | 文字 | [charter-airport-copy.ts:185](../../apps/web/src/lib/charter-airport-copy.ts#L185) |
+| `tenant.charterAirport.airport~2` | 已走 key | Airport | 文字 | [charter-airport-copy.ts:186](../../apps/web/src/lib/charter-airport-copy.ts#L186) |
+| `tenant.charterAirport.area~2` | 已走 key | Airport area | 文字 | [charter-airport-copy.ts:187](../../apps/web/src/lib/charter-airport-copy.ts#L187) |
+| `tenant.charterAirport.shortName~2` | 已走 key | Chinese short name (optional) | 名称 | [charter-airport-copy.ts:188](../../apps/web/src/lib/charter-airport-copy.ts#L188) |
+| `tenant.charterAirport.shortNameHint~2` | 已走 key | The airport name in the customer-facing name, e.g. “成田机场”; if empty, the master data’s Chinese name is used. Up to {max} characters | 说明 | [charter-airport-copy.ts:189](../../apps/web/src/lib/charter-airport-copy.ts#L189) |
+| `tenant.charterAirport.pickAirport~2` | 已走 key | Choose an airport | 文字 | [charter-airport-copy.ts:190](../../apps/web/src/lib/charter-airport-copy.ts#L190) |
+| `tenant.charterAirport.pickArea~2` | 已走 key | Choose an airport area | 文字 | [charter-airport-copy.ts:191](../../apps/web/src/lib/charter-airport-copy.ts#L191) |
+| `tenant.charterAirport.disabledOption~2` | 已走 key | {name} (disabled) | 文字 | [charter-airport-copy.ts:192](../../apps/web/src/lib/charter-airport-copy.ts#L192) |
+| `tenant.charterAirport.add~2` | 已走 key | Add airport | 文字 | [charter-airport-copy.ts:193](../../apps/web/src/lib/charter-airport-copy.ts#L193) |
+| `tenant.charterAirport.remove~2` | 已走 key | Delete | 文字 | [charter-airport-copy.ts:194](../../apps/web/src/lib/charter-airport-copy.ts#L194) |
+| `tenant.charterAirport.removeLabel~2` | 已走 key | Delete airport {index} of {group} | 名称 | [charter-airport-copy.ts:195](../../apps/web/src/lib/charter-airport-copy.ts#L195) |
+| `tenant.charterAirport.rowLabel~2` | 已走 key | {field} of airport {index} in {group} | 名称 | [charter-airport-copy.ts:196](../../apps/web/src/lib/charter-airport-copy.ts#L196) |
+| `tenant.charterAirport.save~2` | 已走 key | Save airport packages | 文字 | [charter-airport-copy.ts:197](../../apps/web/src/lib/charter-airport-copy.ts#L197) |
+| `tenant.charterAirport.saved~2` | 已走 key | Airport packages saved | 文字 | [charter-airport-copy.ts:198](../../apps/web/src/lib/charter-airport-copy.ts#L198) |
+| `tenant.charterAirport.unsaved~2` | 已走 key | Airport packages have unsaved changes | 文字 | [charter-airport-copy.ts:199](../../apps/web/src/lib/charter-airport-copy.ts#L199) |
+| `tenant.charterAirport.empty~2` | 已走 key | No airports bound yet | 空状态 | [charter-airport-copy.ts:200](../../apps/web/src/lib/charter-airport-copy.ts#L200) |
+| `tenant.charterAirport.ineffective~2` | 已走 key | The airport area or airport is disabled, so this doesn’t apply to quotes | 文字 | [charter-airport-copy.ts:201](../../apps/web/src/lib/charter-airport-copy.ts#L201) |
+| `tenant.charterAirport.loadFailed~2` | 已走 key | Airport packages couldn’t be loaded | 提示 | [charter-airport-copy.ts:202](../../apps/web/src/lib/charter-airport-copy.ts#L202) |
+| `tenant.charterAirport.retry~2` | 已走 key | Try again | 文字 | [charter-airport-copy.ts:203](../../apps/web/src/lib/charter-airport-copy.ts#L203) |
+| `tenant.charterAirport.reload~2` | 已走 key | Reload | 文字 | [charter-airport-copy.ts:204](../../apps/web/src/lib/charter-airport-copy.ts#L204) |
+| `tenant.charterAirport.required.airport~2` | 已走 key | Choose an airport | 文字 | [charter-airport-copy.ts:205](../../apps/web/src/lib/charter-airport-copy.ts#L205) |
+| `tenant.charterAirport.required.area~2` | 已走 key | Choose an airport area | 文字 | [charter-airport-copy.ts:206](../../apps/web/src/lib/charter-airport-copy.ts#L206) |
+| `tenant.charterAirport.shortNameTooLong~2` | 已走 key | The Chinese short name can have at most {max} characters | 文字 | [charter-airport-copy.ts:207](../../apps/web/src/lib/charter-airport-copy.ts#L207) |
+| `tenant.charterAirport.tooMany~2` | 已走 key | A scenario can bind at most {max} airports | 文字 | [charter-airport-copy.ts:208](../../apps/web/src/lib/charter-airport-copy.ts#L208) |
+| `tenant.charterAirport.duplicateAirport~2` | 已走 key | This airport is bound twice in the same scenario | 文字 | [charter-airport-copy.ts:209](../../apps/web/src/lib/charter-airport-copy.ts#L209) |
+| `tenant.charterAirport.duplicateArea~2` | 已走 key | In one scenario, an airport area can be bound to only one airport | 文字 | [charter-airport-copy.ts:210](../../apps/web/src/lib/charter-airport-copy.ts#L210) |
+| `tenant.charterAirport.notSaved~2` | 已走 key | Not saved. | 文字 | [charter-airport-copy.ts:211](../../apps/web/src/lib/charter-airport-copy.ts#L211) |
+| `tenant.charterAirport.fixBelow~2` | 已走 key | {count} item(s) to fix; see the red marks below. | 文字 | [charter-airport-copy.ts:212](../../apps/web/src/lib/charter-airport-copy.ts#L212) |
+| `tenant.charterAirport.versionConflict~2` | 已走 key | Someone just changed this product. Click “Reload” and save again. | 文字 | [charter-airport-copy.ts:213](../../apps/web/src/lib/charter-airport-copy.ts#L213) |
+| `tenant.charterAirport.pricesExist~2` | 已走 key | The unbound airport still has airport package prices. Delete them on the prices page first, then unbind. | 文字 | [charter-airport-copy.ts:214](../../apps/web/src/lib/charter-airport-copy.ts#L214) |
+| `tenant.charterAirport.layoutNotMigrated~2` | 已走 key | This product hasn’t been migrated to the three area layers, so airport packages can’t be set. | 文字 | [charter-airport-copy.ts:215](../../apps/web/src/lib/charter-airport-copy.ts#L215) |
+| `tenant.charterAirport.platformEmpty~2` | 已走 key | No airports bound | 空状态 | [charter-airport-copy.ts:216](../../apps/web/src/lib/charter-airport-copy.ts#L216) |
+| `tenant.charterAirport.prices.title~2` | 已走 key | Airport package prices | 标题 | [charter-airport-copy.ts:217](../../apps/web/src/lib/charter-airport-copy.ts#L217) |
+| `tenant.charterAirport.prices.lead~2` | 已走 key | Fill by scenario × airport × vehicle group; columns are package hours. A filled cell is a separate price: it replaces the regular package price and waives this end’s pickup/drop-off surcharge. Empty = inherited (regular package price + this end’s surcharge), shown in grey. Separate prices above the inherited price are highlighted. Unit prices for included km, extra km and overtime left empty = same as the regular package. | 说明 | [charter-airport-copy.ts:218](../../apps/web/src/lib/charter-airport-copy.ts#L218) |
+| `tenant.charterAirport.prices.import~2` | 已走 key | You can also import with the price sheet: rows whose “Airport scenario” column is “Airport start / Airport end” are airport package prices. | 文字 | [charter-airport-copy.ts:219](../../apps/web/src/lib/charter-airport-copy.ts#L219) |
+| `tenant.charterAirport.prices.noBindings~2` | 已走 key | No airports bound yet. Bind airports under “Airport packages” in “① Basics” first, then come back to fill airport package prices. | 文字 | [charter-airport-copy.ts:220](../../apps/web/src/lib/charter-airport-copy.ts#L220) |
+| `tenant.charterAirport.prices.noPackages~2` | 已走 key | No package hours yet: add packages under “Package prices” above first. | 文字 | [charter-airport-copy.ts:221](../../apps/web/src/lib/charter-airport-copy.ts#L221) |
+| `tenant.charterAirport.prices.loadFailed~2` | 已走 key | The airport bindings needed for airport package prices couldn’t be loaded | 提示 | [charter-airport-copy.ts:222](../../apps/web/src/lib/charter-airport-copy.ts#L222) |
+| `tenant.charterAirport.prices.groupHeader~2` | 已走 key | Vehicle group | 文字 | [charter-airport-copy.ts:223](../../apps/web/src/lib/charter-airport-copy.ts#L223) |
+| `tenant.charterAirport.prices.hoursHeader~2` | 已走 key | {hours} h ({currency}) | 文字 | [charter-airport-copy.ts:224](../../apps/web/src/lib/charter-airport-copy.ts#L224) |
+| `tenant.charterAirport.prices.rowLabel~2` | 已走 key | {title} · {scenario} · {airport} · {group} · {hours} h | 名称 | [charter-airport-copy.ts:225](../../apps/web/src/lib/charter-airport-copy.ts#L225) |
+| `tenant.charterAirport.prices.groupRow~2` | 已走 key | {scenario} · {airport} (airport area: {area}) | 文字 | [charter-airport-copy.ts:226](../../apps/web/src/lib/charter-airport-copy.ts#L226) |
+| `tenant.charterAirport.prices.cellLabel~2` | 已走 key | Separate price for {scenario} · {airport} · {group} · {hours} h | 名称 | [charter-airport-copy.ts:227](../../apps/web/src/lib/charter-airport-copy.ts#L227) |
+| `tenant.charterAirport.prices.unitLabel~2` | 已走 key | {field} for {scenario} · {airport} · {group} · {hours} h | 名称 | [charter-airport-copy.ts:228](../../apps/web/src/lib/charter-airport-copy.ts#L228) |
+| `tenant.charterAirport.prices.inherit~2` | 已走 key | Inherited: {parts} | 文字 | [charter-airport-copy.ts:229](../../apps/web/src/lib/charter-airport-copy.ts#L229) |
+| `tenant.charterAirport.prices.inheritTotal~2` | 已走 key | Inherited {amount} | 文字 | [charter-airport-copy.ts:230](../../apps/web/src/lib/charter-airport-copy.ts#L230) |
+| `tenant.charterAirport.prices.part.normal~2` | 已走 key | regular {amount} | 文字 | [charter-airport-copy.ts:231](../../apps/web/src/lib/charter-airport-copy.ts#L231) |
+| `tenant.charterAirport.prices.part.pickup~2` | 已走 key | pickup surcharge {amount} | 文字 | [charter-airport-copy.ts:232](../../apps/web/src/lib/charter-airport-copy.ts#L232) |
+| `tenant.charterAirport.prices.part.dropoff~2` | 已走 key | drop-off surcharge {amount} | 文字 | [charter-airport-copy.ts:233](../../apps/web/src/lib/charter-airport-copy.ts#L233) |
+| `tenant.charterAirport.prices.inheritUnknown~2` | 已走 key | Inherited: {reason} | 文字 | [charter-airport-copy.ts:234](../../apps/web/src/lib/charter-airport-copy.ts#L234) |
+| `tenant.charterAirport.prices.reason.noNormal~2` | 已走 key | No regular package price for these hours, so empty can’t quote | 文字 | [charter-airport-copy.ts:235](../../apps/web/src/lib/charter-airport-copy.ts#L235) |
+| `tenant.charterAirport.prices.reason.noLocation~2` | 已走 key | The airport location or area shape couldn’t be obtained, so the inherited price can’t be calculated | 文字 | [charter-airport-copy.ts:236](../../apps/web/src/lib/charter-airport-copy.ts#L236) |
+| `tenant.charterAirport.prices.reason.noSurcharge~2` | 已走 key | This end has no usable pickup/drop-off surcharge, so empty can’t quote | 文字 | [charter-airport-copy.ts:237](../../apps/web/src/lib/charter-airport-copy.ts#L237) |
+| `tenant.charterAirport.prices.higher~2` | 已走 key | Higher than inherited {amount} | 文字 | [charter-airport-copy.ts:238](../../apps/web/src/lib/charter-airport-copy.ts#L238) |
+| `tenant.charterAirport.prices.units~2` | 已走 key | Unit prices | 文字 | [charter-airport-copy.ts:239](../../apps/web/src/lib/charter-airport-copy.ts#L239) |
+| `tenant.charterAirport.prices.unitsOpen~2` | 已走 key | Show unit prices: {label} | 文字 | [charter-airport-copy.ts:240](../../apps/web/src/lib/charter-airport-copy.ts#L240) |
+| `tenant.charterAirport.prices.unitsHint~2` | 已走 key | Empty = same as the regular package | 说明 | [charter-airport-copy.ts:241](../../apps/web/src/lib/charter-airport-copy.ts#L241) |
+| `tenant.charterAirport.prices.field.price~2` | 已走 key | Separate price | 文字 | [charter-airport-copy.ts:242](../../apps/web/src/lib/charter-airport-copy.ts#L242) |
+| `tenant.charterAirport.prices.field.km~2` | 已走 key | Included km | 文字 | [charter-airport-copy.ts:243](../../apps/web/src/lib/charter-airport-copy.ts#L243) |
+| `tenant.charterAirport.prices.field.overKm~2` | 已走 key | Extra per km | 文字 | [charter-airport-copy.ts:244](../../apps/web/src/lib/charter-airport-copy.ts#L244) |
+| `tenant.charterAirport.prices.field.overtime~2` | 已走 key | Overtime per hour | 文字 | [charter-airport-copy.ts:245](../../apps/web/src/lib/charter-airport-copy.ts#L245) |
+| `tenant.charterAirport.prices.priceRequired~2` | 已走 key | Unit prices need a separate price (unit prices only apply to separate pricing) | 提示 | [charter-airport-copy.ts:246](../../apps/web/src/lib/charter-airport-copy.ts#L246) |
+| `tenant.charterAirport.prices.kmInvalid~2` | 已走 key | Included km must be a whole number from 1 to {max} | 提示 | [charter-airport-copy.ts:247](../../apps/web/src/lib/charter-airport-copy.ts#L247) |
+| `tenant.charterAirport.prices.otherSegments~2` | 已走 key | {count} more price period(s) on other dates; change them with price sheet import/export | 文字 | [charter-airport-copy.ts:248](../../apps/web/src/lib/charter-airport-copy.ts#L248) |
+| `tenant.charterAirport.prices.unsaved~2` | 已走 key | Changed, unsaved | 文字 | [charter-airport-copy.ts:249](../../apps/web/src/lib/charter-airport-copy.ts#L249) |
+| `tenant.charterAirport.prices.deleted~2` | 已走 key | Will be deleted, back to inherited | 文字 | [charter-airport-copy.ts:250](../../apps/web/src/lib/charter-airport-copy.ts#L250) |
+| `tenant.charterAirport.prices.enabled~2` | 已走 key | Active | 文字 | [charter-airport-copy.ts:251](../../apps/web/src/lib/charter-airport-copy.ts#L251) |
+| `tenant.charterAirport.prices.disabled~2` | 已走 key | Disabled | 文字 | [charter-airport-copy.ts:252](../../apps/web/src/lib/charter-airport-copy.ts#L252) |
+| `tenant.charterAirport.prices.upcoming~2` | 已走 key | Effective from {date} | 文字 | [charter-airport-copy.ts:253](../../apps/web/src/lib/charter-airport-copy.ts#L253) |
+| `tenant.charterAirport.prices.expired~2` | 已走 key | Expired | 文字 | [charter-airport-copy.ts:254](../../apps/web/src/lib/charter-airport-copy.ts#L254) |
+| `tenant.charterAirport.prices.expiring~2` | 已走 key | Expires {date} | 文字 | [charter-airport-copy.ts:255](../../apps/web/src/lib/charter-airport-copy.ts#L255) |
+| `tenant.charterAirport.prices.overlap~2` | 已走 key | Overlaps another period of this cell | 文字 | [charter-airport-copy.ts:256](../../apps/web/src/lib/charter-airport-copy.ts#L256) |
+| `tenant.charterAirport.prices.ineffective~2` | 已走 key | Binding disabled, doesn’t apply to quotes | 文字 | [charter-airport-copy.ts:257](../../apps/web/src/lib/charter-airport-copy.ts#L257) |
 
 ## 包车三层区域的价格页模型（charter-layers.ts）
 
@@ -1774,60 +1862,3 @@
 | `no-show-compensation.compensationBasis` | 已走 key | {head}：结算价 {settlement} × {percent}%{difference}{fixed} | 文字 | [no-show-compensation-texts.ts:36](../../apps/web/src/lib/no-show-compensation-texts.ts#L36) |
 | `no-show-compensation.basisFixedPart` | 已走 key |  + 司机未到固定补偿 {amount} | 文字 | [no-show-compensation-texts.ts:37](../../apps/web/src/lib/no-show-compensation-texts.ts#L37) |
 | `no-show-compensation.basisFixedOnly` | 已走 key | {head}：司机未到固定补偿 {amount}（结算价 × 100% 的违约金已按救援记过，这里不再记） | 文字 | [no-show-compensation-texts.ts:38](../../apps/web/src/lib/no-show-compensation-texts.ts#L38) |
-
-## 运营审核 no-show 时看的证据（no-show-evidence.ts）
-
-用在：供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-
-文件：`apps/web/src/lib/no-show-evidence.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `no-show-evidence.505f256b` | 写死 | ？没有核对记录 | 文字 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
-| `no-show-evidence.6e02be68` | 写死 | ✗ 不满足 | 提示 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
-| `no-show-evidence.97ac5fe0` | 写死 | ✓ 满足 | 文字 | [no-show-evidence.ts:32](../../apps/web/src/lib/no-show-evidence.ts#L32) |
-| `no-show-evidence.0d8c3337` | 写死 | 审核通过 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
-| `no-show-evidence.78bd53c6` | 写死 | 审核驳回 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
-| `no-show-evidence.aeacdc89` | 写死 | 等平台审核 | 文字 | [no-show-evidence.ts:33](../../apps/web/src/lib/no-show-evidence.ts#L33) |
-| `no-show-evidence.orderFileKind.guestReceipt` | 已走 key | 客人的交通费收据 | 文字 | [no-show-evidence.ts:36](../../apps/web/src/lib/no-show-evidence.ts#L36) |
-| `no-show-evidence.0f10e46d` | 写死 | 票据 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
-| `no-show-evidence.25d272e2` | 写死 | 举牌照片 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
-| `no-show-evidence.6c198a43` | 写死 | 联系截图 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
-| `no-show-evidence.e4276d38` | 写死 | 到达屏 | 文字 | [no-show-evidence.ts:38](../../apps/web/src/lib/no-show-evidence.ts#L38) |
-| `no-show-evidence.0e5ce924` | 写死 | {…} 到 {…} | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
-| `no-show-evidence.dd581bca` | 写死 | {…} 起，不限时长 | 文字 | [no-show-evidence.ts:47](../../apps/web/src/lib/no-show-evidence.ts#L47) |
-| `no-show-evidence.4e618aac` | 写死 | {…}（提交时） | 文字 | [no-show-evidence.ts:65](../../apps/web/src/lib/no-show-evidence.ts#L65) |
-| `no-show-evidence.0698c638` | 写死 | 按用车时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
-| `no-show-evidence.a3aac255` | 写死 | 按现在的落地时间算 | 文字 | [no-show-evidence.ts:66](../../apps/web/src/lib/no-show-evidence.ts#L66) |
-| `no-show-evidence.8014b628` | 写死 | 提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。 | 说明 | [no-show-evidence.ts:75](../../apps/web/src/lib/no-show-evidence.ts#L75) |
-| `no-show-evidence.d0856754` | 写死 | 司机没有点「已到达」 | 文字 | [no-show-evidence.ts:84](../../apps/web/src/lib/no-show-evidence.ts#L84) |
-| `no-show-evidence.a082a450` | 写死 | 平台代传，没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
-| `no-show-evidence.c8efa057` | 写死 | 没有定位 | 文字 | [no-show-evidence.ts:86](../../apps/web/src/lib/no-show-evidence.ts#L86) |
-| `no-show-evidence.5889ee8f` | 写死 | {at}，距上车点 {arrival\_distance\_m} 米{…} | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
-| `no-show-evidence.c4dd7342` | 写死 | （超过 {maxArrivalDistanceMeters} 米） | 文字 | [no-show-evidence.ts:87](../../apps/web/src/lib/no-show-evidence.ts#L87) |
-| `no-show-evidence.4c1d41ef` | 写死 | 这一单不是接机，不记落地时间 | 文字 | [no-show-evidence.ts:92](../../apps/web/src/lib/no-show-evidence.ts#L92) |
-| `no-show-evidence.ed2b7eab` | 写死 | {…}（客人和司机都没有报，按计划到达时间算） | 文字 | [no-show-evidence.ts:93](../../apps/web/src/lib/no-show-evidence.ts#L93) |
-| `no-show-evidence.82602fb1` | 写死 | ；客人和司机报的不一致，取较晚的 | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
-| `no-show-evidence.d75c6b52` | 写死 | {…}（来源：{…}）{…} | 文字 | [no-show-evidence.ts:94](../../apps/web/src/lib/no-show-evidence.ts#L94) |
-| `no-show-evidence.0fe8c411` | 写死 | 到达：{…}；免费等待 {…} 开始 | 文字 | [no-show-evidence.ts:112](../../apps/web/src/lib/no-show-evidence.ts#L112) |
-| `no-show-evidence.405fdedf` | 写死 | 共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次） | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
-| `no-show-evidence.41c4f224` | 写死 | 没有联系记录 | 文字 | [no-show-evidence.ts:115](../../apps/web/src/lib/no-show-evidence.ts#L115) |
-| `no-show-evidence.9289afc4` | 写死 | {length} 张，最新一张的系统时间 {…} | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
-| `no-show-evidence.fc511ffe` | 写死 | 没有举牌照片 | 文字 | [no-show-evidence.ts:120](../../apps/web/src/lib/no-show-evidence.ts#L120) |
-| `no-show-evidence.4198e577` | 写死 | 司机没有点「申请离开」 | 文字 | [no-show-evidence.ts:124](../../apps/web/src/lib/no-show-evidence.ts#L124) |
-| `no-show-evidence.d817c408` | 写死 | 申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意 | 文字 | [no-show-evidence.ts:125](../../apps/web/src/lib/no-show-evidence.ts#L125) |
-| `no-show-evidence.363e2328` | 写死 | 还没有提交，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
-| `no-show-evidence.798aeafe` | 写死 | 提交 {…}，期限 {due} | 文字 | [no-show-evidence.ts:129](../../apps/web/src/lib/no-show-evidence.ts#L129) |
-| `no-show-evidence.3ed4e3c4` | 写死 | （不在免费等待内） | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
-| `no-show-evidence.4017873f` | 写死 | 即时通讯 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
-| `no-show-evidence.6813e606` | 写死 | 打电话 | 文字 | [no-show-evidence.ts:149](../../apps/web/src/lib/no-show-evidence.ts#L149) |
-
-## 通知中心页面上的显示（notification-display.ts）
-
-用在：供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
-
-文件：`apps/web/src/lib/notification-display.ts`
-
-| key | 状态 | 中文 | 类型 | 位置 |
-| --- | --- | --- | --- | --- |
-| `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:50](../../apps/web/src/lib/notification-display.ts#L50) |
