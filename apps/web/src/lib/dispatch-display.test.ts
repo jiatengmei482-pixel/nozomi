@@ -23,7 +23,7 @@ test("路线、方向、金额、时长、错误码、事件的中文", () => {
   assert.equal(moneyText({ amount: "1234567", currency: "JPY" }), "1,234,567 JPY");
   assert.equal(moneyText({ amount: "1234.50", currency: "CNY" }), "1,234.50 CNY");
   assert.equal(moneyText({ amount: "-500", currency: "JPY" }), "-500 JPY");
-  assert.deepEqual([60, 300, 7_200, 86_400, 45].map(durationText), ["1 分钟", "5 分钟", "2 小时", "1 天", "45 秒"]);
+  assert.deepEqual([60, 300, 7_200, 86_400, 45].map((seconds) => durationText(seconds)), ["1 分钟", "5 分钟", "2 小时", "1 天", "45 秒"]);
   assert.equal(webhookErrorText("WEBHOOK_HTTP_STATUS", 503), "对方返回的不是 2xx（HTTP 503）");
   assert.equal(webhookErrorText("WEBHOOK_TIMEOUT", null), "5 秒内没有应答");
   assert.equal(webhookErrorText(null, 200), "HTTP 200");

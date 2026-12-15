@@ -2,6 +2,8 @@
  * 表格（docs/design/02-components.md 第 5 节）：真正的 <table>，只在自己的容器里横向滚动，第一列固定在左侧。
  * 加载、出错、空三种状态都画在表格容器里（表头保留）；已有内容再次加载时保留旧内容并变淡。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Button } from "./Button.tsx";
 import { StateBlock } from "./States.tsx";
@@ -54,6 +56,8 @@ export interface DataTableProps<T> {
 }
 
 export function DataTable<T>({ label, columns, rows, rowKey, state, refreshing = false, skeletonRows = 5, onRetry, empty }: DataTableProps<T>) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const showRows = state === "ready" || (refreshing && rows.length > 0);
   return (
     <div className="table-wrap" aria-busy={state === "loading" || refreshing || undefined}>
@@ -113,21 +117,21 @@ export function DataTable<T>({ label, columns, rows, rowKey, state, refreshing =
       </div>
       {state === "loading" && !showRows && (
         <span className="visually-hidden" role="status">
-          加载中
+          {tx("加载中", "Loading")}
         </span>
       )}
       {state === "error" && !showRows && (
         <StateBlock
-          title="加载失败"
-          description="请检查网络后重试。"
+          title={tx("加载失败", "Could not load")}
+          description={tx("请检查网络后重试。", "Check your network and try again.")}
           action={
             <Button variant="secondary" onClick={onRetry}>
-              重试
+              {tx("重试", "Try again")}
             </Button>
           }
         />
       )}
-      {state === "forbidden" && <StateBlock tone="neutral" title="你没有权限查看这里" description="需要的话，请联系管理员开通。" />}
+      {state === "forbidden" && <StateBlock tone="neutral" title={tx("你没有权限查看这里", "You do not have access to this page")} description={tx("需要的话，请联系管理员开通。", "Ask your administrator to give you access if you need it.")} />}
       {state === "ready" && rows.length === 0 && empty}
     </div>
   );
@@ -148,12 +152,14 @@ export interface CursorPaginationProps {
 
 /** 游标分页：只有「上一页」「下一页」，没有页码。 */
 export function CursorPagination({ total, pageSize, onPageSizeChange, hasPrevious, hasNext, onPrevious, onNext, busy = false }: CursorPaginationProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   return (
-    <nav className="pagination" aria-label="分页">
+    <nav className="pagination" aria-label={tx("分页", "Pagination")}>
       <div className="pagination__info">
-        {total !== null && <span>{`共 ${new Intl.NumberFormat("zh-Hans").format(total)} 条`}</span>}
+        {total !== null && <span>{tx(`共 ${new Intl.NumberFormat("zh-Hans").format(total)} 条`, `${new Intl.NumberFormat("en").format(total)} total`)}</span>}
         <label className="pagination__size">
-          每页
+          {tx("每页", "Per page")}
           <select className="input select input--sm" value={pageSize} onChange={(event) => onPageSizeChange(Number(event.target.value))}>
             {PAGE_SIZES.map((size) => (
               <option key={size} value={size}>
@@ -161,15 +167,15 @@ export function CursorPagination({ total, pageSize, onPageSizeChange, hasPreviou
               </option>
             ))}
           </select>
-          条
+          {tx("条", "")}
         </label>
       </div>
       <div className="pagination__buttons">
         <Button size="sm" disabled={!hasPrevious || busy} onClick={onPrevious}>
-          上一页
+          {tx("上一页", "Previous")}
         </Button>
         <Button size="sm" disabled={!hasNext || busy} onClick={onNext}>
-          下一页
+          {tx("下一页", "Next")}
         </Button>
       </div>
     </nav>

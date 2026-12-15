@@ -607,194 +607,194 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `OrderMoneySections.dc7a4274` | 写死 | 取消规则 | 标题 | [OrderMoneySections.tsx:29](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L29) |
-| `OrderMoneySections.cb58b21f` | 写死 | 这一单的取消阶梯 | 正文 | [OrderMoneySections.tsx:32](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L32) |
-| `OrderMoneySections.89d38111` | 写死 | 按平台现在的取消政策 | 正文 | [OrderMoneySections.tsx:33](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L33) |
-| `OrderMoneySections.dcf19295` | 写死 | 取消原因 | 正文 | [OrderMoneySections.tsx:38](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L38) |
-| `OrderMoneySections.be784f3c` | 写死 | 你应得 | 正文 | [OrderMoneySections.tsx:42](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L42) |
-| `OrderMoneySections.b9ce4e09` | 写死 | {…}（结算价 × {…}%） | 正文 | [OrderMoneySections.tsx:43](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L43) |
-| `OrderMoneySections.7d93bece` | 写死 | 取消政策由平台按品类和车型级别统一规定；客人取消时按上面的阶梯扣款，你得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消不扣款。 | 正文 | [OrderMoneySections.tsx:48](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L48) |
-| `OrderMoneySections.f4e224f3` | 写死 | 拒绝这次修改 | 标题 | [OrderMoneySections.tsx:60](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L60) |
-| `OrderMoneySections.c9c84651` | 写死 | 返回 | 按钮 | [OrderMoneySections.tsx:68](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L68) |
-| `OrderMoneySections.08b23656` | 写死 | 确认拒绝 | 按钮 | [OrderMoneySections.tsx:78](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L78) |
-| `OrderMoneySections.17d812aa` | 写死 | 拒绝后原预约不变，客人补过的差价退回，客人会收到结果邮件，可能免费取消。 | 正文 | [OrderMoneySections.tsx:83](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L83) |
-| `OrderMoneySections.4f2b15ad` | 写死 | 请写拒绝原因 | 提示 | [OrderMoneySections.tsx:84](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L84) |
-| `OrderMoneySections.56a0bf8c` | 写死 | 拒绝原因 | 名称 | [OrderMoneySections.tsx:84](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L84) |
-| `OrderMoneySections.6a303f2d` | 写死 | 只留在后台和操作记录里，不会给客人看。 | 说明 | [OrderMoneySections.tsx:84](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L84) |
-| `OrderMoneySections.3e433547` | 写死 | 已拒绝：原预约不变，已告诉客人 | 文字 | [OrderMoneySections.tsx:98](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L98) |
-| `OrderMoneySections.547ab7f3` | 写死 | 已同意，订单已更新 | 按钮 | [OrderMoneySections.tsx:98](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L98) |
-| `OrderMoneySections.83c74c41` | 写死 | 已标记调整中 | 文字 | [OrderMoneySections.tsx:98](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L98) |
-| `OrderMoneySections.a909f788` | 写死 | 拒绝 | 文字 | [OrderMoneySections.tsx:99](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L99)、159 行 |
-| `OrderMoneySections.c947e8ae` | 写死 | 同意 | 按钮 | [OrderMoneySections.tsx:99](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L99)、143 行 |
-| `OrderMoneySections.d8ea15cd` | 写死 | 标记调整中 | 文字 | [OrderMoneySections.tsx:99](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L99) |
-| `OrderMoneySections.2d700798` | 写死 | 新的那一天已经订满了：可以加库存后再同意，或者拒绝。修改申请还留着。 | 提示 | [OrderMoneySections.tsx:109](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L109) |
-| `OrderMoneySections.15fdf091` | 写死 | 这位司机没有邮箱，系统通知不到，请电话联系。 | 提示 | [OrderMoneySections.tsx:118](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L118) |
-| `OrderMoneySections.8246949d` | 写死 | 系统已发邮件告诉司机，确认前按原任务执行。 | 提示 | [OrderMoneySections.tsx:118](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L118) |
-| `OrderMoneySections.8d38481e` | 写死 | 你们设置了手动发送，系统不会给司机发邮件，请自己通知司机。 | 提示 | [OrderMoneySections.tsx:118](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L118) |
-| `OrderMoneySections.e99de946` | 写死 | 修改记录 | 标题 | [OrderMoneySections.tsx:121](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L121) |
-| `OrderMoneySections.b8dc4e38` | 写死 | ；结算价 {…} → {…} | 正文 | [OrderMoneySections.tsx:130](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L130) |
-| `OrderMoneySections.7c5ad491` | 写死 | ；说明：{decision\_note} | 正文 | [OrderMoneySections.tsx:131](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L131) |
-| `OrderMoneySections.760ae6e5` | 写死 | （平台代为处理） | 正文 | [OrderMoneySections.tsx:132](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L132) |
-| `OrderMoneySections.97126e97` | 写死 | 原来派的司机或车辆在新的时段有别的单，请改派。 | 提示 | [OrderMoneySections.tsx:133](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L133) |
-| `OrderMoneySections.1ef97499` | 写死 | 需调整司机：{driverWarning} | 提示 | [OrderMoneySections.tsx:134](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L134) |
-| `OrderMoneySections.92322d56` | 写死 | 请在 {…} 之前处理。确认前原预约仍然有效；超时按没确认处理，客人可能免费取消。 | 正文 | [OrderMoneySections.tsx:138](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L138) |
-| `OrderMoneySections.d68ba74b` | 写死 | 调整中 | 按钮 | [OrderMoneySections.tsx:147](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L147) |
-| `OrderMoneySections.6261224a` | 写死 | 上传票据 | 文字 | [OrderMoneySections.tsx:195](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L195) |
-| `OrderMoneySections.577f687c` | 写死 | 金额写成大于 0 的数（{currency}），如 2000 | 文字 | [OrderMoneySections.tsx:203](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L203) |
-| `OrderMoneySections.e46e6327` | 写死 | 高速费、停车费要附票据照片 | 文字 | [OrderMoneySections.tsx:207](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L207) |
-| `OrderMoneySections.a1520571` | 写死 | 提交 | 文字 | [OrderMoneySections.tsx:216](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L216)、235 行 |
-| `OrderMoneySections.3bcc8932` | 写死 | 提交事后加收 | 标题 | [OrderMoneySections.tsx:224](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L224) |
-| `OrderMoneySections.cd669386` | 写死 | 取消 | 按钮 | [OrderMoneySections.tsx:232](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L232) |
-| `OrderMoneySections.8f4b4870` | 写死 | 类型 | 名称 | [OrderMoneySections.tsx:240](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L240) |
-| `OrderMoneySections.1d11de41` | 写死 | 包车一口价已含高速费、停车费，不能另收 | 说明 | [OrderMoneySections.tsx:243](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L243) |
-| `OrderMoneySections.c81a33f7` | 写死 | 不能超过这一单的结算价；超过客人付的 50% 会转平台审核 | 说明 | [OrderMoneySections.tsx:246](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L246) |
-| `OrderMoneySections.d4f05569` | 写死 | 金额（结算价，{currency}） | 名称 | [OrderMoneySections.tsx:246](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L246) |
-| `OrderMoneySections.85aab26b` | 写死 | 如「等了 40 分钟」「多去了一个地方」 | 说明 | [OrderMoneySections.tsx:247](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L247) |
-| `OrderMoneySections.f5bdbb35` | 写死 | 说明 | 名称 | [OrderMoneySections.tsx:247](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L247) |
-| `OrderMoneySections.f584b8c6` | 写死 | 票据照片 | 表单标签 | [OrderMoneySections.tsx:251](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L251) |
-| `OrderMoneySections.6c160962` | 写死 | 高速费、停车费必须附；其他类型没有凭证会转平台审核。 | 正文 | [OrderMoneySections.tsx:253](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L253) |
-| `OrderMoneySections.88894f93` | 写死 | 已上传：{…} | 正文 | [OrderMoneySections.tsx:253](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L253) |
-| `OrderMoneySections.bfbd77f9` | 写死 | 没有凭证会转平台审核。 | 正文 | [OrderMoneySections.tsx:253](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L253) |
-| `OrderMoneySections.9a331f96` | 写死 | 已撤回 | 提示 | [OrderMoneySections.tsx:269](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L269) |
-| `OrderMoneySections.f15592d0` | 写死 | 撤回 | 文字 | [OrderMoneySections.tsx:271](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L271)、301 行 |
-| `OrderMoneySections.b26b27cf` | 写死 | 事后加收 | 标题 | [OrderMoneySections.tsx:278](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L278) |
-| `OrderMoneySections.08ff63a8` | 写死 | 提交加收 | 按钮 | [OrderMoneySections.tsx:282](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L282) |
-| `OrderMoneySections.10445c8c` | 写死 | 没有加收。服务结束 24 小时内可以提交超时、等待、加停靠点等费用（平台订单不收现金）。 | 正文 | [OrderMoneySections.tsx:286](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L286) |
-| `OrderMoneySections.6dfd0444` | 写死 | （你报的 {…}，平台通过了这么多） | 正文 | [OrderMoneySections.tsx:293](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L293) |
-| `OrderMoneySections.5880f95b` | 写死 |  · 客人可以在 {…} 之前提异议，之后自动扣款 | 正文 | [OrderMoneySections.tsx:295](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L295) |
-| `OrderMoneySections.09342037` | 写死 |  · 客人的异议：{dispute\_reason} | 正文 | [OrderMoneySections.tsx:297](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L297) |
-| `OrderMoneySections.0507feae` | 写死 | 已提交：客人有 48 小时异议期，之后自动扣款 | 提示 | [OrderMoneySections.tsx:313](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L313) |
-| `OrderPages.a03332c7` | 写死 | 订单 | 名称 | [OrderPages.tsx:56](../../apps/web/src/pages/orders/OrderPages.tsx#L56)、99、100、138、139、169、391 行 |
-| `OrderPages.4843065a` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [OrderPages.tsx:57](../../apps/web/src/pages/orders/OrderPages.tsx#L57) |
-| `OrderPages.7afa9257` | 写死 | 你没有权限查看这里 | 标题 | [OrderPages.tsx:57](../../apps/web/src/pages/orders/OrderPages.tsx#L57) |
-| `OrderPages.7142b751` | 写死 | 超时未派车 | 名称 | [OrderPages.tsx:76](../../apps/web/src/pages/orders/OrderPages.tsx#L76)、166 行 |
-| `OrderPages.d4158406` | 写死 | 未派车 | 名称 | [OrderPages.tsx:76](../../apps/web/src/pages/orders/OrderPages.tsx#L76)、166 行 |
-| `OrderPages.b4e5f924` | 写死 | 截止 {…} | 正文 | [OrderPages.tsx:77](../../apps/web/src/pages/orders/OrderPages.tsx#L77) |
-| `OrderPages.341ec97d` | 写死 | 订单 · NOZOMI {name} | 浏览器标题 | [OrderPages.tsx:84](../../apps/web/src/pages/orders/OrderPages.tsx#L84) |
-| `OrderPages.12eeab5e` | 写死 | 订单号 | 文字 | [OrderPages.tsx:115](../../apps/web/src/pages/orders/OrderPages.tsx#L115)、439 行 |
-| `OrderPages.c02b8536` | 写死 | 用车时间（当地） | 文字 | [OrderPages.tsx:122](../../apps/web/src/pages/orders/OrderPages.tsx#L122) |
-| `OrderPages.b13f1a78` | 写死 | 行程 | 文字 | [OrderPages.tsx:123](../../apps/web/src/pages/orders/OrderPages.tsx#L123)、435、442 行 |
-| `OrderPages.315eb0f3` | 写死 | 乘客 | 文字 | [OrderPages.tsx:124](../../apps/web/src/pages/orders/OrderPages.tsx#L124)、448 行 |
-| `OrderPages.d0b4d99f` | 写死 | {name}（{passengers} 人） | 文字 | [OrderPages.tsx:124](../../apps/web/src/pages/orders/OrderPages.tsx#L124) |
-| `OrderPages.bda3fe8f` | 写死 | 派车 | 文字 | [OrderPages.tsx:125](../../apps/web/src/pages/orders/OrderPages.tsx#L125)、166、323、335、467、470 行 |
-| `OrderPages.612bcb30` | 写死 | 状态 | 文字 | [OrderPages.tsx:126](../../apps/web/src/pages/orders/OrderPages.tsx#L126)、167 行 |
-| `OrderPages.82e7ed2a` | 写死 | 修改待确认 | 名称 | [OrderPages.tsx:129](../../apps/web/src/pages/orders/OrderPages.tsx#L129) |
-| `OrderPages.956b9f40` | 写死 | 结算价 | 文字 | [OrderPages.tsx:132](../../apps/web/src/pages/orders/OrderPages.tsx#L132)、454 行 |
-| `OrderPages.90628b3f` | 写死 | 有 {overdueCount} 张单过了派车截止时间还没派车。 | 正文 | [OrderPages.tsx:142](../../apps/web/src/pages/orders/OrderPages.tsx#L142) |
-| `OrderPages.24dbecd4` | 写死 | 只看这些 | 按钮 | [OrderPages.tsx:145](../../apps/web/src/pages/orders/OrderPages.tsx#L145)、153 行 |
-| `OrderPages.d619d28f` | 写死 | 有 {pendingCount} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。 | 正文 | [OrderPages.tsx:150](../../apps/web/src/pages/orders/OrderPages.tsx#L150) |
-| `OrderPages.c01decf0` | 写死 | 只看有修改申请的单。 | 正文 | [OrderPages.tsx:158](../../apps/web/src/pages/orders/OrderPages.tsx#L158) |
-| `OrderPages.d526d356` | 写死 | 看全部 | 按钮 | [OrderPages.tsx:161](../../apps/web/src/pages/orders/OrderPages.tsx#L161) |
-| `OrderPages.32671f8c` | 写死 | 付款后的订单都在这里，按用车时间排列；过了派车截止时间（用车前 24 小时，付款时已不足 24 小时的是付款后 2 小时）还没派车的排在最前面、标红。 | 正文 | [OrderPages.tsx:164](../../apps/web/src/pages/orders/OrderPages.tsx#L164) |
-| `OrderPages.4668ff3b` | 写死 | 全部 | 名称 | [OrderPages.tsx:166](../../apps/web/src/pages/orders/OrderPages.tsx#L166)、167 行 |
-| `OrderPages.593539df` | 写死 | 没有符合条件的订单 | 标题 | [OrderPages.tsx:169](../../apps/web/src/pages/orders/OrderPages.tsx#L169) |
-| `OrderPages.f4722d25` | 写死 | 客人付款后，订单会自动出现在这里。 | 说明 | [OrderPages.tsx:169](../../apps/web/src/pages/orders/OrderPages.tsx#L169) |
-| `OrderPages.a6d46667` | 写死 | 司机链接 | 标题 | [OrderPages.tsx:227](../../apps/web/src/pages/orders/OrderPages.tsx#L227)、478 行 |
-| `OrderPages.3e3cf8ee` | 写死 | 知道了 | 按钮 | [OrderPages.tsx:231](../../apps/web/src/pages/orders/OrderPages.tsx#L231) |
-| `OrderPages.caad723e` | 写死 | 我已发给司机 | 按钮 | [OrderPages.tsx:231](../../apps/web/src/pages/orders/OrderPages.tsx#L231) |
-| `OrderPages.2f6219c1` | 写死 | 把这个链接发给司机（LINE、短信都可以）。 | 正文 | [OrderPages.tsx:236](../../apps/web/src/pages/orders/OrderPages.tsx#L236) |
-| `OrderPages.5a2e9d7c` | 写死 | 需要的话也可以把下面的链接发给司机（LINE、短信都可以），两条链接都能用。 | 正文 | [OrderPages.tsx:236](../../apps/web/src/pages/orders/OrderPages.tsx#L236) |
-| `OrderPages.d4870141` | 写死 | {…}司机不需要账号，在手机上打开就能看这一单、回传出发 / 到达 / 接到 / 完成。 | 正文 | [OrderPages.tsx:236](../../apps/web/src/pages/orders/OrderPages.tsx#L236) |
-| `OrderPages.98332b13` | 写死 | 链接只在这里显示这一次；关掉后看不到了，需要时重新生成（旧的和邮件里的都会作废）。 | 提示 | [OrderPages.tsx:237](../../apps/web/src/pages/orders/OrderPages.tsx#L237) |
-| `OrderPages.ebe06679` | 写死 | 链接 | 表单标签 | [OrderPages.tsx:241](../../apps/web/src/pages/orders/OrderPages.tsx#L241) |
-| `OrderPages.66a193c8` | 写死 | 复制链接 | 名称 | [OrderPages.tsx:244](../../apps/web/src/pages/orders/OrderPages.tsx#L244) |
-| `OrderPages.a10e8c63` | 写死 | 有效期到 {…}（用车结束后 24 小时） | 正文 | [OrderPages.tsx:246](../../apps/web/src/pages/orders/OrderPages.tsx#L246) |
-| `OrderPages.96fa8955` | 写死 | 已排队重发，现有的链接不受影响 | 提示 | [OrderPages.tsx:264](../../apps/web/src/pages/orders/OrderPages.tsx#L264) |
-| `OrderPages.a81cdb22` | 写死 | 发得太频繁了，请过 {…} 秒再试 | 提示 | [OrderPages.tsx:270](../../apps/web/src/pages/orders/OrderPages.tsx#L270) |
-| `OrderPages.dcb46b15` | 写死 | 一会儿 | 提示 | [OrderPages.tsx:270](../../apps/web/src/pages/orders/OrderPages.tsx#L270) |
-| `OrderPages.a9604ccf` | 写死 | 重发邮件 | 文字 | [OrderPages.tsx:271](../../apps/web/src/pages/orders/OrderPages.tsx#L271)、283 行 |
-| `OrderPages.ba0a3f05` | 写死 | 排队中… | 文字 | [OrderPages.tsx:281](../../apps/web/src/pages/orders/OrderPages.tsx#L281) |
-| `OrderPages.0d1ce7db` | 写死 | {…}在 {order\_no} 那一单 | 文字 | [OrderPages.tsx:291](../../apps/web/src/pages/orders/OrderPages.tsx#L291) |
-| `OrderPages.4096763a` | 写死 | 司机 | 文字 | [OrderPages.tsx:291](../../apps/web/src/pages/orders/OrderPages.tsx#L291)、366、476 行 |
-| `OrderPages.eb7ba877` | 写死 | 车辆 | 文字 | [OrderPages.tsx:291](../../apps/web/src/pages/orders/OrderPages.tsx#L291)、367、477 行 |
-| `OrderPages.289a23fd` | 写死 | 请选择司机和车辆 | 文字 | [OrderPages.tsx:309](../../apps/web/src/pages/orders/OrderPages.tsx#L309) |
-| `OrderPages.5fd6e04f` | 写死 | 这张单刚被别人派过或改过，请关掉后刷新再派。 | 文字 | [OrderPages.tsx:321](../../apps/web/src/pages/orders/OrderPages.tsx#L321) |
-| `OrderPages.e6ce92f2` | 写死 | 这张单现在的状态不能派车或改派（司机已到达上车点之后不能改派）。 | 文字 | [OrderPages.tsx:322](../../apps/web/src/pages/orders/OrderPages.tsx#L322) |
-| `OrderPages.1a8a36b3` | 写死 | （同一时段有别的单） | 名称 | [OrderPages.tsx:330](../../apps/web/src/pages/orders/OrderPages.tsx#L330) |
-| `OrderPages.ba3493f2` | 写死 | （不能派：{…}） | 名称 | [OrderPages.tsx:330](../../apps/web/src/pages/orders/OrderPages.tsx#L330) |
-| `OrderPages.bd24551d` | 写死 | 改派 | 标题 | [OrderPages.tsx:335](../../apps/web/src/pages/orders/OrderPages.tsx#L335)、470 行 |
-| `OrderPages.4c1ef447` | 写死 | 取消 | 按钮 | [OrderPages.tsx:345](../../apps/web/src/pages/orders/OrderPages.tsx#L345) |
-| `OrderPages.e9569153` | 写死 | 派车中… | 文字 | [OrderPages.tsx:347](../../apps/web/src/pages/orders/OrderPages.tsx#L347)、351 行 |
-| `OrderPages.336523b8` | 写死 | 确定派车 | 按钮 | [OrderPages.tsx:349](../../apps/web/src/pages/orders/OrderPages.tsx#L349) |
-| `OrderPages.f9bebe02` | 写死 | 仍然派车 | 按钮 | [OrderPages.tsx:353](../../apps/web/src/pages/orders/OrderPages.tsx#L353) |
-| `OrderPages.7a26bb67` | 写死 | 正在取可派的司机和车辆… | 正文 | [OrderPages.tsx:358](../../apps/web/src/pages/orders/OrderPages.tsx#L358) |
-| `OrderPages.7a04f2cf` | 写死 | 可派的司机和车辆没取到，请关掉后重试。 | 提示 | [OrderPages.tsx:359](../../apps/web/src/pages/orders/OrderPages.tsx#L359) |
-| `OrderPages.73418af8` | 写死 | 同一时段已有别的单：{…}。确认没问题就点「仍然派车」。 | 提示 | [OrderPages.tsx:361](../../apps/web/src/pages/orders/OrderPages.tsx#L361) |
-| `OrderPages.9aae235d` | 写死 | 还没有在职的司机，请先到「车队 → 司机」登记。 | 提示 | [OrderPages.tsx:364](../../apps/web/src/pages/orders/OrderPages.tsx#L364) |
-| `OrderPages.3d1c1fad` | 写死 | 还没有可用的车辆，请先到「车队 → 车辆」登记。 | 提示 | [OrderPages.tsx:365](../../apps/web/src/pages/orders/OrderPages.tsx#L365) |
-| `OrderPages.c19f0314` | 写死 | 请选择 | 名称 | [OrderPages.tsx:366](../../apps/web/src/pages/orders/OrderPages.tsx#L366)、367 行 |
-| `OrderPages.7619c345` | 写死 | 提示：{…}，时间有重叠。 | 正文 | [OrderPages.tsx:368](../../apps/web/src/pages/orders/OrderPages.tsx#L368) |
-| `OrderPages.42df1b2e` | 写死 | 只能派同级或更高级的车型组（升级不加价）；派车后旧的司机链接（包括邮件里的）作废，会给新司机生成一个。 | 正文 | [OrderPages.tsx:369](../../apps/web/src/pages/orders/OrderPages.tsx#L369) |
-| `OrderPages.a99d00fe` | 写死 | 订单详情 | 文字 | [OrderPages.tsx:395](../../apps/web/src/pages/orders/OrderPages.tsx#L395) |
-| `OrderPages.3d27dfe8` | 写死 | 可能是链接写错了，或这张单不属于你们。 | 说明 | [OrderPages.tsx:401](../../apps/web/src/pages/orders/OrderPages.tsx#L401) |
-| `OrderPages.a8d12965` | 写死 | 订单不存在 | 标题 | [OrderPages.tsx:401](../../apps/web/src/pages/orders/OrderPages.tsx#L401) |
-| `OrderPages.81ddf2a7` | 写死 | 订单没取到 | 标题 | [OrderPages.tsx:402](../../apps/web/src/pages/orders/OrderPages.tsx#L402) |
-| `OrderPages.d41fc828` | 写死 | 请检查网络后刷新。 | 说明 | [OrderPages.tsx:402](../../apps/web/src/pages/orders/OrderPages.tsx#L402) |
-| `OrderPages.68799c4f` | 写死 | 生成链接 | 文字 | [OrderPages.tsx:414](../../apps/web/src/pages/orders/OrderPages.tsx#L414) |
-| `OrderPages.7e417072` | 写死 | 已吊销司机链接 | 提示 | [OrderPages.tsx:420](../../apps/web/src/pages/orders/OrderPages.tsx#L420) |
-| `OrderPages.9f131bb4` | 写死 | 吊销 | 文字 | [OrderPages.tsx:423](../../apps/web/src/pages/orders/OrderPages.tsx#L423) |
-| `OrderPages.8eb61b76` | 写死 | 这一单已进入救援改派：平台正在安排别的供应商，你们不能再派车或回传。 | 提示 | [OrderPages.tsx:430](../../apps/web/src/pages/orders/OrderPages.tsx#L430) |
-| `OrderPages.693ed4b4` | 写死 | 这一单已转给救援供应商，只能查看。违约金和差价见下面的「救援改派」。 | 提示 | [OrderPages.tsx:431](../../apps/web/src/pages/orders/OrderPages.tsx#L431) |
-| `OrderPages.1b3847d3` | 写死 | 已过派车截止时间（{…}）还没派车。用车前 6 小时（{…}）仍未派车会进入救援改派。 | 提示 | [OrderPages.tsx:432](../../apps/web/src/pages/orders/OrderPages.tsx#L432) |
-| `OrderPages.2ceaded4` | 写死 | 用车时间（当地，{timezone}） | 名称 | [OrderPages.tsx:440](../../apps/web/src/pages/orders/OrderPages.tsx#L440) |
-| `OrderPages.9bb16421` | 写死 | 品类 | 名称 | [OrderPages.tsx:441](../../apps/web/src/pages/orders/OrderPages.tsx#L441) |
-| `OrderPages.08adba45` | 写死 | 航班号 | 名称 | [OrderPages.tsx:444](../../apps/web/src/pages/orders/OrderPages.tsx#L444) |
-| `OrderPages.9a713f2a` | 写死 | {name} · {phone} · {passengers} 人 {luggage} 件行李 | 正文 | [OrderPages.tsx:448](../../apps/web/src/pages/orders/OrderPages.tsx#L448) |
-| `OrderPages.a677dec6` | 写死 | 联系人（预订人） | 名称 | [OrderPages.tsx:448](../../apps/web/src/pages/orders/OrderPages.tsx#L448) |
-| `OrderPages.cda17cb1` | 写死 | 乘车人 | 名称 | [OrderPages.tsx:449](../../apps/web/src/pages/orders/OrderPages.tsx#L449) |
-| `OrderPages.de787c4b` | 写死 | 举牌姓名 | 名称 | [OrderPages.tsx:450](../../apps/web/src/pages/orders/OrderPages.tsx#L450) |
-| `OrderPages.1fef660c` | 写死 | 即时通讯 | 名称 | [OrderPages.tsx:451](../../apps/web/src/pages/orders/OrderPages.tsx#L451)、542 行 |
-| `OrderPages.5399e1fe` | 写死 | 备注 | 名称 | [OrderPages.tsx:452](../../apps/web/src/pages/orders/OrderPages.tsx#L452) |
-| `OrderPages.f6d13e3c` | 写死 | 免费等待 | 名称 | [OrderPages.tsx:453](../../apps/web/src/pages/orders/OrderPages.tsx#L453) |
-| `OrderPages.c06b8fcc` | 写死 | 声明无法履约 | 按钮 | [OrderPages.tsx:460](../../apps/web/src/pages/orders/OrderPages.tsx#L460) |
-| `OrderPages.5bfec8fd` | 写死 | 派车截止 | 名称 | [OrderPages.tsx:475](../../apps/web/src/pages/orders/OrderPages.tsx#L475) |
-| `OrderPages.14dca43d` | 写死 | 未派 | 正文 | [OrderPages.tsx:476](../../apps/web/src/pages/orders/OrderPages.tsx#L476)、477 行 |
-| `OrderPages.016f100b` | 写死 | （新车） | 正文 | [OrderPages.tsx:477](../../apps/web/src/pages/orders/OrderPages.tsx#L477) |
-| `OrderPages.79e976de` | 写死 | 没有有效的链接 | 正文 | [OrderPages.tsx:480](../../apps/web/src/pages/orders/OrderPages.tsx#L480) |
-| `OrderPages.115c2a99` | 写死 | ；司机还没打开过 | 正文 | [OrderPages.tsx:482](../../apps/web/src/pages/orders/OrderPages.tsx#L482) |
-| `OrderPages.74dd4598` | 写死 | ；司机最近打开 {…} | 正文 | [OrderPages.tsx:482](../../apps/web/src/pages/orders/OrderPages.tsx#L482) |
-| `OrderPages.a34b81fe` | 写死 | 已过期 | 正文 | [OrderPages.tsx:482](../../apps/web/src/pages/orders/OrderPages.tsx#L482) |
-| `OrderPages.c29af024` | 写死 | 有效 | 正文 | [OrderPages.tsx:482](../../apps/web/src/pages/orders/OrderPages.tsx#L482) |
-| `OrderPages.ef88523c` | 写死 | {…}，到 {…}{…} | 正文 | [OrderPages.tsx:482](../../apps/web/src/pages/orders/OrderPages.tsx#L482) |
-| `OrderPages.467a810e` | 写死 | 重新生成司机链接 | 按钮 | [OrderPages.tsx:491](../../apps/web/src/pages/orders/OrderPages.tsx#L491) |
-| `OrderPages.1d30d55d` | 写死 | 吊销链接 | 按钮 | [OrderPages.tsx:495](../../apps/web/src/pages/orders/OrderPages.tsx#L495) |
-| `OrderPages.eb829b34` | 写死 | 履约（当地时间） | 标题 | [OrderPages.tsx:502](../../apps/web/src/pages/orders/OrderPages.tsx#L502) |
-| `OrderPages.8b430c61` | 写死 | 司机出发 | 名称 | [OrderPages.tsx:504](../../apps/web/src/pages/orders/OrderPages.tsx#L504) |
-| `OrderPages.444cb4a1` | 写死 | 到达上车点 | 名称 | [OrderPages.tsx:505](../../apps/web/src/pages/orders/OrderPages.tsx#L505) |
-| `OrderPages.553fadbd` | 写死 | （距上车点 {arrival\_distance\_m} 米{…}） | 正文 | [OrderPages.tsx:507](../../apps/web/src/pages/orders/OrderPages.tsx#L507) |
-| `OrderPages.bfe496c3` | 写死 | ，超过 300 米 | 正文 | [OrderPages.tsx:507](../../apps/web/src/pages/orders/OrderPages.tsx#L507) |
-| `OrderPages.78386874` | 写死 | 接到客人 | 名称 | [OrderPages.tsx:509](../../apps/web/src/pages/orders/OrderPages.tsx#L509) |
-| `OrderPages.112823e5` | 写死 | 完成 | 名称 | [OrderPages.tsx:510](../../apps/web/src/pages/orders/OrderPages.tsx#L510) |
-| `OrderPages.281f2b43` | 写死 | （实际 {actual\_minutes} 分钟、{…} 公里） | 正文 | [OrderPages.tsx:510](../../apps/web/src/pages/orders/OrderPages.tsx#L510) |
-| `OrderPages.900e9959` | 写死 | 申请离开 | 名称 | [OrderPages.tsx:511](../../apps/web/src/pages/orders/OrderPages.tsx#L511) |
-| `OrderPages.53f02e09` | 写死 | 落地时间（当地时间） | 标题 | [OrderPages.tsx:517](../../apps/web/src/pages/orders/OrderPages.tsx#L517) |
-| `OrderPages.531f3227` | 写死 | 实际落地 | 名称 | [OrderPages.tsx:519](../../apps/web/src/pages/orders/OrderPages.tsx#L519) |
-| `OrderPages.1e6c0847` | 写死 | 计划到达 | 名称 | [OrderPages.tsx:520](../../apps/web/src/pages/orders/OrderPages.tsx#L520) |
-| `OrderPages.f870fcd7` | 写死 | 客人确认 | 名称 | [OrderPages.tsx:521](../../apps/web/src/pages/orders/OrderPages.tsx#L521) |
-| `OrderPages.7f260272` | 写死 | 司机填写 | 名称 | [OrderPages.tsx:522](../../apps/web/src/pages/orders/OrderPages.tsx#L522) |
-| `OrderPages.14d65524` | 写死 | （6 小时内，顺延接机、不加收） | 正文 | [OrderPages.tsx:523](../../apps/web/src/pages/orders/OrderPages.tsx#L523) |
-| `OrderPages.6efe2550` | 写死 | 没有延误 | 正文 | [OrderPages.tsx:523](../../apps/web/src/pages/orders/OrderPages.tsx#L523) |
-| `OrderPages.b793216b` | 写死 | {delay\_minutes} 分钟{…} | 正文 | [OrderPages.tsx:523](../../apps/web/src/pages/orders/OrderPages.tsx#L523) |
-| `OrderPages.cb14ffbe` | 写死 | （超过 6 小时） | 正文 | [OrderPages.tsx:523](../../apps/web/src/pages/orders/OrderPages.tsx#L523) |
-| `OrderPages.d5fb2c23` | 写死 | 延误 | 名称 | [OrderPages.tsx:523](../../apps/web/src/pages/orders/OrderPages.tsx#L523) |
-| `OrderPages.45aa6827` | 写死 | 取证规则：客人点「我已落地」优先；没有则取司机填写的（必须拍到达屏）；都没有取计划到达时间。两边都有、不一致时取较晚者。提交后不能改。 | 正文 | [OrderPages.tsx:525](../../apps/web/src/pages/orders/OrderPages.tsx#L525) |
-| `OrderPages.4d3d6192` | 写死 | 证据 | 标题 | [OrderPages.tsx:531](../../apps/web/src/pages/orders/OrderPages.tsx#L531) |
-| `OrderPages.4c37bd62` | 写死 | 打电话 | 正文 | [OrderPages.tsx:542](../../apps/web/src/pages/orders/OrderPages.tsx#L542) |
-| `OrderPages.d6031f0d` | 写死 | 客人未出现：{…} 提交，等平台审核 | 标题 | [OrderPages.tsx:548](../../apps/web/src/pages/orders/OrderPages.tsx#L548) |
-| `OrderPages.32bce644` | 写死 | 修改待确认：客人申请了修改，确认前原预约仍然有效。请到下面的「修改记录」处理。 | 提示 | [OrderPages.tsx:559](../../apps/web/src/pages/orders/OrderPages.tsx#L559) |
-| `OrderPages.e12fbed0` | 写死 | 通知 | 标题 | [OrderPages.tsx:569](../../apps/web/src/pages/orders/OrderPages.tsx#L569) |
-| `OrderPages.e91dbea4` | 写死 | 看这一单发给我们的通知 | 链接 | [OrderPages.tsx:573](../../apps/web/src/pages/orders/OrderPages.tsx#L573) |
-| `OrderPages.efac036c` | 写死 | 工单 | 标题 | [OrderPages.tsx:582](../../apps/web/src/pages/orders/OrderPages.tsx#L582) |
-| `OrderPages.4315b3d2` | 写死 | 客人投诉、no-show 审核等和这一单有关的工单；平台征求你们意见时要在 24 小时内回复。 | 正文 | [OrderPages.tsx:583](../../apps/web/src/pages/orders/OrderPages.tsx#L583) |
-| `OrderPages.8dcf3570` | 写死 | 看这一单的工单 | 链接 | [OrderPages.tsx:587](../../apps/web/src/pages/orders/OrderPages.tsx#L587) |
-| `OrderPages.c0791b5f` | 写死 | 就这一单发起工单（失物招领、其他） | 链接 | [OrderPages.tsx:590](../../apps/web/src/pages/orders/OrderPages.tsx#L590) |
-| `OrderPages.cec89e3e` | 写死 | 状态流水 | 标题 | [OrderPages.tsx:598](../../apps/web/src/pages/orders/OrderPages.tsx#L598) |
-| `OrderPages.4c802d83` | 写死 | 平台代传 | 正文 | [OrderPages.tsx:608](../../apps/web/src/pages/orders/OrderPages.tsx#L608) |
-| `OrderPages.4ded6e9c` | 写死 |  系统记录 {…} | 正文 | [OrderPages.tsx:609](../../apps/web/src/pages/orders/OrderPages.tsx#L609) |
-| `OrderPages.cbb50872` | 写死 | 这一栏的时间按你的本地时区显示。 | 正文 | [OrderPages.tsx:615](../../apps/web/src/pages/orders/OrderPages.tsx#L615) |
-| `OrderPages.ed31e339` | 写死 | 已派车 | 提示 | [OrderPages.tsx:624](../../apps/web/src/pages/orders/OrderPages.tsx#L624) |
-| `OrderPages.f74209ac` | 写死 | 已改派 | 提示 | [OrderPages.tsx:624](../../apps/web/src/pages/orders/OrderPages.tsx#L624) |
-| `OrderPages.bbbae7c7` | 写死 | 订单 {order\_no} | 文字 | [OrderPages.tsx:643](../../apps/web/src/pages/orders/OrderPages.tsx#L643) |
+| `OrderMoneySections.dc7a4274` | 写死 | 取消规则 | 文字 | [OrderMoneySections.tsx:33](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L33) |
+| `OrderMoneySections.cb58b21f` | 写死 | 这一单的取消阶梯 | 文字 | [OrderMoneySections.tsx:36](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L36) |
+| `OrderMoneySections.89d38111` | 写死 | 按平台现在的取消政策 | 文字 | [OrderMoneySections.tsx:37](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L37) |
+| `OrderMoneySections.dcf19295` | 写死 | 取消原因 | 文字 | [OrderMoneySections.tsx:42](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L42) |
+| `OrderMoneySections.be784f3c` | 写死 | 你应得 | 文字 | [OrderMoneySections.tsx:46](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L46) |
+| `OrderMoneySections.b9ce4e09` | 写死 | {…}（结算价 × {…}%） | 文字 | [OrderMoneySections.tsx:47](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L47) |
+| `OrderMoneySections.7d93bece` | 写死 | 取消政策由平台按品类和车型级别统一规定；客人取消时按上面的阶梯扣款，你得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消不扣款。 | 文字 | [OrderMoneySections.tsx:52](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L52) |
+| `OrderMoneySections.f4e224f3` | 写死 | 拒绝这次修改 | 文字 | [OrderMoneySections.tsx:66](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L66) |
+| `OrderMoneySections.c9c84651` | 写死 | 返回 | 文字 | [OrderMoneySections.tsx:73](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L73) |
+| `OrderMoneySections.08b23656` | 写死 | 确认拒绝 | 文字 | [OrderMoneySections.tsx:83](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L83) |
+| `OrderMoneySections.17d812aa` | 写死 | 拒绝后原预约不变，客人补过的差价退回，客人会收到结果邮件，可能免费取消。 | 文字 | [OrderMoneySections.tsx:89](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L89) |
+| `OrderMoneySections.4f2b15ad` | 写死 | 请写拒绝原因 | 文字 | [OrderMoneySections.tsx:90](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L90) |
+| `OrderMoneySections.56a0bf8c` | 写死 | 拒绝原因 | 文字 | [OrderMoneySections.tsx:90](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L90) |
+| `OrderMoneySections.6a303f2d` | 写死 | 只留在后台和操作记录里，不会给客人看。 | 文字 | [OrderMoneySections.tsx:90](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L90) |
+| `OrderMoneySections.3e433547` | 写死 | 已拒绝：原预约不变，已告诉客人 | 文字 | [OrderMoneySections.tsx:106](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L106) |
+| `OrderMoneySections.547ab7f3` | 写死 | 已同意，订单已更新 | 按钮 | [OrderMoneySections.tsx:106](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L106) |
+| `OrderMoneySections.83c74c41` | 写死 | 已标记调整中 | 文字 | [OrderMoneySections.tsx:106](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L106) |
+| `OrderMoneySections.a909f788` | 写死 | 拒绝 | 文字 | [OrderMoneySections.tsx:107](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L107)、166 行 |
+| `OrderMoneySections.c947e8ae` | 写死 | 同意 | 按钮 | [OrderMoneySections.tsx:107](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L107)、150 行 |
+| `OrderMoneySections.d8ea15cd` | 写死 | 标记调整中 | 文字 | [OrderMoneySections.tsx:107](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L107) |
+| `OrderMoneySections.2d700798` | 写死 | 新的那一天已经订满了：可以加库存后再同意，或者拒绝。修改申请还留着。 | 文字 | [OrderMoneySections.tsx:117](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L117) |
+| `OrderMoneySections.15fdf091` | 写死 | 这位司机没有邮箱，系统通知不到，请电话联系。 | 文字 | [OrderMoneySections.tsx:126](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L126) |
+| `OrderMoneySections.8246949d` | 写死 | 系统已发邮件告诉司机，确认前按原任务执行。 | 文字 | [OrderMoneySections.tsx:126](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L126) |
+| `OrderMoneySections.8d38481e` | 写死 | 你们设置了手动发送，系统不会给司机发邮件，请自己通知司机。 | 文字 | [OrderMoneySections.tsx:126](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L126) |
+| `OrderMoneySections.e99de946` | 写死 | 修改记录 | 文字 | [OrderMoneySections.tsx:129](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L129) |
+| `OrderMoneySections.b8dc4e38` | 写死 | ；结算价 {…} → {…} | 文字 | [OrderMoneySections.tsx:138](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L138) |
+| `OrderMoneySections.7c5ad491` | 写死 | ；说明：{decision\_note} | 文字 | [OrderMoneySections.tsx:139](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L139) |
+| `OrderMoneySections.760ae6e5` | 写死 | （平台代为处理） | 文字 | [OrderMoneySections.tsx:140](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L140) |
+| `OrderMoneySections.97126e97` | 写死 | 原来派的司机或车辆在新的时段有别的单，请改派。 | 文字 | [OrderMoneySections.tsx:141](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L141) |
+| `OrderMoneySections.1ef97499` | 写死 | 需调整司机：{driverWarning} | 文字 | [OrderMoneySections.tsx:142](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L142) |
+| `OrderMoneySections.92322d56` | 写死 | 请在 {…} 之前处理。确认前原预约仍然有效；超时按没确认处理，客人可能免费取消。 | 文字 | [OrderMoneySections.tsx:146](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L146) |
+| `OrderMoneySections.d68ba74b` | 写死 | 调整中 | 文字 | [OrderMoneySections.tsx:154](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L154) |
+| `OrderMoneySections.6261224a` | 写死 | 上传票据 | 文字 | [OrderMoneySections.tsx:205](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L205) |
+| `OrderMoneySections.577f687c` | 写死 | 金额写成大于 0 的数（{currency}），如 2000 | 文字 | [OrderMoneySections.tsx:213](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L213) |
+| `OrderMoneySections.e46e6327` | 写死 | 高速费、停车费要附票据照片 | 文字 | [OrderMoneySections.tsx:217](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L217) |
+| `OrderMoneySections.a1520571` | 写死 | 提交 | 文字 | [OrderMoneySections.tsx:226](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L226)、244 行 |
+| `OrderMoneySections.3bcc8932` | 写死 | 提交事后加收 | 文字 | [OrderMoneySections.tsx:234](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L234) |
+| `OrderMoneySections.cd669386` | 写死 | 取消 | 文字 | [OrderMoneySections.tsx:241](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L241) |
+| `OrderMoneySections.8f4b4870` | 写死 | 类型 | 文字 | [OrderMoneySections.tsx:250](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L250) |
+| `OrderMoneySections.1d11de41` | 写死 | 包车一口价已含高速费、停车费，不能另收 | 文字 | [OrderMoneySections.tsx:253](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L253) |
+| `OrderMoneySections.c81a33f7` | 写死 | 不能超过这一单的结算价；超过客人付的 50% 会转平台审核 | 文字 | [OrderMoneySections.tsx:256](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L256) |
+| `OrderMoneySections.d4f05569` | 写死 | 金额（结算价，{currency}） | 文字 | [OrderMoneySections.tsx:256](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L256) |
+| `OrderMoneySections.85aab26b` | 写死 | 如「等了 40 分钟」「多去了一个地方」 | 文字 | [OrderMoneySections.tsx:257](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L257) |
+| `OrderMoneySections.f5bdbb35` | 写死 | 说明 | 文字 | [OrderMoneySections.tsx:257](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L257) |
+| `OrderMoneySections.f584b8c6` | 写死 | 票据照片 | 文字 | [OrderMoneySections.tsx:260](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L260) |
+| `OrderMoneySections.6c160962` | 写死 | 高速费、停车费必须附；其他类型没有凭证会转平台审核。 | 文字 | [OrderMoneySections.tsx:263](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L263) |
+| `OrderMoneySections.88894f93` | 写死 | 已上传：{…} | 文字 | [OrderMoneySections.tsx:263](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L263) |
+| `OrderMoneySections.bfbd77f9` | 写死 | 没有凭证会转平台审核。 | 文字 | [OrderMoneySections.tsx:263](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L263) |
+| `OrderMoneySections.9a331f96` | 写死 | 已撤回 | 文字 | [OrderMoneySections.tsx:281](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L281) |
+| `OrderMoneySections.f15592d0` | 写死 | 撤回 | 文字 | [OrderMoneySections.tsx:283](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L283)、312 行 |
+| `OrderMoneySections.b26b27cf` | 写死 | 事后加收 | 文字 | [OrderMoneySections.tsx:290](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L290) |
+| `OrderMoneySections.08ff63a8` | 写死 | 提交加收 | 文字 | [OrderMoneySections.tsx:293](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L293) |
+| `OrderMoneySections.10445c8c` | 写死 | 没有加收。服务结束 24 小时内可以提交超时、等待、加停靠点等费用（平台订单不收现金）。 | 文字 | [OrderMoneySections.tsx:298](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L298) |
+| `OrderMoneySections.6dfd0444` | 写死 | （你报的 {…}，平台通过了这么多） | 文字 | [OrderMoneySections.tsx:305](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L305) |
+| `OrderMoneySections.5880f95b` | 写死 |  · 客人可以在 {…} 之前提异议，之后自动扣款 | 文字 | [OrderMoneySections.tsx:307](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L307) |
+| `OrderMoneySections.09342037` | 写死 |  · 客人的异议：{dispute\_reason} | 文字 | [OrderMoneySections.tsx:309](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L309) |
+| `OrderMoneySections.0507feae` | 写死 | 已提交：客人有 48 小时异议期，之后自动扣款 | 文字 | [OrderMoneySections.tsx:325](../../apps/web/src/pages/orders/OrderMoneySections.tsx#L325) |
+| `OrderPages.a03332c7` | 写死 | 订单 | 文字 | [OrderPages.tsx:68](../../apps/web/src/pages/orders/OrderPages.tsx#L68)、114、115、153、154、184、417 行 |
+| `OrderPages.4843065a` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [OrderPages.tsx:69](../../apps/web/src/pages/orders/OrderPages.tsx#L69) |
+| `OrderPages.7afa9257` | 写死 | 你没有权限查看这里 | 文字 | [OrderPages.tsx:69](../../apps/web/src/pages/orders/OrderPages.tsx#L69) |
+| `OrderPages.7142b751` | 写死 | 超时未派车 | 文字 | [OrderPages.tsx:89](../../apps/web/src/pages/orders/OrderPages.tsx#L89)、181 行 |
+| `OrderPages.d4158406` | 写死 | 未派车 | 文字 | [OrderPages.tsx:89](../../apps/web/src/pages/orders/OrderPages.tsx#L89)、181 行 |
+| `OrderPages.b4e5f924` | 写死 | 截止 {…} | 文字 | [OrderPages.tsx:90](../../apps/web/src/pages/orders/OrderPages.tsx#L90) |
+| `OrderPages.341ec97d` | 写死 | 订单 · NOZOMI {name} | 文字 | [OrderPages.tsx:99](../../apps/web/src/pages/orders/OrderPages.tsx#L99) |
+| `OrderPages.12eeab5e` | 写死 | 订单号 | 文字 | [OrderPages.tsx:130](../../apps/web/src/pages/orders/OrderPages.tsx#L130)、465 行 |
+| `OrderPages.c02b8536` | 写死 | 用车时间（当地） | 文字 | [OrderPages.tsx:137](../../apps/web/src/pages/orders/OrderPages.tsx#L137) |
+| `OrderPages.b13f1a78` | 写死 | 行程 | 文字 | [OrderPages.tsx:138](../../apps/web/src/pages/orders/OrderPages.tsx#L138)、461、468 行 |
+| `OrderPages.315eb0f3` | 写死 | 乘客 | 文字 | [OrderPages.tsx:139](../../apps/web/src/pages/orders/OrderPages.tsx#L139)、474 行 |
+| `OrderPages.d0b4d99f` | 写死 | {name}（{passengers} 人） | 文字 | [OrderPages.tsx:139](../../apps/web/src/pages/orders/OrderPages.tsx#L139) |
+| `OrderPages.bda3fe8f` | 写死 | 派车 | 文字 | [OrderPages.tsx:140](../../apps/web/src/pages/orders/OrderPages.tsx#L140)、181、345、359、493、496 行 |
+| `OrderPages.612bcb30` | 写死 | 状态 | 文字 | [OrderPages.tsx:141](../../apps/web/src/pages/orders/OrderPages.tsx#L141)、182 行 |
+| `OrderPages.82e7ed2a` | 写死 | 修改待确认 | 文字 | [OrderPages.tsx:144](../../apps/web/src/pages/orders/OrderPages.tsx#L144) |
+| `OrderPages.956b9f40` | 写死 | 结算价 | 文字 | [OrderPages.tsx:147](../../apps/web/src/pages/orders/OrderPages.tsx#L147)、480 行 |
+| `OrderPages.90628b3f` | 写死 | 有 {overdueCount} 张单过了派车截止时间还没派车。 | 文字 | [OrderPages.tsx:157](../../apps/web/src/pages/orders/OrderPages.tsx#L157) |
+| `OrderPages.24dbecd4` | 写死 | 只看这些 | 文字 | [OrderPages.tsx:159](../../apps/web/src/pages/orders/OrderPages.tsx#L159)、167 行 |
+| `OrderPages.d619d28f` | 写死 | 有 {pendingCount} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。 | 文字 | [OrderPages.tsx:165](../../apps/web/src/pages/orders/OrderPages.tsx#L165) |
+| `OrderPages.c01decf0` | 写死 | 只看有修改申请的单。 | 文字 | [OrderPages.tsx:173](../../apps/web/src/pages/orders/OrderPages.tsx#L173) |
+| `OrderPages.d526d356` | 写死 | 看全部 | 文字 | [OrderPages.tsx:175](../../apps/web/src/pages/orders/OrderPages.tsx#L175) |
+| `OrderPages.32671f8c` | 写死 | 付款后的订单都在这里，按用车时间排列；过了派车截止时间（用车前 24 小时，付款时已不足 24 小时的是付款后 2 小时）还没派车的排在最前面、标红。 | 文字 | [OrderPages.tsx:179](../../apps/web/src/pages/orders/OrderPages.tsx#L179) |
+| `OrderPages.4668ff3b` | 写死 | 全部 | 文字 | [OrderPages.tsx:181](../../apps/web/src/pages/orders/OrderPages.tsx#L181)、182 行 |
+| `OrderPages.593539df` | 写死 | 没有符合条件的订单 | 文字 | [OrderPages.tsx:184](../../apps/web/src/pages/orders/OrderPages.tsx#L184) |
+| `OrderPages.f4722d25` | 写死 | 客人付款后，订单会自动出现在这里。 | 文字 | [OrderPages.tsx:184](../../apps/web/src/pages/orders/OrderPages.tsx#L184) |
+| `OrderPages.a6d46667` | 写死 | 司机链接 | 文字 | [OrderPages.tsx:244](../../apps/web/src/pages/orders/OrderPages.tsx#L244)、504 行 |
+| `OrderPages.3e3cf8ee` | 写死 | 知道了 | 文字 | [OrderPages.tsx:248](../../apps/web/src/pages/orders/OrderPages.tsx#L248) |
+| `OrderPages.caad723e` | 写死 | 我已发给司机 | 文字 | [OrderPages.tsx:248](../../apps/web/src/pages/orders/OrderPages.tsx#L248) |
+| `OrderPages.2f6219c1` | 写死 | 把这个链接发给司机（LINE、短信都可以）。 | 文字 | [OrderPages.tsx:253](../../apps/web/src/pages/orders/OrderPages.tsx#L253) |
+| `OrderPages.353028d2` | 写死 | 司机不需要账号，在手机上打开就能看这一单、回传出发 / 到达 / 接到 / 完成。 | 文字 | [OrderPages.tsx:253](../../apps/web/src/pages/orders/OrderPages.tsx#L253) |
+| `OrderPages.5a2e9d7c` | 写死 | 需要的话也可以把下面的链接发给司机（LINE、短信都可以），两条链接都能用。 | 文字 | [OrderPages.tsx:253](../../apps/web/src/pages/orders/OrderPages.tsx#L253) |
+| `OrderPages.98332b13` | 写死 | 链接只在这里显示这一次；关掉后看不到了，需要时重新生成（旧的和邮件里的都会作废）。 | 文字 | [OrderPages.tsx:254](../../apps/web/src/pages/orders/OrderPages.tsx#L254) |
+| `OrderPages.ebe06679` | 写死 | 链接 | 文字 | [OrderPages.tsx:257](../../apps/web/src/pages/orders/OrderPages.tsx#L257) |
+| `OrderPages.66a193c8` | 写死 | 复制链接 | 文字 | [OrderPages.tsx:261](../../apps/web/src/pages/orders/OrderPages.tsx#L261) |
+| `OrderPages.a10e8c63` | 写死 | 有效期到 {…}（用车结束后 24 小时） | 文字 | [OrderPages.tsx:263](../../apps/web/src/pages/orders/OrderPages.tsx#L263) |
+| `OrderPages.96fa8955` | 写死 | 已排队重发，现有的链接不受影响 | 文字 | [OrderPages.tsx:283](../../apps/web/src/pages/orders/OrderPages.tsx#L283) |
+| `OrderPages.a81cdb22` | 写死 | 发得太频繁了，请过 {…} 秒再试 | 提示 | [OrderPages.tsx:289](../../apps/web/src/pages/orders/OrderPages.tsx#L289) |
+| `OrderPages.dcb46b15` | 写死 | 一会儿 | 提示 | [OrderPages.tsx:289](../../apps/web/src/pages/orders/OrderPages.tsx#L289) |
+| `OrderPages.a9604ccf` | 写死 | 重发邮件 | 文字 | [OrderPages.tsx:290](../../apps/web/src/pages/orders/OrderPages.tsx#L290)、301 行 |
+| `OrderPages.ba0a3f05` | 写死 | 排队中… | 文字 | [OrderPages.tsx:300](../../apps/web/src/pages/orders/OrderPages.tsx#L300) |
+| `OrderPages.0d1ce7db` | 写死 | {…}在 {order\_no} 那一单 | 文字 | [OrderPages.tsx:311](../../apps/web/src/pages/orders/OrderPages.tsx#L311) |
+| `OrderPages.4096763a` | 写死 | 司机 | 文字 | [OrderPages.tsx:311](../../apps/web/src/pages/orders/OrderPages.tsx#L311)、390、502 行 |
+| `OrderPages.eb7ba877` | 写死 | 车辆 | 文字 | [OrderPages.tsx:311](../../apps/web/src/pages/orders/OrderPages.tsx#L311)、391、503 行 |
+| `OrderPages.289a23fd` | 写死 | 请选择司机和车辆 | 文字 | [OrderPages.tsx:331](../../apps/web/src/pages/orders/OrderPages.tsx#L331) |
+| `OrderPages.5fd6e04f` | 写死 | 这张单刚被别人派过或改过，请关掉后刷新再派。 | 文字 | [OrderPages.tsx:343](../../apps/web/src/pages/orders/OrderPages.tsx#L343) |
+| `OrderPages.e6ce92f2` | 写死 | 这张单现在的状态不能派车或改派（司机已到达上车点之后不能改派）。 | 文字 | [OrderPages.tsx:344](../../apps/web/src/pages/orders/OrderPages.tsx#L344) |
+| `OrderPages.1a8a36b3` | 写死 | （同一时段有别的单） | 名称 | [OrderPages.tsx:354](../../apps/web/src/pages/orders/OrderPages.tsx#L354) |
+| `OrderPages.ba3493f2` | 写死 | （不能派：{…}） | 名称 | [OrderPages.tsx:354](../../apps/web/src/pages/orders/OrderPages.tsx#L354) |
+| `OrderPages.bd24551d` | 写死 | 改派 | 文字 | [OrderPages.tsx:359](../../apps/web/src/pages/orders/OrderPages.tsx#L359)、496 行 |
+| `OrderPages.4c1ef447` | 写死 | 取消 | 文字 | [OrderPages.tsx:368](../../apps/web/src/pages/orders/OrderPages.tsx#L368) |
+| `OrderPages.e9569153` | 写死 | 派车中… | 文字 | [OrderPages.tsx:371](../../apps/web/src/pages/orders/OrderPages.tsx#L371)、375 行 |
+| `OrderPages.336523b8` | 写死 | 确定派车 | 文字 | [OrderPages.tsx:372](../../apps/web/src/pages/orders/OrderPages.tsx#L372) |
+| `OrderPages.f9bebe02` | 写死 | 仍然派车 | 文字 | [OrderPages.tsx:376](../../apps/web/src/pages/orders/OrderPages.tsx#L376) |
+| `OrderPages.7a26bb67` | 写死 | 正在取可派的司机和车辆… | 文字 | [OrderPages.tsx:382](../../apps/web/src/pages/orders/OrderPages.tsx#L382) |
+| `OrderPages.7a04f2cf` | 写死 | 可派的司机和车辆没取到，请关掉后重试。 | 文字 | [OrderPages.tsx:383](../../apps/web/src/pages/orders/OrderPages.tsx#L383) |
+| `OrderPages.73418af8` | 写死 | 同一时段已有别的单：{…}。确认没问题就点「仍然派车」。 | 文字 | [OrderPages.tsx:385](../../apps/web/src/pages/orders/OrderPages.tsx#L385) |
+| `OrderPages.9aae235d` | 写死 | 还没有在职的司机，请先到「车队 → 司机」登记。 | 文字 | [OrderPages.tsx:388](../../apps/web/src/pages/orders/OrderPages.tsx#L388) |
+| `OrderPages.3d1c1fad` | 写死 | 还没有可用的车辆，请先到「车队 → 车辆」登记。 | 文字 | [OrderPages.tsx:389](../../apps/web/src/pages/orders/OrderPages.tsx#L389) |
+| `OrderPages.c19f0314` | 写死 | 请选择 | 文字 | [OrderPages.tsx:390](../../apps/web/src/pages/orders/OrderPages.tsx#L390)、391 行 |
+| `OrderPages.7619c345` | 写死 | 提示：{…}，时间有重叠。 | 文字 | [OrderPages.tsx:392](../../apps/web/src/pages/orders/OrderPages.tsx#L392) |
+| `OrderPages.42df1b2e` | 写死 | 只能派同级或更高级的车型组（升级不加价）；派车后旧的司机链接（包括邮件里的）作废，会给新司机生成一个。 | 文字 | [OrderPages.tsx:393](../../apps/web/src/pages/orders/OrderPages.tsx#L393) |
+| `OrderPages.a99d00fe` | 写死 | 订单详情 | 文字 | [OrderPages.tsx:421](../../apps/web/src/pages/orders/OrderPages.tsx#L421) |
+| `OrderPages.3d27dfe8` | 写死 | 可能是链接写错了，或这张单不属于你们。 | 文字 | [OrderPages.tsx:427](../../apps/web/src/pages/orders/OrderPages.tsx#L427) |
+| `OrderPages.a8d12965` | 写死 | 订单不存在 | 文字 | [OrderPages.tsx:427](../../apps/web/src/pages/orders/OrderPages.tsx#L427) |
+| `OrderPages.81ddf2a7` | 写死 | 订单没取到 | 文字 | [OrderPages.tsx:428](../../apps/web/src/pages/orders/OrderPages.tsx#L428) |
+| `OrderPages.d41fc828` | 写死 | 请检查网络后刷新。 | 文字 | [OrderPages.tsx:428](../../apps/web/src/pages/orders/OrderPages.tsx#L428) |
+| `OrderPages.68799c4f` | 写死 | 生成链接 | 文字 | [OrderPages.tsx:440](../../apps/web/src/pages/orders/OrderPages.tsx#L440) |
+| `OrderPages.7e417072` | 写死 | 已吊销司机链接 | 文字 | [OrderPages.tsx:446](../../apps/web/src/pages/orders/OrderPages.tsx#L446) |
+| `OrderPages.9f131bb4` | 写死 | 吊销 | 文字 | [OrderPages.tsx:449](../../apps/web/src/pages/orders/OrderPages.tsx#L449) |
+| `OrderPages.8eb61b76` | 写死 | 这一单已进入救援改派：平台正在安排别的供应商，你们不能再派车或回传。 | 文字 | [OrderPages.tsx:456](../../apps/web/src/pages/orders/OrderPages.tsx#L456) |
+| `OrderPages.693ed4b4` | 写死 | 这一单已转给救援供应商，只能查看。违约金和差价见下面的「救援改派」。 | 文字 | [OrderPages.tsx:457](../../apps/web/src/pages/orders/OrderPages.tsx#L457) |
+| `OrderPages.1b3847d3` | 写死 | 已过派车截止时间（{…}）还没派车。用车前 6 小时（{…}）仍未派车会进入救援改派。 | 文字 | [OrderPages.tsx:458](../../apps/web/src/pages/orders/OrderPages.tsx#L458) |
+| `OrderPages.2ceaded4` | 写死 | 用车时间（当地，{timezone}） | 文字 | [OrderPages.tsx:466](../../apps/web/src/pages/orders/OrderPages.tsx#L466) |
+| `OrderPages.9bb16421` | 写死 | 品类 | 文字 | [OrderPages.tsx:467](../../apps/web/src/pages/orders/OrderPages.tsx#L467) |
+| `OrderPages.08adba45` | 写死 | 航班号 | 文字 | [OrderPages.tsx:470](../../apps/web/src/pages/orders/OrderPages.tsx#L470) |
+| `OrderPages.9a713f2a` | 写死 | {name} · {phone} · {passengers} 人 {luggage} 件行李 | 文字 | [OrderPages.tsx:474](../../apps/web/src/pages/orders/OrderPages.tsx#L474) |
+| `OrderPages.a677dec6` | 写死 | 联系人（预订人） | 文字 | [OrderPages.tsx:474](../../apps/web/src/pages/orders/OrderPages.tsx#L474) |
+| `OrderPages.cda17cb1` | 写死 | 乘车人 | 文字 | [OrderPages.tsx:475](../../apps/web/src/pages/orders/OrderPages.tsx#L475) |
+| `OrderPages.de787c4b` | 写死 | 举牌姓名 | 文字 | [OrderPages.tsx:476](../../apps/web/src/pages/orders/OrderPages.tsx#L476) |
+| `OrderPages.1fef660c` | 写死 | 即时通讯 | 文字 | [OrderPages.tsx:477](../../apps/web/src/pages/orders/OrderPages.tsx#L477)、568 行 |
+| `OrderPages.5399e1fe` | 写死 | 备注 | 文字 | [OrderPages.tsx:478](../../apps/web/src/pages/orders/OrderPages.tsx#L478) |
+| `OrderPages.f6d13e3c` | 写死 | 免费等待 | 文字 | [OrderPages.tsx:479](../../apps/web/src/pages/orders/OrderPages.tsx#L479) |
+| `OrderPages.c06b8fcc` | 写死 | 声明无法履约 | 文字 | [OrderPages.tsx:485](../../apps/web/src/pages/orders/OrderPages.tsx#L485) |
+| `OrderPages.5bfec8fd` | 写死 | 派车截止 | 文字 | [OrderPages.tsx:501](../../apps/web/src/pages/orders/OrderPages.tsx#L501) |
+| `OrderPages.14dca43d` | 写死 | 未派 | 文字 | [OrderPages.tsx:502](../../apps/web/src/pages/orders/OrderPages.tsx#L502)、503 行 |
+| `OrderPages.016f100b` | 写死 | （新车） | 文字 | [OrderPages.tsx:503](../../apps/web/src/pages/orders/OrderPages.tsx#L503) |
+| `OrderPages.79e976de` | 写死 | 没有有效的链接 | 文字 | [OrderPages.tsx:506](../../apps/web/src/pages/orders/OrderPages.tsx#L506) |
+| `OrderPages.115c2a99` | 写死 | ；司机还没打开过 | 正文 | [OrderPages.tsx:508](../../apps/web/src/pages/orders/OrderPages.tsx#L508) |
+| `OrderPages.74dd4598` | 写死 | ；司机最近打开 {…} | 正文 | [OrderPages.tsx:508](../../apps/web/src/pages/orders/OrderPages.tsx#L508) |
+| `OrderPages.a34b81fe` | 写死 | 已过期 | 正文 | [OrderPages.tsx:508](../../apps/web/src/pages/orders/OrderPages.tsx#L508) |
+| `OrderPages.c29af024` | 写死 | 有效 | 正文 | [OrderPages.tsx:508](../../apps/web/src/pages/orders/OrderPages.tsx#L508) |
+| `OrderPages.ef88523c` | 写死 | {…}，到 {…}{…} | 正文 | [OrderPages.tsx:508](../../apps/web/src/pages/orders/OrderPages.tsx#L508) |
+| `OrderPages.467a810e` | 写死 | 重新生成司机链接 | 文字 | [OrderPages.tsx:516](../../apps/web/src/pages/orders/OrderPages.tsx#L516) |
+| `OrderPages.1d30d55d` | 写死 | 吊销链接 | 文字 | [OrderPages.tsx:520](../../apps/web/src/pages/orders/OrderPages.tsx#L520) |
+| `OrderPages.eb829b34` | 写死 | 履约（当地时间） | 文字 | [OrderPages.tsx:528](../../apps/web/src/pages/orders/OrderPages.tsx#L528) |
+| `OrderPages.8b430c61` | 写死 | 司机出发 | 文字 | [OrderPages.tsx:530](../../apps/web/src/pages/orders/OrderPages.tsx#L530) |
+| `OrderPages.444cb4a1` | 写死 | 到达上车点 | 文字 | [OrderPages.tsx:531](../../apps/web/src/pages/orders/OrderPages.tsx#L531) |
+| `OrderPages.553fadbd` | 写死 | （距上车点 {arrival\_distance\_m} 米{…}） | 正文 | [OrderPages.tsx:533](../../apps/web/src/pages/orders/OrderPages.tsx#L533) |
+| `OrderPages.bfe496c3` | 写死 | ，超过 300 米 | 正文 | [OrderPages.tsx:533](../../apps/web/src/pages/orders/OrderPages.tsx#L533) |
+| `OrderPages.78386874` | 写死 | 接到客人 | 文字 | [OrderPages.tsx:535](../../apps/web/src/pages/orders/OrderPages.tsx#L535) |
+| `OrderPages.112823e5` | 写死 | 完成 | 文字 | [OrderPages.tsx:536](../../apps/web/src/pages/orders/OrderPages.tsx#L536) |
+| `OrderPages.281f2b43` | 写死 | （实际 {actual\_minutes} 分钟、{…} 公里） | 正文 | [OrderPages.tsx:536](../../apps/web/src/pages/orders/OrderPages.tsx#L536) |
+| `OrderPages.900e9959` | 写死 | 申请离开 | 文字 | [OrderPages.tsx:537](../../apps/web/src/pages/orders/OrderPages.tsx#L537) |
+| `OrderPages.53f02e09` | 写死 | 落地时间（当地时间） | 文字 | [OrderPages.tsx:543](../../apps/web/src/pages/orders/OrderPages.tsx#L543) |
+| `OrderPages.531f3227` | 写死 | 实际落地 | 文字 | [OrderPages.tsx:545](../../apps/web/src/pages/orders/OrderPages.tsx#L545) |
+| `OrderPages.1e6c0847` | 写死 | 计划到达 | 文字 | [OrderPages.tsx:546](../../apps/web/src/pages/orders/OrderPages.tsx#L546) |
+| `OrderPages.f870fcd7` | 写死 | 客人确认 | 文字 | [OrderPages.tsx:547](../../apps/web/src/pages/orders/OrderPages.tsx#L547) |
+| `OrderPages.7f260272` | 写死 | 司机填写 | 文字 | [OrderPages.tsx:548](../../apps/web/src/pages/orders/OrderPages.tsx#L548) |
+| `OrderPages.14d65524` | 写死 | （6 小时内，顺延接机、不加收） | 正文 | [OrderPages.tsx:549](../../apps/web/src/pages/orders/OrderPages.tsx#L549) |
+| `OrderPages.6efe2550` | 写死 | 没有延误 | 文字 | [OrderPages.tsx:549](../../apps/web/src/pages/orders/OrderPages.tsx#L549) |
+| `OrderPages.b793216b` | 写死 | {delay\_minutes} 分钟{…} | 正文 | [OrderPages.tsx:549](../../apps/web/src/pages/orders/OrderPages.tsx#L549) |
+| `OrderPages.cb14ffbe` | 写死 | （超过 6 小时） | 正文 | [OrderPages.tsx:549](../../apps/web/src/pages/orders/OrderPages.tsx#L549) |
+| `OrderPages.d5fb2c23` | 写死 | 延误 | 文字 | [OrderPages.tsx:549](../../apps/web/src/pages/orders/OrderPages.tsx#L549) |
+| `OrderPages.45aa6827` | 写死 | 取证规则：客人点「我已落地」优先；没有则取司机填写的（必须拍到达屏）；都没有取计划到达时间。两边都有、不一致时取较晚者。提交后不能改。 | 文字 | [OrderPages.tsx:551](../../apps/web/src/pages/orders/OrderPages.tsx#L551) |
+| `OrderPages.4d3d6192` | 写死 | 证据 | 文字 | [OrderPages.tsx:557](../../apps/web/src/pages/orders/OrderPages.tsx#L557) |
+| `OrderPages.4c37bd62` | 写死 | 打电话 | 文字 | [OrderPages.tsx:568](../../apps/web/src/pages/orders/OrderPages.tsx#L568) |
+| `OrderPages.d6031f0d` | 写死 | 客人未出现：{…} 提交，等平台审核 | 文字 | [OrderPages.tsx:574](../../apps/web/src/pages/orders/OrderPages.tsx#L574) |
+| `OrderPages.32bce644` | 写死 | 修改待确认：客人申请了修改，确认前原预约仍然有效。请到下面的「修改记录」处理。 | 文字 | [OrderPages.tsx:585](../../apps/web/src/pages/orders/OrderPages.tsx#L585) |
+| `OrderPages.e12fbed0` | 写死 | 通知 | 文字 | [OrderPages.tsx:594](../../apps/web/src/pages/orders/OrderPages.tsx#L594) |
+| `OrderPages.e91dbea4` | 写死 | 看这一单发给我们的通知 | 文字 | [OrderPages.tsx:598](../../apps/web/src/pages/orders/OrderPages.tsx#L598) |
+| `OrderPages.efac036c` | 写死 | 工单 | 文字 | [OrderPages.tsx:607](../../apps/web/src/pages/orders/OrderPages.tsx#L607) |
+| `OrderPages.4315b3d2` | 写死 | 客人投诉、no-show 审核等和这一单有关的工单；平台征求你们意见时要在 24 小时内回复。 | 文字 | [OrderPages.tsx:609](../../apps/web/src/pages/orders/OrderPages.tsx#L609) |
+| `OrderPages.8dcf3570` | 写死 | 看这一单的工单 | 文字 | [OrderPages.tsx:612](../../apps/web/src/pages/orders/OrderPages.tsx#L612) |
+| `OrderPages.c0791b5f` | 写死 | 就这一单发起工单（失物招领、其他） | 文字 | [OrderPages.tsx:616](../../apps/web/src/pages/orders/OrderPages.tsx#L616) |
+| `OrderPages.cec89e3e` | 写死 | 状态流水 | 文字 | [OrderPages.tsx:624](../../apps/web/src/pages/orders/OrderPages.tsx#L624) |
+| `OrderPages.4c802d83` | 写死 | 平台代传 | 文字 | [OrderPages.tsx:634](../../apps/web/src/pages/orders/OrderPages.tsx#L634) |
+| `OrderPages.4ded6e9c` | 写死 |  系统记录 {…} | 文字 | [OrderPages.tsx:635](../../apps/web/src/pages/orders/OrderPages.tsx#L635) |
+| `OrderPages.cbb50872` | 写死 | 这一栏的时间按你的本地时区显示。 | 文字 | [OrderPages.tsx:641](../../apps/web/src/pages/orders/OrderPages.tsx#L641) |
+| `OrderPages.ed31e339` | 写死 | 已派车 | 文字 | [OrderPages.tsx:650](../../apps/web/src/pages/orders/OrderPages.tsx#L650) |
+| `OrderPages.f74209ac` | 写死 | 已改派 | 文字 | [OrderPages.tsx:650](../../apps/web/src/pages/orders/OrderPages.tsx#L650) |
+| `OrderPages.bbbae7c7` | 写死 | 订单 {order\_no} | 文字 | [OrderPages.tsx:669](../../apps/web/src/pages/orders/OrderPages.tsx#L669) |
 
 ## 救援单和扣款
 
@@ -1774,15 +1774,15 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `EvidencePhoto.678f30bf` | 写死 | （第 {ordinal} 张） | 文字 | [EvidencePhoto.tsx:126](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L126) |
-| `EvidencePhoto.6b361b0a` | 写死 | 查看{kind}{which} | 按钮 | [EvidencePhoto.tsx:137](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L137) |
-| `EvidencePhoto.99390709` | 写死 | 照片读不出来 | 正文 | [EvidencePhoto.tsx:141](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L141) |
-| `EvidencePhoto.641c74f0` | 写死 | 重新取{kind}{which} | 按钮 | [EvidencePhoto.tsx:142](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L142) |
-| `EvidencePhoto.f7935ce3` | 写死 | 加载中… | 正文 | [EvidencePhoto.tsx:146](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L146) |
-| `EvidencePhoto.d4c5f00c` | 写死 | {kind}，系统时间 {time} | 名称 | [EvidencePhoto.tsx:149](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L149) |
-| `EvidencePhoto.e6326eec` | 写死 | 浏览器显示不了这种格式，请下载后查看。 | 正文 | [EvidencePhoto.tsx:149](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L149) |
-| `EvidencePhoto.48a3e009` | 写死 | 下载{kind}原图{which} | 链接 | [EvidencePhoto.tsx:151](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L151) |
-| `EvidencePhoto.83dfde65` | 写死 | {kind} · 系统时间 | 正文 | [EvidencePhoto.tsx:160](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L160) |
+| `EvidencePhoto.678f30bf` | 写死 | （第 {ordinal} 张） | 文字 | [EvidencePhoto.tsx:130](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L130) |
+| `EvidencePhoto.6b361b0a` | 写死 | 查看{kind}{which} | 文字 | [EvidencePhoto.tsx:141](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L141) |
+| `EvidencePhoto.99390709` | 写死 | 照片读不出来 | 文字 | [EvidencePhoto.tsx:145](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L145) |
+| `EvidencePhoto.641c74f0` | 写死 | 重新取{kind}{which} | 文字 | [EvidencePhoto.tsx:146](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L146) |
+| `EvidencePhoto.f7935ce3` | 写死 | 加载中… | 文字 | [EvidencePhoto.tsx:150](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L150) |
+| `EvidencePhoto.d4c5f00c` | 写死 | {kind}，系统时间 {time} | 文字 | [EvidencePhoto.tsx:153](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L153) |
+| `EvidencePhoto.e6326eec` | 写死 | 浏览器显示不了这种格式，请下载后查看。 | 文字 | [EvidencePhoto.tsx:153](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L153) |
+| `EvidencePhoto.48a3e009` | 写死 | 下载{kind}原图{which} | 文字 | [EvidencePhoto.tsx:155](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L155) |
+| `EvidencePhoto.0aa62ada` | 写死 | 系统时间 | 文字 | [EvidencePhoto.tsx:164](../../apps/web/src/pages/orders/EvidencePhoto.tsx#L164) |
 
 ## 多个页面共用：① 基础信息（BasicStep.tsx）
 

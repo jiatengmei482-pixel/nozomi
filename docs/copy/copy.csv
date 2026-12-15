@@ -2285,194 +2285,194 @@
 供应商后台,价格规则总览,PriceOverviewPage.0b40840a,写死,去掉条件「已上架、从今天起没有库存」,读屏说明,aria-label,apps/web/src/pages/prices/PriceOverviewPage.tsx,278,
 供应商后台,价格规则总览,PriceOverviewPage.487670d7,写死,各商品的价格情况,名称,label,apps/web/src/pages/prices/PriceOverviewPage.tsx,285,
 供应商后台,价格规则总览,PriceOverviewPage.a49eca4a,写死,"只列出最近改过的 1,000 个商品。",正文,<p>,apps/web/src/pages/prices/PriceOverviewPage.tsx,296,
-供应商后台,订单（列表、详情）,OrderMoneySections.dc7a4274,写死,取消规则,标题,<h2>,apps/web/src/pages/orders/OrderMoneySections.tsx,29,
-供应商后台,订单（列表、详情）,OrderMoneySections.cb58b21f,写死,这一单的取消阶梯,正文,<dt>,apps/web/src/pages/orders/OrderMoneySections.tsx,32,
-供应商后台,订单（列表、详情）,OrderMoneySections.89d38111,写死,按平台现在的取消政策,正文,<dd>,apps/web/src/pages/orders/OrderMoneySections.tsx,33,
-供应商后台,订单（列表、详情）,OrderMoneySections.dcf19295,写死,取消原因,正文,<dt>,apps/web/src/pages/orders/OrderMoneySections.tsx,38,
-供应商后台,订单（列表、详情）,OrderMoneySections.be784f3c,写死,你应得,正文,<dt>,apps/web/src/pages/orders/OrderMoneySections.tsx,42,
-供应商后台,订单（列表、详情）,OrderMoneySections.b9ce4e09,写死,{…}（结算价 × {…}%）,正文,<dd>,apps/web/src/pages/orders/OrderMoneySections.tsx,43,
-供应商后台,订单（列表、详情）,OrderMoneySections.7d93bece,写死,取消政策由平台按品类和车型级别统一规定；客人取消时按上面的阶梯扣款，你得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消不扣款。,正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,48,
-供应商后台,订单（列表、详情）,OrderMoneySections.f4e224f3,写死,拒绝这次修改,标题,title,apps/web/src/pages/orders/OrderMoneySections.tsx,60,
-供应商后台,订单（列表、详情）,OrderMoneySections.c9c84651,写死,返回,按钮,<Button>,apps/web/src/pages/orders/OrderMoneySections.tsx,68,
-供应商后台,订单（列表、详情）,OrderMoneySections.08b23656,写死,确认拒绝,按钮,<Button>,apps/web/src/pages/orders/OrderMoneySections.tsx,78,
-供应商后台,订单（列表、详情）,OrderMoneySections.17d812aa,写死,拒绝后原预约不变，客人补过的差价退回，客人会收到结果邮件，可能免费取消。,正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,83,
-供应商后台,订单（列表、详情）,OrderMoneySections.4f2b15ad,写死,请写拒绝原因,提示,errors,apps/web/src/pages/orders/OrderMoneySections.tsx,84,
-供应商后台,订单（列表、详情）,OrderMoneySections.56a0bf8c,写死,拒绝原因,名称,label,apps/web/src/pages/orders/OrderMoneySections.tsx,84,
-供应商后台,订单（列表、详情）,OrderMoneySections.6a303f2d,写死,只留在后台和操作记录里，不会给客人看。,说明,hint,apps/web/src/pages/orders/OrderMoneySections.tsx,84,
-供应商后台,订单（列表、详情）,OrderMoneySections.3e433547,写死,已拒绝：原预约不变，已告诉客人,文字,reject,apps/web/src/pages/orders/OrderMoneySections.tsx,98,
-供应商后台,订单（列表、详情）,OrderMoneySections.547ab7f3,写死,已同意，订单已更新,按钮,confirm,apps/web/src/pages/orders/OrderMoneySections.tsx,98,
-供应商后台,订单（列表、详情）,OrderMoneySections.83c74c41,写死,已标记调整中,文字,adjusting,apps/web/src/pages/orders/OrderMoneySections.tsx,98,
-供应商后台,订单（列表、详情）,OrderMoneySections.a909f788,写死,拒绝,文字,reject,apps/web/src/pages/orders/OrderMoneySections.tsx,99 159,
-供应商后台,订单（列表、详情）,OrderMoneySections.c947e8ae,写死,同意,按钮,confirm,apps/web/src/pages/orders/OrderMoneySections.tsx,99 143,
-供应商后台,订单（列表、详情）,OrderMoneySections.d8ea15cd,写死,标记调整中,文字,adjusting,apps/web/src/pages/orders/OrderMoneySections.tsx,99,
-供应商后台,订单（列表、详情）,OrderMoneySections.2d700798,写死,新的那一天已经订满了：可以加库存后再同意，或者拒绝。修改申请还留着。,提示,toast(),apps/web/src/pages/orders/OrderMoneySections.tsx,109,
-供应商后台,订单（列表、详情）,OrderMoneySections.15fdf091,写死,这位司机没有邮箱，系统通知不到，请电话联系。,提示,driverWarning,apps/web/src/pages/orders/OrderMoneySections.tsx,118,
-供应商后台,订单（列表、详情）,OrderMoneySections.8246949d,写死,系统已发邮件告诉司机，确认前按原任务执行。,提示,driverWarning,apps/web/src/pages/orders/OrderMoneySections.tsx,118,
-供应商后台,订单（列表、详情）,OrderMoneySections.8d38481e,写死,你们设置了手动发送，系统不会给司机发邮件，请自己通知司机。,提示,driverWarning,apps/web/src/pages/orders/OrderMoneySections.tsx,118,
-供应商后台,订单（列表、详情）,OrderMoneySections.e99de946,写死,修改记录,标题,<h2>,apps/web/src/pages/orders/OrderMoneySections.tsx,121,
-供应商后台,订单（列表、详情）,OrderMoneySections.b8dc4e38,写死,；结算价 {…} → {…},正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,130,
-供应商后台,订单（列表、详情）,OrderMoneySections.7c5ad491,写死,；说明：{decision_note},正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,131,
-供应商后台,订单（列表、详情）,OrderMoneySections.760ae6e5,写死,（平台代为处理）,正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,132,
-供应商后台,订单（列表、详情）,OrderMoneySections.97126e97,写死,原来派的司机或车辆在新的时段有别的单，请改派。,提示,<Alert>,apps/web/src/pages/orders/OrderMoneySections.tsx,133,
-供应商后台,订单（列表、详情）,OrderMoneySections.1ef97499,写死,需调整司机：{driverWarning},提示,<Alert>,apps/web/src/pages/orders/OrderMoneySections.tsx,134,
-供应商后台,订单（列表、详情）,OrderMoneySections.92322d56,写死,请在 {…} 之前处理。确认前原预约仍然有效；超时按没确认处理，客人可能免费取消。,正文,<span>,apps/web/src/pages/orders/OrderMoneySections.tsx,138,
-供应商后台,订单（列表、详情）,OrderMoneySections.d68ba74b,写死,调整中,按钮,<Button>,apps/web/src/pages/orders/OrderMoneySections.tsx,147,
-供应商后台,订单（列表、详情）,OrderMoneySections.6261224a,写死,上传票据,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,195,
-供应商后台,订单（列表、详情）,OrderMoneySections.577f687c,写死,金额写成大于 0 的数（{currency}），如 2000,文字,setProblem(),apps/web/src/pages/orders/OrderMoneySections.tsx,203,
-供应商后台,订单（列表、详情）,OrderMoneySections.e46e6327,写死,高速费、停车费要附票据照片,文字,setProblem(),apps/web/src/pages/orders/OrderMoneySections.tsx,207,
-供应商后台,订单（列表、详情）,OrderMoneySections.a1520571,写死,提交,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,216 235,
-供应商后台,订单（列表、详情）,OrderMoneySections.3bcc8932,写死,提交事后加收,标题,title,apps/web/src/pages/orders/OrderMoneySections.tsx,224,
-供应商后台,订单（列表、详情）,OrderMoneySections.cd669386,写死,取消,按钮,<Button>,apps/web/src/pages/orders/OrderMoneySections.tsx,232,
-供应商后台,订单（列表、详情）,OrderMoneySections.8f4b4870,写死,类型,名称,label,apps/web/src/pages/orders/OrderMoneySections.tsx,240,
-供应商后台,订单（列表、详情）,OrderMoneySections.1d11de41,写死,包车一口价已含高速费、停车费，不能另收,说明,hint,apps/web/src/pages/orders/OrderMoneySections.tsx,243,
-供应商后台,订单（列表、详情）,OrderMoneySections.c81a33f7,写死,不能超过这一单的结算价；超过客人付的 50% 会转平台审核,说明,hint,apps/web/src/pages/orders/OrderMoneySections.tsx,246,
-供应商后台,订单（列表、详情）,OrderMoneySections.d4f05569,写死,金额（结算价，{currency}）,名称,label,apps/web/src/pages/orders/OrderMoneySections.tsx,246,
-供应商后台,订单（列表、详情）,OrderMoneySections.85aab26b,写死,如「等了 40 分钟」「多去了一个地方」,说明,hint,apps/web/src/pages/orders/OrderMoneySections.tsx,247,
-供应商后台,订单（列表、详情）,OrderMoneySections.f5bdbb35,写死,说明,名称,label,apps/web/src/pages/orders/OrderMoneySections.tsx,247,
-供应商后台,订单（列表、详情）,OrderMoneySections.f584b8c6,写死,票据照片,表单标签,<label>,apps/web/src/pages/orders/OrderMoneySections.tsx,251,
-供应商后台,订单（列表、详情）,OrderMoneySections.6c160962,写死,高速费、停车费必须附；其他类型没有凭证会转平台审核。,正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,253,
-供应商后台,订单（列表、详情）,OrderMoneySections.88894f93,写死,已上传：{…},正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,253,
-供应商后台,订单（列表、详情）,OrderMoneySections.bfbd77f9,写死,没有凭证会转平台审核。,正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,253,
-供应商后台,订单（列表、详情）,OrderMoneySections.9a331f96,写死,已撤回,提示,toast(),apps/web/src/pages/orders/OrderMoneySections.tsx,269,
-供应商后台,订单（列表、详情）,OrderMoneySections.f15592d0,写死,撤回,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,271 301,
-供应商后台,订单（列表、详情）,OrderMoneySections.b26b27cf,写死,事后加收,标题,<h2>,apps/web/src/pages/orders/OrderMoneySections.tsx,278,
-供应商后台,订单（列表、详情）,OrderMoneySections.08ff63a8,写死,提交加收,按钮,<Button>,apps/web/src/pages/orders/OrderMoneySections.tsx,282,
-供应商后台,订单（列表、详情）,OrderMoneySections.10445c8c,写死,没有加收。服务结束 24 小时内可以提交超时、等待、加停靠点等费用（平台订单不收现金）。,正文,<p>,apps/web/src/pages/orders/OrderMoneySections.tsx,286,
-供应商后台,订单（列表、详情）,OrderMoneySections.6dfd0444,写死,（你报的 {…}，平台通过了这么多）,正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,293,
-供应商后台,订单（列表、详情）,OrderMoneySections.5880f95b,写死, · 客人可以在 {…} 之前提异议，之后自动扣款,正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,295,
-供应商后台,订单（列表、详情）,OrderMoneySections.09342037,写死, · 客人的异议：{dispute_reason},正文,<li>,apps/web/src/pages/orders/OrderMoneySections.tsx,297,
-供应商后台,订单（列表、详情）,OrderMoneySections.0507feae,写死,已提交：客人有 48 小时异议期，之后自动扣款,提示,toast(),apps/web/src/pages/orders/OrderMoneySections.tsx,313,
-供应商后台,订单（列表、详情）,OrderPages.a03332c7,写死,订单,名称,label,apps/web/src/pages/orders/OrderPages.tsx,56 99 100 138 139 169 391,
-供应商后台,订单（列表、详情）,OrderPages.4843065a,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/orders/OrderPages.tsx,57,
-供应商后台,订单（列表、详情）,OrderPages.7afa9257,写死,你没有权限查看这里,标题,title,apps/web/src/pages/orders/OrderPages.tsx,57,
-供应商后台,订单（列表、详情）,OrderPages.7142b751,写死,超时未派车,名称,label,apps/web/src/pages/orders/OrderPages.tsx,76 166,
-供应商后台,订单（列表、详情）,OrderPages.d4158406,写死,未派车,名称,label,apps/web/src/pages/orders/OrderPages.tsx,76 166,
-供应商后台,订单（列表、详情）,OrderPages.b4e5f924,写死,截止 {…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,77,
-供应商后台,订单（列表、详情）,OrderPages.341ec97d,写死,订单 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/orders/OrderPages.tsx,84,
-供应商后台,订单（列表、详情）,OrderPages.12eeab5e,写死,订单号,文字,header,apps/web/src/pages/orders/OrderPages.tsx,115 439,
-供应商后台,订单（列表、详情）,OrderPages.c02b8536,写死,用车时间（当地）,文字,header,apps/web/src/pages/orders/OrderPages.tsx,122,
-供应商后台,订单（列表、详情）,OrderPages.b13f1a78,写死,行程,文字,header,apps/web/src/pages/orders/OrderPages.tsx,123 435 442,
-供应商后台,订单（列表、详情）,OrderPages.315eb0f3,写死,乘客,文字,header,apps/web/src/pages/orders/OrderPages.tsx,124 448,
-供应商后台,订单（列表、详情）,OrderPages.d0b4d99f,写死,{name}（{passengers} 人）,文字,OrderListPage(),apps/web/src/pages/orders/OrderPages.tsx,124,
-供应商后台,订单（列表、详情）,OrderPages.bda3fe8f,写死,派车,文字,header,apps/web/src/pages/orders/OrderPages.tsx,125 166 323 335 467 470,
-供应商后台,订单（列表、详情）,OrderPages.612bcb30,写死,状态,文字,header,apps/web/src/pages/orders/OrderPages.tsx,126 167,
-供应商后台,订单（列表、详情）,OrderPages.82e7ed2a,写死,修改待确认,名称,label,apps/web/src/pages/orders/OrderPages.tsx,129,
-供应商后台,订单（列表、详情）,OrderPages.956b9f40,写死,结算价,文字,header,apps/web/src/pages/orders/OrderPages.tsx,132 454,
-供应商后台,订单（列表、详情）,OrderPages.90628b3f,写死,有 {overdueCount} 张单过了派车截止时间还没派车。,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,142,
-供应商后台,订单（列表、详情）,OrderPages.24dbecd4,写死,只看这些,按钮,<button>,apps/web/src/pages/orders/OrderPages.tsx,145 153,
-供应商后台,订单（列表、详情）,OrderPages.d619d28f,写死,有 {pendingCount} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,150,
-供应商后台,订单（列表、详情）,OrderPages.c01decf0,写死,只看有修改申请的单。,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,158,
-供应商后台,订单（列表、详情）,OrderPages.d526d356,写死,看全部,按钮,<button>,apps/web/src/pages/orders/OrderPages.tsx,161,
-供应商后台,订单（列表、详情）,OrderPages.32671f8c,写死,付款后的订单都在这里，按用车时间排列；过了派车截止时间（用车前 24 小时，付款时已不足 24 小时的是付款后 2 小时）还没派车的排在最前面、标红。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,164,
-供应商后台,订单（列表、详情）,OrderPages.4668ff3b,写死,全部,名称,label,apps/web/src/pages/orders/OrderPages.tsx,166 167,
-供应商后台,订单（列表、详情）,OrderPages.593539df,写死,没有符合条件的订单,标题,title,apps/web/src/pages/orders/OrderPages.tsx,169,
-供应商后台,订单（列表、详情）,OrderPages.f4722d25,写死,客人付款后，订单会自动出现在这里。,说明,description,apps/web/src/pages/orders/OrderPages.tsx,169,
-供应商后台,订单（列表、详情）,OrderPages.a6d46667,写死,司机链接,标题,title,apps/web/src/pages/orders/OrderPages.tsx,227 478,
-供应商后台,订单（列表、详情）,OrderPages.3e3cf8ee,写死,知道了,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,231,
-供应商后台,订单（列表、详情）,OrderPages.caad723e,写死,我已发给司机,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,231,
-供应商后台,订单（列表、详情）,OrderPages.2f6219c1,写死,把这个链接发给司机（LINE、短信都可以）。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,236,
-供应商后台,订单（列表、详情）,OrderPages.5a2e9d7c,写死,需要的话也可以把下面的链接发给司机（LINE、短信都可以），两条链接都能用。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,236,
-供应商后台,订单（列表、详情）,OrderPages.d4870141,写死,{…}司机不需要账号，在手机上打开就能看这一单、回传出发 / 到达 / 接到 / 完成。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,236,
-供应商后台,订单（列表、详情）,OrderPages.98332b13,写死,链接只在这里显示这一次；关掉后看不到了，需要时重新生成（旧的和邮件里的都会作废）。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,237,
-供应商后台,订单（列表、详情）,OrderPages.ebe06679,写死,链接,表单标签,<label>,apps/web/src/pages/orders/OrderPages.tsx,241,
-供应商后台,订单（列表、详情）,OrderPages.66a193c8,写死,复制链接,名称,label,apps/web/src/pages/orders/OrderPages.tsx,244,
-供应商后台,订单（列表、详情）,OrderPages.a10e8c63,写死,有效期到 {…}（用车结束后 24 小时）,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,246,
-供应商后台,订单（列表、详情）,OrderPages.96fa8955,写死,已排队重发，现有的链接不受影响,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,264,
-供应商后台,订单（列表、详情）,OrderPages.a81cdb22,写死,发得太频繁了，请过 {…} 秒再试,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,270,
-供应商后台,订单（列表、详情）,OrderPages.dcb46b15,写死,一会儿,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,270,
-供应商后台,订单（列表、详情）,OrderPages.a9604ccf,写死,重发邮件,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,271 283,
-供应商后台,订单（列表、详情）,OrderPages.ba0a3f05,写死,排队中…,文字,loadingText,apps/web/src/pages/orders/OrderPages.tsx,281,
-供应商后台,订单（列表、详情）,OrderPages.0d1ce7db,写死,{…}在 {order_no} 那一单,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,291,
-供应商后台,订单（列表、详情）,OrderPages.4096763a,写死,司机,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,291 366 476,
-供应商后台,订单（列表、详情）,OrderPages.eb7ba877,写死,车辆,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,291 367 477,
-供应商后台,订单（列表、详情）,OrderPages.289a23fd,写死,请选择司机和车辆,文字,setProblem(),apps/web/src/pages/orders/OrderPages.tsx,309,
-供应商后台,订单（列表、详情）,OrderPages.5fd6e04f,写死,这张单刚被别人派过或改过，请关掉后刷新再派。,文字,setProblem(),apps/web/src/pages/orders/OrderPages.tsx,321,
-供应商后台,订单（列表、详情）,OrderPages.e6ce92f2,写死,这张单现在的状态不能派车或改派（司机已到达上车点之后不能改派）。,文字,setProblem(),apps/web/src/pages/orders/OrderPages.tsx,322,
-供应商后台,订单（列表、详情）,OrderPages.1a8a36b3,写死,（同一时段有别的单）,名称,optionLabel(),apps/web/src/pages/orders/OrderPages.tsx,330,
-供应商后台,订单（列表、详情）,OrderPages.ba3493f2,写死,（不能派：{…}）,名称,optionLabel(),apps/web/src/pages/orders/OrderPages.tsx,330,
-供应商后台,订单（列表、详情）,OrderPages.bd24551d,写死,改派,标题,title,apps/web/src/pages/orders/OrderPages.tsx,335 470,
-供应商后台,订单（列表、详情）,OrderPages.4c1ef447,写死,取消,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,345,
-供应商后台,订单（列表、详情）,OrderPages.e9569153,写死,派车中…,文字,loadingText,apps/web/src/pages/orders/OrderPages.tsx,347 351,
-供应商后台,订单（列表、详情）,OrderPages.336523b8,写死,确定派车,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,349,
-供应商后台,订单（列表、详情）,OrderPages.f9bebe02,写死,仍然派车,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,353,
-供应商后台,订单（列表、详情）,OrderPages.7a26bb67,写死,正在取可派的司机和车辆…,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,358,
-供应商后台,订单（列表、详情）,OrderPages.7a04f2cf,写死,可派的司机和车辆没取到，请关掉后重试。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,359,
-供应商后台,订单（列表、详情）,OrderPages.73418af8,写死,同一时段已有别的单：{…}。确认没问题就点「仍然派车」。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,361,
-供应商后台,订单（列表、详情）,OrderPages.9aae235d,写死,还没有在职的司机，请先到「车队 → 司机」登记。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,364,
-供应商后台,订单（列表、详情）,OrderPages.3d1c1fad,写死,还没有可用的车辆，请先到「车队 → 车辆」登记。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,365,
-供应商后台,订单（列表、详情）,OrderPages.c19f0314,写死,请选择,名称,label,apps/web/src/pages/orders/OrderPages.tsx,366 367,
-供应商后台,订单（列表、详情）,OrderPages.7619c345,写死,提示：{…}，时间有重叠。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,368,
-供应商后台,订单（列表、详情）,OrderPages.42df1b2e,写死,只能派同级或更高级的车型组（升级不加价）；派车后旧的司机链接（包括邮件里的）作废，会给新司机生成一个。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,369,
-供应商后台,订单（列表、详情）,OrderPages.a99d00fe,写死,订单详情,文字,shell(),apps/web/src/pages/orders/OrderPages.tsx,395,
-供应商后台,订单（列表、详情）,OrderPages.3d27dfe8,写死,可能是链接写错了，或这张单不属于你们。,说明,description,apps/web/src/pages/orders/OrderPages.tsx,401,
-供应商后台,订单（列表、详情）,OrderPages.a8d12965,写死,订单不存在,标题,title,apps/web/src/pages/orders/OrderPages.tsx,401,
-供应商后台,订单（列表、详情）,OrderPages.81ddf2a7,写死,订单没取到,标题,title,apps/web/src/pages/orders/OrderPages.tsx,402,
-供应商后台,订单（列表、详情）,OrderPages.d41fc828,写死,请检查网络后刷新。,说明,description,apps/web/src/pages/orders/OrderPages.tsx,402,
-供应商后台,订单（列表、详情）,OrderPages.68799c4f,写死,生成链接,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,414,
-供应商后台,订单（列表、详情）,OrderPages.7e417072,写死,已吊销司机链接,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,420,
-供应商后台,订单（列表、详情）,OrderPages.9f131bb4,写死,吊销,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,423,
-供应商后台,订单（列表、详情）,OrderPages.8eb61b76,写死,这一单已进入救援改派：平台正在安排别的供应商，你们不能再派车或回传。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,430,
-供应商后台,订单（列表、详情）,OrderPages.693ed4b4,写死,这一单已转给救援供应商，只能查看。违约金和差价见下面的「救援改派」。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,431,
-供应商后台,订单（列表、详情）,OrderPages.1b3847d3,写死,已过派车截止时间（{…}）还没派车。用车前 6 小时（{…}）仍未派车会进入救援改派。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,432,
-供应商后台,订单（列表、详情）,OrderPages.2ceaded4,写死,用车时间（当地，{timezone}）,名称,label,apps/web/src/pages/orders/OrderPages.tsx,440,
-供应商后台,订单（列表、详情）,OrderPages.9bb16421,写死,品类,名称,label,apps/web/src/pages/orders/OrderPages.tsx,441,
-供应商后台,订单（列表、详情）,OrderPages.08adba45,写死,航班号,名称,label,apps/web/src/pages/orders/OrderPages.tsx,444,
-供应商后台,订单（列表、详情）,OrderPages.9a713f2a,写死,{name} · {phone} · {passengers} 人 {luggage} 件行李,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,448,
-供应商后台,订单（列表、详情）,OrderPages.a677dec6,写死,联系人（预订人）,名称,label,apps/web/src/pages/orders/OrderPages.tsx,448,
-供应商后台,订单（列表、详情）,OrderPages.cda17cb1,写死,乘车人,名称,label,apps/web/src/pages/orders/OrderPages.tsx,449,
-供应商后台,订单（列表、详情）,OrderPages.de787c4b,写死,举牌姓名,名称,label,apps/web/src/pages/orders/OrderPages.tsx,450,
-供应商后台,订单（列表、详情）,OrderPages.1fef660c,写死,即时通讯,名称,label,apps/web/src/pages/orders/OrderPages.tsx,451 542,
-供应商后台,订单（列表、详情）,OrderPages.5399e1fe,写死,备注,名称,label,apps/web/src/pages/orders/OrderPages.tsx,452,
-供应商后台,订单（列表、详情）,OrderPages.f6d13e3c,写死,免费等待,名称,label,apps/web/src/pages/orders/OrderPages.tsx,453,
-供应商后台,订单（列表、详情）,OrderPages.c06b8fcc,写死,声明无法履约,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,460,
-供应商后台,订单（列表、详情）,OrderPages.5bfec8fd,写死,派车截止,名称,label,apps/web/src/pages/orders/OrderPages.tsx,475,
-供应商后台,订单（列表、详情）,OrderPages.14dca43d,写死,未派,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,476 477,
-供应商后台,订单（列表、详情）,OrderPages.016f100b,写死,（新车）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,477,
-供应商后台,订单（列表、详情）,OrderPages.79e976de,写死,没有有效的链接,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,480,
-供应商后台,订单（列表、详情）,OrderPages.115c2a99,写死,；司机还没打开过,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,482,
-供应商后台,订单（列表、详情）,OrderPages.74dd4598,写死,；司机最近打开 {…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,482,
-供应商后台,订单（列表、详情）,OrderPages.a34b81fe,写死,已过期,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,482,
-供应商后台,订单（列表、详情）,OrderPages.c29af024,写死,有效,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,482,
-供应商后台,订单（列表、详情）,OrderPages.ef88523c,写死,{…}，到 {…}{…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,482,
-供应商后台,订单（列表、详情）,OrderPages.467a810e,写死,重新生成司机链接,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,491,
-供应商后台,订单（列表、详情）,OrderPages.1d30d55d,写死,吊销链接,按钮,<Button>,apps/web/src/pages/orders/OrderPages.tsx,495,
-供应商后台,订单（列表、详情）,OrderPages.eb829b34,写死,履约（当地时间）,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,502,
-供应商后台,订单（列表、详情）,OrderPages.8b430c61,写死,司机出发,名称,label,apps/web/src/pages/orders/OrderPages.tsx,504,
-供应商后台,订单（列表、详情）,OrderPages.444cb4a1,写死,到达上车点,名称,label,apps/web/src/pages/orders/OrderPages.tsx,505,
-供应商后台,订单（列表、详情）,OrderPages.553fadbd,写死,（距上车点 {arrival_distance_m} 米{…}）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,507,
-供应商后台,订单（列表、详情）,OrderPages.bfe496c3,写死,，超过 300 米,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,507,
-供应商后台,订单（列表、详情）,OrderPages.78386874,写死,接到客人,名称,label,apps/web/src/pages/orders/OrderPages.tsx,509,
-供应商后台,订单（列表、详情）,OrderPages.112823e5,写死,完成,名称,label,apps/web/src/pages/orders/OrderPages.tsx,510,
-供应商后台,订单（列表、详情）,OrderPages.281f2b43,写死,（实际 {actual_minutes} 分钟、{…} 公里）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,510,
-供应商后台,订单（列表、详情）,OrderPages.900e9959,写死,申请离开,名称,label,apps/web/src/pages/orders/OrderPages.tsx,511,
-供应商后台,订单（列表、详情）,OrderPages.53f02e09,写死,落地时间（当地时间）,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,517,
-供应商后台,订单（列表、详情）,OrderPages.531f3227,写死,实际落地,名称,label,apps/web/src/pages/orders/OrderPages.tsx,519,
-供应商后台,订单（列表、详情）,OrderPages.1e6c0847,写死,计划到达,名称,label,apps/web/src/pages/orders/OrderPages.tsx,520,
-供应商后台,订单（列表、详情）,OrderPages.f870fcd7,写死,客人确认,名称,label,apps/web/src/pages/orders/OrderPages.tsx,521,
-供应商后台,订单（列表、详情）,OrderPages.7f260272,写死,司机填写,名称,label,apps/web/src/pages/orders/OrderPages.tsx,522,
-供应商后台,订单（列表、详情）,OrderPages.14d65524,写死,（6 小时内，顺延接机、不加收）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,523,
-供应商后台,订单（列表、详情）,OrderPages.6efe2550,写死,没有延误,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,523,
-供应商后台,订单（列表、详情）,OrderPages.b793216b,写死,{delay_minutes} 分钟{…},正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,523,
-供应商后台,订单（列表、详情）,OrderPages.cb14ffbe,写死,（超过 6 小时）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,523,
-供应商后台,订单（列表、详情）,OrderPages.d5fb2c23,写死,延误,名称,label,apps/web/src/pages/orders/OrderPages.tsx,523,
-供应商后台,订单（列表、详情）,OrderPages.45aa6827,写死,取证规则：客人点「我已落地」优先；没有则取司机填写的（必须拍到达屏）；都没有取计划到达时间。两边都有、不一致时取较晚者。提交后不能改。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,525,
-供应商后台,订单（列表、详情）,OrderPages.4d3d6192,写死,证据,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,531,
-供应商后台,订单（列表、详情）,OrderPages.4c37bd62,写死,打电话,正文,<li>,apps/web/src/pages/orders/OrderPages.tsx,542,
-供应商后台,订单（列表、详情）,OrderPages.d6031f0d,写死,客人未出现：{…} 提交，等平台审核,标题,<h3>,apps/web/src/pages/orders/OrderPages.tsx,548,
-供应商后台,订单（列表、详情）,OrderPages.32bce644,写死,修改待确认：客人申请了修改，确认前原预约仍然有效。请到下面的「修改记录」处理。,提示,<Alert>,apps/web/src/pages/orders/OrderPages.tsx,559,
-供应商后台,订单（列表、详情）,OrderPages.e12fbed0,写死,通知,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,569,
-供应商后台,订单（列表、详情）,OrderPages.e91dbea4,写死,看这一单发给我们的通知,链接,<Link>,apps/web/src/pages/orders/OrderPages.tsx,573,
-供应商后台,订单（列表、详情）,OrderPages.efac036c,写死,工单,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,582,
-供应商后台,订单（列表、详情）,OrderPages.4315b3d2,写死,客人投诉、no-show 审核等和这一单有关的工单；平台征求你们意见时要在 24 小时内回复。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,583,
-供应商后台,订单（列表、详情）,OrderPages.8dcf3570,写死,看这一单的工单,链接,<Link>,apps/web/src/pages/orders/OrderPages.tsx,587,
-供应商后台,订单（列表、详情）,OrderPages.c0791b5f,写死,就这一单发起工单（失物招领、其他）,链接,<Link>,apps/web/src/pages/orders/OrderPages.tsx,590,
-供应商后台,订单（列表、详情）,OrderPages.cec89e3e,写死,状态流水,标题,<h2>,apps/web/src/pages/orders/OrderPages.tsx,598,
-供应商后台,订单（列表、详情）,OrderPages.4c802d83,写死,平台代传,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,608,
-供应商后台,订单（列表、详情）,OrderPages.4ded6e9c,写死, 系统记录 {…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,609,
-供应商后台,订单（列表、详情）,OrderPages.cbb50872,写死,这一栏的时间按你的本地时区显示。,正文,<p>,apps/web/src/pages/orders/OrderPages.tsx,615,
-供应商后台,订单（列表、详情）,OrderPages.ed31e339,写死,已派车,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,624,
-供应商后台,订单（列表、详情）,OrderPages.f74209ac,写死,已改派,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,624,
-供应商后台,订单（列表、详情）,OrderPages.bbbae7c7,写死,订单 {order_no},文字,shell(),apps/web/src/pages/orders/OrderPages.tsx,643,
+供应商后台,订单（列表、详情）,OrderMoneySections.dc7a4274,写死,取消规则,文字,"tx(""Cancellationrules"")",apps/web/src/pages/orders/OrderMoneySections.tsx,33,
+供应商后台,订单（列表、详情）,OrderMoneySections.cb58b21f,写死,这一单的取消阶梯,文字,"tx(""Cancellationtiersforthisorder"")",apps/web/src/pages/orders/OrderMoneySections.tsx,36,
+供应商后台,订单（列表、详情）,OrderMoneySections.89d38111,写死,按平台现在的取消政策,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,37,
+供应商后台,订单（列表、详情）,OrderMoneySections.dcf19295,写死,取消原因,文字,"tx(""Cancellationreason"")",apps/web/src/pages/orders/OrderMoneySections.tsx,42,
+供应商后台,订单（列表、详情）,OrderMoneySections.be784f3c,写死,你应得,文字,"tx(""Yourshare"")",apps/web/src/pages/orders/OrderMoneySections.tsx,46,
+供应商后台,订单（列表、详情）,OrderMoneySections.b9ce4e09,写死,{…}（结算价 × {…}%）,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,47,
+供应商后台,订单（列表、详情）,OrderMoneySections.7d93bece,写死,取消政策由平台按品类和车型级别统一规定；客人取消时按上面的阶梯扣款，你得结算价 × 同一比例。航班取消（有证明）、不可抗力、平台或供应商原因的取消不扣款。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,52,
+供应商后台,订单（列表、详情）,OrderMoneySections.f4e224f3,写死,拒绝这次修改,文字,"tx(""Declinethischange"")",apps/web/src/pages/orders/OrderMoneySections.tsx,66,
+供应商后台,订单（列表、详情）,OrderMoneySections.c9c84651,写死,返回,文字,"tx(""Back"")",apps/web/src/pages/orders/OrderMoneySections.tsx,73,
+供应商后台,订单（列表、详情）,OrderMoneySections.08b23656,写死,确认拒绝,文字,"tx(""Decline"")",apps/web/src/pages/orders/OrderMoneySections.tsx,83,
+供应商后台,订单（列表、详情）,OrderMoneySections.17d812aa,写死,拒绝后原预约不变，客人补过的差价退回，客人会收到结果邮件，可能免费取消。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,89,
+供应商后台,订单（列表、详情）,OrderMoneySections.4f2b15ad,写死,请写拒绝原因,文字,"tx(""Enterareason"")",apps/web/src/pages/orders/OrderMoneySections.tsx,90,
+供应商后台,订单（列表、详情）,OrderMoneySections.56a0bf8c,写死,拒绝原因,文字,"tx(""Reasonfordeclining"")",apps/web/src/pages/orders/OrderMoneySections.tsx,90,
+供应商后台,订单（列表、详情）,OrderMoneySections.6a303f2d,写死,只留在后台和操作记录里，不会给客人看。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,90,
+供应商后台,订单（列表、详情）,OrderMoneySections.3e433547,写死,已拒绝：原预约不变，已告诉客人,文字,reject,apps/web/src/pages/orders/OrderMoneySections.tsx,106,
+供应商后台,订单（列表、详情）,OrderMoneySections.547ab7f3,写死,已同意，订单已更新,按钮,confirm,apps/web/src/pages/orders/OrderMoneySections.tsx,106,
+供应商后台,订单（列表、详情）,OrderMoneySections.83c74c41,写死,已标记调整中,文字,adjusting,apps/web/src/pages/orders/OrderMoneySections.tsx,106,
+供应商后台,订单（列表、详情）,OrderMoneySections.a909f788,写死,拒绝,文字,reject,apps/web/src/pages/orders/OrderMoneySections.tsx,107 166,
+供应商后台,订单（列表、详情）,OrderMoneySections.c947e8ae,写死,同意,按钮,confirm,apps/web/src/pages/orders/OrderMoneySections.tsx,107 150,
+供应商后台,订单（列表、详情）,OrderMoneySections.d8ea15cd,写死,标记调整中,文字,adjusting,apps/web/src/pages/orders/OrderMoneySections.tsx,107,
+供应商后台,订单（列表、详情）,OrderMoneySections.2d700798,写死,新的那一天已经订满了：可以加库存后再同意，或者拒绝。修改申请还留着。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,117,
+供应商后台,订单（列表、详情）,OrderMoneySections.15fdf091,写死,这位司机没有邮箱，系统通知不到，请电话联系。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,126,
+供应商后台,订单（列表、详情）,OrderMoneySections.8246949d,写死,系统已发邮件告诉司机，确认前按原任务执行。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,126,
+供应商后台,订单（列表、详情）,OrderMoneySections.8d38481e,写死,你们设置了手动发送，系统不会给司机发邮件，请自己通知司机。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,126,
+供应商后台,订单（列表、详情）,OrderMoneySections.e99de946,写死,修改记录,文字,"tx(""Changehistory"")",apps/web/src/pages/orders/OrderMoneySections.tsx,129,
+供应商后台,订单（列表、详情）,OrderMoneySections.b8dc4e38,写死,；结算价 {…} → {…},文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,138,
+供应商后台,订单（列表、详情）,OrderMoneySections.7c5ad491,写死,；说明：{decision_note},文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,139,
+供应商后台,订单（列表、详情）,OrderMoneySections.760ae6e5,写死,（平台代为处理）,文字,"tx(""(handledbytheplatform)"")",apps/web/src/pages/orders/OrderMoneySections.tsx,140,
+供应商后台,订单（列表、详情）,OrderMoneySections.97126e97,写死,原来派的司机或车辆在新的时段有别的单，请改派。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,141,
+供应商后台,订单（列表、详情）,OrderMoneySections.1ef97499,写死,需调整司机：{driverWarning},文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,142,
+供应商后台,订单（列表、详情）,OrderMoneySections.92322d56,写死,请在 {…} 之前处理。确认前原预约仍然有效；超时按没确认处理，客人可能免费取消。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,146,
+供应商后台,订单（列表、详情）,OrderMoneySections.d68ba74b,写死,调整中,文字,"tx(""Adjusting"")",apps/web/src/pages/orders/OrderMoneySections.tsx,154,
+供应商后台,订单（列表、详情）,OrderMoneySections.6261224a,写死,上传票据,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,205,
+供应商后台,订单（列表、详情）,OrderMoneySections.577f687c,写死,金额写成大于 0 的数（{currency}），如 2000,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,213,
+供应商后台,订单（列表、详情）,OrderMoneySections.e46e6327,写死,高速费、停车费要附票据照片,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,217,
+供应商后台,订单（列表、详情）,OrderMoneySections.a1520571,写死,提交,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,226 244,
+供应商后台,订单（列表、详情）,OrderMoneySections.3bcc8932,写死,提交事后加收,文字,"tx(""Submitanextracharge"")",apps/web/src/pages/orders/OrderMoneySections.tsx,234,
+供应商后台,订单（列表、详情）,OrderMoneySections.cd669386,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/orders/OrderMoneySections.tsx,241,
+供应商后台,订单（列表、详情）,OrderMoneySections.8f4b4870,写死,类型,文字,"tx(""Type"")",apps/web/src/pages/orders/OrderMoneySections.tsx,250,
+供应商后台,订单（列表、详情）,OrderMoneySections.1d11de41,写死,包车一口价已含高速费、停车费，不能另收,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,253,
+供应商后台,订单（列表、详情）,OrderMoneySections.c81a33f7,写死,不能超过这一单的结算价；超过客人付的 50% 会转平台审核,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,256,
+供应商后台,订单（列表、详情）,OrderMoneySections.d4f05569,写死,金额（结算价，{currency}）,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,256,
+供应商后台,订单（列表、详情）,OrderMoneySections.85aab26b,写死,如「等了 40 分钟」「多去了一个地方」,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,257,
+供应商后台,订单（列表、详情）,OrderMoneySections.f5bdbb35,写死,说明,文字,"tx(""Description"")",apps/web/src/pages/orders/OrderMoneySections.tsx,257,
+供应商后台,订单（列表、详情）,OrderMoneySections.f584b8c6,写死,票据照片,文字,"tx(""Receiptphotos"")",apps/web/src/pages/orders/OrderMoneySections.tsx,260,
+供应商后台,订单（列表、详情）,OrderMoneySections.6c160962,写死,高速费、停车费必须附；其他类型没有凭证会转平台审核。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,263,
+供应商后台,订单（列表、详情）,OrderMoneySections.88894f93,写死,已上传：{…},文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,263,
+供应商后台,订单（列表、详情）,OrderMoneySections.bfbd77f9,写死,没有凭证会转平台审核。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,263,
+供应商后台,订单（列表、详情）,OrderMoneySections.9a331f96,写死,已撤回,文字,"tx(""Withdrawn"")",apps/web/src/pages/orders/OrderMoneySections.tsx,281,
+供应商后台,订单（列表、详情）,OrderMoneySections.f15592d0,写死,撤回,文字,failureText(),apps/web/src/pages/orders/OrderMoneySections.tsx,283 312,
+供应商后台,订单（列表、详情）,OrderMoneySections.b26b27cf,写死,事后加收,文字,"tx(""Extracharges"")",apps/web/src/pages/orders/OrderMoneySections.tsx,290,
+供应商后台,订单（列表、详情）,OrderMoneySections.08ff63a8,写死,提交加收,文字,"tx(""Submitextracharge"")",apps/web/src/pages/orders/OrderMoneySections.tsx,293,
+供应商后台,订单（列表、详情）,OrderMoneySections.10445c8c,写死,没有加收。服务结束 24 小时内可以提交超时、等待、加停靠点等费用（平台订单不收现金）。,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,298,
+供应商后台,订单（列表、详情）,OrderMoneySections.6dfd0444,写死,（你报的 {…}，平台通过了这么多）,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,305,
+供应商后台,订单（列表、详情）,OrderMoneySections.5880f95b,写死, · 客人可以在 {…} 之前提异议，之后自动扣款,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,307,
+供应商后台,订单（列表、详情）,OrderMoneySections.09342037,写死, · 客人的异议：{dispute_reason},文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,309,
+供应商后台,订单（列表、详情）,OrderMoneySections.0507feae,写死,已提交：客人有 48 小时异议期，之后自动扣款,文字,tx(),apps/web/src/pages/orders/OrderMoneySections.tsx,325,
+供应商后台,订单（列表、详情）,OrderPages.a03332c7,写死,订单,文字,"zhEn(""Orders"")",apps/web/src/pages/orders/OrderPages.tsx,68 114 115 153 154 184 417,
+供应商后台,订单（列表、详情）,OrderPages.4843065a,写死,需要的话，请联系你们的管理员开通。,文字,zhEn(),apps/web/src/pages/orders/OrderPages.tsx,69,
+供应商后台,订单（列表、详情）,OrderPages.7afa9257,写死,你没有权限查看这里,文字,"zhEn(""Youdonothaveaccesstothispage"")",apps/web/src/pages/orders/OrderPages.tsx,69,
+供应商后台,订单（列表、详情）,OrderPages.7142b751,写死,超时未派车,文字,"zhEn(""Dispatchoverdue"")",apps/web/src/pages/orders/OrderPages.tsx,89 181,
+供应商后台,订单（列表、详情）,OrderPages.d4158406,写死,未派车,文字,"zhEn(""Notdispatched"")",apps/web/src/pages/orders/OrderPages.tsx,89 181,
+供应商后台,订单（列表、详情）,OrderPages.b4e5f924,写死,截止 {…},文字,zhEn(),apps/web/src/pages/orders/OrderPages.tsx,90,
+供应商后台,订单（列表、详情）,OrderPages.341ec97d,写死,订单 · NOZOMI {name},文字,"tx(""Orders·NOZOMISupplierconsole"")",apps/web/src/pages/orders/OrderPages.tsx,99,
+供应商后台,订单（列表、详情）,OrderPages.12eeab5e,写死,订单号,文字,"tx(""Orderno."")",apps/web/src/pages/orders/OrderPages.tsx,130 465,
+供应商后台,订单（列表、详情）,OrderPages.c02b8536,写死,用车时间（当地）,文字,"tx(""Pickuptime(local)"")",apps/web/src/pages/orders/OrderPages.tsx,137,
+供应商后台,订单（列表、详情）,OrderPages.b13f1a78,写死,行程,文字,"tx(""Trip"")",apps/web/src/pages/orders/OrderPages.tsx,138 461 468,
+供应商后台,订单（列表、详情）,OrderPages.315eb0f3,写死,乘客,文字,"tx(""Passenger"")",apps/web/src/pages/orders/OrderPages.tsx,139 474,
+供应商后台,订单（列表、详情）,OrderPages.d0b4d99f,写死,{name}（{passengers} 人）,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,139,
+供应商后台,订单（列表、详情）,OrderPages.bda3fe8f,写死,派车,文字,"tx(""Dispatch"")",apps/web/src/pages/orders/OrderPages.tsx,140 181 345 359 493 496,
+供应商后台,订单（列表、详情）,OrderPages.612bcb30,写死,状态,文字,"tx(""Status"")",apps/web/src/pages/orders/OrderPages.tsx,141 182,
+供应商后台,订单（列表、详情）,OrderPages.82e7ed2a,写死,修改待确认,文字,"tx(""Changepending"")",apps/web/src/pages/orders/OrderPages.tsx,144,
+供应商后台,订单（列表、详情）,OrderPages.956b9f40,写死,结算价,文字,"tx(""Settlement"")",apps/web/src/pages/orders/OrderPages.tsx,147 480,
+供应商后台,订单（列表、详情）,OrderPages.90628b3f,写死,有 {overdueCount} 张单过了派车截止时间还没派车。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,157,
+供应商后台,订单（列表、详情）,OrderPages.24dbecd4,写死,只看这些,文字,"tx(""Showonlythese"")",apps/web/src/pages/orders/OrderPages.tsx,159 167,
+供应商后台,订单（列表、详情）,OrderPages.d619d28f,写死,有 {pendingCount} 张单的客人申请了修改，等你处理。确认前原预约仍然有效。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,165,
+供应商后台,订单（列表、详情）,OrderPages.c01decf0,写死,只看有修改申请的单。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,173,
+供应商后台,订单（列表、详情）,OrderPages.d526d356,写死,看全部,文字,"tx(""Showall"")",apps/web/src/pages/orders/OrderPages.tsx,175,
+供应商后台,订单（列表、详情）,OrderPages.32671f8c,写死,付款后的订单都在这里，按用车时间排列；过了派车截止时间（用车前 24 小时，付款时已不足 24 小时的是付款后 2 小时）还没派车的排在最前面、标红。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,179,
+供应商后台,订单（列表、详情）,OrderPages.4668ff3b,写死,全部,文字,"tx(""All"")",apps/web/src/pages/orders/OrderPages.tsx,181 182,
+供应商后台,订单（列表、详情）,OrderPages.593539df,写死,没有符合条件的订单,文字,"tx(""Nomatchingorders"")",apps/web/src/pages/orders/OrderPages.tsx,184,
+供应商后台,订单（列表、详情）,OrderPages.f4722d25,写死,客人付款后，订单会自动出现在这里。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,184,
+供应商后台,订单（列表、详情）,OrderPages.a6d46667,写死,司机链接,文字,"tx(""Driverlink"")",apps/web/src/pages/orders/OrderPages.tsx,244 504,
+供应商后台,订单（列表、详情）,OrderPages.3e3cf8ee,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/orders/OrderPages.tsx,248,
+供应商后台,订单（列表、详情）,OrderPages.caad723e,写死,我已发给司机,文字,"tx(""Ihavesentittothedriver"")",apps/web/src/pages/orders/OrderPages.tsx,248,
+供应商后台,订单（列表、详情）,OrderPages.2f6219c1,写死,把这个链接发给司机（LINE、短信都可以）。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,253,
+供应商后台,订单（列表、详情）,OrderPages.353028d2,写死,司机不需要账号，在手机上打开就能看这一单、回传出发 / 到达 / 接到 / 完成。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,253,
+供应商后台,订单（列表、详情）,OrderPages.5a2e9d7c,写死,需要的话也可以把下面的链接发给司机（LINE、短信都可以），两条链接都能用。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,253,
+供应商后台,订单（列表、详情）,OrderPages.98332b13,写死,链接只在这里显示这一次；关掉后看不到了，需要时重新生成（旧的和邮件里的都会作废）。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,254,
+供应商后台,订单（列表、详情）,OrderPages.ebe06679,写死,链接,文字,"tx(""Link"")",apps/web/src/pages/orders/OrderPages.tsx,257,
+供应商后台,订单（列表、详情）,OrderPages.66a193c8,写死,复制链接,文字,"tx(""Copylink"")",apps/web/src/pages/orders/OrderPages.tsx,261,
+供应商后台,订单（列表、详情）,OrderPages.a10e8c63,写死,有效期到 {…}（用车结束后 24 小时）,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,263,
+供应商后台,订单（列表、详情）,OrderPages.96fa8955,写死,已排队重发，现有的链接不受影响,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,283,
+供应商后台,订单（列表、详情）,OrderPages.a81cdb22,写死,发得太频繁了，请过 {…} 秒再试,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,289,
+供应商后台,订单（列表、详情）,OrderPages.dcb46b15,写死,一会儿,提示,toast(),apps/web/src/pages/orders/OrderPages.tsx,289,
+供应商后台,订单（列表、详情）,OrderPages.a9604ccf,写死,重发邮件,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,290 301,
+供应商后台,订单（列表、详情）,OrderPages.ba0a3f05,写死,排队中…,文字,"tx(""Queuing…"")",apps/web/src/pages/orders/OrderPages.tsx,300,
+供应商后台,订单（列表、详情）,OrderPages.0d1ce7db,写死,{…}在 {order_no} 那一单,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,311,
+供应商后台,订单（列表、详情）,OrderPages.4096763a,写死,司机,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,311 390 502,
+供应商后台,订单（列表、详情）,OrderPages.eb7ba877,写死,车辆,文字,conflictText(),apps/web/src/pages/orders/OrderPages.tsx,311 391 503,
+供应商后台,订单（列表、详情）,OrderPages.289a23fd,写死,请选择司机和车辆,文字,"tx(""Chooseadriverandavehicle"")",apps/web/src/pages/orders/OrderPages.tsx,331,
+供应商后台,订单（列表、详情）,OrderPages.5fd6e04f,写死,这张单刚被别人派过或改过，请关掉后刷新再派。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,343,
+供应商后台,订单（列表、详情）,OrderPages.e6ce92f2,写死,这张单现在的状态不能派车或改派（司机已到达上车点之后不能改派）。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,344,
+供应商后台,订单（列表、详情）,OrderPages.1a8a36b3,写死,（同一时段有别的单）,名称,optionLabel(),apps/web/src/pages/orders/OrderPages.tsx,354,
+供应商后台,订单（列表、详情）,OrderPages.ba3493f2,写死,（不能派：{…}）,名称,optionLabel(),apps/web/src/pages/orders/OrderPages.tsx,354,
+供应商后台,订单（列表、详情）,OrderPages.bd24551d,写死,改派,文字,"tx(""Reassign"")",apps/web/src/pages/orders/OrderPages.tsx,359 496,
+供应商后台,订单（列表、详情）,OrderPages.4c1ef447,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/orders/OrderPages.tsx,368,
+供应商后台,订单（列表、详情）,OrderPages.e9569153,写死,派车中…,文字,"tx(""Dispatching…"")",apps/web/src/pages/orders/OrderPages.tsx,371 375,
+供应商后台,订单（列表、详情）,OrderPages.336523b8,写死,确定派车,文字,"tx(""Dispatch"")",apps/web/src/pages/orders/OrderPages.tsx,372,
+供应商后台,订单（列表、详情）,OrderPages.f9bebe02,写死,仍然派车,文字,"tx(""Dispatchanyway"")",apps/web/src/pages/orders/OrderPages.tsx,376,
+供应商后台,订单（列表、详情）,OrderPages.7a26bb67,写死,正在取可派的司机和车辆…,文字,"tx(""Loadingavailabledriversandvehicles…"")",apps/web/src/pages/orders/OrderPages.tsx,382,
+供应商后台,订单（列表、详情）,OrderPages.7a04f2cf,写死,可派的司机和车辆没取到，请关掉后重试。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,383,
+供应商后台,订单（列表、详情）,OrderPages.73418af8,写死,同一时段已有别的单：{…}。确认没问题就点「仍然派车」。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,385,
+供应商后台,订单（列表、详情）,OrderPages.9aae235d,写死,还没有在职的司机，请先到「车队 → 司机」登记。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,388,
+供应商后台,订单（列表、详情）,OrderPages.3d1c1fad,写死,还没有可用的车辆，请先到「车队 → 车辆」登记。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,389,
+供应商后台,订单（列表、详情）,OrderPages.c19f0314,写死,请选择,文字,"tx(""Choose"")",apps/web/src/pages/orders/OrderPages.tsx,390 391,
+供应商后台,订单（列表、详情）,OrderPages.7619c345,写死,提示：{…}，时间有重叠。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,392,
+供应商后台,订单（列表、详情）,OrderPages.42df1b2e,写死,只能派同级或更高级的车型组（升级不加价）；派车后旧的司机链接（包括邮件里的）作废，会给新司机生成一个。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,393,
+供应商后台,订单（列表、详情）,OrderPages.a99d00fe,写死,订单详情,文字,"tx(""Orderdetails"")",apps/web/src/pages/orders/OrderPages.tsx,421,
+供应商后台,订单（列表、详情）,OrderPages.3d27dfe8,写死,可能是链接写错了，或这张单不属于你们。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,427,
+供应商后台,订单（列表、详情）,OrderPages.a8d12965,写死,订单不存在,文字,"tx(""Ordernotfound"")",apps/web/src/pages/orders/OrderPages.tsx,427,
+供应商后台,订单（列表、详情）,OrderPages.81ddf2a7,写死,订单没取到,文字,"tx(""Couldnotloadtheorder"")",apps/web/src/pages/orders/OrderPages.tsx,428,
+供应商后台,订单（列表、详情）,OrderPages.d41fc828,写死,请检查网络后刷新。,文字,"tx(""Checkyournetworkandrefresh."")",apps/web/src/pages/orders/OrderPages.tsx,428,
+供应商后台,订单（列表、详情）,OrderPages.68799c4f,写死,生成链接,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,440,
+供应商后台,订单（列表、详情）,OrderPages.7e417072,写死,已吊销司机链接,文字,"tx(""Driverlinkrevoked"")",apps/web/src/pages/orders/OrderPages.tsx,446,
+供应商后台,订单（列表、详情）,OrderPages.9f131bb4,写死,吊销,文字,failureText(),apps/web/src/pages/orders/OrderPages.tsx,449,
+供应商后台,订单（列表、详情）,OrderPages.8eb61b76,写死,这一单已进入救援改派：平台正在安排别的供应商，你们不能再派车或回传。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,456,
+供应商后台,订单（列表、详情）,OrderPages.693ed4b4,写死,这一单已转给救援供应商，只能查看。违约金和差价见下面的「救援改派」。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,457,
+供应商后台,订单（列表、详情）,OrderPages.1b3847d3,写死,已过派车截止时间（{…}）还没派车。用车前 6 小时（{…}）仍未派车会进入救援改派。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,458,
+供应商后台,订单（列表、详情）,OrderPages.2ceaded4,写死,用车时间（当地，{timezone}）,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,466,
+供应商后台,订单（列表、详情）,OrderPages.9bb16421,写死,品类,文字,"tx(""Type"")",apps/web/src/pages/orders/OrderPages.tsx,467,
+供应商后台,订单（列表、详情）,OrderPages.08adba45,写死,航班号,文字,"tx(""Flightno."")",apps/web/src/pages/orders/OrderPages.tsx,470,
+供应商后台,订单（列表、详情）,OrderPages.9a713f2a,写死,{name} · {phone} · {passengers} 人 {luggage} 件行李,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,474,
+供应商后台,订单（列表、详情）,OrderPages.a677dec6,写死,联系人（预订人）,文字,"tx(""Contact(booker)"")",apps/web/src/pages/orders/OrderPages.tsx,474,
+供应商后台,订单（列表、详情）,OrderPages.cda17cb1,写死,乘车人,文字,"tx(""Rider"")",apps/web/src/pages/orders/OrderPages.tsx,475,
+供应商后台,订单（列表、详情）,OrderPages.de787c4b,写死,举牌姓名,文字,"tx(""Nameonsign"")",apps/web/src/pages/orders/OrderPages.tsx,476,
+供应商后台,订单（列表、详情）,OrderPages.1fef660c,写死,即时通讯,文字,"tx(""Messaging"")",apps/web/src/pages/orders/OrderPages.tsx,477 568,
+供应商后台,订单（列表、详情）,OrderPages.5399e1fe,写死,备注,文字,"tx(""Notes"")",apps/web/src/pages/orders/OrderPages.tsx,478,
+供应商后台,订单（列表、详情）,OrderPages.f6d13e3c,写死,免费等待,文字,"tx(""Freewaiting"")",apps/web/src/pages/orders/OrderPages.tsx,479,
+供应商后台,订单（列表、详情）,OrderPages.c06b8fcc,写死,声明无法履约,文字,"tx(""Declareunabletofulfil"")",apps/web/src/pages/orders/OrderPages.tsx,485,
+供应商后台,订单（列表、详情）,OrderPages.5bfec8fd,写死,派车截止,文字,"tx(""Dispatchdeadline"")",apps/web/src/pages/orders/OrderPages.tsx,501,
+供应商后台,订单（列表、详情）,OrderPages.14dca43d,写死,未派,文字,"tx(""Notassigned"")",apps/web/src/pages/orders/OrderPages.tsx,502 503,
+供应商后台,订单（列表、详情）,OrderPages.016f100b,写死,（新车）,文字,"tx(""(newvehicle)"")",apps/web/src/pages/orders/OrderPages.tsx,503,
+供应商后台,订单（列表、详情）,OrderPages.79e976de,写死,没有有效的链接,文字,"tx(""Novalidlink"")",apps/web/src/pages/orders/OrderPages.tsx,506,
+供应商后台,订单（列表、详情）,OrderPages.115c2a99,写死,；司机还没打开过,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,508,
+供应商后台,订单（列表、详情）,OrderPages.74dd4598,写死,；司机最近打开 {…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,508,
+供应商后台,订单（列表、详情）,OrderPages.a34b81fe,写死,已过期,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,508,
+供应商后台,订单（列表、详情）,OrderPages.c29af024,写死,有效,正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,508,
+供应商后台,订单（列表、详情）,OrderPages.ef88523c,写死,{…}，到 {…}{…},正文,<span>,apps/web/src/pages/orders/OrderPages.tsx,508,
+供应商后台,订单（列表、详情）,OrderPages.467a810e,写死,重新生成司机链接,文字,"tx(""Generateanewdriverlink"")",apps/web/src/pages/orders/OrderPages.tsx,516,
+供应商后台,订单（列表、详情）,OrderPages.1d30d55d,写死,吊销链接,文字,"tx(""Revokelink"")",apps/web/src/pages/orders/OrderPages.tsx,520,
+供应商后台,订单（列表、详情）,OrderPages.eb829b34,写死,履约（当地时间）,文字,"tx(""Fulfilment(localtime)"")",apps/web/src/pages/orders/OrderPages.tsx,528,
+供应商后台,订单（列表、详情）,OrderPages.8b430c61,写死,司机出发,文字,"tx(""Driverdeparted"")",apps/web/src/pages/orders/OrderPages.tsx,530,
+供应商后台,订单（列表、详情）,OrderPages.444cb4a1,写死,到达上车点,文字,"tx(""Arrivedatpickup"")",apps/web/src/pages/orders/OrderPages.tsx,531,
+供应商后台,订单（列表、详情）,OrderPages.553fadbd,写死,（距上车点 {arrival_distance_m} 米{…}）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,533,
+供应商后台,订单（列表、详情）,OrderPages.bfe496c3,写死,，超过 300 米,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,533,
+供应商后台,订单（列表、详情）,OrderPages.78386874,写死,接到客人,文字,"tx(""Pickedup"")",apps/web/src/pages/orders/OrderPages.tsx,535,
+供应商后台,订单（列表、详情）,OrderPages.112823e5,写死,完成,文字,"tx(""Completed"")",apps/web/src/pages/orders/OrderPages.tsx,536,
+供应商后台,订单（列表、详情）,OrderPages.281f2b43,写死,（实际 {actual_minutes} 分钟、{…} 公里）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,536,
+供应商后台,订单（列表、详情）,OrderPages.900e9959,写死,申请离开,文字,"tx(""Askedtoleave"")",apps/web/src/pages/orders/OrderPages.tsx,537,
+供应商后台,订单（列表、详情）,OrderPages.53f02e09,写死,落地时间（当地时间）,文字,"tx(""Landingtime(localtime)"")",apps/web/src/pages/orders/OrderPages.tsx,543,
+供应商后台,订单（列表、详情）,OrderPages.531f3227,写死,实际落地,文字,"tx(""Actuallanding"")",apps/web/src/pages/orders/OrderPages.tsx,545,
+供应商后台,订单（列表、详情）,OrderPages.1e6c0847,写死,计划到达,文字,"tx(""Scheduledarrival"")",apps/web/src/pages/orders/OrderPages.tsx,546,
+供应商后台,订单（列表、详情）,OrderPages.f870fcd7,写死,客人确认,文字,"tx(""Confirmedbycustomer"")",apps/web/src/pages/orders/OrderPages.tsx,547,
+供应商后台,订单（列表、详情）,OrderPages.7f260272,写死,司机填写,文字,"tx(""Enteredbydriver"")",apps/web/src/pages/orders/OrderPages.tsx,548,
+供应商后台,订单（列表、详情）,OrderPages.14d65524,写死,（6 小时内，顺延接机、不加收）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,549,
+供应商后台,订单（列表、详情）,OrderPages.6efe2550,写死,没有延误,文字,"tx(""Nodelay"")",apps/web/src/pages/orders/OrderPages.tsx,549,
+供应商后台,订单（列表、详情）,OrderPages.b793216b,写死,{delay_minutes} 分钟{…},正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,549,
+供应商后台,订单（列表、详情）,OrderPages.cb14ffbe,写死,（超过 6 小时）,正文,<Detail>,apps/web/src/pages/orders/OrderPages.tsx,549,
+供应商后台,订单（列表、详情）,OrderPages.d5fb2c23,写死,延误,文字,"tx(""Delay"")",apps/web/src/pages/orders/OrderPages.tsx,549,
+供应商后台,订单（列表、详情）,OrderPages.45aa6827,写死,取证规则：客人点「我已落地」优先；没有则取司机填写的（必须拍到达屏）；都没有取计划到达时间。两边都有、不一致时取较晚者。提交后不能改。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,551,
+供应商后台,订单（列表、详情）,OrderPages.4d3d6192,写死,证据,文字,"tx(""Evidence"")",apps/web/src/pages/orders/OrderPages.tsx,557,
+供应商后台,订单（列表、详情）,OrderPages.4c37bd62,写死,打电话,文字,"tx(""Phonecall"")",apps/web/src/pages/orders/OrderPages.tsx,568,
+供应商后台,订单（列表、详情）,OrderPages.d6031f0d,写死,客人未出现：{…} 提交，等平台审核,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,574,
+供应商后台,订单（列表、详情）,OrderPages.32bce644,写死,修改待确认：客人申请了修改，确认前原预约仍然有效。请到下面的「修改记录」处理。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,585,
+供应商后台,订单（列表、详情）,OrderPages.e12fbed0,写死,通知,文字,"tx(""Notifications"")",apps/web/src/pages/orders/OrderPages.tsx,594,
+供应商后台,订单（列表、详情）,OrderPages.e91dbea4,写死,看这一单发给我们的通知,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,598,
+供应商后台,订单（列表、详情）,OrderPages.efac036c,写死,工单,文字,"tx(""Tickets"")",apps/web/src/pages/orders/OrderPages.tsx,607,
+供应商后台,订单（列表、详情）,OrderPages.4315b3d2,写死,客人投诉、no-show 审核等和这一单有关的工单；平台征求你们意见时要在 24 小时内回复。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,609,
+供应商后台,订单（列表、详情）,OrderPages.8dcf3570,写死,看这一单的工单,文字,"tx(""Seeticketsforthisorder"")",apps/web/src/pages/orders/OrderPages.tsx,612,
+供应商后台,订单（列表、详情）,OrderPages.c0791b5f,写死,就这一单发起工单（失物招领、其他）,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,616,
+供应商后台,订单（列表、详情）,OrderPages.cec89e3e,写死,状态流水,文字,"tx(""Statushistory"")",apps/web/src/pages/orders/OrderPages.tsx,624,
+供应商后台,订单（列表、详情）,OrderPages.4c802d83,写死,平台代传,文字,"tx(""Reportedbyplatform"")",apps/web/src/pages/orders/OrderPages.tsx,634,
+供应商后台,订单（列表、详情）,OrderPages.4ded6e9c,写死, 系统记录 {…},文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,635,
+供应商后台,订单（列表、详情）,OrderPages.cbb50872,写死,这一栏的时间按你的本地时区显示。,文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,641,
+供应商后台,订单（列表、详情）,OrderPages.ed31e339,写死,已派车,文字,"tx(""Dispatched"")",apps/web/src/pages/orders/OrderPages.tsx,650,
+供应商后台,订单（列表、详情）,OrderPages.f74209ac,写死,已改派,文字,"tx(""Reassigned"")",apps/web/src/pages/orders/OrderPages.tsx,650,
+供应商后台,订单（列表、详情）,OrderPages.bbbae7c7,写死,订单 {order_no},文字,tx(),apps/web/src/pages/orders/OrderPages.tsx,669,
 供应商后台,救援单和扣款,TenantRescuePages.1f49de07,写死,需要的话，请联系你们的管理员开通。,说明,description,apps/web/src/pages/rescues/TenantRescuePages.tsx,30,
 供应商后台,救援单和扣款,TenantRescuePages.90bf2ee9,写死,你没有权限查看这里,标题,title,apps/web/src/pages/rescues/TenantRescuePages.tsx,30,
 供应商后台,救援单和扣款,TenantRescuePages.961b73d4,写死,请写明为什么接不了（平台会据此安排救援）,文字,setProblem(),apps/web/src/pages/rescues/TenantRescuePages.tsx,63,
@@ -3292,15 +3292,15 @@
 供应商后台,多个页面共用：履约评分（PerformanceView.tsx）,PerformanceView.d8470d27,写死,按数据的分,表头,<th>,apps/web/src/pages/company/PerformanceView.tsx,118,供应商后台 · 公司；供应商后台 · 服务表现；运营后台 · 供应商（列表、新建、详情）
 供应商后台,多个页面共用：履约评分（PerformanceView.tsx）,PerformanceView.45e8839c,写死,完成订单,表头,<th>,apps/web/src/pages/company/PerformanceView.tsx,119,供应商后台 · 公司；供应商后台 · 服务表现；运营后台 · 供应商（列表、新建、详情）
 供应商后台,多个页面共用：履约评分（PerformanceView.tsx）,PerformanceView.f2b9c90e,写死,（默认）,正文,<td>,apps/web/src/pages/company/PerformanceView.tsx,126,供应商后台 · 公司；供应商后台 · 服务表现；运营后台 · 供应商（列表、新建、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.678f30bf,写死,（第 {ordinal} 张）,文字,which,apps/web/src/pages/orders/EvidencePhoto.tsx,126,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.6b361b0a,写死,查看{kind}{which},按钮,<Button>,apps/web/src/pages/orders/EvidencePhoto.tsx,137,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.99390709,写死,照片读不出来,正文,<span>,apps/web/src/pages/orders/EvidencePhoto.tsx,141,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.641c74f0,写死,重新取{kind}{which},按钮,<Button>,apps/web/src/pages/orders/EvidencePhoto.tsx,142,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.f7935ce3,写死,加载中…,正文,<span>,apps/web/src/pages/orders/EvidencePhoto.tsx,146,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.d4c5f00c,写死,{kind}，系统时间 {time},名称,label,apps/web/src/pages/orders/EvidencePhoto.tsx,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.e6326eec,写死,浏览器显示不了这种格式，请下载后查看。,正文,<span>,apps/web/src/pages/orders/EvidencePhoto.tsx,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.48a3e009,写死,下载{kind}原图{which},链接,<a>,apps/web/src/pages/orders/EvidencePhoto.tsx,151,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.83dfde65,写死,{kind} · 系统时间,正文,<figcaption>,apps/web/src/pages/orders/EvidencePhoto.tsx,160,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.678f30bf,写死,（第 {ordinal} 张）,文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,130,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.6b361b0a,写死,查看{kind}{which},文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,141,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.99390709,写死,照片读不出来,文字,"tx(""Thephotocouldnotberead"")",apps/web/src/pages/orders/EvidencePhoto.tsx,145,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.641c74f0,写死,重新取{kind}{which},文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,146,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.f7935ce3,写死,加载中…,文字,"tx(""Loading…"")",apps/web/src/pages/orders/EvidencePhoto.tsx,150,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.d4c5f00c,写死,{kind}，系统时间 {time},文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,153,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.e6326eec,写死,浏览器显示不了这种格式，请下载后查看。,文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,153,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.48a3e009,写死,下载{kind}原图{which},文字,tx(),apps/web/src/pages/orders/EvidencePhoto.tsx,155,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+供应商后台,多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）,EvidencePhoto.0aa62ada,写死,系统时间,文字,"tx(""systemtime"")",apps/web/src/pages/orders/EvidencePhoto.tsx,164,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.57c95b12,写死,机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,37,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.0c15419e,写死,市内任意两点之间，上车点和下车点都要在服务区域里。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,38,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：① 基础信息（BasicStep.tsx）,BasicStep.778c2f60,写死,按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。,说明,hint,apps/web/src/pages/products/BasicStep.tsx,39,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -9065,18 +9065,18 @@
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.b508d16b,写死,加载中…,正文,<li>,apps/web/src/components/Combobox.tsx,213,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 34 个页面
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.d779dd45,写死,加载失败,正文,<li>,apps/web/src/components/Combobox.tsx,214,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 34 个页面
 前端公共组件和共用文案,组合框（Combobox.tsx）,Combobox.082f7821,写死,没有匹配的选项,正文,<li>,apps/web/src/components/Combobox.tsx,215,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表；供应商后台 · 区域地图（运营后台也用）；供应商后台 · 区域编辑 等 34 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.96f27506,写死,加载中,正文,<span>,apps/web/src/components/DataTable.tsx,117,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d7c78cf3,写死,加载失败,标题,title,apps/web/src/components/DataTable.tsx,121,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.4d23e600,写死,请检查网络后重试。,说明,description,apps/web/src/components/DataTable.tsx,122,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.8fbbfc70,写死,重试,按钮,<Button>,apps/web/src/components/DataTable.tsx,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.94cf4993,写死,你没有权限查看这里,标题,title,apps/web/src/components/DataTable.tsx,130,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.9a1e7d2c,写死,需要的话，请联系管理员开通。,说明,description,apps/web/src/components/DataTable.tsx,130,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.fa477f23,写死,分页,读屏说明,aria-label,apps/web/src/components/DataTable.tsx,152,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.890a7f35,写死,共 {…} 条,正文,<span>,apps/web/src/components/DataTable.tsx,154,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.577c936c,写死,每页,表单标签,<label>,apps/web/src/components/DataTable.tsx,157,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.c42fdc76,写死,条,表单标签,<label>,apps/web/src/components/DataTable.tsx,165,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d0e36479,写死,上一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,170,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.abf879fe,写死,下一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,173,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.96f27506,写死,加载中,文字,"tx(""Loading"")",apps/web/src/components/DataTable.tsx,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d7c78cf3,写死,加载失败,文字,"tx(""Couldnotload"")",apps/web/src/components/DataTable.tsx,125,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.4d23e600,写死,请检查网络后重试。,文字,"tx(""Checkyournetworkandtryagain."")",apps/web/src/components/DataTable.tsx,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.8fbbfc70,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/components/DataTable.tsx,129,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.94cf4993,写死,你没有权限查看这里,文字,"tx(""Youdonothaveaccesstothispage"")",apps/web/src/components/DataTable.tsx,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.9a1e7d2c,写死,需要的话，请联系管理员开通。,文字,tx(),apps/web/src/components/DataTable.tsx,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.fa477f23,写死,分页,文字,"tx(""Pagination"")",apps/web/src/components/DataTable.tsx,158,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.890a7f35,写死,共 {…} 条,文字,tx(),apps/web/src/components/DataTable.tsx,160,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.577c936c,写死,每页,文字,"tx(""Perpage"")",apps/web/src/components/DataTable.tsx,162,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.c42fdc76,写死,条,文字,"tx("""")",apps/web/src/components/DataTable.tsx,170,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d0e36479,写死,上一页,文字,"tx(""Previous"")",apps/web/src/components/DataTable.tsx,175,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
+前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.abf879fe,写死,下一页,文字,"tx(""Next"")",apps/web/src/components/DataTable.tsx,178,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
 前端公共组件和共用文案,对话框（Dialog.tsx）,Dialog.fa130520,写死,关闭,文字,"zhEn(""Close"")",apps/web/src/components/Dialog.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 42 个页面
 前端公共组件和共用文案,入口卡片（EntryCard.tsx）,EntryCard.2ecd72dd,写死,数量没有加载出来,文字,"zhEn(""Countscouldnotbeloaded"")",apps/web/src/components/EntryCard.tsx,65,供应商后台 · 首页；运营后台 · 首页
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.6a679327,写死,页面出了点问题,标题,title,apps/web/src/components/ErrorBoundary.tsx,19,
@@ -9088,16 +9088,16 @@
 前端公共组件和共用文案,筛选条（FilterBar.tsx）,FilterBar.fe407cd8,写死,清空筛选,按钮,<Button>,apps/web/src/components/FilterBar.tsx,162,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 商品列表；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 人工报价 等 16 个页面
 前端公共组件和共用文案,筛选条（FilterBar.tsx）,FilterBar.be082903,写死,清空,按钮,<Button>,apps/web/src/components/FilterBar.tsx,172,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 商品列表；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 人工报价 等 16 个页面
 前端公共组件和共用文案,筛选条（FilterBar.tsx）,FilterBar.55df5c83,写死,查看结果,按钮,<Button>,apps/web/src/components/FilterBar.tsx,175,供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 商品列表；运营后台 · 主数据列表（城市、地点、车型组、附加服务）；运营后台 · 人工报价 等 16 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.a6da98be,写死,已复制,提示,toast(),apps/web/src/components/FormFields.tsx,278,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.98433987,写死,编码 {…},表单标签,<label>,apps/web/src/components/FormFields.tsx,314,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.b913bde3,写死,复制编码,名称,label,apps/web/src/components/FormFields.tsx,343,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.d6473f92,写死,编码创建后不能修改。,正文,<p>,apps/web/src/components/FormFields.tsx,347,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.54fc7b07,写死,纬度,名称,name,apps/web/src/components/FormFields.tsx,377 443,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.d65b4dc5,写死,经度,名称,name,apps/web/src/components/FormFields.tsx,377 444,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.3694193a,写死,请输入{name},文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,379,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.82c87c10,写死,{name}要填数字，例如 {…},文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,380,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.7690ad76,写死,{name}必须在 -{limit} 到 {limit} 之间,文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,382,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.0d8b6a93,写死,看起来是经度在前，已自动对调。请核对。,正文,<p>,apps/web/src/components/FormFields.tsx,446,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.a6da98be,写死,已复制,文字,"zhEn(""Copied"")",apps/web/src/components/FormFields.tsx,281,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.98433987,写死,编码 {…},表单标签,<label>,apps/web/src/components/FormFields.tsx,317,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.b913bde3,写死,复制编码,名称,label,apps/web/src/components/FormFields.tsx,346,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.d6473f92,写死,编码创建后不能修改。,正文,<p>,apps/web/src/components/FormFields.tsx,350,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.54fc7b07,写死,纬度,名称,name,apps/web/src/components/FormFields.tsx,380 446,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.d65b4dc5,写死,经度,名称,name,apps/web/src/components/FormFields.tsx,380 447,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.3694193a,写死,请输入{name},文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,382,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.82c87c10,写死,{name}要填数字，例如 {…},文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,383,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.7690ad76,写死,{name}必须在 -{limit} 到 {limit} 之间,文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,385,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
+前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.0d8b6a93,写死,看起来是经度在前，已自动对调。请核对。,正文,<p>,apps/web/src/components/FormFields.tsx,449,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
 前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.22e05160,写死,动态码,文字,"zhEn(""Code"")",apps/web/src/components/MfaParts.tsx,23,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.728aa5b4,写死,打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。,文字,zhEn(),apps/web/src/components/MfaParts.tsx,35,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.235fff1f,写死,在手机上装一个验证器 App（如 Google Authenticator、Microsoft Authenticator，或你在用的密码管理器）。,文字,t(),apps/web/src/components/MfaParts.tsx,61,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
@@ -9154,9 +9154,9 @@
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.e86d1303,写死,已清退,名称,label,apps/web/src/components/StatusBadge.tsx,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.5a3411df,写死,测试,名称,label,apps/web/src/components/StatusBadge.tsx,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.9258cebe,写死,待派车,名称,label,apps/web/src/components/StatusBadge.tsx,50,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3fe1e24b,写死,等待投递,名称,label,apps/web/src/components/StatusBadge.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.4eadd8df,写死,成功,名称,label,apps/web/src/components/StatusBadge.tsx,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3fe1e24b,写死,等待投递,名称,label,apps/web/src/components/StatusBadge.tsx,107,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.4eadd8df,写死,成功,名称,label,apps/web/src/components/StatusBadge.tsx,108,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
+前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,109,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.fdaa1174,写死,第 {number} 步，,正文,<span>,apps/web/src/components/StepNav.tsx,49,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.bb3b3b4e,写死,第 {number} 步，共 {length} 步 · {name}{statusText},说明,summary,apps/web/src/components/StepNav.tsx,76,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.524a6063,写死,密码,文字,,apps/web/src/components/TextField.tsx,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
@@ -9700,51 +9700,51 @@
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.done,已走 key,我已经复制好了,文字,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,14,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.failedBody,已走 key,浏览器没有允许自动复制。内容在下面，已经全选好了，请按 Ctrl + C（Mac 上是 ⌘ + C）复制，再粘贴到别处存好。,提示,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,15,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.boxLabel,已走 key,要复制的内容,名称,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,16,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.78300f91,写死,司机的邮箱,文字,to,apps/web/src/lib/dispatch-display.ts,30,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b5f07fdd,写死,已自动发到 {to}（邮件服务器已接收）。司机没有回应的话，请再联系他。,文字,text,apps/web/src/lib/dispatch-display.ts,33,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.548815ac,写死,邮件发送还没有配置好，请先复制链接手动发给司机,文字,text,apps/web/src/lib/dispatch-display.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.74a6a2de,写死,{…}。配置好后系统会发到 {to}。,文字,text,apps/web/src/lib/dispatch-display.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.62fc9099,写死,暂时没发出去，系统会自动重试（发到 {to}）。着急的话请复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.57fb0d18,写死,正在自动发到 {to}，等待邮件服务器接收。,文字,text,apps/web/src/lib/dispatch-display.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.2fa0190b,写死,请复制链接手动发给司机,文字,text,apps/web/src/lib/dispatch-display.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.965eaafd,写死,发送失败：{…},文字,text,apps/web/src/lib/dispatch-display.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a0d68984,写死,当前设置是手动发送，请复制链接发给司机。,文字,text,apps/web/src/lib/dispatch-display.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.513059f2,写死,这位司机没有邮箱，请复制链接手动发。需要自动发的话，到「车队 → 司机」补上邮箱。,文字,text,apps/web/src/lib/dispatch-display.ts,43,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dad520ec,写死,司机的邮箱改过了，之前那封邮件里的链接已作废。请点「重发邮件」发到 {to}，或复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b5140a54,写死,这条链接还没有发邮件。可以点「重发邮件」发到 {to}，或复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,46,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b97ca5bc,写死,现在没有有效的司机链接，要先重新生成才能发。,文字,text,apps/web/src/lib/dispatch-display.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.00044525,写死,机场,文字,,apps/web/src/lib/dispatch-display.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0f012dcf,写死,包车,文字,head,apps/web/src/lib/dispatch-display.ts,76 85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.930520a5,写死,包车 {package_hours} 小时,文字,head,apps/web/src/lib/dispatch-display.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.91cbc5dd,写死,{head} · 上车：{from},文字,routeText(),apps/web/src/lib/dispatch-display.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.18f29a93,写死,点对点,文字,point_to_point,apps/web/src/lib/dispatch-display.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.63a3c075,写死,接送机,文字,airport_transfer,apps/web/src/lib/dispatch-display.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0324eb3b,写死,送机,名称,directionName(),apps/web/src/lib/dispatch-display.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.9e462641,写死,接机,名称,directionName(),apps/web/src/lib/dispatch-display.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a548af54,写死,{package_hours} 小时,文字,parts.push(),apps/web/src/lib/dispatch-display.ts,95,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.6a4b60aa,写死,测试事件,名称,webhookEventName(),apps/web/src/lib/dispatch-display.ts,108,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.4598af70,写死,5 秒内没有应答,文字,WEBHOOK_TIMEOUT,apps/web/src/lib/dispatch-display.ts,114,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.412e467b,写死,对方返回的不是 2xx,文字,WEBHOOK_HTTP_STATUS,apps/web/src/lib/dispatch-display.ts,115,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.07920953,写死,对方返回了重定向（不跟随）,文字,WEBHOOK_REDIRECT_NOT_FOLLOWED,apps/web/src/lib/dispatch-display.ts,116,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.ca9066b2,写死,连不上对方,提示,WEBHOOK_CONNECT_FAILED,apps/web/src/lib/dispatch-display.ts,117,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.1516aa4e,写死,HTTPS 证书有问题,提示,WEBHOOK_TLS_FAILED,apps/web/src/lib/dispatch-display.ts,118,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0272db14,写死,域名解析不了,提示,WEBHOOK_DNS_FAILED,apps/web/src/lib/dispatch-display.ts,119,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a3a9d2c7,写死,地址指向内网或本机，不允许推送,文字,WEBHOOK_TARGET_FORBIDDEN,apps/web/src/lib/dispatch-display.ts,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.68c34a9c,写死,接收地址不正确,提示,WEBHOOK_URL_INVALID,apps/web/src/lib/dispatch-display.ts,121,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.e8a8300b,写死,签名密钥读不出来，请换一把新的,文字,WEBHOOK_SECRET_UNAVAILABLE,apps/web/src/lib/dispatch-display.ts,122,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dff036cc,写死,Webhook 已删除或暂停,文字,WEBHOOK_NOT_CONFIGURED,apps/web/src/lib/dispatch-display.ts,123,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.bfe55662,写死,乘客信息解不开，没有发送，请联系平台,提示,PASSENGER_DECRYPT_FAILED,apps/web/src/lib/dispatch-display.ts,124,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.3ff72bf5,写死,{…} 天,文字,durationText(),apps/web/src/lib/dispatch-display.ts,135,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.29f6f408,写死,{…} 小时,文字,durationText(),apps/web/src/lib/dispatch-display.ts,136,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.9fece990,写死,{…} 分钟,文字,durationText(),apps/web/src/lib/dispatch-display.ts,137,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.7ce78b3d,写死,{seconds} 秒,文字,durationText(),apps/web/src/lib/dispatch-display.ts,138,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.befab289,写死,这条推送正在发送，稍后刷新查看结果,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,155,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.2994c1aa,写死,供应商的 Webhook 设置已删除或暂停，没有发送,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,156,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.20927102,写死,重推了，对方还是没收到,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,157,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.859291d0,写死,已重推成功,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,157,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.8c53a778,写死,{minutes} 分钟,文字,main,apps/web/src/lib/dispatch-display.ts,166,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dcd14161,写死,不限,文字,main,apps/web/src/lib/dispatch-display.ts,166,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.d44304b3,写死,商品设的「不限时」,文字,FREE_WAIT_TEXTS.basisFixed(),apps/web/src/lib/dispatch-display.ts,172,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.78300f91,写死,司机的邮箱,文字,to,apps/web/src/lib/dispatch-display.ts,32,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b5f07fdd,写死,已自动发到 {to}（邮件服务器已接收）。司机没有回应的话，请再联系他。,文字,text,apps/web/src/lib/dispatch-display.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.548815ac,写死,邮件发送还没有配置好，请先复制链接手动发给司机,文字,text,apps/web/src/lib/dispatch-display.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.74a6a2de,写死,{…}。配置好后系统会发到 {to}。,文字,text,apps/web/src/lib/dispatch-display.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.62fc9099,写死,暂时没发出去，系统会自动重试（发到 {to}）。着急的话请复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.57fb0d18,写死,正在自动发到 {to}，等待邮件服务器接收。,文字,text,apps/web/src/lib/dispatch-display.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.2fa0190b,写死,请复制链接手动发给司机,文字,text,apps/web/src/lib/dispatch-display.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.965eaafd,写死,发送失败：{…},文字,text,apps/web/src/lib/dispatch-display.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a0d68984,写死,当前设置是手动发送，请复制链接发给司机。,文字,text,apps/web/src/lib/dispatch-display.ts,43,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.513059f2,写死,这位司机没有邮箱，请复制链接手动发。需要自动发的话，到「车队 → 司机」补上邮箱。,文字,text,apps/web/src/lib/dispatch-display.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dad520ec,写死,司机的邮箱改过了，之前那封邮件里的链接已作废。请点「重发邮件」发到 {to}，或复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b5140a54,写死,这条链接还没有发邮件。可以点「重发邮件」发到 {to}，或复制链接手动发。,文字,text,apps/web/src/lib/dispatch-display.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.b97ca5bc,写死,现在没有有效的司机链接，要先重新生成才能发。,文字,text,apps/web/src/lib/dispatch-display.ts,50,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.00044525,写死,机场,文字,,apps/web/src/lib/dispatch-display.ts,101,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0f012dcf,写死,包车,文字,head,apps/web/src/lib/dispatch-display.ts,103 113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.930520a5,写死,包车 {package_hours} 小时,文字,head,apps/web/src/lib/dispatch-display.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.91cbc5dd,写死,{head} · 上车：{from},文字,routeText(),apps/web/src/lib/dispatch-display.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.18f29a93,写死,点对点,文字,point_to_point,apps/web/src/lib/dispatch-display.ts,113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.63a3c075,写死,接送机,文字,airport_transfer,apps/web/src/lib/dispatch-display.ts,113,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0324eb3b,写死,送机,名称,directionName(),apps/web/src/lib/dispatch-display.ts,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.9e462641,写死,接机,名称,directionName(),apps/web/src/lib/dispatch-display.ts,120,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a548af54,写死,{package_hours} 小时,文字,parts.push(),apps/web/src/lib/dispatch-display.ts,126,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.6a4b60aa,写死,测试事件,名称,webhookEventName(),apps/web/src/lib/dispatch-display.ts,139,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.4598af70,写死,5 秒内没有应答,文字,WEBHOOK_TIMEOUT,apps/web/src/lib/dispatch-display.ts,146,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.412e467b,写死,对方返回的不是 2xx,文字,WEBHOOK_HTTP_STATUS,apps/web/src/lib/dispatch-display.ts,147,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.07920953,写死,对方返回了重定向（不跟随）,文字,WEBHOOK_REDIRECT_NOT_FOLLOWED,apps/web/src/lib/dispatch-display.ts,148,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.ca9066b2,写死,连不上对方,提示,WEBHOOK_CONNECT_FAILED,apps/web/src/lib/dispatch-display.ts,149,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.1516aa4e,写死,HTTPS 证书有问题,提示,WEBHOOK_TLS_FAILED,apps/web/src/lib/dispatch-display.ts,150,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.0272db14,写死,域名解析不了,提示,WEBHOOK_DNS_FAILED,apps/web/src/lib/dispatch-display.ts,151,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.a3a9d2c7,写死,地址指向内网或本机，不允许推送,文字,WEBHOOK_TARGET_FORBIDDEN,apps/web/src/lib/dispatch-display.ts,152,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.68c34a9c,写死,接收地址不正确,提示,WEBHOOK_URL_INVALID,apps/web/src/lib/dispatch-display.ts,153,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.e8a8300b,写死,签名密钥读不出来，请换一把新的,文字,WEBHOOK_SECRET_UNAVAILABLE,apps/web/src/lib/dispatch-display.ts,154,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dff036cc,写死,Webhook 已删除或暂停,文字,WEBHOOK_NOT_CONFIGURED,apps/web/src/lib/dispatch-display.ts,155,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.bfe55662,写死,乘客信息解不开，没有发送，请联系平台,提示,PASSENGER_DECRYPT_FAILED,apps/web/src/lib/dispatch-display.ts,156,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.3ff72bf5,写死,{…} 天,文字,durationText(),apps/web/src/lib/dispatch-display.ts,188,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.29f6f408,写死,{…} 小时,文字,durationText(),apps/web/src/lib/dispatch-display.ts,189,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.9fece990,写死,{…} 分钟,文字,durationText(),apps/web/src/lib/dispatch-display.ts,190,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.7ce78b3d,写死,{seconds} 秒,文字,durationText(),apps/web/src/lib/dispatch-display.ts,191,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.befab289,写死,这条推送正在发送，稍后刷新查看结果,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,208,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.2994c1aa,写死,供应商的 Webhook 设置已删除或暂停，没有发送,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,209,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.20927102,写死,重推了，对方还是没收到,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,210,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.859291d0,写死,已重推成功,文字,retryResultText(),apps/web/src/lib/dispatch-display.ts,210,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.8c53a778,写死,{minutes} 分钟,文字,main,apps/web/src/lib/dispatch-display.ts,220,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.dcd14161,写死,不限,文字,main,apps/web/src/lib/dispatch-display.ts,220,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
+前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.d44304b3,写死,商品设的「不限时」,文字,FREE_WAIT_TEXTS.basisFixed(),apps/web/src/lib/dispatch-display.ts,226,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,distance.ts,distance.840a1088,写死,不到 1 公里,文字,formatDistance(),apps/web/src/lib/distance.ts,5,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,distance.ts,distance.ff051e79,写死,约 {…} 公里,文字,formatDistance(),apps/web/src/lib/distance.ts,5,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.94a2f0fa,写死,网络连接失败，请检查网络后重试。,提示,NETWORK_FAILURE_TEXT,apps/web/src/lib/failure.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
@@ -10267,33 +10267,33 @@
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.25d272e2,写死,举牌照片,文字,signboard,apps/web/src/lib/no-show-evidence.ts,38,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6c198a43,写死,联系截图,文字,contact_screenshot,apps/web/src/lib/no-show-evidence.ts,38,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.e4276d38,写死,到达屏,文字,arrival_screen,apps/web/src/lib/no-show-evidence.ts,38,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0e5ce924,写死,{…} 到 {…},文字,windowText(),apps/web/src/lib/no-show-evidence.ts,45,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.dd581bca,写死,{…} 起，不限时长,文字,windowText(),apps/web/src/lib/no-show-evidence.ts,45,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4e618aac,写死,{…}（提交时）,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,63,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0698c638,写死,按用车时间算,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,64,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.a3aac255,写死,按现在的落地时间算,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,64,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.8014b628,写死,提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。,说明,freeWaitChangedNote(),apps/web/src/lib/no-show-evidence.ts,73,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d0856754,写死,司机没有点「已到达」,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,82,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.a082a450,写死,平台代传，没有定位,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,84,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.c8efa057,写死,没有定位,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,84,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.5889ee8f,写死,{at}，距上车点 {arrival_distance_m} 米{…},文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,85,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.c4dd7342,写死,（超过 {maxArrivalDistanceMeters} 米）,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,85,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4c1d41ef,写死,这一单不是接机，不记落地时间,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,90,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.ed2b7eab,写死,{…}（客人和司机都没有报，按计划到达时间算）,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,91,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.82602fb1,写死,；客人和司机报的不一致，取较晚的,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,92,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d75c6b52,写死,{…}（来源：{…}）{…},文字,landingText(),apps/web/src/lib/no-show-evidence.ts,92,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0fe8c411,写死,到达：{…}；免费等待 {…} 开始,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,110,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.405fdedf,写死,共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次）,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,113,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.41c4f224,写死,没有联系记录,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,113,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.9289afc4,写死,{length} 张，最新一张的系统时间 {…},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,118,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.fc511ffe,写死,没有举牌照片,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,118,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4198e577,写死,司机没有点「申请离开」,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,122,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d817c408,写死,申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,123,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.363e2328,写死,还没有提交，期限 {due},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,127,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.798aeafe,写死,提交 {…}，期限 {due},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,127,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.3ed4e3c4,写死,（不在免费等待内）,文字,text,apps/web/src/lib/no-show-evidence.ts,147,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4017873f,写死,即时通讯,文字,text,apps/web/src/lib/no-show-evidence.ts,147,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
-前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6813e606,写死,打电话,文字,text,apps/web/src/lib/no-show-evidence.ts,147,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0e5ce924,写死,{…} 到 {…},文字,windowText(),apps/web/src/lib/no-show-evidence.ts,47,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.dd581bca,写死,{…} 起，不限时长,文字,windowText(),apps/web/src/lib/no-show-evidence.ts,47,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4e618aac,写死,{…}（提交时）,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,65,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0698c638,写死,按用车时间算,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,66,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.a3aac255,写死,按现在的落地时间算,文字,freeWaitText(),apps/web/src/lib/no-show-evidence.ts,66,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.8014b628,写死,提交之后落地时间变了，现在的免费等待是 {…}。5 项核对结果是按提交那一刻算的，判定时请留意。,说明,freeWaitChangedNote(),apps/web/src/lib/no-show-evidence.ts,75,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d0856754,写死,司机没有点「已到达」,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,84,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.a082a450,写死,平台代传，没有定位,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,86,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.c8efa057,写死,没有定位,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,86,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.5889ee8f,写死,{at}，距上车点 {arrival_distance_m} 米{…},文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,87,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.c4dd7342,写死,（超过 {maxArrivalDistanceMeters} 米）,文字,arrivalText(),apps/web/src/lib/no-show-evidence.ts,87,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4c1d41ef,写死,这一单不是接机，不记落地时间,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,92,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.ed2b7eab,写死,{…}（客人和司机都没有报，按计划到达时间算）,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,93,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.82602fb1,写死,；客人和司机报的不一致，取较晚的,文字,landingText(),apps/web/src/lib/no-show-evidence.ts,94,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d75c6b52,写死,{…}（来源：{…}）{…},文字,landingText(),apps/web/src/lib/no-show-evidence.ts,94,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.0fe8c411,写死,到达：{…}；免费等待 {…} 开始,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,112,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.405fdedf,写死,共 {total} 次，免费等待内 {within} 次（至少要 {minContactAttempts} 次）,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,115,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.41c4f224,写死,没有联系记录,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,115,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.9289afc4,写死,{length} 张，最新一张的系统时间 {…},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,120,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.fc511ffe,写死,没有举牌照片,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,120,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4198e577,写死,司机没有点「申请离开」,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,124,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.d817c408,写死,申请离开 {…}，{leaveConsentMinutes} 分钟后（{…}）没人反对视为同意,文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,125,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.363e2328,写死,还没有提交，期限 {due},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,129,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.798aeafe,写死,提交 {…}，期限 {due},文字,itemFacts(),apps/web/src/lib/no-show-evidence.ts,129,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.3ed4e3c4,写死,（不在免费等待内）,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.4017873f,写死,即时通讯,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
+前端公共组件和共用文案,运营审核 no-show 时看的证据（no-show-evidence.ts）,no-show-evidence.6813e606,写死,打电话,文字,text,apps/web/src/lib/no-show-evidence.ts,149,供应商后台 · 订单（列表、详情）；运营后台 · 工单详情；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,通知中心页面上的显示（notification-display.ts）,notification-display.notificationLocale,已走 key,简体中文,文字,NOTIFICATION_LOCALE_TEXTS,apps/web/src/lib/notification-display.ts,25,供应商后台 · 订单（列表、详情）；供应商后台 · 通知（运营后台的通知中心、通知模板也在这里）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.5b36d6f5,写死,申请中,文字,applying,apps/web/src/lib/onboarding-display.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,供应商入驻（onboarding-display.ts）,onboarding-display.9813f8b5,写死,审核中,文字,reviewing,apps/web/src/lib/onboarding-display.ts,12 119 142,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
@@ -10554,67 +10554,67 @@
 前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3d386e54,写死,包车,文字,charter,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
 前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4f3a0131,写死,接送机,文字,airport_transfer,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
 前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a33ffa,写死,点对点,文字,point_to_point,apps/web/src/lib/order-money-display.ts,35,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.572ea3a2,写死,扣 {…},文字,feeText(),apps/web/src/lib/order-money-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4eb74ec,写死,免费,文字,feeText(),apps/web/src/lib/order-money-display.ts,42,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.0959ff13,写死,用车前 ≥ {min_hours_before} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2d9a593f,写死,{min_hours_before}–{upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6f9d571b,写死,< {upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.a5b1cc1b,写死,任何时候,文字,range,apps/web/src/lib/order-money-display.ts,52,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24fd9dac,写死,改派,文字,REASSIGNED,apps/web/src/lib/order-money-display.ts,65,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bf4b5c67,写死,改单,文字,CHANGED,apps/web/src/lib/order-money-display.ts,66,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2e5e89f9,写死,客人申请修改,文字,CHANGE_REQUESTED,apps/web/src/lib/order-money-display.ts,67,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e8400a15,写死,修改调整中,文字,CHANGE_ADJUSTING,apps/web/src/lib/order-money-display.ts,68,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.181827e7,写死,修改被拒绝,文字,CHANGE_REJECTED,apps/web/src/lib/order-money-display.ts,69,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f49cefff,写死,修改没有确认,文字,CHANGE_EXPIRED,apps/web/src/lib/order-money-display.ts,70,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1893fcbf,写死,审核通过,文字,NO_SHOW_APPROVED,apps/web/src/lib/order-money-display.ts,71,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1aa94b36,写死,发起救援,文字,RESCUE_TRIGGERED,apps/web/src/lib/order-money-display.ts,72,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.69d8abef,写死,转给救援供应商,文字,RESCUED,apps/web/src/lib/order-money-display.ts,73,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.37eef5b7,写死,救援接单,文字,RESCUE_ASSIGNED,apps/web/src/lib/order-money-display.ts,74,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9c51dee9,写死,客人报告司机未到,文字,DRIVER_MISSING_REPORTED,apps/web/src/lib/order-money-display.ts,75,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f71f903a,写死,客人对加收提异议,文字,EXTRA_CHARGE_DISPUTED,apps/web/src/lib/order-money-display.ts,76,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.c9bc73c9,写死,还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。,文字,ORDER_NO_PAYMENTS_TEXT,apps/web/src/lib/order-money-display.ts,80,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.89b2e753,写死,还没有状态变化的记录。,文字,ORDER_NO_EVENTS_TEXT,apps/web/src/lib/order-money-display.ts,83,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.cf3ae3f4,写死,客人取消了订单,提示,orderCancelReasonText(),apps/web/src/lib/order-money-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bb67509e,写死,正在建付款,文字,creating,apps/web/src/lib/order-money-display.ts,104,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1e606310,写死,等客人付款,文字,requires_payment,apps/web/src/lib/order-money-display.ts,105,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3743b00e,写死,付款处理中,文字,processing,apps/web/src/lib/order-money-display.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.43629250,写死,已付款,文字,succeeded,apps/web/src/lib/order-money-display.ts,107,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.aa99e28a,写死,已作废（没有付款）,文字,canceled,apps/web/src/lib/order-money-display.ts,108,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2b765973,写死,扣款失败,提示,failed,apps/web/src/lib/order-money-display.ts,109 167,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bc45dc3,写死,补差价中,名称,label,apps/web/src/lib/order-money-display.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.655672ba,写死,修改待确认,名称,label,apps/web/src/lib/order-money-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8ccd9c48,写死,调整中,名称,label,apps/web/src/lib/order-money-display.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4298f1a1,写死,已生效,名称,label,apps/web/src/lib/order-money-display.ts,120,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4aa55b6e,写死,已拒绝,名称,label,apps/web/src/lib/order-money-display.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.af26098a,写死,超时没确认,名称,label,apps/web/src/lib/order-money-display.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.95bcab28,写死,差价没扣到,名称,label,apps/web/src/lib/order-money-display.ts,123,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b12e9fe6,写死,已作废,名称,label,apps/web/src/lib/order-money-display.ts,124,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bbbc8d4,写死,客人申请修改，等你处理,文字,change_request,apps/web/src/lib/order-money-display.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d47500cf,写死,客人改了联系信息，已生效,文字,contact_changed,apps/web/src/lib/order-money-display.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f576427f,写死,修改已生效,文字,change_applied,apps/web/src/lib/order-money-display.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.daf48ea1,写死,修改没有通过（超时或平台代为拒绝）,文字,change_expired,apps/web/src/lib/order-money-display.ts,132,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ab2e8623,写死,订单已取消,文字,order_cancelled,apps/web/src/lib/order-money-display.ts,133,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a453dd,写死,订单进入救援改派,文字,rescue_started,apps/web/src/lib/order-money-display.ts,134,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d14cda0c,写死,需调整司机：{driver_name} 没有邮箱，系统通知不到，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e720dc,写死,需调整司机：你们设置了手动发送，系统没有给 {driver_name} 发邮件，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,156,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e8cde8,写死,需调整司机：系统已发邮件给 {driver_name}，请确认他已经知道。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ac94679e,写死,异议期内,名称,label,apps/web/src/lib/order-money-display.ts,161,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.7d3ae224,写死,待平台审核,名称,label,apps/web/src/lib/order-money-display.ts,162,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3ce19fa7,写死,客人有异议,名称,label,apps/web/src/lib/order-money-display.ts,163,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.031bb4df,写死,等扣款,名称,label,apps/web/src/lib/order-money-display.ts,164,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.83cd4c9a,写死,扣款中,名称,label,apps/web/src/lib/order-money-display.ts,165,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.db2c1c1d,写死,已扣款,名称,label,apps/web/src/lib/order-money-display.ts,166,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6b8e768d,写死,已驳回,名称,label,apps/web/src/lib/order-money-display.ts,168,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b072f360,写死,已撤回,名称,label,apps/web/src/lib/order-money-display.ts,169,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4b3c69fd,写死,等着发,名称,label,apps/web/src/lib/order-money-display.ts,173,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24ca5573,写死,处理中,名称,label,apps/web/src/lib/order-money-display.ts,174,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ebe735bd,写死,已退,名称,label,apps/web/src/lib/order-money-display.ts,175,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b8c46cc8,写死,失败,名称,label,apps/web/src/lib/order-money-display.ts,176,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8029b075,写死,客人提了异议,文字,DISPUTED,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e651eb19,写死,没有凭证,文字,NO_EVIDENCE,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.fdb57ff6,写死,超过对外价 50%,文字,OVER_THRESHOLD,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.317d9e19,写死,国际航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,217,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
-前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f7f8c380,写死,国内航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,217,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.572ea3a2,写死,扣 {…},文字,feeText(),apps/web/src/lib/order-money-display.ts,44,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4eb74ec,写死,免费,文字,feeText(),apps/web/src/lib/order-money-display.ts,44,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.0959ff13,写死,用车前 ≥ {min_hours_before} 小时,文字,range,apps/web/src/lib/order-money-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2d9a593f,写死,{min_hours_before}–{upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6f9d571b,写死,< {upper} 小时,文字,range,apps/web/src/lib/order-money-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.a5b1cc1b,写死,任何时候,文字,range,apps/web/src/lib/order-money-display.ts,63,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24fd9dac,写死,改派,文字,REASSIGNED,apps/web/src/lib/order-money-display.ts,88,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bf4b5c67,写死,改单,文字,CHANGED,apps/web/src/lib/order-money-display.ts,89,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2e5e89f9,写死,客人申请修改,文字,CHANGE_REQUESTED,apps/web/src/lib/order-money-display.ts,90,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e8400a15,写死,修改调整中,文字,CHANGE_ADJUSTING,apps/web/src/lib/order-money-display.ts,91,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.181827e7,写死,修改被拒绝,文字,CHANGE_REJECTED,apps/web/src/lib/order-money-display.ts,92,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f49cefff,写死,修改没有确认,文字,CHANGE_EXPIRED,apps/web/src/lib/order-money-display.ts,93,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1893fcbf,写死,审核通过,文字,NO_SHOW_APPROVED,apps/web/src/lib/order-money-display.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1aa94b36,写死,发起救援,文字,RESCUE_TRIGGERED,apps/web/src/lib/order-money-display.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.69d8abef,写死,转给救援供应商,文字,RESCUED,apps/web/src/lib/order-money-display.ts,96,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.37eef5b7,写死,救援接单,文字,RESCUE_ASSIGNED,apps/web/src/lib/order-money-display.ts,97,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9c51dee9,写死,客人报告司机未到,文字,DRIVER_MISSING_REPORTED,apps/web/src/lib/order-money-display.ts,98,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f71f903a,写死,客人对加收提异议,文字,EXTRA_CHARGE_DISPUTED,apps/web/src/lib/order-money-display.ts,99,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.c9bc73c9,写死,还没有收款或退款。客人付款、平台退款后，每一笔都会列在这里。,文字,ORDER_NO_PAYMENTS_TEXT,apps/web/src/lib/order-money-display.ts,103,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.89b2e753,写死,还没有状态变化的记录。,文字,ORDER_NO_EVENTS_TEXT,apps/web/src/lib/order-money-display.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.cf3ae3f4,写死,客人取消了订单,提示,orderCancelReasonText(),apps/web/src/lib/order-money-display.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.bb67509e,写死,正在建付款,文字,creating,apps/web/src/lib/order-money-display.ts,127,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.1e606310,写死,等客人付款,文字,requires_payment,apps/web/src/lib/order-money-display.ts,128,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3743b00e,写死,付款处理中,文字,processing,apps/web/src/lib/order-money-display.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.43629250,写死,已付款,文字,succeeded,apps/web/src/lib/order-money-display.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.aa99e28a,写死,已作废（没有付款）,文字,canceled,apps/web/src/lib/order-money-display.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.2b765973,写死,扣款失败,提示,failed,apps/web/src/lib/order-money-display.ts,132 190,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bc45dc3,写死,补差价中,名称,label,apps/web/src/lib/order-money-display.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.655672ba,写死,修改待确认,名称,label,apps/web/src/lib/order-money-display.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8ccd9c48,写死,调整中,名称,label,apps/web/src/lib/order-money-display.ts,142,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4298f1a1,写死,已生效,名称,label,apps/web/src/lib/order-money-display.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4aa55b6e,写死,已拒绝,名称,label,apps/web/src/lib/order-money-display.ts,144,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.af26098a,写死,超时没确认,名称,label,apps/web/src/lib/order-money-display.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.95bcab28,写死,差价没扣到,名称,label,apps/web/src/lib/order-money-display.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b12e9fe6,写死,已作废,名称,label,apps/web/src/lib/order-money-display.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.9bbbc8d4,写死,客人申请修改，等你处理,文字,change_request,apps/web/src/lib/order-money-display.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d47500cf,写死,客人改了联系信息，已生效,文字,contact_changed,apps/web/src/lib/order-money-display.ts,153,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f576427f,写死,修改已生效,文字,change_applied,apps/web/src/lib/order-money-display.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.daf48ea1,写死,修改没有通过（超时或平台代为拒绝）,文字,change_expired,apps/web/src/lib/order-money-display.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ab2e8623,写死,订单已取消,文字,order_cancelled,apps/web/src/lib/order-money-display.ts,156,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d4a453dd,写死,订单进入救援改派,文字,rescue_started,apps/web/src/lib/order-money-display.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.d14cda0c,写死,需调整司机：{driver_name} 没有邮箱，系统通知不到，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,178,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e720dc,写死,需调整司机：你们设置了手动发送，系统没有给 {driver_name} 发邮件，请马上联系他。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,179,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.80e8cde8,写死,需调整司机：系统已发邮件给 {driver_name}，请确认他已经知道。,文字,orderTodoDriverText(),apps/web/src/lib/order-money-display.ts,180,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ac94679e,写死,异议期内,名称,label,apps/web/src/lib/order-money-display.ts,184,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.7d3ae224,写死,待平台审核,名称,label,apps/web/src/lib/order-money-display.ts,185,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.3ce19fa7,写死,客人有异议,名称,label,apps/web/src/lib/order-money-display.ts,186,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.031bb4df,写死,等扣款,名称,label,apps/web/src/lib/order-money-display.ts,187,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.83cd4c9a,写死,扣款中,名称,label,apps/web/src/lib/order-money-display.ts,188,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.db2c1c1d,写死,已扣款,名称,label,apps/web/src/lib/order-money-display.ts,189,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.6b8e768d,写死,已驳回,名称,label,apps/web/src/lib/order-money-display.ts,191,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b072f360,写死,已撤回,名称,label,apps/web/src/lib/order-money-display.ts,192,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.4b3c69fd,写死,等着发,名称,label,apps/web/src/lib/order-money-display.ts,196,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.24ca5573,写死,处理中,名称,label,apps/web/src/lib/order-money-display.ts,197,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.ebe735bd,写死,已退,名称,label,apps/web/src/lib/order-money-display.ts,198,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.b8c46cc8,写死,失败,名称,label,apps/web/src/lib/order-money-display.ts,199,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.8029b075,写死,客人提了异议,文字,DISPUTED,apps/web/src/lib/order-money-display.ts,207,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.e651eb19,写死,没有凭证,文字,NO_EVIDENCE,apps/web/src/lib/order-money-display.ts,207,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.fdb57ff6,写死,超过对外价 50%,文字,OVER_THRESHOLD,apps/web/src/lib/order-money-display.ts,207,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.317d9e19,写死,国际航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,255,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
+前端公共组件和共用文案,取消、改单、事后加收、取消政策在页面上的说法（order-money-display.ts）,order-money-display.f7f8c380,写死,国内航班,文字,changeValueText(),apps/web/src/lib/order-money-display.ts,255,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 31 个页面
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.e6c6c3cb,写死,地址里还有订单令牌,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,210,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.673c3899,写死,Stripe.js 没有加载出来,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,215,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
 前端公共组件和共用文案,付款组件的接入点（payment-driver.ts）,payment-driver.3f0070eb,写死,查不到这笔付款,错误提示,PaymentLoadError(),apps/web/src/lib/payment-driver.ts,219,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
@@ -11151,85 +11151,85 @@
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.400556ea,写死,有重复的内容,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b6b40d97,写死,这一项不符合要求，请检查后重试,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）,stripe-js.659ad8de,写死,Stripe.js 没有加载出来,文字,super(),apps/web/src/lib/stripe-js.ts,67,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName,已走 key,供应商后台,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain,已走 key,跳到正文,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu,已走 key,主菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu,已走 key,打开菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb,已走 key,当前位置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu,已走 key,正在加载菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu,已走 key,账号菜单：,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account,已走 key,账号,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity,已走 key,账号安全,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword,已走 key,修改密码,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut,已走 key,退出登录,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount,已走 key,{n} 条待办,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel,已走 key,界面语言,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome,已走 key,首页,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog,已走 key,商品配置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas,已走 key,区域,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts,已走 key,商品,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules,已走 key,价格规则,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders,已走 key,订单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,29,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers,已走 key,救援单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,30,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions,已走 key,违约金与扣款,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,31,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets,已走 key,工单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,32,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements,已走 key,账单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,33,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet,已走 key,车队,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,34,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers,已走 key,司机,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles,已走 key,车辆,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany,已走 key,企业资质,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance,已走 key,履约评分,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings,已走 key,设置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo,已走 key,企业信息,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook,已走 key,调度对接（Webhook）,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications,已走 key,通知,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin,已走 key,管理员,说明,ZH,apps/web/src/lib/tenant-console-texts.ts,44,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing,已走 key,商品价格,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch,已走 key,调度,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,46,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance,已走 key,财务,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly,已走 key,只读,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName~2,已走 key,Supplier console,名称,EN,apps/web/src/lib/tenant-console-texts.ts,54,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain~2,已走 key,Skip to main content,文字,EN,apps/web/src/lib/tenant-console-texts.ts,55,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu~2,已走 key,Main menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,56,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu~2,已走 key,Open menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb~2,已走 key,You are here,文字,EN,apps/web/src/lib/tenant-console-texts.ts,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu~2,已走 key,Loading menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,59,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu~2,已走 key,Account menu: ,文字,EN,apps/web/src/lib/tenant-console-texts.ts,60,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account~2,已走 key,Account,文字,EN,apps/web/src/lib/tenant-console-texts.ts,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity~2,已走 key,Account security,文字,EN,apps/web/src/lib/tenant-console-texts.ts,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword~2,已走 key,Change password,文字,EN,apps/web/src/lib/tenant-console-texts.ts,63,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut~2,已走 key,Sign out,文字,EN,apps/web/src/lib/tenant-console-texts.ts,64,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount~2,已走 key,{n} to-dos,文字,EN,apps/web/src/lib/tenant-console-texts.ts,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel~2,已走 key,Language,名称,EN,apps/web/src/lib/tenant-console-texts.ts,66,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome~2,已走 key,Home,文字,EN,apps/web/src/lib/tenant-console-texts.ts,67,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog~2,已走 key,Catalog,文字,EN,apps/web/src/lib/tenant-console-texts.ts,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas~2,已走 key,Areas,文字,EN,apps/web/src/lib/tenant-console-texts.ts,69,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts~2,已走 key,Products,文字,EN,apps/web/src/lib/tenant-console-texts.ts,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules~2,已走 key,Price rules,文字,EN,apps/web/src/lib/tenant-console-texts.ts,71,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders~2,已走 key,Orders,文字,EN,apps/web/src/lib/tenant-console-texts.ts,72,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers~2,已走 key,Rescue offers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions~2,已走 key,Penalties & deductions,文字,EN,apps/web/src/lib/tenant-console-texts.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets~2,已走 key,Tickets,文字,EN,apps/web/src/lib/tenant-console-texts.ts,75,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements~2,已走 key,Statements,文字,EN,apps/web/src/lib/tenant-console-texts.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet~2,已走 key,Fleet,文字,EN,apps/web/src/lib/tenant-console-texts.ts,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers~2,已走 key,Drivers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles~2,已走 key,Vehicles,文字,EN,apps/web/src/lib/tenant-console-texts.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany~2,已走 key,Company documents,文字,EN,apps/web/src/lib/tenant-console-texts.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance~2,已走 key,Performance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings~2,已走 key,Settings,文字,EN,apps/web/src/lib/tenant-console-texts.ts,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo~2,已走 key,Company profile,文字,EN,apps/web/src/lib/tenant-console-texts.ts,83,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook~2,已走 key,Dispatch integration (Webhook),文字,EN,apps/web/src/lib/tenant-console-texts.ts,84,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications~2,已走 key,Notifications,文字,EN,apps/web/src/lib/tenant-console-texts.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin~2,已走 key,Admin,说明,EN,apps/web/src/lib/tenant-console-texts.ts,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing~2,已走 key,Products & pricing,文字,EN,apps/web/src/lib/tenant-console-texts.ts,87,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch~2,已走 key,Dispatcher,文字,EN,apps/web/src/lib/tenant-console-texts.ts,88,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance~2,已走 key,Finance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly~2,已走 key,Read-only,文字,EN,apps/web/src/lib/tenant-console-texts.ts,90,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.admin,已走 key,roleAdmin,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.pricing,已走 key,rolePricing,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.dispatch,已走 key,roleDispatch,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.finance,已走 key,roleFinance,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,105,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.readonly,已走 key,roleReadonly,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName,已走 key,供应商后台,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain,已走 key,跳到正文,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu,已走 key,主菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu,已走 key,打开菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb,已走 key,当前位置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu,已走 key,正在加载菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu,已走 key,账号菜单：,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account,已走 key,账号,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity,已走 key,账号安全,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword,已走 key,修改密码,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut,已走 key,退出登录,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount,已走 key,{n} 条待办,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel,已走 key,界面语言,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome,已走 key,首页,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog,已走 key,商品配置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas,已走 key,区域,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts,已走 key,商品,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules,已走 key,价格规则,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders,已走 key,订单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,29,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers,已走 key,救援单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,30,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions,已走 key,违约金与扣款,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,31,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets,已走 key,工单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,32,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements,已走 key,账单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,33,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet,已走 key,车队,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,34,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers,已走 key,司机,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles,已走 key,车辆,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany,已走 key,企业资质,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance,已走 key,履约评分,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings,已走 key,设置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo,已走 key,企业信息,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook,已走 key,调度对接（Webhook）,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications,已走 key,通知,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin,已走 key,管理员,说明,ZH,apps/web/src/lib/tenant-console-texts.ts,44,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing,已走 key,商品价格,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch,已走 key,调度,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,46,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance,已走 key,财务,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly,已走 key,只读,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName~2,已走 key,Supplier console,名称,EN,apps/web/src/lib/tenant-console-texts.ts,54,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain~2,已走 key,Skip to main content,文字,EN,apps/web/src/lib/tenant-console-texts.ts,55,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu~2,已走 key,Main menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,56,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu~2,已走 key,Open menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb~2,已走 key,You are here,文字,EN,apps/web/src/lib/tenant-console-texts.ts,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu~2,已走 key,Loading menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,59,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu~2,已走 key,Account menu: ,文字,EN,apps/web/src/lib/tenant-console-texts.ts,60,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account~2,已走 key,Account,文字,EN,apps/web/src/lib/tenant-console-texts.ts,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity~2,已走 key,Account security,文字,EN,apps/web/src/lib/tenant-console-texts.ts,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword~2,已走 key,Change password,文字,EN,apps/web/src/lib/tenant-console-texts.ts,63,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut~2,已走 key,Sign out,文字,EN,apps/web/src/lib/tenant-console-texts.ts,64,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount~2,已走 key,{n} to-dos,文字,EN,apps/web/src/lib/tenant-console-texts.ts,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel~2,已走 key,Language,名称,EN,apps/web/src/lib/tenant-console-texts.ts,66,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome~2,已走 key,Home,文字,EN,apps/web/src/lib/tenant-console-texts.ts,67,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog~2,已走 key,Catalog,文字,EN,apps/web/src/lib/tenant-console-texts.ts,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas~2,已走 key,Areas,文字,EN,apps/web/src/lib/tenant-console-texts.ts,69,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts~2,已走 key,Products,文字,EN,apps/web/src/lib/tenant-console-texts.ts,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules~2,已走 key,Price rules,文字,EN,apps/web/src/lib/tenant-console-texts.ts,71,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders~2,已走 key,Orders,文字,EN,apps/web/src/lib/tenant-console-texts.ts,72,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers~2,已走 key,Rescue offers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions~2,已走 key,Penalties & deductions,文字,EN,apps/web/src/lib/tenant-console-texts.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets~2,已走 key,Tickets,文字,EN,apps/web/src/lib/tenant-console-texts.ts,75,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements~2,已走 key,Statements,文字,EN,apps/web/src/lib/tenant-console-texts.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet~2,已走 key,Fleet,文字,EN,apps/web/src/lib/tenant-console-texts.ts,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers~2,已走 key,Drivers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles~2,已走 key,Vehicles,文字,EN,apps/web/src/lib/tenant-console-texts.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany~2,已走 key,Company documents,文字,EN,apps/web/src/lib/tenant-console-texts.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance~2,已走 key,Performance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings~2,已走 key,Settings,文字,EN,apps/web/src/lib/tenant-console-texts.ts,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo~2,已走 key,Company profile,文字,EN,apps/web/src/lib/tenant-console-texts.ts,83,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook~2,已走 key,Dispatch integration (Webhook),文字,EN,apps/web/src/lib/tenant-console-texts.ts,84,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications~2,已走 key,Notifications,文字,EN,apps/web/src/lib/tenant-console-texts.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin~2,已走 key,Admin,说明,EN,apps/web/src/lib/tenant-console-texts.ts,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing~2,已走 key,Products & pricing,文字,EN,apps/web/src/lib/tenant-console-texts.ts,87,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch~2,已走 key,Dispatcher,文字,EN,apps/web/src/lib/tenant-console-texts.ts,88,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance~2,已走 key,Finance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly~2,已走 key,Read-only,文字,EN,apps/web/src/lib/tenant-console-texts.ts,90,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.admin,已走 key,roleAdmin,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.pricing,已走 key,rolePricing,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.dispatch,已走 key,roleDispatch,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.finance,已走 key,roleFinance,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,105,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.readonly,已走 key,roleReadonly,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.4a478b10,写死,{rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.831c767b,写死,{hours} 小时 {rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.e637ea0b,写死,{hours} 小时,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面

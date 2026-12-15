@@ -60,6 +60,32 @@ export const ORDER_STATUS_BADGES: Readonly<Record<OrderStatus, BadgeSpec>> = {
   rescued: { tone: "neutral", label: ORDER_STATUS_NAMES.rescued },
 };
 
+/** 订单状态的英文（供应商后台选 English 时，M13-04） */
+const ORDER_STATUS_NAMES_EN: Readonly<Record<OrderStatus, string>> = {
+  pending_payment: "Awaiting payment",
+  confirmed: "To dispatch",
+  assigned: "Dispatched",
+  departed: "Driver on the way",
+  arrived: "Driver arrived",
+  in_service: "In service",
+  completed: "Completed",
+  no_show_claimed: "Customer no-show (under review)",
+  no_show: "Customer no-show",
+  cancelled: "Cancelled",
+  rescue_pending: "Rescue reassignment",
+  rescued: "Moved to rescue supplier",
+};
+
+export function orderStatusBadge(status: OrderStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = ORDER_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: ORDER_STATUS_NAMES_EN[status] } : badge;
+}
+
+export function driverStatusBadge(status: DriverStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = DRIVER_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: status === "active" ? "Active" : "Disabled" } : badge;
+}
+
 export const DRIVER_STATUS_BADGES: Readonly<Record<DriverStatus, BadgeSpec>> = {
   active: { tone: "success", label: DRIVER_STATUS_NAMES.active },
   disabled: { tone: "neutral", label: DRIVER_STATUS_NAMES.disabled },
@@ -70,6 +96,11 @@ export const VEHICLE_STATUS_BADGES: Readonly<Record<VehicleStatus, BadgeSpec>> =
   maintenance: { tone: "warning", label: VEHICLE_STATUS_NAMES.maintenance },
   disabled: { tone: "neutral", label: VEHICLE_STATUS_NAMES.disabled },
 };
+
+export function vehicleStatusBadge(status: VehicleStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = VEHICLE_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: { available: "Available", maintenance: "In maintenance", disabled: "Disabled" }[status] } : badge;
+}
 
 /** 推给供应商的 Webhook 的投递状态：最终失败是异常（危险色，等人工重推）。 */
 export const DELIVERY_STATUS_BADGES: Readonly<Record<"pending" | "succeeded" | "failed", BadgeSpec>> = {

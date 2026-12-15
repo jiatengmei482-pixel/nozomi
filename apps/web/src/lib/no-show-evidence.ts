@@ -37,8 +37,10 @@ export const ORDER_FILE_KIND_TEXTS = { guestReceipt: "客人的交通费收据" 
 
 const FILE_KIND_NAMES: Readonly<Record<OrderFileKind, string>> = { arrival_screen: "到达屏", signboard: "举牌照片", contact_screenshot: "联系截图", receipt: "票据", guest_receipt: ORDER_FILE_KIND_TEXTS.guestReceipt };
 
-export function fileKindName(kind: OrderFileKind): string {
-  return FILE_KIND_NAMES[kind];
+const FILE_KIND_NAMES_EN: Readonly<Record<OrderFileKind, string>> = { arrival_screen: "arrivals board photo", signboard: "name sign photo", contact_screenshot: "contact screenshot", receipt: "receipt", guest_receipt: "customer's transport receipt" };
+
+export function fileKindName(kind: OrderFileKind, lang: "zh" | "en" = "zh"): string {
+  return (lang === "en" ? FILE_KIND_NAMES_EN : FILE_KIND_NAMES)[kind];
 }
 
 function windowText(start: string, end: string | null, zone: string): string {
