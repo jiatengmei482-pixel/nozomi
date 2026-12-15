@@ -7,10 +7,12 @@ import { useLocation } from "react-router";
 import { Dropdown } from "../components/Dropdown.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { paletteCopy } from "./palette-texts.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
 import { PALETTE_OPTIONS, type PaletteChoice, applyPaletteChoice, readPaletteChoice, savePaletteChoice } from "./palette.ts";
 import { browserThemeStorage } from "./theme.ts";
 
 export function PaletteSwitcher() {
+  const lang = useConsoleLang();
   const [choice, setChoice] = useState<PaletteChoice>(() => readPaletteChoice(browserThemeStorage()));
 
   const choose = (next: PaletteChoice): void => {
@@ -20,10 +22,10 @@ export function PaletteSwitcher() {
   };
 
   return (
-    <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="palette" />} label={paletteCopy("label")} align="end">
+    <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="palette" />} label={paletteCopy("label", lang)} align="end">
       {PALETTE_OPTIONS.map((option) => (
         <button key={option.value} type="button" role="menuitemradio" aria-checked={option.value === choice} className="menu-item" onClick={() => choose(option.value)}>
-          <span className="menu-item__text">{option.label}</span>
+          <span className="menu-item__text">{paletteCopy(option.value, lang)}</span>
           {option.value === choice && <Icon name="check" className="menu-item__check" />}
         </button>
       ))}

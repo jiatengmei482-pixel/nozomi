@@ -1664,104 +1664,112 @@
 司机页,司机任务页,DriverTripPage.a8666643,写死,联系截图,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,458,
 司机页,司机任务页,DriverTripPage.f49137c4,写死,举牌照片,正文,<li>,apps/web/src/pages/driver/DriverTripPage.tsx,458,
 司机页,司机任务页,DriverTripPage.523badd9,写死,链接有效期到 {…}（{zone}）。,正文,<p>,apps/web/src/pages/driver/DriverTripPage.tsx,463,
-登录和账号（两个后台共用）,登录,LoginPage.76cdaa92,写死,邮箱或密码不正确。,文字,LOGIN_REJECTED_TEXT,apps/web/src/pages/LoginPage.tsx,22,
-登录和账号（两个后台共用）,登录,LoginPage.824a9dee,写死,账号已停用，请联系管理员。,文字,ACCOUNT_DISABLED_FALLBACK_TEXT,apps/web/src/pages/LoginPage.tsx,29,
-登录和账号（两个后台共用）,登录,LoginPage.3ed0f45b,写死,你现在所在的网络不在这个账号允许的范围内。请连上公司网络（或指定的网络）后再登录；需要调整的话，请联系超级管理员。,文字,IP_NOT_ALLOWED_TEXT,apps/web/src/pages/LoginPage.tsx,32,
-登录和账号（两个后台共用）,登录,LoginPage.67963935,写死,验证码不正确或已失效。请重新输入，或重新发送一封。,文字,EMAIL_CODE_REJECTED_TEXT,apps/web/src/pages/LoginPage.tsx,35,
-登录和账号（两个后台共用）,登录,LoginPage.c57b3425,写死,现在不能发送邮箱验证码，请用密码登录。,文字,EMAIL_CODE_UNAVAILABLE_TEXT,apps/web/src/pages/LoginPage.tsx,37,
-登录和账号（两个后台共用）,登录,LoginPage.c4c50afa,写死,密码登录已关闭，请用邮箱验证码登录。,文字,PASSWORD_LOGIN_DISABLED_TEXT,apps/web/src/pages/LoginPage.tsx,39,
-登录和账号（两个后台共用）,登录,LoginPage.069c214d,写死,如果这个邮箱是{portalName}的账号，验证码已经发过去了，{…} 分钟内有效。没收到的话看看垃圾邮件；运营后台和供应商后台是两个入口，账号不通用。,文字,emailCodeSentText(),apps/web/src/pages/LoginPage.tsx,43,
-登录和账号（两个后台共用）,登录,LoginPage.6a73f877,写死,登录已过期，请重新登录。,文字,text,apps/web/src/pages/LoginPage.tsx,47,
-登录和账号（两个后台共用）,登录,LoginPage.9fddad92,写死,已退出登录。,文字,text,apps/web/src/pages/LoginPage.tsx,48,
-登录和账号（两个后台共用）,登录,LoginPage.5c3145f7,写死,密码已设置，请登录。,文字,text,apps/web/src/pages/LoginPage.tsx,49,
-登录和账号（两个后台共用）,登录,LoginPage.4a6c06bd,写死,密码已重设，请用新密码登录。,文字,text,apps/web/src/pages/LoginPage.tsx,50,
-登录和账号（两个后台共用）,登录,LoginPage.7f7f4ab4,写死,登录 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/LoginPage.tsx,133,
-登录和账号（两个后台共用）,登录,LoginPage.8e2b1a9d,写死,系统暂时无法登录，请稍后再试。,文字,text,apps/web/src/pages/LoginPage.tsx,215 306,
-登录和账号（两个后台共用）,登录,LoginPage.097bb3df,写死,系统暂时无法发送验证码，请稍后再试。,文字,text,apps/web/src/pages/LoginPage.tsx,275,
-登录和账号（两个后台共用）,登录,LoginPage.1b4cce49,写死,正在确认登录状态,名称,label,apps/web/src/pages/LoginPage.tsx,351,
-登录和账号（两个后台共用）,登录,LoginPage.895755a4,写死,邮箱,名称,label,apps/web/src/pages/LoginPage.tsx,358 434,
-登录和账号（两个后台共用）,登录,LoginPage.4cb9762f,写死,验证码,名称,label,apps/web/src/pages/LoginPage.tsx,377,
-登录和账号（两个后台共用）,登录,LoginPage.7623f675,写死,正在发送…,文字,loadingText,apps/web/src/pages/LoginPage.tsx,393 405,
-登录和账号（两个后台共用）,登录,LoginPage.1eb7f69d,写死,发送验证码,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,395,
-登录和账号（两个后台共用）,登录,LoginPage.bfcfb439,写死,正在登录…,文字,loadingText,apps/web/src/pages/LoginPage.tsx,397 461,
-登录和账号（两个后台共用）,登录,LoginPage.2b11a684,写死,登录,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,399 463,
-登录和账号（两个后台共用）,登录,LoginPage.196b2a21,写死,重新发送（{seconds} 秒）,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,406,
-登录和账号（两个后台共用）,登录,LoginPage.76950c5a,写死,重新发送,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,406,
-登录和账号（两个后台共用）,登录,LoginPage.c2c0fa2d,写死,换一个邮箱,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,410,
-登录和账号（两个后台共用）,登录,LoginPage.164378cb,写死,改用密码,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,424,
-登录和账号（两个后台共用）,登录,LoginPage.6b602fdf,写死,密码,名称,label,apps/web/src/pages/LoginPage.tsx,450,
-登录和账号（两个后台共用）,登录,LoginPage.e9d0459f,写死,改用邮箱验证码,按钮,<Button>,apps/web/src/pages/LoginPage.tsx,479,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.00cd1e54,写死,设置密码,标题,title,apps/web/src/pages/SetPasswordPage.tsx,31 177,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.dac6e174,写死,为你的账号设置登录密码。设置后用收到邀请的邮箱登录。,说明,intro,apps/web/src/pages/SetPasswordPage.tsx,32,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.f093f46b,写死,设置密码并继续,按钮,submit,apps/web/src/pages/SetPasswordPage.tsx,33,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.598f42f0,写死,邀请链接已失效,标题,invalidTitle,apps/web/src/pages/SetPasswordPage.tsx,34,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.bb4c79b2,写死,链接可能已过期或已经使用过。请联系邀请你的管理员重新发送。,说明,invalidDescription,apps/web/src/pages/SetPasswordPage.tsx,35,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.bbeb1076,写死,重设密码,标题,title,apps/web/src/pages/SetPasswordPage.tsx,40,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.7545297e,写死,为你的账号设置一个新密码。设置后，这个账号在所有设备上的登录都会退出。,说明,intro,apps/web/src/pages/SetPasswordPage.tsx,41,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.d57d724d,写死,设置新密码并继续,按钮,submit,apps/web/src/pages/SetPasswordPage.tsx,42,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.4a57c7e2,写死,重置链接已失效,标题,invalidTitle,apps/web/src/pages/SetPasswordPage.tsx,43,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.f3ee8d2a,写死,链接可能已过期或已经使用过。请联系管理员重新发送。,说明,invalidDescription,apps/web/src/pages/SetPasswordPage.tsx,44,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.a8fddcf0,写死,去登录,按钮,<LinkButton>,apps/web/src/pages/SetPasswordPage.tsx,111,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.12d7a040,写死,正在核对链接,名称,label,apps/web/src/pages/SetPasswordPage.tsx,121,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.77f27563,写死,加载失败,标题,title,apps/web/src/pages/SetPasswordPage.tsx,131,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.373210c3,写死,请检查网络后重试。,说明,description,apps/web/src/pages/SetPasswordPage.tsx,132,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.d926e285,写死,重试,按钮,<Button>,apps/web/src/pages/SetPasswordPage.tsx,136,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.c7c46a90,写死,密码不符合要求，请换一个再试。,错误提示,setServerIssues(),apps/web/src/pages/SetPasswordPage.tsx,174,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.a8d08f75,写死,新密码,名称,label,apps/web/src/pages/SetPasswordPage.tsx,190,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.7fd9ed91,写死,再输入一次,名称,label,apps/web/src/pages/SetPasswordPage.tsx,209,
-登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.37647e98,写死,正在设置…,文字,loadingText,apps/web/src/pages/SetPasswordPage.tsx,223,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.46662d1d,写死,当前密码,名称,currentName,apps/web/src/pages/ChangePasswordPage.tsx,30,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.5a432cbd,写死,临时密码,名称,currentName,apps/web/src/pages/ChangePasswordPage.tsx,30,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.23369107,写死,修改密码,标题,pageTitle,apps/web/src/pages/ChangePasswordPage.tsx,31 119,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.97261bd3,写死,设置新密码,标题,pageTitle,apps/web/src/pages/ChangePasswordPage.tsx,31,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.ea3d9298,写死,请输入{currentName},提示,currentError,apps/web/src/pages/ChangePasswordPage.tsx,56,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.8b1760b0,写死,新密码已生效，临时密码已作废。,提示,toast(),apps/web/src/pages/ChangePasswordPage.tsx,90,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.756397ee,写死,密码已修改。这个账号在其他设备上的登录已全部退出。,文字,text,apps/web/src/pages/ChangePasswordPage.tsx,100,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.d568ab3e,写死,{currentName}不正确，请重新输入,错误提示,setCurrentRejected(),apps/web/src/pages/ChangePasswordPage.tsx,108,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.55a7c984,写死,新密码不能和{currentName}相同,错误提示,setNextRejected(),apps/web/src/pages/ChangePasswordPage.tsx,112,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.91385633,写死,密码不符合要求，请换一个再试。,错误提示,setNextRejected(),apps/web/src/pages/ChangePasswordPage.tsx,116,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.48e8a72f,写死,你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。,提示,<Alert>,apps/web/src/pages/ChangePasswordPage.tsx,131,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.15acecf7,写死,加载失败,标题,title,apps/web/src/pages/ChangePasswordPage.tsx,137,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.0a0a162e,写死,请检查网络后重试。,说明,description,apps/web/src/pages/ChangePasswordPage.tsx,138,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.afddec43,写死,重试,按钮,<Button>,apps/web/src/pages/ChangePasswordPage.tsx,142,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.c3a4521a,写死,就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。,说明,hint,apps/web/src/pages/ChangePasswordPage.tsx,155,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.b8e68a52,写死,新密码,名称,label,apps/web/src/pages/ChangePasswordPage.tsx,180,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.c60afea4,写死,再输入一次新密码,名称,label,apps/web/src/pages/ChangePasswordPage.tsx,198,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.cac24b49,写死,保存中…,文字,loadingText,apps/web/src/pages/ChangePasswordPage.tsx,212,
-登录和账号（两个后台共用）,修改密码,ChangePasswordPage.4cdd6bd5,写死,保存新密码,按钮,<Button>,apps/web/src/pages/ChangePasswordPage.tsx,214,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.5778c9d4,写死,两步验证 · NOZOMI 运营后台,浏览器标题,useDocumentTitle(),apps/web/src/pages/SecondFactorPage.tsx,25,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.ca17cc25,写死,绑定两步验证 · NOZOMI 运营后台,浏览器标题,useDocumentTitle(),apps/web/src/pages/SecondFactorPage.tsx,25,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.81888192,写死,两步验证,标题,<h1>,apps/web/src/pages/SecondFactorPage.tsx,29,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.e7ad6f4e,写死,绑定两步验证,标题,<h1>,apps/web/src/pages/SecondFactorPage.tsx,29,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.eea4133e,写死,退出登录,按钮,<button>,apps/web/src/pages/SecondFactorPage.tsx,38,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.04850cce,写死,恢复码已经用完了。,正文,<strong>,apps/web/src/pages/SecondFactorPage.tsx,86,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.74ac76ee,写死,恢复码只剩 {remaining} 个了。,正文,<strong>,apps/web/src/pages/SecondFactorPage.tsx,86,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.49eb3aa2,写死,进去以后请在右上角账号菜单的「账号安全」里重新生成一组，或者换上新手机的验证器。,正文,<span>,apps/web/src/pages/SecondFactorPage.tsx,87,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.d1598386,写死,知道了，继续,按钮,<Button>,apps/web/src/pages/SecondFactorPage.tsx,92,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.42429e3e,写死,输入你保存的恢复码中的一个。用过的恢复码就作废了。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,99,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.ef5fb3bf,写死,为了保护平台数据，运营后台每次登录都要输入验证器上的动态码。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,99,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.02e68d1e,写死,恢复码,名称,label,apps/web/src/pages/SecondFactorPage.tsx,104,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.3a80ece1,写死,正在验证…,文字,loadingText,apps/web/src/pages/SecondFactorPage.tsx,119,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.32aa7e92,写死,验证,按钮,<Button>,apps/web/src/pages/SecondFactorPage.tsx,121,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.80e29453,写死,用验证器的动态码,按钮,<button>,apps/web/src/pages/SecondFactorPage.tsx,134,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.dc9d5570,写死,手机不在身边？用恢复码,按钮,<button>,apps/web/src/pages/SecondFactorPage.tsx,134,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.29722667,写死,恢复码也找不到了：请另一位超级管理员在「平台员工」里重置你的两步验证。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,137,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.71268888,写死,重试,按钮,<Button>,apps/web/src/pages/SecondFactorPage.tsx,194,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.40dffa6b,写死,正在生成二维码,名称,label,apps/web/src/pages/SecondFactorPage.tsx,198,
-登录和账号（两个后台共用）,两步验证,SecondFactorPage.8992c3e9,写死,运营后台必须开启两步验证：以后每次登录，除了密码，还要输入手机验证器上的 6 位动态码。只需要设置这一次。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,201,
+登录和账号（两个后台共用）,登录,LoginPage.76cdaa92,写死,邮箱或密码不正确。,文字,LOGIN_REJECTED_TEXT,apps/web/src/pages/LoginPage.tsx,25,
+登录和账号（两个后台共用）,登录,LoginPage.824a9dee,写死,账号已停用，请联系管理员。,文字,ACCOUNT_DISABLED_FALLBACK_TEXT,apps/web/src/pages/LoginPage.tsx,32,
+登录和账号（两个后台共用）,登录,LoginPage.3ed0f45b,写死,你现在所在的网络不在这个账号允许的范围内。请连上公司网络（或指定的网络）后再登录；需要调整的话，请联系超级管理员。,文字,IP_NOT_ALLOWED_TEXT,apps/web/src/pages/LoginPage.tsx,35,
+登录和账号（两个后台共用）,登录,LoginPage.67963935,写死,验证码不正确或已失效。请重新输入，或重新发送一封。,文字,EMAIL_CODE_REJECTED_TEXT,apps/web/src/pages/LoginPage.tsx,38,
+登录和账号（两个后台共用）,登录,LoginPage.c57b3425,写死,现在不能发送邮箱验证码，请用密码登录。,文字,EMAIL_CODE_UNAVAILABLE_TEXT,apps/web/src/pages/LoginPage.tsx,40,
+登录和账号（两个后台共用）,登录,LoginPage.c4c50afa,写死,密码登录已关闭，请用邮箱验证码登录。,文字,PASSWORD_LOGIN_DISABLED_TEXT,apps/web/src/pages/LoginPage.tsx,42,
+登录和账号（两个后台共用）,登录,LoginPage.6543f09d,写死,如果这个邮箱是{portalName}的账号，验证码已经发过去了，{minutes} 分钟内有效。没收到的话看看垃圾邮件；运营后台和供应商后台是两个入口，账号不通用。,文字,zhEn(),apps/web/src/pages/LoginPage.tsx,49,
+登录和账号（两个后台共用）,登录,LoginPage.rejected,已走 key,Incorrect email or password.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,56,
+登录和账号（两个后台共用）,登录,LoginPage.disabled,已走 key,This account has been disabled. Please contact your administrator.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,57,
+登录和账号（两个后台共用）,登录,LoginPage.ipNotAllowed,已走 key,Your current network is not allowed for this account. Connect to your company network and try again.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,58,
+登录和账号（两个后台共用）,登录,LoginPage.codeRejected,已走 key,The code is incorrect or has expired. Enter it again or send a new one.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,59,
+登录和账号（两个后台共用）,登录,LoginPage.codeUnavailable,已走 key,We cannot send email codes right now. Please sign in with your password.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,60,
+登录和账号（两个后台共用）,登录,LoginPage.passwordDisabled,已走 key,Password sign-in is turned off. Please sign in with an email code.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,61,
+登录和账号（两个后台共用）,登录,LoginPage.systemLogin,已走 key,We cannot sign you in right now. Please try again later.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,62,
+登录和账号（两个后台共用）,登录,LoginPage.systemSend,已走 key,We cannot send the code right now. Please try again later.,文字,EN_TEXTS,apps/web/src/pages/LoginPage.tsx,63,
+登录和账号（两个后台共用）,登录,LoginPage.6a73f877,写死,登录已过期，请重新登录。,文字,text,apps/web/src/pages/LoginPage.tsx,67,
+登录和账号（两个后台共用）,登录,LoginPage.9fddad92,写死,已退出登录。,文字,text,apps/web/src/pages/LoginPage.tsx,68,
+登录和账号（两个后台共用）,登录,LoginPage.5c3145f7,写死,密码已设置，请登录。,文字,text,apps/web/src/pages/LoginPage.tsx,69,
+登录和账号（两个后台共用）,登录,LoginPage.4a6c06bd,写死,密码已重设，请用新密码登录。,文字,text,apps/web/src/pages/LoginPage.tsx,70,
+登录和账号（两个后台共用）,登录,LoginPage.7f7f4ab4,写死,登录 · NOZOMI {name},文字,t(),apps/web/src/pages/LoginPage.tsx,167,
+登录和账号（两个后台共用）,登录,LoginPage.8e2b1a9d,写死,系统暂时无法登录，请稍后再试。,文字,t(),apps/web/src/pages/LoginPage.tsx,249 340,
+登录和账号（两个后台共用）,登录,LoginPage.097bb3df,写死,系统暂时无法发送验证码，请稍后再试。,文字,t(),apps/web/src/pages/LoginPage.tsx,309,
+登录和账号（两个后台共用）,登录,LoginPage.1b4cce49,写死,正在确认登录状态,文字,"t(""Checkingyoursession"")",apps/web/src/pages/LoginPage.tsx,385,
+登录和账号（两个后台共用）,登录,LoginPage.895755a4,写死,邮箱,文字,"t(""Email"")",apps/web/src/pages/LoginPage.tsx,392 468,
+登录和账号（两个后台共用）,登录,LoginPage.4cb9762f,写死,验证码,文字,"t(""Code"")",apps/web/src/pages/LoginPage.tsx,411,
+登录和账号（两个后台共用）,登录,LoginPage.7623f675,写死,正在发送…,文字,"t(""Sending…"")",apps/web/src/pages/LoginPage.tsx,427 439,
+登录和账号（两个后台共用）,登录,LoginPage.1eb7f69d,写死,发送验证码,文字,"t(""Sendcode"")",apps/web/src/pages/LoginPage.tsx,428,
+登录和账号（两个后台共用）,登录,LoginPage.bfcfb439,写死,正在登录…,文字,"t(""Signingin…"")",apps/web/src/pages/LoginPage.tsx,431 495,
+登录和账号（两个后台共用）,登录,LoginPage.2b11a684,写死,登录,文字,"t(""Signin"")",apps/web/src/pages/LoginPage.tsx,432 496,
+登录和账号（两个后台共用）,登录,LoginPage.196b2a21,写死,重新发送（{seconds} 秒）,文字,t(),apps/web/src/pages/LoginPage.tsx,440,
+登录和账号（两个后台共用）,登录,LoginPage.76950c5a,写死,重新发送,文字,"t(""Resend"")",apps/web/src/pages/LoginPage.tsx,440,
+登录和账号（两个后台共用）,登录,LoginPage.c2c0fa2d,写死,换一个邮箱,文字,"t(""Useadifferentemail"")",apps/web/src/pages/LoginPage.tsx,443,
+登录和账号（两个后台共用）,登录,LoginPage.164378cb,写死,改用密码,文字,"t(""Usepasswordinstead"")",apps/web/src/pages/LoginPage.tsx,457,
+登录和账号（两个后台共用）,登录,LoginPage.6b602fdf,写死,密码,文字,"t(""Password"")",apps/web/src/pages/LoginPage.tsx,484,
+登录和账号（两个后台共用）,登录,LoginPage.e9d0459f,写死,改用邮箱验证码,文字,"t(""Useemailcodeinstead"")",apps/web/src/pages/LoginPage.tsx,512,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.00cd1e54,写死,设置密码,标题,title,apps/web/src/pages/SetPasswordPage.tsx,33 200,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.dac6e174,写死,为你的账号设置登录密码。设置后用收到邀请的邮箱登录。,说明,intro,apps/web/src/pages/SetPasswordPage.tsx,34,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.f093f46b,写死,设置密码并继续,按钮,submit,apps/web/src/pages/SetPasswordPage.tsx,35,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.598f42f0,写死,邀请链接已失效,标题,invalidTitle,apps/web/src/pages/SetPasswordPage.tsx,36,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.bb4c79b2,写死,链接可能已过期或已经使用过。请联系邀请你的管理员重新发送。,说明,invalidDescription,apps/web/src/pages/SetPasswordPage.tsx,37,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.bbeb1076,写死,重设密码,标题,title,apps/web/src/pages/SetPasswordPage.tsx,42,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.7545297e,写死,为你的账号设置一个新密码。设置后，这个账号在所有设备上的登录都会退出。,说明,intro,apps/web/src/pages/SetPasswordPage.tsx,43,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.d57d724d,写死,设置新密码并继续,按钮,submit,apps/web/src/pages/SetPasswordPage.tsx,44,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.4a57c7e2,写死,重置链接已失效,标题,invalidTitle,apps/web/src/pages/SetPasswordPage.tsx,45,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.f3ee8d2a,写死,链接可能已过期或已经使用过。请联系管理员重新发送。,说明,invalidDescription,apps/web/src/pages/SetPasswordPage.tsx,46,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.a8fddcf0,写死,去登录,文字,"t(""Gotosignin"")",apps/web/src/pages/SetPasswordPage.tsx,133,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.12d7a040,写死,正在核对链接,文字,"t(""Checkingthelink"")",apps/web/src/pages/SetPasswordPage.tsx,144,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.77f27563,写死,加载失败,文字,"t(""Couldnotload"")",apps/web/src/pages/SetPasswordPage.tsx,154,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.373210c3,写死,请检查网络后重试。,文字,"t(""Checkyournetworkandtryagain."")",apps/web/src/pages/SetPasswordPage.tsx,155,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.d926e285,写死,重试,文字,"t(""Tryagain"")",apps/web/src/pages/SetPasswordPage.tsx,158,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.c7c46a90,写死,密码不符合要求，请换一个再试。,文字,t(),apps/web/src/pages/SetPasswordPage.tsx,197,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.a8d08f75,写死,新密码,文字,"t(""Newpassword"")",apps/web/src/pages/SetPasswordPage.tsx,213,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.7fd9ed91,写死,再输入一次,文字,"t(""Confirmnewpassword"")",apps/web/src/pages/SetPasswordPage.tsx,232,
+登录和账号（两个后台共用）,设置密码（接受邀请、重设密码）,SetPasswordPage.37647e98,写死,正在设置…,文字,"t(""Saving…"")",apps/web/src/pages/SetPasswordPage.tsx,246,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.46662d1d,写死,当前密码,文字,"t(""Currentpassword"")",apps/web/src/pages/ChangePasswordPage.tsx,35,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.5a432cbd,写死,临时密码,文字,"t(""Temporarypassword"")",apps/web/src/pages/ChangePasswordPage.tsx,35,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.23369107,写死,修改密码,文字,"t(""Changepassword"")",apps/web/src/pages/ChangePasswordPage.tsx,36 124,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.97261bd3,写死,设置新密码,文字,"t(""Setanewpassword"")",apps/web/src/pages/ChangePasswordPage.tsx,36,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.ea3d9298,写死,请输入{currentName},文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,61,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.8b1760b0,写死,新密码已生效，临时密码已作废。,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,95,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.756397ee,写死,密码已修改。这个账号在其他设备上的登录已全部退出。,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,105,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.d568ab3e,写死,{currentName}不正确，请重新输入,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,113,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.55a7c984,写死,新密码不能和{currentName}相同,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,117,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.91385633,写死,密码不符合要求，请换一个再试。,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,121,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.48e8a72f,写死,你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,136,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.15acecf7,写死,加载失败,文字,"t(""Couldnotload"")",apps/web/src/pages/ChangePasswordPage.tsx,142,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.0a0a162e,写死,请检查网络后重试。,文字,"t(""Checkyournetworkandtryagain."")",apps/web/src/pages/ChangePasswordPage.tsx,143,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.afddec43,写死,重试,文字,"t(""Tryagain"")",apps/web/src/pages/ChangePasswordPage.tsx,146,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.c3a4521a,写死,就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。,文字,t(),apps/web/src/pages/ChangePasswordPage.tsx,160,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.b8e68a52,写死,新密码,文字,"t(""Newpassword"")",apps/web/src/pages/ChangePasswordPage.tsx,185,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.c60afea4,写死,再输入一次新密码,文字,"t(""Confirmnewpassword"")",apps/web/src/pages/ChangePasswordPage.tsx,203,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.cac24b49,写死,保存中…,文字,"t(""Saving…"")",apps/web/src/pages/ChangePasswordPage.tsx,217,
+登录和账号（两个后台共用）,修改密码,ChangePasswordPage.4cdd6bd5,写死,保存新密码,文字,"t(""Savenewpassword"")",apps/web/src/pages/ChangePasswordPage.tsx,218,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.5778c9d4,写死,两步验证 · NOZOMI 运营后台,浏览器标题,useDocumentTitle(),apps/web/src/pages/SecondFactorPage.tsx,29,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.ca17cc25,写死,绑定两步验证 · NOZOMI 运营后台,浏览器标题,useDocumentTitle(),apps/web/src/pages/SecondFactorPage.tsx,29,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.81888192,写死,两步验证,文字,"t(""Two-stepverification"")",apps/web/src/pages/SecondFactorPage.tsx,33,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.e7ad6f4e,写死,绑定两步验证,文字,"t(""Setuptwo-stepverification"")",apps/web/src/pages/SecondFactorPage.tsx,33,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.eea4133e,写死,退出登录,文字,"t(""Signout"")",apps/web/src/pages/SecondFactorPage.tsx,41,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.04850cce,写死,恢复码已经用完了。,文字,"t(""Youhaveusedallyourrecoverycodes."")",apps/web/src/pages/SecondFactorPage.tsx,92,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.74ac76ee,写死,恢复码只剩 {remaining} 个了。,文字,t(),apps/web/src/pages/SecondFactorPage.tsx,92,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.49eb3aa2,写死,进去以后请在右上角账号菜单的「账号安全」里重新生成一组，或者换上新手机的验证器。,文字,t(),apps/web/src/pages/SecondFactorPage.tsx,93,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.d1598386,写死,知道了，继续,文字,"t(""Gotit,continue"")",apps/web/src/pages/SecondFactorPage.tsx,97,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.42429e3e,写死,输入你保存的恢复码中的一个。用过的恢复码就作废了。,文字,t(),apps/web/src/pages/SecondFactorPage.tsx,105,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.ef5fb3bf,写死,为了保护平台数据，运营后台每次登录都要输入验证器上的动态码。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,105,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.02e68d1e,写死,恢复码,文字,"t(""Recoverycode"")",apps/web/src/pages/SecondFactorPage.tsx,110,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.3a80ece1,写死,正在验证…,文字,"t(""Verifying…"")",apps/web/src/pages/SecondFactorPage.tsx,125,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.32aa7e92,写死,验证,文字,"t(""Verify"")",apps/web/src/pages/SecondFactorPage.tsx,126,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.80e29453,写死,用验证器的动态码,文字,"t(""Usetheauthenticatorcode"")",apps/web/src/pages/SecondFactorPage.tsx,140,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.dc9d5570,写死,手机不在身边？用恢复码,文字,"t(""Phonenotwithyou?Usearecoverycode"")",apps/web/src/pages/SecondFactorPage.tsx,140,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.29722667,写死,恢复码也找不到了：请另一位超级管理员在「平台员工」里重置你的两步验证。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,143,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.71268888,写死,重试,文字,"t(""Tryagain"")",apps/web/src/pages/SecondFactorPage.tsx,201,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.40dffa6b,写死,正在生成二维码,文字,"t(""GeneratingtheQRcode"")",apps/web/src/pages/SecondFactorPage.tsx,206,
+登录和账号（两个后台共用）,两步验证,SecondFactorPage.8992c3e9,写死,运营后台必须开启两步验证：以后每次登录，除了密码，还要输入手机验证器上的 6 位动态码。只需要设置这一次。,正文,<p>,apps/web/src/pages/SecondFactorPage.tsx,209,
 登录和账号（两个后台共用）,找不到页面,NotFoundPage.c8147a8d,写死,找不到这个页面 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/NotFoundPage.tsx,10,
 登录和账号（两个后台共用）,找不到页面,NotFoundPage.3d4deec7,写死,找不到这个页面,名称,pageName,apps/web/src/pages/NotFoundPage.tsx,12 16,
 登录和账号（两个后台共用）,找不到页面,NotFoundPage.dd9ee831,写死,它可能已被删除，或链接有误。,说明,description,apps/web/src/pages/NotFoundPage.tsx,17,
 登录和账号（两个后台共用）,找不到页面,NotFoundPage.e6998b59,写死,回到首页,按钮,<LinkButton>,apps/web/src/pages/NotFoundPage.tsx,21,
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.ec7db13f,写死,请输入邮箱,文字,validateLoginEmail(),apps/web/src/lib/validation.ts,11,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.f340b3c9,写死,邮箱格式不正确,文字,validateLoginEmail(),apps/web/src/lib/validation.ts,12,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.13852e3a,写死,请输入密码,文字,validateLoginPassword(),apps/web/src/lib/validation.ts,17,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.a8d5937d,写死,请输入验证码,文字,validateEmailCode(),apps/web/src/lib/validation.ts,30,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.7d952e7b,写死,验证码是 6 位数字,文字,validateEmailCode(),apps/web/src/lib/validation.ts,31,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.aa1153b7,写死,请输入新密码,文字,validateNewPassword(),apps/web/src/lib/validation.ts,36,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.e6035bfd,写死,请再输入一次新密码,文字,validatePasswordConfirmation(),apps/web/src/lib/validation.ts,41,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.ef42b5ef,写死,两次输入的密码不一致,文字,validatePasswordConfirmation(),apps/web/src/lib/validation.ts,42,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
-登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.8ab07748,写死,至少 {PASSWORD_MIN_LENGTH} 个字符，包含小写字母、大写字母、数字、符号中的至少三类，不能包含邮箱名。,说明,PASSWORD_RULES_HINT,apps/web/src/lib/validation.ts,47,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.ec7db13f,写死,请输入邮箱,文字,"zhEn(""Enteryouremail"")",apps/web/src/lib/validation.ts,12,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.f340b3c9,写死,邮箱格式不正确,文字,"zhEn(""Enteravalidemailaddress"")",apps/web/src/lib/validation.ts,13,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.13852e3a,写死,请输入密码,文字,"zhEn(""Enteryourpassword"")",apps/web/src/lib/validation.ts,18,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.a8d5937d,写死,请输入验证码,文字,"zhEn(""Enterthecode"")",apps/web/src/lib/validation.ts,31,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.7d952e7b,写死,验证码是 6 位数字,文字,"zhEn(""Thecodeis6digits"")",apps/web/src/lib/validation.ts,32,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.aa1153b7,写死,请输入新密码,文字,"zhEn(""Enteranewpassword"")",apps/web/src/lib/validation.ts,37,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.e6035bfd,写死,请再输入一次新密码,文字,"zhEn(""Enterthenewpasswordagain"")",apps/web/src/lib/validation.ts,43,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.ef42b5ef,写死,两次输入的密码不一致,文字,"zhEn(""Thepasswordsdonotmatch"")",apps/web/src/lib/validation.ts,44,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
+登录和账号（两个后台共用）,多个页面共用：表单字段的前端校验（validation.ts）,validation.8ab07748,写死,至少 {PASSWORD_MIN_LENGTH} 个字符，包含小写字母、大写字母、数字、符号中的至少三类，不能包含邮箱名。,说明,PASSWORD_RULES_HINT,apps/web/src/lib/validation.ts,49,登录和账号（两个后台共用） · 修改密码；登录和账号（两个后台共用） · 登录；登录和账号（两个后台共用） · 设置密码（接受邀请、重设密码）
 供应商后台,首页,HomePage.e5cff651,写死,首页 · NOZOMI {name},浏览器标题,useDocumentTitle(),apps/web/src/pages/HomePage.tsx,32,
 供应商后台,首页,HomePage.3693faae,写死,已上架,名称,label,apps/web/src/pages/HomePage.tsx,44,
 供应商后台,首页,HomePage.7f0319bc,写死,草稿,名称,label,apps/web/src/pages/HomePage.tsx,44,
@@ -9069,7 +9077,7 @@
 前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.c42fdc76,写死,条,表单标签,<label>,apps/web/src/components/DataTable.tsx,165,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
 前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.d0e36479,写死,上一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,170,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
 前端公共组件和共用文案,表格（DataTable.tsx）,DataTable.abf879fe,写死,下一页,按钮,<Button>,apps/web/src/components/DataTable.tsx,173,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 区域列表；供应商后台 · 司机和车辆；供应商后台 · 商品列表 等 28 个页面
-前端公共组件和共用文案,对话框（Dialog.tsx）,Dialog.fa130520,写死,关闭,读屏说明,aria-label,apps/web/src/components/Dialog.tsx,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 42 个页面
+前端公共组件和共用文案,对话框（Dialog.tsx）,Dialog.fa130520,写死,关闭,文字,"zhEn(""Close"")",apps/web/src/components/Dialog.tsx,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 42 个页面
 前端公共组件和共用文案,入口卡片（EntryCard.tsx）,EntryCard.2ecd72dd,写死,数量没有加载出来,正文,<span>,apps/web/src/components/EntryCard.tsx,62,供应商后台 · 首页；运营后台 · 首页
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.6a679327,写死,页面出了点问题,标题,title,apps/web/src/components/ErrorBoundary.tsx,19,
 前端公共组件和共用文案,整个页面出错（ErrorBoundary.tsx）,ErrorBoundary.0b313a9f,写死,请刷新重试。如果一直这样，请联系管理员。,说明,description,apps/web/src/components/ErrorBoundary.tsx,20,
@@ -9090,22 +9098,22 @@
 前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.82c87c10,写死,{name}要填数字，例如 {…},文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,380,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
 前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.7690ad76,写死,{name}必须在 -{limit} 到 {limit} 之间,文字,coordinateIssue(),apps/web/src/components/FormFields.tsx,382,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
 前端公共组件和共用文案,表单里除了普通输入框以外的字段部件（FormFields.tsx）,FormFields.0d8b6a93,写死,看起来是经度在前，已自动对调。请核对。,正文,<p>,apps/web/src/components/FormFields.tsx,446,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 46 个页面
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.22e05160,写死,动态码,文字,,apps/web/src/components/MfaParts.tsx,16,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.728aa5b4,写死,打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。,说明,hint,apps/web/src/components/MfaParts.tsx,32,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.235fff1f,写死,在手机上装一个验证器 App（如 Google Authenticator、Microsoft Authenticator，或你在用的密码管理器）。,正文,<li>,apps/web/src/components/MfaParts.tsx,56,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.59a91f15,写死,用它扫下面的二维码。扫不了的话，选「手动输入」，把下面的密钥输进去。,正文,<li>,apps/web/src/components/MfaParts.tsx,58,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.fabca725,写死,绑定两步验证的二维码,名称,label,apps/web/src/components/MfaParts.tsx,60,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.61d370ba,写死,密钥,正文,<span>,apps/web/src/components/MfaParts.tsx,63,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.24246ea4,写死,输入 App 里显示的 6 位数字，完成绑定。,正文,<li>,apps/web/src/components/MfaParts.tsx,67,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.9e9c201c,写死,正在绑定…,文字,loadingText,apps/web/src/components/MfaParts.tsx,71,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.3c3d23e9,写死,完成绑定,按钮,<Button>,apps/web/src/components/MfaParts.tsx,73,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f5ccbc17,写死,继续,文字,,apps/web/src/components/MfaParts.tsx,79,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.b072191b,写死,这些恢复码只显示这一次。,正文,<strong>,apps/web/src/components/MfaParts.tsx,97,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.b7c407c6,写死,手机丢了或验证器打不开时，登录时可以用其中一个代替动态码，每个只能用一次。请现在就存在只有你自己能打开的地方。,正文,<span>,apps/web/src/components/MfaParts.tsx,98,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.e42a6660,写死,恢复码,读屏说明,aria-label,apps/web/src/components/MfaParts.tsx,100,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f884ebbe,写死,复制,按钮,<Button>,apps/web/src/components/MfaParts.tsx,110,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.d3440557,写死,存成文件,按钮,<Button>,apps/web/src/components/MfaParts.tsx,113,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f5a2d882,写死,我已经把恢复码存好了,正文,<span>,apps/web/src/components/MfaParts.tsx,117,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.22e05160,写死,动态码,文字,"zhEn(""Code"")",apps/web/src/components/MfaParts.tsx,23,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.728aa5b4,写死,打开手机上的验证器 App，输入「NOZOMI 运营后台」这一项现在显示的 6 位数字。,文字,zhEn(),apps/web/src/components/MfaParts.tsx,35,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.235fff1f,写死,在手机上装一个验证器 App（如 Google Authenticator、Microsoft Authenticator，或你在用的密码管理器）。,文字,t(),apps/web/src/components/MfaParts.tsx,61,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.59a91f15,写死,用它扫下面的二维码。扫不了的话，选「手动输入」，把下面的密钥输进去。,文字,t(),apps/web/src/components/MfaParts.tsx,63,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.fabca725,写死,绑定两步验证的二维码,文字,t(),apps/web/src/components/MfaParts.tsx,65,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.61d370ba,写死,密钥,文字,"t(""Key"")",apps/web/src/components/MfaParts.tsx,68,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.24246ea4,写死,输入 App 里显示的 6 位数字，完成绑定。,文字,t(),apps/web/src/components/MfaParts.tsx,72,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.9e9c201c,写死,正在绑定…,文字,"t(""Settingup…"")",apps/web/src/components/MfaParts.tsx,76,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.3c3d23e9,写死,完成绑定,文字,"t(""Finishsetup"")",apps/web/src/components/MfaParts.tsx,77,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.b072191b,写死,这些恢复码只显示这一次。,文字,t(),apps/web/src/components/MfaParts.tsx,104,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.b7c407c6,写死,手机丢了或验证器打不开时，登录时可以用其中一个代替动态码，每个只能用一次。请现在就存在只有你自己能打开的地方。,文字,t(),apps/web/src/components/MfaParts.tsx,105,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.e42a6660,写死,恢复码,文字,"t(""Recoverycodes"")",apps/web/src/components/MfaParts.tsx,107,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f884ebbe,写死,复制,文字,"t(""Copy"")",apps/web/src/components/MfaParts.tsx,116,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.d3440557,写死,存成文件,文字,"t(""Saveasfile"")",apps/web/src/components/MfaParts.tsx,119,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f5a2d882,写死,我已经把恢复码存好了,文字,"t(""Ihavesavedmyrecoverycodes"")",apps/web/src/components/MfaParts.tsx,124,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的几块界面（MfaParts.tsx）,MfaParts.f5ccbc17,写死,继续,文字,"t(""Continue"")",apps/web/src/components/MfaParts.tsx,128,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,月历与日期范围选择（MonthGrid.tsx）,MonthGrid.6a48e10b,写死,{…} 月 {…} 日,标题,weekTitle(),apps/web/src/components/MonthGrid.tsx,185,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,月历与日期范围选择（MonthGrid.tsx）,MonthGrid.eab138f6,写死,{…} 月 {…} 日 – {…} 日,标题,weekTitle(),apps/web/src/components/MonthGrid.tsx,185,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,月历与日期范围选择（MonthGrid.tsx）,MonthGrid.4282ea0b,写死,终点,文字,spoken,apps/web/src/components/MonthGrid.tsx,194,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -9136,7 +9144,7 @@
 前端公共组件和共用文案,订单详情「行程」卡片里的「用的价格」「计价方式」「公里数」「…（OrderAreaPriceItems.tsx）,OrderAreaPriceItems.001f1d33,写死,超公里 / 超时,名称,label,apps/web/src/components/OrderAreaPriceItems.tsx,100,供应商后台 · 订单（列表、详情）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,多选面板（PickerPanel.tsx）,PickerPanel.7c369f31,写死,没有匹配的选项,正文,<p>,apps/web/src/components/PickerPanel.tsx,71,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,多选面板（PickerPanel.tsx）,PickerPanel.0853af68,写死,完成,按钮,<Button>,apps/web/src/components/PickerPanel.tsx,97,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,加载状态与错误状态（States.tsx）,States.5ccffd11,写死,加载中,文字,,apps/web/src/components/States.tsx,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
+前端公共组件和共用文案,加载状态与错误状态（States.tsx）,States.5ccffd11,写死,加载中,文字,"zhEn(""Loading"")",apps/web/src/components/States.tsx,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 59 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.57f30f43,写死,申请中,名称,label,apps/web/src/components/StatusBadge.tsx,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.f9f52900,写死,审核中,名称,label,apps/web/src/components/StatusBadge.tsx,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.3bd96d52,写死,已签约,名称,label,apps/web/src/components/StatusBadge.tsx,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
@@ -9151,10 +9159,10 @@
 前端公共组件和共用文案,状态徽标（StatusBadge.tsx）,StatusBadge.93021ede,写死,失败,名称,label,apps/web/src/components/StatusBadge.tsx,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.fdaa1174,写死,第 {number} 步，,正文,<span>,apps/web/src/components/StepNav.tsx,49,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,步骤导航（StepNav.tsx）,StepNav.bb3b3b4e,写死,第 {number} 步，共 {length} 步 · {name}{statusText},说明,summary,apps/web/src/components/StepNav.tsx,76,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.524a6063,写死,密码,文字,,apps/web/src/components/TextField.tsx,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
-前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.bb381edc,写死,隐藏{noun},读屏说明,aria-label,apps/web/src/components/TextField.tsx,97 106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
-前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.d6cbe837,写死,显示{noun},读屏说明,aria-label,apps/web/src/components/TextField.tsx,97 106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
-前端公共组件和共用文案,Toast.tsx,Toast.ec4c8907,写死,关闭提示,读屏说明,aria-label,apps/web/src/components/Toast.tsx,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
+前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.524a6063,写死,密码,文字,,apps/web/src/components/TextField.tsx,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
+前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.bb381edc,写死,隐藏{noun},文字,t(),apps/web/src/components/TextField.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
+前端公共组件和共用文案,输入框 + 标签 + 帮助说明 + 出错文字（TextField.tsx）,TextField.d6cbe837,写死,显示{noun},文字,t(),apps/web/src/components/TextField.tsx,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域编辑；供应商后台 · 司机和车辆 等 44 个页面
+前端公共组件和共用文案,Toast.tsx,Toast.ec4c8907,写死,关闭提示,文字,"zhEn(""Dismiss"")",apps/web/src/components/Toast.tsx,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
 前端公共组件和共用文案,包车行程（TripStops.tsx）,TripStops.73257f8a,写死,经停点,正文,<dt>,apps/web/src/components/TripStops.tsx,67,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,包车行程（TripStops.tsx）,TripStops.c9f5da04,写死,包车行程,名称,label,apps/web/src/components/TripStops.tsx,69,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 订单（列表、详情）
 前端公共组件和共用文案,车型标识的 4 项（VehicleLabelFacts.tsx）,VehicleLabelFacts.e02dbf60,写死,车型,正文,<dt>,apps/web/src/components/VehicleLabelFacts.tsx,80,供应商后台 · 订单（列表、详情）；官网（客人预订） · 订单页（查订单、管理订单）；官网（客人预订） · 预订页（/book）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）；运营后台 · 主数据 · 车型组和附加服务 等 7 个页面
@@ -9686,7 +9694,7 @@
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.2840064a,写死,上下车加价的区域,文字,where,apps/web/src/lib/charter-layers.ts,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.3b6df015,写死,行程加价的区域,文字,where,apps/web/src/lib/charter-layers.ts,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,包车三层区域的价格页模型（charter-layers.ts）,charter-layers.8d1610e7,写死,「{a}」和「{b}」{area}：同一个商品的{where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分,文字,layerOverlapSentence(),apps/web/src/lib/charter-layers.ts,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-前端公共组件和共用文案,供应商后台的界面语言（console-lang.ts）,console-lang.d64a0226,写死,中文,文字,zh,apps/web/src/lib/console-lang.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,供应商后台的界面语言（console-lang.ts）,console-lang.d64a0226,写死,中文,文字,zh,apps/web/src/lib/console-lang.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 62 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.copied,已走 key,已复制,文字,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,12,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.failedTitle,已走 key,没有复制成功,标题,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,13,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
 前端公共组件和共用文案,「复制」没复制成功时的提示（copy-text-texts.ts）,copy-text.done,已走 key,我已经复制好了,文字,COPY_TEXT_TEXTS,apps/web/src/lib/copy-text-texts.ts,14,供应商后台 · 区域编辑；供应商后台 · 收款账户；官网（客人预订） · 订单页（查订单、管理订单）；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 7 个页面
@@ -9739,11 +9747,11 @@
 前端公共组件和共用文案,派车、司机 H5、Webhook 页面上的显示（dispatch-display.ts）,dispatch-display.d44304b3,写死,商品设的「不限时」,文字,FREE_WAIT_TEXTS.basisFixed(),apps/web/src/lib/dispatch-display.ts,172,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,distance.ts,distance.840a1088,写死,不到 1 公里,文字,formatDistance(),apps/web/src/lib/distance.ts,5,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,distance.ts,distance.ff051e79,写死,约 {…} 公里,文字,formatDistance(),apps/web/src/lib/distance.ts,5,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
-前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.94a2f0fa,写死,网络连接失败，请检查网络后重试。,提示,NETWORK_FAILURE_TEXT,apps/web/src/lib/failure.ts,6,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.a3fdf8f1,写死,尝试次数过多，请稍后再试。,文字,throttledText(),apps/web/src/lib/failure.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.ff8e0e81,写死,尝试次数过多，请 {…} 分钟后再试。,文字,throttledText(),apps/web/src/lib/failure.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.b0342f9c,写死,提交的内容不符合要求，请检查后重试。,提示,failureText(),apps/web/src/lib/failure.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
-前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.d818495f,写死,系统暂时无法{action}，请稍后再试。,提示,failureText(),apps/web/src/lib/failure.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
+前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.94a2f0fa,写死,网络连接失败，请检查网络后重试。,提示,NETWORK_FAILURE_TEXT,apps/web/src/lib/failure.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
+前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.a3fdf8f1,写死,尝试次数过多，请稍后再试。,文字,zhEn(),apps/web/src/lib/failure.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
+前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.a243c760,写死,尝试次数过多，请 {minutes} 分钟后再试。,文字,zhEn(),apps/web/src/lib/failure.ts,21,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
+前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.b0342f9c,写死,提交的内容不符合要求，请检查后重试。,文字,zhEn(),apps/web/src/lib/failure.ts,53,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
+前端公共组件和共用文案,把一次失败的请求变成给用户看的话（failure.ts）,failure.d818495f,写死,系统暂时无法{action}，请稍后再试。,文字,zhEn(),apps/web/src/lib/failure.ts,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 57 个页面
 前端公共组件和共用文案,免费等待按航班定（free-wait-display.ts）,free-wait-display.freeWait.minutes.1,已走 key,不限时,文字,FREE_WAIT_TEXTS,apps/web/src/lib/free-wait-display.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,免费等待按航班定（free-wait-display.ts）,free-wait-display.freeWait.minutes.2,已走 key,{minutes} 分钟,文字,FREE_WAIT_TEXTS,apps/web/src/lib/free-wait-display.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,免费等待按航班定（free-wait-display.ts）,free-wait-display.freeWait.previewDispatched,已走 key,已派车：同意后免费等待不变（{current}）,文字,FREE_WAIT_TEXTS,apps/web/src/lib/free-wait-display.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
@@ -10072,20 +10080,20 @@
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.476b72cd,写死,按服务时长收,文字,per_duration,apps/web/src/lib/master-display.ts,134,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.e2dff6c5,写死,没有名称或三字代码里带「{query}」的接送点。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,190,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
 前端公共组件和共用文案,主数据各种值在界面上的写法（master-display.ts）,master-display.ba3dc59c,写死,没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。,文字,pickupNoMatchText(),apps/web/src/lib/master-display.ts,192,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 60 个页面
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.d9a7f74a,写死,请输入验证器上显示的 6 位数字,文字,codeProblem(),apps/web/src/lib/mfa-display.ts,13,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.ece5d222,写死,恢复码是 16 个字母和数字（可以不带连字符）,文字,recoveryCodeProblem(),apps/web/src/lib/mfa-display.ts,17,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.a348d5fa,写死,动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,27,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.77e32d6d,写死,这个动态码刚刚用过了。请等验证器上出现下一个（最多 30 秒）再输入。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,29,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.dbd7e5a9,写死,这个二维码已经过期（15 分钟），请重新生成一个再扫。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,31,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.c37edbc7,写死,平台还没有配置好两步验证需要的加密密钥，现在不能绑定或验证。请联系技术人员。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,33,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.63294e87,写死,读不出你的两步验证密钥。请联系超级管理员重置你的两步验证，然后重新绑定。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,35,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.66883ba0,写死,请先输入现在验证器上的动态码（或一个恢复码），确认是你本人。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,37,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.270264db,写死,系统暂时无法完成两步验证，请稍后再试。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,42,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.7f412dc0,写死,NOZOMI 运营后台 · 两步验证恢复码,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,48,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.b36384da,写死,账号：{email},文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,49,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.039066b8,写死,生成时间：{…},文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,50,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.c1ebe351,写死,手机丢了或验证器打不开时，登录时可以用其中一个代替动态码。每个只能用一次。,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,52,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
-前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.44911451,写死,请存在只有你自己能打开的地方（密码管理器、打印出来锁好），不要发给任何人。,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,53,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.d9a7f74a,写死,请输入验证器上显示的 6 位数字,文字,zhEn(),apps/web/src/lib/mfa-display.ts,14,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.ece5d222,写死,恢复码是 16 个字母和数字（可以不带连字符）,文字,zhEn(),apps/web/src/lib/mfa-display.ts,18,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.a348d5fa,写死,动态码或恢复码不对。请看验证器上现在显示的数字再输一次；手机时间不准也会对不上。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,29,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.77e32d6d,写死,这个动态码刚刚用过了。请等验证器上出现下一个（最多 30 秒）再输入。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,31,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.dbd7e5a9,写死,这个二维码已经过期（15 分钟），请重新生成一个再扫。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,33,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.c37edbc7,写死,平台还没有配置好两步验证需要的加密密钥，现在不能绑定或验证。请联系技术人员。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,35,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.63294e87,写死,读不出你的两步验证密钥。请联系超级管理员重置你的两步验证，然后重新绑定。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,37,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.66883ba0,写死,请先输入现在验证器上的动态码（或一个恢复码），确认是你本人。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,39,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.270264db,写死,系统暂时无法完成两步验证，请稍后再试。,提示,mfaFailureText(),apps/web/src/lib/mfa-display.ts,44,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.7f412dc0,写死,NOZOMI 运营后台 · 两步验证恢复码,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,73,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.b36384da,写死,账号：{email},文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,74,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.039066b8,写死,生成时间：{…},文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,75,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.c1ebe351,写死,手机丢了或验证器打不开时，登录时可以用其中一个代替动态码。每个只能用一次。,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,77,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
+前端公共组件和共用文案,两步验证的文案（mfa-display.ts）,mfa-display.44911451,写死,请存在只有你自己能打开的地方（密码管理器、打印出来锁好），不要发给任何人。,文字,recoveryCodesText(),apps/web/src/lib/mfa-display.ts,78,供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码；运营后台 · 账号安全和角色
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.docTitleEnroll,已走 key,绑定两步验证 · NOZOMI 供应商后台,标题,ZH,apps/web/src/lib/mfa-texts.ts,10,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.docTitleVerify,已走 key,两步验证 · NOZOMI 供应商后台,标题,ZH,apps/web/src/lib/mfa-texts.ts,11,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.verifyIntro,已走 key,这个账号开启了两步验证：每次登录都要输入验证器上的动态码。,说明,ZH,apps/web/src/lib/mfa-texts.ts,12,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
@@ -10166,6 +10174,63 @@
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.approvalDiffAfter,已走 key,清掉（按需要重新绑定）,文字,ZH,apps/web/src/lib/mfa-texts.ts,93,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enrollmentRequiredError,已走 key,这个操作要先开启两步验证：请先在「账号安全」里绑定验证器，再回来操作。,提示,ZH,apps/web/src/lib/mfa-texts.ts,94,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.requiredByTenantError,已走 key,你们已经填了收款账户，所有账号都必须开启两步验证，不能关闭。,提示,ZH,apps/web/src/lib/mfa-texts.ts,95,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.docTitleEnroll~2,已走 key,Set up two-step verification · NOZOMI Supplier console,标题,EN,apps/web/src/lib/mfa-texts.ts,102,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.docTitleVerify~2,已走 key,Two-step verification · NOZOMI Supplier console,标题,EN,apps/web/src/lib/mfa-texts.ts,103,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.verifyIntro~2,已走 key,This account uses two-step verification: enter the code from your authenticator app each time you sign in.,说明,EN,apps/web/src/lib/mfa-texts.ts,104,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enrollIntro~2,已走 key,"Your company has added a payout account, so every supplier console account must use two-step verification. From now on you sign in with your password plus a 6-digit code from an authenticator app on your phone. You only need to set this up once.",说明,EN,apps/web/src/lib/mfa-texts.ts,105,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.lostHelp~2,已走 key,Lost both your phone and your recovery codes? Contact platform support. After checking your identity they will reset your two-step verification.,说明,EN,apps/web/src/lib/mfa-texts.ts,106,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.codeHint~2,已走 key,Open the authenticator app on your phone and enter the 6 digits now shown for “NOZOMI Supplier console”.,说明,EN,apps/web/src/lib/mfa-texts.ts,107,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.recoveryFileTitle~2,已走 key,NOZOMI Supplier console · Two-step verification recovery codes,标题,EN,apps/web/src/lib/mfa-texts.ts,108,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.pageTitle~2,已走 key,Account security,标题,EN,apps/web/src/lib/mfa-texts.ts,109,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.docTitle~2,已走 key,Account security · NOZOMI Supplier console,标题,EN,apps/web/src/lib/mfa-texts.ts,110,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.cardTitle~2,已走 key,Two-step verification,标题,EN,apps/web/src/lib/mfa-texts.ts,111,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.introRequired~2,已走 key,"Your company has added a payout account, so every supplier console account must use two-step verification. It cannot be turned off.",说明,EN,apps/web/src/lib/mfa-texts.ts,112,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.introOptional~2,已走 key,"When it is on, you enter a code from an authenticator app on your phone in addition to your password each time you sign in. Once a payout account is added, every account must turn it on; submitting or changing the payout account also needs a code.",说明,EN,apps/web/src/lib/mfa-texts.ts,113,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.statusLabel~2,已走 key,Status,名称,EN,apps/web/src/lib/mfa-texts.ts,114,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.statusOn~2,已走 key,On,文字,EN,apps/web/src/lib/mfa-texts.ts,115,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.statusOff~2,已走 key,Off,文字,EN,apps/web/src/lib/mfa-texts.ts,116,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enabledAtLabel~2,已走 key,Set up on,名称,EN,apps/web/src/lib/mfa-texts.ts,117,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.remainingLabel~2,已走 key,Recovery codes left,名称,EN,apps/web/src/lib/mfa-texts.ts,118,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.remainingValue~2,已走 key,{n},文字,EN,apps/web/src/lib/mfa-texts.ts,119,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.lowCodes~2,已走 key,Only {n} recovery codes are left. We recommend generating a new set.,文字,EN,apps/web/src/lib/mfa-texts.ts,120,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.noCodes~2,已走 key,"You have used all your recovery codes. If you lose your phone, only the platform can reset you. Generate a new set now.",文字,EN,apps/web/src/lib/mfa-texts.ts,121,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enable~2,已走 key,Turn on two-step verification,文字,EN,apps/web/src/lib/mfa-texts.ts,122,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.rebind~2,已走 key,Change phone (set up the authenticator again),文字,EN,apps/web/src/lib/mfa-texts.ts,123,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.regenerate~2,已走 key,Generate new recovery codes,文字,EN,apps/web/src/lib/mfa-texts.ts,124,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.disable~2,已走 key,Turn off two-step verification,文字,EN,apps/web/src/lib/mfa-texts.ts,125,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmTitleRebind~2,已走 key,Change phone: confirm it is you,标题,EN,apps/web/src/lib/mfa-texts.ts,126,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmTitleCodes~2,已走 key,New recovery codes: confirm it is you,标题,EN,apps/web/src/lib/mfa-texts.ts,127,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmTitleDisable~2,已走 key,Turn off two-step verification: confirm it is you,标题,EN,apps/web/src/lib/mfa-texts.ts,128,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmBodyRebind~2,已走 key,Enter the code now shown in your authenticator (or a recovery code if you lost the old phone). The old authenticator keeps working until the new one is set up.,文字,EN,apps/web/src/lib/mfa-texts.ts,129,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmBodyCodes~2,已走 key,"Enter the code now shown in your authenticator (or a recovery code). After this, all your old recovery codes stop working.",文字,EN,apps/web/src/lib/mfa-texts.ts,130,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirmBodyDisable~2,已走 key,"Enter the code now shown in your authenticator (or a recovery code). After this, signing in only needs your password.",文字,EN,apps/web/src/lib/mfa-texts.ts,131,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.useRecovery~2,已走 key,Use a recovery code,文字,EN,apps/web/src/lib/mfa-texts.ts,132,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.useCode~2,已走 key,Use the authenticator code,文字,EN,apps/web/src/lib/mfa-texts.ts,133,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.recoveryLabel~2,已走 key,Recovery code,名称,EN,apps/web/src/lib/mfa-texts.ts,134,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirm~2,已走 key,Confirm,按钮,EN,apps/web/src/lib/mfa-texts.ts,135,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.confirming~2,已走 key,Confirming…,文字,EN,apps/web/src/lib/mfa-texts.ts,136,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.cancel~2,已走 key,Cancel,按钮,EN,apps/web/src/lib/mfa-texts.ts,137,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enrollTitle~2,已走 key,Set up the authenticator,标题,EN,apps/web/src/lib/mfa-texts.ts,138,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.rebindTitle~2,已走 key,Set up the new authenticator,标题,EN,apps/web/src/lib/mfa-texts.ts,139,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.codesTitle~2,已走 key,Recovery codes,标题,EN,apps/web/src/lib/mfa-texts.ts,140,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.done~2,已走 key,Done,文字,EN,apps/web/src/lib/mfa-texts.ts,141,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.toastEnabled~2,已走 key,Two-step verification is on. You have been signed out on other devices.,文字,EN,apps/web/src/lib/mfa-texts.ts,142,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.toastRebind~2,已走 key,The new authenticator is set up. You have been signed out on other devices.,文字,EN,apps/web/src/lib/mfa-texts.ts,143,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.toastDisabled~2,已走 key,Two-step verification is off,文字,EN,apps/web/src/lib/mfa-texts.ts,144,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.loadFailed~2,已走 key,Could not load,提示,EN,apps/web/src/lib/mfa-texts.ts,145,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.loadFailedHint~2,已走 key,Check your network and try again.,说明,EN,apps/web/src/lib/mfa-texts.ts,146,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.retry~2,已走 key,Try again,文字,EN,apps/web/src/lib/mfa-texts.ts,147,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.menuLabel~2,已走 key,Account security,名称,EN,apps/web/src/lib/mfa-texts.ts,148,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.stepUpLabel~2,已走 key,Two-step verification code,名称,EN,apps/web/src/lib/mfa-texts.ts,149,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.payoutStepUpHint~2,已走 key,Changing the payout account needs one more check that it is you: enter the 6 digits now shown in your authenticator.,说明,EN,apps/web/src/lib/mfa-texts.ts,150,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.payoutEnrollFirstTitle~2,已走 key,Turn on two-step verification before submitting a payout account.,标题,EN,apps/web/src/lib/mfa-texts.ts,151,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.payoutEnrollFirstBody~2,已走 key,"The payout account decides where we pay you, so submitting or changing it needs an authenticator code. After you submit it, every account of your company must use two-step verification to sign in.",文字,EN,apps/web/src/lib/mfa-texts.ts,152,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.goEnroll~2,已走 key,Turn on two-step verification,文字,EN,apps/web/src/lib/mfa-texts.ts,153,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.passwordStepUpHint~2,已走 key,This account uses two-step verification: changing the password also needs the code from your authenticator.,说明,EN,apps/web/src/lib/mfa-texts.ts,154,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.stepUpUseRecovery~2,已走 key,Phone not with you? Use a recovery code,文字,EN,apps/web/src/lib/mfa-texts.ts,155,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.stepUpRecoveryHint~2,已走 key,Enter one of the recovery codes you saved. Each code works only once.,说明,EN,apps/web/src/lib/mfa-texts.ts,156,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.enrollmentRequiredError~2,已走 key,"Turn on two-step verification first: set up an authenticator under “Account security”, then come back.",提示,EN,apps/web/src/lib/mfa-texts.ts,157,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
+前端公共组件和共用文案,供应商账号两步验证（mfa-texts.ts）,mfa.requiredByTenantError~2,已走 key,"Your company has added a payout account, so every account must use two-step verification. It cannot be turned off.",提示,EN,apps/web/src/lib/mfa-texts.ts,158,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 收款账户；登录和账号（两个后台共用） · 两步验证；登录和账号（两个后台共用） · 修改密码 等 21 个页面
 前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldLabel,已走 key,司机未到固定补偿（美元）,名称,ZH,apps/web/src/lib/no-show-compensation-texts.ts,8,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
 前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldHint,已走 key,另付给客人；客人付别的币种时按判定那一刻的汇率换算、向上取整。0 = 不付，最多 {max},说明,ZH,apps/web/src/lib/no-show-compensation-texts.ts,9,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
 前端公共组件和共用文案,司机未到的固定补偿（no-show-compensation-texts.ts）,no-show-compensation.tableFieldError,已走 key,填 0 到 {max} 之间的美元金额，最多两位小数,提示,ZH,apps/web/src/lib/no-show-compensation-texts.ts,10,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 工单；供应商后台 · 收款账户；供应商后台 · 救援单和扣款 等 25 个页面
@@ -11086,85 +11151,85 @@
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.400556ea,写死,有重复的内容,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,396,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,② 服务规则的表单模型（service-rules-form.ts）,service-rules-form.b6b40d97,写死,这一项不符合要求，请检查后重试,文字,ruleIssueText(),apps/web/src/lib/service-rules-form.ts,398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 前端公共组件和共用文案,Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）,stripe-js.659ad8de,写死,Stripe.js 没有加载出来,文字,super(),apps/web/src/lib/stripe-js.ts,67,官网（客人预订） · 订单页（查订单、管理订单）；嵌入预订（合作网站上的组件和嵌入页） · 嵌入预订页（合作网站里的预订页）
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName,已走 key,供应商后台,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain,已走 key,跳到正文,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu,已走 key,主菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu,已走 key,打开菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb,已走 key,当前位置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu,已走 key,正在加载菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu,已走 key,账号菜单：,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account,已走 key,账号,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity,已走 key,账号安全,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword,已走 key,修改密码,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut,已走 key,退出登录,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount,已走 key,{n} 条待办,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel,已走 key,界面语言,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome,已走 key,首页,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog,已走 key,商品配置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas,已走 key,区域,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts,已走 key,商品,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules,已走 key,价格规则,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders,已走 key,订单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,29,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers,已走 key,救援单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,30,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions,已走 key,违约金与扣款,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,31,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets,已走 key,工单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,32,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements,已走 key,账单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,33,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet,已走 key,车队,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,34,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers,已走 key,司机,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles,已走 key,车辆,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany,已走 key,企业资质,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance,已走 key,履约评分,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings,已走 key,设置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo,已走 key,企业信息,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook,已走 key,调度对接（Webhook）,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications,已走 key,通知,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin,已走 key,管理员,说明,ZH,apps/web/src/lib/tenant-console-texts.ts,44,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing,已走 key,商品价格,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch,已走 key,调度,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,46,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance,已走 key,财务,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly,已走 key,只读,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName~2,已走 key,Supplier console,名称,EN,apps/web/src/lib/tenant-console-texts.ts,54,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain~2,已走 key,Skip to main content,文字,EN,apps/web/src/lib/tenant-console-texts.ts,55,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu~2,已走 key,Main menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,56,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu~2,已走 key,Open menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb~2,已走 key,You are here,文字,EN,apps/web/src/lib/tenant-console-texts.ts,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu~2,已走 key,Loading menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,59,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu~2,已走 key,Account menu: ,文字,EN,apps/web/src/lib/tenant-console-texts.ts,60,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account~2,已走 key,Account,文字,EN,apps/web/src/lib/tenant-console-texts.ts,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity~2,已走 key,Account security,文字,EN,apps/web/src/lib/tenant-console-texts.ts,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword~2,已走 key,Change password,文字,EN,apps/web/src/lib/tenant-console-texts.ts,63,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut~2,已走 key,Sign out,文字,EN,apps/web/src/lib/tenant-console-texts.ts,64,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount~2,已走 key,{n} to-dos,文字,EN,apps/web/src/lib/tenant-console-texts.ts,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel~2,已走 key,Language,名称,EN,apps/web/src/lib/tenant-console-texts.ts,66,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome~2,已走 key,Home,文字,EN,apps/web/src/lib/tenant-console-texts.ts,67,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog~2,已走 key,Catalog,文字,EN,apps/web/src/lib/tenant-console-texts.ts,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas~2,已走 key,Areas,文字,EN,apps/web/src/lib/tenant-console-texts.ts,69,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts~2,已走 key,Products,文字,EN,apps/web/src/lib/tenant-console-texts.ts,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules~2,已走 key,Price rules,文字,EN,apps/web/src/lib/tenant-console-texts.ts,71,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders~2,已走 key,Orders,文字,EN,apps/web/src/lib/tenant-console-texts.ts,72,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers~2,已走 key,Rescue offers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions~2,已走 key,Penalties & deductions,文字,EN,apps/web/src/lib/tenant-console-texts.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets~2,已走 key,Tickets,文字,EN,apps/web/src/lib/tenant-console-texts.ts,75,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements~2,已走 key,Statements,文字,EN,apps/web/src/lib/tenant-console-texts.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet~2,已走 key,Fleet,文字,EN,apps/web/src/lib/tenant-console-texts.ts,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers~2,已走 key,Drivers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles~2,已走 key,Vehicles,文字,EN,apps/web/src/lib/tenant-console-texts.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany~2,已走 key,Company documents,文字,EN,apps/web/src/lib/tenant-console-texts.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance~2,已走 key,Performance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings~2,已走 key,Settings,文字,EN,apps/web/src/lib/tenant-console-texts.ts,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo~2,已走 key,Company profile,文字,EN,apps/web/src/lib/tenant-console-texts.ts,83,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook~2,已走 key,Dispatch integration (Webhook),文字,EN,apps/web/src/lib/tenant-console-texts.ts,84,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications~2,已走 key,Notifications,文字,EN,apps/web/src/lib/tenant-console-texts.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin~2,已走 key,Admin,说明,EN,apps/web/src/lib/tenant-console-texts.ts,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing~2,已走 key,Products & pricing,文字,EN,apps/web/src/lib/tenant-console-texts.ts,87,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch~2,已走 key,Dispatcher,文字,EN,apps/web/src/lib/tenant-console-texts.ts,88,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance~2,已走 key,Finance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly~2,已走 key,Read-only,文字,EN,apps/web/src/lib/tenant-console-texts.ts,90,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.admin,已走 key,roleAdmin,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.pricing,已走 key,rolePricing,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.dispatch,已走 key,roleDispatch,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.finance,已走 key,roleFinance,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,105,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
-前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.readonly,已走 key,roleReadonly,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName,已走 key,供应商后台,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain,已走 key,跳到正文,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu,已走 key,主菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu,已走 key,打开菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb,已走 key,当前位置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu,已走 key,正在加载菜单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu,已走 key,账号菜单：,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account,已走 key,账号,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity,已走 key,账号安全,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,17,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword,已走 key,修改密码,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,18,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut,已走 key,退出登录,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,19,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount,已走 key,{n} 条待办,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,20,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel,已走 key,界面语言,名称,ZH,apps/web/src/lib/tenant-console-texts.ts,22,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome,已走 key,首页,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,24,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog,已走 key,商品配置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,25,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas,已走 key,区域,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,26,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts,已走 key,商品,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,27,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules,已走 key,价格规则,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,28,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders,已走 key,订单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,29,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers,已走 key,救援单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,30,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions,已走 key,违约金与扣款,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,31,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets,已走 key,工单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,32,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements,已走 key,账单,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,33,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet,已走 key,车队,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,34,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers,已走 key,司机,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,35,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles,已走 key,车辆,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,36,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany,已走 key,企业资质,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,37,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance,已走 key,履约评分,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,38,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings,已走 key,设置,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,39,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo,已走 key,企业信息,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,40,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook,已走 key,调度对接（Webhook）,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,41,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications,已走 key,通知,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,42,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin,已走 key,管理员,说明,ZH,apps/web/src/lib/tenant-console-texts.ts,44,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing,已走 key,商品价格,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,45,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch,已走 key,调度,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,46,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance,已走 key,财务,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,47,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly,已走 key,只读,文字,ZH,apps/web/src/lib/tenant-console-texts.ts,48,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.portalName~2,已走 key,Supplier console,名称,EN,apps/web/src/lib/tenant-console-texts.ts,54,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.skipToMain~2,已走 key,Skip to main content,文字,EN,apps/web/src/lib/tenant-console-texts.ts,55,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.mainMenu~2,已走 key,Main menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,56,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.openMenu~2,已走 key,Open menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,57,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.breadcrumb~2,已走 key,You are here,文字,EN,apps/web/src/lib/tenant-console-texts.ts,58,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.loadingMenu~2,已走 key,Loading menu,文字,EN,apps/web/src/lib/tenant-console-texts.ts,59,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountMenu~2,已走 key,Account menu: ,文字,EN,apps/web/src/lib/tenant-console-texts.ts,60,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.account~2,已走 key,Account,文字,EN,apps/web/src/lib/tenant-console-texts.ts,61,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.accountSecurity~2,已走 key,Account security,文字,EN,apps/web/src/lib/tenant-console-texts.ts,62,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.changePassword~2,已走 key,Change password,文字,EN,apps/web/src/lib/tenant-console-texts.ts,63,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.signOut~2,已走 key,Sign out,文字,EN,apps/web/src/lib/tenant-console-texts.ts,64,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.todoCount~2,已走 key,{n} to-dos,文字,EN,apps/web/src/lib/tenant-console-texts.ts,65,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.langLabel~2,已走 key,Language,名称,EN,apps/web/src/lib/tenant-console-texts.ts,66,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navHome~2,已走 key,Home,文字,EN,apps/web/src/lib/tenant-console-texts.ts,67,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCatalog~2,已走 key,Catalog,文字,EN,apps/web/src/lib/tenant-console-texts.ts,68,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navAreas~2,已走 key,Areas,文字,EN,apps/web/src/lib/tenant-console-texts.ts,69,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navProducts~2,已走 key,Products,文字,EN,apps/web/src/lib/tenant-console-texts.ts,70,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPriceRules~2,已走 key,Price rules,文字,EN,apps/web/src/lib/tenant-console-texts.ts,71,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navOrders~2,已走 key,Orders,文字,EN,apps/web/src/lib/tenant-console-texts.ts,72,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navRescueOffers~2,已走 key,Rescue offers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,73,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDeductions~2,已走 key,Penalties & deductions,文字,EN,apps/web/src/lib/tenant-console-texts.ts,74,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navTickets~2,已走 key,Tickets,文字,EN,apps/web/src/lib/tenant-console-texts.ts,75,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navStatements~2,已走 key,Statements,文字,EN,apps/web/src/lib/tenant-console-texts.ts,76,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navFleet~2,已走 key,Fleet,文字,EN,apps/web/src/lib/tenant-console-texts.ts,77,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navDrivers~2,已走 key,Drivers,文字,EN,apps/web/src/lib/tenant-console-texts.ts,78,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navVehicles~2,已走 key,Vehicles,文字,EN,apps/web/src/lib/tenant-console-texts.ts,79,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompany~2,已走 key,Company documents,文字,EN,apps/web/src/lib/tenant-console-texts.ts,80,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navPerformance~2,已走 key,Performance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,81,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navSettings~2,已走 key,Settings,文字,EN,apps/web/src/lib/tenant-console-texts.ts,82,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navCompanyInfo~2,已走 key,Company profile,文字,EN,apps/web/src/lib/tenant-console-texts.ts,83,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navWebhook~2,已走 key,Dispatch integration (Webhook),文字,EN,apps/web/src/lib/tenant-console-texts.ts,84,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.navNotifications~2,已走 key,Notifications,文字,EN,apps/web/src/lib/tenant-console-texts.ts,85,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleAdmin~2,已走 key,Admin,说明,EN,apps/web/src/lib/tenant-console-texts.ts,86,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.rolePricing~2,已走 key,Products & pricing,文字,EN,apps/web/src/lib/tenant-console-texts.ts,87,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleDispatch~2,已走 key,Dispatcher,文字,EN,apps/web/src/lib/tenant-console-texts.ts,88,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleFinance~2,已走 key,Finance,文字,EN,apps/web/src/lib/tenant-console-texts.ts,89,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleReadonly~2,已走 key,Read-only,文字,EN,apps/web/src/lib/tenant-console-texts.ts,90,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.admin,已走 key,roleAdmin,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,102,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.pricing,已走 key,rolePricing,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,103,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.dispatch,已走 key,roleDispatch,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,104,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.finance,已走 key,roleFinance,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,105,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
+前端公共组件和共用文案,供应商后台的界面文字（tenant-console-texts.ts）,tenant-console.roleKeys.readonly,已走 key,roleReadonly,文字,ROLE_KEYS,apps/web/src/lib/tenant-console-texts.ts,106,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 61 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.4a478b10,写死,{rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.831c767b,写死,{hours} 小时 {rest} 分钟,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,时刻、日期的输入整理和「读回来的话」（time-input.ts）,time-input.e637ea0b,写死,{hours} 小时,文字,durationText(),apps/web/src/lib/time-input.ts,32,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
@@ -11180,6 +11245,9 @@
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.label,已走 key,配色,名称,ZH,apps/web/src/theme/palette-texts.ts,8,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.neutral,已走 key,中性,文字,ZH,apps/web/src/theme/palette-texts.ts,9,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.warm,已走 key,暖橙,文字,ZH,apps/web/src/theme/palette-texts.ts,10,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.label~2,已走 key,Color palette,名称,EN,apps/web/src/theme/palette-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.neutral~2,已走 key,Neutral,文字,EN,apps/web/src/theme/palette-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
+前端公共组件和共用文案,配色切换（palette-texts.ts）,palette.warm~2,已走 key,Warm orange,文字,EN,apps/web/src/theme/palette-texts.ts,16,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 49 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.2772cbce,写死,跟随系统,名称,label,apps/web/src/theme/theme.ts,11,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.221df0ba,写死,亮色,名称,label,apps/web/src/theme/theme.ts,12,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面
 前端公共组件和共用文案,主题（theme.ts）,theme.36bf4150,写死,暗色,名称,label,apps/web/src/theme/theme.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 54 个页面

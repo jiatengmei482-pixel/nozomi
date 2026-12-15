@@ -13,7 +13,10 @@ import { AuthLayout } from "../components/AuthLayout.tsx";
 import { Button } from "../components/Button.tsx";
 import { Skeleton } from "../components/States.tsx";
 import { PasswordField, TextField } from "../components/TextField.tsx";
-import { NETWORK_FAILURE_TEXT, isThrottled, isUnauthenticated, throttledText } from "../lib/failure.ts";
+import { isThrottled, isUnauthenticated, networkFailureText, throttledText } from "../lib/failure.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { type ConsoleLang, zhEn } from "../lib/console-lang.ts";
+import { tenantConsoleCopy } from "../lib/tenant-console-texts.ts";
 import { PORTALS, type Portal, safeReturnPath } from "../lib/portal.ts";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
 import { normalizeEmailCodeInput, validateEmailCode, validateLoginEmail, validateLoginPassword } from "../lib/validation.ts";
@@ -39,9 +42,26 @@ const PASSWORD_LOGIN_DISABLED_CODE = "PASSWORD_LOGIN_DISABLED";
 export const PASSWORD_LOGIN_DISABLED_TEXT = "密码登录已关闭，请用邮箱验证码登录。";
 
 /** 发码之后的提示：不说邮箱存不存在。 */
-export function emailCodeSentText(expiresInSeconds: number, portalName: string): string {
-  return `如果这个邮箱是${portalName}的账号，验证码已经发过去了，${Math.ceil(expiresInSeconds / 60)} 分钟内有效。没收到的话看看垃圾邮件；运营后台和供应商后台是两个入口，账号不通用。`;
+export function emailCodeSentText(expiresInSeconds: number, portalName: string, lang: ConsoleLang = "zh"): string {
+  const minutes = Math.ceil(expiresInSeconds / 60);
+  return zhEn(
+    lang,
+    `如果这个邮箱是${portalName}的账号，验证码已经发过去了，${minutes} 分钟内有效。没收到的话看看垃圾邮件；运营后台和供应商后台是两个入口，账号不通用。`,
+    `If this email belongs to a ${portalName} account, we have sent a code. It is valid for ${minutes} minutes. If you cannot find it, check your spam folder.`,
+  );
 }
+
+/** 登录页各提示的英文（供应商后台选 English 时，M13-02） */
+const EN_TEXTS = {
+  rejected: "Incorrect email or password.",
+  disabled: "This account has been disabled. Please contact your administrator.",
+  ipNotAllowed: "Your current network is not allowed for this account. Connect to your company network and try again.",
+  codeRejected: "The code is incorrect or has expired. Enter it again or send a new one.",
+  codeUnavailable: "We cannot send email codes right now. Please sign in with your password.",
+  passwordDisabled: "Password sign-in is turned off. Please sign in with an email code.",
+  systemLogin: "We cannot sign you in right now. Please try again later.",
+  systemSend: "We cannot send the code right now. Please try again later.",
+} as const;
 
 const REASON_NOTICES: Readonly<Record<LoginReason, Notice>> = {
   expired: { kind: "info", text: "登录已过期，请重新登录。" },
@@ -49,6 +69,17 @@ const REASON_NOTICES: Readonly<Record<LoginReason, Notice>> = {
   "password-set": { kind: "success", text: "密码已设置，请登录。" },
   "password-reset": { kind: "success", text: "密码已重设，请用新密码登录。" },
 };
+const REASON_NOTICES_EN: Readonly<Record<LoginReason, string>> = {
+  expired: "Your session has expired. Please sign in again.",
+  "logged-out": "You have signed out.",
+  "password-set": "Your password has been set. Please sign in.",
+  "password-reset": "Your password has been reset. Sign in with your new password.",
+};
+
+function reasonNotice(reason: LoginReason, lang: ConsoleLang): Notice {
+  const notice = REASON_NOTICES[reason];
+  return lang === "en" ? { kind: notice.kind, text: REASON_NOTICES_EN[reason] } : notice;
+}
 
 /** 自动聚焦只在桌面宽度做（tokens.css 的 --breakpoint-md）；手机上一打开就弹键盘很烦。 */
 const AUTOFOCUS_QUERY = "(min-width: 768px)";
@@ -130,7 +161,10 @@ function useCountdown(): { seconds: number; start: (seconds: number) => void } {
 
 export function LoginPage({ portal }: { portal: Portal }) {
   const config = PORTALS[portal];
-  useDocumentTitle(`登录 · NOZOMI ${config.name}`);
+  const lang = useConsoleLang();
+  const t = (zh: string, en: string): string => zhEn(lang, zh, en);
+  const portalName = portal === "tenant" ? tenantConsoleCopy("portalName", lang) : config.name;
+  useDocumentTitle(t(`登录 · NOZOMI ${config.name}`, `Sign in · NOZOMI ${portalName}`));
   const navigate = useNavigate();
   const arrival = readLocationState(useLocation().state);
   const destination = safeReturnPath(portal, arrival.from);
@@ -140,7 +174,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
   const [password, setPassword] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [notice, setNotice] = useState<Notice | null>(arrival.reason ? REASON_NOTICES[arrival.reason] : null);
+  const [notice, setNotice] = useState<Notice | null>(arrival.reason ? reasonNotice(arrival.reason, lang) : null);
 
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
@@ -171,18 +205,18 @@ export function LoginPage({ portal }: { portal: Portal }) {
 
   if (existing === "valid") return <Navigate to={destination} replace />;
 
-  const emailError = attempted ? validateLoginEmail(email) : null;
-  const passwordError = attempted ? validateLoginPassword(password) : null;
+  const emailError = attempted ? validateLoginEmail(email, lang) : null;
+  const passwordError = attempted ? validateLoginPassword(password, lang) : null;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (submitting) return;
     setAttempted(true);
-    if (validateLoginEmail(email) !== null) {
+    if (validateLoginEmail(email, lang) !== null) {
       emailRef.current?.focus();
       return;
     }
-    if (validateLoginPassword(password) !== null) {
+    if (validateLoginPassword(password, lang) !== null) {
       passwordRef.current?.focus();
       return;
     }
@@ -194,25 +228,25 @@ export function LoginPage({ portal }: { portal: Portal }) {
     } catch (err) {
       setSubmitting(false);
       if (err instanceof NetworkError) {
-        setNotice({ kind: "danger", text: NETWORK_FAILURE_TEXT });
+        setNotice({ kind: "danger", text: networkFailureText(lang) });
         submitRef.current?.focus();
       } else if (isThrottled(err)) {
-        rejectWith(throttledText(err.retryAfterSeconds));
+        rejectWith(throttledText(err.retryAfterSeconds, lang));
       } else if (err instanceof ApiError && err.status === 403 && err.code === PASSWORD_LOGIN_DISABLED_CODE) {
         // 页面打开之后密码才被关掉：直接换成验证码（和邮箱无关，不泄露什么）
         setPassword("");
         setMethods({ email_code: true, password: false });
         setChosen("email-code");
-        setNotice({ kind: "info", text: PASSWORD_LOGIN_DISABLED_TEXT });
+        setNotice({ kind: "info", text: t(PASSWORD_LOGIN_DISABLED_TEXT, EN_TEXTS.passwordDisabled) });
       } else if (err instanceof ApiError && err.status === 403 && err.code === ACCOUNT_DISABLED_CODE) {
-        rejectWith(err.message !== "" ? err.message : ACCOUNT_DISABLED_FALLBACK_TEXT);
+        rejectWith(lang === "en" ? EN_TEXTS.disabled : err.message !== "" ? err.message : ACCOUNT_DISABLED_FALLBACK_TEXT);
       } else if (err instanceof ApiError && err.status === 403 && err.code === IP_NOT_ALLOWED_CODE) {
         // 只在密码正确时才会说（ADR 0030），不泄露邮箱是否存在
-        rejectWith(IP_NOT_ALLOWED_TEXT);
+        rejectWith(t(IP_NOT_ALLOWED_TEXT, EN_TEXTS.ipNotAllowed));
       } else if (err instanceof ApiError && err.status < 500) {
-        rejectWith(LOGIN_REJECTED_TEXT);
+        rejectWith(t(LOGIN_REJECTED_TEXT, EN_TEXTS.rejected));
       } else {
-        setNotice({ kind: "danger", text: "系统暂时无法登录，请稍后再试。" });
+        setNotice({ kind: "danger", text: t("系统暂时无法登录，请稍后再试。", EN_TEXTS.systemLogin) });
       }
       return;
     }
@@ -247,7 +281,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
   const sendCode = async (): Promise<void> => {
     if (sending) return;
     setAttempted(true);
-    if (validateLoginEmail(email) !== null) {
+    if (validateLoginEmail(email, lang) !== null) {
       emailRef.current?.focus();
       return;
     }
@@ -260,19 +294,19 @@ export function LoginPage({ portal }: { portal: Portal }) {
       setCode("");
       setAttempted(false);
       setCodeSentTo(target);
-      setNotice({ kind: "info", text: emailCodeSentText(sent.expires_in_seconds, config.name) });
+      setNotice({ kind: "info", text: emailCodeSentText(sent.expires_in_seconds, portal === "tenant" && lang === "en" ? portalName : config.name, lang) });
       // 重新发送时按钮马上进入倒计时、被禁用：焦点移到验证码框，键盘用户不丢位置（第一次发码时输入框还没出现，由上面的 effect 聚焦）
       codeRef.current?.focus();
     } catch (err) {
-      if (err instanceof NetworkError) setNotice({ kind: "danger", text: NETWORK_FAILURE_TEXT });
-      else if (isThrottled(err)) setNotice({ kind: "danger", text: throttledText(err.retryAfterSeconds) });
+      if (err instanceof NetworkError) setNotice({ kind: "danger", text: networkFailureText(lang) });
+      else if (isThrottled(err)) setNotice({ kind: "danger", text: throttledText(err.retryAfterSeconds, lang) });
       else if (err instanceof ApiError && err.status === 503 && err.code === EMAIL_CODE_UNAVAILABLE_CODE) {
         // 邮件配置刚被清空：密码一定可用（ADR 0050 第 1 节），哪怕页面打开时密码是关着的。回到密码表单，别让人卡在这里
         setCodeSentTo(null);
         setMethods(ONLY_PASSWORD);
         setChosen("password");
-        setNotice({ kind: "danger", text: EMAIL_CODE_UNAVAILABLE_TEXT });
-      } else setNotice({ kind: "danger", text: "系统暂时无法发送验证码，请稍后再试。" });
+        setNotice({ kind: "danger", text: t(EMAIL_CODE_UNAVAILABLE_TEXT, EN_TEXTS.codeUnavailable) });
+      } else setNotice({ kind: "danger", text: t("系统暂时无法发送验证码，请稍后再试。", EN_TEXTS.systemSend) });
     } finally {
       setSending(false);
     }
@@ -286,7 +320,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
       return;
     }
     setAttempted(true);
-    if (validateEmailCode(code) !== null) {
+    if (validateEmailCode(code, lang) !== null) {
       codeRef.current?.focus();
       return;
     }
@@ -298,21 +332,21 @@ export function LoginPage({ portal }: { portal: Portal }) {
     } catch (err) {
       setSubmitting(false);
       if (err instanceof NetworkError) {
-        setNotice({ kind: "danger", text: NETWORK_FAILURE_TEXT });
+        setNotice({ kind: "danger", text: networkFailureText(lang) });
         submitRef.current?.focus();
         return;
       }
       if (err instanceof ApiError && err.status >= 500) {
-        setNotice({ kind: "danger", text: "系统暂时无法登录，请稍后再试。" });
+        setNotice({ kind: "danger", text: t("系统暂时无法登录，请稍后再试。", EN_TEXTS.systemLogin) });
         return;
       }
       const text = isThrottled(err)
-        ? throttledText(err.retryAfterSeconds)
+        ? throttledText(err.retryAfterSeconds, lang)
         : err instanceof ApiError && err.status === 403 && err.code === ACCOUNT_DISABLED_CODE
-          ? err.message !== "" ? err.message : ACCOUNT_DISABLED_FALLBACK_TEXT
+          ? lang === "en" ? EN_TEXTS.disabled : err.message !== "" ? err.message : ACCOUNT_DISABLED_FALLBACK_TEXT
           : err instanceof ApiError && err.status === 403 && err.code === IP_NOT_ALLOWED_CODE
-            ? IP_NOT_ALLOWED_TEXT
-            : EMAIL_CODE_REJECTED_TEXT;
+            ? t(IP_NOT_ALLOWED_TEXT, EN_TEXTS.ipNotAllowed)
+            : t(EMAIL_CODE_REJECTED_TEXT, EN_TEXTS.codeRejected);
       setNotice({ kind: "danger", text });
       setCode("");
       setAttempted(false);
@@ -339,23 +373,23 @@ export function LoginPage({ portal }: { portal: Portal }) {
           if (submitting) event.preventDefault();
         }}
       >
-        {config.switchTo.label}
+        {t(config.switchTo.label, "Platform administrators sign in here")}
       </Link>
     </p>
   );
 
   return (
-    <AuthLayout>
-      <h1 className="auth-card__title">{config.name}</h1>
+    <AuthLayout langSwitcher={portal === "tenant"}>
+      <h1 className="auth-card__title">{portalName}</h1>
       {existing === "checking" ? (
-        <Skeleton lines={["control", "control", "control"]} label="正在确认登录状态" />
+        <Skeleton lines={["control", "control", "control"]} label={t("正在确认登录状态", "Checking your session")} />
       ) : mode === "email-code" ? (
         <form className="form" noValidate onSubmit={(event) => void onSubmitCode(event)}>
           <AlertSlot notice={notice} />
           {codeSentTo === null ? (
             <TextField
               ref={emailRef}
-              label="邮箱"
+              label={t("邮箱", "Email")}
               size="lg"
               type="email"
               name="email"
@@ -374,7 +408,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
               <p className="auth-card__sent-to">{codeSentTo}</p>
               <TextField
                 ref={codeRef}
-                label="验证码"
+                label={t("验证码", "Code")}
                 size="lg"
                 type="text"
                 name="code"
@@ -384,29 +418,29 @@ export function LoginPage({ portal }: { portal: Portal }) {
                 readOnly={submitting}
                 value={code}
                 onChange={(event) => setCode(normalizeEmailCodeInput(event.target.value))}
-                errors={attempted && validateEmailCode(code) !== null ? [validateEmailCode(code) as string] : []}
+                errors={attempted && validateEmailCode(code, lang) !== null ? [validateEmailCode(code, lang) as string] : []}
               />
             </>
           )}
           <div className="form__actions">
             {codeSentTo === null ? (
-              <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={sending} loadingText="正在发送…">
-                发送验证码
+              <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={sending} loadingText={t("正在发送…", "Sending…")}>
+                {t("发送验证码", "Send code")}
               </Button>
             ) : (
-              <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={submitting} loadingText="正在登录…">
-                登录
+              <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={submitting} loadingText={t("正在登录…", "Signing in…")}>
+                {t("登录", "Sign in")}
               </Button>
             )}
           </div>
           <div className="auth-card__alternatives">
             {codeSentTo !== null && (
               <>
-                <Button type="button" variant="secondary" disabled={resend.seconds > 0 || submitting} loading={sending} loadingText="正在发送…" onClick={() => void sendCode()}>
-                  {resend.seconds > 0 ? `重新发送（${resend.seconds} 秒）` : "重新发送"}
+                <Button type="button" variant="secondary" disabled={resend.seconds > 0 || submitting} loading={sending} loadingText={t("正在发送…", "Sending…")} onClick={() => void sendCode()}>
+                  {resend.seconds > 0 ? t(`重新发送（${resend.seconds} 秒）`, `Resend (${resend.seconds}s)`) : t("重新发送", "Resend")}
                 </Button>
                 <Button type="button" variant="secondary" disabled={submitting} onClick={backToEmail}>
-                  换一个邮箱
+                  {t("换一个邮箱", "Use a different email")}
                 </Button>
               </>
             )}
@@ -420,7 +454,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
                   setChosen("password");
                 }}
               >
-                改用密码
+                {t("改用密码", "Use password instead")}
               </Button>
             )}
           </div>
@@ -431,7 +465,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
           <AlertSlot notice={notice} />
           <TextField
             ref={emailRef}
-            label="邮箱"
+            label={t("邮箱", "Email")}
             size="lg"
             type="email"
             name="email"
@@ -447,7 +481,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
           />
           <PasswordField
             ref={passwordRef}
-            label="密码"
+            label={t("密码", "Password")}
             size="lg"
             name="password"
             autoComplete="current-password"
@@ -458,8 +492,8 @@ export function LoginPage({ portal }: { portal: Portal }) {
             errors={passwordError ? [passwordError] : []}
           />
           <div className="form__actions">
-            <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={submitting} loadingText="正在登录…">
-              登录
+            <Button ref={submitRef} type="submit" variant="primary" size="lg" block loading={submitting} loadingText={t("正在登录…", "Signing in…")}>
+              {t("登录", "Sign in")}
             </Button>
           </div>
           {methods.email_code && (
@@ -475,7 +509,7 @@ export function LoginPage({ portal }: { portal: Portal }) {
                   setChosen("email-code");
                 }}
               >
-                改用邮箱验证码
+                {t("改用邮箱验证码", "Use email code instead")}
               </Button>
             </div>
           )}

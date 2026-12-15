@@ -4,6 +4,7 @@
  */
 import { type InputHTMLAttributes, type ReactNode, type Ref, useEffect, useId, useState } from "react";
 import { Icon } from "./Icon.tsx";
+import { useZhEn } from "../lib/console-lang-context.tsx";
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "id"> {
   label: string;
@@ -61,14 +62,18 @@ export interface PasswordFieldProps extends Omit<TextFieldProps, "type" | "suffi
   ref?: Ref<HTMLInputElement>;
   /** 显示 / 隐藏按钮上说的是什么（默认「密码」；填密钥的框写「密钥」） */
   noun?: string;
+  /** 英文的说法（供应商后台选 English 时，M13-02）；默认 password */
+  nounEn?: string;
 }
 
 /**
  * 密码框：右端有「显示密码 / 隐藏密码」按钮，点击后焦点留在密码框。
  * 所在表单每次提交（不管前端校验过没过）都自动切回隐藏。
  */
-export function PasswordField({ ref, noun = "密码", ...rest }: PasswordFieldProps) {
+export function PasswordField({ ref, noun = "密码", nounEn = "password", ...rest }: PasswordFieldProps) {
+  const t = useZhEn();
   const [revealed, setRevealed] = useState(false);
+  const toggleLabel = revealed ? t(`隐藏${noun}`, `Hide ${nounEn}`) : t(`显示${noun}`, `Show ${nounEn}`);
   const [input, setInput] = useState<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -94,7 +99,7 @@ export function PasswordField({ ref, noun = "密码", ...rest }: PasswordFieldPr
         <button
           type="button"
           className="input-suffix-button"
-          aria-label={revealed ? `隐藏${noun}` : `显示${noun}`}
+          aria-label={toggleLabel}
           aria-pressed={revealed}
           onClick={() => {
             setRevealed((current) => !current);
@@ -103,7 +108,7 @@ export function PasswordField({ ref, noun = "密码", ...rest }: PasswordFieldPr
         >
           <Icon name={revealed ? "eye-off" : "eye"} />
           <span className="tooltip tooltip--end" aria-hidden="true">
-            {revealed ? `隐藏${noun}` : `显示${noun}`}
+            {toggleLabel}
           </span>
         </button>
       }

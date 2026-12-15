@@ -21,15 +21,20 @@ import { mfaCopy } from "../lib/mfa-texts.ts";
 import { failureText, weakPasswordMessages } from "../lib/failure.ts";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
 import { usePressGuard } from "../lib/use-press-guard.ts";
-import { PASSWORD_RULES_HINT, validateNewPassword, validatePasswordConfirmation } from "../lib/validation.ts";
+import { passwordRulesHint, validateNewPassword, validatePasswordConfirmation } from "../lib/validation.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
+import { tenantConsoleCopy } from "../lib/tenant-console-texts.ts";
 
 export function ChangePasswordPage() {
   const { portal, token, account, reloadAccount, mustChangePassword, passwordChanged, handleAuthFailure } = usePortalSession();
   const navigate = useNavigate();
+  const lang = useConsoleLang();
+  const t = (zh: string, en: string): string => zhEn(lang, zh, en);
   /** 「当前密码」这一项在两种情形下的叫法 */
-  const currentName = mustChangePassword ? "临时密码" : "当前密码";
-  const pageTitle = mustChangePassword ? "设置新密码" : "修改密码";
-  useDocumentTitle(`${pageTitle} · NOZOMI ${portal.name}`);
+  const currentName = mustChangePassword ? t("临时密码", "Temporary password") : t("当前密码", "Current password");
+  const pageTitle = mustChangePassword ? t("设置新密码", "Set a new password") : t("修改密码", "Change password");
+  useDocumentTitle(`${pageTitle} · NOZOMI ${portal.key === "tenant" ? tenantConsoleCopy("portalName", lang) : portal.name}`);
   const toast = useToast();
   const email = account.status === "ready" ? account.account.email : "";
 
@@ -53,9 +58,9 @@ export function ChangePasswordPage() {
   const nextRef = useRef<HTMLInputElement>(null);
   const confirmationRef = useRef<HTMLInputElement>(null);
 
-  const currentError = currentRejected ?? (currentChecked && current === "" ? `请输入${currentName}` : null);
-  const nextErrors = nextRejected.length > 0 ? nextRejected : nextChecked ? validateNewPassword(next, email) : [];
-  const confirmationError = confirmationChecked ? validatePasswordConfirmation(next, confirmation) : null;
+  const currentError = currentRejected ?? (currentChecked && current === "" ? t(`请输入${currentName}`, `Enter your ${currentName.toLowerCase()}`) : null);
+  const nextErrors = nextRejected.length > 0 ? nextRejected : nextChecked ? validateNewPassword(next, email, lang) : [];
+  const confirmationError = confirmationChecked ? validatePasswordConfirmation(next, confirmation, lang) : null;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -69,15 +74,15 @@ export function ChangePasswordPage() {
       currentRef.current?.focus();
       return;
     }
-    if (validateNewPassword(next, email).length > 0) {
+    if (validateNewPassword(next, email, lang).length > 0) {
       nextRef.current?.focus();
       return;
     }
-    if (validatePasswordConfirmation(next, confirmation) !== null) {
+    if (validatePasswordConfirmation(next, confirmation, lang) !== null) {
       confirmationRef.current?.focus();
       return;
     }
-    const codeIssue = needsCode ? codeProblem(code) : null;
+    const codeIssue = needsCode ? codeProblem(code, lang) : null;
     setCodeErrors(codeIssue === null ? [] : [codeIssue]);
     if (codeIssue !== null) return;
     setNotice(null);
@@ -87,7 +92,7 @@ export function ChangePasswordPage() {
       setCode("");
       if (mustChangePassword) {
         passwordChanged();
-        toast("新密码已生效，临时密码已作废。");
+        toast(t("新密码已生效，临时密码已作废。", "Your new password is active. The temporary password no longer works."));
         void navigate(portal.paths.home, { replace: true });
         return;
       }
@@ -97,26 +102,26 @@ export function ChangePasswordPage() {
       setCurrentChecked(false);
       setNextChecked(false);
       setConfirmationChecked(false);
-      setNotice({ kind: "success", text: "密码已修改。这个账号在其他设备上的登录已全部退出。" });
+      setNotice({ kind: "success", text: t("密码已修改。这个账号在其他设备上的登录已全部退出。", "Password changed. This account has been signed out on all other devices.") });
     } catch (err) {
       if (handleAuthFailure(err)) return;
       if (err instanceof ApiError && (err.code === "MFA_CODE_INVALID" || err.code === "MFA_CODE_REUSED" || err.code === "MFA_CODE_REQUIRED")) {
-        setCodeErrors([mfaFailureText(err)]);
+        setCodeErrors([mfaFailureText(err, lang)]);
         setCode("");
         if (err.code === "MFA_CODE_REQUIRED") reloadAccount();
       } else if (err instanceof ApiError && err.code === "CURRENT_PASSWORD_INCORRECT") {
-        setCurrentRejected(`${currentName}不正确，请重新输入`);
+        setCurrentRejected(t(`${currentName}不正确，请重新输入`, `The ${currentName.toLowerCase()} is incorrect. Please try again.`));
         currentRef.current?.focus();
         currentRef.current?.select();
       } else if (err instanceof ApiError && err.code === "PASSWORD_UNCHANGED") {
-        setNextRejected([`新密码不能和${currentName}相同`]);
+        setNextRejected([t(`新密码不能和${currentName}相同`, `The new password must be different from the ${currentName.toLowerCase()}.`)]);
         nextRef.current?.focus();
       } else if (err instanceof ApiError && err.code === "WEAK_PASSWORD") {
-        const messages = weakPasswordMessages(err);
-        setNextRejected(messages.length > 0 ? messages : ["密码不符合要求，请换一个再试。"]);
+        const messages = weakPasswordMessages(err, lang);
+        setNextRejected(messages.length > 0 ? messages : [t("密码不符合要求，请换一个再试。", "This password does not meet the requirements. Try another one.")]);
         nextRef.current?.focus();
       } else {
-        setNotice({ kind: "danger", text: failureText(err, "修改密码") });
+        setNotice({ kind: "danger", text: failureText(err, "修改密码", lang) });
       }
     } finally {
       setSubmitting(false);
@@ -128,17 +133,17 @@ export function ChangePasswordPage() {
       <Page title={pageTitle} width={mustChangePassword ? "centered" : "form"}>
         {mustChangePassword && (
           <div role="alert">
-            <Alert kind="warning">你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。</Alert>
+            <Alert kind="warning">{t("你正在使用临时密码，请先设置新密码。设置完成前不能使用其他功能。", "You are using a temporary password. Set a new password first; other features are unavailable until you do.")}</Alert>
           </div>
         )}
         {account.status === "error" && (
           <section className="card">
             <StateBlock
-              title="加载失败"
-              description="请检查网络后重试。"
+              title={t("加载失败", "Could not load")}
+              description={t("请检查网络后重试。", "Check your network and try again.")}
               action={
                 <Button variant="secondary" onClick={reloadAccount}>
-                  重试
+                  {t("重试", "Try again")}
                 </Button>
               }
             />
@@ -152,7 +157,7 @@ export function ChangePasswordPage() {
             label={currentName}
             {...(mustChangePassword
               ? {
-                  hint: "就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。",
+                  hint: t("就是别人交给你的那串临时密码，区分大小写，中间的连字符也要输入。", "The temporary password you were given. It is case-sensitive; include the hyphens."),
                   onPaste: (event: ClipboardEvent<HTMLInputElement>) => {
                     // 从聊天软件里复制来的临时密码常带着首尾的空格或换行
                     event.preventDefault();
@@ -177,7 +182,7 @@ export function ChangePasswordPage() {
           />
           <PasswordField
             ref={nextRef}
-            label="新密码"
+            label={t("新密码", "New password")}
             name="new-password"
             autoComplete="new-password"
             required
@@ -191,11 +196,11 @@ export function ChangePasswordPage() {
             if (!guard.isPressing()) setNextChecked(true);
           }}
             errors={nextErrors}
-            hint={PASSWORD_RULES_HINT}
+            hint={passwordRulesHint(lang)}
           />
           <PasswordField
             ref={confirmationRef}
-            label="再输入一次新密码"
+            label={t("再输入一次新密码", "Confirm new password")}
             name="confirm-password"
             autoComplete="new-password"
             required
@@ -207,10 +212,10 @@ export function ChangePasswordPage() {
           }}
             errors={confirmationError ? [confirmationError] : []}
           />
-          {needsCode && <CodeField label={mfaCopy("stepUpLabel")} value={code} onChange={setCode} errors={codeErrors} disabled={submitting} hint={mfaCopy("passwordStepUpHint")} />}
+          {needsCode && <CodeField label={mfaCopy("stepUpLabel", {}, lang)} value={code} onChange={setCode} errors={codeErrors} disabled={submitting} hint={mfaCopy("passwordStepUpHint", {}, lang)} />}
           <div className="form__actions form__actions--end">
-            <Button type="submit" variant="primary" onPointerDown={guard.onPointerDown} loading={submitting} loadingText="保存中…">
-              保存新密码
+            <Button type="submit" variant="primary" onPointerDown={guard.onPointerDown} loading={submitting} loadingText={t("保存中…", "Saving…")}>
+              {t("保存新密码", "Save new password")}
             </Button>
           </div>
         </form>

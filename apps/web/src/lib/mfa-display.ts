@@ -2,25 +2,27 @@
  * 两步验证的文案（ADR 0030）：出错时说人话、告诉下一步怎么办。
  */
 import { ApiError, NetworkError } from "../api/client.ts";
-import { NETWORK_FAILURE_TEXT, isThrottled, throttledText } from "./failure.ts";
+import { apiErrorEnglish, isThrottled, networkFailureText, throttledText } from "./failure.ts";
+import { type ConsoleLang, zhEn } from "./console-lang.ts";
 
 /** 动态码输入框：只留数字，最多 6 位（粘贴「123 456」也行）。 */
 export function cleanCodeInput(value: string): string {
   return value.replace(/\D/g, "").slice(0, 6);
 }
 
-export function codeProblem(code: string): string | null {
-  return /^\d{6}$/.test(code) ? null : "请输入验证器上显示的 6 位数字";
+export function codeProblem(code: string, lang: ConsoleLang = "zh"): string | null {
+  return /^\d{6}$/.test(code) ? null : zhEn(lang, "请输入验证器上显示的 6 位数字", "Enter the 6 digits shown in your authenticator");
 }
 
-export function recoveryCodeProblem(code: string): string | null {
-  return code.replace(/[\s-]/g, "").length === 16 ? null : "恢复码是 16 个字母和数字（可以不带连字符）";
+export function recoveryCodeProblem(code: string, lang: ConsoleLang = "zh"): string | null {
+  return code.replace(/[\s-]/g, "").length === 16 ? null : zhEn(lang, "恢复码是 16 个字母和数字（可以不带连字符）", "A recovery code is 16 letters and numbers (hyphens are optional)");
 }
 
 /** 两步验证的接口出错时显示什么。 */
-export function mfaFailureText(err: unknown): string {
-  if (err instanceof NetworkError) return NETWORK_FAILURE_TEXT;
-  if (isThrottled(err)) return throttledText(err.retryAfterSeconds);
+export function mfaFailureText(err: unknown, lang: ConsoleLang = "zh"): string {
+  if (err instanceof NetworkError) return networkFailureText(lang);
+  if (isThrottled(err)) return throttledText(err.retryAfterSeconds, lang);
+  if (err instanceof ApiError && lang === "en") return MFA_ERRORS_EN[err.code] ?? (err.status < 500 ? apiErrorEnglish(err) : "We cannot complete two-step verification right now. Please try again later.");
   if (err instanceof ApiError) {
     switch (err.code) {
       case "MFA_CODE_INVALID":
@@ -42,8 +44,31 @@ export function mfaFailureText(err: unknown): string {
   return "系统暂时无法完成两步验证，请稍后再试。";
 }
 
+/** 两步验证出错的英文（M13-02） */
+const MFA_ERRORS_EN: Readonly<Record<string, string>> = {
+  MFA_CODE_INVALID: "The code or recovery code is incorrect. Check the number now shown in your authenticator and try again; a wrong phone clock can also cause this.",
+  MFA_CODE_REUSED: "This code was just used. Wait for the next one in your authenticator (up to 30 seconds) and enter it.",
+  MFA_ENROLLMENT_NOT_STARTED: "This QR code has expired (15 minutes). Generate a new one and scan it again.",
+  MFA_ENCRYPTION_NOT_CONFIGURED: "Two-step verification is not set up on the platform yet. Please contact support.",
+  MFA_SECRET_UNAVAILABLE: "We cannot read your two-step verification key. Ask the platform to reset your two-step verification, then set it up again.",
+  MFA_CODE_REQUIRED: "Enter the code now shown in your authenticator (or a recovery code) to confirm it is you.",
+};
+
 /** 恢复码存成文件时的内容。 */
-export function recoveryCodesText(email: string, codes: readonly string[], issuedAt: Date, title?: string): string {
+export function recoveryCodesText(email: string, codes: readonly string[], issuedAt: Date, title?: string, lang: ConsoleLang = "zh"): string {
+  if (lang === "en") {
+    return [
+      title ?? "NOZOMI · Two-step verification recovery codes",
+      `Account: ${email}`,
+      `Generated: ${issuedAt.toISOString()}`,
+      "",
+      "If you lose your phone or cannot open the authenticator, you can sign in with one of these instead of a code. Each works only once.",
+      "Keep them where only you can open them (a password manager, or printed and locked away). Do not send them to anyone.",
+      "",
+      ...codes,
+      "",
+    ].join("\n");
+  }
   return [
     title ?? `NOZOMI 运营后台 · 两步验证恢复码`,
     `账号：${email}`,

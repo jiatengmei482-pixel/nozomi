@@ -22,7 +22,9 @@ import { failureText, weakPasswordMessages } from "../lib/failure.ts";
 import { PORTALS, type Portal } from "../lib/portal.ts";
 import { useDocumentTitle } from "../lib/use-document-title.ts";
 import { usePressGuard } from "../lib/use-press-guard.ts";
-import { PASSWORD_RULES_HINT, validateNewPassword, validatePasswordConfirmation } from "../lib/validation.ts";
+import { passwordRulesHint, validateNewPassword, validatePasswordConfirmation } from "../lib/validation.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 
 export type SetPasswordKind = "invite" | "reset";
 
@@ -47,6 +49,24 @@ const COPY = {
   },
 } as const;
 
+/** 英文（供应商后台选 English 时，M13-02） */
+const COPY_EN = {
+  invite: {
+    title: "Set your password",
+    intro: "Set a sign-in password for your account. Then sign in with the email address that received the invitation.",
+    submit: "Set password and continue",
+    invalidTitle: "This invitation link is no longer valid",
+    invalidDescription: "The link may have expired or already been used. Ask the administrator who invited you to send a new one.",
+  },
+  reset: {
+    title: "Reset your password",
+    intro: "Set a new password for your account. After that, the account is signed out on all devices.",
+    submit: "Set new password and continue",
+    invalidTitle: "This reset link is no longer valid",
+    invalidDescription: "The link may have expired or already been used. Ask your administrator to send a new one.",
+  },
+} as const;
+
 /** 后端接受的令牌长度上限；超过的一定不是我们发出的令牌。 */
 const TOKEN_MAX_LENGTH = 200;
 
@@ -60,7 +80,10 @@ type LinkCheck = "checking" | "valid" | "invalid" | "failed";
 
 export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPasswordKind }) {
   const config = PORTALS[portal];
-  const copy = COPY[kind];
+  const lang = useConsoleLang();
+  const t = (zh: string, en: string): string => zhEn(lang, zh, en);
+  const copy = lang === "en" ? { ...COPY[kind], ...COPY_EN[kind] } : COPY[kind];
+  const layout = portal === "tenant";
   useDocumentTitle(`${copy.title} · NOZOMI`);
   const navigate = useNavigate();
   const token = tokenFromHash(useLocation().hash);
@@ -100,14 +123,14 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
 
   if (token === null || rejected || check === "invalid") {
     return (
-      <AuthLayout>
+      <AuthLayout langSwitcher={layout}>
         <StateBlock
           headingLevel="h1"
           title={copy.invalidTitle}
           description={copy.invalidDescription}
           action={
             <LinkButton to={config.paths.login} variant="secondary" size="lg">
-              去登录
+              {t("去登录", "Go to sign in")}
             </LinkButton>
           }
         />
@@ -117,22 +140,22 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
 
   if (check === "checking") {
     return (
-      <AuthLayout>
-        <Skeleton lines={["medium", "control", "control"]} label="正在核对链接" />
+      <AuthLayout langSwitcher={layout}>
+        <Skeleton lines={["medium", "control", "control"]} label={t("正在核对链接", "Checking the link")} />
       </AuthLayout>
     );
   }
 
   if (check === "failed") {
     return (
-      <AuthLayout>
+      <AuthLayout langSwitcher={layout}>
         <StateBlock
           headingLevel="h1"
-          title="加载失败"
-          description="请检查网络后重试。"
+          title={t("加载失败", "Could not load")}
+          description={t("请检查网络后重试。", "Check your network and try again.")}
           action={
             <Button variant="secondary" size="lg" onClick={() => setCheckAttempt((attempt) => attempt + 1)}>
-              重试
+              {t("重试", "Try again")}
             </Button>
           }
         />
@@ -140,8 +163,8 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
     );
   }
 
-  const passwordErrors = serverIssues.length > 0 ? serverIssues : passwordChecked ? validateNewPassword(password, "") : [];
-  const confirmationError = confirmationChecked ? validatePasswordConfirmation(password, confirmation) : null;
+  const passwordErrors = serverIssues.length > 0 ? serverIssues : passwordChecked ? validateNewPassword(password, "", lang) : [];
+  const confirmationError = confirmationChecked ? validatePasswordConfirmation(password, confirmation, lang) : null;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -149,11 +172,11 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
     setPasswordChecked(true);
     setConfirmationChecked(true);
     setServerIssues([]);
-    if (validateNewPassword(password, "").length > 0) {
+    if (validateNewPassword(password, "", lang).length > 0) {
       passwordRef.current?.focus();
       return;
     }
-    if (validatePasswordConfirmation(password, confirmation) !== null) {
+    if (validatePasswordConfirmation(password, confirmation, lang) !== null) {
       confirmationRef.current?.focus();
       return;
     }
@@ -170,24 +193,24 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
       if (err instanceof ApiError && err.code === copy.invalidCode) {
         setRejected(true);
       } else if (err instanceof ApiError && err.code === "WEAK_PASSWORD") {
-        const messages = weakPasswordMessages(err);
-        setServerIssues(messages.length > 0 ? messages : ["密码不符合要求，请换一个再试。"]);
+        const messages = weakPasswordMessages(err, lang);
+        setServerIssues(messages.length > 0 ? messages : [t("密码不符合要求，请换一个再试。", "This password does not meet the requirements. Try another one.")]);
         passwordRef.current?.focus();
       } else {
-        setNotice({ kind: "danger", text: failureText(err, "设置密码") });
+        setNotice({ kind: "danger", text: failureText(err, "设置密码", lang) });
       }
     }
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout langSwitcher={layout}>
       <h1 className="auth-card__title">{copy.title}</h1>
       <form className="form" noValidate onSubmit={(event) => void onSubmit(event)}>
         <p className="auth-card__intro">{copy.intro}</p>
         <AlertSlot notice={notice} />
         <PasswordField
           ref={passwordRef}
-          label="新密码"
+          label={t("新密码", "New password")}
           size="lg"
           name="new-password"
           autoComplete="new-password"
@@ -202,11 +225,11 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
             if (!guard.isPressing()) setPasswordChecked(true);
           }}
           errors={passwordErrors}
-          hint={PASSWORD_RULES_HINT}
+          hint={passwordRulesHint(lang)}
         />
         <PasswordField
           ref={confirmationRef}
-          label="再输入一次"
+          label={t("再输入一次", "Confirm new password")}
           size="lg"
           name="confirm-password"
           autoComplete="new-password"
@@ -220,7 +243,7 @@ export function SetPasswordPage({ portal, kind }: { portal: Portal; kind: SetPas
           errors={confirmationError ? [confirmationError] : []}
         />
         <div className="form__actions">
-          <Button type="submit" variant="primary" onPointerDown={guard.onPointerDown} size="lg" block loading={submitting} loadingText="正在设置…">
+          <Button type="submit" variant="primary" onPointerDown={guard.onPointerDown} size="lg" block loading={submitting} loadingText={t("正在设置…", "Saving…")}>
             {copy.submit}
           </Button>
         </div>

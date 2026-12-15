@@ -7,6 +7,8 @@
  */
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { Icon } from "./Icon.tsx";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 
 export interface DialogProps {
   open: boolean;
@@ -26,6 +28,7 @@ export interface DialogProps {
 }
 
 export function Dialog({ open, title, subtitle, size = "confirm", busy = false, dismissOnBackdrop = true, sealed = false, describedBy, onClose, children, footer }: DialogProps) {
+  const lang = useConsoleLang();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -79,7 +82,7 @@ export function Dialog({ open, title, subtitle, size = "confirm", busy = false, 
             {subtitle && <p className="dialog__subtitle">{subtitle}</p>}
           </div>
           {!sealed && (
-            <button type="button" className="icon-button" aria-label="关闭" disabled={busy} onClick={onClose}>
+            <button type="button" className="icon-button" aria-label={zhEn(lang, "关闭", "Close")} disabled={busy} onClick={onClose}>
               <Icon name="x" />
             </button>
           )}
