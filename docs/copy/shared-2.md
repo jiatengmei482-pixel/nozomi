@@ -545,13 +545,13 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `price-calendar.649d483e` | 写死 | {…} 年 {…} 月 | 标题 | [price-calendar.ts:50](../../apps/web/src/lib/price-calendar.ts#L50) |
-| `price-calendar.7d634b5c` | 写死 | {…} 月 {…} 日{…} | 文字 | [price-calendar.ts:59](../../apps/web/src/lib/price-calendar.ts#L59) |
-| `price-calendar.ba163597` | 写死 | 止 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.e025cc45` | 写死 | 起 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.7f5b8270` | 写死 | 调完和基础价一样 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.afce6369` | 写死 | 上调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.ff615c66` | 写死 | 下调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
+| `price-calendar.649d483e` | 写死 | {…} 年 {…} 月 | 标题 | [price-calendar.ts:52](../../apps/web/src/lib/price-calendar.ts#L52) |
+| `price-calendar.7d634b5c` | 写死 | {…} 月 {…} 日{…} | 文字 | [price-calendar.ts:62](../../apps/web/src/lib/price-calendar.ts#L62) |
+| `price-calendar.ba163597` | 写死 | 止 | 文字 | [price-calendar.ts:76](../../apps/web/src/lib/price-calendar.ts#L76) |
+| `price-calendar.e025cc45` | 写死 | 起 | 文字 | [price-calendar.ts:76](../../apps/web/src/lib/price-calendar.ts#L76) |
+| `price-calendar.7f5b8270` | 写死 | 调完和基础价一样 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
+| `price-calendar.afce6369` | 写死 | 上调 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
+| `price-calendar.ff615c66` | 写死 | 下调 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
 
 ## 「价格规则」页签的表格模型（price-form.ts）
 

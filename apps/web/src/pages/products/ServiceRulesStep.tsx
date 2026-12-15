@@ -37,6 +37,7 @@ const NIGHT_UNITS_EN: typeof NIGHT_UNITS = [
   { value: "per_hour", label: "Per hour", hint: "Charged for the hours the service overlaps the night window. Usual for charters." },
 ];
 const UNIT_SUFFIX_EN: Readonly<Record<AddonOption["charge_unit"], string>> = { per_order: "", per_item: " / item", per_person: " / person", per_duration: " / hour" };
+const INTRO_EN = { times: "Times on this page are in ", amounts: ". Amounts are settlement prices in ", end: "." };
 const CHARTER_SUPPLIER_PRICE_NOTE_EN = "Charter prices must include highway tolls and parking: the customer pays one all-inclusive price, and tolls or parking can’t be charged after service. Time and distance beyond the package are still charged by the product rules.";
 const UNIT_SUFFIX: Readonly<Record<AddonOption["charge_unit"], string>> = { per_order: "", per_item: " / 个", per_person: " / 人", per_duration: " / 小时" };
 
@@ -306,8 +307,8 @@ export function ServiceRulesStep({ frame, product }: { frame: ProductFrame; prod
           <span>
             {lang === "en" ? (
               <>
-                {"Times on this page are in "}<strong>{`${product.city ? displayName(product.city.name, "en").text : ""} local time`}</strong>
-                {product.city ? ` (${timeZoneLabel(product.city.timezone)})` : ""}{". Amounts are settlement prices in "}<strong>{currency}</strong>{"."}
+                {INTRO_EN.times}<strong>{`${product.city ? displayName(product.city.name, "en").text : ""} local time`}</strong>
+                {product.city ? ` (${timeZoneLabel(product.city.timezone)})` : ""}{INTRO_EN.amounts}<strong>{currency}</strong>{INTRO_EN.end}
               </>
             ) : (
               <>

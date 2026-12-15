@@ -18,6 +18,7 @@ import { OrderListPage } from "./orders/OrderPages.tsx";
 import { DriverListPage, VehicleListPage } from "./fleet/FleetPages.tsx";
 import { WebhookSettingsPage } from "./webhooks/WebhookPages.tsx";
 import { AreaListPage } from "./areas/AreaListPage.tsx";
+import { ProductListPage } from "./products/ProductListPage.tsx";
 import { LoginPage } from "./LoginPage.tsx";
 import { SetPasswordPage } from "./SetPasswordPage.tsx";
 
@@ -248,5 +249,23 @@ test("选了 English：区域列表（还没有区域时）一个汉字都没有
   renderAt("/", tenantShell(<AreaListPage />));
   await waitFor(() => assert.ok(h1Texts().includes("Areas"), h1Texts().join(" / ")));
   assert.ok(await screen.findByText("No areas yet"));
+  assert.doesNotMatch(visibleAndSpokenText(), HAN);
+});
+
+test("选了 English：商品列表（还没有区域时）一个汉字都没有（M13-10）", async () => {
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  signIn("tenant");
+  stubApiWith(({ method, url }) => {
+    if (method === "GET" && url.pathname === "/tenant/v1/auth/me") {
+      return json(200, { user: { id: "u1", email: "admin@supplier.example", name: "Taro Admin", role: "admin", status: "active", ...stamps }, tenant: { id: "t1", name: "Acme Cars", status: "active", ...stamps }, permissions: [] });
+    }
+    if (method === "GET" && (url.pathname.endsWith("/master/cities") || url.pathname.endsWith("/brands"))) return json(200, []);
+    if (method === "GET" && url.pathname.endsWith("/dashboard/summary")) return json(200, { areas: { active: 0, disabled: 0 } });
+    if (method === "GET") return json(200, { items: [], next_cursor: null, total: 0 });
+    return apiError(500, "INTERNAL", "服务器出错");
+  });
+  renderAt("/", tenantShell(<ProductListPage />));
+  await waitFor(() => assert.ok(h1Texts().includes("Products"), h1Texts().join(" / ")));
+  assert.ok(await screen.findByText("Create an area before products"));
   assert.doesNotMatch(visibleAndSpokenText(), HAN);
 });

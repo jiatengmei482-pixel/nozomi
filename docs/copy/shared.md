@@ -449,58 +449,58 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `adjust-form.2f16ee82` | 写死 | 周三 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.35c65991` | 写死 | 周一 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.4e0e49ea` | 写死 | 周五 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.c70ef2a7` | 写死 | 周二 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.d79d216c` | 写死 | 周四 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.e622d1ba` | 写死 | 周六 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.ed5d7178` | 写死 | 周日 | 文字 | [adjust-form.ts:48](../../apps/web/src/lib/adjust-form.ts#L48) |
-| `adjust-form.7cc312f2` | 写死 | 请填写名称 | 文字 | [adjust-form.ts:112](../../apps/web/src/lib/adjust-form.ts#L112) |
-| `adjust-form.2325c0c5` | 写死 | 名称最多 {maxAdjustNameLength} 个字 | 文字 | [adjust-form.ts:113](../../apps/web/src/lib/adjust-form.ts#L113) |
-| `adjust-form.00a8111d` | 写死 | 出行日期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [adjust-form.ts:118](../../apps/web/src/lib/adjust-form.ts#L118)、119 行 |
-| `adjust-form.c99ca889` | 写死 | 出行日期：结束日期不能早于开始日期 | 文字 | [adjust-form.ts:120](../../apps/web/src/lib/adjust-form.ts#L120) |
-| `adjust-form.64c8b64f` | 写死 | 周期：请至少选一天 | 文字 | [adjust-form.ts:122](../../apps/web/src/lib/adjust-form.ts#L122) |
-| `adjust-form.2b673e6b` | 写死 | 周期：请至少添加一个日期 | 文字 | [adjust-form.ts:123](../../apps/web/src/lib/adjust-form.ts#L123) |
-| `adjust-form.66dcb1e6` | 写死 | 周期：最多 {maxAdjustDates} 个日期 | 文字 | [adjust-form.ts:124](../../apps/web/src/lib/adjust-form.ts#L124) |
-| `adjust-form.94ea9797` | 写死 | 周期：请至少选一个国家的节假日 | 文字 | [adjust-form.ts:125](../../apps/web/src/lib/adjust-form.ts#L125) |
-| `adjust-form.ef7f4d07` | 写死 | 时段：请填时间，例如 22:00 | 文字 | [adjust-form.ts:131](../../apps/web/src/lib/adjust-form.ts#L131) |
-| `adjust-form.64525c22` | 写死 | 时段：请填时间，例如 06:00 | 文字 | [adjust-form.ts:132](../../apps/web/src/lib/adjust-form.ts#L132) |
-| `adjust-form.ec7e4659` | 写死 | 时段：开始和结束不能相同。全天都调请选「全天」 | 文字 | [adjust-form.ts:134](../../apps/web/src/lib/adjust-form.ts#L134) |
-| `adjust-form.4fd2648d` | 写死 | 区域：请至少选一个区域，或改成「全部区域」 | 文字 | [adjust-form.ts:138](../../apps/web/src/lib/adjust-form.ts#L138) |
-| `adjust-form.5f9f2622` | 写死 | 车型组：请至少选一个车型组，或改成「全部车型组」 | 文字 | [adjust-form.ts:139](../../apps/web/src/lib/adjust-form.ts#L139) |
-| `adjust-form.1dbea238` | 写死 | 套餐：请至少选一个套餐，或改成「全部套餐」 | 文字 | [adjust-form.ts:140](../../apps/web/src/lib/adjust-form.ts#L140) |
-| `adjust-form.f216cd6b` | 写死 | 第 {…} 步 | 名称 | [adjust-form.ts:145](../../apps/web/src/lib/adjust-form.ts#L145) |
-| `adjust-form.43035b03` | 写死 | {label}：请填大于 0 的数。不想调，请删掉这一步 | 文字 | [adjust-form.ts:146](../../apps/web/src/lib/adjust-form.ts#L146)、150、157 行 |
-| `adjust-form.4a600309` | 写死 | {label}：请填数字，最多两位小数 | 文字 | [adjust-form.ts:149](../../apps/web/src/lib/adjust-form.ts#L149) |
-| `adjust-form.a462ebee` | 写死 | {label}：上调最多 {…}% | 文字 | [adjust-form.ts:151](../../apps/web/src/lib/adjust-form.ts#L151) |
-| `adjust-form.e478b564` | 写死 | {label}：下调要小于 100% | 文字 | [adjust-form.ts:152](../../apps/web/src/lib/adjust-form.ts#L152) |
-| `adjust-form.b45e796a` | 写死 | 怎么调：至少要有一步 | 文字 | [adjust-form.ts:161](../../apps/web/src/lib/adjust-form.ts#L161) |
-| `adjust-form.313255ba` | 写死 | 这条规则不符合要求（{…}） | 文字 | [adjust-form.ts:178](../../apps/web/src/lib/adjust-form.ts#L178) |
-| `adjust-form.268f2fdd` | 写死 | 下调 | 文字 | [adjust-form.ts:193](../../apps/web/src/lib/adjust-form.ts#L193) |
-| `adjust-form.7708ed27` | 写死 | 上调 | 文字 | [adjust-form.ts:193](../../apps/web/src/lib/adjust-form.ts#L193) |
-| `adjust-form.44db6b5a` | 写死 | 再 | 文字 | [adjust-form.ts:199](../../apps/web/src/lib/adjust-form.ts#L199) |
-| `adjust-form.5dbc693f` | 写死 | {from} 至 {to} | 文字 | [adjust-form.ts:203](../../apps/web/src/lib/adjust-form.ts#L203) |
-| `adjust-form.1137832c` | 写死 | {from} 起 | 文字 | [adjust-form.ts:204](../../apps/web/src/lib/adjust-form.ts#L204) |
-| `adjust-form.177569ff` | 写死 | 到 {to} 为止 | 文字 | [adjust-form.ts:205](../../apps/web/src/lib/adjust-form.ts#L205) |
-| `adjust-form.1ef529f9` | 写死 | 不限日期 | 文字 | [adjust-form.ts:205](../../apps/web/src/lib/adjust-form.ts#L205) |
-| `adjust-form.381ab3c7` | 写死 | 每天 | 文字 | [adjust-form.ts:209](../../apps/web/src/lib/adjust-form.ts#L209) |
-| `adjust-form.6cfddd79` | 写死 | 每{…} | 文字 | [adjust-form.ts:210](../../apps/web/src/lib/adjust-form.ts#L210) |
-| `adjust-form.391ff66c` | 写死 | 指定的 {length} 天 | 文字 | [adjust-form.ts:211](../../apps/web/src/lib/adjust-form.ts#L211) |
-| `adjust-form.c4bc5583` | 写死 | 指定日期 {…} | 文字 | [adjust-form.ts:211](../../apps/web/src/lib/adjust-form.ts#L211) |
-| `adjust-form.e89d62c2` | 写死 | {…}的节假日 | 文字 | [adjust-form.ts:212](../../apps/web/src/lib/adjust-form.ts#L212) |
-| `adjust-form.5d3b2987` | 写死 | 全天 | 文字 | [adjust-form.ts:217](../../apps/web/src/lib/adjust-form.ts#L217) |
-| `adjust-form.78ea2a0f` | 写死 | {start}–次日 {end} | 文字 | [adjust-form.ts:220](../../apps/web/src/lib/adjust-form.ts#L220) |
-| `adjust-form.252f0294` | 写死 | ，其余 {…} 天同样 | 文字 | [adjust-form.ts:237](../../apps/web/src/lib/adjust-form.ts#L237) |
-| `adjust-form.92e6f988` | 写死 | 每个假日 | 文字 | [adjust-form.ts:239](../../apps/web/src/lib/adjust-form.ts#L239) |
-| `adjust-form.148b68c0` | 写死 | 已启用 | 文字 | [adjust-form.ts:264](../../apps/web/src/lib/adjust-form.ts#L264) |
-| `adjust-form.dca80f16` | 写死 | 已停用 | 文字 | [adjust-form.ts:264](../../apps/web/src/lib/adjust-form.ts#L264) |
-| `adjust-form.03318fc6` | 写死 | 适用范围里现在没有价格，这条规则暂时调不到任何东西。 | 提示 | [adjust-form.ts:273](../../apps/web/src/lib/adjust-form.ts#L273) |
-| `adjust-form.bb040ba9` | 写死 | 这段出行日期里，适用范围内没有生效的价格。 | 提示 | [adjust-form.ts:278](../../apps/web/src/lib/adjust-form.ts#L278) |
-| `adjust-form.80fbbd42` | 写死 | 出行日期里没有{…}，这条规则不会生效。 | 提示 | [adjust-form.ts:283](../../apps/web/src/lib/adjust-form.ts#L283) |
-| `adjust-form.86ac5947` | 写死 | {…}等 {length} 个 | 文字 | [adjust-form.ts:290](../../apps/web/src/lib/adjust-form.ts#L290) |
-| `adjust-form.d15194d4` | 写死 | {pickup}和{dropoff} | 文字 | [adjust-form.ts:295](../../apps/web/src/lib/adjust-form.ts#L295) |
-| `adjust-form.f132c623` | 写死 | 只{…} | 文字 | [adjust-form.ts:295](../../apps/web/src/lib/adjust-form.ts#L295) |
+| `adjust-form.2f16ee82` | 写死 | 周三 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.35c65991` | 写死 | 周一 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.4e0e49ea` | 写死 | 周五 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.c70ef2a7` | 写死 | 周二 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.d79d216c` | 写死 | 周四 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.e622d1ba` | 写死 | 周六 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.ed5d7178` | 写死 | 周日 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
+| `adjust-form.7cc312f2` | 写死 | 请填写名称 | 文字 | [adjust-form.ts:119](../../apps/web/src/lib/adjust-form.ts#L119) |
+| `adjust-form.2325c0c5` | 写死 | 名称最多 {maxAdjustNameLength} 个字 | 文字 | [adjust-form.ts:120](../../apps/web/src/lib/adjust-form.ts#L120) |
+| `adjust-form.00a8111d` | 写死 | 出行日期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [adjust-form.ts:125](../../apps/web/src/lib/adjust-form.ts#L125)、126 行 |
+| `adjust-form.c99ca889` | 写死 | 出行日期：结束日期不能早于开始日期 | 文字 | [adjust-form.ts:127](../../apps/web/src/lib/adjust-form.ts#L127) |
+| `adjust-form.64c8b64f` | 写死 | 周期：请至少选一天 | 文字 | [adjust-form.ts:129](../../apps/web/src/lib/adjust-form.ts#L129) |
+| `adjust-form.2b673e6b` | 写死 | 周期：请至少添加一个日期 | 文字 | [adjust-form.ts:130](../../apps/web/src/lib/adjust-form.ts#L130) |
+| `adjust-form.66dcb1e6` | 写死 | 周期：最多 {maxAdjustDates} 个日期 | 文字 | [adjust-form.ts:131](../../apps/web/src/lib/adjust-form.ts#L131) |
+| `adjust-form.94ea9797` | 写死 | 周期：请至少选一个国家的节假日 | 文字 | [adjust-form.ts:132](../../apps/web/src/lib/adjust-form.ts#L132) |
+| `adjust-form.ef7f4d07` | 写死 | 时段：请填时间，例如 22:00 | 文字 | [adjust-form.ts:138](../../apps/web/src/lib/adjust-form.ts#L138) |
+| `adjust-form.64525c22` | 写死 | 时段：请填时间，例如 06:00 | 文字 | [adjust-form.ts:139](../../apps/web/src/lib/adjust-form.ts#L139) |
+| `adjust-form.ec7e4659` | 写死 | 时段：开始和结束不能相同。全天都调请选「全天」 | 文字 | [adjust-form.ts:141](../../apps/web/src/lib/adjust-form.ts#L141) |
+| `adjust-form.4fd2648d` | 写死 | 区域：请至少选一个区域，或改成「全部区域」 | 文字 | [adjust-form.ts:145](../../apps/web/src/lib/adjust-form.ts#L145) |
+| `adjust-form.5f9f2622` | 写死 | 车型组：请至少选一个车型组，或改成「全部车型组」 | 文字 | [adjust-form.ts:146](../../apps/web/src/lib/adjust-form.ts#L146) |
+| `adjust-form.1dbea238` | 写死 | 套餐：请至少选一个套餐，或改成「全部套餐」 | 文字 | [adjust-form.ts:147](../../apps/web/src/lib/adjust-form.ts#L147) |
+| `adjust-form.f216cd6b` | 写死 | 第 {…} 步 | 名称 | [adjust-form.ts:152](../../apps/web/src/lib/adjust-form.ts#L152) |
+| `adjust-form.43035b03` | 写死 | {label}：请填大于 0 的数。不想调，请删掉这一步 | 文字 | [adjust-form.ts:153](../../apps/web/src/lib/adjust-form.ts#L153)、157、164 行 |
+| `adjust-form.4a600309` | 写死 | {label}：请填数字，最多两位小数 | 文字 | [adjust-form.ts:156](../../apps/web/src/lib/adjust-form.ts#L156) |
+| `adjust-form.a462ebee` | 写死 | {label}：上调最多 {…}% | 文字 | [adjust-form.ts:158](../../apps/web/src/lib/adjust-form.ts#L158) |
+| `adjust-form.e478b564` | 写死 | {label}：下调要小于 100% | 文字 | [adjust-form.ts:159](../../apps/web/src/lib/adjust-form.ts#L159) |
+| `adjust-form.b45e796a` | 写死 | 怎么调：至少要有一步 | 文字 | [adjust-form.ts:168](../../apps/web/src/lib/adjust-form.ts#L168) |
+| `adjust-form.313255ba` | 写死 | 这条规则不符合要求（{…}） | 文字 | [adjust-form.ts:185](../../apps/web/src/lib/adjust-form.ts#L185) |
+| `adjust-form.268f2fdd` | 写死 | 下调 | 文字 | [adjust-form.ts:200](../../apps/web/src/lib/adjust-form.ts#L200) |
+| `adjust-form.7708ed27` | 写死 | 上调 | 文字 | [adjust-form.ts:200](../../apps/web/src/lib/adjust-form.ts#L200) |
+| `adjust-form.44db6b5a` | 写死 | 再 | 文字 | [adjust-form.ts:206](../../apps/web/src/lib/adjust-form.ts#L206) |
+| `adjust-form.5dbc693f` | 写死 | {from} 至 {to} | 文字 | [adjust-form.ts:210](../../apps/web/src/lib/adjust-form.ts#L210) |
+| `adjust-form.1137832c` | 写死 | {from} 起 | 文字 | [adjust-form.ts:211](../../apps/web/src/lib/adjust-form.ts#L211) |
+| `adjust-form.177569ff` | 写死 | 到 {to} 为止 | 文字 | [adjust-form.ts:212](../../apps/web/src/lib/adjust-form.ts#L212) |
+| `adjust-form.1ef529f9` | 写死 | 不限日期 | 文字 | [adjust-form.ts:212](../../apps/web/src/lib/adjust-form.ts#L212) |
+| `adjust-form.381ab3c7` | 写死 | 每天 | 文字 | [adjust-form.ts:216](../../apps/web/src/lib/adjust-form.ts#L216) |
+| `adjust-form.6cfddd79` | 写死 | 每{…} | 文字 | [adjust-form.ts:217](../../apps/web/src/lib/adjust-form.ts#L217) |
+| `adjust-form.391ff66c` | 写死 | 指定的 {length} 天 | 文字 | [adjust-form.ts:218](../../apps/web/src/lib/adjust-form.ts#L218) |
+| `adjust-form.c4bc5583` | 写死 | 指定日期 {…} | 文字 | [adjust-form.ts:218](../../apps/web/src/lib/adjust-form.ts#L218) |
+| `adjust-form.e89d62c2` | 写死 | {…}的节假日 | 文字 | [adjust-form.ts:219](../../apps/web/src/lib/adjust-form.ts#L219) |
+| `adjust-form.5d3b2987` | 写死 | 全天 | 文字 | [adjust-form.ts:224](../../apps/web/src/lib/adjust-form.ts#L224) |
+| `adjust-form.78ea2a0f` | 写死 | {start}–次日 {end} | 文字 | [adjust-form.ts:227](../../apps/web/src/lib/adjust-form.ts#L227) |
+| `adjust-form.252f0294` | 写死 | ，其余 {…} 天同样 | 文字 | [adjust-form.ts:244](../../apps/web/src/lib/adjust-form.ts#L244) |
+| `adjust-form.92e6f988` | 写死 | 每个假日 | 文字 | [adjust-form.ts:246](../../apps/web/src/lib/adjust-form.ts#L246) |
+| `adjust-form.148b68c0` | 写死 | 已启用 | 文字 | [adjust-form.ts:271](../../apps/web/src/lib/adjust-form.ts#L271) |
+| `adjust-form.dca80f16` | 写死 | 已停用 | 文字 | [adjust-form.ts:271](../../apps/web/src/lib/adjust-form.ts#L271) |
+| `adjust-form.03318fc6` | 写死 | 适用范围里现在没有价格，这条规则暂时调不到任何东西。 | 提示 | [adjust-form.ts:280](../../apps/web/src/lib/adjust-form.ts#L280) |
+| `adjust-form.bb040ba9` | 写死 | 这段出行日期里，适用范围内没有生效的价格。 | 提示 | [adjust-form.ts:285](../../apps/web/src/lib/adjust-form.ts#L285) |
+| `adjust-form.80fbbd42` | 写死 | 出行日期里没有{…}，这条规则不会生效。 | 提示 | [adjust-form.ts:290](../../apps/web/src/lib/adjust-form.ts#L290) |
+| `adjust-form.86ac5947` | 写死 | {…}等 {length} 个 | 文字 | [adjust-form.ts:297](../../apps/web/src/lib/adjust-form.ts#L297) |
+| `adjust-form.d15194d4` | 写死 | {pickup}和{dropoff} | 文字 | [adjust-form.ts:302](../../apps/web/src/lib/adjust-form.ts#L302) |
+| `adjust-form.f132c623` | 写死 | 只{…} | 文字 | [adjust-form.ts:302](../../apps/web/src/lib/adjust-form.ts#L302) |
 
 ## 金额输入框里的字 → 一个干净的十进制写法（amount-input.ts）
 
@@ -1344,80 +1344,80 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `inventory-form.529e3453` | 写死 | 待付款 {…}{unit} | 文字 | [inventory-form.ts:30](../../apps/web/src/lib/inventory-form.ts#L30) |
-| `inventory-form.5b5cac41` | 写死 | 共 {…}{unit} | 文字 | [inventory-form.ts:30](../../apps/web/src/lib/inventory-form.ts#L30) |
-| `inventory-form.87e98046` | 写死 | 已售 {…}{unit} | 文字 | [inventory-form.ts:30](../../apps/web/src/lib/inventory-form.ts#L30) |
-| `inventory-form.bcff151e` | 写死 | 超出可以设库存的范围 | 文字 | [inventory-form.ts:41](../../apps/web/src/lib/inventory-form.ts#L41) |
-| `inventory-form.0d54b4cd` | 写死 | 已设停售，限量时生效 | 文字 | [inventory-form.ts:43](../../apps/web/src/lib/inventory-form.ts#L43) |
-| `inventory-form.d07ec55f` | 写死 | 已设 {…}，限量时生效 | 文字 | [inventory-form.ts:43](../../apps/web/src/lib/inventory-form.ts#L43) |
-| `inventory-form.5b986657` | 写死 | 不限量 | 文字 | [inventory-form.ts:44](../../apps/web/src/lib/inventory-form.ts#L44) |
-| `inventory-form.d10f3925` | 写死 | 不限量，{preset} | 文字 | [inventory-form.ts:44](../../apps/web/src/lib/inventory-form.ts#L44) |
-| `inventory-form.199e95c8` | 写死 | 没设，卖不出去 | 文字 | [inventory-form.ts:46](../../apps/web/src/lib/inventory-form.ts#L46) |
-| `inventory-form.24973e18` | 写死 | 卖不出去 | 文字 | [inventory-form.ts:46](../../apps/web/src/lib/inventory-form.ts#L46) |
-| `inventory-form.5e98a533` | 写死 | 没设 | 文字 | [inventory-form.ts:46](../../apps/web/src/lib/inventory-form.ts#L46) |
-| `inventory-form.383132d8` | 写死 | 停售 | 文字 | [inventory-form.ts:47](../../apps/web/src/lib/inventory-form.ts#L47)、76、287 行 |
-| `inventory-form.6a267fbd` | 写死 | 共 {…} 单 | 文字 | [inventory-form.ts:48](../../apps/web/src/lib/inventory-form.ts#L48) |
-| `inventory-form.a21988c7` | 写死 | 已售 {…} 单 | 文字 | [inventory-form.ts:48](../../apps/web/src/lib/inventory-form.ts#L48) |
-| `inventory-form.de080b05` | 写死 | 待付款 {…} 单 | 文字 | [inventory-form.ts:48](../../apps/web/src/lib/inventory-form.ts#L48) |
-| `inventory-form.3c8575be` | 写死 | 已订满 | 文字 | [inventory-form.ts:49](../../apps/web/src/lib/inventory-form.ts#L49) |
-| `inventory-form.7beb72e9` | 写死 | 已订满，{detail} | 文字 | [inventory-form.ts:49](../../apps/web/src/lib/inventory-form.ts#L49) |
-| `inventory-form.5ec03349` | 写死 | 剩 {…} | 文字 | [inventory-form.ts:50](../../apps/web/src/lib/inventory-form.ts#L50) |
-| `inventory-form.aee2c87b` | 写死 | 还剩 {…} 单，{detail} | 文字 | [inventory-form.ts:50](../../apps/web/src/lib/inventory-form.ts#L50) |
-| `inventory-form.50f056ca` | 写死 | 请填 1 到 {…} 之间的整数。要停售请选「停售」 | 文字 | [inventory-form.ts:56](../../apps/web/src/lib/inventory-form.ts#L56) |
-| `inventory-form.07fd8cab` | 写死 | 请选择要设成什么 | 文字 | [inventory-form.ts:66](../../apps/web/src/lib/inventory-form.ts#L66) |
-| `inventory-form.3e14ea31` | 写死 | 清除 | 文字 | [inventory-form.ts:76](../../apps/web/src/lib/inventory-form.ts#L76)、172、287 行 |
-| `inventory-form.b57d351a` | 写死 | 可售 {…} 单 | 文字 | [inventory-form.ts:76](../../apps/web/src/lib/inventory-form.ts#L76) |
-| `inventory-form.2fd6b04d` | 写死 | 这一天已经有 {…} 单（已售 {…} 单、待付款 {…} 单），可售单数不能少于 {…}。 | 文字 | [inventory-form.ts:82](../../apps/web/src/lib/inventory-form.ts#L82) |
-| `inventory-form.778c0f84` | 写死 | 请填结束日期 | 文字 | [inventory-form.ts:109](../../apps/web/src/lib/inventory-form.ts#L109)、137 行 |
-| `inventory-form.e4ab134d` | 写死 | 请填开始日期 | 文字 | [inventory-form.ts:109](../../apps/web/src/lib/inventory-form.ts#L109)、136 行 |
-| `inventory-form.cc8e000f` | 写死 | 结束日期不能早于开始日期 | 文字 | [inventory-form.ts:111](../../apps/web/src/lib/inventory-form.ts#L111) |
-| `inventory-form.716bf453` | 写死 | 过去的日子不能改，最早从今天（{today}）开始 | 文字 | [inventory-form.ts:113](../../apps/web/src/lib/inventory-form.ts#L113) |
-| `inventory-form.c42a4634` | 写死 | 最远只能设到 {…}（今天之后 {maxDaysAhead} 天） | 文字 | [inventory-form.ts:115](../../apps/web/src/lib/inventory-form.ts#L115) |
-| `inventory-form.5cecf033` | 写死 | 一次最多设 {maxRangeDays} 天，请分几次 | 文字 | [inventory-form.ts:117](../../apps/web/src/lib/inventory-form.ts#L117) |
-| `inventory-form.74985fb4` | 写死 | 请至少选一天 | 文字 | [inventory-form.ts:119](../../apps/web/src/lib/inventory-form.ts#L119)、138 行 |
-| `inventory-form.eb13a4fb` | 写死 | 这段日期里没有{…}，请改日期或换一天 | 文字 | [inventory-form.ts:119](../../apps/web/src/lib/inventory-form.ts#L119) |
-| `inventory-form.ddb3463e` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [inventory-form.ts:121](../../apps/web/src/lib/inventory-form.ts#L121) |
-| `inventory-form.f1e5db4c` | 写死 | {from} 至 {to} | 文字 | [inventory-form.ts:157](../../apps/web/src/lib/inventory-form.ts#L157)、264 行 |
-| `inventory-form.7ee1b4e4` | 写死 |  的每个{…} | 文字 | [inventory-form.ts:158](../../apps/web/src/lib/inventory-form.ts#L158) |
-| `inventory-form.96e07cad` | 写死 |  的每一天 | 文字 | [inventory-form.ts:158](../../apps/web/src/lib/inventory-form.ts#L158) |
-| `inventory-form.e5df60c0` | 写死 | {span}{which}，共 {…} 天 | 文字 | [inventory-form.ts:159](../../apps/web/src/lib/inventory-form.ts#L159) |
-| `inventory-form.2ee24b05` | 写死 | 停售，这些天不接单。 | 文字 | [inventory-form.ts:163](../../apps/web/src/lib/inventory-form.ts#L163) |
-| `inventory-form.32da5797` | 写死 | 清除，改回「没设」。 | 文字 | [inventory-form.ts:163](../../apps/web/src/lib/inventory-form.ts#L163) |
-| `inventory-form.45fbb365` | 写死 | 每天可售 {…} 单。 | 文字 | [inventory-form.ts:163](../../apps/web/src/lib/inventory-form.ts#L163) |
-| `inventory-form.0ab91299` | 写死 | 改成 {…} | 文字 | [inventory-form.ts:172](../../apps/web/src/lib/inventory-form.ts#L172) |
-| `inventory-form.b00a1576` | 写死 | 其中 {…} 天现在已经有数，会被{…}。 | 文字 | [inventory-form.ts:172](../../apps/web/src/lib/inventory-form.ts#L172) |
-| `inventory-form.e2dbc3ef` | 写死 | 改成停售 | 文字 | [inventory-form.ts:172](../../apps/web/src/lib/inventory-form.ts#L172) |
-| `inventory-form.4196d49b` | 写死 | 现在是不限量，这些数要改成限量后才起作用。 | 文字 | [inventory-form.ts:173](../../apps/web/src/lib/inventory-form.ts#L173) |
-| `inventory-form.fe638d22` | 写死 | {date} {…}：已占用 {…} 单 | 文字 | [inventory-form.ts:200](../../apps/web/src/lib/inventory-form.ts#L200) |
-| `inventory-form.6ea4ff0c` | 写死 | 一次只能导入一个文件。 | 文字 | [inventory-form.ts:218](../../apps/web/src/lib/inventory-form.ts#L218) |
-| `inventory-form.cd7fda9c` | 写死 | 只能导入 .xlsx 文件。「{name}」不是。如果是 .xls 或 .csv，请在 Excel 里另存为「Excel 工作簿（.xlsx）」。 | 文字 | [inventory-form.ts:221](../../apps/web/src/lib/inventory-form.ts#L221) |
-| `inventory-form.df036044` | 写死 | 这个文件是空的。 | 文字 | [inventory-form.ts:222](../../apps/web/src/lib/inventory-form.ts#L222) |
-| `inventory-form.b7dc5598` | 写死 | 「{name}」有 {…}，超过了 1 MB。请删掉用不到的行和工作表，或分成几份。 | 文字 | [inventory-form.ts:223](../../apps/web/src/lib/inventory-form.ts#L223) |
-| `inventory-form.b59914c3` | 写死 | 文件超过了 1 MB。 | 提示 | [inventory-form.ts:229](../../apps/web/src/lib/inventory-form.ts#L229) |
-| `inventory-form.62f8d5ef` | 写死 | 这不是一个 .xlsx 文件（可能只是改了扩展名）。请在 Excel 里另存为「Excel 工作簿（.xlsx）」再传。 | 提示 | [inventory-form.ts:232](../../apps/web/src/lib/inventory-form.ts#L232) |
-| `inventory-form.43f46b68` | 写死 | 这个文件打不开，可能已经损坏。请在 Excel 里重新保存一份再传。 | 提示 | [inventory-form.ts:234](../../apps/web/src/lib/inventory-form.ts#L234) |
-| `inventory-form.fceb9eae` | 写死 | 这个文件的内容太多（行、列或某个格子里的字超过了上限）。请只保留要导入的那张表和那些行。 | 提示 | [inventory-form.ts:236](../../apps/web/src/lib/inventory-form.ts#L236) |
-| `inventory-form.b90fc396` | 写死 | 这个文件里有不允许的内容，不能导入。请把数据复制到刚下载的模版里再传。 | 提示 | [inventory-form.ts:238](../../apps/web/src/lib/inventory-form.ts#L238) |
-| `inventory-form.80b17e61` | 写死 | 第一张表是空的，没有表头。请用下载的模版来填。 | 提示 | [inventory-form.ts:240](../../apps/web/src/lib/inventory-form.ts#L240) |
-| `inventory-form.b9a51e1a` | 写死 | 表头里少了几列。第一行的表头不能改，请对照模版补上。 | 提示 | [inventory-form.ts:243](../../apps/web/src/lib/inventory-form.ts#L243) |
-| `inventory-form.cbee0e93` | 写死 | 表头里少了这几列：{…}。第一行的表头不能改，请对照模版补上。 | 提示 | [inventory-form.ts:243](../../apps/web/src/lib/inventory-form.ts#L243) |
-| `inventory-form.ef7ffc4b` | 写死 | 这个文件有效的行超过了{…}行。请分成几份，一份一份导入。 | 提示 | [inventory-form.ts:246](../../apps/web/src/lib/inventory-form.ts#L246) |
-| `inventory-form.f6526125` | 写死 | 上限的 | 提示 | [inventory-form.ts:246](../../apps/web/src/lib/inventory-form.ts#L246) |
-| `inventory-form.c9a16c12` | 写死 | 这个文件读不了，请用下载的模版重新填。 | 提示 | [inventory-form.ts:248](../../apps/web/src/lib/inventory-form.ts#L248) |
-| `inventory-form.980ba45e` | 写死 | {…} 小时 | 文字 | [inventory-form.ts:256](../../apps/web/src/lib/inventory-form.ts#L256) |
-| `inventory-form.7d562d6a` | 写死 | {from} 起一直有效 | 文字 | [inventory-form.ts:264](../../apps/web/src/lib/inventory-form.ts#L264) |
-| `inventory-form.67670011` | 写死 | 含 {…} 公里{…} | 文字 | [inventory-form.ts:272](../../apps/web/src/lib/inventory-form.ts#L272) |
-| `inventory-form.d7568031` | 写死 | ，超出每公里 {…} | 文字 | [inventory-form.ts:272](../../apps/web/src/lib/inventory-form.ts#L272) |
-| `inventory-form.5bd843f8` | 写死 | 上车加价 {…} | 文字 | [inventory-form.ts:273](../../apps/web/src/lib/inventory-form.ts#L273) |
-| `inventory-form.994f7a2a` | 写死 | 下车加价 {…} | 文字 | [inventory-form.ts:273](../../apps/web/src/lib/inventory-form.ts#L273) |
-| `inventory-form.5f428125` | 写死 | 停用 | 文字 | [inventory-form.ts:274](../../apps/web/src/lib/inventory-form.ts#L274) |
-| `inventory-form.89350700` | 写死 | 生效日期和第 {row} 行重叠{…} | 文字 | [inventory-form.ts:280](../../apps/web/src/lib/inventory-form.ts#L280) |
-| `inventory-form.37943c5a` | 写死 | 生效日期和已有的一条价格重叠{…} | 文字 | [inventory-form.ts:282](../../apps/web/src/lib/inventory-form.ts#L282) |
-| `inventory-form.97ec192b` | 写死 | 生效日期和已有的价格重叠：{…} | 文字 | [inventory-form.ts:282](../../apps/web/src/lib/inventory-form.ts#L282) |
-| `inventory-form.5ab3875b` | 写死 | 设成 {…} 单 | 文字 | [inventory-form.ts:287](../../apps/web/src/lib/inventory-form.ts#L287) |
-| `inventory-form.0ae60605` | 写死 | 这一天已经有 {…} 单，{…} | 文字 | [inventory-form.ts:292](../../apps/web/src/lib/inventory-form.ts#L292) |
-| `inventory-form.aaca58fb` | 写死 | 不能改成 {…} | 文字 | [inventory-form.ts:292](../../apps/web/src/lib/inventory-form.ts#L292) |
-| `inventory-form.eedd8347` | 写死 | 不能清除 | 文字 | [inventory-form.ts:292](../../apps/web/src/lib/inventory-form.ts#L292) |
+| `inventory-form.529e3453` | 写死 | 待付款 {…}{unit} | 文字 | [inventory-form.ts:34](../../apps/web/src/lib/inventory-form.ts#L34) |
+| `inventory-form.5b5cac41` | 写死 | 共 {…}{unit} | 文字 | [inventory-form.ts:34](../../apps/web/src/lib/inventory-form.ts#L34) |
+| `inventory-form.87e98046` | 写死 | 已售 {…}{unit} | 文字 | [inventory-form.ts:34](../../apps/web/src/lib/inventory-form.ts#L34) |
+| `inventory-form.bcff151e` | 写死 | 超出可以设库存的范围 | 文字 | [inventory-form.ts:45](../../apps/web/src/lib/inventory-form.ts#L45) |
+| `inventory-form.0d54b4cd` | 写死 | 已设停售，限量时生效 | 文字 | [inventory-form.ts:47](../../apps/web/src/lib/inventory-form.ts#L47) |
+| `inventory-form.d07ec55f` | 写死 | 已设 {…}，限量时生效 | 文字 | [inventory-form.ts:47](../../apps/web/src/lib/inventory-form.ts#L47) |
+| `inventory-form.5b986657` | 写死 | 不限量 | 文字 | [inventory-form.ts:48](../../apps/web/src/lib/inventory-form.ts#L48) |
+| `inventory-form.d10f3925` | 写死 | 不限量，{preset} | 文字 | [inventory-form.ts:48](../../apps/web/src/lib/inventory-form.ts#L48) |
+| `inventory-form.199e95c8` | 写死 | 没设，卖不出去 | 文字 | [inventory-form.ts:50](../../apps/web/src/lib/inventory-form.ts#L50) |
+| `inventory-form.24973e18` | 写死 | 卖不出去 | 文字 | [inventory-form.ts:50](../../apps/web/src/lib/inventory-form.ts#L50) |
+| `inventory-form.5e98a533` | 写死 | 没设 | 文字 | [inventory-form.ts:50](../../apps/web/src/lib/inventory-form.ts#L50) |
+| `inventory-form.383132d8` | 写死 | 停售 | 文字 | [inventory-form.ts:51](../../apps/web/src/lib/inventory-form.ts#L51)、80、291 行 |
+| `inventory-form.6a267fbd` | 写死 | 共 {…} 单 | 文字 | [inventory-form.ts:52](../../apps/web/src/lib/inventory-form.ts#L52) |
+| `inventory-form.a21988c7` | 写死 | 已售 {…} 单 | 文字 | [inventory-form.ts:52](../../apps/web/src/lib/inventory-form.ts#L52) |
+| `inventory-form.de080b05` | 写死 | 待付款 {…} 单 | 文字 | [inventory-form.ts:52](../../apps/web/src/lib/inventory-form.ts#L52) |
+| `inventory-form.3c8575be` | 写死 | 已订满 | 文字 | [inventory-form.ts:53](../../apps/web/src/lib/inventory-form.ts#L53) |
+| `inventory-form.7beb72e9` | 写死 | 已订满，{detail} | 文字 | [inventory-form.ts:53](../../apps/web/src/lib/inventory-form.ts#L53) |
+| `inventory-form.5ec03349` | 写死 | 剩 {…} | 文字 | [inventory-form.ts:54](../../apps/web/src/lib/inventory-form.ts#L54) |
+| `inventory-form.aee2c87b` | 写死 | 还剩 {…} 单，{detail} | 文字 | [inventory-form.ts:54](../../apps/web/src/lib/inventory-form.ts#L54) |
+| `inventory-form.50f056ca` | 写死 | 请填 1 到 {…} 之间的整数。要停售请选「停售」 | 文字 | [inventory-form.ts:60](../../apps/web/src/lib/inventory-form.ts#L60) |
+| `inventory-form.07fd8cab` | 写死 | 请选择要设成什么 | 文字 | [inventory-form.ts:70](../../apps/web/src/lib/inventory-form.ts#L70) |
+| `inventory-form.3e14ea31` | 写死 | 清除 | 文字 | [inventory-form.ts:80](../../apps/web/src/lib/inventory-form.ts#L80)、176、291 行 |
+| `inventory-form.b57d351a` | 写死 | 可售 {…} 单 | 文字 | [inventory-form.ts:80](../../apps/web/src/lib/inventory-form.ts#L80) |
+| `inventory-form.2fd6b04d` | 写死 | 这一天已经有 {…} 单（已售 {…} 单、待付款 {…} 单），可售单数不能少于 {…}。 | 文字 | [inventory-form.ts:86](../../apps/web/src/lib/inventory-form.ts#L86) |
+| `inventory-form.778c0f84` | 写死 | 请填结束日期 | 文字 | [inventory-form.ts:113](../../apps/web/src/lib/inventory-form.ts#L113)、141 行 |
+| `inventory-form.e4ab134d` | 写死 | 请填开始日期 | 文字 | [inventory-form.ts:113](../../apps/web/src/lib/inventory-form.ts#L113)、140 行 |
+| `inventory-form.cc8e000f` | 写死 | 结束日期不能早于开始日期 | 文字 | [inventory-form.ts:115](../../apps/web/src/lib/inventory-form.ts#L115) |
+| `inventory-form.716bf453` | 写死 | 过去的日子不能改，最早从今天（{today}）开始 | 文字 | [inventory-form.ts:117](../../apps/web/src/lib/inventory-form.ts#L117) |
+| `inventory-form.c42a4634` | 写死 | 最远只能设到 {…}（今天之后 {maxDaysAhead} 天） | 文字 | [inventory-form.ts:119](../../apps/web/src/lib/inventory-form.ts#L119) |
+| `inventory-form.5cecf033` | 写死 | 一次最多设 {maxRangeDays} 天，请分几次 | 文字 | [inventory-form.ts:121](../../apps/web/src/lib/inventory-form.ts#L121) |
+| `inventory-form.74985fb4` | 写死 | 请至少选一天 | 文字 | [inventory-form.ts:123](../../apps/web/src/lib/inventory-form.ts#L123)、142 行 |
+| `inventory-form.eb13a4fb` | 写死 | 这段日期里没有{…}，请改日期或换一天 | 文字 | [inventory-form.ts:123](../../apps/web/src/lib/inventory-form.ts#L123) |
+| `inventory-form.ddb3463e` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [inventory-form.ts:125](../../apps/web/src/lib/inventory-form.ts#L125) |
+| `inventory-form.f1e5db4c` | 写死 | {from} 至 {to} | 文字 | [inventory-form.ts:161](../../apps/web/src/lib/inventory-form.ts#L161)、268 行 |
+| `inventory-form.7ee1b4e4` | 写死 |  的每个{…} | 文字 | [inventory-form.ts:162](../../apps/web/src/lib/inventory-form.ts#L162) |
+| `inventory-form.96e07cad` | 写死 |  的每一天 | 文字 | [inventory-form.ts:162](../../apps/web/src/lib/inventory-form.ts#L162) |
+| `inventory-form.e5df60c0` | 写死 | {span}{which}，共 {…} 天 | 文字 | [inventory-form.ts:163](../../apps/web/src/lib/inventory-form.ts#L163) |
+| `inventory-form.2ee24b05` | 写死 | 停售，这些天不接单。 | 文字 | [inventory-form.ts:167](../../apps/web/src/lib/inventory-form.ts#L167) |
+| `inventory-form.32da5797` | 写死 | 清除，改回「没设」。 | 文字 | [inventory-form.ts:167](../../apps/web/src/lib/inventory-form.ts#L167) |
+| `inventory-form.45fbb365` | 写死 | 每天可售 {…} 单。 | 文字 | [inventory-form.ts:167](../../apps/web/src/lib/inventory-form.ts#L167) |
+| `inventory-form.0ab91299` | 写死 | 改成 {…} | 文字 | [inventory-form.ts:176](../../apps/web/src/lib/inventory-form.ts#L176) |
+| `inventory-form.b00a1576` | 写死 | 其中 {…} 天现在已经有数，会被{…}。 | 文字 | [inventory-form.ts:176](../../apps/web/src/lib/inventory-form.ts#L176) |
+| `inventory-form.e2dbc3ef` | 写死 | 改成停售 | 文字 | [inventory-form.ts:176](../../apps/web/src/lib/inventory-form.ts#L176) |
+| `inventory-form.4196d49b` | 写死 | 现在是不限量，这些数要改成限量后才起作用。 | 文字 | [inventory-form.ts:177](../../apps/web/src/lib/inventory-form.ts#L177) |
+| `inventory-form.fe638d22` | 写死 | {date} {…}：已占用 {…} 单 | 文字 | [inventory-form.ts:204](../../apps/web/src/lib/inventory-form.ts#L204) |
+| `inventory-form.6ea4ff0c` | 写死 | 一次只能导入一个文件。 | 文字 | [inventory-form.ts:222](../../apps/web/src/lib/inventory-form.ts#L222) |
+| `inventory-form.cd7fda9c` | 写死 | 只能导入 .xlsx 文件。「{name}」不是。如果是 .xls 或 .csv，请在 Excel 里另存为「Excel 工作簿（.xlsx）」。 | 文字 | [inventory-form.ts:225](../../apps/web/src/lib/inventory-form.ts#L225) |
+| `inventory-form.df036044` | 写死 | 这个文件是空的。 | 文字 | [inventory-form.ts:226](../../apps/web/src/lib/inventory-form.ts#L226) |
+| `inventory-form.b7dc5598` | 写死 | 「{name}」有 {…}，超过了 1 MB。请删掉用不到的行和工作表，或分成几份。 | 文字 | [inventory-form.ts:227](../../apps/web/src/lib/inventory-form.ts#L227) |
+| `inventory-form.b59914c3` | 写死 | 文件超过了 1 MB。 | 文字 | [inventory-form.ts:233](../../apps/web/src/lib/inventory-form.ts#L233) |
+| `inventory-form.62f8d5ef` | 写死 | 这不是一个 .xlsx 文件（可能只是改了扩展名）。请在 Excel 里另存为「Excel 工作簿（.xlsx）」再传。 | 文字 | [inventory-form.ts:236](../../apps/web/src/lib/inventory-form.ts#L236) |
+| `inventory-form.43f46b68` | 写死 | 这个文件打不开，可能已经损坏。请在 Excel 里重新保存一份再传。 | 文字 | [inventory-form.ts:238](../../apps/web/src/lib/inventory-form.ts#L238) |
+| `inventory-form.fceb9eae` | 写死 | 这个文件的内容太多（行、列或某个格子里的字超过了上限）。请只保留要导入的那张表和那些行。 | 文字 | [inventory-form.ts:240](../../apps/web/src/lib/inventory-form.ts#L240) |
+| `inventory-form.b90fc396` | 写死 | 这个文件里有不允许的内容，不能导入。请把数据复制到刚下载的模版里再传。 | 文字 | [inventory-form.ts:242](../../apps/web/src/lib/inventory-form.ts#L242) |
+| `inventory-form.80b17e61` | 写死 | 第一张表是空的，没有表头。请用下载的模版来填。 | 文字 | [inventory-form.ts:244](../../apps/web/src/lib/inventory-form.ts#L244) |
+| `inventory-form.b9a51e1a` | 写死 | 表头里少了几列。第一行的表头不能改，请对照模版补上。 | 文字 | [inventory-form.ts:247](../../apps/web/src/lib/inventory-form.ts#L247) |
+| `inventory-form.cbee0e93` | 写死 | 表头里少了这几列：{…}。第一行的表头不能改，请对照模版补上。 | 文字 | [inventory-form.ts:247](../../apps/web/src/lib/inventory-form.ts#L247) |
+| `inventory-form.ef7ffc4b` | 写死 | 这个文件有效的行超过了{…}行。请分成几份，一份一份导入。 | 文字 | [inventory-form.ts:250](../../apps/web/src/lib/inventory-form.ts#L250) |
+| `inventory-form.f6526125` | 写死 | 上限的 | 文字 | [inventory-form.ts:250](../../apps/web/src/lib/inventory-form.ts#L250) |
+| `inventory-form.c9a16c12` | 写死 | 这个文件读不了，请用下载的模版重新填。 | 文字 | [inventory-form.ts:252](../../apps/web/src/lib/inventory-form.ts#L252) |
+| `inventory-form.980ba45e` | 写死 | {…} 小时 | 文字 | [inventory-form.ts:260](../../apps/web/src/lib/inventory-form.ts#L260) |
+| `inventory-form.7d562d6a` | 写死 | {from} 起一直有效 | 文字 | [inventory-form.ts:268](../../apps/web/src/lib/inventory-form.ts#L268) |
+| `inventory-form.67670011` | 写死 | 含 {…} 公里{…} | 文字 | [inventory-form.ts:276](../../apps/web/src/lib/inventory-form.ts#L276) |
+| `inventory-form.d7568031` | 写死 | ，超出每公里 {…} | 文字 | [inventory-form.ts:276](../../apps/web/src/lib/inventory-form.ts#L276) |
+| `inventory-form.5bd843f8` | 写死 | 上车加价 {…} | 文字 | [inventory-form.ts:277](../../apps/web/src/lib/inventory-form.ts#L277) |
+| `inventory-form.994f7a2a` | 写死 | 下车加价 {…} | 文字 | [inventory-form.ts:277](../../apps/web/src/lib/inventory-form.ts#L277) |
+| `inventory-form.5f428125` | 写死 | 停用 | 文字 | [inventory-form.ts:278](../../apps/web/src/lib/inventory-form.ts#L278) |
+| `inventory-form.89350700` | 写死 | 生效日期和第 {row} 行重叠{…} | 文字 | [inventory-form.ts:284](../../apps/web/src/lib/inventory-form.ts#L284) |
+| `inventory-form.37943c5a` | 写死 | 生效日期和已有的一条价格重叠{…} | 文字 | [inventory-form.ts:286](../../apps/web/src/lib/inventory-form.ts#L286) |
+| `inventory-form.97ec192b` | 写死 | 生效日期和已有的价格重叠：{…} | 文字 | [inventory-form.ts:286](../../apps/web/src/lib/inventory-form.ts#L286) |
+| `inventory-form.5ab3875b` | 写死 | 设成 {…} 单 | 文字 | [inventory-form.ts:291](../../apps/web/src/lib/inventory-form.ts#L291) |
+| `inventory-form.0ae60605` | 写死 | 这一天已经有 {…} 单，{…} | 文字 | [inventory-form.ts:296](../../apps/web/src/lib/inventory-form.ts#L296) |
+| `inventory-form.aaca58fb` | 写死 | 不能改成 {…} | 文字 | [inventory-form.ts:296](../../apps/web/src/lib/inventory-form.ts#L296) |
+| `inventory-form.eedd8347` | 写死 | 不能清除 | 文字 | [inventory-form.ts:296](../../apps/web/src/lib/inventory-form.ts#L296) |
 
 ## 包车行程在预订页上的说法（itinerary-display-texts.ts）
 

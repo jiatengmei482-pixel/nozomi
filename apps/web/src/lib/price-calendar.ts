@@ -4,7 +4,8 @@
  */
 import { type ExactAmount, addDays, compareExact, exactFromMinor, parseTimeOfDay, weekdayOf } from "@nozomi/domain";
 import type { CalendarDay, CalendarSegment } from "../api/prices.ts";
-import { WEEKDAY_NAMES, exactMoneyText } from "./adjust-form.ts";
+import { exactMoneyText, weekdayLabel } from "./adjust-form.ts";
+import { documentConsoleLang } from "./console-lang.ts";
 
 /** 月份写成 `YYYY-MM`。 */
 export function monthOf(date: string): string {
@@ -47,15 +48,17 @@ export function monthWeeks(month: string): (string | null)[][] {
 }
 
 export function monthTitle(month: string): string {
+  if (documentConsoleLang() === "en") return new Intl.DateTimeFormat("en", { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)) - 1, 1)));
   return `${Number(month.slice(0, 4))} 年 ${Number(month.slice(5, 7))} 月`;
 }
 
 export function weekdayName(date: string): string {
-  return WEEKDAY_NAMES[weekdayOf(date) - 1] ?? "";
+  return weekdayLabel(weekdayOf(date));
 }
 
 /** 「10 月 1 日周五」。 */
 export function spokenDate(date: string): string {
+  if (documentConsoleLang() === "en") return `${weekdayName(date)} ${new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`))}`;
   return `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日${weekdayName(date)}`;
 }
 

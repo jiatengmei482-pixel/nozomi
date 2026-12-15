@@ -162,8 +162,8 @@ function readWindow(start: string, end: string, ids: [string, string], label: st
   if (start.trim() === "" && end.trim() === "") return null;
   const from = tidyTime(start);
   const to = tidyTime(end);
-  if (from === null) problems.push({ text: tx(`${label}：${start.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${start.trim() === "" ? \`enter a time, e.g. ${example}\` : "enter a time from 00:00 to 23:59"}`), target: ids[0] });
-  if (to === null) problems.push({ text: tx(`${label}：${end.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${end.trim() === "" ? \`enter a time, e.g. ${example}\` : "enter a time from 00:00 to 23:59"}`), target: ids[1] });
+  if (from === null) problems.push({ text: tx(`${label}：${start.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${start.trim() === "" ? `enter a time, e.g. ${example}` : "enter a time from 00:00 to 23:59"}`), target: ids[0] });
+  if (to === null) problems.push({ text: tx(`${label}：${end.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${end.trim() === "" ? `enter a time, e.g. ${example}` : "enter a time from 00:00 to 23:59"}`), target: ids[1] });
   if (from === null || to === null) return null;
   if (from === to) {
     problems.push({ text: `${label}：${sameText}`, target: ids[1] });
@@ -290,7 +290,7 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
     const minimum = context.minimums[item] ?? 0;
     const text = tidyNumber(field.minutes);
     if (INTEGER.test(text) && Number(text) >= minimum && Number(text) <= PRODUCT_LIMITS.maxFreeWaitMinutes) return { mode: "limited", minutes: Number(text) };
-    problems.push({ text: tx(`免费等待：${INTEGER.test(text) && Number(text) < minimum ? `不能少于平台规定的 ${minimum} 分钟` : `请填 ${minimum} 到 1,440 之间的整数`}`, `Free waiting: ${INTEGER.test(text) && Number(text) < minimum ? \`can't be less than the platform minimum of ${minimum} minutes\` : \`enter a whole number from ${minimum} to 1,440\`}`), target: `wait-${item}-minutes` });
+    problems.push({ text: tx(`免费等待：${INTEGER.test(text) && Number(text) < minimum ? `不能少于平台规定的 ${minimum} 分钟` : `请填 ${minimum} 到 1,440 之间的整数`}`, `Free waiting: ${INTEGER.test(text) && Number(text) < minimum ? `can't be less than the platform minimum of ${minimum} minutes` : `enter a whole number from ${minimum} to 1,440`}`), target: `wait-${item}-minutes` });
     return null;
   };
   const freeWait = { pickup: wait("pickup"), dropoff: wait("dropoff"), general: wait("general") };
