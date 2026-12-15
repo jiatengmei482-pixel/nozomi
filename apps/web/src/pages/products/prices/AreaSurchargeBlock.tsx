@@ -4,6 +4,8 @@
  * 状态放在 `useSurcharges` 里由页签持有（保存、被拒、重新读取都要用到）；这里只管显示和操作。
  * 金额都是结算价、商品币种；这里不出现对外价和加价比例（规则 4）。
  */
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
 import { type LocalizedText, PRICE_LIMITS, areaUsableByCategory, charterPriceWithSurcharges } from "@nozomi/domain";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { type AreaMapItem, type AreaMapResponse, fetchTenantAreaMap } from "../../../api/area-map.ts";
@@ -51,8 +53,10 @@ import { focusAnchor } from "../frame.ts";
 
 export const surchargeCellId = (key: string, field: SurchargeField): string => `surcharge-${key}-${field}`;
 const NO_ONLINE_QUOTE = "这个地址暂时没有在线报价，请联系客服";
+const NO_ONLINE_QUOTE_EN = "No online quote is available for this address for now. Please contact customer service.";
 /** 「新增自定义区域」默认是报价区域（ADR 0075）：只画它、不在运营区域里的地方不报价（M8-12a 验收缺陷 6） */
 const NEW_AREA_ROLE_HINT = "新增的区域默认是「报价区域」：还要落在你的某个运营区域里才会报价。那里还没有运营区域时，在区域页面把用途选成「运营 + 报价」。";
+const NEW_AREA_ROLE_HINT_EN = "New areas are “pricing areas” by default: they only quote inside one of your operating areas. If there is no operating area there yet, set the purpose to “Operating + pricing” on the Areas page.";
 
 export interface SurchargeState {
   rows: SurchargeRow[];
@@ -185,6 +189,8 @@ export function AreaSurchargeBlock(props: {
   packagePrice(vehicleGroupId: string, packageHours: number): number | null;
   focusRow(key: string): void;
 }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { state, product, groups, packages, currency, today, readOnly, busy, onPlatform, areas } = props;
   const { rows, removing, restoring, added, expanded, savedOrder } = state;
   const locked = busy || readOnly;
@@ -217,14 +223,14 @@ export function AreaSurchargeBlock(props: {
     if (area) return displayName(area.name).text;
     const own = product.areas.find((entry) => entry.area_id === id);
     if (own) return displayName(own.name).text;
-    return areas?.status === "ready" ? "（已删除的区域）" : "（区域）";
+    return areas?.status === "ready" ? tx("（已删除的区域）", "(deleted area)") : tx("（区域）", "(area)");
   };
   const cityNote = (id: string): string | null => {
     const area = areaById.get(id);
     return area && area.city_id !== productCityId ? displayName(area.city.name as LocalizedText).text : null;
   };
-  const groupName = (id: string): string => groups.find((group) => group.id === id)?.name ?? "已移除的车型组";
-  const rowLabel = (row: SurchargeRow): string => `区域加价 · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} 小时`;
+  const groupName = (id: string): string => groups.find((group) => group.id === id)?.name ?? tx("已移除的车型组", "Removed vehicle group");
+  const rowLabel = (row: SurchargeRow): string => tx(`区域加价 · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} 小时`, `Area surcharge · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} h`);
 
   // ── 哪些区域在列表里 ──
   const originAll = (areaId: string): SurchargeRow[] => rows.filter((row) => row.areaId === areaId && row.origin !== null);
@@ -261,7 +267,7 @@ export function AreaSurchargeBlock(props: {
   // ── 选择区域的选项（本供应商启用中、能挂价格、包车能用的；商品自己的区域、已添加的列出来但不能选） ──
   const usable = pricingCapable(areaList.filter((area) => area.status === "active" && areaUsableByCategory("charter", area.biz_type)));
   const operatingHidden = areaList.filter((area) => area.status === "active" && areaUsableByCategory("charter", area.biz_type) && roleOf(area) === "operating").length;
-  const optionNote = (id: string): string | null => (productAreaIds.includes(id) ? "商品的服务区域，不加价" : listed.includes(id) ? "已添加" : deletedAreas.includes(id) ? "已删除，选了会恢复原来的加价" : null);
+  const optionNote = (id: string): string | null => (productAreaIds.includes(id) ? tx("商品的服务区域，不加价", "Product service area, no surcharge") : listed.includes(id) ? tx("已添加", "Added") : deletedAreas.includes(id) ? tx("已删除，选了会恢复原来的加价", "Deleted; choosing it restores the old surcharges") : null);
   const selectable = usable.filter((area) => optionNote(area.id) === null || deletedAreas.includes(area.id));
   const cities = [...new Map(usable.map((area) => [area.city_id, displayName(area.city.name as LocalizedText).text])).entries()].sort((x, y) => (x[0] === productCityId ? -1 : y[0] === productCityId ? 1 : x[1].localeCompare(y[1], "zh")));
   const optionOf = (area: TenantArea): ReactNode => {
@@ -278,7 +284,7 @@ export function AreaSurchargeBlock(props: {
     state.setRestoring(new Set([...restoring, areaId]));
     state.setRows((current) => current.map((row) => (row.areaId === areaId && row.origin !== null ? { ...row, enabled: true } : row)));
     toggle(areaId, true);
-    props.announce(`「${nameOf(areaId)}」将恢复，还没有保存`);
+    props.announce(tx(`「${nameOf(areaId)}」将恢复，还没有保存`, `“${nameOf(areaId)}” will be restored; not saved yet`));
   };
   const undoRestore = (areaId: string): void => {
     state.setRestoring(new Set([...restoring].filter((id) => id !== areaId)));
@@ -295,7 +301,7 @@ export function AreaSurchargeBlock(props: {
 
   const confirmAdd = (): void => {
     if (picked === "") {
-      setPickError("请先选一个区域");
+      setPickError(tx("请先选一个区域", "Choose an area first"));
       selectRef.current?.focus();
       return;
     }
@@ -324,13 +330,13 @@ export function AreaSurchargeBlock(props: {
       if ("problem" in read) issues[field] = read.problem;
     }
     const from = tidyDate(current.from);
-    if (current.from.trim() === "") issues.from = "请填开始日期";
-    else if (from === null) issues.from = "这不是一个日期，请按 2026-10-08 的格式填写";
+    if (current.from.trim() === "") issues.from = tx("请填开始日期", "Enter a start date");
+    else if (from === null) issues.from = tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08");
     const to = current.to.trim() === "" ? null : tidyDate(current.to);
-    if (current.to.trim() !== "" && to === null) issues.to = "这不是一个日期，请按 2026-10-08 的格式填写";
-    else if (from !== null && to !== null && to < from) issues.to = "结束日期不能早于开始日期";
-    if (current.groups.length === 0) issues.groups = "至少选一个车型组";
-    if (current.packages.length === 0) issues.packages = "至少选一个套餐";
+    if (current.to.trim() !== "" && to === null) issues.to = tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08");
+    else if (from !== null && to !== null && to < from) issues.to = tx("结束日期不能早于开始日期", "The end date can't be earlier than the start date");
+    if (current.groups.length === 0) issues.groups = tx("至少选一个车型组", "Choose at least one vehicle group");
+    if (current.packages.length === 0) issues.packages = tx("至少选一个套餐", "Choose at least one package");
     return issues;
   };
   const plan = draft ? planFill(rows, { areaId: draft.areaId, groupIds: draft.groups, packages: draft.packages, existing: draft.mode === "add" ? "skip" : draft.existing }, today) : null;
@@ -352,7 +358,7 @@ export function AreaSurchargeBlock(props: {
     toggle(draft.areaId, true);
     setPicked("");
     setDraft(null);
-    props.announce(draft.mode === "add" ? `已添加「${nameOf(draft.areaId)}」，填了 ${result.count} 个组合，还没有保存` : `已给「${nameOf(draft.areaId)}」填了 ${result.count} 个组合，还没有保存`);
+    props.announce(draft.mode === "add" ? tx(`已添加「${nameOf(draft.areaId)}」，填了 ${result.count} 个组合，还没有保存`, `Added “${nameOf(draft.areaId)}” and filled ${result.count} combinations; not saved yet`) : tx(`已给「${nameOf(draft.areaId)}」填了 ${result.count} 个组合，还没有保存`, `Filled ${result.count} combinations for “${nameOf(draft.areaId)}”; not saved yet`));
     if (result.first !== null) props.focusRow(result.first);
   };
 
@@ -360,7 +366,7 @@ export function AreaSurchargeBlock(props: {
     if (!savedOrder.includes(areaId)) {
       state.setRows((current) => current.filter((row) => row.areaId !== areaId));
       state.setAdded(added.filter((id) => id !== areaId));
-      props.announce(`已去掉「${nameOf(areaId)}」`);
+      props.announce(tx(`已去掉「${nameOf(areaId)}」`, `Removed “${nameOf(areaId)}”`));
       return;
     }
     setConfirmRemove(areaId);
@@ -390,9 +396,9 @@ export function AreaSurchargeBlock(props: {
     const range = summary[field];
     return (
       <span className="surcharge-sum">
-        <span className="surcharge-sum__value">{field === "waypoint" && range === null && summary.waypointUnset > 0 ? "没设" : rangeText(range, currency)}</span>
-        {range !== null && range.min !== range.max && <span className="surcharge-sum__note">各组合不同</span>}
-        {field === "waypoint" && range !== null && summary.waypointUnset > 0 && <span className="surcharge-sum__note">{`${summary.waypointUnset} 个组合没设`}</span>}
+        <span className="surcharge-sum__value">{field === "waypoint" && range === null && summary.waypointUnset > 0 ? tx("没设", "Not set") : rangeText(range, currency)}</span>
+        {range !== null && range.min !== range.max && <span className="surcharge-sum__note">{tx("各组合不同", "Varies by combination")}</span>}
+        {field === "waypoint" && range !== null && summary.waypointUnset > 0 && <span className="surcharge-sum__note">{tx(`${summary.waypointUnset} 个组合没设`, `${summary.waypointUnset} combinations not set`)}</span>}
       </span>
     );
   };
@@ -404,21 +410,21 @@ export function AreaSurchargeBlock(props: {
         {summary.missing > 0 && !removing.has(areaId) && (
           <span className="surcharge-sum__missing">
             <Icon name="alert-triangle" />
-            {`${summary.missing} 个组合没填`}
+            {tx(`${summary.missing} 个组合没填`, `${summary.missing} combinations not filled`)}
           </span>
         )}
-        {unsaved && !removing.has(areaId) && !restoring.has(areaId) && <span className="surcharge-sum__note">未保存</span>}
+        {unsaved && !removing.has(areaId) && !restoring.has(areaId) && <span className="surcharge-sum__note">{tx("未保存", "Unsaved")}</span>}
       </>
     );
   };
 
   const focusedRow = rows.find((row) => row.key === focusedKey) ?? null;
   const meaning = (): string => {
-    if (!focusedRow) return "点开一个区域、点明细里的任何一行，这里会用一句话说明这一行的区域加价。";
+    if (!focusedRow) return tx("点开一个区域、点明细里的任何一行，这里会用一句话说明这一行的区域加价。", "Open an area and click any row in its details to see that row’s surcharge explained in one sentence here.");
     const name = nameOf(focusedRow.areaId);
-    const label = `${name} · ${groupName(focusedRow.vehicleGroupId)} · ${focusedRow.packageHours} 小时`;
+    const label = tx(`${name} · ${groupName(focusedRow.vehicleGroupId)} · ${focusedRow.packageHours} 小时`, `${name} · ${groupName(focusedRow.vehicleGroupId)} · ${focusedRow.packageHours} h`);
     const reading = readSurchargeRow(focusedRow, currency);
-    if (reading.blank) return `${label}——还没填区域加价。上车点或下车点只在${name}、坐${groupName(focusedRow.vehicleGroupId)}、订 ${focusedRow.packageHours} 小时的单不报价。`;
+    if (reading.blank) return tx(`${label}——还没填区域加价。上车点或下车点只在${name}、坐${groupName(focusedRow.vehicleGroupId)}、订 ${focusedRow.packageHours} 小时的单不报价。`, `${label} — no area surcharge yet. Orders with pickup or drop-off only in ${name}, in ${groupName(focusedRow.vehicleGroupId)}, for ${focusedRow.packageHours} h aren’t quoted.`);
     if (!reading.rule || reading.rule.pricing.model !== "charter_area_surcharge") return `${label}——${reading.problems.map((problem) => problem.text).join("；")}。`;
     const firstArea = product.areas[0];
     const way = reading.rule.pricing.waypointSurchargeMinor ?? null;
@@ -429,31 +435,31 @@ export function AreaSurchargeBlock(props: {
       firstArea === undefined
         ? ""
         : packageMinor === null
-          ? "这个车型组和套餐还没有套餐价。"
-          : `例：${displayName(firstArea.name).text}上车、${name}下车 = 套餐价 ${moneyText(packageMinor, currency)} + 0 + ${moneyText(dropoff, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: dropoff }), currency)}（调价规则前）。`;
+          ? tx("这个车型组和套餐还没有套餐价。", "This vehicle group and package have no package price yet.")
+          : tx(`例：${displayName(firstArea.name).text}上车、${name}下车 = 套餐价 ${moneyText(packageMinor, currency)} + 0 + ${moneyText(dropoff, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: dropoff }), currency)}（调价规则前）。`, `E.g. pickup in ${displayName(firstArea.name).text}, drop-off in ${name} = package price ${moneyText(packageMinor, currency)} + 0 + ${moneyText(dropoff, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: dropoff }), currency)} (before adjustment rules). `);
     const wayExample =
-      firstArea && way !== null && packageMinor !== null ? `${displayName(firstArea.name).text}出发、途经${name}再回来 = 套餐价 ${moneyText(packageMinor, currency)} + ${moneyText(way, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: 0, waypointMinor: way }), currency)}。` : "";
-    return `${label}——${surchargeSentence(name, reading.rule.pricing.pickupSurchargeMinor, dropoff, currency, way)}${example}${wayExample}${surchargeValidity(reading.rule)}调价规则（节假日、旺季等）会按合计再调。`;
+      firstArea && way !== null && packageMinor !== null ? tx(`${displayName(firstArea.name).text}出发、途经${name}再回来 = 套餐价 ${moneyText(packageMinor, currency)} + ${moneyText(way, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: 0, waypointMinor: way }), currency)}。`, `From ${displayName(firstArea.name).text} via ${name} and back = package price ${moneyText(packageMinor, currency)} + ${moneyText(way, currency)} = ${moneyText(charterPriceWithSurcharges({ packageMinor, pickupMinor: 0, dropoffMinor: 0, waypointMinor: way }), currency)}. `) : "";
+    return tx(`${label}——${surchargeSentence(name, reading.rule.pricing.pickupSurchargeMinor, dropoff, currency, way)}${example}${wayExample}${surchargeValidity(reading.rule)}调价规则（节假日、旺季等）会按合计再调。`, `${label} — ${surchargeSentence(name, reading.rule.pricing.pickupSurchargeMinor, dropoff, currency, way)} ${example}${wayExample}${surchargeValidity(reading.rule)} Adjustment rules (holidays, peak seasons, etc.) adjust the total.`);
   };
 
   const productAreaNames = product.areas.map((area) => displayName(area.name).text);
-  const productAreaText = productAreaNames.length > 3 ? `${productAreaNames[0]}等 ${productAreaNames.length} 个` : productAreaNames.join("、");
+  const productAreaText = productAreaNames.length > 3 ? tx(`${productAreaNames[0]}等 ${productAreaNames.length} 个`, `${productAreaNames[0]} and ${productAreaNames.length - 1} more`) : productAreaNames.join("、");
   const canPick = !readOnly && !onPlatform && areas !== null;
 
   if (packages.length === 0) {
     return (
       <section className="card surcharge" aria-labelledby="surcharge-title">
         <h3 className="surcharge__title" id="surcharge-title" tabIndex={-1}>
-          区域加价
+          {tx("区域加价", "Area surcharges")}
         </h3>
-        <p className="surcharge__lead">先在上面「基础定价」里加一个套餐，再设区域加价。（区域加价按「车型组 × 套餐」填）</p>
+        <p className="surcharge__lead">{tx("先在上面「基础定价」里加一个套餐，再设区域加价。（区域加价按「车型组 × 套餐」填）", "Add a package under “Base pricing” above first, then set area surcharges. (Area surcharges are filled by vehicle group × package.)")}</p>
       </section>
     );
   }
 
   const amountInput = (row: SurchargeRow, field: "pickup" | "dropoff" | "waypoint", label: string, bad: boolean, rowLocked: boolean): ReactNode =>
     readOnly ? (
-      <span className="surcharge-detail__text">{row[field] === "" ? (field === "waypoint" ? "没设" : "—") : row[field]}</span>
+      <span className="surcharge-detail__text">{row[field] === "" ? (field === "waypoint" ? tx("没设", "Not set") : "—") : row[field]}</span>
     ) : (
       <input
         className="input input--sm input--mono price-table__input"
@@ -461,8 +467,8 @@ export function AreaSurchargeBlock(props: {
         type="text"
         inputMode="decimal"
         autoComplete="off"
-        aria-label={`${label} 的${field === "pickup" ? "上车加价" : field === "dropoff" ? "下车加价" : "途经加价"}`}
-        placeholder={field === "waypoint" ? "没设" : undefined}
+        aria-label={tx(`${label} 的${field === "pickup" ? "上车加价" : field === "dropoff" ? "下车加价" : "途经加价"}`, `${field === "pickup" ? "Pickup surcharge" : field === "dropoff" ? "Drop-off surcharge" : "Waypoint surcharge"} for ${label}`)}
+        placeholder={field === "waypoint" ? tx("没设", "Not set") : undefined}
         aria-invalid={bad || undefined}
         readOnly={rowLocked}
         value={row[field]}
@@ -482,7 +488,7 @@ export function AreaSurchargeBlock(props: {
     );
   const dateInput = (row: SurchargeRow, field: "from" | "to", label: string, bad: boolean, rowLocked: boolean): ReactNode =>
     readOnly ? (
-      <span className="surcharge-detail__text">{row[field] === "" ? (field === "to" ? "一直有效" : "—") : row[field]}</span>
+      <span className="surcharge-detail__text">{row[field] === "" ? (field === "to" ? tx("一直有效", "No end") : "—") : row[field]}</span>
     ) : (
       <input
         className="input input--sm input--mono price-table__date"
@@ -490,9 +496,9 @@ export function AreaSurchargeBlock(props: {
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        aria-label={`${label} 的生效日期${field === "from" ? "从" : "到"}`}
+        aria-label={tx(`${label} 的生效日期${field === "from" ? "从" : "到"}`, `${label} valid ${field === "from" ? "from" : "to"}`)}
         aria-invalid={bad || undefined}
-        placeholder={field === "to" ? "一直有效" : "年-月-日"}
+        placeholder={field === "to" ? tx("一直有效", "No end") : tx("年-月-日", "YYYY-MM-DD")}
         readOnly={rowLocked}
         value={row[field]}
         onChange={(event) => update(row, { [field]: event.target.value })}
@@ -507,23 +513,23 @@ export function AreaSurchargeBlock(props: {
     const list = detailRows(areaId);
     const areaLocked = locked || removing.has(areaId);
     return (
-      <div className="price-table__scroll surcharge-detail" role="region" aria-label={`「${nameOf(areaId)}」的各车型组和套餐`} tabIndex={0}>
+      <div className="price-table__scroll surcharge-detail" role="region" aria-label={tx(`「${nameOf(areaId)}」的各车型组和套餐`, `Vehicle groups and packages of “${nameOf(areaId)}”`)} tabIndex={0}>
         <table className="price-table">
-          <caption className="visually-hidden">{`「${nameOf(areaId)}」的区域加价，每个车型组和套餐一行，没填的空着等填`}</caption>
+          <caption className="visually-hidden">{tx(`「${nameOf(areaId)}」的区域加价，每个车型组和套餐一行，没填的空着等填`, `Area surcharges of “${nameOf(areaId)}”, one row per vehicle group and package; empty rows await filling`)}</caption>
           <thead>
             <tr>
-              <th scope="col">车型组</th>
-              <th scope="col">套餐</th>
-              <th scope="col" className="price-table__number">{`上车加价（${currency}）`}</th>
-              <th scope="col" className="price-table__number">{`下车加价（${currency}）`}</th>
-              <th scope="col" className="price-table__number">{`途经加价（${currency}）`}</th>
-              <th scope="col">生效日期 从</th>
-              <th scope="col">到</th>
-              <th scope="col">启用</th>
-              <th scope="col">状态</th>
+              <th scope="col">{tx("车型组", "Vehicle group")}</th>
+              <th scope="col">{tx("套餐", "Package")}</th>
+              <th scope="col" className="price-table__number">{tx(`上车加价（${currency}）`, `Pickup surcharge (${currency})`)}</th>
+              <th scope="col" className="price-table__number">{tx(`下车加价（${currency}）`, `Drop-off surcharge (${currency})`)}</th>
+              <th scope="col" className="price-table__number">{tx(`途经加价（${currency}）`, `Waypoint surcharge (${currency})`)}</th>
+              <th scope="col">{tx("生效日期 从", "Valid from")}</th>
+              <th scope="col">{tx("到", "To")}</th>
+              <th scope="col">{tx("启用", "Active")}</th>
+              <th scope="col">{tx("状态", "Status")}</th>
               {!readOnly && (
                 <th scope="col">
-                  <span className="visually-hidden">操作</span>
+                  <span className="visually-hidden">{tx("操作", "Actions")}</span>
                 </th>
               )}
             </tr>
@@ -533,7 +539,7 @@ export function AreaSurchargeBlock(props: {
               const reading = readSurchargeRow(row, currency);
               const overlapping = overlaps.has(row.key) || props.conflictKeys.has(row.key);
               const base = surchargeState(row, reading, overlapping, today);
-              const look = state.review.has(row.key) && (base.state === "changed" || base.state === "new") ? { state: "overlap" as const, text: "别人也改过这一条，请核对" } : base;
+              const look = state.review.has(row.key) && (base.state === "changed" || base.state === "new") ? { state: "overlap" as const, text: tx("别人也改过这一条，请核对", "Someone else changed this one too; please check") } : base;
               const group = groups.find((entry) => entry.id === row.vehicleGroupId);
               const label = rowLabel(row);
               const bad = (field: SurchargeField): boolean => reading.problems.some((problem) => problem.field === field) || ((field === "from" || field === "to") && overlapping);
@@ -546,13 +552,13 @@ export function AreaSurchargeBlock(props: {
                     {groupName(row.vehicleGroupId)}
                     {group && <span className="product-code">{comboText(group.passengers, group.luggage)}</span>}
                   </th>
-                  <td>{`${row.packageHours} 小时`}</td>
+                  <td>{tx(`${row.packageHours} 小时`, `${row.packageHours} h`)}</td>
                   <td className="price-table__number">{amountInput(row, "pickup", label, bad("pickup"), rowLocked)}</td>
                   <td className="price-table__number">{amountInput(row, "dropoff", label, bad("dropoff"), rowLocked)}</td>
                   <td className="price-table__number">{amountInput(row, "waypoint", label, bad("waypoint"), rowLocked)}</td>
                   <td>{dateInput(row, "from", label, bad("from"), rowLocked)}</td>
                   <td>{dateInput(row, "to", label, bad("to"), rowLocked)}</td>
-                  <td>{readOnly ? (reading.blank ? "—" : row.enabled ? "启用" : "已停用") : <input type="checkbox" aria-label={`启用这条区域加价：${label}`} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row, { enabled: event.target.checked })} />}</td>
+                  <td>{readOnly ? (reading.blank ? "—" : row.enabled ? tx("启用", "Active") : tx("已停用", "Disabled")) : <input type="checkbox" aria-label={tx(`启用这条区域加价：${label}`, `Enable this area surcharge: ${label}`)} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row, { enabled: event.target.checked })} />}</td>
                   <td>
                     <span className={`price-state price-state--${tone}`}>
                       <Icon name={look.state === "active" ? "check" : look.state === "blank" ? "alert-triangle" : look.state === "error" || look.state === "overlap" ? "alert-circle" : look.state === "upcoming" ? "clock" : look.state === "new" || look.state === "changed" ? "circle" : "minus"} />
@@ -562,12 +568,12 @@ export function AreaSurchargeBlock(props: {
                   {!readOnly && (
                     <td>
                       {row.id !== null ? (
-                        <Button size="sm" variant="text" disabled={areaLocked} aria-label={`${row.deleted ? "撤销删除" : "删除"}这一条：${label}`} onClick={() => update(row, { deleted: !row.deleted })}>
-                          {row.deleted ? "撤销删除" : "删除"}
+                        <Button size="sm" variant="text" disabled={areaLocked} aria-label={tx(`${row.deleted ? "撤销删除" : "删除"}这一条：${label}`, `${row.deleted ? "Undo delete" : "Delete"} this row: ${label}`)} onClick={() => update(row, { deleted: !row.deleted })}>
+                          {row.deleted ? tx("撤销删除", "Undo delete") : tx("删除", "Delete")}
                         </Button>
                       ) : !reading.blank ? (
-                        <Button size="sm" variant="text" disabled={areaLocked} aria-label={`清空这一行：${label}`} onClick={() => state.setRows((current) => current.filter((entry) => entry.key !== row.key))}>
-                          清空
+                        <Button size="sm" variant="text" disabled={areaLocked} aria-label={tx(`清空这一行：${label}`, `Clear this row: ${label}`)} onClick={() => state.setRows((current) => current.filter((entry) => entry.key !== row.key))}>
+                          {tx("清空", "Clear")}
                         </Button>
                       ) : null}
                     </td>
@@ -589,42 +595,42 @@ export function AreaSurchargeBlock(props: {
   return (
     <section className="card surcharge" aria-labelledby="surcharge-title">
       <h3 className="surcharge__title" id="surcharge-title" tabIndex={-1}>
-        区域加价
+        {tx("区域加价", "Area surcharges")}
         {missingTotal > 0 && (
           <span className="surcharge__missing">
             <Icon name="alert-triangle" />
-            {`${missingTotal} 个组合没填`}
+            {tx(`${missingTotal} 个组合没填`, `${missingTotal} combinations not filled`)}
           </span>
         )}
       </h3>
       <p className="surcharge__lead">
-        上车点、下车点或客人填的途经景点不在商品的服务区域里时，按所在区域加钱：包车价 = 套餐价 + 上车加价 + 途经加价 + 下车加价。
+        {tx("上车点、下车点或客人填的途经景点不在商品的服务区域里时，按所在区域加钱：包车价 = 套餐价 + 上车加价 + 途经加价 + 下车加价。", "When the pickup, drop-off or a customer’s waypoint is outside the product’s service areas, a surcharge applies by area: charter price = package price + pickup surcharge + waypoint surcharge + drop-off surcharge.")}
         <br />
-        途经加价同一区域一单只加一次，上车或下车已经在这个区域的不再加；途经加价空着 = 途经景点落在这个区域时不报价（不加钱请填 0）。
+        {tx("途经加价同一区域一单只加一次，上车或下车已经在这个区域的不再加；途经加价空着 = 途经景点落在这个区域时不报价（不加钱请填 0）。", "A waypoint surcharge applies once per order per area, and not if pickup or drop-off is already in that area; empty waypoint surcharge = orders with a waypoint there aren’t quoted (enter 0 for no surcharge).")}
         <br />
-        {`上车点或下车点哪个区域都不在的单不报价，客人会看到「${NO_ONLINE_QUOTE}」。`}
+        {tx(`上车点或下车点哪个区域都不在的单不报价，客人会看到「${NO_ONLINE_QUOTE}」。`, `Orders whose pickup or drop-off is in none of the areas aren’t quoted; customers see “${NO_ONLINE_QUOTE_EN}”`)}
       </p>
 
       {state.review.size > 0 && (
         <Alert kind="warning">
-          <strong className="alert__title">{`有 ${state.review.size} 条区域加价别人也改过同一项。`}</strong>
-          <span>已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。</span>
+          <strong className="alert__title">{tx(`有 ${state.review.size} 条区域加价别人也改过同一项。`, `${state.review.size} area surcharges were also changed by someone else.`)}</strong>
+          <span>{tx("已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。", "The latest content is loaded: cells you didn’t touch now show their changes; cells you both changed keep your change (rows are marked “Someone else changed this one too; please check”). Check before saving.")}</span>
         </Alert>
       )}
       {canPick && (
         <div className="surcharge-pick">
           {areas?.status === "error" && areas.data === null ? (
             <p className="surcharge-pick__error">
-              区域没有加载出来。
+              {tx("区域没有加载出来。", "Areas couldn't be loaded. ")}
               <Button size="sm" variant="text" onClick={areas.reload}>
-                重试
+                {tx("重试", "Try again")}
               </Button>
             </p>
           ) : (
             <>
               <div className="surcharge-pick__row">
                 <label className="visually-hidden" htmlFor="surcharge-area">
-                  选择要加价的区域
+                  {tx("选择要加价的区域", "Choose an area to add a surcharge")}
                 </label>
                 <select
                   ref={selectRef}
@@ -639,7 +645,7 @@ export function AreaSurchargeBlock(props: {
                     setPickError(null);
                   }}
                 >
-                  <option value="">{areas?.data === null ? "加载中…" : "选择区域"}</option>
+                  <option value="">{areas?.data === null ? tx("加载中…", "Loading…") : tx("选择区域", "Choose an area")}</option>
                   {cities.length <= 1
                     ? usable.map(optionOf)
                     : cities.map(([cityId, cityName]) => (
@@ -649,7 +655,7 @@ export function AreaSurchargeBlock(props: {
                       ))}
                 </select>
                 <Button size="sm" className="surcharge-pick__add" disabled={busy || areas?.data === null || selectable.length === 0} onClick={confirmAdd}>
-                  确认添加
+                  {tx("确认添加", "Add")}
                 </Button>
               </div>
               {pickError !== null && (
@@ -657,17 +663,17 @@ export function AreaSurchargeBlock(props: {
                   {pickError}
                 </p>
               )}
-              {areas?.data !== null && selectable.length === 0 && <p className="field__hint">没有其他区域可选。先到区域页面画出要加价的区域（如富士山、千叶），再回来添加。</p>}
+              {areas?.data !== null && selectable.length === 0 && <p className="field__hint">{tx("没有其他区域可选。先到区域页面画出要加价的区域（如富士山、千叶），再回来添加。", "No other areas to choose. Draw the surcharge areas (e.g. Mt. Fuji, Chiba) on the Areas page first, then come back to add them.")}</p>}
               {hiddenOperatingText(operatingHidden) !== null && <p className="field__hint">{hiddenOperatingText(operatingHidden)}</p>}
               <div className="surcharge-pick__links">
                 {props.canManageAreas && (
                   <NewTabLink to={`${AREA_NEW_PATH}?biz=charter&role=pricing`} className="link surcharge-pick__new">
-                    新增自定义区域
+                    {tx("新增自定义区域", "New custom area")}
                   </NewTabLink>
                 )}
                 <AreaMapButton areaIds={[...productAreaIds, ...listed.filter((id) => areaById.has(id))]} />
               </div>
-              {props.canManageAreas && <p className="field__hint">{NEW_AREA_ROLE_HINT}</p>}
+              {props.canManageAreas && <p className="field__hint">{tx(NEW_AREA_ROLE_HINT, NEW_AREA_ROLE_HINT_EN)}</p>}
             </>
           )}
         </div>
@@ -676,9 +682,9 @@ export function AreaSurchargeBlock(props: {
 
       <div className="surcharge-view">
         <label className="price-filters__item">
-          <span>车型组</span>
+          <span>{tx("车型组", "Vehicle group")}</span>
           <select className="input input--sm select" value={filterGroup} onChange={(event) => setFilterGroup(event.target.value)}>
-            <option value="all">全部</option>
+            <option value="all">{tx("全部", "All")}</option>
             {groups.map((group) => (
               <option key={group.id} value={group.id}>
                 {group.name}
@@ -687,48 +693,48 @@ export function AreaSurchargeBlock(props: {
           </select>
         </label>
         <label className="price-filters__item">
-          <span>套餐</span>
+          <span>{tx("套餐", "Package")}</span>
           <select className="input input--sm select" value={filterPackage} onChange={(event) => setFilterPackage(event.target.value)}>
-            <option value="all">全部</option>
+            <option value="all">{tx("全部", "All")}</option>
             {allPackages.map((hours) => (
-              <option key={hours} value={String(hours)}>{packages.includes(hours) ? `${hours} 小时` : `${hours} 小时（基础定价里没有这个套餐）`}</option>
+              <option key={hours} value={String(hours)}>{packages.includes(hours) ? tx(`${hours} 小时`, `${hours} h`) : tx(`${hours} 小时（基础定价里没有这个套餐）`, `${hours} h (not in base pricing)`)}</option>
             ))}
           </select>
         </label>
         {listed.length > 0 && (
           <Button size="sm" variant="text" className="surcharge-view__all" onClick={() => state.setExpanded(listed.every((id) => expanded.has(id)) ? new Set() : new Set(listed))}>
-            {listed.every((id) => expanded.has(id)) ? "全部收起" : "全部展开"}
+            {listed.every((id) => expanded.has(id)) ? tx("全部收起", "Collapse all") : tx("全部展开", "Expand all")}
           </Button>
         )}
       </div>
 
       <table className="surcharge-table">
-        <caption className="visually-hidden">{`区域加价（${currency}，结算价）：商品的服务区域不加价，每个加价区域一行`}</caption>
+        <caption className="visually-hidden">{tx(`区域加价（${currency}，结算价）：商品的服务区域不加价，每个加价区域一行`, `Area surcharges (${currency}, settlement prices): no surcharge in the product’s service areas; one row per surcharge area`)}</caption>
         <thead>
           <tr>
-            <th scope="col">区域（上车点、下车点或途经景点所在）</th>
-            <th scope="col" className="price-table__number">{`上车加价（${currency}）`}</th>
-            <th scope="col" className="price-table__number">{`下车加价（${currency}）`}</th>
-            <th scope="col" className="price-table__number">{`途经加价（${currency}）`}</th>
-            <th scope="col">操作</th>
+            <th scope="col">{tx("区域（上车点、下车点或途经景点所在）", "Area (where the pickup, drop-off or waypoint is)")}</th>
+            <th scope="col" className="price-table__number">{tx(`上车加价（${currency}）`, `Pickup surcharge (${currency})`)}</th>
+            <th scope="col" className="price-table__number">{tx(`下车加价（${currency}）`, `Drop-off surcharge (${currency})`)}</th>
+            <th scope="col" className="price-table__number">{tx(`途经加价（${currency}）`, `Waypoint surcharge (${currency})`)}</th>
+            <th scope="col">{tx("操作", "Actions")}</th>
           </tr>
         </thead>
         <tbody>
           {product.areas.map((area) => (
             <tr key={area.area_id} className="surcharge-table__own">
-              <th scope="row" data-label="区域">
+              <th scope="row" data-label={tx("区域", "Area")}>
                 <span className="surcharge-table__name">{displayName(area.name).text}</span>
               </th>
-              <td className="price-table__number" data-label="上车加价">
+              <td className="price-table__number" data-label={tx("上车加价", "Pickup surcharge")}>
                 0
               </td>
-              <td className="price-table__number" data-label="下车加价">
+              <td className="price-table__number" data-label={tx("下车加价", "Drop-off surcharge")}>
                 0
               </td>
-              <td className="price-table__number" data-label="途经加价">
+              <td className="price-table__number" data-label={tx("途经加价", "Waypoint surcharge")}>
                 0
               </td>
-              <td className="surcharge-table__own-note">商品的服务区域，不加价</td>
+              <td className="surcharge-table__own-note">{tx("商品的服务区域，不加价", "Product service area, no surcharge")}</td>
             </tr>
           ))}
           {listed.map((areaId) => {
@@ -739,9 +745,9 @@ export function AreaSurchargeBlock(props: {
             const unsaved = marked !== null || rows.some((row) => row.areaId === areaId && !["none", "blank"].includes(surchargeChange(row, readSurchargeRow(row, currency))));
             return [
               <tr key={areaId} id={`surcharge-area-${areaId}`} className={`surcharge-table__area${unsaved ? " surcharge-table__area--unsaved" : ""}${marked === "remove" ? " surcharge-table__area--removing" : ""}`}>
-                <th scope="row" data-label="区域">
+                <th scope="row" data-label={tx("区域", "Area")}>
                   <span className="surcharge-table__head">
-                    <button type="button" className="surcharge-table__toggle" aria-expanded={open} aria-controls={`surcharge-detail-${areaId}`} aria-label={`${open ? "收起" : "展开"}「${name}」的各车型组和套餐`} onClick={() => toggle(areaId)}>
+                    <button type="button" className="surcharge-table__toggle" aria-expanded={open} aria-controls={`surcharge-detail-${areaId}`} aria-label={tx(`${open ? "收起" : "展开"}「${name}」的各车型组和套餐`, `${open ? "Collapse" : "Expand"} vehicle groups and packages of “${name}”`)} onClick={() => toggle(areaId)}>
                       <Icon name={open ? "chevron-down" : "chevron-right"} />
                     </button>
                     <span className="surcharge-table__name">{name}</span>
@@ -749,46 +755,46 @@ export function AreaSurchargeBlock(props: {
                   </span>
                   {area?.status === "disabled" && (
                     <span className="surcharge-table__disabled">
-                      <StatusBadge tone="neutral" label="区域已停用" />
-                      <span className="surcharge-sum__note">区域停用后这里的区域加价不再用到</span>
+                      <StatusBadge tone="neutral" label={tx("区域已停用", "Area disabled")} />
+                      <span className="surcharge-sum__note">{tx("区域停用后这里的区域加价不再用到", "With the area disabled, its surcharges are no longer used")}</span>
                     </span>
                   )}
                   {area?.status === "active" && roleOf(area) === "pricing" && outsideOf(areaId) > 0 && (
                     <span className="surcharge-sum__missing">
                       <Icon name="alert-triangle" />
-                      {`${outsideText(outsideOf(areaId))}：在区域页面补画运营区域，或把它的用途改成「运营 + 报价」`}
+                      {tx(`${outsideText(outsideOf(areaId))}：在区域页面补画运营区域，或把它的用途改成「运营 + 报价」`, `${outsideText(outsideOf(areaId))}: draw the operating area on the Areas page, or change its purpose to “Operating + pricing”`)}
                     </span>
                   )}
-                  {marked === "remove" && <span className="price-state price-state--muted">将删除</span>}
-                  {marked === "restore" && <span className="price-state price-state--info">将恢复</span>}
+                  {marked === "remove" && <span className="price-state price-state--muted">{tx("将删除", "Will be deleted")}</span>}
+                  {marked === "restore" && <span className="price-state price-state--info">{tx("将恢复", "Will be restored")}</span>}
                   {areaNotes(areaId)}
                 </th>
-                <td className="price-table__number" data-label="上车加价">
+                <td className="price-table__number" data-label={tx("上车加价", "Pickup surcharge")}>
                   {summaryCell(areaId, "pickup")}
                 </td>
-                <td className="price-table__number" data-label="下车加价">
+                <td className="price-table__number" data-label={tx("下车加价", "Drop-off surcharge")}>
                   {summaryCell(areaId, "dropoff")}
                 </td>
-                <td className="price-table__number" data-label="途经加价">
+                <td className="price-table__number" data-label={tx("途经加价", "Waypoint surcharge")}>
                   {summaryCell(areaId, "waypoint")}
                 </td>
                 <td className="surcharge-table__actions">
                   {readOnly ? null : marked === "remove" ? (
-                    <Button size="sm" variant="text" disabled={busy} aria-label={`撤销删除「${name}」`} onClick={() => state.setRemoving(new Set([...removing].filter((id) => id !== areaId)))}>
-                      撤销
+                    <Button size="sm" variant="text" disabled={busy} aria-label={tx(`撤销删除「${name}」`, `Undo deleting “${name}”`)} onClick={() => state.setRemoving(new Set([...removing].filter((id) => id !== areaId)))}>
+                      {tx("撤销", "Undo")}
                     </Button>
                   ) : (
                     <>
                       {marked === "restore" && (
-                        <Button size="sm" variant="text" disabled={busy} aria-label={`撤销恢复「${name}」`} onClick={() => undoRestore(areaId)}>
-                          撤销
+                        <Button size="sm" variant="text" disabled={busy} aria-label={tx(`撤销恢复「${name}」`, `Undo restoring “${name}”`)} onClick={() => undoRestore(areaId)}>
+                          {tx("撤销", "Undo")}
                         </Button>
                       )}
-                      <Button size="sm" variant="text" disabled={busy} aria-label={`编辑「${name}」的区域加价`} onClick={() => openDialog("edit", areaId)}>
-                        编辑
+                      <Button size="sm" variant="text" disabled={busy} aria-label={tx(`编辑「${name}」的区域加价`, `Edit the area surcharges of “${name}”`)} onClick={() => openDialog("edit", areaId)}>
+                        {tx("编辑", "Edit")}
                       </Button>
-                      <Button size="sm" variant="text" className="button--danger-text" disabled={busy} aria-label={`删除加价区域「${name}」`} onClick={() => removeArea(areaId)}>
-                        删除
+                      <Button size="sm" variant="text" className="button--danger-text" disabled={busy} aria-label={tx(`删除加价区域「${name}」`, `Delete surcharge area “${name}”`)} onClick={() => removeArea(areaId)}>
+                        {tx("删除", "Delete")}
                       </Button>
                     </>
                   )}
@@ -806,21 +812,21 @@ export function AreaSurchargeBlock(props: {
 
       {listed.length === 0 && (
         <Alert kind="info">
-          <strong className="alert__title">包车现在要看下车地点。</strong>
-          <span>{`上车点、下车点都要在商品的服务区域（${productAreaText}）或加价区域里，否则不报价。这个商品还没有加价区域，所以下车地点在服务区域以外的包车单现在都不报价。${readOnly || onPlatform ? "" : "要接这样的单，在上面选一个区域添加区域加价。"}`}</span>
+          <strong className="alert__title">{tx("包车现在要看下车地点。", "Charters now depend on the drop-off place.")}</strong>
+          <span>{tx(`上车点、下车点都要在商品的服务区域（${productAreaText}）或加价区域里，否则不报价。这个商品还没有加价区域，所以下车地点在服务区域以外的包车单现在都不报价。${readOnly || onPlatform ? "" : "要接这样的单，在上面选一个区域添加区域加价。"}`, `Pickup and drop-off must both be in the product’s service areas (${productAreaText}) or surcharge areas, or the order isn’t quoted. This product has no surcharge areas yet, so charters dropping off outside the service areas aren’t quoted now.${readOnly || onPlatform ? "" : " To take such orders, choose an area above and add area surcharges."}`)}</span>
         </Alert>
       )}
 
       {listed.length > 0 && (
         <p className="price-meaning" aria-live="polite">
-          <strong>这一行的意思：</strong>
+          <strong>{tx("这一行的意思：", "What this row means: ")}</strong>
           {meaning()}
         </p>
       )}
 
       {deletedAreas.length > 0 && (
         <details className="surcharge-deleted">
-          <summary>{`已删除的加价区域（${deletedAreas.length}）`}</summary>
+          <summary>{tx(`已删除的加价区域（${deletedAreas.length}）`, `Deleted surcharge areas (${deletedAreas.length})`)}</summary>
           <ul className="surcharge-deleted__list">
             {deletedAreas.map((areaId) => {
               const before = rows.filter((row) => row.areaId === areaId && row.origin !== null);
@@ -833,14 +839,14 @@ export function AreaSurchargeBlock(props: {
                   <span className="surcharge-table__name">{nameOf(areaId)}</span>
                   {areaById.get(areaId)?.status === "disabled" && (
                     <span className="surcharge-table__disabled">
-                      <StatusBadge tone="neutral" label="区域已停用" />
-                      <span className="surcharge-sum__note">恢复以后也用不到，要先到区域页面启用这个区域</span>
+                      <StatusBadge tone="neutral" label={tx("区域已停用", "Area disabled")} />
+                      <span className="surcharge-sum__note">{tx("恢复以后也用不到，要先到区域页面启用这个区域", "Restoring won’t help; enable this area on the Areas page first")}</span>
                     </span>
                   )}
-                  <span className="surcharge-sum__note">{`删除前：上车加价 ${span(pickups)} · 下车加价 ${span(dropoffs)} · 途经加价 ${ways.length === 0 ? "没设" : span(ways)}（${currency}）`}</span>
+                  <span className="surcharge-sum__note">{tx(`删除前：上车加价 ${span(pickups)} · 下车加价 ${span(dropoffs)} · 途经加价 ${ways.length === 0 ? "没设" : span(ways)}（${currency}）`, `Before deletion: pickup surcharge ${span(pickups)} · drop-off surcharge ${span(dropoffs)} · waypoint surcharge ${ways.length === 0 ? "not set" : span(ways)} (${currency})`)}</span>
                   {!readOnly && (
-                    <Button size="sm" variant="text" disabled={busy} aria-label={`恢复加价区域「${nameOf(areaId)}」`} onClick={() => restoreArea(areaId)}>
-                      恢复
+                    <Button size="sm" variant="text" disabled={busy} aria-label={tx(`恢复加价区域「${nameOf(areaId)}」`, `Restore surcharge area “${nameOf(areaId)}”`)} onClick={() => restoreArea(areaId)}>
+                      {tx("恢复", "Restore")}
                     </Button>
                   )}
                 </li>
@@ -853,30 +859,30 @@ export function AreaSurchargeBlock(props: {
       <Dialog
         open={draft !== null}
         size="form"
-        title={draft?.mode === "edit" ? `改「${draftName}」的区域加价` : `给「${draftName}」设区域加价`}
+        title={draft?.mode === "edit" ? tx(`改「${draftName}」的区域加价`, `Edit area surcharges of “${draftName}”`) : tx(`给「${draftName}」设区域加价`, `Set area surcharges for “${draftName}”`)}
         dismissOnBackdrop={false}
         onClose={() => setDraft(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setDraft(null)}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
             <Button variant="primary" disabled={overLimit || nothingToChange} onClick={submitDraft}>
-              {draft?.mode === "edit" ? "填进去" : "添加"}
+              {draft?.mode === "edit" ? tx("填进去", "Fill in") : tx("添加", "Add")}
             </Button>
           </>
         }
       >
         {draft && (
           <div className="form surcharge-dialog">
-            <p className="field__hint">一次给下面勾选的车型组和套餐填同一个区域加价。之后可以展开这个区域，一行一行改。</p>
+            <p className="field__hint">{tx("一次给下面勾选的车型组和套餐填同一个区域加价。之后可以展开这个区域，一行一行改。", "Fill the same area surcharge into the vehicle groups and packages ticked below in one go. You can then expand the area and edit row by row.")}</p>
             {(["pickup", "dropoff"] as const).map((field) => {
               const varies = field === "pickup" ? draft.pickupVaries : draft.dropoffVaries;
-              const end = field === "pickup" ? "上车点" : "下车点";
+              const end = field === "pickup" ? tx("上车点", "pickup") : tx("下车点", "drop-off");
               return (
                 <div key={field} className="field">
                   <label className="field__label" htmlFor={`surcharge-dialog-${field}`}>
-                    {field === "pickup" ? "上车加价" : "下车加价"}
+                    {field === "pickup" ? tx("上车加价", "Pickup surcharge") : tx("下车加价", "Drop-off surcharge")}
                     {!varies && (
                       <span className="field__required" aria-hidden="true">
                         {" *"}
@@ -890,7 +896,7 @@ export function AreaSurchargeBlock(props: {
                       inputMode="decimal"
                       autoComplete="off"
                       {...(field === "pickup" ? { "data-autofocus": true } : {})}
-                      placeholder={varies ? "各组合不同" : undefined}
+                      placeholder={varies ? tx("各组合不同", "Varies by combination") : undefined}
                       aria-invalid={issues[field] !== undefined || undefined}
                       aria-describedby={`surcharge-dialog-${field}-hint`}
                       value={draft[field]}
@@ -901,14 +907,14 @@ export function AreaSurchargeBlock(props: {
                   </div>
                   {issues[field] !== undefined && <p className="field__error">{issues[field]}</p>}
                   <p className="field__hint" id={`surcharge-dialog-${field}-hint`}>
-                    {varies ? "留空 = 不改这一项" : `${end}在${draftName}时加多少，不加钱填 0`}
+                    {varies ? tx("留空 = 不改这一项", "Empty = leave this item unchanged") : tx(`${end}在${draftName}时加多少，不加钱填 0`, `How much to add when the ${end} is in ${draftName}; enter 0 for no surcharge`)}
                   </p>
                 </div>
               );
             })}
             <div className="field">
               <label className="field__label" htmlFor="surcharge-dialog-waypoint">
-                途经加价
+                {tx("途经加价", "Waypoint surcharge")}
               </label>
               <div className="surcharge-dialog__amount">
                 <input
@@ -916,7 +922,7 @@ export function AreaSurchargeBlock(props: {
                   id="surcharge-dialog-waypoint"
                   inputMode="decimal"
                   autoComplete="off"
-                  placeholder="没设"
+                  placeholder={tx("没设", "Not set")}
                   aria-invalid={issues.waypoint !== undefined || undefined}
                   aria-describedby="surcharge-dialog-waypoint-hint"
                   value={draft.waypoint}
@@ -927,25 +933,25 @@ export function AreaSurchargeBlock(props: {
               </div>
               {issues.waypoint !== undefined && <p className="field__error">{issues.waypoint}</p>}
               <p className="field__hint" id="surcharge-dialog-waypoint-hint">
-                {draft.mode === "edit" ? `客人的途经景点在${draftName}时加多少（同一区域一单只加一次）。留空 = 已经填了的组合不改这一项、新填的组合不设` : `客人的途经景点在${draftName}时加多少（同一区域一单只加一次）。选填：留空 = 途经景点落在这里时不报价，不加钱填 0`}
+                {draft.mode === "edit" ? tx(`客人的途经景点在${draftName}时加多少（同一区域一单只加一次）。留空 = 已经填了的组合不改这一项、新填的组合不设`, `How much to add when a customer’s waypoint is in ${draftName} (once per order per area). Empty = filled combinations keep this item and newly filled ones don’t set it`) : tx(`客人的途经景点在${draftName}时加多少（同一区域一单只加一次）。选填：留空 = 途经景点落在这里时不报价，不加钱填 0`, `How much to add when a customer’s waypoint is in ${draftName} (once per order per area). Optional: empty = orders with a waypoint here aren’t quoted; enter 0 for no surcharge`)}
               </p>
             </div>
             <fieldset className="field surcharge-dialog__dates">
-              <legend className="field__label">生效日期</legend>
+              <legend className="field__label">{tx("生效日期", "Valid dates")}</legend>
               <span className="surcharge-dialog__date">
-                <label htmlFor="surcharge-dialog-from">从</label>
-                <input className="input input--mono" id="surcharge-dialog-from" inputMode="numeric" autoComplete="off" placeholder="年-月-日" aria-invalid={issues.from !== undefined || undefined} value={draft.from} onChange={(event) => setDraft({ ...draft, from: event.target.value })} />
+                <label htmlFor="surcharge-dialog-from">{tx("从", "From")}</label>
+                <input className="input input--mono" id="surcharge-dialog-from" inputMode="numeric" autoComplete="off" placeholder={tx("年-月-日", "YYYY-MM-DD")} aria-invalid={issues.from !== undefined || undefined} value={draft.from} onChange={(event) => setDraft({ ...draft, from: event.target.value })} />
               </span>
               <span className="surcharge-dialog__date">
-                <label htmlFor="surcharge-dialog-to">到</label>
-                <input className="input input--mono" id="surcharge-dialog-to" inputMode="numeric" autoComplete="off" placeholder="一直有效" aria-invalid={issues.to !== undefined || undefined} value={draft.to} onChange={(event) => setDraft({ ...draft, to: event.target.value })} />
+                <label htmlFor="surcharge-dialog-to">{tx("到", "To")}</label>
+                <input className="input input--mono" id="surcharge-dialog-to" inputMode="numeric" autoComplete="off" placeholder={tx("一直有效", "No end")} aria-invalid={issues.to !== undefined || undefined} value={draft.to} onChange={(event) => setDraft({ ...draft, to: event.target.value })} />
               </span>
               {issues.from !== undefined && <p className="field__error">{issues.from}</p>}
               {issues.to !== undefined && <p className="field__error">{issues.to}</p>}
-              {draft.mode === "edit" && <p className="field__hint">生效日期只用于这次新填的空组合；已经填了的组合保留原来的日期。</p>}
+              {draft.mode === "edit" && <p className="field__hint">{tx("生效日期只用于这次新填的空组合；已经填了的组合保留原来的日期。", "Valid dates apply only to empty combinations filled this time; filled combinations keep their dates.")}</p>}
             </fieldset>
             <CheckGroup
-              legend="用在哪些车型组"
+              legend={tx("用在哪些车型组", "Vehicle groups to apply to")}
               all={groupIds}
               chosen={draft.groups}
               nameOf={groupName}
@@ -953,43 +959,43 @@ export function AreaSurchargeBlock(props: {
               onChange={(next) => setDraft({ ...draft, groups: next })}
             />
             <CheckGroup
-              legend="用在哪些套餐"
+              legend={tx("用在哪些套餐", "Packages to apply to")}
               all={packages.map(String)}
               chosen={draft.packages.map(String)}
-              nameOf={(hours) => `${hours} 小时`}
+              nameOf={(hours) => tx(`${hours} 小时`, `${hours} h`)}
               error={issues.packages}
               onChange={(next) => setDraft({ ...draft, packages: next.map(Number) })}
             />
             {draft.mode === "edit" && planFill(rows, { areaId: draft.areaId, groupIds: draft.groups, packages: draft.packages, existing: "overwrite" }, today).overwrite > 0 && (
               <fieldset className="field surcharge-dialog__checks">
-                <legend className="field__label">已经填了的组合</legend>
+                <legend className="field__label">{tx("已经填了的组合", "Combinations already filled")}</legend>
                 <label className="choice">
                   <input type="radio" name="surcharge-existing" checked={draft.existing === "overwrite"} onChange={() => setDraft({ ...draft, existing: "overwrite" })} />
-                  <span className="choice__text">改成这次填的</span>
+                  <span className="choice__text">{tx("改成这次填的", "Change to this value")}</span>
                 </label>
                 <label className="choice">
                   <input type="radio" name="surcharge-existing" checked={draft.existing === "skip"} onChange={() => setDraft({ ...draft, existing: "skip" })} />
-                  <span className="choice__text">跳过，只填空着的</span>
+                  <span className="choice__text">{tx("跳过，只填空着的", "Skip; fill only empty ones")}</span>
                 </label>
-                {draft.existing === "overwrite" && (plan?.multiSegment ?? 0) > 0 && <p className="field__hint surcharge-dialog__warn">{`有 ${plan?.multiSegment} 个组合有不止一段日期，只改每个组合最后一段，其余的请展开后逐条改。`}</p>}
+                {draft.existing === "overwrite" && (plan?.multiSegment ?? 0) > 0 && <p className="field__hint surcharge-dialog__warn">{tx(`有 ${plan?.multiSegment} 个组合有不止一段日期，只改每个组合最后一段，其余的请展开后逐条改。`, `${plan?.multiSegment} combinations have more than one date period; only the last period of each is changed. Expand to edit the others one by one.`)}</p>}
               </fieldset>
             )}
             <p role="status" className="surcharge-dialog__result">
-              {draft.mode === "edit" ? `会填 ${plan?.fill ?? 0} 个空着的组合，改 ${plan?.overwrite ?? 0} 个已经填了的。` : `会填 ${plan?.fill ?? 0} 个组合。`}
+              {draft.mode === "edit" ? tx(`会填 ${plan?.fill ?? 0} 个空着的组合，改 ${plan?.overwrite ?? 0} 个已经填了的。`, `Fills ${plan?.fill ?? 0} empty combinations and changes ${plan?.overwrite ?? 0} filled ones.`) : tx(`会填 ${plan?.fill ?? 0} 个组合。`, `Fills ${plan?.fill ?? 0} combinations.`)}
             </p>
-            {overLimit && <p className="field__error">{`这次会展开成 ${expandCount} 条，加上还没保存的 ${pendingOther} 条超过了一次最多保存的 ${PRICE_LIMITS.maxBatchChanges} 条。请先保存，或少勾几个车型组和套餐。`}</p>}
+            {overLimit && <p className="field__error">{tx(`这次会展开成 ${expandCount} 条，加上还没保存的 ${pendingOther} 条超过了一次最多保存的 ${PRICE_LIMITS.maxBatchChanges} 条。请先保存，或少勾几个车型组和套餐。`, `This expands to ${expandCount} rows; with the ${pendingOther} unsaved ones that exceeds the ${PRICE_LIMITS.maxBatchChanges} that can be saved at once. Save first, or tick fewer vehicle groups and packages.`)}</p>}
           </div>
         )}
       </Dialog>
 
       <Dialog
         open={removeTarget !== null}
-        title={`删除加价区域「${removeTarget === null ? "" : nameOf(removeTarget)}」？`}
+        title={tx(`删除加价区域「${removeTarget === null ? "" : nameOf(removeTarget)}」？`, `Delete surcharge area “${removeTarget === null ? "" : nameOf(removeTarget)}”?`)}
         onClose={() => setConfirmRemove(null)}
         footer={
           <>
             <Button variant="secondary" data-autofocus onClick={() => setConfirmRemove(null)}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
             <Button
               className="button--danger-text"
@@ -997,15 +1003,15 @@ export function AreaSurchargeBlock(props: {
                 if (removeTarget === null) return;
                 state.setRemoving(new Set([...removing, removeTarget]));
                 setConfirmRemove(null);
-                props.announce(`「${nameOf(removeTarget)}」将删除，点保存后生效`);
+                props.announce(tx(`「${nameOf(removeTarget)}」将删除，点保存后生效`, `“${nameOf(removeTarget)}” will be deleted when you save`));
               }}
             >
-              删除
+              {tx("删除", "Delete")}
             </Button>
           </>
         }
       >
-        <p>{`这个区域的 ${removeCount} 条区域加价会停用，记录保留，以后可以在「已删除的加价区域」里恢复。保存以后，上车点或下车点只在「${removeTarget === null ? "" : nameOf(removeTarget)}」里的包车单不再报价，客人会看到「${NO_ONLINE_QUOTE}」。`}</p>
+        <p>{tx(`这个区域的 ${removeCount} 条区域加价会停用，记录保留，以后可以在「已删除的加价区域」里恢复。保存以后，上车点或下车点只在「${removeTarget === null ? "" : nameOf(removeTarget)}」里的包车单不再报价，客人会看到「${NO_ONLINE_QUOTE}」。`, `This area’s ${removeCount} area surcharges will be disabled; the records are kept and can be restored under “Deleted surcharge areas”. After saving, charters with pickup or drop-off only in “${removeTarget === null ? "" : nameOf(removeTarget)}” are no longer quoted; customers see “${NO_ONLINE_QUOTE_EN}”`)}</p>
       </Dialog>
     </section>
   );
@@ -1013,6 +1019,8 @@ export function AreaSurchargeBlock(props: {
 
 /** 复选框组：「全部」是三态复选框（`02-components.md` 第 8 节）。 */
 export function CheckGroup({ legend, all, chosen, nameOf, error, onChange }: { legend: string; all: readonly string[]; chosen: readonly string[]; nameOf(id: string): string; error: string | undefined; onChange(next: string[]): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const allRef = useRef<HTMLInputElement>(null);
   const every = all.every((id) => chosen.includes(id));
   const some = !every && chosen.length > 0;
@@ -1024,7 +1032,7 @@ export function CheckGroup({ legend, all, chosen, nameOf, error, onChange }: { l
       <legend className="field__label">{legend}</legend>
       <label className="choice">
         <input ref={allRef} type="checkbox" checked={every} aria-checked={some ? "mixed" : every} onChange={() => onChange(every ? [] : [...all])} />
-        <span className="choice__text">{`全部（${all.length} 个）`}</span>
+        <span className="choice__text">{tx(`全部（${all.length} 个）`, `All (${all.length})`)}</span>
       </label>
       {all.map((id) => (
         <label key={id} className="choice">
