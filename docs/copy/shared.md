@@ -1830,4 +1830,4 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:25](../../apps/web/src/lib/notification-display.ts#L25) |
+| `notification-display.notificationLocale` | 已走 key | 简体中文 | 文字 | [notification-display.ts:50](../../apps/web/src/lib/notification-display.ts#L50) |

@@ -2,6 +2,7 @@
  * 订单中心（异常队列、工单、赔付表）在页面上的说法（M4-03，ADR 0034）。名称取自 @nozomi/domain 的同一份清单；
  * 界面上叫「供应商」不叫「租户」，所以 domain 里带「租户」的名字在这里换成「供应商」。
  */
+import type { ConsoleLang } from "./console-lang.ts";
 import {
   COMPENSATION_SCENARIO_NAMES,
   type CompensationScenario,
@@ -199,7 +200,18 @@ export function assigneeText(assignee: { id: string; name: string | null } | nul
 // ---- 工单 ----
 
 /** 「租户申诉」在界面上叫「供应商申诉」。 */
-export function ticketTypeName(type: TicketType): string {
+/** 英文（供应商后台选 English 时，M13-06） */
+const TICKET_TYPE_NAMES_EN: Readonly<Record<TicketType, string>> = { complaint: "Customer complaint", no_show_review: "No-show review", fulfilment_failure: "Fulfilment failure", order_change: "Order change", lost_and_found: "Lost and found", tenant_appeal: "Supplier appeal", other: "Other" };
+const TICKET_STATUS_EN: Readonly<Record<TicketStatus, string>> = { open: "Open", awaiting_tenant: "Awaiting supplier reply", in_progress: "In progress", pending_review: "Decision under review", decided: "Decided", closed: "Closed" };
+export const TICKET_SOURCE_NAMES_EN: Readonly<Record<TicketSource, string>> = { guest: "Customer", channel: "Channel", tenant: "Supplier", platform: "Support", system: "System" };
+
+export function ticketStatusBadge(status: TicketStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = TICKET_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: TICKET_STATUS_EN[status] } : badge;
+}
+
+export function ticketTypeName(type: TicketType, lang: ConsoleLang = "zh"): string {
+  if (lang === "en") return TICKET_TYPE_NAMES_EN[type];
   return TICKET_TYPE_NAMES[type].replace("租户", "供应商");
 }
 
@@ -229,8 +241,12 @@ export const TICKET_SOURCE_NAMES: Readonly<Record<TicketSource, string>> = { gue
 export const LIABLE_PARTY_NAMES: Readonly<Record<LiableParty, string>> = { tenant: "供应商", platform: "平台" };
 
 /** 每种工单可选的结论和它在页面上的说法。 */
-export function outcomeName(type: TicketType, outcome: TicketOutcome | string | null): string {
+export function outcomeName(type: TicketType, outcome: TicketOutcome | string | null, lang: ConsoleLang = "zh"): string {
   if (outcome === null) return "—";
+  if (lang === "en") {
+    if (type === "no_show_review") return outcome === "approved" ? "Approved (customer no-show)" : outcome === "rejected" ? "Rejected (treated as not fulfilled)" : outcome;
+    return ({ upheld: "Upheld", rejected: "Not upheld", resolved: "Resolved", approved: "Approved" } as Readonly<Record<string, string>>)[outcome] ?? outcome;
+  }
   if (type === "no_show_review") return outcome === "approved" ? "通过（客人未出现）" : outcome === "rejected" ? "驳回（按未履约处理）" : outcome;
   if (outcome === "upheld") return "成立";
   if (outcome === "rejected") return "不成立";
@@ -246,7 +262,8 @@ export function scenarioName(scenario: CompensationScenario): string {
 export const PAYOUT_STATUS_NAMES: Readonly<Record<"none" | "pending" | "paid", string>> = { none: "不用另付", pending: "待财务另付", paid: "已另付" };
 
 /** 留言是谁写的。运营后台：平台员工写名字（同事名单里找），别的写身份；供应商后台：平台写「平台」，自己这边写「你们」。 */
-export function authorText(message: { author_type: string; author_id: string | null }, names: ReadonlyMap<string, string>, viewer: "platform" | "tenant"): string {
+export function authorText(message: { author_type: string; author_id: string | null }, names: ReadonlyMap<string, string>, viewer: "platform" | "tenant", lang: ConsoleLang = "zh"): string {
+  if (lang === "en" && viewer === "tenant") return ({ platform_user: "Platform", tenant_user: "You", channel: "Channel", guest: "Customer" } as Readonly<Record<string, string>>)[message.author_type] ?? "System";
   switch (message.author_type) {
     case "platform_user":
       return viewer === "tenant" ? "平台" : message.author_id === null ? "平台员工" : (names.get(message.author_id) ?? "平台员工");

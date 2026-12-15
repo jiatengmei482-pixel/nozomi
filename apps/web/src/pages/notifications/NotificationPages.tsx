@@ -4,6 +4,8 @@
  * - 运营后台「通知模板」：按事件 × 接收方 × 语言 × 通道只读展示（模板是代码常量）。
  * - 供应商后台「设置 → 通知」：发给自己这家的记录、免打扰时段（改：`notification.manage`，管理员）。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { DRIVER_LINK_DELIVERY_MODES, DRIVER_LINK_DELIVERY_NAMES, type DriverLinkDeliveryMode, NOTIFICATION_AUDIENCES, NOTIFICATION_EVENTS, NOTIFICATION_STATUSES, type NotificationAudience, type NotificationEvent, type NotificationStatus, NOTIFICATION_STATUS_NAMES, quietHoursIssue } from "@nozomi/domain";
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -32,7 +34,7 @@ import { useToast } from "../../components/Toast.tsx";
 import { orderPath } from "../../lib/dispatch-display.ts";
 import { failureText } from "../../lib/failure.ts";
 import { formatLocalDateTime } from "../../lib/master-display.ts";
-import { PLATFORM_NOTIFICATIONS_PATH, PLATFORM_NOTIFICATION_TEMPLATES_PATH, notificationAudienceName, notificationErrorText, notificationEventName, notificationLocaleName } from "../../lib/notification-display.ts";
+import { NOTIFICATION_STATUS_NAMES_EN, PLATFORM_NOTIFICATIONS_PATH, PLATFORM_NOTIFICATION_TEMPLATES_PATH, notificationAudienceName, notificationErrorText, notificationEventName, notificationLocaleName } from "../../lib/notification-display.ts";
 import { platformOrderPath } from "../../lib/order-money-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
@@ -55,30 +57,34 @@ function tableState(status: string): "ready" | "forbidden" | "error" | "loading"
 
 const oneOf = <T extends string>(values: readonly T[], value: string | null): T | null => (values as readonly string[]).includes(value ?? "") ? (value as T) : null;
 
-function columns(extra: { orderLink: (id: string) => string; audience: boolean; retry?: (row: NotificationRow) => ReactNode }): Column<NotificationRow>[] {
+function columns(extra: { orderLink: (id: string) => string; audience: boolean; retry?: (row: NotificationRow) => ReactNode; lang?: ConsoleLang }): Column<NotificationRow>[] {
+  const lang = extra.lang ?? "zh";
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   return [
-    { key: "time", header: "时间", cell: (row) => <time dateTime={row.created_at}>{formatLocalDateTime(row.created_at)}</time> },
-    { key: "event", header: "事件", wrap: true, cell: (row) => notificationEventName(row.event) },
+    { key: "time", header: tx("时间", "Time"), cell: (row) => <time dateTime={row.created_at}>{formatLocalDateTime(row.created_at)}</time> },
+    { key: "event", header: tx("事件", "Event"), wrap: true, cell: (row) => notificationEventName(row.event, lang) },
     ...(extra.audience ? [{ key: "audience", header: "接收方", cell: (row: NotificationRow) => notificationAudienceName(row.audience) }] : []),
-    { key: "recipient", header: "收件人", wrap: true, cell: (row) => <span className="mono">{row.recipient}</span> },
-    { key: "order", header: "订单", cell: (row) => (row.order === null ? <span className="table__muted">—</span> : <Link className="link mono" to={extra.orderLink(row.order.id)}>{row.order.order_no ?? row.order.id.slice(0, 8)}</Link>) },
-    { key: "status", header: "状态", cell: (row) => <StatusBadge {...STATUS_BADGES[row.status]} /> },
-    { key: "attempts", header: "尝试", align: "end", cell: (row) => row.attempts },
+    { key: "recipient", header: tx("收件人", "Recipient"), wrap: true, cell: (row) => <span className="mono">{row.recipient}</span> },
+    { key: "order", header: tx("订单", "Order"), cell: (row) => (row.order === null ? <span className="table__muted">—</span> : <Link className="link mono" to={extra.orderLink(row.order.id)}>{row.order.order_no ?? row.order.id.slice(0, 8)}</Link>) },
+    { key: "status", header: tx("状态", "Status"), cell: (row) => <StatusBadge tone={STATUS_BADGES[row.status].tone} label={lang === "en" ? (NOTIFICATION_STATUS_NAMES_EN[row.status] ?? row.status) : STATUS_BADGES[row.status].label} /> },
+    { key: "attempts", header: tx("尝试", "Attempts"), align: "end", cell: (row) => row.attempts },
     {
       key: "detail",
-      header: "说明",
+      header: tx("说明", "Details"),
       wrap: true,
       cell: (row) => (
         <span className="table__names">
-          <span>{row.status === "sent" && row.sent_at !== null ? `${formatLocalDateTime(row.sent_at)} 邮件服务器已接收` : (notificationErrorText(row.last_error) ?? "—")}</span>
-          {row.status === "pending" && row.next_attempt_at !== null && row.last_error !== null && row.last_error.code !== "NOT_CONFIGURED" && <span className="table__other-names">{`下次发送 ${formatLocalDateTime(row.next_attempt_at)}`}</span>}
-          {row.status === "pending" && <span className="table__other-names">{`过了 ${formatLocalDateTime(row.expires_at)} 不再发送`}</span>}
+          <span>{row.status === "sent" && row.sent_at !== null ? tx(`${formatLocalDateTime(row.sent_at)} 邮件服务器已接收`, `${formatLocalDateTime(row.sent_at)} accepted by the mail server`) : (notificationErrorText(row.last_error, lang) ?? "—")}</span>
+          {row.status === "pending" && row.next_attempt_at !== null && row.last_error !== null && row.last_error.code !== "NOT_CONFIGURED" && <span className="table__other-names">{tx(`下次发送 ${formatLocalDateTime(row.next_attempt_at)}`, `Next attempt ${formatLocalDateTime(row.next_attempt_at)}`)}</span>}
+          {row.status === "pending" && <span className="table__other-names">{tx(`过了 ${formatLocalDateTime(row.expires_at)} 不再发送`, `Not sent after ${formatLocalDateTime(row.expires_at)}`)}</span>}
         </span>
       ),
     },
-    ...(extra.retry ? [{ key: "actions", header: "操作", cell: (row: NotificationRow) => extra.retry?.(row) }] : []),
+    ...(extra.retry ? [{ key: "actions", header: tx("操作", "Actions"), cell: (row: NotificationRow) => extra.retry?.(row) }] : []),
   ];
 }
+
+const NO_ACCESS_EN = { title: "You do not have access to this page", description: "Ask your administrator to give you access if you need it." };
 
 export function PlatformNotificationsPage() {
   const { portal, account, token, handleAuthFailure } = usePortalSession();
@@ -194,7 +200,12 @@ export function NotificationTemplatesPage() {
   );
 }
 
+/** 司机链接发送方式：英文（M13-06） */
+const DELIVERY_EN = { auto: "Send automatically", manual: "Dispatcher sends manually" } as const;
+
 function QuietHoursCard({ settings, canManage, onSaved }: { settings: NotificationSettings; canManage: boolean; onSaved(next: NotificationSettings): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const [start, setStart] = useState(settings.quiet_hours?.start ?? "");
@@ -204,41 +215,41 @@ function QuietHoursCard({ settings, canManage, onSaved }: { settings: Notificati
   const save = async (submitted: FormEvent): Promise<void> => {
     submitted.preventDefault();
     if ((start === "") !== (end === "")) {
-      setProblem("开始和结束要一起填；都留空就是不设免打扰");
+      setProblem(tx("开始和结束要一起填；都留空就是不设免打扰", "Fill in both start and end, or leave both empty for no quiet hours"));
       return;
     }
     const hours = start === "" ? null : { start, end };
     const issue = hours === null ? null : quietHoursIssue(hours);
     if (issue !== null) {
-      setProblem(issue === "SAME_TIME" ? "开始和结束不能是同一个时间" : "时间要写成 22:00 这样");
+      setProblem(issue === "SAME_TIME" ? tx("开始和结束不能是同一个时间", "Start and end cannot be the same time") : tx("时间要写成 22:00 这样", "Write times like 22:00"));
       return;
     }
     setProblem(null);
     setWorking(true);
     try {
       onSaved(await saveNotificationSettings(token, settings.version, hours));
-      toast("已保存");
+      toast(tx("已保存", "Saved"));
     } catch (err) {
       if (handleAuthFailure(err)) return;
-      setProblem(err instanceof ApiError && err.code === "VERSION_CONFLICT" ? "别人刚改过，请刷新页面后再改" : failureText(err, "保存"));
+      setProblem(err instanceof ApiError && err.code === "VERSION_CONFLICT" ? tx("别人刚改过，请刷新页面后再改", "Someone else just changed this. Refresh the page and try again") : failureText(err, "保存", lang));
     } finally {
       setWorking(false);
     }
   };
   return (
     <section className="card">
-      <h2 className="card__title">免打扰时段</h2>
-      <p>这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。</p>
+      <h2 className="card__title">{tx("免打扰时段", "Quiet hours")}</h2>
+      <p>{tx("这个时段里的通知邮件等时段结束后再发。用车当天的订单通知不受限制，照常马上发。时间是东京时间，可以跨午夜（如 22:00 到 07:00）。", "Notification emails in this period are sent after it ends. Notices about same-day orders are not held and go out right away. Times are Tokyo time and can cross midnight (e.g. 22:00 to 07:00).")}</p>
       <form className="form" noValidate onSubmit={(submitted) => void save(submitted)}>
         {problem !== null && <Alert kind="danger">{problem}</Alert>}
-        <TextField label="开始" type="time" value={start} readOnly={!canManage} onChange={(changed) => setStart(changed.target.value)} />
-        <TextField label="结束" type="time" value={end} readOnly={!canManage} onChange={(changed) => setEnd(changed.target.value)} />
+        <TextField label={tx("开始", "Start")} type="time" value={start} readOnly={!canManage} onChange={(changed) => setStart(changed.target.value)} />
+        <TextField label={tx("结束", "End")} type="time" value={end} readOnly={!canManage} onChange={(changed) => setEnd(changed.target.value)} />
         {canManage ? (
           <div className="form__actions">
-            <Button variant="primary" type="submit" loading={working} loadingText="保存中…">保存</Button>
+            <Button variant="primary" type="submit" loading={working} loadingText={tx("保存中…", "Saving…")}>{tx("保存", "Save")}</Button>
           </div>
         ) : (
-          <p className="field__hint">只有管理员能改。</p>
+          <p className="field__hint">{tx("只有管理员能改。", "Only administrators can change this.")}</p>
         )}
       </form>
     </section>
@@ -246,6 +257,8 @@ function QuietHoursCard({ settings, canManage, onSaved }: { settings: Notificati
 }
 
 function DriverLinkDeliveryCard({ settings, canManage, onSaved }: { settings: NotificationSettings; canManage: boolean; onSaved(next: NotificationSettings): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const [mode, setMode] = useState<DriverLinkDeliveryMode>(settings.driver_link_delivery);
@@ -257,36 +270,38 @@ function DriverLinkDeliveryCard({ settings, canManage, onSaved }: { settings: No
     setWorking(true);
     try {
       onSaved(await saveNotificationSettings(token, settings.version, settings.quiet_hours, mode));
-      toast("已保存");
+      toast(tx("已保存", "Saved"));
     } catch (err) {
       if (handleAuthFailure(err)) return;
-      setProblem(err instanceof ApiError && err.code === "VERSION_CONFLICT" ? "别人刚改过，请刷新页面后再改" : failureText(err, "保存"));
+      setProblem(err instanceof ApiError && err.code === "VERSION_CONFLICT" ? tx("别人刚改过，请刷新页面后再改", "Someone else just changed this. Refresh the page and try again") : failureText(err, "保存", lang));
     } finally {
       setWorking(false);
     }
   };
   return (
     <section className="card">
-      <h2 className="card__title">司机链接发送方式</h2>
-      <p>选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。</p>
+      <h2 className="card__title">{tx("司机链接发送方式", "How driver links are sent")}</h2>
+      <p>{tx("选「系统自动发送」时，派车或改派后系统把司机链接发到司机档案里的邮箱；司机没有邮箱时提示调度员手动发。不管选哪一种，调度员都能复制链接。", "With “Send automatically”, after dispatch or reassignment the system emails the driver link to the email in the driver's profile; if the driver has no email, the dispatcher is asked to send it manually. Either way, dispatchers can copy the link.")}</p>
       {canManage ? (
         <form className="form" noValidate onSubmit={(submitted) => void save(submitted)}>
           {problem !== null && <Alert kind="danger">{problem}</Alert>}
-          <SelectField label="发送方式" value={mode} options={DRIVER_LINK_DELIVERY_MODES.map((value) => ({ value, label: DRIVER_LINK_DELIVERY_NAMES[value] }))} onChange={(value) => setMode(value)} />
+          <SelectField label={tx("发送方式", "Sending method")} value={mode} options={DRIVER_LINK_DELIVERY_MODES.map((value) => ({ value, label: lang === "en" ? DELIVERY_EN[value] : DRIVER_LINK_DELIVERY_NAMES[value] }))} onChange={(value) => setMode(value)} />
           <div className="form__actions">
-            <Button variant="primary" type="submit" loading={working} loadingText="保存中…">更新发送方式</Button>
+            <Button variant="primary" type="submit" loading={working} loadingText={tx("保存中…", "Saving…")}>{tx("更新发送方式", "Update sending method")}</Button>
           </div>
         </form>
       ) : (
-        <p className="field__hint">{`现在是「${DRIVER_LINK_DELIVERY_NAMES[settings.driver_link_delivery]}」。只有管理员能改。`}</p>
+        <p className="field__hint">{lang === "en" ? `Currently “${DELIVERY_EN[settings.driver_link_delivery]}”. Only administrators can change this.` : `现在是「${DRIVER_LINK_DELIVERY_NAMES[settings.driver_link_delivery]}」。只有管理员能改。`}</p>
       )}
     </section>
   );
 }
 
 export function TenantNotificationsPage() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { portal, account } = usePortalSession();
-  useDocumentTitle(`通知 · NOZOMI ${portal.name}`);
+  useDocumentTitle(tx(`通知 · NOZOMI ${portal.name}`, "Notifications · NOZOMI Supplier console"));
   const canRead = useTenantCan("notification.read");
   const canManage = useTenantCan("notification.manage");
   const [params, setParams] = useSearchParams();
@@ -295,33 +310,33 @@ export function TenantNotificationsPage() {
   const records = useLoad(`tenant-notifications|${orderId}|${status}`, canRead ? (t) => listTenantNotifications(t, { limit: PAGE_SIZE, ...(orderId === null ? {} : { order_id: orderId }), ...(status === null ? {} : { status }) }) : null);
   const settings = useLoad("tenant-notification-settings", canRead ? (t) => getNotificationSettings(t) : null);
   const shell = (content: ReactNode): ReactNode => (
-    <AppShell pageName="通知" trail={[{ label: "设置" }]}>
-      <Page title="通知">{content}</Page>
+    <AppShell pageName={tx("通知", "Notifications")} trail={[{ label: tx("设置", "Settings") }]}>
+      <Page title={tx("通知", "Notifications")}>{content}</Page>
     </AppShell>
   );
-  if (account.status === "ready" && !canRead) return shell(NO_ACCESS);
+  if (account.status === "ready" && !canRead) return shell(lang === "en" ? <StateBlock tone="neutral" title={NO_ACCESS_EN.title} description={NO_ACCESS_EN.description} /> : NO_ACCESS);
   return shell(
     <>
-      <p className="page-intro">新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。</p>
-      {settings.state.status === "error" && <Alert kind="danger">免打扰设置没有读出来，请刷新页面再试。</Alert>}
+      <p className="page-intro">{tx("新订单、修改、取消、派车提醒等通知会发邮件给你们的管理员和调度。", "Notices such as new orders, changes, cancellations and dispatch reminders are emailed to your administrators and dispatchers.")}</p>
+      {settings.state.status === "error" && <Alert kind="danger">{tx("免打扰设置没有读出来，请刷新页面再试。", "Could not load the quiet-hours setting. Refresh the page and try again.")}</Alert>}
       {settings.state.data !== null && <QuietHoursCard key={settings.state.data.version} settings={settings.state.data} canManage={canManage} onSaved={settings.set} />}
       {settings.state.data !== null && <DriverLinkDeliveryCard key={`driver-link-${settings.state.data.version}`} settings={settings.state.data} canManage={canManage} onSaved={settings.set} />}
       <section className="card">
         <div className="card__title-row">
-          <h2 className="card__title">发送记录</h2>
+          <h2 className="card__title">{tx("发送记录", "Sent log")}</h2>
         </div>
-        <p>「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。</p>
+        <p>{tx("「已发送」表示邮件服务器已接收，不等于已进收件箱；没收到的话先看看垃圾邮件。", "“Sent” means accepted by the mail server, not necessarily delivered to the inbox. If you did not get it, check your spam folder.")}</p>
         {orderId !== null && (
           <Alert kind="info">
-            只看这一单的通知。<Button variant="text" size="sm" onClick={() => setParams({}, { replace: true })}>看全部</Button>
+            {tx("只看这一单的通知。", "Showing notifications for this order only.")}<Button variant="text" size="sm" onClick={() => setParams({}, { replace: true })}>{tx("看全部", "Show all")}</Button>
           </Alert>
         )}
         <div className="filter-bar">
           <SelectField
             inline
-            label="状态"
+            label={tx("状态", "Status")}
             value={status ?? "all"}
-            options={[{ value: "all", label: "全部" }, ...NOTIFICATION_STATUSES.map((value) => ({ value, label: NOTIFICATION_STATUS_NAMES[value] }))]}
+            options={[{ value: "all", label: tx("全部", "All") }, ...NOTIFICATION_STATUSES.map((value) => ({ value, label: lang === "en" ? (NOTIFICATION_STATUS_NAMES_EN[value] ?? value) : NOTIFICATION_STATUS_NAMES[value] }))]}
             onChange={(value) => {
               const next = new URLSearchParams(params);
               if (value === "all") next.delete("status");
@@ -331,15 +346,15 @@ export function TenantNotificationsPage() {
           />
         </div>
         <DataTable
-          label="发送记录"
-          columns={columns({ orderLink: orderPath, audience: false })}
+          label={tx("发送记录", "Sent log")}
+          columns={columns({ orderLink: orderPath, audience: false, lang })}
           rows={records.state.data?.items ?? []}
           rowKey={(row) => row.id}
           state={tableState(records.state.status)}
           onRetry={records.reload}
-          empty={<StateBlock tone="neutral" title="还没有发给你们的通知" description="有新订单等事情时，发送记录会显示在这里。" />}
+          empty={<StateBlock tone="neutral" title={tx("还没有发给你们的通知", "No notifications sent to you yet")} description={tx("有新订单等事情时，发送记录会显示在这里。", "When there is something like a new order, the sent log appears here.")} />}
         />
-        {records.state.data !== null && records.state.data.total > records.state.data.items.length && <p className="field__hint">{`共 ${records.state.data.total} 条，这里显示最新的 ${records.state.data.items.length} 条；按状态筛选或从订单进来可以找到更早的。`}</p>}
+        {records.state.data !== null && records.state.data.total > records.state.data.items.length && <p className="field__hint">{tx(`共 ${records.state.data.total} 条，这里显示最新的 ${records.state.data.items.length} 条；按状态筛选或从订单进来可以找到更早的。`, `${records.state.data.total} in total; showing the latest ${records.state.data.items.length}. Filter by status or open from an order to find older ones.`)}</p>}
       </section>
     </>,
   );
