@@ -3,7 +3,10 @@
  * 在月历上选一段日期可以直接去新建调价规则。每一天的数来自接口（后端按 @nozomi/domain 的 tripPrice 算），页面不重算。
  * 一套标记两种排法：≥ 768px 是七列的格子，更窄时每天一行（样式在 products.css）。
  */
-import { PRICING_MODEL_NAMES, type TripDirection, priceDirectionNames } from "@nozomi/domain";
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
+import { directionName, pricingModelName } from "../../../lib/price-form.ts";
+import { PRICING_MODEL_NAMES, type TripDirection } from "@nozomi/domain";
 import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { type CalendarDay, type PriceCalendar, getPriceCalendar, ruleAreaId } from "../../../api/prices.ts";
@@ -15,7 +18,7 @@ import { StateBlock } from "../../../components/States.tsx";
 import { StepLoadState } from "../StepLoadState.tsx";
 import { stepText } from "../../../lib/adjust-form.ts";
 import { displayName, shortName } from "../../../lib/master-display.ts";
-import { TREND_NAMES, addMonths, cellView, clampMonth, daysInRange, exactTextMoney, isWholeText, monthDates, monthOf, monthRange, monthTitle, monthWeeks, moveDay, orderedRange, rangeMark, sameDayIn, segmentAt, spokenDate, weekdayName } from "../../../lib/price-calendar.ts";
+import { TREND_NAMES, trendName, addMonths, cellView, clampMonth, daysInRange, exactTextMoney, isWholeText, monthDates, monthOf, monthRange, monthTitle, monthWeeks, moveDay, orderedRange, rangeMark, sameDayIn, segmentAt, spokenDate, weekdayName } from "../../../lib/price-calendar.ts";
 import { moneyText } from "../../../lib/product-display.ts";
 import { tidyTime } from "../../../lib/time-input.ts";
 import { useLoad } from "../../../lib/use-load.ts";
@@ -34,14 +37,24 @@ export interface CalendarHandoff {
   back: string;
 }
 
+const WEEKDAYS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const MARK_EN = { start: "Start", end: "End" };
+const SELECTED_EN = "Selected ";
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDateEn = (date: string): string => `${MONTHS_EN[Number(date.slice(5, 7)) - 1] ?? ""} ${Number(date.slice(8))}`;
+const daysEn = (days: number): string => `, ${days} ${days === 1 ? "day" : "days"}`;
+
 export function CalendarTab({ shared }: { shared: PricesShared }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { frame, product, prices, adjusts } = shared;
   const { price: pricePath } = frame.source.paths;
   const readOnly = frame.readOnly;
   const currency = prices.currency;
   const location = useLocation();
   const [params, setParams] = useSearchParams();
-  const directionNames = priceDirectionNames(product.poi?.type ?? null);
+  const station = product.poi?.type === "station" || product.poi?.type === "exit";
+  const directionNames = { pickup: directionName("pickup", station), dropoff: directionName("dropoff", station) };
   const airport = product.category === "airport_transfer";
   const charter = product.category === "charter";
   const areaIds = product.areas.map((area) => area.area_id);
@@ -88,7 +101,7 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
 
   const areaName = (id: string): string => displayName(product.areas.find((area) => area.area_id === id)?.name).text;
   const groupName = (id: string): string => displayName(product.vehicle_groups.find((group) => group.vehicle_group_id === id)?.name).text;
-  const variant = direction !== null ? directionNames[direction] : packageHours !== null ? `${packageHours} 小时` : null;
+  const variant = direction !== null ? directionNames[direction] : packageHours !== null ? tx(`${packageHours} 小时`, `${packageHours} h`) : null;
   const comboName = [toAreaId !== null ? `${areaName(areaId)} → ${areaName(toAreaId)}` : areaName(areaId), groupName(groupId), variant].filter((part) => part !== null).join(" · ");
   const hasPrices = prices.items.length > 0;
   const canLoad = hasPrices && areaId !== "" && groupId !== "" && (!charter || packageHours !== null);
@@ -218,7 +231,7 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
   if (!hasPrices) {
     return (
       <section className="card">
-        <StateBlock tone="neutral" title="还没有价格，日历上没有东西可看" description="先到「价格规则」页签把价格填上，这里就会显示每一天的结算价。" action={<LinkButton variant="primary" to={pricePath(product.id)}>{readOnly ? "去看价格" : "去填价格"}</LinkButton>} />
+        <StateBlock tone="neutral" title={tx("还没有价格，日历上没有东西可看", "No prices yet, so the calendar has nothing to show")} description={tx("先到「价格规则」页签把价格填上，这里就会显示每一天的结算价。", "Fill in prices on the “Price rules” tab first; each day’s settlement price then shows here.")} action={<LinkButton variant="primary" to={pricePath(product.id)}>{readOnly ? tx("去看价格", "View prices") : tx("去填价格", "Fill in prices")}</LinkButton>} />
       </section>
     );
   }
@@ -251,11 +264,11 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
   const rulesLink = (hash = ""): string => `${pricePath(product.id)}${hash}`;
 
   const detail = (day: CalendarDay | null, headingId: string): ReactNode => {
-    if (day === null) return <p className="calendar-detail__loading">{loaded.state.status === "error" ? "没有加载出来。" : "加载中…"}</p>;
+    if (day === null) return <p className="calendar-detail__loading">{loaded.state.status === "error" ? tx("没有加载出来。", "Couldn't load.") : tx("加载中…", "Loading…")}</p>;
     const segment = segmentAt(day, time);
     const unpriceable = segment?.no_price_reason === "NOT_POSITIVE" || segment?.no_price_reason === "OVER_LIMIT";
     const rule = priceRuleOf(day);
-    const spans = prices.items.filter((item) => item.area_id === areaId && item.vehicle_group_id === groupId && item.package_hours === packageHours && (direction === null || item.direction === "both" || item.direction === direction)).map((item) => (item.valid_to === null ? `${item.valid_from} 起` : `${item.valid_from} 至 ${item.valid_to}`));
+    const spans = prices.items.filter((item) => item.area_id === areaId && item.vehicle_group_id === groupId && item.package_hours === packageHours && (direction === null || item.direction === "both" || item.direction === direction)).map((item) => (item.valid_to === null ? tx(`${item.valid_from} 起`, `From ${item.valid_from}`) : tx(`${item.valid_from} 至 ${item.valid_to}`, `${item.valid_from} to ${item.valid_to}`)));
     return (
       <>
         <h4 className="calendar-detail__title" id={headingId}>
@@ -264,35 +277,35 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         </h4>
         {(segment === null || segment.final === null) && day.date < today ? (
           <>
-            <p className="calendar-detail__final calendar-detail__final--past">{unpriceable ? "这一天算不出价" : "这一天没有价格"}</p>
-            <p className="calendar-detail__combo">{`${time} 用车 · ${comboName}`}</p>
-            <p>这一天已经过去了，不会再有客人订这一天，不用补价格。</p>
+            <p className="calendar-detail__final calendar-detail__final--past">{unpriceable ? tx("这一天算不出价", "No price can be calculated for this day") : tx("这一天没有价格", "No price for this day")}</p>
+            <p className="calendar-detail__combo">{tx(`${time} 用车 · ${comboName}`, `Pickup at ${time} · ${comboName}`)}</p>
+            <p>{tx("这一天已经过去了，不会再有客人订这一天，不用补价格。", "This day has passed; nobody can book it any more, so no price is needed.")}</p>
           </>
         ) : segment === null || segment.final === null ? (
           <>
-            <p className="calendar-detail__final calendar-detail__final--none">{unpriceable ? "这一天算不出价" : "这一天没有价格"}</p>
-            <p className="calendar-detail__combo">{`${time} 用车 · ${comboName}`}</p>
+            <p className="calendar-detail__final calendar-detail__final--none">{unpriceable ? tx("这一天算不出价", "No price can be calculated for this day") : tx("这一天没有价格", "No price for this day")}</p>
+            <p className="calendar-detail__combo">{tx(`${time} 用车 · ${comboName}`, `Pickup at ${time} · ${comboName}`)}</p>
             {segment?.no_price_reason === "OVER_LIMIT" ? (
-              <p>调价之后的结算价超过了上限，客人询价时报不出价。请检查价格或调价规则是不是多打了几个零。</p>
+              <p>{tx("调价之后的结算价超过了上限，客人询价时报不出价。请检查价格或调价规则是不是多打了几个零。", "After adjustment the settlement price exceeds the limit, so requests can’t be quoted. Check the prices or adjustment rules for extra zeros.")}</p>
             ) : segment?.no_price_reason === "NOT_POSITIVE" ? (
-              <p>调价规则把这一天的价调到了不大于 0，客人询价时报不出价。请把下调改小。</p>
+              <p>{tx("调价规则把这一天的价调到了不大于 0，客人询价时报不出价。请把下调改小。", "An adjustment rule brings this day’s price to 0 or less, so requests can’t be quoted. Make the decrease smaller.")}</p>
             ) : segment?.no_price_reason === "RULE_DISABLED" ? (
-              <p>这一天的价格现在是停用的。</p>
+              <p>{tx("这一天的价格现在是停用的。", "This day’s price is currently disabled.")}</p>
             ) : segment?.no_price_reason === "NOT_IN_EFFECT" ? (
-              <p>{`这个组合的价格在这一天不生效${spans.length > 0 ? `：现有的价格是 ${spans.slice(0, 3).join("、")}${spans.length > 3 ? " 等" : ""}` : ""}。`}</p>
+              <p>{tx(`这个组合的价格在这一天不生效${spans.length > 0 ? `：现有的价格是 ${spans.slice(0, 3).join("、")}${spans.length > 3 ? " 等" : ""}` : ""}。`, `This combination’s prices aren’t in effect on this day${spans.length > 0 ? `: existing prices are ${spans.slice(0, 3).join(", ")}${spans.length > 3 ? " and more" : ""}` : ""}.`)}</p>
             ) : (
-              <p>这个组合还没有价格，客人询价时报不出价。</p>
+              <p>{tx("这个组合还没有价格，客人询价时报不出价。", "This combination has no price yet, so requests can’t be quoted.")}</p>
             )}
             <p className="calendar-detail__actions">
               {unpriceable ? (
                 segment?.adjusts[0] && (
                   <Link className="link" to={pricePath(product.id, "adjust", `/${segment.adjusts[0].rule_id}`)}>
-                    {readOnly ? "看这条规则" : "改这条规则"}
+                    {readOnly ? tx("看这条规则", "View this rule") : tx("改这条规则", "Edit this rule")}
                   </Link>
                 )
               ) : (
                 <Link className="link" to={rulesLink(day.price_rule ? `#price-row-${day.price_rule.id}` : "")}>
-                  {readOnly ? "去看价格" : segment?.no_price_reason === "RULE_DISABLED" ? "去启用" : segment?.no_price_reason === "NOT_IN_EFFECT" ? "去改生效日期" : "去填价格"}
+                  {readOnly ? tx("去看价格", "View prices") : segment?.no_price_reason === "RULE_DISABLED" ? tx("去启用", "Enable it") : segment?.no_price_reason === "NOT_IN_EFFECT" ? tx("去改生效日期", "Change the dates") : tx("去填价格", "Fill in prices")}
                 </Link>
               )}
             </p>
@@ -300,28 +313,28 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         ) : (
           <>
             <p className="calendar-detail__final">
-              <span className="calendar-detail__final-label">结算价</span> {moneyText(segment.final, currency)}
-              {startsAt(day) && " 起"}
+              <span className="calendar-detail__final-label">{tx("结算价", "Settlement price")}</span> {moneyText(segment.final, currency)}
+              {startsAt(day) && tx(" 起", " +")}
             </p>
-            <p className="calendar-detail__combo">{`${time} 用车 · ${comboName}`}</p>
+            <p className="calendar-detail__combo">{tx(`${time} 用车 · ${comboName}`, `Pickup at ${time} · ${comboName}`)}</p>
             <dl className="calendar-detail__steps">
               <div className="calendar-detail__row">
-                <dt>基础价</dt>
+                <dt>{tx("基础价", "Base price")}</dt>
                 <dd>{segment.base === null ? "—" : exactTextMoney(segment.base, currency)}</dd>
               </div>
               {toAreaId !== null && day.route_rule !== undefined && day.route_rule !== null && (
                 <div className="calendar-detail__row calendar-detail__row--sub">
-                  <dt>{day.route_rule ? `线路价 · ${areaName(areaId)} → ${areaName(toAreaId)}` : "区域价（这条线路这个车型组没有线路价）"}</dt>
+                  <dt>{day.route_rule ? tx(`线路价 · ${areaName(areaId)} → ${areaName(toAreaId)}`, `Route price · ${areaName(areaId)} → ${areaName(toAreaId)}`) : tx("区域价（这条线路这个车型组没有线路价）", "Area price (no route price for this route and vehicle group)")}</dt>
                   <dd />
                 </div>
               )}
               {day.price_rule && (
                 <div className="calendar-detail__row calendar-detail__row--sub">
-                  <dt>{`${PRICING_MODEL_NAMES[day.price_rule.pricing_model]} · ${day.price_rule.valid_to === null ? `${day.price_rule.valid_from} 起一直有效` : `${day.price_rule.valid_from} 至 ${day.price_rule.valid_to}`}`}</dt>
+                  <dt>{tx(`${PRICING_MODEL_NAMES[day.price_rule.pricing_model]} · ${day.price_rule.valid_to === null ? `${day.price_rule.valid_from} 起一直有效` : `${day.price_rule.valid_from} 至 ${day.price_rule.valid_to}`}`, `${pricingModelName(day.price_rule.pricing_model)} · ${day.price_rule.valid_to === null ? `from ${day.price_rule.valid_from}, no end` : `${day.price_rule.valid_from} to ${day.price_rule.valid_to}`}`)}</dt>
                   <dd>
                     {rule !== null && (
                       <Link className="link" to={rulesLink(`#price-row-${rule.id}`)}>
-                        {readOnly ? "看这条价格" : "改这条价格"}
+                        {readOnly ? tx("看这条价格", "View this price") : tx("改这条价格", "Edit this price")}
                       </Link>
                     )}
                   </dd>
@@ -332,8 +345,8 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
                   <div className="calendar-detail__row">
                     <dt>{`${index + 1}　${adjust.name}`}</dt>
                     <dd>
-                      <Link className="link" to={pricePath(product.id, "adjust", `/${adjust.rule_id}`)} aria-label={`${readOnly ? "看这条规则" : "改这条规则"}：${adjust.name}`}>
-                        {readOnly ? "看这条规则" : "改这条规则"}
+                      <Link className="link" to={pricePath(product.id, "adjust", `/${adjust.rule_id}`)} aria-label={tx(`${readOnly ? "看这条规则" : "改这条规则"}：${adjust.name}`, `${readOnly ? "View this rule" : "Edit this rule"}: ${adjust.name}`)}>
+                        {readOnly ? tx("看这条规则", "View this rule") : tx("改这条规则", "Edit this rule")}
                       </Link>
                     </dd>
                   </div>
@@ -343,14 +356,14 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
                       <dd>
                         <span className="calendar-detail__delta">{exactTextMoney(step.delta, currency, true).replace(`${currency} `, "")}</span>
                         {exactTextMoney(step.after, currency)}
-                        {!isWholeText(step.after) && <span className="adjust-trial__note">（还没取整）</span>}
+                        {!isWholeText(step.after) && <span className="adjust-trial__note">{tx("（还没取整）", "(not yet rounded)")}</span>}
                       </dd>
                     </div>
                   ))}
                 </div>
               ))}
               <div className="calendar-detail__row calendar-detail__row--total">
-                <dt>{prices.rounding_unit > 1 ? `取整到 ${moneyText(prices.rounding_unit, currency)}` : "四舍五入"}</dt>
+                <dt>{prices.rounding_unit > 1 ? tx(`取整到 ${moneyText(prices.rounding_unit, currency)}`, `Rounded to ${moneyText(prices.rounding_unit, currency)}`) : tx("四舍五入", "Rounded to the nearest unit")}</dt>
                 <dd>{moneyText(segment.final, currency)}</dd>
               </div>
             </dl>
@@ -358,14 +371,14 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         )}
         {day.segments.length > 1 && (
           <>
-            <h5 className="calendar-detail__subtitle">这一天不同时段的价</h5>
+            <h5 className="calendar-detail__subtitle">{tx("这一天不同时段的价", "Prices for different times of this day")}</h5>
             <ul className="calendar-detail__segments">
               {day.segments.map((entry) => (
                 <li key={entry.from}>
-                  {entry === segment && <span className="calendar-detail__now">现在看的</span>}
+                  {entry === segment && <span className="calendar-detail__now">{tx("现在看的", "Showing")}</span>}
                   <span className="calendar-detail__span">{`${entry.from}–${entry.to}`}</span>
-                  <span className="calendar-detail__amount">{entry.final === null ? "没有价格" : moneyText(entry.final, currency)}</span>
-                  {entry.adjusts.length > 0 && <span className="calendar-detail__hit">{`命中${entry.adjusts.map((adjust) => `「${adjust.name}」`).join("")}`}</span>}
+                  <span className="calendar-detail__amount">{entry.final === null ? tx("没有价格", "No price") : moneyText(entry.final, currency)}</span>
+                  {entry.adjusts.length > 0 && <span className="calendar-detail__hit">{tx(`命中${entry.adjusts.map((adjust) => `「${adjust.name}」`).join("")}`, `Matched ${entry.adjusts.map((adjust) => `“${adjust.name}”`).join(" ")}`)}</span>}
                 </li>
               ))}
             </ul>
@@ -384,9 +397,15 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
     /** 已经过去的日子没有价格：只写文字，不用警告色（不可能再卖，提醒只是干扰；M1-14） */
     const past = date < today;
     const holiday = day?.holiday ? displayName(day.holiday.name).text : null;
-    const from = startsAt(day) ? " 起" : "";
+    const from = startsAt(day) ? tx(" 起", " +") : "";
     const spoken =
-      view === null
+      lang === "en"
+        ? view === null
+          ? `${spokenDate(date)}, ${loaded.state.status === "error" ? "couldn't load" : "loading"}`
+          : `${spokenDate(date)}, ${holiday ? `${holiday}, ` : ""}${isToday ? "today, " : ""}${
+              view.kind === "price" ? `settlement price ${moneyText(view.final ?? 0, currency)}${from}${view.trend ? `, ${trendName(view.trend)}` : ""}${view.rules.length > 0 ? `, matches ${view.rules[0]}${view.rules.length > 1 ? ` and ${view.rules.length - 1} more rules` : ""}` : ""}${view.split ? ", time-based" : ""}` : view.kind === "bad" ? "can't calculate" : `no price${view.disabled ? ", disabled" : ""}`
+            }${mark ? `, selected ${mark === "起" ? "start" : "end"}` : inRange ? ", selected" : ""}`
+        : view === null
         ? `${spokenDate(date)}，${loaded.state.status === "error" ? "没有加载出来" : "加载中"}`
         : `${spokenDate(date)}，${holiday ? `${holiday}，` : ""}${isToday ? "今天，" : ""}${
             view.kind === "price" ? `结算价 ${moneyText(view.final ?? 0, currency)}${from}${view.trend ? `，${TREND_NAMES[view.trend]}` : ""}${view.rules.length > 0 ? `，命中${view.rules[0]}${view.rules.length > 1 ? `等 ${view.rules.length} 条规则` : ""}` : ""}${view.split ? "，分时段" : ""}` : view.kind === "bad" ? "算不出价" : `没有价格${view.disabled ? "，已停用" : ""}`
@@ -419,8 +438,8 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         <span className="calendar__day" aria-hidden="true">
           <span className="calendar__num">{Number(date.slice(8))}</span>
           <span className="calendar__weekday">{weekdayName(date)}</span>
-          {isToday && <span className="calendar__today">今天</span>}
-          {mark && <span className="calendar__mark">{mark}</span>}
+          {isToday && <span className="calendar__today">{tx("今天", "Today")}</span>}
+          {mark && <span className="calendar__mark">{lang === "en" ? (mark === "起" ? MARK_EN.start : MARK_EN.end) : mark}</span>}
           {holiday && <span className="calendar__holiday">{holiday}</span>}
         </span>
         <span className="calendar__price" aria-hidden="true">
@@ -433,16 +452,16 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
               {from}
             </>
           ) : past ? (
-            <span className="calendar__flag calendar__flag--past">{view.kind === "bad" ? "算不出价" : "没有价格"}</span>
+            <span className="calendar__flag calendar__flag--past">{view.kind === "bad" ? tx("算不出价", "Can't calculate") : tx("没有价格", "No price")}</span>
           ) : (
             <span className={view.kind === "bad" ? "calendar__flag calendar__flag--bad" : "calendar__flag"}>
               <Icon name={view.kind === "bad" ? "alert-circle" : "alert-triangle"} />
-              {view.kind === "bad" ? "算不出价" : "没有价格"}
+              {view.kind === "bad" ? tx("算不出价", "Can't calculate") : tx("没有价格", "No price")}
             </span>
           )}
         </span>
         <span className="calendar__rules" aria-hidden="true">
-          {view?.disabled && "已停用"}
+          {view?.disabled && tx("已停用", "Disabled")}
           {view && view.rules.length > 0 && (
             <>
               {view.kind === "price" && view.trend && <Icon name={view.trend === "up" ? "arrow-up" : view.trend === "down" ? "arrow-down" : "minus"} />}
@@ -450,7 +469,7 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
               {view.rules.length > 1 && <span className="calendar__more">{`+${view.rules.length - 1}`}</span>}
             </>
           )}
-          {view?.split && <span className="tag calendar__split">分时段</span>}
+          {view?.split && <span className="tag calendar__split">{tx("分时段", "Time-based")}</span>}
         </span>
       </div>
     );
@@ -460,23 +479,24 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
     const days = week.filter((date): date is string => date !== null);
     const first = days[0] as string;
     const last = days.at(-1) as string;
+    if (lang === "en") return first === last ? shortDateEn(first) : `${shortDateEn(first)} – ${Number(last.slice(8))}`;
     return first === last ? `${Number(first.slice(5, 7))} 月 ${Number(first.slice(8))} 日` : `${Number(first.slice(5, 7))} 月 ${Number(first.slice(8))} 日 – ${Number(last.slice(8))} 日`;
   };
 
   return (
     <div className="calendar-tab">
       <div role="status" className="step__alerts">
-        {replaced && <Alert kind="info">{`原来看的那个组合已经不在这个商品里了，现在显示的是「${comboName}」。`}</Alert>}
+        {replaced && <Alert kind="info">{tx(`原来看的那个组合已经不在这个商品里了，现在显示的是「${comboName}」。`, `The combination you were viewing is no longer in this product; now showing “${comboName}”.`)}</Alert>}
       </div>
-      <div className="calendar-filters" role="group" aria-label="看哪个组合">
-        {select("calendar-area", "区域", areaId, product.areas.map((area) => ({ value: area.area_id, label: shortName(displayName(area.name).text) })), (value) => change({ area: value, vg: groupId }))}
-        {p2p && areaIds.length > 1 && select("calendar-to", "下车区域", toAreaId ?? "", [{ value: "", label: "同一区域（区域价）" }, ...product.areas.filter((area) => area.area_id !== areaId).map((area) => ({ value: area.area_id, label: `到 ${shortName(displayName(area.name).text)}` }))], (value) => change({ to: value === "" ? null : value }))}
-        {select("calendar-group", "车型组", groupId, product.vehicle_groups.map((group) => ({ value: group.vehicle_group_id, label: shortName(displayName(group.name).text) })), (value) => change({ vg: value, area: areaId }))}
-        {airport && select("calendar-direction", "方向", direction ?? "pickup", [{ value: "pickup", label: directionNames.pickup }, { value: "dropoff", label: directionNames.dropoff }], (value) => change({ dir: value === "pickup" ? null : value }))}
-        {charter && packages.length > 0 && select("calendar-package", "套餐", String(packageHours), packages.map((hours) => ({ value: String(hours), label: `${hours} 小时` })), (value) => change({ pkg: value }))}
+      <div className="calendar-filters" role="group" aria-label={tx("看哪个组合", "Choose a combination")}>
+        {select("calendar-area", tx("区域", "Area"), areaId, product.areas.map((area) => ({ value: area.area_id, label: shortName(displayName(area.name).text) })), (value) => change({ area: value, vg: groupId }))}
+        {p2p && areaIds.length > 1 && select("calendar-to", tx("下车区域", "Drop-off area"), toAreaId ?? "", [{ value: "", label: tx("同一区域（区域价）", "Same area (area price)") }, ...product.areas.filter((area) => area.area_id !== areaId).map((area) => ({ value: area.area_id, label: tx(`到 ${shortName(displayName(area.name).text)}`, `To ${shortName(displayName(area.name).text)}`) }))], (value) => change({ to: value === "" ? null : value }))}
+        {select("calendar-group", tx("车型组", "Vehicle group"), groupId, product.vehicle_groups.map((group) => ({ value: group.vehicle_group_id, label: shortName(displayName(group.name).text) })), (value) => change({ vg: value, area: areaId }))}
+        {airport && select("calendar-direction", tx("方向", "Direction"), direction ?? "pickup", [{ value: "pickup", label: directionNames.pickup }, { value: "dropoff", label: directionNames.dropoff }], (value) => change({ dir: value === "pickup" ? null : value }))}
+        {charter && packages.length > 0 && select("calendar-package", tx("套餐", "Package"), String(packageHours), packages.map((hours) => ({ value: String(hours), label: tx(`${hours} 小时`, `${hours} h`) })), (value) => change({ pkg: value }))}
         {slotted && (
           <label className="calendar-filters__item" htmlFor="calendar-time">
-            <span className="calendar-filters__label">用车时间</span>
+            <span className="calendar-filters__label">{tx("用车时间", "Pickup time")}</span>
             <input
               className="input input--sm input--mono calendar-filters__time"
               id="calendar-time"
@@ -498,18 +518,18 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
       </div>
       {slotted && (
         <p className="field__hint" id="calendar-time-hint">
-          有的调价规则只在某个时段生效。这里填几点，日历就显示几点用车的价。
+          {tx("有的调价规则只在某个时段生效。这里填几点，日历就显示几点用车的价。", "Some adjustment rules apply only at certain times. Enter a time and the calendar shows prices for pickups at that time.")}
         </p>
       )}
       <div className="calendar-month">
-        <IconButton icon="chevron-left" label="上个月" tooltipAlign="start" disabled={month <= range.first} onClick={() => goMonth(addMonths(month, -1))} />
+        <IconButton icon="chevron-left" label={tx("上个月", "Previous month")} tooltipAlign="start" disabled={month <= range.first} onClick={() => goMonth(addMonths(month, -1))} />
         <h3 className="calendar-month__title" aria-live="polite">
           {monthTitle(month)}
         </h3>
-        <IconButton icon="chevron-right" label="下个月" disabled={month >= range.last} onClick={() => goMonth(addMonths(month, 1))} />
+        <IconButton icon="chevron-right" label={tx("下个月", "Next month")} disabled={month >= range.last} onClick={() => goMonth(addMonths(month, 1))} />
         {month !== monthOf(today) && (
           <Button variant="text" size="sm" onClick={() => goMonth(monthOf(today))}>
-            回到本月
+            {tx("回到本月", "This month")}
           </Button>
         )}
         <Button
@@ -522,17 +542,17 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
             setEnd(null);
           }}
         >
-          选一段日期
+          {tx("选一段日期", "Select dates")}
         </Button>
-        {!readOnly && <span className="calendar-month__tip">拖动或用键盘选一段日期，可以直接新建调价规则</span>}
+        {!readOnly && <span className="calendar-month__tip">{tx("拖动或用键盘选一段日期，可以直接新建调价规则", "Drag or use the keyboard to select dates, then create an adjustment rule directly")}</span>}
       </div>
-      {picking !== "off" && <p className="calendar-month__picking">{picking === "start" ? "点开始的那一天" : "再点结束的那一天"}</p>}
+      {picking !== "off" && <p className="calendar-month__picking">{picking === "start" ? tx("点开始的那一天", "Click the first day") : tx("再点结束的那一天", "Click the last day")}</p>}
       {allEmpty && (
         <Alert kind="warning">
-          <strong className="alert__title">{`「${comboName}」这个月没有价格。`}</strong>
+          <strong className="alert__title">{tx(`「${comboName}」这个月没有价格。`, `“${comboName}” has no prices this month.`)}</strong>
           <span className="alert__actions">
             <Link className="link" to={rulesLink()}>
-              {readOnly ? "去看价格" : "去填价格"}
+              {readOnly ? tx("去看价格", "View prices") : tx("去填价格", "Fill in prices")}
             </Link>
           </span>
         </Alert>
@@ -541,15 +561,25 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         {selection !== null && (
           <>
             <span className="calendar-bar__text">
-              已选 <strong>{selection.from === selection.to ? selection.from : `${selection.from} 至 ${selection.to}`}</strong>，共 {daysInRange(selection.from, selection.to)} 天
+              {lang === "en" ? (
+                <>
+                  {SELECTED_EN}
+                  <strong>{selection.from === selection.to ? selection.from : `${selection.from} – ${selection.to}`}</strong>
+                  {daysEn(daysInRange(selection.from, selection.to))}
+                </>
+              ) : (
+                <>
+                  已选 <strong>{selection.from === selection.to ? selection.from : `${selection.from} 至 ${selection.to}`}</strong>，共 {daysInRange(selection.from, selection.to)} 天
+                </>
+              )}
             </span>
             {!readOnly && handoff !== null && (
               <LinkButton variant="primary" size="sm" to={pricePath(product.id, "adjust", "/new")} state={{ calendar: handoff }}>
-                新建调价规则
+                {tx("新建调价规则", "New adjustment rule")}
               </LinkButton>
             )}
             <Button variant="text" size="sm" onClick={clearSelection}>
-              取消选择
+              {tx("取消选择", "Clear selection")}
             </Button>
           </>
         )}
@@ -560,9 +590,9 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
         </section>
       ) : (
         <div className="calendar-layout">
-          <div className={stale ? "calendar calendar--stale" : "calendar"} role="grid" aria-label={`${monthTitle(month)}每一天的结算价`} aria-busy={loaded.state.status === "loading"} ref={grid} onKeyDown={onGridKey}>
+          <div className={stale ? "calendar calendar--stale" : "calendar"} role="grid" aria-label={tx(`${monthTitle(month)}每一天的结算价`, `Settlement prices for each day of ${monthTitle(month)}`)} aria-busy={loaded.state.status === "loading"} ref={grid} onKeyDown={onGridKey}>
             <div role="row" className="calendar__head">
-              {["周一", "周二", "周三", "周四", "周五", "周六", "周日"].map((name) => (
+              {(lang === "en" ? WEEKDAYS_EN : ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]).map((name) => (
                 <span key={name} role="columnheader" className="calendar__head-cell">
                   {name}
                 </span>
@@ -582,10 +612,10 @@ export function CalendarTab({ shared }: { shared: PricesShared }) {
           </section>
         </div>
       )}
-      {kmNote && <p className="calendar-note">这个组合设了含公里数，日历上是不超出时的价。超出的公里数按每一单的路线算，加进一口价。</p>}
-      {mileage && <p className="calendar-note">这个组合按里程和时长计价，日历上是不超出起步里程和起步时长时的价（起步价或最低消费）调完以后的数。按客人实际路线报价要等路线预估功能上线。</p>}
-      <p className="calendar-note">{`日历上是按价格规则和调价规则算出来的结算价，不含加急费、夜间加价和附加服务。日期是${product.city ? displayName(product.city.name).text : ""}当地的用车日期。`}</p>
-      <Dialog open={sheet} title={`${shownDate} 的价`} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>关闭</Button>}>
+      {kmNote && <p className="calendar-note">{tx("这个组合设了含公里数，日历上是不超出时的价。超出的公里数按每一单的路线算，加进一口价。", "This combination has included km; the calendar shows prices without extra km. Extra km are calculated per order from its route and added to the fixed price.")}</p>}
+      {mileage && <p className="calendar-note">{tx("这个组合按里程和时长计价，日历上是不超出起步里程和起步时长时的价（起步价或最低消费）调完以后的数。按客人实际路线报价要等路线预估功能上线。", "This combination is priced by mileage and time; the calendar shows the adjusted price within the starting distance and time (starting price or minimum fare). Quoting by the customer’s actual route needs route estimates, coming later.")}</p>}
+      <p className="calendar-note">{tx(`日历上是按价格规则和调价规则算出来的结算价，不含加急费、夜间加价和附加服务。日期是${product.city ? displayName(product.city.name).text : ""}当地的用车日期。`, `Calendar prices are settlement prices calculated from price rules and adjustment rules, excluding rush fees, night surcharges and extras. Dates are local pickup dates in ${product.city ? displayName(product.city.name).text : "the product’s city"}.`)}</p>
+      <Dialog open={sheet} title={tx(`${shownDate} 的价`, `Prices on ${shownDate}`)} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>{tx("关闭", "Close")}</Button>}>
         <div className="calendar-detail calendar-detail--sheet">{sheet && detail(shownDay, "calendar-sheet-title")}</div>
       </Dialog>
     </div>

@@ -147,3 +147,9 @@ export function cellView(day: CalendarDay, time: string): CellView {
 }
 
 export const TREND_NAMES: Readonly<Record<Trend, string>> = { up: "上调", down: "下调", same: "调完和基础价一样" };
+const TREND_NAMES_EN: Readonly<Record<Trend, string>> = { up: "raised", down: "lowered", same: "same as the base price after adjustment" };
+
+/** 调价的方向；供应商后台选 English 时英文（M13-13）。 */
+export function trendName(trend: Trend): string {
+  return documentConsoleLang() === "en" ? TREND_NAMES_EN[trend] : TREND_NAMES[trend];
+}

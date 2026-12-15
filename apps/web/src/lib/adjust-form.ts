@@ -4,11 +4,15 @@
  * 「写得对不对」问 @nozomi/domain 的 adjustRuleIssues；逐步计算和取整用 applyAdjustRules，这里不做任何乘除。
  */
 import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
-import { type AdjustRule, type AdjustStep, CURRENCIES, type ExactAmount, PRICE_LIMITS, type PriceRule, type ServiceCategory, type TripDirection, addDays, adjustRuleCoversPrice, adjustRuleIssues, formatExact, formatExactMajor, hasVisibleText, priceDirectionNames, isCurrencyCode, parseTimeOfDay, weekdayOf } from "@nozomi/domain";
+import { directionName } from "./price-form.ts";
+import { type AdjustRule, type AdjustStep, CURRENCIES, type ExactAmount, PRICE_LIMITS, type PriceRule, type ServiceCategory, type TripDirection, addDays, adjustRuleCoversPrice, adjustRuleIssues, formatExact, formatExactMajor, hasVisibleText, isCurrencyCode, parseTimeOfDay, weekdayOf } from "@nozomi/domain";
 import type { AdjustRuleBody, AdjustRuleInput } from "../api/prices.ts";
 import { countryName } from "./master-display.ts";
 import { amountText, moneyText, readAmount } from "./product-display.ts";
 import { crossesMidnight, tidyDate, tidyTime, windowReadback } from "./time-input.ts";
+
+/** 供应商后台选 English 时的文案（M13-13）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 export type CycleType = "daily" | "weekly" | "dates" | "holidays";
 
@@ -116,56 +120,56 @@ export interface AdjustReading {
 export function readAdjustForm(form: AdjustForm, context: AdjustContext): AdjustReading {
   const problems: AdjustProblem[] = [];
   const name = form.name.trim();
-  if (!hasVisibleText(name)) problems.push({ text: "请填写名称", target: "adjust-name" });
-  else if (name.length > PRICE_LIMITS.maxAdjustNameLength) problems.push({ text: `名称最多 ${PRICE_LIMITS.maxAdjustNameLength} 个字`, target: "adjust-name" });
+  if (!hasVisibleText(name)) problems.push({ text: tx("请填写名称", "Enter a name"), target: "adjust-name" });
+  else if (name.length > PRICE_LIMITS.maxAdjustNameLength) problems.push({ text: tx(`名称最多 ${PRICE_LIMITS.maxAdjustNameLength} 个字`, `The name can have at most ${PRICE_LIMITS.maxAdjustNameLength} characters`), target: "adjust-name" });
 
   let from: string | null = null;
   let to: string | null = null;
   if (form.cycle !== "dates") {
-    if (form.from.trim() !== "" && (from = tidyDate(form.from)) === null) problems.push({ text: "出行日期：这不是一个日期，请按 2026-10-08 的格式填写", target: "adjust-from" });
-    if (form.to.trim() !== "" && (to = tidyDate(form.to)) === null) problems.push({ text: "出行日期：这不是一个日期，请按 2026-10-08 的格式填写", target: "adjust-to" });
-    if (from !== null && to !== null && to < from) problems.push({ text: "出行日期：结束日期不能早于开始日期", target: "adjust-to" });
+    if (form.from.trim() !== "" && (from = tidyDate(form.from)) === null) problems.push({ text: tx("出行日期：这不是一个日期，请按 2026-10-08 的格式填写", "Travel dates: not a date; use the format 2026-10-08"), target: "adjust-from" });
+    if (form.to.trim() !== "" && (to = tidyDate(form.to)) === null) problems.push({ text: tx("出行日期：这不是一个日期，请按 2026-10-08 的格式填写", "Travel dates: not a date; use the format 2026-10-08"), target: "adjust-to" });
+    if (from !== null && to !== null && to < from) problems.push({ text: tx("出行日期：结束日期不能早于开始日期", "Travel dates: the end date can't be earlier than the start date"), target: "adjust-to" });
   }
-  if (form.cycle === "weekly" && form.weekdays.length === 0) problems.push({ text: "周期：请至少选一天", target: "adjust-weekdays" });
-  if (form.cycle === "dates" && form.dates.length === 0) problems.push({ text: "周期：请至少添加一个日期", target: "adjust-date-add" });
-  if (form.cycle === "dates" && form.dates.length > PRICE_LIMITS.maxAdjustDates) problems.push({ text: `周期：最多 ${PRICE_LIMITS.maxAdjustDates} 个日期`, target: "adjust-date-add" });
-  if (form.cycle === "holidays" && form.countries.length === 0) problems.push({ text: "周期：请至少选一个国家的节假日", target: "adjust-countries" });
+  if (form.cycle === "weekly" && form.weekdays.length === 0) problems.push({ text: tx("周期：请至少选一天", "Cycle: choose at least one day"), target: "adjust-weekdays" });
+  if (form.cycle === "dates" && form.dates.length === 0) problems.push({ text: tx("周期：请至少添加一个日期", "Cycle: add at least one date"), target: "adjust-date-add" });
+  if (form.cycle === "dates" && form.dates.length > PRICE_LIMITS.maxAdjustDates) problems.push({ text: tx(`周期：最多 ${PRICE_LIMITS.maxAdjustDates} 个日期`, `Cycle: at most ${PRICE_LIMITS.maxAdjustDates} dates`), target: "adjust-date-add" });
+  if (form.cycle === "holidays" && form.countries.length === 0) problems.push({ text: tx("周期：请至少选一个国家的节假日", "Cycle: choose at least one country’s holidays"), target: "adjust-countries" });
 
   let slot: { start: string; end: string } | null = null;
   if (form.slotMode === "slot") {
     const start = tidyTime(form.slotStart);
     const end = form.slotEnd.trim() === "24:00" ? "24:00" : tidyTime(form.slotEnd);
-    if (start === null) problems.push({ text: "时段：请填时间，例如 22:00", target: "adjust-slot-start" });
-    if (end === null) problems.push({ text: "时段：请填时间，例如 06:00", target: "adjust-slot-end" });
+    if (start === null) problems.push({ text: tx("时段：请填时间，例如 22:00", "Time window: enter a time, e.g. 22:00"), target: "adjust-slot-start" });
+    if (end === null) problems.push({ text: tx("时段：请填时间，例如 06:00", "Time window: enter a time, e.g. 06:00"), target: "adjust-slot-end" });
     if (start !== null && end !== null) {
-      if (parseTimeOfDay(start) === parseTimeOfDay(end, { allowEndOfDay: true })) problems.push({ text: "时段：开始和结束不能相同。全天都调请选「全天」", target: "adjust-slot-end" });
+      if (parseTimeOfDay(start) === parseTimeOfDay(end, { allowEndOfDay: true })) problems.push({ text: tx("时段：开始和结束不能相同。全天都调请选「全天」", "Time window: start and end can't be the same. Choose “All day” to adjust the whole day"), target: "adjust-slot-end" });
       else slot = { start, end };
     }
   }
-  if (form.areaMode === "some" && form.areaIds.length === 0) problems.push({ text: "区域：请至少选一个区域，或改成「全部区域」", target: "adjust-areas" });
-  if (form.groupMode === "some" && form.groupIds.length === 0) problems.push({ text: "车型组：请至少选一个车型组，或改成「全部车型组」", target: "adjust-groups" });
-  if (context.category === "charter" && form.packageMode === "some" && form.packages.length === 0) problems.push({ text: "套餐：请至少选一个套餐，或改成「全部套餐」", target: "adjust-packages" });
+  if (form.areaMode === "some" && form.areaIds.length === 0) problems.push({ text: tx("区域：请至少选一个区域，或改成「全部区域」", "Areas: choose at least one area, or switch to “All areas”"), target: "adjust-areas" });
+  if (form.groupMode === "some" && form.groupIds.length === 0) problems.push({ text: tx("车型组：请至少选一个车型组，或改成「全部车型组」", "Vehicle groups: choose at least one, or switch to “All vehicle groups”"), target: "adjust-groups" });
+  if (context.category === "charter" && form.packageMode === "some" && form.packages.length === 0) problems.push({ text: tx("套餐：请至少选一个套餐，或改成「全部套餐」", "Packages: choose at least one, or switch to “All packages”"), target: "adjust-packages" });
 
   const steps: AdjustStep[] = [];
   form.steps.forEach((step, index) => {
     const target = `adjust-step-${index}-value`;
-    const label = `第 ${index + 1} 步`;
-    if (step.value.trim() === "") return void problems.push({ text: `${label}：请填大于 0 的数。不想调，请删掉这一步`, target });
+    const label = tx(`第 ${index + 1} 步`, `Step ${index + 1}`);
+    if (step.value.trim() === "") return void problems.push({ text: tx(`${label}：请填大于 0 的数。不想调，请删掉这一步`, `${label}: enter a number above 0. To not adjust, delete this step`), target });
     if (step.type === "percent") {
       const bp = percentTextToBasisPoints(step.value);
-      if (bp === null) problems.push({ text: `${label}：请填数字，最多两位小数`, target });
-      else if (bp === 0) problems.push({ text: `${label}：请填大于 0 的数。不想调，请删掉这一步`, target });
-      else if (step.up && bp > PRICE_LIMITS.maxPercentBp) problems.push({ text: `${label}：上调最多 ${basisPointsText(PRICE_LIMITS.maxPercentBp).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}%`, target });
-      else if (!step.up && bp > -PRICE_LIMITS.minPercentBp) problems.push({ text: `${label}：下调要小于 100%`, target });
+      if (bp === null) problems.push({ text: tx(`${label}：请填数字，最多两位小数`, `${label}: enter a number, up to two decimals`), target });
+      else if (bp === 0) problems.push({ text: tx(`${label}：请填大于 0 的数。不想调，请删掉这一步`, `${label}: enter a number above 0. To not adjust, delete this step`), target });
+      else if (step.up && bp > PRICE_LIMITS.maxPercentBp) problems.push({ text: tx(`${label}：上调最多 ${basisPointsText(PRICE_LIMITS.maxPercentBp).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}%`, `${label}: increases can be at most ${basisPointsText(PRICE_LIMITS.maxPercentBp).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}%`), target });
+      else if (!step.up && bp > -PRICE_LIMITS.minPercentBp) problems.push({ text: tx(`${label}：下调要小于 100%`, `${label}: decreases must be under 100%`), target });
       else steps.push({ type: "percent", value: step.up ? bp : -bp });
     } else {
       const amount = readAmount(step.value, context.currency);
       if (!amount.ok) problems.push({ text: `${label}：${amount.message}`, target });
-      else if (amount.minor === 0) problems.push({ text: `${label}：请填大于 0 的数。不想调，请删掉这一步`, target });
+      else if (amount.minor === 0) problems.push({ text: tx(`${label}：请填大于 0 的数。不想调，请删掉这一步`, `${label}: enter a number above 0. To not adjust, delete this step`), target });
       else steps.push({ type: "amount", value: step.up ? amount.minor : -amount.minor });
     }
   });
-  if (form.steps.length === 0) problems.push({ text: "怎么调：至少要有一步", target: "adjust-step-add" });
+  if (form.steps.length === 0) problems.push({ text: tx("怎么调：至少要有一步", "How to adjust: add at least one step"), target: "adjust-step-add" });
 
   const cycle: AdjustRule["cycle"] = form.cycle === "weekly" ? { type: "weekly", weekdays: [...form.weekdays].sort((x, y) => x - y) } : form.cycle === "dates" ? { type: "dates", dates: [...form.dates].sort() } : form.cycle === "holidays" ? { type: "holidays", countries: [...form.countries] } : { type: "daily" };
   const rule: AdjustRule = {
@@ -182,7 +186,7 @@ export function readAdjustForm(form: AdjustForm, context: AdjustContext): Adjust
     status: form.enabled ? "enabled" : "disabled",
   };
   // 兜底：域里的规则还认为不对、而上面没有报过的（正常不会有）
-  if (problems.length === 0) for (const issue of adjustRuleIssues(rule, { category: context.category })) problems.push({ text: `这条规则不符合要求（${issue.path.slice(1)}）`, target: "adjust-name" });
+  if (problems.length === 0) for (const issue of adjustRuleIssues(rule, { category: context.category })) problems.push({ text: tx(`这条规则不符合要求（${issue.path.slice(1)}）`, `This rule doesn’t meet the requirements (${issue.path.slice(1)})`), target: "adjust-name" });
   if (problems.length > 0) return { input: null, rule: null, steps, problems };
   const input: AdjustRuleInput = { name, travel_from: from, travel_to: to, cycle, time_slot: slot, area_ids: rule.areaIds, vehicle_group_ids: rule.vehicleGroupIds, directions: rule.directions, package_hours: rule.packageHours, steps, status: rule.status };
   return { input, rule, steps, problems };
@@ -197,34 +201,34 @@ export function ruleFromBody(body: AdjustRuleInput): AdjustRule {
 
 /** 一步的话：「上调 20%」「下调 JPY 1,000」。 */
 export function stepText(step: AdjustStep, currency: string): string {
-  const verb = step.value >= 0 ? "上调" : "下调";
+  const verb = step.value >= 0 ? tx("上调", "Increase") : tx("下调", "Decrease");
   return step.type === "percent" ? `${verb} ${basisPointsText(step.value)}%` : `${verb} ${moneyText(Math.abs(step.value), currency)}`;
 }
 
 /** 几步连起来：第一步之后的写「再…」。 */
 export function stepsText(steps: readonly AdjustStep[], currency: string): string[] {
-  return steps.map((step, index) => `${index === 0 ? "" : "再"}${stepText(step, currency)}`);
+  return steps.map((step, index) => tx(`${index === 0 ? "" : "再"}${stepText(step, currency)}`, `${index === 0 ? "" : "then "}${stepText(step, currency)}`));
 }
 
 export function travelText(from: string | null, to: string | null): string {
-  if (from !== null && to !== null) return `${from} 至 ${to}`;
-  if (from !== null) return `${from} 起`;
-  return to !== null ? `到 ${to} 为止` : "不限日期";
+  if (from !== null && to !== null) return tx(`${from} 至 ${to}`, `${from} to ${to}`);
+  if (from !== null) return tx(`${from} 起`, `From ${from}`);
+  return to !== null ? tx(`到 ${to} 为止`, `Until ${to}`) : tx("不限日期", "Any date");
 }
 
 export function cycleText(cycle: AdjustRule["cycle"]): string {
-  if (cycle.type === "daily") return "每天";
-  if (cycle.type === "weekly") return `每${[...cycle.weekdays].sort((x, y) => x - y).map((day) => WEEKDAY_NAMES[day - 1] ?? "").join("、")}`;
-  if (cycle.type === "dates") return cycle.dates.length <= 3 ? `指定日期 ${[...cycle.dates].sort().join("、")}` : `指定的 ${cycle.dates.length} 天`;
-  return `${cycle.countries.map((code) => countryName(code) ?? code).join("、")}的节假日`;
+  if (cycle.type === "daily") return tx("每天", "Every day");
+  if (cycle.type === "weekly") return tx(`每${[...cycle.weekdays].sort((x, y) => x - y).map((day) => WEEKDAY_NAMES[day - 1] ?? "").join("、")}`, `Every ${[...cycle.weekdays].sort((x, y) => x - y).map((day) => weekdayLabel(day)).join(", ")}`);
+  if (cycle.type === "dates") return cycle.dates.length <= 3 ? tx(`指定日期 ${[...cycle.dates].sort().join("、")}`, `Dates ${[...cycle.dates].sort().join(", ")}`) : tx(`指定的 ${cycle.dates.length} 天`, `${cycle.dates.length} chosen dates`);
+  return tx(`${cycle.countries.map((code) => countryName(code) ?? code).join("、")}的节假日`, `Holidays in ${cycle.countries.map((code) => countryName(code) ?? code).join(", ")}`);
 }
 
 /** 时段的话。和服务时间不同：这里结束那一刻不算在内，跨午夜的算在开始的那一天头上。 */
 export function slotText(slot: { start: string; end: string } | null): string {
-  if (slot === null) return "全天";
+  if (slot === null) return tx("全天", "All day");
   const end = parseTimeOfDay(slot.end, { allowEndOfDay: true }) ?? 0;
   const start = parseTimeOfDay(slot.start) ?? 0;
-  return end < start ? `${slot.start}–次日 ${slot.end}` : `${slot.start}–${slot.end}`;
+  return end < start ? tx(`${slot.start}–次日 ${slot.end}`, `${slot.start}–${slot.end} next day`) : `${slot.start}–${slot.end}`;
 }
 
 /** 时段输入下面那一行：结合周期把跨午夜落在哪一天写清楚。时段不合法返回 null。 */
@@ -235,15 +239,15 @@ export function slotReadback(cycle: AdjustRule["cycle"], slot: { start: string; 
   if (cycle.type === "weekly" && cycle.weekdays.length > 0) {
     return [...cycle.weekdays]
       .sort((x, y) => x - y)
-      .map((day) => (crossing ? `${WEEKDAY_NAMES[day - 1]} ${slot.start}–${WEEKDAY_NAMES[day % 7]} ${slot.end}` : `${WEEKDAY_NAMES[day - 1]} ${slot.start}–${slot.end}`))
-      .join("、");
+      .map((day) => (crossing ? `${weekdayLabel(day)} ${slot.start}–${weekdayLabel((day % 7) + 1)} ${slot.end}` : `${weekdayLabel(day)} ${slot.start}–${slot.end}`))
+      .join(tx("、", ", "));
   }
   if (cycle.type === "dates" && cycle.dates.length > 0) {
     const dates = [...cycle.dates].sort();
     const first = dates[0] as string;
-    return `${first} ${slot.start}–${crossing ? `${addDays(first, 1)} ` : ""}${slot.end}${dates.length > 1 ? `，其余 ${dates.length - 1} 天同样` : ""}`;
+    return tx(`${first} ${slot.start}–${crossing ? `${addDays(first, 1)} ` : ""}${slot.end}${dates.length > 1 ? `，其余 ${dates.length - 1} 天同样` : ""}`, `${first} ${slot.start}–${crossing ? `${addDays(first, 1)} ` : ""}${slot.end}${dates.length > 1 ? `; same on the other ${dates.length - 1} days` : ""}`);
   }
-  if (cycle.type === "holidays") return base.replace(/^每天/, "每个假日");
+  if (cycle.type === "holidays") return documentConsoleLang() === "en" ? base.replace(/^Daily/, "Every holiday") : base.replace(/^每天/, "每个假日");
   return base;
 }
 
@@ -268,7 +272,7 @@ export function isWholeMinor(amount: ExactAmount): boolean {
 }
 
 export function bodyStatusText(rule: Pick<AdjustRuleBody, "status">): string {
-  return rule.status === "enabled" ? "已启用" : "已停用";
+  return rule.status === "enabled" ? tx("已启用", "Enabled") : tx("已停用", "Disabled");
 }
 
 /**
@@ -277,27 +281,28 @@ export function bodyStatusText(rule: Pick<AdjustRuleBody, "status">): string {
  */
 export function reachWarning(rule: AdjustRule, prices: readonly PriceRule[]): string | null {
   const covered = prices.filter((price) => adjustRuleCoversPrice(rule, price));
-  if (covered.length === 0) return "适用范围里现在没有价格，这条规则暂时调不到任何东西。";
+  if (covered.length === 0) return tx("适用范围里现在没有价格，这条规则暂时调不到任何东西。", "There are no prices in scope now, so this rule adjusts nothing for the moment.");
   const dates = rule.cycle.type === "dates" ? [...rule.cycle.dates].sort() : null;
   const from = dates ? (dates[0] ?? null) : rule.travelFrom;
   const to = dates ? (dates[dates.length - 1] ?? null) : rule.travelTo;
   const inEffect = (price: PriceRule): boolean => (dates ? dates.some((date) => date >= price.validFrom && (price.validTo === null || date <= price.validTo)) : (to === null || price.validFrom <= to) && (from === null || price.validTo === null || price.validTo >= from));
-  if (!covered.some(inEffect)) return "这段出行日期里，适用范围内没有生效的价格。";
+  if (!covered.some(inEffect)) return tx("这段出行日期里，适用范围内没有生效的价格。", "No prices in scope are in effect during these travel dates.");
   if (rule.cycle.type === "weekly" && from !== null && to !== null && to >= from && addDays(from, 6) > to) {
     const present = new Set<number>();
     for (let date = from; date <= to; date = addDays(date, 1)) present.add(weekdayOf(date));
     const chosen = [...rule.cycle.weekdays].sort((x, y) => x - y);
-    if (!chosen.some((day) => present.has(day))) return `出行日期里没有${chosen.map((day) => WEEKDAY_NAMES[day - 1] ?? "").join("、")}，这条规则不会生效。`;
+    if (!chosen.some((day) => present.has(day))) return tx(`出行日期里没有${chosen.map((day) => WEEKDAY_NAMES[day - 1] ?? "").join("、")}，这条规则不会生效。`, `The travel dates contain no ${chosen.map((day) => weekdayLabel(day)).join(", ")}, so this rule won’t apply.`);
   }
   return null;
 }
 
 /** 一串名字写成「第一个 + 等 N 个」。 */
 export function firstAndCount(names: readonly string[]): string {
-  return names.length <= 1 ? (names[0] ?? "") : `${names[0]}等 ${names.length} 个`;
+  return names.length <= 1 ? (names[0] ?? "") : tx(`${names[0]}等 ${names.length} 个`, `${names[0]} and ${names.length - 1} more`);
 }
 
 export function tripDirectionsText(directions: readonly TripDirection[], station: boolean): string {
-  const { pickup, dropoff } = priceDirectionNames(station ? "station" : null);
-  return directions.length === 1 ? `只${directions[0] === "pickup" ? pickup : dropoff}` : `${pickup}和${dropoff}`;
+  const pickup = directionName("pickup", station);
+  const dropoff = directionName("dropoff", station);
+  return directions.length === 1 ? tx(`只${directions[0] === "pickup" ? pickup : dropoff}`, `${directions[0] === "pickup" ? pickup : dropoff} only`) : tx(`${pickup}和${dropoff}`, `${pickup} and ${dropoff}`);
 }
