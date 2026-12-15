@@ -203,3 +203,11 @@ test("选了 English：救援单（还没有时）一个汉字都没有（M13-06
 test("选了 English：违约金与扣款（还没有时）一个汉字都没有（M13-06）", async () => {
   await expectEnglishPage("/deductions", "/tenant/v1/deductions", "Penalties and deductions");
 });
+
+test("选了 English：账单（还没有时）一个汉字都没有（M13-07）", async () => {
+  await expectEnglishPage("/statements", "/tenant/v1/statements", "Statements");
+});
+
+test("选了 English：收款账户（还没有时）一个汉字都没有（M13-07）", async () => {
+  await expectEnglishPage("/statements/payout-accounts", "/tenant/v1/payout-accounts", "Payout accounts", { items: [], truncated: false });
+});

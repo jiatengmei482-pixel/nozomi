@@ -811,127 +811,127 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `FinancePages.4006cc14` | 写死 | 你没有权限查看这里 | 标题 | [FinancePages.tsx:58](../../apps/web/src/pages/platform/FinancePages.tsx#L58) |
-| `FinancePages.67f018c0` | 写死 | 财务结算只给不限数据范围的账号用（一张账单包含供应商在各城市、各渠道的订单）。需要的话，请联系管理员。 | 说明 | [FinancePages.tsx:58](../../apps/web/src/pages/platform/FinancePages.tsx#L58) |
-| `FinancePages.427990d5` | 写死 | 这张账单有一条待审核的付款复核，不能作废。请先在「待审核」里驳回或撤回。 | 提示 | [FinancePages.tsx:67](../../apps/web/src/pages/platform/FinancePages.tsx#L67) |
-| `FinancePages.1c519462` | 写死 | 账单的状态刚变了（可能供应商刚确认或提了异议）。关掉对话框后页面会刷新。 | 提示 | [FinancePages.tsx:68](../../apps/web/src/pages/platform/FinancePages.tsx#L68) |
-| `FinancePages.dbb4887a` | 写死 | 限定了数据范围的账号不能做财务结算的操作。 | 提示 | [FinancePages.tsx:69](../../apps/web/src/pages/platform/FinancePages.tsx#L69) |
-| `FinancePages.9691f63b` | 写死 | 状态 | 名称 | [FinancePages.tsx:82](../../apps/web/src/pages/platform/FinancePages.tsx#L82)、215、611、620、665 行 |
-| `FinancePages.26fbb0f7` | 写死 | 全部 | 名称 | [FinancePages.tsx:84](../../apps/web/src/pages/platform/FinancePages.tsx#L84)、87、620 行 |
-| `FinancePages.67a7ebf0` | 写死 | 周期 | 名称 | [FinancePages.tsx:87](../../apps/web/src/pages/platform/FinancePages.tsx#L87)、214、664 行 |
-| `FinancePages.2fcb15cd` | 写死 | 周期写成 YYYY-MM，如 2026-09；不填就是上个月 | 错误提示 | [FinancePages.tsx:103](../../apps/web/src/pages/platform/FinancePages.tsx#L103) |
-| `FinancePages.7a6b3847` | 写死 | 出账 | 文字 | [FinancePages.tsx:112](../../apps/web/src/pages/platform/FinancePages.tsx#L112)、133 行 |
-| `FinancePages.877186a5` | 写死 | 手工出账 | 标题 | [FinancePages.tsx:120](../../apps/web/src/pages/platform/FinancePages.tsx#L120)、189 行 |
-| `FinancePages.d0756373` | 写死 | 取消 | 按钮 | [FinancePages.tsx:130](../../apps/web/src/pages/platform/FinancePages.tsx#L130)、736 行 |
-| `FinancePages.d694201f` | 写死 | 出账中… | 文字 | [FinancePages.tsx:131](../../apps/web/src/pages/platform/FinancePages.tsx#L131) |
-| `FinancePages.80642fb4` | 写死 | 知道了 | 按钮 | [FinancePages.tsx:138](../../apps/web/src/pages/platform/FinancePages.tsx#L138)、736 行 |
-| `FinancePages.35e1888e` | 写死 | 每月 1 日起系统每小时自动出上个月的账；这里可以马上出。已经出过的不会重复，期间结案的进下一期（往期调整）。出账后账单直接发给供应商，等它 7 天内确认。 | 正文 | [FinancePages.tsx:145](../../apps/web/src/pages/platform/FinancePages.tsx#L145) |
-| `FinancePages.2af09926` | 写死 | 年-月 | 输入框占位 | [FinancePages.tsx:146](../../apps/web/src/pages/platform/FinancePages.tsx#L146) |
-| `FinancePages.62baca04` | 写死 | 写成 2026-09 这样；不填就是上个月（按东京日期）；只能出已经结束的月份 | 说明 | [FinancePages.tsx:146](../../apps/web/src/pages/platform/FinancePages.tsx#L146) |
-| `FinancePages.aa1bdf20` | 写死 | 周期（选填） | 名称 | [FinancePages.tsx:146](../../apps/web/src/pages/platform/FinancePages.tsx#L146) |
-| `FinancePages.a36e00ed` | 写死 | {…}：新出了 {length} 张账单。 | 正文 | [FinancePages.tsx:150](../../apps/web/src/pages/platform/FinancePages.tsx#L150) |
-| `FinancePages.c649727b` | 写死 | 没有新的应付：这一期该出的都出过了，或者没有结案的订单。 | 正文 | [FinancePages.tsx:151](../../apps/web/src/pages/platform/FinancePages.tsx#L151) |
-| `FinancePages.600c15de` | 写死 | {length} 家供应商没有出成 | 正文 | [FinancePages.tsx:154](../../apps/web/src/pages/platform/FinancePages.tsx#L154) |
-| `FinancePages.1150af6a` | 写死 | 别的供应商照常出了。处理好原因后再点一次「手工出账」会重试这几家。 | 正文 | [FinancePages.tsx:160](../../apps/web/src/pages/platform/FinancePages.tsx#L160) |
-| `FinancePages.143026ca` | 写死 | 账单 · NOZOMI {name} | 浏览器标题 | [FinancePages.tsx:171](../../apps/web/src/pages/platform/FinancePages.tsx#L171) |
-| `FinancePages.7c14aead` | 写死 | 财务结算 | 名称 | [FinancePages.tsx:193](../../apps/web/src/pages/platform/FinancePages.tsx#L193)、289、603、651 行 |
-| `FinancePages.ae1e860f` | 写死 | 账单 | 名称 | [FinancePages.tsx:193](../../apps/web/src/pages/platform/FinancePages.tsx#L193)、194、238、286、289、612、678 行 |
-| `FinancePages.8483e700` | 写死 | 账单号 | 文字 | [FinancePages.tsx:212](../../apps/web/src/pages/platform/FinancePages.tsx#L212)、662 行 |
-| `FinancePages.a6147784` | 写死 | 供应商 | 文字 | [FinancePages.tsx:213](../../apps/web/src/pages/platform/FinancePages.tsx#L213)、663 行 |
-| `FinancePages.82b55faa` | 写死 | 合计（应付供应商） | 文字 | [FinancePages.tsx:216](../../apps/web/src/pages/platform/FinancePages.tsx#L216)、342 行 |
-| `FinancePages.68c6cb41` | 写死 | {line\_count} 条 | 文字 | [FinancePages.tsx:217](../../apps/web/src/pages/platform/FinancePages.tsx#L217)、346 行 |
-| `FinancePages.f2b366c0` | 写死 | 明细 | 文字 | [FinancePages.tsx:217](../../apps/web/src/pages/platform/FinancePages.tsx#L217)、346、432 行 |
-| `FinancePages.1cd097e3` | 写死 | 应付日 | 文字 | [FinancePages.tsx:218](../../apps/web/src/pages/platform/FinancePages.tsx#L218)、354 行 |
-| `FinancePages.39247fc7` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [FinancePages.tsx:221](../../apps/web/src/pages/platform/FinancePages.tsx#L221) |
-| `FinancePages.767099a5` | 写死 | 没有符合条件的账单 | 标题 | [FinancePages.tsx:221](../../apps/web/src/pages/platform/FinancePages.tsx#L221) |
-| `FinancePages.9cf63104` | 写死 | 清空筛选 | 按钮 | [FinancePages.tsx:221](../../apps/web/src/pages/platform/FinancePages.tsx#L221) |
-| `FinancePages.3a84992c` | 写死 | 还没有账单 | 标题 | [FinancePages.tsx:223](../../apps/web/src/pages/platform/FinancePages.tsx#L223) |
-| `FinancePages.fa67d1cd` | 写死 | 每月 1 日起系统自动给有结案订单的供应商出上个月的账（已完成、no-show 审核通过、有偿取消、事后加收、应扣款项）。 | 说明 | [FinancePages.tsx:223](../../apps/web/src/pages/platform/FinancePages.tsx#L223) |
-| `FinancePages.2bf4aba9` | 写死 | 供应商应付账单：月结，按订单的服务日期（城市当地）切月；供应商 7 天内确认（可提异议），财务发起付款复核、另一位批准后进次月 20 日的付款批次。金额是供应商的结算币种。 | 正文 | [FinancePages.tsx:228](../../apps/web/src/pages/platform/FinancePages.tsx#L228) |
-| `FinancePages.58139cb5` | 写死 | 看付款批次 | 链接 | [FinancePages.tsx:232](../../apps/web/src/pages/platform/FinancePages.tsx#L232) |
-| `FinancePages.d0f986c7` | 写死 | 出账完成 | 提示 | [FinancePages.tsx:258](../../apps/web/src/pages/platform/FinancePages.tsx#L258) |
-| `FinancePages.94f76e26` | 写死 | 账单 {statement\_no} | 标题 | [FinancePages.tsx:286](../../apps/web/src/pages/platform/FinancePages.tsx#L286) |
-| `FinancePages.4519f01a` | 写死 | 链接可能有误。 | 说明 | [FinancePages.tsx:295](../../apps/web/src/pages/platform/FinancePages.tsx#L295)、657 行 |
-| `FinancePages.65d72c26` | 写死 | 找不到这张账单 | 标题 | [FinancePages.tsx:295](../../apps/web/src/pages/platform/FinancePages.tsx#L295) |
-| `FinancePages.46b1ec7a` | 写死 | 重试 | 按钮 | [FinancePages.tsx:297](../../apps/web/src/pages/platform/FinancePages.tsx#L297)、659 行 |
-| `FinancePages.88277d22` | 写死 | 加载失败 | 标题 | [FinancePages.tsx:297](../../apps/web/src/pages/platform/FinancePages.tsx#L297)、659 行 |
-| `FinancePages.cc616d42` | 写死 | 请检查网络后重试。 | 说明 | [FinancePages.tsx:297](../../apps/web/src/pages/platform/FinancePages.tsx#L297)、659 行 |
-| `FinancePages.ed524358` | 写死 | 已作废并重出 | 正文 | [FinancePages.tsx:311](../../apps/web/src/pages/platform/FinancePages.tsx#L311)、490 行 |
-| `FinancePages.69446d87` | 写死 | 按现在的数据这一期没有应付，没有重出账单。 | 正文 | [FinancePages.tsx:312](../../apps/web/src/pages/platform/FinancePages.tsx#L312) |
-| `FinancePages.ca621401` | 写死 | 按现在的数据重出了： | 正文 | [FinancePages.tsx:312](../../apps/web/src/pages/platform/FinancePages.tsx#L312) |
-| `FinancePages.b3b46ba9` | 写死 | 付款复核待审核 | 正文 | [FinancePages.tsx:322](../../apps/web/src/pages/platform/FinancePages.tsx#L322) |
-| `FinancePages.797bacff` | 写死 | 另一位有审核权限的同事批准后，这张账单进付款批次。 | 正文 | [FinancePages.tsx:323](../../apps/web/src/pages/platform/FinancePages.tsx#L323) |
-| `FinancePages.8d3b1ff8` | 写死 | 去「待审核」 | 链接 | [FinancePages.tsx:324](../../apps/web/src/pages/platform/FinancePages.tsx#L324) |
-| `FinancePages.a59ebe08` | 写死 | 供应商提了异议 | 正文 | [FinancePages.tsx:329](../../apps/web/src/pages/platform/FinancePages.tsx#L329) |
-| `FinancePages.22c4e736` | 写死 | 账目有误的，先在源头改（审核加收、更正订单），再作废并重出；没有问题的，答复供应商，账单回到「待确认」，重新给 7 天确认。 | 正文 | [FinancePages.tsx:331](../../apps/web/src/pages/platform/FinancePages.tsx#L331) |
-| `FinancePages.7b75ef0e` | 写死 | 币种 | 名称 | [FinancePages.tsx:345](../../apps/web/src/pages/platform/FinancePages.tsx#L345) |
-| `FinancePages.a8e46ebe` | 写死 | 出账时间 | 名称 | [FinancePages.tsx:347](../../apps/web/src/pages/platform/FinancePages.tsx#L347) |
-| `FinancePages.e95f3b87` | 写死 | 确认期截止 | 名称 | [FinancePages.tsx:350](../../apps/web/src/pages/platform/FinancePages.tsx#L350) |
-| `FinancePages.0cd86012` | 写死 | 确认 | 名称 | [FinancePages.tsx:353](../../apps/web/src/pages/platform/FinancePages.tsx#L353) |
-| `FinancePages.531cd404` | 写死 | 确认期满，视为确认 ·  | 正文 | [FinancePages.tsx:353](../../apps/web/src/pages/platform/FinancePages.tsx#L353) |
-| `FinancePages.c75dc33b` | 写死 | 供应商确认 ·  | 正文 | [FinancePages.tsx:353](../../apps/web/src/pages/platform/FinancePages.tsx#L353) |
-| `FinancePages.c0cd4804` | 写死 | 付款日 | 名称 | [FinancePages.tsx:355](../../apps/web/src/pages/platform/FinancePages.tsx#L355)、610 行 |
-| `FinancePages.2d342928` | 写死 | 银行流水号 | 名称 | [FinancePages.tsx:356](../../apps/web/src/pages/platform/FinancePages.tsx#L356) |
-| `FinancePages.c06f7ba3` | 写死 | 付款批次 | 名称 | [FinancePages.tsx:358](../../apps/web/src/pages/platform/FinancePages.tsx#L358)、603、604、624、648、651 行 |
-| `FinancePages.abd1a354` | 写死 | 看批次 | 链接 | [FinancePages.tsx:360](../../apps/web/src/pages/platform/FinancePages.tsx#L360) |
-| `FinancePages.d05b98da` | 写死 | 作废原因 | 名称 | [FinancePages.tsx:365](../../apps/web/src/pages/platform/FinancePages.tsx#L365)、476 行 |
-| `FinancePages.ce95b2c2` | 写死 | 发起付款复核 | 按钮 | [FinancePages.tsx:375](../../apps/web/src/pages/platform/FinancePages.tsx#L375)、496 行 |
-| `FinancePages.c90e3119` | 写死 | 答复异议 | 按钮 | [FinancePages.tsx:380](../../apps/web/src/pages/platform/FinancePages.tsx#L380) |
-| `FinancePages.369fa904` | 写死 | 作废并重出 | 按钮 | [FinancePages.tsx:385](../../apps/web/src/pages/platform/FinancePages.tsx#L385)、479 行 |
-| `FinancePages.64eefcba` | 写死 | 你可以查看，但没有处理账单的权限。 | 正文 | [FinancePages.tsx:389](../../apps/web/src/pages/platform/FinancePages.tsx#L389) |
-| `FinancePages.77a7dcc0` | 写死 | 看这张账单的操作记录 | 链接 | [FinancePages.tsx:393](../../apps/web/src/pages/platform/FinancePages.tsx#L393) |
-| `FinancePages.f9f89f0b` | 写死 | 小计 | 标题 | [FinancePages.tsx:400](../../apps/web/src/pages/platform/FinancePages.tsx#L400)、402 行 |
-| `FinancePages.6e7ec078` | 写死 | 种类 | 表头 | [FinancePages.tsx:406](../../apps/web/src/pages/platform/FinancePages.tsx#L406)、536 行 |
-| `FinancePages.6fdd6582` | 写死 | 条数 | 表头 | [FinancePages.tsx:409](../../apps/web/src/pages/platform/FinancePages.tsx#L409) |
-| `FinancePages.7f131bd6` | 写死 | 金额 | 表头 | [FinancePages.tsx:412](../../apps/web/src/pages/platform/FinancePages.tsx#L412)、541 行 |
-| `FinancePages.8cc5fe1f` | 写死 | 正数是平台付给供应商的，负数是从应付里扣的（违约金、救援差价、客人赔付、报销、上期结转）。服务日期是城市当地日期。 | 正文 | [FinancePages.tsx:433](../../apps/web/src/pages/platform/FinancePages.tsx#L433) |
-| `FinancePages.36b4e1e4` | 写死 | 经过 | 标题 | [FinancePages.tsx:440](../../apps/web/src/pages/platform/FinancePages.tsx#L440) |
-| `FinancePages.0c5bf3ef` | 写死 | 时间按你的本地时区（{…}）显示。供应商看得到异议、答复、作废原因，看不到付款复核的说明。 | 正文 | [FinancePages.tsx:452](../../apps/web/src/pages/platform/FinancePages.tsx#L452) |
-| `FinancePages.3183db3d` | 写死 | 答复供应商的异议 | 标题 | [FinancePages.tsx:457](../../apps/web/src/pages/platform/FinancePages.tsx#L457) |
-| `FinancePages.d22887d1` | 写死 | 答复后账单回到「待确认」，重新给供应商 7 天确认。供应商看得到这段答复。 | 正文 | [FinancePages.tsx:458](../../apps/web/src/pages/platform/FinancePages.tsx#L458) |
-| `FinancePages.3a5d02cc` | 写死 | 答复 | 名称 | [FinancePages.tsx:459](../../apps/web/src/pages/platform/FinancePages.tsx#L459)、461、463 行 |
-| `FinancePages.1373d543` | 写死 | 提交中… | 文字 | [FinancePages.tsx:462](../../apps/web/src/pages/platform/FinancePages.tsx#L462)、507 行 |
-| `FinancePages.b3628d60` | 写死 | 已答复，等供应商确认 | 文字 | [FinancePages.tsx:469](../../apps/web/src/pages/platform/FinancePages.tsx#L469) |
-| `FinancePages.83927844` | 写死 | 作废这张账单并重出？ | 标题 | [FinancePages.tsx:474](../../apps/web/src/pages/platform/FinancePages.tsx#L474) |
-| `FinancePages.dfd50d8b` | 写死 | 账单和明细一起作废，按现在的数据马上重出这一期这家供应商的账单（新的账单号）。供应商看得到作废原因。作废不能撤销。 | 正文 | [FinancePages.tsx:475](../../apps/web/src/pages/platform/FinancePages.tsx#L475) |
-| `FinancePages.8d27ce35` | 写死 | 作废中… | 文字 | [FinancePages.tsx:480](../../apps/web/src/pages/platform/FinancePages.tsx#L480) |
-| `FinancePages.6f766a9f` | 写死 | 作废 | 按钮 | [FinancePages.tsx:481](../../apps/web/src/pages/platform/FinancePages.tsx#L481) |
-| `FinancePages.1a44c414` | 写死 | 付款给「{name}」：{…} 合计 {…}，应付日 {pay\_due\_on}。 | 正文 | [FinancePages.tsx:499](../../apps/web/src/pages/platform/FinancePages.tsx#L499) |
-| `FinancePages.a9e2e46d` | 写死 | 要另一位有审核权限的同事在「待审核」里批准：合计为正进付款批次，为 0 记为无需付款，为负转入下一期。 | 正文 | [FinancePages.tsx:500](../../apps/web/src/pages/platform/FinancePages.tsx#L500) |
-| `FinancePages.d5821b5f` | 写死 | 给审核人的说明（选填） | 名称 | [FinancePages.tsx:503](../../apps/web/src/pages/platform/FinancePages.tsx#L503) |
-| `FinancePages.85906266` | 写死 | 提交复核 | 按钮 | [FinancePages.tsx:506](../../apps/web/src/pages/platform/FinancePages.tsx#L506) |
-| `FinancePages.16a27779` | 写死 | 提交 | 按钮 | [FinancePages.tsx:508](../../apps/web/src/pages/platform/FinancePages.tsx#L508) |
-| `FinancePages.cd1a6907` | 写死 | 已提交付款复核，等另一位同事批准 | 提示 | [FinancePages.tsx:517](../../apps/web/src/pages/platform/FinancePages.tsx#L517) |
-| `FinancePages.4a3309ce` | 写死 | 没有明细。 | 正文 | [FinancePages.tsx:528](../../apps/web/src/pages/platform/FinancePages.tsx#L528) |
-| `FinancePages.ed93c41d` | 写死 | 账单明细 | 读屏说明 | [FinancePages.tsx:532](../../apps/web/src/pages/platform/FinancePages.tsx#L532) |
-| `FinancePages.288add58` | 写死 | 订单号 | 表头 | [FinancePages.tsx:537](../../apps/web/src/pages/platform/FinancePages.tsx#L537) |
-| `FinancePages.6a85ef1c` | 写死 | 服务日期 | 表头 | [FinancePages.tsx:538](../../apps/web/src/pages/platform/FinancePages.tsx#L538) |
-| `FinancePages.68581ad5` | 写死 | 怎么来的 | 表头 | [FinancePages.tsx:542](../../apps/web/src/pages/platform/FinancePages.tsx#L542) |
-| `FinancePages.f52bed78` | 写死 | 往期调整 | 正文 | [FinancePages.tsx:551](../../apps/web/src/pages/platform/FinancePages.tsx#L551) |
-| `FinancePages.15f69aef` | 写死 | 已作废 | 正文 | [FinancePages.tsx:552](../../apps/web/src/pages/platform/FinancePages.tsx#L552) |
-| `FinancePages.4de7836d` | 写死 | {…}（{count} 张） | 正文 | [FinancePages.tsx:587](../../apps/web/src/pages/platform/FinancePages.tsx#L587) |
-| `FinancePages.9a935101` | 写死 | 付款批次 · NOZOMI {name} | 浏览器标题 | [FinancePages.tsx:595](../../apps/web/src/pages/platform/FinancePages.tsx#L595) |
-| `FinancePages.a4b821d0` | 写死 | {statement\_count} 张 | 文字 | [FinancePages.tsx:612](../../apps/web/src/pages/platform/FinancePages.tsx#L612)、678 行 |
-| `FinancePages.cc872d3b` | 写死 | 合计（按币种） | 文字 | [FinancePages.tsx:613](../../apps/web/src/pages/platform/FinancePages.tsx#L613) |
-| `FinancePages.4e68db8a` | 写死 | 锁定时间 | 文字 | [FinancePages.tsx:614](../../apps/web/src/pages/platform/FinancePages.tsx#L614) |
-| `FinancePages.6fbdc67f` | 写死 | 一个付款日一个批次（默认次月 20 日）。付款复核批准后账单自动进它的应付日的批次；批次锁定后，之后批准的进下个月同一天。锁定后在批次详情里生成银行转账文件，转账后回填银行流水号。 | 正文 | [FinancePages.tsx:618](../../apps/web/src/pages/platform/FinancePages.tsx#L618) |
-| `FinancePages.01841455` | 写死 | 账单的付款复核批准后，会按付款日进批次。 | 说明 | [FinancePages.tsx:630](../../apps/web/src/pages/platform/FinancePages.tsx#L630) |
-| `FinancePages.4cca5fba` | 写死 | 还没有付款批次 | 标题 | [FinancePages.tsx:630](../../apps/web/src/pages/platform/FinancePages.tsx#L630) |
-| `FinancePages.8876fe32` | 写死 | 没有符合条件的付款批次 | 标题 | [FinancePages.tsx:630](../../apps/web/src/pages/platform/FinancePages.tsx#L630) |
-| `FinancePages.b4a9b68a` | 写死 | 付款批次 {pay\_date} | 标题 | [FinancePages.tsx:648](../../apps/web/src/pages/platform/FinancePages.tsx#L648) |
-| `FinancePages.a0aa1b1a` | 写死 | 找不到这个付款批次 | 标题 | [FinancePages.tsx:657](../../apps/web/src/pages/platform/FinancePages.tsx#L657) |
-| `FinancePages.1cd00655` | 写死 | 合计 | 文字 | [FinancePages.tsx:666](../../apps/web/src/pages/platform/FinancePages.tsx#L666) |
-| `FinancePages.13f234b8` | 写死 | {pay\_date} 付款 | 标题 | [FinancePages.tsx:673](../../apps/web/src/pages/platform/FinancePages.tsx#L673) |
-| `FinancePages.e052e1ee` | 写死 | 合计（按币种，不相加） | 名称 | [FinancePages.tsx:679](../../apps/web/src/pages/platform/FinancePages.tsx#L679) |
-| `FinancePages.af4302e4` | 写死 | 锁定 | 名称 | [FinancePages.tsx:680](../../apps/web/src/pages/platform/FinancePages.tsx#L680)、722、741 行 |
-| `FinancePages.e1168155` | 写死 | 锁定批次 | 按钮 | [FinancePages.tsx:686](../../apps/web/src/pages/platform/FinancePages.tsx#L686) |
-| `FinancePages.5d5b2a21` | 写死 | 批次里还没有账单 | 标题 | [FinancePages.tsx:691](../../apps/web/src/pages/platform/FinancePages.tsx#L691) |
-| `FinancePages.8b9fbbcf` | 写死 | 批次里的账单 | 名称 | [FinancePages.tsx:691](../../apps/web/src/pages/platform/FinancePages.tsx#L691) |
-| `FinancePages.dd3f4b43` | 写死 | 付款复核批准后的账单会进来。 | 说明 | [FinancePages.tsx:691](../../apps/web/src/pages/platform/FinancePages.tsx#L691) |
-| `FinancePages.b5cf14c4` | 写死 | 已锁定付款批次 | 提示 | [FinancePages.tsx:701](../../apps/web/src/pages/platform/FinancePages.tsx#L701) |
-| `FinancePages.93392d6e` | 写死 | 锁定 {pay\_date} 的付款批次？ | 标题 | [FinancePages.tsx:730](../../apps/web/src/pages/platform/FinancePages.tsx#L730) |
-| `FinancePages.0046b112` | 写死 | 锁定中… | 文字 | [FinancePages.tsx:739](../../apps/web/src/pages/platform/FinancePages.tsx#L739) |
-| `FinancePages.67048a65` | 写死 | 锁定后这一天不再收新的账单：之后批准的付款进下个月同一天。锁定后才能生成银行转账文件。锁定不能撤销。 | 正文 | [FinancePages.tsx:747](../../apps/web/src/pages/platform/FinancePages.tsx#L747) |
+| `FinancePages.4006cc14` | 写死 | 你没有权限查看这里 | 标题 | [FinancePages.tsx:59](../../apps/web/src/pages/platform/FinancePages.tsx#L59) |
+| `FinancePages.67f018c0` | 写死 | 财务结算只给不限数据范围的账号用（一张账单包含供应商在各城市、各渠道的订单）。需要的话，请联系管理员。 | 说明 | [FinancePages.tsx:59](../../apps/web/src/pages/platform/FinancePages.tsx#L59) |
+| `FinancePages.427990d5` | 写死 | 这张账单有一条待审核的付款复核，不能作废。请先在「待审核」里驳回或撤回。 | 提示 | [FinancePages.tsx:68](../../apps/web/src/pages/platform/FinancePages.tsx#L68) |
+| `FinancePages.1c519462` | 写死 | 账单的状态刚变了（可能供应商刚确认或提了异议）。关掉对话框后页面会刷新。 | 提示 | [FinancePages.tsx:69](../../apps/web/src/pages/platform/FinancePages.tsx#L69) |
+| `FinancePages.dbb4887a` | 写死 | 限定了数据范围的账号不能做财务结算的操作。 | 提示 | [FinancePages.tsx:70](../../apps/web/src/pages/platform/FinancePages.tsx#L70) |
+| `FinancePages.9691f63b` | 写死 | 状态 | 名称 | [FinancePages.tsx:83](../../apps/web/src/pages/platform/FinancePages.tsx#L83)、216、613、622、667 行 |
+| `FinancePages.26fbb0f7` | 写死 | 全部 | 名称 | [FinancePages.tsx:85](../../apps/web/src/pages/platform/FinancePages.tsx#L85)、88、622 行 |
+| `FinancePages.67a7ebf0` | 写死 | 周期 | 名称 | [FinancePages.tsx:88](../../apps/web/src/pages/platform/FinancePages.tsx#L88)、215、666 行 |
+| `FinancePages.2fcb15cd` | 写死 | 周期写成 YYYY-MM，如 2026-09；不填就是上个月 | 错误提示 | [FinancePages.tsx:104](../../apps/web/src/pages/platform/FinancePages.tsx#L104) |
+| `FinancePages.7a6b3847` | 写死 | 出账 | 文字 | [FinancePages.tsx:113](../../apps/web/src/pages/platform/FinancePages.tsx#L113)、134 行 |
+| `FinancePages.877186a5` | 写死 | 手工出账 | 标题 | [FinancePages.tsx:121](../../apps/web/src/pages/platform/FinancePages.tsx#L121)、190 行 |
+| `FinancePages.d0756373` | 写死 | 取消 | 按钮 | [FinancePages.tsx:131](../../apps/web/src/pages/platform/FinancePages.tsx#L131)、738 行 |
+| `FinancePages.d694201f` | 写死 | 出账中… | 文字 | [FinancePages.tsx:132](../../apps/web/src/pages/platform/FinancePages.tsx#L132) |
+| `FinancePages.80642fb4` | 写死 | 知道了 | 按钮 | [FinancePages.tsx:139](../../apps/web/src/pages/platform/FinancePages.tsx#L139)、738 行 |
+| `FinancePages.35e1888e` | 写死 | 每月 1 日起系统每小时自动出上个月的账；这里可以马上出。已经出过的不会重复，期间结案的进下一期（往期调整）。出账后账单直接发给供应商，等它 7 天内确认。 | 正文 | [FinancePages.tsx:146](../../apps/web/src/pages/platform/FinancePages.tsx#L146) |
+| `FinancePages.2af09926` | 写死 | 年-月 | 输入框占位 | [FinancePages.tsx:147](../../apps/web/src/pages/platform/FinancePages.tsx#L147) |
+| `FinancePages.62baca04` | 写死 | 写成 2026-09 这样；不填就是上个月（按东京日期）；只能出已经结束的月份 | 说明 | [FinancePages.tsx:147](../../apps/web/src/pages/platform/FinancePages.tsx#L147) |
+| `FinancePages.aa1bdf20` | 写死 | 周期（选填） | 名称 | [FinancePages.tsx:147](../../apps/web/src/pages/platform/FinancePages.tsx#L147) |
+| `FinancePages.a36e00ed` | 写死 | {…}：新出了 {length} 张账单。 | 正文 | [FinancePages.tsx:151](../../apps/web/src/pages/platform/FinancePages.tsx#L151) |
+| `FinancePages.c649727b` | 写死 | 没有新的应付：这一期该出的都出过了，或者没有结案的订单。 | 正文 | [FinancePages.tsx:152](../../apps/web/src/pages/platform/FinancePages.tsx#L152) |
+| `FinancePages.600c15de` | 写死 | {length} 家供应商没有出成 | 正文 | [FinancePages.tsx:155](../../apps/web/src/pages/platform/FinancePages.tsx#L155) |
+| `FinancePages.1150af6a` | 写死 | 别的供应商照常出了。处理好原因后再点一次「手工出账」会重试这几家。 | 正文 | [FinancePages.tsx:161](../../apps/web/src/pages/platform/FinancePages.tsx#L161) |
+| `FinancePages.143026ca` | 写死 | 账单 · NOZOMI {name} | 浏览器标题 | [FinancePages.tsx:172](../../apps/web/src/pages/platform/FinancePages.tsx#L172) |
+| `FinancePages.7c14aead` | 写死 | 财务结算 | 名称 | [FinancePages.tsx:194](../../apps/web/src/pages/platform/FinancePages.tsx#L194)、290、605、653 行 |
+| `FinancePages.ae1e860f` | 写死 | 账单 | 名称 | [FinancePages.tsx:194](../../apps/web/src/pages/platform/FinancePages.tsx#L194)、195、239、287、290、614、680 行 |
+| `FinancePages.8483e700` | 写死 | 账单号 | 文字 | [FinancePages.tsx:213](../../apps/web/src/pages/platform/FinancePages.tsx#L213)、664 行 |
+| `FinancePages.a6147784` | 写死 | 供应商 | 文字 | [FinancePages.tsx:214](../../apps/web/src/pages/platform/FinancePages.tsx#L214)、665 行 |
+| `FinancePages.82b55faa` | 写死 | 合计（应付供应商） | 文字 | [FinancePages.tsx:217](../../apps/web/src/pages/platform/FinancePages.tsx#L217)、343 行 |
+| `FinancePages.68c6cb41` | 写死 | {line\_count} 条 | 文字 | [FinancePages.tsx:218](../../apps/web/src/pages/platform/FinancePages.tsx#L218)、347 行 |
+| `FinancePages.f2b366c0` | 写死 | 明细 | 文字 | [FinancePages.tsx:218](../../apps/web/src/pages/platform/FinancePages.tsx#L218)、347、433 行 |
+| `FinancePages.1cd097e3` | 写死 | 应付日 | 文字 | [FinancePages.tsx:219](../../apps/web/src/pages/platform/FinancePages.tsx#L219)、355 行 |
+| `FinancePages.39247fc7` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [FinancePages.tsx:222](../../apps/web/src/pages/platform/FinancePages.tsx#L222) |
+| `FinancePages.767099a5` | 写死 | 没有符合条件的账单 | 标题 | [FinancePages.tsx:222](../../apps/web/src/pages/platform/FinancePages.tsx#L222) |
+| `FinancePages.9cf63104` | 写死 | 清空筛选 | 按钮 | [FinancePages.tsx:222](../../apps/web/src/pages/platform/FinancePages.tsx#L222) |
+| `FinancePages.3a84992c` | 写死 | 还没有账单 | 标题 | [FinancePages.tsx:224](../../apps/web/src/pages/platform/FinancePages.tsx#L224) |
+| `FinancePages.fa67d1cd` | 写死 | 每月 1 日起系统自动给有结案订单的供应商出上个月的账（已完成、no-show 审核通过、有偿取消、事后加收、应扣款项）。 | 说明 | [FinancePages.tsx:224](../../apps/web/src/pages/platform/FinancePages.tsx#L224) |
+| `FinancePages.2bf4aba9` | 写死 | 供应商应付账单：月结，按订单的服务日期（城市当地）切月；供应商 7 天内确认（可提异议），财务发起付款复核、另一位批准后进次月 20 日的付款批次。金额是供应商的结算币种。 | 正文 | [FinancePages.tsx:229](../../apps/web/src/pages/platform/FinancePages.tsx#L229) |
+| `FinancePages.58139cb5` | 写死 | 看付款批次 | 链接 | [FinancePages.tsx:233](../../apps/web/src/pages/platform/FinancePages.tsx#L233) |
+| `FinancePages.d0f986c7` | 写死 | 出账完成 | 提示 | [FinancePages.tsx:259](../../apps/web/src/pages/platform/FinancePages.tsx#L259) |
+| `FinancePages.94f76e26` | 写死 | 账单 {statement\_no} | 标题 | [FinancePages.tsx:287](../../apps/web/src/pages/platform/FinancePages.tsx#L287) |
+| `FinancePages.4519f01a` | 写死 | 链接可能有误。 | 说明 | [FinancePages.tsx:296](../../apps/web/src/pages/platform/FinancePages.tsx#L296)、659 行 |
+| `FinancePages.65d72c26` | 写死 | 找不到这张账单 | 标题 | [FinancePages.tsx:296](../../apps/web/src/pages/platform/FinancePages.tsx#L296) |
+| `FinancePages.46b1ec7a` | 写死 | 重试 | 按钮 | [FinancePages.tsx:298](../../apps/web/src/pages/platform/FinancePages.tsx#L298)、661 行 |
+| `FinancePages.88277d22` | 写死 | 加载失败 | 标题 | [FinancePages.tsx:298](../../apps/web/src/pages/platform/FinancePages.tsx#L298)、661 行 |
+| `FinancePages.cc616d42` | 写死 | 请检查网络后重试。 | 说明 | [FinancePages.tsx:298](../../apps/web/src/pages/platform/FinancePages.tsx#L298)、661 行 |
+| `FinancePages.ed524358` | 写死 | 已作废并重出 | 正文 | [FinancePages.tsx:312](../../apps/web/src/pages/platform/FinancePages.tsx#L312)、491 行 |
+| `FinancePages.69446d87` | 写死 | 按现在的数据这一期没有应付，没有重出账单。 | 正文 | [FinancePages.tsx:313](../../apps/web/src/pages/platform/FinancePages.tsx#L313) |
+| `FinancePages.ca621401` | 写死 | 按现在的数据重出了： | 正文 | [FinancePages.tsx:313](../../apps/web/src/pages/platform/FinancePages.tsx#L313) |
+| `FinancePages.b3b46ba9` | 写死 | 付款复核待审核 | 正文 | [FinancePages.tsx:323](../../apps/web/src/pages/platform/FinancePages.tsx#L323) |
+| `FinancePages.797bacff` | 写死 | 另一位有审核权限的同事批准后，这张账单进付款批次。 | 正文 | [FinancePages.tsx:324](../../apps/web/src/pages/platform/FinancePages.tsx#L324) |
+| `FinancePages.8d3b1ff8` | 写死 | 去「待审核」 | 链接 | [FinancePages.tsx:325](../../apps/web/src/pages/platform/FinancePages.tsx#L325) |
+| `FinancePages.a59ebe08` | 写死 | 供应商提了异议 | 正文 | [FinancePages.tsx:330](../../apps/web/src/pages/platform/FinancePages.tsx#L330) |
+| `FinancePages.22c4e736` | 写死 | 账目有误的，先在源头改（审核加收、更正订单），再作废并重出；没有问题的，答复供应商，账单回到「待确认」，重新给 7 天确认。 | 正文 | [FinancePages.tsx:332](../../apps/web/src/pages/platform/FinancePages.tsx#L332) |
+| `FinancePages.7b75ef0e` | 写死 | 币种 | 名称 | [FinancePages.tsx:346](../../apps/web/src/pages/platform/FinancePages.tsx#L346) |
+| `FinancePages.a8e46ebe` | 写死 | 出账时间 | 名称 | [FinancePages.tsx:348](../../apps/web/src/pages/platform/FinancePages.tsx#L348) |
+| `FinancePages.e95f3b87` | 写死 | 确认期截止 | 名称 | [FinancePages.tsx:351](../../apps/web/src/pages/platform/FinancePages.tsx#L351) |
+| `FinancePages.0cd86012` | 写死 | 确认 | 名称 | [FinancePages.tsx:354](../../apps/web/src/pages/platform/FinancePages.tsx#L354) |
+| `FinancePages.531cd404` | 写死 | 确认期满，视为确认 ·  | 正文 | [FinancePages.tsx:354](../../apps/web/src/pages/platform/FinancePages.tsx#L354) |
+| `FinancePages.c75dc33b` | 写死 | 供应商确认 ·  | 正文 | [FinancePages.tsx:354](../../apps/web/src/pages/platform/FinancePages.tsx#L354) |
+| `FinancePages.c0cd4804` | 写死 | 付款日 | 名称 | [FinancePages.tsx:356](../../apps/web/src/pages/platform/FinancePages.tsx#L356)、612 行 |
+| `FinancePages.2d342928` | 写死 | 银行流水号 | 名称 | [FinancePages.tsx:357](../../apps/web/src/pages/platform/FinancePages.tsx#L357) |
+| `FinancePages.c06f7ba3` | 写死 | 付款批次 | 名称 | [FinancePages.tsx:359](../../apps/web/src/pages/platform/FinancePages.tsx#L359)、605、606、626、650、653 行 |
+| `FinancePages.abd1a354` | 写死 | 看批次 | 链接 | [FinancePages.tsx:361](../../apps/web/src/pages/platform/FinancePages.tsx#L361) |
+| `FinancePages.d05b98da` | 写死 | 作废原因 | 名称 | [FinancePages.tsx:366](../../apps/web/src/pages/platform/FinancePages.tsx#L366)、477 行 |
+| `FinancePages.ce95b2c2` | 写死 | 发起付款复核 | 按钮 | [FinancePages.tsx:376](../../apps/web/src/pages/platform/FinancePages.tsx#L376)、497 行 |
+| `FinancePages.c90e3119` | 写死 | 答复异议 | 按钮 | [FinancePages.tsx:381](../../apps/web/src/pages/platform/FinancePages.tsx#L381) |
+| `FinancePages.369fa904` | 写死 | 作废并重出 | 按钮 | [FinancePages.tsx:386](../../apps/web/src/pages/platform/FinancePages.tsx#L386)、480 行 |
+| `FinancePages.64eefcba` | 写死 | 你可以查看，但没有处理账单的权限。 | 正文 | [FinancePages.tsx:390](../../apps/web/src/pages/platform/FinancePages.tsx#L390) |
+| `FinancePages.77a7dcc0` | 写死 | 看这张账单的操作记录 | 链接 | [FinancePages.tsx:394](../../apps/web/src/pages/platform/FinancePages.tsx#L394) |
+| `FinancePages.f9f89f0b` | 写死 | 小计 | 标题 | [FinancePages.tsx:401](../../apps/web/src/pages/platform/FinancePages.tsx#L401)、403 行 |
+| `FinancePages.6e7ec078` | 写死 | 种类 | 表头 | [FinancePages.tsx:407](../../apps/web/src/pages/platform/FinancePages.tsx#L407)、538 行 |
+| `FinancePages.6fdd6582` | 写死 | 条数 | 表头 | [FinancePages.tsx:410](../../apps/web/src/pages/platform/FinancePages.tsx#L410) |
+| `FinancePages.7f131bd6` | 写死 | 金额 | 表头 | [FinancePages.tsx:413](../../apps/web/src/pages/platform/FinancePages.tsx#L413)、542 行 |
+| `FinancePages.8cc5fe1f` | 写死 | 正数是平台付给供应商的，负数是从应付里扣的（违约金、救援差价、客人赔付、报销、上期结转）。服务日期是城市当地日期。 | 正文 | [FinancePages.tsx:434](../../apps/web/src/pages/platform/FinancePages.tsx#L434) |
+| `FinancePages.36b4e1e4` | 写死 | 经过 | 标题 | [FinancePages.tsx:441](../../apps/web/src/pages/platform/FinancePages.tsx#L441) |
+| `FinancePages.0c5bf3ef` | 写死 | 时间按你的本地时区（{…}）显示。供应商看得到异议、答复、作废原因，看不到付款复核的说明。 | 正文 | [FinancePages.tsx:453](../../apps/web/src/pages/platform/FinancePages.tsx#L453) |
+| `FinancePages.3183db3d` | 写死 | 答复供应商的异议 | 标题 | [FinancePages.tsx:458](../../apps/web/src/pages/platform/FinancePages.tsx#L458) |
+| `FinancePages.d22887d1` | 写死 | 答复后账单回到「待确认」，重新给供应商 7 天确认。供应商看得到这段答复。 | 正文 | [FinancePages.tsx:459](../../apps/web/src/pages/platform/FinancePages.tsx#L459) |
+| `FinancePages.3a5d02cc` | 写死 | 答复 | 名称 | [FinancePages.tsx:460](../../apps/web/src/pages/platform/FinancePages.tsx#L460)、462、464 行 |
+| `FinancePages.1373d543` | 写死 | 提交中… | 文字 | [FinancePages.tsx:463](../../apps/web/src/pages/platform/FinancePages.tsx#L463)、508 行 |
+| `FinancePages.b3628d60` | 写死 | 已答复，等供应商确认 | 文字 | [FinancePages.tsx:470](../../apps/web/src/pages/platform/FinancePages.tsx#L470) |
+| `FinancePages.83927844` | 写死 | 作废这张账单并重出？ | 标题 | [FinancePages.tsx:475](../../apps/web/src/pages/platform/FinancePages.tsx#L475) |
+| `FinancePages.dfd50d8b` | 写死 | 账单和明细一起作废，按现在的数据马上重出这一期这家供应商的账单（新的账单号）。供应商看得到作废原因。作废不能撤销。 | 正文 | [FinancePages.tsx:476](../../apps/web/src/pages/platform/FinancePages.tsx#L476) |
+| `FinancePages.8d27ce35` | 写死 | 作废中… | 文字 | [FinancePages.tsx:481](../../apps/web/src/pages/platform/FinancePages.tsx#L481) |
+| `FinancePages.6f766a9f` | 写死 | 作废 | 按钮 | [FinancePages.tsx:482](../../apps/web/src/pages/platform/FinancePages.tsx#L482) |
+| `FinancePages.1a44c414` | 写死 | 付款给「{name}」：{…} 合计 {…}，应付日 {pay\_due\_on}。 | 正文 | [FinancePages.tsx:500](../../apps/web/src/pages/platform/FinancePages.tsx#L500) |
+| `FinancePages.a9e2e46d` | 写死 | 要另一位有审核权限的同事在「待审核」里批准：合计为正进付款批次，为 0 记为无需付款，为负转入下一期。 | 正文 | [FinancePages.tsx:501](../../apps/web/src/pages/platform/FinancePages.tsx#L501) |
+| `FinancePages.d5821b5f` | 写死 | 给审核人的说明（选填） | 名称 | [FinancePages.tsx:504](../../apps/web/src/pages/platform/FinancePages.tsx#L504) |
+| `FinancePages.85906266` | 写死 | 提交复核 | 按钮 | [FinancePages.tsx:507](../../apps/web/src/pages/platform/FinancePages.tsx#L507) |
+| `FinancePages.16a27779` | 写死 | 提交 | 按钮 | [FinancePages.tsx:509](../../apps/web/src/pages/platform/FinancePages.tsx#L509) |
+| `FinancePages.cd1a6907` | 写死 | 已提交付款复核，等另一位同事批准 | 提示 | [FinancePages.tsx:518](../../apps/web/src/pages/platform/FinancePages.tsx#L518) |
+| `FinancePages.4a3309ce` | 写死 | 没有明细。 | 文字 | [FinancePages.tsx:530](../../apps/web/src/pages/platform/FinancePages.tsx#L530) |
+| `FinancePages.ed93c41d` | 写死 | 账单明细 | 文字 | [FinancePages.tsx:534](../../apps/web/src/pages/platform/FinancePages.tsx#L534) |
+| `FinancePages.288add58` | 写死 | 订单号 | 文字 | [FinancePages.tsx:539](../../apps/web/src/pages/platform/FinancePages.tsx#L539) |
+| `FinancePages.6a85ef1c` | 写死 | 服务日期 | 文字 | [FinancePages.tsx:540](../../apps/web/src/pages/platform/FinancePages.tsx#L540) |
+| `FinancePages.68581ad5` | 写死 | 怎么来的 | 文字 | [FinancePages.tsx:544](../../apps/web/src/pages/platform/FinancePages.tsx#L544) |
+| `FinancePages.f52bed78` | 写死 | 往期调整 | 文字 | [FinancePages.tsx:553](../../apps/web/src/pages/platform/FinancePages.tsx#L553) |
+| `FinancePages.15f69aef` | 写死 | 已作废 | 文字 | [FinancePages.tsx:554](../../apps/web/src/pages/platform/FinancePages.tsx#L554) |
+| `FinancePages.4de7836d` | 写死 | {…}（{count} 张） | 正文 | [FinancePages.tsx:589](../../apps/web/src/pages/platform/FinancePages.tsx#L589) |
+| `FinancePages.9a935101` | 写死 | 付款批次 · NOZOMI {name} | 浏览器标题 | [FinancePages.tsx:597](../../apps/web/src/pages/platform/FinancePages.tsx#L597) |
+| `FinancePages.a4b821d0` | 写死 | {statement\_count} 张 | 文字 | [FinancePages.tsx:614](../../apps/web/src/pages/platform/FinancePages.tsx#L614)、680 行 |
+| `FinancePages.cc872d3b` | 写死 | 合计（按币种） | 文字 | [FinancePages.tsx:615](../../apps/web/src/pages/platform/FinancePages.tsx#L615) |
+| `FinancePages.4e68db8a` | 写死 | 锁定时间 | 文字 | [FinancePages.tsx:616](../../apps/web/src/pages/platform/FinancePages.tsx#L616) |
+| `FinancePages.6fbdc67f` | 写死 | 一个付款日一个批次（默认次月 20 日）。付款复核批准后账单自动进它的应付日的批次；批次锁定后，之后批准的进下个月同一天。锁定后在批次详情里生成银行转账文件，转账后回填银行流水号。 | 正文 | [FinancePages.tsx:620](../../apps/web/src/pages/platform/FinancePages.tsx#L620) |
+| `FinancePages.01841455` | 写死 | 账单的付款复核批准后，会按付款日进批次。 | 说明 | [FinancePages.tsx:632](../../apps/web/src/pages/platform/FinancePages.tsx#L632) |
+| `FinancePages.4cca5fba` | 写死 | 还没有付款批次 | 标题 | [FinancePages.tsx:632](../../apps/web/src/pages/platform/FinancePages.tsx#L632) |
+| `FinancePages.8876fe32` | 写死 | 没有符合条件的付款批次 | 标题 | [FinancePages.tsx:632](../../apps/web/src/pages/platform/FinancePages.tsx#L632) |
+| `FinancePages.b4a9b68a` | 写死 | 付款批次 {pay\_date} | 标题 | [FinancePages.tsx:650](../../apps/web/src/pages/platform/FinancePages.tsx#L650) |
+| `FinancePages.a0aa1b1a` | 写死 | 找不到这个付款批次 | 标题 | [FinancePages.tsx:659](../../apps/web/src/pages/platform/FinancePages.tsx#L659) |
+| `FinancePages.1cd00655` | 写死 | 合计 | 文字 | [FinancePages.tsx:668](../../apps/web/src/pages/platform/FinancePages.tsx#L668) |
+| `FinancePages.13f234b8` | 写死 | {pay\_date} 付款 | 标题 | [FinancePages.tsx:675](../../apps/web/src/pages/platform/FinancePages.tsx#L675) |
+| `FinancePages.e052e1ee` | 写死 | 合计（按币种，不相加） | 名称 | [FinancePages.tsx:681](../../apps/web/src/pages/platform/FinancePages.tsx#L681) |
+| `FinancePages.af4302e4` | 写死 | 锁定 | 名称 | [FinancePages.tsx:682](../../apps/web/src/pages/platform/FinancePages.tsx#L682)、724、743 行 |
+| `FinancePages.e1168155` | 写死 | 锁定批次 | 按钮 | [FinancePages.tsx:688](../../apps/web/src/pages/platform/FinancePages.tsx#L688) |
+| `FinancePages.5d5b2a21` | 写死 | 批次里还没有账单 | 标题 | [FinancePages.tsx:693](../../apps/web/src/pages/platform/FinancePages.tsx#L693) |
+| `FinancePages.8b9fbbcf` | 写死 | 批次里的账单 | 名称 | [FinancePages.tsx:693](../../apps/web/src/pages/platform/FinancePages.tsx#L693) |
+| `FinancePages.dd3f4b43` | 写死 | 付款复核批准后的账单会进来。 | 说明 | [FinancePages.tsx:693](../../apps/web/src/pages/platform/FinancePages.tsx#L693) |
+| `FinancePages.b5cf14c4` | 写死 | 已锁定付款批次 | 提示 | [FinancePages.tsx:703](../../apps/web/src/pages/platform/FinancePages.tsx#L703) |
+| `FinancePages.93392d6e` | 写死 | 锁定 {pay\_date} 的付款批次？ | 标题 | [FinancePages.tsx:732](../../apps/web/src/pages/platform/FinancePages.tsx#L732) |
+| `FinancePages.0046b112` | 写死 | 锁定中… | 文字 | [FinancePages.tsx:741](../../apps/web/src/pages/platform/FinancePages.tsx#L741) |
+| `FinancePages.67048a65` | 写死 | 锁定后这一天不再收新的账单：之后批准的付款进下个月同一天。锁定后才能生成银行转账文件。锁定不能撤销。 | 正文 | [FinancePages.tsx:749](../../apps/web/src/pages/platform/FinancePages.tsx#L749) |
 
 ## 收款账户审核和银行文件
 

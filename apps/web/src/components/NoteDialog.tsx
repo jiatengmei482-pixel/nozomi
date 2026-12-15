@@ -6,6 +6,8 @@
  * - 网络不通或服务器出错：提示条写「…请稍后重试」，提交按钮恢复可点，写的内容还在。
  * 有表单，点遮罩不关闭。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type ReactNode, useRef, useState } from "react";
 import { ApiError, NetworkError } from "../api/client.ts";
 import { usePortalSession } from "../auth/PortalSession.tsx";
@@ -42,6 +44,7 @@ export interface NoteDialogProps {
 }
 
 export function NoteDialog({ title, intro, label, hint, required = true, missing, maxLength = 1000, confirmText, busyText, danger = false, action, describe, onClose, onSubmit, singleLine = false, children }: NoteDialogProps) {
+  const lang = useConsoleLang();
   const { handleAuthFailure } = usePortalSession();
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +54,7 @@ export function NoteDialog({ title, intro, label, hint, required = true, missing
   const line = useRef<HTMLInputElement>(null);
   const submit = async (): Promise<void> => {
     if (required && note.trim() === "") {
-      setError(missing ?? `请写${label}`);
+      setError(missing ?? zhEn(lang, `请写${label}`, `Enter ${label.toLowerCase()}`));
       (singleLine ? line.current : field.current)?.focus();
       return;
     }
@@ -62,7 +65,7 @@ export function NoteDialog({ title, intro, label, hint, required = true, missing
     } catch (err) {
       if (handleAuthFailure(err)) return;
       const final = err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429;
-      setProblem({ text: (err instanceof ApiError ? describe?.(err) : null) ?? (err instanceof NetworkError || !final ? `${failureText(err, action)}你写的内容还在。` : failureText(err, action)), final });
+      setProblem({ text: (err instanceof ApiError ? describe?.(err) : null) ?? (err instanceof NetworkError || !final ? zhEn(lang, `${failureText(err, action)}你写的内容还在。`, `${failureText(err, action, lang)} What you wrote is still here.`) : failureText(err, action, lang)), final });
     } finally {
       setBusy(false);
     }
@@ -78,7 +81,7 @@ export function NoteDialog({ title, intro, label, hint, required = true, missing
       footer={
         <>
           <Button variant="text" data-autofocus={danger || problem?.final ? true : undefined} disabled={busy} onClick={onClose}>
-            {problem?.final ? "知道了" : "取消"}
+            {problem?.final ? zhEn(lang, "知道了", "Got it") : zhEn(lang, "取消", "Cancel")}
           </Button>
           {!problem?.final && (
             <Button variant={danger ? "danger" : "primary"} loading={busy} loadingText={busyText} onClick={() => void submit()}>

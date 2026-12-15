@@ -296,10 +296,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `NoteDialog.9a46b134` | 写死 | 请写{label} | 错误提示 | [NoteDialog.tsx:54](../../apps/web/src/components/NoteDialog.tsx#L54) |
-| `NoteDialog.8734a8f6` | 写死 | {…}你写的内容还在。 | 文字 | [NoteDialog.tsx:65](../../apps/web/src/components/NoteDialog.tsx#L65) |
-| `NoteDialog.168859b5` | 写死 | 知道了 | 按钮 | [NoteDialog.tsx:81](../../apps/web/src/components/NoteDialog.tsx#L81) |
-| `NoteDialog.ef4866ff` | 写死 | 取消 | 按钮 | [NoteDialog.tsx:81](../../apps/web/src/components/NoteDialog.tsx#L81) |
+| `NoteDialog.9a46b134` | 写死 | 请写{label} | 文字 | [NoteDialog.tsx:57](../../apps/web/src/components/NoteDialog.tsx#L57) |
+| `NoteDialog.8734a8f6` | 写死 | {…}你写的内容还在。 | 文字 | [NoteDialog.tsx:68](../../apps/web/src/components/NoteDialog.tsx#L68) |
+| `NoteDialog.168859b5` | 写死 | 知道了 | 文字 | [NoteDialog.tsx:84](../../apps/web/src/components/NoteDialog.tsx#L84) |
+| `NoteDialog.ef4866ff` | 写死 | 取消 | 文字 | [NoteDialog.tsx:84](../../apps/web/src/components/NoteDialog.tsx#L84) |
 
 ## 订单详情里的「附加服务」一项（OrderAddons.tsx）
 
@@ -620,18 +620,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `bank-file-display.e1f05470` | 写死 | 已生成，待下载 | 名称 | [bank-file-display.ts:16](../../apps/web/src/lib/bank-file-display.ts#L16) |
-| `bank-file-display.e5f83ba8` | 写死 | 已下载，待回填 | 名称 | [bank-file-display.ts:17](../../apps/web/src/lib/bank-file-display.ts#L17) |
-| `bank-file-display.0c1f1a03` | 写死 | 已付款 | 名称 | [bank-file-display.ts:18](../../apps/web/src/lib/bank-file-display.ts#L18) |
-| `bank-file-display.d0dc7e9a` | 写死 | 已作废 | 名称 | [bank-file-display.ts:19](../../apps/web/src/lib/bank-file-display.ts#L19) |
-| `bank-file-display.d683c941` | 写死 | 待审核 | 名称 | [bank-file-display.ts:23](../../apps/web/src/lib/bank-file-display.ts#L23) |
-| `bank-file-display.6fe8ef13` | 写死 | 生效中 | 名称 | [bank-file-display.ts:24](../../apps/web/src/lib/bank-file-display.ts#L24) |
-| `bank-file-display.dcf7179e` | 写死 | 已被替换 | 名称 | [bank-file-display.ts:25](../../apps/web/src/lib/bank-file-display.ts#L25) |
-| `bank-file-display.b0c41d2e` | 写死 | 已驳回 | 名称 | [bank-file-display.ts:26](../../apps/web/src/lib/bank-file-display.ts#L26) |
-| `bank-file-display.d37ac17a` | 写死 | 已撤回 | 名称 | [bank-file-display.ts:27](../../apps/web/src/lib/bank-file-display.ts#L27) |
-| `bank-file-display.7c18fe6f` | 写死 | SHA：各付各的（常用） | 文字 | [bank-file-display.ts:31](../../apps/web/src/lib/bank-file-display.ts#L31) |
-| `bank-file-display.b39b6db2` | 写死 | OUR：手续费都由平台付 | 文字 | [bank-file-display.ts:32](../../apps/web/src/lib/bank-file-display.ts#L32) |
-| `bank-file-display.de1caff6` | 写死 | BEN：手续费都由收款人付 | 文字 | [bank-file-display.ts:33](../../apps/web/src/lib/bank-file-display.ts#L33) |
+| `bank-file-display.e1f05470` | 写死 | 已生成，待下载 | 名称 | [bank-file-display.ts:17](../../apps/web/src/lib/bank-file-display.ts#L17) |
+| `bank-file-display.e5f83ba8` | 写死 | 已下载，待回填 | 名称 | [bank-file-display.ts:18](../../apps/web/src/lib/bank-file-display.ts#L18) |
+| `bank-file-display.0c1f1a03` | 写死 | 已付款 | 名称 | [bank-file-display.ts:19](../../apps/web/src/lib/bank-file-display.ts#L19) |
+| `bank-file-display.d0dc7e9a` | 写死 | 已作废 | 名称 | [bank-file-display.ts:20](../../apps/web/src/lib/bank-file-display.ts#L20) |
+| `bank-file-display.d683c941` | 写死 | 待审核 | 名称 | [bank-file-display.ts:24](../../apps/web/src/lib/bank-file-display.ts#L24) |
+| `bank-file-display.6fe8ef13` | 写死 | 生效中 | 名称 | [bank-file-display.ts:25](../../apps/web/src/lib/bank-file-display.ts#L25) |
+| `bank-file-display.dcf7179e` | 写死 | 已被替换 | 名称 | [bank-file-display.ts:26](../../apps/web/src/lib/bank-file-display.ts#L26) |
+| `bank-file-display.b0c41d2e` | 写死 | 已驳回 | 名称 | [bank-file-display.ts:27](../../apps/web/src/lib/bank-file-display.ts#L27) |
+| `bank-file-display.d37ac17a` | 写死 | 已撤回 | 名称 | [bank-file-display.ts:28](../../apps/web/src/lib/bank-file-display.ts#L28) |
+| `bank-file-display.7c18fe6f` | 写死 | SHA：各付各的（常用） | 文字 | [bank-file-display.ts:40](../../apps/web/src/lib/bank-file-display.ts#L40) |
+| `bank-file-display.b39b6db2` | 写死 | OUR：手续费都由平台付 | 文字 | [bank-file-display.ts:41](../../apps/web/src/lib/bank-file-display.ts#L41) |
+| `bank-file-display.de1caff6` | 写死 | BEN：手续费都由收款人付 | 文字 | [bank-file-display.ts:42](../../apps/web/src/lib/bank-file-display.ts#L42) |
 
 ## 账单和付款批次在页面上的说法（billing-display.ts）
 
@@ -641,28 +641,28 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `billing-display.dd5df4e8` | 写死 | 收账单中 | 名称 | [billing-display.ts:39](../../apps/web/src/lib/billing-display.ts#L39) |
-| `billing-display.c2d880ba` | 写死 | 已锁定，待转账 | 名称 | [billing-display.ts:40](../../apps/web/src/lib/billing-display.ts#L40) |
-| `billing-display.f56d1257` | 写死 | 已付款 | 名称 | [billing-display.ts:41](../../apps/web/src/lib/billing-display.ts#L41)、58 行 |
-| `billing-display.82d228c7` | 写死 | 出账 | 文字 | [billing-display.ts:50](../../apps/web/src/lib/billing-display.ts#L50) |
-| `billing-display.1b611bea` | 写死 | 供应商确认 | 按钮 | [billing-display.ts:51](../../apps/web/src/lib/billing-display.ts#L51) |
-| `billing-display.136b28ba` | 写死 | 确认期满，视为确认 | 按钮 | [billing-display.ts:52](../../apps/web/src/lib/billing-display.ts#L52) |
-| `billing-display.60990711` | 写死 | 供应商提出异议 | 文字 | [billing-display.ts:53](../../apps/web/src/lib/billing-display.ts#L53) |
-| `billing-display.86b3bbdb` | 写死 | 平台答复异议 | 文字 | [billing-display.ts:54](../../apps/web/src/lib/billing-display.ts#L54) |
-| `billing-display.fea1cdd1` | 写死 | 作废 | 文字 | [billing-display.ts:55](../../apps/web/src/lib/billing-display.ts#L55) |
-| `billing-display.d0643803` | 写死 | 已提交付款复核 | 文字 | [billing-display.ts:56](../../apps/web/src/lib/billing-display.ts#L56) |
-| `billing-display.3027dc8d` | 写死 | 付款复核通过 | 文字 | [billing-display.ts:57](../../apps/web/src/lib/billing-display.ts#L57) |
-| `billing-display.3f5a4cb3` | 写死 | 系统 | 文字 | [billing-display.ts:61](../../apps/web/src/lib/billing-display.ts#L61) |
-| `billing-display.42ae84be` | 写死 | 供应商 | 文字 | [billing-display.ts:61](../../apps/web/src/lib/billing-display.ts#L61) |
-| `billing-display.75b5f0b6` | 写死 | 平台 | 文字 | [billing-display.ts:61](../../apps/web/src/lib/billing-display.ts#L61) |
-| `billing-display.6d7714a5` | 写死 | 结算价 {…} | 文字 | [billing-display.ts:70](../../apps/web/src/lib/billing-display.ts#L70) |
-| `billing-display.a7f170a0` | 写死 | 结算价 {…} × 扣款 {…}{…} | 文字 | [billing-display.ts:72](../../apps/web/src/lib/billing-display.ts#L72) |
-| `billing-display.03c3b1de` | 写死 | 事后加收 | 文字 | [billing-display.ts:74](../../apps/web/src/lib/billing-display.ts#L74) |
-| `billing-display.eb7a6cc1` | 写死 | ，报的 {…} | 文字 | [billing-display.ts:74](../../apps/web/src/lib/billing-display.ts#L74) |
-| `billing-display.9ce5267e` | 写死 | {…}免除{…} | 文字 | [billing-display.ts:78](../../apps/web/src/lib/billing-display.ts#L78) |
-| `billing-display.aae2306d` | 写死 | 扣款 | 文字 | [billing-display.ts:78](../../apps/web/src/lib/billing-display.ts#L78) |
-| `billing-display.a4512393` | 写死 | 上期账单 {…}（{…}） | 文字 | [billing-display.ts:80](../../apps/web/src/lib/billing-display.ts#L80) |
-| `billing-display.a21d29cd` | 写死 | {…} 年 {…} 月 | 文字 | [billing-display.ts:87](../../apps/web/src/lib/billing-display.ts#L87) |
+| `billing-display.dd5df4e8` | 写死 | 收账单中 | 名称 | [billing-display.ts:40](../../apps/web/src/lib/billing-display.ts#L40) |
+| `billing-display.c2d880ba` | 写死 | 已锁定，待转账 | 名称 | [billing-display.ts:41](../../apps/web/src/lib/billing-display.ts#L41) |
+| `billing-display.f56d1257` | 写死 | 已付款 | 名称 | [billing-display.ts:42](../../apps/web/src/lib/billing-display.ts#L42)、69 行 |
+| `billing-display.82d228c7` | 写死 | 出账 | 文字 | [billing-display.ts:61](../../apps/web/src/lib/billing-display.ts#L61) |
+| `billing-display.1b611bea` | 写死 | 供应商确认 | 按钮 | [billing-display.ts:62](../../apps/web/src/lib/billing-display.ts#L62) |
+| `billing-display.136b28ba` | 写死 | 确认期满，视为确认 | 按钮 | [billing-display.ts:63](../../apps/web/src/lib/billing-display.ts#L63) |
+| `billing-display.60990711` | 写死 | 供应商提出异议 | 文字 | [billing-display.ts:64](../../apps/web/src/lib/billing-display.ts#L64) |
+| `billing-display.86b3bbdb` | 写死 | 平台答复异议 | 文字 | [billing-display.ts:65](../../apps/web/src/lib/billing-display.ts#L65) |
+| `billing-display.fea1cdd1` | 写死 | 作废 | 文字 | [billing-display.ts:66](../../apps/web/src/lib/billing-display.ts#L66) |
+| `billing-display.d0643803` | 写死 | 已提交付款复核 | 文字 | [billing-display.ts:67](../../apps/web/src/lib/billing-display.ts#L67) |
+| `billing-display.3027dc8d` | 写死 | 付款复核通过 | 文字 | [billing-display.ts:68](../../apps/web/src/lib/billing-display.ts#L68) |
+| `billing-display.3f5a4cb3` | 写死 | 系统 | 文字 | [billing-display.ts:72](../../apps/web/src/lib/billing-display.ts#L72) |
+| `billing-display.42ae84be` | 写死 | 供应商 | 文字 | [billing-display.ts:72](../../apps/web/src/lib/billing-display.ts#L72) |
+| `billing-display.75b5f0b6` | 写死 | 平台 | 文字 | [billing-display.ts:72](../../apps/web/src/lib/billing-display.ts#L72) |
+| `billing-display.6d7714a5` | 写死 | 结算价 {…} | 文字 | [billing-display.ts:99](../../apps/web/src/lib/billing-display.ts#L99) |
+| `billing-display.a7f170a0` | 写死 | 结算价 {…} × 扣款 {…}{…} | 文字 | [billing-display.ts:101](../../apps/web/src/lib/billing-display.ts#L101) |
+| `billing-display.03c3b1de` | 写死 | 事后加收 | 文字 | [billing-display.ts:103](../../apps/web/src/lib/billing-display.ts#L103) |
+| `billing-display.eb7a6cc1` | 写死 | ，报的 {…} | 文字 | [billing-display.ts:103](../../apps/web/src/lib/billing-display.ts#L103) |
+| `billing-display.9ce5267e` | 写死 | {…}免除{…} | 文字 | [billing-display.ts:107](../../apps/web/src/lib/billing-display.ts#L107) |
+| `billing-display.aae2306d` | 写死 | 扣款 | 文字 | [billing-display.ts:107](../../apps/web/src/lib/billing-display.ts#L107) |
+| `billing-display.a4512393` | 写死 | 上期账单 {…}（{…}） | 文字 | [billing-display.ts:109](../../apps/web/src/lib/billing-display.ts#L109) |
+| `billing-display.a21d29cd` | 写死 | {…} 年 {…} 月 | 文字 | [billing-display.ts:117](../../apps/web/src/lib/billing-display.ts#L117) |
 
 ## 预订页（book-display-texts.ts）
 
