@@ -1,6 +1,6 @@
 # 供应商后台（第 2 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3290 条：写死 3290 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3289 条：写死 3289 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：[第 1 份](tenant.md) · 第 2 份
 
@@ -18,7 +18,7 @@
 - [多个页面共用：导出 / 下载模版（useDownload.tsx）](#多个页面共用导出--下载模版usedownloadtsx)（3 条）
 - [多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）](#多个页面共用新建--编辑一条调价规则adjustruleformtsx)（182 条）
 - [多个页面共用：「调价规则」页签的列表（AdjustRulesTab.tsx）](#多个页面共用调价规则页签的列表adjustrulestabtsx)（93 条）
-- [多个页面共用：包车「区域加价」块（AreaSurchargeBlock.tsx）](#多个页面共用包车区域加价块areasurchargeblocktsx)（136 条）
+- [多个页面共用：包车「区域加价」块（AreaSurchargeBlock.tsx）](#多个页面共用包车区域加价块areasurchargeblocktsx)（135 条）
 - [多个页面共用：「价格日历」页签（CalendarTab.tsx）](#多个页面共用价格日历页签calendartabtsx)（96 条）
 - [多个页面共用：「价格规则」页签里的「计程价」小块（DistancePriceBlock.tsx）](#多个页面共用价格规则页签里的计程价小块distancepriceblocktsx)（76 条）
 - [多个页面共用：包车三层区域的价格页（LayerTables.tsx）](#多个页面共用包车三层区域的价格页layertablestsx)（67 条）
@@ -216,10 +216,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ServiceRulesStep.b5bf86c3` | 写死 | 按次 | 名称 | [ServiceRulesStep.tsx:32](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L32) |
-| `ServiceRulesStep.ce66f14a` | 写死 | 用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。 | 说明 | [ServiceRulesStep.tsx:32](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L32) |
-| `ServiceRulesStep.712c5279` | 写死 | 按用车时间和夜间时段重叠的小时数加收。包车一般用这种。 | 说明 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
-| `ServiceRulesStep.eeb3cd7c` | 写死 | 按小时 | 名称 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
+| `ServiceRulesStep.b5bf86c3` | 写死 | 按次 | 名称 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
+| `ServiceRulesStep.ce66f14a` | 写死 | 用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。 | 说明 | [ServiceRulesStep.tsx:33](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L33) |
+| `ServiceRulesStep.712c5279` | 写死 | 按用车时间和夜间时段重叠的小时数加收。包车一般用这种。 | 说明 | [ServiceRulesStep.tsx:34](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L34) |
+| `ServiceRulesStep.eeb3cd7c` | 写死 | 按小时 | 名称 | [ServiceRulesStep.tsx:34](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L34) |
 | `ServiceRulesStep.5a274e6b` | 写死 |  / 个 | 文字 | [ServiceRulesStep.tsx:42](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L42) |
 | `ServiceRulesStep.5c64e323` | 写死 |  / 小时 | 文字 | [ServiceRulesStep.tsx:42](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L42) |
 | `ServiceRulesStep.fd070ba6` | 写死 |  / 人 | 文字 | [ServiceRulesStep.tsx:42](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L42) |
@@ -756,188 +756,188 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AdjustRuleForm.35c03763` | 写死 | 出行日期里的每一天。 | 说明 | [AdjustRuleForm.tsx:53](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L53) |
-| `AdjustRuleForm.db0382e5` | 写死 | 每天 | 名称 | [AdjustRuleForm.tsx:53](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L53)、361 行 |
-| `AdjustRuleForm.308c9c2b` | 写死 | 出行日期里的每个周几。 | 说明 | [AdjustRuleForm.tsx:54](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L54) |
-| `AdjustRuleForm.5dad33a4` | 写死 | 每周的某几天 | 名称 | [AdjustRuleForm.tsx:54](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L54) |
-| `AdjustRuleForm.13e19698` | 写死 | 一天一天挑，不连续也行。 | 说明 | [AdjustRuleForm.tsx:55](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L55) |
-| `AdjustRuleForm.e1de2297` | 写死 | 指定日期 | 名称 | [AdjustRuleForm.tsx:55](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L55) |
-| `AdjustRuleForm.15147943` | 写死 | 节假日 | 名称 | [AdjustRuleForm.tsx:56](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L56) |
-| `AdjustRuleForm.2b24aee6` | 写死 | 平台登记的节假日，出行日期里遇到就算。 | 说明 | [AdjustRuleForm.tsx:56](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L56) |
-| `AdjustRuleForm.0babdf2c` | 写死 | {name}（复制） | 名称 | [AdjustRuleForm.tsx:130](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L130) |
-| `AdjustRuleForm.25a235a4` | 写死 | ‹ 回到调价规则 | 链接 | [AdjustRuleForm.tsx:162](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L162) |
-| `AdjustRuleForm.6d0a0913` | 写死 | ‹ 回到价格日历 | 链接 | [AdjustRuleForm.tsx:162](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L162) |
-| `AdjustRuleForm.b46e65c3` | 写死 | 回到调价规则 | 按钮 | [AdjustRuleForm.tsx:169](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L169)、183、602、642 行 |
-| `AdjustRuleForm.c757579d` | 写死 | 运营后台不能新建调价规则 | 标题 | [AdjustRuleForm.tsx:169](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L169) |
-| `AdjustRuleForm.dc5eaf82` | 写死 | 运营后台只能查看供应商的商品，不能修改。要改的话，请联系供应商在供应商后台新建。 | 说明 | [AdjustRuleForm.tsx:169](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L169) |
-| `AdjustRuleForm.fcd0f2e7` | 写死 | 新建调价规则需要修改商品的权限。需要的话，请联系你们的管理员开通。 | 说明 | [AdjustRuleForm.tsx:169](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L169) |
-| `AdjustRuleForm.feded428` | 写死 | 你没有权限查看这里 | 标题 | [AdjustRuleForm.tsx:169](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L169) |
-| `AdjustRuleForm.20cc64f7` | 写死 | 找不到这条调价规则 | 标题 | [AdjustRuleForm.tsx:183](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L183) |
-| `AdjustRuleForm.af9e4ef9` | 写死 | 它可能已被别人删除。 | 说明 | [AdjustRuleForm.tsx:183](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L183) |
-| `AdjustRuleForm.223a3391` | 写死 | 一个旧的区域 | 名称 | [AdjustRuleForm.tsx:191](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L191) |
-| `AdjustRuleForm.981cc8fb` | 写死 | 一个旧的车型组 | 名称 | [AdjustRuleForm.tsx:195](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L195) |
-| `AdjustRuleForm.2c4f36ac` | 写死 | {packageHours} 小时 | 文字 | [AdjustRuleForm.tsx:216](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L216)、677 行 |
-| `AdjustRuleForm.bd8355de` | 写死 | 整个商品 | 文字 | [AdjustRuleForm.tsx:217](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L217) |
-| `AdjustRuleForm.0d7857a3` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [AdjustRuleForm.tsx:247](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L247) |
-| `AdjustRuleForm.7724bbb0` | 写死 | {date} 已经在里面了 | 文字 | [AdjustRuleForm.tsx:248](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L248) |
-| `AdjustRuleForm.7b7531fd` | 写死 | 最多 {maxAdjustDates} 个日期 | 文字 | [AdjustRuleForm.tsx:249](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L249) |
-| `AdjustRuleForm.4fa0111a` | 写死 | 已保存「{name}」 | 提示 | [AdjustRuleForm.tsx:278](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L278) |
-| `AdjustRuleForm.8a21c46d` | 写死 | 已新建调价规则「{name}」 | 提示 | [AdjustRuleForm.tsx:278](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L278) |
-| `AdjustRuleForm.455f514d` | 写死 | 不能保存。 | 标题 | [AdjustRuleForm.tsx:285](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L285)、286、327 行 |
-| `AdjustRuleForm.77a3fe6e` | 写死 |  {count} 条 | 文字 | [AdjustRuleForm.tsx:285](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L285) |
-| `AdjustRuleForm.e8e544ea` | 写死 | 按适用范围内的{…}价格算，调完不大于 0。请把下调改小、缩小适用范围，或先不勾「启用」。 | 文字 | [AdjustRuleForm.tsx:285](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L285) |
-| `AdjustRuleForm.10bcf8b2` | 写死 | 保存 | 文字 | [AdjustRuleForm.tsx:287](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L287)、303、1002 行 |
-| `AdjustRuleForm.042da7e3` | 写死 | 车型组：有的车型组已经不在这个商品里，请重新选 | 文字 | [AdjustRuleForm.tsx:291](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L291) |
-| `AdjustRuleForm.a7af24ea` | 写死 | 区域：有的区域已经不在这个商品里，请重新选 | 文字 | [AdjustRuleForm.tsx:291](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L291) |
-| `AdjustRuleForm.9fba8b5a` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [AdjustRuleForm.tsx:297](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L297) |
-| `AdjustRuleForm.4752e919` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [AdjustRuleForm.tsx:299](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L299) |
-| `AdjustRuleForm.50f70cd8` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [AdjustRuleForm.tsx:300](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L300) |
-| `AdjustRuleForm.b0369a14` | 写死 | 没有保存。 | 标题 | [AdjustRuleForm.tsx:300](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L300) |
-| `AdjustRuleForm.9a6c25aa` | 写死 | ；另有 {…} 条价格也是这样 | 文字 | [AdjustRuleForm.tsx:328](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L328) |
-| `AdjustRuleForm.f3d0c548` | 写死 | 按「{…}」的价格 {…} 算，调完不大于 0{…}。请把下调改小、缩小适用范围，或先不勾「启用」。 | 文字 | [AdjustRuleForm.tsx:328](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L328) |
-| `AdjustRuleForm.80dc506c` | 写死 | 试算里填的那个数 | 名称 | [AdjustRuleForm.tsx:332](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L332) |
-| `AdjustRuleForm.bc8e6a0d` | 写死 | 「{…}」的价格 | 名称 | [AdjustRuleForm.tsx:332](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L332) |
-| `AdjustRuleForm.113dc4cd` | 写死 | 上调 | 文字 | [AdjustRuleForm.tsx:339](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L339)、961 行 |
-| `AdjustRuleForm.cd23b77f` | 写死 | 下调 | 文字 | [AdjustRuleForm.tsx:339](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L339)、962 行 |
-| `AdjustRuleForm.d3391dea` | 写死 | {…}了约 {…} | 文字 | [AdjustRuleForm.tsx:339](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L339) |
-| `AdjustRuleForm.432c418f` | 写死 | （还没有填{what}） | 正文 | [AdjustRuleForm.tsx:350](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L350) |
-| `AdjustRuleForm.5e335587` | 写死 | 日期 | 文字 | [AdjustRuleForm.tsx:356](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L356) |
-| `AdjustRuleForm.aaf536e1` | 写死 | 周几 | 文字 | [AdjustRuleForm.tsx:359](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L359) |
-| `AdjustRuleForm.221b9006` | 写死 | 哪国的节假日 | 文字 | [AdjustRuleForm.tsx:360](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L360) |
-| `AdjustRuleForm.2b7a621f` | 写死 | 全天 | 文字 | [AdjustRuleForm.tsx:365](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L365)、875 行 |
-| `AdjustRuleForm.b3a45341` | 写死 | 时段 | 文字 | [AdjustRuleForm.tsx:365](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L365)、574、871、875 行 |
-| `AdjustRuleForm.4d68ff20` | 写死 | 车型组 | 文字 | [AdjustRuleForm.tsx:366](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L366)、578、917、918 行 |
-| `AdjustRuleForm.a20c6ff4` | 写死 | 全部车型组 | 文字 | [AdjustRuleForm.tsx:366](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L366)、579、918 行 |
-| `AdjustRuleForm.d7a41872` | 写死 | 全部区域 | 文字 | [AdjustRuleForm.tsx:366](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L366)、577、907 行 |
-| `AdjustRuleForm.f89aa471` | 写死 | 区域 | 文字 | [AdjustRuleForm.tsx:366](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L366)、576、906、907 行 |
-| `AdjustRuleForm.4ae02834` | 写死 | 套餐 | 文字 | [AdjustRuleForm.tsx:368](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L368)、588、936、937 行 |
-| `AdjustRuleForm.6fcd226d` | 写死 | 全部套餐 | 文字 | [AdjustRuleForm.tsx:368](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L368)、589、937 行 |
-| `AdjustRuleForm.c9a9e306` | 写死 | {hours} 小时 | 文字 | [AdjustRuleForm.tsx:368](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L368)、589、940 行 |
-| `AdjustRuleForm.4c437c9e` | 写死 | {…} 、{slot}； {…} ：在基础价上 {…} 。 | 正文 | [AdjustRuleForm.tsx:371](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L371) |
-| `AdjustRuleForm.904b8333` | 写死 | ，再 | 正文 | [AdjustRuleForm.tsx:382](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L382) |
-| `AdjustRuleForm.cb308f62` | 写死 | 怎么调 | 文字 | [AdjustRuleForm.tsx:386](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L386)、592、952 行 |
-| `AdjustRuleForm.2f301140` | 写死 | 平台还没有登记节假日，暂时不能选。可以先用「指定日期」。 | 正文 | [AdjustRuleForm.tsx:426](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L426) |
-| `AdjustRuleForm.2348b198` | 写死 | 新建调价规则 | 标题 | [AdjustRuleForm.tsx:452](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L452) |
-| `AdjustRuleForm.00a925ed` | 写死 | 这条规则的意思 | 标题 | [AdjustRuleForm.tsx:459](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L459) |
-| `AdjustRuleForm.777d31d9` | 写死 | 用哪个价来算 | 表单标签 | [AdjustRuleForm.tsx:465](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L465) |
-| `AdjustRuleForm.a8d092d4` | 写死 | （不超出起步时） | 选项 | [AdjustRuleForm.tsx:471](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L471) |
-| `AdjustRuleForm.9f7628b9` | 写死 | 自己填一个数 | 选项 | [AdjustRuleForm.tsx:475](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L475) |
-| `AdjustRuleForm.ebdae38b` | 写死 | 用来试算的基础价 | 读屏说明 | [AdjustRuleForm.tsx:479](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L479) |
-| `AdjustRuleForm.7031ddf7` | 写死 | 填一个基础价，这里会一步一步算给你看。 | 正文 | [AdjustRuleForm.tsx:485](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L485) |
-| `AdjustRuleForm.ff0a55f7` | 写死 | 把「怎么调」的每一步填好，这里会一步一步算给你看。 | 正文 | [AdjustRuleForm.tsx:487](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L487) |
-| `AdjustRuleForm.aed5f91e` | 写死 | 试算 | 读屏说明 | [AdjustRuleForm.tsx:490](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L490) |
-| `AdjustRuleForm.af3eb2a3` | 写死 | 步骤 | 正文 | [AdjustRuleForm.tsx:495](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L495) |
-| `AdjustRuleForm.9e62a4e6` | 写死 | 变化 | 表头 | [AdjustRuleForm.tsx:499](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L499) |
-| `AdjustRuleForm.aea57740` | 写死 | 算完是 | 表头 | [AdjustRuleForm.tsx:502](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L502) |
-| `AdjustRuleForm.a3587ca6` | 写死 | 基础价 | 表头 | [AdjustRuleForm.tsx:507](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L507) |
-| `AdjustRuleForm.bf759ef8` | 写死 | 第 {…} 步　{…} | 表头 | [AdjustRuleForm.tsx:513](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L513) |
-| `AdjustRuleForm.5d7f7b7c` | 写死 | （还没取整） | 正文 | [AdjustRuleForm.tsx:517](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L517) |
-| `AdjustRuleForm.0cfbb037` | 写死 | 四舍五入、取整到 {…} | 表头 | [AdjustRuleForm.tsx:522](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L522) |
-| `AdjustRuleForm.cb42d3ba` | 写死 | 四舍五入 | 表头 | [AdjustRuleForm.tsx:522](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L522) |
-| `AdjustRuleForm.5a5302ea` | 写死 | 不大于 0 | 正文 | [AdjustRuleForm.tsx:529](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L529) |
-| `AdjustRuleForm.3e78b778` | 写死 | 按这个价算下来不大于 0，这样的规则保存不了。请把下调改小。 | 正文 | [AdjustRuleForm.tsx:539](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L539) |
-| `AdjustRuleForm.366bea08` | 写死 | 和基础价一样 | 正文 | [AdjustRuleForm.tsx:542](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L542) |
-| `AdjustRuleForm.7ddd40ce` | 写死 | 比基础价{…} {…} | 正文 | [AdjustRuleForm.tsx:542](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L542) |
-| `AdjustRuleForm.7dfa3589` | 写死 | 低 | 正文 | [AdjustRuleForm.tsx:542](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L542) |
-| `AdjustRuleForm.940925a1` | 写死 | 这条规则单独生效时：{…} → {…}，{…}。 | 正文 | [AdjustRuleForm.tsx:542](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L542) |
-| `AdjustRuleForm.cfb37bad` | 写死 | 高 | 正文 | [AdjustRuleForm.tsx:542](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L542) |
-| `AdjustRuleForm.10abf6a5` | 写死 | 同一天还命中别的调价规则的话，会接着往下算，最后才取整。 | 正文 | [AdjustRuleForm.tsx:544](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L544) |
-| `AdjustRuleForm.4702b3d6` | 写死 | 名称 | 正文 | [AdjustRuleForm.tsx:566](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L566)、690、695、699 行 |
-| `AdjustRuleForm.583260e0` | 写死 | 启用 | 正文 | [AdjustRuleForm.tsx:568](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L568) |
-| `AdjustRuleForm.1aa12f0e` | 写死 | 已停用 | 正文 | [AdjustRuleForm.tsx:569](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L569) |
-| `AdjustRuleForm.e2c9584f` | 写死 | 已启用 | 正文 | [AdjustRuleForm.tsx:569](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L569) |
-| `AdjustRuleForm.1684e06a` | 写死 | 出行日期 | 正文 | [AdjustRuleForm.tsx:570](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L570)、725 行 |
-| `AdjustRuleForm.f06a389c` | 写死 | 周期 | 正文 | [AdjustRuleForm.tsx:572](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L572)、743、747 行 |
-| `AdjustRuleForm.8357bb5a` | 写死 | 方向 | 正文 | [AdjustRuleForm.tsx:582](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L582)、929、930 行 |
-| `AdjustRuleForm.4ce5cb31` | 写死 | 第 {…} 步：{…} | 正文 | [AdjustRuleForm.tsx:595](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L595) |
-| `AdjustRuleForm.1570377d` | 写死 | 有 {length} 处需要修改 | 正文 | [AdjustRuleForm.tsx:626](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L626) |
-| `AdjustRuleForm.8c5d8171` | 写死 | 找不到这条调价规则，它可能已被别人删除。 | 正文 | [AdjustRuleForm.tsx:638](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L638) |
-| `AdjustRuleForm.1904ab16` | 写死 | 这个商品刚被别人修改过，你的修改还没有保存。 | 正文 | [AdjustRuleForm.tsx:648](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L648) |
-| `AdjustRuleForm.7d9edd9a` | 写死 | 点下面的按钮载入最新的内容，你在这里填的会留着。 | 正文 | [AdjustRuleForm.tsx:649](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L649) |
-| `AdjustRuleForm.804cf117` | 写死 | 载入最新内容，保留我的修改 | 按钮 | [AdjustRuleForm.tsx:662](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L662) |
-| `AdjustRuleForm.488a7ac0` | 写死 | 已按你在日历上选的填好了日期和适用范围（{…}）。想对全部区域或车型组都调，把下面的「对哪些」改成「全部」。 | 正文 | [AdjustRuleForm.tsx:677](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L677) |
-| `AdjustRuleForm.6361102e` | 写死 | 知道了 | 按钮 | [AdjustRuleForm.tsx:681](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L681) |
-| `AdjustRuleForm.a98f9884` | 写死 | 给自己人看的名字，会显示在价格日历上。例如「国庆旺季」「周末夜间」。 | 正文 | [AdjustRuleForm.tsx:702](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L702) |
-| `AdjustRuleForm.9515f9e1` | 写死 | 保存后启用 | 正文 | [AdjustRuleForm.tsx:709](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L709) |
-| `AdjustRuleForm.e22b3665` | 写死 | 启用这条规则 | 正文 | [AdjustRuleForm.tsx:709](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L709) |
-| `AdjustRuleForm.0a2b355c` | 写死 | 不勾 = 先存着，不参与报价。 | 正文 | [AdjustRuleForm.tsx:710](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L710) |
-| `AdjustRuleForm.55da111f` | 写死 | 什么时候 | 标题 | [AdjustRuleForm.tsx:720](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L720) |
-| `AdjustRuleForm.87ace222` | 写死 | 下面三项同时满足的用车时间，才会被这条规则调价。都按{cityName}当地时间。 | 正文 | [AdjustRuleForm.tsx:721](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L721) |
-| `AdjustRuleForm.58321eba` | 写死 | 从 | 正文 | [AdjustRuleForm.tsx:728](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L728)、880 行 |
-| `AdjustRuleForm.92933e78` | 写死 | 不限 | 输入框占位 | [AdjustRuleForm.tsx:729](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L729) |
-| `AdjustRuleForm.da21fd61` | 写死 | 出行日期从 | 名称 | [AdjustRuleForm.tsx:729](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L729) |
-| `AdjustRuleForm.00e7368a` | 写死 | 到 | 正文 | [AdjustRuleForm.tsx:732](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L732)、884 行 |
-| `AdjustRuleForm.37d4d7a6` | 写死 | 一直有效 | 输入框占位 | [AdjustRuleForm.tsx:733](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L733) |
-| `AdjustRuleForm.45bf1ef6` | 写死 | 出行日期到 | 名称 | [AdjustRuleForm.tsx:733](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L733) |
-| `AdjustRuleForm.8ea27f86` | 写死 | 看的是用车日期，两头都算在内。「从」留空 = 不限开始；「到」留空 = 一直有效。 | 正文 | [AdjustRuleForm.tsx:737](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L737) |
-| `AdjustRuleForm.70d6dd1f` | 写死 | 每周的哪几天 | 读屏说明 | [AdjustRuleForm.tsx:750](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L750) |
-| `AdjustRuleForm.1ab15f6f` | 写死 | 工作日 | 按钮 | [AdjustRuleForm.tsx:762](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L762) |
-| `AdjustRuleForm.a1c289fe` | 写死 | 周末 | 按钮 | [AdjustRuleForm.tsx:765](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L765) |
-| `AdjustRuleForm.d7a04757` | 写死 | 要添加的日期 | 读屏说明 | [AdjustRuleForm.tsx:779](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L779) |
-| `AdjustRuleForm.687f3b53` | 写死 | 年-月-日 | 输入框占位 | [AdjustRuleForm.tsx:782](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L782) |
-| `AdjustRuleForm.492acf19` | 写死 | 添加 | 按钮 | [AdjustRuleForm.tsx:797](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L797) |
-| `AdjustRuleForm.7dd3f76c` | 写死 | 写成 2026-01-31 这样，一次加一天。 | 正文 | [AdjustRuleForm.tsx:800](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L800) |
-| `AdjustRuleForm.dd5b409f` | 写死 | 已选的日期 | 读屏说明 | [AdjustRuleForm.tsx:807](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L807) |
-| `AdjustRuleForm.700ceba9` | 写死 | 去掉 {date} | 读屏说明 | [AdjustRuleForm.tsx:811](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L811) |
-| `AdjustRuleForm.6ab56def` | 写死 | 节假日没有取到，请检查网络。 | 正文 | [AdjustRuleForm.tsx:827](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L827) |
-| `AdjustRuleForm.6ebe234c` | 写死 | 重试 | 按钮 | [AdjustRuleForm.tsx:829](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L829) |
-| `AdjustRuleForm.a68c1c5b` | 写死 | 平台还没有登记{…}的节假日，暂时不能按{…}的节假日调价。可以先用「指定日期」，或联系平台运营。 | 文字 | [AdjustRuleForm.tsx:836](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L836) |
-| `AdjustRuleForm.38831307` | 写死 | 哪些国家的节假日 | 文字 | [AdjustRuleForm.tsx:839](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L839) |
-| `AdjustRuleForm.2a8d5998` | 写死 | {…}的节假日 | 名称 | [AdjustRuleForm.tsx:840](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L840) |
-| `AdjustRuleForm.cba84031` | 写死 | 没有数据 | 文字 | [AdjustRuleForm.tsx:840](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L840) |
-| `AdjustRuleForm.dc679aaa` | 写死 | {…}现在没有登记节假日，这一部分不会生效。 | 正文 | [AdjustRuleForm.tsx:848](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L848) |
-| `AdjustRuleForm.132bacc3` | 写死 | 出行日期里没有平台登记的假日，这条规则不会生效。 | 文字 | [AdjustRuleForm.tsx:853](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L853) |
-| `AdjustRuleForm.206c0c55` | 写死 | 今后 12 个月里 | 正文 | [AdjustRuleForm.tsx:856](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L856) |
-| `AdjustRuleForm.3b57e94f` | 写死 | {…}有 {length} 个假日：{…}{…} | 正文 | [AdjustRuleForm.tsx:856](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L856) |
-| `AdjustRuleForm.6576fc80` | 写死 | 出行日期里 | 正文 | [AdjustRuleForm.tsx:856](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L856) |
-| `AdjustRuleForm.92f7e5db` | 写死 |  等 {length} 个 | 正文 | [AdjustRuleForm.tsx:859](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L859) |
-| `AdjustRuleForm.a9cda8d9` | 写死 | 节假日以平台登记的为准；平台之后补登或改动，这条规则会跟着变。 | 正文 | [AdjustRuleForm.tsx:862](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L862) |
-| `AdjustRuleForm.e9c65a93` | 写死 | 指定时段 | 名称 | [AdjustRuleForm.tsx:875](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L875) |
-| `AdjustRuleForm.6143f3ab` | 写死 | 时段从 | 名称 | [AdjustRuleForm.tsx:881](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L881) |
-| `AdjustRuleForm.530585da` | 写死 | 时段到 | 名称 | [AdjustRuleForm.tsx:885](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L885) |
-| `AdjustRuleForm.4c7cb5d2` | 写死 | 从开始的时间起算，到结束的时间之前为止：填 22:00 到 06:00，06:00 整用车的不算在内。（第 ② 步的服务时间是两头都算。）跨午夜的算在开始的那一天头上。 | 正文 | [AdjustRuleForm.tsx:892](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L892) |
-| `AdjustRuleForm.d4aa8047` | 写死 | 对哪些 | 标题 | [AdjustRuleForm.tsx:902](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L902) |
-| `AdjustRuleForm.6e2e1568` | 写死 | 不选就是全部。以后这个商品新加的区域、车型组也算在「全部」里。 | 正文 | [AdjustRuleForm.tsx:903](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L903) |
-| `AdjustRuleForm.16cfc12c` | 写死 | 指定区域 | 名称 | [AdjustRuleForm.tsx:907](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L907)、910 行 |
-| `AdjustRuleForm.71328940` | 写死 | 已不在这个商品里 | 文字 | [AdjustRuleForm.tsx:910](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L910)、921 行 |
-| `AdjustRuleForm.fd292799` | 写死 | 有 {length} 个已经不在这个商品里，保存时会一起去掉。 | 文字 | [AdjustRuleForm.tsx:912](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L912)、923 行 |
-| `AdjustRuleForm.e7e339d7` | 写死 | 指定车型组 | 名称 | [AdjustRuleForm.tsx:918](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L918)、921 行 |
-| `AdjustRuleForm.6dacda34` | 写死 | 接站和送站 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.994003d0` | 写死 | 接机和送机 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.b2cbc66e` | 写死 | 只接机 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.de2c803f` | 写死 | 只接站 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.e4505987` | 写死 | 只送站 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.e81dbb75` | 写死 | 只送机 | 名称 | [AdjustRuleForm.tsx:930](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L930) |
-| `AdjustRuleForm.295e06f7` | 写死 | 看的是客人这一单是接还是送，和价格规则里用的是「接送通用」还是单独的那一条无关。 | 正文 | [AdjustRuleForm.tsx:931](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L931) |
-| `AdjustRuleForm.851c7beb` | 写死 | 指定套餐 | 名称 | [AdjustRuleForm.tsx:937](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L937)、940 行 |
-| `AdjustRuleForm.9927879b` | 写死 | 第 {…} 步 | 正文 | [AdjustRuleForm.tsx:959](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L959) |
-| `AdjustRuleForm.fb88e79f` | 写死 | 第 {…} 步的方向 | 读屏说明 | [AdjustRuleForm.tsx:960](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L960) |
-| `AdjustRuleForm.c23b204d` | 写死 | 第 {…} 步的方式 | 读屏说明 | [AdjustRuleForm.tsx:964](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L964) |
-| `AdjustRuleForm.8bfa73ce` | 写死 | 按比例 | 选项 | [AdjustRuleForm.tsx:965](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L965) |
-| `AdjustRuleForm.8465e46b` | 写死 | 按金额 | 选项 | [AdjustRuleForm.tsx:966](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L966) |
-| `AdjustRuleForm.a98a965b` | 写死 | 第 {…} 步的数值 | 名称 | [AdjustRuleForm.tsx:969](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L969) |
-| `AdjustRuleForm.41c22666` | 写死 | 第 {…} 步上移 | 名称 | [AdjustRuleForm.tsx:973](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L973) |
-| `AdjustRuleForm.0fa2005f` | 写死 | 第 {…} 步下移 | 名称 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
-| `AdjustRuleForm.24d475a9` | 写死 | 至少保留一步 | 名称 | [AdjustRuleForm.tsx:975](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L975) |
-| `AdjustRuleForm.aa4969b1` | 写死 | 删除第 {…} 步 | 名称 | [AdjustRuleForm.tsx:975](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L975) |
-| `AdjustRuleForm.472e4822` | 写死 | 加一步 | 按钮 | [AdjustRuleForm.tsx:987](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L987) |
-| `AdjustRuleForm.9efcd9cd` | 写死 | 最多 {maxAdjustSteps} 步 | 正文 | [AdjustRuleForm.tsx:988](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L988) |
-| `AdjustRuleForm.a14807c8` | 写死 | 几步从上到下依次算：后一步在前一步算完的结果上接着算。 | 正文 | [AdjustRuleForm.tsx:990](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L990) |
-| `AdjustRuleForm.17e25fb1` | 写死 | 有未保存的修改 | 正文 | [AdjustRuleForm.tsx:996](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L996) |
-| `AdjustRuleForm.3a5a4472` | 写死 | 已上架，保存后约 1 分钟生效 | 正文 | [AdjustRuleForm.tsx:996](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L996) |
-| `AdjustRuleForm.5d378cdb` | 写死 | 请先载入最新内容 | 正文 | [AdjustRuleForm.tsx:996](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L996) |
-| `AdjustRuleForm.c26a8080` | 写死 | 这条规则已经不存在 | 正文 | [AdjustRuleForm.tsx:996](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L996) |
-| `AdjustRuleForm.34c07a3e` | 写死 | 取消 | 按钮 | [AdjustRuleForm.tsx:999](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L999) |
-| `AdjustRuleForm.154d2f9f` | 写死 | 保存中… | 文字 | [AdjustRuleForm.tsx:1000](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1000)、1015 行 |
-| `AdjustRuleForm.8bfd7017` | 写死 | 这条规则调得很多，确认保存？ | 标题 | [AdjustRuleForm.tsx:1007](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1007) |
-| `AdjustRuleForm.65affb96` | 写死 | 回去检查 | 按钮 | [AdjustRuleForm.tsx:1014](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1014) |
-| `AdjustRuleForm.e6ec0241` | 写死 | 确认保存 | 按钮 | [AdjustRuleForm.tsx:1017](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1017) |
-| `AdjustRuleForm.46fcdf11` | 写死 | 按{label}算，{from} 会变成  | 正文 | [AdjustRuleForm.tsx:1023](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1023) |
-| `AdjustRuleForm.977e9a20` | 写死 | {…}。如果是多敲了一个 0，请回去改。 | 正文 | [AdjustRuleForm.tsx:1025](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1025) |
-| `AdjustRuleForm.a49897e5` | 写死 | 这条调价规则有未保存的修改 | 标题 | [AdjustRuleForm.tsx:1031](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1031) |
-| `AdjustRuleForm.45470ee6` | 写死 | 继续编辑 | 按钮 | [AdjustRuleForm.tsx:1044](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1044) |
-| `AdjustRuleForm.c3d6e3a1` | 写死 | 不保存，离开 | 按钮 | [AdjustRuleForm.tsx:1058](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1058) |
-| `AdjustRuleForm.a64888b1` | 写死 | 离开后，这里填的内容不会保留。 | 正文 | [AdjustRuleForm.tsx:1062](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1062) |
+| `AdjustRuleForm.35c03763` | 写死 | 出行日期里的每一天。 | 说明 | [AdjustRuleForm.tsx:56](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L56) |
+| `AdjustRuleForm.db0382e5` | 写死 | 每天 | 名称 | [AdjustRuleForm.tsx:56](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L56)、373 行 |
+| `AdjustRuleForm.308c9c2b` | 写死 | 出行日期里的每个周几。 | 说明 | [AdjustRuleForm.tsx:57](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L57) |
+| `AdjustRuleForm.5dad33a4` | 写死 | 每周的某几天 | 名称 | [AdjustRuleForm.tsx:57](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L57) |
+| `AdjustRuleForm.13e19698` | 写死 | 一天一天挑，不连续也行。 | 说明 | [AdjustRuleForm.tsx:58](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L58) |
+| `AdjustRuleForm.e1de2297` | 写死 | 指定日期 | 名称 | [AdjustRuleForm.tsx:58](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L58) |
+| `AdjustRuleForm.15147943` | 写死 | 节假日 | 名称 | [AdjustRuleForm.tsx:59](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L59) |
+| `AdjustRuleForm.2b24aee6` | 写死 | 平台登记的节假日，出行日期里遇到就算。 | 说明 | [AdjustRuleForm.tsx:59](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L59) |
+| `AdjustRuleForm.0babdf2c` | 写死 | {name}（复制） | 文字 | [AdjustRuleForm.tsx:142](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L142) |
+| `AdjustRuleForm.25a235a4` | 写死 | ‹ 回到调价规则 | 文字 | [AdjustRuleForm.tsx:174](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L174) |
+| `AdjustRuleForm.6d0a0913` | 写死 | ‹ 回到价格日历 | 文字 | [AdjustRuleForm.tsx:174](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L174) |
+| `AdjustRuleForm.b46e65c3` | 写死 | 回到调价规则 | 按钮 | [AdjustRuleForm.tsx:181](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L181)、195、640、679 行 |
+| `AdjustRuleForm.c757579d` | 写死 | 运营后台不能新建调价规则 | 文字 | [AdjustRuleForm.tsx:181](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L181) |
+| `AdjustRuleForm.dc5eaf82` | 写死 | 运营后台只能查看供应商的商品，不能修改。要改的话，请联系供应商在供应商后台新建。 | 文字 | [AdjustRuleForm.tsx:181](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L181) |
+| `AdjustRuleForm.fcd0f2e7` | 写死 | 新建调价规则需要修改商品的权限。需要的话，请联系你们的管理员开通。 | 文字 | [AdjustRuleForm.tsx:181](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L181) |
+| `AdjustRuleForm.feded428` | 写死 | 你没有权限查看这里 | 文字 | [AdjustRuleForm.tsx:181](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L181) |
+| `AdjustRuleForm.20cc64f7` | 写死 | 找不到这条调价规则 | 文字 | [AdjustRuleForm.tsx:195](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L195) |
+| `AdjustRuleForm.af9e4ef9` | 写死 | 它可能已被别人删除。 | 文字 | [AdjustRuleForm.tsx:195](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L195) |
+| `AdjustRuleForm.223a3391` | 写死 | 一个旧的区域 | 文字 | [AdjustRuleForm.tsx:203](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L203) |
+| `AdjustRuleForm.981cc8fb` | 写死 | 一个旧的车型组 | 文字 | [AdjustRuleForm.tsx:207](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L207) |
+| `AdjustRuleForm.2c4f36ac` | 写死 | {packageHours} 小时 | 文字 | [AdjustRuleForm.tsx:228](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L228)、715 行 |
+| `AdjustRuleForm.bd8355de` | 写死 | 整个商品 | 文字 | [AdjustRuleForm.tsx:229](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L229) |
+| `AdjustRuleForm.0d7857a3` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [AdjustRuleForm.tsx:259](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L259) |
+| `AdjustRuleForm.7724bbb0` | 写死 | {date} 已经在里面了 | 文字 | [AdjustRuleForm.tsx:260](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L260) |
+| `AdjustRuleForm.7b7531fd` | 写死 | 最多 {maxAdjustDates} 个日期 | 文字 | [AdjustRuleForm.tsx:261](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L261) |
+| `AdjustRuleForm.4fa0111a` | 写死 | 已保存「{name}」 | 文字 | [AdjustRuleForm.tsx:290](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L290) |
+| `AdjustRuleForm.8a21c46d` | 写死 | 已新建调价规则「{name}」 | 文字 | [AdjustRuleForm.tsx:290](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L290) |
+| `AdjustRuleForm.455f514d` | 写死 | 不能保存。 | 文字 | [AdjustRuleForm.tsx:297](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L297)、298、339 行 |
+| `AdjustRuleForm.77a3fe6e` | 写死 |  {count} 条 | 文字 | [AdjustRuleForm.tsx:297](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L297) |
+| `AdjustRuleForm.e8e544ea` | 写死 | 按适用范围内的{…}价格算，调完不大于 0。请把下调改小、缩小适用范围，或先不勾「启用」。 | 文字 | [AdjustRuleForm.tsx:297](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L297) |
+| `AdjustRuleForm.10bcf8b2` | 写死 | 保存 | 文字 | [AdjustRuleForm.tsx:299](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L299)、315、1045 行 |
+| `AdjustRuleForm.042da7e3` | 写死 | 车型组：有的车型组已经不在这个商品里，请重新选 | 文字 | [AdjustRuleForm.tsx:303](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L303) |
+| `AdjustRuleForm.a7af24ea` | 写死 | 区域：有的区域已经不在这个商品里，请重新选 | 文字 | [AdjustRuleForm.tsx:303](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L303) |
+| `AdjustRuleForm.9fba8b5a` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [AdjustRuleForm.tsx:309](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L309) |
+| `AdjustRuleForm.4752e919` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [AdjustRuleForm.tsx:311](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L311) |
+| `AdjustRuleForm.50f70cd8` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [AdjustRuleForm.tsx:312](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L312) |
+| `AdjustRuleForm.b0369a14` | 写死 | 没有保存。 | 文字 | [AdjustRuleForm.tsx:312](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L312) |
+| `AdjustRuleForm.9a6c25aa` | 写死 | ；另有 {…} 条价格也是这样 | 文字 | [AdjustRuleForm.tsx:340](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L340) |
+| `AdjustRuleForm.f3d0c548` | 写死 | 按「{…}」的价格 {…} 算，调完不大于 0{…}。请把下调改小、缩小适用范围，或先不勾「启用」。 | 文字 | [AdjustRuleForm.tsx:340](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L340) |
+| `AdjustRuleForm.80dc506c` | 写死 | 试算里填的那个数 | 文字 | [AdjustRuleForm.tsx:344](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L344) |
+| `AdjustRuleForm.bc8e6a0d` | 写死 | 「{…}」的价格 | 文字 | [AdjustRuleForm.tsx:344](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L344) |
+| `AdjustRuleForm.113dc4cd` | 写死 | 上调 | 文字 | [AdjustRuleForm.tsx:351](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L351)、1005 行 |
+| `AdjustRuleForm.cd23b77f` | 写死 | 下调 | 文字 | [AdjustRuleForm.tsx:351](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L351)、1006 行 |
+| `AdjustRuleForm.d3391dea` | 写死 | {…}了约 {…} | 文字 | [AdjustRuleForm.tsx:351](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L351) |
+| `AdjustRuleForm.432c418f` | 写死 | （还没有填{what}） | 文字 | [AdjustRuleForm.tsx:362](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L362) |
+| `AdjustRuleForm.5e335587` | 写死 | 日期 | 文字 | [AdjustRuleForm.tsx:368](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L368) |
+| `AdjustRuleForm.aaf536e1` | 写死 | 周几 | 文字 | [AdjustRuleForm.tsx:371](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L371) |
+| `AdjustRuleForm.221b9006` | 写死 | 哪国的节假日 | 文字 | [AdjustRuleForm.tsx:372](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L372) |
+| `AdjustRuleForm.2b7a621f` | 写死 | 全天 | 文字 | [AdjustRuleForm.tsx:377](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L377)、919 行 |
+| `AdjustRuleForm.b3a45341` | 写死 | 时段 | 文字 | [AdjustRuleForm.tsx:377](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L377)、612、914、919 行 |
+| `AdjustRuleForm.4d68ff20` | 写死 | 车型组 | 文字 | [AdjustRuleForm.tsx:378](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L378)、616、961、962 行 |
+| `AdjustRuleForm.a20c6ff4` | 写死 | 全部车型组 | 文字 | [AdjustRuleForm.tsx:378](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L378)、617、962 行 |
+| `AdjustRuleForm.d7a41872` | 写死 | 全部区域 | 文字 | [AdjustRuleForm.tsx:378](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L378)、615、951 行 |
+| `AdjustRuleForm.f89aa471` | 写死 | 区域 | 文字 | [AdjustRuleForm.tsx:378](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L378)、614、950、951 行 |
+| `AdjustRuleForm.4ae02834` | 写死 | 套餐 | 文字 | [AdjustRuleForm.tsx:380](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L380)、626、980、981 行 |
+| `AdjustRuleForm.6fcd226d` | 写死 | 全部套餐 | 文字 | [AdjustRuleForm.tsx:380](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L380)、627、981 行 |
+| `AdjustRuleForm.c9a9e306` | 写死 | {hours} 小时 | 文字 | [AdjustRuleForm.tsx:380](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L380)、627、984 行 |
+| `AdjustRuleForm.4c437c9e` | 写死 | {…} 、{slot}； {…} ：在基础价上 {…} 。 | 正文 | [AdjustRuleForm.tsx:409](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L409) |
+| `AdjustRuleForm.904b8333` | 写死 | ，再 | 正文 | [AdjustRuleForm.tsx:420](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L420) |
+| `AdjustRuleForm.cb308f62` | 写死 | 怎么调 | 文字 | [AdjustRuleForm.tsx:424](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L424)、630、995 行 |
+| `AdjustRuleForm.2f301140` | 写死 | 平台还没有登记节假日，暂时不能选。可以先用「指定日期」。 | 文字 | [AdjustRuleForm.tsx:464](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L464) |
+| `AdjustRuleForm.2348b198` | 写死 | 新建调价规则 | 文字 | [AdjustRuleForm.tsx:490](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L490) |
+| `AdjustRuleForm.00a925ed` | 写死 | 这条规则的意思 | 文字 | [AdjustRuleForm.tsx:496](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L496) |
+| `AdjustRuleForm.777d31d9` | 写死 | 用哪个价来算 | 文字 | [AdjustRuleForm.tsx:502](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L502) |
+| `AdjustRuleForm.a8d092d4` | 写死 | （不超出起步时） | 文字 | [AdjustRuleForm.tsx:509](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L509) |
+| `AdjustRuleForm.9f7628b9` | 写死 | 自己填一个数 | 文字 | [AdjustRuleForm.tsx:513](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L513) |
+| `AdjustRuleForm.ebdae38b` | 写死 | 用来试算的基础价 | 文字 | [AdjustRuleForm.tsx:517](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L517) |
+| `AdjustRuleForm.7031ddf7` | 写死 | 填一个基础价，这里会一步一步算给你看。 | 文字 | [AdjustRuleForm.tsx:523](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L523) |
+| `AdjustRuleForm.ff0a55f7` | 写死 | 把「怎么调」的每一步填好，这里会一步一步算给你看。 | 文字 | [AdjustRuleForm.tsx:525](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L525) |
+| `AdjustRuleForm.aed5f91e` | 写死 | 试算 | 文字 | [AdjustRuleForm.tsx:528](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L528) |
+| `AdjustRuleForm.af3eb2a3` | 写死 | 步骤 | 文字 | [AdjustRuleForm.tsx:533](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L533) |
+| `AdjustRuleForm.9e62a4e6` | 写死 | 变化 | 文字 | [AdjustRuleForm.tsx:536](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L536) |
+| `AdjustRuleForm.aea57740` | 写死 | 算完是 | 文字 | [AdjustRuleForm.tsx:539](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L539) |
+| `AdjustRuleForm.a3587ca6` | 写死 | 基础价 | 文字 | [AdjustRuleForm.tsx:545](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L545) |
+| `AdjustRuleForm.bf759ef8` | 写死 | 第 {…} 步　{…} | 文字 | [AdjustRuleForm.tsx:551](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L551) |
+| `AdjustRuleForm.5d7f7b7c` | 写死 | （还没取整） | 文字 | [AdjustRuleForm.tsx:555](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L555) |
+| `AdjustRuleForm.0cfbb037` | 写死 | 四舍五入、取整到 {…} | 文字 | [AdjustRuleForm.tsx:560](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L560) |
+| `AdjustRuleForm.cb42d3ba` | 写死 | 四舍五入 | 文字 | [AdjustRuleForm.tsx:560](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L560) |
+| `AdjustRuleForm.5a5302ea` | 写死 | 不大于 0 | 文字 | [AdjustRuleForm.tsx:566](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L566) |
+| `AdjustRuleForm.3e78b778` | 写死 | 按这个价算下来不大于 0，这样的规则保存不了。请把下调改小。 | 文字 | [AdjustRuleForm.tsx:577](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L577) |
+| `AdjustRuleForm.366bea08` | 写死 | 和基础价一样 | 文字 | [AdjustRuleForm.tsx:580](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L580) |
+| `AdjustRuleForm.7ddd40ce` | 写死 | 比基础价{…} {…} | 文字 | [AdjustRuleForm.tsx:580](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L580) |
+| `AdjustRuleForm.7dfa3589` | 写死 | 低 | 文字 | [AdjustRuleForm.tsx:580](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L580) |
+| `AdjustRuleForm.940925a1` | 写死 | 这条规则单独生效时：{…} → {…}，{…}。 | 文字 | [AdjustRuleForm.tsx:580](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L580) |
+| `AdjustRuleForm.cfb37bad` | 写死 | 高 | 文字 | [AdjustRuleForm.tsx:580](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L580) |
+| `AdjustRuleForm.10abf6a5` | 写死 | 同一天还命中别的调价规则的话，会接着往下算，最后才取整。 | 文字 | [AdjustRuleForm.tsx:582](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L582) |
+| `AdjustRuleForm.4702b3d6` | 写死 | 名称 | 文字 | [AdjustRuleForm.tsx:604](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L604)、727、732、737 行 |
+| `AdjustRuleForm.583260e0` | 写死 | 启用 | 文字 | [AdjustRuleForm.tsx:606](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L606) |
+| `AdjustRuleForm.1aa12f0e` | 写死 | 已停用 | 文字 | [AdjustRuleForm.tsx:607](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L607) |
+| `AdjustRuleForm.e2c9584f` | 写死 | 已启用 | 文字 | [AdjustRuleForm.tsx:607](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L607) |
+| `AdjustRuleForm.1684e06a` | 写死 | 出行日期 | 文字 | [AdjustRuleForm.tsx:608](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L608)、763 行 |
+| `AdjustRuleForm.f06a389c` | 写死 | 周期 | 文字 | [AdjustRuleForm.tsx:610](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L610)、780、785 行 |
+| `AdjustRuleForm.8357bb5a` | 写死 | 方向 | 文字 | [AdjustRuleForm.tsx:620](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L620)、973、974 行 |
+| `AdjustRuleForm.4ce5cb31` | 写死 | 第 {…} 步：{…} | 文字 | [AdjustRuleForm.tsx:633](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L633) |
+| `AdjustRuleForm.1570377d` | 写死 | 有 {length} 处需要修改 | 文字 | [AdjustRuleForm.tsx:664](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L664) |
+| `AdjustRuleForm.8c5d8171` | 写死 | 找不到这条调价规则，它可能已被别人删除。 | 文字 | [AdjustRuleForm.tsx:676](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L676) |
+| `AdjustRuleForm.1904ab16` | 写死 | 这个商品刚被别人修改过，你的修改还没有保存。 | 文字 | [AdjustRuleForm.tsx:686](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L686) |
+| `AdjustRuleForm.7d9edd9a` | 写死 | 点下面的按钮载入最新的内容，你在这里填的会留着。 | 文字 | [AdjustRuleForm.tsx:687](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L687) |
+| `AdjustRuleForm.804cf117` | 写死 | 载入最新内容，保留我的修改 | 文字 | [AdjustRuleForm.tsx:699](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L699) |
+| `AdjustRuleForm.488a7ac0` | 写死 | 已按你在日历上选的填好了日期和适用范围（{…}）。想对全部区域或车型组都调，把下面的「对哪些」改成「全部」。 | 文字 | [AdjustRuleForm.tsx:715](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L715) |
+| `AdjustRuleForm.6361102e` | 写死 | 知道了 | 文字 | [AdjustRuleForm.tsx:718](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L718) |
+| `AdjustRuleForm.a98f9884` | 写死 | 给自己人看的名字，会显示在价格日历上。例如「国庆旺季」「周末夜间」。 | 文字 | [AdjustRuleForm.tsx:740](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L740) |
+| `AdjustRuleForm.9515f9e1` | 写死 | 保存后启用 | 文字 | [AdjustRuleForm.tsx:747](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L747) |
+| `AdjustRuleForm.e22b3665` | 写死 | 启用这条规则 | 文字 | [AdjustRuleForm.tsx:747](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L747) |
+| `AdjustRuleForm.0a2b355c` | 写死 | 不勾 = 先存着，不参与报价。 | 文字 | [AdjustRuleForm.tsx:748](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L748) |
+| `AdjustRuleForm.55da111f` | 写死 | 什么时候 | 文字 | [AdjustRuleForm.tsx:757](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L757) |
+| `AdjustRuleForm.87ace222` | 写死 | 下面三项同时满足的用车时间，才会被这条规则调价。都按{cityName}当地时间。 | 文字 | [AdjustRuleForm.tsx:759](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L759) |
+| `AdjustRuleForm.58321eba` | 写死 | 从 | 文字 | [AdjustRuleForm.tsx:766](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L766)、924 行 |
+| `AdjustRuleForm.92933e78` | 写死 | 不限 | 文字 | [AdjustRuleForm.tsx:767](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L767) |
+| `AdjustRuleForm.da21fd61` | 写死 | 出行日期从 | 文字 | [AdjustRuleForm.tsx:767](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L767) |
+| `AdjustRuleForm.00e7368a` | 写死 | 到 | 文字 | [AdjustRuleForm.tsx:770](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L770)、928 行 |
+| `AdjustRuleForm.37d4d7a6` | 写死 | 一直有效 | 文字 | [AdjustRuleForm.tsx:771](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L771) |
+| `AdjustRuleForm.45bf1ef6` | 写死 | 出行日期到 | 文字 | [AdjustRuleForm.tsx:771](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L771) |
+| `AdjustRuleForm.8ea27f86` | 写死 | 看的是用车日期，两头都算在内。「从」留空 = 不限开始；「到」留空 = 一直有效。 | 文字 | [AdjustRuleForm.tsx:775](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L775) |
+| `AdjustRuleForm.70d6dd1f` | 写死 | 每周的哪几天 | 文字 | [AdjustRuleForm.tsx:788](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L788) |
+| `AdjustRuleForm.1ab15f6f` | 写死 | 工作日 | 文字 | [AdjustRuleForm.tsx:799](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L799) |
+| `AdjustRuleForm.a1c289fe` | 写死 | 周末 | 文字 | [AdjustRuleForm.tsx:802](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L802) |
+| `AdjustRuleForm.d7a04757` | 写死 | 要添加的日期 | 文字 | [AdjustRuleForm.tsx:817](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L817) |
+| `AdjustRuleForm.687f3b53` | 写死 | 年-月-日 | 文字 | [AdjustRuleForm.tsx:820](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L820) |
+| `AdjustRuleForm.492acf19` | 写死 | 添加 | 文字 | [AdjustRuleForm.tsx:834](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L834) |
+| `AdjustRuleForm.7dd3f76c` | 写死 | 写成 2026-01-31 这样，一次加一天。 | 文字 | [AdjustRuleForm.tsx:838](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L838) |
+| `AdjustRuleForm.dd5b409f` | 写死 | 已选的日期 | 文字 | [AdjustRuleForm.tsx:845](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L845) |
+| `AdjustRuleForm.700ceba9` | 写死 | 去掉 {date} | 文字 | [AdjustRuleForm.tsx:849](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L849) |
+| `AdjustRuleForm.6ab56def` | 写死 | 节假日没有取到，请检查网络。 | 文字 | [AdjustRuleForm.tsx:864](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L864) |
+| `AdjustRuleForm.6ebe234c` | 写死 | 重试 | 文字 | [AdjustRuleForm.tsx:866](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L866) |
+| `AdjustRuleForm.a68c1c5b` | 写死 | 平台还没有登记{…}的节假日，暂时不能按{…}的节假日调价。可以先用「指定日期」，或联系平台运营。 | 文字 | [AdjustRuleForm.tsx:874](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L874) |
+| `AdjustRuleForm.38831307` | 写死 | 哪些国家的节假日 | 文字 | [AdjustRuleForm.tsx:877](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L877) |
+| `AdjustRuleForm.2a8d5998` | 写死 | {…}的节假日 | 文字 | [AdjustRuleForm.tsx:878](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L878) |
+| `AdjustRuleForm.cba84031` | 写死 | 没有数据 | 文字 | [AdjustRuleForm.tsx:878](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L878) |
+| `AdjustRuleForm.dc679aaa` | 写死 | {…}现在没有登记节假日，这一部分不会生效。 | 文字 | [AdjustRuleForm.tsx:886](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L886) |
+| `AdjustRuleForm.132bacc3` | 写死 | 出行日期里没有平台登记的假日，这条规则不会生效。 | 文字 | [AdjustRuleForm.tsx:891](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L891) |
+| `AdjustRuleForm.206c0c55` | 写死 | 今后 12 个月里 | 文字 | [AdjustRuleForm.tsx:895](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L895) |
+| `AdjustRuleForm.3b57e94f` | 写死 | {…}有 {length} 个假日：{…}{…} | 文字 | [AdjustRuleForm.tsx:895](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L895) |
+| `AdjustRuleForm.6576fc80` | 写死 | 出行日期里 | 文字 | [AdjustRuleForm.tsx:895](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L895) |
+| `AdjustRuleForm.92f7e5db` | 写死 |  等 {length} 个 | 文字 | [AdjustRuleForm.tsx:898](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L898) |
+| `AdjustRuleForm.a9cda8d9` | 写死 | 节假日以平台登记的为准；平台之后补登或改动，这条规则会跟着变。 | 文字 | [AdjustRuleForm.tsx:906](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L906) |
+| `AdjustRuleForm.e9c65a93` | 写死 | 指定时段 | 文字 | [AdjustRuleForm.tsx:919](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L919) |
+| `AdjustRuleForm.6143f3ab` | 写死 | 时段从 | 文字 | [AdjustRuleForm.tsx:925](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L925) |
+| `AdjustRuleForm.530585da` | 写死 | 时段到 | 文字 | [AdjustRuleForm.tsx:929](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L929) |
+| `AdjustRuleForm.4c7cb5d2` | 写死 | 从开始的时间起算，到结束的时间之前为止：填 22:00 到 06:00，06:00 整用车的不算在内。（第 ② 步的服务时间是两头都算。）跨午夜的算在开始的那一天头上。 | 文字 | [AdjustRuleForm.tsx:936](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L936) |
+| `AdjustRuleForm.d4aa8047` | 写死 | 对哪些 | 文字 | [AdjustRuleForm.tsx:945](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L945) |
+| `AdjustRuleForm.6e2e1568` | 写死 | 不选就是全部。以后这个商品新加的区域、车型组也算在「全部」里。 | 文字 | [AdjustRuleForm.tsx:947](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L947) |
+| `AdjustRuleForm.16cfc12c` | 写死 | 指定区域 | 文字 | [AdjustRuleForm.tsx:951](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L951)、954 行 |
+| `AdjustRuleForm.71328940` | 写死 | 已不在这个商品里 | 文字 | [AdjustRuleForm.tsx:954](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L954)、965 行 |
+| `AdjustRuleForm.fd292799` | 写死 | 有 {length} 个已经不在这个商品里，保存时会一起去掉。 | 文字 | [AdjustRuleForm.tsx:956](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L956)、967 行 |
+| `AdjustRuleForm.e7e339d7` | 写死 | 指定车型组 | 文字 | [AdjustRuleForm.tsx:962](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L962)、965 行 |
+| `AdjustRuleForm.6dacda34` | 写死 | 接站和送站 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.994003d0` | 写死 | 接机和送机 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.b2cbc66e` | 写死 | 只接机 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.de2c803f` | 写死 | 只接站 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.e4505987` | 写死 | 只送站 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.e81dbb75` | 写死 | 只送机 | 文字 | [AdjustRuleForm.tsx:974](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L974) |
+| `AdjustRuleForm.295e06f7` | 写死 | 看的是客人这一单是接还是送，和价格规则里用的是「接送通用」还是单独的那一条无关。 | 文字 | [AdjustRuleForm.tsx:975](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L975) |
+| `AdjustRuleForm.851c7beb` | 写死 | 指定套餐 | 文字 | [AdjustRuleForm.tsx:981](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L981)、984 行 |
+| `AdjustRuleForm.9927879b` | 写死 | 第 {…} 步 | 文字 | [AdjustRuleForm.tsx:1003](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1003) |
+| `AdjustRuleForm.fb88e79f` | 写死 | 第 {…} 步的方向 | 文字 | [AdjustRuleForm.tsx:1004](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1004) |
+| `AdjustRuleForm.c23b204d` | 写死 | 第 {…} 步的方式 | 文字 | [AdjustRuleForm.tsx:1008](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1008) |
+| `AdjustRuleForm.8bfa73ce` | 写死 | 按比例 | 文字 | [AdjustRuleForm.tsx:1009](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1009) |
+| `AdjustRuleForm.8465e46b` | 写死 | 按金额 | 文字 | [AdjustRuleForm.tsx:1010](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1010) |
+| `AdjustRuleForm.a98a965b` | 写死 | 第 {…} 步的数值 | 文字 | [AdjustRuleForm.tsx:1013](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1013) |
+| `AdjustRuleForm.41c22666` | 写死 | 第 {…} 步上移 | 文字 | [AdjustRuleForm.tsx:1017](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1017) |
+| `AdjustRuleForm.0fa2005f` | 写死 | 第 {…} 步下移 | 文字 | [AdjustRuleForm.tsx:1018](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1018) |
+| `AdjustRuleForm.24d475a9` | 写死 | 至少保留一步 | 文字 | [AdjustRuleForm.tsx:1019](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1019) |
+| `AdjustRuleForm.aa4969b1` | 写死 | 删除第 {…} 步 | 文字 | [AdjustRuleForm.tsx:1019](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1019) |
+| `AdjustRuleForm.472e4822` | 写死 | 加一步 | 文字 | [AdjustRuleForm.tsx:1030](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1030) |
+| `AdjustRuleForm.9efcd9cd` | 写死 | 最多 {maxAdjustSteps} 步 | 文字 | [AdjustRuleForm.tsx:1032](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1032) |
+| `AdjustRuleForm.a14807c8` | 写死 | 几步从上到下依次算：后一步在前一步算完的结果上接着算。 | 文字 | [AdjustRuleForm.tsx:1034](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1034) |
+| `AdjustRuleForm.17e25fb1` | 写死 | 有未保存的修改 | 文字 | [AdjustRuleForm.tsx:1040](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1040) |
+| `AdjustRuleForm.3a5a4472` | 写死 | 已上架，保存后约 1 分钟生效 | 文字 | [AdjustRuleForm.tsx:1040](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1040) |
+| `AdjustRuleForm.5d378cdb` | 写死 | 请先载入最新内容 | 文字 | [AdjustRuleForm.tsx:1040](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1040) |
+| `AdjustRuleForm.c26a8080` | 写死 | 这条规则已经不存在 | 文字 | [AdjustRuleForm.tsx:1040](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1040) |
+| `AdjustRuleForm.34c07a3e` | 写死 | 取消 | 文字 | [AdjustRuleForm.tsx:1042](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1042) |
+| `AdjustRuleForm.154d2f9f` | 写死 | 保存中… | 文字 | [AdjustRuleForm.tsx:1044](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1044)、1059 行 |
+| `AdjustRuleForm.8bfd7017` | 写死 | 这条规则调得很多，确认保存？ | 文字 | [AdjustRuleForm.tsx:1051](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1051) |
+| `AdjustRuleForm.65affb96` | 写死 | 回去检查 | 文字 | [AdjustRuleForm.tsx:1057](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1057) |
+| `AdjustRuleForm.e6ec0241` | 写死 | 确认保存 | 文字 | [AdjustRuleForm.tsx:1060](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1060) |
+| `AdjustRuleForm.46fcdf11` | 写死 | 按{label}算，{from} 会变成  | 文字 | [AdjustRuleForm.tsx:1067](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1067) |
+| `AdjustRuleForm.0ffdb01e` | 写死 | 。如果是多敲了一个 0，请回去改。 | 文字 | [AdjustRuleForm.tsx:1070](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1070) |
+| `AdjustRuleForm.a49897e5` | 写死 | 这条调价规则有未保存的修改 | 文字 | [AdjustRuleForm.tsx:1076](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1076) |
+| `AdjustRuleForm.45470ee6` | 写死 | 继续编辑 | 文字 | [AdjustRuleForm.tsx:1088](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1088) |
+| `AdjustRuleForm.c3d6e3a1` | 写死 | 不保存，离开 | 文字 | [AdjustRuleForm.tsx:1102](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1102) |
+| `AdjustRuleForm.a64888b1` | 写死 | 离开后，这里填的内容不会保留。 | 文字 | [AdjustRuleForm.tsx:1107](../../apps/web/src/pages/products/prices/AdjustRuleForm.tsx#L1107) |
 
 ## 多个页面共用：「调价规则」页签的列表（AdjustRulesTab.tsx）
 
@@ -947,99 +947,99 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AdjustRulesTab.611ed1cb` | 写死 | 按适用范围内的价格算，调完超过了结算价的上限。请检查是不是多打了几个零。 | 文字 | [AdjustRulesTab.tsx:55](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L55) |
-| `AdjustRulesTab.9b96b45f` | 写死 | 已不在这个商品里的区域 | 名称 | [AdjustRulesTab.tsx:105](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L105) |
-| `AdjustRulesTab.e0149f5e` | 写死 | 已不在这个商品里的车型组 | 名称 | [AdjustRulesTab.tsx:109](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L109) |
-| `AdjustRulesTab.57f32ca2` | 写死 | 没有启用。 | 标题 | [AdjustRulesTab.tsx:136](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L136) |
-| `AdjustRulesTab.29e2cd53` | 写死 | 按现在的价格算，这条规则有 {count} 条价格调完不大于 0。请先改这条规则。 | 文字 | [AdjustRulesTab.tsx:137](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L137) |
-| `AdjustRulesTab.5bfa7887` | 写死 | 按现在的价格算，这条规则有价格调完不大于 0。请先改这条规则。 | 文字 | [AdjustRulesTab.tsx:137](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L137) |
-| `AdjustRulesTab.3693519f` | 写死 | 去修改 | 链接 | [AdjustRulesTab.tsx:141](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L141) |
-| `AdjustRulesTab.3cc7cd38` | 写死 | 已经载入最新的内容，请再试一次。 | 文字 | [AdjustRulesTab.tsx:149](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L149) |
-| `AdjustRulesTab.9c982859` | 写死 | 这个商品刚被别人修改过，{what}。 | 标题 | [AdjustRulesTab.tsx:149](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L149) |
-| `AdjustRulesTab.3acd3605` | 写死 | 同时有其他人在修改相关的数据，{what}。请再试一次。 | 文字 | [AdjustRulesTab.tsx:151](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L151) |
-| `AdjustRulesTab.ca974ca6` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [AdjustRulesTab.tsx:152](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L152) |
-| `AdjustRulesTab.8ce9d637` | 写死 | 找不到这条调价规则，它可能已被别人删除。 | 标题 | [AdjustRulesTab.tsx:156](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L156) |
-| `AdjustRulesTab.d6f174ef` | 写死 | 已经载入最新的列表。 | 文字 | [AdjustRulesTab.tsx:156](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L156) |
-| `AdjustRulesTab.562b98d2` | 写死 | 已启用「{name}」 | 提示 | [AdjustRulesTab.tsx:169](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L169) |
-| `AdjustRulesTab.8aef20d4` | 写死 | 已停用「{name}」 | 提示 | [AdjustRulesTab.tsx:169](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L169) |
-| `AdjustRulesTab.e94e2a05` | 写死 | 没有启用 | 错误提示 | [AdjustRulesTab.tsx:173](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L173) |
-| `AdjustRulesTab.fc0870f7` | 写死 | 没有停用 | 错误提示 | [AdjustRulesTab.tsx:173](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L173) |
-| `AdjustRulesTab.aff482cb` | 写死 | {packageHours} 小时 | 文字 | [AdjustRulesTab.tsx:189](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L189) |
-| `AdjustRulesTab.9d554b92` | 写死 | 整个商品 | 名称 | [AdjustRulesTab.tsx:193](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L193) |
-| `AdjustRulesTab.08f69064` | 写死 | {…}了约 {…} | 文字 | [AdjustRulesTab.tsx:196](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L196) |
-| `AdjustRulesTab.c462d102` | 写死 | 下调 | 文字 | [AdjustRulesTab.tsx:196](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L196) |
-| `AdjustRulesTab.dbba5fea` | 写死 | 上调 | 文字 | [AdjustRulesTab.tsx:196](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L196) |
-| `AdjustRulesTab.ef1bc568` | 写死 | 已删除调价规则「{name}」 | 提示 | [AdjustRulesTab.tsx:215](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L215) |
-| `AdjustRulesTab.61bced1d` | 写死 | 没有删除 | 错误提示 | [AdjustRulesTab.tsx:220](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L220) |
-| `AdjustRulesTab.08332f0b` | 写死 | {name} 现在排第 {…}，共 {length} 条 | 提示 | [AdjustRulesTab.tsx:233](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L233) |
-| `AdjustRulesTab.875e59fd` | 写死 | 已保存顺序 | 提示 | [AdjustRulesTab.tsx:254](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L254) |
-| `AdjustRulesTab.4c75858a` | 写死 | 调价规则刚被别人改过，顺序没有保存。 | 标题 | [AdjustRulesTab.tsx:264](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L264) |
-| `AdjustRulesTab.9d8f3199` | 写死 | 已经载入最新的列表，请重新排一下。 | 文字 | [AdjustRulesTab.tsx:264](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L264) |
-| `AdjustRulesTab.f46b0498` | 写死 | 顺序没有保存 | 错误提示 | [AdjustRulesTab.tsx:265](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L265) |
-| `AdjustRulesTab.095bfe3a` | 写死 | 调价规则不是必须的。命中的日子会在基础价上再调一次。 | 正文 | [AdjustRulesTab.tsx:280](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L280) |
-| `AdjustRulesTab.1edba09e` | 写死 | 调价规则可以不设。设了以后，命中的日子会在基础价上再调一次。 | 正文 | [AdjustRulesTab.tsx:280](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L280) |
-| `AdjustRulesTab.86a9f3f2` | 写死 | 同一天命中好几条时，从上到下依次算：后一条在前一条算完的结果上接着算。 | 正文 | [AdjustRulesTab.tsx:282](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L282) |
-| `AdjustRulesTab.82884757` | 写死 | 新建调价规则 | 按钮 | [AdjustRulesTab.tsx:288](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L288)、417 行 |
-| `AdjustRulesTab.a3a10a7e` | 写死 | {hours} 小时 | 文字 | [AdjustRulesTab.tsx:310](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L310) |
-| `AdjustRulesTab.f2191f36` | 写死 | 全部套餐 | 文字 | [AdjustRulesTab.tsx:310](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L310) |
-| `AdjustRulesTab.a37ff14b` | 写死 | 顺序 | 名称 | [AdjustRulesTab.tsx:313](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L313)、437 行 |
-| `AdjustRulesTab.27c3596c` | 写死 | 上移 {name} | 名称 | [AdjustRulesTab.tsx:321](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L321) |
-| `AdjustRulesTab.43b45926` | 写死 | 下移 {name} | 名称 | [AdjustRulesTab.tsx:322](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L322) |
-| `AdjustRulesTab.88911a95` | 写死 | 已结束 | 名称 | [AdjustRulesTab.tsx:332](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L332)、459 行 |
-| `AdjustRulesTab.2dd0c52d` | 写死 | 什么时候 | 名称 | [AdjustRulesTab.tsx:340](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L340)、439 行 |
-| `AdjustRulesTab.b0ab495a` | 写死 | 对哪些 | 名称 | [AdjustRulesTab.tsx:344](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L344)、440 行 |
-| `AdjustRulesTab.4e985275` | 写死 | 全部车型组 | 正文 | [AdjustRulesTab.tsx:345](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L345) |
-| `AdjustRulesTab.b332bf5c` | 写死 | 全部区域 | 正文 | [AdjustRulesTab.tsx:345](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L345) |
-| `AdjustRulesTab.4afa65c0` | 写死 | 怎么调 | 名称 | [AdjustRulesTab.tsx:348](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L348)、441 行 |
-| `AdjustRulesTab.5b7bf2dd` | 写死 | 启用 | 名称 | [AdjustRulesTab.tsx:355](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L355)、442、494、509、517 行 |
-| `AdjustRulesTab.0f72a9ce` | 写死 | 已停用 | 正文 | [AdjustRulesTab.tsx:357](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L357)、362 行 |
-| `AdjustRulesTab.3ba432af` | 写死 | 已启用 | 正文 | [AdjustRulesTab.tsx:357](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L357)、362 行 |
-| `AdjustRulesTab.58fd06a5` | 写死 | 启用 {name} | 读屏说明 | [AdjustRulesTab.tsx:360](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L360) |
-| `AdjustRulesTab.508b0499` | 写死 | 查看 | 读屏说明 | [AdjustRulesTab.tsx:367](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L367)、368 行 |
-| `AdjustRulesTab.d443a3d9` | 写死 | 编辑 | 读屏说明 | [AdjustRulesTab.tsx:367](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L367)、368 行 |
-| `AdjustRulesTab.ed220c7c` | 写死 | {name} 的更多操作 | 名称 | [AdjustRulesTab.tsx:371](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L371) |
-| `AdjustRulesTab.2f54404b` | 写死 | 在价格日历里看 | 正文 | [AdjustRulesTab.tsx:373](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L373) |
-| `AdjustRulesTab.42eb0aa2` | 写死 | 复制一条 | 正文 | [AdjustRulesTab.tsx:376](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L376) |
-| `AdjustRulesTab.878c65ff` | 写死 | 删除 | 正文 | [AdjustRulesTab.tsx:379](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L379)、506 行 |
-| `AdjustRulesTab.17dd1d87` | 写死 | 这个商品还没有价格。调价规则是在基础价上调的，先到「价格规则」页签把价格填上。 | 提示 | [AdjustRulesTab.tsx:404](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L404) |
-| `AdjustRulesTab.ebe161a4` | 写死 | 顺序改了，还没有保存。 | 提示 | [AdjustRulesTab.tsx:405](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L405) |
-| `AdjustRulesTab.f50c9624` | 写死 | 还没有调价规则 | 标题 | [AdjustRulesTab.tsx:410](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L410) |
-| `AdjustRulesTab.137ab3b3` | 写死 | 这个商品没有调价规则，每天都按价格规则里的基础价报价。 | 说明 | [AdjustRulesTab.tsx:411](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L411) |
-| `AdjustRulesTab.f6d339d9` | 写死 | 调价规则可以不设：不设的话，每天都按价格规则里的基础价报价。节假日、旺季、周末、夜里想调高或调低时再来建。 | 说明 | [AdjustRulesTab.tsx:411](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L411) |
-| `AdjustRulesTab.015a57a2` | 写死 | 去价格日历上选日期 | 按钮 | [AdjustRulesTab.tsx:421](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L421) |
-| `AdjustRulesTab.8eeefe14` | 写死 | 调价规则 | 读屏说明 | [AdjustRulesTab.tsx:429](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L429) |
-| `AdjustRulesTab.c0e68da5` | 写死 | 现在没有生效或将要生效的调价规则。 | 正文 | [AdjustRulesTab.tsx:431](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L431)、449 行 |
-| `AdjustRulesTab.6ccc20d4` | 写死 | 调价规则列表 | 读屏说明 | [AdjustRulesTab.tsx:433](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L433) |
-| `AdjustRulesTab.9b80b448` | 写死 | 规则 | 表头 | [AdjustRulesTab.tsx:438](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L438) |
-| `AdjustRulesTab.ad89c973` | 写死 | 操作 | 表头 | [AdjustRulesTab.tsx:443](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L443) |
-| `AdjustRulesTab.ff823af9` | 写死 | 显示已结束的（{length} 条） | 正文 | [AdjustRulesTab.tsx:470](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L470) |
-| `AdjustRulesTab.70cdd853` | 写死 | 已上架，启用、停用和删除约 1 分钟生效 | 正文 | [AdjustRulesTab.tsx:476](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L476) |
-| `AdjustRulesTab.f778d784` | 写死 | 顺序有未保存的修改 | 正文 | [AdjustRulesTab.tsx:476](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L476) |
-| `AdjustRulesTab.f1a39868` | 写死 | 还原顺序 | 按钮 | [AdjustRulesTab.tsx:481](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L481) |
-| `AdjustRulesTab.4fea9af7` | 写死 | 保存中… | 文字 | [AdjustRulesTab.tsx:482](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L482)、508、561 行 |
-| `AdjustRulesTab.27557ade` | 写死 | 保存顺序 | 按钮 | [AdjustRulesTab.tsx:484](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L484) |
-| `AdjustRulesTab.12d9bbe4` | 写死 | 下一步 | 按钮 | [AdjustRulesTab.tsx:489](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L489) |
-| `AdjustRulesTab.07222c47` | 写死 | 停用 | 标题 | [AdjustRulesTab.tsx:494](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L494)、509、517 行 |
-| `AdjustRulesTab.c6911ed7` | 写死 | 这条规则调得很多，确认保存？ | 标题 | [AdjustRulesTab.tsx:494](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L494) |
-| `AdjustRulesTab.ea4cd835` | 写死 | 删除调价规则「{name}」？ | 标题 | [AdjustRulesTab.tsx:494](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L494) |
-| `AdjustRulesTab.057fe0cb` | 写死 | 回去检查 | 按钮 | [AdjustRulesTab.tsx:501](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L501) |
-| `AdjustRulesTab.64edc526` | 写死 | 取消 | 按钮 | [AdjustRulesTab.tsx:501](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L501) |
-| `AdjustRulesTab.7c8df60a` | 写死 | 删除中… | 文字 | [AdjustRulesTab.tsx:504](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L504) |
-| `AdjustRulesTab.31e36fc0` | 写死 | 停用中… | 文字 | [AdjustRulesTab.tsx:508](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L508) |
-| `AdjustRulesTab.b5101f67` | 写死 | 启用中… | 文字 | [AdjustRulesTab.tsx:508](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L508) |
-| `AdjustRulesTab.ff9f1f2e` | 写死 | 确认保存 | 按钮 | [AdjustRulesTab.tsx:509](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L509) |
-| `AdjustRulesTab.33f6bca6` | 写死 | 这个商品已上架，删除后大约 1 分钟生效。 | 正文 | [AdjustRulesTab.tsx:516](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L516) |
-| `AdjustRulesTab.ca38fa98` | 写死 | 删除后不能恢复。{…}只是暂时不用的话，可以停用。 | 正文 | [AdjustRulesTab.tsx:516](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L516) |
-| `AdjustRulesTab.54f9eac3` | 写死 | 按这条规则调价 | 正文 | [AdjustRulesTab.tsx:517](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L517) |
-| `AdjustRulesTab.726275d7` | 写死 | 不再按这条规则调价 | 正文 | [AdjustRulesTab.tsx:517](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L517) |
-| `AdjustRulesTab.f3339d39` | 写死 | 这个商品已上架，{…}后大约 1 分钟生效，之后的报价就会{…}。已经下的订单不受影响。 | 正文 | [AdjustRulesTab.tsx:517](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L517) |
-| `AdjustRulesTab.ac4dcd51` | 写死 | 按「{label}」的价格算，{from} 会变成  | 正文 | [AdjustRulesTab.tsx:520](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L520) |
-| `AdjustRulesTab.d311fce4` | 写死 | {…}。如果是多敲了一个 0，请回去改。 | 正文 | [AdjustRulesTab.tsx:522](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L522) |
-| `AdjustRulesTab.c970c880` | 写死 | 顺序改了，还没有保存 | 标题 | [AdjustRulesTab.tsx:528](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L528) |
-| `AdjustRulesTab.06a59451` | 写死 | 继续编辑 | 按钮 | [AdjustRulesTab.tsx:542](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L542) |
-| `AdjustRulesTab.4a47ec84` | 写死 | 不保存 | 按钮 | [AdjustRulesTab.tsx:557](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L557) |
-| `AdjustRulesTab.6b192fb4` | 写死 | 保存并继续 | 按钮 | [AdjustRulesTab.tsx:571](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L571) |
-| `AdjustRulesTab.0ccd0d17` | 写死 | 要先保存吗？ | 正文 | [AdjustRulesTab.tsx:575](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L575) |
+| `AdjustRulesTab.611ed1cb` | 写死 | 按适用范围内的价格算，调完超过了结算价的上限。请检查是不是多打了几个零。 | 文字 | [AdjustRulesTab.tsx:57](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L57) |
+| `AdjustRulesTab.9b96b45f` | 写死 | 已不在这个商品里的区域 | 文字 | [AdjustRulesTab.tsx:109](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L109) |
+| `AdjustRulesTab.e0149f5e` | 写死 | 已不在这个商品里的车型组 | 文字 | [AdjustRulesTab.tsx:113](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L113) |
+| `AdjustRulesTab.57f32ca2` | 写死 | 没有启用。 | 文字 | [AdjustRulesTab.tsx:140](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L140) |
+| `AdjustRulesTab.29e2cd53` | 写死 | 按现在的价格算，这条规则有 {count} 条价格调完不大于 0。请先改这条规则。 | 文字 | [AdjustRulesTab.tsx:141](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L141) |
+| `AdjustRulesTab.5bfa7887` | 写死 | 按现在的价格算，这条规则有价格调完不大于 0。请先改这条规则。 | 文字 | [AdjustRulesTab.tsx:141](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L141) |
+| `AdjustRulesTab.3693519f` | 写死 | 去修改 | 文字 | [AdjustRulesTab.tsx:144](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L144) |
+| `AdjustRulesTab.3cc7cd38` | 写死 | 已经载入最新的内容，请再试一次。 | 文字 | [AdjustRulesTab.tsx:153](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L153) |
+| `AdjustRulesTab.9c982859` | 写死 | 这个商品刚被别人修改过，{what}。 | 文字 | [AdjustRulesTab.tsx:153](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L153) |
+| `AdjustRulesTab.3acd3605` | 写死 | 同时有其他人在修改相关的数据，{what}。请再试一次。 | 文字 | [AdjustRulesTab.tsx:155](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L155) |
+| `AdjustRulesTab.ca974ca6` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [AdjustRulesTab.tsx:156](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L156) |
+| `AdjustRulesTab.8ce9d637` | 写死 | 找不到这条调价规则，它可能已被别人删除。 | 文字 | [AdjustRulesTab.tsx:160](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L160) |
+| `AdjustRulesTab.d6f174ef` | 写死 | 已经载入最新的列表。 | 文字 | [AdjustRulesTab.tsx:160](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L160) |
+| `AdjustRulesTab.562b98d2` | 写死 | 已启用「{name}」 | 文字 | [AdjustRulesTab.tsx:173](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L173) |
+| `AdjustRulesTab.8aef20d4` | 写死 | 已停用「{name}」 | 文字 | [AdjustRulesTab.tsx:173](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L173) |
+| `AdjustRulesTab.e94e2a05` | 写死 | 没有启用 | 文字 | [AdjustRulesTab.tsx:177](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L177) |
+| `AdjustRulesTab.fc0870f7` | 写死 | 没有停用 | 文字 | [AdjustRulesTab.tsx:177](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L177) |
+| `AdjustRulesTab.aff482cb` | 写死 | {packageHours} 小时 | 文字 | [AdjustRulesTab.tsx:193](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L193) |
+| `AdjustRulesTab.9d554b92` | 写死 | 整个商品 | 文字 | [AdjustRulesTab.tsx:197](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L197) |
+| `AdjustRulesTab.08f69064` | 写死 | {…}了约 {…} | 文字 | [AdjustRulesTab.tsx:200](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L200) |
+| `AdjustRulesTab.c462d102` | 写死 | 下调 | 文字 | [AdjustRulesTab.tsx:200](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L200) |
+| `AdjustRulesTab.dbba5fea` | 写死 | 上调 | 文字 | [AdjustRulesTab.tsx:200](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L200) |
+| `AdjustRulesTab.ef1bc568` | 写死 | 已删除调价规则「{name}」 | 文字 | [AdjustRulesTab.tsx:219](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L219) |
+| `AdjustRulesTab.61bced1d` | 写死 | 没有删除 | 文字 | [AdjustRulesTab.tsx:224](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L224) |
+| `AdjustRulesTab.08332f0b` | 写死 | {name} 现在排第 {…}，共 {length} 条 | 文字 | [AdjustRulesTab.tsx:237](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L237) |
+| `AdjustRulesTab.875e59fd` | 写死 | 已保存顺序 | 文字 | [AdjustRulesTab.tsx:258](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L258) |
+| `AdjustRulesTab.4c75858a` | 写死 | 调价规则刚被别人改过，顺序没有保存。 | 文字 | [AdjustRulesTab.tsx:268](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L268) |
+| `AdjustRulesTab.9d8f3199` | 写死 | 已经载入最新的列表，请重新排一下。 | 文字 | [AdjustRulesTab.tsx:268](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L268) |
+| `AdjustRulesTab.f46b0498` | 写死 | 顺序没有保存 | 文字 | [AdjustRulesTab.tsx:269](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L269) |
+| `AdjustRulesTab.095bfe3a` | 写死 | 调价规则不是必须的。命中的日子会在基础价上再调一次。 | 文字 | [AdjustRulesTab.tsx:284](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L284) |
+| `AdjustRulesTab.1edba09e` | 写死 | 调价规则可以不设。设了以后，命中的日子会在基础价上再调一次。 | 文字 | [AdjustRulesTab.tsx:284](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L284) |
+| `AdjustRulesTab.86a9f3f2` | 写死 | 同一天命中好几条时，从上到下依次算：后一条在前一条算完的结果上接着算。 | 文字 | [AdjustRulesTab.tsx:286](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L286) |
+| `AdjustRulesTab.82884757` | 写死 | 新建调价规则 | 文字 | [AdjustRulesTab.tsx:291](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L291)、420 行 |
+| `AdjustRulesTab.a3a10a7e` | 写死 | {hours} 小时 | 文字 | [AdjustRulesTab.tsx:314](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L314) |
+| `AdjustRulesTab.f2191f36` | 写死 | 全部套餐 | 文字 | [AdjustRulesTab.tsx:314](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L314) |
+| `AdjustRulesTab.a37ff14b` | 写死 | 顺序 | 文字 | [AdjustRulesTab.tsx:317](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L317)、441 行 |
+| `AdjustRulesTab.27c3596c` | 写死 | 上移 {name} | 文字 | [AdjustRulesTab.tsx:325](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L325) |
+| `AdjustRulesTab.43b45926` | 写死 | 下移 {name} | 文字 | [AdjustRulesTab.tsx:326](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L326) |
+| `AdjustRulesTab.88911a95` | 写死 | 已结束 | 文字 | [AdjustRulesTab.tsx:336](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L336)、462 行 |
+| `AdjustRulesTab.2dd0c52d` | 写死 | 什么时候 | 文字 | [AdjustRulesTab.tsx:344](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L344)、443 行 |
+| `AdjustRulesTab.b0ab495a` | 写死 | 对哪些 | 文字 | [AdjustRulesTab.tsx:348](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L348)、444 行 |
+| `AdjustRulesTab.4e985275` | 写死 | 全部车型组 | 文字 | [AdjustRulesTab.tsx:349](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L349) |
+| `AdjustRulesTab.b332bf5c` | 写死 | 全部区域 | 文字 | [AdjustRulesTab.tsx:349](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L349) |
+| `AdjustRulesTab.4afa65c0` | 写死 | 怎么调 | 文字 | [AdjustRulesTab.tsx:352](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L352)、445 行 |
+| `AdjustRulesTab.5b7bf2dd` | 写死 | 启用 | 文字 | [AdjustRulesTab.tsx:359](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L359)、446、498、513、521 行 |
+| `AdjustRulesTab.0f72a9ce` | 写死 | 已停用 | 文字 | [AdjustRulesTab.tsx:361](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L361)、366 行 |
+| `AdjustRulesTab.3ba432af` | 写死 | 已启用 | 文字 | [AdjustRulesTab.tsx:361](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L361)、366 行 |
+| `AdjustRulesTab.58fd06a5` | 写死 | 启用 {name} | 文字 | [AdjustRulesTab.tsx:364](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L364) |
+| `AdjustRulesTab.508b0499` | 写死 | 查看 | 文字 | [AdjustRulesTab.tsx:371](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L371)、372 行 |
+| `AdjustRulesTab.d443a3d9` | 写死 | 编辑 | 文字 | [AdjustRulesTab.tsx:371](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L371)、372 行 |
+| `AdjustRulesTab.ed220c7c` | 写死 | {name} 的更多操作 | 文字 | [AdjustRulesTab.tsx:375](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L375) |
+| `AdjustRulesTab.2f54404b` | 写死 | 在价格日历里看 | 文字 | [AdjustRulesTab.tsx:377](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L377) |
+| `AdjustRulesTab.42eb0aa2` | 写死 | 复制一条 | 文字 | [AdjustRulesTab.tsx:380](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L380) |
+| `AdjustRulesTab.878c65ff` | 写死 | 删除 | 文字 | [AdjustRulesTab.tsx:383](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L383)、509 行 |
+| `AdjustRulesTab.17dd1d87` | 写死 | 这个商品还没有价格。调价规则是在基础价上调的，先到「价格规则」页签把价格填上。 | 文字 | [AdjustRulesTab.tsx:408](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L408) |
+| `AdjustRulesTab.ebe161a4` | 写死 | 顺序改了，还没有保存。 | 文字 | [AdjustRulesTab.tsx:409](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L409) |
+| `AdjustRulesTab.f50c9624` | 写死 | 还没有调价规则 | 文字 | [AdjustRulesTab.tsx:414](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L414) |
+| `AdjustRulesTab.137ab3b3` | 写死 | 这个商品没有调价规则，每天都按价格规则里的基础价报价。 | 文字 | [AdjustRulesTab.tsx:415](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L415) |
+| `AdjustRulesTab.f6d339d9` | 写死 | 调价规则可以不设：不设的话，每天都按价格规则里的基础价报价。节假日、旺季、周末、夜里想调高或调低时再来建。 | 文字 | [AdjustRulesTab.tsx:415](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L415) |
+| `AdjustRulesTab.015a57a2` | 写死 | 去价格日历上选日期 | 文字 | [AdjustRulesTab.tsx:424](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L424) |
+| `AdjustRulesTab.8eeefe14` | 写死 | 调价规则 | 文字 | [AdjustRulesTab.tsx:433](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L433) |
+| `AdjustRulesTab.c0e68da5` | 写死 | 现在没有生效或将要生效的调价规则。 | 文字 | [AdjustRulesTab.tsx:435](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L435)、453 行 |
+| `AdjustRulesTab.6ccc20d4` | 写死 | 调价规则列表 | 文字 | [AdjustRulesTab.tsx:437](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L437) |
+| `AdjustRulesTab.9b80b448` | 写死 | 规则 | 文字 | [AdjustRulesTab.tsx:442](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L442) |
+| `AdjustRulesTab.ad89c973` | 写死 | 操作 | 文字 | [AdjustRulesTab.tsx:447](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L447) |
+| `AdjustRulesTab.ff823af9` | 写死 | 显示已结束的（{length} 条） | 文字 | [AdjustRulesTab.tsx:474](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L474) |
+| `AdjustRulesTab.70cdd853` | 写死 | 已上架，启用、停用和删除约 1 分钟生效 | 文字 | [AdjustRulesTab.tsx:480](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L480) |
+| `AdjustRulesTab.f778d784` | 写死 | 顺序有未保存的修改 | 文字 | [AdjustRulesTab.tsx:480](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L480) |
+| `AdjustRulesTab.f1a39868` | 写死 | 还原顺序 | 文字 | [AdjustRulesTab.tsx:484](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L484) |
+| `AdjustRulesTab.4fea9af7` | 写死 | 保存中… | 文字 | [AdjustRulesTab.tsx:486](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L486)、512、566 行 |
+| `AdjustRulesTab.27557ade` | 写死 | 保存顺序 | 文字 | [AdjustRulesTab.tsx:487](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L487) |
+| `AdjustRulesTab.12d9bbe4` | 写死 | 下一步 | 文字 | [AdjustRulesTab.tsx:492](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L492) |
+| `AdjustRulesTab.07222c47` | 写死 | 停用 | 文字 | [AdjustRulesTab.tsx:498](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L498)、513、521 行 |
+| `AdjustRulesTab.c6911ed7` | 写死 | 这条规则调得很多，确认保存？ | 文字 | [AdjustRulesTab.tsx:498](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L498) |
+| `AdjustRulesTab.ea4cd835` | 写死 | 删除调价规则「{name}」？ | 文字 | [AdjustRulesTab.tsx:498](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L498) |
+| `AdjustRulesTab.057fe0cb` | 写死 | 回去检查 | 文字 | [AdjustRulesTab.tsx:505](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L505) |
+| `AdjustRulesTab.64edc526` | 写死 | 取消 | 文字 | [AdjustRulesTab.tsx:505](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L505) |
+| `AdjustRulesTab.7c8df60a` | 写死 | 删除中… | 文字 | [AdjustRulesTab.tsx:508](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L508) |
+| `AdjustRulesTab.31e36fc0` | 写死 | 停用中… | 文字 | [AdjustRulesTab.tsx:512](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L512) |
+| `AdjustRulesTab.b5101f67` | 写死 | 启用中… | 文字 | [AdjustRulesTab.tsx:512](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L512) |
+| `AdjustRulesTab.ff9f1f2e` | 写死 | 确认保存 | 文字 | [AdjustRulesTab.tsx:513](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L513) |
+| `AdjustRulesTab.33f6bca6` | 写死 | 这个商品已上架，删除后大约 1 分钟生效。 | 文字 | [AdjustRulesTab.tsx:520](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L520) |
+| `AdjustRulesTab.ca38fa98` | 写死 | 删除后不能恢复。{…}只是暂时不用的话，可以停用。 | 文字 | [AdjustRulesTab.tsx:520](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L520) |
+| `AdjustRulesTab.54f9eac3` | 写死 | 按这条规则调价 | 文字 | [AdjustRulesTab.tsx:521](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L521) |
+| `AdjustRulesTab.726275d7` | 写死 | 不再按这条规则调价 | 文字 | [AdjustRulesTab.tsx:521](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L521) |
+| `AdjustRulesTab.f3339d39` | 写死 | 这个商品已上架，{…}后大约 1 分钟生效，之后的报价就会{…}。已经下的订单不受影响。 | 文字 | [AdjustRulesTab.tsx:521](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L521) |
+| `AdjustRulesTab.ac4dcd51` | 写死 | 按「{label}」的价格算，{from} 会变成  | 文字 | [AdjustRulesTab.tsx:524](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L524) |
+| `AdjustRulesTab.d4af33a5` | 写死 | 。如果是多敲了一个 0，请回去改。 | 文字 | [AdjustRulesTab.tsx:527](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L527) |
+| `AdjustRulesTab.c970c880` | 写死 | 顺序改了，还没有保存 | 文字 | [AdjustRulesTab.tsx:533](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L533) |
+| `AdjustRulesTab.06a59451` | 写死 | 继续编辑 | 文字 | [AdjustRulesTab.tsx:546](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L546) |
+| `AdjustRulesTab.4a47ec84` | 写死 | 不保存 | 文字 | [AdjustRulesTab.tsx:561](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L561) |
+| `AdjustRulesTab.6b192fb4` | 写死 | 保存并继续 | 文字 | [AdjustRulesTab.tsx:575](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L575) |
+| `AdjustRulesTab.0ccd0d17` | 写死 | 要先保存吗？ | 文字 | [AdjustRulesTab.tsx:580](../../apps/web/src/pages/products/prices/AdjustRulesTab.tsx#L580) |
 
 ## 多个页面共用：包车「区域加价」块（AreaSurchargeBlock.tsx）
 
@@ -1049,142 +1049,141 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaSurchargeBlock.151e120a` | 写死 | 这个地址暂时没有在线报价，请联系客服 | 文字 | [AreaSurchargeBlock.tsx:53](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L53) |
-| `AreaSurchargeBlock.e75d3b99` | 写死 | 新增的区域默认是「报价区域」：还要落在你的某个运营区域里才会报价。那里还没有运营区域时，在区域页面把用途选成「运营 + 报价」。 | 说明 | [AreaSurchargeBlock.tsx:55](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L55) |
-| `AreaSurchargeBlock.506de4af` | 写死 | （区域） | 文字 | [AreaSurchargeBlock.tsx:220](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L220) |
-| `AreaSurchargeBlock.c0db4e34` | 写死 | （已删除的区域） | 文字 | [AreaSurchargeBlock.tsx:220](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L220) |
-| `AreaSurchargeBlock.2aaa6aad` | 写死 | 已移除的车型组 | 名称 | [AreaSurchargeBlock.tsx:226](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L226) |
-| `AreaSurchargeBlock.64ec5d0b` | 写死 | 区域加价 · {…} · {…} · {packageHours} 小时 | 名称 | [AreaSurchargeBlock.tsx:227](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L227) |
-| `AreaSurchargeBlock.4d29b6b5` | 写死 | 已删除，选了会恢复原来的加价 | 说明 | [AreaSurchargeBlock.tsx:264](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L264) |
-| `AreaSurchargeBlock.c5130dd9` | 写死 | 已添加 | 说明 | [AreaSurchargeBlock.tsx:264](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L264) |
-| `AreaSurchargeBlock.eaadfda0` | 写死 | 商品的服务区域，不加价 | 说明 | [AreaSurchargeBlock.tsx:264](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L264)、731 行 |
-| `AreaSurchargeBlock.98671862` | 写死 | 「{…}」将恢复，还没有保存 | 提示 | [AreaSurchargeBlock.tsx:281](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L281) |
-| `AreaSurchargeBlock.ace786ad` | 写死 | 请先选一个区域 | 错误提示 | [AreaSurchargeBlock.tsx:298](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L298) |
-| `AreaSurchargeBlock.0457bad7` | 写死 | 请填开始日期 | 文字 | [AreaSurchargeBlock.tsx:327](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L327) |
-| `AreaSurchargeBlock.0049c1d4` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [AreaSurchargeBlock.tsx:328](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L328)、330 行 |
-| `AreaSurchargeBlock.d4c812fc` | 写死 | 结束日期不能早于开始日期 | 文字 | [AreaSurchargeBlock.tsx:331](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L331) |
-| `AreaSurchargeBlock.bce85319` | 写死 | 至少选一个车型组 | 文字 | [AreaSurchargeBlock.tsx:332](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L332) |
-| `AreaSurchargeBlock.199934b5` | 写死 | 至少选一个套餐 | 文字 | [AreaSurchargeBlock.tsx:333](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L333) |
-| `AreaSurchargeBlock.3e278c1f` | 写死 | 已添加「{…}」，填了 {count} 个组合，还没有保存 | 提示 | [AreaSurchargeBlock.tsx:355](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L355) |
-| `AreaSurchargeBlock.db18106a` | 写死 | 已给「{…}」填了 {count} 个组合，还没有保存 | 提示 | [AreaSurchargeBlock.tsx:355](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L355) |
-| `AreaSurchargeBlock.1d87d366` | 写死 | 已去掉「{…}」 | 提示 | [AreaSurchargeBlock.tsx:363](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L363) |
-| `AreaSurchargeBlock.c22898c8` | 写死 | 没设 | 正文 | [AreaSurchargeBlock.tsx:393](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L393)、456、465、840、919 行 |
-| `AreaSurchargeBlock.5ebe7fae` | 写死 | 各组合不同 | 正文 | [AreaSurchargeBlock.tsx:394](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L394)、893 行 |
-| `AreaSurchargeBlock.485dd5fc` | 写死 | {waypointUnset} 个组合没设 | 正文 | [AreaSurchargeBlock.tsx:395](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L395) |
-| `AreaSurchargeBlock.1466f2d2` | 写死 | {missing} 个组合没填 | 正文 | [AreaSurchargeBlock.tsx:407](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L407) |
-| `AreaSurchargeBlock.6b3c8a65` | 写死 | 未保存 | 正文 | [AreaSurchargeBlock.tsx:410](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L410) |
-| `AreaSurchargeBlock.bda28a1b` | 写死 | 点开一个区域、点明细里的任何一行，这里会用一句话说明这一行的区域加价。 | 文字 | [AreaSurchargeBlock.tsx:417](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L417) |
-| `AreaSurchargeBlock.0aa2c185` | 写死 | {name} · {…} · {packageHours} 小时 | 名称 | [AreaSurchargeBlock.tsx:419](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L419) |
-| `AreaSurchargeBlock.187e9d20` | 写死 | {label}——还没填区域加价。上车点或下车点只在{name}、坐{…}、订 {packageHours} 小时的单不报价。 | 文字 | [AreaSurchargeBlock.tsx:421](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L421) |
-| `AreaSurchargeBlock.c4620211` | 写死 | 这个车型组和套餐还没有套餐价。 | 文字 | [AreaSurchargeBlock.tsx:432](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L432) |
-| `AreaSurchargeBlock.11923e10` | 写死 | 例：{text}上车、{name}下车 = 套餐价 {…} + 0 + {…} = {…}（调价规则前）。 | 文字 | [AreaSurchargeBlock.tsx:433](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L433) |
-| `AreaSurchargeBlock.a677e90a` | 写死 | {text}出发、途经{name}再回来 = 套餐价 {…} + {…} = {…}。 | 文字 | [AreaSurchargeBlock.tsx:435](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L435) |
-| `AreaSurchargeBlock.2da6359d` | 写死 | {label}——{…}{example}{wayExample}{…}调价规则（节假日、旺季等）会按合计再调。 | 文字 | [AreaSurchargeBlock.tsx:436](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L436) |
-| `AreaSurchargeBlock.752613cb` | 写死 | {…}等 {length} 个 | 文字 | [AreaSurchargeBlock.tsx:440](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L440) |
-| `AreaSurchargeBlock.d5dc501e` | 写死 | 区域加价 | 标题 | [AreaSurchargeBlock.tsx:448](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L448) |
-| `AreaSurchargeBlock.2ff11651` | 写死 | 先在上面「基础定价」里加一个套餐，再设区域加价。（区域加价按「车型组 × 套餐」填） | 正文 | [AreaSurchargeBlock.tsx:449](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L449) |
-| `AreaSurchargeBlock.265c8f09` | 写死 | 下车加价 | 读屏说明 | [AreaSurchargeBlock.tsx:464](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L464)、725、769、879 行 |
-| `AreaSurchargeBlock.83de65b6` | 写死 | {label} 的{…} | 读屏说明 | [AreaSurchargeBlock.tsx:464](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L464) |
-| `AreaSurchargeBlock.c60e0be8` | 写死 | 途经加价 | 读屏说明 | [AreaSurchargeBlock.tsx:464](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L464)、728、772、912 行 |
-| `AreaSurchargeBlock.f28cf070` | 写死 | 上车加价 | 读屏说明 | [AreaSurchargeBlock.tsx:464](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L464)、722、766、879 行 |
-| `AreaSurchargeBlock.7b3ece47` | 写死 | 一直有效 | 正文 | [AreaSurchargeBlock.tsx:485](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L485)、495、941 行 |
-| `AreaSurchargeBlock.1bef9bd9` | 写死 | 从 | 读屏说明 | [AreaSurchargeBlock.tsx:493](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L493)、936 行 |
-| `AreaSurchargeBlock.5e42a869` | 写死 | {label} 的生效日期{…} | 读屏说明 | [AreaSurchargeBlock.tsx:493](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L493) |
-| `AreaSurchargeBlock.a7dfa8c1` | 写死 | 到 | 读屏说明 | [AreaSurchargeBlock.tsx:493](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L493)、521、940 行 |
-| `AreaSurchargeBlock.54920910` | 写死 | 年-月-日 | 输入框占位 | [AreaSurchargeBlock.tsx:495](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L495)、937 行 |
-| `AreaSurchargeBlock.c562e5fa` | 写死 | 「{…}」的各车型组和套餐 | 读屏说明 | [AreaSurchargeBlock.tsx:510](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L510) |
-| `AreaSurchargeBlock.8ce57ea5` | 写死 | 「{…}」的区域加价，每个车型组和套餐一行，没填的空着等填 | 正文 | [AreaSurchargeBlock.tsx:512](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L512) |
-| `AreaSurchargeBlock.ceaff2f4` | 写死 | 车型组 | 表头 | [AreaSurchargeBlock.tsx:515](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L515)、679 行 |
-| `AreaSurchargeBlock.93ef68ef` | 写死 | 套餐 | 表头 | [AreaSurchargeBlock.tsx:516](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L516)、690 行 |
-| `AreaSurchargeBlock.e33ad6af` | 写死 | 上车加价（{currency}） | 表头 | [AreaSurchargeBlock.tsx:517](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L517)、710 行 |
-| `AreaSurchargeBlock.ee0237b6` | 写死 | 下车加价（{currency}） | 表头 | [AreaSurchargeBlock.tsx:518](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L518)、711 行 |
-| `AreaSurchargeBlock.01761bfb` | 写死 | 途经加价（{currency}） | 表头 | [AreaSurchargeBlock.tsx:519](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L519)、712 行 |
-| `AreaSurchargeBlock.e7a3eb20` | 写死 | 生效日期 从 | 表头 | [AreaSurchargeBlock.tsx:520](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L520) |
-| `AreaSurchargeBlock.924efbfd` | 写死 | 启用 | 表头 | [AreaSurchargeBlock.tsx:522](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L522)、555 行 |
-| `AreaSurchargeBlock.83bafa37` | 写死 | 状态 | 表头 | [AreaSurchargeBlock.tsx:523](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L523) |
-| `AreaSurchargeBlock.e9385e7f` | 写死 | 操作 | 正文 | [AreaSurchargeBlock.tsx:526](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L526)、713 行 |
-| `AreaSurchargeBlock.ccb36a19` | 写死 | 别人也改过这一条，请核对 | 文字 | [AreaSurchargeBlock.tsx:536](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L536) |
-| `AreaSurchargeBlock.47edd0c4` | 写死 | {packageHours} 小时 | 正文 | [AreaSurchargeBlock.tsx:549](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L549) |
-| `AreaSurchargeBlock.0028524d` | 写死 | 启用这条区域加价：{label} | 读屏说明 | [AreaSurchargeBlock.tsx:555](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L555) |
-| `AreaSurchargeBlock.09c3163f` | 写死 | 已停用 | 正文 | [AreaSurchargeBlock.tsx:555](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L555) |
-| `AreaSurchargeBlock.46f45315` | 写死 | 删除 | 读屏说明 | [AreaSurchargeBlock.tsx:565](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L565)、566、792、1004 行 |
-| `AreaSurchargeBlock.dc0155e9` | 写死 | {…}这一条：{label} | 读屏说明 | [AreaSurchargeBlock.tsx:565](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L565) |
-| `AreaSurchargeBlock.efecac27` | 写死 | 撤销删除 | 读屏说明 | [AreaSurchargeBlock.tsx:565](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L565)、566 行 |
-| `AreaSurchargeBlock.046a4854` | 写死 | 清空这一行：{label} | 读屏说明 | [AreaSurchargeBlock.tsx:569](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L569) |
-| `AreaSurchargeBlock.85d24ea0` | 写死 | 清空 | 按钮 | [AreaSurchargeBlock.tsx:571](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L571) |
-| `AreaSurchargeBlock.6c936e0c` | 写死 | 区域加价 {…} | 标题 | [AreaSurchargeBlock.tsx:593](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L593) |
-| `AreaSurchargeBlock.f9030304` | 写死 | {missingTotal} 个组合没填 | 正文 | [AreaSurchargeBlock.tsx:596](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L596) |
-| `AreaSurchargeBlock.647b28cc` | 写死 | 上车点、下车点或客人填的途经景点不在商品的服务区域里时，按所在区域加钱：包车价 = 套餐价 + 上车加价 + 途经加价 + 下车加价。 | 正文 | [AreaSurchargeBlock.tsx:601](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L601) |
-| `AreaSurchargeBlock.d78397b3` | 写死 | 途经加价同一区域一单只加一次，上车或下车已经在这个区域的不再加；途经加价空着 = 途经景点落在这个区域时不报价（不加钱请填 0）。 | 正文 | [AreaSurchargeBlock.tsx:603](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L603) |
-| `AreaSurchargeBlock.4c324f56` | 写死 | 上车点或下车点哪个区域都不在的单不报价，客人会看到「{NO\_ONLINE\_QUOTE}」。 | 正文 | [AreaSurchargeBlock.tsx:605](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L605) |
-| `AreaSurchargeBlock.82d08677` | 写死 | 有 {size} 条区域加价别人也改过同一项。 | 正文 | [AreaSurchargeBlock.tsx:610](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L610) |
-| `AreaSurchargeBlock.444bea10` | 写死 | 已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。 | 正文 | [AreaSurchargeBlock.tsx:611](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L611) |
-| `AreaSurchargeBlock.82ce1022` | 写死 | 区域没有加载出来。 | 正文 | [AreaSurchargeBlock.tsx:619](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L619) |
-| `AreaSurchargeBlock.f4fcd675` | 写死 | 重试 | 按钮 | [AreaSurchargeBlock.tsx:621](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L621) |
-| `AreaSurchargeBlock.5393b832` | 写死 | 选择要加价的区域 | 表单标签 | [AreaSurchargeBlock.tsx:628](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L628) |
-| `AreaSurchargeBlock.206bc7e3` | 写死 | 选择区域 | 选项 | [AreaSurchargeBlock.tsx:642](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L642) |
-| `AreaSurchargeBlock.9bd86518` | 写死 | 加载中… | 选项 | [AreaSurchargeBlock.tsx:642](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L642) |
-| `AreaSurchargeBlock.f91ff963` | 写死 | 确认添加 | 按钮 | [AreaSurchargeBlock.tsx:653](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L653) |
-| `AreaSurchargeBlock.5e961e7e` | 写死 | 没有其他区域可选。先到区域页面画出要加价的区域（如富士山、千叶），再回来添加。 | 正文 | [AreaSurchargeBlock.tsx:660](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L660) |
-| `AreaSurchargeBlock.cd7e19e6` | 写死 | 新增自定义区域 | 链接 | [AreaSurchargeBlock.tsx:666](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L666) |
-| `AreaSurchargeBlock.b097a590` | 写死 | 全部 | 选项 | [AreaSurchargeBlock.tsx:681](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L681)、692 行 |
-| `AreaSurchargeBlock.3f6a8793` | 写死 | {hours} 小时 | 选项 | [AreaSurchargeBlock.tsx:694](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L694)、959 行 |
-| `AreaSurchargeBlock.45fc598a` | 写死 | {hours} 小时（基础定价里没有这个套餐） | 选项 | [AreaSurchargeBlock.tsx:694](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L694) |
-| `AreaSurchargeBlock.19df5653` | 写死 | 全部收起 | 按钮 | [AreaSurchargeBlock.tsx:700](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L700) |
-| `AreaSurchargeBlock.30a250b0` | 写死 | 全部展开 | 按钮 | [AreaSurchargeBlock.tsx:700](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L700) |
-| `AreaSurchargeBlock.dcaa137d` | 写死 | 区域加价（{currency}，结算价）：商品的服务区域不加价，每个加价区域一行 | 正文 | [AreaSurchargeBlock.tsx:706](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L706) |
-| `AreaSurchargeBlock.306d128e` | 写死 | 区域（上车点、下车点或途经景点所在） | 表头 | [AreaSurchargeBlock.tsx:709](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L709) |
-| `AreaSurchargeBlock.7dae0e79` | 写死 | 区域 | 名称 | [AreaSurchargeBlock.tsx:719](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L719)、742 行 |
-| `AreaSurchargeBlock.09ac5ff6` | 写死 | {…}「{name}」的各车型组和套餐 | 读屏说明 | [AreaSurchargeBlock.tsx:744](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L744) |
-| `AreaSurchargeBlock.959c5d6b` | 写死 | 展开 | 读屏说明 | [AreaSurchargeBlock.tsx:744](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L744) |
-| `AreaSurchargeBlock.d185f6b3` | 写死 | 收起 | 读屏说明 | [AreaSurchargeBlock.tsx:744](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L744) |
-| `AreaSurchargeBlock.ae040ce0` | 写死 | 区域已停用 | 名称 | [AreaSurchargeBlock.tsx:752](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L752)、836 行 |
-| `AreaSurchargeBlock.63ad2775` | 写死 | 区域停用后这里的区域加价不再用到 | 正文 | [AreaSurchargeBlock.tsx:753](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L753) |
-| `AreaSurchargeBlock.01c79352` | 写死 | {…}：在区域页面补画运营区域，或把它的用途改成「运营 + 报价」 | 正文 | [AreaSurchargeBlock.tsx:759](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L759) |
-| `AreaSurchargeBlock.6f0c0ff4` | 写死 | 将删除 | 正文 | [AreaSurchargeBlock.tsx:762](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L762) |
-| `AreaSurchargeBlock.03a6259a` | 写死 | 将恢复 | 正文 | [AreaSurchargeBlock.tsx:763](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L763) |
-| `AreaSurchargeBlock.59362e0f` | 写死 | 撤销删除「{name}」 | 读屏说明 | [AreaSurchargeBlock.tsx:777](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L777) |
-| `AreaSurchargeBlock.930a70ee` | 写死 | 撤销 | 按钮 | [AreaSurchargeBlock.tsx:779](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L779)、785 行 |
-| `AreaSurchargeBlock.e6b3b7b3` | 写死 | 撤销恢复「{name}」 | 读屏说明 | [AreaSurchargeBlock.tsx:783](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L783) |
-| `AreaSurchargeBlock.f2e532db` | 写死 | 编辑「{name}」的区域加价 | 读屏说明 | [AreaSurchargeBlock.tsx:787](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L787) |
-| `AreaSurchargeBlock.fc02ae5c` | 写死 | 编辑 | 按钮 | [AreaSurchargeBlock.tsx:789](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L789) |
-| `AreaSurchargeBlock.4dec4e9c` | 写死 | 删除加价区域「{name}」 | 读屏说明 | [AreaSurchargeBlock.tsx:790](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L790) |
-| `AreaSurchargeBlock.344fe4cf` | 写死 | 包车现在要看下车地点。 | 正文 | [AreaSurchargeBlock.tsx:809](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L809) |
-| `AreaSurchargeBlock.7abd4c46` | 写死 | 上车点、下车点都要在商品的服务区域（{productAreaText}）或加价区域里，否则不报价。这个商品还没有加价区域，所以下车地点在服务区域以外的包车单现在都不报价。{…} | 正文 | [AreaSurchargeBlock.tsx:810](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L810) |
-| `AreaSurchargeBlock.f2e1b913` | 写死 | 要接这样的单，在上面选一个区域添加区域加价。 | 正文 | [AreaSurchargeBlock.tsx:810](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L810) |
-| `AreaSurchargeBlock.aee0b3c4` | 写死 | 这一行的意思： | 正文 | [AreaSurchargeBlock.tsx:816](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L816) |
-| `AreaSurchargeBlock.37954831` | 写死 | 已删除的加价区域（{length}） | 正文 | [AreaSurchargeBlock.tsx:823](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L823) |
-| `AreaSurchargeBlock.c26072f7` | 写死 | 恢复以后也用不到，要先到区域页面启用这个区域 | 正文 | [AreaSurchargeBlock.tsx:837](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L837) |
-| `AreaSurchargeBlock.2a5e5306` | 写死 | 删除前：上车加价 {…} · 下车加价 {…} · 途经加价 {…}（{currency}） | 正文 | [AreaSurchargeBlock.tsx:840](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L840) |
-| `AreaSurchargeBlock.a2809405` | 写死 | 恢复加价区域「{…}」 | 读屏说明 | [AreaSurchargeBlock.tsx:842](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L842) |
-| `AreaSurchargeBlock.668524db` | 写死 | 恢复 | 按钮 | [AreaSurchargeBlock.tsx:844](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L844) |
-| `AreaSurchargeBlock.34893dc2` | 写死 | 改「{draftName}」的区域加价 | 标题 | [AreaSurchargeBlock.tsx:856](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L856) |
-| `AreaSurchargeBlock.80fae9ef` | 写死 | 给「{draftName}」设区域加价 | 标题 | [AreaSurchargeBlock.tsx:856](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L856) |
-| `AreaSurchargeBlock.f528d088` | 写死 | 取消 | 按钮 | [AreaSurchargeBlock.tsx:863](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L863)、993 行 |
-| `AreaSurchargeBlock.cc033bdf` | 写死 | 填进去 | 按钮 | [AreaSurchargeBlock.tsx:865](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L865) |
-| `AreaSurchargeBlock.ed22d306` | 写死 | 添加 | 按钮 | [AreaSurchargeBlock.tsx:865](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L865) |
-| `AreaSurchargeBlock.8d8e18f3` | 写死 | 一次给下面勾选的车型组和套餐填同一个区域加价。之后可以展开这个区域，一行一行改。 | 正文 | [AreaSurchargeBlock.tsx:872](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L872) |
-| `AreaSurchargeBlock.5f89bb89` | 写死 | 上车点 | 文字 | [AreaSurchargeBlock.tsx:875](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L875) |
-| `AreaSurchargeBlock.6c072502` | 写死 | 下车点 | 文字 | [AreaSurchargeBlock.tsx:875](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L875) |
-| `AreaSurchargeBlock.0cba29de` | 写死 | 留空 = 不改这一项 | 正文 | [AreaSurchargeBlock.tsx:904](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L904) |
-| `AreaSurchargeBlock.1a9d3d81` | 写死 | {end}在{draftName}时加多少，不加钱填 0 | 正文 | [AreaSurchargeBlock.tsx:904](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L904) |
-| `AreaSurchargeBlock.3e5ac3c8` | 写死 | 客人的途经景点在{draftName}时加多少（同一区域一单只加一次）。选填：留空 = 途经景点落在这里时不报价，不加钱填 0 | 正文 | [AreaSurchargeBlock.tsx:930](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L930) |
-| `AreaSurchargeBlock.babfde25` | 写死 | 客人的途经景点在{draftName}时加多少（同一区域一单只加一次）。留空 = 已经填了的组合不改这一项、新填的组合不设 | 正文 | [AreaSurchargeBlock.tsx:930](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L930) |
-| `AreaSurchargeBlock.dcdc3805` | 写死 | 生效日期 | 表单标签 | [AreaSurchargeBlock.tsx:934](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L934) |
-| `AreaSurchargeBlock.d149539b` | 写死 | 生效日期只用于这次新填的空组合；已经填了的组合保留原来的日期。 | 正文 | [AreaSurchargeBlock.tsx:945](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L945) |
-| `AreaSurchargeBlock.de466331` | 写死 | 用在哪些车型组 | 标题 | [AreaSurchargeBlock.tsx:948](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L948) |
-| `AreaSurchargeBlock.65f5db04` | 写死 | 用在哪些套餐 | 标题 | [AreaSurchargeBlock.tsx:956](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L956) |
-| `AreaSurchargeBlock.e516c4f0` | 写死 | 已经填了的组合 | 表单标签 | [AreaSurchargeBlock.tsx:965](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L965) |
-| `AreaSurchargeBlock.5e7d46ef` | 写死 | 改成这次填的 | 正文 | [AreaSurchargeBlock.tsx:968](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L968) |
-| `AreaSurchargeBlock.dab47293` | 写死 | 跳过，只填空着的 | 正文 | [AreaSurchargeBlock.tsx:972](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L972) |
-| `AreaSurchargeBlock.613cdb23` | 写死 | 有 {multiSegment} 个组合有不止一段日期，只改每个组合最后一段，其余的请展开后逐条改。 | 正文 | [AreaSurchargeBlock.tsx:974](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L974) |
-| `AreaSurchargeBlock.2cfcd6be` | 写死 | 会填 {…} 个空着的组合，改 {…} 个已经填了的。 | 正文 | [AreaSurchargeBlock.tsx:978](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L978) |
-| `AreaSurchargeBlock.710b7317` | 写死 | 会填 {…} 个组合。 | 正文 | [AreaSurchargeBlock.tsx:978](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L978) |
-| `AreaSurchargeBlock.830c872a` | 写死 | 这次会展开成 {expandCount} 条，加上还没保存的 {pendingOther} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组和套餐。 | 正文 | [AreaSurchargeBlock.tsx:980](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L980) |
-| `AreaSurchargeBlock.5b892ca8` | 写死 | 删除加价区域「{…}」？ | 标题 | [AreaSurchargeBlock.tsx:987](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L987) |
-| `AreaSurchargeBlock.ba86c251` | 写死 | 「{…}」将删除，点保存后生效 | 提示 | [AreaSurchargeBlock.tsx:1000](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1000) |
-| `AreaSurchargeBlock.2316b56f` | 写死 | 这个区域的 {removeCount} 条区域加价会停用，记录保留，以后可以在「已删除的加价区域」里恢复。保存以后，上车点或下车点只在「{…}」里的包车单不再报价，客人会看到「{NO\_ONLINE\_QUOTE}」。 | 正文 | [AreaSurchargeBlock.tsx:1008](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1008) |
-| `AreaSurchargeBlock.9c30d7fe` | 写死 | 全部（{length} 个） | 正文 | [AreaSurchargeBlock.tsx:1027](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1027) |
+| `AreaSurchargeBlock.151e120a` | 写死 | 这个地址暂时没有在线报价，请联系客服 | 文字 | [AreaSurchargeBlock.tsx:55](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L55) |
+| `AreaSurchargeBlock.e75d3b99` | 写死 | 新增的区域默认是「报价区域」：还要落在你的某个运营区域里才会报价。那里还没有运营区域时，在区域页面把用途选成「运营 + 报价」。 | 说明 | [AreaSurchargeBlock.tsx:58](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L58) |
+| `AreaSurchargeBlock.506de4af` | 写死 | （区域） | 文字 | [AreaSurchargeBlock.tsx:226](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L226) |
+| `AreaSurchargeBlock.c0db4e34` | 写死 | （已删除的区域） | 文字 | [AreaSurchargeBlock.tsx:226](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L226) |
+| `AreaSurchargeBlock.2aaa6aad` | 写死 | 已移除的车型组 | 文字 | [AreaSurchargeBlock.tsx:232](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L232) |
+| `AreaSurchargeBlock.64ec5d0b` | 写死 | 区域加价 · {…} · {…} · {packageHours} 小时 | 文字 | [AreaSurchargeBlock.tsx:233](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L233) |
+| `AreaSurchargeBlock.4d29b6b5` | 写死 | 已删除，选了会恢复原来的加价 | 文字 | [AreaSurchargeBlock.tsx:270](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L270) |
+| `AreaSurchargeBlock.c5130dd9` | 写死 | 已添加 | 文字 | [AreaSurchargeBlock.tsx:270](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L270) |
+| `AreaSurchargeBlock.eaadfda0` | 写死 | 商品的服务区域，不加价 | 文字 | [AreaSurchargeBlock.tsx:270](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L270)、737 行 |
+| `AreaSurchargeBlock.98671862` | 写死 | 「{…}」将恢复，还没有保存 | 文字 | [AreaSurchargeBlock.tsx:287](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L287) |
+| `AreaSurchargeBlock.ace786ad` | 写死 | 请先选一个区域 | 文字 | [AreaSurchargeBlock.tsx:304](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L304) |
+| `AreaSurchargeBlock.0457bad7` | 写死 | 请填开始日期 | 文字 | [AreaSurchargeBlock.tsx:333](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L333) |
+| `AreaSurchargeBlock.0049c1d4` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [AreaSurchargeBlock.tsx:334](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L334)、336 行 |
+| `AreaSurchargeBlock.d4c812fc` | 写死 | 结束日期不能早于开始日期 | 文字 | [AreaSurchargeBlock.tsx:337](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L337) |
+| `AreaSurchargeBlock.bce85319` | 写死 | 至少选一个车型组 | 文字 | [AreaSurchargeBlock.tsx:338](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L338) |
+| `AreaSurchargeBlock.199934b5` | 写死 | 至少选一个套餐 | 文字 | [AreaSurchargeBlock.tsx:339](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L339) |
+| `AreaSurchargeBlock.3e278c1f` | 写死 | 已添加「{…}」，填了 {count} 个组合，还没有保存 | 文字 | [AreaSurchargeBlock.tsx:361](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L361) |
+| `AreaSurchargeBlock.db18106a` | 写死 | 已给「{…}」填了 {count} 个组合，还没有保存 | 文字 | [AreaSurchargeBlock.tsx:361](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L361) |
+| `AreaSurchargeBlock.1d87d366` | 写死 | 已去掉「{…}」 | 文字 | [AreaSurchargeBlock.tsx:369](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L369) |
+| `AreaSurchargeBlock.c22898c8` | 写死 | 没设 | 文字 | [AreaSurchargeBlock.tsx:399](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L399)、462、471、846、925 行 |
+| `AreaSurchargeBlock.5ebe7fae` | 写死 | 各组合不同 | 文字 | [AreaSurchargeBlock.tsx:400](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L400)、899 行 |
+| `AreaSurchargeBlock.485dd5fc` | 写死 | {waypointUnset} 个组合没设 | 文字 | [AreaSurchargeBlock.tsx:401](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L401) |
+| `AreaSurchargeBlock.1466f2d2` | 写死 | {missing} 个组合没填 | 文字 | [AreaSurchargeBlock.tsx:413](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L413) |
+| `AreaSurchargeBlock.6b3c8a65` | 写死 | 未保存 | 文字 | [AreaSurchargeBlock.tsx:416](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L416) |
+| `AreaSurchargeBlock.bda28a1b` | 写死 | 点开一个区域、点明细里的任何一行，这里会用一句话说明这一行的区域加价。 | 文字 | [AreaSurchargeBlock.tsx:423](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L423) |
+| `AreaSurchargeBlock.0aa2c185` | 写死 | {name} · {…} · {packageHours} 小时 | 文字 | [AreaSurchargeBlock.tsx:425](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L425) |
+| `AreaSurchargeBlock.187e9d20` | 写死 | {label}——还没填区域加价。上车点或下车点只在{name}、坐{…}、订 {packageHours} 小时的单不报价。 | 文字 | [AreaSurchargeBlock.tsx:427](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L427) |
+| `AreaSurchargeBlock.c4620211` | 写死 | 这个车型组和套餐还没有套餐价。 | 文字 | [AreaSurchargeBlock.tsx:438](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L438) |
+| `AreaSurchargeBlock.11923e10` | 写死 | 例：{text}上车、{name}下车 = 套餐价 {…} + 0 + {…} = {…}（调价规则前）。 | 文字 | [AreaSurchargeBlock.tsx:439](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L439) |
+| `AreaSurchargeBlock.a677e90a` | 写死 | {text}出发、途经{name}再回来 = 套餐价 {…} + {…} = {…}。 | 文字 | [AreaSurchargeBlock.tsx:441](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L441) |
+| `AreaSurchargeBlock.2da6359d` | 写死 | {label}——{…}{example}{wayExample}{…}调价规则（节假日、旺季等）会按合计再调。 | 文字 | [AreaSurchargeBlock.tsx:442](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L442) |
+| `AreaSurchargeBlock.752613cb` | 写死 | {…}等 {length} 个 | 文字 | [AreaSurchargeBlock.tsx:446](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L446) |
+| `AreaSurchargeBlock.d5dc501e` | 写死 | 区域加价 | 文字 | [AreaSurchargeBlock.tsx:453](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L453)、598 行 |
+| `AreaSurchargeBlock.2ff11651` | 写死 | 先在上面「基础定价」里加一个套餐，再设区域加价。（区域加价按「车型组 × 套餐」填） | 文字 | [AreaSurchargeBlock.tsx:455](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L455) |
+| `AreaSurchargeBlock.265c8f09` | 写死 | 下车加价 | 文字 | [AreaSurchargeBlock.tsx:470](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L470)、731、775、885 行 |
+| `AreaSurchargeBlock.83de65b6` | 写死 | {label} 的{…} | 文字 | [AreaSurchargeBlock.tsx:470](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L470) |
+| `AreaSurchargeBlock.c60e0be8` | 写死 | 途经加价 | 文字 | [AreaSurchargeBlock.tsx:470](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L470)、734、778、917 行 |
+| `AreaSurchargeBlock.f28cf070` | 写死 | 上车加价 | 文字 | [AreaSurchargeBlock.tsx:470](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L470)、728、772、885 行 |
+| `AreaSurchargeBlock.7b3ece47` | 写死 | 一直有效 | 文字 | [AreaSurchargeBlock.tsx:491](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L491)、501、947 行 |
+| `AreaSurchargeBlock.1bef9bd9` | 写死 | 从 | 文字 | [AreaSurchargeBlock.tsx:499](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L499)、942 行 |
+| `AreaSurchargeBlock.5e42a869` | 写死 | {label} 的生效日期{…} | 文字 | [AreaSurchargeBlock.tsx:499](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L499) |
+| `AreaSurchargeBlock.a7dfa8c1` | 写死 | 到 | 文字 | [AreaSurchargeBlock.tsx:499](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L499)、527、946 行 |
+| `AreaSurchargeBlock.54920910` | 写死 | 年-月-日 | 文字 | [AreaSurchargeBlock.tsx:501](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L501)、943 行 |
+| `AreaSurchargeBlock.c562e5fa` | 写死 | 「{…}」的各车型组和套餐 | 文字 | [AreaSurchargeBlock.tsx:516](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L516) |
+| `AreaSurchargeBlock.8ce57ea5` | 写死 | 「{…}」的区域加价，每个车型组和套餐一行，没填的空着等填 | 文字 | [AreaSurchargeBlock.tsx:518](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L518) |
+| `AreaSurchargeBlock.ceaff2f4` | 写死 | 车型组 | 文字 | [AreaSurchargeBlock.tsx:521](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L521)、685 行 |
+| `AreaSurchargeBlock.93ef68ef` | 写死 | 套餐 | 文字 | [AreaSurchargeBlock.tsx:522](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L522)、696 行 |
+| `AreaSurchargeBlock.e33ad6af` | 写死 | 上车加价（{currency}） | 文字 | [AreaSurchargeBlock.tsx:523](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L523)、716 行 |
+| `AreaSurchargeBlock.ee0237b6` | 写死 | 下车加价（{currency}） | 文字 | [AreaSurchargeBlock.tsx:524](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L524)、717 行 |
+| `AreaSurchargeBlock.01761bfb` | 写死 | 途经加价（{currency}） | 文字 | [AreaSurchargeBlock.tsx:525](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L525)、718 行 |
+| `AreaSurchargeBlock.e7a3eb20` | 写死 | 生效日期 从 | 文字 | [AreaSurchargeBlock.tsx:526](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L526) |
+| `AreaSurchargeBlock.924efbfd` | 写死 | 启用 | 文字 | [AreaSurchargeBlock.tsx:528](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L528)、561 行 |
+| `AreaSurchargeBlock.83bafa37` | 写死 | 状态 | 文字 | [AreaSurchargeBlock.tsx:529](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L529) |
+| `AreaSurchargeBlock.e9385e7f` | 写死 | 操作 | 文字 | [AreaSurchargeBlock.tsx:532](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L532)、719 行 |
+| `AreaSurchargeBlock.ccb36a19` | 写死 | 别人也改过这一条，请核对 | 文字 | [AreaSurchargeBlock.tsx:542](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L542) |
+| `AreaSurchargeBlock.47edd0c4` | 写死 | {packageHours} 小时 | 文字 | [AreaSurchargeBlock.tsx:555](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L555) |
+| `AreaSurchargeBlock.0028524d` | 写死 | 启用这条区域加价：{label} | 文字 | [AreaSurchargeBlock.tsx:561](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L561) |
+| `AreaSurchargeBlock.09c3163f` | 写死 | 已停用 | 文字 | [AreaSurchargeBlock.tsx:561](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L561) |
+| `AreaSurchargeBlock.46f45315` | 写死 | 删除 | 文字 | [AreaSurchargeBlock.tsx:571](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L571)、572、797、1009 行 |
+| `AreaSurchargeBlock.dc0155e9` | 写死 | {…}这一条：{label} | 文字 | [AreaSurchargeBlock.tsx:571](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L571) |
+| `AreaSurchargeBlock.efecac27` | 写死 | 撤销删除 | 文字 | [AreaSurchargeBlock.tsx:571](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L571)、572 行 |
+| `AreaSurchargeBlock.046a4854` | 写死 | 清空这一行：{label} | 文字 | [AreaSurchargeBlock.tsx:575](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L575) |
+| `AreaSurchargeBlock.85d24ea0` | 写死 | 清空 | 文字 | [AreaSurchargeBlock.tsx:576](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L576) |
+| `AreaSurchargeBlock.f9030304` | 写死 | {missingTotal} 个组合没填 | 文字 | [AreaSurchargeBlock.tsx:602](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L602) |
+| `AreaSurchargeBlock.647b28cc` | 写死 | 上车点、下车点或客人填的途经景点不在商品的服务区域里时，按所在区域加钱：包车价 = 套餐价 + 上车加价 + 途经加价 + 下车加价。 | 文字 | [AreaSurchargeBlock.tsx:607](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L607) |
+| `AreaSurchargeBlock.d78397b3` | 写死 | 途经加价同一区域一单只加一次，上车或下车已经在这个区域的不再加；途经加价空着 = 途经景点落在这个区域时不报价（不加钱请填 0）。 | 文字 | [AreaSurchargeBlock.tsx:609](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L609) |
+| `AreaSurchargeBlock.4c324f56` | 写死 | 上车点或下车点哪个区域都不在的单不报价，客人会看到「{NO\_ONLINE\_QUOTE}」。 | 文字 | [AreaSurchargeBlock.tsx:611](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L611) |
+| `AreaSurchargeBlock.82d08677` | 写死 | 有 {size} 条区域加价别人也改过同一项。 | 文字 | [AreaSurchargeBlock.tsx:616](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L616) |
+| `AreaSurchargeBlock.444bea10` | 写死 | 已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。 | 文字 | [AreaSurchargeBlock.tsx:617](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L617) |
+| `AreaSurchargeBlock.82ce1022` | 写死 | 区域没有加载出来。 | 文字 | [AreaSurchargeBlock.tsx:624](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L624) |
+| `AreaSurchargeBlock.f4fcd675` | 写死 | 重试 | 文字 | [AreaSurchargeBlock.tsx:626](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L626) |
+| `AreaSurchargeBlock.5393b832` | 写死 | 选择要加价的区域 | 文字 | [AreaSurchargeBlock.tsx:633](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L633) |
+| `AreaSurchargeBlock.206bc7e3` | 写死 | 选择区域 | 文字 | [AreaSurchargeBlock.tsx:648](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L648) |
+| `AreaSurchargeBlock.9bd86518` | 写死 | 加载中… | 文字 | [AreaSurchargeBlock.tsx:648](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L648) |
+| `AreaSurchargeBlock.f91ff963` | 写死 | 确认添加 | 文字 | [AreaSurchargeBlock.tsx:658](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L658) |
+| `AreaSurchargeBlock.5e961e7e` | 写死 | 没有其他区域可选。先到区域页面画出要加价的区域（如富士山、千叶），再回来添加。 | 文字 | [AreaSurchargeBlock.tsx:666](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L666) |
+| `AreaSurchargeBlock.cd7e19e6` | 写死 | 新增自定义区域 | 文字 | [AreaSurchargeBlock.tsx:671](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L671) |
+| `AreaSurchargeBlock.b097a590` | 写死 | 全部 | 文字 | [AreaSurchargeBlock.tsx:687](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L687)、698 行 |
+| `AreaSurchargeBlock.3f6a8793` | 写死 | {hours} 小时 | 文字 | [AreaSurchargeBlock.tsx:700](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L700)、965 行 |
+| `AreaSurchargeBlock.45fc598a` | 写死 | {hours} 小时（基础定价里没有这个套餐） | 文字 | [AreaSurchargeBlock.tsx:700](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L700) |
+| `AreaSurchargeBlock.19df5653` | 写死 | 全部收起 | 文字 | [AreaSurchargeBlock.tsx:706](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L706) |
+| `AreaSurchargeBlock.30a250b0` | 写死 | 全部展开 | 文字 | [AreaSurchargeBlock.tsx:706](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L706) |
+| `AreaSurchargeBlock.dcaa137d` | 写死 | 区域加价（{currency}，结算价）：商品的服务区域不加价，每个加价区域一行 | 文字 | [AreaSurchargeBlock.tsx:712](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L712) |
+| `AreaSurchargeBlock.306d128e` | 写死 | 区域（上车点、下车点或途经景点所在） | 文字 | [AreaSurchargeBlock.tsx:715](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L715) |
+| `AreaSurchargeBlock.7dae0e79` | 写死 | 区域 | 文字 | [AreaSurchargeBlock.tsx:725](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L725)、748 行 |
+| `AreaSurchargeBlock.09ac5ff6` | 写死 | {…}「{name}」的各车型组和套餐 | 文字 | [AreaSurchargeBlock.tsx:750](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L750) |
+| `AreaSurchargeBlock.959c5d6b` | 写死 | 展开 | 文字 | [AreaSurchargeBlock.tsx:750](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L750) |
+| `AreaSurchargeBlock.d185f6b3` | 写死 | 收起 | 文字 | [AreaSurchargeBlock.tsx:750](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L750) |
+| `AreaSurchargeBlock.ae040ce0` | 写死 | 区域已停用 | 文字 | [AreaSurchargeBlock.tsx:758](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L758)、842 行 |
+| `AreaSurchargeBlock.63ad2775` | 写死 | 区域停用后这里的区域加价不再用到 | 文字 | [AreaSurchargeBlock.tsx:759](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L759) |
+| `AreaSurchargeBlock.01c79352` | 写死 | {…}：在区域页面补画运营区域，或把它的用途改成「运营 + 报价」 | 文字 | [AreaSurchargeBlock.tsx:765](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L765) |
+| `AreaSurchargeBlock.6f0c0ff4` | 写死 | 将删除 | 文字 | [AreaSurchargeBlock.tsx:768](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L768) |
+| `AreaSurchargeBlock.03a6259a` | 写死 | 将恢复 | 文字 | [AreaSurchargeBlock.tsx:769](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L769) |
+| `AreaSurchargeBlock.59362e0f` | 写死 | 撤销删除「{name}」 | 文字 | [AreaSurchargeBlock.tsx:783](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L783) |
+| `AreaSurchargeBlock.930a70ee` | 写死 | 撤销 | 文字 | [AreaSurchargeBlock.tsx:784](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L784)、790 行 |
+| `AreaSurchargeBlock.e6b3b7b3` | 写死 | 撤销恢复「{name}」 | 文字 | [AreaSurchargeBlock.tsx:789](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L789) |
+| `AreaSurchargeBlock.f2e532db` | 写死 | 编辑「{name}」的区域加价 | 文字 | [AreaSurchargeBlock.tsx:793](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L793) |
+| `AreaSurchargeBlock.fc02ae5c` | 写死 | 编辑 | 文字 | [AreaSurchargeBlock.tsx:794](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L794) |
+| `AreaSurchargeBlock.4dec4e9c` | 写死 | 删除加价区域「{name}」 | 文字 | [AreaSurchargeBlock.tsx:796](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L796) |
+| `AreaSurchargeBlock.344fe4cf` | 写死 | 包车现在要看下车地点。 | 文字 | [AreaSurchargeBlock.tsx:815](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L815) |
+| `AreaSurchargeBlock.7abd4c46` | 写死 | 上车点、下车点都要在商品的服务区域（{productAreaText}）或加价区域里，否则不报价。这个商品还没有加价区域，所以下车地点在服务区域以外的包车单现在都不报价。{…} | 文字 | [AreaSurchargeBlock.tsx:816](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L816) |
+| `AreaSurchargeBlock.f2e1b913` | 写死 | 要接这样的单，在上面选一个区域添加区域加价。 | 文字 | [AreaSurchargeBlock.tsx:816](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L816) |
+| `AreaSurchargeBlock.aee0b3c4` | 写死 | 这一行的意思： | 文字 | [AreaSurchargeBlock.tsx:822](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L822) |
+| `AreaSurchargeBlock.37954831` | 写死 | 已删除的加价区域（{length}） | 文字 | [AreaSurchargeBlock.tsx:829](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L829) |
+| `AreaSurchargeBlock.c26072f7` | 写死 | 恢复以后也用不到，要先到区域页面启用这个区域 | 文字 | [AreaSurchargeBlock.tsx:843](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L843) |
+| `AreaSurchargeBlock.2a5e5306` | 写死 | 删除前：上车加价 {…} · 下车加价 {…} · 途经加价 {…}（{currency}） | 文字 | [AreaSurchargeBlock.tsx:846](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L846) |
+| `AreaSurchargeBlock.a2809405` | 写死 | 恢复加价区域「{…}」 | 文字 | [AreaSurchargeBlock.tsx:848](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L848) |
+| `AreaSurchargeBlock.668524db` | 写死 | 恢复 | 文字 | [AreaSurchargeBlock.tsx:849](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L849) |
+| `AreaSurchargeBlock.34893dc2` | 写死 | 改「{draftName}」的区域加价 | 文字 | [AreaSurchargeBlock.tsx:862](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L862) |
+| `AreaSurchargeBlock.80fae9ef` | 写死 | 给「{draftName}」设区域加价 | 文字 | [AreaSurchargeBlock.tsx:862](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L862) |
+| `AreaSurchargeBlock.f528d088` | 写死 | 取消 | 文字 | [AreaSurchargeBlock.tsx:868](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L868)、998 行 |
+| `AreaSurchargeBlock.cc033bdf` | 写死 | 填进去 | 文字 | [AreaSurchargeBlock.tsx:871](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L871) |
+| `AreaSurchargeBlock.ed22d306` | 写死 | 添加 | 文字 | [AreaSurchargeBlock.tsx:871](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L871) |
+| `AreaSurchargeBlock.8d8e18f3` | 写死 | 一次给下面勾选的车型组和套餐填同一个区域加价。之后可以展开这个区域，一行一行改。 | 文字 | [AreaSurchargeBlock.tsx:878](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L878) |
+| `AreaSurchargeBlock.5f89bb89` | 写死 | 上车点 | 文字 | [AreaSurchargeBlock.tsx:881](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L881) |
+| `AreaSurchargeBlock.6c072502` | 写死 | 下车点 | 文字 | [AreaSurchargeBlock.tsx:881](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L881) |
+| `AreaSurchargeBlock.0cba29de` | 写死 | 留空 = 不改这一项 | 文字 | [AreaSurchargeBlock.tsx:910](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L910) |
+| `AreaSurchargeBlock.1a9d3d81` | 写死 | {end}在{draftName}时加多少，不加钱填 0 | 文字 | [AreaSurchargeBlock.tsx:910](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L910) |
+| `AreaSurchargeBlock.3e5ac3c8` | 写死 | 客人的途经景点在{draftName}时加多少（同一区域一单只加一次）。选填：留空 = 途经景点落在这里时不报价，不加钱填 0 | 文字 | [AreaSurchargeBlock.tsx:936](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L936) |
+| `AreaSurchargeBlock.babfde25` | 写死 | 客人的途经景点在{draftName}时加多少（同一区域一单只加一次）。留空 = 已经填了的组合不改这一项、新填的组合不设 | 文字 | [AreaSurchargeBlock.tsx:936](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L936) |
+| `AreaSurchargeBlock.dcdc3805` | 写死 | 生效日期 | 文字 | [AreaSurchargeBlock.tsx:940](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L940) |
+| `AreaSurchargeBlock.d149539b` | 写死 | 生效日期只用于这次新填的空组合；已经填了的组合保留原来的日期。 | 文字 | [AreaSurchargeBlock.tsx:951](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L951) |
+| `AreaSurchargeBlock.de466331` | 写死 | 用在哪些车型组 | 文字 | [AreaSurchargeBlock.tsx:954](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L954) |
+| `AreaSurchargeBlock.65f5db04` | 写死 | 用在哪些套餐 | 文字 | [AreaSurchargeBlock.tsx:962](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L962) |
+| `AreaSurchargeBlock.e516c4f0` | 写死 | 已经填了的组合 | 文字 | [AreaSurchargeBlock.tsx:971](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L971) |
+| `AreaSurchargeBlock.5e7d46ef` | 写死 | 改成这次填的 | 文字 | [AreaSurchargeBlock.tsx:974](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L974) |
+| `AreaSurchargeBlock.dab47293` | 写死 | 跳过，只填空着的 | 文字 | [AreaSurchargeBlock.tsx:978](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L978) |
+| `AreaSurchargeBlock.613cdb23` | 写死 | 有 {multiSegment} 个组合有不止一段日期，只改每个组合最后一段，其余的请展开后逐条改。 | 文字 | [AreaSurchargeBlock.tsx:980](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L980) |
+| `AreaSurchargeBlock.2cfcd6be` | 写死 | 会填 {…} 个空着的组合，改 {…} 个已经填了的。 | 文字 | [AreaSurchargeBlock.tsx:984](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L984) |
+| `AreaSurchargeBlock.710b7317` | 写死 | 会填 {…} 个组合。 | 文字 | [AreaSurchargeBlock.tsx:984](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L984) |
+| `AreaSurchargeBlock.830c872a` | 写死 | 这次会展开成 {expandCount} 条，加上还没保存的 {pendingOther} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组和套餐。 | 文字 | [AreaSurchargeBlock.tsx:986](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L986) |
+| `AreaSurchargeBlock.5b892ca8` | 写死 | 删除加价区域「{…}」？ | 文字 | [AreaSurchargeBlock.tsx:993](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L993) |
+| `AreaSurchargeBlock.ba86c251` | 写死 | 「{…}」将删除，点保存后生效 | 文字 | [AreaSurchargeBlock.tsx:1006](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1006) |
+| `AreaSurchargeBlock.2316b56f` | 写死 | 这个区域的 {removeCount} 条区域加价会停用，记录保留，以后可以在「已删除的加价区域」里恢复。保存以后，上车点或下车点只在「{…}」里的包车单不再报价，客人会看到「{NO\_ONLINE\_QUOTE}」。 | 文字 | [AreaSurchargeBlock.tsx:1014](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1014) |
+| `AreaSurchargeBlock.9c30d7fe` | 写死 | 全部（{length} 个） | 文字 | [AreaSurchargeBlock.tsx:1035](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx#L1035) |
 
 ## 多个页面共用：「价格日历」页签（CalendarTab.tsx）
 
@@ -1194,102 +1193,102 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CalendarTab.4df5a265` | 写死 | {packageHours} 小时 | 文字 | [CalendarTab.tsx:91](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L91) |
-| `CalendarTab.0a4b2b33` | 写死 | 还没有价格，日历上没有东西可看 | 标题 | [CalendarTab.tsx:221](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L221) |
-| `CalendarTab.210bcbe5` | 写死 | 去填价格 | 按钮 | [CalendarTab.tsx:221](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L221)、295、535 行 |
-| `CalendarTab.3845d771` | 写死 | 去看价格 | 按钮 | [CalendarTab.tsx:221](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L221)、295、535 行 |
-| `CalendarTab.e46f516c` | 写死 | 先到「价格规则」页签把价格填上，这里就会显示每一天的结算价。 | 说明 | [CalendarTab.tsx:221](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L221) |
-| `CalendarTab.9b7be2f6` | 写死 | 没有加载出来。 | 正文 | [CalendarTab.tsx:254](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L254) |
-| `CalendarTab.cb00de1c` | 写死 | 加载中… | 正文 | [CalendarTab.tsx:254](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L254) |
-| `CalendarTab.7d6982cd` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [CalendarTab.tsx:258](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L258)、320 行 |
-| `CalendarTab.cd450cfa` | 写死 | {valid\_from} 起 | 文字 | [CalendarTab.tsx:258](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L258) |
-| `CalendarTab.3daed201` | 写死 | 这一天算不出价 | 正文 | [CalendarTab.tsx:267](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L267)、273 行 |
-| `CalendarTab.bf555f4d` | 写死 | 这一天没有价格 | 正文 | [CalendarTab.tsx:267](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L267)、273 行 |
-| `CalendarTab.844773e1` | 写死 | {time} 用车 · {comboName} | 正文 | [CalendarTab.tsx:268](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L268)、274、306 行 |
-| `CalendarTab.9448ecbd` | 写死 | 这一天已经过去了，不会再有客人订这一天，不用补价格。 | 正文 | [CalendarTab.tsx:269](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L269) |
-| `CalendarTab.196941b2` | 写死 | 调价之后的结算价超过了上限，客人询价时报不出价。请检查价格或调价规则是不是多打了几个零。 | 正文 | [CalendarTab.tsx:276](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L276) |
-| `CalendarTab.cda51fa9` | 写死 | 调价规则把这一天的价调到了不大于 0，客人询价时报不出价。请把下调改小。 | 正文 | [CalendarTab.tsx:278](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L278) |
-| `CalendarTab.a9c96a13` | 写死 | 这一天的价格现在是停用的。 | 正文 | [CalendarTab.tsx:280](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L280) |
-| `CalendarTab.0a8adbe5` | 写死 |  等 | 正文 | [CalendarTab.tsx:282](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L282) |
-| `CalendarTab.2f2d96bf` | 写死 | ：现有的价格是 {…}{…} | 正文 | [CalendarTab.tsx:282](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L282) |
-| `CalendarTab.fe84e814` | 写死 | 这个组合的价格在这一天不生效{…}。 | 正文 | [CalendarTab.tsx:282](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L282) |
-| `CalendarTab.9e4248f1` | 写死 | 这个组合还没有价格，客人询价时报不出价。 | 正文 | [CalendarTab.tsx:284](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L284) |
-| `CalendarTab.a5cf5dc8` | 写死 | 改这条规则 | 链接 | [CalendarTab.tsx:290](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L290)、335、336 行 |
-| `CalendarTab.c9fc088e` | 写死 | 看这条规则 | 链接 | [CalendarTab.tsx:290](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L290)、335、336 行 |
-| `CalendarTab.6c0dec5e` | 写死 | 去改生效日期 | 链接 | [CalendarTab.tsx:295](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L295) |
-| `CalendarTab.78dd7cf1` | 写死 | 去启用 | 链接 | [CalendarTab.tsx:295](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L295) |
-| `CalendarTab.a61b6de3` | 写死 | 结算价 | 正文 | [CalendarTab.tsx:303](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L303) |
-| `CalendarTab.e4664512` | 写死 |  起 | 正文 | [CalendarTab.tsx:304](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L304)、387 行 |
-| `CalendarTab.0b61bd4b` | 写死 | 基础价 | 正文 | [CalendarTab.tsx:309](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L309) |
-| `CalendarTab.5277dd4e` | 写死 | 区域价（这条线路这个车型组没有线路价） | 正文 | [CalendarTab.tsx:314](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L314) |
-| `CalendarTab.61ad97b0` | 写死 | 线路价 · {…} → {…} | 正文 | [CalendarTab.tsx:314](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L314) |
-| `CalendarTab.fd472491` | 写死 | {valid\_from} 起一直有效 | 正文 | [CalendarTab.tsx:320](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L320) |
-| `CalendarTab.12f75ee8` | 写死 | 看这条价格 | 链接 | [CalendarTab.tsx:324](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L324) |
-| `CalendarTab.e43af6f9` | 写死 | 改这条价格 | 链接 | [CalendarTab.tsx:324](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L324) |
-| `CalendarTab.7a382e01` | 写死 | （还没取整） | 正文 | [CalendarTab.tsx:346](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L346) |
-| `CalendarTab.5e9d0abc` | 写死 | 取整到 {…} | 正文 | [CalendarTab.tsx:353](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L353) |
-| `CalendarTab.68ab1bb7` | 写死 | 四舍五入 | 正文 | [CalendarTab.tsx:353](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L353) |
-| `CalendarTab.7bc922ab` | 写死 | 这一天不同时段的价 | 标题 | [CalendarTab.tsx:361](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L361) |
-| `CalendarTab.0d8ddec2` | 写死 | 现在看的 | 正文 | [CalendarTab.tsx:365](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L365) |
-| `CalendarTab.dd802a48` | 写死 | 没有价格 | 正文 | [CalendarTab.tsx:367](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L367)、436、440 行 |
-| `CalendarTab.c5933e50` | 写死 | 命中{…} | 正文 | [CalendarTab.tsx:368](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L368) |
-| `CalendarTab.59d542a3` | 写死 | 没有加载出来 | 文字 | [CalendarTab.tsx:390](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L390) |
-| `CalendarTab.b18f1032` | 写死 | 加载中 | 文字 | [CalendarTab.tsx:390](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L390) |
-| `CalendarTab.5544dd86` | 写死 | 今天， | 文字 | [CalendarTab.tsx:391](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L391) |
-| `CalendarTab.0093c4d7` | 写死 | 等 {length} 条规则 | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.4128a7e2` | 写死 | ，命中{…}{…} | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.6b83536c` | 写死 | 没有价格{…} | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.6d6890b0` | 写死 | 算不出价 | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392)、436、440 行 |
-| `CalendarTab.7a1a7f25` | 写死 | ，已停用 | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.8ba04304` | 写死 | ，分时段 | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.9d0ab570` | 写死 | 结算价 {…}{from}{…}{…}{…} | 文字 | [CalendarTab.tsx:392](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L392) |
-| `CalendarTab.64b2c2de` | 写死 | 起点 | 文字 | [CalendarTab.tsx:393](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L393) |
-| `CalendarTab.858393b1` | 写死 | ，已选 | 文字 | [CalendarTab.tsx:393](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L393) |
-| `CalendarTab.b43323ad` | 写死 | 终点 | 文字 | [CalendarTab.tsx:393](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L393) |
-| `CalendarTab.d59b2620` | 写死 | ，选中的{…} | 文字 | [CalendarTab.tsx:393](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L393) |
-| `CalendarTab.3be824d0` | 写死 | 今天 | 正文 | [CalendarTab.tsx:422](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L422) |
-| `CalendarTab.656f2537` | 写死 | 已停用 | 正文 | [CalendarTab.tsx:445](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L445) |
-| `CalendarTab.155af623` | 写死 | 分时段 | 正文 | [CalendarTab.tsx:453](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L453) |
-| `CalendarTab.3f4e47c1` | 写死 | {…} 月 {…} 日 – {…} 日 | 标题 | [CalendarTab.tsx:463](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L463) |
-| `CalendarTab.f495b6b9` | 写死 | {…} 月 {…} 日 | 标题 | [CalendarTab.tsx:463](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L463) |
-| `CalendarTab.ce94b84e` | 写死 | 原来看的那个组合已经不在这个商品里了，现在显示的是「{comboName}」。 | 提示 | [CalendarTab.tsx:469](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L469) |
-| `CalendarTab.62abc046` | 写死 | 看哪个组合 | 读屏说明 | [CalendarTab.tsx:471](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L471) |
-| `CalendarTab.0e451124` | 写死 | 区域 | 文字 | [CalendarTab.tsx:472](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L472) |
-| `CalendarTab.5a91a4b0` | 写死 | 同一区域（区域价） | 名称 | [CalendarTab.tsx:473](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L473) |
-| `CalendarTab.707d754d` | 写死 | 到 {…} | 名称 | [CalendarTab.tsx:473](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L473) |
-| `CalendarTab.878ec3f2` | 写死 | 下车区域 | 文字 | [CalendarTab.tsx:473](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L473) |
-| `CalendarTab.41cf3ac8` | 写死 | 车型组 | 文字 | [CalendarTab.tsx:474](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L474) |
-| `CalendarTab.6cd1d22f` | 写死 | 方向 | 文字 | [CalendarTab.tsx:475](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L475) |
-| `CalendarTab.38278a4a` | 写死 | {hours} 小时 | 名称 | [CalendarTab.tsx:476](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L476) |
-| `CalendarTab.51d18174` | 写死 | 套餐 | 文字 | [CalendarTab.tsx:476](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L476) |
-| `CalendarTab.b6c95459` | 写死 | 用车时间 | 正文 | [CalendarTab.tsx:479](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L479) |
-| `CalendarTab.bee7fa28` | 写死 | 有的调价规则只在某个时段生效。这里填几点，日历就显示几点用车的价。 | 正文 | [CalendarTab.tsx:501](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L501) |
-| `CalendarTab.ef5cc114` | 写死 | 上个月 | 名称 | [CalendarTab.tsx:505](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L505) |
-| `CalendarTab.04d94d77` | 写死 | 下个月 | 名称 | [CalendarTab.tsx:509](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L509) |
-| `CalendarTab.4203602f` | 写死 | 回到本月 | 按钮 | [CalendarTab.tsx:513](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L513) |
-| `CalendarTab.8f822661` | 写死 | 选一段日期 | 按钮 | [CalendarTab.tsx:526](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L526) |
-| `CalendarTab.8db5d68e` | 写死 | 拖动或用键盘选一段日期，可以直接新建调价规则 | 正文 | [CalendarTab.tsx:527](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L527) |
-| `CalendarTab.87690ff6` | 写死 | 再点结束的那一天 | 正文 | [CalendarTab.tsx:529](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L529) |
-| `CalendarTab.d0e2b66c` | 写死 | 点开始的那一天 | 正文 | [CalendarTab.tsx:529](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L529) |
-| `CalendarTab.2233099d` | 写死 | 「{comboName}」这个月没有价格。 | 正文 | [CalendarTab.tsx:532](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L532) |
-| `CalendarTab.181374d1` | 写死 | ，共 {…} 天 | 正文 | [CalendarTab.tsx:544](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L544) |
-| `CalendarTab.4f18da38` | 写死 | 已选 | 正文 | [CalendarTab.tsx:544](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L544) |
-| `CalendarTab.9b4304bd` | 写死 | {from} 至 {to} | 正文 | [CalendarTab.tsx:544](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L544) |
-| `CalendarTab.e1990dfa` | 写死 | 新建调价规则 | 按钮 | [CalendarTab.tsx:549](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L549) |
-| `CalendarTab.b0ff11e6` | 写死 | 取消选择 | 按钮 | [CalendarTab.tsx:553](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L553) |
-| `CalendarTab.763ccdc1` | 写死 | {…}每一天的结算价 | 读屏说明 | [CalendarTab.tsx:563](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L563) |
-| `CalendarTab.168dfd49` | 写死 | 周三 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.2e07fc9f` | 写死 | 周五 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.62145fe7` | 写死 | 周四 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.62c618bd` | 写死 | 周一 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.869c5d47` | 写死 | 周二 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.c18a89ac` | 写死 | 周六 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.e23c10bf` | 写死 | 周日 | 正文 | [CalendarTab.tsx:565](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L565) |
-| `CalendarTab.4f17354a` | 写死 | 这个组合设了含公里数，日历上是不超出时的价。超出的公里数按每一单的路线算，加进一口价。 | 正文 | [CalendarTab.tsx:585](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L585) |
-| `CalendarTab.2210b182` | 写死 | 这个组合按里程和时长计价，日历上是不超出起步里程和起步时长时的价（起步价或最低消费）调完以后的数。按客人实际路线报价要等路线预估功能上线。 | 正文 | [CalendarTab.tsx:586](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L586) |
-| `CalendarTab.950fb45f` | 写死 | 日历上是按价格规则和调价规则算出来的结算价，不含加急费、夜间加价和附加服务。日期是{…}当地的用车日期。 | 正文 | [CalendarTab.tsx:587](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L587) |
-| `CalendarTab.59148838` | 写死 | {shownDate} 的价 | 标题 | [CalendarTab.tsx:588](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L588) |
-| `CalendarTab.c9fc31eb` | 写死 | 关闭 | 按钮 | [CalendarTab.tsx:588](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L588) |
+| `CalendarTab.4df5a265` | 写死 | {packageHours} 小时 | 文字 | [CalendarTab.tsx:104](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L104) |
+| `CalendarTab.0a4b2b33` | 写死 | 还没有价格，日历上没有东西可看 | 文字 | [CalendarTab.tsx:234](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L234) |
+| `CalendarTab.210bcbe5` | 写死 | 去填价格 | 文字 | [CalendarTab.tsx:234](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L234)、308、555 行 |
+| `CalendarTab.3845d771` | 写死 | 去看价格 | 文字 | [CalendarTab.tsx:234](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L234)、308、555 行 |
+| `CalendarTab.e46f516c` | 写死 | 先到「价格规则」页签把价格填上，这里就会显示每一天的结算价。 | 文字 | [CalendarTab.tsx:234](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L234) |
+| `CalendarTab.9b7be2f6` | 写死 | 没有加载出来。 | 文字 | [CalendarTab.tsx:267](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L267) |
+| `CalendarTab.cb00de1c` | 写死 | 加载中… | 文字 | [CalendarTab.tsx:267](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L267) |
+| `CalendarTab.7d6982cd` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [CalendarTab.tsx:271](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L271)、333 行 |
+| `CalendarTab.cd450cfa` | 写死 | {valid\_from} 起 | 文字 | [CalendarTab.tsx:271](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L271) |
+| `CalendarTab.3daed201` | 写死 | 这一天算不出价 | 文字 | [CalendarTab.tsx:280](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L280)、286 行 |
+| `CalendarTab.bf555f4d` | 写死 | 这一天没有价格 | 文字 | [CalendarTab.tsx:280](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L280)、286 行 |
+| `CalendarTab.844773e1` | 写死 | {time} 用车 · {comboName} | 文字 | [CalendarTab.tsx:281](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L281)、287、319 行 |
+| `CalendarTab.9448ecbd` | 写死 | 这一天已经过去了，不会再有客人订这一天，不用补价格。 | 文字 | [CalendarTab.tsx:282](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L282) |
+| `CalendarTab.196941b2` | 写死 | 调价之后的结算价超过了上限，客人询价时报不出价。请检查价格或调价规则是不是多打了几个零。 | 文字 | [CalendarTab.tsx:289](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L289) |
+| `CalendarTab.cda51fa9` | 写死 | 调价规则把这一天的价调到了不大于 0，客人询价时报不出价。请把下调改小。 | 文字 | [CalendarTab.tsx:291](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L291) |
+| `CalendarTab.a9c96a13` | 写死 | 这一天的价格现在是停用的。 | 文字 | [CalendarTab.tsx:293](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L293) |
+| `CalendarTab.0a8adbe5` | 写死 |  等 | 文字 | [CalendarTab.tsx:295](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L295) |
+| `CalendarTab.2f2d96bf` | 写死 | ：现有的价格是 {…}{…} | 文字 | [CalendarTab.tsx:295](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L295) |
+| `CalendarTab.fe84e814` | 写死 | 这个组合的价格在这一天不生效{…}。 | 文字 | [CalendarTab.tsx:295](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L295) |
+| `CalendarTab.9e4248f1` | 写死 | 这个组合还没有价格，客人询价时报不出价。 | 文字 | [CalendarTab.tsx:297](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L297) |
+| `CalendarTab.a5cf5dc8` | 写死 | 改这条规则 | 文字 | [CalendarTab.tsx:303](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L303)、348、349 行 |
+| `CalendarTab.c9fc088e` | 写死 | 看这条规则 | 文字 | [CalendarTab.tsx:303](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L303)、348、349 行 |
+| `CalendarTab.6c0dec5e` | 写死 | 去改生效日期 | 文字 | [CalendarTab.tsx:308](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L308) |
+| `CalendarTab.78dd7cf1` | 写死 | 去启用 | 文字 | [CalendarTab.tsx:308](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L308) |
+| `CalendarTab.a61b6de3` | 写死 | 结算价 | 文字 | [CalendarTab.tsx:316](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L316) |
+| `CalendarTab.e4664512` | 写死 |  起 | 文字 | [CalendarTab.tsx:317](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L317)、400 行 |
+| `CalendarTab.0b61bd4b` | 写死 | 基础价 | 文字 | [CalendarTab.tsx:322](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L322) |
+| `CalendarTab.5277dd4e` | 写死 | 区域价（这条线路这个车型组没有线路价） | 文字 | [CalendarTab.tsx:327](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L327) |
+| `CalendarTab.61ad97b0` | 写死 | 线路价 · {…} → {…} | 文字 | [CalendarTab.tsx:327](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L327) |
+| `CalendarTab.fd472491` | 写死 | {valid\_from} 起一直有效 | 文字 | [CalendarTab.tsx:333](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L333) |
+| `CalendarTab.12f75ee8` | 写死 | 看这条价格 | 文字 | [CalendarTab.tsx:337](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L337) |
+| `CalendarTab.e43af6f9` | 写死 | 改这条价格 | 文字 | [CalendarTab.tsx:337](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L337) |
+| `CalendarTab.7a382e01` | 写死 | （还没取整） | 文字 | [CalendarTab.tsx:359](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L359) |
+| `CalendarTab.5e9d0abc` | 写死 | 取整到 {…} | 文字 | [CalendarTab.tsx:366](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L366) |
+| `CalendarTab.68ab1bb7` | 写死 | 四舍五入 | 文字 | [CalendarTab.tsx:366](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L366) |
+| `CalendarTab.7bc922ab` | 写死 | 这一天不同时段的价 | 文字 | [CalendarTab.tsx:374](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L374) |
+| `CalendarTab.0d8ddec2` | 写死 | 现在看的 | 文字 | [CalendarTab.tsx:378](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L378) |
+| `CalendarTab.dd802a48` | 写死 | 没有价格 | 文字 | [CalendarTab.tsx:380](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L380)、455、459 行 |
+| `CalendarTab.c5933e50` | 写死 | 命中{…} | 文字 | [CalendarTab.tsx:381](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L381) |
+| `CalendarTab.59d542a3` | 写死 | 没有加载出来 | 文字 | [CalendarTab.tsx:409](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L409) |
+| `CalendarTab.b18f1032` | 写死 | 加载中 | 文字 | [CalendarTab.tsx:409](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L409) |
+| `CalendarTab.5544dd86` | 写死 | 今天， | 文字 | [CalendarTab.tsx:410](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L410) |
+| `CalendarTab.0093c4d7` | 写死 | 等 {length} 条规则 | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.4128a7e2` | 写死 | ，命中{…}{…} | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.6b83536c` | 写死 | 没有价格{…} | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.6d6890b0` | 写死 | 算不出价 | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411)、455、459 行 |
+| `CalendarTab.7a1a7f25` | 写死 | ，已停用 | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.8ba04304` | 写死 | ，分时段 | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.9d0ab570` | 写死 | 结算价 {…}{from}{…}{…}{…} | 文字 | [CalendarTab.tsx:411](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L411) |
+| `CalendarTab.64b2c2de` | 写死 | 起点 | 文字 | [CalendarTab.tsx:412](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L412) |
+| `CalendarTab.858393b1` | 写死 | ，已选 | 文字 | [CalendarTab.tsx:412](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L412) |
+| `CalendarTab.b43323ad` | 写死 | 终点 | 文字 | [CalendarTab.tsx:412](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L412) |
+| `CalendarTab.d59b2620` | 写死 | ，选中的{…} | 文字 | [CalendarTab.tsx:412](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L412) |
+| `CalendarTab.3be824d0` | 写死 | 今天 | 文字 | [CalendarTab.tsx:441](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L441) |
+| `CalendarTab.656f2537` | 写死 | 已停用 | 文字 | [CalendarTab.tsx:464](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L464) |
+| `CalendarTab.155af623` | 写死 | 分时段 | 文字 | [CalendarTab.tsx:472](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L472) |
+| `CalendarTab.3f4e47c1` | 写死 | {…} 月 {…} 日 – {…} 日 | 标题 | [CalendarTab.tsx:483](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L483) |
+| `CalendarTab.f495b6b9` | 写死 | {…} 月 {…} 日 | 标题 | [CalendarTab.tsx:483](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L483) |
+| `CalendarTab.ce94b84e` | 写死 | 原来看的那个组合已经不在这个商品里了，现在显示的是「{comboName}」。 | 文字 | [CalendarTab.tsx:489](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L489) |
+| `CalendarTab.62abc046` | 写死 | 看哪个组合 | 文字 | [CalendarTab.tsx:491](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L491) |
+| `CalendarTab.0e451124` | 写死 | 区域 | 文字 | [CalendarTab.tsx:492](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L492) |
+| `CalendarTab.5a91a4b0` | 写死 | 同一区域（区域价） | 文字 | [CalendarTab.tsx:493](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L493) |
+| `CalendarTab.707d754d` | 写死 | 到 {…} | 文字 | [CalendarTab.tsx:493](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L493) |
+| `CalendarTab.878ec3f2` | 写死 | 下车区域 | 文字 | [CalendarTab.tsx:493](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L493) |
+| `CalendarTab.41cf3ac8` | 写死 | 车型组 | 文字 | [CalendarTab.tsx:494](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L494) |
+| `CalendarTab.6cd1d22f` | 写死 | 方向 | 文字 | [CalendarTab.tsx:495](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L495) |
+| `CalendarTab.38278a4a` | 写死 | {hours} 小时 | 文字 | [CalendarTab.tsx:496](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L496) |
+| `CalendarTab.51d18174` | 写死 | 套餐 | 文字 | [CalendarTab.tsx:496](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L496) |
+| `CalendarTab.b6c95459` | 写死 | 用车时间 | 文字 | [CalendarTab.tsx:499](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L499) |
+| `CalendarTab.bee7fa28` | 写死 | 有的调价规则只在某个时段生效。这里填几点，日历就显示几点用车的价。 | 文字 | [CalendarTab.tsx:521](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L521) |
+| `CalendarTab.ef5cc114` | 写死 | 上个月 | 文字 | [CalendarTab.tsx:525](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L525) |
+| `CalendarTab.04d94d77` | 写死 | 下个月 | 文字 | [CalendarTab.tsx:529](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L529) |
+| `CalendarTab.4203602f` | 写死 | 回到本月 | 文字 | [CalendarTab.tsx:532](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L532) |
+| `CalendarTab.8f822661` | 写死 | 选一段日期 | 文字 | [CalendarTab.tsx:545](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L545) |
+| `CalendarTab.8db5d68e` | 写死 | 拖动或用键盘选一段日期，可以直接新建调价规则 | 文字 | [CalendarTab.tsx:547](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L547) |
+| `CalendarTab.87690ff6` | 写死 | 再点结束的那一天 | 文字 | [CalendarTab.tsx:549](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L549) |
+| `CalendarTab.d0e2b66c` | 写死 | 点开始的那一天 | 文字 | [CalendarTab.tsx:549](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L549) |
+| `CalendarTab.2233099d` | 写死 | 「{comboName}」这个月没有价格。 | 文字 | [CalendarTab.tsx:552](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L552) |
+| `CalendarTab.181374d1` | 写死 | ，共 {…} 天 | 正文 | [CalendarTab.tsx:572](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L572) |
+| `CalendarTab.4f18da38` | 写死 | 已选 | 正文 | [CalendarTab.tsx:572](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L572) |
+| `CalendarTab.9b4304bd` | 写死 | {from} 至 {to} | 正文 | [CalendarTab.tsx:572](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L572) |
+| `CalendarTab.e1990dfa` | 写死 | 新建调价规则 | 文字 | [CalendarTab.tsx:578](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L578) |
+| `CalendarTab.b0ff11e6` | 写死 | 取消选择 | 文字 | [CalendarTab.tsx:582](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L582) |
+| `CalendarTab.763ccdc1` | 写死 | {…}每一天的结算价 | 文字 | [CalendarTab.tsx:593](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L593) |
+| `CalendarTab.168dfd49` | 写死 | 周三 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.2e07fc9f` | 写死 | 周五 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.62145fe7` | 写死 | 周四 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.62c618bd` | 写死 | 周一 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.869c5d47` | 写死 | 周二 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.c18a89ac` | 写死 | 周六 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.e23c10bf` | 写死 | 周日 | 正文 | [CalendarTab.tsx:595](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L595) |
+| `CalendarTab.4f17354a` | 写死 | 这个组合设了含公里数，日历上是不超出时的价。超出的公里数按每一单的路线算，加进一口价。 | 文字 | [CalendarTab.tsx:615](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L615) |
+| `CalendarTab.2210b182` | 写死 | 这个组合按里程和时长计价，日历上是不超出起步里程和起步时长时的价（起步价或最低消费）调完以后的数。按客人实际路线报价要等路线预估功能上线。 | 文字 | [CalendarTab.tsx:616](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L616) |
+| `CalendarTab.950fb45f` | 写死 | 日历上是按价格规则和调价规则算出来的结算价，不含加急费、夜间加价和附加服务。日期是{…}当地的用车日期。 | 文字 | [CalendarTab.tsx:617](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L617) |
+| `CalendarTab.59148838` | 写死 | {shownDate} 的价 | 文字 | [CalendarTab.tsx:618](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L618) |
+| `CalendarTab.c9fc31eb` | 写死 | 关闭 | 文字 | [CalendarTab.tsx:618](../../apps/web/src/pages/products/prices/CalendarTab.tsx#L618) |
 
 ## 多个页面共用：「价格规则」页签里的「计程价」小块（DistancePriceBlock.tsx）
 
@@ -1299,82 +1298,82 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `DistancePriceBlock.99c0280d` | 写死 | 两端都不在报价区域时按计程价报价；只有一端在区域内时，区域外那段按这里的每公里单价收里程费；不设则这些情况不报价。 | 说明 | [DistancePriceBlock.tsx:25](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L25) |
-| `DistancePriceBlock.f11fe67b` | 写死 | 起步价和每公里不能都是 0 | 文字 | [DistancePriceBlock.tsx:41](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L41) |
-| `DistancePriceBlock.692d62a5` | 写死 | 请填整数金额（按币种的最小单位） | 文字 | [DistancePriceBlock.tsx:45](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L45) |
-| `DistancePriceBlock.9e690462` | 写死 | 金额太大了，请检查是不是多打了几个零 | 文字 | [DistancePriceBlock.tsx:46](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L46) |
-| `DistancePriceBlock.c69aca08` | 写死 | 日期写法不对，例如 2026-12-01 | 文字 | [DistancePriceBlock.tsx:47](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L47) |
-| `DistancePriceBlock.70d8f165` | 写死 | 结束日期不能早于开始日期 | 文字 | [DistancePriceBlock.tsx:48](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L48)、135 行 |
-| `DistancePriceBlock.8c1f3158` | 写死 | 只能选这个商品选了的车型组；车型组在第 ① 步改 | 文字 | [DistancePriceBlock.tsx:49](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L49) |
-| `DistancePriceBlock.becc8547` | 写死 | 一直有效 | 文字 | [DistancePriceBlock.tsx:56](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L56) |
-| `DistancePriceBlock.cbf248f3` | 写死 | {…} 至 {…} | 文字 | [DistancePriceBlock.tsx:56](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L56) |
-| `DistancePriceBlock.0484b236` | 写死 | 这个车型组已经有计程价的生效日期和这段重叠{…}，停用的也算。请改生效日期，或者先把那一条的结束日期改早。 | 文字 | [DistancePriceBlock.tsx:57](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L57) |
-| `DistancePriceBlock.d4f7bfe4` | 写死 | {valid\_from} 起，一直有效 | 文字 | [DistancePriceBlock.tsx:60](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L60) |
-| `DistancePriceBlock.fd5a8391` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [DistancePriceBlock.tsx:60](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L60) |
-| `DistancePriceBlock.8df1b6be` | 写死 | 已不在这个商品里的车型组 | 名称 | [DistancePriceBlock.tsx:75](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L75) |
-| `DistancePriceBlock.68ff03ac` | 写死 | {what}：只有接送机、点对点商品能设计程价。 | 提示 | [DistancePriceBlock.tsx:84](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L84) |
-| `DistancePriceBlock.165488a6` | 写死 | 这个商品刚被别人修改过，{what}。已经载入最新的内容，请再试一次。 | 提示 | [DistancePriceBlock.tsx:88](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L88) |
-| `DistancePriceBlock.bee4c638` | 写死 | 同时有其他人在修改这个商品，{what}。请再试一次。 | 提示 | [DistancePriceBlock.tsx:90](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L90) |
-| `DistancePriceBlock.92e7f640` | 写死 | 找不到这条计程价，它可能已被别人删除，{what}。已经载入最新的列表。 | 提示 | [DistancePriceBlock.tsx:94](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L94) |
-| `DistancePriceBlock.8054e54f` | 写死 | 请选车型组 | 文字 | [DistancePriceBlock.tsx:115](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L115) |
-| `DistancePriceBlock.bca46228` | 写死 | 请填每公里单价 | 文字 | [DistancePriceBlock.tsx:118](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L118) |
-| `DistancePriceBlock.c8fe112e` | 写死 | 请填起步价，不收起步价填 0 | 文字 | [DistancePriceBlock.tsx:118](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L118) |
-| `DistancePriceBlock.68c8c355` | 写死 | 请填生效日期，例如 2026-12-01 | 文字 | [DistancePriceBlock.tsx:132](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L132) |
-| `DistancePriceBlock.5d8c4ae9` | 写死 | 日期写法不对，例如 2026-12-31；一直有效就空着 | 文字 | [DistancePriceBlock.tsx:134](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L134) |
-| `DistancePriceBlock.280053d0` | 写死 | 已新增 | 提示 | [DistancePriceBlock.tsx:160](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L160) |
-| `DistancePriceBlock.8c13045d` | 写死 | 已保存 | 提示 | [DistancePriceBlock.tsx:160](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L160) |
-| `DistancePriceBlock.a3675794` | 写死 | {…}「{…}」的计程价 | 提示 | [DistancePriceBlock.tsx:160](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L160)、189 行 |
-| `DistancePriceBlock.54b7a818` | 写死 | 没有保存 | 文字 | [DistancePriceBlock.tsx:172](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L172) |
-| `DistancePriceBlock.ef516db6` | 写死 | 没有新增 | 文字 | [DistancePriceBlock.tsx:172](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L172) |
-| `DistancePriceBlock.57771f3b` | 写死 | 已启用 | 提示 | [DistancePriceBlock.tsx:189](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L189)、275、280 行 |
-| `DistancePriceBlock.93295c87` | 写死 | 已停用 | 提示 | [DistancePriceBlock.tsx:189](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L189)、275、280 行 |
-| `DistancePriceBlock.2282ffec` | 写死 | 没有停用 | 文字 | [DistancePriceBlock.tsx:191](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L191) |
-| `DistancePriceBlock.ce3e7d14` | 写死 | 没有启用 | 文字 | [DistancePriceBlock.tsx:191](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L191) |
-| `DistancePriceBlock.f2af3d22` | 写死 | 已删除「{…}」的一条计程价 | 提示 | [DistancePriceBlock.tsx:204](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L204) |
-| `DistancePriceBlock.df080ea7` | 写死 | 没有删除 | 文字 | [DistancePriceBlock.tsx:209](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L209) |
-| `DistancePriceBlock.7be511b5` | 写死 | 计程价加载中 | 名称 | [DistancePriceBlock.tsx:219](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L219) |
-| `DistancePriceBlock.245b1d68` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [DistancePriceBlock.tsx:220](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L220) |
-| `DistancePriceBlock.74b66875` | 写死 | 你没有权限查看计程价 | 标题 | [DistancePriceBlock.tsx:220](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L220) |
-| `DistancePriceBlock.956a2633` | 写死 | 计程价没有加载出来 | 标题 | [DistancePriceBlock.tsx:225](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L225) |
-| `DistancePriceBlock.7eb671d8` | 写死 | 请检查网络后重试。 | 说明 | [DistancePriceBlock.tsx:226](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L226) |
-| `DistancePriceBlock.b35e5e2f` | 写死 | 重试 | 按钮 | [DistancePriceBlock.tsx:230](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L230) |
-| `DistancePriceBlock.3d24a607` | 写死 | 还没有设计程价。不设的话，两端都不在报价区域、或只有一端在的请求，这个商品不报价。 | 正文 | [DistancePriceBlock.tsx:235](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L235) |
-| `DistancePriceBlock.aa823600` | 写死 | 这个商品没有设计程价。 | 正文 | [DistancePriceBlock.tsx:235](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L235) |
-| `DistancePriceBlock.92d96da4` | 写死 | 计程价列表 | 读屏说明 | [DistancePriceBlock.tsx:238](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L238) |
-| `DistancePriceBlock.b6e6386e` | 写死 | 车型组 | 表头 | [DistancePriceBlock.tsx:242](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L242)、349 行 |
-| `DistancePriceBlock.94197a16` | 写死 | 起步价（{currency}） | 表头 | [DistancePriceBlock.tsx:243](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L243)、350 行 |
-| `DistancePriceBlock.2d2f85a8` | 写死 | 每公里（{currency}） | 表头 | [DistancePriceBlock.tsx:244](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L244)、351 行 |
-| `DistancePriceBlock.e7e54fef` | 写死 | 生效日期 | 表头 | [DistancePriceBlock.tsx:245](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L245)、269 行 |
-| `DistancePriceBlock.b2029671` | 写死 | 启用 | 表头 | [DistancePriceBlock.tsx:246](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L246)、273 行 |
-| `DistancePriceBlock.7cb1d135` | 写死 | 操作 | 正文 | [DistancePriceBlock.tsx:249](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L249) |
-| `DistancePriceBlock.8a8231fc` | 写死 | 起步价 | 名称 | [DistancePriceBlock.tsx:263](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L263) |
-| `DistancePriceBlock.7b18735e` | 写死 | 每公里 | 名称 | [DistancePriceBlock.tsx:266](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L266) |
-| `DistancePriceBlock.e811083b` | 写死 | 已过期 | 正文 | [DistancePriceBlock.tsx:271](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L271) |
-| `DistancePriceBlock.89090351` | 写死 | 启用 {name} 的计程价（{…}） | 读屏说明 | [DistancePriceBlock.tsx:278](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L278) |
-| `DistancePriceBlock.ca0d78ee` | 写死 | 编辑 {name} 的计程价（{…}） | 读屏说明 | [DistancePriceBlock.tsx:286](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L286) |
-| `DistancePriceBlock.56395678` | 写死 | 编辑 | 按钮 | [DistancePriceBlock.tsx:288](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L288) |
-| `DistancePriceBlock.50151293` | 写死 | 删除 {name} 的计程价（{…}） | 读屏说明 | [DistancePriceBlock.tsx:289](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L289) |
-| `DistancePriceBlock.56015890` | 写死 | 删除 | 按钮 | [DistancePriceBlock.tsx:291](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L291)、369 行 |
-| `DistancePriceBlock.1fa6e2d8` | 写死 | 计程价 | 标题 | [DistancePriceBlock.tsx:308](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L308) |
-| `DistancePriceBlock.c5fc5c39` | 写死 | 按车型组设起步价和每公里单价（结算价，{currency}）：计程价 = 起步价 + 路线公里数 × 每公里，不足 1 公里按 1 公里。这一块的修改立即保存，不用点下面的「保存」。 | 正文 | [DistancePriceBlock.tsx:312](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L312) |
-| `DistancePriceBlock.caf66ab2` | 写死 | 新增计程价 | 按钮 | [DistancePriceBlock.tsx:322](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L322)、328 行 |
-| `DistancePriceBlock.2e240921` | 写死 | 编辑计程价 | 标题 | [DistancePriceBlock.tsx:328](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L328) |
-| `DistancePriceBlock.56089036` | 写死 | 取消 | 按钮 | [DistancePriceBlock.tsx:335](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L335)、366 行 |
-| `DistancePriceBlock.748a6988` | 写死 | 保存中… | 文字 | [DistancePriceBlock.tsx:336](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L336) |
-| `DistancePriceBlock.5d2de57a` | 写死 | 保存 | 按钮 | [DistancePriceBlock.tsx:337](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L337) |
-| `DistancePriceBlock.aaf115cc` | 写死 | 新增 | 按钮 | [DistancePriceBlock.tsx:337](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L337) |
-| `DistancePriceBlock.9e4aa5a2` | 写死 | 请选择 | 输入框占位 | [DistancePriceBlock.tsx:349](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L349) |
-| `DistancePriceBlock.15917f7f` | 写死 | 不收起步价填 0 | 说明 | [DistancePriceBlock.tsx:350](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L350) |
-| `DistancePriceBlock.e901e2bc` | 写死 | 区域外里程费也按这个单价收 | 说明 | [DistancePriceBlock.tsx:351](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L351) |
-| `DistancePriceBlock.c01493ed` | 写死 | 年-月-日 | 输入框占位 | [DistancePriceBlock.tsx:352](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L352) |
-| `DistancePriceBlock.e7111051` | 写死 | 商品所在城市的当地日期，当天也算，例如 2026-12-01 | 说明 | [DistancePriceBlock.tsx:352](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L352) |
-| `DistancePriceBlock.f792a1d5` | 写死 | 生效日期 从 | 名称 | [DistancePriceBlock.tsx:352](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L352) |
-| `DistancePriceBlock.52450b5c` | 写死 | 到（含这一天） | 名称 | [DistancePriceBlock.tsx:353](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L353) |
-| `DistancePriceBlock.71da25a8` | 写死 | 同一个车型组的生效日期不能重叠 | 说明 | [DistancePriceBlock.tsx:353](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L353) |
-| `DistancePriceBlock.da0c3e8f` | 写死 | 空着 = 一直有效 | 输入框占位 | [DistancePriceBlock.tsx:353](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L353) |
-| `DistancePriceBlock.994bb53d` | 写死 | 删除这条计程价？ | 标题 | [DistancePriceBlock.tsx:359](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L359) |
-| `DistancePriceBlock.3ea02cff` | 写死 | 删除中… | 文字 | [DistancePriceBlock.tsx:367](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L367) |
-| `DistancePriceBlock.6ef73742` | 写死 | 「{…}」起步价 {…}、每公里 {…}（{…}）。删除后立即生效：这段日期里两端都不在报价区域、或只有一端在的请求，这个车型组不再报价。 | 正文 | [DistancePriceBlock.tsx:373](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L373) |
+| `DistancePriceBlock.99c0280d` | 写死 | 两端都不在报价区域时按计程价报价；只有一端在区域内时，区域外那段按这里的每公里单价收里程费；不设则这些情况不报价。 | 说明 | [DistancePriceBlock.tsx:30](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L30) |
+| `DistancePriceBlock.f11fe67b` | 写死 | 起步价和每公里不能都是 0 | 文字 | [DistancePriceBlock.tsx:47](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L47) |
+| `DistancePriceBlock.692d62a5` | 写死 | 请填整数金额（按币种的最小单位） | 文字 | [DistancePriceBlock.tsx:51](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L51) |
+| `DistancePriceBlock.9e690462` | 写死 | 金额太大了，请检查是不是多打了几个零 | 文字 | [DistancePriceBlock.tsx:52](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L52) |
+| `DistancePriceBlock.c69aca08` | 写死 | 日期写法不对，例如 2026-12-01 | 文字 | [DistancePriceBlock.tsx:53](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L53) |
+| `DistancePriceBlock.70d8f165` | 写死 | 结束日期不能早于开始日期 | 文字 | [DistancePriceBlock.tsx:54](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L54)、143 行 |
+| `DistancePriceBlock.8c1f3158` | 写死 | 只能选这个商品选了的车型组；车型组在第 ① 步改 | 文字 | [DistancePriceBlock.tsx:55](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L55) |
+| `DistancePriceBlock.becc8547` | 写死 | 一直有效 | 文字 | [DistancePriceBlock.tsx:62](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L62) |
+| `DistancePriceBlock.cbf248f3` | 写死 | {…} 至 {…} | 文字 | [DistancePriceBlock.tsx:62](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L62) |
+| `DistancePriceBlock.0484b236` | 写死 | 这个车型组已经有计程价的生效日期和这段重叠{…}，停用的也算。请改生效日期，或者先把那一条的结束日期改早。 | 文字 | [DistancePriceBlock.tsx:63](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L63) |
+| `DistancePriceBlock.d4f7bfe4` | 写死 | {valid\_from} 起，一直有效 | 文字 | [DistancePriceBlock.tsx:66](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L66) |
+| `DistancePriceBlock.fd5a8391` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [DistancePriceBlock.tsx:66](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L66) |
+| `DistancePriceBlock.8df1b6be` | 写死 | 已不在这个商品里的车型组 | 文字 | [DistancePriceBlock.tsx:83](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L83) |
+| `DistancePriceBlock.68ff03ac` | 写死 | {what}：只有接送机、点对点商品能设计程价。 | 文字 | [DistancePriceBlock.tsx:92](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L92) |
+| `DistancePriceBlock.165488a6` | 写死 | 这个商品刚被别人修改过，{what}。已经载入最新的内容，请再试一次。 | 文字 | [DistancePriceBlock.tsx:96](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L96) |
+| `DistancePriceBlock.bee4c638` | 写死 | 同时有其他人在修改这个商品，{what}。请再试一次。 | 文字 | [DistancePriceBlock.tsx:98](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L98) |
+| `DistancePriceBlock.92e7f640` | 写死 | 找不到这条计程价，它可能已被别人删除，{what}。已经载入最新的列表。 | 文字 | [DistancePriceBlock.tsx:102](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L102) |
+| `DistancePriceBlock.8054e54f` | 写死 | 请选车型组 | 文字 | [DistancePriceBlock.tsx:123](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L123) |
+| `DistancePriceBlock.bca46228` | 写死 | 请填每公里单价 | 文字 | [DistancePriceBlock.tsx:126](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L126) |
+| `DistancePriceBlock.c8fe112e` | 写死 | 请填起步价，不收起步价填 0 | 文字 | [DistancePriceBlock.tsx:126](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L126) |
+| `DistancePriceBlock.68c8c355` | 写死 | 请填生效日期，例如 2026-12-01 | 文字 | [DistancePriceBlock.tsx:140](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L140) |
+| `DistancePriceBlock.5d8c4ae9` | 写死 | 日期写法不对，例如 2026-12-31；一直有效就空着 | 文字 | [DistancePriceBlock.tsx:142](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L142) |
+| `DistancePriceBlock.280053d0` | 写死 | 已新增 | 文字 | [DistancePriceBlock.tsx:168](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L168) |
+| `DistancePriceBlock.8c13045d` | 写死 | 已保存 | 文字 | [DistancePriceBlock.tsx:168](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L168) |
+| `DistancePriceBlock.a3675794` | 写死 | {…}「{…}」的计程价 | 文字 | [DistancePriceBlock.tsx:168](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L168)、197 行 |
+| `DistancePriceBlock.54b7a818` | 写死 | 没有保存 | 文字 | [DistancePriceBlock.tsx:180](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L180) |
+| `DistancePriceBlock.ef516db6` | 写死 | 没有新增 | 文字 | [DistancePriceBlock.tsx:180](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L180) |
+| `DistancePriceBlock.57771f3b` | 写死 | 已启用 | 文字 | [DistancePriceBlock.tsx:197](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L197)、283、288 行 |
+| `DistancePriceBlock.93295c87` | 写死 | 已停用 | 文字 | [DistancePriceBlock.tsx:197](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L197)、283、288 行 |
+| `DistancePriceBlock.2282ffec` | 写死 | 没有停用 | 文字 | [DistancePriceBlock.tsx:199](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L199) |
+| `DistancePriceBlock.ce3e7d14` | 写死 | 没有启用 | 文字 | [DistancePriceBlock.tsx:199](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L199) |
+| `DistancePriceBlock.f2af3d22` | 写死 | 已删除「{…}」的一条计程价 | 文字 | [DistancePriceBlock.tsx:212](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L212) |
+| `DistancePriceBlock.df080ea7` | 写死 | 没有删除 | 文字 | [DistancePriceBlock.tsx:217](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L217) |
+| `DistancePriceBlock.7be511b5` | 写死 | 计程价加载中 | 文字 | [DistancePriceBlock.tsx:227](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L227) |
+| `DistancePriceBlock.245b1d68` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [DistancePriceBlock.tsx:228](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L228) |
+| `DistancePriceBlock.74b66875` | 写死 | 你没有权限查看计程价 | 文字 | [DistancePriceBlock.tsx:228](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L228) |
+| `DistancePriceBlock.956a2633` | 写死 | 计程价没有加载出来 | 文字 | [DistancePriceBlock.tsx:233](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L233) |
+| `DistancePriceBlock.7eb671d8` | 写死 | 请检查网络后重试。 | 文字 | [DistancePriceBlock.tsx:234](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L234) |
+| `DistancePriceBlock.b35e5e2f` | 写死 | 重试 | 文字 | [DistancePriceBlock.tsx:237](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L237) |
+| `DistancePriceBlock.3d24a607` | 写死 | 还没有设计程价。不设的话，两端都不在报价区域、或只有一端在的请求，这个商品不报价。 | 文字 | [DistancePriceBlock.tsx:243](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L243) |
+| `DistancePriceBlock.aa823600` | 写死 | 这个商品没有设计程价。 | 文字 | [DistancePriceBlock.tsx:243](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L243) |
+| `DistancePriceBlock.92d96da4` | 写死 | 计程价列表 | 文字 | [DistancePriceBlock.tsx:246](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L246) |
+| `DistancePriceBlock.b6e6386e` | 写死 | 车型组 | 文字 | [DistancePriceBlock.tsx:250](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L250)、357 行 |
+| `DistancePriceBlock.94197a16` | 写死 | 起步价（{currency}） | 文字 | [DistancePriceBlock.tsx:251](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L251)、358 行 |
+| `DistancePriceBlock.2d2f85a8` | 写死 | 每公里（{currency}） | 文字 | [DistancePriceBlock.tsx:252](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L252)、359 行 |
+| `DistancePriceBlock.e7e54fef` | 写死 | 生效日期 | 文字 | [DistancePriceBlock.tsx:253](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L253)、277 行 |
+| `DistancePriceBlock.b2029671` | 写死 | 启用 | 文字 | [DistancePriceBlock.tsx:254](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L254)、281 行 |
+| `DistancePriceBlock.7cb1d135` | 写死 | 操作 | 文字 | [DistancePriceBlock.tsx:257](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L257) |
+| `DistancePriceBlock.8a8231fc` | 写死 | 起步价 | 文字 | [DistancePriceBlock.tsx:271](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L271) |
+| `DistancePriceBlock.7b18735e` | 写死 | 每公里 | 文字 | [DistancePriceBlock.tsx:274](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L274) |
+| `DistancePriceBlock.e811083b` | 写死 | 已过期 | 文字 | [DistancePriceBlock.tsx:279](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L279) |
+| `DistancePriceBlock.89090351` | 写死 | 启用 {name} 的计程价（{…}） | 文字 | [DistancePriceBlock.tsx:286](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L286) |
+| `DistancePriceBlock.ca0d78ee` | 写死 | 编辑 {name} 的计程价（{…}） | 文字 | [DistancePriceBlock.tsx:294](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L294) |
+| `DistancePriceBlock.56395678` | 写死 | 编辑 | 文字 | [DistancePriceBlock.tsx:295](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L295) |
+| `DistancePriceBlock.50151293` | 写死 | 删除 {name} 的计程价（{…}） | 文字 | [DistancePriceBlock.tsx:297](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L297) |
+| `DistancePriceBlock.56015890` | 写死 | 删除 | 文字 | [DistancePriceBlock.tsx:298](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L298)、376 行 |
+| `DistancePriceBlock.1fa6e2d8` | 写死 | 计程价 | 文字 | [DistancePriceBlock.tsx:315](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L315) |
+| `DistancePriceBlock.c5fc5c39` | 写死 | 按车型组设起步价和每公里单价（结算价，{currency}）：计程价 = 起步价 + 路线公里数 × 每公里，不足 1 公里按 1 公里。这一块的修改立即保存，不用点下面的「保存」。 | 文字 | [DistancePriceBlock.tsx:320](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L320) |
+| `DistancePriceBlock.caf66ab2` | 写死 | 新增计程价 | 文字 | [DistancePriceBlock.tsx:329](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L329)、336 行 |
+| `DistancePriceBlock.2e240921` | 写死 | 编辑计程价 | 文字 | [DistancePriceBlock.tsx:336](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L336) |
+| `DistancePriceBlock.56089036` | 写死 | 取消 | 文字 | [DistancePriceBlock.tsx:342](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L342)、373 行 |
+| `DistancePriceBlock.748a6988` | 写死 | 保存中… | 文字 | [DistancePriceBlock.tsx:344](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L344) |
+| `DistancePriceBlock.5d2de57a` | 写死 | 保存 | 文字 | [DistancePriceBlock.tsx:345](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L345) |
+| `DistancePriceBlock.aaf115cc` | 写死 | 新增 | 文字 | [DistancePriceBlock.tsx:345](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L345) |
+| `DistancePriceBlock.9e4aa5a2` | 写死 | 请选择 | 文字 | [DistancePriceBlock.tsx:357](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L357) |
+| `DistancePriceBlock.15917f7f` | 写死 | 不收起步价填 0 | 文字 | [DistancePriceBlock.tsx:358](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L358) |
+| `DistancePriceBlock.e901e2bc` | 写死 | 区域外里程费也按这个单价收 | 文字 | [DistancePriceBlock.tsx:359](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L359) |
+| `DistancePriceBlock.c01493ed` | 写死 | 年-月-日 | 文字 | [DistancePriceBlock.tsx:360](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L360) |
+| `DistancePriceBlock.e7111051` | 写死 | 商品所在城市的当地日期，当天也算，例如 2026-12-01 | 文字 | [DistancePriceBlock.tsx:360](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L360) |
+| `DistancePriceBlock.f792a1d5` | 写死 | 生效日期 从 | 文字 | [DistancePriceBlock.tsx:360](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L360) |
+| `DistancePriceBlock.52450b5c` | 写死 | 到（含这一天） | 文字 | [DistancePriceBlock.tsx:361](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L361) |
+| `DistancePriceBlock.71da25a8` | 写死 | 同一个车型组的生效日期不能重叠 | 文字 | [DistancePriceBlock.tsx:361](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L361) |
+| `DistancePriceBlock.da0c3e8f` | 写死 | 空着 = 一直有效 | 文字 | [DistancePriceBlock.tsx:361](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L361) |
+| `DistancePriceBlock.994bb53d` | 写死 | 删除这条计程价？ | 文字 | [DistancePriceBlock.tsx:367](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L367) |
+| `DistancePriceBlock.3ea02cff` | 写死 | 删除中… | 文字 | [DistancePriceBlock.tsx:375](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L375) |
+| `DistancePriceBlock.6ef73742` | 写死 | 「{…}」起步价 {…}、每公里 {…}（{…}）。删除后立即生效：这段日期里两端都不在报价区域、或只有一端在的请求，这个车型组不再报价。 | 文字 | [DistancePriceBlock.tsx:381](../../apps/web/src/pages/products/prices/DistancePriceBlock.tsx#L381) |
 
 ## 多个页面共用：包车三层区域的价格页（LayerTables.tsx）
 
@@ -1460,209 +1459,209 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PriceRulesTab.88095fcc` | 写死 | 分钟 | 文字 | [PriceRulesTab.tsx:92](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L92) |
-| `PriceRulesTab.f192cd57` | 写死 | 公里 | 文字 | [PriceRulesTab.tsx:92](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L92) |
-| `PriceRulesTab.15689e20` | 写死 |  / 公里 | 文字 | [PriceRulesTab.tsx:93](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L93) |
-| `PriceRulesTab.32e71665` | 写死 |  / 小时 | 文字 | [PriceRulesTab.tsx:93](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L93) |
-| `PriceRulesTab.a2deebe1` | 写死 |  / 分钟 | 文字 | [PriceRulesTab.tsx:93](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L93) |
-| `PriceRulesTab.f97ea334` | 写死 | 已移除的区域 | 名称 | [PriceRulesTab.tsx:239](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L239) |
-| `PriceRulesTab.abd081b4` | 写死 | 已移除的车型组 | 名称 | [PriceRulesTab.tsx:240](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L240) |
-| `PriceRulesTab.da192fa2` | 写死 | {packageHours} 小时 | 名称 | [PriceRulesTab.tsx:244](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L244) |
-| `PriceRulesTab.70b2dacb` | 写死 | （第 {…} 段，共 {length} 段） | 文字 | [PriceRulesTab.tsx:256](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L256) |
-| `PriceRulesTab.a021ed40` | 写死 | {from} 起{…} | 文字 | [PriceRulesTab.tsx:262](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L262) |
-| `PriceRulesTab.fade3acd` | 写死 | ，到 {to} | 文字 | [PriceRulesTab.tsx:262](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L262) |
-| `PriceRulesTab.fd763190` | 写死 | 未填开始日期 | 文字 | [PriceRulesTab.tsx:262](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L262) |
-| `PriceRulesTab.b601a842` | 写死 | （第 {…} 段，共 {length} 段，{dates}） | 文字 | [PriceRulesTab.tsx:263](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L263) |
-| `PriceRulesTab.10962a1a` | 写死 | 别人也改过这一条，请核对 | 文字 | [PriceRulesTab.tsx:282](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L282) |
-| `PriceRulesTab.2da4130d` | 写死 | 和 {…} 条价格的日期重叠 | 文字 | [PriceRulesTab.tsx:283](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L283) |
-| `PriceRulesTab.3545441a` | 写死 | {validFrom} 至 {validTo} | 文字 | [PriceRulesTab.tsx:314](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L314)、711 行 |
-| `PriceRulesTab.87ef5e54` | 写死 | {validFrom} 起一直有效 | 文字 | [PriceRulesTab.tsx:314](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L314)、711 行 |
-| `PriceRulesTab.21472b34` | 写死 | （已删除的区域） | 名称 | [PriceRulesTab.tsx:322](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L322) |
-| `PriceRulesTab.ec06f3aa` | 写死 | （区域） | 名称 | [PriceRulesTab.tsx:322](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L322) |
-| `PriceRulesTab.f25ab924` | 写死 | 区域加价 · {…} · {…} · {packageHours} 小时 | 名称 | [PriceRulesTab.tsx:324](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L324) |
-| `PriceRulesTab.9b5c2e3a` | 写死 | 生效日期重叠——{…} | 文字 | [PriceRulesTab.tsx:338](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L338)、362 行 |
-| `PriceRulesTab.b15db510` | 写死 |  · {packageHours} 小时 | 名称 | [PriceRulesTab.tsx:346](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L346) |
-| `PriceRulesTab.272a9c86` | 写死 | 生效日期重叠——{text} | 文字 | [PriceRulesTab.tsx:392](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L392) |
-| `PriceRulesTab.5208d51e` | 写死 | 一次最多保存 {maxBatchChanges} 条。请先取消一部分修改，或分两次保存。 | 文字 | [PriceRulesTab.tsx:394](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L394) |
-| `PriceRulesTab.12963d9e` | 写死 | 这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。 | 文字 | [PriceRulesTab.tsx:396](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L396)、535 行 |
-| `PriceRulesTab.4d207932` | 写死 | 「{name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。 | 文字 | [PriceRulesTab.tsx:469](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L469) |
-| `PriceRulesTab.0c15dbc8` | 写死 | 「{name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。 | 文字 | [PriceRulesTab.tsx:470](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L470) |
-| `PriceRulesTab.d39da4a6` | 写死 | 「{name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。 | 文字 | [PriceRulesTab.tsx:471](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L471) |
-| `PriceRulesTab.0281da96` | 写死 | 「{name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。 | 文字 | [PriceRulesTab.tsx:472](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L472) |
-| `PriceRulesTab.4faa6cc8` | 写死 | 有 {count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:478](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L478) |
-| `PriceRulesTab.5bf4e667` | 写死 | 一个商品最多 {maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。 | 文字 | [PriceRulesTab.tsx:478](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L478) |
-| `PriceRulesTab.eeeafd11` | 写死 | 没有保存。 | 标题 | [PriceRulesTab.tsx:478](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L478)、530、535、545、551、590 行 |
-| `PriceRulesTab.48865b5d` | 写死 | 「{…}」已经不在这个商品里，这条价格保存不了。 | 文字 | [PriceRulesTab.tsx:515](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L515) |
-| `PriceRulesTab.7260efc9` | 写死 | 有 {…} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:530](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L530) |
-| `PriceRulesTab.6228aa66` | 写死 | 有区域重叠，所以这一批都没有保存。 | 文字 | [PriceRulesTab.tsx:545](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L545) |
-| `PriceRulesTab.c45935a6` | 写死 | 迁移前的旧数据是只读的，请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:551](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L551) |
-| `PriceRulesTab.1a46299e` | 写死 | {valid\_from} 起一直有效 | 文字 | [PriceRulesTab.tsx:568](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L568) |
-| `PriceRulesTab.d78bfeb1` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [PriceRulesTab.tsx:568](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L568) |
-| `PriceRulesTab.46d6261b` | 写死 | （别人刚加的） | 文字 | [PriceRulesTab.tsx:585](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L585) |
-| `PriceRulesTab.54bcaf76` | 写死 | 有 {…} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。{…} | 文字 | [PriceRulesTab.tsx:590](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L590) |
-| `PriceRulesTab.7d967cef` | 写死 | 请点「重新读取价格」后再检查。 | 文字 | [PriceRulesTab.tsx:590](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L590) |
-| `PriceRulesTab.98246f5e` | 写死 | 已删除 {deleted} 条价格 | 文字 | [PriceRulesTab.tsx:610](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L610) |
-| `PriceRulesTab.a70024c1` | 写死 | 已保存 {…} 条价格 | 文字 | [PriceRulesTab.tsx:610](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L610) |
-| `PriceRulesTab.0064349d` | 写死 | 有 {changeTotal} 条未保存的修改 | 正文 | [PriceRulesTab.tsx:614](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L614) |
-| `PriceRulesTab.7a51a46a` | 写死 | 未保存的修改已经有 {changeTotal} 条，一次最多保存 {maxBatchChanges} 条，请先保存。 | 正文 | [PriceRulesTab.tsx:614](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L614) |
-| `PriceRulesTab.97f2eabc` | 写死 | {total} 个组合里 {priced} 个有价格 | 说明 | [PriceRulesTab.tsx:616](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L616) |
-| `PriceRulesTab.17114024` | 写死 | 请填 1 到 {maxPackageHours} 之间的整数 | 文字 | [PriceRulesTab.tsx:625](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L625) |
-| `PriceRulesTab.213d4602` | 写死 | 已经有 {hours} 小时的套餐了 | 文字 | [PriceRulesTab.tsx:625](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L625) |
-| `PriceRulesTab.d28a60ca` | 写死 | 请填 1 到 {maxPackageKm} 之间的整数 | 文字 | [PriceRulesTab.tsx:626](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L626) |
-| `PriceRulesTab.64a26a96` | 写死 | 点表格里的任何一行，这里会用一句话说明这一行的价格。 | 文字 | [PriceRulesTab.tsx:657](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L657) |
-| `PriceRulesTab.868afa68` | 写死 | 点线路价表里的任何一行，这里会用一句话说明这一行的价格。 | 文字 | [PriceRulesTab.tsx:657](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L657) |
-| `PriceRulesTab.bba82ad7` | 写死 | 取整单位是 {…}，报价时会取整成 {…}。 | 正文 | [PriceRulesTab.tsx:668](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L668) |
-| `PriceRulesTab.847e88bd` | 写死 | {label}——还没有价格。客人询价这个组合时报不出价。 | 文字 | [PriceRulesTab.tsx:672](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L672) |
-| `PriceRulesTab.683ad020` | 写死 | {label}——新加的一段，请填从哪天开始。上一段「{validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。 | 文字 | [PriceRulesTab.tsx:675](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L675) |
-| `PriceRulesTab.27faf9e0` | 写死 | 这条线路有了线路价，就不再用区域价，即使区域价更低。 | 正文 | [PriceRulesTab.tsx:679](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L679) |
-| `PriceRulesTab.4a3db00d` | 写死 | 只管在{…}上车、在{…}下车的单，反方向不算。 | 正文 | [PriceRulesTab.tsx:679](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L679) |
-| `PriceRulesTab.d8866526` | 写死 |  反方向（{…}）还没有线路价，用的是区域价。 | 正文 | [PriceRulesTab.tsx:695](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L695) |
-| `PriceRulesTab.523e6b11` | 写死 | 建返程 | 按钮 | [PriceRulesTab.tsx:699](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L699)、855 行 |
-| `PriceRulesTab.8df6484d` | 写死 | 和这个组合的另一条价格日期重叠： | 正文 | [PriceRulesTab.tsx:710](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L710) |
-| `PriceRulesTab.cd2f071e` | 写死 | 已把「{validFrom} 起」那一条的结束日期改成 {until} | 提示 | [PriceRulesTab.tsx:717](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L717) |
-| `PriceRulesTab.94828ab7` | 写死 | 把那一条的结束日期改成 {until} | 按钮 | [PriceRulesTab.tsx:719](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L719) |
-| `PriceRulesTab.5a8e946a` | 写死 | 到那一行 | 按钮 | [PriceRulesTab.tsx:723](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L723) |
-| `PriceRulesTab.24fa75e3` | 写死 | {hours} 小时 | 名称 | [PriceRulesTab.tsx:732](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L732)、1207 行 |
-| `PriceRulesTab.9d1acb23` | 写死 | 请选上车区域和下车区域 | 错误提示 | [PriceRulesTab.tsx:762](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L762) |
-| `PriceRulesTab.b007cba2` | 写死 | 和 {length} 条返程 | 提示 | [PriceRulesTab.tsx:776](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L776) |
-| `PriceRulesTab.b3ee56c2` | 写死 | 已添加 {length} 条线路价{…}，还没有保存 | 提示 | [PriceRulesTab.tsx:776](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L776) |
-| `PriceRulesTab.c34e9352` | 写死 | 已填 {length} 条线路价（{…}），还没有保存 | 提示 | [PriceRulesTab.tsx:785](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L785) |
-| `PriceRulesTab.8ce6617e` | 写死 | 整个商品 | 文字 | [PriceRulesTab.tsx:792](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L792) |
-| `PriceRulesTab.4286d40f` | 写死 | 超出含公里数后每公里 | 文字 | [PriceRulesTab.tsx:820](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L820) |
-| `PriceRulesTab.6ae2ea8c` | 写死 | 超出每公里 | 文字 | [PriceRulesTab.tsx:820](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L820) |
-| `PriceRulesTab.98929b57` | 写死 | {…}（{currency} / 公里） | 文字 | [PriceRulesTab.tsx:820](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L820) |
-| `PriceRulesTab.1281d4e0` | 写死 | 基础价 | 名称 | [PriceRulesTab.tsx:821](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L821) |
-| `PriceRulesTab.b7d08fc1` | 写死 | 基础价 / 起步价 | 名称 | [PriceRulesTab.tsx:821](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L821) |
-| `PriceRulesTab.5216ca45` | 写死 | ③ 价格规则 | 标题 | [PriceRulesTab.tsx:826](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L826) |
-| `PriceRulesTab.db70abb8` | 写死 | 保存并下一步 | 名称 | [PriceRulesTab.tsx:826](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L826) |
-| `PriceRulesTab.927a521c` | 写死 | 返程： | 正文 | [PriceRulesTab.tsx:841](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L841) |
-| `PriceRulesTab.4c02b628` | 写死 | 两个方向是两组独立的价格 | 标题 | [PriceRulesTab.tsx:843](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L843) |
-| `PriceRulesTab.f4427b8f` | 写死 | 返程：有，到「{…}」那一组 | 读屏说明 | [PriceRulesTab.tsx:843](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L843) |
-| `PriceRulesTab.44682fdb` | 写死 | 有 | 按钮 | [PriceRulesTab.tsx:848](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L848) |
-| `PriceRulesTab.27a6980b` | 写死 | 没有 | 正文 | [PriceRulesTab.tsx:850](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L850) |
-| `PriceRulesTab.aacc9d92` | 写死 | 给「{name}」建返程 | 读屏说明 | [PriceRulesTab.tsx:853](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L853) |
-| `PriceRulesTab.749276a4` | 写死 | 复制线路「{name}」 | 读屏说明 | [PriceRulesTab.tsx:858](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L858) |
-| `PriceRulesTab.ca085499` | 写死 | 复制 | 按钮 | [PriceRulesTab.tsx:860](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L860) |
-| `PriceRulesTab.dcdf5e75` | 写死 | {label}{ordinal} 的{…} | 读屏说明 | [PriceRulesTab.tsx:897](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L897) |
-| `PriceRulesTab.0e0576bd` | 写死 | 不设 | 输入框占位 | [PriceRulesTab.tsx:900](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L900) |
-| `PriceRulesTab.34c8dc6e` | 写死 | {label}{ordinal} 的生效日期{…} | 读屏说明 | [PriceRulesTab.tsx:930](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L930) |
-| `PriceRulesTab.48c64806` | 写死 | 从 | 读屏说明 | [PriceRulesTab.tsx:930](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L930) |
-| `PriceRulesTab.8936f164` | 写死 | 到 | 读屏说明 | [PriceRulesTab.tsx:930](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L930)、1430、1554 行 |
-| `PriceRulesTab.6678ef90` | 写死 | 年-月-日 | 输入框占位 | [PriceRulesTab.tsx:932](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L932) |
-| `PriceRulesTab.ae5e925e` | 写死 | 一直有效 | 输入框占位 | [PriceRulesTab.tsx:932](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L932) |
-| `PriceRulesTab.234c9c57` | 写死 | 已经不在这个商品里的线路或车型组的线路价（{length} 条） | 表头 | [PriceRulesTab.tsx:948](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L948) |
-| `PriceRulesTab.33c2caa5` | 写死 | 已经不在这个商品里的区域或车型组的价格（{length} 条） | 表头 | [PriceRulesTab.tsx:948](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L948) |
-| `PriceRulesTab.4699cf77` | 写死 | 这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。 | 正文 | [PriceRulesTab.tsx:949](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L949) |
-| `PriceRulesTab.74a6cdbd` | 写死 | 这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。 | 正文 | [PriceRulesTab.tsx:949](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L949) |
-| `PriceRulesTab.f6738fa3` | 写死 | 已停用 | 名称 | [PriceRulesTab.tsx:970](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L970)、1016 行 |
-| `PriceRulesTab.4eb4cd3c` | 写死 | {label}{ordinal} 的方向 | 读屏说明 | [PriceRulesTab.tsx:983](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L983) |
-| `PriceRulesTab.27cc719f` | 写死 | {…} 小时 | 正文 | [PriceRulesTab.tsx:993](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L993) |
-| `PriceRulesTab.29927ca2` | 写死 | 一口价 | 正文 | [PriceRulesTab.tsx:997](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L997)、1002 行 |
-| `PriceRulesTab.100a8230` | 写死 | {label}{ordinal} 的计价方式 | 读屏说明 | [PriceRulesTab.tsx:999](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L999) |
-| `PriceRulesTab.9a501092` | 写死 | 启用这条价格：{label}{ordinal} | 读屏说明 | [PriceRulesTab.tsx:1016](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1016) |
-| `PriceRulesTab.f8c892af` | 写死 | 启用 | 正文 | [PriceRulesTab.tsx:1016](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1016)、1431、1555 行 |
-| `PriceRulesTab.d88bc4d2` | 写死 | 撤销 | 按钮 | [PriceRulesTab.tsx:1025](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1025) |
-| `PriceRulesTab.7ea5a14f` | 写死 | {label}{…} 的更多操作 | 名称 | [PriceRulesTab.tsx:1030](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1030) |
-| `PriceRulesTab.a456447e` | 写死 | 已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。 | 提示 | [PriceRulesTab.tsx:1043](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1043) |
-| `PriceRulesTab.c992636b` | 写死 | 已在下面加了一行，从 {from} 开始 | 提示 | [PriceRulesTab.tsx:1043](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1043) |
-| `PriceRulesTab.a8a3d474` | 写死 | 再加一段日期 | 正文 | [PriceRulesTab.tsx:1047](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1047) |
-| `PriceRulesTab.b0ae222f` | 写死 | 复制这条线路… | 正文 | [PriceRulesTab.tsx:1051](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1051) |
-| `PriceRulesTab.8ced270a` | 写死 | 已删除这一行：{label} | 提示 | [PriceRulesTab.tsx:1064](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1064) |
-| `PriceRulesTab.9a170820` | 写死 | 删除这一行 | 正文 | [PriceRulesTab.tsx:1068](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1068) |
-| `PriceRulesTab.b024e4a4` | 写死 | 清空这一行 | 正文 | [PriceRulesTab.tsx:1072](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1072) |
-| `PriceRulesTab.5d02c0e7` | 写死 | 删除 | 正文 | [PriceRulesTab.tsx:1076](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1076) |
-| `PriceRulesTab.98fac92e` | 写死 | 撤销删除 | 正文 | [PriceRulesTab.tsx:1076](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1076) |
-| `PriceRulesTab.13211ccd` | 写死 | 重新读取价格 | 按钮 | [PriceRulesTab.tsx:1111](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1111) |
-| `PriceRulesTab.9cd6a2ed` | 写死 | 有 {size} 条价格别人也改过同一项。 | 正文 | [PriceRulesTab.tsx:1119](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1119) |
-| `PriceRulesTab.7c18fed5` | 写死 | 已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。 | 正文 | [PriceRulesTab.tsx:1120](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1120) |
-| `PriceRulesTab.bcd150fd` | 写死 | 有 {size} 条价格的生效日期重叠，保存前要改。 | 正文 | [PriceRulesTab.tsx:1125](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1125) |
-| `PriceRulesTab.784d25b2` | 写死 | 还有 {…} 组 | 正文 | [PriceRulesTab.tsx:1132](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1132) |
-| `PriceRulesTab.c1ba1f47` | 写死 | 按里程和时长计价的价格现在可以先设好。 | 正文 | [PriceRulesTab.tsx:1139](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1139) |
-| `PriceRulesTab.4432b64d` | 写死 | 按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。 | 正文 | [PriceRulesTab.tsx:1140](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1140) |
-| `PriceRulesTab.8ef5bc50` | 写死 | 迁移差异（迁移前后套餐价不一致的地方）没有读出来。 | 正文 | [PriceRulesTab.tsx:1148](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1148) |
-| `PriceRulesTab.dfded61a` | 写死 | 重试 | 按钮 | [PriceRulesTab.tsx:1151](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1151) |
-| `PriceRulesTab.bcb3d8f7` | 写死 | 本页的分块 | 读屏说明 | [PriceRulesTab.tsx:1155](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1155)、1181 行 |
-| `PriceRulesTab.d50139f9` | 写死 | {itineraryTitle}（{…} 个区域） | 正文 | [PriceRulesTab.tsx:1159](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1159) |
-| `PriceRulesTab.100c0968` | 写死 | {updownTitle}（{…} 个区域） | 正文 | [PriceRulesTab.tsx:1160](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1160) |
-| `PriceRulesTab.3cde523c` | 写死 | 基础定价 | 链接 | [PriceRulesTab.tsx:1187](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1187)、1199 行 |
-| `PriceRulesTab.659351b0` | 写死 | 区域加价（{surchargeAreaCount} 个区域） | 链接 | [PriceRulesTab.tsx:1193](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1193) |
-| `PriceRulesTab.11adf206` | 写死 | {packageTitle}（按车型组 × 套餐填一次，整个商品通用） | 标题 | [PriceRulesTab.tsx:1199](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1199) |
-| `PriceRulesTab.d19cb1b0` | 写死 | 套餐： | 正文 | [PriceRulesTab.tsx:1204](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1204) |
-| `PriceRulesTab.b0eaffd2` | 写死 | 删除 {hours} 小时套餐 | 读屏说明 | [PriceRulesTab.tsx:1209](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1209) |
-| `PriceRulesTab.e9d931d6` | 写死 | 新增套餐 | 按钮 | [PriceRulesTab.tsx:1219](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1219)、1231、1676 行 |
-| `PriceRulesTab.88fe3fde` | 写死 | 先加一个套餐 | 标题 | [PriceRulesTab.tsx:1226](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1226) |
-| `PriceRulesTab.8daeea8c` | 写死 | 包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。 | 正文 | [PriceRulesTab.tsx:1227](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1227) |
-| `PriceRulesTab.c16a2d5d` | 写死 | 包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。 | 正文 | [PriceRulesTab.tsx:1227](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1227) |
-| `PriceRulesTab.5042ac0f` | 写死 | 还没有设价格 | 标题 | [PriceRulesTab.tsx:1241](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1241) |
-| `PriceRulesTab.4e6b1e6d` | 写死 | {total} 个组合都有价格 | 正文 | [PriceRulesTab.tsx:1245](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1245) |
-| `PriceRulesTab.ed9261ef` | 写死 | {total} 个组合里 {priced} 个有价格， | 正文 | [PriceRulesTab.tsx:1249](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1249) |
-| `PriceRulesTab.168b66f4` | 写死 | {missing} 个没有价格 | 正文 | [PriceRulesTab.tsx:1252](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1252) |
-| `PriceRulesTab.2456402a` | 写死 | 收起覆盖表 | 按钮 | [PriceRulesTab.tsx:1258](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1258) |
-| `PriceRulesTab.5b95b0d3` | 写死 | 展开覆盖表 | 按钮 | [PriceRulesTab.tsx:1258](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1258) |
-| `PriceRulesTab.a3a3f7f1` | 写死 | 没有价格的组合，客人询价时报不出价。 | 正文 | [PriceRulesTab.tsx:1261](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1261) |
-| `PriceRulesTab.d2cd1826` | 写死 | 在下面的表格里填。每一行是一个组合，填上价格、点保存就行。 | 正文 | [PriceRulesTab.tsx:1261](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1261) |
-| `PriceRulesTab.da2df149` | 写死 | 供应商还没有给任何组合设价格。 | 正文 | [PriceRulesTab.tsx:1261](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1261) |
-| `PriceRulesTab.f2f49b0d` | 写死 | 看哪个 | 表单标签 | [PriceRulesTab.tsx:1266](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1266) |
-| `PriceRulesTab.3509cc13` | 写死 | 看： | 正文 | [PriceRulesTab.tsx:1267](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1267) |
-| `PriceRulesTab.914193c5` | 写死 | （缺 {…}） | 正文 | [PriceRulesTab.tsx:1271](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1271) |
-| `PriceRulesTab.c59b0640` | 写死 | 覆盖表 | 读屏说明 | [PriceRulesTab.tsx:1276](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1276) |
-| `PriceRulesTab.b3a4b7f0` | 写死 | 各区域、各车型组的价格（{currency}） | 正文 | [PriceRulesTab.tsx:1278](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1278) |
-| `PriceRulesTab.6d58ec6f` | 写死 | 没有价格 | 名称 | [PriceRulesTab.tsx:1299](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1299)、1307 行 |
-| `PriceRulesTab.bd2e493d` | 写死 | {text}，{text}{…}：{…}。到价格表里看这一行 | 名称 | [PriceRulesTab.tsx:1299](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1299) |
-| `PriceRulesTab.bd1bc848` | 写死 | 通用价 | 正文 | [PriceRulesTab.tsx:1311](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1311) |
-| `PriceRulesTab.38032d00` | 写死 | {from} 起 | 正文 | [PriceRulesTab.tsx:1312](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1312) |
-| `PriceRulesTab.3051f870` | 写死 | 未保存 | 正文 | [PriceRulesTab.tsx:1313](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1313) |
-| `PriceRulesTab.a74ed95c` | 写死 | 区域 | 正文 | [PriceRulesTab.tsx:1330](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1330)、1419 行 |
-| `PriceRulesTab.f05829ff` | 写死 | 全部 | 选项 | [PriceRulesTab.tsx:1332](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1332)、1344、1515 行 |
-| `PriceRulesTab.d8da1389` | 写死 | 车型组 | 正文 | [PriceRulesTab.tsx:1342](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1342)、1420、1513、1546 行 |
-| `PriceRulesTab.d60b3e22` | 写死 | 只看没有价格的 | 正文 | [PriceRulesTab.tsx:1354](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1354) |
-| `PriceRulesTab.8b84ddd7` | 写死 | 显示已过期的{…} | 正文 | [PriceRulesTab.tsx:1358](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1358) |
-| `PriceRulesTab.a40c232d` | 写死 | （{hiddenExpired} 条） | 正文 | [PriceRulesTab.tsx:1358](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1358) |
-| `PriceRulesTab.4b078964` | 写死 | 正在准备文件… | 文字 | [PriceRulesTab.tsx:1366](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1366) |
-| `PriceRulesTab.fd8e06d2` | 写死 | 导入 / 导出 | 正文 | [PriceRulesTab.tsx:1370](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1370) |
-| `PriceRulesTab.9aa67748` | 写死 | 下载空白模版 | 正文 | [PriceRulesTab.tsx:1377](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1377) |
-| `PriceRulesTab.09caf6b0` | 写死 | 导出现有的价格（还没有价格） | 正文 | [PriceRulesTab.tsx:1381](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1381) |
-| `PriceRulesTab.dfe57f8d` | 写死 | 导出现有的价格（{length} 条） | 正文 | [PriceRulesTab.tsx:1381](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1381) |
-| `PriceRulesTab.b0ed5922` | 写死 | 不含你没保存的修改 | 正文 | [PriceRulesTab.tsx:1382](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1382) |
-| `PriceRulesTab.f88b14fd` | 写死 | 导入价格… | 正文 | [PriceRulesTab.tsx:1389](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1389) |
-| `PriceRulesTab.95086b33` | 写死 | 「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。 | 正文 | [PriceRulesTab.tsx:1398](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1398) |
-| `PriceRulesTab.b1ce542a` | 写死 | 没有符合条件的价格 | 标题 | [PriceRulesTab.tsx:1402](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1402) |
-| `PriceRulesTab.06d203a0` | 写死 | 换个条件试试。 | 正文 | [PriceRulesTab.tsx:1403](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1403) |
-| `PriceRulesTab.5007cc14` | 写死 | 清空筛选 | 按钮 | [PriceRulesTab.tsx:1412](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1412)、1539 行 |
-| `PriceRulesTab.d7298ecf` | 写死 | 套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填 | 正文 | [PriceRulesTab.tsx:1416](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1416) |
-| `PriceRulesTab.f3e6c541` | 写死 | 价格表：每一行是一条价格，没有价格的组合空着等填 | 正文 | [PriceRulesTab.tsx:1416](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1416) |
-| `PriceRulesTab.7adf40d6` | 写死 | 方向 | 表头 | [PriceRulesTab.tsx:1421](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1421) |
-| `PriceRulesTab.d805905d` | 写死 | 套餐 | 表头 | [PriceRulesTab.tsx:1422](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1422) |
-| `PriceRulesTab.233dde13` | 写死 | 计价方式 | 表头 | [PriceRulesTab.tsx:1423](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1423)、1547 行 |
-| `PriceRulesTab.4524cf08` | 写死 | 生效日期 从 | 表头 | [PriceRulesTab.tsx:1429](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1429)、1553 行 |
-| `PriceRulesTab.a8e514f4` | 写死 | 现在怎么样 | 表头 | [PriceRulesTab.tsx:1432](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1432)、1556 行 |
-| `PriceRulesTab.c6a837c5` | 写死 | 操作 | 正文 | [PriceRulesTab.tsx:1435](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1435)、1559 行 |
-| `PriceRulesTab.c25cf868` | 写死 | 这一行的意思： | 正文 | [PriceRulesTab.tsx:1447](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1447)、1569 行 |
-| `PriceRulesTab.38fe3740` | 写死 | 线路价 | 标题 | [PriceRulesTab.tsx:1457](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1457) |
-| `PriceRulesTab.e02737e4` | 写死 | 这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。 | 正文 | [PriceRulesTab.tsx:1466](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1466) |
-| `PriceRulesTab.b0221207` | 写死 | 去第 ① 步选 | 链接 | [PriceRulesTab.tsx:1469](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1469) |
-| `PriceRulesTab.31eb029c` | 写死 | 服务线路 | 正文 | [PriceRulesTab.tsx:1474](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1474) |
-| `PriceRulesTab.a64f8e21` | 写死 | 确认添加 | 按钮 | [PriceRulesTab.tsx:1489](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1489) |
-| `PriceRulesTab.3680999a` | 写死 | 新增自定义区域 | 链接 | [PriceRulesTab.tsx:1500](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1500) |
-| `PriceRulesTab.a406b22b` | 写死 | 新区域要先在第 ① 步加进这个商品。 | 正文 | [PriceRulesTab.tsx:1504](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1504) |
-| `PriceRulesTab.1718eb53` | 写死 | 还没有线路价，每条线路都用上面的区域价。 | 正文 | [PriceRulesTab.tsx:1508](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1508) |
-| `PriceRulesTab.1c931c9d` | 写死 | 还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。 | 正文 | [PriceRulesTab.tsx:1508](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1508) |
-| `PriceRulesTab.3a3c945c` | 写死 | 线路价的车型组 | 读屏说明 | [PriceRulesTab.tsx:1514](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1514) |
-| `PriceRulesTab.5aed0ef7` | 写死 | （{routeExpiredCount} 条） | 正文 | [PriceRulesTab.tsx:1525](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1525) |
-| `PriceRulesTab.8cb3871d` | 写死 | 显示已过期的线路价{…} | 正文 | [PriceRulesTab.tsx:1525](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1525) |
-| `PriceRulesTab.c5b440aa` | 写死 | 没有符合条件的线路价 | 标题 | [PriceRulesTab.tsx:1531](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1531) |
-| `PriceRulesTab.1fb599ea` | 写死 | 线路价：按线路分组，每一行是一条线路价（只管这一个方向） | 正文 | [PriceRulesTab.tsx:1543](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1543) |
-| `PriceRulesTab.1af02f66` | 写死 | 价格（{currency}） | 表头 | [PriceRulesTab.tsx:1550](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1550) |
-| `PriceRulesTab.40b325aa` | 写死 | 经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，{emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。 | 说明 | [PriceRulesTab.tsx:1582](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1582) |
-| `PriceRulesTab.41e4e566` | 写死 | 上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。{emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。 | 说明 | [PriceRulesTab.tsx:1601](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1601) |
-| `PriceRulesTab.a813f19d` | 写死 | 取消 | 按钮 | [PriceRulesTab.tsx:1682](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1682)、1718 行 |
-| `PriceRulesTab.fdd2b35a` | 写死 | 新增 | 按钮 | [PriceRulesTab.tsx:1685](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1685) |
-| `PriceRulesTab.5fd30a61` | 写死 | 套餐时长（小时） | 表单标签 | [PriceRulesTab.tsx:1696](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1696) |
-| `PriceRulesTab.831a3e71` | 写死 | 套餐公里（公里） | 表单标签 | [PriceRulesTab.tsx:1696](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1696) |
-| `PriceRulesTab.725f10d6` | 写死 | 先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。 | 正文 | [PriceRulesTab.tsx:1703](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1703) |
-| `PriceRulesTab.dabd73c8` | 写死 | 删除 {…} 小时套餐？ | 标题 | [PriceRulesTab.tsx:1712](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1712) |
-| `PriceRulesTab.c7480c25` | 写死 | 标成将删除 | 按钮 | [PriceRulesTab.tsx:1721](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1721) |
-| `PriceRulesTab.01d092b5` | 写死 | 这个套餐下的 {length} 条价格会标成「将删除」，点保存后才真的删除。 | 正文 | [PriceRulesTab.tsx:1725](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1725) |
+| `PriceRulesTab.88095fcc` | 写死 | 分钟 | 文字 | [PriceRulesTab.tsx:94](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L94) |
+| `PriceRulesTab.f192cd57` | 写死 | 公里 | 文字 | [PriceRulesTab.tsx:94](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L94) |
+| `PriceRulesTab.15689e20` | 写死 |  / 公里 | 文字 | [PriceRulesTab.tsx:95](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L95) |
+| `PriceRulesTab.32e71665` | 写死 |  / 小时 | 文字 | [PriceRulesTab.tsx:95](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L95) |
+| `PriceRulesTab.a2deebe1` | 写死 |  / 分钟 | 文字 | [PriceRulesTab.tsx:95](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L95) |
+| `PriceRulesTab.f97ea334` | 写死 | 已移除的区域 | 文字 | [PriceRulesTab.tsx:247](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L247) |
+| `PriceRulesTab.abd081b4` | 写死 | 已移除的车型组 | 文字 | [PriceRulesTab.tsx:248](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L248) |
+| `PriceRulesTab.da192fa2` | 写死 | {packageHours} 小时 | 文字 | [PriceRulesTab.tsx:252](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L252) |
+| `PriceRulesTab.70b2dacb` | 写死 | （第 {…} 段，共 {length} 段） | 文字 | [PriceRulesTab.tsx:264](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L264) |
+| `PriceRulesTab.a021ed40` | 写死 | {from} 起{…} | 文字 | [PriceRulesTab.tsx:270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L270) |
+| `PriceRulesTab.fade3acd` | 写死 | ，到 {to} | 文字 | [PriceRulesTab.tsx:270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L270) |
+| `PriceRulesTab.fd763190` | 写死 | 未填开始日期 | 文字 | [PriceRulesTab.tsx:270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L270) |
+| `PriceRulesTab.b601a842` | 写死 | （第 {…} 段，共 {length} 段，{dates}） | 文字 | [PriceRulesTab.tsx:271](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L271) |
+| `PriceRulesTab.10962a1a` | 写死 | 别人也改过这一条，请核对 | 文字 | [PriceRulesTab.tsx:290](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L290) |
+| `PriceRulesTab.2da4130d` | 写死 | 和 {…} 条价格的日期重叠 | 文字 | [PriceRulesTab.tsx:291](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L291) |
+| `PriceRulesTab.3545441a` | 写死 | {validFrom} 至 {validTo} | 文字 | [PriceRulesTab.tsx:322](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L322)、719 行 |
+| `PriceRulesTab.87ef5e54` | 写死 | {validFrom} 起一直有效 | 文字 | [PriceRulesTab.tsx:322](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L322)、719 行 |
+| `PriceRulesTab.21472b34` | 写死 | （已删除的区域） | 文字 | [PriceRulesTab.tsx:330](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L330) |
+| `PriceRulesTab.ec06f3aa` | 写死 | （区域） | 文字 | [PriceRulesTab.tsx:330](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L330) |
+| `PriceRulesTab.f25ab924` | 写死 | 区域加价 · {…} · {…} · {packageHours} 小时 | 文字 | [PriceRulesTab.tsx:332](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L332) |
+| `PriceRulesTab.9b5c2e3a` | 写死 | 生效日期重叠——{…} | 文字 | [PriceRulesTab.tsx:346](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L346)、370 行 |
+| `PriceRulesTab.b15db510` | 写死 |  · {packageHours} 小时 | 文字 | [PriceRulesTab.tsx:354](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L354) |
+| `PriceRulesTab.272a9c86` | 写死 | 生效日期重叠——{text} | 文字 | [PriceRulesTab.tsx:400](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L400) |
+| `PriceRulesTab.5208d51e` | 写死 | 一次最多保存 {maxBatchChanges} 条。请先取消一部分修改，或分两次保存。 | 文字 | [PriceRulesTab.tsx:402](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L402) |
+| `PriceRulesTab.12963d9e` | 写死 | 这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。 | 文字 | [PriceRulesTab.tsx:404](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L404)、543 行 |
+| `PriceRulesTab.4d207932` | 写死 | 「{name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。 | 文字 | [PriceRulesTab.tsx:477](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L477) |
+| `PriceRulesTab.0c15dbc8` | 写死 | 「{name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。 | 文字 | [PriceRulesTab.tsx:478](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L478) |
+| `PriceRulesTab.d39da4a6` | 写死 | 「{name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。 | 文字 | [PriceRulesTab.tsx:479](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L479) |
+| `PriceRulesTab.0281da96` | 写死 | 「{name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。 | 文字 | [PriceRulesTab.tsx:480](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L480) |
+| `PriceRulesTab.4faa6cc8` | 写死 | 有 {count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:486](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L486) |
+| `PriceRulesTab.5bf4e667` | 写死 | 一个商品最多 {maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。 | 文字 | [PriceRulesTab.tsx:486](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L486) |
+| `PriceRulesTab.eeeafd11` | 写死 | 没有保存。 | 文字 | [PriceRulesTab.tsx:486](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L486)、538、543、553、559、598 行 |
+| `PriceRulesTab.48865b5d` | 写死 | 「{…}」已经不在这个商品里，这条价格保存不了。 | 文字 | [PriceRulesTab.tsx:523](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L523) |
+| `PriceRulesTab.7260efc9` | 写死 | 有 {…} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:538](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L538) |
+| `PriceRulesTab.6228aa66` | 写死 | 有区域重叠，所以这一批都没有保存。 | 文字 | [PriceRulesTab.tsx:553](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L553) |
+| `PriceRulesTab.c45935a6` | 写死 | 迁移前的旧数据是只读的，请点「重新读取价格」后再保存。 | 文字 | [PriceRulesTab.tsx:559](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L559) |
+| `PriceRulesTab.1a46299e` | 写死 | {valid\_from} 起一直有效 | 文字 | [PriceRulesTab.tsx:576](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L576) |
+| `PriceRulesTab.d78bfeb1` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [PriceRulesTab.tsx:576](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L576) |
+| `PriceRulesTab.46d6261b` | 写死 | （别人刚加的） | 文字 | [PriceRulesTab.tsx:593](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L593) |
+| `PriceRulesTab.54bcaf76` | 写死 | 有 {…} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。{…} | 文字 | [PriceRulesTab.tsx:598](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L598) |
+| `PriceRulesTab.7d967cef` | 写死 | 请点「重新读取价格」后再检查。 | 文字 | [PriceRulesTab.tsx:598](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L598) |
+| `PriceRulesTab.98246f5e` | 写死 | 已删除 {deleted} 条价格 | 文字 | [PriceRulesTab.tsx:618](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L618) |
+| `PriceRulesTab.a70024c1` | 写死 | 已保存 {…} 条价格 | 文字 | [PriceRulesTab.tsx:618](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L618) |
+| `PriceRulesTab.0064349d` | 写死 | 有 {changeTotal} 条未保存的修改 | 文字 | [PriceRulesTab.tsx:622](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L622) |
+| `PriceRulesTab.7a51a46a` | 写死 | 未保存的修改已经有 {changeTotal} 条，一次最多保存 {maxBatchChanges} 条，请先保存。 | 文字 | [PriceRulesTab.tsx:622](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L622) |
+| `PriceRulesTab.97f2eabc` | 写死 | {total} 个组合里 {priced} 个有价格 | 文字 | [PriceRulesTab.tsx:624](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L624) |
+| `PriceRulesTab.17114024` | 写死 | 请填 1 到 {maxPackageHours} 之间的整数 | 文字 | [PriceRulesTab.tsx:633](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L633) |
+| `PriceRulesTab.213d4602` | 写死 | 已经有 {hours} 小时的套餐了 | 文字 | [PriceRulesTab.tsx:633](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L633) |
+| `PriceRulesTab.d28a60ca` | 写死 | 请填 1 到 {maxPackageKm} 之间的整数 | 文字 | [PriceRulesTab.tsx:634](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L634) |
+| `PriceRulesTab.64a26a96` | 写死 | 点表格里的任何一行，这里会用一句话说明这一行的价格。 | 文字 | [PriceRulesTab.tsx:665](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L665) |
+| `PriceRulesTab.868afa68` | 写死 | 点线路价表里的任何一行，这里会用一句话说明这一行的价格。 | 文字 | [PriceRulesTab.tsx:665](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L665) |
+| `PriceRulesTab.bba82ad7` | 写死 | 取整单位是 {…}，报价时会取整成 {…}。 | 文字 | [PriceRulesTab.tsx:676](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L676) |
+| `PriceRulesTab.847e88bd` | 写死 | {label}——还没有价格。客人询价这个组合时报不出价。 | 文字 | [PriceRulesTab.tsx:680](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L680) |
+| `PriceRulesTab.683ad020` | 写死 | {label}——新加的一段，请填从哪天开始。上一段「{validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。 | 文字 | [PriceRulesTab.tsx:683](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L683) |
+| `PriceRulesTab.27faf9e0` | 写死 | 这条线路有了线路价，就不再用区域价，即使区域价更低。 | 文字 | [PriceRulesTab.tsx:687](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L687) |
+| `PriceRulesTab.4a3db00d` | 写死 | 只管在{…}上车、在{…}下车的单，反方向不算。 | 文字 | [PriceRulesTab.tsx:687](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L687) |
+| `PriceRulesTab.d8866526` | 写死 |  反方向（{…}）还没有线路价，用的是区域价。 | 文字 | [PriceRulesTab.tsx:703](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L703) |
+| `PriceRulesTab.523e6b11` | 写死 | 建返程 | 文字 | [PriceRulesTab.tsx:706](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L706)、863 行 |
+| `PriceRulesTab.3c06aa12` | 写死 |  和这个组合的另一条价格日期重叠： | 文字 | [PriceRulesTab.tsx:718](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L718) |
+| `PriceRulesTab.cd2f071e` | 写死 | 已把「{validFrom} 起」那一条的结束日期改成 {until} | 文字 | [PriceRulesTab.tsx:725](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L725) |
+| `PriceRulesTab.94828ab7` | 写死 | 把那一条的结束日期改成 {until} | 文字 | [PriceRulesTab.tsx:727](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L727) |
+| `PriceRulesTab.5a8e946a` | 写死 | 到那一行 | 文字 | [PriceRulesTab.tsx:730](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L730) |
+| `PriceRulesTab.24fa75e3` | 写死 | {hours} 小时 | 文字 | [PriceRulesTab.tsx:740](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L740)、1216 行 |
+| `PriceRulesTab.9d1acb23` | 写死 | 请选上车区域和下车区域 | 文字 | [PriceRulesTab.tsx:770](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L770) |
+| `PriceRulesTab.b007cba2` | 写死 | 和 {length} 条返程 | 文字 | [PriceRulesTab.tsx:784](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L784) |
+| `PriceRulesTab.b3ee56c2` | 写死 | 已添加 {length} 条线路价{…}，还没有保存 | 文字 | [PriceRulesTab.tsx:784](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L784) |
+| `PriceRulesTab.c34e9352` | 写死 | 已填 {length} 条线路价（{…}），还没有保存 | 文字 | [PriceRulesTab.tsx:793](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L793) |
+| `PriceRulesTab.8ce6617e` | 写死 | 整个商品 | 文字 | [PriceRulesTab.tsx:800](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L800) |
+| `PriceRulesTab.4286d40f` | 写死 | 超出含公里数后每公里 | 文字 | [PriceRulesTab.tsx:828](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L828) |
+| `PriceRulesTab.6ae2ea8c` | 写死 | 超出每公里 | 文字 | [PriceRulesTab.tsx:828](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L828) |
+| `PriceRulesTab.98929b57` | 写死 | {…}（{currency} / 公里） | 文字 | [PriceRulesTab.tsx:828](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L828) |
+| `PriceRulesTab.1281d4e0` | 写死 | 基础价 | 文字 | [PriceRulesTab.tsx:829](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L829) |
+| `PriceRulesTab.b7d08fc1` | 写死 | 基础价 / 起步价 | 文字 | [PriceRulesTab.tsx:829](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L829) |
+| `PriceRulesTab.5216ca45` | 写死 | ③ 价格规则 | 文字 | [PriceRulesTab.tsx:835](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L835) |
+| `PriceRulesTab.db70abb8` | 写死 | 保存并下一步 | 文字 | [PriceRulesTab.tsx:835](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L835) |
+| `PriceRulesTab.927a521c` | 写死 | 返程： | 文字 | [PriceRulesTab.tsx:850](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L850) |
+| `PriceRulesTab.4c02b628` | 写死 | 两个方向是两组独立的价格 | 文字 | [PriceRulesTab.tsx:852](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L852) |
+| `PriceRulesTab.f4427b8f` | 写死 | 返程：有，到「{…}」那一组 | 文字 | [PriceRulesTab.tsx:852](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L852) |
+| `PriceRulesTab.44682fdb` | 写死 | 有 | 文字 | [PriceRulesTab.tsx:856](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L856) |
+| `PriceRulesTab.27a6980b` | 写死 | 没有 | 文字 | [PriceRulesTab.tsx:859](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L859) |
+| `PriceRulesTab.aacc9d92` | 写死 | 给「{name}」建返程 | 文字 | [PriceRulesTab.tsx:862](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L862) |
+| `PriceRulesTab.749276a4` | 写死 | 复制线路「{name}」 | 文字 | [PriceRulesTab.tsx:867](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L867) |
+| `PriceRulesTab.ca085499` | 写死 | 复制 | 文字 | [PriceRulesTab.tsx:868](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L868) |
+| `PriceRulesTab.dcdf5e75` | 写死 | {label}{ordinal} 的{…} | 文字 | [PriceRulesTab.tsx:906](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L906) |
+| `PriceRulesTab.0e0576bd` | 写死 | 不设 | 文字 | [PriceRulesTab.tsx:909](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L909) |
+| `PriceRulesTab.34c8dc6e` | 写死 | {label}{ordinal} 的生效日期{…} | 文字 | [PriceRulesTab.tsx:939](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L939) |
+| `PriceRulesTab.48c64806` | 写死 | 从 | 文字 | [PriceRulesTab.tsx:939](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L939) |
+| `PriceRulesTab.8936f164` | 写死 | 到 | 文字 | [PriceRulesTab.tsx:939](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L939)、1439、1563 行 |
+| `PriceRulesTab.6678ef90` | 写死 | 年-月-日 | 文字 | [PriceRulesTab.tsx:941](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L941) |
+| `PriceRulesTab.ae5e925e` | 写死 | 一直有效 | 文字 | [PriceRulesTab.tsx:941](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L941) |
+| `PriceRulesTab.234c9c57` | 写死 | 已经不在这个商品里的线路或车型组的线路价（{length} 条） | 文字 | [PriceRulesTab.tsx:957](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L957) |
+| `PriceRulesTab.33c2caa5` | 写死 | 已经不在这个商品里的区域或车型组的价格（{length} 条） | 文字 | [PriceRulesTab.tsx:957](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L957) |
+| `PriceRulesTab.4699cf77` | 写死 | 这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。 | 文字 | [PriceRulesTab.tsx:958](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L958) |
+| `PriceRulesTab.74a6cdbd` | 写死 | 这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。 | 文字 | [PriceRulesTab.tsx:958](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L958) |
+| `PriceRulesTab.f6738fa3` | 写死 | 已停用 | 文字 | [PriceRulesTab.tsx:979](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L979)、1025 行 |
+| `PriceRulesTab.4eb4cd3c` | 写死 | {label}{ordinal} 的方向 | 文字 | [PriceRulesTab.tsx:992](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L992) |
+| `PriceRulesTab.27cc719f` | 写死 | {…} 小时 | 文字 | [PriceRulesTab.tsx:1002](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1002) |
+| `PriceRulesTab.29927ca2` | 写死 | 一口价 | 文字 | [PriceRulesTab.tsx:1006](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1006)、1011 行 |
+| `PriceRulesTab.100a8230` | 写死 | {label}{ordinal} 的计价方式 | 文字 | [PriceRulesTab.tsx:1008](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1008) |
+| `PriceRulesTab.9a501092` | 写死 | 启用这条价格：{label}{ordinal} | 文字 | [PriceRulesTab.tsx:1025](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1025) |
+| `PriceRulesTab.f8c892af` | 写死 | 启用 | 文字 | [PriceRulesTab.tsx:1025](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1025)、1440、1564 行 |
+| `PriceRulesTab.d88bc4d2` | 写死 | 撤销 | 文字 | [PriceRulesTab.tsx:1033](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1033) |
+| `PriceRulesTab.7ea5a14f` | 写死 | {label}{…} 的更多操作 | 文字 | [PriceRulesTab.tsx:1039](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1039) |
+| `PriceRulesTab.a456447e` | 写死 | 已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。 | 文字 | [PriceRulesTab.tsx:1052](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1052) |
+| `PriceRulesTab.c992636b` | 写死 | 已在下面加了一行，从 {from} 开始 | 文字 | [PriceRulesTab.tsx:1052](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1052) |
+| `PriceRulesTab.a8a3d474` | 写死 | 再加一段日期 | 文字 | [PriceRulesTab.tsx:1056](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1056) |
+| `PriceRulesTab.b0ae222f` | 写死 | 复制这条线路… | 文字 | [PriceRulesTab.tsx:1060](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1060) |
+| `PriceRulesTab.8ced270a` | 写死 | 已删除这一行：{label} | 文字 | [PriceRulesTab.tsx:1073](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1073) |
+| `PriceRulesTab.9a170820` | 写死 | 删除这一行 | 文字 | [PriceRulesTab.tsx:1077](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1077) |
+| `PriceRulesTab.b024e4a4` | 写死 | 清空这一行 | 文字 | [PriceRulesTab.tsx:1081](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1081) |
+| `PriceRulesTab.5d02c0e7` | 写死 | 删除 | 文字 | [PriceRulesTab.tsx:1085](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1085) |
+| `PriceRulesTab.98fac92e` | 写死 | 撤销删除 | 文字 | [PriceRulesTab.tsx:1085](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1085) |
+| `PriceRulesTab.13211ccd` | 写死 | 重新读取价格 | 文字 | [PriceRulesTab.tsx:1119](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1119) |
+| `PriceRulesTab.9cd6a2ed` | 写死 | 有 {size} 条价格别人也改过同一项。 | 文字 | [PriceRulesTab.tsx:1128](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1128) |
+| `PriceRulesTab.7c18fed5` | 写死 | 已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。 | 文字 | [PriceRulesTab.tsx:1129](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1129) |
+| `PriceRulesTab.bcd150fd` | 写死 | 有 {size} 条价格的生效日期重叠，保存前要改。 | 文字 | [PriceRulesTab.tsx:1134](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1134) |
+| `PriceRulesTab.784d25b2` | 写死 | 还有 {…} 组 | 文字 | [PriceRulesTab.tsx:1141](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1141) |
+| `PriceRulesTab.c1ba1f47` | 写死 | 按里程和时长计价的价格现在可以先设好。 | 文字 | [PriceRulesTab.tsx:1148](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1148) |
+| `PriceRulesTab.4432b64d` | 写死 | 按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。 | 文字 | [PriceRulesTab.tsx:1149](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1149) |
+| `PriceRulesTab.8ef5bc50` | 写死 | 迁移差异（迁移前后套餐价不一致的地方）没有读出来。 | 文字 | [PriceRulesTab.tsx:1157](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1157) |
+| `PriceRulesTab.dfded61a` | 写死 | 重试 | 文字 | [PriceRulesTab.tsx:1159](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1159) |
+| `PriceRulesTab.bcb3d8f7` | 写死 | 本页的分块 | 文字 | [PriceRulesTab.tsx:1164](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1164)、1190 行 |
+| `PriceRulesTab.d50139f9` | 写死 | {itineraryTitle}（{…} 个区域） | 文字 | [PriceRulesTab.tsx:1168](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1168) |
+| `PriceRulesTab.100c0968` | 写死 | {updownTitle}（{…} 个区域） | 文字 | [PriceRulesTab.tsx:1169](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1169) |
+| `PriceRulesTab.3cde523c` | 写死 | 基础定价 | 文字 | [PriceRulesTab.tsx:1195](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1195)、1208 行 |
+| `PriceRulesTab.659351b0` | 写死 | 区域加价（{surchargeAreaCount} 个区域） | 文字 | [PriceRulesTab.tsx:1202](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1202) |
+| `PriceRulesTab.11adf206` | 写死 | {packageTitle}（按车型组 × 套餐填一次，整个商品通用） | 文字 | [PriceRulesTab.tsx:1208](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1208) |
+| `PriceRulesTab.d19cb1b0` | 写死 | 套餐： | 文字 | [PriceRulesTab.tsx:1213](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1213) |
+| `PriceRulesTab.b0eaffd2` | 写死 | 删除 {hours} 小时套餐 | 文字 | [PriceRulesTab.tsx:1218](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1218) |
+| `PriceRulesTab.e9d931d6` | 写死 | 新增套餐 | 文字 | [PriceRulesTab.tsx:1227](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1227)、1239、1685 行 |
+| `PriceRulesTab.88fe3fde` | 写死 | 先加一个套餐 | 文字 | [PriceRulesTab.tsx:1235](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1235) |
+| `PriceRulesTab.8daeea8c` | 写死 | 包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。 | 文字 | [PriceRulesTab.tsx:1236](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1236) |
+| `PriceRulesTab.c16a2d5d` | 写死 | 包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。 | 文字 | [PriceRulesTab.tsx:1236](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1236) |
+| `PriceRulesTab.5042ac0f` | 写死 | 还没有设价格 | 文字 | [PriceRulesTab.tsx:1250](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1250) |
+| `PriceRulesTab.4e6b1e6d` | 写死 | {total} 个组合都有价格 | 文字 | [PriceRulesTab.tsx:1254](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1254) |
+| `PriceRulesTab.ed9261ef` | 写死 | {total} 个组合里 {priced} 个有价格， | 文字 | [PriceRulesTab.tsx:1258](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1258) |
+| `PriceRulesTab.168b66f4` | 写死 | {missing} 个没有价格 | 文字 | [PriceRulesTab.tsx:1261](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1261) |
+| `PriceRulesTab.2456402a` | 写死 | 收起覆盖表 | 文字 | [PriceRulesTab.tsx:1267](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1267) |
+| `PriceRulesTab.5b95b0d3` | 写死 | 展开覆盖表 | 文字 | [PriceRulesTab.tsx:1267](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1267) |
+| `PriceRulesTab.a3a3f7f1` | 写死 | 没有价格的组合，客人询价时报不出价。 | 文字 | [PriceRulesTab.tsx:1270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1270) |
+| `PriceRulesTab.d2cd1826` | 写死 | 在下面的表格里填。每一行是一个组合，填上价格、点保存就行。 | 文字 | [PriceRulesTab.tsx:1270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1270) |
+| `PriceRulesTab.da2df149` | 写死 | 供应商还没有给任何组合设价格。 | 文字 | [PriceRulesTab.tsx:1270](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1270) |
+| `PriceRulesTab.f2f49b0d` | 写死 | 看哪个 | 文字 | [PriceRulesTab.tsx:1275](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1275) |
+| `PriceRulesTab.3509cc13` | 写死 | 看： | 文字 | [PriceRulesTab.tsx:1276](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1276) |
+| `PriceRulesTab.914193c5` | 写死 | （缺 {…}） | 文字 | [PriceRulesTab.tsx:1280](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1280) |
+| `PriceRulesTab.c59b0640` | 写死 | 覆盖表 | 文字 | [PriceRulesTab.tsx:1285](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1285) |
+| `PriceRulesTab.b3a4b7f0` | 写死 | 各区域、各车型组的价格（{currency}） | 文字 | [PriceRulesTab.tsx:1287](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1287) |
+| `PriceRulesTab.6d58ec6f` | 写死 | 没有价格 | 文字 | [PriceRulesTab.tsx:1308](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1308)、1315 行 |
+| `PriceRulesTab.bd2e493d` | 写死 | {text}，{text}{…}：{…}。到价格表里看这一行 | 文字 | [PriceRulesTab.tsx:1308](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1308) |
+| `PriceRulesTab.bd1bc848` | 写死 | 通用价 | 文字 | [PriceRulesTab.tsx:1320](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1320) |
+| `PriceRulesTab.38032d00` | 写死 | {from} 起 | 文字 | [PriceRulesTab.tsx:1321](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1321) |
+| `PriceRulesTab.3051f870` | 写死 | 未保存 | 文字 | [PriceRulesTab.tsx:1322](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1322) |
+| `PriceRulesTab.a74ed95c` | 写死 | 区域 | 文字 | [PriceRulesTab.tsx:1339](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1339)、1428 行 |
+| `PriceRulesTab.f05829ff` | 写死 | 全部 | 文字 | [PriceRulesTab.tsx:1341](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1341)、1353、1524 行 |
+| `PriceRulesTab.d8da1389` | 写死 | 车型组 | 文字 | [PriceRulesTab.tsx:1351](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1351)、1429、1522、1555 行 |
+| `PriceRulesTab.d60b3e22` | 写死 | 只看没有价格的 | 文字 | [PriceRulesTab.tsx:1363](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1363) |
+| `PriceRulesTab.8b84ddd7` | 写死 | 显示已过期的{…} | 文字 | [PriceRulesTab.tsx:1367](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1367) |
+| `PriceRulesTab.a40c232d` | 写死 | （{hiddenExpired} 条） | 文字 | [PriceRulesTab.tsx:1367](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1367) |
+| `PriceRulesTab.4b078964` | 写死 | 正在准备文件… | 文字 | [PriceRulesTab.tsx:1375](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1375) |
+| `PriceRulesTab.fd8e06d2` | 写死 | 导入 / 导出 | 文字 | [PriceRulesTab.tsx:1378](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1378) |
+| `PriceRulesTab.9aa67748` | 写死 | 下载空白模版 | 文字 | [PriceRulesTab.tsx:1386](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1386) |
+| `PriceRulesTab.09caf6b0` | 写死 | 导出现有的价格（还没有价格） | 文字 | [PriceRulesTab.tsx:1390](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1390) |
+| `PriceRulesTab.dfe57f8d` | 写死 | 导出现有的价格（{length} 条） | 文字 | [PriceRulesTab.tsx:1390](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1390) |
+| `PriceRulesTab.b0ed5922` | 写死 | 不含你没保存的修改 | 文字 | [PriceRulesTab.tsx:1391](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1391) |
+| `PriceRulesTab.f88b14fd` | 写死 | 导入价格… | 文字 | [PriceRulesTab.tsx:1398](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1398) |
+| `PriceRulesTab.95086b33` | 写死 | 「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。 | 文字 | [PriceRulesTab.tsx:1407](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1407) |
+| `PriceRulesTab.b1ce542a` | 写死 | 没有符合条件的价格 | 文字 | [PriceRulesTab.tsx:1411](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1411) |
+| `PriceRulesTab.06d203a0` | 写死 | 换个条件试试。 | 文字 | [PriceRulesTab.tsx:1412](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1412) |
+| `PriceRulesTab.5007cc14` | 写死 | 清空筛选 | 文字 | [PriceRulesTab.tsx:1420](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1420)、1547 行 |
+| `PriceRulesTab.d7298ecf` | 写死 | 套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填 | 文字 | [PriceRulesTab.tsx:1425](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1425) |
+| `PriceRulesTab.f3e6c541` | 写死 | 价格表：每一行是一条价格，没有价格的组合空着等填 | 文字 | [PriceRulesTab.tsx:1425](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1425) |
+| `PriceRulesTab.7adf40d6` | 写死 | 方向 | 文字 | [PriceRulesTab.tsx:1430](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1430) |
+| `PriceRulesTab.d805905d` | 写死 | 套餐 | 文字 | [PriceRulesTab.tsx:1431](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1431) |
+| `PriceRulesTab.233dde13` | 写死 | 计价方式 | 文字 | [PriceRulesTab.tsx:1432](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1432)、1556 行 |
+| `PriceRulesTab.4524cf08` | 写死 | 生效日期 从 | 文字 | [PriceRulesTab.tsx:1438](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1438)、1562 行 |
+| `PriceRulesTab.a8e514f4` | 写死 | 现在怎么样 | 文字 | [PriceRulesTab.tsx:1441](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1441)、1565 行 |
+| `PriceRulesTab.c6a837c5` | 写死 | 操作 | 文字 | [PriceRulesTab.tsx:1444](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1444)、1568 行 |
+| `PriceRulesTab.c25cf868` | 写死 | 这一行的意思： | 文字 | [PriceRulesTab.tsx:1456](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1456)、1578 行 |
+| `PriceRulesTab.38fe3740` | 写死 | 线路价 | 文字 | [PriceRulesTab.tsx:1465](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1465) |
+| `PriceRulesTab.e02737e4` | 写死 | 这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。 | 文字 | [PriceRulesTab.tsx:1475](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1475) |
+| `PriceRulesTab.b0221207` | 写死 | 去第 ① 步选 | 文字 | [PriceRulesTab.tsx:1477](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1477) |
+| `PriceRulesTab.31eb029c` | 写死 | 服务线路 | 文字 | [PriceRulesTab.tsx:1483](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1483) |
+| `PriceRulesTab.a64f8e21` | 写死 | 确认添加 | 文字 | [PriceRulesTab.tsx:1497](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1497) |
+| `PriceRulesTab.3680999a` | 写死 | 新增自定义区域 | 文字 | [PriceRulesTab.tsx:1508](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1508) |
+| `PriceRulesTab.a406b22b` | 写死 | 新区域要先在第 ① 步加进这个商品。 | 文字 | [PriceRulesTab.tsx:1513](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1513) |
+| `PriceRulesTab.1718eb53` | 写死 | 还没有线路价，每条线路都用上面的区域价。 | 文字 | [PriceRulesTab.tsx:1517](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1517) |
+| `PriceRulesTab.1c931c9d` | 写死 | 还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。 | 文字 | [PriceRulesTab.tsx:1517](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1517) |
+| `PriceRulesTab.3a3c945c` | 写死 | 线路价的车型组 | 文字 | [PriceRulesTab.tsx:1523](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1523) |
+| `PriceRulesTab.5aed0ef7` | 写死 | （{routeExpiredCount} 条） | 文字 | [PriceRulesTab.tsx:1534](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1534) |
+| `PriceRulesTab.8cb3871d` | 写死 | 显示已过期的线路价{…} | 文字 | [PriceRulesTab.tsx:1534](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1534) |
+| `PriceRulesTab.c5b440aa` | 写死 | 没有符合条件的线路价 | 文字 | [PriceRulesTab.tsx:1540](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1540) |
+| `PriceRulesTab.1fb599ea` | 写死 | 线路价：按线路分组，每一行是一条线路价（只管这一个方向） | 文字 | [PriceRulesTab.tsx:1552](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1552) |
+| `PriceRulesTab.1af02f66` | 写死 | 价格（{currency}） | 文字 | [PriceRulesTab.tsx:1559](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1559) |
+| `PriceRulesTab.40b325aa` | 写死 | 经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，{emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。 | 文字 | [PriceRulesTab.tsx:1591](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1591) |
+| `PriceRulesTab.41e4e566` | 写死 | 上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。{emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。 | 文字 | [PriceRulesTab.tsx:1610](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1610) |
+| `PriceRulesTab.a813f19d` | 写死 | 取消 | 文字 | [PriceRulesTab.tsx:1690](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1690)、1726 行 |
+| `PriceRulesTab.fdd2b35a` | 写死 | 新增 | 文字 | [PriceRulesTab.tsx:1693](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1693) |
+| `PriceRulesTab.5fd30a61` | 写死 | 套餐时长（小时） | 文字 | [PriceRulesTab.tsx:1705](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1705) |
+| `PriceRulesTab.831a3e71` | 写死 | 套餐公里（公里） | 文字 | [PriceRulesTab.tsx:1705](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1705) |
+| `PriceRulesTab.725f10d6` | 写死 | 先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。 | 文字 | [PriceRulesTab.tsx:1712](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1712) |
+| `PriceRulesTab.dabd73c8` | 写死 | 删除 {…} 小时套餐？ | 文字 | [PriceRulesTab.tsx:1721](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1721) |
+| `PriceRulesTab.c7480c25` | 写死 | 标成将删除 | 文字 | [PriceRulesTab.tsx:1729](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1729) |
+| `PriceRulesTab.01d092b5` | 写死 | 这个套餐下的 {length} 条价格会标成「将删除」，点保存后才真的删除。 | 文字 | [PriceRulesTab.tsx:1734](../../apps/web/src/pages/products/prices/PriceRulesTab.tsx#L1734) |
 
 ## 多个页面共用：③ 价格规则（PricesStep.tsx）
 

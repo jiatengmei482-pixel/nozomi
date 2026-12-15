@@ -3,6 +3,7 @@
  * 附加服务和司机语言、服务后加收的费用（只读）。时间都按城市当地时间；金额是结算价，子品牌的币种。
  * 表单怎么读、哪里写错了在 lib/service-rules-form.ts；范围和缺项问 @nozomi/domain。
  */
+import { CHARTER_SUPPLIER_PRICE_NOTE_EN } from "../../lib/price-form.ts";
 import { useConsoleLang } from "../../lib/console-lang-context.tsx";
 import { zhEn } from "../../lib/console-lang.ts";
 import { itineraryCopy } from "../../lib/itinerary-texts.ts";
@@ -38,7 +39,6 @@ const NIGHT_UNITS_EN: typeof NIGHT_UNITS = [
 ];
 const UNIT_SUFFIX_EN: Readonly<Record<AddonOption["charge_unit"], string>> = { per_order: "", per_item: " / item", per_person: " / person", per_duration: " / hour" };
 const INTRO_EN = { times: "Times on this page are in ", amounts: ". Amounts are settlement prices in ", end: "." };
-const CHARTER_SUPPLIER_PRICE_NOTE_EN = "Charter prices must include highway tolls and parking: the customer pays one all-inclusive price, and tolls or parking can’t be charged after service. Time and distance beyond the package are still charged by the product rules.";
 const UNIT_SUFFIX: Readonly<Record<AddonOption["charge_unit"], string>> = { per_order: "", per_item: " / 个", per_person: " / 人", per_duration: " / 小时" };
 
 function Warning({ children }: { children: ReactNode }) {

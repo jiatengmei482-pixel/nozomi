@@ -3,7 +3,7 @@
 由 `pnpm copy:export` 从代码自动生成（M11-02），**不要手改**；代码里的文案改了，重新运行一次即可。
 用 `pnpm copy:export --check` 可以检查这里是不是最新的。
 
-共 13786 条：**写死 11217 条**（直接写在页面代码里，没走 i18n key），已走 key 2569 条。
+共 13785 条：**写死 11216 条**（直接写在页面代码里，没走 i18n key），已走 key 2569 条。
 
 - 用 Excel 看：下载 [copy.csv](copy.csv)，可以按「区域」「页面」「状态」筛选。
 - 在 GitHub 上看：点下面的区域，按页面分组，位置可以点开直接看代码。
@@ -16,7 +16,7 @@
 | [嵌入预订（合作网站上的组件和嵌入页）](embed.md) | 91 | 63 | 28 |
 | [司机页](driver.md) | 69 | 69 | 0 |
 | [登录和账号（两个后台共用）](account.md) | 106 | 98 | 8 |
-| [供应商后台](tenant.md) | 3290 | 3290 | 0 |
+| [供应商后台](tenant.md) | 3289 | 3289 | 0 |
 | [运营后台](platform.md) | 3957 | 3927 | 30 |
 | [前端公共组件和共用文案](shared.md) | 2323 | 1360 | 963 |
 | [邮件和通知模板](mail.md) | 167 | 156 | 11 |
@@ -75,7 +75,7 @@ CSS 类名、网址、错误码这类不含中文的字符串（页面文字和�
 | [packages/domain/src/notifications.ts](../../packages/domain/src/notifications.ts) | 142 |
 | [apps/web/src/pages/products/BasicStep.tsx](../../apps/web/src/pages/products/BasicStep.tsx) | 141 |
 | [apps/api/src/services/import-export.ts](../../apps/api/src/services/import-export.ts) | 136 |
-| [apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx) | 136 |
+| [apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx](../../apps/web/src/pages/products/prices/AreaSurchargeBlock.tsx) | 135 |
 | [apps/web/src/pages/platform/SecurityPages.tsx](../../apps/web/src/pages/platform/SecurityPages.tsx) | 134 |
 | [apps/web/src/pages/products/inventory/InventoryStep.tsx](../../apps/web/src/pages/products/inventory/InventoryStep.tsx) | 132 |
 | [apps/web/src/pages/orders/OrderPages.tsx](../../apps/web/src/pages/orders/OrderPages.tsx) | 131 |

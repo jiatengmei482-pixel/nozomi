@@ -447,58 +447,58 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `adjust-form.2f16ee82` | 写死 | 周三 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.35c65991` | 写死 | 周一 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.4e0e49ea` | 写死 | 周五 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.c70ef2a7` | 写死 | 周二 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.d79d216c` | 写死 | 周四 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.e622d1ba` | 写死 | 周六 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.ed5d7178` | 写死 | 周日 | 文字 | [adjust-form.ts:49](../../apps/web/src/lib/adjust-form.ts#L49) |
-| `adjust-form.7cc312f2` | 写死 | 请填写名称 | 文字 | [adjust-form.ts:119](../../apps/web/src/lib/adjust-form.ts#L119) |
-| `adjust-form.2325c0c5` | 写死 | 名称最多 {maxAdjustNameLength} 个字 | 文字 | [adjust-form.ts:120](../../apps/web/src/lib/adjust-form.ts#L120) |
-| `adjust-form.00a8111d` | 写死 | 出行日期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [adjust-form.ts:125](../../apps/web/src/lib/adjust-form.ts#L125)、126 行 |
-| `adjust-form.c99ca889` | 写死 | 出行日期：结束日期不能早于开始日期 | 文字 | [adjust-form.ts:127](../../apps/web/src/lib/adjust-form.ts#L127) |
-| `adjust-form.64c8b64f` | 写死 | 周期：请至少选一天 | 文字 | [adjust-form.ts:129](../../apps/web/src/lib/adjust-form.ts#L129) |
-| `adjust-form.2b673e6b` | 写死 | 周期：请至少添加一个日期 | 文字 | [adjust-form.ts:130](../../apps/web/src/lib/adjust-form.ts#L130) |
-| `adjust-form.66dcb1e6` | 写死 | 周期：最多 {maxAdjustDates} 个日期 | 文字 | [adjust-form.ts:131](../../apps/web/src/lib/adjust-form.ts#L131) |
-| `adjust-form.94ea9797` | 写死 | 周期：请至少选一个国家的节假日 | 文字 | [adjust-form.ts:132](../../apps/web/src/lib/adjust-form.ts#L132) |
-| `adjust-form.ef7f4d07` | 写死 | 时段：请填时间，例如 22:00 | 文字 | [adjust-form.ts:138](../../apps/web/src/lib/adjust-form.ts#L138) |
-| `adjust-form.64525c22` | 写死 | 时段：请填时间，例如 06:00 | 文字 | [adjust-form.ts:139](../../apps/web/src/lib/adjust-form.ts#L139) |
-| `adjust-form.ec7e4659` | 写死 | 时段：开始和结束不能相同。全天都调请选「全天」 | 文字 | [adjust-form.ts:141](../../apps/web/src/lib/adjust-form.ts#L141) |
-| `adjust-form.4fd2648d` | 写死 | 区域：请至少选一个区域，或改成「全部区域」 | 文字 | [adjust-form.ts:145](../../apps/web/src/lib/adjust-form.ts#L145) |
-| `adjust-form.5f9f2622` | 写死 | 车型组：请至少选一个车型组，或改成「全部车型组」 | 文字 | [adjust-form.ts:146](../../apps/web/src/lib/adjust-form.ts#L146) |
-| `adjust-form.1dbea238` | 写死 | 套餐：请至少选一个套餐，或改成「全部套餐」 | 文字 | [adjust-form.ts:147](../../apps/web/src/lib/adjust-form.ts#L147) |
-| `adjust-form.f216cd6b` | 写死 | 第 {…} 步 | 名称 | [adjust-form.ts:152](../../apps/web/src/lib/adjust-form.ts#L152) |
-| `adjust-form.43035b03` | 写死 | {label}：请填大于 0 的数。不想调，请删掉这一步 | 文字 | [adjust-form.ts:153](../../apps/web/src/lib/adjust-form.ts#L153)、157、164 行 |
-| `adjust-form.4a600309` | 写死 | {label}：请填数字，最多两位小数 | 文字 | [adjust-form.ts:156](../../apps/web/src/lib/adjust-form.ts#L156) |
-| `adjust-form.a462ebee` | 写死 | {label}：上调最多 {…}% | 文字 | [adjust-form.ts:158](../../apps/web/src/lib/adjust-form.ts#L158) |
-| `adjust-form.e478b564` | 写死 | {label}：下调要小于 100% | 文字 | [adjust-form.ts:159](../../apps/web/src/lib/adjust-form.ts#L159) |
-| `adjust-form.b45e796a` | 写死 | 怎么调：至少要有一步 | 文字 | [adjust-form.ts:168](../../apps/web/src/lib/adjust-form.ts#L168) |
-| `adjust-form.313255ba` | 写死 | 这条规则不符合要求（{…}） | 文字 | [adjust-form.ts:185](../../apps/web/src/lib/adjust-form.ts#L185) |
-| `adjust-form.268f2fdd` | 写死 | 下调 | 文字 | [adjust-form.ts:200](../../apps/web/src/lib/adjust-form.ts#L200) |
-| `adjust-form.7708ed27` | 写死 | 上调 | 文字 | [adjust-form.ts:200](../../apps/web/src/lib/adjust-form.ts#L200) |
-| `adjust-form.44db6b5a` | 写死 | 再 | 文字 | [adjust-form.ts:206](../../apps/web/src/lib/adjust-form.ts#L206) |
-| `adjust-form.5dbc693f` | 写死 | {from} 至 {to} | 文字 | [adjust-form.ts:210](../../apps/web/src/lib/adjust-form.ts#L210) |
-| `adjust-form.1137832c` | 写死 | {from} 起 | 文字 | [adjust-form.ts:211](../../apps/web/src/lib/adjust-form.ts#L211) |
-| `adjust-form.177569ff` | 写死 | 到 {to} 为止 | 文字 | [adjust-form.ts:212](../../apps/web/src/lib/adjust-form.ts#L212) |
-| `adjust-form.1ef529f9` | 写死 | 不限日期 | 文字 | [adjust-form.ts:212](../../apps/web/src/lib/adjust-form.ts#L212) |
-| `adjust-form.381ab3c7` | 写死 | 每天 | 文字 | [adjust-form.ts:216](../../apps/web/src/lib/adjust-form.ts#L216) |
-| `adjust-form.6cfddd79` | 写死 | 每{…} | 文字 | [adjust-form.ts:217](../../apps/web/src/lib/adjust-form.ts#L217) |
-| `adjust-form.391ff66c` | 写死 | 指定的 {length} 天 | 文字 | [adjust-form.ts:218](../../apps/web/src/lib/adjust-form.ts#L218) |
-| `adjust-form.c4bc5583` | 写死 | 指定日期 {…} | 文字 | [adjust-form.ts:218](../../apps/web/src/lib/adjust-form.ts#L218) |
-| `adjust-form.e89d62c2` | 写死 | {…}的节假日 | 文字 | [adjust-form.ts:219](../../apps/web/src/lib/adjust-form.ts#L219) |
-| `adjust-form.5d3b2987` | 写死 | 全天 | 文字 | [adjust-form.ts:224](../../apps/web/src/lib/adjust-form.ts#L224) |
-| `adjust-form.78ea2a0f` | 写死 | {start}–次日 {end} | 文字 | [adjust-form.ts:227](../../apps/web/src/lib/adjust-form.ts#L227) |
-| `adjust-form.252f0294` | 写死 | ，其余 {…} 天同样 | 文字 | [adjust-form.ts:244](../../apps/web/src/lib/adjust-form.ts#L244) |
-| `adjust-form.92e6f988` | 写死 | 每个假日 | 文字 | [adjust-form.ts:246](../../apps/web/src/lib/adjust-form.ts#L246) |
-| `adjust-form.148b68c0` | 写死 | 已启用 | 文字 | [adjust-form.ts:271](../../apps/web/src/lib/adjust-form.ts#L271) |
-| `adjust-form.dca80f16` | 写死 | 已停用 | 文字 | [adjust-form.ts:271](../../apps/web/src/lib/adjust-form.ts#L271) |
-| `adjust-form.03318fc6` | 写死 | 适用范围里现在没有价格，这条规则暂时调不到任何东西。 | 提示 | [adjust-form.ts:280](../../apps/web/src/lib/adjust-form.ts#L280) |
-| `adjust-form.bb040ba9` | 写死 | 这段出行日期里，适用范围内没有生效的价格。 | 提示 | [adjust-form.ts:285](../../apps/web/src/lib/adjust-form.ts#L285) |
-| `adjust-form.80fbbd42` | 写死 | 出行日期里没有{…}，这条规则不会生效。 | 提示 | [adjust-form.ts:290](../../apps/web/src/lib/adjust-form.ts#L290) |
-| `adjust-form.86ac5947` | 写死 | {…}等 {length} 个 | 文字 | [adjust-form.ts:297](../../apps/web/src/lib/adjust-form.ts#L297) |
-| `adjust-form.d15194d4` | 写死 | {pickup}和{dropoff} | 文字 | [adjust-form.ts:302](../../apps/web/src/lib/adjust-form.ts#L302) |
-| `adjust-form.f132c623` | 写死 | 只{…} | 文字 | [adjust-form.ts:302](../../apps/web/src/lib/adjust-form.ts#L302) |
+| `adjust-form.2f16ee82` | 写死 | 周三 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.35c65991` | 写死 | 周一 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.4e0e49ea` | 写死 | 周五 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.c70ef2a7` | 写死 | 周二 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.d79d216c` | 写死 | 周四 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.e622d1ba` | 写死 | 周六 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.ed5d7178` | 写死 | 周日 | 文字 | [adjust-form.ts:53](../../apps/web/src/lib/adjust-form.ts#L53) |
+| `adjust-form.7cc312f2` | 写死 | 请填写名称 | 文字 | [adjust-form.ts:123](../../apps/web/src/lib/adjust-form.ts#L123) |
+| `adjust-form.2325c0c5` | 写死 | 名称最多 {maxAdjustNameLength} 个字 | 文字 | [adjust-form.ts:124](../../apps/web/src/lib/adjust-form.ts#L124) |
+| `adjust-form.00a8111d` | 写死 | 出行日期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [adjust-form.ts:129](../../apps/web/src/lib/adjust-form.ts#L129)、130 行 |
+| `adjust-form.c99ca889` | 写死 | 出行日期：结束日期不能早于开始日期 | 文字 | [adjust-form.ts:131](../../apps/web/src/lib/adjust-form.ts#L131) |
+| `adjust-form.64c8b64f` | 写死 | 周期：请至少选一天 | 文字 | [adjust-form.ts:133](../../apps/web/src/lib/adjust-form.ts#L133) |
+| `adjust-form.2b673e6b` | 写死 | 周期：请至少添加一个日期 | 文字 | [adjust-form.ts:134](../../apps/web/src/lib/adjust-form.ts#L134) |
+| `adjust-form.66dcb1e6` | 写死 | 周期：最多 {maxAdjustDates} 个日期 | 文字 | [adjust-form.ts:135](../../apps/web/src/lib/adjust-form.ts#L135) |
+| `adjust-form.94ea9797` | 写死 | 周期：请至少选一个国家的节假日 | 文字 | [adjust-form.ts:136](../../apps/web/src/lib/adjust-form.ts#L136) |
+| `adjust-form.ef7f4d07` | 写死 | 时段：请填时间，例如 22:00 | 文字 | [adjust-form.ts:142](../../apps/web/src/lib/adjust-form.ts#L142) |
+| `adjust-form.64525c22` | 写死 | 时段：请填时间，例如 06:00 | 文字 | [adjust-form.ts:143](../../apps/web/src/lib/adjust-form.ts#L143) |
+| `adjust-form.ec7e4659` | 写死 | 时段：开始和结束不能相同。全天都调请选「全天」 | 文字 | [adjust-form.ts:145](../../apps/web/src/lib/adjust-form.ts#L145) |
+| `adjust-form.4fd2648d` | 写死 | 区域：请至少选一个区域，或改成「全部区域」 | 文字 | [adjust-form.ts:149](../../apps/web/src/lib/adjust-form.ts#L149) |
+| `adjust-form.5f9f2622` | 写死 | 车型组：请至少选一个车型组，或改成「全部车型组」 | 文字 | [adjust-form.ts:150](../../apps/web/src/lib/adjust-form.ts#L150) |
+| `adjust-form.1dbea238` | 写死 | 套餐：请至少选一个套餐，或改成「全部套餐」 | 文字 | [adjust-form.ts:151](../../apps/web/src/lib/adjust-form.ts#L151) |
+| `adjust-form.f216cd6b` | 写死 | 第 {…} 步 | 文字 | [adjust-form.ts:156](../../apps/web/src/lib/adjust-form.ts#L156) |
+| `adjust-form.43035b03` | 写死 | {label}：请填大于 0 的数。不想调，请删掉这一步 | 文字 | [adjust-form.ts:157](../../apps/web/src/lib/adjust-form.ts#L157)、161、168 行 |
+| `adjust-form.4a600309` | 写死 | {label}：请填数字，最多两位小数 | 文字 | [adjust-form.ts:160](../../apps/web/src/lib/adjust-form.ts#L160) |
+| `adjust-form.a462ebee` | 写死 | {label}：上调最多 {…}% | 文字 | [adjust-form.ts:162](../../apps/web/src/lib/adjust-form.ts#L162) |
+| `adjust-form.e478b564` | 写死 | {label}：下调要小于 100% | 文字 | [adjust-form.ts:163](../../apps/web/src/lib/adjust-form.ts#L163) |
+| `adjust-form.b45e796a` | 写死 | 怎么调：至少要有一步 | 文字 | [adjust-form.ts:172](../../apps/web/src/lib/adjust-form.ts#L172) |
+| `adjust-form.313255ba` | 写死 | 这条规则不符合要求（{…}） | 文字 | [adjust-form.ts:189](../../apps/web/src/lib/adjust-form.ts#L189) |
+| `adjust-form.268f2fdd` | 写死 | 下调 | 文字 | [adjust-form.ts:204](../../apps/web/src/lib/adjust-form.ts#L204) |
+| `adjust-form.7708ed27` | 写死 | 上调 | 文字 | [adjust-form.ts:204](../../apps/web/src/lib/adjust-form.ts#L204) |
+| `adjust-form.44db6b5a` | 写死 | 再 | 文字 | [adjust-form.ts:210](../../apps/web/src/lib/adjust-form.ts#L210) |
+| `adjust-form.5dbc693f` | 写死 | {from} 至 {to} | 文字 | [adjust-form.ts:214](../../apps/web/src/lib/adjust-form.ts#L214) |
+| `adjust-form.1137832c` | 写死 | {from} 起 | 文字 | [adjust-form.ts:215](../../apps/web/src/lib/adjust-form.ts#L215) |
+| `adjust-form.177569ff` | 写死 | 到 {to} 为止 | 文字 | [adjust-form.ts:216](../../apps/web/src/lib/adjust-form.ts#L216) |
+| `adjust-form.1ef529f9` | 写死 | 不限日期 | 文字 | [adjust-form.ts:216](../../apps/web/src/lib/adjust-form.ts#L216) |
+| `adjust-form.381ab3c7` | 写死 | 每天 | 文字 | [adjust-form.ts:220](../../apps/web/src/lib/adjust-form.ts#L220) |
+| `adjust-form.6cfddd79` | 写死 | 每{…} | 文字 | [adjust-form.ts:221](../../apps/web/src/lib/adjust-form.ts#L221) |
+| `adjust-form.391ff66c` | 写死 | 指定的 {length} 天 | 文字 | [adjust-form.ts:222](../../apps/web/src/lib/adjust-form.ts#L222) |
+| `adjust-form.c4bc5583` | 写死 | 指定日期 {…} | 文字 | [adjust-form.ts:222](../../apps/web/src/lib/adjust-form.ts#L222) |
+| `adjust-form.e89d62c2` | 写死 | {…}的节假日 | 文字 | [adjust-form.ts:223](../../apps/web/src/lib/adjust-form.ts#L223) |
+| `adjust-form.5d3b2987` | 写死 | 全天 | 文字 | [adjust-form.ts:228](../../apps/web/src/lib/adjust-form.ts#L228) |
+| `adjust-form.78ea2a0f` | 写死 | {start}–次日 {end} | 文字 | [adjust-form.ts:231](../../apps/web/src/lib/adjust-form.ts#L231) |
+| `adjust-form.252f0294` | 写死 | ，其余 {…} 天同样 | 文字 | [adjust-form.ts:248](../../apps/web/src/lib/adjust-form.ts#L248) |
+| `adjust-form.92e6f988` | 写死 | 每个假日 | 文字 | [adjust-form.ts:250](../../apps/web/src/lib/adjust-form.ts#L250) |
+| `adjust-form.148b68c0` | 写死 | 已启用 | 文字 | [adjust-form.ts:275](../../apps/web/src/lib/adjust-form.ts#L275) |
+| `adjust-form.dca80f16` | 写死 | 已停用 | 文字 | [adjust-form.ts:275](../../apps/web/src/lib/adjust-form.ts#L275) |
+| `adjust-form.03318fc6` | 写死 | 适用范围里现在没有价格，这条规则暂时调不到任何东西。 | 文字 | [adjust-form.ts:284](../../apps/web/src/lib/adjust-form.ts#L284) |
+| `adjust-form.bb040ba9` | 写死 | 这段出行日期里，适用范围内没有生效的价格。 | 文字 | [adjust-form.ts:289](../../apps/web/src/lib/adjust-form.ts#L289) |
+| `adjust-form.80fbbd42` | 写死 | 出行日期里没有{…}，这条规则不会生效。 | 文字 | [adjust-form.ts:294](../../apps/web/src/lib/adjust-form.ts#L294) |
+| `adjust-form.86ac5947` | 写死 | {…}等 {length} 个 | 文字 | [adjust-form.ts:301](../../apps/web/src/lib/adjust-form.ts#L301) |
+| `adjust-form.d15194d4` | 写死 | {pickup}和{dropoff} | 文字 | [adjust-form.ts:307](../../apps/web/src/lib/adjust-form.ts#L307) |
+| `adjust-form.f132c623` | 写死 | 只{…} | 文字 | [adjust-form.ts:307](../../apps/web/src/lib/adjust-form.ts#L307) |
 
 ## 金额输入框里的字 → 一个干净的十进制写法（amount-input.ts）
 

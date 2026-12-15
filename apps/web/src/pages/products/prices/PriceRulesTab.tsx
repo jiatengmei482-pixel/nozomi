@@ -3,7 +3,9 @@
  * 表里每一行是一条价格；每个还没有价格的组合也占一行，空着等填。改完一批，一次保存（全部成功或一条都不保存）。
  * 行怎么读、缺不缺价、日期重不重叠都在 lib/price-form.ts（规则来自 @nozomi/domain）。
  */
-import { CHARTER_SUPPLIER_PRICE_NOTE, type LocalizedText, PRICE_DIRECTIONS, PRICE_LIMITS, PRICING_MODEL_NAMES, type PriceDirection, type PriceRule, type PricingModel, VEHICLE_GRADES, addDays, applyAdjustRules, basePrice, selectPriceRule } from "@nozomi/domain";
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
+import { CHARTER_SUPPLIER_PRICE_NOTE, type LocalizedText, PRICE_DIRECTIONS, PRICE_LIMITS, type PriceDirection, type PriceRule, type PricingModel, VEHICLE_GRADES, addDays, applyAdjustRules, basePrice, selectPriceRule } from "@nozomi/domain";
 import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ApiError } from "../../../api/client.ts";
@@ -66,7 +68,7 @@ import { DistancePriceBlock } from "./DistancePriceBlock.tsx";
 import { LayerTable, LegacyPackages, MigrationDiffBanner, layerCellId, useLayerRows } from "./LayerTables.tsx";
 import { LAYER_TEXT, type LayerOverlapDetail, type LayerRow, WHOLE_PRODUCT_AREA, isLayeredCharter, layerOverlapDetails, layerOverlapSentence, legacyPackageItems, readLayerRow, layerOverlaps, wholePackageItems, withWholeProductArea } from "../../../lib/charter-layers.ts";
 import { readSurchargeRow, surchargeOverlaps } from "../../../lib/area-surcharge.ts";
-import { basePriceItems } from "../../../lib/price-form.ts";
+import { CHARTER_SUPPLIER_PRICE_NOTE_EN, basePriceItems, pricingModelName } from "../../../lib/price-form.ts";
 import { useLoad } from "../../../lib/use-load.ts";
 import { useTenantCan } from "../../../lib/use-master-access.ts";
 import type { Area, AreaSummary as TenantArea } from "../../../api/areas.ts";
@@ -91,6 +93,8 @@ const STATE_LOOK: Readonly<Record<RowState, { icon: IconName; tone: string }>> =
 };
 const FIELD_UNITS: Readonly<Partial<Record<PriceField, string>>> = { startKm: "公里", startMin: "分钟", pkgKm: "公里", inclKm: "公里" };
 const FIELD_PER: Readonly<Partial<Record<PriceField, string>>> = { perKm: " / 公里", perMin: " / 分钟", overHour: " / 小时", overKm: " / 公里", kmPrice: " / 公里" };
+const FIELD_UNITS_EN: Readonly<Partial<Record<PriceField, string>>> = { startKm: "km", startMin: "min", pkgKm: "km", inclKm: "km" };
+const FIELD_PER_EN: Readonly<Partial<Record<PriceField, string>>> = { perKm: " / km", perMin: " / min", overHour: " / h", overKm: " / km", kmPrice: " / km" };
 const cellId = (key: string, field: RowField | "direction"): string => `price-${key}-${field}`;
 
 interface Rejection {
@@ -100,7 +104,11 @@ interface Rejection {
   reload?: boolean;
 }
 
+const WHOLE_PRODUCT_EN = "Whole product";
+
 export function PriceRulesTab({ shared }: { shared: PricesShared }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { frame, product, prices } = shared;
   const { readOnly } = frame;
   /** 运营后台只读查看：说明文字不对供应商说「你」，不教怎么填（M1-13） */
@@ -236,12 +244,12 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   // 点对点的一口价多「含公里数」「超出每公里」两列（17.4）；接送机、包车没有
   const valueFields: readonly PriceField[] = category === "charter" ? MODEL_FIELDS.charter_package : [...(hasMileage ? MODEL_FIELDS.mileage_time : MODEL_FIELDS.fixed), ...(p2p && models.includes("fixed") ? KM_FIELDS : [])];
 
-  const areaName = (id: string): string => (layered && id === WHOLE_PRODUCT_AREA ? "" : productAreaIds.includes(id) ? displayName(product.areas.find((area) => area.area_id === id)?.name).text : "已移除的区域");
-  const groupName = (id: string): string => (groupIds.includes(id) ? displayName(product.vehicle_groups.find((group) => group.vehicle_group_id === id)?.name).text : "已移除的车型组");
+  const areaName = (id: string): string => (layered && id === WHOLE_PRODUCT_AREA ? "" : productAreaIds.includes(id) ? displayName(product.areas.find((area) => area.area_id === id)?.name).text : tx("已移除的区域", "Removed area"));
+  const groupName = (id: string): string => (groupIds.includes(id) ? displayName(product.vehicle_groups.find((group) => group.vehicle_group_id === id)?.name).text : tx("已移除的车型组", "Removed vehicle group"));
   /** 给已经不在这个商品里的区域 / 车型组设的价格：现在不算数（不参与报价、不算「有可用的价格」），只能看和删 */
   const isOrphan = (row: PriceRow): boolean => !areaIds.includes(row.areaId) || (row.toAreaId !== null && !areaIds.includes(row.toAreaId)) || !groupIds.includes(row.vehicleGroupId);
   const routeName = (route: Route): string => `${areaName(route.from)} → ${areaName(route.to)}`;
-  const variantName = (row: Pick<PriceRow, "direction" | "packageHours">): string => (row.direction !== null ? directionName(row.direction, station) : row.packageHours !== null ? `${row.packageHours} 小时` : "");
+  const variantName = (row: Pick<PriceRow, "direction" | "packageHours">): string => (row.direction !== null ? directionName(row.direction, station) : row.packageHours !== null ? tx(`${row.packageHours} 小时`, `${row.packageHours} h`) : "");
   const rowLabel = (row: PriceRow): string => [row.toAreaId !== null ? routeName(routeOf(row)) : areaName(row.areaId), groupName(row.vehicleGroupId), variantName(row)].filter((part) => part !== "").join(" · ");
   const segmentsOf = (row: PriceRow): PriceRow[] => {
     const label = rowLabel(row);
@@ -253,14 +261,14 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
    */
   const segmentOrdinal = (row: PriceRow): string => {
     const segments = segmentsOf(row);
-    return segments.length < 2 ? "" : `（第 ${segments.indexOf(row) + 1} 段，共 ${segments.length} 段）`;
+    return segments.length < 2 ? "" : tx(`（第 ${segments.indexOf(row) + 1} 段，共 ${segments.length} 段）`, ` (period ${segments.indexOf(row) + 1} of ${segments.length})`);
   };
   /** 「更多操作」的名字另外带上日期（日期可能相同或没填，所以一定带序号） */
   const segmentSuffix = (row: PriceRow): string => {
     const segments = segmentsOf(row);
     if (segments.length < 2) return "";
-    const dates = row.from.trim() === "" ? "未填开始日期" : `${row.from} 起${row.to.trim() === "" ? "" : `，到 ${row.to}`}`;
-    return `（第 ${segments.indexOf(row) + 1} 段，共 ${segments.length} 段，${dates}）`;
+    const dates = row.from.trim() === "" ? tx("未填开始日期", "No start date") : tx(`${row.from} 起${row.to.trim() === "" ? "" : `，到 ${row.to}`}`, `From ${row.from}${row.to.trim() === "" ? "" : ` to ${row.to}`}`);
+    return tx(`（第 ${segments.indexOf(row) + 1} 段，共 ${segments.length} 段，${dates}）`, ` (period ${segments.indexOf(row) + 1} of ${segments.length}, ${dates})`);
   };
 
   /** 表格按区域、车型组（包车再按套餐）分在一起；同一组里保持 rows 的先后（见 arrange），不按正在改的日期重排 */
@@ -279,8 +287,8 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   }, [rows, areaIds, groupIds]);
   const stateOf = (row: PriceRow): { state: RowState; text: string } => {
     const base = rowState(row, readings.get(row.key) ?? readRow(row, context), overlaps.has(row.key) || conflictKeys.has(row.key), context, rows);
-    if (review.has(row.key) && (base.state === "changed" || base.state === "new")) return { state: "overlap", text: "别人也改过这一条，请核对" };
-    return base.state === "overlap" && overlaps.has(row.key) ? { state: "overlap", text: `和 ${overlaps.get(row.key)?.length ?? 1} 条价格的日期重叠` } : base;
+    if (review.has(row.key) && (base.state === "changed" || base.state === "new")) return { state: "overlap", text: tx("别人也改过这一条，请核对", "Someone else changed this one too; please check") };
+    return base.state === "overlap" && overlaps.has(row.key) ? { state: "overlap", text: tx(`和 ${overlaps.get(row.key)?.length ?? 1} 条价格的日期重叠`, `Dates overlap ${overlaps.get(row.key)?.length ?? 1} other prices`) } : base;
   };
   const hiddenExpired = sorted.filter((row) => stateOf(row).state === "expired").length;
   const visible = sorted.filter((row) => {
@@ -311,7 +319,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
         const [ra, rb] = [readings.get(key)?.rule, readings.get(other)?.rule];
         if (!a || !b || !ra || !rb) continue;
         const later = ra.validFrom >= rb.validFrom ? a : b;
-        const span = (rule: typeof ra): string => (rule.validTo === null ? `${rule.validFrom} 起一直有效` : `${rule.validFrom} 至 ${rule.validTo}`);
+        const span = (rule: typeof ra): string => (rule.validTo === null ? tx(`${rule.validFrom} 起一直有效`, `From ${rule.validFrom}, no end`) : tx(`${rule.validFrom} 至 ${rule.validTo}`, `${rule.validFrom} to ${rule.validTo}`));
         result.push({ text: `${rowLabel(a)}：${span(ra)} ↔ ${span(rb)}`, target: cellId(later.key, "from") });
       }
     }
@@ -319,9 +327,9 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   };
   const surchargeAreaName = (id: string): string => {
     const area = tenantAreas.state.data?.find((entry) => entry.id === id);
-    return area ? displayName(area.name).text : tenantAreas.state.status === "ready" ? "（已删除的区域）" : "（区域）";
+    return area ? displayName(area.name).text : tenantAreas.state.status === "ready" ? tx("（已删除的区域）", "(deleted area)") : tx("（区域）", "(area)");
   };
-  const surchargeLabel = (row: { areaId: string; vehicleGroupId: string; packageHours: number }): string => `区域加价 · ${surchargeAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} 小时`;
+  const surchargeLabel = (row: { areaId: string; vehicleGroupId: string; packageHours: number }): string => tx(`区域加价 · ${surchargeAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} 小时`, `Area surcharge · ${surchargeAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)} · ${row.packageHours} h`);
   const surchargeProblems = (): StepProblem[] => {
     const found: StepProblem[] = [];
     for (const row of surcharges.rows) {
@@ -335,7 +343,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
         if (seen.has(pair)) continue;
         seen.add(pair);
         const row = surcharges.rows.find((entry) => entry.key === key);
-        if (row) found.push({ text: `生效日期重叠——${surchargeLabel(row)}`, target: surchargeCellId(key, "from") });
+        if (row) found.push({ text: tx(`生效日期重叠——${surchargeLabel(row)}`, `Dates overlap — ${surchargeLabel(row)}`), target: surchargeCellId(key, "from") });
       }
     }
     return found;
@@ -343,7 +351,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   const layerTitle = (row: LayerRow): string => (row.model === "charter_itinerary_surcharge" ? LAYER_TEXT.itineraryTitle : LAYER_TEXT.updownTitle);
   /** 三层加价表、旧套餐价、迁移差异里的区域名：商品的服务区域用商品里的名字，别的按供应商的区域 */
   const layerAreaName = (id: string): string => (productAreaIds.includes(id) ? areaName(id) : surchargeAreaName(id));
-  const layerLabel = (row: LayerRow): string => `${layerTitle(row)} · ${layerAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} 小时`}`;
+  const layerLabel = (row: LayerRow): string => tx(`${layerTitle(row)} · ${layerAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} 小时`}`, `${layerTitle(row)} · ${layerAreaName(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} h`}`);
   /** 两张加价表里写错了的、日期重叠的（挡住的区域不查：它们只能删） */
   const layerProblems = (): StepProblem[] => {
     const found: StepProblem[] = [];
@@ -359,7 +367,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
           if (seen.has(pair)) continue;
           seen.add(pair);
           const row = table.rows.find((entry) => entry.key === key);
-          if (row) found.push({ text: `生效日期重叠——${layerLabel(row)}`, target: layerCellId(key, "from") });
+          if (row) found.push({ text: tx(`生效日期重叠——${layerLabel(row)}`, `Dates overlap — ${layerLabel(row)}`), target: layerCellId(key, "from") });
         }
       }
     }
@@ -389,11 +397,11 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
       if (row.deleted) continue;
       for (const problem of readings.get(row.key)?.problems ?? []) found.push({ text: `${rowLabel(row)}：${problem.text}`, target: cellId(row.key, problem.field) });
     }
-    for (const group of overlapGroups()) found.push({ text: `生效日期重叠——${group.text}`, target: group.target });
+    for (const group of overlapGroups()) found.push({ text: tx(`生效日期重叠——${group.text}`, `Dates overlap — ${group.text}`), target: group.target });
     found.push(...(layered ? [...layerProblems(), ...airportProblems()] : surchargeProblems()));
-    if (found.length === 0 && changeTotal > PRICE_LIMITS.maxBatchChanges) found.push({ text: `一次最多保存 ${PRICE_LIMITS.maxBatchChanges} 条。请先取消一部分修改，或分两次保存。`, target: "price-table" });
+    if (found.length === 0 && changeTotal > PRICE_LIMITS.maxBatchChanges) found.push({ text: tx(`一次最多保存 ${PRICE_LIMITS.maxBatchChanges} 条。请先取消一部分修改，或分两次保存。`, `At most ${PRICE_LIMITS.maxBatchChanges} can be saved at once. Undo some changes or save in two goes.`), target: "price-table" });
     if (found.length === 0 && product.status === "published" && changes.length > 0 && coverage.priced === 0 && !rows.some((row) => !row.deleted && !isRouteRow(row) && readings.get(row.key)?.rule?.status === "enabled" && (readings.get(row.key)?.rule?.validTo ?? "9999") >= context.today)) {
-      found.push({ text: "这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。", target: "price-table" });
+      found.push({ text: tx("这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。", "This product is listed, so at least 1 active, unexpired price must remain. To stop all prices, unlist it first."), target: "price-table" });
     }
     return found;
   };
@@ -466,16 +474,16 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
     return airport.cells.find((cell) => cell.key === key || cell.id === key);
   };
   const SURCHARGE_REASONS: Readonly<Record<string, (name: string) => string>> = {
-    AREA_IS_PRODUCT_AREA: (name) => `「${name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。`,
-    AREA_NOT_USABLE: (name) => `「${name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。`,
-    AREA_DISABLED: (name) => `「${name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。`,
-    AREA_ROLE_NOT_PRICING: (name) => `「${name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。`,
+    AREA_IS_PRODUCT_AREA: (name) => tx(`「${name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。`, `“${name}” is a product service area: pickups and drop-offs there have no surcharge, so it can’t have an area surcharge. Choose an area outside the service areas.`),
+    AREA_NOT_USABLE: (name) => tx(`「${name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。`, `“${name}” isn’t a charter or general area, so it can’t be a charter surcharge area. Choose another area, or change its business type on the Areas page.`),
+    AREA_DISABLED: (name) => tx(`「${name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。`, `“${name}” is disabled, so no new area surcharges can be added. Enable it on the Areas page first, or choose another area.`),
+    AREA_ROLE_NOT_PRICING: (name) => tx(`「${name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。`, `“${name}” is an operating area and can’t be a surcharge area: operating areas only decide whether orders are accepted and carry no prices. Choose a pricing area (or change it to “Operating + pricing” on the Areas page).`),
   };
   const placeServerIssues = (issues: ServerIssue[]): StepProblem[] => {
     const special = issues.find((issue) => issue.reason === "UNKNOWN_PRICE_RULE" || issue.reason === "TOO_MANY");
     if (special) {
       const count = issues.filter((issue) => issue.reason === "UNKNOWN_PRICE_RULE").length;
-      setRejection(special.reason === "TOO_MANY" ? { title: "没有保存。", text: `一个商品最多 ${PRICE_LIMITS.maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。`, items: [] } : { title: "没有保存。", text: `有 ${count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。`, items: [], reload: true });
+      setRejection(special.reason === "TOO_MANY" ? { title: tx("没有保存。", "Not saved."), text: tx(`一个商品最多 ${PRICE_LIMITS.maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。`, `A product can have at most ${PRICE_LIMITS.maxPriceRulesPerProduct} prices. Delete unused ones first (e.g. expired ones).`), items: [] } : { title: tx("没有保存。", "Not saved."), text: tx(`有 ${count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。`, `${count} prices were deleted by someone else. Click “Reload prices” and save again.`), items: [], reload: true });
       return [{ text: "", target: "" }].slice(1);
     }
     const FIELD_BY_PATH: Readonly<Record<string, RowField>> = { base_price: "base", start_price: "base", start_meters: "startKm", start_minutes: "startMin", per_km: "perKm", per_minute: "perMin", min_price: "min", package_km: "pkgKm", package_price: "pkgPrice", overtime_per_hour: "overHour", over_km_per_km: "overKm", valid_from: "from", valid_to: "to" };
@@ -512,7 +520,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
         const special = routeIssue(issue.reason, path, named, context.currency);
         if (special) return [{ text: `${rowLabel(row)}：${special.text}`, target: cellId(row.key, special.field) }];
       }
-      const text = issue.reason === "AREA_NOT_IN_PRODUCT" ? `「${areaName(row.areaId)}」已经不在这个商品里，这条价格保存不了。` : issue.reason === "VEHICLE_GROUP_NOT_IN_PRODUCT" ? `「${groupName(row.vehicleGroupId)}」已经不在这个商品里，这条价格保存不了。` : issue.message;
+      const text = issue.reason === "AREA_NOT_IN_PRODUCT" ? tx(`「${areaName(row.areaId)}」已经不在这个商品里，这条价格保存不了。`, `“${areaName(row.areaId)}” is no longer in this product, so this price can’t be saved.`) : issue.reason === "VEHICLE_GROUP_NOT_IN_PRODUCT" ? tx(`「${groupName(row.vehicleGroupId)}」已经不在这个商品里，这条价格保存不了。`, `“${groupName(row.vehicleGroupId)}” is no longer in this product, so this price can’t be saved.`) : issue.message;
       return [{ text: `${rowLabel(row)}：${text}`, target: cellId(row.key, FIELD_BY_PATH[match?.[3] ?? ""] ?? "from") }];
     });
   };
@@ -527,12 +535,12 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
     if (err.status === 404 && /区域/.test(err.message) && sentBatch && [...sentBatch.create, ...sentBatch.update].some(usesArea)) {
       const known = (id: string | null | undefined): boolean => id === null || id === undefined || (tenantAreas.state.data ?? []).some((area) => area.id === id);
       const count = [...sentBatch.create, ...sentBatch.update].filter((entry) => usesArea(entry) && (!known(entry.area_id) || !known(entry.to_area_id))).length;
-      setRejection({ title: "没有保存。", text: `有 ${Math.max(1, count)} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。`, items: [], reload: true });
+      setRejection({ title: tx("没有保存。", "Not saved."), text: tx(`有 ${Math.max(1, count)} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。`, `${Math.max(1, count)} prices use areas that no longer exist (maybe just deleted). Click “Reload prices” and save again.`), items: [], reload: true });
       tenantAreas.reload();
       return true;
     }
     if (err.code === "PUBLISH_CHECK_FAILED") {
-      setRejection({ title: "没有保存。", text: "这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。", items: [] });
+      setRejection({ title: tx("没有保存。", "Not saved."), text: tx("这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。", "This product is listed, so at least 1 active, unexpired price must remain. To stop all prices, unlist it first."), items: [] });
       return true;
     }
     // 三层区域重叠（ADR 0093 第七节第 1、2 条）：写出两个区域名和重叠面积，显示在对应的表里
@@ -542,13 +550,13 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
       const sentences = found.map(layerOverlapSentence);
       if (layered) setLayerOverlap(found);
       const target = !layered ? "surcharge-title" : found.some((entry) => entry.layer === "itinerary") ? "itinerary-title" : "updown-title";
-      setRejection({ title: "没有保存。", text: sentences.length > 0 ? "有区域重叠，所以这一批都没有保存。" : err.message, items: sentences.map((text) => ({ text, target })) });
+      setRejection({ title: tx("没有保存。", "Not saved."), text: sentences.length > 0 ? tx("有区域重叠，所以这一批都没有保存。", "Areas overlap, so none of this batch was saved.") : err.message, items: sentences.map((text) => ({ text, target })) });
       return true;
     }
     // 不看页面以为的布局（M9P-07F）：页面打开后商品才被迁移（或反过来）时，后端按现在的布局拒收；
     // 这里只提示重新读取，读回来按新布局显示，不会每次保存都落到通用报错
     if (err.code === "CHARTER_LEGACY_READ_ONLY" || err.code === "CHARTER_LAYOUT_NOT_MIGRATED") {
-      setRejection({ title: "没有保存。", text: /[一-鿿]/.test(err.message) ? err.message : "迁移前的旧数据是只读的，请点「重新读取价格」后再保存。", items: [], reload: true });
+      setRejection({ title: tx("没有保存。", "Not saved."), text: /[一-鿿]/.test(err.message) ? err.message : tx("迁移前的旧数据是只读的，请点「重新读取价格」后再保存。", "Pre-migration data is read-only. Click “Reload prices” and save again."), items: [], reload: true });
       return true;
     }
     if (err.code !== "PRICE_RULE_CONFLICT") return false;
@@ -565,7 +573,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
       const surcharge = findSurcharge(entry);
       return surcharge ? { key: surcharge.key, label: surchargeLabel(surcharge), target: surchargeCellId(surcharge.key, "from"), areaId: surcharge.areaId } : undefined;
     };
-    const span = (entry: { valid_from?: string; valid_to?: string | null }): string => (entry.valid_to ? `${entry.valid_from} 至 ${entry.valid_to}` : `${entry.valid_from} 起一直有效`);
+    const span = (entry: { valid_from?: string; valid_to?: string | null }): string => (entry.valid_to ? tx(`${entry.valid_from} 至 ${entry.valid_to}`, `${entry.valid_from} to ${entry.valid_to}`) : tx(`${entry.valid_from} 起一直有效`, `From ${entry.valid_from}, no end`));
     const keys = new Set<string>();
     const openAreas = new Set<string>();
     const items: StepProblem[] = [];
@@ -582,12 +590,12 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
         const otherRow = find(other);
         if (otherRow) keys.add(otherRow.key);
         else unknown = true;
-        items.push({ text: `${row.label}：${span(conflict)} ↔ ${span(other)}${otherRow ? "" : "（别人刚加的）"}`, target: row.target });
+        items.push({ text: tx(`${row.label}：${span(conflict)} ↔ ${span(other)}${otherRow ? "" : "（别人刚加的）"}`, `${row.label}: ${span(conflict)} ↔ ${span(other)}${otherRow ? "" : " (just added by someone else)"}`), target: row.target });
       }
     }
     if (openAreas.size > 0) surcharges.setExpanded(new Set([...surcharges.expanded, ...openAreas]));
     setConflictKeys(keys);
-    setRejection({ title: "没有保存。", text: `有 ${Math.max(1, conflicts.length)} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。${unknown ? "请点「重新读取价格」后再检查。" : ""}`, items, reload: unknown });
+    setRejection({ title: tx("没有保存。", "Not saved."), text: tx(`有 ${Math.max(1, conflicts.length)} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。${unknown ? "请点「重新读取价格」后再检查。" : ""}`, `The dates of ${Math.max(1, conflicts.length)} prices overlap existing prices, so none of this batch was saved. Fix them and click Save again.${unknown ? " Click “Reload prices” and check again." : ""}`), items, reload: unknown });
     return true;
   };
   useEffect(() => {
@@ -607,13 +615,13 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
       const own = buildBatch(rows, context);
       const extra = extraBatch();
       const [created, updated, deleted] = [own.create.length + extra.create.length, own.update.length + extra.update.length, own.delete.length + extra.delete.length];
-      return created + updated === 0 ? `已删除 ${deleted} 条价格` : `已保存 ${created + updated + deleted} 条价格`;
+      return created + updated === 0 ? tx(`已删除 ${deleted} 条价格`, `Deleted ${deleted} prices`) : tx(`已保存 ${created + updated + deleted} 条价格`, `Saved ${created + updated + deleted} prices`);
     },
     summary:
       changeTotal > 0 ? (
-        <span className={changeTotal >= 400 ? "price-summary price-summary--warning" : "price-summary"}>{changeTotal >= 400 ? `未保存的修改已经有 ${changeTotal} 条，一次最多保存 ${PRICE_LIMITS.maxBatchChanges} 条，请先保存。` : `有 ${changeTotal} 条未保存的修改`}</span>
+        <span className={changeTotal >= 400 ? "price-summary price-summary--warning" : "price-summary"}>{changeTotal >= 400 ? tx(`未保存的修改已经有 ${changeTotal} 条，一次最多保存 ${PRICE_LIMITS.maxBatchChanges} 条，请先保存。`, `There are already ${changeTotal} unsaved changes; at most ${PRICE_LIMITS.maxBatchChanges} can be saved at once. Save first.`) : tx(`有 ${changeTotal} 条未保存的修改`, `${changeTotal} unsaved changes`)}</span>
       ) : (
-        `${coverage.total} 个组合里 ${coverage.priced} 个有价格`
+        tx(`${coverage.total} 个组合里 ${coverage.priced} 个有价格`, `${coverage.priced} of ${coverage.total} combinations have prices`)
       ),
   };
 
@@ -622,8 +630,8 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
     const hours = /^\d+$/.test(draft.hours.trim()) ? Number(draft.hours.trim()) : null;
     const km = /^\d+$/.test(draft.km.trim()) ? Number(draft.km.trim()) : null;
     return {
-      hours: hours === null || hours < 1 || hours > PRICE_LIMITS.maxPackageHours ? `请填 1 到 ${PRICE_LIMITS.maxPackageHours} 之间的整数` : coverage.packages.includes(hours) ? `已经有 ${hours} 小时的套餐了` : null,
-      km: km === null || km < 1 || km > PRICE_LIMITS.maxPackageKm ? `请填 1 到 ${PRICE_LIMITS.maxPackageKm} 之间的整数` : null,
+      hours: hours === null || hours < 1 || hours > PRICE_LIMITS.maxPackageHours ? tx(`请填 1 到 ${PRICE_LIMITS.maxPackageHours} 之间的整数`, `Enter a whole number from 1 to ${PRICE_LIMITS.maxPackageHours}`) : coverage.packages.includes(hours) ? tx(`已经有 ${hours} 小时的套餐了`, `There is already a ${hours}-hour package`) : null,
+      km: km === null || km < 1 || km > PRICE_LIMITS.maxPackageKm ? tx(`请填 1 到 ${PRICE_LIMITS.maxPackageKm} 之间的整数`, `Enter a whole number from 1 to ${PRICE_LIMITS.maxPackageKm}`) : null,
     };
   };
   const addPackage = (): void => {
@@ -654,7 +662,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
 
   const focusedRow = rows.find((row) => row.key === focused) ?? null;
   const meaning = (route: boolean): ReactNode => {
-    if (!focusedRow || isRouteRow(focusedRow) !== route) return route ? "点线路价表里的任何一行，这里会用一句话说明这一行的价格。" : "点表格里的任何一行，这里会用一句话说明这一行的价格。";
+    if (!focusedRow || isRouteRow(focusedRow) !== route) return route ? tx("点线路价表里的任何一行，这里会用一句话说明这一行的价格。", "Click any row in the route price table to see that row’s price explained in one sentence here.") : tx("点表格里的任何一行，这里会用一句话说明这一行的价格。", "Click any row in the table to see that row’s price explained in one sentence here.");
     const reading = readings.get(focusedRow.key);
     const label = rowLabel(focusedRow);
     /** 基础价不是取整单位的整数倍时，报价会和填的数不一样（里程 + 时长的不说：它的结果本来就不固定）。数用和报价同一个函数算。 */
@@ -665,18 +673,18 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
       return (
         <span className="price-meaning__rounded">
           <Icon name="alert-triangle" />
-          {`取整单位是 ${moneyText(prices.rounding_unit, context.currency)}，报价时会取整成 ${moneyText(quoted.finalMinor, context.currency)}。`}
+          {tx(`取整单位是 ${moneyText(prices.rounding_unit, context.currency)}，报价时会取整成 ${moneyText(quoted.finalMinor, context.currency)}。`, `The rounding unit is ${moneyText(prices.rounding_unit, context.currency)}; quotes are rounded to ${moneyText(quoted.finalMinor, context.currency)}.`)}
         </span>
       );
     };
-    if (!reading || reading.blank) return `${label}——还没有价格。客人询价这个组合时报不出价。`;
+    if (!reading || reading.blank) return tx(`${label}——还没有价格。客人询价这个组合时报不出价。`, `${label} — no price yet. Customers asking for this combination can’t be quoted.`);
     const openEnded = focusedRow.id === null && focusedRow.from.trim() === "" ? nextSegment(rows, focusedRow, context).openEnded : null;
     const openRule = openEnded === null ? null : (readings.get(openEnded.key)?.rule ?? null);
-    if (openRule !== null) return `${label}——新加的一段，请填从哪天开始。上一段「${openRule.validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。`;
+    if (openRule !== null) return tx(`${label}——新加的一段，请填从哪天开始。上一段「${openRule.validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。`, `${label} — a new period; enter its start date. The previous period “from ${openRule.validFrom}, no end” has no end date: once you enter the start date, a button appears here to end the previous period the day before.`);
     const overlapWith = (overlaps.get(focusedRow.key) ?? []).map((key) => rows.find((row) => row.key === key)).filter((row): row is PriceRow => row !== undefined);
     return (
       <>
-        {reading.rule ? `${label}——${route ? `只管在${areaName(focusedRow.areaId)}上车、在${areaName(focusedRow.toAreaId ?? "")}下车的单，反方向不算。` : ""}${pricingSentence(reading.rule.pricing, reading.rule.packageHours, context.currency)}${route ? "这条线路有了线路价，就不再用区域价，即使区域价更低。" : ""}${validitySentence(reading.rule)}` : `${label}——`}
+        {reading.rule ? tx(`${label}——${route ? `只管在${areaName(focusedRow.areaId)}上车、在${areaName(focusedRow.toAreaId ?? "")}下车的单，反方向不算。` : ""}${pricingSentence(reading.rule.pricing, reading.rule.packageHours, context.currency)}${route ? "这条线路有了线路价，就不再用区域价，即使区域价更低。" : ""}${validitySentence(reading.rule)}`, `${label} — ${route ? `Only orders picked up in ${areaName(focusedRow.areaId)} and dropped off in ${areaName(focusedRow.toAreaId ?? "")}; not the reverse direction. ` : ""}${pricingSentence(reading.rule.pricing, reading.rule.packageHours, context.currency)}${route ? " Once a route has a route price, the area price isn’t used, even if lower." : ""}${validitySentence(reading.rule)}`) : tx(`${label}——`, `${label} —`)}
         {reading.problems.map((problem) => (
           <strong key={`${problem.field}${problem.text}`} className="price-meaning__problem">{` ${problem.text}。`}</strong>
         ))}
@@ -692,10 +700,10 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
         )}
         {route && reading.rule !== null && !routeHasPrices(rows, reverseOf(routeOf(focusedRow)), context) && (
           <span>
-            {` 反方向（${routeName(reverseOf(routeOf(focusedRow)))}）还没有线路价，用的是区域价。`}
+            {tx(` 反方向（${routeName(reverseOf(routeOf(focusedRow)))}）还没有线路价，用的是区域价。`, ` The reverse direction (${routeName(reverseOf(routeOf(focusedRow)))}) has no route price and uses the area price.`)}
             {!readOnly && !isOrphan(focusedRow) && (
               <Button size="sm" variant="text" onClick={() => setCopyDraft(copyDraftFor(rows, routeOf(focusedRow), context, null, undefined, groupIds))}>
-                建返程
+                {tx("建返程", "Create return")}
               </Button>
             )}
           </span>
@@ -707,19 +715,19 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
           const until = addDays(mine.validFrom, -1);
           return (
             <span key={other.key} className="price-meaning__overlap">
-              <strong>{" 和这个组合的另一条价格日期重叠："}</strong>
-              {`「${theirs.validTo === null ? `${theirs.validFrom} 起一直有效` : `${theirs.validFrom} 至 ${theirs.validTo}`}，${lowestText(theirs.pricing, context.currency, true)}」。`}
+              <strong>{tx(" 和这个组合的另一条价格日期重叠：", " Dates overlap another price for this combination: ")}</strong>
+              {tx(`「${theirs.validTo === null ? `${theirs.validFrom} 起一直有效` : `${theirs.validFrom} 至 ${theirs.validTo}`}，${lowestText(theirs.pricing, context.currency, true)}」。`, `“${theirs.validTo === null ? `from ${theirs.validFrom}, no end` : `${theirs.validFrom} to ${theirs.validTo}`}, ${lowestText(theirs.pricing, context.currency, true)}”.`)}
               {canTrim && (
                 <Button
                   size="sm"
                   onClick={() => {
                     update(other.key, { to: until });
-                    setAnnounce(`已把「${theirs.validFrom} 起」那一条的结束日期改成 ${until}`);
+                    setAnnounce(tx(`已把「${theirs.validFrom} 起」那一条的结束日期改成 ${until}`, `Changed the end date of the price from ${theirs.validFrom} to ${until}`));
                   }}
-                >{`把那一条的结束日期改成 ${until}`}</Button>
+                >{tx(`把那一条的结束日期改成 ${until}`, `Set that price’s end date to ${until}`)}</Button>
               )}
               <Button size="sm" variant="text" onClick={() => focusAnchor(cellId(other.key, "from"))}>
-                到那一行
+                {tx("到那一行", "Go to that row")}
               </Button>
             </span>
           );
@@ -729,7 +737,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   };
 
   const viewOptions: { value: string; label: string }[] =
-    category === "airport_transfer" ? (["pickup", "dropoff"] as const).map((direction) => ({ value: direction, label: directionName(direction, station) })) : category === "charter" ? coverage.packages.map((hours) => ({ value: String(hours), label: `${hours} 小时` })) : [];
+    category === "airport_transfer" ? (["pickup", "dropoff"] as const).map((direction) => ({ value: direction, label: directionName(direction, station) })) : category === "charter" ? coverage.packages.map((hours) => ({ value: String(hours), label: tx(`${hours} 小时`, `${hours} h`) })) : [];
   const currentView = viewOptions.some((option) => option.value === view) ? view : (viewOptions[0]?.value ?? "");
   const comboOf = (areaId: string, vehicleGroupId: string): (typeof coverage.combos)[number] | undefined =>
     coverage.combos.find((combo) => combo.areaId === areaId && combo.vehicleGroupId === vehicleGroupId && (category === "airport_transfer" ? combo.direction === currentView : category === "charter" ? String(combo.packageHours) === currentView : true));
@@ -759,7 +767,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   const pendingChanges = changeTotal;
   const confirmRoute = (): void => {
     if (routePick.from === "" || routePick.to === "") {
-      setRoutePickError("请选上车区域和下车区域");
+      setRoutePickError(tx("请选上车区域和下车区域", "Choose a pickup area and a drop-off area"));
       document.getElementById(routePick.from === "" ? "route-pick-from" : "route-pick-to")?.focus();
       return;
     }
@@ -773,7 +781,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
     setRouteDraft(null);
     setRoutePick({ from: "", to: "" });
     setRouteGroup("all");
-    setAnnounce(`已添加 ${plan.outbound.length} 条线路价${plan.inbound.length > 0 ? `和 ${plan.inbound.length} 条返程` : ""}，还没有保存`);
+    setAnnounce(tx(`已添加 ${plan.outbound.length} 条线路价${plan.inbound.length > 0 ? `和 ${plan.inbound.length} 条返程` : ""}，还没有保存`, `Added ${plan.outbound.length} route prices${plan.inbound.length > 0 ? ` and ${plan.inbound.length} returns` : ""}; not saved yet`));
     const first = plan.outbound[0];
     if (first) requestAnimationFrame(() => focusAnchor(cellId(first.key, "base")));
   };
@@ -782,14 +790,14 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
     setRows((current) => applyCopy(current, plan));
     setCopyDraft(null);
     setRouteGroup("all");
-    setAnnounce(`已填 ${plan.added.length} 条线路价（${routeName(draft.target)}），还没有保存`);
+    setAnnounce(tx(`已填 ${plan.added.length} 条线路价（${routeName(draft.target)}），还没有保存`, `Filled ${plan.added.length} route prices (${routeName(draft.target)}); not saved yet`));
     const first = plan.added[0];
     if (first) requestAnimationFrame(() => focusAnchor(cellId(first.key, "base")));
   };
 
   const noPackages = category === "charter" && coverage.packages.length === 0;
   /** 覆盖表的行：迁移过的包车只有一行「整个商品」 */
-  const coverageAreas: { area_id: string; name: LocalizedText }[] = layered ? [{ area_id: WHOLE_PRODUCT_AREA, name: { zh: "整个商品" } }] : product.areas;
+  const coverageAreas: { area_id: string; name: LocalizedText }[] = layered ? [{ area_id: WHOLE_PRODUCT_AREA, name: lang === "en" ? { en: WHOLE_PRODUCT_EN } : { zh: "整个商品" } }] : product.areas;
   const groupNameOf = (id: string): string => groupName(id);
   const layerGroups = groups.map((group) => ({ id: group.vehicle_group_id, name: displayName(group.name).text, passengers: group.passengers, luggage: group.luggage }));
   const overlapFor = (layer: "itinerary" | "updown"): LayerOverlapDetail[] => (layerOverlap ?? []).filter((entry) => (entry.layer === "itinerary") === (layer === "itinerary"));
@@ -817,13 +825,14 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
   const CoverageHeading = charter ? "h4" : "h3";
   const surchargeAreaCount = new Set(surcharges.rows.filter((row) => !surcharges.removing.has(row.areaId) && (row.origin === null ? !row.deleted : row.enabled || surcharges.restoring.has(row.areaId))).map((row) => row.areaId)).size;
   const header = (field: PriceField): string => {
-    if (field === "kmPrice") return `${hasMileage ? "超出含公里数后每公里" : "超出每公里"}（${context.currency} / 公里）`;
-    const name = field === "base" ? (hasMileage ? "基础价 / 起步价" : "基础价") : fieldName(field, category === "charter" ? "charter_package" : "mileage_time");
+    if (field === "kmPrice") return tx(`${hasMileage ? "超出含公里数后每公里" : "超出每公里"}（${context.currency} / 公里）`, `${hasMileage ? "Per km beyond the included km" : "Per extra km"} (${context.currency} / km)`);
+    const name = field === "base" ? (hasMileage ? tx("基础价 / 起步价", "Base price / starting price") : tx("基础价", "Base price")) : fieldName(field, category === "charter" ? "charter_package" : "mileage_time");
+    if (lang === "en") return FIELD_UNITS_EN[field] ? `${name} (${FIELD_UNITS_EN[field]})` : `${name} (${context.currency}${FIELD_PER_EN[field] ?? ""})`;
     return FIELD_UNITS[field] ? `${name}（${FIELD_UNITS[field]}）` : `${name}（${context.currency}${FIELD_PER[field] ?? ""}）`;
   };
 
   return (
-    <StepShell frame={frame} slug="prices" title="③ 价格规则" hideTitle next={{ slug: "inventory", label: "保存并下一步" }} controller={controller}>
+    <StepShell frame={frame} slug="prices" title={tx("③ 价格规则", "③ Price rules")} hideTitle next={{ slug: "inventory", label: tx("保存并下一步", "Save and next") }} controller={controller}>
       {({ busy }) => {
         const locked = busy || readOnly;
         const groupsOverlap = overlapGroups();
@@ -838,25 +847,25 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 <span className="route-group__head">
                   <span className="route-group__name">{name}</span>
                   <span className="route-group__meta">
-                    <span>返程：</span>
+                    <span>{tx("返程：", "Return: ")}</span>
                     {hasBack ? (
-                      <Button size="sm" variant="text" title="两个方向是两组独立的价格" aria-label={`返程：有，到「${routeName(back)}」那一组`} onClick={() => {
+                      <Button size="sm" variant="text" title={tx("两个方向是两组独立的价格", "The two directions are two separate sets of prices")} aria-label={tx(`返程：有，到「${routeName(back)}」那一组`, `Return: yes, to the “${routeName(back)}” set`)} onClick={() => {
                           const first = routeRows.find((entry) => entry.areaId === back.from && entry.toAreaId === back.to);
                           if (first) focusAnchor(`price-row-${first.key}`);
                         }}>
-                        有
+                        {tx("有", "Yes")}
                       </Button>
                     ) : (
-                      <span>没有</span>
+                      <span>{tx("没有", "None")}</span>
                     )}
                     {!readOnly && !orphan && !hasBack && (
-                      <Button size="sm" variant="text" disabled={busy} aria-label={`给「${name}」建返程`} onClick={() => setCopyDraft(copyDraftFor(rows, route, context, null, undefined, groupIds))}>
-                        建返程
+                      <Button size="sm" variant="text" disabled={busy} aria-label={tx(`给「${name}」建返程`, `Create a return for “${name}”`)} onClick={() => setCopyDraft(copyDraftFor(rows, route, context, null, undefined, groupIds))}>
+                        {tx("建返程", "Create return")}
                       </Button>
                     )}
                     {!readOnly && !orphan && (
-                      <Button size="sm" variant="text" disabled={busy || !routeHasPrices(rows, route, context)} aria-label={`复制线路「${name}」`} onClick={() => setCopyDraft(copyDraftFor(rows, route, context, null, undefined, groupIds))}>
-                        复制
+                      <Button size="sm" variant="text" disabled={busy || !routeHasPrices(rows, route, context)} aria-label={tx(`复制线路「${name}」`, `Copy route “${name}”`)} onClick={() => setCopyDraft(copyDraftFor(rows, route, context, null, undefined, groupIds))}>
+                        {tx("复制", "Copy")}
                       </Button>
                     )}
                   </span>
@@ -894,10 +903,10 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 type="text"
                 inputMode={money ? "decimal" : "numeric"}
                 autoComplete="off"
-                aria-label={`${label}${ordinal} 的${fieldName(field, row.model)}`}
+                aria-label={tx(`${label}${ordinal} 的${fieldName(field, row.model)}`, `${fieldName(field, row.model)} for ${label}${ordinal}`)}
                 aria-invalid={bad(field)}
                 readOnly={rowLocked}
-                placeholder={field === "min" ? "不设" : undefined}
+                placeholder={field === "min" ? tx("不设", "Not set") : undefined}
                 value={row.values[field]}
                 onChange={(event) => update(row.key, {}, { [field]: event.target.value })}
                 onFocus={(event) => {
@@ -927,9 +936,9 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              aria-label={`${label}${ordinal} 的生效日期${field === "from" ? "从" : "到"}`}
+              aria-label={tx(`${label}${ordinal} 的生效日期${field === "from" ? "从" : "到"}`, `${label}${ordinal} valid ${field === "from" ? "from" : "to"}`)}
               aria-invalid={bad(field)}
-              placeholder={field === "to" ? "一直有效" : "年-月-日"}
+              placeholder={field === "to" ? tx("一直有效", "No end") : tx("年-月-日", "YYYY-MM-DD")}
               readOnly={rowLocked}
               value={row[field]}
               onChange={(event) => update(row.key, { [field]: event.target.value })}
@@ -945,8 +954,8 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
               <tr className="price-table__group">
                 <th colSpan={30} scope="colgroup">
                   <Icon name="alert-triangle" />
-                  {route ? `已经不在这个商品里的线路或车型组的线路价（${list.filter(isOrphan).length} 条）` : `已经不在这个商品里的区域或车型组的价格（${list.filter(isOrphan).length} 条）`}
-                  <span className="price-table__group-note">{route ? "这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。" : "这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。"}</span>
+                  {route ? tx(`已经不在这个商品里的线路或车型组的线路价（${list.filter(isOrphan).length} 条）`, `Route prices of routes or vehicle groups no longer in this product (${list.filter(isOrphan).length})`) : tx(`已经不在这个商品里的区域或车型组的价格（${list.filter(isOrphan).length} 条）`, `Prices of areas or vehicle groups no longer in this product (${list.filter(isOrphan).length})`)}
+                  <span className="price-table__group-note">{route ? tx("这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。", "These route prices don’t count now; choosing the areas / vehicle groups again makes them effective. Delete ones you don’t need.") : tx("这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。", "These prices don’t count now; choosing the areas / vehicle groups again makes them effective. Delete ones you don’t need.")}</span>
                 </th>
               </tr>
             )}
@@ -967,7 +976,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 <>
                   <th scope="row">
                     <span className={firstOfArea ? undefined : "visually-hidden"}>{areaName(row.areaId)}</span>
-                    {firstOfArea && area?.status === "disabled" && <StatusBadge tone="neutral" label="已停用" />}
+                    {firstOfArea && area?.status === "disabled" && <StatusBadge tone="neutral" label={tx("已停用", "Disabled")} />}
                   </th>
                   <td>
                     {groupName(row.vehicleGroupId)}
@@ -980,7 +989,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   {choicesAsText ? (
                     <span id={cellId(row.key, "direction")}>{directionName(row.direction ?? "both", station)}</span>
                   ) : (
-                    <select className="input input--sm select" id={cellId(row.key, "direction")} aria-label={`${label}${ordinal} 的方向`} disabled={rowLocked} value={row.direction ?? "both"} onChange={(event) => update(row.key, { direction: event.target.value as PriceDirection })}>
+                    <select className="input input--sm select" id={cellId(row.key, "direction")} aria-label={tx(`${label}${ordinal} 的方向`, `Direction of ${label}${ordinal}`)} disabled={rowLocked} value={row.direction ?? "both"} onChange={(event) => update(row.key, { direction: event.target.value as PriceDirection })}>
                       {(["both", "pickup", "dropoff"] as const).filter((direction) => (PRICE_DIRECTIONS as readonly string[]).includes(direction)).map((direction) => (
                         <option key={direction} value={direction}>
                           {directionName(direction, station)}
@@ -990,16 +999,16 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   )}
                 </td>
               )}
-              {category === "charter" && <td>{`${row.packageHours ?? ""} 小时`}</td>}
+              {category === "charter" && <td>{tx(`${row.packageHours ?? ""} 小时`, `${row.packageHours ?? ""} h`)}</td>}
               {models.length > 1 && (
                 <td>
                   {choicesAsText ? (
-                    <span>{row.model === "fixed" ? "一口价" : PRICING_MODEL_NAMES[row.model]}</span>
+                    <span>{row.model === "fixed" ? tx("一口价", "Fixed price") : pricingModelName(row.model)}</span>
                   ) : (
-                    <select className="input input--sm select" aria-label={`${label}${ordinal} 的计价方式`} disabled={rowLocked} value={row.model} onChange={(event) => update(row.key, { model: event.target.value as PricingModel })}>
+                    <select className="input input--sm select" aria-label={tx(`${label}${ordinal} 的计价方式`, `Pricing method of ${label}${ordinal}`)} disabled={rowLocked} value={row.model} onChange={(event) => update(row.key, { model: event.target.value as PricingModel })}>
                       {models.map((model) => (
                         <option key={model} value={model}>
-                          {model === "fixed" ? "一口价" : PRICING_MODEL_NAMES[model]}
+                          {model === "fixed" ? tx("一口价", "Fixed price") : pricingModelName(model)}
                         </option>
                       ))}
                     </select>
@@ -1013,7 +1022,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
               ))}
               <td>{date("from")}</td>
               <td>{date("to")}</td>
-              <td>{readOnly ? (reading.blank ? "—" : row.enabled ? "启用" : "已停用") : <input type="checkbox" aria-label={`启用这条价格：${label}${ordinal}`} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row.key, { enabled: event.target.checked })} />}</td>
+              <td>{readOnly ? (reading.blank ? "—" : row.enabled ? tx("启用", "Active") : tx("已停用", "Disabled")) : <input type="checkbox" aria-label={tx(`启用这条价格：${label}${ordinal}`, `Activate this price: ${label}${ordinal}`)} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row.key, { enabled: event.target.checked })} />}</td>
               <td>
                 <span className={`price-state price-state--${look.tone}`}>
                   <Icon name={look.icon} />
@@ -1021,13 +1030,13 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 </span>
                 {row.deleted && !readOnly && (
                   <Button size="sm" variant="text" disabled={busy} onClick={() => update(row.key, { deleted: false })}>
-                    撤销
+                    {tx("撤销", "Undo")}
                   </Button>
                 )}
               </td>
               {!readOnly && (
                 <td>
-                  <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="more" />} label={`${label}${segmentSuffix(row)} 的更多操作`} align="end">
+                  <Dropdown buttonClassName="icon-button" buttonContent={<Icon name="more" />} label={tx(`${label}${segmentSuffix(row)} 的更多操作`, `More actions for ${label}${segmentSuffix(row)}`)} align="end">
                     <button
                       type="button"
                       role="menuitem"
@@ -1040,15 +1049,15 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                           const at = current.findIndex((entry) => entry.key === segment.after);
                           return at < 0 ? [...current, added] : [...current.slice(0, at + 1), added, ...current.slice(at + 1)];
                         });
-                        setAnnounce(segment.from === "" ? "已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。" : `已在下面加了一行，从 ${segment.from} 开始`);
+                        setAnnounce(segment.from === "" ? tx("已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。", "Added a row below. The previous period has no end date; enter this period’s start date.") : tx(`已在下面加了一行，从 ${segment.from} 开始`, `Added a row below, starting ${segment.from}`));
                         requestAnimationFrame(() => focusAnchor(cellId(added.key, "from")));
                       }}
                     >
-                      <span className="menu-item__text">再加一段日期</span>
+                      <span className="menu-item__text">{tx("再加一段日期", "Add another date period")}</span>
                     </button>
                     {route && !orphan && (
                       <button type="button" role="menuitem" className="menu-item" disabled={busy || reading.rule === null} onClick={() => setCopyDraft(copyDraftFor(rows, routeOf(row), context, row.key))}>
-                        <span className="menu-item__text">复制这条线路…</span>
+                        <span className="menu-item__text">{tx("复制这条线路…", "Copy this route…")}</span>
                       </button>
                     )}
                     {row.id === null && (route || isExtraSegment(rows, row)) ? (
@@ -1061,19 +1070,19 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                           const index = list.findIndex((entry) => entry.key === row.key);
                           const neighbour = list[index - 1] ?? list[index + 1];
                           setRows((current) => withBlankRows(current.filter((entry) => entry.key !== row.key), context, areaIds, groupIds, defaultModel, coverage.packages));
-                          setAnnounce(`已删除这一行：${label}`);
+                          setAnnounce(tx(`已删除这一行：${label}`, `Deleted this row: ${label}`));
                           if (neighbour) requestAnimationFrame(() => focusAnchor(cellId(neighbour.key, "from")));
                         }}
                       >
-                        <span className="menu-item__text">删除这一行</span>
+                        <span className="menu-item__text">{tx("删除这一行", "Delete this row")}</span>
                       </button>
                     ) : row.id === null ? (
                       <button type="button" role="menuitem" className="menu-item menu-item--danger" disabled={busy || reading.blank} onClick={() => setRows((current) => withBlankRows(current.filter((entry) => entry.key !== row.key), context, areaIds, groupIds, defaultModel, coverage.packages))}>
-                        <span className="menu-item__text">清空这一行</span>
+                        <span className="menu-item__text">{tx("清空这一行", "Clear this row")}</span>
                       </button>
                     ) : (
                       <button type="button" role="menuitem" className="menu-item menu-item--danger" disabled={busy} onClick={() => update(row.key, { deleted: !row.deleted })}>
-                        <span className="menu-item__text">{row.deleted ? "撤销删除" : "删除"}</span>
+                        <span className="menu-item__text">{row.deleted ? tx("撤销删除", "Undo delete") : tx("删除", "Delete")}</span>
                       </button>
                     )}
                   </Dropdown>
@@ -1107,7 +1116,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                     {rejection.reload && (
                       <span className="alert__actions">
                         <Button size="sm" onClick={shared.reloadPrices}>
-                          重新读取价格
+                          {tx("重新读取价格", "Reload prices")}
                         </Button>
                       </span>
                     )}
@@ -1116,48 +1125,48 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
               )}
               {review.size > 0 && (
                 <Alert kind="warning">
-                  <strong className="alert__title">{`有 ${review.size} 条价格别人也改过同一项。`}</strong>
-                  <span>已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。</span>
+                  <strong className="alert__title">{tx(`有 ${review.size} 条价格别人也改过同一项。`, `${review.size} prices were also changed by someone else.`)}</strong>
+                  <span>{tx("已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。", "The latest content is loaded: cells you didn’t touch now show their changes; cells you both changed keep your change (rows are marked “Someone else changed this one too; please check”). Check before saving.")}</span>
                 </Alert>
               )}
               {groupsOverlap.length > 0 && (
                 <Alert kind="danger">
-                  <strong className="alert__title">{`有 ${overlaps.size} 条价格的生效日期重叠，保存前要改。`}</strong>
+                  <strong className="alert__title">{tx(`有 ${overlaps.size} 条价格的生效日期重叠，保存前要改。`, `The dates of ${overlaps.size} prices overlap; fix them before saving.`)}</strong>
                   <span className="error-summary__list">
                     {groupsOverlap.slice(0, 5).map((group) => (
                       <button key={group.text} type="button" className="link error-summary__item" onClick={() => focusAnchor(group.target)}>
                         {group.text}
                       </button>
                     ))}
-                    {groupsOverlap.length > 5 && <span>{`还有 ${groupsOverlap.length - 5} 组`}</span>}
+                    {groupsOverlap.length > 5 && <span>{tx(`还有 ${groupsOverlap.length - 5} 组`, `${groupsOverlap.length - 5} more groups`)}</span>}
                   </span>
                 </Alert>
               )}
             </div>
             {hasMileage && (
               <Alert kind="info">
-                <strong className="alert__title">按里程和时长计价的价格现在可以先设好。</strong>
-                <span>按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。</span>
+                <strong className="alert__title">{tx("按里程和时长计价的价格现在可以先设好。", "Mileage-and-time prices can be set up now.")}</strong>
+                <span>{tx("按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。", "Quoting by the customer’s actual route mileage and time needs route estimates, coming later; until then the price calendar shows prices within the starting distance and time.")}</span>
               </Alert>
             )}
-            {category === "charter" && <Alert kind="info">{CHARTER_SUPPLIER_PRICE_NOTE}</Alert>}
+            {category === "charter" && <Alert kind="info">{tx(CHARTER_SUPPLIER_PRICE_NOTE, CHARTER_SUPPLIER_PRICE_NOTE_EN)}</Alert>}
             {layered && <MigrationDiffBanner diff={migrationDiff.state.data} currency={context.currency} areaName={layerAreaName} groupName={groupNameOf} />}
             {/* 迁移差异没读出来时说一声（M9P-07F），不当成「没有差异」 */}
             {layered && migrationDiff.state.status === "error" && (
               <Alert kind="warning">
-                <span data-migration-diff-error>迁移差异（迁移前后套餐价不一致的地方）没有读出来。</span>{" "}
+                <span data-migration-diff-error>{tx("迁移差异（迁移前后套餐价不一致的地方）没有读出来。", "Migration differences (where package prices differ before and after migration) couldn’t be loaded.")}</span>{" "}
                 <Button size="sm" variant="text" onClick={migrationDiff.reload}>
-                  重试
+                  {tx("重试", "Try again")}
                 </Button>
               </Alert>
             )}
             {layered && (
-              <nav className="price-sections" aria-label="本页的分块">
+              <nav className="price-sections" aria-label={tx("本页的分块", "Sections of this page")}>
                 {(
                   [
                     ["base-pricing-title", LAYER_TEXT.packageTitle],
-                    ["itinerary-title", `${LAYER_TEXT.itineraryTitle}（${layerAreaCount(itinerary)} 个区域）`],
-                    ["updown-title", `${LAYER_TEXT.updownTitle}（${layerAreaCount(updown)} 个区域）`],
+                    ["itinerary-title", tx(`${LAYER_TEXT.itineraryTitle}（${layerAreaCount(itinerary)} 个区域）`, `${LAYER_TEXT.itineraryTitle} (${layerAreaCount(itinerary)} areas)`)],
+                    ["updown-title", tx(`${LAYER_TEXT.updownTitle}（${layerAreaCount(updown)} 个区域）`, `${LAYER_TEXT.updownTitle} (${layerAreaCount(updown)} areas)`)],
                     [AIRPORT_TABLE_ID, charterAirportText("tenant.charterAirport.prices.title")],
                   ] as const
                 ).map(([anchor, text], index) => (
@@ -1178,35 +1187,35 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
               </nav>
             )}
             {charter && !layered && (
-              <nav className="price-sections" aria-label="本页的分块">
+              <nav className="price-sections" aria-label={tx("本页的分块", "Sections of this page")}>
                 <a className="link" href="#base-pricing-title" onClick={(event) => {
                   event.preventDefault();
                   focusAnchor("base-pricing-title");
                 }}>
-                  基础定价
+                  {tx("基础定价", "Base pricing")}
                 </a>
                 <span aria-hidden="true">·</span>
                 <a className="link" href="#surcharge-title" onClick={(event) => {
                   event.preventDefault();
                   focusAnchor("surcharge-title");
                 }}>
-                  {`区域加价（${surchargeAreaCount} 个区域）`}
+                  {tx(`区域加价（${surchargeAreaCount} 个区域）`, `Area surcharges (${surchargeAreaCount} areas)`)}
                 </a>
               </nav>
             )}
             {charter && (
               <h3 className="price-section-title" id="base-pricing-title" tabIndex={-1}>
-                {layered ? `${LAYER_TEXT.packageTitle}（按车型组 × 套餐填一次，整个商品通用）` : "基础定价"}
+                {layered ? tx(`${LAYER_TEXT.packageTitle}（按车型组 × 套餐填一次，整个商品通用）`, `${LAYER_TEXT.packageTitle} (once per vehicle group × package, for the whole product)`) : tx("基础定价", "Base pricing")}
               </h3>
             )}
             {category === "charter" && (
               <div className="price-packages">
-                <span className="price-packages__label">套餐：</span>
+                <span className="price-packages__label">{tx("套餐：", "Packages: ")}</span>
                 {coverage.packages.map((hours) => (
                   <span key={hours} className="tag price-packages__tag">
-                    {`${hours} 小时`}
+                    {tx(`${hours} 小时`, `${hours} h`)}
                     {!readOnly && (
-                      <button type="button" className="price-packages__remove" aria-label={`删除 ${hours} 小时套餐`} disabled={busy} onClick={() => (rows.some((row) => row.packageHours === hours && row.id !== null && !row.deleted) ? setRemovingPackage(hours) : removePackage(hours))}>
+                      <button type="button" className="price-packages__remove" aria-label={tx(`删除 ${hours} 小时套餐`, `Delete the ${hours}-hour package`)} disabled={busy} onClick={() => (rows.some((row) => row.packageHours === hours && row.id !== null && !row.deleted) ? setRemovingPackage(hours) : removePackage(hours))}>
                         <Icon name="x" />
                       </button>
                     )}
@@ -1215,7 +1224,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 {!readOnly && !noPackages && (
                   <Button size="sm" disabled={busy} onClick={() => setAddingPackage({ hours: "", km: "", attempted: false })}>
                     <Icon name="plus" />
-                    新增套餐
+                    {tx("新增套餐", "New package")}
                   </Button>
                 )}
               </div>
@@ -1223,11 +1232,11 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
             {noPackages ? (
               <section className="card">
                 <div className="state-block">
-                  <h3 className="state-block__title">先加一个套餐</h3>
-                  <p className="state-block__description">{layered ? "包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。" : "包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。"}</p>
+                  <h3 className="state-block__title">{tx("先加一个套餐", "Add a package first")}</h3>
+                  <p className="state-block__description">{layered ? tx("包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。", "Charters are sold as packages, e.g. “10 h / 300 km”. Once you add a package, each vehicle group is listed below for its package price (filled once for the whole product).") : tx("包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。", "Charters are sold as packages, e.g. “10 h / 300 km”. Once you add a package, each area and vehicle group is listed below for its package price.")}</p>
                   {!readOnly && (
                     <Button variant="primary" onClick={() => setAddingPackage({ hours: "", km: "", attempted: false })}>
-                      新增套餐
+                      {tx("新增套餐", "New package")}
                     </Button>
                   )}
                 </div>
@@ -1238,44 +1247,44 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   <div className="card__title-row">
                     <CoverageHeading className="coverage__title" id="coverage-title">
                       {coverage.priced === 0 ? (
-                        "还没有设价格"
+                        tx("还没有设价格", "No prices set yet")
                       ) : coverage.missing === 0 ? (
                         <span className="coverage__ok">
                           <Icon name="check" />
-                          {`${coverage.total} 个组合都有价格`}
+                          {tx(`${coverage.total} 个组合都有价格`, `All ${coverage.total} combinations have prices`)}
                         </span>
                       ) : (
                         <>
-                          {`${coverage.total} 个组合里 ${coverage.priced} 个有价格，`}
+                          {tx(`${coverage.total} 个组合里 ${coverage.priced} 个有价格，`, `${coverage.priced} of ${coverage.total} combinations have prices, `)}
                           <span className="coverage__missing">
                             <Icon name="alert-triangle" />
-                            {`${coverage.missing} 个没有价格`}
+                            {tx(`${coverage.missing} 个没有价格`, `${coverage.missing} without prices`)}
                           </span>
                         </>
                       )}
                     </CoverageHeading>
                     <Button size="sm" variant="text" aria-expanded={coverageOpen} aria-controls="coverage-table" onClick={() => setCoverageOpen(!coverageOpen)}>
-                      {coverageOpen ? "收起覆盖表" : "展开覆盖表"}
+                      {coverageOpen ? tx("收起覆盖表", "Hide coverage") : tx("展开覆盖表", "Show coverage")}
                     </Button>
                   </div>
-                  <p className="field__hint">{coverage.priced === 0 ? (onPlatform ? "供应商还没有给任何组合设价格。" : "在下面的表格里填。每一行是一个组合，填上价格、点保存就行。") : coverage.missing > 0 ? "没有价格的组合，客人询价时报不出价。" : ""}</p>
+                  <p className="field__hint">{coverage.priced === 0 ? (onPlatform ? tx("供应商还没有给任何组合设价格。", "The supplier hasn't priced any combination yet.") : tx("在下面的表格里填。每一行是一个组合，填上价格、点保存就行。", "Fill in the table below. Each row is a combination: enter prices and click Save.")) : coverage.missing > 0 ? tx("没有价格的组合，客人询价时报不出价。", "Combinations without prices can't be quoted.") : ""}</p>
                   {coverageOpen && (
                     <div id="coverage-table">
                       {viewOptions.length > 0 && (
                         <fieldset className="draw-bar__kind coverage__view">
-                          <legend className="visually-hidden">看哪个</legend>
-                          <span aria-hidden="true">看：</span>
+                          <legend className="visually-hidden">{tx("看哪个", "View")}</legend>
+                          <span aria-hidden="true">{tx("看：", "View: ")}</span>
                           {viewOptions.map((option) => (
                             <label key={option.value} className="choice">
                               <input type="radio" name="coverage-view" checked={currentView === option.value} onChange={() => setView(option.value)} />
-                              <span className="choice__text">{`${option.label}${missingIn(option.value) > 0 ? `（缺 ${missingIn(option.value)}）` : ""}`}</span>
+                              <span className="choice__text">{tx(`${option.label}${missingIn(option.value) > 0 ? `（缺 ${missingIn(option.value)}）` : ""}`, `${option.label}${missingIn(option.value) > 0 ? ` (${missingIn(option.value)} missing)` : ""}`)}</span>
                             </label>
                           ))}
                         </fieldset>
                       )}
-                      <div className="coverage__scroll" tabIndex={0} role="region" aria-label="覆盖表">
+                      <div className="coverage__scroll" tabIndex={0} role="region" aria-label={tx("覆盖表", "Coverage")}>
                         <table className="coverage__table">
-                          <caption className="visually-hidden">{`各区域、各车型组的价格（${context.currency}）`}</caption>
+                          <caption className="visually-hidden">{tx(`各区域、各车型组的价格（${context.currency}）`, `Prices by area and vehicle group (${context.currency})`)}</caption>
                           <thead>
                             <tr>
                               <td />
@@ -1296,21 +1305,21 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                                   const rule = combo?.row ? readings.get(combo.row.key)?.rule : undefined;
                                   const unsaved = combo?.row ? rowChange(combo.row, readings.get(combo.row.key) ?? readRow(combo.row, context)) !== "none" : false;
                                   const price = rule ? lowestText(rule.pricing, context.currency) : null;
-                                  const label = `${displayName(area.name).text}，${displayName(group.name).text}${viewOptions.length > 0 ? `，${viewOptions.find((option) => option.value === currentView)?.label ?? ""}` : ""}：${rule ? lowestText(rule.pricing, context.currency, true) : "没有价格"}。到价格表里看这一行`;
+                                  const label = tx(`${displayName(area.name).text}，${displayName(group.name).text}${viewOptions.length > 0 ? `，${viewOptions.find((option) => option.value === currentView)?.label ?? ""}` : ""}：${rule ? lowestText(rule.pricing, context.currency, true) : "没有价格"}。到价格表里看这一行`, `${displayName(area.name).text}, ${displayName(group.name).text}${viewOptions.length > 0 ? `, ${viewOptions.find((option) => option.value === currentView)?.label ?? ""}` : ""}: ${rule ? lowestText(rule.pricing, context.currency, true) : "no price"}. Go to this row in the price table`);
                                   return (
                                     <td key={group.vehicle_group_id}>
                                       <button type="button" className={price === null ? "coverage__cell coverage__cell--missing" : "coverage__cell"} aria-label={label} onClick={() => jumpTo(area.area_id, group.vehicle_group_id)}>
                                         {price === null ? (
                                           <>
                                             <Icon name="alert-triangle" />
-                                            没有价格
+                                            {tx("没有价格", "No price")}
                                           </>
                                         ) : (
                                           <span className="coverage__price">{price}</span>
                                         )}
-                                        {combo?.viaBoth && <span className="coverage__note">通用价</span>}
-                                        {combo?.state === "upcoming" && <span className="coverage__note coverage__note--info">{`${combo.from} 起`}</span>}
-                                        {unsaved && <span className="coverage__note">未保存</span>}
+                                        {combo?.viaBoth && <span className="coverage__note">{tx("通用价", "Both directions")}</span>}
+                                        {combo?.state === "upcoming" && <span className="coverage__note coverage__note--info">{tx(`${combo.from} 起`, `From ${combo.from}`)}</span>}
+                                        {unsaved && <span className="coverage__note">{tx("未保存", "Unsaved")}</span>}
                                       </button>
                                     </td>
                                   );
@@ -1327,9 +1336,9 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 <div className="price-filters">
                   {!layered && (
                     <label className="price-filters__item">
-                      <span>区域</span>
+                      <span>{tx("区域", "Area")}</span>
                       <select className="input input--sm select" value={filterArea} onChange={(event) => setFilterArea(event.target.value)}>
-                        <option value="all">全部</option>
+                        <option value="all">{tx("全部", "All")}</option>
                         {product.areas.map((area) => (
                           <option key={area.area_id} value={area.area_id}>
                             {displayName(area.name).text}
@@ -1339,9 +1348,9 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                     </label>
                   )}
                   <label className="price-filters__item">
-                    <span>车型组</span>
+                    <span>{tx("车型组", "Vehicle group")}</span>
                     <select className="input input--sm select" value={filterGroup} onChange={(event) => setFilterGroup(event.target.value)}>
-                      <option value="all">全部</option>
+                      <option value="all">{tx("全部", "All")}</option>
                       {groups.map((group) => (
                         <option key={group.vehicle_group_id} value={group.vehicle_group_id}>
                           {displayName(group.name).text}
@@ -1351,11 +1360,11 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   </label>
                   <label className="choice">
                     <input type="checkbox" checked={onlyMissing} onChange={(event) => setOnlyMissing(event.target.checked)} />
-                    <span className="choice__text">只看没有价格的</span>
+                    <span className="choice__text">{tx("只看没有价格的", "Only without prices")}</span>
                   </label>
                   <label className="choice">
                     <input type="checkbox" checked={showExpired} onChange={(event) => setShowExpired(event.target.checked)} />
-                    <span className="choice__text">{`显示已过期的${hiddenExpired > 0 ? `（${hiddenExpired} 条）` : ""}`}</span>
+                    <span className="choice__text">{tx(`显示已过期的${hiddenExpired > 0 ? `（${hiddenExpired} 条）` : ""}`, `Show expired${hiddenExpired > 0 ? ` (${hiddenExpired})` : ""}`)}</span>
                   </label>
                   {frame.source.canExportPrices && (
                     <span className="price-filters__transfer">
@@ -1363,10 +1372,10 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                         buttonClassName="button button--secondary button--sm"
                         buttonContent={
                           download.busy ? (
-                            "正在准备文件…"
+                            tx("正在准备文件…", "Preparing file…")
                           ) : (
                             <>
-                              导入 / 导出
+                              {tx("导入 / 导出", "Import / export")}
                               <Icon name="chevron-down" />
                             </>
                           )
@@ -1374,19 +1383,19 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                         align="end"
                       >
                         <button type="button" role="menuitem" className="menu-item" disabled={download.busy} onClick={() => void download.run((session) => exportPrices(session, product.id, "none"), "price-template.xlsx")}>
-                          <span className="menu-item__text">下载空白模版</span>
+                          <span className="menu-item__text">{tx("下载空白模版", "Download blank template")}</span>
                         </button>
                         <button type="button" role="menuitem" className="menu-item" disabled={download.busy || prices.items.length === 0} onClick={() => void download.run((session) => exportPrices(session, product.id, "all"), "prices.xlsx")}>
                           <span className="menu-item__text">
-                            {prices.items.length === 0 ? "导出现有的价格（还没有价格）" : `导出现有的价格（${prices.items.length} 条）`}
-                            {changeTotal > 0 && <span className="menu-item__note">不含你没保存的修改</span>}
+                            {prices.items.length === 0 ? tx("导出现有的价格（还没有价格）", "Export current prices (none yet)") : tx(`导出现有的价格（${prices.items.length} 条）`, `Export current prices (${prices.items.length})`)}
+                            {changeTotal > 0 && <span className="menu-item__note">{tx("不含你没保存的修改", "Excludes your unsaved changes")}</span>}
                           </span>
                         </button>
                         {!readOnly && (
                           <>
                             <hr className="menu-divider" />
                             <Link role="menuitem" className="menu-item" to={importPath(product.id, "prices")}>
-                              <span className="menu-item__text">导入价格…</span>
+                              <span className="menu-item__text">{tx("导入价格…", "Import prices…")}</span>
                             </Link>
                           </>
                         )}
@@ -1395,12 +1404,12 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   )}
                 </div>
 
-                {p2p && models.includes("fixed") && <p className="field__hint">「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。</p>}
+                {p2p && models.includes("fixed") && <p className="field__hint">{tx("「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。", "“Included km” and “Per extra km” are optional, only for fixed prices, and must be filled together. Quotes use this order’s route distance; part of a km counts as 1 km and is added to the fixed price (unlike the prorated “mileage + time”).")}</p>}
                 <div className="price-table__scroll" id="price-table" tabIndex={-1}>
                   {visible.length === 0 ? (
                     <div className="state-block">
-                      <h3 className="state-block__title">没有符合条件的价格</h3>
-                      <p className="state-block__description">换个条件试试。</p>
+                      <h3 className="state-block__title">{tx("没有符合条件的价格", "No prices match")}</h3>
+                      <p className="state-block__description">{tx("换个条件试试。", "Try other filters.")}</p>
                       <Button
                         onClick={() => {
                           setFilterArea("all");
@@ -1408,31 +1417,31 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                           setOnlyMissing(false);
                         }}
                       >
-                        清空筛选
+                        {tx("清空筛选", "Clear filters")}
                       </Button>
                     </div>
                   ) : (
                     <table className="price-table" onKeyDown={onTableKey}>
-                      <caption className="visually-hidden">{layered ? "套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填" : "价格表：每一行是一条价格，没有价格的组合空着等填"}</caption>
+                      <caption className="visually-hidden">{layered ? tx("套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填", "Package prices: once per vehicle group × package for the whole product; combinations without prices are empty, awaiting filling") : tx("价格表：每一行是一条价格，没有价格的组合空着等填", "Price table: each row is a price; combinations without prices are empty, awaiting filling")}</caption>
                       <thead>
                         <tr>
-                          {!layered && <th scope="col">区域</th>}
-                          <th scope="col">车型组</th>
-                          {category === "airport_transfer" && <th scope="col">方向</th>}
-                          {category === "charter" && <th scope="col">套餐</th>}
-                          {models.length > 1 && <th scope="col">计价方式</th>}
+                          {!layered && <th scope="col">{tx("区域", "Area")}</th>}
+                          <th scope="col">{tx("车型组", "Vehicle group")}</th>
+                          {category === "airport_transfer" && <th scope="col">{tx("方向", "Direction")}</th>}
+                          {category === "charter" && <th scope="col">{tx("套餐", "Package")}</th>}
+                          {models.length > 1 && <th scope="col">{tx("计价方式", "Pricing method")}</th>}
                           {valueFields.map((field) => (
                             <th key={field} scope="col" className="price-table__number">
                               {header(field)}
                             </th>
                           ))}
-                          <th scope="col">生效日期 从</th>
-                          <th scope="col">到</th>
-                          <th scope="col">启用</th>
-                          <th scope="col">现在怎么样</th>
+                          <th scope="col">{tx("生效日期 从", "Valid from")}</th>
+                          <th scope="col">{tx("到", "To")}</th>
+                          <th scope="col">{tx("启用", "Active")}</th>
+                          <th scope="col">{tx("现在怎么样", "Status now")}</th>
                           {!readOnly && (
                             <th scope="col">
-                              <span className="visually-hidden">操作</span>
+                              <span className="visually-hidden">{tx("操作", "Actions")}</span>
                             </th>
                           )}
                         </tr>
@@ -1444,7 +1453,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   )}
                 </div>
                 <p className="price-meaning" aria-live="polite">
-                  <strong>这一行的意思：</strong>
+                  <strong>{tx("这一行的意思：", "What this row means: ")}</strong>
                   {meaning(false)}
                 </p>
               </>
@@ -1453,7 +1462,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
             {p2p && (
               <section className="card surcharge route-prices" aria-labelledby="route-title">
                 <h3 className="surcharge__title" id="route-title" tabIndex={-1}>
-                  线路价
+                  {tx("线路价", "Route prices")}
                 </h3>
                 <p className="surcharge__lead">
                   {ROUTE_LEAD}
@@ -1463,15 +1472,15 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                 {!readOnly &&
                   (routeAreas.length < 2 ? (
                     <p className="field__hint">
-                      这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。{" "}
+                      {tx("这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。", "This product has only one service area, so there are no cross-area routes. To set route prices, choose another service area in step ① first.")}{" "}
                       <Link className="link" to={frame.source.paths.step(product.id, "basic", "areas")}>
-                        去第 ① 步选
+                        {tx("去第 ① 步选", "Go to step ①")}
                       </Link>
                     </p>
                   ) : (
                     <div className="surcharge-pick route-pick">
                       <div className="route-pick__row">
-                        <span className="route-pick__label">服务线路</span>
+                        <span className="route-pick__label">{tx("服务线路", "Service route")}</span>
                         <RouteSelects
                           idPrefix="route-pick"
                           areas={routeAreas}
@@ -1485,7 +1494,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                           }}
                         />
                         <Button size="sm" className="route-pick__add" disabled={busy} onClick={confirmRoute}>
-                          确认添加
+                          {tx("确认添加", "Add")}
                         </Button>
                       </div>
                       {routePickError !== null && (
@@ -1496,23 +1505,23 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                       <div className="surcharge-pick__links">
                         {canManageAreas && !onPlatform && (
                           <NewTabLink to={`${AREA_NEW_PATH}?biz=point_to_point&role=pricing`} className="link surcharge-pick__new">
-                            新增自定义区域
+                            {tx("新增自定义区域", "New custom area")}
                           </NewTabLink>
                         )}
                         {(onPlatform || canReadAreas) && <AreaMapButton areaIds={areaIds} {...(frame.source.tenantId !== null ? { tenantId: frame.source.tenantId } : {})} />}
                       </div>
-                      {canManageAreas && !onPlatform && <p className="field__hint">新区域要先在第 ① 步加进这个商品。</p>}
+                      {canManageAreas && !onPlatform && <p className="field__hint">{tx("新区域要先在第 ① 步加进这个商品。", "New areas must first be added to this product in step ①.")}</p>}
                     </div>
                   ))}
                 {routeRows.length === 0 ? (
-                  <p className="surcharge__lead">{onPlatform || readOnly ? "还没有线路价，每条线路都用上面的区域价。" : "还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。"}</p>
+                  <p className="surcharge__lead">{onPlatform || readOnly ? tx("还没有线路价，每条线路都用上面的区域价。", "No route prices yet; every route uses the area prices above.") : tx("还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。", "No route prices yet; every route uses the area prices above. To price a route separately (e.g. city to airport, with different prices each way), choose the pickup and drop-off areas above and click “Add”.")}</p>
                 ) : (
                   <>
                     <div className="price-filters">
                       <label className="price-filters__item">
-                        <span>车型组</span>
-                        <select className="input input--sm select" aria-label="线路价的车型组" value={routeGroup} onChange={(event) => setRouteGroup(event.target.value)}>
-                          <option value="all">全部</option>
+                        <span>{tx("车型组", "Vehicle group")}</span>
+                        <select className="input input--sm select" aria-label={tx("线路价的车型组", "Vehicle group of route prices")} value={routeGroup} onChange={(event) => setRouteGroup(event.target.value)}>
+                          <option value="all">{tx("全部", "All")}</option>
                           {groups.map((group) => (
                             <option key={group.vehicle_group_id} value={group.vehicle_group_id}>
                               {displayName(group.name).text}
@@ -1522,41 +1531,41 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                       </label>
                       <label className="choice">
                         <input type="checkbox" checked={routeExpired} onChange={(event) => setRouteExpired(event.target.checked)} />
-                        <span className="choice__text">{`显示已过期的线路价${routeExpiredCount > 0 ? `（${routeExpiredCount} 条）` : ""}`}</span>
+                        <span className="choice__text">{tx(`显示已过期的线路价${routeExpiredCount > 0 ? `（${routeExpiredCount} 条）` : ""}`, `Show expired route prices${routeExpiredCount > 0 ? ` (${routeExpiredCount})` : ""}`)}</span>
                       </label>
                     </div>
                     <div className="price-table__scroll" id="route-table" tabIndex={-1}>
                       {visibleRoutes.length === 0 ? (
                         <div className="state-block">
-                          <h4 className="state-block__title">没有符合条件的线路价</h4>
+                          <h4 className="state-block__title">{tx("没有符合条件的线路价", "No route prices match")}</h4>
                           <Button
                             onClick={() => {
                               setRouteGroup("all");
                               setRouteExpired(true);
                             }}
                           >
-                            清空筛选
+                            {tx("清空筛选", "Clear filters")}
                           </Button>
                         </div>
                       ) : (
                         <table className="price-table" onKeyDown={onTableKey}>
-                          <caption className="visually-hidden">线路价：按线路分组，每一行是一条线路价（只管这一个方向）</caption>
+                          <caption className="visually-hidden">{tx("线路价：按线路分组，每一行是一条线路价（只管这一个方向）", "Route prices: grouped by route; each row is a route price (one direction only)")}</caption>
                           <thead>
                             <tr>
-                              <th scope="col">车型组</th>
-                              {models.length > 1 && <th scope="col">计价方式</th>}
+                              <th scope="col">{tx("车型组", "Vehicle group")}</th>
+                              {models.length > 1 && <th scope="col">{tx("计价方式", "Pricing method")}</th>}
                               {valueFields.map((field) => (
                                 <th key={field} scope="col" className="price-table__number">
-                                  {field === "base" && !hasMileage ? `价格（${context.currency}）` : header(field)}
+                                  {field === "base" && !hasMileage ? tx(`价格（${context.currency}）`, `Price (${context.currency})`) : header(field)}
                                 </th>
                               ))}
-                              <th scope="col">生效日期 从</th>
-                              <th scope="col">到</th>
-                              <th scope="col">启用</th>
-                              <th scope="col">现在怎么样</th>
+                              <th scope="col">{tx("生效日期 从", "Valid from")}</th>
+                              <th scope="col">{tx("到", "To")}</th>
+                              <th scope="col">{tx("启用", "Active")}</th>
+                              <th scope="col">{tx("现在怎么样", "Status now")}</th>
                               {!readOnly && (
                                 <th scope="col">
-                                  <span className="visually-hidden">操作</span>
+                                  <span className="visually-hidden">{tx("操作", "Actions")}</span>
                                 </th>
                               )}
                             </tr>
@@ -1566,7 +1575,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                       )}
                     </div>
                     <p className="price-meaning" aria-live="polite">
-                      <strong>这一行的意思：</strong>
+                      <strong>{tx("这一行的意思：", "What this row means: ")}</strong>
                       {meaning(true)}
                     </p>
                   </>
@@ -1579,7 +1588,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   state={itinerary}
                   title={LAYER_TEXT.itineraryTitle}
                   headingId="itinerary-title"
-                  lead={`经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，${LAYER_TEXT.emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。`}
+                  lead={tx(`经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，${LAYER_TEXT.emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。`, `Surcharge when a stop is in these areas: once per order per area, different areas add up; also charged if pickup or drop-off is in the same area. Enter one amount per vehicle group; ${LAYER_TEXT.emptyCell} (that vehicle group isn’t quoted with a stop here; enter 0 for no surcharge). The product’s base price areas can be set too.`)}
                   product={product}
                   groups={layerGroups}
                   currency={context.currency}
@@ -1598,7 +1607,7 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                   state={updown}
                   title={LAYER_TEXT.updownTitle}
                   headingId="updown-title"
-                  lead={`上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。${LAYER_TEXT.emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。`}
+                  lead={tx(`上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。${LAYER_TEXT.emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。`, `Surcharge when the pickup or drop-off is in these areas (far from the city, needing empty driving): charged once each for pickup and drop-off, even in the same area. Pickups and drop-offs in the product’s base price areas have no surcharge, so base price areas can’t have one. ${LAYER_TEXT.emptyCell} (enter 0 for no surcharge). Pre-migration waypoint surcharges have moved to “Itinerary surcharge”.`)}
                   product={product}
                   groups={layerGroups}
                   currency={context.currency}
@@ -1673,15 +1682,15 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
             <Dialog
               open={addingPackage !== null}
               size="form"
-              title="新增套餐"
+              title={tx("新增套餐", "New package")}
               onClose={() => setAddingPackage(null)}
               footer={
                 <>
                   <Button variant="secondary" onClick={() => setAddingPackage(null)}>
-                    取消
+                    {tx("取消", "Cancel")}
                   </Button>
                   <Button variant="primary" onClick={addPackage}>
-                    新增
+                    {tx("新增", "Add")}
                   </Button>
                 </>
               }
@@ -1693,14 +1702,14 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
                     return (
                       <div key={field} className="field">
                         <label className="field__label" htmlFor={`package-${field}`}>
-                          {field === "hours" ? "套餐时长（小时）" : "套餐公里（公里）"}
+                          {field === "hours" ? tx("套餐时长（小时）", "Package hours (h)") : tx("套餐公里（公里）", "Package distance (km)")}
                           <span className="field__required" aria-hidden="true">
                             {" *"}
                           </span>
                         </label>
                         <input className="input" id={`package-${field}`} inputMode="numeric" autoComplete="off" {...(field === "hours" ? { "data-autofocus": true } : {})} aria-invalid={issue !== null || undefined} value={addingPackage[field]} onChange={(event) => setAddingPackage({ ...addingPackage, [field]: event.target.value })} />
                         {issue !== null && <p className="field__error">{issue}</p>}
-                        {field === "km" && <p className="field__hint">先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。</p>}
+                        {field === "km" && <p className="field__hint">{tx("先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。", "First fills this km into every row of this package; you can then edit row by row in the table.")}</p>}
                       </div>
                     );
                   })}
@@ -1709,20 +1718,20 @@ export function PriceRulesTab({ shared }: { shared: PricesShared }) {
             </Dialog>
             <Dialog
               open={removingPackage !== null}
-              title={`删除 ${removingPackage ?? ""} 小时套餐？`}
+              title={tx(`删除 ${removingPackage ?? ""} 小时套餐？`, `Delete the ${removingPackage ?? ""}-hour package?`)}
               onClose={() => setRemovingPackage(null)}
               footer={
                 <>
                   <Button variant="secondary" data-autofocus onClick={() => setRemovingPackage(null)}>
-                    取消
+                    {tx("取消", "Cancel")}
                   </Button>
                   <Button className="button--danger-text" onClick={() => removingPackage !== null && removePackage(removingPackage)}>
-                    标成将删除
+                    {tx("标成将删除", "Mark for deletion")}
                   </Button>
                 </>
               }
             >
-              <p>{`这个套餐下的 ${rows.filter((row) => row.packageHours === removingPackage && row.id !== null).length} 条价格会标成「将删除」，点保存后才真的删除。`}</p>
+              <p>{tx(`这个套餐下的 ${rows.filter((row) => row.packageHours === removingPackage && row.id !== null).length} 条价格会标成「将删除」，点保存后才真的删除。`, `${rows.filter((row) => row.packageHours === removingPackage && row.id !== null).length} prices of this package will be marked “Will be deleted” and are only deleted when you save.`)}</p>
             </Dialog>
           </>
         );

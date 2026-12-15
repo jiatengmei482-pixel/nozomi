@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3290 条：写死 3290 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3289 条：写死 3289 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 

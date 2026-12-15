@@ -7,12 +7,12 @@
  */
 import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
 import { zhEn } from "../../../lib/console-lang.ts";
-import { PRICE_LIMITS, PRICING_MODEL_NAMES, type PricingModel } from "@nozomi/domain";
+import { PRICE_LIMITS, type PricingModel } from "@nozomi/domain";
 import type { ReactNode } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { Dialog } from "../../../components/Dialog.tsx";
 import { Icon } from "../../../components/Icon.tsx";
-import { MODEL_FIELDS, type PriceContext, type PriceField, type PriceRow, fieldName } from "../../../lib/price-form.ts";
+import { MODEL_FIELDS, type PriceContext, type PriceField, type PriceRow, fieldName, pricingModelName } from "../../../lib/price-form.ts";
 import { tidyAmountDisplay } from "../../../lib/product-display.ts";
 import {
   type CopyDraft,
@@ -189,7 +189,7 @@ export function AddRouteDialog(props: {
               {props.models.map((model) => (
                 <label key={model} className="choice">
                   <input type="radio" name="route-model" checked={draft.model === model} onChange={() => setDraft({ ...draft, model })} />
-                  <span className="choice__text">{model === "fixed" ? tx("一口价", "Fixed price") : PRICING_MODEL_NAMES[model]}</span>
+                  <span className="choice__text">{model === "fixed" ? tx("一口价", "Fixed price") : pricingModelName(model)}</span>
                 </label>
               ))}
             </fieldset>

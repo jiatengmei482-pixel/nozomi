@@ -26,6 +26,7 @@ import {
   isSurchargeModel,
   priceCoverage,
   type PlaceType,
+  PRICING_MODEL_NAMES,
   priceDirectionNames,
   priceRuleIsActive,
   priceRuleIssues,
@@ -104,8 +105,22 @@ export function fieldName(field: PriceField, model: PricingModel): string {
   return field === "base" && model === "mileage_time" ? tx("起步价", "Starting price") : documentConsoleLang() === "en" ? FIELD_NAMES_EN[field] : FIELD_NAMES[field];
 }
 
+const DIRECTION_NAMES_EN: Readonly<Record<PriceDirection, string>> = { pickup: "Pickup", dropoff: "Drop-off", both: "Pickup & drop-off" };
+const STATION_DIRECTION_NAMES_EN: Readonly<Record<PriceDirection, string>> = { pickup: "Station pickup", dropoff: "Station drop-off", both: "Station pickup & drop-off" };
+
 export function directionName(direction: PriceDirection | TripDirection, station: boolean): string {
+  if (documentConsoleLang() === "en") return (station ? STATION_DIRECTION_NAMES_EN : DIRECTION_NAMES_EN)[direction];
   return priceDirectionNames(station ? "station" : null)[direction];
+}
+
+/** 包车价格要含高速费、停车费（@nozomi/domain 的 CHARTER_SUPPLIER_PRICE_NOTE）的英文（M13-13）。 */
+export const CHARTER_SUPPLIER_PRICE_NOTE_EN = "Charter prices must include highway tolls and parking: the customer pays one all-inclusive price, and tolls or parking can’t be charged after service. Time and distance beyond the package are still charged by the product rules.";
+
+const PRICING_MODEL_NAMES_EN: Readonly<Record<PricingModel, string>> = { fixed: "Fixed price", mileage_time: "Mileage + time", charter_package: "Charter package", charter_area_surcharge: "Pickup/drop-off surcharge", charter_itinerary_surcharge: "Itinerary surcharge", charter_airport_package: "Airport package price" };
+
+/** 计价方式的名字；供应商后台选 English 时英文（M13-13）。 */
+export function pricingModelName(model: PricingModel): string {
+  return documentConsoleLang() === "en" ? PRICING_MODEL_NAMES_EN[model] : PRICING_MODEL_NAMES[model];
 }
 
 /** 接送点是不是按「接站 / 送站」叫的那一类（以 @nozomi/domain 的 priceDirectionNames 为准）。 */
