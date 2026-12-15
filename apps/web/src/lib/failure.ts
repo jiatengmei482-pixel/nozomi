@@ -74,7 +74,6 @@ const API_ERROR_EN: Readonly<Record<string, string>> = {
 export function apiErrorEnglish(err: ApiError): string {
   return API_ERROR_EN[err.code] ?? `The request was not accepted (${err.code}).`;
 }
-}
 
 /** 后端 WEAK_PASSWORD 时 details.issues 里的每一条说明。 */
 export function weakPasswordMessages(err: ApiError, lang: ConsoleLang = "zh"): string[] {
