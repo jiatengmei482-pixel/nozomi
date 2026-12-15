@@ -763,112 +763,112 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantOnboardingSections.5c973115` | 写死 | 加载失败 | 标题 | [TenantOnboardingSections.tsx:67](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L67) |
-| `TenantOnboardingSections.eaeaa0cb` | 写死 | 请检查网络后重试。 | 说明 | [TenantOnboardingSections.tsx:68](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L68) |
-| `TenantOnboardingSections.527d7bfd` | 写死 | 重试 | 按钮 | [TenantOnboardingSections.tsx:72](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L72) |
-| `TenantOnboardingSections.0e4d1024` | 写死 | 条件还不满足：{…}。 | 文字 | [TenantOnboardingSections.tsx:103](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L103) |
-| `TenantOnboardingSections.ef58746b` | 写死 | 还有 {…} 张没履约完的订单，全部完成或取消以后才能清退。 | 文字 | [TenantOnboardingSections.tsx:105](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L105) |
-| `TenantOnboardingSections.9f6775d4` | 写死 | 这是测试供应商，只用于验收，不能开始试运营、转为正式或上架（ADR 0077）。它停在已签约就可以做验收要用的所有设置。 | 文字 | [TenantOnboardingSections.tsx:106](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L106) |
-| `TenantOnboardingSections.e5322b20` | 写死 | 供应商现在的状态不能做这一步。请刷新页面看最新的状态。 | 文字 | [TenantOnboardingSections.tsx:107](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L107) |
-| `TenantOnboardingSections.6fabd2e2` | 写死 | 供应商之后又交了一份同类型的资质，请审核最新的那份。 | 文字 | [TenantOnboardingSections.tsx:108](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L108) |
-| `TenantOnboardingSections.9ebfab25` | 写死 | 这份资质已经审核过了。请刷新页面。 | 文字 | [TenantOnboardingSections.tsx:109](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L109) |
-| `TenantOnboardingSections.6fbdfbf8` | 写死 | 填写的内容不对。 | 文字 | [TenantOnboardingSections.tsx:112](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L112) |
-| `TenantOnboardingSections.9ea89adf` | 写死 | 你没有权限做这个操作。 | 文字 | [TenantOnboardingSections.tsx:114](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L114) |
-| `TenantOnboardingSections.892317f0` | 写死 | 「{name}」已签约 | 提示 | [TenantOnboardingSections.tsx:150](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L150) |
-| `TenantOnboardingSections.3d637eca` | 写死 | 「{name}」已开始试运营 | 提示 | [TenantOnboardingSections.tsx:153](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L153) |
-| `TenantOnboardingSections.fd3c76ad` | 写死 | 已提交清退「{name}」的申请，等另一位同事审核后生效 | 提示 | [TenantOnboardingSections.tsx:156](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L156) |
-| `TenantOnboardingSections.25a0a04e` | 写死 | 签约 | 文字 | [TenantOnboardingSections.tsx:161](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L161)、179、199、238 行 |
-| `TenantOnboardingSections.5e409852` | 写死 | 开始试运营 | 文字 | [TenantOnboardingSections.tsx:161](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L161)、184、200、238 行 |
-| `TenantOnboardingSections.9dd4afe4` | 写死 | 提交 | 文字 | [TenantOnboardingSections.tsx:161](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L161)、309、489 行 |
-| `TenantOnboardingSections.257ef13a` | 写死 | 申请清退「{name}」 | 文字 | [TenantOnboardingSections.tsx:167](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L167) |
-| `TenantOnboardingSections.85b48083` | 写死 | 「{name}」开始试运营 | 文字 | [TenantOnboardingSections.tsx:167](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L167) |
-| `TenantOnboardingSections.d6b11735` | 写死 | 和「{name}」签约 | 文字 | [TenantOnboardingSections.tsx:167](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L167) |
-| `TenantOnboardingSections.7d0580b2` | 写死 | 入驻进度 | 标题 | [TenantOnboardingSections.tsx:173](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L173) |
-| `TenantOnboardingSections.4de9a189` | 写死 | 申请清退 | 按钮 | [TenantOnboardingSections.tsx:189](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L189) |
-| `TenantOnboardingSections.834c9cd1` | 写死 | 测试供应商不能开始试运营（ADR 0077），所以这里没有「开始试运营」。 | 正文 | [TenantOnboardingSections.tsx:195](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L195) |
-| `TenantOnboardingSections.5ce3842f` | 写死 | 转为正式 | 正文 | [TenantOnboardingSections.tsx:201](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L201) |
-| `TenantOnboardingSections.864106ac` | 写死 | 暂停 | 正文 | [TenantOnboardingSections.tsx:202](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L202) |
-| `TenantOnboardingSections.71e54940` | 写死 | 清退 | 正文 | [TenantOnboardingSections.tsx:203](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L203) |
-| `TenantOnboardingSections.a4595239` | 写死 | 签约前还缺： | 正文 | [TenantOnboardingSections.tsx:216](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L216) |
-| `TenantOnboardingSections.fa0d42d8` | 写死 | 供应商提交审核前还缺： | 正文 | [TenantOnboardingSections.tsx:216](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L216) |
-| `TenantOnboardingSections.9c28b819` | 写死 | 取消 | 按钮 | [TenantOnboardingSections.tsx:236](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L236)、414、565 行 |
-| `TenantOnboardingSections.a671181b` | 写死 | 提交中… | 文字 | [TenantOnboardingSections.tsx:237](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L237)、415、566 行 |
-| `TenantOnboardingSections.1c049c83` | 写死 | 提交申请 | 按钮 | [TenantOnboardingSections.tsx:238](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L238) |
-| `TenantOnboardingSections.969bbfee` | 写死 | 签约要求必交资质全部审核通过、有一份已生效的合同。签约以后供应商可以建区域和商品，还不能上架。 | 正文 | [TenantOnboardingSections.tsx:244](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L244) |
-| `TenantOnboardingSections.c267bf04` | 写死 | 开始试运营要求至少 1 个商品通过上架校验，并且已经完成了一次测试单。试运营可以上架、参与比价，每天最多接 10 单。 | 正文 | [TenantOnboardingSections.tsx:245](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L245) |
-| `TenantOnboardingSections.59ddd8ea` | 写死 | 清退要另一位同事审核：提交以后在「待审核」里批准了才生效。 | 提示 | [TenantOnboardingSections.tsx:248](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L248) |
-| `TenantOnboardingSections.959f6c29` | 写死 | 清退以后供应商只能查看历史，不能再修改任何东西，商品不再参与比价。要求已有订单全部履约完毕。清退不能撤销。 | 正文 | [TenantOnboardingSections.tsx:249](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L249) |
-| `TenantOnboardingSections.72e9bc42` | 写死 | 清退原因 | 名称 | [TenantOnboardingSections.tsx:254](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L254) |
-| `TenantOnboardingSections.7abf4aab` | 写死 | 说明 | 名称 | [TenantOnboardingSections.tsx:254](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L254)、521、597、618 行 |
-| `TenantOnboardingSections.aabef354` | 写死 | 测试单的情况 | 名称 | [TenantOnboardingSections.tsx:254](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L254) |
-| `TenantOnboardingSections.de4337aa` | 写死 | 必填 | 提示 | [TenantOnboardingSections.tsx:258](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L258) |
-| `TenantOnboardingSections.13972215` | 写死 | 写清楚测试单的订单号、是谁跑的、结果怎样。会记入状态记录（供应商看不到这段文字）。 | 说明 | [TenantOnboardingSections.tsx:259](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L259) |
-| `TenantOnboardingSections.c2a9ca53` | 写死 | 会记入状态记录和审计日志，供应商看不到这段文字。 | 说明 | [TenantOnboardingSections.tsx:259](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L259) |
-| `TenantOnboardingSections.966eb44c` | 写死 | 下载 | 文字 | [TenantOnboardingSections.tsx:285](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L285)、363、498、541 行 |
-| `TenantOnboardingSections.81667fd5` | 写死 | 已通过 | 提示 | [TenantOnboardingSections.tsx:304](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L304) |
-| `TenantOnboardingSections.9c4d787c` | 写死 | 已要求补充 | 提示 | [TenantOnboardingSections.tsx:304](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L304) |
-| `TenantOnboardingSections.ad33b8c6` | 写死 | 已驳回 | 提示 | [TenantOnboardingSections.tsx:304](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L304) |
-| `TenantOnboardingSections.283f134f` | 写死 | 资质 | 标题 | [TenantOnboardingSections.tsx:319](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L319) |
-| `TenantOnboardingSections.68f02b1a` | 写死 | 按{…}的必交清单。营运许可、保险到期前 30 天、7 天各提醒供应商一次，到期当天自动暂停。 | 正文 | [TenantOnboardingSections.tsx:320](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L320) |
-| `TenantOnboardingSections.9d49ca34` | 写死 | 国家（{country\_code}） | 正文 | [TenantOnboardingSections.tsx:320](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L320) |
-| `TenantOnboardingSections.d13058ca` | 写死 | 通用 | 正文 | [TenantOnboardingSections.tsx:320](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L320) |
-| `TenantOnboardingSections.2745c232` | 写死 | 资质清单 | 读屏说明 | [TenantOnboardingSections.tsx:322](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L322) |
-| `TenantOnboardingSections.8d6bc032` | 写死 | 证件 | 表头 | [TenantOnboardingSections.tsx:326](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L326) |
-| `TenantOnboardingSections.9f61f789` | 写死 | 状态 | 表头 | [TenantOnboardingSections.tsx:327](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L327) |
-| `TenantOnboardingSections.1f5c30e6` | 写死 | 到期日 | 表头 | [TenantOnboardingSections.tsx:328](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L328)、428 行 |
-| `TenantOnboardingSections.13a53c6f` | 写死 | 最近一次提交 | 表头 | [TenantOnboardingSections.tsx:329](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L329) |
-| `TenantOnboardingSections.d9c6f069` | 写死 | 操作 | 表头 | [TenantOnboardingSections.tsx:330](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L330)、617 行 |
-| `TenantOnboardingSections.192c6b40` | 写死 | （补充材料） | 正文 | [TenantOnboardingSections.tsx:341](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L341) |
-| `TenantOnboardingSections.88a8421a` | 写死 | （新的一份审核中） | 正文 | [TenantOnboardingSections.tsx:345](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L345) |
-| `TenantOnboardingSections.882b6ce0` | 写死 | 原因：{review\_reason} | 正文 | [TenantOnboardingSections.tsx:354](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L354) |
-| `TenantOnboardingSections.7bb1fef5` | 写死 | 下载 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:361](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L361) |
-| `TenantOnboardingSections.1c36a3d6` | 写死 | 通过 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:367](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L367) |
-| `TenantOnboardingSections.242df82d` | 写死 | 通过 | 按钮 | [TenantOnboardingSections.tsx:369](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L369)、406、416 行 |
-| `TenantOnboardingSections.a92fd1b7` | 写死 | 要求补充 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:370](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L370) |
-| `TenantOnboardingSections.31880df0` | 写死 | 要求补充 | 按钮 | [TenantOnboardingSections.tsx:372](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L372)、406、416 行 |
-| `TenantOnboardingSections.7e4446b2` | 写死 | 驳回 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:373](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L373) |
-| `TenantOnboardingSections.57a4ac23` | 写死 | 驳回 | 按钮 | [TenantOnboardingSections.tsx:375](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L375)、406、416 行 |
-| `TenantOnboardingSections.c0f569be` | 写死 | 全部提交记录（{length} 份） | 正文 | [TenantOnboardingSections.tsx:389](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L389) |
-| `TenantOnboardingSections.94acbf7b` | 写死 |  · 审核：{name} | 正文 | [TenantOnboardingSections.tsx:395](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L395) |
-| `TenantOnboardingSections.275e8be1` | 写死 | 文件：{file\_name}。请先下载核对证件上的内容。 | 正文 | [TenantOnboardingSections.tsx:422](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L422) |
-| `TenantOnboardingSections.5a5c1783` | 写死 | 供应商填的是 {…}；和证件上的不一样时照证件改正。到期当天起不算有效。 | 正文 | [TenantOnboardingSections.tsx:431](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L431) |
-| `TenantOnboardingSections.b2a14eba` | 写死 | （没填） | 正文 | [TenantOnboardingSections.tsx:431](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L431) |
-| `TenantOnboardingSections.73c42aff` | 写死 | 要补充什么 | 名称 | [TenantOnboardingSections.tsx:438](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L438) |
-| `TenantOnboardingSections.9a2f6541` | 写死 | 驳回原因 | 名称 | [TenantOnboardingSections.tsx:438](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L438) |
-| `TenantOnboardingSections.484928f6` | 写死 | 必填：供应商会看到这段文字 | 提示 | [TenantOnboardingSections.tsx:441](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L441) |
-| `TenantOnboardingSections.3073a5a5` | 写死 | 供应商会在提醒里看到这段文字。审核中被驳回或要求补充一项必交资质，供应商会退回「申请中」，改好再提交。 | 说明 | [TenantOnboardingSections.tsx:442](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L442) |
-| `TenantOnboardingSections.121eee17` | 写死 | 文件太大了：最大 10 MB | 错误提示 | [TenantOnboardingSections.tsx:477](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L477)、488 行 |
-| `TenantOnboardingSections.3332e2bf` | 写死 | 已提交合同新版本，等另一位同事审核后写入 | 提示 | [TenantOnboardingSections.tsx:483](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L483) |
-| `TenantOnboardingSections.39dd629a` | 写死 | 只收 PDF、JPEG、PNG 文件 | 错误提示 | [TenantOnboardingSections.tsx:488](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L488) |
-| `TenantOnboardingSections.807e6dd5` | 写死 | 合同 | 文字 | [TenantOnboardingSections.tsx:496](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L496)、506 行 |
-| `TenantOnboardingSections.a6498df8` | 写死 | 发起新版本 | 按钮 | [TenantOnboardingSections.tsx:507](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L507) |
-| `TenantOnboardingSections.3fd44a46` | 写死 | 月结、次月 20 日付款；平台不收服务费和保证金。改结算条款（新版本）要另一位同事审核。 | 正文 | [TenantOnboardingSections.tsx:509](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L509) |
-| `TenantOnboardingSections.4f25b84a` | 写死 | 还没有合同。 | 正文 | [TenantOnboardingSections.tsx:511](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L511) |
-| `TenantOnboardingSections.85bcb035` | 写死 | 合同版本 | 读屏说明 | [TenantOnboardingSections.tsx:514](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L514) |
-| `TenantOnboardingSections.baf57085` | 写死 | 版本 | 表头 | [TenantOnboardingSections.tsx:518](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L518) |
-| `TenantOnboardingSections.357d5b2d` | 写死 | 生效日期 | 表头 | [TenantOnboardingSections.tsx:519](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L519)、577 行 |
-| `TenantOnboardingSections.a26b3591` | 写死 | 结算币种 | 表头 | [TenantOnboardingSections.tsx:520](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L520)、583 行 |
-| `TenantOnboardingSections.36530749` | 写死 | 扫描件 | 表头 | [TenantOnboardingSections.tsx:522](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L522) |
-| `TenantOnboardingSections.99141676` | 写死 | 第 {version} 版 | 表头 | [TenantOnboardingSections.tsx:529](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L529) |
-| `TenantOnboardingSections.7e9f79e6` | 写死 | 现在生效 | 名称 | [TenantOnboardingSections.tsx:530](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L530) |
-| `TenantOnboardingSections.1d6e1f90` | 写死 | 下载第 {version} 版合同 | 读屏说明 | [TenantOnboardingSections.tsx:539](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L539) |
-| `TenantOnboardingSections.0763c5ea` | 写死 | 有 | 正文 | [TenantOnboardingSections.tsx:543](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L543) |
-| `TenantOnboardingSections.dc5ad1eb` | 写死 | 发起合同新版本 | 标题 | [TenantOnboardingSections.tsx:557](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L557) |
-| `TenantOnboardingSections.8d17964d` | 写死 | 提交审核 | 按钮 | [TenantOnboardingSections.tsx:568](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L568) |
-| `TenantOnboardingSections.1f7cb6fd` | 写死 | 修改结算条款要另一位同事审核：提交以后在「待审核」里批准了才写入。 | 提示 | [TenantOnboardingSections.tsx:573](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L573) |
-| `TenantOnboardingSections.c98029fd` | 写死 | 不早于今天（{today}），并且晚于已有的最后一个版本。 | 正文 | [TenantOnboardingSections.tsx:580](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L580) |
-| `TenantOnboardingSections.ce51c5b4` | 写死 | 合同扫描件（可选） | 表单标签 | [TenantOnboardingSections.tsx:587](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L587) |
-| `TenantOnboardingSections.142e3701` | 写死 | PDF、JPEG、PNG，最大 10 MB。 | 正文 | [TenantOnboardingSections.tsx:594](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L594) |
-| `TenantOnboardingSections.26c0b3de` | 写死 | 例如合同编号、改了什么。 | 说明 | [TenantOnboardingSections.tsx:597](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L597) |
-| `TenantOnboardingSections.8aa30a58` | 写死 | 还没有状态变化。 | 正文 | [TenantOnboardingSections.tsx:607](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L607) |
-| `TenantOnboardingSections.e0064b50` | 写死 | 状态变更记录列表 | 读屏说明 | [TenantOnboardingSections.tsx:610](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L610) |
-| `TenantOnboardingSections.13320442` | 写死 | 时间 | 表头 | [TenantOnboardingSections.tsx:614](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L614) |
-| `TenantOnboardingSections.5b38f1ca` | 写死 | 动作 | 表头 | [TenantOnboardingSections.tsx:615](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L615) |
-| `TenantOnboardingSections.6ecac0e1` | 写死 | 变化 | 表头 | [TenantOnboardingSections.tsx:616](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L616) |
-| `TenantOnboardingSections.04e37349` | 写死 | 复核记录 | 链接 | [TenantOnboardingSections.tsx:636](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L636) |
-| `TenantOnboardingSections.303851dc` | 写死 | 入驻资料加载中 | 读屏说明 | [TenantOnboardingSections.tsx:666](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L666) |
-| `TenantOnboardingSections.c71dbda0` | 写死 | 履约评分 | 标题 | [TenantOnboardingSections.tsx:679](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L679) |
-| `TenantOnboardingSections.eef74ddc` | 写死 | 状态变更记录 | 标题 | [TenantOnboardingSections.tsx:685](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L685) |
+| `TenantOnboardingSections.5c973115` | 写死 | 加载失败 | 标题 | [TenantOnboardingSections.tsx:70](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L70) |
+| `TenantOnboardingSections.eaeaa0cb` | 写死 | 请检查网络后重试。 | 说明 | [TenantOnboardingSections.tsx:71](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L71) |
+| `TenantOnboardingSections.527d7bfd` | 写死 | 重试 | 按钮 | [TenantOnboardingSections.tsx:75](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L75) |
+| `TenantOnboardingSections.0e4d1024` | 写死 | 条件还不满足：{…}。 | 文字 | [TenantOnboardingSections.tsx:106](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L106) |
+| `TenantOnboardingSections.ef58746b` | 写死 | 还有 {…} 张没履约完的订单，全部完成或取消以后才能清退。 | 文字 | [TenantOnboardingSections.tsx:108](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L108) |
+| `TenantOnboardingSections.9f6775d4` | 写死 | 这是测试供应商，只用于验收，不能开始试运营、转为正式或上架（ADR 0077）。它停在已签约就可以做验收要用的所有设置。 | 文字 | [TenantOnboardingSections.tsx:109](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L109) |
+| `TenantOnboardingSections.e5322b20` | 写死 | 供应商现在的状态不能做这一步。请刷新页面看最新的状态。 | 文字 | [TenantOnboardingSections.tsx:110](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L110) |
+| `TenantOnboardingSections.6fabd2e2` | 写死 | 供应商之后又交了一份同类型的资质，请审核最新的那份。 | 文字 | [TenantOnboardingSections.tsx:111](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L111) |
+| `TenantOnboardingSections.9ebfab25` | 写死 | 这份资质已经审核过了。请刷新页面。 | 文字 | [TenantOnboardingSections.tsx:112](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L112) |
+| `TenantOnboardingSections.6fbdfbf8` | 写死 | 填写的内容不对。 | 文字 | [TenantOnboardingSections.tsx:115](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L115) |
+| `TenantOnboardingSections.9ea89adf` | 写死 | 你没有权限做这个操作。 | 文字 | [TenantOnboardingSections.tsx:117](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L117) |
+| `TenantOnboardingSections.892317f0` | 写死 | 「{name}」已签约 | 提示 | [TenantOnboardingSections.tsx:153](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L153) |
+| `TenantOnboardingSections.3d637eca` | 写死 | 「{name}」已开始试运营 | 提示 | [TenantOnboardingSections.tsx:156](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L156) |
+| `TenantOnboardingSections.fd3c76ad` | 写死 | 已提交清退「{name}」的申请，等另一位同事审核后生效 | 提示 | [TenantOnboardingSections.tsx:159](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L159) |
+| `TenantOnboardingSections.25a0a04e` | 写死 | 签约 | 文字 | [TenantOnboardingSections.tsx:164](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L164)、182、202、241 行 |
+| `TenantOnboardingSections.5e409852` | 写死 | 开始试运营 | 文字 | [TenantOnboardingSections.tsx:164](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L164)、187、203、241 行 |
+| `TenantOnboardingSections.9dd4afe4` | 写死 | 提交 | 文字 | [TenantOnboardingSections.tsx:164](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L164)、312、492 行 |
+| `TenantOnboardingSections.257ef13a` | 写死 | 申请清退「{name}」 | 文字 | [TenantOnboardingSections.tsx:170](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L170) |
+| `TenantOnboardingSections.85b48083` | 写死 | 「{name}」开始试运营 | 文字 | [TenantOnboardingSections.tsx:170](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L170) |
+| `TenantOnboardingSections.d6b11735` | 写死 | 和「{name}」签约 | 文字 | [TenantOnboardingSections.tsx:170](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L170) |
+| `TenantOnboardingSections.7d0580b2` | 写死 | 入驻进度 | 标题 | [TenantOnboardingSections.tsx:176](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L176) |
+| `TenantOnboardingSections.4de9a189` | 写死 | 申请清退 | 按钮 | [TenantOnboardingSections.tsx:192](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L192) |
+| `TenantOnboardingSections.834c9cd1` | 写死 | 测试供应商不能开始试运营（ADR 0077），所以这里没有「开始试运营」。 | 正文 | [TenantOnboardingSections.tsx:198](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L198) |
+| `TenantOnboardingSections.5ce3842f` | 写死 | 转为正式 | 正文 | [TenantOnboardingSections.tsx:204](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L204) |
+| `TenantOnboardingSections.864106ac` | 写死 | 暂停 | 正文 | [TenantOnboardingSections.tsx:205](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L205) |
+| `TenantOnboardingSections.71e54940` | 写死 | 清退 | 正文 | [TenantOnboardingSections.tsx:206](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L206) |
+| `TenantOnboardingSections.a4595239` | 写死 | 签约前还缺： | 正文 | [TenantOnboardingSections.tsx:219](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L219) |
+| `TenantOnboardingSections.fa0d42d8` | 写死 | 供应商提交审核前还缺： | 正文 | [TenantOnboardingSections.tsx:219](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L219) |
+| `TenantOnboardingSections.9c28b819` | 写死 | 取消 | 按钮 | [TenantOnboardingSections.tsx:239](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L239)、417、568 行 |
+| `TenantOnboardingSections.a671181b` | 写死 | 提交中… | 文字 | [TenantOnboardingSections.tsx:240](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L240)、418、569 行 |
+| `TenantOnboardingSections.1c049c83` | 写死 | 提交申请 | 按钮 | [TenantOnboardingSections.tsx:241](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L241) |
+| `TenantOnboardingSections.969bbfee` | 写死 | 签约要求必交资质全部审核通过、有一份已生效的合同。签约以后供应商可以建区域和商品，还不能上架。 | 正文 | [TenantOnboardingSections.tsx:247](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L247) |
+| `TenantOnboardingSections.c267bf04` | 写死 | 开始试运营要求至少 1 个商品通过上架校验，并且已经完成了一次测试单。试运营可以上架、参与比价，每天最多接 10 单。 | 正文 | [TenantOnboardingSections.tsx:248](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L248) |
+| `TenantOnboardingSections.59ddd8ea` | 写死 | 清退要另一位同事审核：提交以后在「待审核」里批准了才生效。 | 提示 | [TenantOnboardingSections.tsx:251](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L251) |
+| `TenantOnboardingSections.959f6c29` | 写死 | 清退以后供应商只能查看历史，不能再修改任何东西，商品不再参与比价。要求已有订单全部履约完毕。清退不能撤销。 | 正文 | [TenantOnboardingSections.tsx:252](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L252) |
+| `TenantOnboardingSections.72e9bc42` | 写死 | 清退原因 | 名称 | [TenantOnboardingSections.tsx:257](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L257) |
+| `TenantOnboardingSections.7abf4aab` | 写死 | 说明 | 名称 | [TenantOnboardingSections.tsx:257](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L257)、524、600、622 行 |
+| `TenantOnboardingSections.aabef354` | 写死 | 测试单的情况 | 名称 | [TenantOnboardingSections.tsx:257](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L257) |
+| `TenantOnboardingSections.de4337aa` | 写死 | 必填 | 提示 | [TenantOnboardingSections.tsx:261](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L261) |
+| `TenantOnboardingSections.13972215` | 写死 | 写清楚测试单的订单号、是谁跑的、结果怎样。会记入状态记录（供应商看不到这段文字）。 | 说明 | [TenantOnboardingSections.tsx:262](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L262) |
+| `TenantOnboardingSections.c2a9ca53` | 写死 | 会记入状态记录和审计日志，供应商看不到这段文字。 | 说明 | [TenantOnboardingSections.tsx:262](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L262) |
+| `TenantOnboardingSections.966eb44c` | 写死 | 下载 | 文字 | [TenantOnboardingSections.tsx:288](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L288)、366、501、544 行 |
+| `TenantOnboardingSections.81667fd5` | 写死 | 已通过 | 提示 | [TenantOnboardingSections.tsx:307](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L307) |
+| `TenantOnboardingSections.9c4d787c` | 写死 | 已要求补充 | 提示 | [TenantOnboardingSections.tsx:307](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L307) |
+| `TenantOnboardingSections.ad33b8c6` | 写死 | 已驳回 | 提示 | [TenantOnboardingSections.tsx:307](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L307) |
+| `TenantOnboardingSections.283f134f` | 写死 | 资质 | 标题 | [TenantOnboardingSections.tsx:322](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L322) |
+| `TenantOnboardingSections.68f02b1a` | 写死 | 按{…}的必交清单。营运许可、保险到期前 30 天、7 天各提醒供应商一次，到期当天自动暂停。 | 正文 | [TenantOnboardingSections.tsx:323](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L323) |
+| `TenantOnboardingSections.9d49ca34` | 写死 | 国家（{country\_code}） | 正文 | [TenantOnboardingSections.tsx:323](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L323) |
+| `TenantOnboardingSections.d13058ca` | 写死 | 通用 | 正文 | [TenantOnboardingSections.tsx:323](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L323) |
+| `TenantOnboardingSections.2745c232` | 写死 | 资质清单 | 读屏说明 | [TenantOnboardingSections.tsx:325](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L325) |
+| `TenantOnboardingSections.8d6bc032` | 写死 | 证件 | 表头 | [TenantOnboardingSections.tsx:329](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L329) |
+| `TenantOnboardingSections.9f61f789` | 写死 | 状态 | 表头 | [TenantOnboardingSections.tsx:330](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L330) |
+| `TenantOnboardingSections.1f5c30e6` | 写死 | 到期日 | 表头 | [TenantOnboardingSections.tsx:331](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L331)、431 行 |
+| `TenantOnboardingSections.13a53c6f` | 写死 | 最近一次提交 | 表头 | [TenantOnboardingSections.tsx:332](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L332) |
+| `TenantOnboardingSections.d9c6f069` | 写死 | 操作 | 表头 | [TenantOnboardingSections.tsx:333](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L333)、621 行 |
+| `TenantOnboardingSections.192c6b40` | 写死 | （补充材料） | 正文 | [TenantOnboardingSections.tsx:344](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L344) |
+| `TenantOnboardingSections.88a8421a` | 写死 | （新的一份审核中） | 正文 | [TenantOnboardingSections.tsx:348](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L348) |
+| `TenantOnboardingSections.882b6ce0` | 写死 | 原因：{review\_reason} | 正文 | [TenantOnboardingSections.tsx:357](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L357) |
+| `TenantOnboardingSections.7bb1fef5` | 写死 | 下载 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:364](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L364) |
+| `TenantOnboardingSections.1c36a3d6` | 写死 | 通过 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:370](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L370) |
+| `TenantOnboardingSections.242df82d` | 写死 | 通过 | 按钮 | [TenantOnboardingSections.tsx:372](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L372)、409、419 行 |
+| `TenantOnboardingSections.a92fd1b7` | 写死 | 要求补充 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:373](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L373) |
+| `TenantOnboardingSections.31880df0` | 写死 | 要求补充 | 按钮 | [TenantOnboardingSections.tsx:375](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L375)、409、419 行 |
+| `TenantOnboardingSections.7e4446b2` | 写死 | 驳回 {type\_name} | 读屏说明 | [TenantOnboardingSections.tsx:376](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L376) |
+| `TenantOnboardingSections.57a4ac23` | 写死 | 驳回 | 按钮 | [TenantOnboardingSections.tsx:378](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L378)、409、419 行 |
+| `TenantOnboardingSections.c0f569be` | 写死 | 全部提交记录（{length} 份） | 正文 | [TenantOnboardingSections.tsx:392](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L392) |
+| `TenantOnboardingSections.94acbf7b` | 写死 |  · 审核：{name} | 正文 | [TenantOnboardingSections.tsx:398](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L398) |
+| `TenantOnboardingSections.275e8be1` | 写死 | 文件：{file\_name}。请先下载核对证件上的内容。 | 正文 | [TenantOnboardingSections.tsx:425](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L425) |
+| `TenantOnboardingSections.5a5c1783` | 写死 | 供应商填的是 {…}；和证件上的不一样时照证件改正。到期当天起不算有效。 | 正文 | [TenantOnboardingSections.tsx:434](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L434) |
+| `TenantOnboardingSections.b2a14eba` | 写死 | （没填） | 正文 | [TenantOnboardingSections.tsx:434](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L434) |
+| `TenantOnboardingSections.73c42aff` | 写死 | 要补充什么 | 名称 | [TenantOnboardingSections.tsx:441](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L441) |
+| `TenantOnboardingSections.9a2f6541` | 写死 | 驳回原因 | 名称 | [TenantOnboardingSections.tsx:441](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L441) |
+| `TenantOnboardingSections.484928f6` | 写死 | 必填：供应商会看到这段文字 | 提示 | [TenantOnboardingSections.tsx:444](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L444) |
+| `TenantOnboardingSections.3073a5a5` | 写死 | 供应商会在提醒里看到这段文字。审核中被驳回或要求补充一项必交资质，供应商会退回「申请中」，改好再提交。 | 说明 | [TenantOnboardingSections.tsx:445](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L445) |
+| `TenantOnboardingSections.121eee17` | 写死 | 文件太大了：最大 10 MB | 错误提示 | [TenantOnboardingSections.tsx:480](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L480)、491 行 |
+| `TenantOnboardingSections.3332e2bf` | 写死 | 已提交合同新版本，等另一位同事审核后写入 | 提示 | [TenantOnboardingSections.tsx:486](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L486) |
+| `TenantOnboardingSections.39dd629a` | 写死 | 只收 PDF、JPEG、PNG 文件 | 错误提示 | [TenantOnboardingSections.tsx:491](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L491) |
+| `TenantOnboardingSections.807e6dd5` | 写死 | 合同 | 文字 | [TenantOnboardingSections.tsx:499](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L499)、509 行 |
+| `TenantOnboardingSections.a6498df8` | 写死 | 发起新版本 | 按钮 | [TenantOnboardingSections.tsx:510](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L510) |
+| `TenantOnboardingSections.3fd44a46` | 写死 | 月结、次月 20 日付款；平台不收服务费和保证金。改结算条款（新版本）要另一位同事审核。 | 正文 | [TenantOnboardingSections.tsx:512](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L512) |
+| `TenantOnboardingSections.4f25b84a` | 写死 | 还没有合同。 | 正文 | [TenantOnboardingSections.tsx:514](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L514) |
+| `TenantOnboardingSections.85bcb035` | 写死 | 合同版本 | 读屏说明 | [TenantOnboardingSections.tsx:517](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L517) |
+| `TenantOnboardingSections.baf57085` | 写死 | 版本 | 表头 | [TenantOnboardingSections.tsx:521](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L521) |
+| `TenantOnboardingSections.357d5b2d` | 写死 | 生效日期 | 表头 | [TenantOnboardingSections.tsx:522](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L522)、580 行 |
+| `TenantOnboardingSections.a26b3591` | 写死 | 结算币种 | 表头 | [TenantOnboardingSections.tsx:523](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L523)、586 行 |
+| `TenantOnboardingSections.36530749` | 写死 | 扫描件 | 表头 | [TenantOnboardingSections.tsx:525](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L525) |
+| `TenantOnboardingSections.99141676` | 写死 | 第 {version} 版 | 表头 | [TenantOnboardingSections.tsx:532](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L532) |
+| `TenantOnboardingSections.7e9f79e6` | 写死 | 现在生效 | 名称 | [TenantOnboardingSections.tsx:533](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L533) |
+| `TenantOnboardingSections.1d6e1f90` | 写死 | 下载第 {version} 版合同 | 读屏说明 | [TenantOnboardingSections.tsx:542](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L542) |
+| `TenantOnboardingSections.0763c5ea` | 写死 | 有 | 正文 | [TenantOnboardingSections.tsx:546](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L546) |
+| `TenantOnboardingSections.dc5ad1eb` | 写死 | 发起合同新版本 | 标题 | [TenantOnboardingSections.tsx:560](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L560) |
+| `TenantOnboardingSections.8d17964d` | 写死 | 提交审核 | 按钮 | [TenantOnboardingSections.tsx:571](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L571) |
+| `TenantOnboardingSections.1f7cb6fd` | 写死 | 修改结算条款要另一位同事审核：提交以后在「待审核」里批准了才写入。 | 提示 | [TenantOnboardingSections.tsx:576](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L576) |
+| `TenantOnboardingSections.c98029fd` | 写死 | 不早于今天（{today}），并且晚于已有的最后一个版本。 | 正文 | [TenantOnboardingSections.tsx:583](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L583) |
+| `TenantOnboardingSections.ce51c5b4` | 写死 | 合同扫描件（可选） | 表单标签 | [TenantOnboardingSections.tsx:590](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L590) |
+| `TenantOnboardingSections.142e3701` | 写死 | PDF、JPEG、PNG，最大 10 MB。 | 正文 | [TenantOnboardingSections.tsx:597](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L597) |
+| `TenantOnboardingSections.26c0b3de` | 写死 | 例如合同编号、改了什么。 | 说明 | [TenantOnboardingSections.tsx:600](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L600) |
+| `TenantOnboardingSections.8aa30a58` | 写死 | 还没有状态变化。 | 文字 | [TenantOnboardingSections.tsx:611](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L611) |
+| `TenantOnboardingSections.e0064b50` | 写死 | 状态变更记录列表 | 文字 | [TenantOnboardingSections.tsx:614](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L614) |
+| `TenantOnboardingSections.13320442` | 写死 | 时间 | 文字 | [TenantOnboardingSections.tsx:618](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L618) |
+| `TenantOnboardingSections.5b38f1ca` | 写死 | 动作 | 文字 | [TenantOnboardingSections.tsx:619](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L619) |
+| `TenantOnboardingSections.6ecac0e1` | 写死 | 变化 | 文字 | [TenantOnboardingSections.tsx:620](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L620) |
+| `TenantOnboardingSections.04e37349` | 写死 | 复核记录 | 链接 | [TenantOnboardingSections.tsx:640](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L640) |
+| `TenantOnboardingSections.303851dc` | 写死 | 入驻资料加载中 | 读屏说明 | [TenantOnboardingSections.tsx:670](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L670) |
+| `TenantOnboardingSections.c71dbda0` | 写死 | 履约评分 | 标题 | [TenantOnboardingSections.tsx:683](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L683) |
+| `TenantOnboardingSections.eef74ddc` | 写死 | 状态变更记录 | 标题 | [TenantOnboardingSections.tsx:689](../../apps/web/src/pages/platform/TenantOnboardingSections.tsx#L689) |
 
 ## 多个页面共用：运营后台供应商详情的「企业信息」（TenantProfileSection.tsx）
 
@@ -878,48 +878,48 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TenantProfileSection.2df2f64c` | 写死 | 最多 {name} 个字 | 提示 | [TenantProfileSection.tsx:38](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L38) |
-| `TenantProfileSection.89f42249` | 写死 | 请填对外显示名称 | 提示 | [TenantProfileSection.tsx:38](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L38) |
-| `TenantProfileSection.0e361a91` | 写死 | 两位字母的国家代码，如 JP | 提示 | [TenantProfileSection.tsx:39](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L39) |
-| `TenantProfileSection.d01def97` | 写死 | 企业信息已保存 | 提示 | [TenantProfileSection.tsx:54](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L54) |
-| `TenantProfileSection.2bc2f8f8` | 写死 | 名称已经改好了，但企业信息没有保存： | 文字 | [TenantProfileSection.tsx:58](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L58) |
-| `TenantProfileSection.64093185` | 写死 | {prefix}刚被别人改过。请关闭对话框，刷新页面看最新的内容，再改。 | 文字 | [TenantProfileSection.tsx:59](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L59) |
-| `TenantProfileSection.170680e4` | 写死 | 保存 | 文字 | [TenantProfileSection.tsx:60](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L60)、81 行 |
-| `TenantProfileSection.635a7fbe` | 写死 | 编辑企业信息 | 标题 | [TenantProfileSection.tsx:70](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L70)、305 行 |
-| `TenantProfileSection.9a351120` | 写死 | 取消 | 按钮 | [TenantProfileSection.tsx:78](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L78)、148 行 |
-| `TenantProfileSection.303687d1` | 写死 | 保存中… | 文字 | [TenantProfileSection.tsx:79](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L79) |
-| `TenantProfileSection.e8484fed` | 写死 | 保存后直接生效，记进审计日志。对外显示名称是客人和渠道看到的名字；银行信息在「收款账户」里改。 | 正文 | [TenantProfileSection.tsx:87](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L87) |
-| `TenantProfileSection.3da1f8f1` | 写死 | 请写驳回的原因（供应商看得到） | 提示 | [TenantProfileSection.tsx:119](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L119) |
-| `TenantProfileSection.67e7ca79` | 写死 | 已驳回修改申请 | 提示 | [TenantProfileSection.tsx:128](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L128) |
-| `TenantProfileSection.9ec3fd15` | 写死 | 驳回 | 文字 | [TenantProfileSection.tsx:131](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L131)、151、255 行 |
-| `TenantProfileSection.2f251815` | 写死 | 驳回修改申请 | 标题 | [TenantProfileSection.tsx:140](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L140) |
-| `TenantProfileSection.88522db7` | 写死 | 驳回中… | 文字 | [TenantProfileSection.tsx:149](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L149) |
-| `TenantProfileSection.dfdd4c63` | 写死 | 驳回后原来的内容不变，供应商会收到邮件，可以改好后重新提交。 | 正文 | [TenantProfileSection.tsx:156](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L156) |
-| `TenantProfileSection.d814e4ce` | 写死 | 原因 | 表单标签 | [TenantProfileSection.tsx:160](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L160) |
-| `TenantProfileSection.9b3da7e1` | 写死 | 申请修改的内容 | 读屏说明 | [TenantProfileSection.tsx:176](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L176) |
-| `TenantProfileSection.085bcde7` | 写死 | 项目 | 表头 | [TenantProfileSection.tsx:180](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L180) |
-| `TenantProfileSection.fca4a2aa` | 写死 | 现在 | 表头 | [TenantProfileSection.tsx:181](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L181) |
-| `TenantProfileSection.1ace79e2` | 写死 | 改成 | 表头 | [TenantProfileSection.tsx:182](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L182) |
-| `TenantProfileSection.c531bc6b` | 写死 | 已发起复核，等另一位同事审核后生效 | 提示 | [TenantProfileSection.tsx:216](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L216) |
-| `TenantProfileSection.61ddcd7c` | 写死 | 发起复核 | 文字 | [TenantProfileSection.tsx:219](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L219) |
-| `TenantProfileSection.908b36ca` | 写死 | 资料修改申请 | 标题 | [TenantProfileSection.tsx:228](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L228) |
-| `TenantProfileSection.8b06c63d` | 写死 | 现在没有等处理的申请。 | 正文 | [TenantProfileSection.tsx:230](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L230) |
-| `TenantProfileSection.4a99b0bf` | 写死 | 供应商 | 正文 | [TenantProfileSection.tsx:235](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L235) |
-| `TenantProfileSection.926a5fc0` | 写死 | {…}（{…}）在 {…} 提交。审核期间客人仍看到原来的内容。 | 正文 | [TenantProfileSection.tsx:235](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L235) |
-| `TenantProfileSection.55109435` | 写死 | 说明：{note} | 正文 | [TenantProfileSection.tsx:237](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L237) |
-| `TenantProfileSection.db5c216b` | 写死 | 已发起复核，等另一位同事在 | 正文 | [TenantProfileSection.tsx:242](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L242) |
-| `TenantProfileSection.2d95a51d` | 写死 | 「待审核」 | 链接 | [TenantProfileSection.tsx:244](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L244) |
-| `TenantProfileSection.43bfe0b9` | 写死 | 里批准后生效。 | 正文 | [TenantProfileSection.tsx:246](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L246) |
-| `TenantProfileSection.2be3de68` | 写死 | 发起中… | 文字 | [TenantProfileSection.tsx:250](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L250) |
-| `TenantProfileSection.8361d1c7` | 写死 | 核对无误，发起复核 | 按钮 | [TenantProfileSection.tsx:252](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L252) |
-| `TenantProfileSection.65dd6e10` | 写死 | 最近处理过的 | 标题 | [TenantProfileSection.tsx:263](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L263) |
-| `TenantProfileSection.0593ff66` | 写死 | ；驳回原因：{reject\_reason} | 正文 | [TenantProfileSection.tsx:268](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L268) |
-| `TenantProfileSection.4c745b68` | 写死 | {…}：{…}（{…} 提交{…}） | 正文 | [TenantProfileSection.tsx:268](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L268) |
-| `TenantProfileSection.f8fb79bb` | 写死 | 企业信息 | 标题 | [TenantProfileSection.tsx:304](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L304) |
-| `TenantProfileSection.062cc565` | 写死 | 加载失败 | 标题 | [TenantProfileSection.tsx:310](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L310) |
-| `TenantProfileSection.cb10fe01` | 写死 | 请检查网络后重试。 | 说明 | [TenantProfileSection.tsx:311](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L311) |
-| `TenantProfileSection.cdb4a6f4` | 写死 | 重试 | 按钮 | [TenantProfileSection.tsx:315](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L315) |
-| `TenantProfileSection.88971821` | 写死 | 供应商还没有填企业信息。 | 正文 | [TenantProfileSection.tsx:335](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L335) |
+| `TenantProfileSection.2df2f64c` | 写死 | 最多 {name} 个字 | 提示 | [TenantProfileSection.tsx:39](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L39) |
+| `TenantProfileSection.89f42249` | 写死 | 请填对外显示名称 | 提示 | [TenantProfileSection.tsx:39](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L39) |
+| `TenantProfileSection.0e361a91` | 写死 | 两位字母的国家代码，如 JP | 提示 | [TenantProfileSection.tsx:40](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L40) |
+| `TenantProfileSection.d01def97` | 写死 | 企业信息已保存 | 提示 | [TenantProfileSection.tsx:55](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L55) |
+| `TenantProfileSection.2bc2f8f8` | 写死 | 名称已经改好了，但企业信息没有保存： | 文字 | [TenantProfileSection.tsx:59](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L59) |
+| `TenantProfileSection.64093185` | 写死 | {prefix}刚被别人改过。请关闭对话框，刷新页面看最新的内容，再改。 | 文字 | [TenantProfileSection.tsx:60](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L60) |
+| `TenantProfileSection.170680e4` | 写死 | 保存 | 文字 | [TenantProfileSection.tsx:61](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L61)、82 行 |
+| `TenantProfileSection.635a7fbe` | 写死 | 编辑企业信息 | 标题 | [TenantProfileSection.tsx:71](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L71)、307 行 |
+| `TenantProfileSection.9a351120` | 写死 | 取消 | 按钮 | [TenantProfileSection.tsx:79](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L79)、149 行 |
+| `TenantProfileSection.303687d1` | 写死 | 保存中… | 文字 | [TenantProfileSection.tsx:80](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L80) |
+| `TenantProfileSection.e8484fed` | 写死 | 保存后直接生效，记进审计日志。对外显示名称是客人和渠道看到的名字；银行信息在「收款账户」里改。 | 正文 | [TenantProfileSection.tsx:88](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L88) |
+| `TenantProfileSection.3da1f8f1` | 写死 | 请写驳回的原因（供应商看得到） | 提示 | [TenantProfileSection.tsx:120](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L120) |
+| `TenantProfileSection.67e7ca79` | 写死 | 已驳回修改申请 | 提示 | [TenantProfileSection.tsx:129](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L129) |
+| `TenantProfileSection.9ec3fd15` | 写死 | 驳回 | 文字 | [TenantProfileSection.tsx:132](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L132)、152、257 行 |
+| `TenantProfileSection.2f251815` | 写死 | 驳回修改申请 | 标题 | [TenantProfileSection.tsx:141](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L141) |
+| `TenantProfileSection.88522db7` | 写死 | 驳回中… | 文字 | [TenantProfileSection.tsx:150](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L150) |
+| `TenantProfileSection.dfdd4c63` | 写死 | 驳回后原来的内容不变，供应商会收到邮件，可以改好后重新提交。 | 正文 | [TenantProfileSection.tsx:157](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L157) |
+| `TenantProfileSection.d814e4ce` | 写死 | 原因 | 表单标签 | [TenantProfileSection.tsx:161](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L161) |
+| `TenantProfileSection.9b3da7e1` | 写死 | 申请修改的内容 | 文字 | [TenantProfileSection.tsx:178](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L178) |
+| `TenantProfileSection.085bcde7` | 写死 | 项目 | 文字 | [TenantProfileSection.tsx:182](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L182) |
+| `TenantProfileSection.fca4a2aa` | 写死 | 现在 | 文字 | [TenantProfileSection.tsx:183](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L183) |
+| `TenantProfileSection.1ace79e2` | 写死 | 改成 | 文字 | [TenantProfileSection.tsx:184](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L184) |
+| `TenantProfileSection.c531bc6b` | 写死 | 已发起复核，等另一位同事审核后生效 | 提示 | [TenantProfileSection.tsx:218](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L218) |
+| `TenantProfileSection.61ddcd7c` | 写死 | 发起复核 | 文字 | [TenantProfileSection.tsx:221](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L221) |
+| `TenantProfileSection.908b36ca` | 写死 | 资料修改申请 | 标题 | [TenantProfileSection.tsx:230](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L230) |
+| `TenantProfileSection.8b06c63d` | 写死 | 现在没有等处理的申请。 | 正文 | [TenantProfileSection.tsx:232](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L232) |
+| `TenantProfileSection.4a99b0bf` | 写死 | 供应商 | 正文 | [TenantProfileSection.tsx:237](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L237) |
+| `TenantProfileSection.926a5fc0` | 写死 | {…}（{…}）在 {…} 提交。审核期间客人仍看到原来的内容。 | 正文 | [TenantProfileSection.tsx:237](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L237) |
+| `TenantProfileSection.55109435` | 写死 | 说明：{note} | 正文 | [TenantProfileSection.tsx:239](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L239) |
+| `TenantProfileSection.db5c216b` | 写死 | 已发起复核，等另一位同事在 | 正文 | [TenantProfileSection.tsx:244](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L244) |
+| `TenantProfileSection.2d95a51d` | 写死 | 「待审核」 | 链接 | [TenantProfileSection.tsx:246](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L246) |
+| `TenantProfileSection.43bfe0b9` | 写死 | 里批准后生效。 | 正文 | [TenantProfileSection.tsx:248](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L248) |
+| `TenantProfileSection.2be3de68` | 写死 | 发起中… | 文字 | [TenantProfileSection.tsx:252](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L252) |
+| `TenantProfileSection.8361d1c7` | 写死 | 核对无误，发起复核 | 按钮 | [TenantProfileSection.tsx:254](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L254) |
+| `TenantProfileSection.65dd6e10` | 写死 | 最近处理过的 | 标题 | [TenantProfileSection.tsx:265](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L265) |
+| `TenantProfileSection.0593ff66` | 写死 | ；驳回原因：{reject\_reason} | 正文 | [TenantProfileSection.tsx:270](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L270) |
+| `TenantProfileSection.4c745b68` | 写死 | {…}：{…}（{…} 提交{…}） | 正文 | [TenantProfileSection.tsx:270](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L270) |
+| `TenantProfileSection.f8fb79bb` | 写死 | 企业信息 | 标题 | [TenantProfileSection.tsx:306](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L306) |
+| `TenantProfileSection.062cc565` | 写死 | 加载失败 | 标题 | [TenantProfileSection.tsx:312](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L312) |
+| `TenantProfileSection.cb10fe01` | 写死 | 请检查网络后重试。 | 说明 | [TenantProfileSection.tsx:313](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L313) |
+| `TenantProfileSection.cdb4a6f4` | 写死 | 重试 | 按钮 | [TenantProfileSection.tsx:317](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L317) |
+| `TenantProfileSection.88971821` | 写死 | 供应商还没有填企业信息。 | 正文 | [TenantProfileSection.tsx:337](../../apps/web/src/pages/platform/TenantProfileSection.tsx#L337) |
 
 ## 多个页面共用：订单中心、财务结算几个页面共用的小部件（order-center-parts.tsx）
 

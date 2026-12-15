@@ -135,9 +135,20 @@ export function noShowItemName(item: NoShowItem): string {
   return NO_SHOW_ITEM_NAMES[item];
 }
 
+const TENANT_WEBHOOK_EVENT_NAMES_EN: Readonly<Record<string, string>> = {
+  "order.confirmed": "New order (confirmed automatically after the customer pays)",
+  "order.assigned": "Driver assigned or reassigned (reassignment has change=true)",
+  "order.status_changed": "Service status change (departed, arrived, picked up, completed, customer no-show)",
+  "order.changed": "Order changed (time, flight, passengers, etc.)",
+  "order.cancelled": "Order cancelled",
+  "rescue.offered": "Rescue offer received",
+  "order.rescued_away": "Order moved to a rescue supplier",
+  "payout.paid": "Statement paid (bank reference filled in)",
+};
+
 export function webhookEventName(event: string, lang: ConsoleLang = "zh"): string {
   if (event === "webhook.test") return lang === "en" ? "Test event" : "测试事件";
-  if (lang === "en") return event;
+  if (lang === "en") return TENANT_WEBHOOK_EVENT_NAMES_EN[event] ?? event;
   return TENANT_WEBHOOK_EVENT_NAMES[event as TenantWebhookEvent] ?? event;
 }
 
@@ -204,7 +215,8 @@ export function driverLinkUrl(origin: string, path: string): string {
 }
 
 /** 手动重推之后的提示。推送任务正在发这一条时重推什么都不做，提示稍后看结果。 */
-export function retryResultText(response: { delivery: { status: string }; result: "sent" | "in_flight" | "not_configured" }): string {
+export function retryResultText(response: { delivery: { status: string }; result: "sent" | "in_flight" | "not_configured" }, lang: ConsoleLang = "zh"): string {
+  if (lang === "en") return response.result === "in_flight" ? "This delivery is being sent; refresh later to see the result" : response.result === "not_configured" ? "Your webhook settings were deleted or paused, so nothing was sent" : response.delivery.status === "succeeded" ? "Resent successfully" : "Resent, but your endpoint still did not receive it";
   if (response.result === "in_flight") return "这条推送正在发送，稍后刷新查看结果";
   if (response.result === "not_configured") return "供应商的 Webhook 设置已删除或暂停，没有发送";
   return response.delivery.status === "succeeded" ? "已重推成功" : "重推了，对方还是没收到";

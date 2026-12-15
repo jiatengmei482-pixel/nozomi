@@ -4,7 +4,7 @@
  * 只读时（没有修改权限的角色、创建后不能改的字段）单选和下拉显示成一行文字，不显示成一组灰掉的选项。
  */
 import { useConsoleLang } from "../lib/console-lang-context.tsx";
-import { zhEn } from "../lib/console-lang.ts";
+import { type ConsoleLang, documentConsoleLang, zhEn } from "../lib/console-lang.ts";
 import { type ClipboardEvent, type ReactNode, type Ref, useId, useState } from "react";
 import type { LocalizedText } from "@nozomi/domain";
 import { INPUT_LANGUAGES } from "../lib/master-display.ts";
@@ -194,9 +194,17 @@ export interface LocalizedInputProps {
   firstInputRef?: Ref<HTMLInputElement>;
 }
 
+const INPUT_LANGUAGE_EN: Readonly<Record<string, string>> = { zh: "Chinese", ja: "Japanese", en: "English", ko: "Korean" };
+
+/** 语言的叫法：供应商后台选 English 时用英文（M13-09）。 */
+function inputLanguageLabel(key: string, label: string, lang: ConsoleLang): string {
+  return lang === "en" ? (INPUT_LANGUAGE_EN[key] ?? label) : label;
+}
+
 /** 多语言输入组：四种语言各一个输入框，全部同时可见。 */
 export function LocalizedInput({ legend, value, onChange, errors = [], languageErrors = {}, languageNotes = {}, hint, required, readOnly, busy, multiline, maxLength, onBlur, firstInputRef }: LocalizedInputProps) {
   const id = useId();
+  const uiLang = useConsoleLang();
   if (readOnly) {
     const filled = INPUT_LANGUAGES.filter(({ key }) => (value[key] ?? "").trim() !== "");
     return (
@@ -205,7 +213,7 @@ export function LocalizedInput({ legend, value, onChange, errors = [], languageE
         {filled.length === 0 && <p className="field__static">—</p>}
         {filled.map(({ key, label, lang }) => (
           <p key={key} className="field__static localized__static">
-            <span className="localized__language">{label}</span>
+            <span className="localized__language">{inputLanguageLabel(key, label, uiLang)}</span>
             <span lang={lang}>{value[key]}</span>
           </p>
         ))}
@@ -228,7 +236,7 @@ export function LocalizedInput({ legend, value, onChange, errors = [], languageE
           const shared = {
             id: `${id}-${key}`,
             lang,
-            "aria-label": `${legend.replace(/（.*）$/, "")} ${label}`,
+            "aria-label": `${legend.replace(/（.*）$/, "")} ${inputLanguageLabel(key, label, uiLang)}`,
             "aria-invalid": groupInvalid || rowError !== undefined || undefined,
             "aria-describedby": rowError !== undefined ? `${id}-${key}-error` : undefined,
             readOnly: busy,
@@ -239,7 +247,7 @@ export function LocalizedInput({ legend, value, onChange, errors = [], languageE
           return (
             <div key={key} className="localized__row">
               <label className="localized__language" htmlFor={`${id}-${key}`}>
-                {label}
+                {inputLanguageLabel(key, label, uiLang)}
               </label>
               <div className="localized__input">
                 {multiline ? (
@@ -376,9 +384,16 @@ export function tidyCoordinate(text: string): string {
   return Number(trimmed).toFixed(6);
 }
 
-export function coordinateIssue(kind: "lat" | "lng", text: string): string | null {
+export function coordinateIssue(kind: "lat" | "lng", text: string, lang: ConsoleLang = documentConsoleLang()): string | null {
   const name = kind === "lat" ? "纬度" : "经度";
   const trimmed = text.trim();
+  if (lang === "en") {
+    const nameEn = kind === "lat" ? "Latitude" : "Longitude";
+    if (trimmed === "") return `Enter ${nameEn.toLowerCase()}`;
+    if (!/^-?\d+(\.\d+)?$/.test(trimmed)) return `${nameEn} must be a number, e.g. ${kind === "lat" ? "35.552258" : "139.779694"}`;
+    const limitEn = kind === "lat" ? 90 : 180;
+    return Math.abs(Number(trimmed)) > limitEn ? `${nameEn} must be between -${limitEn} and ${limitEn}` : null;
+  }
   if (trimmed === "") return `请输入${name}`;
   if (!/^-?\d+(\.\d+)?$/.test(trimmed)) return `${name}要填数字，例如 ${kind === "lat" ? "35.552258" : "139.779694"}`;
   const limit = kind === "lat" ? 90 : 180;
@@ -399,6 +414,7 @@ export interface CoordinateInputProps {
 
 /** 坐标输入：纬度在左、经度在右；可以粘贴「纬度, 经度」。 */
 export function CoordinateInput({ legend, value, onChange, errors = {}, hint, note, readOnly, busy, onBlur }: CoordinateInputProps) {
+  const lang = useConsoleLang();
   const id = useId();
   const [swapped, setSwapped] = useState(false);
   if (readOnly) return <StaticField label={legend} mono {...(hint ? { hint } : {})}>{`${value.lat}, ${value.lng}`}</StaticField>;
@@ -443,10 +459,10 @@ export function CoordinateInput({ legend, value, onChange, errors = {}, hint, no
     <fieldset className="field fieldset" aria-describedby={hint ? `${id}-hint` : undefined}>
       <legend className="field__label">{legend}</legend>
       <div className="coordinates">
-        {cell("lat", "纬度")}
-        {cell("lng", "经度")}
+        {cell("lat", zhEn(lang, "纬度", "Latitude"))}
+        {cell("lng", zhEn(lang, "经度", "Longitude"))}
       </div>
-      {swapped && <p className="field__hint field__hint--info">看起来是经度在前，已自动对调。请核对。</p>}
+      {swapped && <p className="field__hint field__hint--info">{zhEn(lang, "看起来是经度在前，已自动对调。请核对。", "It looks like longitude came first, so they were swapped. Please check.")}</p>}
       {note}
       {hint && (
         <p className="field__hint" id={`${id}-hint`}>

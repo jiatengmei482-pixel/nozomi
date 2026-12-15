@@ -28,3 +28,11 @@ export function pickConsoleLang(stored: unknown): ConsoleLang {
 export function zhEn(lang: ConsoleLang, zh: string, en: string): string {
   return lang === "en" ? en : zh;
 }
+
+/**
+ * 页面现在用的后台语言（供应商后台选 English 时 `<html lang="en">`，M13-09）：给区域、商品那些
+ * 调用处很多的说明文字函数当默认值，不用每一层都把语言传下去。没有页面（node:test）时是中文。
+ */
+export function documentConsoleLang(): ConsoleLang {
+  return typeof document !== "undefined" && document.documentElement.lang === CONSOLE_HTML_LANG.en ? "en" : "zh";
+}

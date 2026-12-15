@@ -3,6 +3,8 @@
  * 这一步没有「保存」：切换模式、改一天、批量设置各自确认、各自立即生效。每个动作都带商品的版本号。
  * 一天是什么状态用接口给的；能不能改、选中了哪些天、有没有被订单挡住问 @nozomi/domain。
  */
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
 import { INVENTORY_LIMITS, INVENTORY_MODE_NAMES, type InventoryMode, addDays } from "@nozomi/domain";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
@@ -19,7 +21,7 @@ import { Icon, type IconName } from "../../../components/Icon.tsx";
 import { MonthGrid, useDaySelection } from "../../../components/MonthGrid.tsx";
 import { StepLoadState } from "../StepLoadState.tsx";
 import { useToast } from "../../../components/Toast.tsx";
-import { WEEKDAY_NAMES } from "../../../lib/adjust-form.ts";
+import { WEEKDAY_NAMES, weekdayLabel } from "../../../lib/adjust-form.ts";
 import {
   type BatchForm,
   type BlockedDay,
@@ -43,7 +45,7 @@ import {
 } from "../../../lib/inventory-form.ts";
 import { displayName } from "../../../lib/master-display.ts";
 import { addMonths, daysInRange, isMonth, monthDates, monthOf, monthTitle, sameDayIn, weekdayName } from "../../../lib/price-calendar.ts";
-import { PRODUCT_FORBIDDEN_TEXT, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
+import { productForbiddenText, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
 import { importPath, productPath } from "../../../lib/product-paths.ts";
 import { tidyDate } from "../../../lib/time-input.ts";
 import { useLoad } from "../../../lib/use-load.ts";
@@ -60,7 +62,11 @@ const count = (value: number): string => value.toLocaleString("en-US");
 
 type Failure = { kind: "conflict" } | { kind: "blocked"; days: BlockedDay[] } | { kind: "issues"; issues: { path: string; reason: string }[] } | { kind: "text"; text: string };
 
+const CLEAR_EN = { stop: "Stop sales", clear: "Clear", and: " and ", same: " have the same effect now: no orders on these days. The difference: ", stopMeans: " is your decision “not selling these days”, shown as “Stopped” with no more reminders; ", clearMeans: " means “not decided”, shown as “Not set” and highlighted in the warning color while limited. If unsure, use Stop sales." };
+
 export function InventoryStep({ frame, product }: { frame: ProductFrame; product: Product }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const location = useLocation();
@@ -149,33 +155,33 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
     if (err.code === "VERSION_CONFLICT") {
       frame.refresh();
       setTick((current) => current + 1);
-      setNotice({ kind: "warning", text: "这个商品刚被别人修改过，已经载入最新的库存。请核对后再点一次。" });
+      setNotice({ kind: "warning", text: tx("这个商品刚被别人修改过，已经载入最新的库存。请核对后再点一次。", "Someone else just changed this product; the latest inventory has been loaded. Check it and click again.") });
       return { kind: "conflict" };
     }
     if (err.code === "INVENTORY_BELOW_OCCUPIED") return { kind: "blocked", days: blockedFromDetails(err.details) };
     if (err.code === "VALIDATION_FAILED") return { kind: "issues", issues: serverIssues(err).map((issue) => ({ path: issue.path, reason: issue.reason })) };
-    if (err.code === "CONCURRENT_UPDATE") return { kind: "text", text: `同时有其他人在修改，这次没有${action}成功。请再点一次。` };
-    if (err.code === "PUBLISH_CHECK_FAILED") return { kind: "text", text: "这个商品已上架，改成这样就不满足上架的条件了。" };
-    if (err.status === 403) return { kind: "text", text: PRODUCT_FORBIDDEN_TEXT };
-    if (err.status === 404) return { kind: "text", text: "找不到这个商品，它可能已被别人删除。" };
+    if (err.code === "CONCURRENT_UPDATE") return { kind: "text", text: tx(`同时有其他人在修改，这次没有${action}成功。请再点一次。`, `Someone else was making changes at the same time, so this didn't go through. Click again.`) };
+    if (err.code === "PUBLISH_CHECK_FAILED") return { kind: "text", text: tx("这个商品已上架，改成这样就不满足上架的条件了。", "This product is listed, and with this change it would no longer meet the listing conditions.") };
+    if (err.status === 403) return { kind: "text", text: productForbiddenText() };
+    if (err.status === 404) return { kind: "text", text: tx("找不到这个商品，它可能已被别人删除。", "This product was not found; someone may have deleted it.") };
     return { kind: "text", text: saveFailureText(err, action, true) };
   };
 
   const openBatch = (from: string, to: string): void => setBatch({ from, to, everyDay: true, weekdays: [], choice: null, value: "" });
 
   const intro = (
-    <p className="price-info">{`库存按${cityName}当地的用车日期算。一天一个数，不分时段，也不分车型组。`}</p>
+    <p className="price-info">{tx(`库存按${cityName}当地的用车日期算。一天一个数，不分时段，也不分车型组。`, `Inventory follows the local service date in ${cityName}. One number per day, not split by time or vehicle group.`)}</p>
   );
   const title = (
     <StepTitle ref={heading} enabled={marksFocus}>
-      ④ 库存
+      {tx("④ 库存", "④ Inventory")}
     </StepTitle>
   );
   const bar = (
     <div className="form-bar step__bar">
-      <span className="form-bar__note step__summary">{published ? "已上架，改完大约 1 分钟生效" : ""}</span>
+      <span className="form-bar__note step__summary">{published ? tx("已上架，改完大约 1 分钟生效", "Listed; changes take effect in about 1 minute") : ""}</span>
       <LinkButton variant="primary" to={productPath(product.id, "content")}>
-        下一步
+        {tx("下一步", "Next")}
       </LinkButton>
     </div>
   );
@@ -194,7 +200,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
   }
 
   const last = lastSettableDate(today);
-  const locked = (date: string): string | null => (date < today ? "已经过去，只能看" : date > last ? "超出可以设库存的范围" : null);
+  const locked = (date: string): string | null => (date < today ? tx("已经过去，只能看", "Past days can only be viewed") : date > last ? tx("超出可以设库存的范围", "Beyond the range where inventory can be set") : null);
   const range = selection.range !== null && monthOf(selection.range.from) === month ? selection.range : null;
   const shownDate = selection.picked !== null && monthOf(selection.picked) === month ? selection.picked : monthOf(today) === month ? today : (dates[0] as string);
   const shownDay = byDate.get(shownDate) ?? null;
@@ -204,7 +210,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
 
   const cell = (date: string) => {
     const day = byDate.get(date) ?? null;
-    if (day === null && date <= last) return { spoken: loaded.state.status === "error" ? "没有加载出来" : "加载中", content: <span className="calendar__price" aria-hidden="true"><span className="calendar__skeleton" /></span> };
+    if (day === null && date <= last) return { spoken: loaded.state.status === "error" ? tx("没有加载出来", "Couldn't load") : tx("加载中", "Loading"), content: <span className="calendar__price" aria-hidden="true"><span className="calendar__skeleton" /></span> };
     const past = date < today;
     const view = inventoryCellView(date > last ? null : day, past);
     const icon = past && view.kind === "unset" ? null : (CELL_ICONS[view.kind] ?? null);
@@ -230,10 +236,10 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
       const result = await batchSetInventory(token, product.id, frame.version, { from: date, to: date, weekdays: [], total });
       changed(result.version);
       setNotice(null);
-      toast(`已保存 ${date.slice(5)} 的库存`);
+      toast(tx(`已保存 ${date.slice(5)} 的库存`, `Saved inventory for ${date.slice(5)}`));
       return null;
     } catch (err) {
-      return failureOf(err, "保存") ?? { kind: "text", text: "" };
+      return failureOf(err, tx("保存", "Save")) ?? { kind: "text", text: "" };
     }
   };
 
@@ -249,38 +255,38 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
       </div>
       <section className="card stock-mode" aria-labelledby="stock-mode-title">
         <h3 className="visually-hidden" id="stock-mode-title">
-          库存模式
+          {tx("库存模式", "Inventory mode")}
         </h3>
         <div className="stock-mode__text">
           <p className="stock-mode__now">
-            现在是：<strong>{INVENTORY_MODE_NAMES[mode]}</strong>
+            {tx("现在是：", "Now: ")}<strong>{lang === "en" ? (mode === "unlimited" ? "Unlimited" : "Limited") : INVENTORY_MODE_NAMES[mode]}</strong>
           </p>
           <p className="stock-mode__effect">
             {mode === "unlimited" ? (
-              `每天接多少单都可以，不用设库存。${preset ? "下面日历里设的数现在不起作用，改成限量后才生效。" : ""}`
+              tx(`每天接多少单都可以，不用设库存。${preset ? "下面日历里设的数现在不起作用，改成限量后才生效。" : ""}`, `Any number of orders per day; no inventory needed. ${preset ? "Numbers set in the calendar below have no effect now; they apply after switching to limited." : ""}`)
             ) : (
               <>
-                每天最多接你设的单数。<strong>没有设库存的日子卖不出去。</strong>
+                {tx("每天最多接你设的单数。", "At most the number of orders you set per day. ")}<strong>{tx("没有设库存的日子卖不出去。", "Days without inventory can’t sell.")}</strong>
               </>
             )}
-            {published && " 已上架，改完大约 1 分钟生效。"}
+            {published && tx(" 已上架，改完大约 1 分钟生效。", " Listed; changes take effect in about 1 minute.")}
           </p>
         </div>
         {!readOnly && (
           <Button className="stock-mode__button" onClick={() => setModeDialog(mode === "unlimited" ? "limited" : "unlimited")}>
-            {mode === "unlimited" ? "改成限量" : "改成不限量"}
+            {mode === "unlimited" ? tx("改成限量", "Switch to limited") : tx("改成不限量", "Switch to unlimited")}
           </Button>
         )}
       </section>
       {noneAhead ? (
         <div role="alert">
           <Alert kind="warning">
-            <strong className="alert__title">从今天起没有一天有库存，这个商品现在卖不出去。</strong>
-            <span>限量时，没有设库存的日子不接单。请给要卖的日子设上库存，或改成不限量。</span>
+            <strong className="alert__title">{tx("从今天起没有一天有库存，这个商品现在卖不出去。", "No day from today has stock, so this product can’t sell now.")}</strong>
+            <span>{tx("限量时，没有设库存的日子不接单。请给要卖的日子设上库存，或改成不限量。", "When limited, days without inventory take no orders. Set inventory for the days you want to sell, or switch to unlimited.")}</span>
             {!readOnly && (
               <span className="alert__actions">
                 <Button size="sm" onClick={() => openBatch(today, "")}>
-                  批量设置
+                  {tx("批量设置", "Bulk set")}
                 </Button>
               </span>
             )}
@@ -289,12 +295,12 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
       ) : unset.length > 0 ? (
         <div role="status">
           <Alert kind="warning">
-            <strong className="alert__title">{`这个月有 ${unset.length} 天没设库存，这些天卖不出去。`}</strong>
+            <strong className="alert__title">{tx(`这个月有 ${unset.length} 天没设库存，这些天卖不出去。`, `${unset.length} days this month have no inventory and can't sell.`)}</strong>
             {unset.length <= 5 && <span>{unset.map((date) => `${date} ${weekdayName(date)}`).join("、")}</span>}
             {!readOnly && (
               <span className="alert__actions">
                 <Button size="sm" onClick={() => openBatch(unset[0] as string, unset.at(-1) as string)}>
-                  给这些天设库存
+                  {tx("给这些天设库存", "Set inventory for these days")}
                 </Button>
               </span>
             )}
@@ -304,19 +310,19 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
       <section className="card stock-calendar" aria-labelledby="stock-calendar-title">
         <div className="stock-calendar__head">
           <h3 className="card__title" id="stock-calendar-title">
-            库存日历
+            {tx("库存日历", "Inventory calendar")}
           </h3>
           <div className="stock-calendar__tools">
-            {!readOnly && <Button onClick={() => openBatch(today, "")}>批量设置</Button>}
-            <Dropdown buttonClassName="button button--secondary button--md" buttonContent={download.busy ? "正在准备文件…" : <>导入 / 导出<Icon name="chevron-down" /></>} align="end">
+            {!readOnly && <Button onClick={() => openBatch(today, "")}>{tx("批量设置", "Bulk set")}</Button>}
+            <Dropdown buttonClassName="button button--secondary button--md" buttonContent={download.busy ? tx("正在准备文件…", "Preparing file…") : <>导入 / 导出<Icon name="chevron-down" /></>} align="end">
               <button type="button" role="menuitem" className="menu-item" disabled={download.busy} onClick={() => setExporting(true)}>
-                <span className="menu-item__text">导出库存…</span>
+                <span className="menu-item__text">{tx("导出库存…", "Export inventory…")}</span>
               </button>
               {!readOnly && (
                 <>
                   <hr className="menu-divider" />
                   <Link role="menuitem" className="menu-item" to={importPath(product.id, "inventory")}>
-                    <span className="menu-item__text">导入库存…</span>
+                    <span className="menu-item__text">{tx("导入库存…", "Import inventory…")}</span>
                   </Link>
                 </>
               )}
@@ -324,35 +330,35 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
           </div>
         </div>
         <div className="calendar-month">
-          <IconButton icon="chevron-left" label="上个月" tooltipAlign="start" disabled={firstMonth === null || month <= firstMonth} onClick={() => goMonth(addMonths(month, -1))} />
+          <IconButton icon="chevron-left" label={tx("上个月", "Previous month")} tooltipAlign="start" disabled={firstMonth === null || month <= firstMonth} onClick={() => goMonth(addMonths(month, -1))} />
           <h4 className="calendar-month__title" aria-live="polite">
             {monthTitle(month)}
           </h4>
-          <IconButton icon="chevron-right" label="下个月" disabled={lastMonth === null || month >= lastMonth} onClick={() => goMonth(addMonths(month, 1))} />
+          <IconButton icon="chevron-right" label={tx("下个月", "Next month")} disabled={lastMonth === null || month >= lastMonth} onClick={() => goMonth(addMonths(month, 1))} />
           {month !== monthOf(today) && (
             <Button variant="text" size="sm" onClick={() => goMonth(monthOf(today))}>
-              回到本月
+              {tx("回到本月", "This month")}
             </Button>
           )}
           <Button size="sm" className="calendar-month__pick" aria-pressed={selection.picking !== "off"} onClick={selection.togglePicking}>
-            选一段日期
+            {tx("选一段日期", "Select a date range")}
           </Button>
-          {!readOnly && <span className="calendar-month__tip">点一天直接改；拖动或用键盘选一段日期批量设置</span>}
+          {!readOnly && <span className="calendar-month__tip">{tx("点一天直接改；拖动或用键盘选一段日期批量设置", "Click a day to edit; drag or use the keyboard to select a range for bulk setting")}</span>}
         </div>
-        {selection.picking !== "off" && <p className="calendar-month__picking">{selection.picking === "start" ? "点开始的那一天" : "再点结束的那一天"}</p>}
+        {selection.picking !== "off" && <p className="calendar-month__picking">{selection.picking === "start" ? tx("点开始的那一天", "Click the start day") : tx("再点结束的那一天", "Click the end day")}</p>}
         <div className="calendar-bar" role="status">
           {range !== null && range.from !== range.to && (
             <>
               <span className="calendar-bar__text">
-                已选 <strong>{`${range.from} 至 ${range.to}`}</strong>，共 {daysInRange(range.from, range.to)} 天
+                已选 <strong>{tx(`${range.from} 至 ${range.to}`, `${range.from} to ${range.to}`)}</strong>，共 {daysInRange(range.from, range.to)} 天
               </span>
               {!readOnly && (
                 <Button variant="primary" size="sm" onClick={() => openBatch(range.from, range.to)}>
-                  批量设置
+                  {tx("批量设置", "Bulk set")}
                 </Button>
               )}
               <Button variant="text" size="sm" onClick={selection.clear}>
-                取消选择
+                {tx("取消选择", "Clear selection")}
               </Button>
             </>
           )}
@@ -360,7 +366,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
         <div className="calendar-layout">
           <MonthGrid
             idPrefix="inventory-day"
-            label={`${monthTitle(month)}每一天的库存`}
+            label={tx(`${monthTitle(month)}每一天的库存`, `Inventory for each day of ${monthTitle(month)}`)}
             month={month}
             today={today}
             selection={selection}
@@ -378,10 +384,10 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
             {panel("stock-day-title")}
           </section>
         </div>
-        <p className="calendar-note">{`日期是${cityName}当地的用车日期。没设 = 限量时这一天卖不出去；停售 = 你把这一天设成了 0。`}</p>
+        <p className="calendar-note">{tx(`日期是${cityName}当地的用车日期。没设 = 限量时这一天卖不出去；停售 = 你把这一天设成了 0。`, `Dates are local service dates in ${cityName}. Not set = can't sell that day when limited; Stopped = you set that day to 0.`)}</p>
       </section>
       {bar}
-      <Dialog open={sheet} title={`${shownDate} 的库存`} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>关闭</Button>}>
+      <Dialog open={sheet} title={tx(`${shownDate} 的库存`, `Inventory for ${shownDate}`)} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>关闭</Button>}>
         <div className="calendar-detail stock-day">{sheet && panel("stock-sheet-title")}</div>
       </Dialog>
       <ModeDialog
@@ -399,13 +405,13 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
             const result = await setInventoryMode(token, product.id, frame.version, target);
             changed(result.version, result.mode);
             setNotice(null);
-            toast(target === "limited" ? "已改成限量" : "已改成不限量");
+            toast(target === "limited" ? tx("已改成限量", "Switched to limited") : tx("已改成不限量", "Switched to unlimited"));
             setModeDialog(null);
             return null;
           } catch (err) {
-            const failure = failureOf(err, "保存");
+            const failure = failureOf(err, tx("保存", "Save"));
             if (failure?.kind === "conflict") setModeDialog(null);
-            return failure === null || failure.kind === "conflict" ? null : failure.kind === "text" ? failure.text : "系统暂时无法保存，请稍后再试。";
+            return failure === null || failure.kind === "conflict" ? null : failure.kind === "text" ? failure.text : tx("系统暂时无法保存，请稍后再试。", "The system couldn't save right now. Please try again later.");
           }
         }}
       />
@@ -428,14 +434,14 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
               const result = await batchSetInventory(token, product.id, frame.version, input);
               changed(result.version);
               setNotice(null);
-              toast(result.changed_days === 0 ? "这些天本来就是这样，没有变化" : `已设置 ${count(result.changed_days)} 天的库存`);
+              toast(result.changed_days === 0 ? tx("这些天本来就是这样，没有变化", "These days were already like this; nothing changed") : tx(`已设置 ${count(result.changed_days)} 天的库存`, `Set inventory for ${count(result.changed_days)} days`));
               setBatch(null);
               if (monthOf(input.from) !== month) goMonth(monthOf(input.from));
               selection.select(input.from, monthOf(input.to) === monthOf(input.from) ? input.to : (monthDates(monthOf(input.from)).at(-1) as string));
               setTimeout(selection.clear, 2000);
               return null;
             } catch (err) {
-              return failureOf(err, "保存");
+              return failureOf(err, tx("保存", "Save"));
             }
           }}
         />
@@ -457,48 +463,52 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
 // ───────────── 改某一天 ─────────────
 
 function TotalChoices({ idPrefix, choice, value, onChange, disabled, blockedCount, mode, legend }: { idPrefix: string; choice: TotalChoice | null; value: string; onChange(choice: TotalChoice | null, value: string): void; disabled: boolean; blockedCount: number; mode: InventoryMode; legend: string }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const blocked = blockedCount > 0;
   return (
     <div className="choices choices--stacked stock-choices" role="radiogroup" aria-label={legend} id={`${idPrefix}-choice`}>
       <label className="choice">
         <input type="radio" name={`${idPrefix}-choice`} checked={choice === "total"} disabled={disabled} onChange={() => onChange("total", value)} />
         <span className="choice__text stock-choices__total">
-          可售
+          {tx("可售", "Available")}
           <input
             className="input input--sm input--mono stock-choices__input"
             id={`${idPrefix}-total`}
             type="text"
             inputMode="numeric"
             autoComplete="off"
-            aria-label="可售单数"
+            aria-label={tx("可售单数", "Available orders")}
             readOnly={disabled}
             value={value}
             onFocus={() => choice !== "total" && onChange("total", value)}
             onChange={(event) => (event.target.value.trim() === "0" ? onChange("closed", "") : onChange("total", event.target.value))}
           />
-          单
+          {tx("单", "orders")}
         </span>
       </label>
       <label className="choice">
         <input type="radio" name={`${idPrefix}-choice`} checked={choice === "closed"} disabled={disabled || blocked} aria-disabled={blocked || undefined} onChange={() => onChange("closed", value)} />
         <span className="choice__text">
-          停售
-          <span className="choice__hint">这一天不接单。日历上写「停售」。</span>
+          {tx("停售", "Stop sales")}
+          <span className="choice__hint">{tx("这一天不接单。日历上写「停售」。", "No orders this day. The calendar shows “Stopped”.")}</span>
         </span>
       </label>
       <label className="choice">
         <input type="radio" name={`${idPrefix}-choice`} checked={choice === "clear"} disabled={disabled || blocked} aria-disabled={blocked || undefined} onChange={() => onChange("clear", value)} />
         <span className="choice__text">
-          清除
-          <span className="choice__hint">{`改回「没设」。${mode === "limited" ? "这一天同样卖不出去，日历上会一直标着提醒你。" : "不限量时没有影响。"}`}</span>
+          {tx("清除", "Clear")}
+          <span className="choice__hint">{tx(`改回「没设」。${mode === "limited" ? "这一天同样卖不出去，日历上会一直标着提醒你。" : "不限量时没有影响。"}`, `Back to “Not set”. ${mode === "limited" ? "This day still can't sell, and the calendar keeps reminding you." : "No effect while unlimited."}`)}</span>
         </span>
       </label>
-      {blocked && <p className="field__hint field__hint--warning">{`这一天已经有 ${count(blockedCount)} 单，不能停售，也不能清除。最少可以改成 ${count(blockedCount)}（改成 ${count(blockedCount)} 就是不再接新单）。`}</p>}
+      {blocked && <p className="field__hint field__hint--warning">{tx(`这一天已经有 ${count(blockedCount)} 单，不能停售，也不能清除。最少可以改成 ${count(blockedCount)}（改成 ${count(blockedCount)} 就是不再接新单）。`, `This day already has ${count(blockedCount)} orders, so it can't be stopped or cleared. The minimum is ${count(blockedCount)} (setting ${count(blockedCount)} means no new orders).`)}</p>}
     </div>
   );
 }
 
 function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }: { headingId: string; date: string; day: InventoryDayBody | null; mode: InventoryMode; today: string; last: string; readOnly: boolean; onSave(date: string, total: number | null): Promise<Failure | null> }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const start = choiceOf(day);
   const [choice, setChoice] = useState<TotalChoice | null>(start.choice);
   const [value, setValue] = useState(start.value);
@@ -521,7 +531,7 @@ function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }:
     const failure = await onSave(date, reading.total);
     setSaving(false);
     if (failure === null || failure.kind === "conflict") return;
-    if (failure.kind === "blocked") return setProblem(failure.days[0] ? `这一天已经有 ${count(failure.days[0].occupied)} 单，可售单数不能少于 ${count(failure.days[0].occupied)}。` : occupiedText(day));
+    if (failure.kind === "blocked") return setProblem(failure.days[0] ? tx(`这一天已经有 ${count(failure.days[0].occupied)} 单，可售单数不能少于 ${count(failure.days[0].occupied)}。`, `This day already has ${count(failure.days[0].occupied)} orders, so available orders can't be less than ${count(failure.days[0].occupied)}.`) : occupiedText(day));
     if (failure.kind === "issues") return setProblem(failure.issues[0] ? batchIssueText(failure.issues[0].path, failure.issues[0].reason, today) : TOTAL_PROBLEM);
     setProblem(failure.text);
   };
@@ -532,20 +542,20 @@ function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }:
         <time dateTime={date}>{date}</time> {weekdayName(date)}
       </h4>
       {day === null && !beyond ? (
-        <p className="calendar-detail__loading">加载中…</p>
+        <p className="calendar-detail__loading">{tx("加载中…", "Loading…")}</p>
       ) : (
         <>
           <p className={`stock-day__status stock-cell--${view.kind}${past ? " stock-cell--past" : ""}`}>
             {icon && <Icon name={icon} />}
-            {view.kind === "open" ? `还剩 ${count(day?.remaining ?? 0)} 单` : view.kind === "unset" ? (past ? "没设" : "没设，卖不出去") : view.kind === "beyond" ? "超出可以设库存的范围" : view.main}
+            {view.kind === "open" ? tx(`还剩 ${count(day?.remaining ?? 0)} 单`, `${count(day?.remaining ?? 0)} left`) : view.kind === "unset" ? (past ? tx("没设", "Not set") : tx("没设，卖不出去", "Not set, can't sell")) : view.kind === "beyond" ? tx("超出可以设库存的范围", "Beyond the range where inventory can be set") : view.main}
           </p>
           {day !== null && !beyond && (
-            <p className="calendar-detail__combo">{day.total === null ? (mode === "unlimited" ? "现在是不限量，这一天没有预先设数。" : "限量时，没有设库存的日子不接单。") : `${occupancyText({ total: day.total, sold: day.sold, held: day.held }, " 单")}${day.sold === 0 && day.held === 0 ? " · 已售 0 单 · 待付款 0 单" : ""}${mode === "unlimited" ? "。现在是不限量，这个数不起作用" : ""}`}</p>
+            <p className="calendar-detail__combo">{lang === "en" ? (day.total === null ? (mode === "unlimited" ? "Unlimited now; no number set in advance for this day." : "When limited, days without inventory take no orders.") : `${occupancyText({ total: day.total, sold: day.sold, held: day.held }, "")}${day.sold === 0 && day.held === 0 ? " · 0 sold · 0 awaiting payment" : ""}${mode === "unlimited" ? ". Unlimited now, so this number has no effect" : ""}`) : day.total === null ? (mode === "unlimited" ? "现在是不限量，这一天没有预先设数。" : "限量时，没有设库存的日子不接单。") : `${occupancyText({ total: day.total, sold: day.sold, held: day.held }, " 单")}${day.sold === 0 && day.held === 0 ? " · 已售 0 单 · 待付款 0 单" : ""}${mode === "unlimited" ? "。现在是不限量，这个数不起作用" : ""}`}</p>
           )}
           {past ? (
-            <p className="calendar-detail__combo">过去的日子只能看。</p>
+            <p className="calendar-detail__combo">{tx("过去的日子只能看。", "Past days can only be viewed.")}</p>
           ) : beyond ? (
-            <p className="calendar-detail__combo">{`最远只能设到 ${last}（今天之后 ${INVENTORY_LIMITS.maxDaysAhead} 天）。`}</p>
+            <p className="calendar-detail__combo">{tx(`最远只能设到 ${last}（今天之后 ${INVENTORY_LIMITS.maxDaysAhead} 天）。`, `Inventory can be set up to ${last} (${INVENTORY_LIMITS.maxDaysAhead} days from today).`)}</p>
           ) : readOnly || day === null ? null : (
             <form
               className="stock-day__form"
@@ -561,10 +571,10 @@ function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }:
                 document.getElementById(`inventory-day-${date}`)?.focus();
               }}
             >
-              <p className="stock-day__legend">这一天改成：</p>
+              <p className="stock-day__legend">{tx("这一天改成：", "Change this day to:")}</p>
               <TotalChoices
                 idPrefix="stock-day"
-                legend="这一天改成"
+                legend={tx("这一天改成", "Change this day to")}
                 choice={choice}
                 value={value}
                 disabled={saving}
@@ -579,8 +589,8 @@ function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }:
               <div role="alert">
                 <FieldErrors id="stock-day-error" errors={problem === null || problem === "" ? [] : [problem]} />
               </div>
-              <Button variant="primary" size="sm" type="submit" loading={saving} loadingText="保存中…">
-                保存
+              <Button variant="primary" size="sm" type="submit" loading={saving} loadingText={tx("保存中…", "Saving…")}>
+                {tx("保存", "Save")}
               </Button>
             </form>
           )}
@@ -593,6 +603,8 @@ function DayPanel({ headingId, date, day, mode, today, last, readOnly, onSave }:
 // ───────────── 切换模式 ─────────────
 
 function ModeDialog({ target, productId, today, published, onClose, onSetFirst, onSubmit }: { target: InventoryMode | null; productId: string; today: string; published: boolean; onClose(): void; onSetFirst(): void; onSubmit(target: InventoryMode): Promise<string | null> }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   // 改成限量前先数一数今后一年设了几天（一次请求）；没取到就不写那一行
@@ -616,21 +628,21 @@ function ModeDialog({ target, productId, today, published, onClose, onSetFirst, 
   return (
     <Dialog
       open={target !== null}
-      title={target === "unlimited" ? "改成不限量？" : "改成限量？"}
+      title={target === "unlimited" ? tx("改成不限量？", "Switch to unlimited?") : tx("改成限量？", "Switch to limited?")}
       busy={saving}
       onClose={onClose}
       footer={
         <>
           <Button variant="text" data-autofocus disabled={saving} onClick={onClose}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
           {target === "limited" && days !== null && set.length === 0 && (
             <Button variant="secondary" disabled={saving} onClick={onSetFirst}>
-              先去设库存
+              {tx("先去设库存", "Set inventory first")}
             </Button>
           )}
-          <Button variant="primary" loading={saving} loadingText="保存中…" onClick={() => void submit()}>
-            {target === "unlimited" ? "改成不限量" : "改成限量"}
+          <Button variant="primary" loading={saving} loadingText={tx("保存中…", "Saving…")} onClick={() => void submit()}>
+            {target === "unlimited" ? tx("改成不限量", "Switch to unlimited") : tx("改成限量", "Switch to limited")}
           </Button>
         </>
       }
@@ -638,28 +650,28 @@ function ModeDialog({ target, productId, today, published, onClose, onSetFirst, 
       <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
       {target === "unlimited" ? (
         <p>
-          改成不限量后，<strong>每天不再限制接单的数量</strong>，下多少单都会接。你设好的每日库存会留着，但不起作用；以后改回限量时还在。
+          {tx("改成不限量后，", "After switching to unlimited, ")}<strong>{tx("每天不再限制接单的数量", "there’s no daily order limit")}</strong>{tx("，下多少单都会接。你设好的每日库存会留着，但不起作用；以后改回限量时还在。", " and all orders are accepted. Your daily inventory is kept but has no effect; it’s still there if you switch back to limited.")}
         </p>
       ) : (
         <>
           <p>
-            改成限量后，<strong>每天最多接你设的单数；没有设库存的日子卖不出去</strong>。
+            {tx("改成限量后，", "After switching to limited, ")}<strong>{tx("每天最多接你设的单数；没有设库存的日子卖不出去", "you take at most the number you set per day; days without inventory can’t sell")}</strong>{tx("。", ".")}
           </p>
           <p className="stock-mode__fact" aria-live="polite">
             {days === null ? null : set.length === 0 ? (
               <span className="adjust-warning">
                 <Icon name="alert-triangle" />
                 <span>
-                  <strong>你还没有给任何一天设库存。</strong>现在改成限量，这个商品每一天都卖不出去，直到你设上。建议先点「先去设库存」，设好再改。
+                  <strong>{tx("你还没有给任何一天设库存。", "You haven’t set inventory for any day yet.")}</strong>{tx("现在改成限量，这个商品每一天都卖不出去，直到你设上。建议先点「先去设库存」，设好再改。", " Switching to limited now means this product can’t sell on any day until you set it. We suggest clicking “Set inventory first”, then switching.")}
                 </span>
               </span>
             ) : (
-              `今后一年里，你已经给 ${count(set.length)} 天设了库存（其中 ${count(sellable)} 天有库存可卖），最晚设到 ${lastSet ?? ""}。其余的日子卖不出去。`
+              tx(`今后一年里，你已经给 ${count(set.length)} 天设了库存（其中 ${count(sellable)} 天有库存可卖），最晚设到 ${lastSet ?? ""}。其余的日子卖不出去。`, `Over the next year you have set inventory for ${count(set.length)} days (${count(sellable)} with stock to sell), up to ${lastSet ?? ""}. Other days can't sell.`)
             )}
           </p>
         </>
       )}
-      {published && <p>这个商品已上架，改完大约 1 分钟生效。</p>}
+      {published && <p>{tx("这个商品已上架，改完大约 1 分钟生效。", "This product is listed; changes take effect in about 1 minute.")}</p>}
     </Dialog>
   );
 }
@@ -667,6 +679,8 @@ function ModeDialog({ target, productId, today, published, onClose, onSetFirst, 
 // ───────────── 批量设置 ─────────────
 
 function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmit }: { initial: BatchForm; productId: string; today: string; mode: InventoryMode; onClose(): void; onJump(date: string): void; onSubmit(batch: { from: string; to: string; weekdays: number[]; total: number | null }): Promise<Failure | null> }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [form, setForm] = useState<BatchForm>(initial);
   const [attempted, setAttempted] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -718,14 +732,14 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
     if (failure.kind === "issues") {
       const targets: Readonly<Record<string, string>> = { "/from": "batch-from", "/to": "batch-to", "/weekdays": "batch-weekdays", "/total": "batch-total" };
       const placed = failure.issues.map((issue) => ({ text: batchIssueText(issue.path, issue.reason, today, reading.batch?.weekdays ?? []), target: targets[issue.path.replace(/\/\d+$/, "")] ?? "batch-from" }));
-      return placed.length > 0 ? setServerProblems(placed) : setProblem("提交的内容不符合要求，请检查后重试。");
+      return placed.length > 0 ? setServerProblems(placed) : setProblem(tx("提交的内容不符合要求，请检查后重试。", "What you submitted doesn't meet the requirements. Check it and try again."));
     }
     setProblem(failure.text);
   };
 
   const dateInput = (id: string, key: "from" | "to", label: string) => (
     <label className="range__cell">
-      <span className="range__label">{key === "from" ? "从" : "到"}</span>
+      <span className="range__label">{key === "from" ? tx("从", "From") : tx("到", "To")}</span>
       <input
         className="input input--mono"
         id={id}
@@ -734,7 +748,7 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
         autoComplete="off"
         aria-label={label}
         aria-invalid={errors(id).length > 0 || undefined}
-        placeholder="年-月-日"
+        placeholder={tx("年-月-日", "YYYY-MM-DD")}
         readOnly={saving}
         {...(key === (initial.to === "" && initial.from !== "" ? "to" : "from") ? { "data-autofocus": true } : {})}
         value={form[key]}
@@ -753,28 +767,28 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
     <Dialog
       open
       size="form"
-      title="批量设置库存"
+      title={tx("批量设置库存", "Bulk set inventory")}
       busy={saving}
       dismissOnBackdrop={false}
       onClose={onClose}
       footer={
         asking ? (
           <span className="stock-batch__ask" role="status">
-            <span>{`要改 ${count(reading.dates.length)} 天，确定吗？`}</span>
-            <Button variant="primary" loading={saving} loadingText="保存中…" data-ask onClick={() => void submit(true)}>
-              确定
+            <span>{tx(`要改 ${count(reading.dates.length)} 天，确定吗？`, `Change ${count(reading.dates.length)} days?`)}</span>
+            <Button variant="primary" loading={saving} loadingText={tx("保存中…", "Saving…")} data-ask onClick={() => void submit(true)}>
+              {tx("确定", "OK")}
             </Button>
             <Button variant="secondary" disabled={saving} onClick={() => setAsking(false)}>
-              再看看
+              {tx("再看看", "Review again")}
             </Button>
           </span>
         ) : (
           <>
             <Button variant="secondary" disabled={saving} onClick={onClose}>
-              取消
+              {tx("取消", "Cancel")}
             </Button>
-            <Button variant="primary" loading={saving} loadingText="保存中…" disabled={blocked.length > 0} onClick={() => void submit(false)}>
-              保存
+            <Button variant="primary" loading={saving} loadingText={tx("保存中…", "Saving…")} disabled={blocked.length > 0} onClick={() => void submit(false)}>
+              {tx("保存", "Save")}
             </Button>
           </>
         )
@@ -793,39 +807,40 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
         <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
         <fieldset className="field fieldset">
           <legend className="field__label">
-            日期
+            {tx("日期", "Dates")}
             <span className="field__required" aria-hidden="true">
               {" *"}
             </span>
           </legend>
           <div className="range">
-            {dateInput("batch-from", "from", "日期从")}
-            {dateInput("batch-to", "to", "日期到")}
+            {dateInput("batch-from", "from", tx("日期从", "Dates from"))}
+            {dateInput("batch-to", "to", tx("日期到", "Dates to"))}
           </div>
           <FieldErrors id="batch-date-error" errors={errors("batch-from", "batch-to")} />
-          <p className="field__hint">用车日期，两头都算；写成 2026-01-31 这样。</p>
+          <p className="field__hint">{tx("用车日期，两头都算；写成 2026-01-31 这样。", "Service dates, both ends included; written like 2026-01-31.")}</p>
         </fieldset>
         <fieldset className="field fieldset">
           <legend className="field__label">
-            哪几天
+            {tx("哪几天", "Which days")}
             <span className="field__required" aria-hidden="true">
               {" *"}
             </span>
           </legend>
-          <div className="choices" role="radiogroup" aria-label="哪几天">
+          <div className="choices" role="radiogroup" aria-label={tx("哪几天", "Which days")}>
             <label className="choice">
               <input type="radio" name="batch-days" checked={form.everyDay} disabled={saving} onChange={() => change({ everyDay: true })} />
-              <span className="choice__text">每天</span>
+              <span className="choice__text">{tx("每天", "Every day")}</span>
             </label>
             <label className="choice">
               <input type="radio" name="batch-days" checked={!form.everyDay} disabled={saving} onChange={() => change({ everyDay: false })} />
-              <span className="choice__text">只设每周的某几天</span>
+              <span className="choice__text">{tx("只设每周的某几天", "Only some days of the week")}</span>
             </label>
           </div>
           {!form.everyDay && (
-            <div className="weekdays" id="batch-weekdays" role="group" aria-label="每周的哪几天">
-              {WEEKDAY_NAMES.map((name, index) => {
+            <div className="weekdays" id="batch-weekdays" role="group" aria-label={tx("每周的哪几天", "Days of the week")}>
+              {WEEKDAY_NAMES.map((zhName, index) => {
                 const day = index + 1;
+                const name = lang === "en" ? weekdayLabel(day, "en") : zhName;
                 const on = form.weekdays.includes(day);
                 return (
                   <button key={day} type="button" className={on ? "weekdays__day weekdays__day--on" : "weekdays__day"} aria-pressed={on} disabled={saving} onClick={() => change({ weekdays: on ? form.weekdays.filter((entry) => entry !== day) : [...form.weekdays, day].sort((x, y) => x - y) })}>
@@ -834,10 +849,10 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
                 );
               })}
               <Button variant="text" size="sm" disabled={saving} onClick={() => change({ weekdays: [1, 2, 3, 4, 5] })}>
-                工作日
+                {tx("工作日", "Weekdays")}
               </Button>
               <Button variant="text" size="sm" disabled={saving} onClick={() => change({ weekdays: [6, 7] })}>
-                周末
+                {tx("周末", "Weekends")}
               </Button>
             </div>
           )}
@@ -845,37 +860,37 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
         </fieldset>
         <fieldset className="field fieldset">
           <legend className="field__label">
-            设成
+            {tx("设成", "Set to")}
             <span className="field__required" aria-hidden="true">
               {" *"}
             </span>
           </legend>
-          <TotalChoices idPrefix="batch" legend="设成" choice={form.choice} value={form.value} disabled={saving} blockedCount={0} mode={mode} onChange={(choice, value) => change({ choice, value })} />
+          <TotalChoices idPrefix="batch" legend={tx("设成", "Set to")} choice={form.choice} value={form.value} disabled={saving} blockedCount={0} mode={mode} onChange={(choice, value) => change({ choice, value })} />
           <FieldErrors id="batch-total-error" errors={errors("batch-total", "batch-choice")} />
           <p className="stock-batch__explain">
-            <strong>停售</strong>和<strong>清除</strong>，现在的效果一样：这些天都不接单。区别是——<strong>停售</strong>是你定下来的「这几天不卖」，日历上写「停售」，不再提醒；<strong>清除</strong>是「还没定」，日历上写「没设」，限量时会一直用警告色提醒你。不确定就用停售。
+            {lang === "en" ? <><strong>{CLEAR_EN.stop}</strong>{CLEAR_EN.and}<strong>{CLEAR_EN.clear}</strong>{CLEAR_EN.same}<strong>{CLEAR_EN.stop}</strong>{CLEAR_EN.stopMeans}<strong>{CLEAR_EN.clear}</strong>{CLEAR_EN.clearMeans}</> : <><strong>停售</strong>和<strong>清除</strong>，现在的效果一样：这些天都不接单。区别是——<strong>停售</strong>是你定下来的「这几天不卖」，日历上写「停售」，不再提醒；<strong>清除</strong>是「还没定」，日历上写「没设」，限量时会一直用警告色提醒你。不确定就用停售。</>}
           </p>
         </fieldset>
         {blocked.length > 0 ? (
           <div role="alert" id="batch-blocked" tabIndex={-1}>
             <Alert kind="danger">
-              <strong className="alert__title">{serverBlocked !== null ? "没有保存，一天都没有改。" : "这样保存不了。"}</strong>
-              <span>{`这 ${count(blocked.length)} 天已经有订单占着库存，${setting ? "可售单数不能少于已占用的单数：" : "不能停售，也不能清除："}`}</span>
+              <strong className="alert__title">{serverBlocked !== null ? tx("没有保存，一天都没有改。", "Not saved; no days were changed.") : tx("这样保存不了。", "This can't be saved.")}</strong>
+              <span>{tx(`这 ${count(blocked.length)} 天已经有订单占着库存，${setting ? "可售单数不能少于已占用的单数：" : "不能停售，也不能清除："}`, `${count(blocked.length)} of these days already have orders holding inventory, ${setting ? "so available orders can't be less than the orders held:" : "so they can't be stopped or cleared:"}`)}</span>
               <span className="error-summary__list">
                 {blocked.slice(0, 10).map((day) => (
                   <button key={day.date} type="button" className="link error-summary__item" onClick={() => onJump(day.date)}>
                     {blockedDayText(day)}
                   </button>
                 ))}
-                {blocked.length > 10 && <span>{`还有 ${count(blocked.length - 10)} 天`}</span>}
+                {blocked.length > 10 && <span>{tx(`还有 ${count(blocked.length - 10)} 天`, `${count(blocked.length - 10)} more days`)}</span>}
               </span>
               <span>
                 {setting ? (
                   <>
-                    把数量改成不少于 <strong>{count(biggest)}</strong>，或改日期避开这几天。
+                    {tx("把数量改成不少于 ", "Change the number to at least ")}<strong>{count(biggest)}</strong>{tx("，或改日期避开这几天。", ", or change the dates to avoid these days.")}
                   </>
                 ) : (
-                  "请改日期避开这几天。"
+                  tx("请改日期避开这几天。", "Change the dates to avoid these days.")
                 )}
               </span>
             </Alert>
@@ -898,6 +913,8 @@ function BatchDialog({ initial, productId, today, mode, onClose, onJump, onSubmi
 // ───────────── 导出库存 ─────────────
 
 function ExportDialog({ open, today, busy, onClose, onExport }: { open: boolean; today: string; busy: boolean; onClose(): void; onExport(from: string, to: string): Promise<void> }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(addDays(today, 89));
   const [problem, setProblem] = useState<string | null>(null);
@@ -910,15 +927,15 @@ function ExportDialog({ open, today, busy, onClose, onExport }: { open: boolean;
   const submit = (): void => {
     const start = tidyDate(from);
     const end = tidyDate(to);
-    if (start === null) return setProblem("请填开始日期");
-    if (end === null) return setProblem("请填结束日期");
-    if (end < start) return setProblem("结束日期不能早于开始日期");
-    if (daysInRange(start, end) > INVENTORY_LIMITS.maxRangeDays) return setProblem(`一次最多导出 ${INVENTORY_LIMITS.maxRangeDays} 天`);
+    if (start === null) return setProblem(tx("请填开始日期", "Enter a start date"));
+    if (end === null) return setProblem(tx("请填结束日期", "Enter an end date"));
+    if (end < start) return setProblem(tx("结束日期不能早于开始日期", "The end date can't be earlier than the start date"));
+    if (daysInRange(start, end) > INVENTORY_LIMITS.maxRangeDays) return setProblem(tx(`一次最多导出 ${INVENTORY_LIMITS.maxRangeDays} 天`, `Export at most ${INVENTORY_LIMITS.maxRangeDays} days at a time`));
     void onExport(start, end);
   };
   const input = (id: string, label: string, value: string, set: (value: string) => void, focus: boolean) => (
     <label className="range__cell">
-      <span className="range__label">{label === "导出日期从" ? "从" : "到"}</span>
+      <span className="range__label">{label === tx("导出日期从", "Export dates from") ? tx("从", "From") : tx("到", "To")}</span>
       <input className="input input--mono" id={id} type="text" inputMode="numeric" autoComplete="off" aria-label={label} aria-invalid={problem !== null || undefined} {...(focus ? { "data-autofocus": true } : {})} value={value} onChange={(event) => set(event.target.value)} onBlur={() => set(tidyDate(value) ?? value)} />
     </label>
   );
@@ -926,15 +943,15 @@ function ExportDialog({ open, today, busy, onClose, onExport }: { open: boolean;
     <Dialog
       open={open}
       size="form"
-      title="导出库存"
+      title={tx("导出库存", "Export inventory")}
       onClose={onClose}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
           <Button variant="primary" disabled={busy} onClick={submit}>
-            导出
+            {tx("导出", "Export")}
           </Button>
         </>
       }
@@ -948,15 +965,15 @@ function ExportDialog({ open, today, busy, onClose, onExport }: { open: boolean;
         }}
       >
         <fieldset className="field fieldset">
-          <legend className="field__label">日期</legend>
+          <legend className="field__label">{tx("日期", "Dates")}</legend>
           <div className="range">
-            {input("export-from", "导出日期从", from, setFrom, true)}
-            {input("export-to", "导出日期到", to, setTo, false)}
+            {input("export-from", tx("导出日期从", "Export dates from"), from, setFrom, true)}
+            {input("export-to", tx("导出日期到", "Export dates to"), to, setTo, false)}
           </div>
           <div role="alert">
             <FieldErrors id="export-error" errors={problem === null ? [] : [problem]} />
           </div>
-          <p className="field__hint">每天一行。没设的日子那一格是空的——填上数再导入就是设置，所以它也是导入用的模版。</p>
+          <p className="field__hint">{tx("每天一行。没设的日子那一格是空的——填上数再导入就是设置，所以它也是导入用的模版。", "One row per day. Days not set are empty—fill in a number and import it to set it, so it doubles as the import template.")}</p>
         </fieldset>
       </form>
     </Dialog>

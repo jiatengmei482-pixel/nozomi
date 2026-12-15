@@ -7,6 +7,7 @@
  * - 每块图形有本地的 key（不变）；已保存过的另有服务端的 id。
  * - 名字是「营运 1」「禁行 2」这样的自动编号，删除后不重排。
  */
+import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
 import {
   AREA_LIMITS,
   AREA_POLYGON_KIND_NAMES,
@@ -108,8 +109,8 @@ export function shapeRing(shape: EditorShape): Ring {
   return shape.circle ? circleToRing({ lat: shape.circle.lat, lng: shape.circle.lng }, shape.circle.radiusM) : shape.ring;
 }
 
-export function shapeName(shape: Pick<EditorShape, "kind" | "seq" | "label">): string {
-  const base = `${AREA_POLYGON_KIND_NAMES[shape.kind]} ${shape.seq}`;
+export function shapeName(shape: Pick<EditorShape, "kind" | "seq" | "label">, lang: ConsoleLang = documentConsoleLang()): string {
+  const base = `${lang === "en" ? (shape.kind === "operate" ? "Service zone" : "Excluded zone") : AREA_POLYGON_KIND_NAMES[shape.kind]} ${shape.seq}`;
   return shape.label.trim() === "" ? base : `${base} · ${shape.label.trim()}`;
 }
 

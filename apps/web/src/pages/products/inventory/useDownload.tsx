@@ -1,4 +1,6 @@
 /** 导出 / 下载模版：取回文件、交给浏览器保存，并管好「准备中」「没准备好」两种状态（tenant-inventory.md 7.2）。 */
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
 import { type ReactNode, useRef, useState } from "react";
 import type { DownloadedFile } from "../../../api/client.ts";
 import { usePortalSession } from "../../../auth/PortalSession.tsx";
@@ -15,6 +17,8 @@ export interface Download {
 }
 
 export function useDownload(): Download {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -28,7 +32,7 @@ export function useDownload(): Download {
     setFailed(false);
     try {
       const name = saveFile(await fetchFile(token), fallbackName);
-      toast(`已开始下载「${name}」`);
+      toast(tx(`已开始下载「${name}」`, `Download started: “${name}”`));
       return true;
     } catch (err) {
       if (!handleAuthFailure(err)) setFailed(true);
@@ -40,10 +44,10 @@ export function useDownload(): Download {
 
   const notice = failed ? (
     <Alert kind="danger">
-      <span>文件没有准备好，请稍后再试。</span>
+      <span>{tx("文件没有准备好，请稍后再试。", "The file isn’t ready; please try again later.")}</span>
       <span className="alert__actions">
         <Button size="sm" onClick={() => last.current && void run(last.current.fetchFile, last.current.fallbackName)}>
-          重试
+          {tx("重试", "Try again")}
         </Button>
       </span>
     </Alert>

@@ -2,6 +2,8 @@
  * 筛选条（docs/design/02-components.md 第 5 节）：搜索框在最左，然后是各个条件，最右是「清空筛选」。
  * 条件一改就查询；搜索框停止输入 300ms 后查询，按 Enter 立即查询，输入法组字期间不查询。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router";
 import { Button } from "./Button.tsx";
@@ -12,6 +14,8 @@ const SEARCH_DELAY_MS = 300;
 export const SEARCH_MAX_LENGTH = 100;
 
 export function SearchBox({ label, value, onSearch }: { label: string; value: string; onSearch(value: string): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [text, setText] = useState(value);
   const composing = useRef(false);
   const latest = useRef(onSearch);
@@ -78,7 +82,7 @@ export function SearchBox({ label, value, onSearch }: { label: string; value: st
         <button
           type="button"
           className="search-box__clear"
-          aria-label="清除搜索"
+          aria-label={tx("清除搜索", "Clear search")}
           onClick={() => {
             setText("");
             commit("");
@@ -130,6 +134,8 @@ export interface FilterBarProps {
  * < 768px：只留搜索框和「筛选」按钮，其余条件进从底部升起的面板；面板里改的是草稿，点「查看结果」才生效并关闭面板。
  */
 export function FilterBar({ search, children, paramNames, active, onClear }: FilterBarProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [params, setParams] = useSearchParams();
   const [draft, setDraft] = useState<Record<string, string | null> | null>(null);
   const activeCount = paramNames.filter((name) => params.has(name)).length;
@@ -152,26 +158,26 @@ export function FilterBar({ search, children, paramNames, active, onClear }: Fil
       {children && (
         <Button className="filter-bar__toggle" aria-haspopup="dialog" onClick={() => setDraft({})}>
           <Icon name="filter" />
-          {activeCount > 0 ? `筛选 · ${activeCount}` : "筛选"}
+          {activeCount > 0 ? tx(`筛选 · ${activeCount}`, `Filters · ${activeCount}`) : tx("筛选", "Filters")}
         </Button>
       )}
       <div className="filter-bar__conditions">{children}</div>
       {active && (
         <Button variant="text" size="sm" className="filter-bar__clear" onClick={onClear}>
-          清空筛选
+          {tx("清空筛选", "Clear filters")}
         </Button>
       )}
       <Dialog
         open={draft !== null}
-        title="筛选"
+        title={tx("筛选", "Filters")}
         onClose={() => setDraft(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setDraft(Object.fromEntries(paramNames.map((name) => [name, null])))}>
-              清空
+              {tx("清空", "Clear")}
             </Button>
             <Button variant="primary" onClick={apply}>
-              查看结果
+              {tx("查看结果", "Show results")}
             </Button>
           </>
         }

@@ -103,6 +103,13 @@ export function vehicleStatusBadge(status: VehicleStatus, lang: ConsoleLang = "z
 }
 
 /** 推给供应商的 Webhook 的投递状态：最终失败是异常（危险色，等人工重推）。 */
+const DELIVERY_STATUS_EN: Readonly<Record<"pending" | "succeeded" | "failed", string>> = { pending: "Waiting to send", succeeded: "Succeeded", failed: "Failed" };
+
+export function deliveryStatusBadge(status: "pending" | "succeeded" | "failed", lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = DELIVERY_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: DELIVERY_STATUS_EN[status] } : badge;
+}
+
 export const DELIVERY_STATUS_BADGES: Readonly<Record<"pending" | "succeeded" | "failed", BadgeSpec>> = {
   pending: { tone: "info", label: "等待投递" },
   succeeded: { tone: "success", label: "成功" },

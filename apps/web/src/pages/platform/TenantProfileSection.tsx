@@ -3,6 +3,7 @@
  * 以及供应商提交的资料修改申请（改名称、法定名称、登记号）：发起复核、驳回（`tenant.review`），批准在「待审核」里由另一位同事做。
  * 银行信息不在这里（收款账户）。
  */
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { type FormEvent, useState } from "react";
 import { Link } from "react-router";
 import { PROFILE_FIELD_NAMES, PROFILE_LIMITS } from "@nozomi/domain";
@@ -21,7 +22,7 @@ import { useToast } from "../../components/Toast.tsx";
 import { APPROVALS_PAGE_PATH } from "../../lib/channel-display.ts";
 import { failureText } from "../../lib/failure.ts";
 import { formatLocalDateTime } from "../../lib/master-display.ts";
-import { PROFILE_CHANGE_BADGES, PROFILE_DISPLAY_FIELDS, cleanProfile, emptyProfile, profileProblem } from "../../lib/profile-display.ts";
+import { PROFILE_CHANGE_BADGES, PROFILE_DISPLAY_FIELDS, cleanProfile, emptyProfile, profileProblem, profileFieldName } from "../../lib/profile-display.ts";
 import { useLoad } from "../../lib/use-load.ts";
 import { usePlatformCan } from "../../lib/use-master-access.ts";
 
@@ -170,22 +171,23 @@ function RejectDialog({ tenantId, change, onClose, onDone }: { tenantId: string;
 
 // ───────────── 修改申请 ─────────────
 
-export function ChangeTable({ change }: { change: { fields: readonly string[]; previous: Record<string, string | null | undefined>; proposed: Record<string, string | null | undefined> } }) {
+export function ChangeTable({ change, lang = "zh" }: { change: { fields: readonly string[]; previous: Record<string, string | null | undefined>; proposed: Record<string, string | null | undefined> }; lang?: ConsoleLang }) {
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   return (
     <div className="table-wrap">
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="申请修改的内容">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={tx("申请修改的内容", "Requested changes")}>
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">项目</th>
-              <th scope="col">现在</th>
-              <th scope="col">改成</th>
+              <th scope="col">{tx("项目", "Item")}</th>
+              <th scope="col">{tx("现在", "Current")}</th>
+              <th scope="col">{tx("改成", "Change to")}</th>
             </tr>
           </thead>
           <tbody>
             {change.fields.map((field) => (
               <tr key={field}>
-                <th scope="row">{PROFILE_FIELD_NAMES[field as keyof typeof PROFILE_FIELD_NAMES] ?? field}</th>
+                <th scope="row">{field in PROFILE_FIELD_NAMES ? profileFieldName(field as keyof typeof PROFILE_FIELD_NAMES, lang) : field}</th>
                 <td>{change.previous[field] ?? "—"}</td>
                 <td>{change.proposed[field] ?? "—"}</td>
               </tr>

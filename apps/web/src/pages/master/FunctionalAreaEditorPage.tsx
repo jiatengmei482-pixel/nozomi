@@ -131,7 +131,7 @@ export function FunctionalAreaEditorPage() {
 
   const shape = editor.shapes[0] ?? null;
   const tiles = mapConfig.state.data?.tiles ?? null;
-  const problems = shape === null ? [] : shapeProblems(shape).map(shapeProblemText);
+  const problems = shape === null ? [] : shapeProblems(shape).map((problem) => shapeProblemText(problem));
 
   const usePasted = (): void => {
     try {

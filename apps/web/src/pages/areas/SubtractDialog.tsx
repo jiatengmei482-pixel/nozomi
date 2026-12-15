@@ -2,6 +2,8 @@
  * 「从本区域减去另一个区域」（M9P-13，规格第四节第 3 小节）：选本供应商的另一个区域，先看会切掉多少、换成几块，确认后把结果换到编辑器的图形里。
  * 不直接保存：用户照常点「保存」（保存时照常校验）；不满意可以撤销。算法在 @nozomi/domain 的 `subtractAreaRange`。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { useMemo, useState } from "react";
 import type { AreaMapItem } from "../../api/area-map.ts";
 import { Alert } from "../../components/Alert.tsx";
@@ -25,6 +27,8 @@ export interface SubtractDialogProps {
 }
 
 export function SubtractDialog({ open, others, loadFailed, shapes, onClose, onApply }: SubtractDialogProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [picked, setPicked] = useState<string | null>(null);
   const other = others?.find((item) => item.id === picked) ?? null;
   const result = useMemo(() => (other === null ? null : subtractFromEditor(shapes, other.polygons.map((polygon) => ({ kind: polygon.kind, ring: areaRing(polygon.geometry) })))), [other, shapes]);
@@ -36,12 +40,12 @@ export function SubtractDialog({ open, others, loadFailed, shapes, onClose, onAp
     <Dialog
       open={open}
       size="form"
-      title="从本区域减去另一个区域"
+      title={tx("从本区域减去另一个区域", "Subtract another area from this one")}
       onClose={close}
       footer={
         <>
           <Button variant="secondary" onClick={close}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
           <Button
             variant="primary"
@@ -52,18 +56,18 @@ export function SubtractDialog({ open, others, loadFailed, shapes, onClose, onAp
               setPicked(null);
             }}
           >
-            减去
+            {tx("减去", "Subtract")}
           </Button>
         </>
       }
     >
-      <p>选一个和本区域重叠的区域，把重叠的部分从本区域的营运区里切掉（那个区域的禁行区不算它的范围）。本区域的禁行区、没碰到的图形不变。</p>
+      <p>{tx("选一个和本区域重叠的区域，把重叠的部分从本区域的营运区里切掉（那个区域的禁行区不算它的范围）。本区域的禁行区、没碰到的图形不变。", "Choose an area that overlaps this one to cut the overlap out of this area’s service zones (that area’s excluded zones don’t count as its range). This area’s excluded zones and untouched shapes stay the same.")}</p>
       <Combobox
-        label="要减去的区域"
+        label={tx("要减去的区域", "Area to subtract")}
         options={(others ?? []).map((item) => ({ value: item.id, label: displayName(item.name).text, detail: roleName(roleOf(item)), keywords: Object.values(item.name).join(" ") }))}
         value={picked}
-        placeholder="输入区域名称查找"
-        emptyText="还没有别的区域"
+        placeholder={tx("输入区域名称查找", "Type an area name to search")}
+        emptyText={tx("还没有别的区域", "No other areas yet")}
         loading={others === null && !loadFailed}
         loadFailed={others === null && loadFailed}
         onChange={setPicked}

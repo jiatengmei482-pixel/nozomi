@@ -3,6 +3,8 @@
  * 每一步下面一行状态（图标形状 + 文字，颜色只是辅助）。不能进入的步骤不是链接、不是 Tab 停靠点，但读屏读得到。
  * < 1024px 收成一个按钮，点开在原地展开。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type ReactNode, useId, useState } from "react";
 import { Link } from "react-router";
 import { Icon, type IconName } from "./Icon.tsx";
@@ -40,13 +42,14 @@ function StatusLine({ status }: { status: StepStatus | "loading" }) {
 }
 
 function Step({ step, onGo }: { step: StepEntry; onGo(): void }) {
+  const lang = useConsoleLang();
   const body = (
     <>
       <span className="step-nav__name">
         {step.number !== undefined && (
           <>
             <span aria-hidden="true">{CIRCLED[step.number - 1]} </span>
-            <span className="visually-hidden">{`第 ${step.number} 步，`}</span>
+            <span className="visually-hidden">{zhEn(lang, `第 ${step.number} 步，`, `Step ${step.number}, `)}</span>
           </>
         )}
         {step.name}
@@ -69,11 +72,12 @@ function Step({ step, onGo }: { step: StepEntry; onGo(): void }) {
 }
 
 export function StepNav({ title, progress, steps, closing, note }: { title: string; progress: string; steps: readonly StepEntry[]; closing: readonly StepEntry[]; note?: ReactNode }) {
+  const lang = useConsoleLang();
   const id = useId();
   const [expanded, setExpanded] = useState(false);
   const current = [...steps, ...closing].find((step) => step.current);
   const statusText = current && current.status !== "loading" ? ` · ${current.status.text}` : "";
-  const summary = current === undefined ? title : current.number !== undefined ? `第 ${current.number} 步，共 ${steps.length} 步 · ${current.name}${statusText}` : `${current.name}${statusText}`;
+  const summary = current === undefined ? title : current.number !== undefined ? zhEn(lang, `第 ${current.number} 步，共 ${steps.length} 步 · ${current.name}${statusText}`, `Step ${current.number} of ${steps.length} · ${current.name}${statusText}`) : `${current.name}${statusText}`;
   const collapse = (): void => setExpanded(false);
   return (
     <nav className="step-nav card" aria-label={title}>

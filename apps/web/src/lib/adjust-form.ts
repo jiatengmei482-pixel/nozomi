@@ -3,6 +3,7 @@
  * 页面上用「上调 / 下调」和不带正负号的数，接口里是带正负号的基点整数 / 最小货币单位整数；换算只用字符串和整数。
  * 「写得对不对」问 @nozomi/domain 的 adjustRuleIssues；逐步计算和取整用 applyAdjustRules，这里不做任何乘除。
  */
+import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
 import { type AdjustRule, type AdjustStep, CURRENCIES, type ExactAmount, PRICE_LIMITS, type PriceRule, type ServiceCategory, type TripDirection, addDays, adjustRuleCoversPrice, adjustRuleIssues, formatExact, formatExactMajor, hasVisibleText, priceDirectionNames, isCurrencyCode, parseTimeOfDay, weekdayOf } from "@nozomi/domain";
 import type { AdjustRuleBody, AdjustRuleInput } from "../api/prices.ts";
 import { countryName } from "./master-display.ts";
@@ -46,6 +47,12 @@ export interface AdjustContext {
 }
 
 export const WEEKDAY_NAMES = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"] as const;
+const WEEKDAY_NAMES_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+
+/** 周几（1 = 周一）；供应商后台选 English 时英文（M13-10）。 */
+export function weekdayLabel(day: number, lang: ConsoleLang = documentConsoleLang()): string {
+  return (lang === "en" ? WEEKDAY_NAMES_EN : WEEKDAY_NAMES)[day - 1] ?? "";
+}
 
 /** 基点 → 百分比的写法（最多两位小数，不带百分号）：2000 → "20"，1250 → "12.5"。 */
 export function basisPointsText(bp: number): string {

@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3291 条：写死 3291 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3290 条：写死 3290 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 
@@ -18,7 +18,7 @@
 - [司机和车辆](#司机和车辆)（85 条）
 - [Webhook 设置（运营后台的推送记录也在这里）](#webhook-设置运营后台的推送记录也在这里)（65 条）
 - [通知（运营后台的通知中心、通知模板也在这里）](#通知运营后台的通知中心通知模板也在这里)（72 条）
-- [公司](#公司)（80 条）
+- [公司](#公司)（79 条）
 - [企业信息](#企业信息)（41 条）
 - [服务表现](#服务表现)（8 条）
 - [工单](#工单)（83 条）
@@ -97,44 +97,44 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaListPage.d6e8bb52` | 写死 | （已停用） | 名称 | [AreaListPage.tsx:36](../../apps/web/src/pages/areas/AreaListPage.tsx#L36) |
-| `AreaListPage.2abf561d` | 写死 | 城市 | 名称 | [AreaListPage.tsx:47](../../apps/web/src/pages/areas/AreaListPage.tsx#L47)、194 行 |
-| `AreaListPage.6c4eb318` | 写死 | 全部 | 名称 | [AreaListPage.tsx:47](../../apps/web/src/pages/areas/AreaListPage.tsx#L47)、52、59、67 行 |
-| `AreaListPage.47b1c78d` | 写死 | 业务类型 | 名称 | [AreaListPage.tsx:50](../../apps/web/src/pages/areas/AreaListPage.tsx#L50)、202 行 |
-| `AreaListPage.8fcc45ec` | 写死 | 用途 | 名称 | [AreaListPage.tsx:57](../../apps/web/src/pages/areas/AreaListPage.tsx#L57)、203 行 |
-| `AreaListPage.d4683fa6` | 写死 | 状态 | 名称 | [AreaListPage.tsx:64](../../apps/web/src/pages/areas/AreaListPage.tsx#L64)、230 行 |
-| `AreaListPage.81b7ac2b` | 写死 | 启用 | 名称 | [AreaListPage.tsx:68](../../apps/web/src/pages/areas/AreaListPage.tsx#L68) |
-| `AreaListPage.04a67d69` | 写死 | 已停用 | 名称 | [AreaListPage.tsx:69](../../apps/web/src/pages/areas/AreaListPage.tsx#L69) |
-| `AreaListPage.c07198a2` | 写死 | 区域 · NOZOMI {name} | 浏览器标题 | [AreaListPage.tsx:79](../../apps/web/src/pages/areas/AreaListPage.tsx#L79) |
-| `AreaListPage.d6880ddb` | 写死 | 从共享库引用 | 按钮 | [AreaListPage.tsx:154](../../apps/web/src/pages/areas/AreaListPage.tsx#L154) |
-| `AreaListPage.4bfa42e5` | 写死 | 新增区域 | 按钮 | [AreaListPage.tsx:160](../../apps/web/src/pages/areas/AreaListPage.tsx#L160) |
-| `AreaListPage.25066a89` | 写死 | 商品配置 | 名称 | [AreaListPage.tsx:165](../../apps/web/src/pages/areas/AreaListPage.tsx#L165)、270 行 |
-| `AreaListPage.ad06e625` | 写死 | 区域 | 名称 | [AreaListPage.tsx:165](../../apps/web/src/pages/areas/AreaListPage.tsx#L165)、166、270、272 行 |
-| `AreaListPage.02d45780` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [AreaListPage.tsx:167](../../apps/web/src/pages/areas/AreaListPage.tsx#L167) |
-| `AreaListPage.9cf0eedc` | 写死 | 你没有权限查看这里 | 标题 | [AreaListPage.tsx:167](../../apps/web/src/pages/areas/AreaListPage.tsx#L167) |
-| `AreaListPage.e299c023` | 写死 | 名称 | 文字 | [AreaListPage.tsx:177](../../apps/web/src/pages/areas/AreaListPage.tsx#L177) |
-| `AreaListPage.9abef5e6` | 写死 | 城市已停用 | 名称 | [AreaListPage.tsx:198](../../apps/web/src/pages/areas/AreaListPage.tsx#L198) |
-| `AreaListPage.31c2e239` | 写死 | 分类 | 文字 | [AreaListPage.tsx:205](../../apps/web/src/pages/areas/AreaListPage.tsx#L205) |
-| `AreaListPage.e04e63cd` | 写死 | 营运区 | 文字 | [AreaListPage.tsx:206](../../apps/web/src/pages/areas/AreaListPage.tsx#L206) |
-| `AreaListPage.e2a76ac7` | 写死 | 禁行区 | 文字 | [AreaListPage.tsx:207](../../apps/web/src/pages/areas/AreaListPage.tsx#L207) |
-| `AreaListPage.dd192bb4` | 写死 | 使用它的商品 | 文字 | [AreaListPage.tsx:210](../../apps/web/src/pages/areas/AreaListPage.tsx#L210) |
-| `AreaListPage.7563be7a` | 写死 | 查看使用 {text} 的 {used} 个商品 | 读屏说明 | [AreaListPage.tsx:219](../../apps/web/src/pages/areas/AreaListPage.tsx#L219) |
-| `AreaListPage.f2a7c17b` | 写死 | {used} 个商品在用 | 链接 | [AreaListPage.tsx:220](../../apps/web/src/pages/areas/AreaListPage.tsx#L220)、223 行 |
-| `AreaListPage.85a43fc7` | 写死 | {published} 个已上架 | 正文 | [AreaListPage.tsx:225](../../apps/web/src/pages/areas/AreaListPage.tsx#L225) |
-| `AreaListPage.7b692cd8` | 写死 | 最近修改 | 文字 | [AreaListPage.tsx:231](../../apps/web/src/pages/areas/AreaListPage.tsx#L231) |
-| `AreaListPage.1c662b96` | 写死 | 操作 | 文字 | [AreaListPage.tsx:236](../../apps/web/src/pages/areas/AreaListPage.tsx#L236) |
-| `AreaListPage.1eb144b3` | 写死 | 编辑 {name} | 读屏说明 | [AreaListPage.tsx:241](../../apps/web/src/pages/areas/AreaListPage.tsx#L241) |
-| `AreaListPage.b5e0d6ee` | 写死 | 编辑 | 按钮 | [AreaListPage.tsx:243](../../apps/web/src/pages/areas/AreaListPage.tsx#L243) |
-| `AreaListPage.47b91f29` | 写死 | 更多 | 文字 | [AreaListPage.tsx:244](../../apps/web/src/pages/areas/AreaListPage.tsx#L244) |
-| `AreaListPage.e0386ff2` | 写死 | {name} 的更多操作 | 名称 | [AreaListPage.tsx:244](../../apps/web/src/pages/areas/AreaListPage.tsx#L244) |
-| `AreaListPage.c9823fde` | 写死 | 没有符合条件的区域 | 标题 | [AreaListPage.tsx:257](../../apps/web/src/pages/areas/AreaListPage.tsx#L257) |
-| `AreaListPage.8368a139` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [AreaListPage.tsx:258](../../apps/web/src/pages/areas/AreaListPage.tsx#L258) |
-| `AreaListPage.609d3f28` | 写死 | 清空筛选 | 按钮 | [AreaListPage.tsx:262](../../apps/web/src/pages/areas/AreaListPage.tsx#L262) |
-| `AreaListPage.22e5cbfe` | 写死 | 还没有区域 | 标题 | [AreaListPage.tsx:266](../../apps/web/src/pages/areas/AreaListPage.tsx#L266) |
-| `AreaListPage.754bad68` | 写死 | 区域就是你提供服务的范围：在地图上画出去的地方（营运区）和不去的地方（禁行区）。运营区域决定能不能接单；报价区域给商品勾选、设价格。有了报价区域，才能建商品、设价格。 | 说明 | [AreaListPage.tsx:266](../../apps/web/src/pages/areas/AreaListPage.tsx#L266) |
-| `AreaListPage.daa12443` | 写死 | 在地图上看全部 | 按钮 | [AreaListPage.tsx:278](../../apps/web/src/pages/areas/AreaListPage.tsx#L278) |
-| `AreaListPage.800a3db0` | 写死 | 按名称搜索 | 名称 | [AreaListPage.tsx:284](../../apps/web/src/pages/areas/AreaListPage.tsx#L284) |
-| `AreaListPage.09b15379` | 写死 | 区域列表 | 名称 | [AreaListPage.tsx:288](../../apps/web/src/pages/areas/AreaListPage.tsx#L288) |
+| `AreaListPage.d6e8bb52` | 写死 | （已停用） | 文字 | [AreaListPage.tsx:38](../../apps/web/src/pages/areas/AreaListPage.tsx#L38) |
+| `AreaListPage.2abf561d` | 写死 | 城市 | 文字 | [AreaListPage.tsx:51](../../apps/web/src/pages/areas/AreaListPage.tsx#L51)、200 行 |
+| `AreaListPage.6c4eb318` | 写死 | 全部 | 文字 | [AreaListPage.tsx:51](../../apps/web/src/pages/areas/AreaListPage.tsx#L51)、56、63、71 行 |
+| `AreaListPage.47b1c78d` | 写死 | 业务类型 | 文字 | [AreaListPage.tsx:54](../../apps/web/src/pages/areas/AreaListPage.tsx#L54)、208 行 |
+| `AreaListPage.8fcc45ec` | 写死 | 用途 | 文字 | [AreaListPage.tsx:61](../../apps/web/src/pages/areas/AreaListPage.tsx#L61)、209 行 |
+| `AreaListPage.d4683fa6` | 写死 | 状态 | 文字 | [AreaListPage.tsx:68](../../apps/web/src/pages/areas/AreaListPage.tsx#L68)、236 行 |
+| `AreaListPage.81b7ac2b` | 写死 | 启用 | 文字 | [AreaListPage.tsx:72](../../apps/web/src/pages/areas/AreaListPage.tsx#L72) |
+| `AreaListPage.04a67d69` | 写死 | 已停用 | 文字 | [AreaListPage.tsx:73](../../apps/web/src/pages/areas/AreaListPage.tsx#L73) |
+| `AreaListPage.c07198a2` | 写死 | 区域 · NOZOMI {name} | 文字 | [AreaListPage.tsx:85](../../apps/web/src/pages/areas/AreaListPage.tsx#L85) |
+| `AreaListPage.d6880ddb` | 写死 | 从共享库引用 | 文字 | [AreaListPage.tsx:159](../../apps/web/src/pages/areas/AreaListPage.tsx#L159) |
+| `AreaListPage.4bfa42e5` | 写死 | 新增区域 | 文字 | [AreaListPage.tsx:165](../../apps/web/src/pages/areas/AreaListPage.tsx#L165) |
+| `AreaListPage.25066a89` | 写死 | 商品配置 | 文字 | [AreaListPage.tsx:171](../../apps/web/src/pages/areas/AreaListPage.tsx#L171)、276 行 |
+| `AreaListPage.ad06e625` | 写死 | 区域 | 文字 | [AreaListPage.tsx:171](../../apps/web/src/pages/areas/AreaListPage.tsx#L171)、172、276、278 行 |
+| `AreaListPage.02d45780` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [AreaListPage.tsx:173](../../apps/web/src/pages/areas/AreaListPage.tsx#L173) |
+| `AreaListPage.9cf0eedc` | 写死 | 你没有权限查看这里 | 文字 | [AreaListPage.tsx:173](../../apps/web/src/pages/areas/AreaListPage.tsx#L173) |
+| `AreaListPage.e299c023` | 写死 | 名称 | 文字 | [AreaListPage.tsx:183](../../apps/web/src/pages/areas/AreaListPage.tsx#L183) |
+| `AreaListPage.9abef5e6` | 写死 | 城市已停用 | 文字 | [AreaListPage.tsx:204](../../apps/web/src/pages/areas/AreaListPage.tsx#L204) |
+| `AreaListPage.31c2e239` | 写死 | 分类 | 文字 | [AreaListPage.tsx:211](../../apps/web/src/pages/areas/AreaListPage.tsx#L211) |
+| `AreaListPage.e04e63cd` | 写死 | 营运区 | 文字 | [AreaListPage.tsx:212](../../apps/web/src/pages/areas/AreaListPage.tsx#L212) |
+| `AreaListPage.e2a76ac7` | 写死 | 禁行区 | 文字 | [AreaListPage.tsx:213](../../apps/web/src/pages/areas/AreaListPage.tsx#L213) |
+| `AreaListPage.dd192bb4` | 写死 | 使用它的商品 | 文字 | [AreaListPage.tsx:216](../../apps/web/src/pages/areas/AreaListPage.tsx#L216) |
+| `AreaListPage.7563be7a` | 写死 | 查看使用 {text} 的 {used} 个商品 | 文字 | [AreaListPage.tsx:225](../../apps/web/src/pages/areas/AreaListPage.tsx#L225) |
+| `AreaListPage.f2a7c17b` | 写死 | {used} 个商品在用 | 文字 | [AreaListPage.tsx:226](../../apps/web/src/pages/areas/AreaListPage.tsx#L226)、229 行 |
+| `AreaListPage.85a43fc7` | 写死 | {published} 个已上架 | 文字 | [AreaListPage.tsx:231](../../apps/web/src/pages/areas/AreaListPage.tsx#L231) |
+| `AreaListPage.7b692cd8` | 写死 | 最近修改 | 文字 | [AreaListPage.tsx:237](../../apps/web/src/pages/areas/AreaListPage.tsx#L237) |
+| `AreaListPage.1c662b96` | 写死 | 操作 | 文字 | [AreaListPage.tsx:242](../../apps/web/src/pages/areas/AreaListPage.tsx#L242) |
+| `AreaListPage.1eb144b3` | 写死 | 编辑 {name} | 文字 | [AreaListPage.tsx:247](../../apps/web/src/pages/areas/AreaListPage.tsx#L247) |
+| `AreaListPage.b5e0d6ee` | 写死 | 编辑 | 文字 | [AreaListPage.tsx:248](../../apps/web/src/pages/areas/AreaListPage.tsx#L248) |
+| `AreaListPage.47b91f29` | 写死 | 更多 | 文字 | [AreaListPage.tsx:250](../../apps/web/src/pages/areas/AreaListPage.tsx#L250) |
+| `AreaListPage.e0386ff2` | 写死 | {name} 的更多操作 | 文字 | [AreaListPage.tsx:250](../../apps/web/src/pages/areas/AreaListPage.tsx#L250) |
+| `AreaListPage.c9823fde` | 写死 | 没有符合条件的区域 | 文字 | [AreaListPage.tsx:263](../../apps/web/src/pages/areas/AreaListPage.tsx#L263) |
+| `AreaListPage.8368a139` | 写死 | 换个条件试试，或清空筛选。 | 文字 | [AreaListPage.tsx:264](../../apps/web/src/pages/areas/AreaListPage.tsx#L264) |
+| `AreaListPage.609d3f28` | 写死 | 清空筛选 | 文字 | [AreaListPage.tsx:267](../../apps/web/src/pages/areas/AreaListPage.tsx#L267) |
+| `AreaListPage.22e5cbfe` | 写死 | 还没有区域 | 文字 | [AreaListPage.tsx:272](../../apps/web/src/pages/areas/AreaListPage.tsx#L272) |
+| `AreaListPage.754bad68` | 写死 | 区域就是你提供服务的范围：在地图上画出去的地方（营运区）和不去的地方（禁行区）。运营区域决定能不能接单；报价区域给商品勾选、设价格。有了报价区域，才能建商品、设价格。 | 文字 | [AreaListPage.tsx:272](../../apps/web/src/pages/areas/AreaListPage.tsx#L272) |
+| `AreaListPage.daa12443` | 写死 | 在地图上看全部 | 文字 | [AreaListPage.tsx:283](../../apps/web/src/pages/areas/AreaListPage.tsx#L283) |
+| `AreaListPage.800a3db0` | 写死 | 按名称搜索 | 文字 | [AreaListPage.tsx:290](../../apps/web/src/pages/areas/AreaListPage.tsx#L290) |
+| `AreaListPage.09b15379` | 写死 | 区域列表 | 文字 | [AreaListPage.tsx:294](../../apps/web/src/pages/areas/AreaListPage.tsx#L294) |
 
 ## 区域编辑
 
@@ -142,245 +142,245 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `area-messages.e2faeae0` | 写死 | 第 {…} 个点的坐标没填或不合法（纬度要在 -90 到 90、经度要在 -180 到 180 之间）。 | 文字 | [area-messages.ts:16](../../apps/web/src/lib/area-messages.ts#L16) |
-| `area-messages.076b9ebf` | 写死 | 至少要 {minRingVertices} 个点才能围成一个范围，现在只有 {…} 个。 | 文字 | [area-messages.ts:18](../../apps/web/src/lib/area-messages.ts#L18) |
-| `area-messages.1c507661` | 写死 | 这一块有 {…} 个点，一个多边形最多 {…} 个点。 | 文字 | [area-messages.ts:20](../../apps/web/src/lib/area-messages.ts#L20) |
-| `area-messages.3eca8e9b` | 写死 | 第 {…} 个点和第 {…} 个点在同一个位置，请删掉其中一个。 | 文字 | [area-messages.ts:22](../../apps/web/src/lib/area-messages.ts#L22) |
-| `area-messages.723602ac` | 写死 | 不支持跨过 180° 经线的图形。 | 文字 | [area-messages.ts:24](../../apps/web/src/lib/area-messages.ts#L24) |
-| `area-messages.33f78a2d` | 写死 | 这些点在一条直线上，围不成一个范围。 | 文字 | [area-messages.ts:26](../../apps/web/src/lib/area-messages.ts#L26) |
-| `area-messages.01727a38` | 写死 | 第 {a}–{…} 个点之间的边，和第 {b}–{…} 个点之间的边交叉了。挪动这几个点，让边不再交叉。 | 文字 | [area-messages.ts:30](../../apps/web/src/lib/area-messages.ts#L30) |
-| `area-messages.b09aac5c` | 写死 | 图形不能带洞。要在营运区中间挖掉一块，请在那里画一块禁行区。 | 文字 | [area-messages.ts:33](../../apps/web/src/lib/area-messages.ts#L33) |
-| `area-messages.1d2c0aeb` | 写死 | 这个圆跨过了 180° 经线，或盖住了南北极，不支持。请把半径改小，或把圆心挪开。 | 文字 | [area-messages.ts:35](../../apps/web/src/lib/area-messages.ts#L35) |
-| `area-messages.cd293c74` | 写死 | 半径要在 {…} 到 {…} 公里之间 | 文字 | [area-messages.ts:37](../../apps/web/src/lib/area-messages.ts#L37) |
-| `area-messages.1dc2d5d7` | 写死 | 这一块图形不符合要求，请检查后重试。 | 文字 | [area-messages.ts:44](../../apps/web/src/lib/area-messages.ts#L44) |
-| `area-messages.dd020a56` | 写死 | 至少要有一块营运区。在地图上画一块，或点「添加营运区」。 | 文字 | [area-messages.ts:51](../../apps/web/src/lib/area-messages.ts#L51) |
-| `area-messages.e363e16d` | 写死 | 一个区域最多 {maxPolygons} 块图形，现在有 {…} 块。 | 文字 | [area-messages.ts:53](../../apps/web/src/lib/area-messages.ts#L53) |
-| `area-messages.0159998a` | 写死 | 这个区域一共有 {…} 个点，最多 {…} 个。请删掉一些点或一些图形。 | 文字 | [area-messages.ts:55](../../apps/web/src/lib/area-messages.ts#L55) |
-| `area-messages.c3e10ffa` | 写死 | 这块禁行区完全在营运区外面。点落在它里面时，用到这个区域的商品一律不报价；如果这是用途为「运营」的区域，这家供应商相容品类的商品在那里都不报价（即使别的区域盖住这个点）。请确认这是想要的。 | 提示 | [area-messages.ts:65](../../apps/web/src/lib/area-messages.ts#L65) |
-| `area-messages.43c380ae` | 写死 | 这块营运区整个在「{forbidName}」里。禁行区优先，所以这一块实际上不会报价。 | 提示 | [area-messages.ts:67](../../apps/web/src/lib/area-messages.ts#L67) |
-| `area-messages.c6ec7c5c` | 写死 | 有 {count} 个点离{cityName}中心超过 {farFromCityKm} 公里，请确认坐标没有填错（例如纬度和经度填反了）。 | 提示 | [area-messages.ts:69](../../apps/web/src/lib/area-messages.ts#L69) |
-| `area-messages.39e10e82` | 写死 | 坐标行 | 文字 | [area-messages.ts:73](../../apps/web/src/lib/area-messages.ts#L73) |
-| `area-messages.009be124` | 写死 | 请粘贴坐标 | 提示 | [area-messages.ts:79](../../apps/web/src/lib/area-messages.ts#L79) |
-| `area-messages.968fb62f` | 写死 | 认不出这段内容。请粘贴 GeoJSON、WKT，或每行一对「纬度, 经度」。 | 提示 | [area-messages.ts:81](../../apps/web/src/lib/area-messages.ts#L81) |
-| `area-messages.8b25fe78` | 写死 | 这段 GeoJSON 不完整或有语法错误（第 {line} 行附近）。请重新复制一次。 | 提示 | [area-messages.ts:83](../../apps/web/src/lib/area-messages.ts#L83) |
-| `area-messages.cbab70fc` | 写死 | 这段 GeoJSON 不完整或有语法错误。请重新复制一次。 | 提示 | [area-messages.ts:83](../../apps/web/src/lib/area-messages.ts#L83) |
-| `area-messages.05b1f56f` | 写死 | 这段 WKT 的写法不对。应该像这样：POLYGON((139.69 35.68, 139.75 35.68, 139.75 35.72, 139.69 35.68)) | 提示 | [area-messages.ts:85](../../apps/web/src/lib/area-messages.ts#L85) |
-| `area-messages.51ff23dd` | 写死 | 这段内容里没有多边形（只有点、线，或多边形里一个点都没有）。区域需要的是多边形。 | 提示 | [area-messages.ts:87](../../apps/web/src/lib/area-messages.ts#L87) |
-| `area-messages.06b9eefb` | 写死 | 第 {polygon} 个多边形里有超出范围的坐标（纬度要在 -90 到 90、经度要在 -180 到 180 之间）。 | 提示 | [area-messages.ts:89](../../apps/web/src/lib/area-messages.ts#L89) |
-| `area-messages.21d09837` | 写死 | 只支持 WGS84（EPSG:4326）的坐标。 | 提示 | [area-messages.ts:91](../../apps/web/src/lib/area-messages.ts#L91) |
-| `AreaEditorPage.78c8e6a5` | 写死 | 三类商品都可以用。 | 文字 | [AreaEditorPage.tsx:54](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L54) |
-| `AreaEditorPage.0c0e828f` | 写死 | 只给接送机商品用。只看不是机场（或车站）的那一头在不在营运区。 | 文字 | [AreaEditorPage.tsx:55](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L55) |
-| `AreaEditorPage.a51d61ee` | 写死 | 只给点对点商品用。上车点和下车点都要在营运区。 | 文字 | [AreaEditorPage.tsx:56](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L56) |
-| `AreaEditorPage.c22ba05e` | 写死 | 只给包车商品用。只看上车点在不在营运区。 | 文字 | [AreaEditorPage.tsx:57](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L57) |
-| `AreaEditorPage.842ffc87` | 写死 | 营运区 | 名称 | [AreaEditorPage.tsx:61](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L61) |
-| `AreaEditorPage.6c538bed` | 写死 | 禁行区 | 名称 | [AreaEditorPage.tsx:62](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L62) |
-| `AreaEditorPage.006efbe8` | 写死 | 你画的图形和填的内容都还在。 | 文字 | [AreaEditorPage.tsx:65](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L65) |
-| `AreaEditorPage.21d19f34` | 写死 | 已载入最新内容。 | 文字 | [AreaEditorPage.tsx:186](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L186) |
-| `AreaEditorPage.9df22b4d` | 写死 | 来源区域已经不在共享库里了，你的区域保持现在的形状。 | 文字 | [AreaEditorPage.tsx:244](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L244) |
-| `AreaEditorPage.164d818d` | 写死 | 这个区域刚被改过，请先刷新页面再切换。 | 文字 | [AreaEditorPage.tsx:246](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L246) |
-| `AreaEditorPage.9d7eac51` | 写死 | 切换后会让已上架商品的报价区域超出运营区域，没有切换。请先调整运营区域。 | 文字 | [AreaEditorPage.tsx:248](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L248) |
-| `AreaEditorPage.44540264` | 写死 | 网络连接失败，请检查网络后重试。 | 文字 | [AreaEditorPage.tsx:250](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L250) |
-| `AreaEditorPage.d24c9d1e` | 写死 | 系统暂时无法切换，请稍后再试。 | 文字 | [AreaEditorPage.tsx:251](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L251) |
-| `AreaEditorPage.0b438f51` | 写死 | 新增区域 | 标题 | [AreaEditorPage.tsx:284](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L284) |
-| `AreaEditorPage.3cd67e0e` | 写死 | 区域 | 标题 | [AreaEditorPage.tsx:284](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L284)、560 行 |
-| `AreaEditorPage.020ec792` | 写死 | {pageTitle} · 区域 · NOZOMI {name} | 浏览器标题 | [AreaEditorPage.tsx:285](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L285) |
-| `AreaEditorPage.43cda66e` | 写死 | 新增区域 · NOZOMI {name} | 浏览器标题 | [AreaEditorPage.tsx:285](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L285) |
-| `AreaEditorPage.90eae1d9` | 写死 | 城市：请选择城市 | 文字 | [AreaEditorPage.tsx:372](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L372) |
-| `AreaEditorPage.fb37dcdc` | 写死 | 名称：请至少填一种语言的名称 | 文字 | [AreaEditorPage.tsx:373](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L373) |
-| `AreaEditorPage.6d9812b4` | 写死 | 名称：{label}名称最多 {maxNameLength} 个字 | 文字 | [AreaEditorPage.tsx:375](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L375) |
-| `AreaEditorPage.4ebe8a97` | 写死 | 网络连接失败，请检查网络后重试。{PRESERVED} | 文字 | [AreaEditorPage.tsx:396](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L396) |
-| `AreaEditorPage.e30ab854` | 写死 | 系统暂时无法保存，请稍后再试。{PRESERVED} | 文字 | [AreaEditorPage.tsx:397](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L397)、486 行 |
-| `AreaEditorPage.18e502a1` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [AreaEditorPage.tsx:408](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L408) |
-| `AreaEditorPage.57195095` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [AreaEditorPage.tsx:425](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L425)、429 行 |
-| `AreaEditorPage.617f6f9e` | 写死 | {…}已经有同名的区域了，请换一个名称。 | 名称 | [AreaEditorPage.tsx:431](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L431) |
-| `AreaEditorPage.868e7a6b` | 写死 | 这个城市 | 名称 | [AreaEditorPage.tsx:431](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L431) |
-| `AreaEditorPage.804740b0` | 写死 | 这个区域刚被别人修改过，你的修改还没有保存。 | 标题 | [AreaEditorPage.tsx:437](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L437) |
-| `AreaEditorPage.b9add607` | 写死 | 两边的修改不能自动合并。你可以先把自己画的图形复制出来，再载入最新内容，然后把要保留的部分粘贴回去。 | 文字 | [AreaEditorPage.tsx:438](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L438) |
-| `AreaEditorPage.b66137ed` | 写死 | 复制我画的图形 | 按钮 | [AreaEditorPage.tsx:446](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L446) |
-| `AreaEditorPage.55551975` | 写死 | 载入最新内容 | 按钮 | [AreaEditorPage.tsx:449](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L449) |
-| `AreaEditorPage.087094b1` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [AreaEditorPage.tsx:454](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L454) |
-| `AreaEditorPage.e4ae2754` | 写死 | 这次保存和刚才那一次撞在了一起。请刷新页面后重试。 | 文字 | [AreaEditorPage.tsx:464](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L464) |
-| `AreaEditorPage.ba5f819e` | 写死 | 这个城市已经被平台停用，不能在它下面新增区域。请换一个城市。 | 文字 | [AreaEditorPage.tsx:467](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L467) |
-| `AreaEditorPage.c8be6d94` | 写死 | 已有商品在用这个区域，不能改业务类型。 | 文字 | [AreaEditorPage.tsx:473](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L473)、788 行 |
-| `AreaEditorPage.d751867a` | 写死 | 城市创建后不能修改。请刷新页面后重试。 | 文字 | [AreaEditorPage.tsx:476](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L476) |
-| `AreaEditorPage.74981797` | 写死 | 没有修改权限 | 文字 | [AreaEditorPage.tsx:479](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L479) |
-| `AreaEditorPage.38292f16` | 写死 | 这个区域已经不存在 | 文字 | [AreaEditorPage.tsx:483](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L483) |
-| `AreaEditorPage.e6f6b92c` | 写死 | 找不到这个区域，它可能已被别人删除。你画的图形还在：可以在每一块的「更多」里复制坐标，再新增一个区域粘贴进去。 | 文字 | [AreaEditorPage.tsx:484](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L484) |
-| `AreaEditorPage.1985a043` | 写死 | 已保存「{…}」 | 提示 | [AreaEditorPage.tsx:533](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L533) |
-| `AreaEditorPage.2aed992b` | 写死 | 已新增区域「{…}」 | 提示 | [AreaEditorPage.tsx:533](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L533) |
-| `AreaEditorPage.a346e1d2` | 写死 | 已保存。用到这个区域的包车商品里有 {length} 处三层区域重叠 | 标题 | [AreaEditorPage.tsx:545](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L545) |
-| `AreaEditorPage.1ec9f974` | 写死 | 报价时一个点只能有一个答案：同一层的区域、基础价区域和上下车加价区域都不能重叠。可以用「从本区域减去另一个区域」切掉重叠的部分，再保存一次。 | 文字 | [AreaEditorPage.tsx:546](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L546) |
-| `AreaEditorPage.5d28ab1e` | 写死 | 商品配置 | 名称 | [AreaEditorPage.tsx:560](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L560) |
-| `AreaEditorPage.097131a1` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [AreaEditorPage.tsx:568](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L568) |
-| `AreaEditorPage.f2ae8d47` | 写死 | 你没有权限查看这里 | 标题 | [AreaEditorPage.tsx:568](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L568) |
-| `AreaEditorPage.f5cc55a8` | 写死 | 回到区域列表 | 按钮 | [AreaEditorPage.tsx:572](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L572) |
-| `AreaEditorPage.525c9ff0` | 写死 | 找不到这个区域 | 标题 | [AreaEditorPage.tsx:575](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L575) |
-| `AreaEditorPage.f232868c` | 写死 | 它可能已被删除，或链接有误。 | 说明 | [AreaEditorPage.tsx:575](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L575) |
-| `AreaEditorPage.1972545b` | 写死 | 加载失败 | 标题 | [AreaEditorPage.tsx:581](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L581) |
-| `AreaEditorPage.c4c09f1e` | 写死 | 请检查网络后重试。 | 说明 | [AreaEditorPage.tsx:582](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L582) |
-| `AreaEditorPage.b3805247` | 写死 | 重试 | 按钮 | [AreaEditorPage.tsx:586](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L586) |
-| `AreaEditorPage.e974550c` | 写死 | 最近修改 {…} | 正文 | [AreaEditorPage.tsx:615](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L615) |
-| `AreaEditorPage.307c8841` | 写死 | {pageTitle} 的更多操作 | 名称 | [AreaEditorPage.tsx:621](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L621) |
-| `AreaEditorPage.6e362c04` | 写死 | 更多 | 文字 | [AreaEditorPage.tsx:621](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L621) |
-| `AreaEditorPage.50861bbc` | 写死 | 你可以查看区域，但不能修改。需要修改的话，请联系你们的管理员开通。 | 提示 | [AreaEditorPage.tsx:633](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L633) |
-| `AreaEditorPage.9f4f3ce0` | 写死 | 有 {blockingCount} 处需要修改 | 正文 | [AreaEditorPage.tsx:637](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L637) |
-| `AreaEditorPage.6aac80d4` | 写死 | 共享库里这个区域有新版本的形状 | 正文 | [AreaEditorPage.tsx:667](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L667) |
-| `AreaEditorPage.8a69b8a9` | 写死 | 你引用的是第 {shape\_version} 版，库里现在是第 {latest\_shape\_version} 版。切换后你的形状换成新的（名称、业务类型、用途不变，会做和保存一样的检查）；不切换就保持现在的形状。 | 正文 | [AreaEditorPage.tsx:668](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L668) |
-| `AreaEditorPage.8838e199` | 写死 | 切换中… | 文字 | [AreaEditorPage.tsx:671](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L671) |
-| `AreaEditorPage.3c698499` | 写死 | 切换到新版本 | 按钮 | [AreaEditorPage.tsx:673](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L673) |
-| `AreaEditorPage.cc60e1cd` | 写死 | 这个区域引用自共享库；来源已不在库里，你的区域照常可用。 | 正文 | [AreaEditorPage.tsx:680](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L680) |
-| `AreaEditorPage.cc8e3dfe` | 写死 | 共享库里已有相似的区域 | 正文 | [AreaEditorPage.tsx:685](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L685) |
-| `AreaEditorPage.58f1835a` | 写死 | 可以直接引用，不用自己画；引用后是你自己的区域，还能再改。 | 正文 | [AreaEditorPage.tsx:686](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L686) |
-| `AreaEditorPage.62ea9cee` | 写死 | （范围重叠） | 按钮 | [AreaEditorPage.tsx:690](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L690) |
-| `AreaEditorPage.9f4dc4fb` | 写死 | （同名） | 按钮 | [AreaEditorPage.tsx:690](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L690) |
-| `AreaEditorPage.b09eabf6` | 写死 | 引用「{text}」{…} | 按钮 | [AreaEditorPage.tsx:690](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L690) |
-| `AreaEditorPage.b3acfc96` | 写死 | 有一份上次没保存的修改（{…}）。 | 正文 | [AreaEditorPage.tsx:716](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L716) |
-| `AreaEditorPage.6736d985` | 写死 | 恢复后可以接着改、再保存；不要了就丢弃。决定之前，现在的修改不会另存草稿。 | 正文 | [AreaEditorPage.tsx:717](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L717) |
-| `AreaEditorPage.b8787e61` | 写死 | 恢复 | 按钮 | [AreaEditorPage.tsx:721](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L721) |
-| `AreaEditorPage.9c8d02a8` | 写死 | 丢弃 | 按钮 | [AreaEditorPage.tsx:731](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L731) |
-| `AreaEditorPage.b7d84bd2` | 写死 | 基本信息 | 标题 | [AreaEditorPage.tsx:740](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L740) |
-| `AreaEditorPage.20315b27` | 写死 | 城市 | 名称 | [AreaEditorPage.tsx:744](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L744)、749 行 |
-| `AreaEditorPage.aab80925` | 写死 | 创建后不能修改。要换城市，请新增一个区域。 | 说明 | [AreaEditorPage.tsx:744](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L744) |
-| `AreaEditorPage.841fc3d4` | 写死 | 输入城市名称或编码查找 | 输入框占位 | [AreaEditorPage.tsx:753](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L753) |
-| `AreaEditorPage.f60e3bb2` | 写死 | 平台还没有启用中的城市 | 空状态 | [AreaEditorPage.tsx:754](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L754) |
-| `AreaEditorPage.36bad54a` | 写死 | 请选择城市 | 提示 | [AreaEditorPage.tsx:757](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L757) |
-| `AreaEditorPage.7d63a53b` | 写死 | 区域属于一个城市，创建后不能修改。 | 说明 | [AreaEditorPage.tsx:758](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L758) |
-| `AreaEditorPage.46857203` | 写死 | 名称 | 标题 | [AreaEditorPage.tsx:768](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L768) |
-| `AreaEditorPage.295449cc` | 写死 | 给自己人看的名字，建商品时按它来选区域。例如「东京 23 区」「成田机场周边」。 | 说明 | [AreaEditorPage.tsx:774](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L774) |
-| `AreaEditorPage.a5a6a478` | 写死 | 业务类型 | 正文 | [AreaEditorPage.tsx:784](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L784)、800 行 |
-| `AreaEditorPage.4119a4cc` | 写死 | 已有 {usedBy} 个商品在用这个区域，不能改业务类型。 | 正文 | [AreaEditorPage.tsx:788](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L788) |
-| `AreaEditorPage.a7bf5056` | 写死 | 查看这些商品 | 链接 | [AreaEditorPage.tsx:794](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L794)、827、1064 行 |
-| `AreaEditorPage.d8c5cc89` | 写死 | 建商品时，只能选到业务类型和商品品类相同的区域，或「通用」的区域。不管哪一类，上车点或下车点只要落在禁行区，就不报价。 | 说明 | [AreaEditorPage.tsx:800](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L800) |
-| `AreaEditorPage.8a2e3815` | 写死 | 用途 | 标题 | [AreaEditorPage.tsx:805](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L805) |
-| `AreaEditorPage.0e7c8b72` | 写死 | 已有 {usedBy} 个商品勾选了这个区域。运营区域不带价格，改成运营区域前要先在这些商品里换掉它，否则保存不了。 | 正文 | [AreaEditorPage.tsx:821](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L821) |
-| `AreaEditorPage.1b0d8139` | 写死 | {…}只是提醒，可以保存。要在那里报价，请把运营区域画大一些，或新增一个覆盖它的运营区域。 | 正文 | [AreaEditorPage.tsx:836](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L836) |
-| `AreaEditorPage.2fbc9f32` | 写死 | 地图上用警告色斜线标出了这部分。 | 正文 | [AreaEditorPage.tsx:836](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L836) |
-| `AreaEditorPage.b78436f4` | 写死 | 绘制工具 | 读屏说明 | [AreaEditorPage.tsx:860](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L860) |
-| `AreaEditorPage.cb480237` | 写死 | 选择 | 按钮 | [AreaEditorPage.tsx:864](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L864) |
-| `AreaEditorPage.074ede50` | 写死 | 画多边形 | 按钮 | [AreaEditorPage.tsx:867](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L867) |
-| `AreaEditorPage.61c98034` | 写死 | 画圆 | 按钮 | [AreaEditorPage.tsx:870](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L870) |
-| `AreaEditorPage.15f12765` | 写死 | 粘贴坐标 | 按钮 | [AreaEditorPage.tsx:873](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L873) |
-| `AreaEditorPage.53fd2e2c` | 写死 | 从本区域减去另一个区域 | 按钮 | [AreaEditorPage.tsx:876](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L876) |
-| `AreaEditorPage.72e7b305` | 写死 | 新图形是 | 表单标签 | [AreaEditorPage.tsx:879](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L879)、880 行 |
-| `AreaEditorPage.f44e7325` | 写死 | 撤销 | 按钮 | [AreaEditorPage.tsx:893](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L893) |
-| `AreaEditorPage.cedc524f` | 写死 | 重做 | 按钮 | [AreaEditorPage.tsx:897](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L897) |
-| `AreaEditorPage.cd284757` | 写死 | 请先选择城市 | 正文 | [AreaEditorPage.tsx:899](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L899) |
-| `AreaEditorPage.5395a72b` | 写死 | 一个区域最多 {maxPolygons} 块图形 | 正文 | [AreaEditorPage.tsx:900](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L900) |
-| `AreaEditorPage.c08bd836` | 写死 | 先选城市，地图会移到那里。 | 正文 | [AreaEditorPage.tsx:904](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L904) |
-| `AreaEditorPage.45cf78e6` | 写死 | 正在加载地图… | 正文 | [AreaEditorPage.tsx:908](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L908) |
-| `AreaEditorPage.2d9391dc` | 写死 | 这个环境没有配置地图底图。 | 正文 | [AreaEditorPage.tsx:931](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L931) |
-| `AreaEditorPage.402455d9` | 写死 | 地图没有加载出来。 | 正文 | [AreaEditorPage.tsx:931](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L931) |
-| `AreaEditorPage.518df773` | 写死 | {…}用「图形」里的坐标表、粘贴坐标和自测，可以完成全部操作。 | 正文 | [AreaEditorPage.tsx:931](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L931) |
-| `AreaEditorPage.4c119c6f` | 写死 | 图形 | 标题 | [AreaEditorPage.tsx:938](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L938) |
-| `AreaEditorPage.99c86c84` | 写死 | 自测 | 标题 | [AreaEditorPage.tsx:964](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L964) |
-| `AreaEditorPage.3c2a084b` | 写死 | 营运区 {length} 块 · 禁行区 {length} 块 | 正文 | [AreaEditorPage.tsx:983](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L983) |
-| `AreaEditorPage.5bbd382f` | 写死 |  · 有未保存的修改 | 正文 | [AreaEditorPage.tsx:984](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L984) |
-| `AreaEditorPage.19399d1b` | 写死 |  · 请先载入最新内容 | 正文 | [AreaEditorPage.tsx:985](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L985) |
-| `AreaEditorPage.8b966a31` | 写死 | 取消 | 按钮 | [AreaEditorPage.tsx:990](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L990)、1050 行 |
-| `AreaEditorPage.39c22958` | 写死 | 保存中… | 文字 | [AreaEditorPage.tsx:991](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L991) |
-| `AreaEditorPage.52578477` | 写死 | 保存 | 按钮 | [AreaEditorPage.tsx:993](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L993)、1053 行 |
-| `AreaEditorPage.69c09c1c` | 写死 | 回到列表 | 按钮 | [AreaEditorPage.tsx:1002](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1002) |
-| `AreaEditorPage.02bf6489` | 写死 | 已从本区域减去「{…}」，切掉{…}。保存后生效 | 提示 | [AreaEditorPage.tsx:1018](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1018) |
-| `AreaEditorPage.9d46a362` | 写死 | 已替换 | 提示 | [AreaEditorPage.tsx:1032](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1032) |
-| `AreaEditorPage.af38d151` | 写死 | 已添加 {count} 块图形 | 提示 | [AreaEditorPage.tsx:1036](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1036) |
-| `AreaEditorPage.857eff66` | 写死 | 保存对图形的修改？ | 标题 | [AreaEditorPage.tsx:1044](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1044) |
-| `AreaEditorPage.0192cedc` | 写死 | {publishedUsers} 个已上架的商品 | 正文 | [AreaEditorPage.tsx:1058](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1058) |
-| `AreaEditorPage.07034a55` | 写死 | 在用这个区域。保存后，这些商品的报价范围会跟着变，大约 1 分钟内生效。 | 正文 | [AreaEditorPage.tsx:1058](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1058) |
-| `AreaEditorPage.5a41a264` | 写死 | 有 | 正文 | [AreaEditorPage.tsx:1058](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1058) |
-| `AreaEditorPage.d55c176d` | 写死 | 有未保存的修改，确定离开吗？ | 标题 | [AreaEditorPage.tsx:1070](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1070) |
-| `AreaEditorPage.30676c82` | 写死 | 继续编辑 | 按钮 | [AreaEditorPage.tsx:1076](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1076) |
-| `AreaEditorPage.14be7112` | 写死 | 离开 | 按钮 | [AreaEditorPage.tsx:1089](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1089) |
-| `AreaEditorPage.57c80ddc` | 写死 | 离开后，这次画的图形和改的内容不会保存。 | 正文 | [AreaEditorPage.tsx:1093](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1093) |
-| `AreaUsage.1e3fe6b1` | 写死 | 在地图上看「{label}」的全部区域 | 读屏说明 | [AreaUsage.tsx:50](../../apps/web/src/pages/areas/AreaUsage.tsx#L50) |
-| `AreaUsage.f7f421d2` | 写死 | 在地图上看全部 | 链接 | [AreaUsage.tsx:52](../../apps/web/src/pages/areas/AreaUsage.tsx#L52) |
-| `AreaUsage.de5c5bfb` | 写死 | 在哪些商品里用 | 标题 | [AreaUsage.tsx:64](../../apps/web/src/pages/areas/AreaUsage.tsx#L64) |
-| `AreaUsage.001950ff` | 写死 | 没有加载出来。 | 正文 | [AreaUsage.tsx:69](../../apps/web/src/pages/areas/AreaUsage.tsx#L69) |
-| `AreaUsage.cbbe57b0` | 写死 | 重试 | 按钮 | [AreaUsage.tsx:71](../../apps/web/src/pages/areas/AreaUsage.tsx#L71) |
-| `AreaUsage.f7991a86` | 写死 | 正在加载… | 正文 | [AreaUsage.tsx:76](../../apps/web/src/pages/areas/AreaUsage.tsx#L76) |
-| `AreaUsage.553efa84` | 写死 | 还没有商品用到这个区域。 | 正文 | [AreaUsage.tsx:79](../../apps/web/src/pages/areas/AreaUsage.tsx#L79) |
-| `AreaUsage.400c05c4` | 写死 | 用到这个区域的商品 | 读屏说明 | [AreaUsage.tsx:82](../../apps/web/src/pages/areas/AreaUsage.tsx#L82) |
-| `AreaUsage.39a46957` | 写死 | ① 基础价区域：商品的服务区域，在这里上下车按套餐价、不加价；② 行程区域：经停在这里收行程加价；③ 上下车加价区域：在这里上下车收上下车加价。 | 正文 | [AreaUsage.tsx:87](../../apps/web/src/pages/areas/AreaUsage.tsx#L87) |
-| `AreaUsage.4b8b48f5` | 写死 | 有 {length} 处三层区域重叠 | 正文 | [AreaUsage.tsx:93](../../apps/web/src/pages/areas/AreaUsage.tsx#L93) |
-| `AreaUsage.5d29ffb9` | 写死 | 同一个包车商品里，同一层的区域、基础价区域和上下车加价区域都不能重叠（一个点只能有一个答案）。只是提醒，可以保存；上架检查也会列出来。可以用「从本区域减去另一个区域」切掉重叠的部分。 | 正文 | [AreaUsage.tsx:94](../../apps/web/src/pages/areas/AreaUsage.tsx#L94) |
-| `PasteDialog.75c247fa` | 写死 | 营运区 | 名称 | [PasteDialog.tsx:16](../../apps/web/src/pages/areas/PasteDialog.tsx#L16) |
-| `PasteDialog.0a570b09` | 写死 | 禁行区 | 名称 | [PasteDialog.tsx:17](../../apps/web/src/pages/areas/PasteDialog.tsx#L17) |
-| `PasteDialog.e9c1dfd0` | 写死 | 第 {…} 个多边形有 {…} 个点，一个多边形最多 {…} 个点。请先把它简化，再粘贴。 | 提示 | [PasteDialog.tsx:39](../../apps/web/src/pages/areas/PasteDialog.tsx#L39) |
-| `PasteDialog.3cf3d55e` | 写死 | 这里要的是一个多边形，这段内容里有 {…} 个。要一次加多块，请用工具条上的「粘贴坐标」。 | 提示 | [PasteDialog.tsx:42](../../apps/web/src/pages/areas/PasteDialog.tsx#L42) |
-| `PasteDialog.e837c87f` | 写死 | 禁行区不能带洞。请把它拆成几块不带洞的多边形，或改为「加为营运区」（洞会变成禁行区）。 | 提示 | [PasteDialog.tsx:46](../../apps/web/src/pages/areas/PasteDialog.tsx#L46) |
-| `PasteDialog.2b3ad12a` | 写死 | 这段内容里有 {adding} 个多边形，加上已有的 {existing} 块会超过上限（最多 {maxPolygons} 块）。 | 提示 | [PasteDialog.tsx:48](../../apps/web/src/pages/areas/PasteDialog.tsx#L48) |
-| `PasteDialog.c8c54d7e` | 写死 | 识别为 {…}：{length} 个多边形，共 {…} 个点。 | 文字 | [PasteDialog.tsx:58](../../apps/web/src/pages/areas/PasteDialog.tsx#L58) |
-| `PasteDialog.8a8a0580` | 写死 | 这是从这里复制出去的图形：{…} 块营运区、{forbidden} 块禁行区，类型和备注名会原样带回，不看上面选的「加为」。 | 文字 | [PasteDialog.tsx:59](../../apps/web/src/pages/areas/PasteDialog.tsx#L59) |
-| `PasteDialog.996b2f32` | 写死 | 其中 {holes} 个洞会加为禁行区。 | 文字 | [PasteDialog.tsx:60](../../apps/web/src/pages/areas/PasteDialog.tsx#L60) |
-| `PasteDialog.68d3d886` | 写死 | 另有 {ignored} 个不是多边形的要素，已忽略。 | 文字 | [PasteDialog.tsx:61](../../apps/web/src/pages/areas/PasteDialog.tsx#L61) |
-| `PasteDialog.7fcc250d` | 写死 | 粘贴坐标 | 标题 | [PasteDialog.tsx:102](../../apps/web/src/pages/areas/PasteDialog.tsx#L102) |
-| `PasteDialog.82e80c85` | 写死 | 粘贴坐标替换「{name}」 | 标题 | [PasteDialog.tsx:102](../../apps/web/src/pages/areas/PasteDialog.tsx#L102) |
-| `PasteDialog.ba6ec1f2` | 写死 | 取消 | 按钮 | [PasteDialog.tsx:109](../../apps/web/src/pages/areas/PasteDialog.tsx#L109) |
-| `PasteDialog.8e7af53b` | 写死 | 添加到地图 | 按钮 | [PasteDialog.tsx:111](../../apps/web/src/pages/areas/PasteDialog.tsx#L111) |
-| `PasteDialog.decfdd87` | 写死 | 替换 | 按钮 | [PasteDialog.tsx:111](../../apps/web/src/pages/areas/PasteDialog.tsx#L111) |
-| `PasteDialog.226aa156` | 写死 | 加为 | 标题 | [PasteDialog.tsx:118](../../apps/web/src/pages/areas/PasteDialog.tsx#L118) |
-| `PasteDialog.32884866` | 写死 | 内容 | 表单标签 | [PasteDialog.tsx:128](../../apps/web/src/pages/areas/PasteDialog.tsx#L128) |
-| `PasteDialog.f1478d30` | 写死 | 从文件读取… | 按钮 | [PasteDialog.tsx:151](../../apps/web/src/pages/areas/PasteDialog.tsx#L151) |
-| `PasteDialog.1b738e29` | 写死 | 选择坐标文件 | 读屏说明 | [PasteDialog.tsx:157](../../apps/web/src/pages/areas/PasteDialog.tsx#L157) |
-| `PasteDialog.07de0c02` | 写死 | 文件超过 2 MB，读不了。 | 错误提示 | [PasteDialog.tsx:163](../../apps/web/src/pages/areas/PasteDialog.tsx#L163) |
-| `PasteDialog.782f7dbf` | 写死 | 这个文件读不出文字内容。 | 错误提示 | [PasteDialog.tsx:169](../../apps/web/src/pages/areas/PasteDialog.tsx#L169) |
-| `PasteDialog.c7b0971a` | 写死 | 支持三种写法：GeoJSON（Polygon、MultiPolygon、Feature、FeatureCollection）；WKT（POLYGON、MULTIPOLYGON）；或每行一对「纬度, 经度」。GeoJSON 和 WKT 按它们的标准是经度在前，照原样粘贴就行。 | 正文 | [PasteDialog.tsx:176](../../apps/web/src/pages/areas/PasteDialog.tsx#L176) |
-| `ShapeList.a24e3490` | 写死 | 请填 -{MOVE\_LIMIT\_M} 到 {MOVE\_LIMIT\_M} 之间的整数（米） | 文字 | [ShapeList.tsx:24](../../apps/web/src/pages/areas/ShapeList.tsx#L24) |
-| `ShapeList.15c7aca1` | 写死 | 多边形 · {length} 个点 | 说明 | [ShapeList.tsx:70](../../apps/web/src/pages/areas/ShapeList.tsx#L70) |
-| `ShapeList.837da4cf` | 写死 | 圆 · 半径 {…} 公里 | 说明 | [ShapeList.tsx:70](../../apps/web/src/pages/areas/ShapeList.tsx#L70) |
-| `ShapeList.671bb736` | 写死 | {…}区 | 名称 | [ShapeList.tsx:120](../../apps/web/src/pages/areas/ShapeList.tsx#L120) |
-| `ShapeList.8a6e4ff4` | 写死 | 添加{kindName} | 文字 | [ShapeList.tsx:127](../../apps/web/src/pages/areas/ShapeList.tsx#L127) |
-| `ShapeList.a439aeaf` | 写死 | 逐点输入坐标 | 正文 | [ShapeList.tsx:129](../../apps/web/src/pages/areas/ShapeList.tsx#L129) |
-| `ShapeList.e1a81a2f` | 写死 | 输入圆心和半径 | 正文 | [ShapeList.tsx:132](../../apps/web/src/pages/areas/ShapeList.tsx#L132) |
-| `ShapeList.eb753b4f` | 写死 | 粘贴坐标（WKT / GeoJSON） | 正文 | [ShapeList.tsx:135](../../apps/web/src/pages/areas/ShapeList.tsx#L135) |
-| `ShapeList.dfcd2e26` | 写死 | 还没有营运区。在地图上画一块，或点「添加营运区」。 | 正文 | [ShapeList.tsx:141](../../apps/web/src/pages/areas/ShapeList.tsx#L141) |
-| `ShapeList.f03b9e40` | 写死 | 没有禁行区。需要排除某块地方时再加。 | 正文 | [ShapeList.tsx:141](../../apps/web/src/pages/areas/ShapeList.tsx#L141) |
-| `ShapeList.94112077` | 写死 | 有 {length} 处需要修改 | 正文 | [ShapeList.tsx:167](../../apps/web/src/pages/areas/ShapeList.tsx#L167) |
-| `ShapeList.55e4ab8c` | 写死 | 有提醒 | 正文 | [ShapeList.tsx:168](../../apps/web/src/pages/areas/ShapeList.tsx#L168) |
-| `ShapeList.31e31c10` | 写死 | {name} 的更多操作 | 名称 | [ShapeList.tsx:169](../../apps/web/src/pages/areas/ShapeList.tsx#L169) |
-| `ShapeList.a7a4786c` | 写死 | 改备注名 | 正文 | [ShapeList.tsx:172](../../apps/web/src/pages/areas/ShapeList.tsx#L172)、309 行 |
-| `ShapeList.79d96d0f` | 写死 | 复制坐标（GeoJSON） | 正文 | [ShapeList.tsx:176](../../apps/web/src/pages/areas/ShapeList.tsx#L176) |
-| `ShapeList.622df61d` | 写死 | 粘贴坐标替换 | 正文 | [ShapeList.tsx:181](../../apps/web/src/pages/areas/ShapeList.tsx#L181) |
-| `ShapeList.3bc631c6` | 写死 | 转成多边形 | 正文 | [ShapeList.tsx:185](../../apps/web/src/pages/areas/ShapeList.tsx#L185) |
-| `ShapeList.336dc6ff` | 写死 | 改成禁行区 | 正文 | [ShapeList.tsx:189](../../apps/web/src/pages/areas/ShapeList.tsx#L189) |
-| `ShapeList.451b522d` | 写死 | 改成营运区 | 正文 | [ShapeList.tsx:189](../../apps/web/src/pages/areas/ShapeList.tsx#L189) |
-| `ShapeList.b049a689` | 写死 | 整体移动… | 正文 | [ShapeList.tsx:192](../../apps/web/src/pages/areas/ShapeList.tsx#L192) |
-| `ShapeList.92de11cb` | 写死 | 恢复 | 名称 | [ShapeList.tsx:200](../../apps/web/src/pages/areas/ShapeList.tsx#L200) |
-| `ShapeList.98ad790e` | 写死 | 已删除{name} | 提示 | [ShapeList.tsx:200](../../apps/web/src/pages/areas/ShapeList.tsx#L200) |
-| `ShapeList.bac7b1a3` | 写死 | 删除这一块 | 正文 | [ShapeList.tsx:203](../../apps/web/src/pages/areas/ShapeList.tsx#L203) |
-| `ShapeList.4624019c` | 写死 | 圆心纬度 | 表单标签 | [ShapeList.tsx:215](../../apps/web/src/pages/areas/ShapeList.tsx#L215) |
-| `ShapeList.64c00a2d` | 写死 | {name} 圆心纬度 | 名称 | [ShapeList.tsx:215](../../apps/web/src/pages/areas/ShapeList.tsx#L215) |
-| `ShapeList.00f7f435` | 写死 | 圆心经度 | 表单标签 | [ShapeList.tsx:219](../../apps/web/src/pages/areas/ShapeList.tsx#L219) |
-| `ShapeList.ff409364` | 写死 | {name} 圆心经度 | 名称 | [ShapeList.tsx:219](../../apps/web/src/pages/areas/ShapeList.tsx#L219) |
-| `ShapeList.d0aeadbe` | 写死 | 在「更多」里可以转成多边形：转了以后可以逐点修改，但不能再按圆心和半径来改。 | 正文 | [ShapeList.tsx:222](../../apps/web/src/pages/areas/ShapeList.tsx#L222) |
-| `ShapeList.cd760506` | 写死 | 纬度 | 表头 | [ShapeList.tsx:229](../../apps/web/src/pages/areas/ShapeList.tsx#L229) |
-| `ShapeList.371d3709` | 写死 | 经度 | 表头 | [ShapeList.tsx:230](../../apps/web/src/pages/areas/ShapeList.tsx#L230) |
-| `ShapeList.bb6c94e7` | 写死 | 操作 | 正文 | [ShapeList.tsx:231](../../apps/web/src/pages/areas/ShapeList.tsx#L231) |
-| `ShapeList.cee4121b` | 写死 | {name} 第 {…} 个点的纬度 | 名称 | [ShapeList.tsx:241](../../apps/web/src/pages/areas/ShapeList.tsx#L241) |
-| `ShapeList.8de76372` | 写死 | {name} 第 {…} 个点的经度 | 名称 | [ShapeList.tsx:244](../../apps/web/src/pages/areas/ShapeList.tsx#L244) |
-| `ShapeList.3a179c3e` | 写死 | 在 {name} 第 {…} 个点后面加一个点 | 读屏说明 | [ShapeList.tsx:248](../../apps/web/src/pages/areas/ShapeList.tsx#L248) |
-| `ShapeList.811eac31` | 写死 | 删除 {name} 第 {…} 个点 | 读屏说明 | [ShapeList.tsx:251](../../apps/web/src/pages/areas/ShapeList.tsx#L251) |
-| `ShapeList.886786b2` | 写死 | 至少保留 {minRingVertices} 个点 | 标题 | [ShapeList.tsx:251](../../apps/web/src/pages/areas/ShapeList.tsx#L251) |
-| `ShapeList.17d88ef2` | 写死 | 一个区域最多 {maxPolygons} 块图形 | 正文 | [ShapeList.tsx:283](../../apps/web/src/pages/areas/ShapeList.tsx#L283) |
-| `ShapeList.ae8157b1` | 写死 | 整体移动「{name}」 | 标题 | [ShapeList.tsx:289](../../apps/web/src/pages/areas/ShapeList.tsx#L289) |
-| `ShapeList.f4b56e0c` | 写死 | 取消 | 按钮 | [ShapeList.tsx:295](../../apps/web/src/pages/areas/ShapeList.tsx#L295)、315 行 |
-| `ShapeList.9d22de46` | 写死 | 移动 | 按钮 | [ShapeList.tsx:298](../../apps/web/src/pages/areas/ShapeList.tsx#L298) |
-| `ShapeList.53fe9ddf` | 写死 | 向北移动（米） | 名称 | [ShapeList.tsx:303](../../apps/web/src/pages/areas/ShapeList.tsx#L303) |
-| `ShapeList.976d678b` | 写死 | 往南移填负数，例如 -200。不动就留空。 | 说明 | [ShapeList.tsx:303](../../apps/web/src/pages/areas/ShapeList.tsx#L303) |
-| `ShapeList.1ab970ff` | 写死 | 往西移填负数。 | 说明 | [ShapeList.tsx:304](../../apps/web/src/pages/areas/ShapeList.tsx#L304) |
-| `ShapeList.34062586` | 写死 | 向东移动（米） | 名称 | [ShapeList.tsx:304](../../apps/web/src/pages/areas/ShapeList.tsx#L304) |
-| `ShapeList.994f2a85` | 写死 | 确定 | 按钮 | [ShapeList.tsx:325](../../apps/web/src/pages/areas/ShapeList.tsx#L325) |
-| `ShapeList.de0e3289` | 写死 | 备注名（选填） | 名称 | [ShapeList.tsx:330](../../apps/web/src/pages/areas/ShapeList.tsx#L330) |
-| `ShapeList.b1b2dd37` | 写死 | 例如「皇居周边」。会接在自动编号后面显示。 | 说明 | [ShapeList.tsx:334](../../apps/web/src/pages/areas/ShapeList.tsx#L334) |
-| `ShapeList.389bfa56` | 写死 | 备注名最多 {maxLabelLength} 个字 | 提示 | [ShapeList.tsx:335](../../apps/web/src/pages/areas/ShapeList.tsx#L335) |
-| `ShapeList.ae925b4a` | 写死 | 半径（公里） | 表单标签 | [ShapeList.tsx:353](../../apps/web/src/pages/areas/ShapeList.tsx#L353) |
-| `ShapeList.37772706` | 写死 | {name} 半径（公里） | 读屏说明 | [ShapeList.tsx:358](../../apps/web/src/pages/areas/ShapeList.tsx#L358) |
-| `SubtractDialog.7b3aa0d3` | 写死 | 从本区域减去另一个区域 | 标题 | [SubtractDialog.tsx:39](../../apps/web/src/pages/areas/SubtractDialog.tsx#L39) |
-| `SubtractDialog.53edb1e7` | 写死 | 取消 | 按钮 | [SubtractDialog.tsx:45](../../apps/web/src/pages/areas/SubtractDialog.tsx#L45) |
-| `SubtractDialog.733dbd76` | 写死 | 减去 | 按钮 | [SubtractDialog.tsx:56](../../apps/web/src/pages/areas/SubtractDialog.tsx#L56) |
-| `SubtractDialog.0f609c4d` | 写死 | 选一个和本区域重叠的区域，把重叠的部分从本区域的营运区里切掉（那个区域的禁行区不算它的范围）。本区域的禁行区、没碰到的图形不变。 | 正文 | [SubtractDialog.tsx:60](../../apps/web/src/pages/areas/SubtractDialog.tsx#L60) |
-| `SubtractDialog.01aee344` | 写死 | 要减去的区域 | 名称 | [SubtractDialog.tsx:62](../../apps/web/src/pages/areas/SubtractDialog.tsx#L62) |
-| `SubtractDialog.fd78d6e4` | 写死 | 输入区域名称查找 | 输入框占位 | [SubtractDialog.tsx:65](../../apps/web/src/pages/areas/SubtractDialog.tsx#L65) |
-| `SubtractDialog.1a13a8de` | 写死 | 还没有别的区域 | 空状态 | [SubtractDialog.tsx:66](../../apps/web/src/pages/areas/SubtractDialog.tsx#L66) |
+| `area-messages.e2faeae0` | 写死 | 第 {…} 个点的坐标没填或不合法（纬度要在 -90 到 90、经度要在 -180 到 180 之间）。 | 文字 | [area-messages.ts:18](../../apps/web/src/lib/area-messages.ts#L18) |
+| `area-messages.076b9ebf` | 写死 | 至少要 {minRingVertices} 个点才能围成一个范围，现在只有 {…} 个。 | 文字 | [area-messages.ts:20](../../apps/web/src/lib/area-messages.ts#L20) |
+| `area-messages.1c507661` | 写死 | 这一块有 {…} 个点，一个多边形最多 {…} 个点。 | 文字 | [area-messages.ts:22](../../apps/web/src/lib/area-messages.ts#L22) |
+| `area-messages.3eca8e9b` | 写死 | 第 {…} 个点和第 {…} 个点在同一个位置，请删掉其中一个。 | 文字 | [area-messages.ts:24](../../apps/web/src/lib/area-messages.ts#L24) |
+| `area-messages.723602ac` | 写死 | 不支持跨过 180° 经线的图形。 | 文字 | [area-messages.ts:26](../../apps/web/src/lib/area-messages.ts#L26) |
+| `area-messages.33f78a2d` | 写死 | 这些点在一条直线上，围不成一个范围。 | 文字 | [area-messages.ts:28](../../apps/web/src/lib/area-messages.ts#L28) |
+| `area-messages.01727a38` | 写死 | 第 {a}–{…} 个点之间的边，和第 {b}–{…} 个点之间的边交叉了。挪动这几个点，让边不再交叉。 | 文字 | [area-messages.ts:32](../../apps/web/src/lib/area-messages.ts#L32) |
+| `area-messages.b09aac5c` | 写死 | 图形不能带洞。要在营运区中间挖掉一块，请在那里画一块禁行区。 | 文字 | [area-messages.ts:35](../../apps/web/src/lib/area-messages.ts#L35) |
+| `area-messages.1d2c0aeb` | 写死 | 这个圆跨过了 180° 经线，或盖住了南北极，不支持。请把半径改小，或把圆心挪开。 | 文字 | [area-messages.ts:37](../../apps/web/src/lib/area-messages.ts#L37) |
+| `area-messages.cd293c74` | 写死 | 半径要在 {…} 到 {…} 公里之间 | 文字 | [area-messages.ts:39](../../apps/web/src/lib/area-messages.ts#L39) |
+| `area-messages.1dc2d5d7` | 写死 | 这一块图形不符合要求，请检查后重试。 | 文字 | [area-messages.ts:76](../../apps/web/src/lib/area-messages.ts#L76) |
+| `area-messages.dd020a56` | 写死 | 至少要有一块营运区。在地图上画一块，或点「添加营运区」。 | 文字 | [area-messages.ts:89](../../apps/web/src/lib/area-messages.ts#L89) |
+| `area-messages.e363e16d` | 写死 | 一个区域最多 {maxPolygons} 块图形，现在有 {…} 块。 | 文字 | [area-messages.ts:91](../../apps/web/src/lib/area-messages.ts#L91) |
+| `area-messages.0159998a` | 写死 | 这个区域一共有 {…} 个点，最多 {…} 个。请删掉一些点或一些图形。 | 文字 | [area-messages.ts:93](../../apps/web/src/lib/area-messages.ts#L93) |
+| `area-messages.c3e10ffa` | 写死 | 这块禁行区完全在营运区外面。点落在它里面时，用到这个区域的商品一律不报价；如果这是用途为「运营」的区域，这家供应商相容品类的商品在那里都不报价（即使别的区域盖住这个点）。请确认这是想要的。 | 提示 | [area-messages.ts:113](../../apps/web/src/lib/area-messages.ts#L113) |
+| `area-messages.43c380ae` | 写死 | 这块营运区整个在「{forbidName}」里。禁行区优先，所以这一块实际上不会报价。 | 提示 | [area-messages.ts:115](../../apps/web/src/lib/area-messages.ts#L115) |
+| `area-messages.c6ec7c5c` | 写死 | 有 {count} 个点离{cityName}中心超过 {farFromCityKm} 公里，请确认坐标没有填错（例如纬度和经度填反了）。 | 提示 | [area-messages.ts:117](../../apps/web/src/lib/area-messages.ts#L117) |
+| `area-messages.39e10e82` | 写死 | 坐标行 | 文字 | [area-messages.ts:121](../../apps/web/src/lib/area-messages.ts#L121) |
+| `area-messages.009be124` | 写死 | 请粘贴坐标 | 提示 | [area-messages.ts:149](../../apps/web/src/lib/area-messages.ts#L149) |
+| `area-messages.968fb62f` | 写死 | 认不出这段内容。请粘贴 GeoJSON、WKT，或每行一对「纬度, 经度」。 | 提示 | [area-messages.ts:151](../../apps/web/src/lib/area-messages.ts#L151) |
+| `area-messages.8b25fe78` | 写死 | 这段 GeoJSON 不完整或有语法错误（第 {line} 行附近）。请重新复制一次。 | 提示 | [area-messages.ts:153](../../apps/web/src/lib/area-messages.ts#L153) |
+| `area-messages.cbab70fc` | 写死 | 这段 GeoJSON 不完整或有语法错误。请重新复制一次。 | 提示 | [area-messages.ts:153](../../apps/web/src/lib/area-messages.ts#L153) |
+| `area-messages.05b1f56f` | 写死 | 这段 WKT 的写法不对。应该像这样：POLYGON((139.69 35.68, 139.75 35.68, 139.75 35.72, 139.69 35.68)) | 提示 | [area-messages.ts:155](../../apps/web/src/lib/area-messages.ts#L155) |
+| `area-messages.51ff23dd` | 写死 | 这段内容里没有多边形（只有点、线，或多边形里一个点都没有）。区域需要的是多边形。 | 提示 | [area-messages.ts:157](../../apps/web/src/lib/area-messages.ts#L157) |
+| `area-messages.06b9eefb` | 写死 | 第 {polygon} 个多边形里有超出范围的坐标（纬度要在 -90 到 90、经度要在 -180 到 180 之间）。 | 提示 | [area-messages.ts:159](../../apps/web/src/lib/area-messages.ts#L159) |
+| `area-messages.21d09837` | 写死 | 只支持 WGS84（EPSG:4326）的坐标。 | 提示 | [area-messages.ts:161](../../apps/web/src/lib/area-messages.ts#L161) |
+| `AreaEditorPage.78c8e6a5` | 写死 | 三类商品都可以用。 | 文字 | [AreaEditorPage.tsx:56](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L56) |
+| `AreaEditorPage.0c0e828f` | 写死 | 只给接送机商品用。只看不是机场（或车站）的那一头在不在营运区。 | 文字 | [AreaEditorPage.tsx:57](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L57) |
+| `AreaEditorPage.a51d61ee` | 写死 | 只给点对点商品用。上车点和下车点都要在营运区。 | 文字 | [AreaEditorPage.tsx:58](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L58) |
+| `AreaEditorPage.c22ba05e` | 写死 | 只给包车商品用。只看上车点在不在营运区。 | 文字 | [AreaEditorPage.tsx:59](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L59) |
+| `AreaEditorPage.842ffc87` | 写死 | 营运区 | 名称 | [AreaEditorPage.tsx:63](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L63) |
+| `AreaEditorPage.6c538bed` | 写死 | 禁行区 | 名称 | [AreaEditorPage.tsx:64](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L64) |
+| `AreaEditorPage.006efbe8` | 写死 | 你画的图形和填的内容都还在。 | 文字 | [AreaEditorPage.tsx:78](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L78) |
+| `AreaEditorPage.21d19f34` | 写死 | 已载入最新内容。 | 文字 | [AreaEditorPage.tsx:202](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L202) |
+| `AreaEditorPage.9df22b4d` | 写死 | 来源区域已经不在共享库里了，你的区域保持现在的形状。 | 文字 | [AreaEditorPage.tsx:260](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L260) |
+| `AreaEditorPage.164d818d` | 写死 | 这个区域刚被改过，请先刷新页面再切换。 | 文字 | [AreaEditorPage.tsx:262](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L262) |
+| `AreaEditorPage.9d7eac51` | 写死 | 切换后会让已上架商品的报价区域超出运营区域，没有切换。请先调整运营区域。 | 文字 | [AreaEditorPage.tsx:264](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L264) |
+| `AreaEditorPage.44540264` | 写死 | 网络连接失败，请检查网络后重试。 | 文字 | [AreaEditorPage.tsx:266](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L266) |
+| `AreaEditorPage.d24c9d1e` | 写死 | 系统暂时无法切换，请稍后再试。 | 文字 | [AreaEditorPage.tsx:267](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L267) |
+| `AreaEditorPage.0b438f51` | 写死 | 新增区域 | 文字 | [AreaEditorPage.tsx:300](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L300) |
+| `AreaEditorPage.3cd67e0e` | 写死 | 区域 | 文字 | [AreaEditorPage.tsx:300](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L300)、576 行 |
+| `AreaEditorPage.020ec792` | 写死 | {pageTitle} · 区域 · NOZOMI {name} | 文字 | [AreaEditorPage.tsx:301](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L301) |
+| `AreaEditorPage.43cda66e` | 写死 | 新增区域 · NOZOMI {name} | 文字 | [AreaEditorPage.tsx:301](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L301) |
+| `AreaEditorPage.90eae1d9` | 写死 | 城市：请选择城市 | 文字 | [AreaEditorPage.tsx:388](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L388) |
+| `AreaEditorPage.fb37dcdc` | 写死 | 名称：请至少填一种语言的名称 | 文字 | [AreaEditorPage.tsx:389](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L389) |
+| `AreaEditorPage.6d9812b4` | 写死 | 名称：{label}名称最多 {maxNameLength} 个字 | 文字 | [AreaEditorPage.tsx:391](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L391) |
+| `AreaEditorPage.4ebe8a97` | 写死 | 网络连接失败，请检查网络后重试。{PRESERVED} | 文字 | [AreaEditorPage.tsx:412](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L412) |
+| `AreaEditorPage.e30ab854` | 写死 | 系统暂时无法保存，请稍后再试。{PRESERVED} | 文字 | [AreaEditorPage.tsx:413](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L413)、502 行 |
+| `AreaEditorPage.18e502a1` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [AreaEditorPage.tsx:424](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L424) |
+| `AreaEditorPage.57195095` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [AreaEditorPage.tsx:441](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L441)、445 行 |
+| `AreaEditorPage.617f6f9e` | 写死 | {…}已经有同名的区域了，请换一个名称。 | 文字 | [AreaEditorPage.tsx:447](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L447) |
+| `AreaEditorPage.868e7a6b` | 写死 | 这个城市 | 文字 | [AreaEditorPage.tsx:447](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L447) |
+| `AreaEditorPage.804740b0` | 写死 | 这个区域刚被别人修改过，你的修改还没有保存。 | 文字 | [AreaEditorPage.tsx:453](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L453) |
+| `AreaEditorPage.b9add607` | 写死 | 两边的修改不能自动合并。你可以先把自己画的图形复制出来，再载入最新内容，然后把要保留的部分粘贴回去。 | 文字 | [AreaEditorPage.tsx:454](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L454) |
+| `AreaEditorPage.b66137ed` | 写死 | 复制我画的图形 | 文字 | [AreaEditorPage.tsx:461](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L461) |
+| `AreaEditorPage.55551975` | 写死 | 载入最新内容 | 文字 | [AreaEditorPage.tsx:464](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L464) |
+| `AreaEditorPage.087094b1` | 写死 | 同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。 | 文字 | [AreaEditorPage.tsx:470](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L470) |
+| `AreaEditorPage.e4ae2754` | 写死 | 这次保存和刚才那一次撞在了一起。请刷新页面后重试。 | 文字 | [AreaEditorPage.tsx:480](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L480) |
+| `AreaEditorPage.ba5f819e` | 写死 | 这个城市已经被平台停用，不能在它下面新增区域。请换一个城市。 | 文字 | [AreaEditorPage.tsx:483](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L483) |
+| `AreaEditorPage.c8be6d94` | 写死 | 已有商品在用这个区域，不能改业务类型。 | 文字 | [AreaEditorPage.tsx:489](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L489)、804 行 |
+| `AreaEditorPage.d751867a` | 写死 | 城市创建后不能修改。请刷新页面后重试。 | 文字 | [AreaEditorPage.tsx:492](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L492) |
+| `AreaEditorPage.74981797` | 写死 | 没有修改权限 | 文字 | [AreaEditorPage.tsx:495](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L495) |
+| `AreaEditorPage.38292f16` | 写死 | 这个区域已经不存在 | 文字 | [AreaEditorPage.tsx:499](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L499) |
+| `AreaEditorPage.e6f6b92c` | 写死 | 找不到这个区域，它可能已被别人删除。你画的图形还在：可以在每一块的「更多」里复制坐标，再新增一个区域粘贴进去。 | 文字 | [AreaEditorPage.tsx:500](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L500) |
+| `AreaEditorPage.1985a043` | 写死 | 已保存「{…}」 | 文字 | [AreaEditorPage.tsx:549](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L549) |
+| `AreaEditorPage.2aed992b` | 写死 | 已新增区域「{…}」 | 文字 | [AreaEditorPage.tsx:549](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L549) |
+| `AreaEditorPage.a346e1d2` | 写死 | 已保存。用到这个区域的包车商品里有 {length} 处三层区域重叠 | 文字 | [AreaEditorPage.tsx:561](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L561) |
+| `AreaEditorPage.1ec9f974` | 写死 | 报价时一个点只能有一个答案：同一层的区域、基础价区域和上下车加价区域都不能重叠。可以用「从本区域减去另一个区域」切掉重叠的部分，再保存一次。 | 文字 | [AreaEditorPage.tsx:562](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L562) |
+| `AreaEditorPage.5d28ab1e` | 写死 | 商品配置 | 文字 | [AreaEditorPage.tsx:576](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L576) |
+| `AreaEditorPage.097131a1` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [AreaEditorPage.tsx:584](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L584) |
+| `AreaEditorPage.f2ae8d47` | 写死 | 你没有权限查看这里 | 文字 | [AreaEditorPage.tsx:584](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L584) |
+| `AreaEditorPage.f5cc55a8` | 写死 | 回到区域列表 | 文字 | [AreaEditorPage.tsx:587](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L587) |
+| `AreaEditorPage.525c9ff0` | 写死 | 找不到这个区域 | 文字 | [AreaEditorPage.tsx:591](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L591) |
+| `AreaEditorPage.f232868c` | 写死 | 它可能已被删除，或链接有误。 | 文字 | [AreaEditorPage.tsx:591](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L591) |
+| `AreaEditorPage.1972545b` | 写死 | 加载失败 | 文字 | [AreaEditorPage.tsx:597](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L597) |
+| `AreaEditorPage.c4c09f1e` | 写死 | 请检查网络后重试。 | 文字 | [AreaEditorPage.tsx:598](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L598) |
+| `AreaEditorPage.b3805247` | 写死 | 重试 | 文字 | [AreaEditorPage.tsx:601](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L601) |
+| `AreaEditorPage.e974550c` | 写死 | 最近修改 {…} | 文字 | [AreaEditorPage.tsx:631](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L631) |
+| `AreaEditorPage.307c8841` | 写死 | {pageTitle} 的更多操作 | 文字 | [AreaEditorPage.tsx:637](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L637) |
+| `AreaEditorPage.6e362c04` | 写死 | 更多 | 文字 | [AreaEditorPage.tsx:637](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L637) |
+| `AreaEditorPage.50861bbc` | 写死 | 你可以查看区域，但不能修改。需要修改的话，请联系你们的管理员开通。 | 文字 | [AreaEditorPage.tsx:649](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L649) |
+| `AreaEditorPage.9f4f3ce0` | 写死 | 有 {blockingCount} 处需要修改 | 文字 | [AreaEditorPage.tsx:653](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L653) |
+| `AreaEditorPage.6aac80d4` | 写死 | 共享库里这个区域有新版本的形状 | 文字 | [AreaEditorPage.tsx:683](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L683) |
+| `AreaEditorPage.8a69b8a9` | 写死 | 你引用的是第 {shape\_version} 版，库里现在是第 {latest\_shape\_version} 版。切换后你的形状换成新的（名称、业务类型、用途不变，会做和保存一样的检查）；不切换就保持现在的形状。 | 文字 | [AreaEditorPage.tsx:684](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L684) |
+| `AreaEditorPage.8838e199` | 写死 | 切换中… | 文字 | [AreaEditorPage.tsx:687](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L687) |
+| `AreaEditorPage.3c698499` | 写死 | 切换到新版本 | 文字 | [AreaEditorPage.tsx:688](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L688) |
+| `AreaEditorPage.cc60e1cd` | 写死 | 这个区域引用自共享库；来源已不在库里，你的区域照常可用。 | 文字 | [AreaEditorPage.tsx:696](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L696) |
+| `AreaEditorPage.cc8e3dfe` | 写死 | 共享库里已有相似的区域 | 文字 | [AreaEditorPage.tsx:701](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L701) |
+| `AreaEditorPage.58f1835a` | 写死 | 可以直接引用，不用自己画；引用后是你自己的区域，还能再改。 | 文字 | [AreaEditorPage.tsx:702](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L702) |
+| `AreaEditorPage.62ea9cee` | 写死 | （范围重叠） | 文字 | [AreaEditorPage.tsx:706](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L706) |
+| `AreaEditorPage.9f4dc4fb` | 写死 | （同名） | 文字 | [AreaEditorPage.tsx:706](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L706) |
+| `AreaEditorPage.b09eabf6` | 写死 | 引用「{text}」{…} | 文字 | [AreaEditorPage.tsx:706](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L706) |
+| `AreaEditorPage.b3acfc96` | 写死 | 有一份上次没保存的修改（{…}）。 | 文字 | [AreaEditorPage.tsx:732](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L732) |
+| `AreaEditorPage.6736d985` | 写死 | 恢复后可以接着改、再保存；不要了就丢弃。决定之前，现在的修改不会另存草稿。 | 文字 | [AreaEditorPage.tsx:733](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L733) |
+| `AreaEditorPage.b8787e61` | 写死 | 恢复 | 文字 | [AreaEditorPage.tsx:736](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L736) |
+| `AreaEditorPage.9c8d02a8` | 写死 | 丢弃 | 文字 | [AreaEditorPage.tsx:746](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L746) |
+| `AreaEditorPage.b7d84bd2` | 写死 | 基本信息 | 文字 | [AreaEditorPage.tsx:755](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L755) |
+| `AreaEditorPage.20315b27` | 写死 | 城市 | 文字 | [AreaEditorPage.tsx:760](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L760)、765 行 |
+| `AreaEditorPage.aab80925` | 写死 | 创建后不能修改。要换城市，请新增一个区域。 | 文字 | [AreaEditorPage.tsx:760](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L760) |
+| `AreaEditorPage.841fc3d4` | 写死 | 输入城市名称或编码查找 | 文字 | [AreaEditorPage.tsx:769](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L769) |
+| `AreaEditorPage.f60e3bb2` | 写死 | 平台还没有启用中的城市 | 文字 | [AreaEditorPage.tsx:770](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L770) |
+| `AreaEditorPage.36bad54a` | 写死 | 请选择城市 | 文字 | [AreaEditorPage.tsx:773](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L773) |
+| `AreaEditorPage.7d63a53b` | 写死 | 区域属于一个城市，创建后不能修改。 | 文字 | [AreaEditorPage.tsx:774](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L774) |
+| `AreaEditorPage.46857203` | 写死 | 名称 | 文字 | [AreaEditorPage.tsx:784](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L784) |
+| `AreaEditorPage.295449cc` | 写死 | 给自己人看的名字，建商品时按它来选区域。例如「东京 23 区」「成田机场周边」。 | 文字 | [AreaEditorPage.tsx:790](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L790) |
+| `AreaEditorPage.a5a6a478` | 写死 | 业务类型 | 文字 | [AreaEditorPage.tsx:800](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L800)、816 行 |
+| `AreaEditorPage.4119a4cc` | 写死 | 已有 {usedBy} 个商品在用这个区域，不能改业务类型。 | 文字 | [AreaEditorPage.tsx:804](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L804) |
+| `AreaEditorPage.a7bf5056` | 写死 | 查看这些商品 | 文字 | [AreaEditorPage.tsx:809](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L809)、842、1079 行 |
+| `AreaEditorPage.d8c5cc89` | 写死 | 建商品时，只能选到业务类型和商品品类相同的区域，或「通用」的区域。不管哪一类，上车点或下车点只要落在禁行区，就不报价。 | 文字 | [AreaEditorPage.tsx:816](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L816) |
+| `AreaEditorPage.8a2e3815` | 写死 | 用途 | 文字 | [AreaEditorPage.tsx:821](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L821) |
+| `AreaEditorPage.0e7c8b72` | 写死 | 已有 {usedBy} 个商品勾选了这个区域。运营区域不带价格，改成运营区域前要先在这些商品里换掉它，否则保存不了。 | 文字 | [AreaEditorPage.tsx:837](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L837) |
+| `AreaEditorPage.2fbc9f32` | 写死 | 地图上用警告色斜线标出了这部分。 | 文字 | [AreaEditorPage.tsx:852](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L852) |
+| `AreaEditorPage.a27a1458` | 写死 | 只是提醒，可以保存。要在那里报价，请把运营区域画大一些，或新增一个覆盖它的运营区域。 | 文字 | [AreaEditorPage.tsx:852](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L852) |
+| `AreaEditorPage.b78436f4` | 写死 | 绘制工具 | 文字 | [AreaEditorPage.tsx:876](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L876) |
+| `AreaEditorPage.cb480237` | 写死 | 选择 | 文字 | [AreaEditorPage.tsx:879](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L879) |
+| `AreaEditorPage.074ede50` | 写死 | 画多边形 | 文字 | [AreaEditorPage.tsx:882](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L882) |
+| `AreaEditorPage.61c98034` | 写死 | 画圆 | 文字 | [AreaEditorPage.tsx:885](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L885) |
+| `AreaEditorPage.15f12765` | 写死 | 粘贴坐标 | 文字 | [AreaEditorPage.tsx:888](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L888) |
+| `AreaEditorPage.53fd2e2c` | 写死 | 从本区域减去另一个区域 | 文字 | [AreaEditorPage.tsx:891](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L891) |
+| `AreaEditorPage.72e7b305` | 写死 | 新图形是 | 文字 | [AreaEditorPage.tsx:895](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L895)、896 行 |
+| `AreaEditorPage.f44e7325` | 写死 | 撤销 | 文字 | [AreaEditorPage.tsx:908](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L908) |
+| `AreaEditorPage.cedc524f` | 写死 | 重做 | 文字 | [AreaEditorPage.tsx:912](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L912) |
+| `AreaEditorPage.cd284757` | 写死 | 请先选择城市 | 文字 | [AreaEditorPage.tsx:915](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L915) |
+| `AreaEditorPage.5395a72b` | 写死 | 一个区域最多 {maxPolygons} 块图形 | 文字 | [AreaEditorPage.tsx:916](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L916) |
+| `AreaEditorPage.c08bd836` | 写死 | 先选城市，地图会移到那里。 | 文字 | [AreaEditorPage.tsx:920](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L920) |
+| `AreaEditorPage.45cf78e6` | 写死 | 正在加载地图… | 文字 | [AreaEditorPage.tsx:923](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L923) |
+| `AreaEditorPage.274f3ea9` | 写死 | 用「图形」里的坐标表、粘贴坐标和自测，可以完成全部操作。 | 文字 | [AreaEditorPage.tsx:947](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L947) |
+| `AreaEditorPage.2d9391dc` | 写死 | 这个环境没有配置地图底图。 | 文字 | [AreaEditorPage.tsx:947](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L947) |
+| `AreaEditorPage.402455d9` | 写死 | 地图没有加载出来。 | 文字 | [AreaEditorPage.tsx:947](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L947) |
+| `AreaEditorPage.4c119c6f` | 写死 | 图形 | 文字 | [AreaEditorPage.tsx:953](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L953) |
+| `AreaEditorPage.99c86c84` | 写死 | 自测 | 文字 | [AreaEditorPage.tsx:979](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L979) |
+| `AreaEditorPage.3c2a084b` | 写死 | 营运区 {length} 块 · 禁行区 {length} 块 | 文字 | [AreaEditorPage.tsx:999](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L999) |
+| `AreaEditorPage.5bbd382f` | 写死 |  · 有未保存的修改 | 文字 | [AreaEditorPage.tsx:1000](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1000) |
+| `AreaEditorPage.19399d1b` | 写死 |  · 请先载入最新内容 | 文字 | [AreaEditorPage.tsx:1001](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1001) |
+| `AreaEditorPage.8b966a31` | 写死 | 取消 | 文字 | [AreaEditorPage.tsx:1005](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1005)、1065 行 |
+| `AreaEditorPage.39c22958` | 写死 | 保存中… | 文字 | [AreaEditorPage.tsx:1007](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1007) |
+| `AreaEditorPage.52578477` | 写死 | 保存 | 文字 | [AreaEditorPage.tsx:1008](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1008)、1068 行 |
+| `AreaEditorPage.69c09c1c` | 写死 | 回到列表 | 文字 | [AreaEditorPage.tsx:1018](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1018) |
+| `AreaEditorPage.02bf6489` | 写死 | 已从本区域减去「{…}」，切掉{…}。保存后生效 | 文字 | [AreaEditorPage.tsx:1034](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1034) |
+| `AreaEditorPage.9d46a362` | 写死 | 已替换 | 文字 | [AreaEditorPage.tsx:1048](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1048) |
+| `AreaEditorPage.af38d151` | 写死 | 已添加 {count} 块图形 | 文字 | [AreaEditorPage.tsx:1052](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1052) |
+| `AreaEditorPage.857eff66` | 写死 | 保存对图形的修改？ | 文字 | [AreaEditorPage.tsx:1060](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1060) |
+| `AreaEditorPage.0192cedc` | 写死 | {publishedUsers} 个已上架的商品 | 文字 | [AreaEditorPage.tsx:1074](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1074) |
+| `AreaEditorPage.07034a55` | 写死 | 在用这个区域。保存后，这些商品的报价范围会跟着变，大约 1 分钟内生效。 | 文字 | [AreaEditorPage.tsx:1074](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1074) |
+| `AreaEditorPage.78b7d2fe` | 写死 | 有  | 文字 | [AreaEditorPage.tsx:1074](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1074) |
+| `AreaEditorPage.d55c176d` | 写死 | 有未保存的修改，确定离开吗？ | 文字 | [AreaEditorPage.tsx:1086](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1086) |
+| `AreaEditorPage.30676c82` | 写死 | 继续编辑 | 文字 | [AreaEditorPage.tsx:1091](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1091) |
+| `AreaEditorPage.14be7112` | 写死 | 离开 | 文字 | [AreaEditorPage.tsx:1104](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1104) |
+| `AreaEditorPage.57c80ddc` | 写死 | 离开后，这次画的图形和改的内容不会保存。 | 文字 | [AreaEditorPage.tsx:1109](../../apps/web/src/pages/areas/AreaEditorPage.tsx#L1109) |
+| `AreaUsage.1e3fe6b1` | 写死 | 在地图上看「{label}」的全部区域 | 文字 | [AreaUsage.tsx:54](../../apps/web/src/pages/areas/AreaUsage.tsx#L54) |
+| `AreaUsage.f7f421d2` | 写死 | 在地图上看全部 | 文字 | [AreaUsage.tsx:55](../../apps/web/src/pages/areas/AreaUsage.tsx#L55) |
+| `AreaUsage.de5c5bfb` | 写死 | 在哪些商品里用 | 文字 | [AreaUsage.tsx:69](../../apps/web/src/pages/areas/AreaUsage.tsx#L69) |
+| `AreaUsage.001950ff` | 写死 | 没有加载出来。 | 文字 | [AreaUsage.tsx:74](../../apps/web/src/pages/areas/AreaUsage.tsx#L74) |
+| `AreaUsage.cbbe57b0` | 写死 | 重试 | 文字 | [AreaUsage.tsx:76](../../apps/web/src/pages/areas/AreaUsage.tsx#L76) |
+| `AreaUsage.f7991a86` | 写死 | 正在加载… | 文字 | [AreaUsage.tsx:81](../../apps/web/src/pages/areas/AreaUsage.tsx#L81) |
+| `AreaUsage.553efa84` | 写死 | 还没有商品用到这个区域。 | 文字 | [AreaUsage.tsx:85](../../apps/web/src/pages/areas/AreaUsage.tsx#L85) |
+| `AreaUsage.400c05c4` | 写死 | 用到这个区域的商品 | 文字 | [AreaUsage.tsx:88](../../apps/web/src/pages/areas/AreaUsage.tsx#L88) |
+| `AreaUsage.39a46957` | 写死 | ① 基础价区域：商品的服务区域，在这里上下车按套餐价、不加价；② 行程区域：经停在这里收行程加价；③ 上下车加价区域：在这里上下车收上下车加价。 | 文字 | [AreaUsage.tsx:93](../../apps/web/src/pages/areas/AreaUsage.tsx#L93) |
+| `AreaUsage.4b8b48f5` | 写死 | 有 {length} 处三层区域重叠 | 文字 | [AreaUsage.tsx:99](../../apps/web/src/pages/areas/AreaUsage.tsx#L99) |
+| `AreaUsage.5d29ffb9` | 写死 | 同一个包车商品里，同一层的区域、基础价区域和上下车加价区域都不能重叠（一个点只能有一个答案）。只是提醒，可以保存；上架检查也会列出来。可以用「从本区域减去另一个区域」切掉重叠的部分。 | 文字 | [AreaUsage.tsx:100](../../apps/web/src/pages/areas/AreaUsage.tsx#L100) |
+| `PasteDialog.75c247fa` | 写死 | 营运区 | 名称 | [PasteDialog.tsx:18](../../apps/web/src/pages/areas/PasteDialog.tsx#L18) |
+| `PasteDialog.0a570b09` | 写死 | 禁行区 | 名称 | [PasteDialog.tsx:19](../../apps/web/src/pages/areas/PasteDialog.tsx#L19) |
+| `PasteDialog.e9c1dfd0` | 写死 | 第 {…} 个多边形有 {…} 个点，一个多边形最多 {…} 个点。请先把它简化，再粘贴。 | 文字 | [PasteDialog.tsx:46](../../apps/web/src/pages/areas/PasteDialog.tsx#L46) |
+| `PasteDialog.3cf3d55e` | 写死 | 这里要的是一个多边形，这段内容里有 {…} 个。要一次加多块，请用工具条上的「粘贴坐标」。 | 文字 | [PasteDialog.tsx:49](../../apps/web/src/pages/areas/PasteDialog.tsx#L49) |
+| `PasteDialog.e837c87f` | 写死 | 禁行区不能带洞。请把它拆成几块不带洞的多边形，或改为「加为营运区」（洞会变成禁行区）。 | 文字 | [PasteDialog.tsx:53](../../apps/web/src/pages/areas/PasteDialog.tsx#L53) |
+| `PasteDialog.2b3ad12a` | 写死 | 这段内容里有 {adding} 个多边形，加上已有的 {existing} 块会超过上限（最多 {maxPolygons} 块）。 | 文字 | [PasteDialog.tsx:55](../../apps/web/src/pages/areas/PasteDialog.tsx#L55) |
+| `PasteDialog.c8c54d7e` | 写死 | 识别为 {…}：{length} 个多边形，共 {…} 个点。 | 文字 | [PasteDialog.tsx:73](../../apps/web/src/pages/areas/PasteDialog.tsx#L73) |
+| `PasteDialog.8a8a0580` | 写死 | 这是从这里复制出去的图形：{…} 块营运区、{forbidden} 块禁行区，类型和备注名会原样带回，不看上面选的「加为」。 | 文字 | [PasteDialog.tsx:74](../../apps/web/src/pages/areas/PasteDialog.tsx#L74) |
+| `PasteDialog.996b2f32` | 写死 | 其中 {holes} 个洞会加为禁行区。 | 文字 | [PasteDialog.tsx:75](../../apps/web/src/pages/areas/PasteDialog.tsx#L75) |
+| `PasteDialog.68d3d886` | 写死 | 另有 {ignored} 个不是多边形的要素，已忽略。 | 文字 | [PasteDialog.tsx:76](../../apps/web/src/pages/areas/PasteDialog.tsx#L76) |
+| `PasteDialog.7fcc250d` | 写死 | 粘贴坐标 | 文字 | [PasteDialog.tsx:119](../../apps/web/src/pages/areas/PasteDialog.tsx#L119) |
+| `PasteDialog.82e80c85` | 写死 | 粘贴坐标替换「{name}」 | 文字 | [PasteDialog.tsx:119](../../apps/web/src/pages/areas/PasteDialog.tsx#L119) |
+| `PasteDialog.ba6ec1f2` | 写死 | 取消 | 文字 | [PasteDialog.tsx:125](../../apps/web/src/pages/areas/PasteDialog.tsx#L125) |
+| `PasteDialog.8e7af53b` | 写死 | 添加到地图 | 文字 | [PasteDialog.tsx:128](../../apps/web/src/pages/areas/PasteDialog.tsx#L128) |
+| `PasteDialog.decfdd87` | 写死 | 替换 | 文字 | [PasteDialog.tsx:128](../../apps/web/src/pages/areas/PasteDialog.tsx#L128) |
+| `PasteDialog.226aa156` | 写死 | 加为 | 文字 | [PasteDialog.tsx:135](../../apps/web/src/pages/areas/PasteDialog.tsx#L135) |
+| `PasteDialog.32884866` | 写死 | 内容 | 文字 | [PasteDialog.tsx:144](../../apps/web/src/pages/areas/PasteDialog.tsx#L144) |
+| `PasteDialog.f1478d30` | 写死 | 从文件读取… | 文字 | [PasteDialog.tsx:167](../../apps/web/src/pages/areas/PasteDialog.tsx#L167) |
+| `PasteDialog.1b738e29` | 写死 | 选择坐标文件 | 文字 | [PasteDialog.tsx:174](../../apps/web/src/pages/areas/PasteDialog.tsx#L174) |
+| `PasteDialog.07de0c02` | 写死 | 文件超过 2 MB，读不了。 | 文字 | [PasteDialog.tsx:180](../../apps/web/src/pages/areas/PasteDialog.tsx#L180) |
+| `PasteDialog.782f7dbf` | 写死 | 这个文件读不出文字内容。 | 文字 | [PasteDialog.tsx:186](../../apps/web/src/pages/areas/PasteDialog.tsx#L186) |
+| `PasteDialog.c7b0971a` | 写死 | 支持三种写法：GeoJSON（Polygon、MultiPolygon、Feature、FeatureCollection）；WKT（POLYGON、MULTIPOLYGON）；或每行一对「纬度, 经度」。GeoJSON 和 WKT 按它们的标准是经度在前，照原样粘贴就行。 | 文字 | [PasteDialog.tsx:193](../../apps/web/src/pages/areas/PasteDialog.tsx#L193) |
+| `ShapeList.a24e3490` | 写死 | 请填 -{MOVE\_LIMIT\_M} 到 {MOVE\_LIMIT\_M} 之间的整数（米） | 文字 | [ShapeList.tsx:26](../../apps/web/src/pages/areas/ShapeList.tsx#L26) |
+| `ShapeList.15c7aca1` | 写死 | 多边形 · {length} 个点 | 说明 | [ShapeList.tsx:74](../../apps/web/src/pages/areas/ShapeList.tsx#L74) |
+| `ShapeList.837da4cf` | 写死 | 圆 · 半径 {…} 公里 | 说明 | [ShapeList.tsx:74](../../apps/web/src/pages/areas/ShapeList.tsx#L74) |
+| `ShapeList.671bb736` | 写死 | {…}区 | 名称 | [ShapeList.tsx:126](../../apps/web/src/pages/areas/ShapeList.tsx#L126) |
+| `ShapeList.8a6e4ff4` | 写死 | 添加{kindName} | 文字 | [ShapeList.tsx:133](../../apps/web/src/pages/areas/ShapeList.tsx#L133) |
+| `ShapeList.a439aeaf` | 写死 | 逐点输入坐标 | 文字 | [ShapeList.tsx:135](../../apps/web/src/pages/areas/ShapeList.tsx#L135) |
+| `ShapeList.e1a81a2f` | 写死 | 输入圆心和半径 | 文字 | [ShapeList.tsx:138](../../apps/web/src/pages/areas/ShapeList.tsx#L138) |
+| `ShapeList.eb753b4f` | 写死 | 粘贴坐标（WKT / GeoJSON） | 文字 | [ShapeList.tsx:141](../../apps/web/src/pages/areas/ShapeList.tsx#L141) |
+| `ShapeList.dfcd2e26` | 写死 | 还没有营运区。在地图上画一块，或点「添加营运区」。 | 文字 | [ShapeList.tsx:147](../../apps/web/src/pages/areas/ShapeList.tsx#L147) |
+| `ShapeList.f03b9e40` | 写死 | 没有禁行区。需要排除某块地方时再加。 | 文字 | [ShapeList.tsx:147](../../apps/web/src/pages/areas/ShapeList.tsx#L147) |
+| `ShapeList.94112077` | 写死 | 有 {length} 处需要修改 | 文字 | [ShapeList.tsx:173](../../apps/web/src/pages/areas/ShapeList.tsx#L173) |
+| `ShapeList.55e4ab8c` | 写死 | 有提醒 | 文字 | [ShapeList.tsx:174](../../apps/web/src/pages/areas/ShapeList.tsx#L174) |
+| `ShapeList.31e31c10` | 写死 | {name} 的更多操作 | 文字 | [ShapeList.tsx:175](../../apps/web/src/pages/areas/ShapeList.tsx#L175) |
+| `ShapeList.a7a4786c` | 写死 | 改备注名 | 文字 | [ShapeList.tsx:178](../../apps/web/src/pages/areas/ShapeList.tsx#L178)、315 行 |
+| `ShapeList.79d96d0f` | 写死 | 复制坐标（GeoJSON） | 文字 | [ShapeList.tsx:182](../../apps/web/src/pages/areas/ShapeList.tsx#L182) |
+| `ShapeList.622df61d` | 写死 | 粘贴坐标替换 | 文字 | [ShapeList.tsx:187](../../apps/web/src/pages/areas/ShapeList.tsx#L187) |
+| `ShapeList.3bc631c6` | 写死 | 转成多边形 | 文字 | [ShapeList.tsx:191](../../apps/web/src/pages/areas/ShapeList.tsx#L191) |
+| `ShapeList.336dc6ff` | 写死 | 改成禁行区 | 文字 | [ShapeList.tsx:195](../../apps/web/src/pages/areas/ShapeList.tsx#L195) |
+| `ShapeList.451b522d` | 写死 | 改成营运区 | 文字 | [ShapeList.tsx:195](../../apps/web/src/pages/areas/ShapeList.tsx#L195) |
+| `ShapeList.b049a689` | 写死 | 整体移动… | 文字 | [ShapeList.tsx:198](../../apps/web/src/pages/areas/ShapeList.tsx#L198) |
+| `ShapeList.92de11cb` | 写死 | 恢复 | 文字 | [ShapeList.tsx:206](../../apps/web/src/pages/areas/ShapeList.tsx#L206) |
+| `ShapeList.98ad790e` | 写死 | 已删除{name} | 文字 | [ShapeList.tsx:206](../../apps/web/src/pages/areas/ShapeList.tsx#L206) |
+| `ShapeList.bac7b1a3` | 写死 | 删除这一块 | 文字 | [ShapeList.tsx:209](../../apps/web/src/pages/areas/ShapeList.tsx#L209) |
+| `ShapeList.4624019c` | 写死 | 圆心纬度 | 文字 | [ShapeList.tsx:220](../../apps/web/src/pages/areas/ShapeList.tsx#L220) |
+| `ShapeList.64c00a2d` | 写死 | {name} 圆心纬度 | 文字 | [ShapeList.tsx:221](../../apps/web/src/pages/areas/ShapeList.tsx#L221) |
+| `ShapeList.00f7f435` | 写死 | 圆心经度 | 文字 | [ShapeList.tsx:224](../../apps/web/src/pages/areas/ShapeList.tsx#L224) |
+| `ShapeList.ff409364` | 写死 | {name} 圆心经度 | 文字 | [ShapeList.tsx:225](../../apps/web/src/pages/areas/ShapeList.tsx#L225) |
+| `ShapeList.d0aeadbe` | 写死 | 在「更多」里可以转成多边形：转了以后可以逐点修改，但不能再按圆心和半径来改。 | 文字 | [ShapeList.tsx:228](../../apps/web/src/pages/areas/ShapeList.tsx#L228) |
+| `ShapeList.cd760506` | 写死 | 纬度 | 文字 | [ShapeList.tsx:235](../../apps/web/src/pages/areas/ShapeList.tsx#L235) |
+| `ShapeList.371d3709` | 写死 | 经度 | 文字 | [ShapeList.tsx:236](../../apps/web/src/pages/areas/ShapeList.tsx#L236) |
+| `ShapeList.bb6c94e7` | 写死 | 操作 | 文字 | [ShapeList.tsx:237](../../apps/web/src/pages/areas/ShapeList.tsx#L237) |
+| `ShapeList.cee4121b` | 写死 | {name} 第 {…} 个点的纬度 | 文字 | [ShapeList.tsx:247](../../apps/web/src/pages/areas/ShapeList.tsx#L247) |
+| `ShapeList.8de76372` | 写死 | {name} 第 {…} 个点的经度 | 文字 | [ShapeList.tsx:250](../../apps/web/src/pages/areas/ShapeList.tsx#L250) |
+| `ShapeList.3a179c3e` | 写死 | 在 {name} 第 {…} 个点后面加一个点 | 文字 | [ShapeList.tsx:254](../../apps/web/src/pages/areas/ShapeList.tsx#L254) |
+| `ShapeList.811eac31` | 写死 | 删除 {name} 第 {…} 个点 | 文字 | [ShapeList.tsx:257](../../apps/web/src/pages/areas/ShapeList.tsx#L257) |
+| `ShapeList.886786b2` | 写死 | 至少保留 {minRingVertices} 个点 | 文字 | [ShapeList.tsx:257](../../apps/web/src/pages/areas/ShapeList.tsx#L257) |
+| `ShapeList.17d88ef2` | 写死 | 一个区域最多 {maxPolygons} 块图形 | 文字 | [ShapeList.tsx:289](../../apps/web/src/pages/areas/ShapeList.tsx#L289) |
+| `ShapeList.ae8157b1` | 写死 | 整体移动「{name}」 | 文字 | [ShapeList.tsx:295](../../apps/web/src/pages/areas/ShapeList.tsx#L295) |
+| `ShapeList.f4b56e0c` | 写死 | 取消 | 文字 | [ShapeList.tsx:300](../../apps/web/src/pages/areas/ShapeList.tsx#L300)、320 行 |
+| `ShapeList.9d22de46` | 写死 | 移动 | 文字 | [ShapeList.tsx:303](../../apps/web/src/pages/areas/ShapeList.tsx#L303) |
+| `ShapeList.53fe9ddf` | 写死 | 向北移动（米） | 文字 | [ShapeList.tsx:309](../../apps/web/src/pages/areas/ShapeList.tsx#L309) |
+| `ShapeList.976d678b` | 写死 | 往南移填负数，例如 -200。不动就留空。 | 文字 | [ShapeList.tsx:309](../../apps/web/src/pages/areas/ShapeList.tsx#L309) |
+| `ShapeList.1ab970ff` | 写死 | 往西移填负数。 | 文字 | [ShapeList.tsx:310](../../apps/web/src/pages/areas/ShapeList.tsx#L310) |
+| `ShapeList.34062586` | 写死 | 向东移动（米） | 文字 | [ShapeList.tsx:310](../../apps/web/src/pages/areas/ShapeList.tsx#L310) |
+| `ShapeList.994f2a85` | 写死 | 确定 | 文字 | [ShapeList.tsx:330](../../apps/web/src/pages/areas/ShapeList.tsx#L330) |
+| `ShapeList.de0e3289` | 写死 | 备注名（选填） | 文字 | [ShapeList.tsx:336](../../apps/web/src/pages/areas/ShapeList.tsx#L336) |
+| `ShapeList.b1b2dd37` | 写死 | 例如「皇居周边」。会接在自动编号后面显示。 | 文字 | [ShapeList.tsx:340](../../apps/web/src/pages/areas/ShapeList.tsx#L340) |
+| `ShapeList.389bfa56` | 写死 | 备注名最多 {maxLabelLength} 个字 | 文字 | [ShapeList.tsx:341](../../apps/web/src/pages/areas/ShapeList.tsx#L341) |
+| `ShapeList.ae925b4a` | 写死 | 半径（公里） | 文字 | [ShapeList.tsx:360](../../apps/web/src/pages/areas/ShapeList.tsx#L360) |
+| `ShapeList.37772706` | 写死 | {name} 半径（公里） | 文字 | [ShapeList.tsx:366](../../apps/web/src/pages/areas/ShapeList.tsx#L366) |
+| `SubtractDialog.7b3aa0d3` | 写死 | 从本区域减去另一个区域 | 文字 | [SubtractDialog.tsx:43](../../apps/web/src/pages/areas/SubtractDialog.tsx#L43) |
+| `SubtractDialog.53edb1e7` | 写死 | 取消 | 文字 | [SubtractDialog.tsx:48](../../apps/web/src/pages/areas/SubtractDialog.tsx#L48) |
+| `SubtractDialog.733dbd76` | 写死 | 减去 | 文字 | [SubtractDialog.tsx:59](../../apps/web/src/pages/areas/SubtractDialog.tsx#L59) |
+| `SubtractDialog.0f609c4d` | 写死 | 选一个和本区域重叠的区域，把重叠的部分从本区域的营运区里切掉（那个区域的禁行区不算它的范围）。本区域的禁行区、没碰到的图形不变。 | 文字 | [SubtractDialog.tsx:64](../../apps/web/src/pages/areas/SubtractDialog.tsx#L64) |
+| `SubtractDialog.01aee344` | 写死 | 要减去的区域 | 文字 | [SubtractDialog.tsx:66](../../apps/web/src/pages/areas/SubtractDialog.tsx#L66) |
+| `SubtractDialog.fd78d6e4` | 写死 | 输入区域名称查找 | 文字 | [SubtractDialog.tsx:69](../../apps/web/src/pages/areas/SubtractDialog.tsx#L69) |
+| `SubtractDialog.1a13a8de` | 写死 | 还没有别的区域 | 文字 | [SubtractDialog.tsx:70](../../apps/web/src/pages/areas/SubtractDialog.tsx#L70) |
 
 ## 区域地图（运营后台也用）
 
@@ -388,79 +388,79 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaOverviewPage.32351836` | 写死 | 区域地图 · NOZOMI {name} | 浏览器标题 | [AreaOverviewPage.tsx:72](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L72) |
-| `AreaOverviewPage.08538b58` | 写死 | 已导出 {length} 个区域（{name}） | 提示 | [AreaOverviewPage.tsx:152](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L152) |
-| `AreaOverviewPage.490cc580` | 写死 | 商品 | 名称 | [AreaOverviewPage.tsx:155](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L155)、257 行 |
-| `AreaOverviewPage.bf871b83` | 写死 | 区域 | 名称 | [AreaOverviewPage.tsx:155](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L155)、236 行 |
-| `AreaOverviewPage.e05fea8f` | 写死 | 商品配置 | 名称 | [AreaOverviewPage.tsx:155](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L155) |
-| `AreaOverviewPage.a226d9f8` | 写死 | 区域地图 | 名称 | [AreaOverviewPage.tsx:157](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L157)、158 行 |
-| `AreaOverviewPage.0f75232c` | 写死 | 你没有权限查看这里 | 标题 | [AreaOverviewPage.tsx:163](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L163) |
-| `AreaOverviewPage.1089ba5c` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [AreaOverviewPage.tsx:163](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L163) |
-| `AreaOverviewPage.3abbd056` | 写死 | 导出 GeoJSON | 按钮 | [AreaOverviewPage.tsx:169](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L169) |
-| `AreaOverviewPage.4869a786` | 写死 | 列表 | 按钮 | [AreaOverviewPage.tsx:171](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L171) |
-| `AreaOverviewPage.4a89dceb` | 写死 | 添加区域 | 按钮 | [AreaOverviewPage.tsx:176](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L176)、297 行 |
-| `AreaOverviewPage.43765163` | 写死 | 筛选 | 读屏说明 | [AreaOverviewPage.tsx:189](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L189) |
-| `AreaOverviewPage.8b9c7427` | 写死 | 供应商 | 名称 | [AreaOverviewPage.tsx:193](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L193) |
-| `AreaOverviewPage.3970f42a` | 写死 | 全部 | 名称 | [AreaOverviewPage.tsx:194](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L194)、195、206、207、248 行 |
-| `AreaOverviewPage.ed7903a2` | 写死 | 城市 | 名称 | [AreaOverviewPage.tsx:205](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L205) |
-| `AreaOverviewPage.9aa733e4` | 写死 | （已停用） | 名称 | [AreaOverviewPage.tsx:208](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L208) |
-| `AreaOverviewPage.e8fe59fe` | 写死 | 这里只能查看。区域由供应商在自己的后台维护。 | 提示 | [AreaOverviewPage.tsx:216](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L216) |
-| `AreaOverviewPage.29a086d2` | 写死 | 区域太多，只显示了最近修改的 300 个。{…} | 提示 | [AreaOverviewPage.tsx:217](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L217) |
-| `AreaOverviewPage.4f02d2f1` | 写死 | 请按供应商或城市筛选。 | 提示 | [AreaOverviewPage.tsx:217](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L217) |
-| `AreaOverviewPage.eb39826c` | 写死 | 请到列表里按城市查找。 | 提示 | [AreaOverviewPage.tsx:217](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L217) |
-| `AreaOverviewPage.8da9c094` | 写死 | 加载失败 | 标题 | [AreaOverviewPage.tsx:223](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L223) |
-| `AreaOverviewPage.3a4fbd45` | 写死 | 请检查网络后重试。 | 说明 | [AreaOverviewPage.tsx:224](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L224) |
-| `AreaOverviewPage.309a04d8` | 写死 | 重试 | 按钮 | [AreaOverviewPage.tsx:228](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L228) |
-| `AreaOverviewPage.5d1e1799` | 写死 | 共 {total} 个区域，显示 {length} 个 | 标题 | [AreaOverviewPage.tsx:236](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L236) |
-| `AreaOverviewPage.6ebb005c` | 写死 | 共 {total} 个区域 | 标题 | [AreaOverviewPage.tsx:236](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L236) |
-| `AreaOverviewPage.cbb132da` | 写死 | 按名称搜索 | 表单标签 | [AreaOverviewPage.tsx:241](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L241)、242 行 |
-| `AreaOverviewPage.4cbbd806` | 写死 | 用途 | 名称 | [AreaOverviewPage.tsx:245](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L245) |
-| `AreaOverviewPage.44bb5df7` | 写死 | 运营区域 | 名称 | [AreaOverviewPage.tsx:249](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L249)、303 行 |
-| `AreaOverviewPage.77a584b7` | 写死 | 报价区域 | 名称 | [AreaOverviewPage.tsx:250](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L250)、303 行 |
-| `AreaOverviewPage.a886e79f` | 写死 | 全部区域（不按商品） | 名称 | [AreaOverviewPage.tsx:260](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L260) |
-| `AreaOverviewPage.3b2bf00b` | 写死 | 全部包车商品 | 名称 | [AreaOverviewPage.tsx:261](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L261) |
-| `AreaOverviewPage.bac8800e` | 写死 | （加载中） | 名称 | [AreaOverviewPage.tsx:263](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L263) |
-| `AreaOverviewPage.53a9e3aa` | 写死 | 按层筛选 | 表单标签 | [AreaOverviewPage.tsx:270](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L270) |
-| `AreaOverviewPage.b243cf77` | 写死 | 只看有三层重叠的（{size}） | 正文 | [AreaOverviewPage.tsx:281](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L281) |
-| `AreaOverviewPage.eda59348` | 写死 | 只看有重叠的{…} | 正文 | [AreaOverviewPage.tsx:281](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L281) |
-| `AreaOverviewPage.d6b48b9c` | 写死 | 商品没有加载出来，请刷新页面重试。 | 正文 | [AreaOverviewPage.tsx:284](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L284) |
-| `AreaOverviewPage.d416dba4` | 写死 | 区域加载中 | 名称 | [AreaOverviewPage.tsx:286](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L286) |
-| `AreaOverviewPage.c5f256e4` | 写死 | 还没有区域 | 标题 | [AreaOverviewPage.tsx:290](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L290) |
-| `AreaOverviewPage.6dc9fbea` | 写死 | 符合条件的供应商还没有建区域。 | 说明 | [AreaOverviewPage.tsx:291](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L291) |
-| `AreaOverviewPage.cc04e37a` | 写死 | 区域就是你提供服务的范围。添加一个区域，在地图上画出去的地方（营运区）和不去的地方（禁行区）。 | 说明 | [AreaOverviewPage.tsx:291](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L291) |
-| `AreaOverviewPage.1987aeaf` | 写死 | 换个名称试试，或清空搜索。 | 说明 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.1a4e42d5` | 写死 | 选中的商品在选中的层里没有区域。 | 说明 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.3d2ecfe6` | 写死 | 没有符合条件的区域 | 标题 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.3d5edda3` | 写死 | 没有和别的区域重叠的区域。 | 说明 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.445a6ddb` | 写死 | 还没有{…}。 | 说明 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.af6f3161` | 写死 | 选中的商品在选中的层里没有三层重叠。 | 说明 | [AreaOverviewPage.tsx:303](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L303) |
-| `AreaOverviewPage.120fa241` | 写死 | 区域列表 | 读屏说明 | [AreaOverviewPage.tsx:305](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L305)、407 行 |
-| `AreaOverviewPage.2f4e2ea2` | 写死 | （供应商已不存在） | 正文 | [AreaOverviewPage.tsx:322](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L322) |
-| `AreaOverviewPage.44398995` | 写死 | 报价区域超出运营区域：{…}。 | 正文 | [AreaOverviewPage.tsx:357](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L357) |
-| `AreaOverviewPage.c4fe9226` | 写死 | {…}最近修改 {…} | 正文 | [AreaOverviewPage.tsx:360](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L360) |
-| `AreaOverviewPage.8233c7eb` | 写死 | 编辑 {…} | 读屏说明 | [AreaOverviewPage.tsx:363](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L363) |
-| `AreaOverviewPage.8ad2ef37` | 写死 | 查看 {…} | 读屏说明 | [AreaOverviewPage.tsx:363](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L363) |
-| `AreaOverviewPage.490aa967` | 写死 | 编辑 | 按钮 | [AreaOverviewPage.tsx:364](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L364) |
-| `AreaOverviewPage.5d8faea0` | 写死 | 查看 | 按钮 | [AreaOverviewPage.tsx:364](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L364) |
-| `AreaOverviewPage.93142d7c` | 写死 | 导出这个区域 | 按钮 | [AreaOverviewPage.tsx:368](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L368)、380 行 |
-| `AreaOverviewPage.0655843e` | 写死 | 更多 | 文字 | [AreaOverviewPage.tsx:370](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L370) |
-| `AreaOverviewPage.7784cf5b` | 写死 | {…} 的更多操作 | 名称 | [AreaOverviewPage.tsx:370](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L370) |
-| `AreaOverviewPage.2f7da99d` | 写死 | 正在加载地图… | 正文 | [AreaOverviewPage.tsx:394](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L394) |
-| `AreaOverviewPage.782fab25` | 写死 | 地图没有加载出来。 | 正文 | [AreaOverviewPage.tsx:396](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L396) |
-| `AreaOverviewPage.a13f42bb` | 写死 | {…}区域的名称、形状和重叠照常列在左边。 | 正文 | [AreaOverviewPage.tsx:396](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L396) |
-| `AreaOverviewPage.dc0feaad` | 写死 | 这个环境没有配置地图底图。 | 正文 | [AreaOverviewPage.tsx:396](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L396) |
-| `AreaOverviewPage.ef62a74e` | 写死 | 重叠只在报价区域之间算，只是提醒，不影响保存：同一个位置落在几个报价区域里时，报价取最低。区域的禁行区压在别的区域上不算重叠，但同时选了这两个区域的商品在禁行区里不报价；运营区域之间、运营区域和报价区域之间也不算。报价区域超出运营区域的部分不会报价。详见 | 正文 | [AreaOverviewPage.tsx:407](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L407) |
-| `AreaOverviewPage.3889f87a` | 写死 | 在地图上定位 | 读屏说明 | [AreaOverviewPage.tsx:452](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L452) |
-| `AreaOverviewPage.32a88d8d` | 写死 | 搜索机场、车站、地标，或输入坐标 | 表单标签 | [AreaOverviewPage.tsx:454](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L454) |
-| `AreaOverviewPage.492a9314` | 写死 | 搜索机场、车站、地标，或输入坐标（纬度, 经度） | 输入框占位 | [AreaOverviewPage.tsx:456](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L456) |
-| `AreaOverviewPage.d126d4e5` | 写死 | 查找中… | 文字 | [AreaOverviewPage.tsx:457](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L457) |
-| `AreaOverviewPage.8dac0651` | 写死 | 定位 | 按钮 | [AreaOverviewPage.tsx:460](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L460) |
-| `AreaOverviewPage.3371d969` | 写死 | 没有查到。请检查网络后重试。 | 正文 | [AreaOverviewPage.tsx:462](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L462) |
-| `AreaOverviewPage.ccab7b66` | 写死 | 没有匹配的地点。可以输入坐标（纬度, 经度）来定位。暂时不能按地址搜索。 | 正文 | [AreaOverviewPage.tsx:463](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L463) |
-| `AreaOverviewPage.e32d2fac` | 写死 | 匹配的地点 | 读屏说明 | [AreaOverviewPage.tsx:465](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L465) |
-| `AreaOverviewPage.9637b55a` | 写死 | 导入 | 读屏说明 | [AreaOverviewPage.tsx:501](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L501) |
-| `AreaOverviewPage.5eccd295` | 写死 | 拖放 .geojson 文件到这里，或点击导入 | 正文 | [AreaOverviewPage.tsx:518](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L518) |
-| `AreaOverviewPage.be31fdd7` | 写死 | 导入为一个新区域：在新增区域页核对图形、选城市、起名字后保存。文件只在浏览器里读，不上传。 | 正文 | [AreaOverviewPage.tsx:519](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L519) |
+| `AreaOverviewPage.32351836` | 写死 | 区域地图 · NOZOMI {name} | 文字 | [AreaOverviewPage.tsx:75](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L75) |
+| `AreaOverviewPage.08538b58` | 写死 | 已导出 {length} 个区域（{name}） | 文字 | [AreaOverviewPage.tsx:155](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L155) |
+| `AreaOverviewPage.490cc580` | 写死 | 商品 | 文字 | [AreaOverviewPage.tsx:158](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L158)、260 行 |
+| `AreaOverviewPage.bf871b83` | 写死 | 区域 | 文字 | [AreaOverviewPage.tsx:158](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L158)、239 行 |
+| `AreaOverviewPage.e05fea8f` | 写死 | 商品配置 | 文字 | [AreaOverviewPage.tsx:158](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L158) |
+| `AreaOverviewPage.a226d9f8` | 写死 | 区域地图 | 文字 | [AreaOverviewPage.tsx:160](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L160)、161 行 |
+| `AreaOverviewPage.0f75232c` | 写死 | 你没有权限查看这里 | 文字 | [AreaOverviewPage.tsx:166](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L166) |
+| `AreaOverviewPage.1089ba5c` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [AreaOverviewPage.tsx:166](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L166) |
+| `AreaOverviewPage.3abbd056` | 写死 | 导出 GeoJSON | 文字 | [AreaOverviewPage.tsx:172](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L172) |
+| `AreaOverviewPage.4869a786` | 写死 | 列表 | 文字 | [AreaOverviewPage.tsx:174](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L174) |
+| `AreaOverviewPage.4a89dceb` | 写死 | 添加区域 | 文字 | [AreaOverviewPage.tsx:178](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L178)、299 行 |
+| `AreaOverviewPage.43765163` | 写死 | 筛选 | 文字 | [AreaOverviewPage.tsx:192](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L192) |
+| `AreaOverviewPage.8b9c7427` | 写死 | 供应商 | 文字 | [AreaOverviewPage.tsx:196](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L196) |
+| `AreaOverviewPage.3970f42a` | 写死 | 全部 | 文字 | [AreaOverviewPage.tsx:197](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L197)、198、209、210、251 行 |
+| `AreaOverviewPage.ed7903a2` | 写死 | 城市 | 文字 | [AreaOverviewPage.tsx:208](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L208) |
+| `AreaOverviewPage.9aa733e4` | 写死 | （已停用） | 文字 | [AreaOverviewPage.tsx:211](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L211) |
+| `AreaOverviewPage.e8fe59fe` | 写死 | 这里只能查看。区域由供应商在自己的后台维护。 | 文字 | [AreaOverviewPage.tsx:219](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L219) |
+| `AreaOverviewPage.4f02d2f1` | 写死 | 请按供应商或城市筛选。 | 提示 | [AreaOverviewPage.tsx:220](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L220) |
+| `AreaOverviewPage.6736cdff` | 写死 | 区域太多，只显示了最近修改的 300 个。 | 文字 | [AreaOverviewPage.tsx:220](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L220) |
+| `AreaOverviewPage.eb39826c` | 写死 | 请到列表里按城市查找。 | 文字 | [AreaOverviewPage.tsx:220](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L220) |
+| `AreaOverviewPage.8da9c094` | 写死 | 加载失败 | 文字 | [AreaOverviewPage.tsx:226](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L226) |
+| `AreaOverviewPage.3a4fbd45` | 写死 | 请检查网络后重试。 | 文字 | [AreaOverviewPage.tsx:227](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L227) |
+| `AreaOverviewPage.309a04d8` | 写死 | 重试 | 文字 | [AreaOverviewPage.tsx:230](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L230) |
+| `AreaOverviewPage.5d1e1799` | 写死 | 共 {total} 个区域，显示 {length} 个 | 文字 | [AreaOverviewPage.tsx:239](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L239) |
+| `AreaOverviewPage.6ebb005c` | 写死 | 共 {total} 个区域 | 文字 | [AreaOverviewPage.tsx:239](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L239) |
+| `AreaOverviewPage.cbb132da` | 写死 | 按名称搜索 | 文字 | [AreaOverviewPage.tsx:243](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L243)、245 行 |
+| `AreaOverviewPage.4cbbd806` | 写死 | 用途 | 文字 | [AreaOverviewPage.tsx:248](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L248) |
+| `AreaOverviewPage.44bb5df7` | 写死 | 运营区域 | 文字 | [AreaOverviewPage.tsx:252](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L252)、306 行 |
+| `AreaOverviewPage.77a584b7` | 写死 | 报价区域 | 文字 | [AreaOverviewPage.tsx:253](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L253)、306 行 |
+| `AreaOverviewPage.a886e79f` | 写死 | 全部区域（不按商品） | 文字 | [AreaOverviewPage.tsx:263](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L263) |
+| `AreaOverviewPage.3b2bf00b` | 写死 | 全部包车商品 | 文字 | [AreaOverviewPage.tsx:264](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L264) |
+| `AreaOverviewPage.bac8800e` | 写死 | （加载中） | 文字 | [AreaOverviewPage.tsx:266](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L266) |
+| `AreaOverviewPage.53a9e3aa` | 写死 | 按层筛选 | 文字 | [AreaOverviewPage.tsx:273](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L273) |
+| `AreaOverviewPage.b243cf77` | 写死 | 只看有三层重叠的（{size}） | 文字 | [AreaOverviewPage.tsx:284](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L284) |
+| `AreaOverviewPage.eda59348` | 写死 | 只看有重叠的{…} | 文字 | [AreaOverviewPage.tsx:284](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L284) |
+| `AreaOverviewPage.d6b48b9c` | 写死 | 商品没有加载出来，请刷新页面重试。 | 文字 | [AreaOverviewPage.tsx:287](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L287) |
+| `AreaOverviewPage.d416dba4` | 写死 | 区域加载中 | 文字 | [AreaOverviewPage.tsx:289](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L289) |
+| `AreaOverviewPage.c5f256e4` | 写死 | 还没有区域 | 文字 | [AreaOverviewPage.tsx:293](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L293) |
+| `AreaOverviewPage.6dc9fbea` | 写死 | 符合条件的供应商还没有建区域。 | 说明 | [AreaOverviewPage.tsx:294](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L294) |
+| `AreaOverviewPage.cc04e37a` | 写死 | 区域就是你提供服务的范围。添加一个区域，在地图上画出去的地方（营运区）和不去的地方（禁行区）。 | 文字 | [AreaOverviewPage.tsx:294](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L294) |
+| `AreaOverviewPage.1987aeaf` | 写死 | 换个名称试试，或清空搜索。 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.1a4e42d5` | 写死 | 选中的商品在选中的层里没有区域。 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.3d2ecfe6` | 写死 | 没有符合条件的区域 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.3d5edda3` | 写死 | 没有和别的区域重叠的区域。 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.445a6ddb` | 写死 | 还没有{…}。 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.af6f3161` | 写死 | 选中的商品在选中的层里没有三层重叠。 | 文字 | [AreaOverviewPage.tsx:306](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L306) |
+| `AreaOverviewPage.120fa241` | 写死 | 区域列表 | 文字 | [AreaOverviewPage.tsx:308](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L308)、410 行 |
+| `AreaOverviewPage.2f4e2ea2` | 写死 | （供应商已不存在） | 正文 | [AreaOverviewPage.tsx:325](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L325) |
+| `AreaOverviewPage.44398995` | 写死 | 报价区域超出运营区域：{…}。 | 文字 | [AreaOverviewPage.tsx:360](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L360) |
+| `AreaOverviewPage.c4fe9226` | 写死 | {…}最近修改 {…} | 文字 | [AreaOverviewPage.tsx:363](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L363) |
+| `AreaOverviewPage.8233c7eb` | 写死 | 编辑 {…} | 文字 | [AreaOverviewPage.tsx:366](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L366) |
+| `AreaOverviewPage.8ad2ef37` | 写死 | 查看 {…} | 文字 | [AreaOverviewPage.tsx:366](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L366) |
+| `AreaOverviewPage.490aa967` | 写死 | 编辑 | 文字 | [AreaOverviewPage.tsx:367](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L367) |
+| `AreaOverviewPage.5d8faea0` | 写死 | 查看 | 文字 | [AreaOverviewPage.tsx:367](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L367) |
+| `AreaOverviewPage.93142d7c` | 写死 | 导出这个区域 | 文字 | [AreaOverviewPage.tsx:370](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L370)、382 行 |
+| `AreaOverviewPage.0655843e` | 写死 | 更多 | 文字 | [AreaOverviewPage.tsx:373](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L373) |
+| `AreaOverviewPage.7784cf5b` | 写死 | {…} 的更多操作 | 文字 | [AreaOverviewPage.tsx:373](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L373) |
+| `AreaOverviewPage.2f7da99d` | 写死 | 正在加载地图… | 文字 | [AreaOverviewPage.tsx:396](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L396) |
+| `AreaOverviewPage.782fab25` | 写死 | 地图没有加载出来。 | 文字 | [AreaOverviewPage.tsx:399](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L399) |
+| `AreaOverviewPage.85be5025` | 写死 | 区域的名称、形状和重叠照常列在左边。 | 文字 | [AreaOverviewPage.tsx:399](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L399) |
+| `AreaOverviewPage.dc0feaad` | 写死 | 这个环境没有配置地图底图。 | 文字 | [AreaOverviewPage.tsx:399](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L399) |
+| `AreaOverviewPage.b2f1fe39` | 写死 | 重叠只在报价区域之间算，只是提醒，不影响保存：同一个位置落在几个报价区域里时，报价取最低。区域的禁行区压在别的区域上不算重叠，但同时选了这两个区域的商品在禁行区里不报价；运营区域之间、运营区域和报价区域之间也不算。报价区域超出运营区域的部分不会报价。详见  | 文字 | [AreaOverviewPage.tsx:410](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L410) |
+| `AreaOverviewPage.3889f87a` | 写死 | 在地图上定位 | 文字 | [AreaOverviewPage.tsx:457](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L457) |
+| `AreaOverviewPage.32a88d8d` | 写死 | 搜索机场、车站、地标，或输入坐标 | 文字 | [AreaOverviewPage.tsx:459](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L459) |
+| `AreaOverviewPage.492a9314` | 写死 | 搜索机场、车站、地标，或输入坐标（纬度, 经度） | 文字 | [AreaOverviewPage.tsx:461](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L461) |
+| `AreaOverviewPage.d126d4e5` | 写死 | 查找中… | 文字 | [AreaOverviewPage.tsx:462](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L462) |
+| `AreaOverviewPage.8dac0651` | 写死 | 定位 | 文字 | [AreaOverviewPage.tsx:464](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L464) |
+| `AreaOverviewPage.3371d969` | 写死 | 没有查到。请检查网络后重试。 | 文字 | [AreaOverviewPage.tsx:467](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L467) |
+| `AreaOverviewPage.ccab7b66` | 写死 | 没有匹配的地点。可以输入坐标（纬度, 经度）来定位。暂时不能按地址搜索。 | 文字 | [AreaOverviewPage.tsx:468](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L468) |
+| `AreaOverviewPage.e32d2fac` | 写死 | 匹配的地点 | 文字 | [AreaOverviewPage.tsx:470](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L470) |
+| `AreaOverviewPage.9637b55a` | 写死 | 导入 | 文字 | [AreaOverviewPage.tsx:508](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L508) |
+| `AreaOverviewPage.5eccd295` | 写死 | 拖放 .geojson 文件到这里，或点击导入 | 文字 | [AreaOverviewPage.tsx:525](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L525) |
+| `AreaOverviewPage.be31fdd7` | 写死 | 导入为一个新区域：在新增区域页核对图形、选城市、起名字后保存。文件只在浏览器里读，不上传。 | 文字 | [AreaOverviewPage.tsx:526](../../apps/web/src/pages/areas/AreaOverviewPage.tsx#L526) |
 
 ## 商品列表
 
@@ -468,49 +468,49 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ProductListPage.b279a17f` | 写死 | （已停用） | 名称 | [ProductListPage.tsx:41](../../apps/web/src/pages/products/ProductListPage.tsx#L41) |
-| `ProductListPage.ebb3617d` | 写死 | 品类 | 名称 | [ProductListPage.tsx:46](../../apps/web/src/pages/products/ProductListPage.tsx#L46)、197 行 |
-| `ProductListPage.68a8b54d` | 写死 | 全部 | 名称 | [ProductListPage.tsx:48](../../apps/web/src/pages/products/ProductListPage.tsx#L48)、51、56、64 行 |
-| `ProductListPage.60b13a06` | 写死 | 城市 | 名称 | [ProductListPage.tsx:51](../../apps/web/src/pages/products/ProductListPage.tsx#L51)、200 行 |
-| `ProductListPage.f8888993` | 写死 | 状态 | 名称 | [ProductListPage.tsx:54](../../apps/web/src/pages/products/ProductListPage.tsx#L54)、240 行 |
-| `ProductListPage.095088bc` | 写死 | 子品牌 | 名称 | [ProductListPage.tsx:62](../../apps/web/src/pages/products/ProductListPage.tsx#L62)、224 行 |
-| `ProductListPage.39382849` | 写死 | 还差 {failed\_required} 项 | 文字 | [ProductListPage.tsx:74](../../apps/web/src/pages/products/ProductListPage.tsx#L74) |
-| `ProductListPage.e82c6c25` | 写死 | 等待开放 {unavailable\_required} 步 | 文字 | [ProductListPage.tsx:75](../../apps/web/src/pages/products/ProductListPage.tsx#L75) |
-| `ProductListPage.1eb759ae` | 写死 | 可以上架 | 文字 | [ProductListPage.tsx:76](../../apps/web/src/pages/products/ProductListPage.tsx#L76) |
-| `ProductListPage.edc29570` | 写死 | 已满足 | 文字 | [ProductListPage.tsx:76](../../apps/web/src/pages/products/ProductListPage.tsx#L76) |
-| `ProductListPage.b67a4154` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductListPage.tsx:81](../../apps/web/src/pages/products/ProductListPage.tsx#L81) |
-| `ProductListPage.e09e8248` | 写死 | 商品配置 | 名称 | [ProductListPage.tsx:165](../../apps/web/src/pages/products/ProductListPage.tsx#L165) |
-| `ProductListPage.ec39522b` | 写死 | 商品 | 名称 | [ProductListPage.tsx:165](../../apps/web/src/pages/products/ProductListPage.tsx#L165)、166、183 行 |
-| `ProductListPage.07a30520` | 写死 | 你没有权限查看这里 | 标题 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
-| `ProductListPage.1be97e81` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
-| `ProductListPage.cd60ff97` | 写死 | 新建商品 | 按钮 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
-| `ProductListPage.0f4318c0` | 写死 | 城市已停用 | 名称 | [ProductListPage.tsx:204](../../apps/web/src/pages/products/ProductListPage.tsx#L204) |
-| `ProductListPage.05491c45` | 写死 | 接送点 | 文字 | [ProductListPage.tsx:210](../../apps/web/src/pages/products/ProductListPage.tsx#L210) |
-| `ProductListPage.5c7e402f` | 写死 | 已停用 | 名称 | [ProductListPage.tsx:216](../../apps/web/src/pages/products/ProductListPage.tsx#L216) |
-| `ProductListPage.3812923e` | 写死 | 区域 | 文字 | [ProductListPage.tsx:225](../../apps/web/src/pages/products/ProductListPage.tsx#L225) |
-| `ProductListPage.a72cd5ad` | 写死 | 车型组 | 文字 | [ProductListPage.tsx:226](../../apps/web/src/pages/products/ProductListPage.tsx#L226) |
-| `ProductListPage.0fd93768` | 写死 | 上架准备 | 文字 | [ProductListPage.tsx:229](../../apps/web/src/pages/products/ProductListPage.tsx#L229) |
-| `ProductListPage.c0dc8d82` | 写死 | {text} 的上架检查：{text} | 读屏说明 | [ProductListPage.tsx:233](../../apps/web/src/pages/products/ProductListPage.tsx#L233) |
-| `ProductListPage.3788f9cb` | 写死 | 最近修改 | 文字 | [ProductListPage.tsx:241](../../apps/web/src/pages/products/ProductListPage.tsx#L241) |
-| `ProductListPage.3bf56f84` | 写死 | 操作 | 文字 | [ProductListPage.tsx:246](../../apps/web/src/pages/products/ProductListPage.tsx#L246) |
-| `ProductListPage.36e11392` | 写死 | 编辑 {name} | 读屏说明 | [ProductListPage.tsx:251](../../apps/web/src/pages/products/ProductListPage.tsx#L251) |
-| `ProductListPage.b94ca0f0` | 写死 | 编辑 | 按钮 | [ProductListPage.tsx:253](../../apps/web/src/pages/products/ProductListPage.tsx#L253) |
-| `ProductListPage.1f8092ec` | 写死 | {name} 的更多操作 | 名称 | [ProductListPage.tsx:254](../../apps/web/src/pages/products/ProductListPage.tsx#L254) |
-| `ProductListPage.eb60e3e6` | 写死 | 更多 | 文字 | [ProductListPage.tsx:254](../../apps/web/src/pages/products/ProductListPage.tsx#L254) |
-| `ProductListPage.4dd2b596` | 写死 | 没有符合条件的商品 | 标题 | [ProductListPage.tsx:267](../../apps/web/src/pages/products/ProductListPage.tsx#L267) |
-| `ProductListPage.519d92e2` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [ProductListPage.tsx:268](../../apps/web/src/pages/products/ProductListPage.tsx#L268) |
-| `ProductListPage.8f9b62eb` | 写死 | 清空筛选 | 按钮 | [ProductListPage.tsx:272](../../apps/web/src/pages/products/ProductListPage.tsx#L272) |
-| `ProductListPage.b9009131` | 写死 | 先建区域，再建商品 | 标题 | [ProductListPage.tsx:278](../../apps/web/src/pages/products/ProductListPage.tsx#L278) |
-| `ProductListPage.8c2baa5d` | 写死 | 商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…} | 说明 | [ProductListPage.tsx:279](../../apps/web/src/pages/products/ProductListPage.tsx#L279) |
-| `ProductListPage.9d5585fa` | 写死 | 请联系你们的管理员。 | 说明 | [ProductListPage.tsx:279](../../apps/web/src/pages/products/ProductListPage.tsx#L279) |
-| `ProductListPage.ff94c193` | 写死 | 新增区域 | 按钮 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
-| `ProductListPage.6435f40f` | 写死 | 还没有商品 | 标题 | [ProductListPage.tsx:291](../../apps/web/src/pages/products/ProductListPage.tsx#L291) |
-| `ProductListPage.b314fbc9` | 写死 | 商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。 | 说明 | [ProductListPage.tsx:291](../../apps/web/src/pages/products/ProductListPage.tsx#L291) |
-| `ProductListPage.2f2255ac` | 写死 | 已删除的区域 | 名称 | [ProductListPage.tsx:293](../../apps/web/src/pages/products/ProductListPage.tsx#L293) |
-| `ProductListPage.edb9afad` | 写死 | 按标题或商品编号搜索 | 名称 | [ProductListPage.tsx:298](../../apps/web/src/pages/products/ProductListPage.tsx#L298) |
-| `ProductListPage.ab18b6de` | 写死 | 区域：{areaLabel} | 标题 | [ProductListPage.tsx:303](../../apps/web/src/pages/products/ProductListPage.tsx#L303)、304 行 |
-| `ProductListPage.2a9fa6ee` | 写死 | 去掉条件「区域：{areaLabel}」 | 读屏说明 | [ProductListPage.tsx:305](../../apps/web/src/pages/products/ProductListPage.tsx#L305) |
-| `ProductListPage.c73c9318` | 写死 | 商品列表 | 名称 | [ProductListPage.tsx:311](../../apps/web/src/pages/products/ProductListPage.tsx#L311) |
+| `ProductListPage.b279a17f` | 写死 | （已停用） | 文字 | [ProductListPage.tsx:45](../../apps/web/src/pages/products/ProductListPage.tsx#L45) |
+| `ProductListPage.ebb3617d` | 写死 | 品类 | 文字 | [ProductListPage.tsx:50](../../apps/web/src/pages/products/ProductListPage.tsx#L50)、203 行 |
+| `ProductListPage.68a8b54d` | 写死 | 全部 | 文字 | [ProductListPage.tsx:52](../../apps/web/src/pages/products/ProductListPage.tsx#L52)、55、60、68 行 |
+| `ProductListPage.60b13a06` | 写死 | 城市 | 文字 | [ProductListPage.tsx:55](../../apps/web/src/pages/products/ProductListPage.tsx#L55)、206 行 |
+| `ProductListPage.f8888993` | 写死 | 状态 | 文字 | [ProductListPage.tsx:58](../../apps/web/src/pages/products/ProductListPage.tsx#L58)、246 行 |
+| `ProductListPage.095088bc` | 写死 | 子品牌 | 文字 | [ProductListPage.tsx:66](../../apps/web/src/pages/products/ProductListPage.tsx#L66)、230 行 |
+| `ProductListPage.39382849` | 写死 | 还差 {failed\_required} 项 | 文字 | [ProductListPage.tsx:78](../../apps/web/src/pages/products/ProductListPage.tsx#L78) |
+| `ProductListPage.e82c6c25` | 写死 | 等待开放 {unavailable\_required} 步 | 文字 | [ProductListPage.tsx:79](../../apps/web/src/pages/products/ProductListPage.tsx#L79) |
+| `ProductListPage.1eb759ae` | 写死 | 可以上架 | 文字 | [ProductListPage.tsx:80](../../apps/web/src/pages/products/ProductListPage.tsx#L80) |
+| `ProductListPage.edc29570` | 写死 | 已满足 | 文字 | [ProductListPage.tsx:80](../../apps/web/src/pages/products/ProductListPage.tsx#L80) |
+| `ProductListPage.b67a4154` | 写死 | 商品 · NOZOMI {name} | 文字 | [ProductListPage.tsx:87](../../apps/web/src/pages/products/ProductListPage.tsx#L87) |
+| `ProductListPage.e09e8248` | 写死 | 商品配置 | 文字 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171) |
+| `ProductListPage.ec39522b` | 写死 | 商品 | 文字 | [ProductListPage.tsx:171](../../apps/web/src/pages/products/ProductListPage.tsx#L171)、172、189 行 |
+| `ProductListPage.07a30520` | 写死 | 你没有权限查看这里 | 文字 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
+| `ProductListPage.1be97e81` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [ProductListPage.tsx:177](../../apps/web/src/pages/products/ProductListPage.tsx#L177) |
+| `ProductListPage.cd60ff97` | 写死 | 新建商品 | 文字 | [ProductListPage.tsx:182](../../apps/web/src/pages/products/ProductListPage.tsx#L182) |
+| `ProductListPage.0f4318c0` | 写死 | 城市已停用 | 文字 | [ProductListPage.tsx:210](../../apps/web/src/pages/products/ProductListPage.tsx#L210) |
+| `ProductListPage.05491c45` | 写死 | 接送点 | 文字 | [ProductListPage.tsx:216](../../apps/web/src/pages/products/ProductListPage.tsx#L216) |
+| `ProductListPage.5c7e402f` | 写死 | 已停用 | 文字 | [ProductListPage.tsx:222](../../apps/web/src/pages/products/ProductListPage.tsx#L222) |
+| `ProductListPage.3812923e` | 写死 | 区域 | 文字 | [ProductListPage.tsx:231](../../apps/web/src/pages/products/ProductListPage.tsx#L231) |
+| `ProductListPage.a72cd5ad` | 写死 | 车型组 | 文字 | [ProductListPage.tsx:232](../../apps/web/src/pages/products/ProductListPage.tsx#L232) |
+| `ProductListPage.0fd93768` | 写死 | 上架准备 | 文字 | [ProductListPage.tsx:235](../../apps/web/src/pages/products/ProductListPage.tsx#L235) |
+| `ProductListPage.c0dc8d82` | 写死 | {text} 的上架检查：{text} | 文字 | [ProductListPage.tsx:239](../../apps/web/src/pages/products/ProductListPage.tsx#L239) |
+| `ProductListPage.3788f9cb` | 写死 | 最近修改 | 文字 | [ProductListPage.tsx:247](../../apps/web/src/pages/products/ProductListPage.tsx#L247) |
+| `ProductListPage.3bf56f84` | 写死 | 操作 | 文字 | [ProductListPage.tsx:252](../../apps/web/src/pages/products/ProductListPage.tsx#L252) |
+| `ProductListPage.36e11392` | 写死 | 编辑 {name} | 文字 | [ProductListPage.tsx:257](../../apps/web/src/pages/products/ProductListPage.tsx#L257) |
+| `ProductListPage.b94ca0f0` | 写死 | 编辑 | 文字 | [ProductListPage.tsx:258](../../apps/web/src/pages/products/ProductListPage.tsx#L258) |
+| `ProductListPage.1f8092ec` | 写死 | {name} 的更多操作 | 文字 | [ProductListPage.tsx:260](../../apps/web/src/pages/products/ProductListPage.tsx#L260) |
+| `ProductListPage.eb60e3e6` | 写死 | 更多 | 文字 | [ProductListPage.tsx:260](../../apps/web/src/pages/products/ProductListPage.tsx#L260) |
+| `ProductListPage.4dd2b596` | 写死 | 没有符合条件的商品 | 文字 | [ProductListPage.tsx:273](../../apps/web/src/pages/products/ProductListPage.tsx#L273) |
+| `ProductListPage.519d92e2` | 写死 | 换个条件试试，或清空筛选。 | 文字 | [ProductListPage.tsx:274](../../apps/web/src/pages/products/ProductListPage.tsx#L274) |
+| `ProductListPage.8f9b62eb` | 写死 | 清空筛选 | 文字 | [ProductListPage.tsx:277](../../apps/web/src/pages/products/ProductListPage.tsx#L277) |
+| `ProductListPage.b9009131` | 写死 | 先建区域，再建商品 | 文字 | [ProductListPage.tsx:284](../../apps/web/src/pages/products/ProductListPage.tsx#L284) |
+| `ProductListPage.8c2baa5d` | 写死 | 商品要选它在哪些区域里接单。你们还没有区域，请先去画一个。{…} | 文字 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
+| `ProductListPage.9d5585fa` | 写死 | 请联系你们的管理员。 | 文字 | [ProductListPage.tsx:285](../../apps/web/src/pages/products/ProductListPage.tsx#L285) |
+| `ProductListPage.ff94c193` | 写死 | 新增区域 | 文字 | [ProductListPage.tsx:290](../../apps/web/src/pages/products/ProductListPage.tsx#L290) |
+| `ProductListPage.6435f40f` | 写死 | 还没有商品 | 文字 | [ProductListPage.tsx:297](../../apps/web/src/pages/products/ProductListPage.tsx#L297) |
+| `ProductListPage.b314fbc9` | 写死 | 商品就是你在一个城市卖的一类服务，例如「羽田机场接送」「东京包车」。建好商品，再给它设价格。 | 文字 | [ProductListPage.tsx:297](../../apps/web/src/pages/products/ProductListPage.tsx#L297) |
+| `ProductListPage.2f2255ac` | 写死 | 已删除的区域 | 文字 | [ProductListPage.tsx:299](../../apps/web/src/pages/products/ProductListPage.tsx#L299) |
+| `ProductListPage.edb9afad` | 写死 | 按标题或商品编号搜索 | 文字 | [ProductListPage.tsx:304](../../apps/web/src/pages/products/ProductListPage.tsx#L304) |
+| `ProductListPage.ab18b6de` | 写死 | 区域：{areaLabel} | 文字 | [ProductListPage.tsx:309](../../apps/web/src/pages/products/ProductListPage.tsx#L309)、310 行 |
+| `ProductListPage.2a9fa6ee` | 写死 | 去掉条件「区域：{areaLabel}」 | 文字 | [ProductListPage.tsx:311](../../apps/web/src/pages/products/ProductListPage.tsx#L311) |
+| `ProductListPage.c73c9318` | 写死 | 商品列表 | 文字 | [ProductListPage.tsx:317](../../apps/web/src/pages/products/ProductListPage.tsx#L317) |
 
 ## 商品编辑
 
@@ -518,33 +518,33 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `ProductEditorPage.8fc78af2` | 写死 | 商品 | 标题 | [ProductEditorPage.tsx:70](../../apps/web/src/pages/products/ProductEditorPage.tsx#L70)、107 行 |
-| `ProductEditorPage.e70493a1` | 写死 | 新建商品 | 标题 | [ProductEditorPage.tsx:70](../../apps/web/src/pages/products/ProductEditorPage.tsx#L70) |
-| `ProductEditorPage.604cdaf4` | 写死 | 导入库存 | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.6c09ca6c` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.8ee10ef8` | 写死 | 新建商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.ef449867` | 写死 | 导入价格 | 浏览器标题 | [ProductEditorPage.tsx:71](../../apps/web/src/pages/products/ProductEditorPage.tsx#L71) |
-| `ProductEditorPage.38a6f419` | 写死 | 商品配置 | 名称 | [ProductEditorPage.tsx:107](../../apps/web/src/pages/products/ProductEditorPage.tsx#L107) |
-| `ProductEditorPage.ab8eb7dc` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [ProductEditorPage.tsx:115](../../apps/web/src/pages/products/ProductEditorPage.tsx#L115) |
-| `ProductEditorPage.aea86765` | 写死 | 你没有权限查看这里 | 标题 | [ProductEditorPage.tsx:115](../../apps/web/src/pages/products/ProductEditorPage.tsx#L115) |
-| `ProductEditorPage.747f42aa` | 写死 | 找不到这个商品 | 标题 | [ProductEditorPage.tsx:122](../../apps/web/src/pages/products/ProductEditorPage.tsx#L122) |
-| `ProductEditorPage.03e124d7` | 写死 | 它可能已被删除，或链接有误。 | 说明 | [ProductEditorPage.tsx:123](../../apps/web/src/pages/products/ProductEditorPage.tsx#L123) |
-| `ProductEditorPage.085e049b` | 写死 | 回到商品列表 | 按钮 | [ProductEditorPage.tsx:127](../../apps/web/src/pages/products/ProductEditorPage.tsx#L127) |
-| `ProductEditorPage.64c5f3b7` | 写死 | 加载失败 | 标题 | [ProductEditorPage.tsx:149](../../apps/web/src/pages/products/ProductEditorPage.tsx#L149) |
-| `ProductEditorPage.dc60b5c8` | 写死 | 请检查网络后重试。 | 说明 | [ProductEditorPage.tsx:150](../../apps/web/src/pages/products/ProductEditorPage.tsx#L150) |
-| `ProductEditorPage.5e6a9662` | 写死 | 重试 | 按钮 | [ProductEditorPage.tsx:154](../../apps/web/src/pages/products/ProductEditorPage.tsx#L154)、217 行 |
-| `ProductEditorPage.789bd22e` | 写死 | 城市 | 文字 | [ProductEditorPage.tsx:171](../../apps/web/src/pages/products/ProductEditorPage.tsx#L171) |
-| `ProductEditorPage.bbb6fb6f` | 写死 | 接送点 | 文字 | [ProductEditorPage.tsx:172](../../apps/web/src/pages/products/ProductEditorPage.tsx#L172) |
-| `ProductEditorPage.5e25e5cf` | 写死 | 子品牌 | 文字 | [ProductEditorPage.tsx:173](../../apps/web/src/pages/products/ProductEditorPage.tsx#L173) |
-| `ProductEditorPage.df95979a` | 写死 | 复制商品编号 | 名称 | [ProductEditorPage.tsx:184](../../apps/web/src/pages/products/ProductEditorPage.tsx#L184) |
-| `ProductEditorPage.61cdebb7` | 写死 | 最近修改 {…} | 正文 | [ProductEditorPage.tsx:187](../../apps/web/src/pages/products/ProductEditorPage.tsx#L187) |
-| `ProductEditorPage.6696061b` | 写死 | {…} 的更多操作 | 名称 | [ProductEditorPage.tsx:193](../../apps/web/src/pages/products/ProductEditorPage.tsx#L193) |
-| `ProductEditorPage.a0c24004` | 写死 | 更多 | 文字 | [ProductEditorPage.tsx:193](../../apps/web/src/pages/products/ProductEditorPage.tsx#L193) |
-| `ProductEditorPage.f11bd005` | 写死 | 你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。 | 提示 | [ProductEditorPage.tsx:205](../../apps/web/src/pages/products/ProductEditorPage.tsx#L205) |
-| `ProductEditorPage.573bd2bc` | 写死 | 这个商品的{kind}「{name}」已停用。 | 正文 | [ProductEditorPage.tsx:208](../../apps/web/src/pages/products/ProductEditorPage.tsx#L208) |
-| `ProductEditorPage.3a8f5f08` | 写死 | 请联系平台运营确认。 | 正文 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
-| `ProductEditorPage.fa9ffe05` | 写死 | 配置可以照常修改，但商品不能上架、不会参与报价。{…} | 正文 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
-| `ProductEditorPage.caccb3d1` | 写死 | 配置进度没有加载出来，不影响填写和保存。 | 正文 | [ProductEditorPage.tsx:214](../../apps/web/src/pages/products/ProductEditorPage.tsx#L214) |
+| `ProductEditorPage.8fc78af2` | 写死 | 商品 | 文字 | [ProductEditorPage.tsx:74](../../apps/web/src/pages/products/ProductEditorPage.tsx#L74)、111 行 |
+| `ProductEditorPage.e70493a1` | 写死 | 新建商品 | 文字 | [ProductEditorPage.tsx:74](../../apps/web/src/pages/products/ProductEditorPage.tsx#L74) |
+| `ProductEditorPage.604cdaf4` | 写死 | 导入库存 | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.6c09ca6c` | 写死 | 商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.8ee10ef8` | 写死 | 新建商品 · NOZOMI {name} | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.ef449867` | 写死 | 导入价格 | 浏览器标题 | [ProductEditorPage.tsx:75](../../apps/web/src/pages/products/ProductEditorPage.tsx#L75) |
+| `ProductEditorPage.38a6f419` | 写死 | 商品配置 | 文字 | [ProductEditorPage.tsx:111](../../apps/web/src/pages/products/ProductEditorPage.tsx#L111) |
+| `ProductEditorPage.ab8eb7dc` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [ProductEditorPage.tsx:119](../../apps/web/src/pages/products/ProductEditorPage.tsx#L119) |
+| `ProductEditorPage.aea86765` | 写死 | 你没有权限查看这里 | 文字 | [ProductEditorPage.tsx:119](../../apps/web/src/pages/products/ProductEditorPage.tsx#L119) |
+| `ProductEditorPage.747f42aa` | 写死 | 找不到这个商品 | 文字 | [ProductEditorPage.tsx:126](../../apps/web/src/pages/products/ProductEditorPage.tsx#L126) |
+| `ProductEditorPage.03e124d7` | 写死 | 它可能已被删除，或链接有误。 | 文字 | [ProductEditorPage.tsx:127](../../apps/web/src/pages/products/ProductEditorPage.tsx#L127) |
+| `ProductEditorPage.085e049b` | 写死 | 回到商品列表 | 文字 | [ProductEditorPage.tsx:130](../../apps/web/src/pages/products/ProductEditorPage.tsx#L130) |
+| `ProductEditorPage.64c5f3b7` | 写死 | 加载失败 | 文字 | [ProductEditorPage.tsx:153](../../apps/web/src/pages/products/ProductEditorPage.tsx#L153) |
+| `ProductEditorPage.dc60b5c8` | 写死 | 请检查网络后重试。 | 文字 | [ProductEditorPage.tsx:154](../../apps/web/src/pages/products/ProductEditorPage.tsx#L154) |
+| `ProductEditorPage.5e6a9662` | 写死 | 重试 | 文字 | [ProductEditorPage.tsx:157](../../apps/web/src/pages/products/ProductEditorPage.tsx#L157)、220 行 |
+| `ProductEditorPage.789bd22e` | 写死 | 城市 | 文字 | [ProductEditorPage.tsx:175](../../apps/web/src/pages/products/ProductEditorPage.tsx#L175) |
+| `ProductEditorPage.bbb6fb6f` | 写死 | 接送点 | 文字 | [ProductEditorPage.tsx:176](../../apps/web/src/pages/products/ProductEditorPage.tsx#L176) |
+| `ProductEditorPage.5e25e5cf` | 写死 | 子品牌 | 文字 | [ProductEditorPage.tsx:177](../../apps/web/src/pages/products/ProductEditorPage.tsx#L177) |
+| `ProductEditorPage.df95979a` | 写死 | 复制商品编号 | 文字 | [ProductEditorPage.tsx:188](../../apps/web/src/pages/products/ProductEditorPage.tsx#L188) |
+| `ProductEditorPage.61cdebb7` | 写死 | 最近修改 {…} | 文字 | [ProductEditorPage.tsx:191](../../apps/web/src/pages/products/ProductEditorPage.tsx#L191) |
+| `ProductEditorPage.6696061b` | 写死 | {…} 的更多操作 | 文字 | [ProductEditorPage.tsx:197](../../apps/web/src/pages/products/ProductEditorPage.tsx#L197) |
+| `ProductEditorPage.a0c24004` | 写死 | 更多 | 文字 | [ProductEditorPage.tsx:197](../../apps/web/src/pages/products/ProductEditorPage.tsx#L197) |
+| `ProductEditorPage.f11bd005` | 写死 | 你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。 | 文字 | [ProductEditorPage.tsx:209](../../apps/web/src/pages/products/ProductEditorPage.tsx#L209) |
+| `ProductEditorPage.573bd2bc` | 写死 | 这个商品的{kind}「{name}」已停用。 | 文字 | [ProductEditorPage.tsx:212](../../apps/web/src/pages/products/ProductEditorPage.tsx#L212) |
+| `ProductEditorPage.3a8f5f08` | 写死 | 请联系平台运营确认。 | 文字 | [ProductEditorPage.tsx:213](../../apps/web/src/pages/products/ProductEditorPage.tsx#L213) |
+| `ProductEditorPage.fa9ffe05` | 写死 | 配置可以照常修改，但商品不能上架、不会参与报价。{…} | 文字 | [ProductEditorPage.tsx:213](../../apps/web/src/pages/products/ProductEditorPage.tsx#L213) |
+| `ProductEditorPage.caccb3d1` | 写死 | 配置进度没有加载出来，不影响填写和保存。 | 文字 | [ProductEditorPage.tsx:218](../../apps/web/src/pages/products/ProductEditorPage.tsx#L218) |
 
 ## 价格规则总览
 
@@ -969,71 +969,71 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `WebhookPages.46ec86ec` | 写死 | 不是合法的网址 | 提示 | [WebhookPages.tsx:49](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L49) |
-| `WebhookPages.014efbec` | 写死 | 网址太长了（最多 2048 个字符） | 文字 | [WebhookPages.tsx:50](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L50) |
-| `WebhookPages.b0013c07` | 写死 | 只接受 https 开头的地址 | 文字 | [WebhookPages.tsx:51](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L51) |
-| `WebhookPages.33189a25` | 写死 | 网址里不能带账号和密码 | 文字 | [WebhookPages.tsx:52](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L52) |
-| `WebhookPages.cae73ba5` | 写死 | 网址里不能带 \# | 文字 | [WebhookPages.tsx:53](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L53) |
-| `WebhookPages.f000cc29` | 写死 | 不能推送到内网、本机或云服务器的元数据地址，请填公网可以访问的地址 | 文字 | [WebhookPages.tsx:54](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L54) |
-| `WebhookPages.b0560e14` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [WebhookPages.tsx:57](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L57) |
-| `WebhookPages.e592f518` | 写死 | 你没有权限查看这里 | 标题 | [WebhookPages.tsx:57](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L57) |
-| `WebhookPages.f6fbfda9` | 写死 | 签名密钥 | 标题 | [WebhookPages.tsx:69](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L69)、81 行 |
-| `WebhookPages.acc1fb7e` | 写死 | 我已保存 | 按钮 | [WebhookPages.tsx:74](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L74) |
-| `WebhookPages.88ab8b3a` | 写死 | 签名密钥只在这里显示这一次。请马上复制到你们调度系统的设置里；关掉后只能换一把新的。 | 提示 | [WebhookPages.tsx:77](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L77) |
-| `WebhookPages.e5134f5f` | 写死 | 复制签名密钥 | 名称 | [WebhookPages.tsx:84](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L84) |
-| `WebhookPages.2cf1cb05` | 写死 | 验签：HMAC-SHA256(签名密钥, "&lt;X-Timestamp&gt;.&lt;请求体原文&gt;") 的十六进制，和请求头 X-Signature 里 v1= 后面的比较；时间戳相差超过 5 分钟的拒绝；同一个 X-Event-Id 只处理一次。 | 正文 | [WebhookPages.tsx:86](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L86) |
-| `WebhookPages.7ece147b` | 写死 | 排队时间 | 文字 | [WebhookPages.tsx:94](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L94) |
-| `WebhookPages.2c5a1074` | 写死 | 供应商 | 文字 | [WebhookPages.tsx:95](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L95) |
-| `WebhookPages.40be5b3e` | 写死 | 事件 | 文字 | [WebhookPages.tsx:96](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L96) |
-| `WebhookPages.795045bf` | 写死 | 查看 | 链接 | [WebhookPages.tsx:97](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L97) |
-| `WebhookPages.faed7cc0` | 写死 | 订单 | 文字 | [WebhookPages.tsx:97](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L97)、264 行 |
-| `WebhookPages.29de3c7c` | 写死 | 状态 | 文字 | [WebhookPages.tsx:98](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L98)、225、281 行 |
-| `WebhookPages.d8b0282a` | 写死 | 尝试 | 文字 | [WebhookPages.tsx:99](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L99) |
-| `WebhookPages.b800e587` | 写死 | 最近一次 | 文字 | [WebhookPages.tsx:102](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L102) |
-| `WebhookPages.bab1a53a` | 写死 | 下次重试 {…} | 正文 | [WebhookPages.tsx:107](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L107) |
-| `WebhookPages.38167130` | 写死 | 操作 | 文字 | [WebhookPages.tsx:111](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L111) |
-| `WebhookPages.6767a255` | 写死 | 调度对接（Webhook）· NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:117](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L117) |
-| `WebhookPages.2e5d5194` | 写死 | 设置 | 名称 | [WebhookPages.tsx:146](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L146) |
-| `WebhookPages.4791ca93` | 写死 | 调度对接（Webhook） | 名称 | [WebhookPages.tsx:146](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L146)、147 行 |
-| `WebhookPages.aa3a8ef7` | 写死 | 至少订阅一个事件 | 文字 | [WebhookPages.tsx:157](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L157) |
-| `WebhookPages.b8656d5a` | 写死 | 已保存 Webhook 设置 | 提示 | [WebhookPages.tsx:164](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L164) |
-| `WebhookPages.4594ed01` | 写死 | 平台还没有配置数据加密密钥，现在不能设置 Webhook。请联系平台。 | 文字 | [WebhookPages.tsx:169](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L169) |
-| `WebhookPages.f5723d5c` | 写死 | 设置刚被别人改过，请刷新后再改。 | 文字 | [WebhookPages.tsx:170](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L170) |
-| `WebhookPages.9ccba557` | 写死 | 保存 | 文字 | [WebhookPages.tsx:171](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L171)、202 行 |
-| `WebhookPages.6ba465ab` | 写死 | 有自己调度系统的话，在这里填接收地址：新订单、派车、履约状态变化会签名后推送过去。没有调度系统的不用设置，在「订单」里派车即可。 | 正文 | [WebhookPages.tsx:186](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L186) |
-| `WebhookPages.78d84ddc` | 写死 | 平台还没有配置数据加密密钥，暂时不能设置 Webhook。 | 提示 | [WebhookPages.tsx:187](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L187) |
-| `WebhookPages.4ce34adf` | 写死 | 接收地址 | 标题 | [WebhookPages.tsx:189](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L189)、192 行 |
-| `WebhookPages.c40d6b5f` | 写死 | 你们调度系统接收推送的地址：只接受公网可以访问的 https 地址；不跟随重定向；5 秒内要回 2xx。 | 说明 | [WebhookPages.tsx:192](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L192) |
-| `WebhookPages.0aa75018` | 写死 | 订阅的事件 | 标题 | [WebhookPages.tsx:193](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L193) |
-| `WebhookPages.450b5d5d` | 写死 | 暂停推送（暂停期间新事件不排队） | 名称 | [WebhookPages.tsx:194](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L194) |
-| `WebhookPages.bf3b1f26` | 写死 | 暂停 | 标题 | [WebhookPages.tsx:194](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L194) |
-| `WebhookPages.a944587f` | 写死 | 签名密钥末 4 位：{secret\_hint}（{…} 生成） | 正文 | [WebhookPages.tsx:195](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L195) |
-| `WebhookPages.6de8276b` | 写死 | 失败后按 {…} 重试，共 {max\_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。 | 正文 | [WebhookPages.tsx:197](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L197) |
-| `WebhookPages.7fc2c1b4` | 写死 | 保存中… | 文字 | [WebhookPages.tsx:201](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L201) |
-| `WebhookPages.a927e9d2` | 写死 | 保存并生成签名密钥 | 按钮 | [WebhookPages.tsx:202](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L202) |
-| `WebhookPages.a5647d09` | 写死 | 测试事件已送达 | 提示 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.d1a0a1d7` | 写死 | 测试事件没送到：{…} | 提示 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.e2933ff3` | 写死 | 发送 | 文字 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.5ed21ce4` | 写死 | 发送测试事件 | 按钮 | [WebhookPages.tsx:208](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L208) |
-| `WebhookPages.f84fa633` | 写死 | 换密钥 | 文字 | [WebhookPages.tsx:209](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L209) |
-| `WebhookPages.329d3b4e` | 写死 | 换签名密钥 | 按钮 | [WebhookPages.tsx:211](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L211) |
-| `WebhookPages.427ecf4d` | 写死 | 删除 | 文字 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
-| `WebhookPages.be3889f5` | 写死 | 已删除 Webhook 设置 | 提示 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
-| `WebhookPages.2d17bb01` | 写死 | 删除设置 | 按钮 | [WebhookPages.tsx:214](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L214) |
-| `WebhookPages.3a5a0e95` | 写死 | 推送记录 | 标题 | [WebhookPages.tsx:224](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L224)、228、264、284 行 |
-| `WebhookPages.413fdbc4` | 写死 | 全部 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.9e86de26` | 写死 | 等待投递 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.d687483d` | 写死 | 失败（等人工重推） | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.e22638e2` | 写死 | 成功 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.d3fc4b70` | 写死 | 重推 | 文字 | [WebhookPages.tsx:234](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L234)、236、274、285 行 |
-| `WebhookPages.164dd284` | 写死 | 设置好接收地址后，新订单、派车、履约状态变化会推送过去。 | 说明 | [WebhookPages.tsx:245](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L245) |
-| `WebhookPages.8fe82648` | 写死 | 还没有推送记录 | 标题 | [WebhookPages.tsx:245](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L245) |
-| `WebhookPages.cad820df` | 写死 | 推送记录 · NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:255](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L255) |
-| `WebhookPages.b87304c6` | 写死 | 推送给供应商的 Webhook | 标题 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
-| `WebhookPages.74e0ad65` | 写死 | 重试 7 次（约 32 小时）仍然失败的推送是异常，默认只看这些。联系供应商确认接收地址恢复后，可以手动重推（同一个事件编号，对方按它去重）。 | 正文 | [WebhookPages.tsx:279](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L279) |
-| `WebhookPages.68904c40` | 写死 | 供应商设置了 Webhook 后，推送记录会显示在这里。 | 说明 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
-| `WebhookPages.7cb170b8` | 写死 | 没有失败的推送 | 标题 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
-| `WebhookPages.bee63e45` | 写死 | 没有推送记录 | 标题 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
+| `WebhookPages.46ec86ec` | 写死 | 不是合法的网址 | 提示 | [WebhookPages.tsx:60](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L60) |
+| `WebhookPages.014efbec` | 写死 | 网址太长了（最多 2048 个字符） | 文字 | [WebhookPages.tsx:61](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L61) |
+| `WebhookPages.b0013c07` | 写死 | 只接受 https 开头的地址 | 文字 | [WebhookPages.tsx:62](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L62) |
+| `WebhookPages.33189a25` | 写死 | 网址里不能带账号和密码 | 文字 | [WebhookPages.tsx:63](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L63) |
+| `WebhookPages.cae73ba5` | 写死 | 网址里不能带 \# | 文字 | [WebhookPages.tsx:64](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L64) |
+| `WebhookPages.f000cc29` | 写死 | 不能推送到内网、本机或云服务器的元数据地址，请填公网可以访问的地址 | 文字 | [WebhookPages.tsx:65](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L65) |
+| `WebhookPages.b0560e14` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [WebhookPages.tsx:68](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L68) |
+| `WebhookPages.e592f518` | 写死 | 你没有权限查看这里 | 标题 | [WebhookPages.tsx:68](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L68) |
+| `WebhookPages.f6fbfda9` | 写死 | 签名密钥 | 文字 | [WebhookPages.tsx:84](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L84)、95 行 |
+| `WebhookPages.acc1fb7e` | 写死 | 我已保存 | 文字 | [WebhookPages.tsx:88](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L88) |
+| `WebhookPages.88ab8b3a` | 写死 | 签名密钥只在这里显示这一次。请马上复制到你们调度系统的设置里；关掉后只能换一把新的。 | 文字 | [WebhookPages.tsx:92](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L92) |
+| `WebhookPages.e5134f5f` | 写死 | 复制签名密钥 | 文字 | [WebhookPages.tsx:99](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L99) |
+| `WebhookPages.2cf1cb05` | 写死 | 验签：HMAC-SHA256(签名密钥, "&lt;X-Timestamp&gt;.&lt;请求体原文&gt;") 的十六进制，和请求头 X-Signature 里 v1= 后面的比较；时间戳相差超过 5 分钟的拒绝；同一个 X-Event-Id 只处理一次。 | 文字 | [WebhookPages.tsx:101](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L101) |
+| `WebhookPages.7ece147b` | 写死 | 排队时间 | 文字 | [WebhookPages.tsx:111](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L111) |
+| `WebhookPages.2c5a1074` | 写死 | 供应商 | 文字 | [WebhookPages.tsx:112](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L112) |
+| `WebhookPages.40be5b3e` | 写死 | 事件 | 文字 | [WebhookPages.tsx:113](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L113) |
+| `WebhookPages.795045bf` | 写死 | 查看 | 文字 | [WebhookPages.tsx:114](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L114) |
+| `WebhookPages.faed7cc0` | 写死 | 订单 | 文字 | [WebhookPages.tsx:114](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L114)、284 行 |
+| `WebhookPages.29de3c7c` | 写死 | 状态 | 文字 | [WebhookPages.tsx:115](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L115)、244、301 行 |
+| `WebhookPages.d8b0282a` | 写死 | 尝试 | 文字 | [WebhookPages.tsx:116](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L116) |
+| `WebhookPages.b800e587` | 写死 | 最近一次 | 文字 | [WebhookPages.tsx:119](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L119) |
+| `WebhookPages.bab1a53a` | 写死 | 下次重试 {…} | 文字 | [WebhookPages.tsx:124](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L124) |
+| `WebhookPages.38167130` | 写死 | 操作 | 文字 | [WebhookPages.tsx:128](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L128) |
+| `WebhookPages.6767a255` | 写死 | 调度对接（Webhook）· NOZOMI {name} | 文字 | [WebhookPages.tsx:136](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L136) |
+| `WebhookPages.2e5d5194` | 写死 | 设置 | 文字 | [WebhookPages.tsx:165](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L165) |
+| `WebhookPages.4791ca93` | 写死 | 调度对接（Webhook） | 文字 | [WebhookPages.tsx:165](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L165)、166 行 |
+| `WebhookPages.aa3a8ef7` | 写死 | 至少订阅一个事件 | 文字 | [WebhookPages.tsx:176](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L176) |
+| `WebhookPages.b8656d5a` | 写死 | 已保存 Webhook 设置 | 文字 | [WebhookPages.tsx:183](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L183) |
+| `WebhookPages.4594ed01` | 写死 | 平台还没有配置数据加密密钥，现在不能设置 Webhook。请联系平台。 | 文字 | [WebhookPages.tsx:188](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L188) |
+| `WebhookPages.f5723d5c` | 写死 | 设置刚被别人改过，请刷新后再改。 | 文字 | [WebhookPages.tsx:189](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L189) |
+| `WebhookPages.9ccba557` | 写死 | 保存 | 文字 | [WebhookPages.tsx:190](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L190)、221 行 |
+| `WebhookPages.6ba465ab` | 写死 | 有自己调度系统的话，在这里填接收地址：新订单、派车、履约状态变化会签名后推送过去。没有调度系统的不用设置，在「订单」里派车即可。 | 文字 | [WebhookPages.tsx:205](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L205) |
+| `WebhookPages.78d84ddc` | 写死 | 平台还没有配置数据加密密钥，暂时不能设置 Webhook。 | 文字 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
+| `WebhookPages.4ce34adf` | 写死 | 接收地址 | 文字 | [WebhookPages.tsx:208](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L208)、211 行 |
+| `WebhookPages.c40d6b5f` | 写死 | 你们调度系统接收推送的地址：只接受公网可以访问的 https 地址；不跟随重定向；5 秒内要回 2xx。 | 文字 | [WebhookPages.tsx:211](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L211) |
+| `WebhookPages.0aa75018` | 写死 | 订阅的事件 | 文字 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
+| `WebhookPages.450b5d5d` | 写死 | 暂停推送（暂停期间新事件不排队） | 文字 | [WebhookPages.tsx:213](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L213) |
+| `WebhookPages.bf3b1f26` | 写死 | 暂停 | 文字 | [WebhookPages.tsx:213](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L213) |
+| `WebhookPages.a944587f` | 写死 | 签名密钥末 4 位：{secret\_hint}（{…} 生成） | 文字 | [WebhookPages.tsx:214](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L214) |
+| `WebhookPages.6de8276b` | 写死 | 失败后按 {…} 重试，共 {max\_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。 | 文字 | [WebhookPages.tsx:216](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L216) |
+| `WebhookPages.7fc2c1b4` | 写死 | 保存中… | 文字 | [WebhookPages.tsx:220](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L220) |
+| `WebhookPages.a927e9d2` | 写死 | 保存并生成签名密钥 | 文字 | [WebhookPages.tsx:221](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L221) |
+| `WebhookPages.a5647d09` | 写死 | 测试事件已送达 | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.d1a0a1d7` | 写死 | 测试事件没送到：{…} | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.e2933ff3` | 写死 | 发送 | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.5ed21ce4` | 写死 | 发送测试事件 | 文字 | [WebhookPages.tsx:226](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L226) |
+| `WebhookPages.f84fa633` | 写死 | 换密钥 | 文字 | [WebhookPages.tsx:228](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L228) |
+| `WebhookPages.329d3b4e` | 写死 | 换签名密钥 | 文字 | [WebhookPages.tsx:229](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L229) |
+| `WebhookPages.427ecf4d` | 写死 | 删除 | 文字 | [WebhookPages.tsx:231](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L231) |
+| `WebhookPages.be3889f5` | 写死 | 已删除 Webhook 设置 | 文字 | [WebhookPages.tsx:231](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L231) |
+| `WebhookPages.2d17bb01` | 写死 | 删除设置 | 文字 | [WebhookPages.tsx:232](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L232) |
+| `WebhookPages.3a5a0e95` | 写死 | 推送记录 | 文字 | [WebhookPages.tsx:243](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L243)、247、284、304 行 |
+| `WebhookPages.413fdbc4` | 写死 | 全部 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.9e86de26` | 写死 | 等待投递 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.d687483d` | 写死 | 失败（等人工重推） | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.e22638e2` | 写死 | 成功 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.d3fc4b70` | 写死 | 重推 | 文字 | [WebhookPages.tsx:254](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L254)、255、294、305 行 |
+| `WebhookPages.164dd284` | 写死 | 设置好接收地址后，新订单、派车、履约状态变化会推送过去。 | 文字 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
+| `WebhookPages.8fe82648` | 写死 | 还没有推送记录 | 文字 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
+| `WebhookPages.cad820df` | 写死 | 推送记录 · NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:275](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L275) |
+| `WebhookPages.b87304c6` | 写死 | 推送给供应商的 Webhook | 标题 | [WebhookPages.tsx:285](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L285) |
+| `WebhookPages.74e0ad65` | 写死 | 重试 7 次（约 32 小时）仍然失败的推送是异常，默认只看这些。联系供应商确认接收地址恢复后，可以手动重推（同一个事件编号，对方按它去重）。 | 正文 | [WebhookPages.tsx:299](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L299) |
+| `WebhookPages.68904c40` | 写死 | 供应商设置了 Webhook 后，推送记录会显示在这里。 | 说明 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
+| `WebhookPages.7cb170b8` | 写死 | 没有失败的推送 | 标题 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
+| `WebhookPages.bee63e45` | 写死 | 没有推送记录 | 标题 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
 
 ## 通知（运营后台的通知中心、通知模板也在这里）
 
@@ -1120,86 +1120,85 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CompanyPage.11137b14` | 写死 | 所在国家（两位代码） | 名称 | [CompanyPage.tsx:48](../../apps/web/src/pages/company/CompanyPage.tsx#L48) |
-| `CompanyPage.7b355912` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [CompanyPage.tsx:48](../../apps/web/src/pages/company/CompanyPage.tsx#L48) |
-| `CompanyPage.894dd651` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [CompanyPage.tsx:49](../../apps/web/src/pages/company/CompanyPage.tsx#L49) |
-| `CompanyPage.c931a5ad` | 写死 | 法定名称 | 名称 | [CompanyPage.tsx:49](../../apps/web/src/pages/company/CompanyPage.tsx#L49) |
-| `CompanyPage.8167bc08` | 写死 | 登记号 / 统一社会信用代码 | 名称 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
-| `CompanyPage.7abd529d` | 写死 | 地址 | 名称 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
-| `CompanyPage.953555fa` | 写死 | 联系人 | 名称 | [CompanyPage.tsx:52](../../apps/web/src/pages/company/CompanyPage.tsx#L52) |
-| `CompanyPage.7c3ca991` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
-| `CompanyPage.a328bde9` | 写死 | 联系电话 | 名称 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
-| `CompanyPage.0d8185a5` | 写死 | 联系邮箱 | 名称 | [CompanyPage.tsx:54](../../apps/web/src/pages/company/CompanyPage.tsx#L54) |
-| `CompanyPage.c6f26fbe` | 写死 | 企业信息已保存 | 提示 | [CompanyPage.tsx:73](../../apps/web/src/pages/company/CompanyPage.tsx#L73) |
-| `CompanyPage.d96aadd1` | 写死 | 企业信息刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [CompanyPage.tsx:77](../../apps/web/src/pages/company/CompanyPage.tsx#L77) |
-| `CompanyPage.26e85500` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式。 | 文字 | [CompanyPage.tsx:78](../../apps/web/src/pages/company/CompanyPage.tsx#L78) |
-| `CompanyPage.bb8c0f84` | 写死 | 已经提交审核了，现在不能改企业信息。需要改的话请联系平台退回。 | 文字 | [CompanyPage.tsx:79](../../apps/web/src/pages/company/CompanyPage.tsx#L79) |
-| `CompanyPage.08b0fda3` | 写死 | 保存 | 文字 | [CompanyPage.tsx:80](../../apps/web/src/pages/company/CompanyPage.tsx#L80)、108 行 |
-| `CompanyPage.5cdecc53` | 写死 | 企业信息 | 标题 | [CompanyPage.tsx:89](../../apps/web/src/pages/company/CompanyPage.tsx#L89) |
-| `CompanyPage.3e8c2f8f` | 写死 | 保存中… | 文字 | [CompanyPage.tsx:106](../../apps/web/src/pages/company/CompanyPage.tsx#L106) |
-| `CompanyPage.461c1733` | 写死 | 注册地址和联系方式在 | 正文 | [CompanyPage.tsx:116](../../apps/web/src/pages/company/CompanyPage.tsx#L116) |
-| `CompanyPage.15f704cd` | 写死 | 「设置 › 企业信息」 | 链接 | [CompanyPage.tsx:118](../../apps/web/src/pages/company/CompanyPage.tsx#L118) |
-| `CompanyPage.2815edc7` | 写死 | 里直接改；名称、法定名称、登记号也在那里提交修改申请，平台审核通过后生效。 | 正文 | [CompanyPage.tsx:119](../../apps/web/src/pages/company/CompanyPage.tsx#L119) |
-| `CompanyPage.05057180` | 写死 | 请选择文件 | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.3cabd547` | 写死 | 文件太大了：最大 10 MB | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.b882026d` | 写死 | 文件是空的 | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.76751f5f` | 写死 | 到期日已经到了或过了：请上传还在有效期内的证件 | 提示 | [CompanyPage.tsx:148](../../apps/web/src/pages/company/CompanyPage.tsx#L148) |
-| `CompanyPage.c3c7a4e2` | 写死 | 请填证件上的到期日 | 提示 | [CompanyPage.tsx:148](../../apps/web/src/pages/company/CompanyPage.tsx#L148) |
-| `CompanyPage.cf680f57` | 写死 | 已提交「{type\_name}」，等平台审核 | 提示 | [CompanyPage.tsx:161](../../apps/web/src/pages/company/CompanyPage.tsx#L161) |
-| `CompanyPage.1cef65fc` | 写死 | 只收 PDF、JPEG、PNG 文件。请换一个文件（照片请存成 JPEG 或 PNG）。 | 文字 | [CompanyPage.tsx:165](../../apps/web/src/pages/company/CompanyPage.tsx#L165) |
-| `CompanyPage.c3c226f3` | 写死 | 文件太大了：最大 10 MB。 | 文字 | [CompanyPage.tsx:166](../../apps/web/src/pages/company/CompanyPage.tsx#L166) |
-| `CompanyPage.df554e7b` | 写死 | 已清退，不能再提交。 | 文字 | [CompanyPage.tsx:167](../../apps/web/src/pages/company/CompanyPage.tsx#L167) |
-| `CompanyPage.fab02828` | 写死 | 提交 | 文字 | [CompanyPage.tsx:168](../../apps/web/src/pages/company/CompanyPage.tsx#L168)、188、386 行 |
-| `CompanyPage.8f61fa18` | 写死 | 换证 | 标题 | [CompanyPage.tsx:177](../../apps/web/src/pages/company/CompanyPage.tsx#L177)、300 行 |
-| `CompanyPage.adb85ae9` | 写死 | 上传 | 标题 | [CompanyPage.tsx:177](../../apps/web/src/pages/company/CompanyPage.tsx#L177)、299、300 行 |
-| `CompanyPage.bcd54c50` | 写死 | 取消 | 按钮 | [CompanyPage.tsx:185](../../apps/web/src/pages/company/CompanyPage.tsx#L185) |
-| `CompanyPage.b761f60c` | 写死 | 上传中… | 文字 | [CompanyPage.tsx:186](../../apps/web/src/pages/company/CompanyPage.tsx#L186) |
-| `CompanyPage.c5f77158` | 写死 | 新的一份审核通过之前，原来的照常有效。 | 正文 | [CompanyPage.tsx:193](../../apps/web/src/pages/company/CompanyPage.tsx#L193) |
-| `CompanyPage.10e2c1fc` | 写死 | 文件 | 表单标签 | [CompanyPage.tsx:197](../../apps/web/src/pages/company/CompanyPage.tsx#L197) |
-| `CompanyPage.0e80b813` | 写死 | PDF、JPEG、PNG，最大 10 MB。{…} | 正文 | [CompanyPage.tsx:204](../../apps/web/src/pages/company/CompanyPage.tsx#L204) |
-| `CompanyPage.aaabf8fa` | 写死 | 已选：{name}（{…}） | 正文 | [CompanyPage.tsx:204](../../apps/web/src/pages/company/CompanyPage.tsx#L204) |
-| `CompanyPage.e2576201` | 写死 | 到期日 {…} | 表单标签 | [CompanyPage.tsx:211](../../apps/web/src/pages/company/CompanyPage.tsx#L211) |
-| `CompanyPage.4a38d930` | 写死 | 照证件上写。到期前 30 天、7 天会提醒你换证；到期当天起不算有效，必交资质到期会被暂停。 | 正文 | [CompanyPage.tsx:220](../../apps/web/src/pages/company/CompanyPage.tsx#L220) |
-| `CompanyPage.46c4c48e` | 写死 | 说明（可选） | 表单标签 | [CompanyPage.tsx:227](../../apps/web/src/pages/company/CompanyPage.tsx#L227) |
-| `CompanyPage.5bed77e7` | 写死 | 下载 | 文字 | [CompanyPage.tsx:245](../../apps/web/src/pages/company/CompanyPage.tsx#L245)、296 行 |
-| `CompanyPage.33c7a249` | 写死 | 其他补充材料 | 名称 | [CompanyPage.tsx:248](../../apps/web/src/pages/company/CompanyPage.tsx#L248) |
-| `CompanyPage.f9aa8c75` | 写死 | 资质 | 标题 | [CompanyPage.tsx:254](../../apps/web/src/pages/company/CompanyPage.tsx#L254) |
-| `CompanyPage.ed48341f` | 写死 | 上传补充材料 | 按钮 | [CompanyPage.tsx:258](../../apps/web/src/pages/company/CompanyPage.tsx#L258) |
-| `CompanyPage.606a3020` | 写死 | 按 {country\_code} 的必交清单。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.cb5c031d` | 写死 | {…}营运许可和保险要填到期日；到期前 30 天、7 天各提醒一次。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.d017896c` | 写死 | 先在上面填所在国家，清单会按国家调整。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.3c89dd99` | 写死 | 资质清单 | 读屏说明 | [CompanyPage.tsx:263](../../apps/web/src/pages/company/CompanyPage.tsx#L263) |
-| `CompanyPage.4093e1f9` | 写死 | 证件 | 表头 | [CompanyPage.tsx:267](../../apps/web/src/pages/company/CompanyPage.tsx#L267) |
-| `CompanyPage.faa32ec7` | 写死 | 状态 | 表头 | [CompanyPage.tsx:268](../../apps/web/src/pages/company/CompanyPage.tsx#L268) |
-| `CompanyPage.3d3eb7b6` | 写死 | 到期日 | 表头 | [CompanyPage.tsx:269](../../apps/web/src/pages/company/CompanyPage.tsx#L269) |
-| `CompanyPage.05381030` | 写死 | 平台的意见 | 表头 | [CompanyPage.tsx:270](../../apps/web/src/pages/company/CompanyPage.tsx#L270) |
-| `CompanyPage.26efeb3a` | 写死 | 操作 | 表头 | [CompanyPage.tsx:271](../../apps/web/src/pages/company/CompanyPage.tsx#L271) |
-| `CompanyPage.38b937d8` | 写死 | （补充） | 正文 | [CompanyPage.tsx:283](../../apps/web/src/pages/company/CompanyPage.tsx#L283) |
-| `CompanyPage.a3843bf6` | 写死 | （新的一份审核中） | 正文 | [CompanyPage.tsx:287](../../apps/web/src/pages/company/CompanyPage.tsx#L287) |
-| `CompanyPage.0f867bee` | 写死 | 下载 {type\_name} | 读屏说明 | [CompanyPage.tsx:294](../../apps/web/src/pages/company/CompanyPage.tsx#L294) |
-| `CompanyPage.0b25a5df` | 写死 | 重新上传 | 读屏说明 | [CompanyPage.tsx:299](../../apps/web/src/pages/company/CompanyPage.tsx#L299)、300 行 |
-| `CompanyPage.f9c2794f` | 写死 | 企业资质 · NOZOMI {name} | 浏览器标题 | [CompanyPage.tsx:331](../../apps/web/src/pages/company/CompanyPage.tsx#L331) |
-| `CompanyPage.933ca4f3` | 写死 | 企业资质 | 名称 | [CompanyPage.tsx:342](../../apps/web/src/pages/company/CompanyPage.tsx#L342)、343 行 |
-| `CompanyPage.0ce4a151` | 写死 | 企业资质由管理员维护。需要的话，请联系你们的管理员。 | 说明 | [CompanyPage.tsx:348](../../apps/web/src/pages/company/CompanyPage.tsx#L348) |
-| `CompanyPage.868cd08b` | 写死 | 你没有权限查看这里 | 标题 | [CompanyPage.tsx:348](../../apps/web/src/pages/company/CompanyPage.tsx#L348) |
-| `CompanyPage.4429bfa9` | 写死 | 加载失败 | 标题 | [CompanyPage.tsx:355](../../apps/web/src/pages/company/CompanyPage.tsx#L355) |
-| `CompanyPage.a596cdc6` | 写死 | 请检查网络后重试。 | 说明 | [CompanyPage.tsx:356](../../apps/web/src/pages/company/CompanyPage.tsx#L356) |
-| `CompanyPage.059c9d6c` | 写死 | 重试 | 按钮 | [CompanyPage.tsx:360](../../apps/web/src/pages/company/CompanyPage.tsx#L360) |
-| `CompanyPage.5500af90` | 写死 | 已提交审核 | 提示 | [CompanyPage.tsx:379](../../apps/web/src/pages/company/CompanyPage.tsx#L379) |
-| `CompanyPage.4539ccee` | 写死 | 还不能提交：{…}。 | 提示 | [CompanyPage.tsx:385](../../apps/web/src/pages/company/CompanyPage.tsx#L385) |
-| `CompanyPage.3b7052fe` | 写死 | 企业信息和资质由管理员维护，你可以查看。 | 提示 | [CompanyPage.tsx:399](../../apps/web/src/pages/company/CompanyPage.tsx#L399) |
-| `CompanyPage.fd308b3a` | 写死 | 入驻进度 | 标题 | [CompanyPage.tsx:403](../../apps/web/src/pages/company/CompanyPage.tsx#L403) |
-| `CompanyPage.2cbbd357` | 写死 | 提交审核前还缺： | 正文 | [CompanyPage.tsx:407](../../apps/web/src/pages/company/CompanyPage.tsx#L407) |
-| `CompanyPage.d2b9915f` | 写死 | 平台审核通过、合同生效后会和你们签约。签约以后可以建商品，开始试运营以后才能上架。 | 正文 | [CompanyPage.tsx:415](../../apps/web/src/pages/company/CompanyPage.tsx#L415) |
-| `CompanyPage.c0f00946` | 写死 | 提交中… | 文字 | [CompanyPage.tsx:419](../../apps/web/src/pages/company/CompanyPage.tsx#L419) |
-| `CompanyPage.8b5d9f48` | 写死 | 提交审核 | 按钮 | [CompanyPage.tsx:421](../../apps/web/src/pages/company/CompanyPage.tsx#L421) |
-| `CompanyPage.8e5c19d2` | 写死 | 最近的提醒 | 标题 | [CompanyPage.tsx:429](../../apps/web/src/pages/company/CompanyPage.tsx#L429) |
-| `CompanyPage.e80aa607` | 写死 | 合同 | 标题 | [CompanyPage.tsx:445](../../apps/web/src/pages/company/CompanyPage.tsx#L445) |
-| `CompanyPage.b90bd13a` | 写死 | 还没有合同。资质审核通过后，平台会和你们签合同。 | 正文 | [CompanyPage.tsx:447](../../apps/web/src/pages/company/CompanyPage.tsx#L447) |
-| `CompanyPage.133f95db` | 写死 | （现在生效） | 正文 | [CompanyPage.tsx:452](../../apps/web/src/pages/company/CompanyPage.tsx#L452) |
-| `CompanyPage.1d81e640` | 写死 | 第 {version} 版{…} | 正文 | [CompanyPage.tsx:452](../../apps/web/src/pages/company/CompanyPage.tsx#L452) |
-| `CompanyPage.4d7d3763` | 写死 | {valid\_from} 起；结算币种 {settle\_currency}；月结，次月 {payment\_day} 日付款；平台不收服务费和保证金 | 正文 | [CompanyPage.tsx:453](../../apps/web/src/pages/company/CompanyPage.tsx#L453) |
-| `CompanyPage.8a7efeca` | 写死 | 状态变更记录 | 标题 | [CompanyPage.tsx:462](../../apps/web/src/pages/company/CompanyPage.tsx#L462) |
+| `CompanyPage.11137b14` | 写死 | 所在国家（两位代码） | 名称 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
+| `CompanyPage.7b355912` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
+| `CompanyPage.894dd651` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
+| `CompanyPage.c931a5ad` | 写死 | 法定名称 | 名称 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
+| `CompanyPage.8167bc08` | 写死 | 登记号 / 统一社会信用代码 | 名称 | [CompanyPage.tsx:52](../../apps/web/src/pages/company/CompanyPage.tsx#L52) |
+| `CompanyPage.7abd529d` | 写死 | 地址 | 名称 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
+| `CompanyPage.953555fa` | 写死 | 联系人 | 名称 | [CompanyPage.tsx:54](../../apps/web/src/pages/company/CompanyPage.tsx#L54) |
+| `CompanyPage.7c3ca991` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [CompanyPage.tsx:55](../../apps/web/src/pages/company/CompanyPage.tsx#L55) |
+| `CompanyPage.a328bde9` | 写死 | 联系电话 | 名称 | [CompanyPage.tsx:55](../../apps/web/src/pages/company/CompanyPage.tsx#L55) |
+| `CompanyPage.0d8185a5` | 写死 | 联系邮箱 | 名称 | [CompanyPage.tsx:56](../../apps/web/src/pages/company/CompanyPage.tsx#L56) |
+| `CompanyPage.c6f26fbe` | 写死 | 企业信息已保存 | 文字 | [CompanyPage.tsx:86](../../apps/web/src/pages/company/CompanyPage.tsx#L86) |
+| `CompanyPage.d96aadd1` | 写死 | 企业信息刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [CompanyPage.tsx:90](../../apps/web/src/pages/company/CompanyPage.tsx#L90) |
+| `CompanyPage.26e85500` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式。 | 文字 | [CompanyPage.tsx:91](../../apps/web/src/pages/company/CompanyPage.tsx#L91) |
+| `CompanyPage.bb8c0f84` | 写死 | 已经提交审核了，现在不能改企业信息。需要改的话请联系平台退回。 | 文字 | [CompanyPage.tsx:92](../../apps/web/src/pages/company/CompanyPage.tsx#L92) |
+| `CompanyPage.08b0fda3` | 写死 | 保存 | 文字 | [CompanyPage.tsx:93](../../apps/web/src/pages/company/CompanyPage.tsx#L93)、120 行 |
+| `CompanyPage.5cdecc53` | 写死 | 企业信息 | 文字 | [CompanyPage.tsx:101](../../apps/web/src/pages/company/CompanyPage.tsx#L101) |
+| `CompanyPage.3e8c2f8f` | 写死 | 保存中… | 文字 | [CompanyPage.tsx:119](../../apps/web/src/pages/company/CompanyPage.tsx#L119) |
+| `CompanyPage.461c1733` | 写死 | 注册地址和联系方式在 | 文字 | [CompanyPage.tsx:128](../../apps/web/src/pages/company/CompanyPage.tsx#L128) |
+| `CompanyPage.15f704cd` | 写死 | 「设置 › 企业信息」 | 文字 | [CompanyPage.tsx:130](../../apps/web/src/pages/company/CompanyPage.tsx#L130) |
+| `CompanyPage.2815edc7` | 写死 | 里直接改；名称、法定名称、登记号也在那里提交修改申请，平台审核通过后生效。 | 文字 | [CompanyPage.tsx:132](../../apps/web/src/pages/company/CompanyPage.tsx#L132) |
+| `CompanyPage.05057180` | 写死 | 请选择文件 | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.3cabd547` | 写死 | 文件太大了：最大 10 MB | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.b882026d` | 写死 | 文件是空的 | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.76751f5f` | 写死 | 到期日已经到了或过了：请上传还在有效期内的证件 | 文字 | [CompanyPage.tsx:163](../../apps/web/src/pages/company/CompanyPage.tsx#L163) |
+| `CompanyPage.c3c7a4e2` | 写死 | 请填证件上的到期日 | 文字 | [CompanyPage.tsx:163](../../apps/web/src/pages/company/CompanyPage.tsx#L163) |
+| `CompanyPage.cf680f57` | 写死 | 已提交「{type\_name}」，等平台审核 | 文字 | [CompanyPage.tsx:176](../../apps/web/src/pages/company/CompanyPage.tsx#L176) |
+| `CompanyPage.1cef65fc` | 写死 | 只收 PDF、JPEG、PNG 文件。请换一个文件（照片请存成 JPEG 或 PNG）。 | 文字 | [CompanyPage.tsx:180](../../apps/web/src/pages/company/CompanyPage.tsx#L180) |
+| `CompanyPage.c3c226f3` | 写死 | 文件太大了：最大 10 MB。 | 文字 | [CompanyPage.tsx:181](../../apps/web/src/pages/company/CompanyPage.tsx#L181) |
+| `CompanyPage.df554e7b` | 写死 | 已清退，不能再提交。 | 文字 | [CompanyPage.tsx:182](../../apps/web/src/pages/company/CompanyPage.tsx#L182) |
+| `CompanyPage.fab02828` | 写死 | 提交 | 文字 | [CompanyPage.tsx:183](../../apps/web/src/pages/company/CompanyPage.tsx#L183)、202、405 行 |
+| `CompanyPage.8f61fa18` | 写死 | 换证 | 文字 | [CompanyPage.tsx:192](../../apps/web/src/pages/company/CompanyPage.tsx#L192)、317 行 |
+| `CompanyPage.adb85ae9` | 写死 | 上传 | 文字 | [CompanyPage.tsx:192](../../apps/web/src/pages/company/CompanyPage.tsx#L192)、316、317 行 |
+| `CompanyPage.bcd54c50` | 写死 | 取消 | 文字 | [CompanyPage.tsx:199](../../apps/web/src/pages/company/CompanyPage.tsx#L199) |
+| `CompanyPage.b761f60c` | 写死 | 上传中… | 文字 | [CompanyPage.tsx:201](../../apps/web/src/pages/company/CompanyPage.tsx#L201) |
+| `CompanyPage.c5f77158` | 写死 | 新的一份审核通过之前，原来的照常有效。 | 文字 | [CompanyPage.tsx:208](../../apps/web/src/pages/company/CompanyPage.tsx#L208) |
+| `CompanyPage.10e2c1fc` | 写死 | 文件 | 文字 | [CompanyPage.tsx:211](../../apps/web/src/pages/company/CompanyPage.tsx#L211) |
+| `CompanyPage.0e80b813` | 写死 | PDF、JPEG、PNG，最大 10 MB。{…} | 文字 | [CompanyPage.tsx:219](../../apps/web/src/pages/company/CompanyPage.tsx#L219) |
+| `CompanyPage.aaabf8fa` | 写死 | 已选：{name}（{…}） | 文字 | [CompanyPage.tsx:219](../../apps/web/src/pages/company/CompanyPage.tsx#L219) |
+| `CompanyPage.3d3eb7b6` | 写死 | 到期日 | 文字 | [CompanyPage.tsx:225](../../apps/web/src/pages/company/CompanyPage.tsx#L225)、286 行 |
+| `CompanyPage.4a38d930` | 写死 | 照证件上写。到期前 30 天、7 天会提醒你换证；到期当天起不算有效，必交资质到期会被暂停。 | 文字 | [CompanyPage.tsx:235](../../apps/web/src/pages/company/CompanyPage.tsx#L235) |
+| `CompanyPage.46c4c48e` | 写死 | 说明（可选） | 文字 | [CompanyPage.tsx:241](../../apps/web/src/pages/company/CompanyPage.tsx#L241) |
+| `CompanyPage.5bed77e7` | 写死 | 下载 | 文字 | [CompanyPage.tsx:262](../../apps/web/src/pages/company/CompanyPage.tsx#L262)、312 行 |
+| `CompanyPage.33c7a249` | 写死 | 其他补充材料 | 名称 | [CompanyPage.tsx:265](../../apps/web/src/pages/company/CompanyPage.tsx#L265) |
+| `CompanyPage.f9aa8c75` | 写死 | 资质 | 文字 | [CompanyPage.tsx:270](../../apps/web/src/pages/company/CompanyPage.tsx#L270) |
+| `CompanyPage.ed48341f` | 写死 | 上传补充材料 | 文字 | [CompanyPage.tsx:274](../../apps/web/src/pages/company/CompanyPage.tsx#L274) |
+| `CompanyPage.606a3020` | 写死 | 按 {country\_code} 的必交清单。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.cb5c031d` | 写死 | {…}营运许可和保险要填到期日；到期前 30 天、7 天各提醒一次。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.d017896c` | 写死 | 先在上面填所在国家，清单会按国家调整。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.3c89dd99` | 写死 | 资质清单 | 文字 | [CompanyPage.tsx:280](../../apps/web/src/pages/company/CompanyPage.tsx#L280) |
+| `CompanyPage.4093e1f9` | 写死 | 证件 | 文字 | [CompanyPage.tsx:284](../../apps/web/src/pages/company/CompanyPage.tsx#L284) |
+| `CompanyPage.faa32ec7` | 写死 | 状态 | 文字 | [CompanyPage.tsx:285](../../apps/web/src/pages/company/CompanyPage.tsx#L285) |
+| `CompanyPage.05381030` | 写死 | 平台的意见 | 文字 | [CompanyPage.tsx:287](../../apps/web/src/pages/company/CompanyPage.tsx#L287) |
+| `CompanyPage.26efeb3a` | 写死 | 操作 | 文字 | [CompanyPage.tsx:288](../../apps/web/src/pages/company/CompanyPage.tsx#L288) |
+| `CompanyPage.38b937d8` | 写死 | （补充） | 文字 | [CompanyPage.tsx:300](../../apps/web/src/pages/company/CompanyPage.tsx#L300) |
+| `CompanyPage.a3843bf6` | 写死 | （新的一份审核中） | 文字 | [CompanyPage.tsx:304](../../apps/web/src/pages/company/CompanyPage.tsx#L304) |
+| `CompanyPage.0f867bee` | 写死 | 下载 {type\_name} | 文字 | [CompanyPage.tsx:311](../../apps/web/src/pages/company/CompanyPage.tsx#L311) |
+| `CompanyPage.0b25a5df` | 写死 | 重新上传 | 文字 | [CompanyPage.tsx:316](../../apps/web/src/pages/company/CompanyPage.tsx#L316)、317 行 |
+| `CompanyPage.f9c2794f` | 写死 | 企业资质 · NOZOMI {name} | 文字 | [CompanyPage.tsx:350](../../apps/web/src/pages/company/CompanyPage.tsx#L350) |
+| `CompanyPage.933ca4f3` | 写死 | 企业资质 | 文字 | [CompanyPage.tsx:361](../../apps/web/src/pages/company/CompanyPage.tsx#L361)、362 行 |
+| `CompanyPage.0ce4a151` | 写死 | 企业资质由管理员维护。需要的话，请联系你们的管理员。 | 文字 | [CompanyPage.tsx:367](../../apps/web/src/pages/company/CompanyPage.tsx#L367) |
+| `CompanyPage.868cd08b` | 写死 | 你没有权限查看这里 | 文字 | [CompanyPage.tsx:367](../../apps/web/src/pages/company/CompanyPage.tsx#L367) |
+| `CompanyPage.4429bfa9` | 写死 | 加载失败 | 文字 | [CompanyPage.tsx:374](../../apps/web/src/pages/company/CompanyPage.tsx#L374) |
+| `CompanyPage.a596cdc6` | 写死 | 请检查网络后重试。 | 文字 | [CompanyPage.tsx:375](../../apps/web/src/pages/company/CompanyPage.tsx#L375) |
+| `CompanyPage.059c9d6c` | 写死 | 重试 | 文字 | [CompanyPage.tsx:378](../../apps/web/src/pages/company/CompanyPage.tsx#L378) |
+| `CompanyPage.5500af90` | 写死 | 已提交审核 | 文字 | [CompanyPage.tsx:398](../../apps/web/src/pages/company/CompanyPage.tsx#L398) |
+| `CompanyPage.4539ccee` | 写死 | 还不能提交：{…}。 | 文字 | [CompanyPage.tsx:404](../../apps/web/src/pages/company/CompanyPage.tsx#L404) |
+| `CompanyPage.3b7052fe` | 写死 | 企业信息和资质由管理员维护，你可以查看。 | 文字 | [CompanyPage.tsx:418](../../apps/web/src/pages/company/CompanyPage.tsx#L418) |
+| `CompanyPage.fd308b3a` | 写死 | 入驻进度 | 文字 | [CompanyPage.tsx:421](../../apps/web/src/pages/company/CompanyPage.tsx#L421) |
+| `CompanyPage.2cbbd357` | 写死 | 提交审核前还缺： | 文字 | [CompanyPage.tsx:426](../../apps/web/src/pages/company/CompanyPage.tsx#L426) |
+| `CompanyPage.d2b9915f` | 写死 | 平台审核通过、合同生效后会和你们签约。签约以后可以建商品，开始试运营以后才能上架。 | 文字 | [CompanyPage.tsx:434](../../apps/web/src/pages/company/CompanyPage.tsx#L434) |
+| `CompanyPage.c0f00946` | 写死 | 提交中… | 文字 | [CompanyPage.tsx:438](../../apps/web/src/pages/company/CompanyPage.tsx#L438) |
+| `CompanyPage.8b5d9f48` | 写死 | 提交审核 | 文字 | [CompanyPage.tsx:439](../../apps/web/src/pages/company/CompanyPage.tsx#L439) |
+| `CompanyPage.8e5c19d2` | 写死 | 最近的提醒 | 文字 | [CompanyPage.tsx:447](../../apps/web/src/pages/company/CompanyPage.tsx#L447) |
+| `CompanyPage.e80aa607` | 写死 | 合同 | 文字 | [CompanyPage.tsx:463](../../apps/web/src/pages/company/CompanyPage.tsx#L463) |
+| `CompanyPage.b90bd13a` | 写死 | 还没有合同。资质审核通过后，平台会和你们签合同。 | 文字 | [CompanyPage.tsx:466](../../apps/web/src/pages/company/CompanyPage.tsx#L466) |
+| `CompanyPage.133f95db` | 写死 | （现在生效） | 文字 | [CompanyPage.tsx:471](../../apps/web/src/pages/company/CompanyPage.tsx#L471) |
+| `CompanyPage.1d81e640` | 写死 | 第 {version} 版{…} | 文字 | [CompanyPage.tsx:471](../../apps/web/src/pages/company/CompanyPage.tsx#L471) |
+| `CompanyPage.4d7d3763` | 写死 | {valid\_from} 起；结算币种 {settle\_currency}；月结，次月 {payment\_day} 日付款；平台不收服务费和保证金 | 文字 | [CompanyPage.tsx:472](../../apps/web/src/pages/company/CompanyPage.tsx#L472) |
+| `CompanyPage.8a7efeca` | 写死 | 状态变更记录 | 文字 | [CompanyPage.tsx:480](../../apps/web/src/pages/company/CompanyPage.tsx#L480) |
 
 ## 企业信息
 
@@ -1207,47 +1206,47 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CompanyInfoPage.0e26e7f4` | 写死 | 企业信息已保存 | 提示 | [CompanyInfoPage.tsx:50](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L50) |
-| `CompanyInfoPage.448ae45b` | 写死 | 保存 | 文字 | [CompanyInfoPage.tsx:53](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L53)、77 行 |
-| `CompanyInfoPage.25aad050` | 写死 | 保存中… | 文字 | [CompanyInfoPage.tsx:75](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L75) |
-| `CompanyInfoPage.eab47e1d` | 写死 | 没有改动：请先改要改的那一项。 | 文字 | [CompanyInfoPage.tsx:99](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L99) |
-| `CompanyInfoPage.ccb00946` | 写死 | 要改的项不能留空。 | 文字 | [CompanyInfoPage.tsx:100](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L100) |
-| `CompanyInfoPage.5b548c7c` | 写死 | 已提交，等平台审核 | 提示 | [CompanyInfoPage.tsx:105](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L105) |
-| `CompanyInfoPage.dcf7c708` | 写死 | 提交 | 文字 | [CompanyInfoPage.tsx:109](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L109) |
-| `CompanyInfoPage.80f2d63d` | 写死 | 已撤回申请 | 提示 | [CompanyInfoPage.tsx:120](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L120) |
-| `CompanyInfoPage.c8906fc0` | 写死 | 撤回 | 文字 | [CompanyInfoPage.tsx:123](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L123) |
-| `CompanyInfoPage.a2edb76b` | 写死 | 申请修改名称、法定名称、登记号 | 标题 | [CompanyInfoPage.tsx:131](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L131) |
-| `CompanyInfoPage.079c8089` | 写死 | 这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。 | 正文 | [CompanyInfoPage.tsx:133](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L133) |
-| `CompanyInfoPage.3b1cf162` | 写死 |  {…} 提交{…} | 正文 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
-| `CompanyInfoPage.6538af76` | 写死 | ，说明：{note} | 正文 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
-| `CompanyInfoPage.2af3d0ab` | 写死 | 撤回中… | 文字 | [CompanyInfoPage.tsx:144](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L144) |
-| `CompanyInfoPage.e585b292` | 写死 | 撤回申请 | 按钮 | [CompanyInfoPage.tsx:146](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L146) |
-| `CompanyInfoPage.72c8de89` | 写死 | 说明（可选） | 表单标签 | [CompanyInfoPage.tsx:158](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L158) |
-| `CompanyInfoPage.59a145a9` | 写死 | 提交中… | 文字 | [CompanyInfoPage.tsx:162](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L162) |
-| `CompanyInfoPage.c68ed170` | 写死 | 提交申请 | 按钮 | [CompanyInfoPage.tsx:164](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L164) |
-| `CompanyInfoPage.2f078a56` | 写死 | 现在没有等审核的申请。 | 正文 | [CompanyInfoPage.tsx:168](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L168) |
-| `CompanyInfoPage.669f1314` | 写死 | 以前的申请 | 标题 | [CompanyInfoPage.tsx:172](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L172) |
-| `CompanyInfoPage.5857c12f` | 写死 | ；平台的意见：{reject\_reason} | 正文 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.5d4245d2` | 写死 | {…}改成「{…}」 | 文字 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.f0460ad8` | 写死 | {…}（{…} 提交{…}） | 正文 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.0c675eca` | 写死 | 企业信息 · NOZOMI {name} | 浏览器标题 | [CompanyInfoPage.tsx:191](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L191) |
-| `CompanyInfoPage.31f07389` | 写死 | 设置 | 名称 | [CompanyInfoPage.tsx:197](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L197) |
-| `CompanyInfoPage.90c36c59` | 写死 | 企业信息 | 名称 | [CompanyInfoPage.tsx:197](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L197)、198 行 |
-| `CompanyInfoPage.17cdec9f` | 写死 | 企业信息由管理员维护。需要的话，请联系你们的管理员。 | 说明 | [CompanyInfoPage.tsx:203](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L203) |
-| `CompanyInfoPage.5b320398` | 写死 | 你没有权限查看这里 | 标题 | [CompanyInfoPage.tsx:203](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L203) |
-| `CompanyInfoPage.acf0d486` | 写死 | 加载失败 | 标题 | [CompanyInfoPage.tsx:210](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L210) |
-| `CompanyInfoPage.88328848` | 写死 | 请检查网络后重试。 | 说明 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
-| `CompanyInfoPage.115fcf20` | 写死 | 重试 | 按钮 | [CompanyInfoPage.tsx:215](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L215) |
-| `CompanyInfoPage.f58a221f` | 写死 | 企业信息由管理员维护，你可以查看。 | 提示 | [CompanyInfoPage.tsx:233](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L233) |
-| `CompanyInfoPage.97347d7a` | 写死 | 已清退，只能查看。 | 提示 | [CompanyInfoPage.tsx:234](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L234) |
-| `CompanyInfoPage.560d66f0` | 写死 | 现在的企业信息 | 标题 | [CompanyInfoPage.tsx:238](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L238) |
-| `CompanyInfoPage.dbb53c36` | 写死 | 银行信息在「账单」的「收款账户」里维护。 | 正文 | [CompanyInfoPage.tsx:251](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L251) |
-| `CompanyInfoPage.09cc774b` | 写死 | 修改注册地址和联系方式 | 标题 | [CompanyInfoPage.tsx:256](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L256) |
-| `CompanyInfoPage.c396137b` | 写死 | 修改企业信息 | 标题 | [CompanyInfoPage.tsx:256](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L256) |
-| `CompanyInfoPage.7738dbc5` | 写死 | 入驻申请中，每一项都可以直接改；也可以在 | 正文 | [CompanyInfoPage.tsx:261](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L261) |
-| `CompanyInfoPage.095f1a2d` | 写死 | 「企业资质」 | 链接 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
-| `CompanyInfoPage.d29ef0a1` | 写死 | 里改。所在国家决定要交哪些资质。 | 正文 | [CompanyInfoPage.tsx:266](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L266) |
-| `CompanyInfoPage.d99093a2` | 写死 | 保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。 | 正文 | [CompanyInfoPage.tsx:268](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L268) |
+| `CompanyInfoPage.0e26e7f4` | 写死 | 企业信息已保存 | 文字 | [CompanyInfoPage.tsx:54](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L54) |
+| `CompanyInfoPage.448ae45b` | 写死 | 保存 | 文字 | [CompanyInfoPage.tsx:57](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L57)、80 行 |
+| `CompanyInfoPage.25aad050` | 写死 | 保存中… | 文字 | [CompanyInfoPage.tsx:79](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L79) |
+| `CompanyInfoPage.eab47e1d` | 写死 | 没有改动：请先改要改的那一项。 | 文字 | [CompanyInfoPage.tsx:105](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L105) |
+| `CompanyInfoPage.ccb00946` | 写死 | 要改的项不能留空。 | 文字 | [CompanyInfoPage.tsx:106](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L106) |
+| `CompanyInfoPage.5b548c7c` | 写死 | 已提交，等平台审核 | 文字 | [CompanyInfoPage.tsx:111](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L111) |
+| `CompanyInfoPage.dcf7c708` | 写死 | 提交 | 文字 | [CompanyInfoPage.tsx:115](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L115) |
+| `CompanyInfoPage.80f2d63d` | 写死 | 已撤回申请 | 文字 | [CompanyInfoPage.tsx:126](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L126) |
+| `CompanyInfoPage.c8906fc0` | 写死 | 撤回 | 文字 | [CompanyInfoPage.tsx:129](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L129) |
+| `CompanyInfoPage.a2edb76b` | 写死 | 申请修改名称、法定名称、登记号 | 文字 | [CompanyInfoPage.tsx:137](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L137) |
+| `CompanyInfoPage.079c8089` | 写死 | 这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。 | 文字 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
+| `CompanyInfoPage.3b1cf162` | 写死 |  {…} 提交{…} | 文字 | [CompanyInfoPage.tsx:145](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L145) |
+| `CompanyInfoPage.6538af76` | 写死 | ，说明：{note} | 文字 | [CompanyInfoPage.tsx:145](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L145) |
+| `CompanyInfoPage.2af3d0ab` | 写死 | 撤回中… | 文字 | [CompanyInfoPage.tsx:150](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L150) |
+| `CompanyInfoPage.e585b292` | 写死 | 撤回申请 | 文字 | [CompanyInfoPage.tsx:151](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L151) |
+| `CompanyInfoPage.72c8de89` | 写死 | 说明（可选） | 文字 | [CompanyInfoPage.tsx:163](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L163) |
+| `CompanyInfoPage.59a145a9` | 写死 | 提交中… | 文字 | [CompanyInfoPage.tsx:168](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L168) |
+| `CompanyInfoPage.c68ed170` | 写死 | 提交申请 | 文字 | [CompanyInfoPage.tsx:169](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L169) |
+| `CompanyInfoPage.2f078a56` | 写死 | 现在没有等审核的申请。 | 文字 | [CompanyInfoPage.tsx:174](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L174) |
+| `CompanyInfoPage.669f1314` | 写死 | 以前的申请 | 文字 | [CompanyInfoPage.tsx:178](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L178) |
+| `CompanyInfoPage.5857c12f` | 写死 | ；平台的意见：{reject\_reason} | 正文 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.5d4245d2` | 写死 | {…}改成「{…}」 | 文字 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.f0460ad8` | 写死 | {…}（{…} 提交{…}） | 正文 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.0c675eca` | 写死 | 企业信息 · NOZOMI {name} | 文字 | [CompanyInfoPage.tsx:199](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L199) |
+| `CompanyInfoPage.31f07389` | 写死 | 设置 | 文字 | [CompanyInfoPage.tsx:205](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L205) |
+| `CompanyInfoPage.90c36c59` | 写死 | 企业信息 | 文字 | [CompanyInfoPage.tsx:205](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L205)、206 行 |
+| `CompanyInfoPage.17cdec9f` | 写死 | 企业信息由管理员维护。需要的话，请联系你们的管理员。 | 文字 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
+| `CompanyInfoPage.5b320398` | 写死 | 你没有权限查看这里 | 文字 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
+| `CompanyInfoPage.acf0d486` | 写死 | 加载失败 | 文字 | [CompanyInfoPage.tsx:218](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L218) |
+| `CompanyInfoPage.88328848` | 写死 | 请检查网络后重试。 | 文字 | [CompanyInfoPage.tsx:219](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L219) |
+| `CompanyInfoPage.115fcf20` | 写死 | 重试 | 文字 | [CompanyInfoPage.tsx:222](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L222) |
+| `CompanyInfoPage.f58a221f` | 写死 | 企业信息由管理员维护，你可以查看。 | 文字 | [CompanyInfoPage.tsx:241](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L241) |
+| `CompanyInfoPage.97347d7a` | 写死 | 已清退，只能查看。 | 文字 | [CompanyInfoPage.tsx:242](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L242) |
+| `CompanyInfoPage.560d66f0` | 写死 | 现在的企业信息 | 文字 | [CompanyInfoPage.tsx:245](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L245) |
+| `CompanyInfoPage.dbb53c36` | 写死 | 银行信息在「账单」的「收款账户」里维护。 | 文字 | [CompanyInfoPage.tsx:259](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L259) |
+| `CompanyInfoPage.09cc774b` | 写死 | 修改注册地址和联系方式 | 文字 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
+| `CompanyInfoPage.c396137b` | 写死 | 修改企业信息 | 文字 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
+| `CompanyInfoPage.7738dbc5` | 写死 | 入驻申请中，每一项都可以直接改；也可以在 | 文字 | [CompanyInfoPage.tsx:269](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L269) |
+| `CompanyInfoPage.095f1a2d` | 写死 | 「企业资质」 | 文字 | [CompanyInfoPage.tsx:271](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L271) |
+| `CompanyInfoPage.d29ef0a1` | 写死 | 里改。所在国家决定要交哪些资质。 | 文字 | [CompanyInfoPage.tsx:273](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L273) |
+| `CompanyInfoPage.d99093a2` | 写死 | 保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。 | 文字 | [CompanyInfoPage.tsx:276](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L276) |
 
 ## 服务表现
 
@@ -1255,14 +1254,14 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PerformancePage.319f49c8` | 写死 | 履约评分 · NOZOMI {name} | 浏览器标题 | [PerformancePage.tsx:19](../../apps/web/src/pages/company/PerformancePage.tsx#L19) |
-| `PerformancePage.869c29c1` | 写死 | 履约评分 | 名称 | [PerformancePage.tsx:23](../../apps/web/src/pages/company/PerformancePage.tsx#L23)、24、32 行 |
-| `PerformancePage.e7f884d7` | 写死 | 需要的话，请联系你们的管理员。 | 说明 | [PerformancePage.tsx:29](../../apps/web/src/pages/company/PerformancePage.tsx#L29) |
-| `PerformancePage.ecb2442d` | 写死 | 你没有权限查看这里 | 标题 | [PerformancePage.tsx:29](../../apps/web/src/pages/company/PerformancePage.tsx#L29) |
-| `PerformancePage.8df47475` | 写死 | 评分用于比价：和最低价相差 3% 以内时，评分高的中标。下面是最近一次每日评分的各项指标。 | 正文 | [PerformancePage.tsx:35](../../apps/web/src/pages/company/PerformancePage.tsx#L35) |
-| `PerformancePage.26349321` | 写死 | 加载失败 | 标题 | [PerformancePage.tsx:40](../../apps/web/src/pages/company/PerformancePage.tsx#L40) |
-| `PerformancePage.65e7ea65` | 写死 | 请检查网络后重试。 | 说明 | [PerformancePage.tsx:41](../../apps/web/src/pages/company/PerformancePage.tsx#L41) |
-| `PerformancePage.402ce02d` | 写死 | 重试 | 按钮 | [PerformancePage.tsx:45](../../apps/web/src/pages/company/PerformancePage.tsx#L45) |
+| `PerformancePage.319f49c8` | 写死 | 履约评分 · NOZOMI {name} | 文字 | [PerformancePage.tsx:23](../../apps/web/src/pages/company/PerformancePage.tsx#L23) |
+| `PerformancePage.869c29c1` | 写死 | 履约评分 | 文字 | [PerformancePage.tsx:27](../../apps/web/src/pages/company/PerformancePage.tsx#L27)、28、36 行 |
+| `PerformancePage.e7f884d7` | 写死 | 需要的话，请联系你们的管理员。 | 文字 | [PerformancePage.tsx:33](../../apps/web/src/pages/company/PerformancePage.tsx#L33) |
+| `PerformancePage.ecb2442d` | 写死 | 你没有权限查看这里 | 文字 | [PerformancePage.tsx:33](../../apps/web/src/pages/company/PerformancePage.tsx#L33) |
+| `PerformancePage.8df47475` | 写死 | 评分用于比价：和最低价相差 3% 以内时，评分高的中标。下面是最近一次每日评分的各项指标。 | 文字 | [PerformancePage.tsx:39](../../apps/web/src/pages/company/PerformancePage.tsx#L39) |
+| `PerformancePage.26349321` | 写死 | 加载失败 | 文字 | [PerformancePage.tsx:44](../../apps/web/src/pages/company/PerformancePage.tsx#L44) |
+| `PerformancePage.65e7ea65` | 写死 | 请检查网络后重试。 | 文字 | [PerformancePage.tsx:45](../../apps/web/src/pages/company/PerformancePage.tsx#L45) |
+| `PerformancePage.402ce02d` | 写死 | 重试 | 文字 | [PerformancePage.tsx:48](../../apps/web/src/pages/company/PerformancePage.tsx#L48) |
 
 ## 工单
 
@@ -1481,29 +1480,29 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `area-layers.2d5bbcb5` | 写死 | ② 行程区域 | 文字 | [area-layers.ts:14](../../apps/web/src/lib/area-layers.ts#L14) |
-| `area-layers.b80cbcd8` | 写死 | ③ 上下车加价区域 | 文字 | [area-layers.ts:14](../../apps/web/src/lib/area-layers.ts#L14) |
-| `area-layers.c83a71f3` | 写死 | ① 基础价区域 | 文字 | [area-layers.ts:14](../../apps/web/src/lib/area-layers.ts#L14) |
-| `area-layers.401ca4fe` | 写死 | ①基础价 | 文字 | [area-layers.ts:16](../../apps/web/src/lib/area-layers.ts#L16) |
-| `area-layers.9fd4ae77` | 写死 | ③上下车加价 | 文字 | [area-layers.ts:16](../../apps/web/src/lib/area-layers.ts#L16) |
-| `area-layers.ce5b6de1` | 写死 | ②行程 | 文字 | [area-layers.ts:16](../../apps/web/src/lib/area-layers.ts#L16) |
-| `area-layers.000ebbd5` | 写死 | 服务区域 | 文字 | [area-layers.ts:40](../../apps/web/src/lib/area-layers.ts#L40) |
-| `area-layers.ea837d77` | 写死 | 同为 ① 基础价区域 | 文字 | [area-layers.ts:45](../../apps/web/src/lib/area-layers.ts#L45) |
-| `area-layers.36374411` | 写死 | 同为 ② 行程区域 | 文字 | [area-layers.ts:46](../../apps/web/src/lib/area-layers.ts#L46) |
-| `area-layers.22dfbbb9` | 写死 | 同为 ③ 上下车加价区域 | 文字 | [area-layers.ts:47](../../apps/web/src/lib/area-layers.ts#L47) |
-| `area-layers.fd536743` | 写死 | ① 基础价区域和 ③ 上下车加价区域 | 文字 | [area-layers.ts:48](../../apps/web/src/lib/area-layers.ts#L48) |
-| `area-layers.89d6e705` | 写死 | 不到 0.01 平方公里 | 文字 | [area-layers.ts:54](../../apps/web/src/lib/area-layers.ts#L54) |
-| `area-layers.bfc7bfe7` | 写死 | 约 {…} 平方公里 | 文字 | [area-layers.ts:54](../../apps/web/src/lib/area-layers.ts#L54) |
-| `area-layers.f5ec1bf8` | 写死 | 「{productLabel}」里和「{otherName}」{…}，重叠{…} | 文字 | [area-layers.ts:59](../../apps/web/src/lib/area-layers.ts#L59) |
-| `area-layers.e1063645` | 写死 | 注意：用到它的包车商品里有 {length} 处三层区域重叠，报价时一个点只能有一个答案。请打开这个区域看重叠在哪，用「从本区域减去另一个区域」切掉。 | 文字 | [area-layers.ts:89](../../apps/web/src/lib/area-layers.ts#L89) |
-| `area-layers.87b64adb` | 写死 | 这两个区域没有重叠，不用减。 | 提示 | [area-layers.ts:143](../../apps/web/src/lib/area-layers.ts#L143) |
-| `area-layers.f27fd0d6` | 写死 | 本区域的营运区整个都在那个区域里，减完什么都不剩。不需要这个区域的话，可以停用或删除它。 | 提示 | [area-layers.ts:145](../../apps/web/src/lib/area-layers.ts#L145) |
-| `area-layers.95761d62` | 写死 | 减完的图形太复杂（块数或点数超过上限，或有极细的缝），没法自动切。请手工调整图形。 | 提示 | [area-layers.ts:147](../../apps/web/src/lib/area-layers.ts#L147) |
-| `area-layers.ba3e6255` | 写死 | 现在的图形还有要修改的地方，请先改好再减。 | 提示 | [area-layers.ts:149](../../apps/web/src/lib/area-layers.ts#L149) |
-| `area-layers.20689ee0` | 写死 | 会切掉{…} | 文字 | [area-layers.ts:155](../../apps/web/src/lib/area-layers.ts#L155) |
-| `area-layers.f0fb6914` | 写死 | 碰到的 {length} 块营运区换成减完的 {length} 块 | 文字 | [area-layers.ts:155](../../apps/web/src/lib/area-layers.ts#L155) |
-| `area-layers.d6faddcc` | 写死 | 那个区域在本区域中间，区域的图形不能带洞，所以竖着切成了几块 | 文字 | [area-layers.ts:156](../../apps/web/src/lib/area-layers.ts#L156) |
-| `area-layers.805fbb5c` | 写死 | {…}。确认后图形换到画面上，保存后才生效；不满意可以撤销。 | 文字 | [area-layers.ts:157](../../apps/web/src/lib/area-layers.ts#L157) |
+| `area-layers.2d5bbcb5` | 写死 | ② 行程区域 | 文字 | [area-layers.ts:15](../../apps/web/src/lib/area-layers.ts#L15) |
+| `area-layers.b80cbcd8` | 写死 | ③ 上下车加价区域 | 文字 | [area-layers.ts:15](../../apps/web/src/lib/area-layers.ts#L15) |
+| `area-layers.c83a71f3` | 写死 | ① 基础价区域 | 文字 | [area-layers.ts:15](../../apps/web/src/lib/area-layers.ts#L15) |
+| `area-layers.401ca4fe` | 写死 | ①基础价 | 文字 | [area-layers.ts:28](../../apps/web/src/lib/area-layers.ts#L28) |
+| `area-layers.9fd4ae77` | 写死 | ③上下车加价 | 文字 | [area-layers.ts:28](../../apps/web/src/lib/area-layers.ts#L28) |
+| `area-layers.ce5b6de1` | 写死 | ②行程 | 文字 | [area-layers.ts:28](../../apps/web/src/lib/area-layers.ts#L28) |
+| `area-layers.000ebbd5` | 写死 | 服务区域 | 文字 | [area-layers.ts:53](../../apps/web/src/lib/area-layers.ts#L53) |
+| `area-layers.ea837d77` | 写死 | 同为 ① 基础价区域 | 文字 | [area-layers.ts:58](../../apps/web/src/lib/area-layers.ts#L58) |
+| `area-layers.36374411` | 写死 | 同为 ② 行程区域 | 文字 | [area-layers.ts:59](../../apps/web/src/lib/area-layers.ts#L59) |
+| `area-layers.22dfbbb9` | 写死 | 同为 ③ 上下车加价区域 | 文字 | [area-layers.ts:60](../../apps/web/src/lib/area-layers.ts#L60) |
+| `area-layers.fd536743` | 写死 | ① 基础价区域和 ③ 上下车加价区域 | 文字 | [area-layers.ts:61](../../apps/web/src/lib/area-layers.ts#L61) |
+| `area-layers.89d6e705` | 写死 | 不到 0.01 平方公里 | 文字 | [area-layers.ts:75](../../apps/web/src/lib/area-layers.ts#L75) |
+| `area-layers.bfc7bfe7` | 写死 | 约 {…} 平方公里 | 文字 | [area-layers.ts:75](../../apps/web/src/lib/area-layers.ts#L75) |
+| `area-layers.f5ec1bf8` | 写死 | 「{productLabel}」里和「{otherName}」{…}，重叠{…} | 文字 | [area-layers.ts:81](../../apps/web/src/lib/area-layers.ts#L81) |
+| `area-layers.e1063645` | 写死 | 注意：用到它的包车商品里有 {length} 处三层区域重叠，报价时一个点只能有一个答案。请打开这个区域看重叠在哪，用「从本区域减去另一个区域」切掉。 | 文字 | [area-layers.ts:112](../../apps/web/src/lib/area-layers.ts#L112) |
+| `area-layers.87b64adb` | 写死 | 这两个区域没有重叠，不用减。 | 提示 | [area-layers.ts:174](../../apps/web/src/lib/area-layers.ts#L174) |
+| `area-layers.f27fd0d6` | 写死 | 本区域的营运区整个都在那个区域里，减完什么都不剩。不需要这个区域的话，可以停用或删除它。 | 提示 | [area-layers.ts:176](../../apps/web/src/lib/area-layers.ts#L176) |
+| `area-layers.95761d62` | 写死 | 减完的图形太复杂（块数或点数超过上限，或有极细的缝），没法自动切。请手工调整图形。 | 提示 | [area-layers.ts:178](../../apps/web/src/lib/area-layers.ts#L178) |
+| `area-layers.ba3e6255` | 写死 | 现在的图形还有要修改的地方，请先改好再减。 | 提示 | [area-layers.ts:180](../../apps/web/src/lib/area-layers.ts#L180) |
+| `area-layers.20689ee0` | 写死 | 会切掉{…} | 文字 | [area-layers.ts:191](../../apps/web/src/lib/area-layers.ts#L191) |
+| `area-layers.f0fb6914` | 写死 | 碰到的 {length} 块营运区换成减完的 {length} 块 | 文字 | [area-layers.ts:191](../../apps/web/src/lib/area-layers.ts#L191) |
+| `area-layers.d6faddcc` | 写死 | 那个区域在本区域中间，区域的图形不能带洞，所以竖着切成了几块 | 文字 | [area-layers.ts:192](../../apps/web/src/lib/area-layers.ts#L192) |
+| `area-layers.805fbb5c` | 写死 | {…}。确认后图形换到画面上，保存后才生效；不满意可以撤销。 | 文字 | [area-layers.ts:193](../../apps/web/src/lib/area-layers.ts#L193) |
 
 ## 多个页面共用：区域编辑器的地图画布（AreaMap.tsx）
 
@@ -1513,33 +1512,33 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaMap.51a7eda8` | 写死 | 在禁行区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
-| `AreaMap.6517ae96` | 写死 | 在营运区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
-| `AreaMap.8c3f8ec0` | 写死 | 不在营运区内 | 文字 | [AreaMap.tsx:56](../../apps/web/src/pages/areas/AreaMap.tsx#L56) |
-| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:266](../../apps/web/src/pages/areas/AreaMap.tsx#L266)、403 行 |
-| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 说明 | [AreaMap.tsx:297](../../apps/web/src/pages/areas/AreaMap.tsx#L297) |
-| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 说明 | [AreaMap.tsx:300](../../apps/web/src/pages/areas/AreaMap.tsx#L300) |
-| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 说明 | [AreaMap.tsx:301](../../apps/web/src/pages/areas/AreaMap.tsx#L301) |
-| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 说明 | [AreaMap.tsx:303](../../apps/web/src/pages/areas/AreaMap.tsx#L303) |
-| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 读屏说明 | [AreaMap.tsx:308](../../apps/web/src/pages/areas/AreaMap.tsx#L308) |
-| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 读屏说明 | [AreaMap.tsx:367](../../apps/web/src/pages/areas/AreaMap.tsx#L367) |
-| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:382](../../apps/web/src/pages/areas/AreaMap.tsx#L382) |
-| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:387](../../apps/web/src/pages/areas/AreaMap.tsx#L387) |
-| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:388](../../apps/web/src/pages/areas/AreaMap.tsx#L388) |
-| `AreaMap.616ca5b2` | 写死 | 放大 | 读屏说明 | [AreaMap.tsx:418](../../apps/web/src/pages/areas/AreaMap.tsx#L418) |
-| `AreaMap.93c94c37` | 写死 | 缩小 | 读屏说明 | [AreaMap.tsx:421](../../apps/web/src/pages/areas/AreaMap.tsx#L421) |
-| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 读屏说明 | [AreaMap.tsx:424](../../apps/web/src/pages/areas/AreaMap.tsx#L424) |
-| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 读屏说明 | [AreaMap.tsx:427](../../apps/web/src/pages/areas/AreaMap.tsx#L427) |
-| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 正文 | [AreaMap.tsx:436](../../apps/web/src/pages/areas/AreaMap.tsx#L436) |
-| `AreaMap.1dba7da7` | 写死 | 图例 | 读屏说明 | [AreaMap.tsx:439](../../apps/web/src/pages/areas/AreaMap.tsx#L439) |
-| `AreaMap.40541944` | 写死 | 营运区 | 正文 | [AreaMap.tsx:442](../../apps/web/src/pages/areas/AreaMap.tsx#L442) |
-| `AreaMap.1257ec7d` | 写死 | 禁行区 | 正文 | [AreaMap.tsx:446](../../apps/web/src/pages/areas/AreaMap.tsx#L446) |
-| `AreaMap.5db79bd6` | 写死 | 不报价，优先于营运区 | 正文 | [AreaMap.tsx:446](../../apps/web/src/pages/areas/AreaMap.tsx#L446) |
-| `AreaMap.35fe36ac` | 写死 | 按禁行区算 | 正文 | [AreaMap.tsx:450](../../apps/web/src/pages/areas/AreaMap.tsx#L450) |
-| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 正文 | [AreaMap.tsx:450](../../apps/web/src/pages/areas/AreaMap.tsx#L450) |
-| `AreaMap.86716adb` | 写死 | 这部分不会报价 | 正文 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
-| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 正文 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
-| `AreaMap.52b9c974` | 写死 | 自测的位置 | 正文 | [AreaMap.tsx:465](../../apps/web/src/pages/areas/AreaMap.tsx#L465) |
+| `AreaMap.51a7eda8` | 写死 | 在禁行区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
+| `AreaMap.6517ae96` | 写死 | 在营运区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
+| `AreaMap.8c3f8ec0` | 写死 | 不在营运区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
+| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:271](../../apps/web/src/pages/areas/AreaMap.tsx#L271)、408 行 |
+| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 文字 | [AreaMap.tsx:302](../../apps/web/src/pages/areas/AreaMap.tsx#L302) |
+| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 文字 | [AreaMap.tsx:305](../../apps/web/src/pages/areas/AreaMap.tsx#L305) |
+| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 文字 | [AreaMap.tsx:306](../../apps/web/src/pages/areas/AreaMap.tsx#L306) |
+| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 文字 | [AreaMap.tsx:308](../../apps/web/src/pages/areas/AreaMap.tsx#L308) |
+| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 文字 | [AreaMap.tsx:313](../../apps/web/src/pages/areas/AreaMap.tsx#L313) |
+| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 文字 | [AreaMap.tsx:372](../../apps/web/src/pages/areas/AreaMap.tsx#L372) |
+| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:387](../../apps/web/src/pages/areas/AreaMap.tsx#L387) |
+| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:392](../../apps/web/src/pages/areas/AreaMap.tsx#L392) |
+| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:393](../../apps/web/src/pages/areas/AreaMap.tsx#L393) |
+| `AreaMap.616ca5b2` | 写死 | 放大 | 文字 | [AreaMap.tsx:423](../../apps/web/src/pages/areas/AreaMap.tsx#L423) |
+| `AreaMap.93c94c37` | 写死 | 缩小 | 文字 | [AreaMap.tsx:426](../../apps/web/src/pages/areas/AreaMap.tsx#L426) |
+| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 文字 | [AreaMap.tsx:429](../../apps/web/src/pages/areas/AreaMap.tsx#L429) |
+| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 文字 | [AreaMap.tsx:432](../../apps/web/src/pages/areas/AreaMap.tsx#L432) |
+| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 文字 | [AreaMap.tsx:441](../../apps/web/src/pages/areas/AreaMap.tsx#L441) |
+| `AreaMap.1dba7da7` | 写死 | 图例 | 文字 | [AreaMap.tsx:444](../../apps/web/src/pages/areas/AreaMap.tsx#L444) |
+| `AreaMap.40541944` | 写死 | 营运区 | 文字 | [AreaMap.tsx:447](../../apps/web/src/pages/areas/AreaMap.tsx#L447) |
+| `AreaMap.1257ec7d` | 写死 | 禁行区 | 文字 | [AreaMap.tsx:451](../../apps/web/src/pages/areas/AreaMap.tsx#L451) |
+| `AreaMap.cefe256f` | 写死 |  不报价，优先于营运区 | 文字 | [AreaMap.tsx:451](../../apps/web/src/pages/areas/AreaMap.tsx#L451) |
+| `AreaMap.40c4e1e3` | 写死 |  按禁行区算 | 文字 | [AreaMap.tsx:455](../../apps/web/src/pages/areas/AreaMap.tsx#L455) |
+| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 文字 | [AreaMap.tsx:455](../../apps/web/src/pages/areas/AreaMap.tsx#L455) |
+| `AreaMap.06608fdd` | 写死 |  这部分不会报价 | 文字 | [AreaMap.tsx:463](../../apps/web/src/pages/areas/AreaMap.tsx#L463) |
+| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 文字 | [AreaMap.tsx:463](../../apps/web/src/pages/areas/AreaMap.tsx#L463) |
+| `AreaMap.52b9c974` | 写死 | 自测的位置 | 文字 | [AreaMap.tsx:469](../../apps/web/src/pages/areas/AreaMap.tsx#L469) |
 
 ## 多个页面共用：「在地图上查看」（AreaMapDialog.tsx）
 
@@ -1549,24 +1548,24 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaMapDialog.cb7caf6c` | 写死 | 在地图上查看 | 文字 | [AreaMapDialog.tsx:40](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L40)、141 行 |
-| `AreaMapDialog.9f58c9ee` | 写死 | 加载失败 | 标题 | [AreaMapDialog.tsx:72](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L72) |
-| `AreaMapDialog.a8e35063` | 写死 | 请检查网络后重试。 | 说明 | [AreaMapDialog.tsx:73](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L73) |
-| `AreaMapDialog.9a7bff15` | 写死 | 重试 | 按钮 | [AreaMapDialog.tsx:77](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L77) |
-| `AreaMapDialog.b36c5821` | 写死 | 区域加载中 | 名称 | [AreaMapDialog.tsx:81](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L81) |
-| `AreaMapDialog.1389a2be` | 写死 | 还没有选区域。 | 说明 | [AreaMapDialog.tsx:83](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L83) |
-| `AreaMapDialog.6d0d0025` | 写死 | 选的区域已经被删除了。 | 说明 | [AreaMapDialog.tsx:83](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L83) |
-| `AreaMapDialog.becaed28` | 写死 | 没有可以显示的区域 | 标题 | [AreaMapDialog.tsx:83](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L83) |
-| `AreaMapDialog.75a8f772` | 写死 | 区域 | 读屏说明 | [AreaMapDialog.tsx:86](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L86) |
-| `AreaMapDialog.cb35eed5` | 写死 | 已停用 | 正文 | [AreaMapDialog.tsx:103](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L103) |
-| `AreaMapDialog.2638558c` | 写死 | 报价区域超出运营区域：{…}。 | 正文 | [AreaMapDialog.tsx:108](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L108) |
-| `AreaMapDialog.ca9ea6dc` | 写死 | 另有 {missing} 个区域已经被删除，不显示。 | 正文 | [AreaMapDialog.tsx:121](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L121) |
-| `AreaMapDialog.96a87caf` | 写死 | 重叠只是提醒：同一个位置落在几个区域里时，报价取最低。 | 正文 | [AreaMapDialog.tsx:122](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L122) |
-| `AreaMapDialog.2e77510b` | 写死 | 正在加载地图… | 正文 | [AreaMapDialog.tsx:127](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L127) |
-| `AreaMapDialog.4437c1b1` | 写死 | 地图没有加载出来。 | 正文 | [AreaMapDialog.tsx:129](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L129) |
-| `AreaMapDialog.550800dc` | 写死 | 这个环境没有配置地图底图。 | 正文 | [AreaMapDialog.tsx:129](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L129) |
-| `AreaMapDialog.63fa77a6` | 写死 | {…}区域和重叠照常列在上面。 | 正文 | [AreaMapDialog.tsx:129](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L129) |
-| `AreaMapDialog.43ad7790` | 写死 | 选中区域的地图 | 名称 | [AreaMapDialog.tsx:131](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L131) |
+| `AreaMapDialog.cb7caf6c` | 写死 | 在地图上查看 | 文字 | [AreaMapDialog.tsx:45](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L45)、149 行 |
+| `AreaMapDialog.9f58c9ee` | 写死 | 加载失败 | 文字 | [AreaMapDialog.tsx:77](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L77) |
+| `AreaMapDialog.a8e35063` | 写死 | 请检查网络后重试。 | 文字 | [AreaMapDialog.tsx:78](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L78) |
+| `AreaMapDialog.9a7bff15` | 写死 | 重试 | 文字 | [AreaMapDialog.tsx:81](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L81) |
+| `AreaMapDialog.b36c5821` | 写死 | 区域加载中 | 文字 | [AreaMapDialog.tsx:86](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L86) |
+| `AreaMapDialog.1389a2be` | 写死 | 还没有选区域。 | 文字 | [AreaMapDialog.tsx:88](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L88) |
+| `AreaMapDialog.6d0d0025` | 写死 | 选的区域已经被删除了。 | 文字 | [AreaMapDialog.tsx:88](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L88) |
+| `AreaMapDialog.becaed28` | 写死 | 没有可以显示的区域 | 文字 | [AreaMapDialog.tsx:88](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L88) |
+| `AreaMapDialog.75a8f772` | 写死 | 区域 | 文字 | [AreaMapDialog.tsx:91](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L91) |
+| `AreaMapDialog.cb35eed5` | 写死 | 已停用 | 文字 | [AreaMapDialog.tsx:108](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L108) |
+| `AreaMapDialog.2638558c` | 写死 | 报价区域超出运营区域：{…}。 | 文字 | [AreaMapDialog.tsx:113](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L113) |
+| `AreaMapDialog.ca9ea6dc` | 写死 | 另有 {missing} 个区域已经被删除，不显示。 | 文字 | [AreaMapDialog.tsx:126](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L126) |
+| `AreaMapDialog.96a87caf` | 写死 | 重叠只是提醒：同一个位置落在几个区域里时，报价取最低。 | 文字 | [AreaMapDialog.tsx:127](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L127) |
+| `AreaMapDialog.2e77510b` | 写死 | 正在加载地图… | 文字 | [AreaMapDialog.tsx:131](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L131) |
+| `AreaMapDialog.12b4579f` | 写死 | 区域和重叠照常列在上面。 | 文字 | [AreaMapDialog.tsx:134](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L134) |
+| `AreaMapDialog.4437c1b1` | 写死 | 地图没有加载出来。 | 文字 | [AreaMapDialog.tsx:134](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L134) |
+| `AreaMapDialog.550800dc` | 写死 | 这个环境没有配置地图底图。 | 文字 | [AreaMapDialog.tsx:134](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L134) |
+| `AreaMapDialog.43ad7790` | 写死 | 选中区域的地图 | 文字 | [AreaMapDialog.tsx:136](../../apps/web/src/pages/areas/AreaMapDialog.tsx#L136) |
 
 ## 多个页面共用：区域地图的画布（AreaOverviewMap.tsx）
 
@@ -1576,27 +1575,27 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AreaOverviewMap.b95daefe` | 写死 | 区域地图 | 文字 | [AreaOverviewMap.tsx:87](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L87) |
-| `AreaOverviewMap.68194dba` | 写死 | {label}：拖动平移，滚轮或加减号缩放；区域的名称、形状和重叠在旁边的列表里 | 读屏说明 | [AreaOverviewMap.tsx:174](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L174) |
-| `AreaOverviewMap.dccf5094` | 写死 | 放大 | 读屏说明 | [AreaOverviewMap.tsx:259](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L259) |
-| `AreaOverviewMap.397ba796` | 写死 | 缩小 | 读屏说明 | [AreaOverviewMap.tsx:262](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L262) |
-| `AreaOverviewMap.7aa6b282` | 写死 | 看全部区域 | 读屏说明 | [AreaOverviewMap.tsx:265](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L265) |
-| `AreaOverviewMap.a28b2469` | 写死 | 底图没有加载出来。区域照常显示，名称和重叠见旁边的列表。 | 正文 | [AreaOverviewMap.tsx:269](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L269) |
-| `AreaOverviewMap.3a0b4f6b` | 写死 | 图例 | 读屏说明 | [AreaOverviewMap.tsx:271](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L271) |
-| `AreaOverviewMap.bd1f95dd` | 写死 | 虚线：只决定能不能接单 | 正文 | [AreaOverviewMap.tsx:279](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L279) |
-| `AreaOverviewMap.c38ec266` | 写死 | 运营区域 | 正文 | [AreaOverviewMap.tsx:279](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L279) |
-| `AreaOverviewMap.0e2e0c90` | 写死 | 实线：颜色同列表圆点 | 正文 | [AreaOverviewMap.tsx:290](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L290) |
-| `AreaOverviewMap.10908dfd` | 写死 | 报价区域 / 运营 + 报价 | 正文 | [AreaOverviewMap.tsx:290](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L290) |
-| `AreaOverviewMap.55e46818` | 写死 | 区域 | 正文 | [AreaOverviewMap.tsx:294](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L294) |
-| `AreaOverviewMap.e03a4576` | 写死 | 颜色和列表的圆点一致 | 正文 | [AreaOverviewMap.tsx:294](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L294) |
-| `AreaOverviewMap.39e14c37` | 写死 | 点落在里面，用到这个区域的商品一律不报价 | 正文 | [AreaOverviewMap.tsx:301](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L301) |
-| `AreaOverviewMap.53189cd0` | 写死 | 报价区域的禁行区 | 正文 | [AreaOverviewMap.tsx:301](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L301) |
-| `AreaOverviewMap.179fae4f` | 写死 | 报价区域之间，取最低价 | 正文 | [AreaOverviewMap.tsx:310](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L310) |
-| `AreaOverviewMap.6cfea9d0` | 写死 | 重叠的地方 | 正文 | [AreaOverviewMap.tsx:310](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L310) |
-| `AreaOverviewMap.4a6611c7` | 写死 | 三层区域重叠 | 正文 | [AreaOverviewMap.tsx:320](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L320) |
-| `AreaOverviewMap.c720cf02` | 写死 | 同一个包车商品里同一层、或基础价和上下车加价区域重叠，不允许 | 正文 | [AreaOverviewMap.tsx:320](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L320) |
-| `AreaOverviewMap.14d43c40` | 写死 | 超出运营区域 | 正文 | [AreaOverviewMap.tsx:331](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L331) |
-| `AreaOverviewMap.87208f9b` | 写死 | 报价区域的这部分不会报价 | 正文 | [AreaOverviewMap.tsx:331](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L331) |
+| `AreaOverviewMap.b95daefe` | 写死 | 区域地图 | 文字 | [AreaOverviewMap.tsx:92](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L92) |
+| `AreaOverviewMap.68194dba` | 写死 | {label}：拖动平移，滚轮或加减号缩放；区域的名称、形状和重叠在旁边的列表里 | 文字 | [AreaOverviewMap.tsx:179](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L179) |
+| `AreaOverviewMap.dccf5094` | 写死 | 放大 | 文字 | [AreaOverviewMap.tsx:264](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L264) |
+| `AreaOverviewMap.397ba796` | 写死 | 缩小 | 文字 | [AreaOverviewMap.tsx:267](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L267) |
+| `AreaOverviewMap.7aa6b282` | 写死 | 看全部区域 | 文字 | [AreaOverviewMap.tsx:270](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L270) |
+| `AreaOverviewMap.a28b2469` | 写死 | 底图没有加载出来。区域照常显示，名称和重叠见旁边的列表。 | 文字 | [AreaOverviewMap.tsx:274](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L274) |
+| `AreaOverviewMap.3a0b4f6b` | 写死 | 图例 | 文字 | [AreaOverviewMap.tsx:276](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L276) |
+| `AreaOverviewMap.1965a748` | 写死 |  虚线：只决定能不能接单 | 文字 | [AreaOverviewMap.tsx:284](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L284) |
+| `AreaOverviewMap.c38ec266` | 写死 | 运营区域 | 文字 | [AreaOverviewMap.tsx:284](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L284) |
+| `AreaOverviewMap.10908dfd` | 写死 | 报价区域 / 运营 + 报价 | 文字 | [AreaOverviewMap.tsx:295](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L295) |
+| `AreaOverviewMap.ad2b68fb` | 写死 |  实线：颜色同列表圆点 | 文字 | [AreaOverviewMap.tsx:295](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L295) |
+| `AreaOverviewMap.31bf0987` | 写死 |  颜色和列表的圆点一致 | 文字 | [AreaOverviewMap.tsx:299](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L299) |
+| `AreaOverviewMap.55e46818` | 写死 | 区域 | 文字 | [AreaOverviewMap.tsx:299](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L299) |
+| `AreaOverviewMap.53189cd0` | 写死 | 报价区域的禁行区 | 文字 | [AreaOverviewMap.tsx:306](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L306) |
+| `AreaOverviewMap.b049d05a` | 写死 |  点落在里面，用到这个区域的商品一律不报价 | 文字 | [AreaOverviewMap.tsx:306](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L306) |
+| `AreaOverviewMap.6cfea9d0` | 写死 | 重叠的地方 | 文字 | [AreaOverviewMap.tsx:315](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L315) |
+| `AreaOverviewMap.dd91f9d0` | 写死 |  报价区域之间，取最低价 | 文字 | [AreaOverviewMap.tsx:315](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L315) |
+| `AreaOverviewMap.4a6611c7` | 写死 | 三层区域重叠 | 文字 | [AreaOverviewMap.tsx:325](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L325) |
+| `AreaOverviewMap.d5c0ef9a` | 写死 |  同一个包车商品里同一层、或基础价和上下车加价区域重叠，不允许 | 文字 | [AreaOverviewMap.tsx:325](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L325) |
+| `AreaOverviewMap.14d43c40` | 写死 | 超出运营区域 | 文字 | [AreaOverviewMap.tsx:336](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L336) |
+| `AreaOverviewMap.40586023` | 写死 |  报价区域的这部分不会报价 | 文字 | [AreaOverviewMap.tsx:336](../../apps/web/src/pages/areas/AreaOverviewMap.tsx#L336) |
 
 ## 多个页面共用：自测（SelfTest.tsx）
 
@@ -1606,28 +1605,28 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `SelfTest.7d1b1d5b` | 写死 | 这里只判断这个区域的范围。实际能不能报价，还要看商品、价格规则和服务时间。 | 说明 | [SelfTest.tsx:42](../../apps/web/src/pages/areas/SelfTest.tsx#L42) |
-| `SelfTest.9db3d25c` | 写死 | 找不到这个区域，它可能已被删除。 | 文字 | [SelfTest.tsx:89](../../apps/web/src/pages/areas/SelfTest.tsx#L89) |
-| `SelfTest.4105c139` | 写死 | 没有检查成功。请检查网络后重试。 | 文字 | [SelfTest.tsx:90](../../apps/web/src/pages/areas/SelfTest.tsx#L90) |
-| `SelfTest.f02ab89f` | 写死 | 没有检查成功。请稍后再试。 | 文字 | [SelfTest.tsx:90](../../apps/web/src/pages/areas/SelfTest.tsx#L90) |
-| `SelfTest.ff3c6011` | 写死 | 等 {length} 块 | 正文 | [SelfTest.tsx:125](../../apps/web/src/pages/areas/SelfTest.tsx#L125) |
-| `SelfTest.c426bc2f` | 写死 | 输入一个坐标，或在地图上点一个位置，看它会不会被报价。 | 正文 | [SelfTest.tsx:133](../../apps/web/src/pages/areas/SelfTest.tsx#L133) |
-| `SelfTest.6a0c5cb6` | 写死 | 自测的位置 | 标题 | [SelfTest.tsx:134](../../apps/web/src/pages/areas/SelfTest.tsx#L134) |
-| `SelfTest.d408c575` | 写死 | 检查中… | 文字 | [SelfTest.tsx:136](../../apps/web/src/pages/areas/SelfTest.tsx#L136) |
-| `SelfTest.cb682ba2` | 写死 | 检查 | 按钮 | [SelfTest.tsx:138](../../apps/web/src/pages/areas/SelfTest.tsx#L138) |
-| `SelfTest.50f56ce3` | 写死 | 在地图上点 | 按钮 | [SelfTest.tsx:142](../../apps/web/src/pages/areas/SelfTest.tsx#L142) |
-| `SelfTest.9cbf0f8d` | 写死 | 重试 | 按钮 | [SelfTest.tsx:151](../../apps/web/src/pages/areas/SelfTest.tsx#L151) |
-| `SelfTest.5eaa5e9c` | 写死 | 有图形还需要修改（边交叉了等），修好以后再自测。 | 正文 | [SelfTest.tsx:159](../../apps/web/src/pages/areas/SelfTest.tsx#L159) |
-| `SelfTest.4581f91f` | 写死 | 图形改过了，请重新检查。 | 正文 | [SelfTest.tsx:162](../../apps/web/src/pages/areas/SelfTest.tsx#L162) |
-| `SelfTest.6e7e98ed` | 写死 | 不在营运区内 | 名称 | [SelfTest.tsx:165](../../apps/web/src/pages/areas/SelfTest.tsx#L165) |
-| `SelfTest.8b8ac9f8` | 写死 | 在营运区内 | 名称 | [SelfTest.tsx:165](../../apps/web/src/pages/areas/SelfTest.tsx#L165) |
-| `SelfTest.e4ad3423` | 写死 | 在禁行区内 | 名称 | [SelfTest.tsx:165](../../apps/web/src/pages/areas/SelfTest.tsx#L165) |
-| `SelfTest.0c6e3877` | 写死 | 按画面上还没保存的图形判断。 | 正文 | [SelfTest.tsx:166](../../apps/web/src/pages/areas/SelfTest.tsx#L166) |
-| `SelfTest.6b56b18a` | 写死 | 这个位置可以报价。它在{…}里。 | 正文 | [SelfTest.tsx:168](../../apps/web/src/pages/areas/SelfTest.tsx#L168) |
-| `SelfTest.a12229f2` | 写死 | 这个位置不报价。它在{…}里。 {…} | 正文 | [SelfTest.tsx:171](../../apps/web/src/pages/areas/SelfTest.tsx#L171) |
-| `SelfTest.c639e45b` | 写死 | 它同时也在{…}里，但禁行区优先。 | 正文 | [SelfTest.tsx:172](../../apps/web/src/pages/areas/SelfTest.tsx#L172) |
-| `SelfTest.fd3bfe41` | 写死 | 这个位置不报价。它不在任何一块营运区里。 | 正文 | [SelfTest.tsx:175](../../apps/web/src/pages/areas/SelfTest.tsx#L175) |
-| `SelfTest.a6ea14ac` | 写死 | 这个区域已停用，启用后才会用于报价。 | 正文 | [SelfTest.tsx:177](../../apps/web/src/pages/areas/SelfTest.tsx#L177) |
+| `SelfTest.7d1b1d5b` | 写死 | 这里只判断这个区域的范围。实际能不能报价，还要看商品、价格规则和服务时间。 | 说明 | [SelfTest.tsx:44](../../apps/web/src/pages/areas/SelfTest.tsx#L44) |
+| `SelfTest.9db3d25c` | 写死 | 找不到这个区域，它可能已被删除。 | 文字 | [SelfTest.tsx:95](../../apps/web/src/pages/areas/SelfTest.tsx#L95) |
+| `SelfTest.4105c139` | 写死 | 没有检查成功。请检查网络后重试。 | 文字 | [SelfTest.tsx:96](../../apps/web/src/pages/areas/SelfTest.tsx#L96) |
+| `SelfTest.f02ab89f` | 写死 | 没有检查成功。请稍后再试。 | 文字 | [SelfTest.tsx:96](../../apps/web/src/pages/areas/SelfTest.tsx#L96) |
+| `SelfTest.ff3c6011` | 写死 | 等 {length} 块 | 文字 | [SelfTest.tsx:131](../../apps/web/src/pages/areas/SelfTest.tsx#L131) |
+| `SelfTest.c426bc2f` | 写死 | 输入一个坐标，或在地图上点一个位置，看它会不会被报价。 | 文字 | [SelfTest.tsx:139](../../apps/web/src/pages/areas/SelfTest.tsx#L139) |
+| `SelfTest.6a0c5cb6` | 写死 | 自测的位置 | 文字 | [SelfTest.tsx:140](../../apps/web/src/pages/areas/SelfTest.tsx#L140) |
+| `SelfTest.d408c575` | 写死 | 检查中… | 文字 | [SelfTest.tsx:142](../../apps/web/src/pages/areas/SelfTest.tsx#L142) |
+| `SelfTest.cb682ba2` | 写死 | 检查 | 文字 | [SelfTest.tsx:143](../../apps/web/src/pages/areas/SelfTest.tsx#L143) |
+| `SelfTest.50f56ce3` | 写死 | 在地图上点 | 文字 | [SelfTest.tsx:147](../../apps/web/src/pages/areas/SelfTest.tsx#L147) |
+| `SelfTest.9cbf0f8d` | 写死 | 重试 | 文字 | [SelfTest.tsx:156](../../apps/web/src/pages/areas/SelfTest.tsx#L156) |
+| `SelfTest.5eaa5e9c` | 写死 | 有图形还需要修改（边交叉了等），修好以后再自测。 | 文字 | [SelfTest.tsx:165](../../apps/web/src/pages/areas/SelfTest.tsx#L165) |
+| `SelfTest.4581f91f` | 写死 | 图形改过了，请重新检查。 | 文字 | [SelfTest.tsx:168](../../apps/web/src/pages/areas/SelfTest.tsx#L168) |
+| `SelfTest.6e7e98ed` | 写死 | 不在营运区内 | 文字 | [SelfTest.tsx:171](../../apps/web/src/pages/areas/SelfTest.tsx#L171) |
+| `SelfTest.8b8ac9f8` | 写死 | 在营运区内 | 文字 | [SelfTest.tsx:171](../../apps/web/src/pages/areas/SelfTest.tsx#L171) |
+| `SelfTest.e4ad3423` | 写死 | 在禁行区内 | 文字 | [SelfTest.tsx:171](../../apps/web/src/pages/areas/SelfTest.tsx#L171) |
+| `SelfTest.0c6e3877` | 写死 | 按画面上还没保存的图形判断。 | 文字 | [SelfTest.tsx:172](../../apps/web/src/pages/areas/SelfTest.tsx#L172) |
+| `SelfTest.6b56b18a` | 写死 | 这个位置可以报价。它在{…}里。 | 正文 | [SelfTest.tsx:174](../../apps/web/src/pages/areas/SelfTest.tsx#L174) |
+| `SelfTest.a12229f2` | 写死 | 这个位置不报价。它在{…}里。 {…} | 正文 | [SelfTest.tsx:186](../../apps/web/src/pages/areas/SelfTest.tsx#L186) |
+| `SelfTest.c639e45b` | 写死 | 它同时也在{…}里，但禁行区优先。 | 正文 | [SelfTest.tsx:187](../../apps/web/src/pages/areas/SelfTest.tsx#L187) |
+| `SelfTest.fd3bfe41` | 写死 | 这个位置不报价。它不在任何一块营运区里。 | 文字 | [SelfTest.tsx:192](../../apps/web/src/pages/areas/SelfTest.tsx#L192) |
+| `SelfTest.a6ea14ac` | 写死 | 这个区域已停用，启用后才会用于报价。 | 正文 | [SelfTest.tsx:194](../../apps/web/src/pages/areas/SelfTest.tsx#L194) |
 
 ## 多个页面共用：从区域共享库引用（SharedAreaDialog.tsx）
 
@@ -1637,41 +1636,41 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `SharedAreaDialog.d928460a` | 写死 | 这个城市里你已经有同名的区域了，请改个名字再引用。 | 提示 | [SharedAreaDialog.tsx:73](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L73) |
-| `SharedAreaDialog.3b33c067` | 写死 | 这块区域你名下已经有了（共享库里保留的就是你自己建的那份），直接用它即可，不用再引用。 | 提示 | [SharedAreaDialog.tsx:74](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L74) |
-| `SharedAreaDialog.559b2989` | 写死 | 这个区域已经不在共享库里了（可能被停用），请换一个。 | 提示 | [SharedAreaDialog.tsx:75](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L75) |
-| `SharedAreaDialog.7eea8aa3` | 写死 | 这个城市已被平台停用，不能在它下面新增区域。 | 提示 | [SharedAreaDialog.tsx:76](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L76) |
-| `SharedAreaDialog.4b1f17da` | 写死 | 系统暂时无法{action}，请稍后再试。 | 提示 | [SharedAreaDialog.tsx:77](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L77) |
-| `SharedAreaDialog.cc3650e9` | 写死 | 查询共享库 | 文字 | [SharedAreaDialog.tsx:89](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L89)、162 行 |
-| `SharedAreaDialog.a9c24ccb` | 写死 | 请填写区域名称。 | 错误提示 | [SharedAreaDialog.tsx:99](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L99) |
-| `SharedAreaDialog.637f3df0` | 写死 | 你选的那份已被平台合并，已改为引用共享库里保留的同一块区域 | 提示 | [SharedAreaDialog.tsx:109](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L109) |
-| `SharedAreaDialog.bfeef622` | 写死 | 你选的那份已被平台合并，已改为引用「{redirectedTo}」 | 提示 | [SharedAreaDialog.tsx:109](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L109) |
-| `SharedAreaDialog.b0ab3d54` | 写死 | 引用这个区域 | 文字 | [SharedAreaDialog.tsx:112](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L112) |
-| `SharedAreaDialog.af52535c` | 写死 | 从共享库引用区域 | 标题 | [SharedAreaDialog.tsx:122](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L122) |
-| `SharedAreaDialog.998a8127` | 写死 | 换一个 | 按钮 | [SharedAreaDialog.tsx:130](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L130) |
-| `SharedAreaDialog.7f58d4b3` | 写死 | 引用中… | 文字 | [SharedAreaDialog.tsx:131](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L131) |
-| `SharedAreaDialog.16a359cb` | 写死 | 引用到我的区域 | 按钮 | [SharedAreaDialog.tsx:133](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L133) |
-| `SharedAreaDialog.7731808a` | 写死 | 取消 | 按钮 | [SharedAreaDialog.tsx:138](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L138) |
-| `SharedAreaDialog.aff809af` | 写死 | 共享库里是各家供应商画好的区域，只有名称和形状，不显示是谁建的，也不带价格。引用 = 复制一份到你名下；来源以后改了形状，你的区域不会跟着变，会提示你是否切换。 | 正文 | [SharedAreaDialog.tsx:142](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L142) |
-| `SharedAreaDialog.d4d75801` | 写死 | 城市 | 名称 | [SharedAreaDialog.tsx:147](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L147) |
-| `SharedAreaDialog.5f560187` | 写死 | 请选择城市 | 输入框占位 | [SharedAreaDialog.tsx:148](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L148) |
-| `SharedAreaDialog.a955b56e` | 写死 | 平台还没有启用中的城市 | 空状态 | [SharedAreaDialog.tsx:154](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L154) |
-| `SharedAreaDialog.201892f7` | 写死 | 名称（选填） | 表单标签 | [SharedAreaDialog.tsx:157](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L157) |
-| `SharedAreaDialog.3623480d` | 写死 | 查询中… | 文字 | [SharedAreaDialog.tsx:160](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L160) |
-| `SharedAreaDialog.5f86a27e` | 写死 | 这个城市的共享库里还没有符合条件的区域，可以自己新建（新建的会自动进共享库）。 | 正文 | [SharedAreaDialog.tsx:166](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L166) |
-| `SharedAreaDialog.e778c8e8` | 写死 | 共享区域 | 读屏说明 | [SharedAreaDialog.tsx:168](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L168) |
-| `SharedAreaDialog.d35d7d3b` | 写死 | {…}「{text}」的形状 | 读屏说明 | [SharedAreaDialog.tsx:181](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L181) |
-| `SharedAreaDialog.dad73f20` | 写死 | 收起 | 读屏说明 | [SharedAreaDialog.tsx:181](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L181) |
-| `SharedAreaDialog.e8d98362` | 写死 | 看 | 读屏说明 | [SharedAreaDialog.tsx:181](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L181) |
-| `SharedAreaDialog.4164376a` | 写死 | 看形状 | 按钮 | [SharedAreaDialog.tsx:182](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L182) |
-| `SharedAreaDialog.a51fa1c5` | 写死 | 收起形状 | 按钮 | [SharedAreaDialog.tsx:182](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L182) |
-| `SharedAreaDialog.0b855ef0` | 写死 | 引用「{text}」 | 读屏说明 | [SharedAreaDialog.tsx:186](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L186) |
-| `SharedAreaDialog.98930575` | 写死 | 引用 | 按钮 | [SharedAreaDialog.tsx:193](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L193) |
-| `SharedAreaDialog.bde56059` | 写死 | 只显示了最近修改的 50 个，请输入名称缩小范围。 | 正文 | [SharedAreaDialog.tsx:205](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L205) |
-| `SharedAreaDialog.385a0200` | 写死 | 引用「 | 正文 | [SharedAreaDialog.tsx:214](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L214) |
-| `SharedAreaDialog.630e3a1c` | 写死 | 在你这里叫什么 | 表单标签 | [SharedAreaDialog.tsx:221](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L221) |
-| `SharedAreaDialog.c24cbe16` | 写死 | 业务类型 | 表单标签 | [SharedAreaDialog.tsx:225](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L225) |
-| `SharedAreaDialog.1f027841` | 写死 | 用途 | 表单标签 | [SharedAreaDialog.tsx:233](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L233) |
+| `SharedAreaDialog.d928460a` | 写死 | 这个城市里你已经有同名的区域了，请改个名字再引用。 | 文字 | [SharedAreaDialog.tsx:78](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L78) |
+| `SharedAreaDialog.3b33c067` | 写死 | 这块区域你名下已经有了（共享库里保留的就是你自己建的那份），直接用它即可，不用再引用。 | 文字 | [SharedAreaDialog.tsx:79](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L79) |
+| `SharedAreaDialog.559b2989` | 写死 | 这个区域已经不在共享库里了（可能被停用），请换一个。 | 文字 | [SharedAreaDialog.tsx:80](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L80) |
+| `SharedAreaDialog.7eea8aa3` | 写死 | 这个城市已被平台停用，不能在它下面新增区域。 | 文字 | [SharedAreaDialog.tsx:81](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L81) |
+| `SharedAreaDialog.4b1f17da` | 写死 | 系统暂时无法{action}，请稍后再试。 | 文字 | [SharedAreaDialog.tsx:82](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L82) |
+| `SharedAreaDialog.cc3650e9` | 写死 | 查询共享库 | 文字 | [SharedAreaDialog.tsx:94](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L94)、166 行 |
+| `SharedAreaDialog.a9c24ccb` | 写死 | 请填写区域名称。 | 文字 | [SharedAreaDialog.tsx:104](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L104) |
+| `SharedAreaDialog.637f3df0` | 写死 | 你选的那份已被平台合并，已改为引用共享库里保留的同一块区域 | 文字 | [SharedAreaDialog.tsx:114](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L114) |
+| `SharedAreaDialog.bfeef622` | 写死 | 你选的那份已被平台合并，已改为引用「{redirectedTo}」 | 文字 | [SharedAreaDialog.tsx:114](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L114) |
+| `SharedAreaDialog.b0ab3d54` | 写死 | 引用这个区域 | 文字 | [SharedAreaDialog.tsx:117](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L117) |
+| `SharedAreaDialog.af52535c` | 写死 | 从共享库引用区域 | 文字 | [SharedAreaDialog.tsx:127](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L127) |
+| `SharedAreaDialog.998a8127` | 写死 | 换一个 | 文字 | [SharedAreaDialog.tsx:134](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L134) |
+| `SharedAreaDialog.7f58d4b3` | 写死 | 引用中… | 文字 | [SharedAreaDialog.tsx:136](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L136) |
+| `SharedAreaDialog.16a359cb` | 写死 | 引用到我的区域 | 文字 | [SharedAreaDialog.tsx:137](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L137) |
+| `SharedAreaDialog.7731808a` | 写死 | 取消 | 文字 | [SharedAreaDialog.tsx:142](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L142) |
+| `SharedAreaDialog.aff809af` | 写死 | 共享库里是各家供应商画好的区域，只有名称和形状，不显示是谁建的，也不带价格。引用 = 复制一份到你名下；来源以后改了形状，你的区域不会跟着变，会提示你是否切换。 | 文字 | [SharedAreaDialog.tsx:147](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L147) |
+| `SharedAreaDialog.d4d75801` | 写死 | 城市 | 文字 | [SharedAreaDialog.tsx:152](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L152) |
+| `SharedAreaDialog.5f560187` | 写死 | 请选择城市 | 文字 | [SharedAreaDialog.tsx:153](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L153) |
+| `SharedAreaDialog.a955b56e` | 写死 | 平台还没有启用中的城市 | 文字 | [SharedAreaDialog.tsx:159](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L159) |
+| `SharedAreaDialog.201892f7` | 写死 | 名称（选填） | 文字 | [SharedAreaDialog.tsx:162](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L162) |
+| `SharedAreaDialog.3623480d` | 写死 | 查询中… | 文字 | [SharedAreaDialog.tsx:165](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L165) |
+| `SharedAreaDialog.5f86a27e` | 写死 | 这个城市的共享库里还没有符合条件的区域，可以自己新建（新建的会自动进共享库）。 | 文字 | [SharedAreaDialog.tsx:171](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L171) |
+| `SharedAreaDialog.e778c8e8` | 写死 | 共享区域 | 文字 | [SharedAreaDialog.tsx:173](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L173) |
+| `SharedAreaDialog.d35d7d3b` | 写死 | {…}「{text}」的形状 | 文字 | [SharedAreaDialog.tsx:186](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L186) |
+| `SharedAreaDialog.dad73f20` | 写死 | 收起 | 文字 | [SharedAreaDialog.tsx:186](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L186) |
+| `SharedAreaDialog.e8d98362` | 写死 | 看 | 文字 | [SharedAreaDialog.tsx:186](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L186) |
+| `SharedAreaDialog.4164376a` | 写死 | 看形状 | 文字 | [SharedAreaDialog.tsx:187](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L187) |
+| `SharedAreaDialog.a51fa1c5` | 写死 | 收起形状 | 文字 | [SharedAreaDialog.tsx:187](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L187) |
+| `SharedAreaDialog.0b855ef0` | 写死 | 引用「{text}」 | 文字 | [SharedAreaDialog.tsx:191](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L191) |
+| `SharedAreaDialog.98930575` | 写死 | 引用 | 文字 | [SharedAreaDialog.tsx:197](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L197) |
+| `SharedAreaDialog.bde56059` | 写死 | 只显示了最近修改的 50 个，请输入名称缩小范围。 | 文字 | [SharedAreaDialog.tsx:210](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L210) |
+| `SharedAreaDialog.385a0200` | 写死 | 引用「 | 文字 | [SharedAreaDialog.tsx:219](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L219) |
+| `SharedAreaDialog.630e3a1c` | 写死 | 在你这里叫什么 | 文字 | [SharedAreaDialog.tsx:226](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L226) |
+| `SharedAreaDialog.c24cbe16` | 写死 | 业务类型 | 文字 | [SharedAreaDialog.tsx:230](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L230) |
+| `SharedAreaDialog.1f027841` | 写死 | 用途 | 文字 | [SharedAreaDialog.tsx:238](../../apps/web/src/pages/areas/SharedAreaDialog.tsx#L238) |
 
 ## 多个页面共用：共享库里一个区域的形状预览（SharedAreaPreview.tsx）
 
@@ -1681,16 +1680,16 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `SharedAreaPreview.102b6084` | 写死 |  · 禁行区 {forbid\_polygon\_count} 块 | 文字 | [SharedAreaPreview.tsx:26](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L26) |
-| `SharedAreaPreview.6c6fcfd8` | 写死 | 营运区 {operate\_polygon\_count} 块{…} | 文字 | [SharedAreaPreview.tsx:26](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L26) |
-| `SharedAreaPreview.40bcfb8e` | 写死 | 这个区域已经不在共享库里了（可能被停用），请换一个。 | 正文 | [SharedAreaPreview.tsx:49](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L49) |
-| `SharedAreaPreview.66d11531` | 写死 | 「{name}」的形状没有加载出来。请检查网络后重试。 | 正文 | [SharedAreaPreview.tsx:54](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L54) |
-| `SharedAreaPreview.72c95bfc` | 写死 | 重试 | 按钮 | [SharedAreaPreview.tsx:57](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L57) |
-| `SharedAreaPreview.41757cc8` | 写死 | 正在加载「{name}」的形状 | 名称 | [SharedAreaPreview.tsx:62](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L62) |
-| `SharedAreaPreview.036c730f` | 写死 | 地图没有加载出来，看不到形状。 | 正文 | [SharedAreaPreview.tsx:67](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L67) |
-| `SharedAreaPreview.2ea44a43` | 写死 | 这个环境没有配置地图底图，看不到形状。 | 正文 | [SharedAreaPreview.tsx:67](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L67) |
-| `SharedAreaPreview.b0b119d5` | 写死 | 正在加载地图 | 名称 | [SharedAreaPreview.tsx:74](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L74) |
-| `SharedAreaPreview.53e06879` | 写死 | 「{name}」的形状 | 名称 | [SharedAreaPreview.tsx:85](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L85) |
+| `SharedAreaPreview.102b6084` | 写死 |  · 禁行区 {forbid\_polygon\_count} 块 | 文字 | [SharedAreaPreview.tsx:29](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L29) |
+| `SharedAreaPreview.6c6fcfd8` | 写死 | 营运区 {operate\_polygon\_count} 块{…} | 文字 | [SharedAreaPreview.tsx:29](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L29) |
+| `SharedAreaPreview.40bcfb8e` | 写死 | 这个区域已经不在共享库里了（可能被停用），请换一个。 | 文字 | [SharedAreaPreview.tsx:54](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L54) |
+| `SharedAreaPreview.66d11531` | 写死 | 「{name}」的形状没有加载出来。请检查网络后重试。 | 文字 | [SharedAreaPreview.tsx:59](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L59) |
+| `SharedAreaPreview.72c95bfc` | 写死 | 重试 | 文字 | [SharedAreaPreview.tsx:61](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L61) |
+| `SharedAreaPreview.41757cc8` | 写死 | 正在加载「{name}」的形状 | 文字 | [SharedAreaPreview.tsx:67](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L67) |
+| `SharedAreaPreview.036c730f` | 写死 | 地图没有加载出来，看不到形状。 | 文字 | [SharedAreaPreview.tsx:72](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L72) |
+| `SharedAreaPreview.2ea44a43` | 写死 | 这个环境没有配置地图底图，看不到形状。 | 文字 | [SharedAreaPreview.tsx:72](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L72) |
+| `SharedAreaPreview.b0b119d5` | 写死 | 正在加载地图 | 文字 | [SharedAreaPreview.tsx:79](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L79) |
+| `SharedAreaPreview.53e06879` | 写死 | 「{name}」的形状 | 文字 | [SharedAreaPreview.tsx:90](../../apps/web/src/pages/areas/SharedAreaPreview.tsx#L90) |
 
 ## 多个页面共用：区域的停用（useAreaActions.tsx）
 
@@ -1700,32 +1699,32 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `useAreaActions.600784be` | 写死 | 你没有权限修改区域。需要的话，请联系你们的管理员开通。 | 文字 | [useAreaActions.tsx:22](../../apps/web/src/pages/areas/useAreaActions.tsx#L22) |
-| `useAreaActions.56838b86` | 写死 | 系统暂时无法{action}，请稍后再试。 | 提示 | [useAreaActions.tsx:47](../../apps/web/src/pages/areas/useAreaActions.tsx#L47) |
-| `useAreaActions.576a47d9` | 写死 | 已停用「{…}」 | 提示 | [useAreaActions.tsx:67](../../apps/web/src/pages/areas/useAreaActions.tsx#L67) |
-| `useAreaActions.7182238d` | 写死 | 已删除区域「{…}」 | 提示 | [useAreaActions.tsx:72](../../apps/web/src/pages/areas/useAreaActions.tsx#L72) |
-| `useAreaActions.d09c7db6` | 写死 | 停用 | 文字 | [useAreaActions.tsx:76](../../apps/web/src/pages/areas/useAreaActions.tsx#L76)、121、213 行 |
-| `useAreaActions.f6748df3` | 写死 | 删除 | 文字 | [useAreaActions.tsx:76](../../apps/web/src/pages/areas/useAreaActions.tsx#L76)、121、221 行 |
-| `useAreaActions.eb92f7e4` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useAreaActions.tsx:80](../../apps/web/src/pages/areas/useAreaActions.tsx#L80) |
-| `useAreaActions.6b1dedbc` | 写死 | 有已上架的商品在用这个区域。 | 文字 | [useAreaActions.tsx:86](../../apps/web/src/pages/areas/useAreaActions.tsx#L86) |
-| `useAreaActions.8c66a829` | 写死 | 有 {count} 个已上架的商品在用这个区域。 | 文字 | [useAreaActions.tsx:86](../../apps/web/src/pages/areas/useAreaActions.tsx#L86) |
-| `useAreaActions.4a263352` | 写死 | ，再回来删除 | 文字 | [useAreaActions.tsx:87](../../apps/web/src/pages/areas/useAreaActions.tsx#L87) |
-| `useAreaActions.4dfaa589` | 写死 | {who}请先把这些商品下架，或在商品里去掉这个区域{…}。 | 文字 | [useAreaActions.tsx:87](../../apps/web/src/pages/areas/useAreaActions.tsx#L87) |
-| `useAreaActions.81dc6297` | 写死 | {verb}没有成功。{…} | 文字 | [useAreaActions.tsx:91](../../apps/web/src/pages/areas/useAreaActions.tsx#L91) |
-| `useAreaActions.1bf13f75` | 写死 | 已启用「{…}」 | 提示 | [useAreaActions.tsx:104](../../apps/web/src/pages/areas/useAreaActions.tsx#L104) |
-| `useAreaActions.d7dfec8d` | 写死 | 「{name}」所属的城市「{text}」已被平台停用，不能启用。 | 文字 | [useAreaActions.tsx:108](../../apps/web/src/pages/areas/useAreaActions.tsx#L108) |
-| `useAreaActions.73b92b30` | 写死 | 找不到「{name}」，它可能已被删除。 | 文字 | [useAreaActions.tsx:110](../../apps/web/src/pages/areas/useAreaActions.tsx#L110) |
-| `useAreaActions.964bc399` | 写死 | 启用「{name}」没有成功。{…} | 文字 | [useAreaActions.tsx:111](../../apps/web/src/pages/areas/useAreaActions.tsx#L111) |
-| `useAreaActions.c4995b4f` | 写死 | 启用 | 文字 | [useAreaActions.tsx:111](../../apps/web/src/pages/areas/useAreaActions.tsx#L111)、217 行 |
-| `useAreaActions.4dfb1547` | 写死 | {verb}区域「{name}」？ | 标题 | [useAreaActions.tsx:126](../../apps/web/src/pages/areas/useAreaActions.tsx#L126) |
-| `useAreaActions.4f077d94` | 写死 | 知道了 | 按钮 | [useAreaActions.tsx:134](../../apps/web/src/pages/areas/useAreaActions.tsx#L134)、190 行 |
-| `useAreaActions.be2c0d59` | 写死 | 取消 | 按钮 | [useAreaActions.tsx:139](../../apps/web/src/pages/areas/useAreaActions.tsx#L139) |
-| `useAreaActions.3ce68164` | 写死 | {verb}中… | 文字 | [useAreaActions.tsx:140](../../apps/web/src/pages/areas/useAreaActions.tsx#L140) |
-| `useAreaActions.2d3218c3` | 写死 | 现在不能{verb}。 | 正文 | [useAreaActions.tsx:150](../../apps/web/src/pages/areas/useAreaActions.tsx#L150) |
-| `useAreaActions.f56529c3` | 写死 | 查看这些商品 | 链接 | [useAreaActions.tsx:157](../../apps/web/src/pages/areas/useAreaActions.tsx#L157)、176 行 |
-| `useAreaActions.0dbd7183` | 写死 | 删除后不能恢复。这个区域的 {operate\_polygon\_count} 块营运区、{forbid\_polygon\_count} 块禁行区会一起删除。只是暂时不用的话，可以改为停用。 | 正文 | [useAreaActions.tsx:167](../../apps/web/src/pages/areas/useAreaActions.tsx#L167) |
-| `useAreaActions.92ec47c0` | 写死 | 停用后，建商品时不能再选这个区域，报价时也不再使用它。区域和它的图形都保留，之后可以重新启用。 | 正文 | [useAreaActions.tsx:168](../../apps/web/src/pages/areas/useAreaActions.tsx#L168) |
-| `useAreaActions.43c9a610` | 写死 | 有 {unpublishedUsers} 个没上架的商品选了这个区域，删除后它们会少掉这个区域。 | 正文 | [useAreaActions.tsx:173](../../apps/web/src/pages/areas/useAreaActions.tsx#L173) |
+| `useAreaActions.600784be` | 写死 | 你没有权限修改区域。需要的话，请联系你们的管理员开通。 | 文字 | [useAreaActions.tsx:23](../../apps/web/src/pages/areas/useAreaActions.tsx#L23) |
+| `useAreaActions.56838b86` | 写死 | 系统暂时无法{action}，请稍后再试。 | 提示 | [useAreaActions.tsx:50](../../apps/web/src/pages/areas/useAreaActions.tsx#L50) |
+| `useAreaActions.576a47d9` | 写死 | 已停用「{…}」 | 文字 | [useAreaActions.tsx:73](../../apps/web/src/pages/areas/useAreaActions.tsx#L73) |
+| `useAreaActions.7182238d` | 写死 | 已删除区域「{…}」 | 文字 | [useAreaActions.tsx:78](../../apps/web/src/pages/areas/useAreaActions.tsx#L78) |
+| `useAreaActions.d09c7db6` | 写死 | 停用 | 文字 | [useAreaActions.tsx:82](../../apps/web/src/pages/areas/useAreaActions.tsx#L82)、129、223 行 |
+| `useAreaActions.f6748df3` | 写死 | 删除 | 文字 | [useAreaActions.tsx:82](../../apps/web/src/pages/areas/useAreaActions.tsx#L82)、129、231 行 |
+| `useAreaActions.eb92f7e4` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useAreaActions.tsx:87](../../apps/web/src/pages/areas/useAreaActions.tsx#L87) |
+| `useAreaActions.6b1dedbc` | 写死 | 有已上架的商品在用这个区域。 | 文字 | [useAreaActions.tsx:93](../../apps/web/src/pages/areas/useAreaActions.tsx#L93) |
+| `useAreaActions.8c66a829` | 写死 | 有 {count} 个已上架的商品在用这个区域。 | 文字 | [useAreaActions.tsx:93](../../apps/web/src/pages/areas/useAreaActions.tsx#L93) |
+| `useAreaActions.4a263352` | 写死 | ，再回来删除 | 文字 | [useAreaActions.tsx:95](../../apps/web/src/pages/areas/useAreaActions.tsx#L95) |
+| `useAreaActions.4dfaa589` | 写死 | {who}请先把这些商品下架，或在商品里去掉这个区域{…}。 | 文字 | [useAreaActions.tsx:95](../../apps/web/src/pages/areas/useAreaActions.tsx#L95) |
+| `useAreaActions.81dc6297` | 写死 | {verb}没有成功。{…} | 文字 | [useAreaActions.tsx:99](../../apps/web/src/pages/areas/useAreaActions.tsx#L99) |
+| `useAreaActions.1bf13f75` | 写死 | 已启用「{…}」 | 文字 | [useAreaActions.tsx:112](../../apps/web/src/pages/areas/useAreaActions.tsx#L112) |
+| `useAreaActions.d7dfec8d` | 写死 | 「{name}」所属的城市「{text}」已被平台停用，不能启用。 | 文字 | [useAreaActions.tsx:116](../../apps/web/src/pages/areas/useAreaActions.tsx#L116) |
+| `useAreaActions.73b92b30` | 写死 | 找不到「{name}」，它可能已被删除。 | 文字 | [useAreaActions.tsx:118](../../apps/web/src/pages/areas/useAreaActions.tsx#L118) |
+| `useAreaActions.964bc399` | 写死 | 启用「{name}」没有成功。{…} | 文字 | [useAreaActions.tsx:119](../../apps/web/src/pages/areas/useAreaActions.tsx#L119) |
+| `useAreaActions.c4995b4f` | 写死 | 启用 | 文字 | [useAreaActions.tsx:119](../../apps/web/src/pages/areas/useAreaActions.tsx#L119)、227 行 |
+| `useAreaActions.4dfb1547` | 写死 | {verb}区域「{name}」？ | 文字 | [useAreaActions.tsx:134](../../apps/web/src/pages/areas/useAreaActions.tsx#L134) |
+| `useAreaActions.4f077d94` | 写死 | 知道了 | 文字 | [useAreaActions.tsx:141](../../apps/web/src/pages/areas/useAreaActions.tsx#L141)、197 行 |
+| `useAreaActions.be2c0d59` | 写死 | 取消 | 文字 | [useAreaActions.tsx:146](../../apps/web/src/pages/areas/useAreaActions.tsx#L146) |
+| `useAreaActions.3ce68164` | 写死 | {verb}中… | 文字 | [useAreaActions.tsx:148](../../apps/web/src/pages/areas/useAreaActions.tsx#L148) |
+| `useAreaActions.2d3218c3` | 写死 | 现在不能{verb}。 | 文字 | [useAreaActions.tsx:158](../../apps/web/src/pages/areas/useAreaActions.tsx#L158) |
+| `useAreaActions.f56529c3` | 写死 | 查看这些商品 | 文字 | [useAreaActions.tsx:164](../../apps/web/src/pages/areas/useAreaActions.tsx#L164)、183 行 |
+| `useAreaActions.0dbd7183` | 写死 | 删除后不能恢复。这个区域的 {operate\_polygon\_count} 块营运区、{forbid\_polygon\_count} 块禁行区会一起删除。只是暂时不用的话，可以改为停用。 | 文字 | [useAreaActions.tsx:175](../../apps/web/src/pages/areas/useAreaActions.tsx#L175) |
+| `useAreaActions.92ec47c0` | 写死 | 停用后，建商品时不能再选这个区域，报价时也不再使用它。区域和它的图形都保留，之后可以重新启用。 | 文字 | [useAreaActions.tsx:176](../../apps/web/src/pages/areas/useAreaActions.tsx#L176) |
+| `useAreaActions.43c9a610` | 写死 | 有 {unpublishedUsers} 个没上架的商品选了这个区域，删除后它们会少掉这个区域。 | 文字 | [useAreaActions.tsx:181](../../apps/web/src/pages/areas/useAreaActions.tsx#L181) |
 
 ## 多个页面共用：履约评分（PerformanceView.tsx）
 
@@ -1735,36 +1734,36 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PerformanceView.a6825299` | 写死 | 已暂停。 | 正文 | [PerformanceView.tsx:36](../../apps/web/src/pages/company/PerformanceView.tsx#L36) |
-| `PerformanceView.3729a744` | 写死 | 原因：{…}。 | 正文 | [PerformanceView.tsx:37](../../apps/web/src/pages/company/PerformanceView.tsx#L37) |
-| `PerformanceView.ad69810a` | 写死 | 在观察期。 | 正文 | [PerformanceView.tsx:42](../../apps/web/src/pages/company/PerformanceView.tsx#L42) |
-| `PerformanceView.a7d6017c` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 正文 | [PerformanceView.tsx:43](../../apps/web/src/pages/company/PerformanceView.tsx#L43) |
-| `PerformanceView.64977809` | 写死 | 还没有评分：每天会按最近 {window\_days} 天的数据算一次。完成不足 {min\_completed\_orders} 单时按默认 {…} 分参与比价。 | 正文 | [PerformanceView.tsx:47](../../apps/web/src/pages/company/PerformanceView.tsx#L47) |
-| `PerformanceView.cbfa14cc` | 写死 | 比价用的分 | 正文 | [PerformanceView.tsx:52](../../apps/web/src/pages/company/PerformanceView.tsx#L52)、117 行 |
-| `PerformanceView.cbc4969c` | 写死 | 按数据算出的分 | 正文 | [PerformanceView.tsx:56](../../apps/web/src/pages/company/PerformanceView.tsx#L56) |
-| `PerformanceView.c090692f` | 写死 | 还没有数据 | 正文 | [PerformanceView.tsx:57](../../apps/web/src/pages/company/PerformanceView.tsx#L57) |
-| `PerformanceView.155ed271` | 写死 | 近 {window\_days} 天完成订单 | 正文 | [PerformanceView.tsx:60](../../apps/web/src/pages/company/PerformanceView.tsx#L60) |
-| `PerformanceView.224d946e` | 写死 | {completed\_orders} 单 | 正文 | [PerformanceView.tsx:61](../../apps/web/src/pages/company/PerformanceView.tsx#L61) |
-| `PerformanceView.ace92c1a` | 写死 | 近 {no\_show\_window\_days} 天司机未到 | 正文 | [PerformanceView.tsx:64](../../apps/web/src/pages/company/PerformanceView.tsx#L64) |
-| `PerformanceView.3e101e29` | 写死 | {no\_shows} 次 | 正文 | [PerformanceView.tsx:65](../../apps/web/src/pages/company/PerformanceView.tsx#L65) |
-| `PerformanceView.edc5b1ff` | 写死 | 算的是哪一天 | 正文 | [PerformanceView.tsx:68](../../apps/web/src/pages/company/PerformanceView.tsx#L68) |
-| `PerformanceView.c5850cf2` | 写死 | {date}（{window\_from} 起） | 正文 | [PerformanceView.tsx:69](../../apps/web/src/pages/company/PerformanceView.tsx#L69) |
-| `PerformanceView.264af206` | 写死 | 完成不足 {min\_completed\_orders} 单：比价时按默认 {…} 分算。下面是按现有数据算出的各项，供参考。 | 正文 | [PerformanceView.tsx:72](../../apps/web/src/pages/company/PerformanceView.tsx#L72) |
-| `PerformanceView.3c2a3e20` | 写死 | 评分的各项指标 | 读屏说明 | [PerformanceView.tsx:74](../../apps/web/src/pages/company/PerformanceView.tsx#L74) |
-| `PerformanceView.99d1f93b` | 写死 | 指标 | 表头 | [PerformanceView.tsx:78](../../apps/web/src/pages/company/PerformanceView.tsx#L78) |
-| `PerformanceView.16ea54c5` | 写死 | 近 90 天 | 表头 | [PerformanceView.tsx:79](../../apps/web/src/pages/company/PerformanceView.tsx#L79) |
-| `PerformanceView.556408e1` | 写死 | 得分（5 分制） | 表头 | [PerformanceView.tsx:80](../../apps/web/src/pages/company/PerformanceView.tsx#L80) |
-| `PerformanceView.e9fee82f` | 写死 | 权重 | 表头 | [PerformanceView.tsx:81](../../apps/web/src/pages/company/PerformanceView.tsx#L81) |
-| `PerformanceView.1411bdda` | 写死 | 不计（没有数据） | 正文 | [PerformanceView.tsx:92](../../apps/web/src/pages/company/PerformanceView.tsx#L92) |
-| `PerformanceView.3b34f81a` | 写死 | 规则：评分按最近 {window\_days} 天滚动、每天重算；低于 {…} 进入观察期，低于 {…} 自动暂停{…}；近 {no\_show\_window\_days} 天司机未到 {no\_show\_observation} 次进入观察期、{no\_show\_suspend} 次自动暂停。某一项没有数据时不计入，其余按比例。 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.aa69f09a` | 写死 | ，由运营人工恢复 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.bfbb307f` | 写死 | ，需要平台人工恢复 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.033e593e` | 写死 | 评分趋势 | 标题 | [PerformanceView.tsx:109](../../apps/web/src/pages/company/PerformanceView.tsx#L109) |
-| `PerformanceView.22f82b1b` | 写死 | 评分趋势（最近 14 天） | 读屏说明 | [PerformanceView.tsx:112](../../apps/web/src/pages/company/PerformanceView.tsx#L112) |
-| `PerformanceView.7a1b7641` | 写死 | 日期 | 表头 | [PerformanceView.tsx:116](../../apps/web/src/pages/company/PerformanceView.tsx#L116) |
-| `PerformanceView.d8470d27` | 写死 | 按数据的分 | 表头 | [PerformanceView.tsx:118](../../apps/web/src/pages/company/PerformanceView.tsx#L118) |
-| `PerformanceView.45e8839c` | 写死 | 完成订单 | 表头 | [PerformanceView.tsx:119](../../apps/web/src/pages/company/PerformanceView.tsx#L119) |
-| `PerformanceView.f2b9c90e` | 写死 | （默认） | 正文 | [PerformanceView.tsx:126](../../apps/web/src/pages/company/PerformanceView.tsx#L126) |
+| `PerformanceView.a6825299` | 写死 | 已暂停。 | 文字 | [PerformanceView.tsx:40](../../apps/web/src/pages/company/PerformanceView.tsx#L40) |
+| `PerformanceView.3729a744` | 写死 | 原因：{…}。 | 文字 | [PerformanceView.tsx:41](../../apps/web/src/pages/company/PerformanceView.tsx#L41) |
+| `PerformanceView.ad69810a` | 写死 | 在观察期。 | 文字 | [PerformanceView.tsx:46](../../apps/web/src/pages/company/PerformanceView.tsx#L46) |
+| `PerformanceView.a7d6017c` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 文字 | [PerformanceView.tsx:47](../../apps/web/src/pages/company/PerformanceView.tsx#L47) |
+| `PerformanceView.64977809` | 写死 | 还没有评分：每天会按最近 {window\_days} 天的数据算一次。完成不足 {min\_completed\_orders} 单时按默认 {…} 分参与比价。 | 文字 | [PerformanceView.tsx:51](../../apps/web/src/pages/company/PerformanceView.tsx#L51) |
+| `PerformanceView.cbfa14cc` | 写死 | 比价用的分 | 文字 | [PerformanceView.tsx:56](../../apps/web/src/pages/company/PerformanceView.tsx#L56)、121 行 |
+| `PerformanceView.cbc4969c` | 写死 | 按数据算出的分 | 文字 | [PerformanceView.tsx:60](../../apps/web/src/pages/company/PerformanceView.tsx#L60) |
+| `PerformanceView.c090692f` | 写死 | 还没有数据 | 文字 | [PerformanceView.tsx:61](../../apps/web/src/pages/company/PerformanceView.tsx#L61) |
+| `PerformanceView.155ed271` | 写死 | 近 {window\_days} 天完成订单 | 文字 | [PerformanceView.tsx:64](../../apps/web/src/pages/company/PerformanceView.tsx#L64) |
+| `PerformanceView.224d946e` | 写死 | {completed\_orders} 单 | 文字 | [PerformanceView.tsx:65](../../apps/web/src/pages/company/PerformanceView.tsx#L65) |
+| `PerformanceView.ace92c1a` | 写死 | 近 {no\_show\_window\_days} 天司机未到 | 文字 | [PerformanceView.tsx:68](../../apps/web/src/pages/company/PerformanceView.tsx#L68) |
+| `PerformanceView.3e101e29` | 写死 | {no\_shows} 次 | 文字 | [PerformanceView.tsx:69](../../apps/web/src/pages/company/PerformanceView.tsx#L69) |
+| `PerformanceView.edc5b1ff` | 写死 | 算的是哪一天 | 文字 | [PerformanceView.tsx:72](../../apps/web/src/pages/company/PerformanceView.tsx#L72) |
+| `PerformanceView.c5850cf2` | 写死 | {date}（{window\_from} 起） | 文字 | [PerformanceView.tsx:73](../../apps/web/src/pages/company/PerformanceView.tsx#L73) |
+| `PerformanceView.264af206` | 写死 | 完成不足 {min\_completed\_orders} 单：比价时按默认 {…} 分算。下面是按现有数据算出的各项，供参考。 | 文字 | [PerformanceView.tsx:76](../../apps/web/src/pages/company/PerformanceView.tsx#L76) |
+| `PerformanceView.3c2a3e20` | 写死 | 评分的各项指标 | 文字 | [PerformanceView.tsx:78](../../apps/web/src/pages/company/PerformanceView.tsx#L78) |
+| `PerformanceView.99d1f93b` | 写死 | 指标 | 文字 | [PerformanceView.tsx:82](../../apps/web/src/pages/company/PerformanceView.tsx#L82) |
+| `PerformanceView.16ea54c5` | 写死 | 近 90 天 | 文字 | [PerformanceView.tsx:83](../../apps/web/src/pages/company/PerformanceView.tsx#L83) |
+| `PerformanceView.556408e1` | 写死 | 得分（5 分制） | 文字 | [PerformanceView.tsx:84](../../apps/web/src/pages/company/PerformanceView.tsx#L84) |
+| `PerformanceView.e9fee82f` | 写死 | 权重 | 文字 | [PerformanceView.tsx:85](../../apps/web/src/pages/company/PerformanceView.tsx#L85) |
+| `PerformanceView.1411bdda` | 写死 | 不计（没有数据） | 文字 | [PerformanceView.tsx:96](../../apps/web/src/pages/company/PerformanceView.tsx#L96) |
+| `PerformanceView.3b34f81a` | 写死 | 规则：评分按最近 {window\_days} 天滚动、每天重算；低于 {…} 进入观察期，低于 {…} 自动暂停{…}；近 {no\_show\_window\_days} 天司机未到 {no\_show\_observation} 次进入观察期、{no\_show\_suspend} 次自动暂停。某一项没有数据时不计入，其余按比例。 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.aa69f09a` | 写死 | ，由运营人工恢复 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.bfbb307f` | 写死 | ，需要平台人工恢复 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.033e593e` | 写死 | 评分趋势 | 文字 | [PerformanceView.tsx:112](../../apps/web/src/pages/company/PerformanceView.tsx#L112) |
+| `PerformanceView.22f82b1b` | 写死 | 评分趋势（最近 14 天） | 文字 | [PerformanceView.tsx:116](../../apps/web/src/pages/company/PerformanceView.tsx#L116) |
+| `PerformanceView.7a1b7641` | 写死 | 日期 | 文字 | [PerformanceView.tsx:120](../../apps/web/src/pages/company/PerformanceView.tsx#L120) |
+| `PerformanceView.d8470d27` | 写死 | 按数据的分 | 文字 | [PerformanceView.tsx:122](../../apps/web/src/pages/company/PerformanceView.tsx#L122) |
+| `PerformanceView.45e8839c` | 写死 | 完成订单 | 文字 | [PerformanceView.tsx:123](../../apps/web/src/pages/company/PerformanceView.tsx#L123) |
+| `PerformanceView.f2b9c90e` | 写死 | （默认） | 文字 | [PerformanceView.tsx:130](../../apps/web/src/pages/company/PerformanceView.tsx#L130) |
 
 ## 多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）
 
@@ -1792,147 +1791,147 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `BasicStep.57c95b12` | 写死 | 机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。 | 说明 | [BasicStep.tsx:37](../../apps/web/src/pages/products/BasicStep.tsx#L37) |
-| `BasicStep.0c15419e` | 写死 | 市内任意两点之间，上车点和下车点都要在服务区域里。 | 说明 | [BasicStep.tsx:38](../../apps/web/src/pages/products/BasicStep.tsx#L38) |
-| `BasicStep.778c2f60` | 写死 | 按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。 | 说明 | [BasicStep.tsx:39](../../apps/web/src/pages/products/BasicStep.tsx#L39) |
-| `BasicStep.393736db` | 写死 | 现在有 {usableCount} 个可以选的区域 | 提示 | [BasicStep.tsx:155](../../apps/web/src/pages/products/BasicStep.tsx#L155) |
-| `BasicStep.6cd34035` | 写死 | 已清空：换了城市，原来选的接送点不能用了。 | 文字 | [BasicStep.tsx:172](../../apps/web/src/pages/products/BasicStep.tsx#L172) |
-| `BasicStep.2a9a4a83` | 写死 | 已清空：换了城市，原来选的区域不能用了。 | 文字 | [BasicStep.tsx:173](../../apps/web/src/pages/products/BasicStep.tsx#L173) |
-| `BasicStep.043fd808` | 写死 | 已去掉 {dropped} 个不适用于{…}的区域。 | 文字 | [BasicStep.tsx:184](../../apps/web/src/pages/products/BasicStep.tsx#L184) |
-| `BasicStep.419c1389` | 写死 | {text} 现在排第 {…}，共 {length} 个 | 提示 | [BasicStep.tsx:195](../../apps/web/src/pages/products/BasicStep.tsx#L195) |
-| `BasicStep.947daf90` | 写死 | 调度人：第 {…} 个调度人 | 名称 | [BasicStep.tsx:219](../../apps/web/src/pages/products/BasicStep.tsx#L219) |
-| `BasicStep.4c1601c0` | 写死 | {label}请填写姓名 | 文字 | [BasicStep.tsx:220](../../apps/web/src/pages/products/BasicStep.tsx#L220) |
-| `BasicStep.3b003157` | 写死 | {label}的姓名最多 {maxDispatcherNameLength} 个字 | 文字 | [BasicStep.tsx:221](../../apps/web/src/pages/products/BasicStep.tsx#L221) |
-| `BasicStep.aa2c5067` | 写死 | {label}请填写电话 | 文字 | [BasicStep.tsx:222](../../apps/web/src/pages/products/BasicStep.tsx#L222) |
-| `BasicStep.1e074582` | 写死 | {label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678 | 文字 | [BasicStep.tsx:223](../../apps/web/src/pages/products/BasicStep.tsx#L223) |
-| `BasicStep.bb19f61e` | 写死 | 子品牌：请选择子品牌 | 文字 | [BasicStep.tsx:230](../../apps/web/src/pages/products/BasicStep.tsx#L230) |
-| `BasicStep.6e10848d` | 写死 | 城市：请选择城市 | 文字 | [BasicStep.tsx:231](../../apps/web/src/pages/products/BasicStep.tsx#L231) |
-| `BasicStep.1426817a` | 写死 | 品类：请选择品类 | 文字 | [BasicStep.tsx:232](../../apps/web/src/pages/products/BasicStep.tsx#L232) |
-| `BasicStep.14f655a0` | 写死 | 接送点：请选择机场或车站 | 文字 | [BasicStep.tsx:233](../../apps/web/src/pages/products/BasicStep.tsx#L233) |
-| `BasicStep.3189084d` | 写死 | 车型组：请给「{text}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:236](../../apps/web/src/pages/products/BasicStep.tsx#L236) |
-| `BasicStep.65cc1950` | 写死 | 「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.a778d46f` | 写死 | 「{name}」不能给这个商品用（业务类型或城市不对）。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.b94f01f6` | 写死 | 「{name}」已经被删除。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.dcf86453` | 写死 | 「{name}」已经停用，不能新选。 | 文字 | [BasicStep.tsx:295](../../apps/web/src/pages/products/BasicStep.tsx#L295) |
-| `BasicStep.8d07874f` | 写死 | 服务区域 | 文字 | [BasicStep.tsx:296](../../apps/web/src/pages/products/BasicStep.tsx#L296)、568 行 |
-| `BasicStep.3ff22348` | 写死 | 「{name}」已被平台停用，不能新选。 | 文字 | [BasicStep.tsx:299](../../apps/web/src/pages/products/BasicStep.tsx#L299) |
-| `BasicStep.49ffc66a` | 写死 | 「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。 | 文字 | [BasicStep.tsx:299](../../apps/web/src/pages/products/BasicStep.tsx#L299) |
-| `BasicStep.ac309d25` | 写死 | 车型组 | 文字 | [BasicStep.tsx:300](../../apps/web/src/pages/products/BasicStep.tsx#L300)、744 行 |
-| `BasicStep.87f1806c` | 写死 | 第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线 | 文字 | [BasicStep.tsx:301](../../apps/web/src/pages/products/BasicStep.tsx#L301) |
-| `BasicStep.abbcfdd7` | 写死 | 调度人 | 文字 | [BasicStep.tsx:301](../../apps/web/src/pages/products/BasicStep.tsx#L301)、872 行 |
-| `BasicStep.b95fc26d` | 写死 | 城市 | 文字 | [BasicStep.tsx:302](../../apps/web/src/pages/products/BasicStep.tsx#L302)、405、502 行 |
-| `BasicStep.d1b60758` | 写死 | 这个城市已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:302](../../apps/web/src/pages/products/BasicStep.tsx#L302) |
-| `BasicStep.3a98c779` | 写死 | 这个接送点已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303) |
-| `BasicStep.840fe502` | 写死 | 这个接送点已经不在选的城市里了，请重新选。 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303) |
-| `BasicStep.bc2388ca` | 写死 | 接送点 | 文字 | [BasicStep.tsx:303](../../apps/web/src/pages/products/BasicStep.tsx#L303)、410、528、533 行 |
-| `BasicStep.474ae44a` | 写死 | 这个子品牌已停用，请换一个。 | 文字 | [BasicStep.tsx:304](../../apps/web/src/pages/products/BasicStep.tsx#L304) |
-| `BasicStep.491f2ce7` | 写死 | 子品牌 | 文字 | [BasicStep.tsx:304](../../apps/web/src/pages/products/BasicStep.tsx#L304)、397、461 行 |
-| `BasicStep.0c279cad` | 写死 | 还没有子品牌 | 文字 | [BasicStep.tsx:354](../../apps/web/src/pages/products/BasicStep.tsx#L354) |
-| `BasicStep.144ee8b6` | 写死 | 四 | 文字 | [BasicStep.tsx:361](../../apps/web/src/pages/products/BasicStep.tsx#L361) |
-| `BasicStep.eea64b35` | 写死 | 三 | 文字 | [BasicStep.tsx:361](../../apps/web/src/pages/products/BasicStep.tsx#L361) |
-| `BasicStep.39121ddb` | 写死 | 保存并下一步 | 名称 | [BasicStep.tsx:365](../../apps/web/src/pages/products/BasicStep.tsx#L365) |
-| `BasicStep.4fd337ed` | 写死 | ① 基础信息 | 标题 | [BasicStep.tsx:365](../../apps/web/src/pages/products/BasicStep.tsx#L365) |
-| `BasicStep.96440d75` | 写死 | 上架前要填这一项。 | 正文 | [BasicStep.tsx:368](../../apps/web/src/pages/products/BasicStep.tsx#L368) |
-| `BasicStep.996196c1` | 写死 | 这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。 | 正文 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
-| `BasicStep.0fadd86d` | 写死 | 去填标题 | 按钮 | [BasicStep.tsx:381](../../apps/web/src/pages/products/BasicStep.tsx#L381) |
-| `BasicStep.039aa4d9` | 写死 | 知道了 | 按钮 | [BasicStep.tsx:384](../../apps/web/src/pages/products/BasicStep.tsx#L384) |
-| `BasicStep.6619af1f` | 写死 | 创建后不能修改的内容 | 标题 | [BasicStep.tsx:391](../../apps/web/src/pages/products/BasicStep.tsx#L391) |
-| `BasicStep.2370959a` | 写死 | 这几项创建后不能修改。要换，请新建一个商品。 | 正文 | [BasicStep.tsx:394](../../apps/web/src/pages/products/BasicStep.tsx#L394) |
-| `BasicStep.6072d551` | 写死 | 这几项是供应商创建商品时选定的，创建后不能修改。 | 正文 | [BasicStep.tsx:394](../../apps/web/src/pages/products/BasicStep.tsx#L394) |
-| `BasicStep.5586ba2a` | 写死 | 品类 | 正文 | [BasicStep.tsx:401](../../apps/web/src/pages/products/BasicStep.tsx#L401)、523 行 |
-| `BasicStep.2ae12c53` | 写死 | 这{lockedCount}项创建后不能修改。 | 正文 | [BasicStep.tsx:419](../../apps/web/src/pages/products/BasicStep.tsx#L419) |
-| `BasicStep.91fc2a0f` | 写死 | 选错了只能删掉这个草稿重新建，请先确认。 | 正文 | [BasicStep.tsx:420](../../apps/web/src/pages/products/BasicStep.tsx#L420) |
-| `BasicStep.12c5a147` | 写死 | 子品牌没有加载出来。 | 正文 | [BasicStep.tsx:427](../../apps/web/src/pages/products/BasicStep.tsx#L427) |
-| `BasicStep.a157c08a` | 写死 | 重试 | 按钮 | [BasicStep.tsx:429](../../apps/web/src/pages/products/BasicStep.tsx#L429)、585、757 行 |
-| `BasicStep.f1e9cd98` | 写死 | 正在加载子品牌… | 正文 | [BasicStep.tsx:432](../../apps/web/src/pages/products/BasicStep.tsx#L432) |
-| `BasicStep.1242889f` | 写死 | 还没有子品牌。 | 正文 | [BasicStep.tsx:441](../../apps/web/src/pages/products/BasicStep.tsx#L441) |
-| `BasicStep.58ac90a0` | 写死 | 商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。 | 正文 | [BasicStep.tsx:441](../../apps/web/src/pages/products/BasicStep.tsx#L441) |
-| `BasicStep.6975751c` | 写死 | 新建子品牌 | 按钮 | [BasicStep.tsx:446](../../apps/web/src/pages/products/BasicStep.tsx#L446)、468 行 |
-| `BasicStep.8081d4ea` | 写死 | 还没有子品牌，暂时不能新建商品。 | 正文 | [BasicStep.tsx:451](../../apps/web/src/pages/products/BasicStep.tsx#L451) |
-| `BasicStep.dadec296` | 写死 | 请联系你们的管理员新建子品牌。 | 正文 | [BasicStep.tsx:451](../../apps/web/src/pages/products/BasicStep.tsx#L451) |
-| `BasicStep.3f7a59d0` | 写死 | 请选择 | 选项 | [BasicStep.tsx:487](../../apps/web/src/pages/products/BasicStep.tsx#L487)、841 行 |
-| `BasicStep.93a1cd20` | 写死 | 请选择子品牌 | 提示 | [BasicStep.tsx:493](../../apps/web/src/pages/products/BasicStep.tsx#L493) |
-| `BasicStep.046f24a8` | 写死 | 这个商品的金额都用 {currency} 填写，创建后不能修改。 | 正文 | [BasicStep.tsx:495](../../apps/web/src/pages/products/BasicStep.tsx#L495) |
-| `BasicStep.6806abeb` | 写死 | 子品牌决定这个商品所有金额的币种，创建后不能修改。 | 正文 | [BasicStep.tsx:495](../../apps/web/src/pages/products/BasicStep.tsx#L495) |
-| `BasicStep.b28c1cbf` | 写死 | 有区域的城市 | 文字 | [BasicStep.tsx:509](../../apps/web/src/pages/products/BasicStep.tsx#L509) |
-| `BasicStep.f0de2a0a` | 写死 | 其他城市 | 文字 | [BasicStep.tsx:509](../../apps/web/src/pages/products/BasicStep.tsx#L509) |
-| `BasicStep.fe502194` | 写死 | 输入城市名称或编码查找 | 输入框占位 | [BasicStep.tsx:512](../../apps/web/src/pages/products/BasicStep.tsx#L512) |
-| `BasicStep.b8192995` | 写死 | 平台还没有启用中的城市 | 空状态 | [BasicStep.tsx:513](../../apps/web/src/pages/products/BasicStep.tsx#L513) |
-| `BasicStep.070248c3` | 写死 | 请选择城市 | 提示 | [BasicStep.tsx:516](../../apps/web/src/pages/products/BasicStep.tsx#L516) |
-| `BasicStep.7727afb4` | 写死 | 商品属于一个城市，时间规则都按这个城市的当地时间算。 | 说明 | [BasicStep.tsx:517](../../apps/web/src/pages/products/BasicStep.tsx#L517) |
-| `BasicStep.ccbf19fc` | 写死 | 国家：{…} | 正文 | [BasicStep.tsx:520](../../apps/web/src/pages/products/BasicStep.tsx#L520) |
-| `BasicStep.600ae126` | 写死 | 请选择品类 | 提示 | [BasicStep.tsx:523](../../apps/web/src/pages/products/BasicStep.tsx#L523) |
-| `BasicStep.0496f7fd` | 写死 | 请先选择城市 | 说明 | [BasicStep.tsx:528](../../apps/web/src/pages/products/BasicStep.tsx#L528) |
-| `BasicStep.a0062ba9` | 写死 | 输入名称或三字代码查找 | 输入框占位 | [BasicStep.tsx:538](../../apps/web/src/pages/products/BasicStep.tsx#L538) |
-| `BasicStep.9189023d` | 写死 | 这个城市还没有可选的机场或车站 | 空状态 | [BasicStep.tsx:539](../../apps/web/src/pages/products/BasicStep.tsx#L539) |
-| `BasicStep.7f7c7145` | 写死 | 请选择机场或车站 | 提示 | [BasicStep.tsx:543](../../apps/web/src/pages/products/BasicStep.tsx#L543) |
-| `BasicStep.623a5434` | 写死 | 一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。 | 说明 | [BasicStep.tsx:544](../../apps/web/src/pages/products/BasicStep.tsx#L544) |
-| `BasicStep.c21a8056` | 写死 | 平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。 | 正文 | [BasicStep.tsx:553](../../apps/web/src/pages/products/BasicStep.tsx#L553) |
-| `BasicStep.6b38f594` | 写死 | 服务范围与联系人 | 标题 | [BasicStep.tsx:563](../../apps/web/src/pages/products/BasicStep.tsx#L563) |
-| `BasicStep.0c09b167` | 写死 | 先选城市和品类，这里会列出可以用的区域。 | 正文 | [BasicStep.tsx:573](../../apps/web/src/pages/products/BasicStep.tsx#L573) |
-| `BasicStep.20b0cc27` | 写死 | 正在加载区域… | 正文 | [BasicStep.tsx:579](../../apps/web/src/pages/products/BasicStep.tsx#L579) |
-| `BasicStep.a446be82` | 写死 | 区域没有加载出来。 | 正文 | [BasicStep.tsx:583](../../apps/web/src/pages/products/BasicStep.tsx#L583) |
-| `BasicStep.6660825a` | 写死 | 商品要选它在哪些区域里接单，请先去画一个。 | 正文 | [BasicStep.tsx:595](../../apps/web/src/pages/products/BasicStep.tsx#L595) |
-| `BasicStep.c99c4018` | 写死 | 你们还没有区域。 | 正文 | [BasicStep.tsx:595](../../apps/web/src/pages/products/BasicStep.tsx#L595) |
-| `BasicStep.adf744df` | 写死 | 请先在这个城市画一个区域。 | 正文 | [BasicStep.tsx:599](../../apps/web/src/pages/products/BasicStep.tsx#L599) |
-| `BasicStep.cbc75d8a` | 写死 | 「{cityName}」下还没有区域。 | 正文 | [BasicStep.tsx:599](../../apps/web/src/pages/products/BasicStep.tsx#L599) |
-| `BasicStep.fa72bc0b` | 写死 | 「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。 | 正文 | [BasicStep.tsx:603](../../apps/web/src/pages/products/BasicStep.tsx#L603) |
-| `BasicStep.68ab2980` | 写死 | 运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。 | 正文 | [BasicStep.tsx:604](../../apps/web/src/pages/products/BasicStep.tsx#L604) |
-| `BasicStep.033ffcf3` | 写死 | 「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。 | 正文 | [BasicStep.tsx:608](../../apps/web/src/pages/products/BasicStep.tsx#L608) |
-| `BasicStep.576cbdb7` | 写死 | 区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。 | 正文 | [BasicStep.tsx:609](../../apps/web/src/pages/products/BasicStep.tsx#L609) |
-| `BasicStep.31084b80` | 写死 | 「{cityName}」下能用的 {length} 个区域都已停用。 | 正文 | [BasicStep.tsx:613](../../apps/web/src/pages/products/BasicStep.tsx#L613) |
-| `BasicStep.41ab13ed` | 写死 | 请先启用，或新增一个。 | 正文 | [BasicStep.tsx:613](../../apps/web/src/pages/products/BasicStep.tsx#L613) |
-| `BasicStep.efcfac1a` | 写死 | 请联系你们的管理员。 | 正文 | [BasicStep.tsx:616](../../apps/web/src/pages/products/BasicStep.tsx#L616) |
-| `BasicStep.9f7be5fd` | 写死 | 新增区域 | 按钮 | [BasicStep.tsx:622](../../apps/web/src/pages/products/BasicStep.tsx#L622) |
-| `BasicStep.1ca6ff75` | 写死 | 去区域列表 | 按钮 | [BasicStep.tsx:627](../../apps/web/src/pages/products/BasicStep.tsx#L627) |
-| `BasicStep.b100611d` | 写死 | 重新读取 | 按钮 | [BasicStep.tsx:638](../../apps/web/src/pages/products/BasicStep.tsx#L638) |
-| `BasicStep.d01a675f` | 写死 | 添加区域 | 按钮 | [BasicStep.tsx:645](../../apps/web/src/pages/products/BasicStep.tsx#L645) |
-| `BasicStep.c4e131ac` | 写死 | 按名称搜索 | 名称 | [BasicStep.tsx:646](../../apps/web/src/pages/products/BasicStep.tsx#L646) |
-| `BasicStep.c420a810` | 写死 | 营运区 {operate\_polygon\_count} 块 · 禁行区 {forbid\_polygon\_count} 块 | 说明 | [BasicStep.tsx:653](../../apps/web/src/pages/products/BasicStep.tsx#L653) |
-| `BasicStep.2a783055` | 写死 | 最多 {maxAreas} 个 | 文字 | [BasicStep.tsx:657](../../apps/web/src/pages/products/BasicStep.tsx#L657) |
-| `BasicStep.3133441d` | 写死 | 没有可以选的区域 | 空状态 | [BasicStep.tsx:658](../../apps/web/src/pages/products/BasicStep.tsx#L658) |
-| `BasicStep.64eeae8f` | 写死 | 去新增区域 | 链接 | [BasicStep.tsx:663](../../apps/web/src/pages/products/BasicStep.tsx#L663) |
-| `BasicStep.a918fcb1` | 写死 | 还没有选区域 | 正文 | [BasicStep.tsx:675](../../apps/web/src/pages/products/BasicStep.tsx#L675) |
-| `BasicStep.ac9f31fc` | 写死 | 已停用 | 名称 | [BasicStep.tsx:701](../../apps/web/src/pages/products/BasicStep.tsx#L701) |
-| `BasicStep.60dddc9d` | 写死 | 把 {name} 上移 | 名称 | [BasicStep.tsx:705](../../apps/web/src/pages/products/BasicStep.tsx#L705) |
-| `BasicStep.a1d49a91` | 写死 | 把 {name} 下移 | 名称 | [BasicStep.tsx:706](../../apps/web/src/pages/products/BasicStep.tsx#L706) |
-| `BasicStep.a42c7d35` | 写死 | 移除 {name} | 名称 | [BasicStep.tsx:707](../../apps/web/src/pages/products/BasicStep.tsx#L707)、814 行 |
-| `BasicStep.295e8631` | 写死 | 有 {disabledAreas} 个区域已停用。 | 正文 | [BasicStep.tsx:728](../../apps/web/src/pages/products/BasicStep.tsx#L728) |
-| `BasicStep.8125ff9c` | 写死 | 上架前要把它们重新启用，或在这里移除。 | 正文 | [BasicStep.tsx:729](../../apps/web/src/pages/products/BasicStep.tsx#L729) |
-| `BasicStep.715235ad` | 写死 | 只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。 | 正文 | [BasicStep.tsx:735](../../apps/web/src/pages/products/BasicStep.tsx#L735) |
-| `BasicStep.87efc489` | 写死 | 供应商给这个商品选的区域，排在前面的优先。 | 正文 | [BasicStep.tsx:735](../../apps/web/src/pages/products/BasicStep.tsx#L735) |
-| `BasicStep.0211f1dd` | 写死 | 现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。 | 正文 | [BasicStep.tsx:736](../../apps/web/src/pages/products/BasicStep.tsx#L736) |
-| `BasicStep.5beed051` | 写死 | 正在加载车型组… | 正文 | [BasicStep.tsx:751](../../apps/web/src/pages/products/BasicStep.tsx#L751) |
-| `BasicStep.75ad0be1` | 写死 | 车型组没有加载出来。 | 正文 | [BasicStep.tsx:755](../../apps/web/src/pages/products/BasicStep.tsx#L755) |
-| `BasicStep.5d7d1a64` | 写死 | 平台还没有启用的车型组，暂时不能选。请联系平台运营。 | 正文 | [BasicStep.tsx:761](../../apps/web/src/pages/products/BasicStep.tsx#L761) |
-| `BasicStep.debd7722` | 写死 | 添加车型组 | 按钮 | [BasicStep.tsx:765](../../apps/web/src/pages/products/BasicStep.tsx#L765) |
-| `BasicStep.20785d06` | 写死 | 按名称或编码搜索 | 名称 | [BasicStep.tsx:766](../../apps/web/src/pages/products/BasicStep.tsx#L766) |
-| `BasicStep.7d3aa045` | 写死 | {…} · {seats} 座 | 正文 | [BasicStep.tsx:775](../../apps/web/src/pages/products/BasicStep.tsx#L775)、809 行 |
-| `BasicStep.d5a11772` | 写死 | 最多 {maxVehicleGroups} 个 | 文字 | [BasicStep.tsx:782](../../apps/web/src/pages/products/BasicStep.tsx#L782) |
-| `BasicStep.89fb57ec` | 写死 | 没有可以选的车型组 | 空状态 | [BasicStep.tsx:783](../../apps/web/src/pages/products/BasicStep.tsx#L783) |
-| `BasicStep.66e350c1` | 写死 | 还没有选车型组 | 正文 | [BasicStep.tsx:794](../../apps/web/src/pages/products/BasicStep.tsx#L794) |
-| `BasicStep.a22776a0` | 写死 | 平台已停用 | 名称 | [BasicStep.tsx:810](../../apps/web/src/pages/products/BasicStep.tsx#L810) |
-| `BasicStep.20f07ed5` | 写死 | 人数 / 行李数：{…} | 正文 | [BasicStep.tsx:820](../../apps/web/src/pages/products/BasicStep.tsx#L820) |
-| `BasicStep.abd09a01` | 写死 | 人数 / 行李数 | 正文 | [BasicStep.tsx:825](../../apps/web/src/pages/products/BasicStep.tsx#L825) |
-| `BasicStep.34122b24` | 写死 | {name} 的人数 / 行李数 | 读屏说明 | [BasicStep.tsx:831](../../apps/web/src/pages/products/BasicStep.tsx#L831) |
-| `BasicStep.e4e5ef99` | 写死 | {…}（平台已取消） | 选项 | [BasicStep.tsx:840](../../apps/web/src/pages/products/BasicStep.tsx#L840) |
-| `BasicStep.727d5da8` | 写死 | 请给「{name}」选一个「人数 / 行李数」组合 | 提示 | [BasicStep.tsx:850](../../apps/web/src/pages/products/BasicStep.tsx#L850) |
-| `BasicStep.6e2be048` | 写死 | 原来选的组合平台已经取消，上架前请重新选择。 | 正文 | [BasicStep.tsx:851](../../apps/web/src/pages/products/BasicStep.tsx#L851) |
-| `BasicStep.e3a1da35` | 写死 | 有 {disabledGroups} 个车型组已被平台停用。 | 正文 | [BasicStep.tsx:862](../../apps/web/src/pages/products/BasicStep.tsx#L862) |
-| `BasicStep.9fbcd182` | 写死 | 上架前要在这里移除。 | 正文 | [BasicStep.tsx:863](../../apps/web/src/pages/products/BasicStep.tsx#L863) |
-| `BasicStep.9e98922e` | 写死 | 供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:866](../../apps/web/src/pages/products/BasicStep.tsx#L866) |
-| `BasicStep.b7944ce8` | 写死 | 选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:866](../../apps/web/src/pages/products/BasicStep.tsx#L866) |
-| `BasicStep.7b11c9ea` | 写死 | 还没有调度人 | 正文 | [BasicStep.tsx:876](../../apps/web/src/pages/products/BasicStep.tsx#L876) |
-| `BasicStep.807c0bb4` | 写死 | 姓名 | 正文 | [BasicStep.tsx:899](../../apps/web/src/pages/products/BasicStep.tsx#L899) |
-| `BasicStep.3b758901` | 写死 | 第 {…} 个调度人的姓名 | 读屏说明 | [BasicStep.tsx:900](../../apps/web/src/pages/products/BasicStep.tsx#L900) |
-| `BasicStep.7d8ca2a5` | 写死 | 电话 | 正文 | [BasicStep.tsx:903](../../apps/web/src/pages/products/BasicStep.tsx#L903) |
-| `BasicStep.365305ed` | 写死 | 第 {…} 个调度人的电话 | 读屏说明 | [BasicStep.tsx:904](../../apps/web/src/pages/products/BasicStep.tsx#L904) |
-| `BasicStep.d3bb1d31` | 写死 | 删除第 {…} 个调度人 | 名称 | [BasicStep.tsx:906](../../apps/web/src/pages/products/BasicStep.tsx#L906) |
-| `BasicStep.934b398f` | 写死 | 添加调度人 | 按钮 | [BasicStep.tsx:915](../../apps/web/src/pages/products/BasicStep.tsx#L915) |
-| `BasicStep.ddb7d05a` | 写死 |  最多 {maxDispatchers} 个 | 正文 | [BasicStep.tsx:916](../../apps/web/src/pages/products/BasicStep.tsx#L916) |
-| `BasicStep.784ba285` | 写死 | 第 {…} 个调度人的电话和第 {…} 个相同。 | 正文 | [BasicStep.tsx:922](../../apps/web/src/pages/products/BasicStep.tsx#L922) |
-| `BasicStep.2de9d87d` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。 | 正文 | [BasicStep.tsx:923](../../apps/web/src/pages/products/BasicStep.tsx#L923) |
-| `BasicStep.40ab3df1` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。 | 正文 | [BasicStep.tsx:923](../../apps/web/src/pages/products/BasicStep.tsx#L923) |
+| `BasicStep.57c95b12` | 写死 | 机场或车站 ↔ 市内，分接和送。一个商品对应一个机场或车站。 | 说明 | [BasicStep.tsx:44](../../apps/web/src/pages/products/BasicStep.tsx#L44) |
+| `BasicStep.0c15419e` | 写死 | 市内任意两点之间，上车点和下车点都要在服务区域里。 | 说明 | [BasicStep.tsx:45](../../apps/web/src/pages/products/BasicStep.tsx#L45) |
+| `BasicStep.778c2f60` | 写死 | 按小时包一辆车，卖的是套餐（如 5 小时、10 小时）。 | 说明 | [BasicStep.tsx:46](../../apps/web/src/pages/products/BasicStep.tsx#L46) |
+| `BasicStep.393736db` | 写死 | 现在有 {usableCount} 个可以选的区域 | 文字 | [BasicStep.tsx:167](../../apps/web/src/pages/products/BasicStep.tsx#L167) |
+| `BasicStep.6cd34035` | 写死 | 已清空：换了城市，原来选的接送点不能用了。 | 文字 | [BasicStep.tsx:184](../../apps/web/src/pages/products/BasicStep.tsx#L184) |
+| `BasicStep.2a9a4a83` | 写死 | 已清空：换了城市，原来选的区域不能用了。 | 文字 | [BasicStep.tsx:185](../../apps/web/src/pages/products/BasicStep.tsx#L185) |
+| `BasicStep.043fd808` | 写死 | 已去掉 {dropped} 个不适用于{…}的区域。 | 文字 | [BasicStep.tsx:196](../../apps/web/src/pages/products/BasicStep.tsx#L196) |
+| `BasicStep.419c1389` | 写死 | {text} 现在排第 {…}，共 {length} 个 | 文字 | [BasicStep.tsx:207](../../apps/web/src/pages/products/BasicStep.tsx#L207) |
+| `BasicStep.947daf90` | 写死 | 调度人：第 {…} 个调度人 | 文字 | [BasicStep.tsx:231](../../apps/web/src/pages/products/BasicStep.tsx#L231) |
+| `BasicStep.4c1601c0` | 写死 | {label}请填写姓名 | 文字 | [BasicStep.tsx:232](../../apps/web/src/pages/products/BasicStep.tsx#L232) |
+| `BasicStep.3b003157` | 写死 | {label}的姓名最多 {maxDispatcherNameLength} 个字 | 文字 | [BasicStep.tsx:233](../../apps/web/src/pages/products/BasicStep.tsx#L233) |
+| `BasicStep.aa2c5067` | 写死 | {label}请填写电话 | 文字 | [BasicStep.tsx:234](../../apps/web/src/pages/products/BasicStep.tsx#L234) |
+| `BasicStep.1e074582` | 写死 | {label}的电话只能是数字，可以带开头的 + 和中间的空格、短横线，例如 +81 90 1234 5678 | 文字 | [BasicStep.tsx:235](../../apps/web/src/pages/products/BasicStep.tsx#L235) |
+| `BasicStep.bb19f61e` | 写死 | 子品牌：请选择子品牌 | 文字 | [BasicStep.tsx:242](../../apps/web/src/pages/products/BasicStep.tsx#L242) |
+| `BasicStep.6e10848d` | 写死 | 城市：请选择城市 | 文字 | [BasicStep.tsx:243](../../apps/web/src/pages/products/BasicStep.tsx#L243) |
+| `BasicStep.1426817a` | 写死 | 品类：请选择品类 | 文字 | [BasicStep.tsx:244](../../apps/web/src/pages/products/BasicStep.tsx#L244) |
+| `BasicStep.14f655a0` | 写死 | 接送点：请选择机场或车站 | 文字 | [BasicStep.tsx:245](../../apps/web/src/pages/products/BasicStep.tsx#L245) |
+| `BasicStep.3189084d` | 写死 | 车型组：请给「{text}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:248](../../apps/web/src/pages/products/BasicStep.tsx#L248) |
+| `BasicStep.65cc1950` | 写死 | 「{name}」是运营区域，不能给商品勾选：运营区域只决定能不能接单，不带价格。请换一个报价区域。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.a778d46f` | 写死 | 「{name}」不能给这个商品用（业务类型或城市不对）。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.b94f01f6` | 写死 | 「{name}」已经被删除。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.dcf86453` | 写死 | 「{name}」已经停用，不能新选。 | 文字 | [BasicStep.tsx:307](../../apps/web/src/pages/products/BasicStep.tsx#L307) |
+| `BasicStep.8d07874f` | 写死 | 服务区域 | 文字 | [BasicStep.tsx:308](../../apps/web/src/pages/products/BasicStep.tsx#L308)、579 行 |
+| `BasicStep.3ff22348` | 写死 | 「{name}」已被平台停用，不能新选。 | 文字 | [BasicStep.tsx:311](../../apps/web/src/pages/products/BasicStep.tsx#L311) |
+| `BasicStep.49ffc66a` | 写死 | 「{name}」选的「人数 / 行李数」平台已经取消，请重新选择。 | 文字 | [BasicStep.tsx:311](../../apps/web/src/pages/products/BasicStep.tsx#L311) |
+| `BasicStep.ac309d25` | 写死 | 车型组 | 文字 | [BasicStep.tsx:312](../../apps/web/src/pages/products/BasicStep.tsx#L312)、755 行 |
+| `BasicStep.87f1806c` | 写死 | 第 {…} 个调度人的电话只能是数字，可以带开头的 + 和中间的空格、短横线 | 文字 | [BasicStep.tsx:313](../../apps/web/src/pages/products/BasicStep.tsx#L313) |
+| `BasicStep.abbcfdd7` | 写死 | 调度人 | 文字 | [BasicStep.tsx:313](../../apps/web/src/pages/products/BasicStep.tsx#L313)、883 行 |
+| `BasicStep.b95fc26d` | 写死 | 城市 | 文字 | [BasicStep.tsx:314](../../apps/web/src/pages/products/BasicStep.tsx#L314)、417、514 行 |
+| `BasicStep.d1b60758` | 写死 | 这个城市已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:314](../../apps/web/src/pages/products/BasicStep.tsx#L314) |
+| `BasicStep.3a98c779` | 写死 | 这个接送点已经被平台停用，请换一个。 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315) |
+| `BasicStep.840fe502` | 写死 | 这个接送点已经不在选的城市里了，请重新选。 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315) |
+| `BasicStep.bc2388ca` | 写死 | 接送点 | 文字 | [BasicStep.tsx:315](../../apps/web/src/pages/products/BasicStep.tsx#L315)、422、540、545 行 |
+| `BasicStep.474ae44a` | 写死 | 这个子品牌已停用，请换一个。 | 文字 | [BasicStep.tsx:316](../../apps/web/src/pages/products/BasicStep.tsx#L316) |
+| `BasicStep.491f2ce7` | 写死 | 子品牌 | 文字 | [BasicStep.tsx:316](../../apps/web/src/pages/products/BasicStep.tsx#L316)、409、472 行 |
+| `BasicStep.0c279cad` | 写死 | 还没有子品牌 | 文字 | [BasicStep.tsx:366](../../apps/web/src/pages/products/BasicStep.tsx#L366) |
+| `BasicStep.144ee8b6` | 写死 | 四 | 文字 | [BasicStep.tsx:373](../../apps/web/src/pages/products/BasicStep.tsx#L373) |
+| `BasicStep.eea64b35` | 写死 | 三 | 文字 | [BasicStep.tsx:373](../../apps/web/src/pages/products/BasicStep.tsx#L373) |
+| `BasicStep.39121ddb` | 写死 | 保存并下一步 | 文字 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
+| `BasicStep.4fd337ed` | 写死 | ① 基础信息 | 文字 | [BasicStep.tsx:377](../../apps/web/src/pages/products/BasicStep.tsx#L377) |
+| `BasicStep.96440d75` | 写死 | 上架前要填这一项。 | 文字 | [BasicStep.tsx:380](../../apps/web/src/pages/products/BasicStep.tsx#L380) |
+| `BasicStep.996196c1` | 写死 | 这个商品还没有名字。名字在第 ⑤ 步「商品详情」里填，现在列表里先显示成「未命名的{…}商品」。 | 文字 | [BasicStep.tsx:389](../../apps/web/src/pages/products/BasicStep.tsx#L389) |
+| `BasicStep.0fadd86d` | 写死 | 去填标题 | 文字 | [BasicStep.tsx:392](../../apps/web/src/pages/products/BasicStep.tsx#L392) |
+| `BasicStep.039aa4d9` | 写死 | 知道了 | 文字 | [BasicStep.tsx:395](../../apps/web/src/pages/products/BasicStep.tsx#L395) |
+| `BasicStep.6619af1f` | 写死 | 创建后不能修改的内容 | 文字 | [BasicStep.tsx:402](../../apps/web/src/pages/products/BasicStep.tsx#L402) |
+| `BasicStep.2370959a` | 写死 | 这几项创建后不能修改。要换，请新建一个商品。 | 文字 | [BasicStep.tsx:406](../../apps/web/src/pages/products/BasicStep.tsx#L406) |
+| `BasicStep.6072d551` | 写死 | 这几项是供应商创建商品时选定的，创建后不能修改。 | 正文 | [BasicStep.tsx:406](../../apps/web/src/pages/products/BasicStep.tsx#L406) |
+| `BasicStep.5586ba2a` | 写死 | 品类 | 文字 | [BasicStep.tsx:413](../../apps/web/src/pages/products/BasicStep.tsx#L413)、535 行 |
+| `BasicStep.2ae12c53` | 写死 | 这{lockedCount}项创建后不能修改。 | 文字 | [BasicStep.tsx:431](../../apps/web/src/pages/products/BasicStep.tsx#L431) |
+| `BasicStep.91fc2a0f` | 写死 | 选错了只能删掉这个草稿重新建，请先确认。 | 文字 | [BasicStep.tsx:432](../../apps/web/src/pages/products/BasicStep.tsx#L432) |
+| `BasicStep.12c5a147` | 写死 | 子品牌没有加载出来。 | 文字 | [BasicStep.tsx:438](../../apps/web/src/pages/products/BasicStep.tsx#L438) |
+| `BasicStep.a157c08a` | 写死 | 重试 | 文字 | [BasicStep.tsx:440](../../apps/web/src/pages/products/BasicStep.tsx#L440)、596、768 行 |
+| `BasicStep.f1e9cd98` | 写死 | 正在加载子品牌… | 文字 | [BasicStep.tsx:444](../../apps/web/src/pages/products/BasicStep.tsx#L444) |
+| `BasicStep.1242889f` | 写死 | 还没有子品牌。 | 文字 | [BasicStep.tsx:453](../../apps/web/src/pages/products/BasicStep.tsx#L453) |
+| `BasicStep.58ac90a0` | 写死 | 商品要挂在一个子品牌下面，子品牌决定金额用哪种币种。请先建一个。 | 文字 | [BasicStep.tsx:453](../../apps/web/src/pages/products/BasicStep.tsx#L453) |
+| `BasicStep.6975751c` | 写死 | 新建子品牌 | 文字 | [BasicStep.tsx:457](../../apps/web/src/pages/products/BasicStep.tsx#L457)、479 行 |
+| `BasicStep.8081d4ea` | 写死 | 还没有子品牌，暂时不能新建商品。 | 文字 | [BasicStep.tsx:463](../../apps/web/src/pages/products/BasicStep.tsx#L463) |
+| `BasicStep.dadec296` | 写死 | 请联系你们的管理员新建子品牌。 | 文字 | [BasicStep.tsx:463](../../apps/web/src/pages/products/BasicStep.tsx#L463) |
+| `BasicStep.3f7a59d0` | 写死 | 请选择 | 文字 | [BasicStep.tsx:499](../../apps/web/src/pages/products/BasicStep.tsx#L499)、853 行 |
+| `BasicStep.93a1cd20` | 写死 | 请选择子品牌 | 文字 | [BasicStep.tsx:505](../../apps/web/src/pages/products/BasicStep.tsx#L505) |
+| `BasicStep.046f24a8` | 写死 | 这个商品的金额都用 {currency} 填写，创建后不能修改。 | 文字 | [BasicStep.tsx:507](../../apps/web/src/pages/products/BasicStep.tsx#L507) |
+| `BasicStep.6806abeb` | 写死 | 子品牌决定这个商品所有金额的币种，创建后不能修改。 | 文字 | [BasicStep.tsx:507](../../apps/web/src/pages/products/BasicStep.tsx#L507) |
+| `BasicStep.b28c1cbf` | 写死 | 有区域的城市 | 文字 | [BasicStep.tsx:521](../../apps/web/src/pages/products/BasicStep.tsx#L521) |
+| `BasicStep.f0de2a0a` | 写死 | 其他城市 | 文字 | [BasicStep.tsx:521](../../apps/web/src/pages/products/BasicStep.tsx#L521) |
+| `BasicStep.fe502194` | 写死 | 输入城市名称或编码查找 | 文字 | [BasicStep.tsx:524](../../apps/web/src/pages/products/BasicStep.tsx#L524) |
+| `BasicStep.b8192995` | 写死 | 平台还没有启用中的城市 | 文字 | [BasicStep.tsx:525](../../apps/web/src/pages/products/BasicStep.tsx#L525) |
+| `BasicStep.070248c3` | 写死 | 请选择城市 | 文字 | [BasicStep.tsx:528](../../apps/web/src/pages/products/BasicStep.tsx#L528) |
+| `BasicStep.7727afb4` | 写死 | 商品属于一个城市，时间规则都按这个城市的当地时间算。 | 文字 | [BasicStep.tsx:529](../../apps/web/src/pages/products/BasicStep.tsx#L529) |
+| `BasicStep.ccbf19fc` | 写死 | 国家：{…} | 文字 | [BasicStep.tsx:532](../../apps/web/src/pages/products/BasicStep.tsx#L532) |
+| `BasicStep.600ae126` | 写死 | 请选择品类 | 文字 | [BasicStep.tsx:535](../../apps/web/src/pages/products/BasicStep.tsx#L535) |
+| `BasicStep.0496f7fd` | 写死 | 请先选择城市 | 文字 | [BasicStep.tsx:540](../../apps/web/src/pages/products/BasicStep.tsx#L540) |
+| `BasicStep.a0062ba9` | 写死 | 输入名称或三字代码查找 | 文字 | [BasicStep.tsx:550](../../apps/web/src/pages/products/BasicStep.tsx#L550) |
+| `BasicStep.9189023d` | 写死 | 这个城市还没有可选的机场或车站 | 文字 | [BasicStep.tsx:551](../../apps/web/src/pages/products/BasicStep.tsx#L551) |
+| `BasicStep.7f7c7145` | 写死 | 请选择机场或车站 | 文字 | [BasicStep.tsx:555](../../apps/web/src/pages/products/BasicStep.tsx#L555) |
+| `BasicStep.623a5434` | 写死 | 一个商品对应一个机场或车站。要做多个机场，请每个机场建一个商品。 | 文字 | [BasicStep.tsx:556](../../apps/web/src/pages/products/BasicStep.tsx#L556) |
+| `BasicStep.c21a8056` | 写死 | 平台还没有在「{cityName}」下启用机场或车站，暂时不能建接送机商品。请联系平台运营。 | 文字 | [BasicStep.tsx:565](../../apps/web/src/pages/products/BasicStep.tsx#L565) |
+| `BasicStep.6b38f594` | 写死 | 服务范围与联系人 | 文字 | [BasicStep.tsx:574](../../apps/web/src/pages/products/BasicStep.tsx#L574) |
+| `BasicStep.0c09b167` | 写死 | 先选城市和品类，这里会列出可以用的区域。 | 文字 | [BasicStep.tsx:585](../../apps/web/src/pages/products/BasicStep.tsx#L585) |
+| `BasicStep.20b0cc27` | 写死 | 正在加载区域… | 文字 | [BasicStep.tsx:591](../../apps/web/src/pages/products/BasicStep.tsx#L591) |
+| `BasicStep.a446be82` | 写死 | 区域没有加载出来。 | 文字 | [BasicStep.tsx:594](../../apps/web/src/pages/products/BasicStep.tsx#L594) |
+| `BasicStep.6660825a` | 写死 | 商品要选它在哪些区域里接单，请先去画一个。 | 文字 | [BasicStep.tsx:607](../../apps/web/src/pages/products/BasicStep.tsx#L607) |
+| `BasicStep.c99c4018` | 写死 | 你们还没有区域。 | 文字 | [BasicStep.tsx:607](../../apps/web/src/pages/products/BasicStep.tsx#L607) |
+| `BasicStep.adf744df` | 写死 | 请先在这个城市画一个区域。 | 文字 | [BasicStep.tsx:611](../../apps/web/src/pages/products/BasicStep.tsx#L611) |
+| `BasicStep.cbc75d8a` | 写死 | 「{cityName}」下还没有区域。 | 文字 | [BasicStep.tsx:611](../../apps/web/src/pages/products/BasicStep.tsx#L611) |
+| `BasicStep.fa72bc0b` | 写死 | 「{cityName}」下只有运营区域，还没有能给{categoryName}商品勾选的报价区域。 | 文字 | [BasicStep.tsx:615](../../apps/web/src/pages/products/BasicStep.tsx#L615) |
+| `BasicStep.68ab2980` | 写死 | 运营区域只决定能不能接单，不带价格。请在运营区域里面画一个报价区域（或把运营区域改成「运营 + 报价」），再回来勾选、设价格。 | 文字 | [BasicStep.tsx:616](../../apps/web/src/pages/products/BasicStep.tsx#L616) |
+| `BasicStep.033ffcf3` | 写死 | 「{cityName}」下有 {length} 个区域，但没有一个能给{categoryName}商品用。 | 文字 | [BasicStep.tsx:620](../../apps/web/src/pages/products/BasicStep.tsx#L620) |
+| `BasicStep.576cbdb7` | 写死 | 区域的业务类型要是「{categoryName}」或「通用」。可以新增一个，或把已有区域的业务类型改成「通用」。 | 文字 | [BasicStep.tsx:621](../../apps/web/src/pages/products/BasicStep.tsx#L621) |
+| `BasicStep.31084b80` | 写死 | 「{cityName}」下能用的 {length} 个区域都已停用。 | 文字 | [BasicStep.tsx:625](../../apps/web/src/pages/products/BasicStep.tsx#L625) |
+| `BasicStep.41ab13ed` | 写死 | 请先启用，或新增一个。 | 文字 | [BasicStep.tsx:625](../../apps/web/src/pages/products/BasicStep.tsx#L625) |
+| `BasicStep.efcfac1a` | 写死 | 请联系你们的管理员。 | 文字 | [BasicStep.tsx:628](../../apps/web/src/pages/products/BasicStep.tsx#L628) |
+| `BasicStep.9f7be5fd` | 写死 | 新增区域 | 文字 | [BasicStep.tsx:633](../../apps/web/src/pages/products/BasicStep.tsx#L633) |
+| `BasicStep.1ca6ff75` | 写死 | 去区域列表 | 文字 | [BasicStep.tsx:638](../../apps/web/src/pages/products/BasicStep.tsx#L638) |
+| `BasicStep.b100611d` | 写死 | 重新读取 | 文字 | [BasicStep.tsx:649](../../apps/web/src/pages/products/BasicStep.tsx#L649) |
+| `BasicStep.d01a675f` | 写死 | 添加区域 | 文字 | [BasicStep.tsx:657](../../apps/web/src/pages/products/BasicStep.tsx#L657) |
+| `BasicStep.c4e131ac` | 写死 | 按名称搜索 | 文字 | [BasicStep.tsx:658](../../apps/web/src/pages/products/BasicStep.tsx#L658) |
+| `BasicStep.c420a810` | 写死 | 营运区 {operate\_polygon\_count} 块 · 禁行区 {forbid\_polygon\_count} 块 | 文字 | [BasicStep.tsx:665](../../apps/web/src/pages/products/BasicStep.tsx#L665) |
+| `BasicStep.2a783055` | 写死 | 最多 {maxAreas} 个 | 文字 | [BasicStep.tsx:669](../../apps/web/src/pages/products/BasicStep.tsx#L669) |
+| `BasicStep.3133441d` | 写死 | 没有可以选的区域 | 文字 | [BasicStep.tsx:670](../../apps/web/src/pages/products/BasicStep.tsx#L670) |
+| `BasicStep.64eeae8f` | 写死 | 去新增区域 | 文字 | [BasicStep.tsx:674](../../apps/web/src/pages/products/BasicStep.tsx#L674) |
+| `BasicStep.a918fcb1` | 写死 | 还没有选区域 | 文字 | [BasicStep.tsx:687](../../apps/web/src/pages/products/BasicStep.tsx#L687) |
+| `BasicStep.ac9f31fc` | 写死 | 已停用 | 文字 | [BasicStep.tsx:713](../../apps/web/src/pages/products/BasicStep.tsx#L713) |
+| `BasicStep.60dddc9d` | 写死 | 把 {name} 上移 | 文字 | [BasicStep.tsx:717](../../apps/web/src/pages/products/BasicStep.tsx#L717) |
+| `BasicStep.a1d49a91` | 写死 | 把 {name} 下移 | 文字 | [BasicStep.tsx:718](../../apps/web/src/pages/products/BasicStep.tsx#L718) |
+| `BasicStep.a42c7d35` | 写死 | 移除 {name} | 文字 | [BasicStep.tsx:719](../../apps/web/src/pages/products/BasicStep.tsx#L719)、826 行 |
+| `BasicStep.295e8631` | 写死 | 有 {disabledAreas} 个区域已停用。 | 文字 | [BasicStep.tsx:740](../../apps/web/src/pages/products/BasicStep.tsx#L740) |
+| `BasicStep.8125ff9c` | 写死 | 上架前要把它们重新启用，或在这里移除。 | 文字 | [BasicStep.tsx:741](../../apps/web/src/pages/products/BasicStep.tsx#L741) |
+| `BasicStep.715235ad` | 写死 | 只能选「{cityName}」下、业务类型是「{categoryName}」或「通用」的启用中的报价区域（或「运营 + 报价」）。上下移动可以调整顺序，排在前面的优先。 | 文字 | [BasicStep.tsx:747](../../apps/web/src/pages/products/BasicStep.tsx#L747) |
+| `BasicStep.87efc489` | 写死 | 供应商给这个商品选的区域，排在前面的优先。 | 正文 | [BasicStep.tsx:747](../../apps/web/src/pages/products/BasicStep.tsx#L747) |
+| `BasicStep.0211f1dd` | 写死 | 现在报价时，一个位置落在好几个区域里的话，每个区域都会算一遍价，取最低的；顺序目前只影响价格规则等页面里区域的排列顺序。 | 文字 | [BasicStep.tsx:748](../../apps/web/src/pages/products/BasicStep.tsx#L748) |
+| `BasicStep.5beed051` | 写死 | 正在加载车型组… | 文字 | [BasicStep.tsx:763](../../apps/web/src/pages/products/BasicStep.tsx#L763) |
+| `BasicStep.75ad0be1` | 写死 | 车型组没有加载出来。 | 文字 | [BasicStep.tsx:766](../../apps/web/src/pages/products/BasicStep.tsx#L766) |
+| `BasicStep.5d7d1a64` | 写死 | 平台还没有启用的车型组，暂时不能选。请联系平台运营。 | 文字 | [BasicStep.tsx:773](../../apps/web/src/pages/products/BasicStep.tsx#L773) |
+| `BasicStep.debd7722` | 写死 | 添加车型组 | 文字 | [BasicStep.tsx:777](../../apps/web/src/pages/products/BasicStep.tsx#L777) |
+| `BasicStep.20785d06` | 写死 | 按名称或编码搜索 | 文字 | [BasicStep.tsx:778](../../apps/web/src/pages/products/BasicStep.tsx#L778) |
+| `BasicStep.7d3aa045` | 写死 | {…} · {seats} 座 | 文字 | [BasicStep.tsx:787](../../apps/web/src/pages/products/BasicStep.tsx#L787)、821 行 |
+| `BasicStep.d5a11772` | 写死 | 最多 {maxVehicleGroups} 个 | 文字 | [BasicStep.tsx:794](../../apps/web/src/pages/products/BasicStep.tsx#L794) |
+| `BasicStep.89fb57ec` | 写死 | 没有可以选的车型组 | 文字 | [BasicStep.tsx:795](../../apps/web/src/pages/products/BasicStep.tsx#L795) |
+| `BasicStep.66e350c1` | 写死 | 还没有选车型组 | 文字 | [BasicStep.tsx:806](../../apps/web/src/pages/products/BasicStep.tsx#L806) |
+| `BasicStep.a22776a0` | 写死 | 平台已停用 | 文字 | [BasicStep.tsx:822](../../apps/web/src/pages/products/BasicStep.tsx#L822) |
+| `BasicStep.20f07ed5` | 写死 | 人数 / 行李数：{…} | 文字 | [BasicStep.tsx:832](../../apps/web/src/pages/products/BasicStep.tsx#L832) |
+| `BasicStep.abd09a01` | 写死 | 人数 / 行李数 | 文字 | [BasicStep.tsx:836](../../apps/web/src/pages/products/BasicStep.tsx#L836) |
+| `BasicStep.34122b24` | 写死 | {name} 的人数 / 行李数 | 文字 | [BasicStep.tsx:843](../../apps/web/src/pages/products/BasicStep.tsx#L843) |
+| `BasicStep.e4e5ef99` | 写死 | {…}（平台已取消） | 文字 | [BasicStep.tsx:852](../../apps/web/src/pages/products/BasicStep.tsx#L852) |
+| `BasicStep.727d5da8` | 写死 | 请给「{name}」选一个「人数 / 行李数」组合 | 文字 | [BasicStep.tsx:862](../../apps/web/src/pages/products/BasicStep.tsx#L862) |
+| `BasicStep.6e2be048` | 写死 | 原来选的组合平台已经取消，上架前请重新选择。 | 文字 | [BasicStep.tsx:863](../../apps/web/src/pages/products/BasicStep.tsx#L863) |
+| `BasicStep.e3a1da35` | 写死 | 有 {disabledGroups} 个车型组已被平台停用。 | 文字 | [BasicStep.tsx:874](../../apps/web/src/pages/products/BasicStep.tsx#L874) |
+| `BasicStep.9fbcd182` | 写死 | 上架前要在这里移除。 | 文字 | [BasicStep.tsx:875](../../apps/web/src/pages/products/BasicStep.tsx#L875) |
+| `BasicStep.9e98922e` | 写死 | 供应商能提供的车型，每个车型组带一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 正文 | [BasicStep.tsx:878](../../apps/web/src/pages/products/BasicStep.tsx#L878) |
+| `BasicStep.b7944ce8` | 写死 | 选你能提供的车型。每个车型组选一个「人数 / 行李数」组合：客人的人数或行李数超过这个组合时，这个车型不报价。 | 文字 | [BasicStep.tsx:878](../../apps/web/src/pages/products/BasicStep.tsx#L878) |
+| `BasicStep.7b11c9ea` | 写死 | 还没有调度人 | 文字 | [BasicStep.tsx:888](../../apps/web/src/pages/products/BasicStep.tsx#L888) |
+| `BasicStep.807c0bb4` | 写死 | 姓名 | 文字 | [BasicStep.tsx:911](../../apps/web/src/pages/products/BasicStep.tsx#L911) |
+| `BasicStep.3b758901` | 写死 | 第 {…} 个调度人的姓名 | 文字 | [BasicStep.tsx:912](../../apps/web/src/pages/products/BasicStep.tsx#L912) |
+| `BasicStep.7d8ca2a5` | 写死 | 电话 | 文字 | [BasicStep.tsx:915](../../apps/web/src/pages/products/BasicStep.tsx#L915) |
+| `BasicStep.365305ed` | 写死 | 第 {…} 个调度人的电话 | 文字 | [BasicStep.tsx:916](../../apps/web/src/pages/products/BasicStep.tsx#L916) |
+| `BasicStep.d3bb1d31` | 写死 | 删除第 {…} 个调度人 | 文字 | [BasicStep.tsx:918](../../apps/web/src/pages/products/BasicStep.tsx#L918) |
+| `BasicStep.934b398f` | 写死 | 添加调度人 | 文字 | [BasicStep.tsx:926](../../apps/web/src/pages/products/BasicStep.tsx#L926) |
+| `BasicStep.ddb7d05a` | 写死 |  最多 {maxDispatchers} 个 | 文字 | [BasicStep.tsx:928](../../apps/web/src/pages/products/BasicStep.tsx#L928) |
+| `BasicStep.784ba285` | 写死 | 第 {…} 个调度人的电话和第 {…} 个相同。 | 文字 | [BasicStep.tsx:934](../../apps/web/src/pages/products/BasicStep.tsx#L934) |
+| `BasicStep.2de9d87d` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和你们的调度系统。电话建议带国家区号。 | 文字 | [BasicStep.tsx:935](../../apps/web/src/pages/products/BasicStep.tsx#L935) |
+| `BasicStep.40ab3df1` | 写死 | 接到订单后联系谁。姓名和电话会随订单一起发给平台客服和供应商的调度系统。 | 正文 | [BasicStep.tsx:935](../../apps/web/src/pages/products/BasicStep.tsx#L935) |
 
 ## 多个页面共用：新建子品牌（BrandDialog.tsx）
 
@@ -1942,20 +1941,20 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `BrandDialog.93f397f4` | 写死 | 请填写名称 | 提示 | [BrandDialog.tsx:29](../../apps/web/src/pages/products/BrandDialog.tsx#L29) |
-| `BrandDialog.f0737711` | 写死 | 名称最多 {maxBrandNameLength} 个字 | 提示 | [BrandDialog.tsx:30](../../apps/web/src/pages/products/BrandDialog.tsx#L30) |
-| `BrandDialog.a9a40c56` | 写死 | 已经有同名的子品牌，请换一个名字 | 提示 | [BrandDialog.tsx:31](../../apps/web/src/pages/products/BrandDialog.tsx#L31) |
-| `BrandDialog.98275106` | 写死 | 请选择结算币种 | 提示 | [BrandDialog.tsx:33](../../apps/web/src/pages/products/BrandDialog.tsx#L33) |
-| `BrandDialog.1e385f3e` | 写死 | 已新建子品牌「{name}」 | 提示 | [BrandDialog.tsx:64](../../apps/web/src/pages/products/BrandDialog.tsx#L64) |
-| `BrandDialog.c41f5ae1` | 写死 | 你没有权限新建子品牌。请联系你们的管理员。 | 文字 | [BrandDialog.tsx:71](../../apps/web/src/pages/products/BrandDialog.tsx#L71) |
-| `BrandDialog.e758ef99` | 写死 | 新建 | 文字 | [BrandDialog.tsx:72](../../apps/web/src/pages/products/BrandDialog.tsx#L72)、93 行 |
-| `BrandDialog.834c07b6` | 写死 | 新建子品牌 | 标题 | [BrandDialog.tsx:82](../../apps/web/src/pages/products/BrandDialog.tsx#L82) |
-| `BrandDialog.5e6f59cd` | 写死 | 取消 | 按钮 | [BrandDialog.tsx:90](../../apps/web/src/pages/products/BrandDialog.tsx#L90) |
-| `BrandDialog.c2ccfd74` | 写死 | 新建中… | 文字 | [BrandDialog.tsx:91](../../apps/web/src/pages/products/BrandDialog.tsx#L91) |
-| `BrandDialog.03977e6e` | 写死 | 名称 | 表单标签 | [BrandDialog.tsx:102](../../apps/web/src/pages/products/BrandDialog.tsx#L102) |
-| `BrandDialog.d6cb39c9` | 写死 | 你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。 | 正文 | [BrandDialog.tsx:123](../../apps/web/src/pages/products/BrandDialog.tsx#L123) |
-| `BrandDialog.2eadf784` | 写死 | 结算币种 | 表单标签 | [BrandDialog.tsx:129](../../apps/web/src/pages/products/BrandDialog.tsx#L129) |
-| `BrandDialog.a97099dd` | 写死 | 请选择 | 选项 | [BrandDialog.tsx:134](../../apps/web/src/pages/products/BrandDialog.tsx#L134) |
-| `BrandDialog.6319145b` | 写死 | 这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。 | 正文 | [BrandDialog.tsx:143](../../apps/web/src/pages/products/BrandDialog.tsx#L143) |
-| `BrandDialog.5b267f9b` | 写死 | 币种创建后不能修改。 | 正文 | [BrandDialog.tsx:147](../../apps/web/src/pages/products/BrandDialog.tsx#L147) |
-| `BrandDialog.d717ca52` | 写死 | 选错了只能另建一个子品牌。 | 正文 | [BrandDialog.tsx:148](../../apps/web/src/pages/products/BrandDialog.tsx#L148) |
+| `BrandDialog.93f397f4` | 写死 | 请填写名称 | 文字 | [BrandDialog.tsx:33](../../apps/web/src/pages/products/BrandDialog.tsx#L33) |
+| `BrandDialog.f0737711` | 写死 | 名称最多 {maxBrandNameLength} 个字 | 文字 | [BrandDialog.tsx:34](../../apps/web/src/pages/products/BrandDialog.tsx#L34) |
+| `BrandDialog.a9a40c56` | 写死 | 已经有同名的子品牌，请换一个名字 | 文字 | [BrandDialog.tsx:35](../../apps/web/src/pages/products/BrandDialog.tsx#L35) |
+| `BrandDialog.98275106` | 写死 | 请选择结算币种 | 文字 | [BrandDialog.tsx:37](../../apps/web/src/pages/products/BrandDialog.tsx#L37) |
+| `BrandDialog.1e385f3e` | 写死 | 已新建子品牌「{name}」 | 文字 | [BrandDialog.tsx:68](../../apps/web/src/pages/products/BrandDialog.tsx#L68) |
+| `BrandDialog.c41f5ae1` | 写死 | 你没有权限新建子品牌。请联系你们的管理员。 | 文字 | [BrandDialog.tsx:75](../../apps/web/src/pages/products/BrandDialog.tsx#L75) |
+| `BrandDialog.e758ef99` | 写死 | 新建 | 文字 | [BrandDialog.tsx:76](../../apps/web/src/pages/products/BrandDialog.tsx#L76)、96 行 |
+| `BrandDialog.834c07b6` | 写死 | 新建子品牌 | 文字 | [BrandDialog.tsx:86](../../apps/web/src/pages/products/BrandDialog.tsx#L86) |
+| `BrandDialog.5e6f59cd` | 写死 | 取消 | 文字 | [BrandDialog.tsx:93](../../apps/web/src/pages/products/BrandDialog.tsx#L93) |
+| `BrandDialog.c2ccfd74` | 写死 | 新建中… | 文字 | [BrandDialog.tsx:95](../../apps/web/src/pages/products/BrandDialog.tsx#L95) |
+| `BrandDialog.03977e6e` | 写死 | 名称 | 文字 | [BrandDialog.tsx:105](../../apps/web/src/pages/products/BrandDialog.tsx#L105) |
+| `BrandDialog.d6cb39c9` | 写死 | 你们对外用的品牌名。只有一个品牌的话，填公司或车队的名字就行。 | 文字 | [BrandDialog.tsx:127](../../apps/web/src/pages/products/BrandDialog.tsx#L127) |
+| `BrandDialog.2eadf784` | 写死 | 结算币种 | 文字 | [BrandDialog.tsx:132](../../apps/web/src/pages/products/BrandDialog.tsx#L132) |
+| `BrandDialog.a97099dd` | 写死 | 请选择 | 文字 | [BrandDialog.tsx:138](../../apps/web/src/pages/products/BrandDialog.tsx#L138) |
+| `BrandDialog.6319145b` | 写死 | 这个子品牌下所有商品的价格都用这种币种填写，平台也按它跟你们结算。 | 文字 | [BrandDialog.tsx:147](../../apps/web/src/pages/products/BrandDialog.tsx#L147) |
+| `BrandDialog.5b267f9b` | 写死 | 币种创建后不能修改。 | 文字 | [BrandDialog.tsx:151](../../apps/web/src/pages/products/BrandDialog.tsx#L151) |
+| `BrandDialog.d717ca52` | 写死 | 选错了只能另建一个子品牌。 | 文字 | [BrandDialog.tsx:152](../../apps/web/src/pages/products/BrandDialog.tsx#L152) |

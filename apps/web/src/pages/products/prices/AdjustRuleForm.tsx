@@ -39,7 +39,7 @@ import {
 import { countryName, displayName, shortName } from "../../../lib/master-display.ts";
 import { type PriceContext, activePriceRules, directionName, isStationPlace } from "../../../lib/price-form.ts";
 import { moneyText, readAmount, tidyAmountDisplay } from "../../../lib/product-display.ts";
-import { PRODUCT_FORBIDDEN_TEXT, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
+import { productForbiddenText, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
 import { tidyDate, tidyTime } from "../../../lib/time-input.ts";
 import { useLeaveGuard } from "../../../lib/use-leave-guard.ts";
 import { useLoad } from "../../../lib/use-load.ts";
@@ -298,7 +298,7 @@ export function AdjustRuleForm({ shared, ruleId }: { shared: PricesShared; ruleI
       } else if (err.code === "VERSION_CONFLICT") setConflict(true);
       else if (err.code === "CONCURRENT_UPDATE") setNotice({ kind: "warning", text: "同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。" });
       else if (err.code === "PUBLISH_CHECK_FAILED") setNotice({ kind: "danger", title: "没有保存。", text: "这个商品已上架，改成这样就不满足上架的条件了。" });
-      else if (err.status === 403) setNotice({ kind: "danger", text: PRODUCT_FORBIDDEN_TEXT });
+      else if (err.status === 403) setNotice({ kind: "danger", text: productForbiddenText() });
       else if (err.status === 404) setGone(true);
       else setNotice({ kind: "danger", text: saveFailureText(err, "保存", true) });
     } finally {

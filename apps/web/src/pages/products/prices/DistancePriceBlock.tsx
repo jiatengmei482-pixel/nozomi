@@ -17,7 +17,7 @@ import { TextField } from "../../../components/TextField.tsx";
 import { useToast } from "../../../components/Toast.tsx";
 import { displayName } from "../../../lib/master-display.ts";
 import { amountText, moneyText, readAmount } from "../../../lib/product-display.ts";
-import { PRODUCT_FORBIDDEN_TEXT, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
+import { productForbiddenText, saveFailureText, serverIssues } from "../../../lib/product-failure.ts";
 import { tidyDate } from "../../../lib/time-input.ts";
 import { useLoad } from "../../../lib/use-load.ts";
 import type { ProductFrame } from "../frame.ts";
@@ -88,7 +88,7 @@ export function DistancePriceBlock({ frame, currency, today }: { frame: ProductF
       return `这个商品刚被别人修改过，${what}。已经载入最新的内容，请再试一次。`;
     }
     if (err instanceof ApiError && err.code === "CONCURRENT_UPDATE") return `同时有其他人在修改这个商品，${what}。请再试一次。`;
-    if (err instanceof ApiError && err.status === 403) return PRODUCT_FORBIDDEN_TEXT;
+    if (err instanceof ApiError && err.status === 403) return productForbiddenText();
     if (err instanceof ApiError && err.status === 404) {
       load.reload();
       return `找不到这条计程价，它可能已被别人删除，${what}。已经载入最新的列表。`;

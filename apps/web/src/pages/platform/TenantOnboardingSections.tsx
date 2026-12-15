@@ -3,6 +3,7 @@
  * 履约评分（各项和趋势）、状态变更记录。
  * 暂停、清退、合同新版本走双人复核：提交以后在「待审核」里由另一位同事批准才生效。
  */
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { type ReactNode, useState } from "react";
 import { CURRENCIES, type CurrencyCode } from "@nozomi/domain";
 import { Link } from "react-router";
@@ -40,10 +41,12 @@ import { formatLocalDateTime } from "../../lib/master-display.ts";
 import {
   ACCEPTED_FILE_TYPES,
   ACTOR_NAMES,
+  ACTOR_NAMES_EN,
   DOCUMENT_STATUS_BADGES,
   MAX_FILE_BYTES,
   REQUIREMENT_BADGES,
   TRIGGER_NAMES,
+  TRIGGER_NAMES_EN,
   fileSizeText,
   issueText,
   progressHint,
@@ -603,18 +606,19 @@ function ContractsCard({ company, onChanged }: { company: CompanyOverview; onCha
 
 // ───────────── 状态变更记录 ─────────────
 
-export function StatusEventsTable({ events, audience }: { events: TenantStatusEvent[]; audience: "tenant" | "platform" }) {
-  if (events.length === 0) return <p>还没有状态变化。</p>;
+export function StatusEventsTable({ events, audience, lang = "zh" }: { events: TenantStatusEvent[]; audience: "tenant" | "platform"; lang?: ConsoleLang }) {
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
+  if (events.length === 0) return <p>{tx("还没有状态变化。", "No status changes yet.")}</p>;
   return (
     <div className="table-wrap">
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="状态变更记录列表">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={tx("状态变更记录列表", "Status change history")}>
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">时间</th>
-              <th scope="col">动作</th>
-              <th scope="col">变化</th>
-              <th scope="col">操作</th>
+              <th scope="col">{tx("时间", "Time")}</th>
+              <th scope="col">{tx("动作", "Action")}</th>
+              <th scope="col">{tx("变化", "Change")}</th>
+              <th scope="col">{tx("操作", "By")}</th>
               {audience === "platform" && <th scope="col">说明</th>}
             </tr>
           </thead>
@@ -622,9 +626,9 @@ export function StatusEventsTable({ events, audience }: { events: TenantStatusEv
             {events.map((event) => (
               <tr key={event.id}>
                 <th scope="row">{formatLocalDateTime(event.occurred_at)}</th>
-                <td>{TRIGGER_NAMES[event.trigger]}</td>
-                <td>{statusEventText(event)}</td>
-                <td>{audience === "platform" && event.actor.email ? `${ACTOR_NAMES[event.actor.type]}（${event.actor.email}）` : ACTOR_NAMES[event.actor.type]}</td>
+                <td>{lang === "en" ? TRIGGER_NAMES_EN[event.trigger] : TRIGGER_NAMES[event.trigger]}</td>
+                <td>{statusEventText(event, lang)}</td>
+                <td>{audience === "platform" && event.actor.email ? `${ACTOR_NAMES[event.actor.type]}（${event.actor.email}）` : lang === "en" ? ACTOR_NAMES_EN[event.actor.type] : ACTOR_NAMES[event.actor.type]}</td>
                 {audience === "platform" && (
                   <td>
                     {event.note ?? "—"}

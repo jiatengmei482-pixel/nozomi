@@ -3,10 +3,14 @@
  * 这里把一份表单读成「接口的请求体 + @nozomi/domain 的规则对象 + 写错了的地方」。
  * 范围、上限、缺什么都问 @nozomi/domain（serviceRuleIssues / serviceRuleMissing）；这里只多管「字敲得不成样子」和「填了一半」。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { DEFAULT_CHARTER_ITINERARY, DRIVER_LANGUAGES, type FreeWaitItem, type NightChargeUnit, PRICE_LIMITS, PRODUCT_LIMITS, type RuleIssue, type ServiceCategory, type ServiceRuleContext, type ServiceRules, fixedFreeWaitIssues, fixedFreeWaitMinutes, freeWaitItems, normalizeDailyWindow, serviceRuleIssues } from "@nozomi/domain";
 import type { CharterItineraryBody, DailyWindowBody, FreeWaitBody, ServiceRulesBody } from "../api/products.ts";
 import { LANGUAGE_NAMES, amountText, readAmount } from "./product-display.ts";
 import { tidyDate, tidyTime } from "./time-input.ts";
+
+/** 供应商后台选 English 时的文案（M13-10）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 export interface TierRow {
   hours: string;
@@ -158,8 +162,8 @@ function readWindow(start: string, end: string, ids: [string, string], label: st
   if (start.trim() === "" && end.trim() === "") return null;
   const from = tidyTime(start);
   const to = tidyTime(end);
-  if (from === null) problems.push({ text: `${label}：${start.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, target: ids[0] });
-  if (to === null) problems.push({ text: `${label}：${end.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, target: ids[1] });
+  if (from === null) problems.push({ text: tx(`${label}：${start.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${start.trim() === "" ? `enter a time, e.g. ${example}` : "enter a time from 00:00 to 23:59"}`), target: ids[0] });
+  if (to === null) problems.push({ text: tx(`${label}：${end.trim() === "" ? `请填时间，例如 ${example}` : "请填 00:00 到 23:59 之间的时间"}`, `${label}: ${end.trim() === "" ? `enter a time, e.g. ${example}` : "enter a time from 00:00 to 23:59"}`), target: ids[1] });
   if (from === null || to === null) return null;
   if (from === to) {
     problems.push({ text: `${label}：${sameText}`, target: ids[1] });
@@ -218,50 +222,50 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
     ] as const) {
       if (text.trim() === "") continue;
       const date = tidyDate(text);
-      if (date === null) problems.push({ text: "下单有效期：这不是一个日期，请按 2026-10-08 的格式填写", target });
+      if (date === null) problems.push({ text: tx("下单有效期：这不是一个日期，请按 2026-10-08 的格式填写", "Booking period: not a date; use the format 2026-10-08"), target });
       else assign(date);
     }
     if (saleFrom !== null && saleTo !== null && saleFrom > saleTo) {
-      problems.push({ text: "下单有效期：结束日期不能早于开始日期", target: "sale-to" });
+      problems.push({ text: tx("下单有效期：结束日期不能早于开始日期", "Booking period: the end date can't be earlier than the start date"), target: "sale-to" });
       saleTo = null;
     }
   }
-  const serviceTime = form.allDay ? { start: "00:00", end: "24:00" } : readWindow(form.serviceStart, form.serviceEnd, ["service-time-start", "service-time-end"], "服务时间", "08:00", "开始和结束不能相同。全天都接单请勾「全天 24 小时」", problems);
+  const serviceTime = form.allDay ? { start: "00:00", end: "24:00" } : readWindow(form.serviceStart, form.serviceEnd, ["service-time-start", "service-time-end"], tx("服务时间", "Service hours"), "08:00", tx("开始和结束不能相同。全天都接单请勾「全天 24 小时」", "Start and end can't be the same. To accept orders all day, check “24 hours”"), problems);
   let leadTime: number | null = null;
   const leadText = tidyNumber(form.leadTime);
   if (leadText !== "") {
     if (INTEGER.test(leadText) && Number(leadText) <= PRODUCT_LIMITS.maxLeadTimeHours) leadTime = Number(leadText);
-    else problems.push({ text: `提前预订时长：请填 0 到 ${PRODUCT_LIMITS.maxLeadTimeHours} 之间的整数`, target: "lead-time-input" });
+    else problems.push({ text: tx(`提前预订时长：请填 0 到 ${PRODUCT_LIMITS.maxLeadTimeHours} 之间的整数`, `Booking lead time: enter a whole number from 0 to ${PRODUCT_LIMITS.maxLeadTimeHours}`), target: "lead-time-input" });
   }
   const note = form.note.trim() === "" ? null : form.note.trim();
-  if (note !== null && note.length > PRODUCT_LIMITS.maxNoteLength) problems.push({ text: `备注最多 ${PRODUCT_LIMITS.maxNoteLength} 个字`, target: "note" });
+  if (note !== null && note.length > PRODUCT_LIMITS.maxNoteLength) problems.push({ text: tx(`备注最多 ${PRODUCT_LIMITS.maxNoteLength} 个字`, `Notes can have at most ${PRODUCT_LIMITS.maxNoteLength} characters`), target: "note" });
 
   // 加急预订：没勾就整块清掉
   let quota: number | null = null;
   const tiers: { within_hours: number; surcharge: number }[] = [];
   if (form.urgent) {
     const quotaText = tidyNumber(form.quota);
-    if (quotaText === "0") problems.push({ text: "每日加急库存：要停掉加急，请取消勾选「允许加急预订」", target: "urgent-quota" });
+    if (quotaText === "0") problems.push({ text: tx("每日加急库存：要停掉加急，请取消勾选「允许加急预订」", "Daily urgent quota: to stop urgent bookings, uncheck “Allow urgent bookings”"), target: "urgent-quota" });
     else if (quotaText !== "") {
       if (INTEGER.test(quotaText) && Number(quotaText) <= PRODUCT_LIMITS.maxUrgentDailyQuota) quota = Number(quotaText);
-      else problems.push({ text: `每日加急库存：请填 1 到 ${PRODUCT_LIMITS.maxUrgentDailyQuota.toLocaleString("en-US")} 之间的整数，或留空表示不限`, target: "urgent-quota" });
+      else problems.push({ text: tx(`每日加急库存：请填 1 到 ${PRODUCT_LIMITS.maxUrgentDailyQuota.toLocaleString("en-US")} 之间的整数，或留空表示不限`, `Daily urgent quota: enter a whole number from 1 to ${PRODUCT_LIMITS.maxUrgentDailyQuota.toLocaleString("en-US")}, or leave empty for unlimited`), target: "urgent-quota" });
     }
     const limit = leadTime ?? PRODUCT_LIMITS.maxLeadTimeHours;
     const seen = new Map<number, number>();
     form.tiers.forEach((row, index) => {
-      const label = `加急阶梯第 ${index + 1} 档`;
+      const label = tx(`加急阶梯第 ${index + 1} 档`, `Urgent tier ${index + 1}`);
       const hoursText = tidyNumber(row.hours);
       if (hoursText === "" && row.amount.trim() === "") return;
       let hours: number | null = null;
-      if (hoursText === "") problems.push({ text: `${label}：请填写小时数`, target: `tier-${index}-hours` });
-      else if (!INTEGER.test(hoursText) || Number(hoursText) < 1 || Number(hoursText) > limit) problems.push({ text: limit < 1 ? `${label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时` : leadTime === null ? `${label}：请填 1 到 ${limit} 之间的整数` : `${label}：提前不足的小时数不能超过提前预订时长（现在是 ${limit} 小时），请填 1 到 ${limit}；要把更早下的单也算加急，先把提前预订时长改大`, target: `tier-${index}-hours` });
-      else if (seen.has(Number(hoursText))) problems.push({ text: `第 ${(seen.get(Number(hoursText)) ?? 0) + 1} 档和第 ${index + 1} 档的小时数相同`, target: `tier-${index}-hours` });
+      if (hoursText === "") problems.push({ text: tx(`${label}：请填写小时数`, `${label}: enter the hours`), target: `tier-${index}-hours` });
+      else if (!INTEGER.test(hoursText) || Number(hoursText) < 1 || Number(hoursText) > limit) problems.push({ text: limit < 1 ? tx(`${label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时`, `${label}: with a booking lead time of 0 hours there are no “too late” orders. Turn urgent off, or set the lead time to at least 1 hour`) : leadTime === null ? tx(`${label}：请填 1 到 ${limit} 之间的整数`, `${label}: enter a whole number from 1 to ${limit}`) : tx(`${label}：提前不足的小时数不能超过提前预订时长（现在是 ${limit} 小时），请填 1 到 ${limit}；要把更早下的单也算加急，先把提前预订时长改大`, `${label}: the hours can't exceed the booking lead time (now ${limit} hours); enter 1 to ${limit}. To count earlier orders as urgent too, increase the lead time first`), target: `tier-${index}-hours` });
+      else if (seen.has(Number(hoursText))) problems.push({ text: tx(`第 ${(seen.get(Number(hoursText)) ?? 0) + 1} 档和第 ${index + 1} 档的小时数相同`, `Tiers ${(seen.get(Number(hoursText)) ?? 0) + 1} and ${index + 1} have the same hours`), target: `tier-${index}-hours` });
       else {
         hours = Number(hoursText);
         seen.set(hours, index);
       }
       const surcharge = row.amount.trim() === "" ? null : amount(row.amount, `tier-${index}-amount`, label);
-      if (row.amount.trim() === "") problems.push({ text: `${label}：请填写加收的金额，不加收请填 0`, target: `tier-${index}-amount` });
+      if (row.amount.trim() === "") problems.push({ text: tx(`${label}：请填写加收的金额，不加收请填 0`, `${label}: enter the surcharge amount; enter 0 for none`), target: `tier-${index}-amount` });
       if (hours !== null && surcharge !== null) tiers.push({ within_hours: hours, surcharge });
     });
     tiers.sort((x, y) => y.within_hours - x.within_hours);
@@ -271,8 +275,8 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
   let nightWindow: DailyWindowBody | null = null;
   let nightAmount: number | null = null;
   if (form.night) {
-    nightWindow = readWindow(form.nightStart, form.nightEnd, ["night-start", "night-end"], "夜间时段", "22:00", "开始和结束不能相同", problems);
-    if (form.nightAmount.trim() !== "") nightAmount = amount(form.nightAmount, "night-amount", "夜间加价的金额");
+    nightWindow = readWindow(form.nightStart, form.nightEnd, ["night-start", "night-end"], tx("夜间时段", "Night window"), "22:00", tx("开始和结束不能相同", "Start and end can't be the same"), problems);
+    if (form.nightAmount.trim() !== "") nightAmount = amount(form.nightAmount, "night-amount", tx("夜间加价的金额", "Night surcharge amount"));
   }
 
   // 免费等待：只有这个品类该填的几项
@@ -286,7 +290,7 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
     const minimum = context.minimums[item] ?? 0;
     const text = tidyNumber(field.minutes);
     if (INTEGER.test(text) && Number(text) >= minimum && Number(text) <= PRODUCT_LIMITS.maxFreeWaitMinutes) return { mode: "limited", minutes: Number(text) };
-    problems.push({ text: `免费等待：${INTEGER.test(text) && Number(text) < minimum ? `不能少于平台规定的 ${minimum} 分钟` : `请填 ${minimum} 到 1,440 之间的整数`}`, target: `wait-${item}-minutes` });
+    problems.push({ text: tx(`免费等待：${INTEGER.test(text) && Number(text) < minimum ? `不能少于平台规定的 ${minimum} 分钟` : `请填 ${minimum} 到 1,440 之间的整数`}`, `Free waiting: ${INTEGER.test(text) && Number(text) < minimum ? `can't be less than the platform minimum of ${minimum} minutes` : `enter a whole number from ${minimum} to 1,440`}`), target: `wait-${item}-minutes` });
     return null;
   };
   const freeWait = { pickup: wait("pickup"), dropoff: wait("dropoff"), general: wait("general") };
@@ -295,9 +299,9 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
   const addons: ServiceRulesBody["addons"] = [];
   for (const [id, field] of Object.entries(form.addons)) {
     if (!field.enabled) continue;
-    const label = `附加服务「${context.addonNames[id] ?? ""}」`;
+    const label = tx(`附加服务「${context.addonNames[id] ?? ""}」`, `Extra “${context.addonNames[id] ?? ""}”`);
     if (field.price.trim() === "") {
-      problems.push({ text: `${label}：请填单价，免费提供请填 0`, target: `addon-${id}-price` });
+      problems.push({ text: tx(`${label}：请填单价，免费提供请填 0`, `${label}: enter a price; enter 0 for free`), target: `addon-${id}-price` });
       continue;
     }
     const price = amount(field.price, `addon-${id}-price`, label);
@@ -310,11 +314,11 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
   form.languages.forEach((row, index) => {
     if (row.language === "" && row.price.trim() === "") return;
     const name = (LANGUAGE_NAMES as Record<string, string>)[row.language] ?? row.language;
-    if (row.language === "") problems.push({ text: `司机语言第 ${index + 1} 行：请选择语言`, target: `language-${index}-select` });
-    else if (usedLanguages.has(row.language)) problems.push({ text: `司机语言：${name}已经在第 ${(usedLanguages.get(row.language) ?? 0) + 1} 行了`, target: `language-${index}-select` });
+    if (row.language === "") problems.push({ text: tx(`司机语言第 ${index + 1} 行：请选择语言`, `Driver language row ${index + 1}: choose a language`), target: `language-${index}-select` });
+    else if (usedLanguages.has(row.language)) problems.push({ text: tx(`司机语言：${name}已经在第 ${(usedLanguages.get(row.language) ?? 0) + 1} 行了`, `Driver languages: ${name} is already in row ${(usedLanguages.get(row.language) ?? 0) + 1}`), target: `language-${index}-select` });
     else usedLanguages.set(row.language, index);
-    if (row.price.trim() === "") return void problems.push({ text: `司机语言第 ${index + 1} 行：请填单价，免费提供请填 0`, target: `language-${index}-price` });
-    const price = amount(row.price, `language-${index}-price`, `司机语言第 ${index + 1} 行`);
+    if (row.price.trim() === "") return void problems.push({ text: tx(`司机语言第 ${index + 1} 行：请填单价，免费提供请填 0`, `Driver language row ${index + 1}: enter a price; enter 0 for free`), target: `language-${index}-price` });
+    const price = amount(row.price, `language-${index}-price`, tx(`司机语言第 ${index + 1} 行`, `Driver language row ${index + 1}`));
     if (price !== null && row.language !== "" && usedLanguages.get(row.language) === index) languages.push({ language: row.language, unit_price: price });
   });
 
@@ -325,27 +329,27 @@ export function readRulesForm(form: RulesForm, context: RulesFormContext): Rules
       const tidy = tidyNumber(text);
       if (tidy === "") return 0;
       if (INTEGER.test(tidy) && Number(tidy) <= max) return Number(tidy);
-      problems.push({ text: `${label}：请填 0 到 ${max} 之间的整数（分钟）`, target });
+      problems.push({ text: tx(`${label}：请填 0 到 ${max} 之间的整数（分钟）`, `${label}: enter a whole number from 0 to ${max} (minutes)`), target });
       return 0;
     };
-    const stopOccupancy = minutes(form.itinerary.stopOccupancy, PRODUCT_LIMITS.maxStopOccupancyMinutes, "itinerary-stop-occupancy", "经停点默认占用");
-    const buffer = minutes(form.itinerary.buffer, PRODUCT_LIMITS.maxBufferMinutes, "itinerary-buffer", "整单缓冲");
+    const stopOccupancy = minutes(form.itinerary.stopOccupancy, PRODUCT_LIMITS.maxStopOccupancyMinutes, "itinerary-stop-occupancy", tx("经停点默认占用", "Default time per stop"));
+    const buffer = minutes(form.itinerary.buffer, PRODUCT_LIMITS.maxBufferMinutes, "itinerary-buffer", tx("整单缓冲", "Order buffer"));
     const minText = tidyNumber(form.itinerary.minPackage);
     let minPackage: number | null = null;
     if (minText !== "") {
       if (INTEGER.test(minText) && Number(minText) >= 1 && Number(minText) <= PRICE_LIMITS.maxPackageHours) minPackage = Number(minText);
-      else problems.push({ text: `最低套餐：请填 1 到 ${PRICE_LIMITS.maxPackageHours} 之间的整数（小时），不限请留空`, target: "itinerary-min-package" });
+      else problems.push({ text: tx(`最低套餐：请填 1 到 ${PRICE_LIMITS.maxPackageHours} 之间的整数（小时），不限请留空`, `Minimum package: enter a whole number from 1 to ${PRICE_LIMITS.maxPackageHours} (hours), or leave empty for no minimum`), target: "itinerary-min-package" });
     }
     // 超限提醒线（M9P-10）：空着 = 默认值；范围同服务端
     const ranged = (text: string, fallback: number, min: number, max: number, target: string, label: string, unit: string): number => {
       const tidy = tidyNumber(text);
       if (tidy === "") return fallback;
       if (INTEGER.test(tidy) && Number(tidy) >= min && Number(tidy) <= max) return Number(tidy);
-      problems.push({ text: `${label}：请填 ${min} 到 ${max} 之间的整数（${unit}）`, target });
+      problems.push({ text: tx(`${label}：请填 ${min} 到 ${max} 之间的整数（${unit}）`, `${label}: enter a whole number from ${min} to ${max} (${unit})`), target });
       return fallback;
     };
-    const warnMinutes = ranged(form.itinerary.warnMinutes, DEFAULT_CHARTER_ITINERARY.warnMinutes, PRODUCT_LIMITS.minWarnMinutes, PRODUCT_LIMITS.maxWarnMinutes, "itinerary-warn-minutes", "预计用时提醒线", "分钟");
-    const warnKm = ranged(form.itinerary.warnKm, DEFAULT_CHARTER_ITINERARY.warnKm, PRODUCT_LIMITS.minWarnKm, PRODUCT_LIMITS.maxWarnKm, "itinerary-warn-km", "全程提醒线", "公里");
+    const warnMinutes = ranged(form.itinerary.warnMinutes, DEFAULT_CHARTER_ITINERARY.warnMinutes, PRODUCT_LIMITS.minWarnMinutes, PRODUCT_LIMITS.maxWarnMinutes, "itinerary-warn-minutes", tx("预计用时提醒线", "Estimated duration reminder"), tx("分钟", "minutes"));
+    const warnKm = ranged(form.itinerary.warnKm, DEFAULT_CHARTER_ITINERARY.warnKm, PRODUCT_LIMITS.minWarnKm, PRODUCT_LIMITS.maxWarnKm, "itinerary-warn-km", tx("全程提醒线", "Total distance reminder"), tx("公里", "km"));
     itinerary = { dropoff_itinerary_surcharge: form.itinerary.dropoffSurcharge, stop_occupancy_minutes: stopOccupancy, buffer_minutes: buffer, min_package_hours: minPackage, warn_minutes: warnMinutes, warn_km: warnKm, suggest_stop_order: form.itinerary.suggestStopOrder };
   }
 
@@ -381,21 +385,21 @@ export function ruleIssueText(issue: Pick<RuleIssue, "path" | "reason" | "detail
   const detail = issue.detail ?? {};
   switch (issue.reason) {
     case "TIER_NOT_WITHIN_LEAD_TIME":
-      return typeof detail["lead_time_hours"] === "number" && detail["lead_time_hours"] < 1 ? "加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时" : `加急阶梯：请填 1 到 ${detail["lead_time_hours"] ?? "提前预订时长"} 之间的整数`;
+      return typeof detail["lead_time_hours"] === "number" && detail["lead_time_hours"] < 1 ? tx("加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时", "Urgent tiers: with a booking lead time of 0 hours there are no “too late” orders. Turn urgent off, or set the lead time to at least 1 hour") : tx(`加急阶梯：请填 1 到 ${detail["lead_time_hours"] ?? "提前预订时长"} 之间的整数`, `Urgent tiers: enter a whole number from 1 to ${detail["lead_time_hours"] ?? "the booking lead time"}`);
     case "BELOW_PLATFORM_MINIMUM":
-      return `免费等待：不能少于平台规定的 ${detail["min"] ?? ""} 分钟`;
+      return tx(`免费等待：不能少于平台规定的 ${detail["min"] ?? ""} 分钟`, `Free waiting: can't be less than the platform minimum of ${detail["min"] ?? ""} minutes`);
     case "FIXED_BY_PLATFORM":
-      return `免费等待：包车由平台固定为 ${detail["minutes"] ?? 0} 分钟（从约定的开始时间起计入套餐时长），不能改`;
+      return tx(`免费等待：包车由平台固定为 ${detail["minutes"] ?? 0} 分钟（从约定的开始时间起计入套餐时长），不能改`, `Free waiting: charters are fixed by the platform at ${detail["minutes"] ?? 0} minutes (counted in the package time from the agreed start) and can't be changed`);
     case "OUT_OF_RANGE":
-      return `请填 ${detail["min"] ?? 0} 到 ${detail["max"] ?? ""} 之间的数`;
+      return tx(`请填 ${detail["min"] ?? 0} 到 ${detail["max"] ?? ""} 之间的数`, `Enter a number from ${detail["min"] ?? 0} to ${detail["max"] ?? ""}`);
     case "TOO_MANY":
-      return `最多 ${detail["max"] ?? ""} 条`;
+      return tx(`最多 ${detail["max"] ?? ""} 条`, `At most ${detail["max"] ?? ""} items`);
     case "TOO_LONG":
-      return `最多 ${detail["max"] ?? ""} 个字`;
+      return tx(`最多 ${detail["max"] ?? ""} 个字`, `At most ${detail["max"] ?? ""} characters`);
     case "DUPLICATE":
-      return "有重复的内容";
+      return tx("有重复的内容", "Duplicate content");
     default:
-      return "这一项不符合要求，请检查后重试";
+      return tx("这一项不符合要求，请检查后重试", "This item doesn't meet the requirements. Check it and try again");
   }
 }
 

@@ -5,6 +5,8 @@
  * 所以「输入 → ↓ → Enter」和「输入 → Enter」选中的都是第一个匹配项。
  * 重新输入了和已选项一模一样的文字时（值没变，不会有变更通知）面板也照常打开。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 import { type KeyboardEvent, type Ref, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Icon } from "./Icon.tsx";
 
@@ -56,6 +58,8 @@ function matches(option: ComboboxOption, query: string, match: (haystack: string
 }
 
 export function Combobox({ label, options, value, onChange, placeholder, errors = [], hint, emptyText, noMatchText, loading = false, loadFailed = false, required = false, readOnly = false, inline = false, clearLabel, onBlur, ref, match = contains }: ComboboxProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const id = useId();
   const listId = `${id}-list`;
   const errorId = `${id}-error`;
@@ -210,9 +214,9 @@ export function Combobox({ label, options, value, onChange, placeholder, errors 
           <Icon name="chevron-down" />
         </span>
         <ul id={listId} role="listbox" aria-label={label} className="combobox__panel" hidden={!open} onPointerDown={(event) => event.preventDefault()}>
-          {loading && <li className="combobox__note">加载中…</li>}
-          {loadFailed && <li className="combobox__note">加载失败</li>}
-          {!loading && !loadFailed && visible.length === 0 && <li className="combobox__note">{options.length === 0 ? (emptyText ?? "没有匹配的选项") : (noMatchText?.((query ?? "").trim()) ?? "没有匹配的选项")}</li>}
+          {loading && <li className="combobox__note">{tx("加载中…", "Loading…")}</li>}
+          {loadFailed && <li className="combobox__note">{tx("加载失败", "Could not load")}</li>}
+          {!loading && !loadFailed && visible.length === 0 && <li className="combobox__note">{options.length === 0 ? (emptyText ?? tx("没有匹配的选项", "No matching options")) : (noMatchText?.((query ?? "").trim()) ?? tx("没有匹配的选项", "No matching options"))}</li>}
           {!loading && !loadFailed && visible.length > 0 && options.length === 0 && emptyText !== undefined && <li className="combobox__note">{emptyText}</li>}
           {!loading &&
             visible.map((option, index) => {

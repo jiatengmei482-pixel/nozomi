@@ -5,6 +5,7 @@ import { PROFILE_FIELD_NAMES } from "@nozomi/domain";
 import { ApiError } from "../api/client.ts";
 import type { ProfileChangeStatus, ProfileInput } from "../api/onboarding.ts";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
+import type { ConsoleLang } from "./console-lang.ts";
 
 export const PROFILE_DISPLAY_FIELDS: readonly { key: keyof ProfileInput; label: string; hint?: string; type?: string }[] = [
   { key: "country_code", label: `${PROFILE_FIELD_NAMES.country_code}（两位代码）`, hint: "如 JP、KR。决定要交哪些资质。" },
@@ -15,6 +16,39 @@ export const PROFILE_DISPLAY_FIELDS: readonly { key: keyof ProfileInput; label: 
   { key: "contact_phone", label: PROFILE_FIELD_NAMES.contact_phone, hint: "带国家码，如 +81 3-1234-5678。", type: "tel" },
   { key: "contact_email", label: PROFILE_FIELD_NAMES.contact_email, type: "email" },
 ];
+
+/** 英文的字段叫法（供应商后台选 English 时，M13-08）。 */
+export const PROFILE_FIELD_NAMES_EN: Readonly<Record<keyof typeof PROFILE_FIELD_NAMES, string>> = {
+  name: "Display name",
+  country_code: "Country",
+  legal_name: "Legal name",
+  registration_no: "Registration number",
+  address: "Registered address",
+  contact_name: "Contact person",
+  contact_phone: "Contact phone",
+  contact_email: "Contact email",
+};
+
+const PROFILE_HINTS_EN: Readonly<Partial<Record<keyof ProfileInput, string>>> = {
+  country_code: "e.g. JP, KR. Decides which documents you need to submit.",
+  legal_name: "Same as on your business license or company register.",
+  registration_no: "Business license number, corporate registration number or unified social credit code.",
+  contact_phone: "With country code, e.g. +81 3-1234-5678.",
+};
+
+export function profileFieldName(key: keyof typeof PROFILE_FIELD_NAMES, lang: ConsoleLang = "zh"): string {
+  return (lang === "en" ? PROFILE_FIELD_NAMES_EN : PROFILE_FIELD_NAMES)[key];
+}
+
+/** 表单字段按语言换叫法和提示。 */
+export function profileDisplayFields(lang: ConsoleLang = "zh"): typeof PROFILE_DISPLAY_FIELDS {
+  if (lang !== "en") return PROFILE_DISPLAY_FIELDS;
+  return PROFILE_DISPLAY_FIELDS.map((field) => {
+    const hint = PROFILE_HINTS_EN[field.key];
+    const label = field.key === "country_code" ? "Country (2-letter code)" : PROFILE_FIELD_NAMES_EN[field.key];
+    return { key: field.key, label, ...(hint === undefined ? {} : { hint }), ...(field.type === undefined ? {} : { type: field.type }) };
+  });
+}
 
 export function emptyProfile(): ProfileInput {
   return { country_code: null, legal_name: null, registration_no: null, address: null, contact_name: null, contact_phone: null, contact_email: null };
@@ -32,6 +66,13 @@ export function cleanProfile(profile: ProfileInput): ProfileInput {
   return out;
 }
 
+const PROFILE_CHANGE_EN: Readonly<Record<ProfileChangeStatus, string>> = { pending: "Waiting for platform review", approved: "Approved", rejected: "Rejected", withdrawn: "Withdrawn" };
+
+export function profileChangeBadge(status: ProfileChangeStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = PROFILE_CHANGE_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: PROFILE_CHANGE_EN[status] } : badge;
+}
+
 export const PROFILE_CHANGE_BADGES: Readonly<Record<ProfileChangeStatus, BadgeSpec>> = {
   pending: { tone: "warning", label: "等平台审核" },
   approved: { tone: "success", label: "已生效" },
@@ -40,8 +81,19 @@ export const PROFILE_CHANGE_BADGES: Readonly<Record<ProfileChangeStatus, BadgeSp
 };
 
 /** 企业信息、资料修改相关的错误码说成人话；不认识的返回 null（由调用方按通用的说）。 */
-export function profileProblem(err: unknown): string | null {
+const PROFILE_PROBLEMS_EN: Readonly<Record<string, string>> = {
+  VERSION_CONFLICT: "Someone else just changed this. Refresh the page to see the latest, then edit again.",
+  VALIDATION_FAILED: "Some entries are invalid: the country must be a 2-letter code, the email must be a valid address, and names cannot be empty or the same as now.",
+  PROFILE_FIELDS_LOCKED: "The legal name, registration number and country cannot be changed directly. Use “Request a change” below for the legal name and registration number; contact the platform to change the country.",
+  PROFILE_CHANGE_PENDING_EXISTS: "A request is already waiting for platform review. Withdraw it first, then submit a new one.",
+  PROFILE_CHANGE_REVIEW_PENDING: "A second review has been started for this request: approve, reject or withdraw it under “Pending review”.",
+  PROFILE_CHANGE_STATE_INVALID: "This request has already been decided. Refresh the page.",
+  TENANT_TERMINATED: "Your account has been terminated and can no longer be changed.",
+};
+
+export function profileProblem(err: unknown, lang: ConsoleLang = "zh"): string | null {
   if (!(err instanceof ApiError)) return null;
+  if (lang === "en") return PROFILE_PROBLEMS_EN[err.code] ?? (err.status === 403 ? "You don’t have permission to do this." : null);
   switch (err.code) {
     case "VERSION_CONFLICT":
       return "刚被别人改过。请刷新页面看最新的内容，再改。";

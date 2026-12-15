@@ -5,6 +5,8 @@
  * 图形层只通过 `MapSurface`（lib/map-surface.ts）和底图打交道：坐标换像素、点击换坐标、移动视野。现在的底图是 Leaflet + 配置的瓦片；
  * 测试和以后换底图时换一个 `surfaceFactory` 即可，这里不用改。颜色只用设计令牌（样式文件 areas.css 的 `area-color--N`）。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { type AreaOverlapPiece, type AreaPolygonKind, type AreaRole, type Position, locatePoint } from "@nozomi/domain";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { MapTiles } from "../../api/areas.ts";
@@ -84,7 +86,10 @@ export function areasAt(areas: readonly OverviewArea[], point: LatLngPoint): str
 
 const isOperating = (area: OverviewArea): boolean => area.role === "operating";
 
-export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, showOverlaps, focusSignal, marker, outside, conflicts = null, label = "区域地图", surfaceFactory = createLeafletSurface }: AreaOverviewMapProps) {
+export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, showOverlaps, focusSignal, marker, outside, conflicts = null, label: labelProp, surfaceFactory = createLeafletSurface }: AreaOverviewMapProps) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
+  const label = labelProp ?? tx("区域地图", "Area map");
   const containerRef = useRef<HTMLDivElement>(null);
   const clipPrefix = `overview-clip-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const surfaceRef = useRef<MapSurface | null>(null);
@@ -171,7 +176,7 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
 
   return (
     <div className="area-map area-overview-map">
-      <div ref={containerRef} className="area-map__canvas" role="application" aria-label={`${label}：拖动平移，滚轮或加减号缩放；区域的名称、形状和重叠在旁边的列表里`} />
+      <div ref={containerRef} className="area-map__canvas" role="application" aria-label={tx(`${label}：拖动平移，滚轮或加减号缩放；区域的名称、形状和重叠在旁边的列表里`, `${label}: drag to pan, scroll or use plus/minus to zoom; area names, shapes and overlaps are in the list beside`)} />
       {ready && surface && (
         <svg className="area-map__overlay" aria-hidden="true">
           <defs>
@@ -256,19 +261,19 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
         </svg>
       )}
       <div className="area-map__controls">
-        <button type="button" className="icon-button area-map__control" aria-label="放大" onClick={() => surfaceRef.current?.zoomIn()}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("放大", "Zoom in")} onClick={() => surfaceRef.current?.zoomIn()}>
           <Icon name="plus" />
         </button>
-        <button type="button" className="icon-button area-map__control" aria-label="缩小" onClick={() => surfaceRef.current?.zoomOut()}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("缩小", "Zoom out")} onClick={() => surfaceRef.current?.zoomOut()}>
           <Icon name="minus" />
         </button>
-        <button type="button" className="icon-button area-map__control" aria-label="看全部区域" disabled={areas.length === 0} onClick={() => fitTo(null)}>
+        <button type="button" className="icon-button area-map__control" aria-label={tx("看全部区域", "Show all areas")} disabled={areas.length === 0} onClick={() => fitTo(null)}>
           <Icon name="map" />
         </button>
       </div>
-      {tileTrouble && <p className="area-map__hint area-map__hint--trouble">底图没有加载出来。区域照常显示，名称和重叠见旁边的列表。</p>}
+      {tileTrouble && <p className="area-map__hint area-map__hint--trouble">{tx("底图没有加载出来。区域照常显示，名称和重叠见旁边的列表。", "The base map could not be loaded. Areas are still shown; see the list beside for names and overlaps.")}</p>}
       <div className="area-map__footer">
-        <ul className="area-map__legend" aria-label="图例">
+        <ul className="area-map__legend" aria-label={tx("图例", "Legend")}>
           {hasOperating && (
             <li>
               <svg className="legend-swatch area-overview--operating" viewBox="0 0 24 14" aria-hidden="true">
@@ -276,7 +281,7 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
                 <path className="area-overview-stroke area-color--0" d="M2,2H22V12H2Z" />
               </svg>
               <span>
-                <strong>运营区域</strong> 虚线：只决定能不能接单
+                <strong>{tx("运营区域", "Operating areas")}</strong>{tx(" 虚线：只决定能不能接单", " Dashed: only decides whether orders can be accepted")}
               </span>
             </li>
           )}
@@ -287,18 +292,18 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
             </svg>
             {hasOperating ? (
               <span>
-                <strong>报价区域 / 运营 + 报价</strong> 实线：颜色同列表圆点
+                <strong>{tx("报价区域 / 运营 + 报价", "Pricing / Operating + pricing")}</strong>{tx(" 实线：颜色同列表圆点", " Solid: same color as the list dot")}
               </span>
             ) : (
               <span>
-                <strong>区域</strong> 颜色和列表的圆点一致
+                <strong>{tx("区域", "Areas")}</strong>{tx(" 颜色和列表的圆点一致", " Same color as the list dot")}
               </span>
             )}
           </li>
           <li>
             <Swatch kind="forbid" />
             <span>
-              <strong>报价区域的禁行区</strong> 点落在里面，用到这个区域的商品一律不报价
+              <strong>{tx("报价区域的禁行区", "Excluded zone of a pricing area")}</strong>{tx(" 点落在里面，用到这个区域的商品一律不报价", " Products using this area never quote for points inside")}
             </span>
           </li>
           {showOverlaps && (
@@ -307,7 +312,7 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
                 <path className="area-overlap" d="M2,2H22V12H2Z" />
               </svg>
               <span>
-                <strong>重叠的地方</strong> 报价区域之间，取最低价
+                <strong>{tx("重叠的地方", "Overlap")}</strong>{tx(" 报价区域之间，取最低价", " Between pricing areas; the lowest price is used")}
               </span>
             </li>
           )}
@@ -317,7 +322,7 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
                 <path className="area-conflict" d="M2,2H22V12H2Z" />
               </svg>
               <span>
-                <strong>三层区域重叠</strong> 同一个包车商品里同一层、或基础价和上下车加价区域重叠，不允许
+                <strong>{tx("三层区域重叠", "Layer overlap")}</strong>{tx(" 同一个包车商品里同一层、或基础价和上下车加价区域重叠，不允许", " Same-layer areas, or base price and pickup/drop-off surcharge areas, overlapping within one charter product; not allowed")}
               </span>
             </li>
           )}
@@ -328,7 +333,7 @@ export function AreaOverviewMap({ tiles, areas, selected, onSelect, overlaps, sh
                 <path className="area-hatch area-hatch--outside" d="M6,2L2,6M12,2L2,12M18,2L8,12M22,4L14,12M22,10L20,12" />
               </svg>
               <span>
-                <strong>超出运营区域</strong> 报价区域的这部分不会报价
+                <strong>{tx("超出运营区域", "Outside operating areas")}</strong>{tx(" 报价区域的这部分不会报价", " This part of the pricing area does not quote")}
               </span>
             </li>
           )}

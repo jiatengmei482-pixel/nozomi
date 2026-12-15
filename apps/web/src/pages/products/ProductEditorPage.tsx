@@ -2,6 +2,8 @@
  * 新建 / 编辑商品的框架（docs/design/pages/tenant-products.md 第 3 节）：标题行、步骤导航、当前步骤。
  * 每一步单独保存；整个商品只有一个版本号，存在这里各步共用；每一步的完成情况取自上架检查。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { type InventoryMode, PRODUCT_CATEGORY_NAMES } from "@nozomi/domain";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
@@ -25,7 +27,7 @@ import { useTenantCan } from "../../lib/use-master-access.ts";
 import { readListPage } from "../master/shared.tsx";
 import { type Inventory, getInventory } from "../../api/inventory.ts";
 import type { ProductFrame } from "./frame.ts";
-import { PRODUCT_STEP_TITLES, ProductSteps, checkContextOf, firstPendingStep } from "./ProductSteps.tsx";
+import { PRODUCT_STEP_TITLES, productStepTitle, ProductSteps, checkContextOf, firstPendingStep } from "./ProductSteps.tsx";
 import { TENANT_PRODUCT_SOURCE } from "./source.ts";
 import { useLinkStepSources } from "./step-title.tsx";
 import { ProductMoreItems, useProductActions } from "./useProductActions.tsx";
@@ -40,6 +42,8 @@ function returnTo(state: unknown): string {
 }
 
 export function ProductEditorPage() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const params = useParams();
   const id = params["id"];
   // 步骤后面还可以有分区（第 ③ 步的页签、某一条调价规则）：/products/{id}/prices/adjust/{规则编号}
@@ -67,8 +71,8 @@ export function ProductEditorPage() {
   const listState = useMemo(() => (listPage ? { listPage } : undefined), [listPage?.key, listPage?.stack.length]);
   const slug = (PRODUCT_STEP_SLUGS as readonly string[]).includes(step ?? "") ? (step as ProductStepSlug) : null;
   const shown = product ? productName(product) : null;
-  const pageTitle = isNew ? "新建商品" : (shown?.text ?? "商品");
-  useDocumentTitle(isNew ? `新建商品 · NOZOMI ${portal.name}` : slug && shown ? `${rest[0] === "import" && slug === "prices" ? "导入价格" : rest[0] === "import" && slug === "inventory" ? "导入库存" : PRODUCT_STEP_TITLES[slug]} · ${shown.text} · NOZOMI ${portal.name}` : `商品 · NOZOMI ${portal.name}`);
+  const pageTitle = isNew ? tx("新建商品", "New product") : (shown?.text ?? tx("商品", "Product"));
+  useDocumentTitle(lang === "en" ? (isNew ? "New product · NOZOMI Supplier console" : slug && shown ? `${rest[0] === "import" && slug === "prices" ? "Import prices" : rest[0] === "import" && slug === "inventory" ? "Import inventory" : productStepTitle(slug, "en")} · ${shown.text} · NOZOMI Supplier console` : "Products · NOZOMI Supplier console") : isNew ? `新建商品 · NOZOMI ${portal.name}` : slug && shown ? `${rest[0] === "import" && slug === "prices" ? "导入价格" : rest[0] === "import" && slug === "inventory" ? "导入库存" : PRODUCT_STEP_TITLES[slug]} · ${shown.text} · NOZOMI ${portal.name}` : `商品 · NOZOMI ${portal.name}`);
 
   const reloadProduct = loaded.reload;
   const reloadCheck = checked.reload;
@@ -104,7 +108,7 @@ export function ProductEditorPage() {
     onStale: refresh,
   });
 
-  const trail = [{ label: "商品配置" }, { label: "商品", to: PRODUCT_LIST_PATH }];
+  const trail = [{ label: tx("商品配置", "Product setup") }, { label: tx("商品", "Products"), to: PRODUCT_LIST_PATH }];
   const shell = (content: ReactNode, header: { action?: ReactNode; meta?: ReactNode } = {}): ReactNode => (
     <AppShell pageName={pageTitle} trail={trail}>
       <Page title={pageTitle} {...(shown && !shown.unnamed ? { titleLang: shown.lang } : {})} width="content" {...header}>
@@ -112,18 +116,18 @@ export function ProductEditorPage() {
       </Page>
     </AppShell>
   );
-  const forbidden = <StateBlock tone="neutral" title="你没有权限查看这里" description="需要的话，请联系你们的管理员开通。" />;
+  const forbidden = <StateBlock tone="neutral" title={tx("你没有权限查看这里", "You don't have access to this page")} description={tx("需要的话，请联系你们的管理员开通。", "Ask your administrator for access if needed.")} />;
   if (account.status === "error") return shell(<section className="card"><AccountLoadFailed /></section>);
   if (account.status === "ready" && (!canRead || (isNew && !canManage))) return shell(forbidden);
   if (!validId || loaded.state.status === "not-found") {
     return shell(
       <StateBlock
         tone="neutral"
-        title="找不到这个商品"
-        description="它可能已被删除，或链接有误。"
+        title={tx("找不到这个商品", "Product not found")}
+        description={tx("它可能已被删除，或链接有误。", "It may have been deleted, or the link is wrong.")}
         action={
           <LinkButton variant="primary" to={PRODUCT_LIST_PATH}>
-            回到商品列表
+            {tx("回到商品列表", "Back to product list")}
           </LinkButton>
         }
       />,
@@ -146,11 +150,11 @@ export function ProductEditorPage() {
     loaded.state.status === "error" ? (
       <section className="card">
         <StateBlock
-          title="加载失败"
-          description="请检查网络后重试。"
+          title={tx("加载失败", "Could not load")}
+          description={tx("请检查网络后重试。", "Check your network and try again.")}
           action={
             <Button variant="secondary" onClick={refresh}>
-              重试
+              {tx("重试", "Try again")}
             </Button>
           }
         />
@@ -168,9 +172,9 @@ export function ProductEditorPage() {
 
   const disabledRefs = product
     ? [
-        ...(product.city?.status === "disabled" ? [{ kind: "城市", name: displayName(product.city.name).text, platform: true }] : []),
-        ...(product.poi?.status === "disabled" ? [{ kind: "接送点", name: displayName(product.poi.name).text, platform: true }] : []),
-        ...(product.brand?.status === "disabled" ? [{ kind: "子品牌", name: product.brand.name, platform: false }] : []),
+        ...(product.city?.status === "disabled" ? [{ kind: tx("城市", "city"), name: displayName(product.city.name, lang).text, platform: true }] : []),
+        ...(product.poi?.status === "disabled" ? [{ kind: tx("接送点", "pickup point"), name: displayName(product.poi.name, lang).text, platform: true }] : []),
+        ...(product.brand?.status === "disabled" ? [{ kind: tx("子品牌", "sub-brand"), name: product.brand.name, platform: false }] : []),
       ]
     : [];
   const header =
@@ -181,16 +185,16 @@ export function ProductEditorPage() {
               <StatusBadge {...PRODUCT_STATUS_BADGES[product.status]} />
               <span className="product-meta__code">
                 <span className="product-code">{product.code}</span>
-                <CopyButton text={product.code} label="复制商品编号" />
+                <CopyButton text={product.code} label={tx("复制商品编号", "Copy product code")} />
               </span>
               <span>{[PRODUCT_CATEGORY_NAMES[product.category], product.city ? displayName(product.city.name).text : null, product.poi ? `${displayName(product.poi.name).text}（${product.poi.code}）` : null].filter((part) => part !== null).join(" · ")}</span>
-              <span>{`最近修改 ${formatLocalDateTime(product.updated_at)}`}</span>
+              <span>{tx(`最近修改 ${formatLocalDateTime(product.updated_at)}`, `Last modified ${formatLocalDateTime(product.updated_at)}`)}</span>
             </>
           ),
           ...(canManage && product.status !== "unpublished"
             ? {
                 action: (
-                  <Dropdown buttonClassName="button button--secondary button--md" buttonContent="更多" label={`${shortName(shown.text)} 的更多操作`} align="end">
+                  <Dropdown buttonClassName="button button--secondary button--md" buttonContent={tx("更多", "More")} label={tx(`${shortName(shown.text)} 的更多操作`, `More actions for ${shortName(shown.text)}`)} align="end">
                     <ProductMoreItems product={product} actions={actions} withCheck={false} />
                   </Dropdown>
                 ),
@@ -202,18 +206,18 @@ export function ProductEditorPage() {
   return shell(
     <div className="steps">
       {actions.notice}
-      {readOnly && <Alert kind="info">你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。</Alert>}
+      {readOnly && <Alert kind="info">{tx("你可以查看商品，但不能修改。需要修改的话，请联系你们的管理员开通。", "You can view products but not change them. Ask your administrator for access if you need to.")}</Alert>}
       {disabledRefs.map((entry) => (
         <Alert key={entry.kind} kind="warning">
-          <strong className="alert__title">{`这个商品的${entry.kind}「${entry.name}」已停用。`}</strong>
-          <span>{`配置可以照常修改，但商品不能上架、不会参与报价。${entry.platform ? "请联系平台运营确认。" : ""}`}</span>
+          <strong className="alert__title">{tx(`这个商品的${entry.kind}「${entry.name}」已停用。`, `This product’s ${entry.kind} “${entry.name}” is disabled.`)}</strong>
+          <span>{tx(`配置可以照常修改，但商品不能上架、不会参与报价。${entry.platform ? "请联系平台运营确认。" : ""}`, `You can still edit the setup, but the product can’t be listed or quote.${entry.platform ? " Check with platform operations." : ""}`)}</span>
         </Alert>
       ))}
       {checkFailed && (
         <Alert kind="warning">
-          <span>配置进度没有加载出来，不影响填写和保存。</span>
+          <span>{tx("配置进度没有加载出来，不影响填写和保存。", "Setup progress could not be loaded; you can still fill in and save.")}</span>
           <Button variant="text" size="sm" onClick={reloadCheck}>
-            重试
+            {tx("重试", "Try again")}
           </Button>
         </Alert>
       )}

@@ -40,7 +40,7 @@
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
 | `onboarding-display.5b36d6f5` | 写死 | 申请中 | 文字 | [onboarding-display.ts:11](../../apps/web/src/lib/onboarding-display.ts#L11) |
-| `onboarding-display.9813f8b5` | 写死 | 审核中 | 文字 | [onboarding-display.ts:12](../../apps/web/src/lib/onboarding-display.ts#L12)、119、142 行 |
+| `onboarding-display.9813f8b5` | 写死 | 审核中 | 文字 | [onboarding-display.ts:12](../../apps/web/src/lib/onboarding-display.ts#L12)、154、182 行 |
 | `onboarding-display.3fb17163` | 写死 | 已签约 | 文字 | [onboarding-display.ts:13](../../apps/web/src/lib/onboarding-display.ts#L13) |
 | `onboarding-display.de38d56d` | 写死 | 试运营 | 文字 | [onboarding-display.ts:14](../../apps/web/src/lib/onboarding-display.ts#L14) |
 | `onboarding-display.d35ccea7` | 写死 | 正常 | 文字 | [onboarding-display.ts:15](../../apps/web/src/lib/onboarding-display.ts#L15) |
@@ -54,88 +54,88 @@
 | `onboarding-display.60a391ee` | 写死 | 商品不参与比价、不能接新订单；已经接下的订单照常履约。 | 文字 | [onboarding-display.ts:53](../../apps/web/src/lib/onboarding-display.ts#L53) |
 | `onboarding-display.f81731af` | 写死 | 只能查看历史，不能再修改。 | 文字 | [onboarding-display.ts:54](../../apps/web/src/lib/onboarding-display.ts#L54) |
 | `onboarding-display.33be6af0` | 写死 | 测试供应商只用于验收：可以建区域和商品，不上架、不参与比价，停在已签约。 | 说明 | [onboarding-display.ts:58](../../apps/web/src/lib/onboarding-display.ts#L58) |
-| `onboarding-display.b4d707d6` | 写死 | 有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:73](../../apps/web/src/lib/onboarding-display.ts#L73) |
-| `onboarding-display.b4d8ca07` | 写死 | 有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:73](../../apps/web/src/lib/onboarding-display.ts#L73) |
-| `onboarding-display.4bccd583` | 写死 | 有资质被驳回或要求补充，请按平台的意见重新提交。 | 说明 | [onboarding-display.ts:74](../../apps/web/src/lib/onboarding-display.ts#L74) |
-| `onboarding-display.ddd7f7f5` | 写死 | 有资质被驳回或要求补充，需要供应商重新提交。 | 说明 | [onboarding-display.ts:74](../../apps/web/src/lib/onboarding-display.ts#L74) |
-| `onboarding-display.11d4a7be` | 写死 | 资质正在审核（合同已生效）。审核通过后签约。 | 说明 | [onboarding-display.ts:78](../../apps/web/src/lib/onboarding-display.ts#L78) |
-| `onboarding-display.2e5b9087` | 写死 | 资质已全部审核通过。等合同生效后签约。 | 说明 | [onboarding-display.ts:79](../../apps/web/src/lib/onboarding-display.ts#L79) |
-| `onboarding-display.fa997d3e` | 写死 | 资质已全部审核通过。合同生效后可以签约。 | 说明 | [onboarding-display.ts:79](../../apps/web/src/lib/onboarding-display.ts#L79) |
-| `onboarding-display.79a3c565` | 写死 | 资质已全部审核通过、合同已生效，可以签约。 | 说明 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80) |
-| `onboarding-display.9afbcace` | 写死 | 资质已全部审核通过、合同已生效，等平台签约。 | 说明 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80) |
-| `onboarding-display.9a1a694a` | 写死 | 人工暂停 | 文字 | [onboarding-display.ts:84](../../apps/web/src/lib/onboarding-display.ts#L84) |
-| `onboarding-display.495b342a` | 写死 | 必交资质已到期 | 文字 | [onboarding-display.ts:85](../../apps/web/src/lib/onboarding-display.ts#L85) |
-| `onboarding-display.2ecc222b` | 写死 | 履约评分低于 3.50 | 文字 | [onboarding-display.ts:86](../../apps/web/src/lib/onboarding-display.ts#L86) |
-| `onboarding-display.f9e7cdc7` | 写死 | 近 30 天司机未到 3 次 | 文字 | [onboarding-display.ts:87](../../apps/web/src/lib/onboarding-display.ts#L87) |
-| `onboarding-display.7a5e0002` | 写死 | 履约评分低于 4.00 | 文字 | [onboarding-display.ts:91](../../apps/web/src/lib/onboarding-display.ts#L91) |
-| `onboarding-display.1262bd11` | 写死 | 近 30 天司机未到 2 次 | 文字 | [onboarding-display.ts:92](../../apps/web/src/lib/onboarding-display.ts#L92) |
-| `onboarding-display.d6ac239a` | 写死 | 未提交 | 名称 | [onboarding-display.ts:118](../../apps/web/src/lib/onboarding-display.ts#L118) |
-| `onboarding-display.58355f8e` | 写死 | 已驳回 | 名称 | [onboarding-display.ts:120](../../apps/web/src/lib/onboarding-display.ts#L120)、144 行 |
-| `onboarding-display.961c93b5` | 写死 | 要求补充 | 名称 | [onboarding-display.ts:121](../../apps/web/src/lib/onboarding-display.ts#L121)、145 行 |
-| `onboarding-display.6b605d50` | 写死 | 已通过 | 名称 | [onboarding-display.ts:122](../../apps/web/src/lib/onboarding-display.ts#L122)、143 行 |
-| `onboarding-display.6c7cc3a4` | 写死 | 快到期 | 名称 | [onboarding-display.ts:123](../../apps/web/src/lib/onboarding-display.ts#L123) |
-| `onboarding-display.fbc8dea8` | 写死 | 已到期 | 名称 | [onboarding-display.ts:124](../../apps/web/src/lib/onboarding-display.ts#L124) |
-| `onboarding-display.d61f7bb6` | 写死 | {pending}（审核中） | 文字 | [onboarding-display.ts:134](../../apps/web/src/lib/onboarding-display.ts#L134) |
-| `onboarding-display.c4308415` | 写死 | 无到期日 | 文字 | [onboarding-display.ts:135](../../apps/web/src/lib/onboarding-display.ts#L135) |
-| `onboarding-display.3487b1d9` | 写死 | （还有 {days\_left} 天） | 文字 | [onboarding-display.ts:137](../../apps/web/src/lib/onboarding-display.ts#L137) |
-| `onboarding-display.4cfce67e` | 写死 | {current}；新的一份 {pending}（审核中） | 文字 | [onboarding-display.ts:138](../../apps/web/src/lib/onboarding-display.ts#L138) |
-| `onboarding-display.f47fbb31` | 写死 | 已被新证件取代 | 名称 | [onboarding-display.ts:146](../../apps/web/src/lib/onboarding-display.ts#L146) |
-| `onboarding-display.6bf163c2` | 写死 | 提交审核 | 按钮 | [onboarding-display.ts:150](../../apps/web/src/lib/onboarding-display.ts#L150) |
-| `onboarding-display.ce9fde3d` | 写死 | 退回补充 | 文字 | [onboarding-display.ts:151](../../apps/web/src/lib/onboarding-display.ts#L151) |
-| `onboarding-display.bb4c8ab0` | 写死 | 签约 | 文字 | [onboarding-display.ts:152](../../apps/web/src/lib/onboarding-display.ts#L152) |
-| `onboarding-display.eeefbca5` | 写死 | 开始试运营 | 文字 | [onboarding-display.ts:153](../../apps/web/src/lib/onboarding-display.ts#L153) |
-| `onboarding-display.a16db382` | 写死 | 转为正式 | 文字 | [onboarding-display.ts:154](../../apps/web/src/lib/onboarding-display.ts#L154) |
-| `onboarding-display.3f6c1a85` | 写死 | 暂停 | 文字 | [onboarding-display.ts:155](../../apps/web/src/lib/onboarding-display.ts#L155) |
-| `onboarding-display.928d2aa4` | 写死 | 恢复 | 文字 | [onboarding-display.ts:156](../../apps/web/src/lib/onboarding-display.ts#L156) |
-| `onboarding-display.41c47b7d` | 写死 | 清退 | 文字 | [onboarding-display.ts:157](../../apps/web/src/lib/onboarding-display.ts#L157) |
-| `onboarding-display.e284d13f` | 写死 | 观察期变化 | 文字 | [onboarding-display.ts:158](../../apps/web/src/lib/onboarding-display.ts#L158) |
-| `onboarding-display.fe16ffe3` | 写死 | 供应商 | 文字 | [onboarding-display.ts:162](../../apps/web/src/lib/onboarding-display.ts#L162) |
-| `onboarding-display.dc59b8b7` | 写死 | 平台 | 文字 | [onboarding-display.ts:163](../../apps/web/src/lib/onboarding-display.ts#L163) |
-| `onboarding-display.2ddb4b72` | 写死 | 系统（每日检查） | 文字 | [onboarding-display.ts:164](../../apps/web/src/lib/onboarding-display.ts#L164) |
-| `onboarding-display.83a1fbff` | 写死 | 暂停原因：{…} | 文字 | [onboarding-display.ts:173](../../apps/web/src/lib/onboarding-display.ts#L173) |
-| `onboarding-display.2d858bd6` | 写死 | 消除：{…} | 文字 | [onboarding-display.ts:174](../../apps/web/src/lib/onboarding-display.ts#L174) |
-| `onboarding-display.a3a093bd` | 写死 | 进入观察期：{…} | 文字 | [onboarding-display.ts:175](../../apps/web/src/lib/onboarding-display.ts#L175) |
-| `onboarding-display.2f1bb423` | 写死 | 退出观察期 | 文字 | [onboarding-display.ts:176](../../apps/web/src/lib/onboarding-display.ts#L176) |
-| `onboarding-display.88112577` | 写死 | 观察原因：{…} | 文字 | [onboarding-display.ts:177](../../apps/web/src/lib/onboarding-display.ts#L177) |
-| `onboarding-display.53dd7474` | 写死 | 还没有提交 | 文字 | [onboarding-display.ts:182](../../apps/web/src/lib/onboarding-display.ts#L182) |
-| `onboarding-display.30cff10e` | 写死 | 被驳回或要求补充，要重新提交一份 | 文字 | [onboarding-display.ts:183](../../apps/web/src/lib/onboarding-display.ts#L183) |
-| `onboarding-display.c841f98f` | 写死 | 已到期，要换一份在有效期内的 | 文字 | [onboarding-display.ts:184](../../apps/web/src/lib/onboarding-display.ts#L184) |
-| `onboarding-display.25ba19c4` | 写死 | 还没有审核通过 | 文字 | [onboarding-display.ts:185](../../apps/web/src/lib/onboarding-display.ts#L185) |
-| `onboarding-display.5cb6c59d` | 写死 | 还没有已生效的合同 | 文字 | [onboarding-display.ts:186](../../apps/web/src/lib/onboarding-display.ts#L186) |
-| `onboarding-display.4086499d` | 写死 | 还没有通过上架校验的商品 | 文字 | [onboarding-display.ts:187](../../apps/web/src/lib/onboarding-display.ts#L187) |
-| `onboarding-display.1a996f10` | 写死 | 必交资质不全或已到期 | 提示 | [onboarding-display.ts:188](../../apps/web/src/lib/onboarding-display.ts#L188) |
-| `onboarding-display.c0a7cca5` | 写死 | 必填 | 提示 | [onboarding-display.ts:189](../../apps/web/src/lib/onboarding-display.ts#L189) |
-| `onboarding-display.e14a8d59` | 写死 | 所在国家 | 文字 | [onboarding-display.ts:193](../../apps/web/src/lib/onboarding-display.ts#L193) |
-| `onboarding-display.d82ccedd` | 写死 | 法定名称 | 名称 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
-| `onboarding-display.1c59c290` | 写死 | 登记号 | 文字 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
-| `onboarding-display.fedd06ae` | 写死 | 地址 | 文字 | [onboarding-display.ts:196](../../apps/web/src/lib/onboarding-display.ts#L196) |
-| `onboarding-display.9e2416c0` | 写死 | 联系人 | 名称 | [onboarding-display.ts:197](../../apps/web/src/lib/onboarding-display.ts#L197) |
-| `onboarding-display.2bd1fe96` | 写死 | 联系电话 | 文字 | [onboarding-display.ts:198](../../apps/web/src/lib/onboarding-display.ts#L198) |
-| `onboarding-display.c3cd034b` | 写死 | 联系邮箱 | 文字 | [onboarding-display.ts:199](../../apps/web/src/lib/onboarding-display.ts#L199) |
-| `onboarding-display.024a90e0` | 写死 | 合同 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205) |
-| `onboarding-display.57a5217e` | 写死 | 资质 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205)、248、249、250 行 |
-| `onboarding-display.a34833c7` | 写死 | 商品 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205) |
-| `onboarding-display.bbfaf1ca` | 写死 | 测试单说明 | 文字 | [onboarding-display.ts:205](../../apps/web/src/lib/onboarding-display.ts#L205) |
-| `onboarding-display.0ea06297` | 写死 | 按时派车率 | 文字 | [onboarding-display.ts:211](../../apps/web/src/lib/onboarding-display.ts#L211) |
-| `onboarding-display.8ef1e6bc` | 写死 | 准时到达率 | 文字 | [onboarding-display.ts:212](../../apps/web/src/lib/onboarding-display.ts#L212) |
-| `onboarding-display.12246bc4` | 写死 | 客人评价均分 | 文字 | [onboarding-display.ts:213](../../apps/web/src/lib/onboarding-display.ts#L213) |
-| `onboarding-display.9412380e` | 写死 | 投诉率 | 文字 | [onboarding-display.ts:214](../../apps/web/src/lib/onboarding-display.ts#L214) |
-| `onboarding-display.9331c396` | 写死 | 履约失败率 | 提示 | [onboarding-display.ts:215](../../apps/web/src/lib/onboarding-display.ts#L215) |
-| `onboarding-display.504c3363` | 写死 | 没有数据 | 文字 | [onboarding-display.ts:225](../../apps/web/src/lib/onboarding-display.ts#L225)、230 行 |
-| `onboarding-display.029098e4` | 写死 | {…} 分 | 文字 | [onboarding-display.ts:232](../../apps/web/src/lib/onboarding-display.ts#L232) |
-| `onboarding-display.47f385c7` | 写死 | 原因：{…}。{suspended} | 文字 | [onboarding-display.ts:242](../../apps/web/src/lib/onboarding-display.ts#L242) |
-| `onboarding-display.ef1cfe75` | 写死 | 已暂停。 | 标题 | [onboarding-display.ts:242](../../apps/web/src/lib/onboarding-display.ts#L242) |
-| `onboarding-display.4100b59a` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。 | 文字 | [onboarding-display.ts:243](../../apps/web/src/lib/onboarding-display.ts#L243) |
-| `onboarding-display.f7783c2b` | 写死 | 在观察期。 | 标题 | [onboarding-display.ts:243](../../apps/web/src/lib/onboarding-display.ts#L243) |
-| `onboarding-display.900622ef` | 写死 | {…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。 | 文字 | [onboarding-display.ts:248](../../apps/web/src/lib/onboarding-display.ts#L248) |
-| `onboarding-display.86432336` | 写死 | 这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。 | 文字 | [onboarding-display.ts:249](../../apps/web/src/lib/onboarding-display.ts#L249) |
-| `onboarding-display.ff8146c3` | 写死 | {…}已于 {…} 到期。{…} | 文字 | [onboarding-display.ts:249](../../apps/web/src/lib/onboarding-display.ts#L249) |
-| `onboarding-display.3f7be88a` | 写死 | 被驳回：{…} | 文字 | [onboarding-display.ts:250](../../apps/web/src/lib/onboarding-display.ts#L250) |
-| `onboarding-display.5c22ed60` | 写死 | 需要补充：{…} | 文字 | [onboarding-display.ts:250](../../apps/web/src/lib/onboarding-display.ts#L250) |
-| `onboarding-display.fee19762` | 写死 | 已审核通过 | 文字 | [onboarding-display.ts:250](../../apps/web/src/lib/onboarding-display.ts#L250) |
-| `onboarding-display.6c52b218` | 写死 | 状态变为「{…}」{…} | 文字 | [onboarding-display.ts:251](../../apps/web/src/lib/onboarding-display.ts#L251) |
-| `onboarding-display.83da06ee` | 写死 | 进入观察期：{…}。请尽快整改。 | 文字 | [onboarding-display.ts:252](../../apps/web/src/lib/onboarding-display.ts#L252) |
-| `onboarding-display.422ff445` | 写死 | 已退出观察期。 | 文字 | [onboarding-display.ts:253](../../apps/web/src/lib/onboarding-display.ts#L253) |
+| `onboarding-display.b4d707d6` | 写死 | 有资质已到期，请重新上传已到期的资质。审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:74](../../apps/web/src/lib/onboarding-display.ts#L74) |
+| `onboarding-display.b4d8ca07` | 写死 | 有资质已到期，需要供应商重新上传，审核通过、合同生效后签约。 | 说明 | [onboarding-display.ts:74](../../apps/web/src/lib/onboarding-display.ts#L74) |
+| `onboarding-display.4bccd583` | 写死 | 有资质被驳回或要求补充，请按平台的意见重新提交。 | 说明 | [onboarding-display.ts:75](../../apps/web/src/lib/onboarding-display.ts#L75) |
+| `onboarding-display.ddd7f7f5` | 写死 | 有资质被驳回或要求补充，需要供应商重新提交。 | 说明 | [onboarding-display.ts:75](../../apps/web/src/lib/onboarding-display.ts#L75) |
+| `onboarding-display.11d4a7be` | 写死 | 资质正在审核（合同已生效）。审核通过后签约。 | 说明 | [onboarding-display.ts:79](../../apps/web/src/lib/onboarding-display.ts#L79) |
+| `onboarding-display.2e5b9087` | 写死 | 资质已全部审核通过。等合同生效后签约。 | 说明 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80) |
+| `onboarding-display.fa997d3e` | 写死 | 资质已全部审核通过。合同生效后可以签约。 | 说明 | [onboarding-display.ts:80](../../apps/web/src/lib/onboarding-display.ts#L80) |
+| `onboarding-display.79a3c565` | 写死 | 资质已全部审核通过、合同已生效，可以签约。 | 说明 | [onboarding-display.ts:81](../../apps/web/src/lib/onboarding-display.ts#L81) |
+| `onboarding-display.9afbcace` | 写死 | 资质已全部审核通过、合同已生效，等平台签约。 | 说明 | [onboarding-display.ts:81](../../apps/web/src/lib/onboarding-display.ts#L81) |
+| `onboarding-display.9a1a694a` | 写死 | 人工暂停 | 文字 | [onboarding-display.ts:97](../../apps/web/src/lib/onboarding-display.ts#L97) |
+| `onboarding-display.495b342a` | 写死 | 必交资质已到期 | 文字 | [onboarding-display.ts:98](../../apps/web/src/lib/onboarding-display.ts#L98) |
+| `onboarding-display.2ecc222b` | 写死 | 履约评分低于 3.50 | 文字 | [onboarding-display.ts:99](../../apps/web/src/lib/onboarding-display.ts#L99) |
+| `onboarding-display.f9e7cdc7` | 写死 | 近 30 天司机未到 3 次 | 文字 | [onboarding-display.ts:100](../../apps/web/src/lib/onboarding-display.ts#L100) |
+| `onboarding-display.7a5e0002` | 写死 | 履约评分低于 4.00 | 文字 | [onboarding-display.ts:104](../../apps/web/src/lib/onboarding-display.ts#L104) |
+| `onboarding-display.1262bd11` | 写死 | 近 30 天司机未到 2 次 | 文字 | [onboarding-display.ts:105](../../apps/web/src/lib/onboarding-display.ts#L105) |
+| `onboarding-display.d6ac239a` | 写死 | 未提交 | 名称 | [onboarding-display.ts:153](../../apps/web/src/lib/onboarding-display.ts#L153) |
+| `onboarding-display.58355f8e` | 写死 | 已驳回 | 名称 | [onboarding-display.ts:155](../../apps/web/src/lib/onboarding-display.ts#L155)、184 行 |
+| `onboarding-display.961c93b5` | 写死 | 要求补充 | 名称 | [onboarding-display.ts:156](../../apps/web/src/lib/onboarding-display.ts#L156)、185 行 |
+| `onboarding-display.6b605d50` | 写死 | 已通过 | 名称 | [onboarding-display.ts:157](../../apps/web/src/lib/onboarding-display.ts#L157)、183 行 |
+| `onboarding-display.6c7cc3a4` | 写死 | 快到期 | 名称 | [onboarding-display.ts:158](../../apps/web/src/lib/onboarding-display.ts#L158) |
+| `onboarding-display.fbc8dea8` | 写死 | 已到期 | 名称 | [onboarding-display.ts:159](../../apps/web/src/lib/onboarding-display.ts#L159) |
+| `onboarding-display.d61f7bb6` | 写死 | {pending}（审核中） | 文字 | [onboarding-display.ts:174](../../apps/web/src/lib/onboarding-display.ts#L174) |
+| `onboarding-display.c4308415` | 写死 | 无到期日 | 文字 | [onboarding-display.ts:175](../../apps/web/src/lib/onboarding-display.ts#L175) |
+| `onboarding-display.3487b1d9` | 写死 | （还有 {days\_left} 天） | 文字 | [onboarding-display.ts:177](../../apps/web/src/lib/onboarding-display.ts#L177) |
+| `onboarding-display.4cfce67e` | 写死 | {current}；新的一份 {pending}（审核中） | 文字 | [onboarding-display.ts:178](../../apps/web/src/lib/onboarding-display.ts#L178) |
+| `onboarding-display.f47fbb31` | 写死 | 已被新证件取代 | 名称 | [onboarding-display.ts:186](../../apps/web/src/lib/onboarding-display.ts#L186) |
+| `onboarding-display.6bf163c2` | 写死 | 提交审核 | 按钮 | [onboarding-display.ts:190](../../apps/web/src/lib/onboarding-display.ts#L190) |
+| `onboarding-display.ce9fde3d` | 写死 | 退回补充 | 文字 | [onboarding-display.ts:191](../../apps/web/src/lib/onboarding-display.ts#L191) |
+| `onboarding-display.bb4c8ab0` | 写死 | 签约 | 文字 | [onboarding-display.ts:192](../../apps/web/src/lib/onboarding-display.ts#L192) |
+| `onboarding-display.eeefbca5` | 写死 | 开始试运营 | 文字 | [onboarding-display.ts:193](../../apps/web/src/lib/onboarding-display.ts#L193) |
+| `onboarding-display.a16db382` | 写死 | 转为正式 | 文字 | [onboarding-display.ts:194](../../apps/web/src/lib/onboarding-display.ts#L194) |
+| `onboarding-display.3f6c1a85` | 写死 | 暂停 | 文字 | [onboarding-display.ts:195](../../apps/web/src/lib/onboarding-display.ts#L195) |
+| `onboarding-display.928d2aa4` | 写死 | 恢复 | 文字 | [onboarding-display.ts:196](../../apps/web/src/lib/onboarding-display.ts#L196) |
+| `onboarding-display.41c47b7d` | 写死 | 清退 | 文字 | [onboarding-display.ts:197](../../apps/web/src/lib/onboarding-display.ts#L197) |
+| `onboarding-display.e284d13f` | 写死 | 观察期变化 | 文字 | [onboarding-display.ts:198](../../apps/web/src/lib/onboarding-display.ts#L198) |
+| `onboarding-display.fe16ffe3` | 写死 | 供应商 | 文字 | [onboarding-display.ts:220](../../apps/web/src/lib/onboarding-display.ts#L220) |
+| `onboarding-display.dc59b8b7` | 写死 | 平台 | 文字 | [onboarding-display.ts:221](../../apps/web/src/lib/onboarding-display.ts#L221) |
+| `onboarding-display.2ddb4b72` | 写死 | 系统（每日检查） | 文字 | [onboarding-display.ts:222](../../apps/web/src/lib/onboarding-display.ts#L222) |
+| `onboarding-display.83a1fbff` | 写死 | 暂停原因：{…} | 文字 | [onboarding-display.ts:242](../../apps/web/src/lib/onboarding-display.ts#L242) |
+| `onboarding-display.2d858bd6` | 写死 | 消除：{…} | 文字 | [onboarding-display.ts:243](../../apps/web/src/lib/onboarding-display.ts#L243) |
+| `onboarding-display.a3a093bd` | 写死 | 进入观察期：{…} | 文字 | [onboarding-display.ts:244](../../apps/web/src/lib/onboarding-display.ts#L244) |
+| `onboarding-display.2f1bb423` | 写死 | 退出观察期 | 文字 | [onboarding-display.ts:245](../../apps/web/src/lib/onboarding-display.ts#L245) |
+| `onboarding-display.88112577` | 写死 | 观察原因：{…} | 文字 | [onboarding-display.ts:246](../../apps/web/src/lib/onboarding-display.ts#L246) |
+| `onboarding-display.53dd7474` | 写死 | 还没有提交 | 文字 | [onboarding-display.ts:251](../../apps/web/src/lib/onboarding-display.ts#L251) |
+| `onboarding-display.30cff10e` | 写死 | 被驳回或要求补充，要重新提交一份 | 文字 | [onboarding-display.ts:252](../../apps/web/src/lib/onboarding-display.ts#L252) |
+| `onboarding-display.c841f98f` | 写死 | 已到期，要换一份在有效期内的 | 文字 | [onboarding-display.ts:253](../../apps/web/src/lib/onboarding-display.ts#L253) |
+| `onboarding-display.25ba19c4` | 写死 | 还没有审核通过 | 文字 | [onboarding-display.ts:254](../../apps/web/src/lib/onboarding-display.ts#L254) |
+| `onboarding-display.5cb6c59d` | 写死 | 还没有已生效的合同 | 文字 | [onboarding-display.ts:255](../../apps/web/src/lib/onboarding-display.ts#L255) |
+| `onboarding-display.4086499d` | 写死 | 还没有通过上架校验的商品 | 文字 | [onboarding-display.ts:256](../../apps/web/src/lib/onboarding-display.ts#L256) |
+| `onboarding-display.1a996f10` | 写死 | 必交资质不全或已到期 | 提示 | [onboarding-display.ts:257](../../apps/web/src/lib/onboarding-display.ts#L257) |
+| `onboarding-display.c0a7cca5` | 写死 | 必填 | 提示 | [onboarding-display.ts:258](../../apps/web/src/lib/onboarding-display.ts#L258) |
+| `onboarding-display.e14a8d59` | 写死 | 所在国家 | 文字 | [onboarding-display.ts:262](../../apps/web/src/lib/onboarding-display.ts#L262) |
+| `onboarding-display.d82ccedd` | 写死 | 法定名称 | 名称 | [onboarding-display.ts:263](../../apps/web/src/lib/onboarding-display.ts#L263) |
+| `onboarding-display.1c59c290` | 写死 | 登记号 | 文字 | [onboarding-display.ts:264](../../apps/web/src/lib/onboarding-display.ts#L264) |
+| `onboarding-display.fedd06ae` | 写死 | 地址 | 文字 | [onboarding-display.ts:265](../../apps/web/src/lib/onboarding-display.ts#L265) |
+| `onboarding-display.9e2416c0` | 写死 | 联系人 | 名称 | [onboarding-display.ts:266](../../apps/web/src/lib/onboarding-display.ts#L266) |
+| `onboarding-display.2bd1fe96` | 写死 | 联系电话 | 文字 | [onboarding-display.ts:267](../../apps/web/src/lib/onboarding-display.ts#L267) |
+| `onboarding-display.c3cd034b` | 写死 | 联系邮箱 | 文字 | [onboarding-display.ts:268](../../apps/web/src/lib/onboarding-display.ts#L268) |
+| `onboarding-display.024a90e0` | 写死 | 合同 | 文字 | [onboarding-display.ts:300](../../apps/web/src/lib/onboarding-display.ts#L300) |
+| `onboarding-display.57a5217e` | 写死 | 资质 | 文字 | [onboarding-display.ts:300](../../apps/web/src/lib/onboarding-display.ts#L300)、351、352、353 行 |
+| `onboarding-display.a34833c7` | 写死 | 商品 | 文字 | [onboarding-display.ts:300](../../apps/web/src/lib/onboarding-display.ts#L300) |
+| `onboarding-display.bbfaf1ca` | 写死 | 测试单说明 | 文字 | [onboarding-display.ts:300](../../apps/web/src/lib/onboarding-display.ts#L300) |
+| `onboarding-display.0ea06297` | 写死 | 按时派车率 | 文字 | [onboarding-display.ts:306](../../apps/web/src/lib/onboarding-display.ts#L306) |
+| `onboarding-display.8ef1e6bc` | 写死 | 准时到达率 | 文字 | [onboarding-display.ts:307](../../apps/web/src/lib/onboarding-display.ts#L307) |
+| `onboarding-display.12246bc4` | 写死 | 客人评价均分 | 文字 | [onboarding-display.ts:308](../../apps/web/src/lib/onboarding-display.ts#L308) |
+| `onboarding-display.9412380e` | 写死 | 投诉率 | 文字 | [onboarding-display.ts:309](../../apps/web/src/lib/onboarding-display.ts#L309) |
+| `onboarding-display.9331c396` | 写死 | 履约失败率 | 提示 | [onboarding-display.ts:310](../../apps/web/src/lib/onboarding-display.ts#L310) |
+| `onboarding-display.504c3363` | 写死 | 没有数据 | 文字 | [onboarding-display.ts:328](../../apps/web/src/lib/onboarding-display.ts#L328)、333 行 |
+| `onboarding-display.029098e4` | 写死 | {…} 分 | 文字 | [onboarding-display.ts:335](../../apps/web/src/lib/onboarding-display.ts#L335) |
+| `onboarding-display.47f385c7` | 写死 | 原因：{…}。{suspended} | 文字 | [onboarding-display.ts:345](../../apps/web/src/lib/onboarding-display.ts#L345) |
+| `onboarding-display.ef1cfe75` | 写死 | 已暂停。 | 标题 | [onboarding-display.ts:345](../../apps/web/src/lib/onboarding-display.ts#L345) |
+| `onboarding-display.4100b59a` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算，更难中标；原因消除后自动退出。 | 文字 | [onboarding-display.ts:346](../../apps/web/src/lib/onboarding-display.ts#L346) |
+| `onboarding-display.f7783c2b` | 写死 | 在观察期。 | 标题 | [onboarding-display.ts:346](../../apps/web/src/lib/onboarding-display.ts#L346) |
+| `onboarding-display.900622ef` | 写死 | {…}将在 {…} 到期（还有 {…} 天），请尽快上传新的证件。 | 文字 | [onboarding-display.ts:351](../../apps/web/src/lib/onboarding-display.ts#L351) |
+| `onboarding-display.86432336` | 写死 | 这是必交资质，供应商已被暂停，换上新证件审核通过后自动恢复。 | 文字 | [onboarding-display.ts:352](../../apps/web/src/lib/onboarding-display.ts#L352) |
+| `onboarding-display.ff8146c3` | 写死 | {…}已于 {…} 到期。{…} | 文字 | [onboarding-display.ts:352](../../apps/web/src/lib/onboarding-display.ts#L352) |
+| `onboarding-display.3f7be88a` | 写死 | 被驳回：{…} | 文字 | [onboarding-display.ts:353](../../apps/web/src/lib/onboarding-display.ts#L353) |
+| `onboarding-display.5c22ed60` | 写死 | 需要补充：{…} | 文字 | [onboarding-display.ts:353](../../apps/web/src/lib/onboarding-display.ts#L353) |
+| `onboarding-display.fee19762` | 写死 | 已审核通过 | 文字 | [onboarding-display.ts:353](../../apps/web/src/lib/onboarding-display.ts#L353) |
+| `onboarding-display.6c52b218` | 写死 | 状态变为「{…}」{…} | 文字 | [onboarding-display.ts:354](../../apps/web/src/lib/onboarding-display.ts#L354) |
+| `onboarding-display.83da06ee` | 写死 | 进入观察期：{…}。请尽快整改。 | 文字 | [onboarding-display.ts:355](../../apps/web/src/lib/onboarding-display.ts#L355) |
+| `onboarding-display.422ff445` | 写死 | 已退出观察期。 | 文字 | [onboarding-display.ts:356](../../apps/web/src/lib/onboarding-display.ts#L356) |
 
 ## 订单详情「行程」卡片里的区域价说明（order-area-price-display.ts）
 
@@ -545,13 +545,13 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `price-calendar.649d483e` | 写死 | {…} 年 {…} 月 | 标题 | [price-calendar.ts:50](../../apps/web/src/lib/price-calendar.ts#L50) |
-| `price-calendar.7d634b5c` | 写死 | {…} 月 {…} 日{…} | 文字 | [price-calendar.ts:59](../../apps/web/src/lib/price-calendar.ts#L59) |
-| `price-calendar.ba163597` | 写死 | 止 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.e025cc45` | 写死 | 起 | 文字 | [price-calendar.ts:73](../../apps/web/src/lib/price-calendar.ts#L73) |
-| `price-calendar.7f5b8270` | 写死 | 调完和基础价一样 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.afce6369` | 写死 | 上调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
-| `price-calendar.ff615c66` | 写死 | 下调 | 文字 | [price-calendar.ts:146](../../apps/web/src/lib/price-calendar.ts#L146) |
+| `price-calendar.649d483e` | 写死 | {…} 年 {…} 月 | 标题 | [price-calendar.ts:52](../../apps/web/src/lib/price-calendar.ts#L52) |
+| `price-calendar.7d634b5c` | 写死 | {…} 月 {…} 日{…} | 文字 | [price-calendar.ts:62](../../apps/web/src/lib/price-calendar.ts#L62) |
+| `price-calendar.ba163597` | 写死 | 止 | 文字 | [price-calendar.ts:76](../../apps/web/src/lib/price-calendar.ts#L76) |
+| `price-calendar.e025cc45` | 写死 | 起 | 文字 | [price-calendar.ts:76](../../apps/web/src/lib/price-calendar.ts#L76) |
+| `price-calendar.7f5b8270` | 写死 | 调完和基础价一样 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
+| `price-calendar.afce6369` | 写死 | 上调 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
+| `price-calendar.ff615c66` | 写死 | 下调 | 文字 | [price-calendar.ts:149](../../apps/web/src/lib/price-calendar.ts#L149) |
 
 ## 「价格规则」页签的表格模型（price-form.ts）
 
@@ -657,74 +657,74 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `product-display.5d953017` | 写死 | 未命名的{…}商品 | 文字 | [product-display.ts:25](../../apps/web/src/lib/product-display.ts#L25) |
-| `product-display.64072e32` | 写死 | 港元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.80691f68` | 写死 | 人民币 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.a089e7fb` | 写死 | 日元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.a3208885` | 写死 | 新加坡元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.e6d6d344` | 写死 | 新台币 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.e96cd5dc` | 写死 | 美元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.efd5fee2` | 写死 | 韩元 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.f9488bb2` | 写死 | 泰铢 | 文字 | [product-display.ts:28](../../apps/web/src/lib/product-display.ts#L28) |
-| `product-display.cc80f529` | 写死 | 中文 | 文字 | [product-display.ts:31](../../apps/web/src/lib/product-display.ts#L31) |
-| `product-display.146494cf` | 写死 | {passengers} 人 {luggage} 件 | 文字 | [product-display.ts:48](../../apps/web/src/lib/product-display.ts#L48) |
-| `product-display.0e11520a` | 写死 | 请填金额，只能是数字，不能是负数 | 提示 | [product-display.ts:87](../../apps/web/src/lib/product-display.ts#L87) |
-| `product-display.0a4f2588` | 写死 | {currency} 最多 {digits} 位小数 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.1c6929d9` | 写死 | {…}没有小数，请填整数 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.aee81116` | 写死 | 这种币种 | 提示 | [product-display.ts:93](../../apps/web/src/lib/product-display.ts#L93) |
-| `product-display.83a37f86` | 写死 | 金额太大了，请检查是不是多打了几个零 | 提示 | [product-display.ts:94](../../apps/web/src/lib/product-display.ts#L94) |
-| `product-display.aa26a9a0` | 写死 | 其他检查 | 名称 | [product-display.ts:103](../../apps/web/src/lib/product-display.ts#L103) |
-| `product-display.bb5c8816` | 写死 | 供应商需要的话把它画进基础价、行程加价或上下车加价区域 | 文字 | [product-display.ts:149](../../apps/web/src/lib/product-display.ts#L149) |
-| `product-display.f7c96864` | 写死 | 供应商的管理员可以在供应商后台重新启用 | 文字 | [product-display.ts:150](../../apps/web/src/lib/product-display.ts#L150) |
-| `product-display.03ab7ae9` | 写死 | 需要平台在主数据里处理 | 文字 | [product-display.ts:151](../../apps/web/src/lib/product-display.ts#L151) |
-| `product-display.90c48f5c` | 写死 | 需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品 | 文字 | [product-display.ts:152](../../apps/web/src/lib/product-display.ts#L152) |
-| `product-display.ca78ed5b` | 写死 | 需要的话到区域页面把它画进基础价、行程加价或上下车加价区域 | 说明 | [product-display.ts:160](../../apps/web/src/lib/product-display.ts#L160) |
-| `product-display.abf4f618` | 写死 | 接站指引 | 文字 | [product-display.ts:170](../../apps/web/src/lib/product-display.ts#L170) |
-| `product-display.f084ec31` | 写死 | 接机指引 | 文字 | [product-display.ts:170](../../apps/web/src/lib/product-display.ts#L170) |
-| `product-display.c619c76d` | 写死 | 子品牌「{brandName}」已停用 | 文字 | [product-display.ts:182](../../apps/web/src/lib/product-display.ts#L182) |
-| `product-display.dfb77e09` | 写死 | 请联系你们的管理员 | 文字 | [product-display.ts:182](../../apps/web/src/lib/product-display.ts#L182) |
-| `product-display.1cd12486` | 写死 | 请联系平台运营 | 文字 | [product-display.ts:183](../../apps/web/src/lib/product-display.ts#L183)、184、185 行 |
-| `product-display.9486b2c0` | 写死 | 城市「{cityName}」已被平台停用 | 文字 | [product-display.ts:183](../../apps/web/src/lib/product-display.ts#L183) |
-| `product-display.a52cfc7c` | 写死 | 这个商品没有接送点 | 文字 | [product-display.ts:184](../../apps/web/src/lib/product-display.ts#L184) |
-| `product-display.4e2b2287` | 写死 | 接送点「{…}」已被平台停用 | 文字 | [product-display.ts:185](../../apps/web/src/lib/product-display.ts#L185) |
-| `product-display.2500ce7a` | 写死 | 请联系平台运营，或在它现在的城市新建一个商品 | 文字 | [product-display.ts:187](../../apps/web/src/lib/product-display.ts#L187) |
-| `product-display.cce0e1ad` | 写死 | 接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了 | 文字 | [product-display.ts:187](../../apps/web/src/lib/product-display.ts#L187) |
-| `product-display.7197c537` | 写死 | 还没有选服务区域 | 文字 | [product-display.ts:188](../../apps/web/src/lib/product-display.ts#L188) |
-| `product-display.0194aae4` | 写死 | 选的服务区域里有 {disabled} 个已停用，请重新启用或移除 | 文字 | [product-display.ts:190](../../apps/web/src/lib/product-display.ts#L190) |
-| `product-display.57cecc5e` | 写死 | 选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除 | 文字 | [product-display.ts:191](../../apps/web/src/lib/product-display.ts#L191) |
-| `product-display.cf1cc4b1` | 写死 | 还没有选车型组 | 文字 | [product-display.ts:192](../../apps/web/src/lib/product-display.ts#L192) |
-| `product-display.8823ccd0` | 写死 | 选的车型组里有 {…} 个已被平台停用，请移除 | 文字 | [product-display.ts:193](../../apps/web/src/lib/product-display.ts#L193) |
-| `product-display.3d439485` | 写死 | 有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择 | 文字 | [product-display.ts:194](../../apps/web/src/lib/product-display.ts#L194) |
-| `product-display.c194a2ac` | 写死 | 还没有填调度人 | 文字 | [product-display.ts:195](../../apps/web/src/lib/product-display.ts#L195) |
-| `product-display.02cb3c77` | 写死 | 还没有填服务时间 | 文字 | [product-display.ts:197](../../apps/web/src/lib/product-display.ts#L197) |
-| `product-display.78ebdb20` | 写死 | 还没有填提前预订时长 | 文字 | [product-display.ts:198](../../apps/web/src/lib/product-display.ts#L198) |
-| `product-display.13c90eef` | 写死 | 加急预订：还没有填加急阶梯 | 文字 | [product-display.ts:199](../../apps/web/src/lib/product-display.ts#L199) |
-| `product-display.0e15cf05` | 写死 | 夜间加价：时段、计费方式、金额还没有填齐 | 文字 | [product-display.ts:200](../../apps/web/src/lib/product-display.ts#L200) |
-| `product-display.6aef50b4` | 写死 | 还没有保存过免费等待（打开服务规则，确认后保存即可） | 文字 | [product-display.ts:201](../../apps/web/src/lib/product-display.ts#L201) |
-| `product-display.d01d140c` | 写死 | 勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选 | 文字 | [product-display.ts:202](../../apps/web/src/lib/product-display.ts#L202) |
-| `product-display.63ea7949` | 写死 | 免费等待比平台规定的最少时间短（平台调整过标准），请改长 | 文字 | [product-display.ts:203](../../apps/web/src/lib/product-display.ts#L203) |
-| `product-display.b8babf02` | 写死 | 还没有填标题（至少一种语言） | 文字 | [product-display.ts:205](../../apps/web/src/lib/product-display.ts#L205) |
-| `product-display.cecfef24` | 写死 | {…}还没有填{guide} | 文字 | [product-display.ts:207](../../apps/web/src/lib/product-display.ts#L207) |
-| `product-display.caa66304` | 写死 | 还没有设价格（至少要有 1 条启用、没过期的价格） | 文字 | [product-display.ts:210](../../apps/web/src/lib/product-display.ts#L210) |
-| `product-display.3c9c95d1` | 写死 | 现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格 | 文字 | [product-display.ts:211](../../apps/web/src/lib/product-display.ts#L211) |
-| `product-display.09eb7230` | 写死 | 价格都停用了，至少要启用 1 条 | 文字 | [product-display.ts:212](../../apps/web/src/lib/product-display.ts#L212) |
-| `product-display.ae138201` | 写死 | 价格都过期了，请把生效日期延长，或加一段新的 | 文字 | [product-display.ts:213](../../apps/web/src/lib/product-display.ts#L213) |
-| `product-display.054a6c30` | 写死 | 调价规则「{name}」会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:222](../../apps/web/src/lib/product-display.ts#L222) |
-| `product-display.e5cb4da6` | 写死 | 有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:225](../../apps/web/src/lib/product-display.ts#L225) |
-| `product-display.55b13861` | 写死 | 几条调价规则 | 文字 | [product-display.ts:233](../../apps/web/src/lib/product-display.ts#L233) |
-| `product-display.24827e6f` | 写死 | （最早是 {…}{…}{…}） | 文字 | [product-display.ts:234](../../apps/web/src/lib/product-display.ts#L234) |
-| `product-display.26717e81` | 写死 | ，今后一年里有 {…} 天 | 文字 | [product-display.ts:234](../../apps/web/src/lib/product-display.ts#L234) |
-| `product-display.9f1f811c` | 写死 | 有 {…} 条价格 | 文字 | [product-display.ts:235](../../apps/web/src/lib/product-display.ts#L235) |
-| `product-display.da8110aa` | 写死 | 有的价格 | 文字 | [product-display.ts:235](../../apps/web/src/lib/product-display.ts#L235) |
-| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:237](../../apps/web/src/lib/product-display.ts#L237) |
-| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:237](../../apps/web/src/lib/product-display.ts#L237) |
-| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:238](../../apps/web/src/lib/product-display.ts#L238) |
-| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:241](../../apps/web/src/lib/product-display.ts#L241) |
-| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:251](../../apps/web/src/lib/product-display.ts#L251) |
-| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:254](../../apps/web/src/lib/product-display.ts#L254) |
-| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:263](../../apps/web/src/lib/product-display.ts#L263) |
-| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:263](../../apps/web/src/lib/product-display.ts#L263) |
-| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:270](../../apps/web/src/lib/product-display.ts#L270) |
+| `product-display.5d953017` | 写死 | 未命名的{…}商品 | 文字 | [product-display.ts:34](../../apps/web/src/lib/product-display.ts#L34) |
+| `product-display.64072e32` | 写死 | 港元 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.80691f68` | 写死 | 人民币 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.a089e7fb` | 写死 | 日元 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.a3208885` | 写死 | 新加坡元 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.e6d6d344` | 写死 | 新台币 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.e96cd5dc` | 写死 | 美元 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.efd5fee2` | 写死 | 韩元 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.f9488bb2` | 写死 | 泰铢 | 文字 | [product-display.ts:51](../../apps/web/src/lib/product-display.ts#L51) |
+| `product-display.cc80f529` | 写死 | 中文 | 文字 | [product-display.ts:54](../../apps/web/src/lib/product-display.ts#L54) |
+| `product-display.146494cf` | 写死 | {passengers} 人 {luggage} 件 | 文字 | [product-display.ts:71](../../apps/web/src/lib/product-display.ts#L71) |
+| `product-display.0e11520a` | 写死 | 请填金额，只能是数字，不能是负数 | 提示 | [product-display.ts:111](../../apps/web/src/lib/product-display.ts#L111) |
+| `product-display.0a4f2588` | 写死 | {currency} 最多 {digits} 位小数 | 提示 | [product-display.ts:118](../../apps/web/src/lib/product-display.ts#L118) |
+| `product-display.1c6929d9` | 写死 | {…}没有小数，请填整数 | 提示 | [product-display.ts:118](../../apps/web/src/lib/product-display.ts#L118) |
+| `product-display.aee81116` | 写死 | 这种币种 | 提示 | [product-display.ts:118](../../apps/web/src/lib/product-display.ts#L118) |
+| `product-display.83a37f86` | 写死 | 金额太大了，请检查是不是多打了几个零 | 提示 | [product-display.ts:119](../../apps/web/src/lib/product-display.ts#L119) |
+| `product-display.aa26a9a0` | 写死 | 其他检查 | 名称 | [product-display.ts:131](../../apps/web/src/lib/product-display.ts#L131) |
+| `product-display.bb5c8816` | 写死 | 供应商需要的话把它画进基础价、行程加价或上下车加价区域 | 文字 | [product-display.ts:177](../../apps/web/src/lib/product-display.ts#L177) |
+| `product-display.f7c96864` | 写死 | 供应商的管理员可以在供应商后台重新启用 | 文字 | [product-display.ts:178](../../apps/web/src/lib/product-display.ts#L178) |
+| `product-display.03ab7ae9` | 写死 | 需要平台在主数据里处理 | 文字 | [product-display.ts:179](../../apps/web/src/lib/product-display.ts#L179) |
+| `product-display.90c48f5c` | 写死 | 需要平台在主数据里处理，或由供应商在它现在的城市新建一个商品 | 文字 | [product-display.ts:180](../../apps/web/src/lib/product-display.ts#L180) |
+| `product-display.ca78ed5b` | 写死 | 需要的话到区域页面把它画进基础价、行程加价或上下车加价区域 | 说明 | [product-display.ts:188](../../apps/web/src/lib/product-display.ts#L188) |
+| `product-display.abf4f618` | 写死 | 接站指引 | 文字 | [product-display.ts:200](../../apps/web/src/lib/product-display.ts#L200) |
+| `product-display.f084ec31` | 写死 | 接机指引 | 文字 | [product-display.ts:200](../../apps/web/src/lib/product-display.ts#L200) |
+| `product-display.dfb77e09` | 写死 | 请联系你们的管理员 | 文字 | [product-display.ts:201](../../apps/web/src/lib/product-display.ts#L201) |
+| `product-display.1cd12486` | 写死 | 请联系平台运营 | 文字 | [product-display.ts:202](../../apps/web/src/lib/product-display.ts#L202) |
+| `product-display.c619c76d` | 写死 | 子品牌「{brandName}」已停用 | 文字 | [product-display.ts:215](../../apps/web/src/lib/product-display.ts#L215) |
+| `product-display.9486b2c0` | 写死 | 城市「{cityName}」已被平台停用 | 文字 | [product-display.ts:216](../../apps/web/src/lib/product-display.ts#L216) |
+| `product-display.a52cfc7c` | 写死 | 这个商品没有接送点 | 文字 | [product-display.ts:217](../../apps/web/src/lib/product-display.ts#L217) |
+| `product-display.4e2b2287` | 写死 | 接送点「{…}」已被平台停用 | 文字 | [product-display.ts:218](../../apps/web/src/lib/product-display.ts#L218) |
+| `product-display.2500ce7a` | 写死 | 请联系平台运营，或在它现在的城市新建一个商品 | 文字 | [product-display.ts:220](../../apps/web/src/lib/product-display.ts#L220) |
+| `product-display.cce0e1ad` | 写死 | 接送点「{…}」已被平台改到了别的城市，不在「{cityName}」了 | 文字 | [product-display.ts:220](../../apps/web/src/lib/product-display.ts#L220) |
+| `product-display.7197c537` | 写死 | 还没有选服务区域 | 文字 | [product-display.ts:221](../../apps/web/src/lib/product-display.ts#L221) |
+| `product-display.0194aae4` | 写死 | 选的服务区域里有 {disabled} 个已停用，请重新启用或移除 | 文字 | [product-display.ts:223](../../apps/web/src/lib/product-display.ts#L223) |
+| `product-display.57cecc5e` | 写死 | 选的服务区域里有 {…} 个的业务类型不再适用于{category}，请移除 | 文字 | [product-display.ts:224](../../apps/web/src/lib/product-display.ts#L224) |
+| `product-display.cf1cc4b1` | 写死 | 还没有选车型组 | 文字 | [product-display.ts:225](../../apps/web/src/lib/product-display.ts#L225) |
+| `product-display.8823ccd0` | 写死 | 选的车型组里有 {…} 个已被平台停用，请移除 | 文字 | [product-display.ts:226](../../apps/web/src/lib/product-display.ts#L226) |
+| `product-display.3d439485` | 写死 | 有 {…} 个车型组选的「人数 / 行李数」平台已经取消，请重新选择 | 文字 | [product-display.ts:227](../../apps/web/src/lib/product-display.ts#L227) |
+| `product-display.c194a2ac` | 写死 | 还没有填调度人 | 文字 | [product-display.ts:228](../../apps/web/src/lib/product-display.ts#L228) |
+| `product-display.02cb3c77` | 写死 | 还没有填服务时间 | 文字 | [product-display.ts:230](../../apps/web/src/lib/product-display.ts#L230) |
+| `product-display.78ebdb20` | 写死 | 还没有填提前预订时长 | 文字 | [product-display.ts:231](../../apps/web/src/lib/product-display.ts#L231) |
+| `product-display.13c90eef` | 写死 | 加急预订：还没有填加急阶梯 | 文字 | [product-display.ts:232](../../apps/web/src/lib/product-display.ts#L232) |
+| `product-display.0e15cf05` | 写死 | 夜间加价：时段、计费方式、金额还没有填齐 | 文字 | [product-display.ts:233](../../apps/web/src/lib/product-display.ts#L233) |
+| `product-display.6aef50b4` | 写死 | 还没有保存过免费等待（打开服务规则，确认后保存即可） | 文字 | [product-display.ts:234](../../apps/web/src/lib/product-display.ts#L234) |
+| `product-display.d01d140c` | 写死 | 勾选的附加服务里有 {…} 项平台已停用或不再适用，请取消勾选 | 文字 | [product-display.ts:235](../../apps/web/src/lib/product-display.ts#L235) |
+| `product-display.63ea7949` | 写死 | 免费等待比平台规定的最少时间短（平台调整过标准），请改长 | 文字 | [product-display.ts:236](../../apps/web/src/lib/product-display.ts#L236) |
+| `product-display.b8babf02` | 写死 | 还没有填标题（至少一种语言） | 文字 | [product-display.ts:238](../../apps/web/src/lib/product-display.ts#L238) |
+| `product-display.cecfef24` | 写死 | {…}还没有填{guide} | 文字 | [product-display.ts:240](../../apps/web/src/lib/product-display.ts#L240) |
+| `product-display.caa66304` | 写死 | 还没有设价格（至少要有 1 条启用、没过期的价格） | 文字 | [product-display.ts:243](../../apps/web/src/lib/product-display.ts#L243) |
+| `product-display.3c9c95d1` | 写死 | 现有的价格都是给已经不在这个商品里的区域或车型组设的。请给现在选着的区域和车型组设价格 | 文字 | [product-display.ts:244](../../apps/web/src/lib/product-display.ts#L244) |
+| `product-display.09eb7230` | 写死 | 价格都停用了，至少要启用 1 条 | 文字 | [product-display.ts:245](../../apps/web/src/lib/product-display.ts#L245) |
+| `product-display.ae138201` | 写死 | 价格都过期了，请把生效日期延长，或加一段新的 | 文字 | [product-display.ts:246](../../apps/web/src/lib/product-display.ts#L246) |
+| `product-display.054a6c30` | 写死 | 调价规则「{name}」会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:255](../../apps/web/src/lib/product-display.ts#L255) |
+| `product-display.e5cb4da6` | 写死 | 有 {unnamed} 条调价规则会把价格调到不大于 0，这些价格报不出来 | 文字 | [product-display.ts:258](../../apps/web/src/lib/product-display.ts#L258) |
+| `product-display.55b13861` | 写死 | 几条调价规则 | 文字 | [product-display.ts:274](../../apps/web/src/lib/product-display.ts#L274) |
+| `product-display.24827e6f` | 写死 | （最早是 {…}{…}{…}） | 文字 | [product-display.ts:275](../../apps/web/src/lib/product-display.ts#L275) |
+| `product-display.26717e81` | 写死 | ，今后一年里有 {…} 天 | 文字 | [product-display.ts:275](../../apps/web/src/lib/product-display.ts#L275) |
+| `product-display.9f1f811c` | 写死 | 有 {…} 条价格 | 文字 | [product-display.ts:276](../../apps/web/src/lib/product-display.ts#L276) |
+| `product-display.da8110aa` | 写死 | 有的价格 | 文字 | [product-display.ts:276](../../apps/web/src/lib/product-display.ts#L276) |
+| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:278](../../apps/web/src/lib/product-display.ts#L278) |
+| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:278](../../apps/web/src/lib/product-display.ts#L278) |
+| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:279](../../apps/web/src/lib/product-display.ts#L279) |
+| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:282](../../apps/web/src/lib/product-display.ts#L282) |
+| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:292](../../apps/web/src/lib/product-display.ts#L292) |
+| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:295](../../apps/web/src/lib/product-display.ts#L295) |
+| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:304](../../apps/web/src/lib/product-display.ts#L304) |
+| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:304](../../apps/web/src/lib/product-display.ts#L304) |
+| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:311](../../apps/web/src/lib/product-display.ts#L311) |
 
 ## 商品各页面共用的出错文字（product-failure.ts）
 
@@ -734,11 +734,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `product-failure.6bbfa92c` | 写死 | 你没有权限修改商品。需要的话，请联系你们的管理员开通。 | 文字 | [product-failure.ts:4](../../apps/web/src/lib/product-failure.ts#L4) |
-| `product-failure.848a9d1e` | 写死 | 你填写的内容还在。 | 文字 | [product-failure.ts:8](../../apps/web/src/lib/product-failure.ts#L8) |
-| `product-failure.730474a3` | 写死 | 网络连接失败，请检查网络后重试。{tail} | 提示 | [product-failure.ts:9](../../apps/web/src/lib/product-failure.ts#L9) |
-| `product-failure.975363e3` | 写死 | 系统暂时无法{action}，请稍后再试。{tail} | 提示 | [product-failure.ts:10](../../apps/web/src/lib/product-failure.ts#L10) |
-| `product-failure.6dcd041f` | 写死 | 这一项不符合要求，请检查后重试 | 提示 | [product-failure.ts:28](../../apps/web/src/lib/product-failure.ts#L28) |
+| `product-failure.6bbfa92c` | 写死 | 你没有权限修改商品。需要的话，请联系你们的管理员开通。 | 文字 | [product-failure.ts:5](../../apps/web/src/lib/product-failure.ts#L5) |
+| `product-failure.848a9d1e` | 写死 | 你填写的内容还在。 | 文字 | [product-failure.ts:16](../../apps/web/src/lib/product-failure.ts#L16) |
+| `product-failure.730474a3` | 写死 | 网络连接失败，请检查网络后重试。{tail} | 提示 | [product-failure.ts:17](../../apps/web/src/lib/product-failure.ts#L17) |
+| `product-failure.975363e3` | 写死 | 系统暂时无法{action}，请稍后再试。{tail} | 提示 | [product-failure.ts:18](../../apps/web/src/lib/product-failure.ts#L18) |
+| `product-failure.6dcd041f` | 写死 | 这一项不符合要求，请检查后重试 | 提示 | [product-failure.ts:36](../../apps/web/src/lib/product-failure.ts#L36) |
 
 ## 企业信息和资料修改申请（profile-display.ts）
 
@@ -748,23 +748,23 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `profile-display.6a4d05d4` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [profile-display.ts:10](../../apps/web/src/lib/profile-display.ts#L10) |
-| `profile-display.caecf589` | 写死 | {country\_code}（两位代码） | 名称 | [profile-display.ts:10](../../apps/web/src/lib/profile-display.ts#L10) |
-| `profile-display.f9b8c2d0` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [profile-display.ts:11](../../apps/web/src/lib/profile-display.ts#L11) |
-| `profile-display.d1e6884b` | 写死 | 营业执照号、法人登记号或统一社会信用代码。 | 说明 | [profile-display.ts:12](../../apps/web/src/lib/profile-display.ts#L12) |
-| `profile-display.3d501b6c` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [profile-display.ts:15](../../apps/web/src/lib/profile-display.ts#L15) |
-| `profile-display.ea466eb1` | 写死 | 等平台审核 | 名称 | [profile-display.ts:36](../../apps/web/src/lib/profile-display.ts#L36) |
-| `profile-display.5f65c435` | 写死 | 已生效 | 名称 | [profile-display.ts:37](../../apps/web/src/lib/profile-display.ts#L37) |
-| `profile-display.45c3f558` | 写死 | 已驳回 | 名称 | [profile-display.ts:38](../../apps/web/src/lib/profile-display.ts#L38) |
-| `profile-display.65dba9d6` | 写死 | 已撤回 | 名称 | [profile-display.ts:39](../../apps/web/src/lib/profile-display.ts#L39) |
-| `profile-display.4687b4b2` | 写死 | 刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [profile-display.ts:47](../../apps/web/src/lib/profile-display.ts#L47) |
-| `profile-display.02eb22e1` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式，名称不能为空、不能和现在一样。 | 文字 | [profile-display.ts:49](../../apps/web/src/lib/profile-display.ts#L49) |
-| `profile-display.b8e5de6a` | 写死 | 法定名称、登记号、所在国家不能直接改：法定名称和登记号请用下面的「申请修改」，国家请联系平台。 | 文字 | [profile-display.ts:51](../../apps/web/src/lib/profile-display.ts#L51) |
-| `profile-display.877ad523` | 写死 | 已经有一条等平台审核的申请。要改内容，请先撤回那一条再提交。 | 文字 | [profile-display.ts:53](../../apps/web/src/lib/profile-display.ts#L53) |
-| `profile-display.1163bab8` | 写死 | 这条申请已经发起了复核：请在「待审核」里批准、驳回或撤回那条复核。 | 文字 | [profile-display.ts:55](../../apps/web/src/lib/profile-display.ts#L55) |
-| `profile-display.82aa5a8b` | 写死 | 这条申请已经有结论了。请刷新页面。 | 文字 | [profile-display.ts:57](../../apps/web/src/lib/profile-display.ts#L57) |
-| `profile-display.d3932321` | 写死 | 已清退，不能再修改。 | 文字 | [profile-display.ts:59](../../apps/web/src/lib/profile-display.ts#L59) |
-| `profile-display.3d2d3e76` | 写死 | 你没有权限做这个操作。 | 文字 | [profile-display.ts:61](../../apps/web/src/lib/profile-display.ts#L61) |
+| `profile-display.6a4d05d4` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [profile-display.ts:11](../../apps/web/src/lib/profile-display.ts#L11) |
+| `profile-display.caecf589` | 写死 | {country\_code}（两位代码） | 名称 | [profile-display.ts:11](../../apps/web/src/lib/profile-display.ts#L11) |
+| `profile-display.f9b8c2d0` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [profile-display.ts:12](../../apps/web/src/lib/profile-display.ts#L12) |
+| `profile-display.d1e6884b` | 写死 | 营业执照号、法人登记号或统一社会信用代码。 | 说明 | [profile-display.ts:13](../../apps/web/src/lib/profile-display.ts#L13) |
+| `profile-display.3d501b6c` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [profile-display.ts:16](../../apps/web/src/lib/profile-display.ts#L16) |
+| `profile-display.ea466eb1` | 写死 | 等平台审核 | 名称 | [profile-display.ts:77](../../apps/web/src/lib/profile-display.ts#L77) |
+| `profile-display.5f65c435` | 写死 | 已生效 | 名称 | [profile-display.ts:78](../../apps/web/src/lib/profile-display.ts#L78) |
+| `profile-display.45c3f558` | 写死 | 已驳回 | 名称 | [profile-display.ts:79](../../apps/web/src/lib/profile-display.ts#L79) |
+| `profile-display.65dba9d6` | 写死 | 已撤回 | 名称 | [profile-display.ts:80](../../apps/web/src/lib/profile-display.ts#L80) |
+| `profile-display.4687b4b2` | 写死 | 刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [profile-display.ts:99](../../apps/web/src/lib/profile-display.ts#L99) |
+| `profile-display.02eb22e1` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式，名称不能为空、不能和现在一样。 | 文字 | [profile-display.ts:101](../../apps/web/src/lib/profile-display.ts#L101) |
+| `profile-display.b8e5de6a` | 写死 | 法定名称、登记号、所在国家不能直接改：法定名称和登记号请用下面的「申请修改」，国家请联系平台。 | 文字 | [profile-display.ts:103](../../apps/web/src/lib/profile-display.ts#L103) |
+| `profile-display.877ad523` | 写死 | 已经有一条等平台审核的申请。要改内容，请先撤回那一条再提交。 | 文字 | [profile-display.ts:105](../../apps/web/src/lib/profile-display.ts#L105) |
+| `profile-display.1163bab8` | 写死 | 这条申请已经发起了复核：请在「待审核」里批准、驳回或撤回那条复核。 | 文字 | [profile-display.ts:107](../../apps/web/src/lib/profile-display.ts#L107) |
+| `profile-display.82aa5a8b` | 写死 | 这条申请已经有结论了。请刷新页面。 | 文字 | [profile-display.ts:109](../../apps/web/src/lib/profile-display.ts#L109) |
+| `profile-display.d3932321` | 写死 | 已清退，不能再修改。 | 文字 | [profile-display.ts:111](../../apps/web/src/lib/profile-display.ts#L111) |
+| `profile-display.3d2d3e76` | 写死 | 你没有权限做这个操作。 | 文字 | [profile-display.ts:113](../../apps/web/src/lib/profile-display.ts#L113) |
 
 ## 救援改派与违约金在页面上的说法（rescue-display.ts）
 
@@ -1008,54 +1008,54 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `service-rules-form.73d13b84` | 写死 | 请填时间，例如 {example} | 文字 | [service-rules-form.ts:161](../../apps/web/src/lib/service-rules-form.ts#L161)、162 行 |
-| `service-rules-form.9520a269` | 写死 | 请填 00:00 到 23:59 之间的时间 | 文字 | [service-rules-form.ts:161](../../apps/web/src/lib/service-rules-form.ts#L161)、162 行 |
-| `service-rules-form.5f501170` | 写死 | 下单有效期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [service-rules-form.ts:221](../../apps/web/src/lib/service-rules-form.ts#L221) |
-| `service-rules-form.1a9db6c3` | 写死 | 下单有效期：结束日期不能早于开始日期 | 文字 | [service-rules-form.ts:225](../../apps/web/src/lib/service-rules-form.ts#L225) |
-| `service-rules-form.29878308` | 写死 | 开始和结束不能相同。全天都接单请勾「全天 24 小时」 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
-| `service-rules-form.ddd1a125` | 写死 | 服务时间 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
-| `service-rules-form.e0df5637` | 写死 | 提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数 | 文字 | [service-rules-form.ts:234](../../apps/web/src/lib/service-rules-form.ts#L234) |
-| `service-rules-form.8e94639a` | 写死 | 备注最多 {maxNoteLength} 个字 | 文字 | [service-rules-form.ts:237](../../apps/web/src/lib/service-rules-form.ts#L237) |
-| `service-rules-form.9fd4dca1` | 写死 | 每日加急库存：要停掉加急，请取消勾选「允许加急预订」 | 文字 | [service-rules-form.ts:244](../../apps/web/src/lib/service-rules-form.ts#L244) |
-| `service-rules-form.d1e5306c` | 写死 | 每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限 | 文字 | [service-rules-form.ts:247](../../apps/web/src/lib/service-rules-form.ts#L247) |
-| `service-rules-form.4ed1a621` | 写死 | 加急阶梯第 {…} 档 | 名称 | [service-rules-form.ts:252](../../apps/web/src/lib/service-rules-form.ts#L252) |
-| `service-rules-form.de5846d0` | 写死 | {label}：请填写小时数 | 文字 | [service-rules-form.ts:256](../../apps/web/src/lib/service-rules-form.ts#L256) |
-| `service-rules-form.41fe6320` | 写死 | {label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.421e92ff` | 写死 | {label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.bc2af467` | 写死 | {label}：请填 1 到 {limit} 之间的整数 | 文字 | [service-rules-form.ts:257](../../apps/web/src/lib/service-rules-form.ts#L257) |
-| `service-rules-form.79ef7271` | 写死 | 第 {…} 档和第 {…} 档的小时数相同 | 文字 | [service-rules-form.ts:258](../../apps/web/src/lib/service-rules-form.ts#L258) |
-| `service-rules-form.5e5c5cb3` | 写死 | {label}：请填写加收的金额，不加收请填 0 | 文字 | [service-rules-form.ts:264](../../apps/web/src/lib/service-rules-form.ts#L264) |
-| `service-rules-form.2ca8ce81` | 写死 | 开始和结束不能相同 | 文字 | [service-rules-form.ts:274](../../apps/web/src/lib/service-rules-form.ts#L274) |
-| `service-rules-form.876c71a6` | 写死 | 夜间时段 | 文字 | [service-rules-form.ts:274](../../apps/web/src/lib/service-rules-form.ts#L274) |
-| `service-rules-form.d596c608` | 写死 | 夜间加价的金额 | 文字 | [service-rules-form.ts:275](../../apps/web/src/lib/service-rules-form.ts#L275) |
-| `service-rules-form.107191bb` | 写死 | 免费等待：{…} | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.9175444d` | 写死 | 不能少于平台规定的 {minimum} 分钟 | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.c11416b8` | 写死 | 请填 {minimum} 到 1,440 之间的整数 | 文字 | [service-rules-form.ts:289](../../apps/web/src/lib/service-rules-form.ts#L289) |
-| `service-rules-form.1bb97377` | 写死 | 附加服务「{…}」 | 名称 | [service-rules-form.ts:298](../../apps/web/src/lib/service-rules-form.ts#L298) |
-| `service-rules-form.8f4bdd3b` | 写死 | {label}：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:300](../../apps/web/src/lib/service-rules-form.ts#L300) |
-| `service-rules-form.ad13869b` | 写死 | 司机语言第 {…} 行：请选择语言 | 文字 | [service-rules-form.ts:313](../../apps/web/src/lib/service-rules-form.ts#L313) |
-| `service-rules-form.57b54599` | 写死 | 司机语言：{name}已经在第 {…} 行了 | 文字 | [service-rules-form.ts:314](../../apps/web/src/lib/service-rules-form.ts#L314) |
-| `service-rules-form.9bb7f569` | 写死 | 司机语言第 {…} 行：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:316](../../apps/web/src/lib/service-rules-form.ts#L316) |
-| `service-rules-form.d74c4bc1` | 写死 | 司机语言第 {…} 行 | 文字 | [service-rules-form.ts:317](../../apps/web/src/lib/service-rules-form.ts#L317) |
-| `service-rules-form.5ea260df` | 写死 | {label}：请填 0 到 {max} 之间的整数（分钟） | 文字 | [service-rules-form.ts:328](../../apps/web/src/lib/service-rules-form.ts#L328) |
-| `service-rules-form.0c6571a1` | 写死 | 经停点默认占用 | 文字 | [service-rules-form.ts:331](../../apps/web/src/lib/service-rules-form.ts#L331) |
-| `service-rules-form.3a0958bf` | 写死 | 整单缓冲 | 文字 | [service-rules-form.ts:332](../../apps/web/src/lib/service-rules-form.ts#L332) |
-| `service-rules-form.72e3bcb8` | 写死 | 最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空 | 文字 | [service-rules-form.ts:337](../../apps/web/src/lib/service-rules-form.ts#L337) |
-| `service-rules-form.dd6febf1` | 写死 | {label}：请填 {min} 到 {max} 之间的整数（{unit}） | 文字 | [service-rules-form.ts:344](../../apps/web/src/lib/service-rules-form.ts#L344) |
-| `service-rules-form.2ccf8751` | 写死 | 分钟 | 文字 | [service-rules-form.ts:347](../../apps/web/src/lib/service-rules-form.ts#L347) |
-| `service-rules-form.eb469252` | 写死 | 预计用时提醒线 | 文字 | [service-rules-form.ts:347](../../apps/web/src/lib/service-rules-form.ts#L347) |
-| `service-rules-form.f41f7b2d` | 写死 | 全程提醒线 | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
-| `service-rules-form.fb43adfb` | 写死 | 公里 | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
-| `service-rules-form.1baf9869` | 写死 | 加急阶梯：请填 1 到 {…} 之间的整数 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.54b8991f` | 写死 | 加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.98702c23` | 写死 | 提前预订时长 | 文字 | [service-rules-form.ts:384](../../apps/web/src/lib/service-rules-form.ts#L384) |
-| `service-rules-form.b9fe5258` | 写死 | 免费等待：不能少于平台规定的 {…} 分钟 | 文字 | [service-rules-form.ts:386](../../apps/web/src/lib/service-rules-form.ts#L386) |
-| `service-rules-form.b3f973ba` | 写死 | 免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
-| `service-rules-form.bba81998` | 写死 | 请填 {…} 到 {…} 之间的数 | 文字 | [service-rules-form.ts:390](../../apps/web/src/lib/service-rules-form.ts#L390) |
-| `service-rules-form.96733c27` | 写死 | 最多 {…} 条 | 文字 | [service-rules-form.ts:392](../../apps/web/src/lib/service-rules-form.ts#L392) |
-| `service-rules-form.fd720179` | 写死 | 最多 {…} 个字 | 文字 | [service-rules-form.ts:394](../../apps/web/src/lib/service-rules-form.ts#L394) |
-| `service-rules-form.400556ea` | 写死 | 有重复的内容 | 文字 | [service-rules-form.ts:396](../../apps/web/src/lib/service-rules-form.ts#L396) |
-| `service-rules-form.b6b40d97` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [service-rules-form.ts:398](../../apps/web/src/lib/service-rules-form.ts#L398) |
+| `service-rules-form.73d13b84` | 写死 | 请填时间，例如 {example} | 文字 | [service-rules-form.ts:165](../../apps/web/src/lib/service-rules-form.ts#L165)、166 行 |
+| `service-rules-form.9520a269` | 写死 | 请填 00:00 到 23:59 之间的时间 | 文字 | [service-rules-form.ts:165](../../apps/web/src/lib/service-rules-form.ts#L165)、166 行 |
+| `service-rules-form.5f501170` | 写死 | 下单有效期：这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [service-rules-form.ts:225](../../apps/web/src/lib/service-rules-form.ts#L225) |
+| `service-rules-form.1a9db6c3` | 写死 | 下单有效期：结束日期不能早于开始日期 | 文字 | [service-rules-form.ts:229](../../apps/web/src/lib/service-rules-form.ts#L229) |
+| `service-rules-form.29878308` | 写死 | 开始和结束不能相同。全天都接单请勾「全天 24 小时」 | 文字 | [service-rules-form.ts:233](../../apps/web/src/lib/service-rules-form.ts#L233) |
+| `service-rules-form.ddd1a125` | 写死 | 服务时间 | 文字 | [service-rules-form.ts:233](../../apps/web/src/lib/service-rules-form.ts#L233) |
+| `service-rules-form.e0df5637` | 写死 | 提前预订时长：请填 0 到 {maxLeadTimeHours} 之间的整数 | 文字 | [service-rules-form.ts:238](../../apps/web/src/lib/service-rules-form.ts#L238) |
+| `service-rules-form.8e94639a` | 写死 | 备注最多 {maxNoteLength} 个字 | 文字 | [service-rules-form.ts:241](../../apps/web/src/lib/service-rules-form.ts#L241) |
+| `service-rules-form.9fd4dca1` | 写死 | 每日加急库存：要停掉加急，请取消勾选「允许加急预订」 | 文字 | [service-rules-form.ts:248](../../apps/web/src/lib/service-rules-form.ts#L248) |
+| `service-rules-form.d1e5306c` | 写死 | 每日加急库存：请填 1 到 {…} 之间的整数，或留空表示不限 | 文字 | [service-rules-form.ts:251](../../apps/web/src/lib/service-rules-form.ts#L251) |
+| `service-rules-form.4ed1a621` | 写死 | 加急阶梯第 {…} 档 | 文字 | [service-rules-form.ts:256](../../apps/web/src/lib/service-rules-form.ts#L256) |
+| `service-rules-form.de5846d0` | 写死 | {label}：请填写小时数 | 文字 | [service-rules-form.ts:260](../../apps/web/src/lib/service-rules-form.ts#L260) |
+| `service-rules-form.41fe6320` | 写死 | {label}：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.421e92ff` | 写死 | {label}：提前不足的小时数不能超过提前预订时长（现在是 {limit} 小时），请填 1 到 {limit}；要把更早下的单也算加急，先把提前预订时长改大 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.bc2af467` | 写死 | {label}：请填 1 到 {limit} 之间的整数 | 文字 | [service-rules-form.ts:261](../../apps/web/src/lib/service-rules-form.ts#L261) |
+| `service-rules-form.79ef7271` | 写死 | 第 {…} 档和第 {…} 档的小时数相同 | 文字 | [service-rules-form.ts:262](../../apps/web/src/lib/service-rules-form.ts#L262) |
+| `service-rules-form.5e5c5cb3` | 写死 | {label}：请填写加收的金额，不加收请填 0 | 文字 | [service-rules-form.ts:268](../../apps/web/src/lib/service-rules-form.ts#L268) |
+| `service-rules-form.2ca8ce81` | 写死 | 开始和结束不能相同 | 文字 | [service-rules-form.ts:278](../../apps/web/src/lib/service-rules-form.ts#L278) |
+| `service-rules-form.876c71a6` | 写死 | 夜间时段 | 文字 | [service-rules-form.ts:278](../../apps/web/src/lib/service-rules-form.ts#L278) |
+| `service-rules-form.d596c608` | 写死 | 夜间加价的金额 | 文字 | [service-rules-form.ts:279](../../apps/web/src/lib/service-rules-form.ts#L279) |
+| `service-rules-form.107191bb` | 写死 | 免费等待：{…} | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.9175444d` | 写死 | 不能少于平台规定的 {minimum} 分钟 | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.c11416b8` | 写死 | 请填 {minimum} 到 1,440 之间的整数 | 文字 | [service-rules-form.ts:293](../../apps/web/src/lib/service-rules-form.ts#L293) |
+| `service-rules-form.1bb97377` | 写死 | 附加服务「{…}」 | 文字 | [service-rules-form.ts:302](../../apps/web/src/lib/service-rules-form.ts#L302) |
+| `service-rules-form.8f4bdd3b` | 写死 | {label}：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:304](../../apps/web/src/lib/service-rules-form.ts#L304) |
+| `service-rules-form.ad13869b` | 写死 | 司机语言第 {…} 行：请选择语言 | 文字 | [service-rules-form.ts:317](../../apps/web/src/lib/service-rules-form.ts#L317) |
+| `service-rules-form.57b54599` | 写死 | 司机语言：{name}已经在第 {…} 行了 | 文字 | [service-rules-form.ts:318](../../apps/web/src/lib/service-rules-form.ts#L318) |
+| `service-rules-form.9bb7f569` | 写死 | 司机语言第 {…} 行：请填单价，免费提供请填 0 | 文字 | [service-rules-form.ts:320](../../apps/web/src/lib/service-rules-form.ts#L320) |
+| `service-rules-form.d74c4bc1` | 写死 | 司机语言第 {…} 行 | 文字 | [service-rules-form.ts:321](../../apps/web/src/lib/service-rules-form.ts#L321) |
+| `service-rules-form.5ea260df` | 写死 | {label}：请填 0 到 {max} 之间的整数（分钟） | 文字 | [service-rules-form.ts:332](../../apps/web/src/lib/service-rules-form.ts#L332) |
+| `service-rules-form.0c6571a1` | 写死 | 经停点默认占用 | 文字 | [service-rules-form.ts:335](../../apps/web/src/lib/service-rules-form.ts#L335) |
+| `service-rules-form.3a0958bf` | 写死 | 整单缓冲 | 文字 | [service-rules-form.ts:336](../../apps/web/src/lib/service-rules-form.ts#L336) |
+| `service-rules-form.72e3bcb8` | 写死 | 最低套餐：请填 1 到 {maxPackageHours} 之间的整数（小时），不限请留空 | 文字 | [service-rules-form.ts:341](../../apps/web/src/lib/service-rules-form.ts#L341) |
+| `service-rules-form.dd6febf1` | 写死 | {label}：请填 {min} 到 {max} 之间的整数（{unit}） | 文字 | [service-rules-form.ts:348](../../apps/web/src/lib/service-rules-form.ts#L348) |
+| `service-rules-form.2ccf8751` | 写死 | 分钟 | 文字 | [service-rules-form.ts:351](../../apps/web/src/lib/service-rules-form.ts#L351) |
+| `service-rules-form.eb469252` | 写死 | 预计用时提醒线 | 文字 | [service-rules-form.ts:351](../../apps/web/src/lib/service-rules-form.ts#L351) |
+| `service-rules-form.f41f7b2d` | 写死 | 全程提醒线 | 文字 | [service-rules-form.ts:352](../../apps/web/src/lib/service-rules-form.ts#L352) |
+| `service-rules-form.fb43adfb` | 写死 | 公里 | 文字 | [service-rules-form.ts:352](../../apps/web/src/lib/service-rules-form.ts#L352) |
+| `service-rules-form.1baf9869` | 写死 | 加急阶梯：请填 1 到 {…} 之间的整数 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.54b8991f` | 写死 | 加急阶梯：提前预订时长是 0 小时时没有「来不及」的单。请关掉加急，或把提前预订时长改成至少 1 小时 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.98702c23` | 写死 | 提前预订时长 | 文字 | [service-rules-form.ts:388](../../apps/web/src/lib/service-rules-form.ts#L388) |
+| `service-rules-form.b9fe5258` | 写死 | 免费等待：不能少于平台规定的 {…} 分钟 | 文字 | [service-rules-form.ts:390](../../apps/web/src/lib/service-rules-form.ts#L390) |
+| `service-rules-form.b3f973ba` | 写死 | 免费等待：包车由平台固定为 {…} 分钟（从约定的开始时间起计入套餐时长），不能改 | 文字 | [service-rules-form.ts:392](../../apps/web/src/lib/service-rules-form.ts#L392) |
+| `service-rules-form.bba81998` | 写死 | 请填 {…} 到 {…} 之间的数 | 文字 | [service-rules-form.ts:394](../../apps/web/src/lib/service-rules-form.ts#L394) |
+| `service-rules-form.96733c27` | 写死 | 最多 {…} 条 | 文字 | [service-rules-form.ts:396](../../apps/web/src/lib/service-rules-form.ts#L396) |
+| `service-rules-form.fd720179` | 写死 | 最多 {…} 个字 | 文字 | [service-rules-form.ts:398](../../apps/web/src/lib/service-rules-form.ts#L398) |
+| `service-rules-form.400556ea` | 写死 | 有重复的内容 | 文字 | [service-rules-form.ts:400](../../apps/web/src/lib/service-rules-form.ts#L400) |
+| `service-rules-form.b6b40d97` | 写死 | 这一项不符合要求，请检查后重试 | 文字 | [service-rules-form.ts:402](../../apps/web/src/lib/service-rules-form.ts#L402) |
 
 ## Stripe.js 的加载和本站用到的那一小部分类型（stripe-js.ts）
 
@@ -1163,18 +1163,18 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `time-input.4a478b10` | 写死 | {rest} 分钟 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.831c767b` | 写死 | {hours} 小时 {rest} 分钟 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.e637ea0b` | 写死 | {hours} 小时 | 文字 | [time-input.ts:32](../../apps/web/src/lib/time-input.ts#L32) |
-| `time-input.d31ec9ba` | 写死 | 全天 24 小时 | 文字 | [time-input.ts:47](../../apps/web/src/lib/time-input.ts#L47) |
-| `time-input.86017af9` | 写死 | 每天 {start}–{end}，共 {…} | 文字 | [time-input.ts:48](../../apps/web/src/lib/time-input.ts#L48) |
-| `time-input.33687955` | 写死 | 每天 {start}–次日 {end}，共 {…}{…} | 文字 | [time-input.ts:49](../../apps/web/src/lib/time-input.ts#L49) |
-| `time-input.78499a50` | 写死 | （跨午夜） | 文字 | [time-input.ts:49](../../apps/web/src/lib/time-input.ts#L49) |
-| `time-input.5925e5c1` | 写死 | = {days} 天 {rest} 小时 | 说明 | [time-input.ts:57](../../apps/web/src/lib/time-input.ts#L57) |
-| `time-input.8bc2dc5c` | 写死 | = {days} 天 | 说明 | [time-input.ts:57](../../apps/web/src/lib/time-input.ts#L57) |
-| `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:62](../../apps/web/src/lib/time-input.ts#L62) |
-| `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:63](../../apps/web/src/lib/time-input.ts#L63) |
-| `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:64](../../apps/web/src/lib/time-input.ts#L64) |
+| `time-input.4a478b10` | 写死 | {rest} 分钟 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.831c767b` | 写死 | {hours} 小时 {rest} 分钟 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.e637ea0b` | 写死 | {hours} 小时 | 文字 | [time-input.ts:36](../../apps/web/src/lib/time-input.ts#L36) |
+| `time-input.d31ec9ba` | 写死 | 全天 24 小时 | 文字 | [time-input.ts:51](../../apps/web/src/lib/time-input.ts#L51) |
+| `time-input.86017af9` | 写死 | 每天 {start}–{end}，共 {…} | 文字 | [time-input.ts:52](../../apps/web/src/lib/time-input.ts#L52) |
+| `time-input.33687955` | 写死 | 每天 {start}–次日 {end}，共 {…}{…} | 文字 | [time-input.ts:53](../../apps/web/src/lib/time-input.ts#L53) |
+| `time-input.78499a50` | 写死 | （跨午夜） | 文字 | [time-input.ts:53](../../apps/web/src/lib/time-input.ts#L53) |
+| `time-input.5925e5c1` | 写死 | = {days} 天 {rest} 小时 | 文字 | [time-input.ts:61](../../apps/web/src/lib/time-input.ts#L61) |
+| `time-input.8bc2dc5c` | 写死 | = {days} 天 | 文字 | [time-input.ts:61](../../apps/web/src/lib/time-input.ts#L61) |
+| `time-input.a8d238bc` | 写死 | {from} 至 {to} | 文字 | [time-input.ts:66](../../apps/web/src/lib/time-input.ts#L66) |
+| `time-input.55469bca` | 写死 | 从 {from} 起 | 文字 | [time-input.ts:67](../../apps/web/src/lib/time-input.ts#L67) |
+| `time-input.153587e9` | 写死 | 到 {to} 为止 | 文字 | [time-input.ts:68](../../apps/web/src/lib/time-input.ts#L68) |
 
 ## 配色切换（palette-texts.ts）
 

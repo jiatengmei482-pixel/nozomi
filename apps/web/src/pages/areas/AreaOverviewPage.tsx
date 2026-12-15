@@ -11,7 +11,8 @@
  * - M9P-13（规格第四节第 3 小节「在地图上看全部」）：供应商后台按商品（`?product=` 带进来）和层（① 基础价、② 行程、③ 上下车加价）筛选；
  *   这时只画选中商品选中层的区域，同一个包车商品里同层、①∩③ 的重叠标红（`charterLayerConflictPieces`，和保存校验同一口径），不再画一般的重叠。
  */
-import { AREA_BIZ_TYPE_NAMES } from "@nozomi/domain";
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { type ChangeEvent, type DragEvent, type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { type AreaMapItem, type AreaMapResponse, type PlatformAreaMapItem, fetchPlatformAreaMap, fetchPlatformMapConfig, fetchTenantAreaMap } from "../../api/area-map.ts";
@@ -33,9 +34,9 @@ import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { AREA_LIST_PATH, AREA_MAP_PATH, AREA_NEW_PATH, areaEditPath } from "../../lib/area-paths.ts";
 import { type OverviewRoleFilter, areaRing, areasToGeoJson, checkImportText, colorSlot, computeOverlaps, editorText, exportFileName, filterAreas, overlapAreaText, overlapText, parseLatLngText, roleInGeoJson, shapeSummary } from "../../lib/area-overview.ts";
-import { computeOutside, outsideText, roleName, roleOf } from "../../lib/area-roles.ts";
+import { computeOutside, outsideText, roleName, roleOf, bizTypeName } from "../../lib/area-roles.ts";
 import { saveFile } from "../../lib/download.ts";
-import { MASTER_STATUS_BADGES, displayName, formatLocalDateTime } from "../../lib/master-display.ts";
+import { displayName, formatLocalDateTime, masterStatusBadge } from "../../lib/master-display.ts";
 import { tenantOptionLabel } from "../../lib/platform-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
@@ -44,7 +45,7 @@ import type { OverviewArea, OverviewMarker } from "./AreaOverviewMap.tsx";
 /** 地图按需加载（M9E-25）：Leaflet 单独成包，打开地图时才下载，嵌入页和其他页面的首包里没有 Leaflet */
 const AreaOverviewMap = lazy(() => import("./AreaOverviewMap.tsx").then((module) => ({ default: module.AreaOverviewMap })));
 import { AreaMoreItems, useAreaActions } from "./useAreaActions.tsx";
-import { ALL_LAYERS, AREA_LAYERS, AREA_LAYER_NAMES, AREA_LAYER_SHORT, type LayerSelection, type ProductFilter, layerConflicts, layerMembership, overlapLine, productLabel } from "../../lib/area-layers.ts";
+import { ALL_LAYERS, AREA_LAYERS, type LayerSelection, areaLayerName, areaLayerShort, type ProductFilter, layerConflicts, layerMembership, overlapLine, productLabel } from "../../lib/area-layers.ts";
 
 type Item = AreaMapItem & Partial<Pick<PlatformAreaMapItem, "tenant" | "tenant_id">>;
 
@@ -53,11 +54,13 @@ const PLACE_RESULTS = 20;
 
 const PLATFORM_PLACES_PATH = "/platform/v1/master/places";
 
-function nameOf(item: AreaMapItem): string {
-  return displayName(item.name).text;
+function nameOf(item: AreaMapItem, lang?: ConsoleLang): string {
+  return displayName(item.name, lang).text;
 }
 
 export function AreaOverviewPage() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { portal, account } = usePortalSession();
   const platform = portal.key === "platform";
   const canTenantRead = useTenantCan("area.read");
@@ -69,7 +72,7 @@ export function AreaOverviewPage() {
   const canRead = platform ? canPlatformRead : canTenantRead;
   const navigate = useNavigate();
   const toast = useToast();
-  useDocumentTitle(`区域地图 · NOZOMI ${portal.name}`);
+  useDocumentTitle(tx(`区域地图 · NOZOMI ${portal.name}`, "Area map · NOZOMI Supplier console"));
 
   const [tenantId, setTenantId] = useState<string | null>(null);
   const [cityId, setCityId] = useState<string | null>(null);
@@ -149,30 +152,30 @@ export function AreaOverviewPage() {
 
   const exportAreas = (only: Item[]): void => {
     const name = saveFile({ blob: new Blob([areasToGeoJson(only)], { type: "application/geo+json" }), filename: null }, exportFileName(new Date()));
-    toast(`已导出 ${only.length} 个区域（${name}）`);
+    toast(tx(`已导出 ${only.length} 个区域（${name}）`, `Exported ${only.length} area(s) (${name})`));
   };
 
-  const trail = platform ? [{ label: "商品" }] : [{ label: "商品配置" }, { label: "区域", to: AREA_LIST_PATH }];
+  const trail = platform ? [{ label: tx("商品", "Products") }] : [{ label: tx("商品配置", "Product setup") }, { label: tx("区域", "Areas"), to: AREA_LIST_PATH }];
   const shell = (content: ReactNode, action?: ReactNode) => (
-    <AppShell pageName="区域地图" trail={trail}>
-      <Page title="区域地图" width="content" {...(action ? { action } : {})}>
+    <AppShell pageName={tx("区域地图", "Area map")} trail={trail}>
+      <Page title={tx("区域地图", "Area map")} width="content" {...(action ? { action } : {})}>
         {content}
       </Page>
     </AppShell>
   );
-  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title="你没有权限查看这里" description="需要的话，请联系你们的管理员开通。" />);
+  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title={tx("你没有权限查看这里", "You don't have access to this page")} description={tx("需要的话，请联系你们的管理员开通。", "Ask your administrator for access if needed.")} />);
 
   const tiles = mapConfig.state.data?.tiles ?? null;
   const headerAction = (
     <span className="area-overview__actions">
       <Button disabled={items === null || shown.length === 0} onClick={() => exportAreas(shown)}>
-        导出 GeoJSON
+        {tx("导出 GeoJSON", "Export GeoJSON")}
       </Button>
-      {!platform && <LinkButton to={AREA_LIST_PATH}>列表</LinkButton>}
+      {!platform && <LinkButton to={AREA_LIST_PATH}>{tx("列表", "List")}</LinkButton>}
       {canManage && (
         <LinkButton variant="primary" to={AREA_NEW_PATH} state={{ from: AREA_MAP_PATH }}>
           <Icon name="plus" />
-          添加区域
+          {tx("添加区域", "Add area")}
         </LinkButton>
       )}
     </span>
@@ -186,13 +189,13 @@ export function AreaOverviewPage() {
     <div className="area-overview">
       {actions.notice}
       {platform && (
-        <div className="filter-bar area-overview__filters" role="group" aria-label="筛选">
+        <div className="filter-bar area-overview__filters" role="group" aria-label={tx("筛选", "Filters")}>
           {canSeeTenants && (
             <Combobox
               inline
-              label="供应商"
-              clearLabel="全部"
-              placeholder="全部"
+              label={tx("供应商", "Supplier")}
+              clearLabel={tx("全部", "All")}
+              placeholder={tx("全部", "All")}
               options={(tenants.state.data?.items ?? []).map((tenant) => ({ value: tenant.id, label: tenantOptionLabel(tenant), keywords: tenant.name }))}
               value={tenantId}
               onChange={setTenantId}
@@ -202,10 +205,10 @@ export function AreaOverviewPage() {
           )}
           <Combobox
             inline
-            label="城市"
-            clearLabel="全部"
-            placeholder="全部"
-            options={(cities.state.data?.items ?? []).map((city) => ({ value: city.id, label: `${displayName(city.name).text}${city.status === "disabled" ? "（已停用）" : ""}`, detail: city.code, keywords: Object.values(city.name).join(" ") }))}
+            label={tx("城市", "City")}
+            clearLabel={tx("全部", "All")}
+            placeholder={tx("全部", "All")}
+            options={(cities.state.data?.items ?? []).map((city) => ({ value: city.id, label: `${displayName(city.name, lang).text}${city.status === "disabled" ? tx("（已停用）", " (disabled)") : ""}`, detail: city.code, keywords: Object.values(city.name).join(" ") }))}
             value={cityId}
             onChange={setCityId}
             loading={cities.state.data === null && cities.state.status === "loading"}
@@ -213,18 +216,18 @@ export function AreaOverviewPage() {
           />
         </div>
       )}
-      {platform && <Alert kind="info">这里只能查看。区域由供应商在自己的后台维护。</Alert>}
-      {loaded.state.data?.truncated && <Alert kind="warning">区域太多，只显示了最近修改的 300 个。{platform ? "请按供应商或城市筛选。" : "请到列表里按城市查找。"}</Alert>}
+      {platform && <Alert kind="info">{tx("这里只能查看。区域由供应商在自己的后台维护。", "View only. Suppliers maintain their areas in their own console.")}</Alert>}
+      {loaded.state.data?.truncated && <Alert kind="warning">{tx("区域太多，只显示了最近修改的 300 个。", "Too many areas; only the 300 most recently modified are shown. ")}{platform ? "请按供应商或城市筛选。" : tx("请到列表里按城市查找。", "Use the list to find them by city.")}</Alert>}
       <PlaceSearch platform={platform} canSearchPlaces={!platform || canSearchPlatformPlaces} onLocate={setMarker} />
 
       {failed ? (
         <section className="card">
           <StateBlock
-            title="加载失败"
-            description="请检查网络后重试。"
+            title={tx("加载失败", "Could not load")}
+            description={tx("请检查网络后重试。", "Check your network and try again.")}
             action={
               <Button variant="secondary" onClick={loaded.reload}>
-                重试
+                {tx("重试", "Try again")}
               </Button>
             }
           />
@@ -233,76 +236,76 @@ export function AreaOverviewPage() {
         <div className="area-overview__layout">
           <section className="card area-overview__list" aria-labelledby="area-overview-list-title">
             <h2 className="card__title" id="area-overview-list-title">
-              {loading ? "区域" : shown.length === total ? `共 ${total} 个区域` : `共 ${total} 个区域，显示 ${shown.length} 个`}
+              {loading ? tx("区域", "Areas") : shown.length === total ? tx(`共 ${total} 个区域`, `${total} areas`) : tx(`共 ${total} 个区域，显示 ${shown.length} 个`, `${total} areas, showing ${shown.length}`)}
             </h2>
             <div className="area-overview__tools">
               <label className="visually-hidden" htmlFor="area-overview-q">
-                按名称搜索
+                {tx("按名称搜索", "Search by name")}
               </label>
-              <input id="area-overview-q" className="input" type="search" placeholder="按名称搜索" maxLength={100} value={q} onChange={(event) => setQ(event.target.value)} />
+              <input id="area-overview-q" className="input" type="search" placeholder={tx("按名称搜索", "Search by name")} maxLength={100} value={q} onChange={(event) => setQ(event.target.value)} />
               <SelectField<OverviewRoleFilter>
                 inline
-                label="用途"
+                label={tx("用途", "Purpose")}
                 value={roleFilter}
                 options={[
-                  { value: "all", label: "全部" },
-                  { value: "operating", label: "运营区域" },
-                  { value: "pricing", label: "报价区域" },
+                  { value: "all", label: tx("全部", "All") },
+                  { value: "operating", label: tx("运营区域", "Operating areas") },
+                  { value: "pricing", label: tx("报价区域", "Pricing areas") },
                 ]}
                 onChange={setRoleFilter}
               />
               {!platform && (
                 <SelectField<string>
                   inline
-                  label="商品"
+                  label={tx("商品", "Products")}
                   value={productFilter}
                   options={[
-                    { value: "all", label: "全部区域（不按商品）" },
-                    { value: "charter", label: "全部包车商品" },
+                    { value: "all", label: tx("全部区域（不按商品）", "All areas (not by product)") },
+                    { value: "charter", label: tx("全部包车商品", "All charter products") },
                     ...(layerProducts ?? []).map((product) => ({ value: product.product_id, label: productLabel(product) })),
-                    ...(layerProducts === null && productFilter !== "all" && productFilter !== "charter" ? [{ value: productFilter, label: "（加载中）" }] : []),
+                    ...(layerProducts === null && productFilter !== "all" && productFilter !== "charter" ? [{ value: productFilter, label: tx("（加载中）", "(loading)") }] : []),
                   ]}
                   onChange={setProductFilter}
                 />
               )}
               {membership !== null && (
                 <fieldset className="area-overview__layers">
-                  <legend className="visually-hidden">按层筛选</legend>
+                  <legend className="visually-hidden">{tx("按层筛选", "Filter by layer")}</legend>
                   {AREA_LAYERS.map((layer) => (
                     <label key={layer} className="choice">
                       <input type="checkbox" checked={layerSelection[layer]} onChange={(event) => setLayerSelection((current) => ({ ...current, [layer]: event.target.checked }))} />
-                      <span className="choice__text">{AREA_LAYER_NAMES[layer]}</span>
+                      <span className="choice__text">{areaLayerName(layer, lang)}</span>
                     </label>
                   ))}
                 </fieldset>
               )}
               <label className="choice">
                 <input type="checkbox" checked={overlapOnly} onChange={(event) => setOverlapOnly(event.target.checked)} />
-                <span className="choice__text">{membership !== null ? `只看有三层重叠的（${conflictIds.size}）` : `只看有重叠的${items === null ? "" : `（${overlaps.byArea.size}）`}`}</span>
+                <span className="choice__text">{membership !== null ? tx(`只看有三层重叠的（${conflictIds.size}）`, `Only areas with layer overlaps (${conflictIds.size})`) : tx(`只看有重叠的${items === null ? "" : `（${overlaps.byArea.size}）`}`, `Only overlapping areas${items === null ? "" : ` (${overlaps.byArea.size})`}`)}</span>
               </label>
             </div>
-            {!platform && layerLoad.state.data === null && layerLoad.state.status === "error" && productFilter !== "all" && <p className="field__error">商品没有加载出来，请刷新页面重试。</p>}
+            {!platform && layerLoad.state.data === null && layerLoad.state.status === "error" && productFilter !== "all" && <p className="field__error">{tx("商品没有加载出来，请刷新页面重试。", "Products could not be loaded. Refresh the page and try again.")}</p>}
             {loading ? (
-              <Skeleton lines={["medium", "long", "medium", "long"]} label="区域加载中" />
+              <Skeleton lines={["medium", "long", "medium", "long"]} label={tx("区域加载中", "Loading areas")} />
             ) : total === 0 ? (
               <StateBlock
                 tone="neutral"
-                title="还没有区域"
-                description={platform ? "符合条件的供应商还没有建区域。" : "区域就是你提供服务的范围。添加一个区域，在地图上画出去的地方（营运区）和不去的地方（禁行区）。"}
+                title={tx("还没有区域", "No areas yet")}
+                description={platform ? "符合条件的供应商还没有建区域。" : tx("区域就是你提供服务的范围。添加一个区域，在地图上画出去的地方（营运区）和不去的地方（禁行区）。", "Areas are where you provide service. Add an area and draw on the map where you go (service zones) and where you don’t (excluded zones).")}
                 {...(canManage
                   ? {
                       action: (
                         <LinkButton variant="primary" to={AREA_NEW_PATH} state={{ from: AREA_MAP_PATH }}>
-                          添加区域
+                          {tx("添加区域", "Add area")}
                         </LinkButton>
                       ),
                     }
                   : {})}
               />
             ) : shown.length === 0 ? (
-              <StateBlock tone="neutral" title="没有符合条件的区域" description={membership !== null && q.trim() === "" && !overlapOnly ? "选中的商品在选中的层里没有区域。" : membership !== null && overlapOnly ? "选中的商品在选中的层里没有三层重叠。" : overlapOnly && q.trim() === "" && roleFilter === "all" ? "没有和别的区域重叠的区域。" : roleFilter !== "all" && q.trim() === "" && !overlapOnly ? `还没有${roleFilter === "operating" ? "运营区域" : "报价区域"}。` : "换个名称试试，或清空搜索。"} />
+              <StateBlock tone="neutral" title={tx("没有符合条件的区域", "No matching areas")} description={membership !== null && q.trim() === "" && !overlapOnly ? tx("选中的商品在选中的层里没有区域。", "The selected products have no areas in the selected layers.") : membership !== null && overlapOnly ? tx("选中的商品在选中的层里没有三层重叠。", "The selected products have no layer overlaps in the selected layers.") : overlapOnly && q.trim() === "" && roleFilter === "all" ? tx("没有和别的区域重叠的区域。", "No area overlaps another.") : roleFilter !== "all" && q.trim() === "" && !overlapOnly ? tx(`还没有${roleFilter === "operating" ? "运营区域" : "报价区域"}。`, `No ${roleFilter === "operating" ? "operating" : "pricing"} areas yet.`) : tx("换个名称试试，或清空搜索。", "Try another name, or clear the search.")} />
             ) : (
-              <ul className="area-overview__items" aria-label="区域列表" ref={listRef}>
+              <ul className="area-overview__items" aria-label={tx("区域列表", "Area list")} ref={listRef}>
                 {shown.map((item) => {
                   const others = overlaps.byArea.get(item.id) ?? [];
                   const editor = editorText(item.last_editor);
@@ -312,20 +315,20 @@ export function AreaOverviewPage() {
                     <li key={item.id} data-area-id={item.id} className={isSelected ? "area-overview__item area-overview__item--selected" : "area-overview__item"}>
                       <button type="button" className="area-overview__pick" aria-pressed={isSelected} onClick={() => pickFromList(item.id)}>
                         <span className={`area-dot area-color--${slots.get(item.id) ?? 0}`} aria-hidden="true" />
-                        <span className="area-overview__name">{nameOf(item)}</span>
+                        <span className="area-overview__name">{nameOf(item, lang)}</span>
                       </button>
                       <p className="area-overview__meta">
-                        <StatusBadge {...MASTER_STATUS_BADGES[item.status]} />
-                        <span>{shapeSummary(item)}</span>
-                        <span className="tag" data-role={roleOf(item)}>{roleName(roleOf(item))}</span>
-                        <span>{`${item.city ? displayName(item.city.name).text : "—"} · ${AREA_BIZ_TYPE_NAMES[item.biz_type]}`}</span>
+                        <StatusBadge {...masterStatusBadge(item.status, lang)} />
+                        <span>{shapeSummary(item, lang)}</span>
+                        <span className="tag" data-role={roleOf(item)}>{roleName(roleOf(item), lang)}</span>
+                        <span>{`${item.city ? displayName(item.city.name, lang).text : "—"} · ${bizTypeName(item.biz_type, lang)}`}</span>
                         {item.tenant !== undefined && <span>{item.tenant?.name ?? "（供应商已不存在）"}</span>}
                       </p>
                       {membership !== null && (
                         <p className="area-overview__meta" data-layers={item.id}>
                           {[...(membership.get(item.id) ?? [])].map((layer) => (
                             <span key={layer} className="tag" data-layer={layer}>
-                              {AREA_LAYER_SHORT[layer]}
+                              {areaLayerShort(layer, lang)}
                             </span>
                           ))}
                         </p>
@@ -347,27 +350,27 @@ export function AreaOverviewPage() {
                           <Icon name="alert-triangle" />
                           <span>
                             {overlapText(others.map((id) => names.get(id) ?? ""))}
-                            {isSelected && pairs.length === 1 && pairs[0] ? `，${overlapAreaText(pairs[0].areaM2)}` : ""}
+                            {isSelected && pairs.length === 1 && pairs[0] ? (lang === "en" ? `, ${overlapAreaText(pairs[0].areaM2, "en")}` : `，${overlapAreaText(pairs[0].areaM2)}`) : ""}
                           </span>
                         </p>
                       )}
                       {outsideOf(item) > 0 && (
                         <p className="area-overview__overlap" data-outside-note={item.id}>
                           <Icon name="alert-triangle" />
-                          <span>{`报价区域超出运营区域：${outsideText(outsideOf(item))}。`}</span>
+                          <span>{tx(`报价区域超出运营区域：${outsideText(outsideOf(item))}。`, `Pricing area outside operating areas: ${outsideText(outsideOf(item), "en")}.`)}</span>
                         </p>
                       )}
-                      <p className="area-overview__edited">{`${editor === null ? "" : `${editor} · `}最近修改 ${formatLocalDateTime(item.last_editor?.at ?? item.updated_at)}`}</p>
+                      <p className="area-overview__edited">{tx(`${editor === null ? "" : `${editor} · `}最近修改 ${formatLocalDateTime(item.last_editor?.at ?? item.updated_at)}`, `${editor === null ? "" : `${editor} · `}last modified ${formatLocalDateTime(item.last_editor?.at ?? item.updated_at)}`)}</p>
                       {isSelected && !platform && (
                         <span className="area-overview__item-actions">
-                          <LinkButton size="sm" to={areaEditPath(item.id)} state={{ from: AREA_MAP_PATH }} aria-label={canManage ? `编辑 ${nameOf(item)}` : `查看 ${nameOf(item)}`}>
-                            {canManage ? "编辑" : "查看"}
+                          <LinkButton size="sm" to={areaEditPath(item.id)} state={{ from: AREA_MAP_PATH }} aria-label={canManage ? tx(`编辑 ${nameOf(item)}`, `Edit ${nameOf(item, lang)}`) : tx(`查看 ${nameOf(item)}`, `View ${nameOf(item, lang)}`)}>
+                            {canManage ? tx("编辑", "Edit") : tx("查看", "View")}
                           </LinkButton>
                           <Button size="sm" variant="text" onClick={() => exportAreas([item])}>
-                            导出这个区域
+                            {tx("导出这个区域", "Export this area")}
                           </Button>
                           {canManage && (
-                            <Dropdown buttonClassName="button button--text button--sm" buttonContent="更多" label={`${nameOf(item)} 的更多操作`} align="end">
+                            <Dropdown buttonClassName="button button--text button--sm" buttonContent={tx("更多", "More")} label={tx(`${nameOf(item)} 的更多操作`, `More actions for ${nameOf(item, lang)}`)} align="end">
                               <AreaMoreItems area={item} actions={actions} />
                             </Dropdown>
                           )}
@@ -376,7 +379,7 @@ export function AreaOverviewPage() {
                       {isSelected && platform && (
                         <span className="area-overview__item-actions">
                           <Button size="sm" variant="text" onClick={() => exportAreas([item])}>
-                            导出这个区域
+                            {tx("导出这个区域", "Export this area")}
                           </Button>
                         </span>
                       )}
@@ -390,10 +393,10 @@ export function AreaOverviewPage() {
           <div className="area-overview__map">
             {mapConfig.state.status === "loading" && mapConfig.state.data === null ? (
               <p className="area-map-placeholder" role="status">
-                正在加载地图…
+                {tx("正在加载地图…", "Loading map…")}
               </p>
             ) : tiles === null ? (
-              <p className="area-map-placeholder">{mapConfig.state.status === "ready" ? "这个环境没有配置地图底图。" : "地图没有加载出来。"}区域的名称、形状和重叠照常列在左边。</p>
+              <p className="area-map-placeholder">{mapConfig.state.status === "ready" ? tx("这个环境没有配置地图底图。", "No base map is configured in this environment. ") : tx("地图没有加载出来。", "The map could not be loaded. ")}{tx("区域的名称、形状和重叠照常列在左边。", "Area names, shapes and overlaps are still listed on the left.")}</p>
             ) : (
               <Suspense fallback={null}><AreaOverviewMap tiles={tiles} areas={mapAreas} selected={selected} onSelect={pickFromMap} overlaps={shownPieces} showOverlaps={membership === null} focusSignal={focusSignal} marker={marker} outside={shownOutside} conflicts={shownConflicts} /></Suspense>
             )}
@@ -404,7 +407,7 @@ export function AreaOverviewPage() {
       {canManage && <ImportDrop onImport={(text, name) => void navigate(AREA_NEW_PATH, { state: { from: AREA_MAP_PATH, importText: text, importName: name, importRole: roleInGeoJson(text) } })} />}
       {!platform && (
         <p className="field__hint">
-          重叠只在报价区域之间算，只是提醒，不影响保存：同一个位置落在几个报价区域里时，报价取最低。区域的禁行区压在别的区域上不算重叠，但同时选了这两个区域的商品在禁行区里不报价；运营区域之间、运营区域和报价区域之间也不算。报价区域超出运营区域的部分不会报价。详见 <Link className="link" to={AREA_LIST_PATH}>区域列表</Link>。
+          {tx("重叠只在报价区域之间算，只是提醒，不影响保存：同一个位置落在几个报价区域里时，报价取最低。区域的禁行区压在别的区域上不算重叠，但同时选了这两个区域的商品在禁行区里不报价；运营区域之间、运营区域和报价区域之间也不算。报价区域超出运营区域的部分不会报价。详见 ", "Overlaps are only counted between pricing areas and are just a reminder; saving is not affected. Where a place falls in several pricing areas, the lowest price is used. An excluded zone lying over another area is not an overlap, but products selecting both areas don’t quote inside the excluded zone. Overlaps between operating areas, or between operating and pricing areas, don’t count either. Parts of pricing areas outside operating areas don’t quote. See the ")}<Link className="link" to={AREA_LIST_PATH}>{tx("区域列表", "Area list")}</Link>{tx("。", ".")}
         </p>
       )}
       {actions.dialog}
@@ -415,6 +418,8 @@ export function AreaOverviewPage() {
 
 /** 地图上方的定位：平台录入的机场、车站、地标，或一对坐标。没有地理编码服务，不能按地址搜（ADR 0074）。 */
 function PlaceSearch({ platform, canSearchPlaces, onLocate }: { platform: boolean; canSearchPlaces: boolean; onLocate(marker: OverviewMarker | null): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const [text, setText] = useState("");
   const [results, setResults] = useState<Pick<Place, "id" | "code" | "name" | "location">[] | null>(null);
@@ -449,20 +454,20 @@ function PlaceSearch({ platform, canSearchPlaces, onLocate }: { platform: boolea
   };
 
   return (
-    <form className="area-overview__search" role="search" aria-label="在地图上定位" onSubmit={(event) => void submit(event)}>
+    <form className="area-overview__search" role="search" aria-label={tx("在地图上定位", "Locate on map")} onSubmit={(event) => void submit(event)}>
       <label className="visually-hidden" htmlFor="area-overview-place">
-        搜索机场、车站、地标，或输入坐标
+        {tx("搜索机场、车站、地标，或输入坐标", "Search airports, stations, landmarks, or enter coordinates")}
       </label>
-      <input id="area-overview-place" className="input" type="search" placeholder="搜索机场、车站、地标，或输入坐标（纬度, 经度）" maxLength={100} value={text} onChange={(event: ChangeEvent<HTMLInputElement>) => setText(event.target.value)} />
-      <Button type="submit" loading={state === "loading"} loadingText="查找中…">
+      <input id="area-overview-place" className="input" type="search" placeholder={tx("搜索机场、车站、地标，或输入坐标（纬度, 经度）", "Search airports, stations, landmarks, or enter coordinates (latitude, longitude)")} maxLength={100} value={text} onChange={(event: ChangeEvent<HTMLInputElement>) => setText(event.target.value)} />
+      <Button type="submit" loading={state === "loading"} loadingText={tx("查找中…", "Searching…")}>
         <Icon name="search" />
-        定位
+        {tx("定位", "Locate")}
       </Button>
       <div className="area-overview__search-results" role="status">
-        {state === "error" && <span className="field__error">没有查到。请检查网络后重试。</span>}
-        {results !== null && results.length === 0 && <span className="field__hint">没有匹配的地点。可以输入坐标（纬度, 经度）来定位。暂时不能按地址搜索。</span>}
+        {state === "error" && <span className="field__error">{tx("没有查到。请检查网络后重试。", "Nothing found. Check your network and try again.")}</span>}
+        {results !== null && results.length === 0 && <span className="field__hint">{tx("没有匹配的地点。可以输入坐标（纬度, 经度）来定位。暂时不能按地址搜索。", "No matching places. You can enter coordinates (latitude, longitude) to locate. Address search isn't available yet.")}</span>}
         {results !== null && results.length > 0 && (
-          <ul className="area-overview__places" aria-label="匹配的地点">
+          <ul className="area-overview__places" aria-label={tx("匹配的地点", "Matching places")}>
             {results.map((place) => (
               <li key={place.id}>
                 <button type="button" className="link" onClick={() => onLocate({ point: { lat: place.location.lat, lng: place.location.lng }, label: displayName(place.name).text })}>
@@ -479,6 +484,8 @@ function PlaceSearch({ platform, canSearchPlaces, onLocate }: { platform: boolea
 
 /** 「拖放 .geojson 或点击导入」：读出文字后交给编辑器的「粘贴坐标」识别（同一套规则和出错说法），在新增区域页核对后保存。 */
 function ImportDrop({ onImport }: { onImport(text: string, name: string): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -498,7 +505,7 @@ function ImportDrop({ onImport }: { onImport(text: string, name: string): void }
   };
 
   return (
-    <section className="area-overview__import" aria-label="导入">
+    <section className="area-overview__import" aria-label={tx("导入", "Import")}>
       <button
         type="button"
         className={over ? "area-drop area-drop--over" : "area-drop"}
@@ -515,8 +522,8 @@ function ImportDrop({ onImport }: { onImport(text: string, name: string): void }
         }}
       >
         <Icon name="file" />
-        <span>拖放 .geojson 文件到这里，或点击导入</span>
-        <span className="area-drop__hint">导入为一个新区域：在新增区域页核对图形、选城市、起名字后保存。文件只在浏览器里读，不上传。</span>
+        <span>{tx("拖放 .geojson 文件到这里，或点击导入", "Drop a .geojson file here, or click to import")}</span>
+        <span className="area-drop__hint">{tx("导入为一个新区域：在新增区域页核对图形、选城市、起名字后保存。文件只在浏览器里读，不上传。", "Imports as a new area: check the shape, choose a city and name it on the new area page, then save. The file is read only in your browser and not uploaded.")}</span>
       </button>
       <input
         ref={input}

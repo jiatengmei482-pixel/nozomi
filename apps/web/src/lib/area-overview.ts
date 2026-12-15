@@ -2,6 +2,7 @@
  * 区域地图（M8-18，tenant-areas.md 第 19 节、ADR 0074）的纯函数：给区域配颜色、一句话说明形状、重叠的说法、筛选、导出和导入 GeoJSON。
  * 不依赖地图库和浏览器，用 node:test 直接测。重叠怎么算在 @nozomi/domain 的 `findAreaOverlaps`。
  */
+import { type ConsoleLang, documentConsoleLang } from "./console-lang.ts";
 import { type AreaOverlapResult, type OverlapAreaInput, type Position, findAreaOverlaps } from "@nozomi/domain";
 import type { AreaMapItem } from "../api/area-map.ts";
 import { displayName } from "./master-display.ts";
@@ -15,25 +16,31 @@ export function colorSlot(index: number): number {
 }
 
 /** 一个区域的形状一句话（界面统一叫「点」不叫「顶点」，tenant-areas.md 第 14 节）。 */
-export function shapeSummary(area: Pick<AreaMapItem, "polygons">): string {
+export function shapeSummary(area: Pick<AreaMapItem, "polygons">, lang: ConsoleLang = documentConsoleLang()): string {
   const operate = area.polygons.filter((polygon) => polygon.kind === "operate");
   const forbid = area.polygons.filter((polygon) => polygon.kind === "forbid");
   const points = area.polygons.reduce((sum, polygon) => sum + Math.max(0, (polygon.geometry.coordinates[0]?.length ?? 1) - 1), 0);
   const only = operate.length === 1 && forbid.length === 0 ? operate[0] : undefined;
+  if (lang === "en") return only?.circle ? `Circle · radius ${metersToKmText(only.circle.radius_m)} km` : only ? `Polygon · ${points} points` : `${operate.length} service zone(s) · ${forbid.length} excluded zone(s) · ${points} points`;
   if (only?.circle) return `圆 · 半径 ${metersToKmText(only.circle.radius_m)} 公里`;
   if (only) return `多边形 · ${points} 个点`;
   return `营运区 ${operate.length} 块 · 禁行区 ${forbid.length} 块 · 共 ${points} 个点`;
 }
 
 /** 「与 X、Y 重叠」：最多列 3 个名字，其余写「等 N 个区域」。 */
-export function overlapText(names: readonly string[]): string {
+export function overlapText(names: readonly string[], lang: ConsoleLang = documentConsoleLang()): string {
   if (names.length === 0) return "";
+  if (lang === "en") {
+    const shownEn = names.slice(0, 3).map((name) => `“${name}”`).join(", ");
+    return names.length > 3 ? `Overlaps ${shownEn} and others (${names.length} areas)` : `Overlaps ${shownEn}`;
+  }
   const shown = names.slice(0, 3).map((name) => `「${name}」`).join("、");
   return names.length > 3 ? `与${shown}等 ${names.length} 个区域重叠` : `与${shown}重叠`;
 }
 
 /** 重叠的面积：不到 1 平方公里写平方米。 */
-export function overlapAreaText(m2: number): string {
+export function overlapAreaText(m2: number, lang: ConsoleLang = documentConsoleLang()): string {
+  if (lang === "en") return m2 < 1_000_000 ? `about ${Math.round(m2).toLocaleString("en")} m²` : `about ${m2 / 1_000_000 >= 10 ? Math.round(m2 / 1_000_000).toLocaleString("en") : (m2 / 1_000_000).toFixed(1)} km²`;
   if (m2 < 1_000_000) return `约 ${Math.round(m2).toLocaleString("zh-CN")} 平方米`;
   const km2 = m2 / 1_000_000;
   return `约 ${km2 >= 10 ? Math.round(km2).toLocaleString("zh-CN") : km2.toFixed(1)} 平方公里`;
@@ -89,8 +96,9 @@ export function filterAreas<T extends AreaMapItem>(items: readonly T[], filter: 
 }
 
 /** 最近修改人的说法。 */
-export function editorText(editor: AreaMapItem["last_editor"]): string | null {
+export function editorText(editor: AreaMapItem["last_editor"], lang: ConsoleLang = documentConsoleLang()): string | null {
   if (editor === null) return null;
+  if (lang === "en") return editor.type === "system" ? "System" : (editor.name ?? "Deleted account");
   if (editor.type === "system") return "系统";
   return editor.name ?? "已删除的账号";
 }
@@ -135,7 +143,15 @@ export type ImportCheck = { ok: true; text: string } | { ok: false; message: str
  * 拖进来、选进来的文件：只看能不能读、是不是一个区域。图形本身的识别、出错文字交给编辑器的「粘贴坐标」（同一套规则和说法）。
  * 一个文件里有几个区域（我们自己导出的带 `area_id`）：一次只能导入一个区域，要先拆开。
  */
-export function checkImportText(name: string, size: number, text: string | null): ImportCheck {
+export function checkImportText(name: string, size: number, text: string | null, lang: ConsoleLang = documentConsoleLang()): ImportCheck {
+  if (lang === "en") {
+    if (!/\.(geo)?json$/i.test(name)) return { ok: false, message: "Only .geojson or .json files can be imported." };
+    if (size > IMPORT_MAX_BYTES) return { ok: false, message: "The file is larger than 2 MB and cannot be read." };
+    if (text === null || text.trim() === "") return { ok: false, message: "No text could be read from this file." };
+    const count = areasInGeoJson(text);
+    if (count > 1) return { ok: false, message: `This file contains ${count} areas. Only one area can be imported at a time: export a single area from the area map, or split the file.` };
+    return { ok: true, text };
+  }
   if (!/\.(geo)?json$/i.test(name)) return { ok: false, message: "只能导入 .geojson 或 .json 文件。" };
   if (size > IMPORT_MAX_BYTES) return { ok: false, message: "文件超过 2 MB，读不了。" };
   if (text === null || text.trim() === "") return { ok: false, message: "这个文件读不出文字内容。" };
