@@ -14,6 +14,7 @@ import { PortalSession } from "../auth/PortalSession.tsx";
 import { apiError, json, renderAt, resetBrowser, signIn, stubApiWith } from "../testing/harness.tsx";
 import { HomePage } from "./HomePage.tsx";
 import { OrderListPage } from "./orders/OrderPages.tsx";
+import { DriverListPage, VehicleListPage } from "./fleet/FleetPages.tsx";
 import { LoginPage } from "./LoginPage.tsx";
 import { SetPasswordPage } from "./SetPasswordPage.tsx";
 
@@ -141,4 +142,25 @@ test("选了 English：订单列表（没有订单时）一个汉字都没有（
   assert.ok(await screen.findByText("No matching orders"));
   assert.ok(screen.getByRole("heading", { level: 1, name: "Orders" }));
   assert.doesNotMatch(visibleAndSpokenText(), HAN);
+});
+
+test("选了 English：司机、车辆列表（还没有登记时）一个汉字都没有（M13-05）", async () => {
+  for (const [page, path, heading, empty] of [[<DriverListPage />, "/tenant/v1/drivers", "Drivers", "No drivers yet"], [<VehicleListPage />, "/tenant/v1/vehicles", "Vehicles", "No vehicles yet"]] as const) {
+    localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+    signIn("tenant");
+    stubApiWith(({ method, url }) => {
+      if (method === "GET" && url.pathname === "/tenant/v1/auth/me") {
+        return json(200, { user: { id: "u1", email: "admin@supplier.example", name: "Taro Admin", role: "admin", status: "active", ...stamps }, tenant: { id: "t1", name: "Acme Cars", status: "active", ...stamps }, permissions: [] });
+      }
+      if (method === "GET" && url.pathname === path) return json(200, { items: [], next_cursor: null });
+      if (method === "GET" && url.pathname.endsWith("/vehicle-groups")) return json(200, []);
+      return apiError(500, "INTERNAL", "服务器出错");
+    });
+    const { unmount } = renderAt("/", tenantShell(page));
+    assert.ok(await screen.findByText(empty), heading);
+    assert.ok(screen.getByRole("heading", { level: 1, name: heading }));
+    assert.doesNotMatch(visibleAndSpokenText(), HAN, heading);
+    unmount();
+    resetBrowser();
+  }
 });
