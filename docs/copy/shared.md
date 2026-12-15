@@ -366,9 +366,9 @@
 | `StatusBadge.e86d1303` | 写死 | 已清退 | 名称 | [StatusBadge.tsx:26](../../apps/web/src/components/StatusBadge.tsx#L26) |
 | `StatusBadge.5a3411df` | 写死 | 测试 | 名称 | [StatusBadge.tsx:36](../../apps/web/src/components/StatusBadge.tsx#L36) |
 | `StatusBadge.9258cebe` | 写死 | 待派车 | 名称 | [StatusBadge.tsx:50](../../apps/web/src/components/StatusBadge.tsx#L50) |
-| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:107](../../apps/web/src/components/StatusBadge.tsx#L107) |
-| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:108](../../apps/web/src/components/StatusBadge.tsx#L108) |
-| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:109](../../apps/web/src/components/StatusBadge.tsx#L109) |
+| `StatusBadge.3fe1e24b` | 写死 | 等待投递 | 名称 | [StatusBadge.tsx:114](../../apps/web/src/components/StatusBadge.tsx#L114) |
+| `StatusBadge.4eadd8df` | 写死 | 成功 | 名称 | [StatusBadge.tsx:115](../../apps/web/src/components/StatusBadge.tsx#L115) |
+| `StatusBadge.93021ede` | 写死 | 失败 | 名称 | [StatusBadge.tsx:116](../../apps/web/src/components/StatusBadge.tsx#L116) |
 
 ## 步骤导航（StepNav.tsx）
 
@@ -1123,29 +1123,29 @@
 | `dispatch-display.0324eb3b` | 写死 | 送机 | 名称 | [dispatch-display.ts:120](../../apps/web/src/lib/dispatch-display.ts#L120) |
 | `dispatch-display.9e462641` | 写死 | 接机 | 名称 | [dispatch-display.ts:120](../../apps/web/src/lib/dispatch-display.ts#L120) |
 | `dispatch-display.a548af54` | 写死 | {package\_hours} 小时 | 文字 | [dispatch-display.ts:126](../../apps/web/src/lib/dispatch-display.ts#L126) |
-| `dispatch-display.6a4b60aa` | 写死 | 测试事件 | 名称 | [dispatch-display.ts:139](../../apps/web/src/lib/dispatch-display.ts#L139) |
-| `dispatch-display.4598af70` | 写死 | 5 秒内没有应答 | 文字 | [dispatch-display.ts:146](../../apps/web/src/lib/dispatch-display.ts#L146) |
-| `dispatch-display.412e467b` | 写死 | 对方返回的不是 2xx | 文字 | [dispatch-display.ts:147](../../apps/web/src/lib/dispatch-display.ts#L147) |
-| `dispatch-display.07920953` | 写死 | 对方返回了重定向（不跟随） | 文字 | [dispatch-display.ts:148](../../apps/web/src/lib/dispatch-display.ts#L148) |
-| `dispatch-display.ca9066b2` | 写死 | 连不上对方 | 提示 | [dispatch-display.ts:149](../../apps/web/src/lib/dispatch-display.ts#L149) |
-| `dispatch-display.1516aa4e` | 写死 | HTTPS 证书有问题 | 提示 | [dispatch-display.ts:150](../../apps/web/src/lib/dispatch-display.ts#L150) |
-| `dispatch-display.0272db14` | 写死 | 域名解析不了 | 提示 | [dispatch-display.ts:151](../../apps/web/src/lib/dispatch-display.ts#L151) |
-| `dispatch-display.a3a9d2c7` | 写死 | 地址指向内网或本机，不允许推送 | 文字 | [dispatch-display.ts:152](../../apps/web/src/lib/dispatch-display.ts#L152) |
-| `dispatch-display.68c34a9c` | 写死 | 接收地址不正确 | 提示 | [dispatch-display.ts:153](../../apps/web/src/lib/dispatch-display.ts#L153) |
-| `dispatch-display.e8a8300b` | 写死 | 签名密钥读不出来，请换一把新的 | 文字 | [dispatch-display.ts:154](../../apps/web/src/lib/dispatch-display.ts#L154) |
-| `dispatch-display.dff036cc` | 写死 | Webhook 已删除或暂停 | 文字 | [dispatch-display.ts:155](../../apps/web/src/lib/dispatch-display.ts#L155) |
-| `dispatch-display.bfe55662` | 写死 | 乘客信息解不开，没有发送，请联系平台 | 提示 | [dispatch-display.ts:156](../../apps/web/src/lib/dispatch-display.ts#L156) |
-| `dispatch-display.3ff72bf5` | 写死 | {…} 天 | 文字 | [dispatch-display.ts:188](../../apps/web/src/lib/dispatch-display.ts#L188) |
-| `dispatch-display.29f6f408` | 写死 | {…} 小时 | 文字 | [dispatch-display.ts:189](../../apps/web/src/lib/dispatch-display.ts#L189) |
-| `dispatch-display.9fece990` | 写死 | {…} 分钟 | 文字 | [dispatch-display.ts:190](../../apps/web/src/lib/dispatch-display.ts#L190) |
-| `dispatch-display.7ce78b3d` | 写死 | {seconds} 秒 | 文字 | [dispatch-display.ts:191](../../apps/web/src/lib/dispatch-display.ts#L191) |
-| `dispatch-display.befab289` | 写死 | 这条推送正在发送，稍后刷新查看结果 | 文字 | [dispatch-display.ts:208](../../apps/web/src/lib/dispatch-display.ts#L208) |
-| `dispatch-display.2994c1aa` | 写死 | 供应商的 Webhook 设置已删除或暂停，没有发送 | 文字 | [dispatch-display.ts:209](../../apps/web/src/lib/dispatch-display.ts#L209) |
-| `dispatch-display.20927102` | 写死 | 重推了，对方还是没收到 | 文字 | [dispatch-display.ts:210](../../apps/web/src/lib/dispatch-display.ts#L210) |
-| `dispatch-display.859291d0` | 写死 | 已重推成功 | 文字 | [dispatch-display.ts:210](../../apps/web/src/lib/dispatch-display.ts#L210) |
-| `dispatch-display.8c53a778` | 写死 | {minutes} 分钟 | 文字 | [dispatch-display.ts:220](../../apps/web/src/lib/dispatch-display.ts#L220) |
-| `dispatch-display.dcd14161` | 写死 | 不限 | 文字 | [dispatch-display.ts:220](../../apps/web/src/lib/dispatch-display.ts#L220) |
-| `dispatch-display.d44304b3` | 写死 | 商品设的「不限时」 | 文字 | [dispatch-display.ts:226](../../apps/web/src/lib/dispatch-display.ts#L226) |
+| `dispatch-display.6a4b60aa` | 写死 | 测试事件 | 名称 | [dispatch-display.ts:150](../../apps/web/src/lib/dispatch-display.ts#L150) |
+| `dispatch-display.4598af70` | 写死 | 5 秒内没有应答 | 文字 | [dispatch-display.ts:157](../../apps/web/src/lib/dispatch-display.ts#L157) |
+| `dispatch-display.412e467b` | 写死 | 对方返回的不是 2xx | 文字 | [dispatch-display.ts:158](../../apps/web/src/lib/dispatch-display.ts#L158) |
+| `dispatch-display.07920953` | 写死 | 对方返回了重定向（不跟随） | 文字 | [dispatch-display.ts:159](../../apps/web/src/lib/dispatch-display.ts#L159) |
+| `dispatch-display.ca9066b2` | 写死 | 连不上对方 | 提示 | [dispatch-display.ts:160](../../apps/web/src/lib/dispatch-display.ts#L160) |
+| `dispatch-display.1516aa4e` | 写死 | HTTPS 证书有问题 | 提示 | [dispatch-display.ts:161](../../apps/web/src/lib/dispatch-display.ts#L161) |
+| `dispatch-display.0272db14` | 写死 | 域名解析不了 | 提示 | [dispatch-display.ts:162](../../apps/web/src/lib/dispatch-display.ts#L162) |
+| `dispatch-display.a3a9d2c7` | 写死 | 地址指向内网或本机，不允许推送 | 文字 | [dispatch-display.ts:163](../../apps/web/src/lib/dispatch-display.ts#L163) |
+| `dispatch-display.68c34a9c` | 写死 | 接收地址不正确 | 提示 | [dispatch-display.ts:164](../../apps/web/src/lib/dispatch-display.ts#L164) |
+| `dispatch-display.e8a8300b` | 写死 | 签名密钥读不出来，请换一把新的 | 文字 | [dispatch-display.ts:165](../../apps/web/src/lib/dispatch-display.ts#L165) |
+| `dispatch-display.dff036cc` | 写死 | Webhook 已删除或暂停 | 文字 | [dispatch-display.ts:166](../../apps/web/src/lib/dispatch-display.ts#L166) |
+| `dispatch-display.bfe55662` | 写死 | 乘客信息解不开，没有发送，请联系平台 | 提示 | [dispatch-display.ts:167](../../apps/web/src/lib/dispatch-display.ts#L167) |
+| `dispatch-display.3ff72bf5` | 写死 | {…} 天 | 文字 | [dispatch-display.ts:199](../../apps/web/src/lib/dispatch-display.ts#L199) |
+| `dispatch-display.29f6f408` | 写死 | {…} 小时 | 文字 | [dispatch-display.ts:200](../../apps/web/src/lib/dispatch-display.ts#L200) |
+| `dispatch-display.9fece990` | 写死 | {…} 分钟 | 文字 | [dispatch-display.ts:201](../../apps/web/src/lib/dispatch-display.ts#L201) |
+| `dispatch-display.7ce78b3d` | 写死 | {seconds} 秒 | 文字 | [dispatch-display.ts:202](../../apps/web/src/lib/dispatch-display.ts#L202) |
+| `dispatch-display.befab289` | 写死 | 这条推送正在发送，稍后刷新查看结果 | 文字 | [dispatch-display.ts:220](../../apps/web/src/lib/dispatch-display.ts#L220) |
+| `dispatch-display.2994c1aa` | 写死 | 供应商的 Webhook 设置已删除或暂停，没有发送 | 文字 | [dispatch-display.ts:221](../../apps/web/src/lib/dispatch-display.ts#L221) |
+| `dispatch-display.20927102` | 写死 | 重推了，对方还是没收到 | 文字 | [dispatch-display.ts:222](../../apps/web/src/lib/dispatch-display.ts#L222) |
+| `dispatch-display.859291d0` | 写死 | 已重推成功 | 文字 | [dispatch-display.ts:222](../../apps/web/src/lib/dispatch-display.ts#L222) |
+| `dispatch-display.8c53a778` | 写死 | {minutes} 分钟 | 文字 | [dispatch-display.ts:232](../../apps/web/src/lib/dispatch-display.ts#L232) |
+| `dispatch-display.dcd14161` | 写死 | 不限 | 文字 | [dispatch-display.ts:232](../../apps/web/src/lib/dispatch-display.ts#L232) |
+| `dispatch-display.d44304b3` | 写死 | 商品设的「不限时」 | 文字 | [dispatch-display.ts:238](../../apps/web/src/lib/dispatch-display.ts#L238) |
 
 ## distance.ts
 

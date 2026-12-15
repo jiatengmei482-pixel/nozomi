@@ -1,6 +1,6 @@
 # 供应商后台（第 1 / 2 份）
 
-由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3291 条：写死 3291 条，已走 key 0 条。列的意思见 [README](README.md)。
+由 `pnpm copy:export` 从代码生成，不要手改。本区域共 3290 条：写死 3290 条，已走 key 0 条。列的意思见 [README](README.md)。
 
 本区域分 2 份：第 1 份 · [第 2 份](tenant-2.md)
 
@@ -18,7 +18,7 @@
 - [司机和车辆](#司机和车辆)（85 条）
 - [Webhook 设置（运营后台的推送记录也在这里）](#webhook-设置运营后台的推送记录也在这里)（65 条）
 - [通知（运营后台的通知中心、通知模板也在这里）](#通知运营后台的通知中心通知模板也在这里)（72 条）
-- [公司](#公司)（80 条）
+- [公司](#公司)（79 条）
 - [企业信息](#企业信息)（41 条）
 - [服务表现](#服务表现)（8 条）
 - [工单](#工单)（83 条）
@@ -969,71 +969,71 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `WebhookPages.46ec86ec` | 写死 | 不是合法的网址 | 提示 | [WebhookPages.tsx:49](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L49) |
-| `WebhookPages.014efbec` | 写死 | 网址太长了（最多 2048 个字符） | 文字 | [WebhookPages.tsx:50](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L50) |
-| `WebhookPages.b0013c07` | 写死 | 只接受 https 开头的地址 | 文字 | [WebhookPages.tsx:51](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L51) |
-| `WebhookPages.33189a25` | 写死 | 网址里不能带账号和密码 | 文字 | [WebhookPages.tsx:52](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L52) |
-| `WebhookPages.cae73ba5` | 写死 | 网址里不能带 \# | 文字 | [WebhookPages.tsx:53](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L53) |
-| `WebhookPages.f000cc29` | 写死 | 不能推送到内网、本机或云服务器的元数据地址，请填公网可以访问的地址 | 文字 | [WebhookPages.tsx:54](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L54) |
-| `WebhookPages.b0560e14` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [WebhookPages.tsx:57](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L57) |
-| `WebhookPages.e592f518` | 写死 | 你没有权限查看这里 | 标题 | [WebhookPages.tsx:57](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L57) |
-| `WebhookPages.f6fbfda9` | 写死 | 签名密钥 | 标题 | [WebhookPages.tsx:69](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L69)、81 行 |
-| `WebhookPages.acc1fb7e` | 写死 | 我已保存 | 按钮 | [WebhookPages.tsx:74](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L74) |
-| `WebhookPages.88ab8b3a` | 写死 | 签名密钥只在这里显示这一次。请马上复制到你们调度系统的设置里；关掉后只能换一把新的。 | 提示 | [WebhookPages.tsx:77](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L77) |
-| `WebhookPages.e5134f5f` | 写死 | 复制签名密钥 | 名称 | [WebhookPages.tsx:84](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L84) |
-| `WebhookPages.2cf1cb05` | 写死 | 验签：HMAC-SHA256(签名密钥, "&lt;X-Timestamp&gt;.&lt;请求体原文&gt;") 的十六进制，和请求头 X-Signature 里 v1= 后面的比较；时间戳相差超过 5 分钟的拒绝；同一个 X-Event-Id 只处理一次。 | 正文 | [WebhookPages.tsx:86](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L86) |
-| `WebhookPages.7ece147b` | 写死 | 排队时间 | 文字 | [WebhookPages.tsx:94](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L94) |
-| `WebhookPages.2c5a1074` | 写死 | 供应商 | 文字 | [WebhookPages.tsx:95](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L95) |
-| `WebhookPages.40be5b3e` | 写死 | 事件 | 文字 | [WebhookPages.tsx:96](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L96) |
-| `WebhookPages.795045bf` | 写死 | 查看 | 链接 | [WebhookPages.tsx:97](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L97) |
-| `WebhookPages.faed7cc0` | 写死 | 订单 | 文字 | [WebhookPages.tsx:97](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L97)、264 行 |
-| `WebhookPages.29de3c7c` | 写死 | 状态 | 文字 | [WebhookPages.tsx:98](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L98)、225、281 行 |
-| `WebhookPages.d8b0282a` | 写死 | 尝试 | 文字 | [WebhookPages.tsx:99](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L99) |
-| `WebhookPages.b800e587` | 写死 | 最近一次 | 文字 | [WebhookPages.tsx:102](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L102) |
-| `WebhookPages.bab1a53a` | 写死 | 下次重试 {…} | 正文 | [WebhookPages.tsx:107](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L107) |
-| `WebhookPages.38167130` | 写死 | 操作 | 文字 | [WebhookPages.tsx:111](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L111) |
-| `WebhookPages.6767a255` | 写死 | 调度对接（Webhook）· NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:117](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L117) |
-| `WebhookPages.2e5d5194` | 写死 | 设置 | 名称 | [WebhookPages.tsx:146](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L146) |
-| `WebhookPages.4791ca93` | 写死 | 调度对接（Webhook） | 名称 | [WebhookPages.tsx:146](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L146)、147 行 |
-| `WebhookPages.aa3a8ef7` | 写死 | 至少订阅一个事件 | 文字 | [WebhookPages.tsx:157](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L157) |
-| `WebhookPages.b8656d5a` | 写死 | 已保存 Webhook 设置 | 提示 | [WebhookPages.tsx:164](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L164) |
-| `WebhookPages.4594ed01` | 写死 | 平台还没有配置数据加密密钥，现在不能设置 Webhook。请联系平台。 | 文字 | [WebhookPages.tsx:169](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L169) |
-| `WebhookPages.f5723d5c` | 写死 | 设置刚被别人改过，请刷新后再改。 | 文字 | [WebhookPages.tsx:170](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L170) |
-| `WebhookPages.9ccba557` | 写死 | 保存 | 文字 | [WebhookPages.tsx:171](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L171)、202 行 |
-| `WebhookPages.6ba465ab` | 写死 | 有自己调度系统的话，在这里填接收地址：新订单、派车、履约状态变化会签名后推送过去。没有调度系统的不用设置，在「订单」里派车即可。 | 正文 | [WebhookPages.tsx:186](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L186) |
-| `WebhookPages.78d84ddc` | 写死 | 平台还没有配置数据加密密钥，暂时不能设置 Webhook。 | 提示 | [WebhookPages.tsx:187](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L187) |
-| `WebhookPages.4ce34adf` | 写死 | 接收地址 | 标题 | [WebhookPages.tsx:189](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L189)、192 行 |
-| `WebhookPages.c40d6b5f` | 写死 | 你们调度系统接收推送的地址：只接受公网可以访问的 https 地址；不跟随重定向；5 秒内要回 2xx。 | 说明 | [WebhookPages.tsx:192](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L192) |
-| `WebhookPages.0aa75018` | 写死 | 订阅的事件 | 标题 | [WebhookPages.tsx:193](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L193) |
-| `WebhookPages.450b5d5d` | 写死 | 暂停推送（暂停期间新事件不排队） | 名称 | [WebhookPages.tsx:194](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L194) |
-| `WebhookPages.bf3b1f26` | 写死 | 暂停 | 标题 | [WebhookPages.tsx:194](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L194) |
-| `WebhookPages.a944587f` | 写死 | 签名密钥末 4 位：{secret\_hint}（{…} 生成） | 正文 | [WebhookPages.tsx:195](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L195) |
-| `WebhookPages.6de8276b` | 写死 | 失败后按 {…} 重试，共 {max\_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。 | 正文 | [WebhookPages.tsx:197](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L197) |
-| `WebhookPages.7fc2c1b4` | 写死 | 保存中… | 文字 | [WebhookPages.tsx:201](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L201) |
-| `WebhookPages.a927e9d2` | 写死 | 保存并生成签名密钥 | 按钮 | [WebhookPages.tsx:202](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L202) |
-| `WebhookPages.a5647d09` | 写死 | 测试事件已送达 | 提示 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.d1a0a1d7` | 写死 | 测试事件没送到：{…} | 提示 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.e2933ff3` | 写死 | 发送 | 文字 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
-| `WebhookPages.5ed21ce4` | 写死 | 发送测试事件 | 按钮 | [WebhookPages.tsx:208](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L208) |
-| `WebhookPages.f84fa633` | 写死 | 换密钥 | 文字 | [WebhookPages.tsx:209](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L209) |
-| `WebhookPages.329d3b4e` | 写死 | 换签名密钥 | 按钮 | [WebhookPages.tsx:211](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L211) |
-| `WebhookPages.427ecf4d` | 写死 | 删除 | 文字 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
-| `WebhookPages.be3889f5` | 写死 | 已删除 Webhook 设置 | 提示 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
-| `WebhookPages.2d17bb01` | 写死 | 删除设置 | 按钮 | [WebhookPages.tsx:214](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L214) |
-| `WebhookPages.3a5a0e95` | 写死 | 推送记录 | 标题 | [WebhookPages.tsx:224](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L224)、228、264、284 行 |
-| `WebhookPages.413fdbc4` | 写死 | 全部 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.9e86de26` | 写死 | 等待投递 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.d687483d` | 写死 | 失败（等人工重推） | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.e22638e2` | 写死 | 成功 | 名称 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225)、281 行 |
-| `WebhookPages.d3fc4b70` | 写死 | 重推 | 文字 | [WebhookPages.tsx:234](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L234)、236、274、285 行 |
-| `WebhookPages.164dd284` | 写死 | 设置好接收地址后，新订单、派车、履约状态变化会推送过去。 | 说明 | [WebhookPages.tsx:245](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L245) |
-| `WebhookPages.8fe82648` | 写死 | 还没有推送记录 | 标题 | [WebhookPages.tsx:245](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L245) |
-| `WebhookPages.cad820df` | 写死 | 推送记录 · NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:255](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L255) |
-| `WebhookPages.b87304c6` | 写死 | 推送给供应商的 Webhook | 标题 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
-| `WebhookPages.74e0ad65` | 写死 | 重试 7 次（约 32 小时）仍然失败的推送是异常，默认只看这些。联系供应商确认接收地址恢复后，可以手动重推（同一个事件编号，对方按它去重）。 | 正文 | [WebhookPages.tsx:279](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L279) |
-| `WebhookPages.68904c40` | 写死 | 供应商设置了 Webhook 后，推送记录会显示在这里。 | 说明 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
-| `WebhookPages.7cb170b8` | 写死 | 没有失败的推送 | 标题 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
-| `WebhookPages.bee63e45` | 写死 | 没有推送记录 | 标题 | [WebhookPages.tsx:290](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L290) |
+| `WebhookPages.46ec86ec` | 写死 | 不是合法的网址 | 提示 | [WebhookPages.tsx:60](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L60) |
+| `WebhookPages.014efbec` | 写死 | 网址太长了（最多 2048 个字符） | 文字 | [WebhookPages.tsx:61](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L61) |
+| `WebhookPages.b0013c07` | 写死 | 只接受 https 开头的地址 | 文字 | [WebhookPages.tsx:62](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L62) |
+| `WebhookPages.33189a25` | 写死 | 网址里不能带账号和密码 | 文字 | [WebhookPages.tsx:63](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L63) |
+| `WebhookPages.cae73ba5` | 写死 | 网址里不能带 \# | 文字 | [WebhookPages.tsx:64](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L64) |
+| `WebhookPages.f000cc29` | 写死 | 不能推送到内网、本机或云服务器的元数据地址，请填公网可以访问的地址 | 文字 | [WebhookPages.tsx:65](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L65) |
+| `WebhookPages.b0560e14` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [WebhookPages.tsx:68](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L68) |
+| `WebhookPages.e592f518` | 写死 | 你没有权限查看这里 | 标题 | [WebhookPages.tsx:68](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L68) |
+| `WebhookPages.f6fbfda9` | 写死 | 签名密钥 | 文字 | [WebhookPages.tsx:84](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L84)、95 行 |
+| `WebhookPages.acc1fb7e` | 写死 | 我已保存 | 文字 | [WebhookPages.tsx:88](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L88) |
+| `WebhookPages.88ab8b3a` | 写死 | 签名密钥只在这里显示这一次。请马上复制到你们调度系统的设置里；关掉后只能换一把新的。 | 文字 | [WebhookPages.tsx:92](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L92) |
+| `WebhookPages.e5134f5f` | 写死 | 复制签名密钥 | 文字 | [WebhookPages.tsx:99](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L99) |
+| `WebhookPages.2cf1cb05` | 写死 | 验签：HMAC-SHA256(签名密钥, "&lt;X-Timestamp&gt;.&lt;请求体原文&gt;") 的十六进制，和请求头 X-Signature 里 v1= 后面的比较；时间戳相差超过 5 分钟的拒绝；同一个 X-Event-Id 只处理一次。 | 文字 | [WebhookPages.tsx:101](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L101) |
+| `WebhookPages.7ece147b` | 写死 | 排队时间 | 文字 | [WebhookPages.tsx:111](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L111) |
+| `WebhookPages.2c5a1074` | 写死 | 供应商 | 文字 | [WebhookPages.tsx:112](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L112) |
+| `WebhookPages.40be5b3e` | 写死 | 事件 | 文字 | [WebhookPages.tsx:113](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L113) |
+| `WebhookPages.795045bf` | 写死 | 查看 | 文字 | [WebhookPages.tsx:114](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L114) |
+| `WebhookPages.faed7cc0` | 写死 | 订单 | 文字 | [WebhookPages.tsx:114](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L114)、284 行 |
+| `WebhookPages.29de3c7c` | 写死 | 状态 | 文字 | [WebhookPages.tsx:115](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L115)、244、301 行 |
+| `WebhookPages.d8b0282a` | 写死 | 尝试 | 文字 | [WebhookPages.tsx:116](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L116) |
+| `WebhookPages.b800e587` | 写死 | 最近一次 | 文字 | [WebhookPages.tsx:119](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L119) |
+| `WebhookPages.bab1a53a` | 写死 | 下次重试 {…} | 文字 | [WebhookPages.tsx:124](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L124) |
+| `WebhookPages.38167130` | 写死 | 操作 | 文字 | [WebhookPages.tsx:128](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L128) |
+| `WebhookPages.6767a255` | 写死 | 调度对接（Webhook）· NOZOMI {name} | 文字 | [WebhookPages.tsx:136](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L136) |
+| `WebhookPages.2e5d5194` | 写死 | 设置 | 文字 | [WebhookPages.tsx:165](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L165) |
+| `WebhookPages.4791ca93` | 写死 | 调度对接（Webhook） | 文字 | [WebhookPages.tsx:165](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L165)、166 行 |
+| `WebhookPages.aa3a8ef7` | 写死 | 至少订阅一个事件 | 文字 | [WebhookPages.tsx:176](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L176) |
+| `WebhookPages.b8656d5a` | 写死 | 已保存 Webhook 设置 | 文字 | [WebhookPages.tsx:183](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L183) |
+| `WebhookPages.4594ed01` | 写死 | 平台还没有配置数据加密密钥，现在不能设置 Webhook。请联系平台。 | 文字 | [WebhookPages.tsx:188](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L188) |
+| `WebhookPages.f5723d5c` | 写死 | 设置刚被别人改过，请刷新后再改。 | 文字 | [WebhookPages.tsx:189](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L189) |
+| `WebhookPages.9ccba557` | 写死 | 保存 | 文字 | [WebhookPages.tsx:190](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L190)、221 行 |
+| `WebhookPages.6ba465ab` | 写死 | 有自己调度系统的话，在这里填接收地址：新订单、派车、履约状态变化会签名后推送过去。没有调度系统的不用设置，在「订单」里派车即可。 | 文字 | [WebhookPages.tsx:205](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L205) |
+| `WebhookPages.78d84ddc` | 写死 | 平台还没有配置数据加密密钥，暂时不能设置 Webhook。 | 文字 | [WebhookPages.tsx:206](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L206) |
+| `WebhookPages.4ce34adf` | 写死 | 接收地址 | 文字 | [WebhookPages.tsx:208](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L208)、211 行 |
+| `WebhookPages.c40d6b5f` | 写死 | 你们调度系统接收推送的地址：只接受公网可以访问的 https 地址；不跟随重定向；5 秒内要回 2xx。 | 文字 | [WebhookPages.tsx:211](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L211) |
+| `WebhookPages.0aa75018` | 写死 | 订阅的事件 | 文字 | [WebhookPages.tsx:212](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L212) |
+| `WebhookPages.450b5d5d` | 写死 | 暂停推送（暂停期间新事件不排队） | 文字 | [WebhookPages.tsx:213](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L213) |
+| `WebhookPages.bf3b1f26` | 写死 | 暂停 | 文字 | [WebhookPages.tsx:213](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L213) |
+| `WebhookPages.a944587f` | 写死 | 签名密钥末 4 位：{secret\_hint}（{…} 生成） | 文字 | [WebhookPages.tsx:214](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L214) |
+| `WebhookPages.6de8276b` | 写死 | 失败后按 {…} 重试，共 {max\_attempts} 次；仍失败的在下面的推送记录里标为「失败」，可以手动重推。 | 文字 | [WebhookPages.tsx:216](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L216) |
+| `WebhookPages.7fc2c1b4` | 写死 | 保存中… | 文字 | [WebhookPages.tsx:220](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L220) |
+| `WebhookPages.a927e9d2` | 写死 | 保存并生成签名密钥 | 文字 | [WebhookPages.tsx:221](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L221) |
+| `WebhookPages.a5647d09` | 写死 | 测试事件已送达 | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.d1a0a1d7` | 写死 | 测试事件没送到：{…} | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.e2933ff3` | 写死 | 发送 | 文字 | [WebhookPages.tsx:225](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L225) |
+| `WebhookPages.5ed21ce4` | 写死 | 发送测试事件 | 文字 | [WebhookPages.tsx:226](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L226) |
+| `WebhookPages.f84fa633` | 写死 | 换密钥 | 文字 | [WebhookPages.tsx:228](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L228) |
+| `WebhookPages.329d3b4e` | 写死 | 换签名密钥 | 文字 | [WebhookPages.tsx:229](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L229) |
+| `WebhookPages.427ecf4d` | 写死 | 删除 | 文字 | [WebhookPages.tsx:231](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L231) |
+| `WebhookPages.be3889f5` | 写死 | 已删除 Webhook 设置 | 文字 | [WebhookPages.tsx:231](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L231) |
+| `WebhookPages.2d17bb01` | 写死 | 删除设置 | 文字 | [WebhookPages.tsx:232](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L232) |
+| `WebhookPages.3a5a0e95` | 写死 | 推送记录 | 文字 | [WebhookPages.tsx:243](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L243)、247、284、304 行 |
+| `WebhookPages.413fdbc4` | 写死 | 全部 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.9e86de26` | 写死 | 等待投递 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.d687483d` | 写死 | 失败（等人工重推） | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.e22638e2` | 写死 | 成功 | 文字 | [WebhookPages.tsx:244](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L244)、301 行 |
+| `WebhookPages.d3fc4b70` | 写死 | 重推 | 文字 | [WebhookPages.tsx:254](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L254)、255、294、305 行 |
+| `WebhookPages.164dd284` | 写死 | 设置好接收地址后，新订单、派车、履约状态变化会推送过去。 | 文字 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
+| `WebhookPages.8fe82648` | 写死 | 还没有推送记录 | 文字 | [WebhookPages.tsx:265](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L265) |
+| `WebhookPages.cad820df` | 写死 | 推送记录 · NOZOMI {name} | 浏览器标题 | [WebhookPages.tsx:275](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L275) |
+| `WebhookPages.b87304c6` | 写死 | 推送给供应商的 Webhook | 标题 | [WebhookPages.tsx:285](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L285) |
+| `WebhookPages.74e0ad65` | 写死 | 重试 7 次（约 32 小时）仍然失败的推送是异常，默认只看这些。联系供应商确认接收地址恢复后，可以手动重推（同一个事件编号，对方按它去重）。 | 正文 | [WebhookPages.tsx:299](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L299) |
+| `WebhookPages.68904c40` | 写死 | 供应商设置了 Webhook 后，推送记录会显示在这里。 | 说明 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
+| `WebhookPages.7cb170b8` | 写死 | 没有失败的推送 | 标题 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
+| `WebhookPages.bee63e45` | 写死 | 没有推送记录 | 标题 | [WebhookPages.tsx:310](../../apps/web/src/pages/webhooks/WebhookPages.tsx#L310) |
 
 ## 通知（运营后台的通知中心、通知模板也在这里）
 
@@ -1120,86 +1120,85 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CompanyPage.11137b14` | 写死 | 所在国家（两位代码） | 名称 | [CompanyPage.tsx:48](../../apps/web/src/pages/company/CompanyPage.tsx#L48) |
-| `CompanyPage.7b355912` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [CompanyPage.tsx:48](../../apps/web/src/pages/company/CompanyPage.tsx#L48) |
-| `CompanyPage.894dd651` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [CompanyPage.tsx:49](../../apps/web/src/pages/company/CompanyPage.tsx#L49) |
-| `CompanyPage.c931a5ad` | 写死 | 法定名称 | 名称 | [CompanyPage.tsx:49](../../apps/web/src/pages/company/CompanyPage.tsx#L49) |
-| `CompanyPage.8167bc08` | 写死 | 登记号 / 统一社会信用代码 | 名称 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
-| `CompanyPage.7abd529d` | 写死 | 地址 | 名称 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
-| `CompanyPage.953555fa` | 写死 | 联系人 | 名称 | [CompanyPage.tsx:52](../../apps/web/src/pages/company/CompanyPage.tsx#L52) |
-| `CompanyPage.7c3ca991` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
-| `CompanyPage.a328bde9` | 写死 | 联系电话 | 名称 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
-| `CompanyPage.0d8185a5` | 写死 | 联系邮箱 | 名称 | [CompanyPage.tsx:54](../../apps/web/src/pages/company/CompanyPage.tsx#L54) |
-| `CompanyPage.c6f26fbe` | 写死 | 企业信息已保存 | 提示 | [CompanyPage.tsx:73](../../apps/web/src/pages/company/CompanyPage.tsx#L73) |
-| `CompanyPage.d96aadd1` | 写死 | 企业信息刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [CompanyPage.tsx:77](../../apps/web/src/pages/company/CompanyPage.tsx#L77) |
-| `CompanyPage.26e85500` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式。 | 文字 | [CompanyPage.tsx:78](../../apps/web/src/pages/company/CompanyPage.tsx#L78) |
-| `CompanyPage.bb8c0f84` | 写死 | 已经提交审核了，现在不能改企业信息。需要改的话请联系平台退回。 | 文字 | [CompanyPage.tsx:79](../../apps/web/src/pages/company/CompanyPage.tsx#L79) |
-| `CompanyPage.08b0fda3` | 写死 | 保存 | 文字 | [CompanyPage.tsx:80](../../apps/web/src/pages/company/CompanyPage.tsx#L80)、108 行 |
-| `CompanyPage.5cdecc53` | 写死 | 企业信息 | 标题 | [CompanyPage.tsx:89](../../apps/web/src/pages/company/CompanyPage.tsx#L89) |
-| `CompanyPage.3e8c2f8f` | 写死 | 保存中… | 文字 | [CompanyPage.tsx:106](../../apps/web/src/pages/company/CompanyPage.tsx#L106) |
-| `CompanyPage.461c1733` | 写死 | 注册地址和联系方式在 | 正文 | [CompanyPage.tsx:116](../../apps/web/src/pages/company/CompanyPage.tsx#L116) |
-| `CompanyPage.15f704cd` | 写死 | 「设置 › 企业信息」 | 链接 | [CompanyPage.tsx:118](../../apps/web/src/pages/company/CompanyPage.tsx#L118) |
-| `CompanyPage.2815edc7` | 写死 | 里直接改；名称、法定名称、登记号也在那里提交修改申请，平台审核通过后生效。 | 正文 | [CompanyPage.tsx:119](../../apps/web/src/pages/company/CompanyPage.tsx#L119) |
-| `CompanyPage.05057180` | 写死 | 请选择文件 | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.3cabd547` | 写死 | 文件太大了：最大 10 MB | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.b882026d` | 写死 | 文件是空的 | 提示 | [CompanyPage.tsx:147](../../apps/web/src/pages/company/CompanyPage.tsx#L147) |
-| `CompanyPage.76751f5f` | 写死 | 到期日已经到了或过了：请上传还在有效期内的证件 | 提示 | [CompanyPage.tsx:148](../../apps/web/src/pages/company/CompanyPage.tsx#L148) |
-| `CompanyPage.c3c7a4e2` | 写死 | 请填证件上的到期日 | 提示 | [CompanyPage.tsx:148](../../apps/web/src/pages/company/CompanyPage.tsx#L148) |
-| `CompanyPage.cf680f57` | 写死 | 已提交「{type\_name}」，等平台审核 | 提示 | [CompanyPage.tsx:161](../../apps/web/src/pages/company/CompanyPage.tsx#L161) |
-| `CompanyPage.1cef65fc` | 写死 | 只收 PDF、JPEG、PNG 文件。请换一个文件（照片请存成 JPEG 或 PNG）。 | 文字 | [CompanyPage.tsx:165](../../apps/web/src/pages/company/CompanyPage.tsx#L165) |
-| `CompanyPage.c3c226f3` | 写死 | 文件太大了：最大 10 MB。 | 文字 | [CompanyPage.tsx:166](../../apps/web/src/pages/company/CompanyPage.tsx#L166) |
-| `CompanyPage.df554e7b` | 写死 | 已清退，不能再提交。 | 文字 | [CompanyPage.tsx:167](../../apps/web/src/pages/company/CompanyPage.tsx#L167) |
-| `CompanyPage.fab02828` | 写死 | 提交 | 文字 | [CompanyPage.tsx:168](../../apps/web/src/pages/company/CompanyPage.tsx#L168)、188、386 行 |
-| `CompanyPage.8f61fa18` | 写死 | 换证 | 标题 | [CompanyPage.tsx:177](../../apps/web/src/pages/company/CompanyPage.tsx#L177)、300 行 |
-| `CompanyPage.adb85ae9` | 写死 | 上传 | 标题 | [CompanyPage.tsx:177](../../apps/web/src/pages/company/CompanyPage.tsx#L177)、299、300 行 |
-| `CompanyPage.bcd54c50` | 写死 | 取消 | 按钮 | [CompanyPage.tsx:185](../../apps/web/src/pages/company/CompanyPage.tsx#L185) |
-| `CompanyPage.b761f60c` | 写死 | 上传中… | 文字 | [CompanyPage.tsx:186](../../apps/web/src/pages/company/CompanyPage.tsx#L186) |
-| `CompanyPage.c5f77158` | 写死 | 新的一份审核通过之前，原来的照常有效。 | 正文 | [CompanyPage.tsx:193](../../apps/web/src/pages/company/CompanyPage.tsx#L193) |
-| `CompanyPage.10e2c1fc` | 写死 | 文件 | 表单标签 | [CompanyPage.tsx:197](../../apps/web/src/pages/company/CompanyPage.tsx#L197) |
-| `CompanyPage.0e80b813` | 写死 | PDF、JPEG、PNG，最大 10 MB。{…} | 正文 | [CompanyPage.tsx:204](../../apps/web/src/pages/company/CompanyPage.tsx#L204) |
-| `CompanyPage.aaabf8fa` | 写死 | 已选：{name}（{…}） | 正文 | [CompanyPage.tsx:204](../../apps/web/src/pages/company/CompanyPage.tsx#L204) |
-| `CompanyPage.e2576201` | 写死 | 到期日 {…} | 表单标签 | [CompanyPage.tsx:211](../../apps/web/src/pages/company/CompanyPage.tsx#L211) |
-| `CompanyPage.4a38d930` | 写死 | 照证件上写。到期前 30 天、7 天会提醒你换证；到期当天起不算有效，必交资质到期会被暂停。 | 正文 | [CompanyPage.tsx:220](../../apps/web/src/pages/company/CompanyPage.tsx#L220) |
-| `CompanyPage.46c4c48e` | 写死 | 说明（可选） | 表单标签 | [CompanyPage.tsx:227](../../apps/web/src/pages/company/CompanyPage.tsx#L227) |
-| `CompanyPage.5bed77e7` | 写死 | 下载 | 文字 | [CompanyPage.tsx:245](../../apps/web/src/pages/company/CompanyPage.tsx#L245)、296 行 |
-| `CompanyPage.33c7a249` | 写死 | 其他补充材料 | 名称 | [CompanyPage.tsx:248](../../apps/web/src/pages/company/CompanyPage.tsx#L248) |
-| `CompanyPage.f9aa8c75` | 写死 | 资质 | 标题 | [CompanyPage.tsx:254](../../apps/web/src/pages/company/CompanyPage.tsx#L254) |
-| `CompanyPage.ed48341f` | 写死 | 上传补充材料 | 按钮 | [CompanyPage.tsx:258](../../apps/web/src/pages/company/CompanyPage.tsx#L258) |
-| `CompanyPage.606a3020` | 写死 | 按 {country\_code} 的必交清单。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.cb5c031d` | 写死 | {…}营运许可和保险要填到期日；到期前 30 天、7 天各提醒一次。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.d017896c` | 写死 | 先在上面填所在国家，清单会按国家调整。 | 正文 | [CompanyPage.tsx:261](../../apps/web/src/pages/company/CompanyPage.tsx#L261) |
-| `CompanyPage.3c89dd99` | 写死 | 资质清单 | 读屏说明 | [CompanyPage.tsx:263](../../apps/web/src/pages/company/CompanyPage.tsx#L263) |
-| `CompanyPage.4093e1f9` | 写死 | 证件 | 表头 | [CompanyPage.tsx:267](../../apps/web/src/pages/company/CompanyPage.tsx#L267) |
-| `CompanyPage.faa32ec7` | 写死 | 状态 | 表头 | [CompanyPage.tsx:268](../../apps/web/src/pages/company/CompanyPage.tsx#L268) |
-| `CompanyPage.3d3eb7b6` | 写死 | 到期日 | 表头 | [CompanyPage.tsx:269](../../apps/web/src/pages/company/CompanyPage.tsx#L269) |
-| `CompanyPage.05381030` | 写死 | 平台的意见 | 表头 | [CompanyPage.tsx:270](../../apps/web/src/pages/company/CompanyPage.tsx#L270) |
-| `CompanyPage.26efeb3a` | 写死 | 操作 | 表头 | [CompanyPage.tsx:271](../../apps/web/src/pages/company/CompanyPage.tsx#L271) |
-| `CompanyPage.38b937d8` | 写死 | （补充） | 正文 | [CompanyPage.tsx:283](../../apps/web/src/pages/company/CompanyPage.tsx#L283) |
-| `CompanyPage.a3843bf6` | 写死 | （新的一份审核中） | 正文 | [CompanyPage.tsx:287](../../apps/web/src/pages/company/CompanyPage.tsx#L287) |
-| `CompanyPage.0f867bee` | 写死 | 下载 {type\_name} | 读屏说明 | [CompanyPage.tsx:294](../../apps/web/src/pages/company/CompanyPage.tsx#L294) |
-| `CompanyPage.0b25a5df` | 写死 | 重新上传 | 读屏说明 | [CompanyPage.tsx:299](../../apps/web/src/pages/company/CompanyPage.tsx#L299)、300 行 |
-| `CompanyPage.f9c2794f` | 写死 | 企业资质 · NOZOMI {name} | 浏览器标题 | [CompanyPage.tsx:331](../../apps/web/src/pages/company/CompanyPage.tsx#L331) |
-| `CompanyPage.933ca4f3` | 写死 | 企业资质 | 名称 | [CompanyPage.tsx:342](../../apps/web/src/pages/company/CompanyPage.tsx#L342)、343 行 |
-| `CompanyPage.0ce4a151` | 写死 | 企业资质由管理员维护。需要的话，请联系你们的管理员。 | 说明 | [CompanyPage.tsx:348](../../apps/web/src/pages/company/CompanyPage.tsx#L348) |
-| `CompanyPage.868cd08b` | 写死 | 你没有权限查看这里 | 标题 | [CompanyPage.tsx:348](../../apps/web/src/pages/company/CompanyPage.tsx#L348) |
-| `CompanyPage.4429bfa9` | 写死 | 加载失败 | 标题 | [CompanyPage.tsx:355](../../apps/web/src/pages/company/CompanyPage.tsx#L355) |
-| `CompanyPage.a596cdc6` | 写死 | 请检查网络后重试。 | 说明 | [CompanyPage.tsx:356](../../apps/web/src/pages/company/CompanyPage.tsx#L356) |
-| `CompanyPage.059c9d6c` | 写死 | 重试 | 按钮 | [CompanyPage.tsx:360](../../apps/web/src/pages/company/CompanyPage.tsx#L360) |
-| `CompanyPage.5500af90` | 写死 | 已提交审核 | 提示 | [CompanyPage.tsx:379](../../apps/web/src/pages/company/CompanyPage.tsx#L379) |
-| `CompanyPage.4539ccee` | 写死 | 还不能提交：{…}。 | 提示 | [CompanyPage.tsx:385](../../apps/web/src/pages/company/CompanyPage.tsx#L385) |
-| `CompanyPage.3b7052fe` | 写死 | 企业信息和资质由管理员维护，你可以查看。 | 提示 | [CompanyPage.tsx:399](../../apps/web/src/pages/company/CompanyPage.tsx#L399) |
-| `CompanyPage.fd308b3a` | 写死 | 入驻进度 | 标题 | [CompanyPage.tsx:403](../../apps/web/src/pages/company/CompanyPage.tsx#L403) |
-| `CompanyPage.2cbbd357` | 写死 | 提交审核前还缺： | 正文 | [CompanyPage.tsx:407](../../apps/web/src/pages/company/CompanyPage.tsx#L407) |
-| `CompanyPage.d2b9915f` | 写死 | 平台审核通过、合同生效后会和你们签约。签约以后可以建商品，开始试运营以后才能上架。 | 正文 | [CompanyPage.tsx:415](../../apps/web/src/pages/company/CompanyPage.tsx#L415) |
-| `CompanyPage.c0f00946` | 写死 | 提交中… | 文字 | [CompanyPage.tsx:419](../../apps/web/src/pages/company/CompanyPage.tsx#L419) |
-| `CompanyPage.8b5d9f48` | 写死 | 提交审核 | 按钮 | [CompanyPage.tsx:421](../../apps/web/src/pages/company/CompanyPage.tsx#L421) |
-| `CompanyPage.8e5c19d2` | 写死 | 最近的提醒 | 标题 | [CompanyPage.tsx:429](../../apps/web/src/pages/company/CompanyPage.tsx#L429) |
-| `CompanyPage.e80aa607` | 写死 | 合同 | 标题 | [CompanyPage.tsx:445](../../apps/web/src/pages/company/CompanyPage.tsx#L445) |
-| `CompanyPage.b90bd13a` | 写死 | 还没有合同。资质审核通过后，平台会和你们签合同。 | 正文 | [CompanyPage.tsx:447](../../apps/web/src/pages/company/CompanyPage.tsx#L447) |
-| `CompanyPage.133f95db` | 写死 | （现在生效） | 正文 | [CompanyPage.tsx:452](../../apps/web/src/pages/company/CompanyPage.tsx#L452) |
-| `CompanyPage.1d81e640` | 写死 | 第 {version} 版{…} | 正文 | [CompanyPage.tsx:452](../../apps/web/src/pages/company/CompanyPage.tsx#L452) |
-| `CompanyPage.4d7d3763` | 写死 | {valid\_from} 起；结算币种 {settle\_currency}；月结，次月 {payment\_day} 日付款；平台不收服务费和保证金 | 正文 | [CompanyPage.tsx:453](../../apps/web/src/pages/company/CompanyPage.tsx#L453) |
-| `CompanyPage.8a7efeca` | 写死 | 状态变更记录 | 标题 | [CompanyPage.tsx:462](../../apps/web/src/pages/company/CompanyPage.tsx#L462) |
+| `CompanyPage.11137b14` | 写死 | 所在国家（两位代码） | 名称 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
+| `CompanyPage.7b355912` | 写死 | 如 JP、KR。决定要交哪些资质。 | 说明 | [CompanyPage.tsx:50](../../apps/web/src/pages/company/CompanyPage.tsx#L50) |
+| `CompanyPage.894dd651` | 写死 | 和营业执照、登记簿上的一致。 | 说明 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
+| `CompanyPage.c931a5ad` | 写死 | 法定名称 | 名称 | [CompanyPage.tsx:51](../../apps/web/src/pages/company/CompanyPage.tsx#L51) |
+| `CompanyPage.8167bc08` | 写死 | 登记号 / 统一社会信用代码 | 名称 | [CompanyPage.tsx:52](../../apps/web/src/pages/company/CompanyPage.tsx#L52) |
+| `CompanyPage.7abd529d` | 写死 | 地址 | 名称 | [CompanyPage.tsx:53](../../apps/web/src/pages/company/CompanyPage.tsx#L53) |
+| `CompanyPage.953555fa` | 写死 | 联系人 | 名称 | [CompanyPage.tsx:54](../../apps/web/src/pages/company/CompanyPage.tsx#L54) |
+| `CompanyPage.7c3ca991` | 写死 | 带国家码，如 +81 3-1234-5678。 | 说明 | [CompanyPage.tsx:55](../../apps/web/src/pages/company/CompanyPage.tsx#L55) |
+| `CompanyPage.a328bde9` | 写死 | 联系电话 | 名称 | [CompanyPage.tsx:55](../../apps/web/src/pages/company/CompanyPage.tsx#L55) |
+| `CompanyPage.0d8185a5` | 写死 | 联系邮箱 | 名称 | [CompanyPage.tsx:56](../../apps/web/src/pages/company/CompanyPage.tsx#L56) |
+| `CompanyPage.c6f26fbe` | 写死 | 企业信息已保存 | 文字 | [CompanyPage.tsx:86](../../apps/web/src/pages/company/CompanyPage.tsx#L86) |
+| `CompanyPage.d96aadd1` | 写死 | 企业信息刚被别人改过。请刷新页面看最新的内容，再改。 | 文字 | [CompanyPage.tsx:90](../../apps/web/src/pages/company/CompanyPage.tsx#L90) |
+| `CompanyPage.26e85500` | 写死 | 有填写不对的地方：国家要两位字母代码，邮箱要是邮箱的格式。 | 文字 | [CompanyPage.tsx:91](../../apps/web/src/pages/company/CompanyPage.tsx#L91) |
+| `CompanyPage.bb8c0f84` | 写死 | 已经提交审核了，现在不能改企业信息。需要改的话请联系平台退回。 | 文字 | [CompanyPage.tsx:92](../../apps/web/src/pages/company/CompanyPage.tsx#L92) |
+| `CompanyPage.08b0fda3` | 写死 | 保存 | 文字 | [CompanyPage.tsx:93](../../apps/web/src/pages/company/CompanyPage.tsx#L93)、120 行 |
+| `CompanyPage.5cdecc53` | 写死 | 企业信息 | 文字 | [CompanyPage.tsx:101](../../apps/web/src/pages/company/CompanyPage.tsx#L101) |
+| `CompanyPage.3e8c2f8f` | 写死 | 保存中… | 文字 | [CompanyPage.tsx:119](../../apps/web/src/pages/company/CompanyPage.tsx#L119) |
+| `CompanyPage.461c1733` | 写死 | 注册地址和联系方式在 | 文字 | [CompanyPage.tsx:128](../../apps/web/src/pages/company/CompanyPage.tsx#L128) |
+| `CompanyPage.15f704cd` | 写死 | 「设置 › 企业信息」 | 文字 | [CompanyPage.tsx:130](../../apps/web/src/pages/company/CompanyPage.tsx#L130) |
+| `CompanyPage.2815edc7` | 写死 | 里直接改；名称、法定名称、登记号也在那里提交修改申请，平台审核通过后生效。 | 文字 | [CompanyPage.tsx:132](../../apps/web/src/pages/company/CompanyPage.tsx#L132) |
+| `CompanyPage.05057180` | 写死 | 请选择文件 | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.3cabd547` | 写死 | 文件太大了：最大 10 MB | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.b882026d` | 写死 | 文件是空的 | 文字 | [CompanyPage.tsx:162](../../apps/web/src/pages/company/CompanyPage.tsx#L162) |
+| `CompanyPage.76751f5f` | 写死 | 到期日已经到了或过了：请上传还在有效期内的证件 | 文字 | [CompanyPage.tsx:163](../../apps/web/src/pages/company/CompanyPage.tsx#L163) |
+| `CompanyPage.c3c7a4e2` | 写死 | 请填证件上的到期日 | 文字 | [CompanyPage.tsx:163](../../apps/web/src/pages/company/CompanyPage.tsx#L163) |
+| `CompanyPage.cf680f57` | 写死 | 已提交「{type\_name}」，等平台审核 | 文字 | [CompanyPage.tsx:176](../../apps/web/src/pages/company/CompanyPage.tsx#L176) |
+| `CompanyPage.1cef65fc` | 写死 | 只收 PDF、JPEG、PNG 文件。请换一个文件（照片请存成 JPEG 或 PNG）。 | 文字 | [CompanyPage.tsx:180](../../apps/web/src/pages/company/CompanyPage.tsx#L180) |
+| `CompanyPage.c3c226f3` | 写死 | 文件太大了：最大 10 MB。 | 文字 | [CompanyPage.tsx:181](../../apps/web/src/pages/company/CompanyPage.tsx#L181) |
+| `CompanyPage.df554e7b` | 写死 | 已清退，不能再提交。 | 文字 | [CompanyPage.tsx:182](../../apps/web/src/pages/company/CompanyPage.tsx#L182) |
+| `CompanyPage.fab02828` | 写死 | 提交 | 文字 | [CompanyPage.tsx:183](../../apps/web/src/pages/company/CompanyPage.tsx#L183)、202、405 行 |
+| `CompanyPage.8f61fa18` | 写死 | 换证 | 文字 | [CompanyPage.tsx:192](../../apps/web/src/pages/company/CompanyPage.tsx#L192)、317 行 |
+| `CompanyPage.adb85ae9` | 写死 | 上传 | 文字 | [CompanyPage.tsx:192](../../apps/web/src/pages/company/CompanyPage.tsx#L192)、316、317 行 |
+| `CompanyPage.bcd54c50` | 写死 | 取消 | 文字 | [CompanyPage.tsx:199](../../apps/web/src/pages/company/CompanyPage.tsx#L199) |
+| `CompanyPage.b761f60c` | 写死 | 上传中… | 文字 | [CompanyPage.tsx:201](../../apps/web/src/pages/company/CompanyPage.tsx#L201) |
+| `CompanyPage.c5f77158` | 写死 | 新的一份审核通过之前，原来的照常有效。 | 文字 | [CompanyPage.tsx:208](../../apps/web/src/pages/company/CompanyPage.tsx#L208) |
+| `CompanyPage.10e2c1fc` | 写死 | 文件 | 文字 | [CompanyPage.tsx:211](../../apps/web/src/pages/company/CompanyPage.tsx#L211) |
+| `CompanyPage.0e80b813` | 写死 | PDF、JPEG、PNG，最大 10 MB。{…} | 文字 | [CompanyPage.tsx:219](../../apps/web/src/pages/company/CompanyPage.tsx#L219) |
+| `CompanyPage.aaabf8fa` | 写死 | 已选：{name}（{…}） | 文字 | [CompanyPage.tsx:219](../../apps/web/src/pages/company/CompanyPage.tsx#L219) |
+| `CompanyPage.3d3eb7b6` | 写死 | 到期日 | 文字 | [CompanyPage.tsx:225](../../apps/web/src/pages/company/CompanyPage.tsx#L225)、286 行 |
+| `CompanyPage.4a38d930` | 写死 | 照证件上写。到期前 30 天、7 天会提醒你换证；到期当天起不算有效，必交资质到期会被暂停。 | 文字 | [CompanyPage.tsx:235](../../apps/web/src/pages/company/CompanyPage.tsx#L235) |
+| `CompanyPage.46c4c48e` | 写死 | 说明（可选） | 文字 | [CompanyPage.tsx:241](../../apps/web/src/pages/company/CompanyPage.tsx#L241) |
+| `CompanyPage.5bed77e7` | 写死 | 下载 | 文字 | [CompanyPage.tsx:262](../../apps/web/src/pages/company/CompanyPage.tsx#L262)、312 行 |
+| `CompanyPage.33c7a249` | 写死 | 其他补充材料 | 名称 | [CompanyPage.tsx:265](../../apps/web/src/pages/company/CompanyPage.tsx#L265) |
+| `CompanyPage.f9aa8c75` | 写死 | 资质 | 文字 | [CompanyPage.tsx:270](../../apps/web/src/pages/company/CompanyPage.tsx#L270) |
+| `CompanyPage.ed48341f` | 写死 | 上传补充材料 | 文字 | [CompanyPage.tsx:274](../../apps/web/src/pages/company/CompanyPage.tsx#L274) |
+| `CompanyPage.606a3020` | 写死 | 按 {country\_code} 的必交清单。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.cb5c031d` | 写死 | {…}营运许可和保险要填到期日；到期前 30 天、7 天各提醒一次。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.d017896c` | 写死 | 先在上面填所在国家，清单会按国家调整。 | 正文 | [CompanyPage.tsx:278](../../apps/web/src/pages/company/CompanyPage.tsx#L278) |
+| `CompanyPage.3c89dd99` | 写死 | 资质清单 | 文字 | [CompanyPage.tsx:280](../../apps/web/src/pages/company/CompanyPage.tsx#L280) |
+| `CompanyPage.4093e1f9` | 写死 | 证件 | 文字 | [CompanyPage.tsx:284](../../apps/web/src/pages/company/CompanyPage.tsx#L284) |
+| `CompanyPage.faa32ec7` | 写死 | 状态 | 文字 | [CompanyPage.tsx:285](../../apps/web/src/pages/company/CompanyPage.tsx#L285) |
+| `CompanyPage.05381030` | 写死 | 平台的意见 | 文字 | [CompanyPage.tsx:287](../../apps/web/src/pages/company/CompanyPage.tsx#L287) |
+| `CompanyPage.26efeb3a` | 写死 | 操作 | 文字 | [CompanyPage.tsx:288](../../apps/web/src/pages/company/CompanyPage.tsx#L288) |
+| `CompanyPage.38b937d8` | 写死 | （补充） | 文字 | [CompanyPage.tsx:300](../../apps/web/src/pages/company/CompanyPage.tsx#L300) |
+| `CompanyPage.a3843bf6` | 写死 | （新的一份审核中） | 文字 | [CompanyPage.tsx:304](../../apps/web/src/pages/company/CompanyPage.tsx#L304) |
+| `CompanyPage.0f867bee` | 写死 | 下载 {type\_name} | 文字 | [CompanyPage.tsx:311](../../apps/web/src/pages/company/CompanyPage.tsx#L311) |
+| `CompanyPage.0b25a5df` | 写死 | 重新上传 | 文字 | [CompanyPage.tsx:316](../../apps/web/src/pages/company/CompanyPage.tsx#L316)、317 行 |
+| `CompanyPage.f9c2794f` | 写死 | 企业资质 · NOZOMI {name} | 文字 | [CompanyPage.tsx:350](../../apps/web/src/pages/company/CompanyPage.tsx#L350) |
+| `CompanyPage.933ca4f3` | 写死 | 企业资质 | 文字 | [CompanyPage.tsx:361](../../apps/web/src/pages/company/CompanyPage.tsx#L361)、362 行 |
+| `CompanyPage.0ce4a151` | 写死 | 企业资质由管理员维护。需要的话，请联系你们的管理员。 | 文字 | [CompanyPage.tsx:367](../../apps/web/src/pages/company/CompanyPage.tsx#L367) |
+| `CompanyPage.868cd08b` | 写死 | 你没有权限查看这里 | 文字 | [CompanyPage.tsx:367](../../apps/web/src/pages/company/CompanyPage.tsx#L367) |
+| `CompanyPage.4429bfa9` | 写死 | 加载失败 | 文字 | [CompanyPage.tsx:374](../../apps/web/src/pages/company/CompanyPage.tsx#L374) |
+| `CompanyPage.a596cdc6` | 写死 | 请检查网络后重试。 | 文字 | [CompanyPage.tsx:375](../../apps/web/src/pages/company/CompanyPage.tsx#L375) |
+| `CompanyPage.059c9d6c` | 写死 | 重试 | 文字 | [CompanyPage.tsx:378](../../apps/web/src/pages/company/CompanyPage.tsx#L378) |
+| `CompanyPage.5500af90` | 写死 | 已提交审核 | 文字 | [CompanyPage.tsx:398](../../apps/web/src/pages/company/CompanyPage.tsx#L398) |
+| `CompanyPage.4539ccee` | 写死 | 还不能提交：{…}。 | 文字 | [CompanyPage.tsx:404](../../apps/web/src/pages/company/CompanyPage.tsx#L404) |
+| `CompanyPage.3b7052fe` | 写死 | 企业信息和资质由管理员维护，你可以查看。 | 文字 | [CompanyPage.tsx:418](../../apps/web/src/pages/company/CompanyPage.tsx#L418) |
+| `CompanyPage.fd308b3a` | 写死 | 入驻进度 | 文字 | [CompanyPage.tsx:421](../../apps/web/src/pages/company/CompanyPage.tsx#L421) |
+| `CompanyPage.2cbbd357` | 写死 | 提交审核前还缺： | 文字 | [CompanyPage.tsx:426](../../apps/web/src/pages/company/CompanyPage.tsx#L426) |
+| `CompanyPage.d2b9915f` | 写死 | 平台审核通过、合同生效后会和你们签约。签约以后可以建商品，开始试运营以后才能上架。 | 文字 | [CompanyPage.tsx:434](../../apps/web/src/pages/company/CompanyPage.tsx#L434) |
+| `CompanyPage.c0f00946` | 写死 | 提交中… | 文字 | [CompanyPage.tsx:438](../../apps/web/src/pages/company/CompanyPage.tsx#L438) |
+| `CompanyPage.8b5d9f48` | 写死 | 提交审核 | 文字 | [CompanyPage.tsx:439](../../apps/web/src/pages/company/CompanyPage.tsx#L439) |
+| `CompanyPage.8e5c19d2` | 写死 | 最近的提醒 | 文字 | [CompanyPage.tsx:447](../../apps/web/src/pages/company/CompanyPage.tsx#L447) |
+| `CompanyPage.e80aa607` | 写死 | 合同 | 文字 | [CompanyPage.tsx:463](../../apps/web/src/pages/company/CompanyPage.tsx#L463) |
+| `CompanyPage.b90bd13a` | 写死 | 还没有合同。资质审核通过后，平台会和你们签合同。 | 文字 | [CompanyPage.tsx:466](../../apps/web/src/pages/company/CompanyPage.tsx#L466) |
+| `CompanyPage.133f95db` | 写死 | （现在生效） | 文字 | [CompanyPage.tsx:471](../../apps/web/src/pages/company/CompanyPage.tsx#L471) |
+| `CompanyPage.1d81e640` | 写死 | 第 {version} 版{…} | 文字 | [CompanyPage.tsx:471](../../apps/web/src/pages/company/CompanyPage.tsx#L471) |
+| `CompanyPage.4d7d3763` | 写死 | {valid\_from} 起；结算币种 {settle\_currency}；月结，次月 {payment\_day} 日付款；平台不收服务费和保证金 | 文字 | [CompanyPage.tsx:472](../../apps/web/src/pages/company/CompanyPage.tsx#L472) |
+| `CompanyPage.8a7efeca` | 写死 | 状态变更记录 | 文字 | [CompanyPage.tsx:480](../../apps/web/src/pages/company/CompanyPage.tsx#L480) |
 
 ## 企业信息
 
@@ -1207,47 +1206,47 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `CompanyInfoPage.0e26e7f4` | 写死 | 企业信息已保存 | 提示 | [CompanyInfoPage.tsx:50](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L50) |
-| `CompanyInfoPage.448ae45b` | 写死 | 保存 | 文字 | [CompanyInfoPage.tsx:53](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L53)、77 行 |
-| `CompanyInfoPage.25aad050` | 写死 | 保存中… | 文字 | [CompanyInfoPage.tsx:75](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L75) |
-| `CompanyInfoPage.eab47e1d` | 写死 | 没有改动：请先改要改的那一项。 | 文字 | [CompanyInfoPage.tsx:99](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L99) |
-| `CompanyInfoPage.ccb00946` | 写死 | 要改的项不能留空。 | 文字 | [CompanyInfoPage.tsx:100](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L100) |
-| `CompanyInfoPage.5b548c7c` | 写死 | 已提交，等平台审核 | 提示 | [CompanyInfoPage.tsx:105](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L105) |
-| `CompanyInfoPage.dcf7c708` | 写死 | 提交 | 文字 | [CompanyInfoPage.tsx:109](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L109) |
-| `CompanyInfoPage.80f2d63d` | 写死 | 已撤回申请 | 提示 | [CompanyInfoPage.tsx:120](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L120) |
-| `CompanyInfoPage.c8906fc0` | 写死 | 撤回 | 文字 | [CompanyInfoPage.tsx:123](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L123) |
-| `CompanyInfoPage.a2edb76b` | 写死 | 申请修改名称、法定名称、登记号 | 标题 | [CompanyInfoPage.tsx:131](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L131) |
-| `CompanyInfoPage.079c8089` | 写死 | 这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。 | 正文 | [CompanyInfoPage.tsx:133](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L133) |
-| `CompanyInfoPage.3b1cf162` | 写死 |  {…} 提交{…} | 正文 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
-| `CompanyInfoPage.6538af76` | 写死 | ，说明：{note} | 正文 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
-| `CompanyInfoPage.2af3d0ab` | 写死 | 撤回中… | 文字 | [CompanyInfoPage.tsx:144](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L144) |
-| `CompanyInfoPage.e585b292` | 写死 | 撤回申请 | 按钮 | [CompanyInfoPage.tsx:146](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L146) |
-| `CompanyInfoPage.72c8de89` | 写死 | 说明（可选） | 表单标签 | [CompanyInfoPage.tsx:158](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L158) |
-| `CompanyInfoPage.59a145a9` | 写死 | 提交中… | 文字 | [CompanyInfoPage.tsx:162](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L162) |
-| `CompanyInfoPage.c68ed170` | 写死 | 提交申请 | 按钮 | [CompanyInfoPage.tsx:164](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L164) |
-| `CompanyInfoPage.2f078a56` | 写死 | 现在没有等审核的申请。 | 正文 | [CompanyInfoPage.tsx:168](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L168) |
-| `CompanyInfoPage.669f1314` | 写死 | 以前的申请 | 标题 | [CompanyInfoPage.tsx:172](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L172) |
-| `CompanyInfoPage.5857c12f` | 写死 | ；平台的意见：{reject\_reason} | 正文 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.5d4245d2` | 写死 | {…}改成「{…}」 | 文字 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.f0460ad8` | 写死 | {…}（{…} 提交{…}） | 正文 | [CompanyInfoPage.tsx:177](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L177) |
-| `CompanyInfoPage.0c675eca` | 写死 | 企业信息 · NOZOMI {name} | 浏览器标题 | [CompanyInfoPage.tsx:191](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L191) |
-| `CompanyInfoPage.31f07389` | 写死 | 设置 | 名称 | [CompanyInfoPage.tsx:197](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L197) |
-| `CompanyInfoPage.90c36c59` | 写死 | 企业信息 | 名称 | [CompanyInfoPage.tsx:197](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L197)、198 行 |
-| `CompanyInfoPage.17cdec9f` | 写死 | 企业信息由管理员维护。需要的话，请联系你们的管理员。 | 说明 | [CompanyInfoPage.tsx:203](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L203) |
-| `CompanyInfoPage.5b320398` | 写死 | 你没有权限查看这里 | 标题 | [CompanyInfoPage.tsx:203](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L203) |
-| `CompanyInfoPage.acf0d486` | 写死 | 加载失败 | 标题 | [CompanyInfoPage.tsx:210](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L210) |
-| `CompanyInfoPage.88328848` | 写死 | 请检查网络后重试。 | 说明 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
-| `CompanyInfoPage.115fcf20` | 写死 | 重试 | 按钮 | [CompanyInfoPage.tsx:215](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L215) |
-| `CompanyInfoPage.f58a221f` | 写死 | 企业信息由管理员维护，你可以查看。 | 提示 | [CompanyInfoPage.tsx:233](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L233) |
-| `CompanyInfoPage.97347d7a` | 写死 | 已清退，只能查看。 | 提示 | [CompanyInfoPage.tsx:234](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L234) |
-| `CompanyInfoPage.560d66f0` | 写死 | 现在的企业信息 | 标题 | [CompanyInfoPage.tsx:238](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L238) |
-| `CompanyInfoPage.dbb53c36` | 写死 | 银行信息在「账单」的「收款账户」里维护。 | 正文 | [CompanyInfoPage.tsx:251](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L251) |
-| `CompanyInfoPage.09cc774b` | 写死 | 修改注册地址和联系方式 | 标题 | [CompanyInfoPage.tsx:256](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L256) |
-| `CompanyInfoPage.c396137b` | 写死 | 修改企业信息 | 标题 | [CompanyInfoPage.tsx:256](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L256) |
-| `CompanyInfoPage.7738dbc5` | 写死 | 入驻申请中，每一项都可以直接改；也可以在 | 正文 | [CompanyInfoPage.tsx:261](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L261) |
-| `CompanyInfoPage.095f1a2d` | 写死 | 「企业资质」 | 链接 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
-| `CompanyInfoPage.d29ef0a1` | 写死 | 里改。所在国家决定要交哪些资质。 | 正文 | [CompanyInfoPage.tsx:266](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L266) |
-| `CompanyInfoPage.d99093a2` | 写死 | 保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。 | 正文 | [CompanyInfoPage.tsx:268](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L268) |
+| `CompanyInfoPage.0e26e7f4` | 写死 | 企业信息已保存 | 文字 | [CompanyInfoPage.tsx:54](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L54) |
+| `CompanyInfoPage.448ae45b` | 写死 | 保存 | 文字 | [CompanyInfoPage.tsx:57](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L57)、80 行 |
+| `CompanyInfoPage.25aad050` | 写死 | 保存中… | 文字 | [CompanyInfoPage.tsx:79](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L79) |
+| `CompanyInfoPage.eab47e1d` | 写死 | 没有改动：请先改要改的那一项。 | 文字 | [CompanyInfoPage.tsx:105](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L105) |
+| `CompanyInfoPage.ccb00946` | 写死 | 要改的项不能留空。 | 文字 | [CompanyInfoPage.tsx:106](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L106) |
+| `CompanyInfoPage.5b548c7c` | 写死 | 已提交，等平台审核 | 文字 | [CompanyInfoPage.tsx:111](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L111) |
+| `CompanyInfoPage.dcf7c708` | 写死 | 提交 | 文字 | [CompanyInfoPage.tsx:115](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L115) |
+| `CompanyInfoPage.80f2d63d` | 写死 | 已撤回申请 | 文字 | [CompanyInfoPage.tsx:126](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L126) |
+| `CompanyInfoPage.c8906fc0` | 写死 | 撤回 | 文字 | [CompanyInfoPage.tsx:129](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L129) |
+| `CompanyInfoPage.a2edb76b` | 写死 | 申请修改名称、法定名称、登记号 | 文字 | [CompanyInfoPage.tsx:137](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L137) |
+| `CompanyInfoPage.079c8089` | 写死 | 这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。 | 文字 | [CompanyInfoPage.tsx:139](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L139) |
+| `CompanyInfoPage.3b1cf162` | 写死 |  {…} 提交{…} | 文字 | [CompanyInfoPage.tsx:145](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L145) |
+| `CompanyInfoPage.6538af76` | 写死 | ，说明：{note} | 文字 | [CompanyInfoPage.tsx:145](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L145) |
+| `CompanyInfoPage.2af3d0ab` | 写死 | 撤回中… | 文字 | [CompanyInfoPage.tsx:150](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L150) |
+| `CompanyInfoPage.e585b292` | 写死 | 撤回申请 | 文字 | [CompanyInfoPage.tsx:151](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L151) |
+| `CompanyInfoPage.72c8de89` | 写死 | 说明（可选） | 文字 | [CompanyInfoPage.tsx:163](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L163) |
+| `CompanyInfoPage.59a145a9` | 写死 | 提交中… | 文字 | [CompanyInfoPage.tsx:168](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L168) |
+| `CompanyInfoPage.c68ed170` | 写死 | 提交申请 | 文字 | [CompanyInfoPage.tsx:169](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L169) |
+| `CompanyInfoPage.2f078a56` | 写死 | 现在没有等审核的申请。 | 文字 | [CompanyInfoPage.tsx:174](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L174) |
+| `CompanyInfoPage.669f1314` | 写死 | 以前的申请 | 文字 | [CompanyInfoPage.tsx:178](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L178) |
+| `CompanyInfoPage.5857c12f` | 写死 | ；平台的意见：{reject\_reason} | 正文 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.5d4245d2` | 写死 | {…}改成「{…}」 | 文字 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.f0460ad8` | 写死 | {…}（{…} 提交{…}） | 正文 | [CompanyInfoPage.tsx:183](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L183) |
+| `CompanyInfoPage.0c675eca` | 写死 | 企业信息 · NOZOMI {name} | 文字 | [CompanyInfoPage.tsx:199](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L199) |
+| `CompanyInfoPage.31f07389` | 写死 | 设置 | 文字 | [CompanyInfoPage.tsx:205](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L205) |
+| `CompanyInfoPage.90c36c59` | 写死 | 企业信息 | 文字 | [CompanyInfoPage.tsx:205](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L205)、206 行 |
+| `CompanyInfoPage.17cdec9f` | 写死 | 企业信息由管理员维护。需要的话，请联系你们的管理员。 | 文字 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
+| `CompanyInfoPage.5b320398` | 写死 | 你没有权限查看这里 | 文字 | [CompanyInfoPage.tsx:211](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L211) |
+| `CompanyInfoPage.acf0d486` | 写死 | 加载失败 | 文字 | [CompanyInfoPage.tsx:218](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L218) |
+| `CompanyInfoPage.88328848` | 写死 | 请检查网络后重试。 | 文字 | [CompanyInfoPage.tsx:219](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L219) |
+| `CompanyInfoPage.115fcf20` | 写死 | 重试 | 文字 | [CompanyInfoPage.tsx:222](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L222) |
+| `CompanyInfoPage.f58a221f` | 写死 | 企业信息由管理员维护，你可以查看。 | 文字 | [CompanyInfoPage.tsx:241](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L241) |
+| `CompanyInfoPage.97347d7a` | 写死 | 已清退，只能查看。 | 文字 | [CompanyInfoPage.tsx:242](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L242) |
+| `CompanyInfoPage.560d66f0` | 写死 | 现在的企业信息 | 文字 | [CompanyInfoPage.tsx:245](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L245) |
+| `CompanyInfoPage.dbb53c36` | 写死 | 银行信息在「账单」的「收款账户」里维护。 | 文字 | [CompanyInfoPage.tsx:259](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L259) |
+| `CompanyInfoPage.09cc774b` | 写死 | 修改注册地址和联系方式 | 文字 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
+| `CompanyInfoPage.c396137b` | 写死 | 修改企业信息 | 文字 | [CompanyInfoPage.tsx:264](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L264) |
+| `CompanyInfoPage.7738dbc5` | 写死 | 入驻申请中，每一项都可以直接改；也可以在 | 文字 | [CompanyInfoPage.tsx:269](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L269) |
+| `CompanyInfoPage.095f1a2d` | 写死 | 「企业资质」 | 文字 | [CompanyInfoPage.tsx:271](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L271) |
+| `CompanyInfoPage.d29ef0a1` | 写死 | 里改。所在国家决定要交哪些资质。 | 文字 | [CompanyInfoPage.tsx:273](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L273) |
+| `CompanyInfoPage.d99093a2` | 写死 | 保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。 | 文字 | [CompanyInfoPage.tsx:276](../../apps/web/src/pages/company/CompanyInfoPage.tsx#L276) |
 
 ## 服务表现
 
@@ -1255,14 +1254,14 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PerformancePage.319f49c8` | 写死 | 履约评分 · NOZOMI {name} | 浏览器标题 | [PerformancePage.tsx:19](../../apps/web/src/pages/company/PerformancePage.tsx#L19) |
-| `PerformancePage.869c29c1` | 写死 | 履约评分 | 名称 | [PerformancePage.tsx:23](../../apps/web/src/pages/company/PerformancePage.tsx#L23)、24、32 行 |
-| `PerformancePage.e7f884d7` | 写死 | 需要的话，请联系你们的管理员。 | 说明 | [PerformancePage.tsx:29](../../apps/web/src/pages/company/PerformancePage.tsx#L29) |
-| `PerformancePage.ecb2442d` | 写死 | 你没有权限查看这里 | 标题 | [PerformancePage.tsx:29](../../apps/web/src/pages/company/PerformancePage.tsx#L29) |
-| `PerformancePage.8df47475` | 写死 | 评分用于比价：和最低价相差 3% 以内时，评分高的中标。下面是最近一次每日评分的各项指标。 | 正文 | [PerformancePage.tsx:35](../../apps/web/src/pages/company/PerformancePage.tsx#L35) |
-| `PerformancePage.26349321` | 写死 | 加载失败 | 标题 | [PerformancePage.tsx:40](../../apps/web/src/pages/company/PerformancePage.tsx#L40) |
-| `PerformancePage.65e7ea65` | 写死 | 请检查网络后重试。 | 说明 | [PerformancePage.tsx:41](../../apps/web/src/pages/company/PerformancePage.tsx#L41) |
-| `PerformancePage.402ce02d` | 写死 | 重试 | 按钮 | [PerformancePage.tsx:45](../../apps/web/src/pages/company/PerformancePage.tsx#L45) |
+| `PerformancePage.319f49c8` | 写死 | 履约评分 · NOZOMI {name} | 文字 | [PerformancePage.tsx:23](../../apps/web/src/pages/company/PerformancePage.tsx#L23) |
+| `PerformancePage.869c29c1` | 写死 | 履约评分 | 文字 | [PerformancePage.tsx:27](../../apps/web/src/pages/company/PerformancePage.tsx#L27)、28、36 行 |
+| `PerformancePage.e7f884d7` | 写死 | 需要的话，请联系你们的管理员。 | 文字 | [PerformancePage.tsx:33](../../apps/web/src/pages/company/PerformancePage.tsx#L33) |
+| `PerformancePage.ecb2442d` | 写死 | 你没有权限查看这里 | 文字 | [PerformancePage.tsx:33](../../apps/web/src/pages/company/PerformancePage.tsx#L33) |
+| `PerformancePage.8df47475` | 写死 | 评分用于比价：和最低价相差 3% 以内时，评分高的中标。下面是最近一次每日评分的各项指标。 | 文字 | [PerformancePage.tsx:39](../../apps/web/src/pages/company/PerformancePage.tsx#L39) |
+| `PerformancePage.26349321` | 写死 | 加载失败 | 文字 | [PerformancePage.tsx:44](../../apps/web/src/pages/company/PerformancePage.tsx#L44) |
+| `PerformancePage.65e7ea65` | 写死 | 请检查网络后重试。 | 文字 | [PerformancePage.tsx:45](../../apps/web/src/pages/company/PerformancePage.tsx#L45) |
+| `PerformancePage.402ce02d` | 写死 | 重试 | 文字 | [PerformancePage.tsx:48](../../apps/web/src/pages/company/PerformancePage.tsx#L48) |
 
 ## 工单
 
@@ -1735,36 +1734,36 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PerformanceView.a6825299` | 写死 | 已暂停。 | 正文 | [PerformanceView.tsx:36](../../apps/web/src/pages/company/PerformanceView.tsx#L36) |
-| `PerformanceView.3729a744` | 写死 | 原因：{…}。 | 正文 | [PerformanceView.tsx:37](../../apps/web/src/pages/company/PerformanceView.tsx#L37) |
-| `PerformanceView.ad69810a` | 写死 | 在观察期。 | 正文 | [PerformanceView.tsx:42](../../apps/web/src/pages/company/PerformanceView.tsx#L42) |
-| `PerformanceView.a7d6017c` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 正文 | [PerformanceView.tsx:43](../../apps/web/src/pages/company/PerformanceView.tsx#L43) |
-| `PerformanceView.64977809` | 写死 | 还没有评分：每天会按最近 {window\_days} 天的数据算一次。完成不足 {min\_completed\_orders} 单时按默认 {…} 分参与比价。 | 正文 | [PerformanceView.tsx:47](../../apps/web/src/pages/company/PerformanceView.tsx#L47) |
-| `PerformanceView.cbfa14cc` | 写死 | 比价用的分 | 正文 | [PerformanceView.tsx:52](../../apps/web/src/pages/company/PerformanceView.tsx#L52)、117 行 |
-| `PerformanceView.cbc4969c` | 写死 | 按数据算出的分 | 正文 | [PerformanceView.tsx:56](../../apps/web/src/pages/company/PerformanceView.tsx#L56) |
-| `PerformanceView.c090692f` | 写死 | 还没有数据 | 正文 | [PerformanceView.tsx:57](../../apps/web/src/pages/company/PerformanceView.tsx#L57) |
-| `PerformanceView.155ed271` | 写死 | 近 {window\_days} 天完成订单 | 正文 | [PerformanceView.tsx:60](../../apps/web/src/pages/company/PerformanceView.tsx#L60) |
-| `PerformanceView.224d946e` | 写死 | {completed\_orders} 单 | 正文 | [PerformanceView.tsx:61](../../apps/web/src/pages/company/PerformanceView.tsx#L61) |
-| `PerformanceView.ace92c1a` | 写死 | 近 {no\_show\_window\_days} 天司机未到 | 正文 | [PerformanceView.tsx:64](../../apps/web/src/pages/company/PerformanceView.tsx#L64) |
-| `PerformanceView.3e101e29` | 写死 | {no\_shows} 次 | 正文 | [PerformanceView.tsx:65](../../apps/web/src/pages/company/PerformanceView.tsx#L65) |
-| `PerformanceView.edc5b1ff` | 写死 | 算的是哪一天 | 正文 | [PerformanceView.tsx:68](../../apps/web/src/pages/company/PerformanceView.tsx#L68) |
-| `PerformanceView.c5850cf2` | 写死 | {date}（{window\_from} 起） | 正文 | [PerformanceView.tsx:69](../../apps/web/src/pages/company/PerformanceView.tsx#L69) |
-| `PerformanceView.264af206` | 写死 | 完成不足 {min\_completed\_orders} 单：比价时按默认 {…} 分算。下面是按现有数据算出的各项，供参考。 | 正文 | [PerformanceView.tsx:72](../../apps/web/src/pages/company/PerformanceView.tsx#L72) |
-| `PerformanceView.3c2a3e20` | 写死 | 评分的各项指标 | 读屏说明 | [PerformanceView.tsx:74](../../apps/web/src/pages/company/PerformanceView.tsx#L74) |
-| `PerformanceView.99d1f93b` | 写死 | 指标 | 表头 | [PerformanceView.tsx:78](../../apps/web/src/pages/company/PerformanceView.tsx#L78) |
-| `PerformanceView.16ea54c5` | 写死 | 近 90 天 | 表头 | [PerformanceView.tsx:79](../../apps/web/src/pages/company/PerformanceView.tsx#L79) |
-| `PerformanceView.556408e1` | 写死 | 得分（5 分制） | 表头 | [PerformanceView.tsx:80](../../apps/web/src/pages/company/PerformanceView.tsx#L80) |
-| `PerformanceView.e9fee82f` | 写死 | 权重 | 表头 | [PerformanceView.tsx:81](../../apps/web/src/pages/company/PerformanceView.tsx#L81) |
-| `PerformanceView.1411bdda` | 写死 | 不计（没有数据） | 正文 | [PerformanceView.tsx:92](../../apps/web/src/pages/company/PerformanceView.tsx#L92) |
-| `PerformanceView.3b34f81a` | 写死 | 规则：评分按最近 {window\_days} 天滚动、每天重算；低于 {…} 进入观察期，低于 {…} 自动暂停{…}；近 {no\_show\_window\_days} 天司机未到 {no\_show\_observation} 次进入观察期、{no\_show\_suspend} 次自动暂停。某一项没有数据时不计入，其余按比例。 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.aa69f09a` | 写死 | ，由运营人工恢复 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.bfbb307f` | 写死 | ，需要平台人工恢复 | 正文 | [PerformanceView.tsx:103](../../apps/web/src/pages/company/PerformanceView.tsx#L103) |
-| `PerformanceView.033e593e` | 写死 | 评分趋势 | 标题 | [PerformanceView.tsx:109](../../apps/web/src/pages/company/PerformanceView.tsx#L109) |
-| `PerformanceView.22f82b1b` | 写死 | 评分趋势（最近 14 天） | 读屏说明 | [PerformanceView.tsx:112](../../apps/web/src/pages/company/PerformanceView.tsx#L112) |
-| `PerformanceView.7a1b7641` | 写死 | 日期 | 表头 | [PerformanceView.tsx:116](../../apps/web/src/pages/company/PerformanceView.tsx#L116) |
-| `PerformanceView.d8470d27` | 写死 | 按数据的分 | 表头 | [PerformanceView.tsx:118](../../apps/web/src/pages/company/PerformanceView.tsx#L118) |
-| `PerformanceView.45e8839c` | 写死 | 完成订单 | 表头 | [PerformanceView.tsx:119](../../apps/web/src/pages/company/PerformanceView.tsx#L119) |
-| `PerformanceView.f2b9c90e` | 写死 | （默认） | 正文 | [PerformanceView.tsx:126](../../apps/web/src/pages/company/PerformanceView.tsx#L126) |
+| `PerformanceView.a6825299` | 写死 | 已暂停。 | 文字 | [PerformanceView.tsx:40](../../apps/web/src/pages/company/PerformanceView.tsx#L40) |
+| `PerformanceView.3729a744` | 写死 | 原因：{…}。 | 文字 | [PerformanceView.tsx:41](../../apps/web/src/pages/company/PerformanceView.tsx#L41) |
+| `PerformanceView.ad69810a` | 写死 | 在观察期。 | 文字 | [PerformanceView.tsx:46](../../apps/web/src/pages/company/PerformanceView.tsx#L46) |
+| `PerformanceView.a7d6017c` | 写死 | 原因：{…}。观察期里比价时排序价按对外价 ×1.05 计算；原因消除后自动退出。 | 文字 | [PerformanceView.tsx:47](../../apps/web/src/pages/company/PerformanceView.tsx#L47) |
+| `PerformanceView.64977809` | 写死 | 还没有评分：每天会按最近 {window\_days} 天的数据算一次。完成不足 {min\_completed\_orders} 单时按默认 {…} 分参与比价。 | 文字 | [PerformanceView.tsx:51](../../apps/web/src/pages/company/PerformanceView.tsx#L51) |
+| `PerformanceView.cbfa14cc` | 写死 | 比价用的分 | 文字 | [PerformanceView.tsx:56](../../apps/web/src/pages/company/PerformanceView.tsx#L56)、121 行 |
+| `PerformanceView.cbc4969c` | 写死 | 按数据算出的分 | 文字 | [PerformanceView.tsx:60](../../apps/web/src/pages/company/PerformanceView.tsx#L60) |
+| `PerformanceView.c090692f` | 写死 | 还没有数据 | 文字 | [PerformanceView.tsx:61](../../apps/web/src/pages/company/PerformanceView.tsx#L61) |
+| `PerformanceView.155ed271` | 写死 | 近 {window\_days} 天完成订单 | 文字 | [PerformanceView.tsx:64](../../apps/web/src/pages/company/PerformanceView.tsx#L64) |
+| `PerformanceView.224d946e` | 写死 | {completed\_orders} 单 | 文字 | [PerformanceView.tsx:65](../../apps/web/src/pages/company/PerformanceView.tsx#L65) |
+| `PerformanceView.ace92c1a` | 写死 | 近 {no\_show\_window\_days} 天司机未到 | 文字 | [PerformanceView.tsx:68](../../apps/web/src/pages/company/PerformanceView.tsx#L68) |
+| `PerformanceView.3e101e29` | 写死 | {no\_shows} 次 | 文字 | [PerformanceView.tsx:69](../../apps/web/src/pages/company/PerformanceView.tsx#L69) |
+| `PerformanceView.edc5b1ff` | 写死 | 算的是哪一天 | 文字 | [PerformanceView.tsx:72](../../apps/web/src/pages/company/PerformanceView.tsx#L72) |
+| `PerformanceView.c5850cf2` | 写死 | {date}（{window\_from} 起） | 文字 | [PerformanceView.tsx:73](../../apps/web/src/pages/company/PerformanceView.tsx#L73) |
+| `PerformanceView.264af206` | 写死 | 完成不足 {min\_completed\_orders} 单：比价时按默认 {…} 分算。下面是按现有数据算出的各项，供参考。 | 文字 | [PerformanceView.tsx:76](../../apps/web/src/pages/company/PerformanceView.tsx#L76) |
+| `PerformanceView.3c2a3e20` | 写死 | 评分的各项指标 | 文字 | [PerformanceView.tsx:78](../../apps/web/src/pages/company/PerformanceView.tsx#L78) |
+| `PerformanceView.99d1f93b` | 写死 | 指标 | 文字 | [PerformanceView.tsx:82](../../apps/web/src/pages/company/PerformanceView.tsx#L82) |
+| `PerformanceView.16ea54c5` | 写死 | 近 90 天 | 文字 | [PerformanceView.tsx:83](../../apps/web/src/pages/company/PerformanceView.tsx#L83) |
+| `PerformanceView.556408e1` | 写死 | 得分（5 分制） | 文字 | [PerformanceView.tsx:84](../../apps/web/src/pages/company/PerformanceView.tsx#L84) |
+| `PerformanceView.e9fee82f` | 写死 | 权重 | 文字 | [PerformanceView.tsx:85](../../apps/web/src/pages/company/PerformanceView.tsx#L85) |
+| `PerformanceView.1411bdda` | 写死 | 不计（没有数据） | 文字 | [PerformanceView.tsx:96](../../apps/web/src/pages/company/PerformanceView.tsx#L96) |
+| `PerformanceView.3b34f81a` | 写死 | 规则：评分按最近 {window\_days} 天滚动、每天重算；低于 {…} 进入观察期，低于 {…} 自动暂停{…}；近 {no\_show\_window\_days} 天司机未到 {no\_show\_observation} 次进入观察期、{no\_show\_suspend} 次自动暂停。某一项没有数据时不计入，其余按比例。 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.aa69f09a` | 写死 | ，由运营人工恢复 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.bfbb307f` | 写死 | ，需要平台人工恢复 | 文字 | [PerformanceView.tsx:107](../../apps/web/src/pages/company/PerformanceView.tsx#L107) |
+| `PerformanceView.033e593e` | 写死 | 评分趋势 | 文字 | [PerformanceView.tsx:112](../../apps/web/src/pages/company/PerformanceView.tsx#L112) |
+| `PerformanceView.22f82b1b` | 写死 | 评分趋势（最近 14 天） | 文字 | [PerformanceView.tsx:116](../../apps/web/src/pages/company/PerformanceView.tsx#L116) |
+| `PerformanceView.7a1b7641` | 写死 | 日期 | 文字 | [PerformanceView.tsx:120](../../apps/web/src/pages/company/PerformanceView.tsx#L120) |
+| `PerformanceView.d8470d27` | 写死 | 按数据的分 | 文字 | [PerformanceView.tsx:122](../../apps/web/src/pages/company/PerformanceView.tsx#L122) |
+| `PerformanceView.45e8839c` | 写死 | 完成订单 | 文字 | [PerformanceView.tsx:123](../../apps/web/src/pages/company/PerformanceView.tsx#L123) |
+| `PerformanceView.f2b9c90e` | 写死 | （默认） | 文字 | [PerformanceView.tsx:130](../../apps/web/src/pages/company/PerformanceView.tsx#L130) |
 
 ## 多个页面共用：订单的一张证据照片（EvidencePhoto.tsx）
 

@@ -5,6 +5,8 @@
  *   平台审核通过后才生效，审核期间客人看到的仍是原来的；所在国家只有平台能改。
  * 改只归管理员（`company.manage`）；财务、只读能看。已清退的只能看。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Link } from "react-router";
 import { PROFILE_FIELD_NAMES, PROFILE_LIMITS, TENANT_DIRECT_PROFILE_KEYS } from "@nozomi/domain";
@@ -19,7 +21,7 @@ import { TextField } from "../../components/TextField.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { failureText } from "../../lib/failure.ts";
 import { formatLocalDateTime } from "../../lib/master-display.ts";
-import { PROFILE_CHANGE_BADGES, PROFILE_DISPLAY_FIELDS, cleanProfile, emptyProfile, profileProblem } from "../../lib/profile-display.ts";
+import { cleanProfile, emptyProfile, profileChangeBadge, profileDisplayFields, profileFieldName, profileProblem } from "../../lib/profile-display.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
 import { useTenantCan } from "../../lib/use-master-access.ts";
@@ -34,12 +36,14 @@ const CHANGE_FIELDS: readonly ProfileChangeField[] = ["name", "legal_name", "reg
 // ───────────── 企业信息（直接改的部分）─────────────
 
 function ProfileForm({ company, applying, onSaved }: { company: CompanyOverview; applying: boolean; onSaved(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const [draft, setDraft] = useState<ProfileInput>(() => ({ ...emptyProfile(), ...(company.profile ?? {}) }));
   const [working, setWorking] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const fields = applying ? PROFILE_DISPLAY_FIELDS : PROFILE_DISPLAY_FIELDS.filter((field) => DIRECT_KEYS.includes(field.key));
+  const fields = applying ? profileDisplayFields(lang) : profileDisplayFields(lang).filter((field) => DIRECT_KEYS.includes(field.key));
   const save = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     if (working) return;
@@ -47,10 +51,10 @@ function ProfileForm({ company, applying, onSaved }: { company: CompanyOverview;
     setProblem(null);
     try {
       await putOwnProfile(token, cleanProfile(draft), company.profile?.version ?? null);
-      toast("企业信息已保存");
+      toast(tx("企业信息已保存", "Company details saved"));
       onSaved();
     } catch (err) {
-      if (!handleAuthFailure(err)) setProblem(profileProblem(err) ?? failureText(err, "保存"));
+      if (!handleAuthFailure(err)) setProblem(profileProblem(err, lang) ?? failureText(err, "保存", lang));
     } finally {
       setWorking(false);
     }
@@ -72,8 +76,8 @@ function ProfileForm({ company, applying, onSaved }: { company: CompanyOverview;
         />
       ))}
       <div className="form-bar">
-        <Button variant="primary" type="submit" loading={working} loadingText="保存中…">
-          保存
+        <Button variant="primary" type="submit" loading={working} loadingText={tx("保存中…", "Saving…")}>
+          {tx("保存", "Save")}
         </Button>
       </div>
     </form>
@@ -83,6 +87,8 @@ function ProfileForm({ company, applying, onSaved }: { company: CompanyOverview;
 // ───────────── 申请修改名称、法定名称、登记号 ─────────────
 
 function ChangeRequestCard({ company, changes, canManage, onChanged }: { company: CompanyOverview; changes: TenantProfileChange[]; canManage: boolean; onChanged(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const current: Record<ProfileChangeField, string> = { name: company.tenant.name, legal_name: company.profile?.legal_name ?? "", registration_no: company.profile?.registration_no ?? "" };
@@ -96,17 +102,17 @@ function ChangeRequestCard({ company, changes, canManage, onChanged }: { company
     event.preventDefault();
     if (working) return;
     const changed = CHANGE_FIELDS.filter((field) => draft[field].trim() !== current[field]);
-    if (changed.length === 0) return setProblem("没有改动：请先改要改的那一项。");
-    if (changed.some((field) => draft[field].trim() === "")) return setProblem("要改的项不能留空。");
+    if (changed.length === 0) return setProblem(tx("没有改动：请先改要改的那一项。", "Nothing changed: edit the item you want to change first."));
+    if (changed.some((field) => draft[field].trim() === "")) return setProblem(tx("要改的项不能留空。", "Items you change cannot be empty."));
     setWorking(true);
     setProblem(null);
     try {
       await submitOwnProfileChange(token, { ...Object.fromEntries(changed.map((field) => [field, draft[field].trim()])), note: note.trim() === "" ? null : note.trim() });
-      toast("已提交，等平台审核");
+      toast(tx("已提交，等平台审核", "Submitted; waiting for platform review"));
       setNote("");
       onChanged();
     } catch (err) {
-      if (!handleAuthFailure(err)) setProblem(profileProblem(err) ?? failureText(err, "提交"));
+      if (!handleAuthFailure(err)) setProblem(profileProblem(err, lang) ?? failureText(err, "提交", lang));
     } finally {
       setWorking(false);
     }
@@ -117,10 +123,10 @@ function ChangeRequestCard({ company, changes, canManage, onChanged }: { company
     setProblem(null);
     try {
       await withdrawOwnProfileChange(token, change.id);
-      toast("已撤回申请");
+      toast(tx("已撤回申请", "Request withdrawn"));
       onChanged();
     } catch (err) {
-      if (!handleAuthFailure(err)) setProblem(profileProblem(err) ?? failureText(err, "撤回"));
+      if (!handleAuthFailure(err)) setProblem(profileProblem(err, lang) ?? failureText(err, "撤回", lang));
     } finally {
       setWorking(false);
     }
@@ -128,21 +134,21 @@ function ChangeRequestCard({ company, changes, canManage, onChanged }: { company
   return (
     <section className="card" aria-labelledby="company-change-title">
       <h2 className="card__title" id="company-change-title">
-        申请修改名称、法定名称、登记号
+        {tx("申请修改名称、法定名称、登记号", "Request a change to the display name, legal name or registration number")}
       </h2>
-      <p className="page-intro">这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。</p>
+      <p className="page-intro">{tx("这三项要平台核对营业执照或登记簿：提交后由平台审核，通过后才生效，审核期间客人和渠道看到的仍是原来的内容。", "The platform checks these three against your business license or company register. They take effect only after platform approval; until then customers and channels see the current values.")}</p>
       <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
       {pending !== null ? (
         <div className="profile-change">
           <p>
-            <StatusBadge {...PROFILE_CHANGE_BADGES.pending} />
-            {` ${formatLocalDateTime(pending.submitted_at)} 提交${pending.note === null ? "" : `，说明：${pending.note}`}`}
+            <StatusBadge {...profileChangeBadge("pending", lang)} />
+            {tx(` ${formatLocalDateTime(pending.submitted_at)} 提交${pending.note === null ? "" : `，说明：${pending.note}`}`, ` Submitted ${formatLocalDateTime(pending.submitted_at)}${pending.note === null ? "" : `. Note: ${pending.note}`}`)}
           </p>
-          <ChangeTable change={pending} />
+          <ChangeTable change={pending} lang={lang} />
           {canManage && (
             <div className="form-bar">
-              <Button variant="secondary" loading={working} loadingText="撤回中…" onClick={() => void withdraw(pending)}>
-                撤回申请
+              <Button variant="secondary" loading={working} loadingText={tx("撤回中…", "Withdrawing…")} onClick={() => void withdraw(pending)}>
+                {tx("撤回申请", "Withdraw request")}
               </Button>
             </div>
           )}
@@ -150,31 +156,31 @@ function ChangeRequestCard({ company, changes, canManage, onChanged }: { company
       ) : canManage ? (
         <form className="form" noValidate onSubmit={(event) => void submit(event)}>
           {CHANGE_FIELDS.map((field) => (
-            <TextField key={field} label={PROFILE_FIELD_NAMES[field]} autoComplete="off" maxLength={PROFILE_LIMITS[field]} readOnly={working} value={draft[field]} onChange={(event) => setDraft({ ...draft, [field]: event.target.value })} />
+            <TextField key={field} label={profileFieldName(field, lang)} autoComplete="off" maxLength={PROFILE_LIMITS[field]} readOnly={working} value={draft[field]} onChange={(event) => setDraft({ ...draft, [field]: event.target.value })} />
           ))}
           <div className="field">
             <label className="field__label" htmlFor="company-change-note">
-              说明（可选）
+              {tx("说明（可选）", "Note (optional)")}
             </label>
             <textarea className="input textarea" id="company-change-note" rows={2} maxLength={500} readOnly={working} value={note} onChange={(event) => setNote(event.target.value)} />
           </div>
           <div className="form-bar">
-            <Button variant="primary" type="submit" loading={working} loadingText="提交中…">
-              提交申请
+            <Button variant="primary" type="submit" loading={working} loadingText={tx("提交中…", "Submitting…")}>
+              {tx("提交申请", "Submit request")}
             </Button>
           </div>
         </form>
       ) : (
-        <p>现在没有等审核的申请。</p>
+        <p>{tx("现在没有等审核的申请。", "No request is waiting for review.")}</p>
       )}
       {history.length > 0 && (
         <>
-          <h3 className="card__subtitle">以前的申请</h3>
+          <h3 className="card__subtitle">{tx("以前的申请", "Earlier requests")}</h3>
           <ul className="plain-list">
             {history.map((change) => (
               <li key={change.id}>
-                <StatusBadge {...PROFILE_CHANGE_BADGES[change.status]} />{" "}
-                {`${change.fields.map((field) => `${PROFILE_FIELD_NAMES[field]}改成「${change.proposed[field] ?? ""}」`).join("，")}（${formatLocalDateTime(change.submitted_at)} 提交${change.reject_reason === null ? "" : `；平台的意见：${change.reject_reason}`}）`}
+                <StatusBadge {...profileChangeBadge(change.status, lang)} />{" "}
+                {lang === "en" ? `${change.fields.map((field) => `${profileFieldName(field, "en")} → “${change.proposed[field] ?? ""}”`).join(", ")} (submitted ${formatLocalDateTime(change.submitted_at)}${change.reject_reason === null ? "" : `; platform comment: ${change.reject_reason}`})` : `${change.fields.map((field) => `${PROFILE_FIELD_NAMES[field]}改成「${change.proposed[field] ?? ""}」`).join("，")}（${formatLocalDateTime(change.submitted_at)} 提交${change.reject_reason === null ? "" : `；平台的意见：${change.reject_reason}`}）`}
               </li>
             ))}
           </ul>
@@ -187,31 +193,33 @@ function ChangeRequestCard({ company, changes, canManage, onChanged }: { company
 // ───────────── 整页 ─────────────
 
 export function CompanyInfoPage() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { portal, account } = usePortalSession();
-  useDocumentTitle(`企业信息 · NOZOMI ${portal.name}`);
+  useDocumentTitle(tx(`企业信息 · NOZOMI ${portal.name}`, "Company details · NOZOMI Supplier console"));
   const canRead = useTenantCan("company.read");
   const canManage = useTenantCan("company.manage");
   const company = useLoad<CompanyOverview>("tenant-company-info", canRead ? getOwnCompany : null);
   const changes = useLoad<{ items: TenantProfileChange[] }>("tenant-company-profile-changes", canRead ? listOwnProfileChanges : null);
   const shell = (content: ReactNode): ReactNode => (
-    <AppShell pageName="企业信息" trail={[{ label: "设置" }]}>
-      <Page title="企业信息" width="form">
+    <AppShell pageName={tx("企业信息", "Company details")} trail={[{ label: tx("设置", "Settings") }]}>
+      <Page title={tx("企业信息", "Company details")} width="form">
         {content}
       </Page>
     </AppShell>
   );
-  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title="你没有权限查看这里" description="企业信息由管理员维护。需要的话，请联系你们的管理员。" />);
+  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title={tx("你没有权限查看这里", "You don't have access to this page")} description={tx("企业信息由管理员维护。需要的话，请联系你们的管理员。", "Company details are maintained by administrators. Contact your administrator if needed.")} />);
   const data = company.state.data;
   if (data === null) {
     return shell(
       <section className="card">
         {company.state.status === "error" ? (
           <StateBlock
-            title="加载失败"
-            description="请检查网络后重试。"
+            title={tx("加载失败", "Could not load")}
+            description={tx("请检查网络后重试。", "Check your network and try again.")}
             action={
               <Button variant="secondary" onClick={company.reload}>
-                重试
+                {tx("重试", "Try again")}
               </Button>
             }
           />
@@ -230,42 +238,42 @@ export function CompanyInfoPage() {
   };
   return shell(
     <>
-      {!canManage && <Alert kind="info">企业信息由管理员维护，你可以查看。</Alert>}
-      {status === "terminated" && <Alert kind="info">已清退，只能查看。</Alert>}
+      {!canManage && <Alert kind="info">{tx("企业信息由管理员维护，你可以查看。", "Company details are maintained by administrators; you can view them.")}</Alert>}
+      {status === "terminated" && <Alert kind="info">{tx("已清退，只能查看。", "Your account has been terminated; view only.")}</Alert>}
       <section className="card" aria-labelledby="company-info-title">
         <h2 className="card__title" id="company-info-title">
-          现在的企业信息
+          {tx("现在的企业信息", "Current company details")}
         </h2>
         <dl className="details">
           <div>
-            <dt>{PROFILE_FIELD_NAMES.name}</dt>
+            <dt>{profileFieldName("name", lang)}</dt>
             <dd>{data.tenant.name}</dd>
           </div>
-          {PROFILE_DISPLAY_FIELDS.map((field) => (
+          {profileDisplayFields(lang).map((field) => (
             <div key={field.key}>
               <dt>{field.label}</dt>
               <dd>{data.profile?.[field.key] ?? "—"}</dd>
             </div>
           ))}
         </dl>
-        <p className="page-intro">银行信息在「账单」的「收款账户」里维护。</p>
+        <p className="page-intro">{tx("银行信息在「账单」的「收款账户」里维护。", "Bank details are maintained under Statements → Payout accounts.")}</p>
       </section>
       {writable && (
         <section className="card" aria-labelledby="company-edit-title">
           <h2 className="card__title" id="company-edit-title">
-            {applying ? "修改企业信息" : "修改注册地址和联系方式"}
+            {applying ? tx("修改企业信息", "Edit company details") : tx("修改注册地址和联系方式", "Edit registered address and contact details")}
           </h2>
           <p className="page-intro">
             {applying ? (
               <>
-                入驻申请中，每一项都可以直接改；也可以在
+                {tx("入驻申请中，每一项都可以直接改；也可以在", "While your application is in progress you can edit every item here, or in ")}
                 <Link className="link" to={COMPANY_PATH}>
-                  「企业资质」
+                  {tx("「企业资质」", "Company documents")}
                 </Link>
-                里改。所在国家决定要交哪些资质。
+                {tx("里改。所在国家决定要交哪些资质。", ". Your country decides which documents you need to submit.")}
               </>
             ) : (
-              "保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。"
+              tx("保存后直接生效，平台运营会收到通知。所在国家要改的话请联系平台。", "Changes take effect when saved and the platform's operations team is notified. Contact the platform to change your country.")
             )}
           </p>
           <ProfileForm key={data.profile?.version ?? 0} company={data} applying={applying} onSaved={reload} />

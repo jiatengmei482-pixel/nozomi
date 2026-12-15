@@ -16,6 +16,7 @@ import { openApp } from "../testing/order-center-fixtures.tsx";
 import { HomePage } from "./HomePage.tsx";
 import { OrderListPage } from "./orders/OrderPages.tsx";
 import { DriverListPage, VehicleListPage } from "./fleet/FleetPages.tsx";
+import { WebhookSettingsPage } from "./webhooks/WebhookPages.tsx";
 import { LoginPage } from "./LoginPage.tsx";
 import { SetPasswordPage } from "./SetPasswordPage.tsx";
 
@@ -210,4 +211,24 @@ test("选了 English：账单（还没有时）一个汉字都没有（M13-07）
 
 test("选了 English：收款账户（还没有时）一个汉字都没有（M13-07）", async () => {
   await expectEnglishPage("/statements/payout-accounts", "/tenant/v1/payout-accounts", "Payout accounts", { items: [], truncated: false });
+});
+
+test("选了 English：调度对接（Webhook）还没设置时一个汉字都没有（M13-08）", async () => {
+  localStorage.setItem(CONSOLE_LANG_STORAGE_KEY, "en");
+  signIn("tenant");
+  stubApiWith(({ method, url }) => {
+    if (method === "GET" && url.pathname === "/tenant/v1/auth/me") {
+      return json(200, { user: { id: "u1", email: "admin@supplier.example", name: "Taro Admin", role: "admin", status: "active", ...stamps }, tenant: { id: "t1", name: "Acme Cars", status: "active", ...stamps }, permissions: [] });
+    }
+    if (method === "GET" && url.pathname.endsWith("/webhooks/deliveries")) return json(200, { items: [], next_cursor: null });
+    if (method === "GET" && url.pathname.endsWith("/webhooks")) {
+      return json(200, { webhook: null, encryption_configured: true, events: [{ event: "order.confirmed", name: "新订单（客人付款后自动确认）" }, { event: "payout.paid", name: "账单已付款（银行流水号已回填）" }], rules: { timeout_ms: 5000, max_attempts: 8, retry_delays_seconds: [60, 300, 1800, 7200], signature_tolerance_seconds: 300 } });
+    }
+    return apiError(500, "INTERNAL", "服务器出错");
+  });
+  renderAt("/", tenantShell(<WebhookSettingsPage />));
+  await waitFor(() => assert.ok(h1Texts().includes("Dispatch integration (webhook)"), h1Texts().join(" / ")));
+  assert.ok(await screen.findByText("Statement paid (bank reference filled in)"));
+  await waitFor(() => assert.equal(busyHtml(), ""));
+  assert.doesNotMatch(visibleAndSpokenText(), HAN);
 });
