@@ -136,8 +136,9 @@ export function ContentStep({ frame, product }: { frame: ProductFrame; product: 
       const errors: Record<string, string[]> = {};
       const found = issues.map((issue) => {
         const at = place(issue.path);
-        errors[at.target] = [...(errors[at.target] ?? []), issue.message];
-        return { target: at.target, text: `${at.label}：${issue.message}` };
+        const message = lang === "en" && /[一-鿿]/.test(issue.message) ? "This item doesn’t meet the requirements" : issue.message;
+        errors[at.target] = [...(errors[at.target] ?? []), message];
+        return { target: at.target, text: lang === "en" ? `${at.label}: ${message}` : `${at.label}：${message}` };
       });
       setServer(errors);
       return found;

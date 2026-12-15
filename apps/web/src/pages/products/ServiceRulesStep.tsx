@@ -260,7 +260,7 @@ export function ServiceRulesStep({ frame, product }: { frame: ProductFrame; prod
       const found: StepProblem[] = [];
       for (const issue of issues) {
         let target = rulePathTarget(issue.path);
-        let text = issue.message;
+        let text = lang === "en" && /[一-鿿]/.test(issue.message) ? "This item doesn’t meet the requirements" : issue.message;
         if (issue.reason === "ADDON_DISABLED" || issue.reason === "ADDON_NOT_APPLICABLE" || issue.reason === "UNKNOWN_ADDON") {
           const addon = reading.body.addons[Number(/\/addons\/(\d+)/.exec(issue.path)?.[1] ?? -1)];
           text = tx(`「${addon ? (context.addonNames[addon.addon_id] ?? "") : ""}」平台已停用或不再适用，请取消勾选。`, `“${addon ? (context.addonNames[addon.addon_id] ?? "") : ""}” was disabled by the platform or no longer applies; unselect it.`);

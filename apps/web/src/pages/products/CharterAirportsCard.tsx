@@ -5,6 +5,8 @@
  * 校验错误落到那一行那一格（页面先查必填 / 重复 / 长度，其余以后端为准，后端的 path 对回到行）。这一块单独保存，不跟第 ① 步的保存走。
  * 文案只有中文，全部走 charter-airport-copy.ts 的 key 表（M11-01）。
  */
+import { apiErrorEnglish } from "../../lib/failure.ts";
+import { documentConsoleLang } from "../../lib/console-lang.ts";
 import { useEffect, useRef, useState } from "react";
 import type { AreaSummary } from "../../api/areas.ts";
 import { type CharterAirportBinding, type CharterAirports, listAirportOptions, putCharterAirports } from "../../api/charter-airports.ts";
@@ -188,7 +190,9 @@ export function CharterAirportsCard({ frame, product }: { frame: ProductFrame; p
               ? t("tenant.charterAirport.pricesExist")
               : err instanceof ApiError && err.code === "CHARTER_LAYOUT_NOT_MIGRATED"
                 ? t("tenant.charterAirport.layoutNotMigrated")
-                : err instanceof Error
+                : err instanceof ApiError && documentConsoleLang() === "en"
+                  ? apiErrorEnglish(err)
+                  : err instanceof Error
                   ? err.message
                   : String(err);
         setNotice({ kind: "danger", title: t("tenant.charterAirport.notSaved"), text, reload: err instanceof ApiError && err.code === "VERSION_CONFLICT" });
