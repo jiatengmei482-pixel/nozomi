@@ -578,39 +578,39 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `area-surcharge.1b549d3b` | 写死 | 上车加价 | 文字 | [area-surcharge.ts:17](../../apps/web/src/lib/area-surcharge.ts#L17) |
-| `area-surcharge.56f436c4` | 写死 | 途经加价 | 文字 | [area-surcharge.ts:17](../../apps/web/src/lib/area-surcharge.ts#L17) |
-| `area-surcharge.df48fd64` | 写死 | 下车加价 | 文字 | [area-surcharge.ts:17](../../apps/web/src/lib/area-surcharge.ts#L17) |
-| `area-surcharge.9a19a116` | 写死 | 请填{name}，不加钱请填 0 | 文字 | [area-surcharge.ts:103](../../apps/web/src/lib/area-surcharge.ts#L103) |
-| `area-surcharge.b06ce921` | 写死 | {name}不能是负数 | 文字 | [area-surcharge.ts:104](../../apps/web/src/lib/area-surcharge.ts#L104) |
-| `area-surcharge.30389132` | 写死 | {name}请填数字 | 文字 | [area-surcharge.ts:107](../../apps/web/src/lib/area-surcharge.ts#L107) |
-| `area-surcharge.18d9ca38` | 写死 | {currency} 最多 {digits} 位小数 | 文字 | [area-surcharge.ts:112](../../apps/web/src/lib/area-surcharge.ts#L112) |
-| `area-surcharge.2e616a5d` | 写死 | {name}最多 {…} | 文字 | [area-surcharge.ts:112](../../apps/web/src/lib/area-surcharge.ts#L112)、114 行 |
-| `area-surcharge.7ed4b68d` | 写死 | {…}金额不能有小数 | 文字 | [area-surcharge.ts:112](../../apps/web/src/lib/area-surcharge.ts#L112) |
-| `area-surcharge.973dc520` | 写死 | 请填开始日期 | 文字 | [area-surcharge.ts:136](../../apps/web/src/lib/area-surcharge.ts#L136) |
-| `area-surcharge.93f4e5ce` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [area-surcharge.ts:137](../../apps/web/src/lib/area-surcharge.ts#L137)、138 行 |
-| `area-surcharge.01212f99` | 写死 | 结束日期不能早于开始日期 | 文字 | [area-surcharge.ts:139](../../apps/web/src/lib/area-surcharge.ts#L139) |
-| `area-surcharge.ef6cf444` | 写死 | 这一行不符合要求（{…}） | 文字 | [area-surcharge.ts:144](../../apps/web/src/lib/area-surcharge.ts#L144) |
-| `area-surcharge.84defb3e` | 写死 | {end}在{areaName}时加 {…} | 文字 | [area-surcharge.ts:395](../../apps/web/src/lib/area-surcharge.ts#L395) |
-| `area-surcharge.b77d01ca` | 写死 | {end}在{areaName}时不加钱 | 文字 | [area-surcharge.ts:395](../../apps/web/src/lib/area-surcharge.ts#L395) |
-| `area-surcharge.38ae49de` | 写死 | 途经景点在{areaName}的单（没设途经加价）不报价 | 文字 | [area-surcharge.ts:396](../../apps/web/src/lib/area-surcharge.ts#L396) |
-| `area-surcharge.6d223acd` | 写死 | {…}（几个景点都在这里只加一次；上车或下车已经在{areaName}的不再加） | 文字 | [area-surcharge.ts:396](../../apps/web/src/lib/area-surcharge.ts#L396) |
-| `area-surcharge.c02d37ac` | 写死 | 途经景点 | 文字 | [area-surcharge.ts:396](../../apps/web/src/lib/area-surcharge.ts#L396) |
-| `area-surcharge.563c52e2` | 写死 | 下车点 | 文字 | [area-surcharge.ts:397](../../apps/web/src/lib/area-surcharge.ts#L397) |
-| `area-surcharge.7795a8b1` | 写死 | 上车点 | 文字 | [area-surcharge.ts:397](../../apps/web/src/lib/area-surcharge.ts#L397) |
-| `area-surcharge.24c6119c` | 写死 | {validFrom} 至 {validTo} 有效。 | 文字 | [area-surcharge.ts:402](../../apps/web/src/lib/area-surcharge.ts#L402) |
-| `area-surcharge.be73a9e7` | 写死 | {validFrom} 起一直有效。 | 文字 | [area-surcharge.ts:402](../../apps/web/src/lib/area-surcharge.ts#L402) |
-| `area-surcharge.fe7ddedc` | 写死 | 现在是停用的，不会用来报价。 | 文字 | [area-surcharge.ts:402](../../apps/web/src/lib/area-surcharge.ts#L402) |
-| `area-surcharge.0bcaa28b` | 写死 | 将删除 | 文字 | [area-surcharge.ts:408](../../apps/web/src/lib/area-surcharge.ts#L408) |
-| `area-surcharge.ba07b26a` | 写死 | 和别的区域加价日期重叠 | 文字 | [area-surcharge.ts:410](../../apps/web/src/lib/area-surcharge.ts#L410) |
-| `area-surcharge.641182fc` | 写死 | 新的，未保存 | 文字 | [area-surcharge.ts:411](../../apps/web/src/lib/area-surcharge.ts#L411) |
-| `area-surcharge.3f6df6f3` | 写死 | 改过，未保存 | 文字 | [area-surcharge.ts:412](../../apps/web/src/lib/area-surcharge.ts#L412) |
-| `area-surcharge.11957c6e` | 写死 | 没填 | 文字 | [area-surcharge.ts:414](../../apps/web/src/lib/area-surcharge.ts#L414) |
-| `area-surcharge.e541e49a` | 写死 | 已停用 | 文字 | [area-surcharge.ts:415](../../apps/web/src/lib/area-surcharge.ts#L415) |
-| `area-surcharge.69d4900f` | 写死 | 已过期 | 文字 | [area-surcharge.ts:416](../../apps/web/src/lib/area-surcharge.ts#L416) |
-| `area-surcharge.875a54e4` | 写死 | {validFrom} 起生效 | 文字 | [area-surcharge.ts:417](../../apps/web/src/lib/area-surcharge.ts#L417) |
-| `area-surcharge.0365d415` | 写死 | 生效中，{validTo} 到期 | 文字 | [area-surcharge.ts:418](../../apps/web/src/lib/area-surcharge.ts#L418) |
-| `area-surcharge.dec0c3f9` | 写死 | 生效中 | 文字 | [area-surcharge.ts:419](../../apps/web/src/lib/area-surcharge.ts#L419) |
+| `area-surcharge.1b549d3b` | 写死 | 上车加价 | 文字 | [area-surcharge.ts:23](../../apps/web/src/lib/area-surcharge.ts#L23) |
+| `area-surcharge.df48fd64` | 写死 | 下车加价 | 文字 | [area-surcharge.ts:26](../../apps/web/src/lib/area-surcharge.ts#L26) |
+| `area-surcharge.56f436c4` | 写死 | 途经加价 | 文字 | [area-surcharge.ts:29](../../apps/web/src/lib/area-surcharge.ts#L29) |
+| `area-surcharge.9a19a116` | 写死 | 请填{name}，不加钱请填 0 | 文字 | [area-surcharge.ts:117](../../apps/web/src/lib/area-surcharge.ts#L117) |
+| `area-surcharge.b06ce921` | 写死 | {name}不能是负数 | 文字 | [area-surcharge.ts:118](../../apps/web/src/lib/area-surcharge.ts#L118) |
+| `area-surcharge.30389132` | 写死 | {name}请填数字 | 文字 | [area-surcharge.ts:121](../../apps/web/src/lib/area-surcharge.ts#L121) |
+| `area-surcharge.18d9ca38` | 写死 | {currency} 最多 {digits} 位小数 | 文字 | [area-surcharge.ts:126](../../apps/web/src/lib/area-surcharge.ts#L126) |
+| `area-surcharge.2e616a5d` | 写死 | {name}最多 {…} | 文字 | [area-surcharge.ts:126](../../apps/web/src/lib/area-surcharge.ts#L126)、128 行 |
+| `area-surcharge.7ed4b68d` | 写死 | {…}金额不能有小数 | 文字 | [area-surcharge.ts:126](../../apps/web/src/lib/area-surcharge.ts#L126) |
+| `area-surcharge.973dc520` | 写死 | 请填开始日期 | 文字 | [area-surcharge.ts:150](../../apps/web/src/lib/area-surcharge.ts#L150) |
+| `area-surcharge.93f4e5ce` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [area-surcharge.ts:151](../../apps/web/src/lib/area-surcharge.ts#L151)、152 行 |
+| `area-surcharge.01212f99` | 写死 | 结束日期不能早于开始日期 | 文字 | [area-surcharge.ts:153](../../apps/web/src/lib/area-surcharge.ts#L153) |
+| `area-surcharge.ef6cf444` | 写死 | 这一行不符合要求（{…}） | 文字 | [area-surcharge.ts:158](../../apps/web/src/lib/area-surcharge.ts#L158) |
+| `area-surcharge.84defb3e` | 写死 | {end}在{areaName}时加 {…} | 文字 | [area-surcharge.ts:415](../../apps/web/src/lib/area-surcharge.ts#L415) |
+| `area-surcharge.b77d01ca` | 写死 | {end}在{areaName}时不加钱 | 文字 | [area-surcharge.ts:415](../../apps/web/src/lib/area-surcharge.ts#L415) |
+| `area-surcharge.38ae49de` | 写死 | 途经景点在{areaName}的单（没设途经加价）不报价 | 文字 | [area-surcharge.ts:416](../../apps/web/src/lib/area-surcharge.ts#L416) |
+| `area-surcharge.6d223acd` | 写死 | {…}（几个景点都在这里只加一次；上车或下车已经在{areaName}的不再加） | 文字 | [area-surcharge.ts:416](../../apps/web/src/lib/area-surcharge.ts#L416) |
+| `area-surcharge.c02d37ac` | 写死 | 途经景点 | 文字 | [area-surcharge.ts:416](../../apps/web/src/lib/area-surcharge.ts#L416) |
+| `area-surcharge.563c52e2` | 写死 | 下车点 | 文字 | [area-surcharge.ts:417](../../apps/web/src/lib/area-surcharge.ts#L417) |
+| `area-surcharge.7795a8b1` | 写死 | 上车点 | 文字 | [area-surcharge.ts:417](../../apps/web/src/lib/area-surcharge.ts#L417) |
+| `area-surcharge.24c6119c` | 写死 | {validFrom} 至 {validTo} 有效。 | 文字 | [area-surcharge.ts:422](../../apps/web/src/lib/area-surcharge.ts#L422) |
+| `area-surcharge.be73a9e7` | 写死 | {validFrom} 起一直有效。 | 文字 | [area-surcharge.ts:422](../../apps/web/src/lib/area-surcharge.ts#L422) |
+| `area-surcharge.fe7ddedc` | 写死 | 现在是停用的，不会用来报价。 | 文字 | [area-surcharge.ts:422](../../apps/web/src/lib/area-surcharge.ts#L422) |
+| `area-surcharge.0bcaa28b` | 写死 | 将删除 | 文字 | [area-surcharge.ts:428](../../apps/web/src/lib/area-surcharge.ts#L428) |
+| `area-surcharge.ba07b26a` | 写死 | 和别的区域加价日期重叠 | 文字 | [area-surcharge.ts:430](../../apps/web/src/lib/area-surcharge.ts#L430) |
+| `area-surcharge.641182fc` | 写死 | 新的，未保存 | 文字 | [area-surcharge.ts:431](../../apps/web/src/lib/area-surcharge.ts#L431) |
+| `area-surcharge.3f6df6f3` | 写死 | 改过，未保存 | 文字 | [area-surcharge.ts:432](../../apps/web/src/lib/area-surcharge.ts#L432) |
+| `area-surcharge.11957c6e` | 写死 | 没填 | 文字 | [area-surcharge.ts:434](../../apps/web/src/lib/area-surcharge.ts#L434) |
+| `area-surcharge.e541e49a` | 写死 | 已停用 | 文字 | [area-surcharge.ts:435](../../apps/web/src/lib/area-surcharge.ts#L435) |
+| `area-surcharge.69d4900f` | 写死 | 已过期 | 文字 | [area-surcharge.ts:436](../../apps/web/src/lib/area-surcharge.ts#L436) |
+| `area-surcharge.875a54e4` | 写死 | {validFrom} 起生效 | 文字 | [area-surcharge.ts:437](../../apps/web/src/lib/area-surcharge.ts#L437) |
+| `area-surcharge.0365d415` | 写死 | 生效中，{validTo} 到期 | 文字 | [area-surcharge.ts:438](../../apps/web/src/lib/area-surcharge.ts#L438) |
+| `area-surcharge.dec0c3f9` | 写死 | 生效中 | 文字 | [area-surcharge.ts:439](../../apps/web/src/lib/area-surcharge.ts#L439) |
 
 ## 收款账户和银行转账文件在页面上的说法（bank-file-display.ts）
 
@@ -921,112 +921,112 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `charter.scenario.airportStart` | 已走 key | {airport}接机 + {hours} 小时包车 | 文字 | [charter-airport-copy.ts:10](../../apps/web/src/lib/charter-airport-copy.ts#L10) |
-| `charter.scenario.airportEnd` | 已走 key | {hours} 小时包车 + {airport}送机 | 文字 | [charter-airport-copy.ts:11](../../apps/web/src/lib/charter-airport-copy.ts#L11) |
-| `book.charter.quickAirportStart` | 已走 key | 机场接机开始 | 文字 | [charter-airport-copy.ts:12](../../apps/web/src/lib/charter-airport-copy.ts#L12) |
-| `book.charter.quickAirportEnd` | 已走 key | 机场送机结束 | 文字 | [charter-airport-copy.ts:13](../../apps/web/src/lib/charter-airport-copy.ts#L13) |
-| `book.charter.searchAirportHint` | 已走 key | 在上面的「{label}」里输入机场名称或地址（任何语言都可以，如 成田机场、Narita Airport、羽田第 3 ターミナル），选中后自动识别机场和航站楼 | 说明 | [charter-airport-copy.ts:14](../../apps/web/src/lib/charter-airport-copy.ts#L14) |
-| `book.charter.matchingAirport` | 已走 key | 正在识别机场… | 文字 | [charter-airport-copy.ts:15](../../apps/web/src/lib/charter-airport-copy.ts#L15) |
-| `book.charter.recognized` | 已走 key | 已识别：{place} | 文字 | [charter-airport-copy.ts:16](../../apps/web/src/lib/charter-airport-copy.ts#L16) |
-| `book.charter.noAirport` | 已走 key | 没有认出这是哪个机场。可以照常询价（价格按这个地点算），也可以换一个地点 | 文字 | [charter-airport-copy.ts:17](../../apps/web/src/lib/charter-airport-copy.ts#L17) |
-| `book.charter.matchFailed` | 已走 key | 机场识别暂时用不了，可以照常询价（价格按这个地点算） | 提示 | [charter-airport-copy.ts:18](../../apps/web/src/lib/charter-airport-copy.ts#L18) |
-| `book.charter.anyTerminal` | 已走 key | 不指定航站楼 | 文字 | [charter-airport-copy.ts:19](../../apps/web/src/lib/charter-airport-copy.ts#L19) |
-| `book.charter.terminalOptional` | 已走 key | 航站楼，选填 | 文字 | [charter-airport-copy.ts:20](../../apps/web/src/lib/charter-airport-copy.ts#L20) |
-| `book.charter.terminalFreeHint` | 已走 key | 这个机场没有登记航站楼，知道的话写上（如 第 1 航站楼），不知道可以空着 | 说明 | [charter-airport-copy.ts:21](../../apps/web/src/lib/charter-airport-copy.ts#L21) |
-| `book.charter.terminalFromName` | 已走 key | 已按选中地点的名称填上航站楼，不对可以改 | 名称 | [charter-airport-copy.ts:22](../../apps/web/src/lib/charter-airport-copy.ts#L22) |
-| `book.charter.quickExit` | 已走 key | 改填其他地点 | 文字 | [charter-airport-copy.ts:23](../../apps/web/src/lib/charter-airport-copy.ts#L23) |
-| `book.notes.flightHint` | 已走 key | 如需司机知道航班号，请填在这里 | 说明 | [charter-airport-copy.ts:24](../../apps/web/src/lib/charter-airport-copy.ts#L24) |
-| `book.charter.airportTimingHint` | 已走 key | 包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服 | 说明 | [charter-airport-copy.ts:25](../../apps/web/src/lib/charter-airport-copy.ts#L25) |
-| `order.charterScenario.airportStart` | 已走 key | {airport}接机 | 文字 | [charter-airport-copy.ts:26](../../apps/web/src/lib/charter-airport-copy.ts#L26) |
-| `order.charterScenario.airportEnd` | 已走 key | {airport}送机 | 文字 | [charter-airport-copy.ts:27](../../apps/web/src/lib/charter-airport-copy.ts#L27) |
-| `order.charterScenario.own` | 已走 key | 单独定价，已含{end}加价 | 文字 | [charter-airport-copy.ts:28](../../apps/web/src/lib/charter-airport-copy.ts#L28) |
-| `order.charterScenario.inherit` | 已走 key | 继承普通套餐价 | 文字 | [charter-airport-copy.ts:29](../../apps/web/src/lib/charter-airport-copy.ts#L29) |
-| `order.charterScenario.line` | 已走 key | 机场套餐：{what}（{how}） | 文字 | [charter-airport-copy.ts:30](../../apps/web/src/lib/charter-airport-copy.ts#L30) |
-| `order.charterScenario.endPickup` | 已走 key | 上车 | 文字 | [charter-airport-copy.ts:31](../../apps/web/src/lib/charter-airport-copy.ts#L31) |
-| `order.charterScenario.endDropoff` | 已走 key | 下车 | 文字 | [charter-airport-copy.ts:32](../../apps/web/src/lib/charter-airport-copy.ts#L32) |
-| `order.charterScenario.included` | 已走 key | 含在机场套餐里，不另加 | 文字 | [charter-airport-copy.ts:33](../../apps/web/src/lib/charter-airport-copy.ts#L33) |
-| `tenant.charterAirport.title` | 已走 key | 机场套餐 | 标题 | [charter-airport-copy.ts:35](../../apps/web/src/lib/charter-airport-copy.ts#L35) |
-| `tenant.charterAirport.lead` | 已走 key | 上车点在这里绑定的机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；价格页第四张表「机场套餐价」可以按机场单独定价。机场区域只用来判断上下车点在不在机场，要整块落在本商品的服务区域或上下车加价区域里。 | 说明 | [charter-airport-copy.ts:36](../../apps/web/src/lib/charter-airport-copy.ts#L36) |
-| `tenant.charterAirport.leadPlatform` | 已走 key | 上车点在这些机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；机场套餐价见价格页第四张表。 | 说明 | [charter-airport-copy.ts:37](../../apps/web/src/lib/charter-airport-copy.ts#L37) |
-| `tenant.charterAirport.notMigrated` | 已走 key | 迁移三层区域后可用 | 文字 | [charter-airport-copy.ts:38](../../apps/web/src/lib/charter-airport-copy.ts#L38) |
-| `tenant.charterAirport.group.airportStart` | 已走 key | 机场开始（机场接机开始） | 文字 | [charter-airport-copy.ts:39](../../apps/web/src/lib/charter-airport-copy.ts#L39) |
-| `tenant.charterAirport.group.airportEnd` | 已走 key | 机场结束（机场送机结束） | 文字 | [charter-airport-copy.ts:40](../../apps/web/src/lib/charter-airport-copy.ts#L40) |
-| `tenant.charterAirport.scenario` | 已走 key | 场景 | 文字 | [charter-airport-copy.ts:41](../../apps/web/src/lib/charter-airport-copy.ts#L41) |
-| `tenant.charterAirport.status` | 已走 key | 状态 | 文字 | [charter-airport-copy.ts:42](../../apps/web/src/lib/charter-airport-copy.ts#L42) |
-| `tenant.charterAirport.scenario.airportStart` | 已走 key | 机场开始 | 文字 | [charter-airport-copy.ts:43](../../apps/web/src/lib/charter-airport-copy.ts#L43) |
-| `tenant.charterAirport.scenario.airportEnd` | 已走 key | 机场结束 | 文字 | [charter-airport-copy.ts:44](../../apps/web/src/lib/charter-airport-copy.ts#L44) |
-| `tenant.charterAirport.airport` | 已走 key | 机场 | 文字 | [charter-airport-copy.ts:45](../../apps/web/src/lib/charter-airport-copy.ts#L45) |
-| `tenant.charterAirport.area` | 已走 key | 机场区域 | 文字 | [charter-airport-copy.ts:46](../../apps/web/src/lib/charter-airport-copy.ts#L46) |
-| `tenant.charterAirport.shortName` | 已走 key | 中文简称（选填） | 名称 | [charter-airport-copy.ts:47](../../apps/web/src/lib/charter-airport-copy.ts#L47) |
-| `tenant.charterAirport.shortNameHint` | 已走 key | 前台名称里的机场名，如「成田机场」；不填用主数据的中文名，最多 {max} 字 | 说明 | [charter-airport-copy.ts:48](../../apps/web/src/lib/charter-airport-copy.ts#L48) |
-| `tenant.charterAirport.pickAirport` | 已走 key | 选择机场 | 文字 | [charter-airport-copy.ts:49](../../apps/web/src/lib/charter-airport-copy.ts#L49) |
-| `tenant.charterAirport.pickArea` | 已走 key | 选择机场区域 | 文字 | [charter-airport-copy.ts:50](../../apps/web/src/lib/charter-airport-copy.ts#L50) |
-| `tenant.charterAirport.disabledOption` | 已走 key | {name}（已停用） | 文字 | [charter-airport-copy.ts:51](../../apps/web/src/lib/charter-airport-copy.ts#L51) |
-| `tenant.charterAirport.add` | 已走 key | 添加机场 | 文字 | [charter-airport-copy.ts:52](../../apps/web/src/lib/charter-airport-copy.ts#L52) |
-| `tenant.charterAirport.remove` | 已走 key | 删除 | 文字 | [charter-airport-copy.ts:53](../../apps/web/src/lib/charter-airport-copy.ts#L53) |
-| `tenant.charterAirport.removeLabel` | 已走 key | 删除{group}第 {index} 个机场 | 名称 | [charter-airport-copy.ts:54](../../apps/web/src/lib/charter-airport-copy.ts#L54) |
-| `tenant.charterAirport.rowLabel` | 已走 key | {group}第 {index} 个机场的{field} | 名称 | [charter-airport-copy.ts:55](../../apps/web/src/lib/charter-airport-copy.ts#L55) |
-| `tenant.charterAirport.save` | 已走 key | 保存机场套餐 | 文字 | [charter-airport-copy.ts:56](../../apps/web/src/lib/charter-airport-copy.ts#L56) |
-| `tenant.charterAirport.saved` | 已走 key | 机场套餐已保存 | 文字 | [charter-airport-copy.ts:57](../../apps/web/src/lib/charter-airport-copy.ts#L57) |
-| `tenant.charterAirport.unsaved` | 已走 key | 机场套餐有未保存的修改 | 文字 | [charter-airport-copy.ts:58](../../apps/web/src/lib/charter-airport-copy.ts#L58) |
-| `tenant.charterAirport.empty` | 已走 key | 还没有绑定机场 | 空状态 | [charter-airport-copy.ts:59](../../apps/web/src/lib/charter-airport-copy.ts#L59) |
-| `tenant.charterAirport.ineffective` | 已走 key | 机场区域或机场已停用，报价时这条不生效 | 文字 | [charter-airport-copy.ts:60](../../apps/web/src/lib/charter-airport-copy.ts#L60) |
-| `tenant.charterAirport.loadFailed` | 已走 key | 机场套餐没有加载出来 | 提示 | [charter-airport-copy.ts:61](../../apps/web/src/lib/charter-airport-copy.ts#L61) |
-| `tenant.charterAirport.retry` | 已走 key | 重试 | 文字 | [charter-airport-copy.ts:62](../../apps/web/src/lib/charter-airport-copy.ts#L62) |
-| `tenant.charterAirport.reload` | 已走 key | 重新读取 | 文字 | [charter-airport-copy.ts:63](../../apps/web/src/lib/charter-airport-copy.ts#L63) |
-| `tenant.charterAirport.required.airport` | 已走 key | 请选择机场 | 文字 | [charter-airport-copy.ts:64](../../apps/web/src/lib/charter-airport-copy.ts#L64) |
-| `tenant.charterAirport.required.area` | 已走 key | 请选择机场区域 | 文字 | [charter-airport-copy.ts:65](../../apps/web/src/lib/charter-airport-copy.ts#L65) |
-| `tenant.charterAirport.shortNameTooLong` | 已走 key | 中文简称最多 {max} 字 | 文字 | [charter-airport-copy.ts:66](../../apps/web/src/lib/charter-airport-copy.ts#L66) |
-| `tenant.charterAirport.tooMany` | 已走 key | 一个场景最多绑 {max} 个机场 | 文字 | [charter-airport-copy.ts:67](../../apps/web/src/lib/charter-airport-copy.ts#L67) |
-| `tenant.charterAirport.duplicateAirport` | 已走 key | 同一场景里这个机场绑了两次 | 文字 | [charter-airport-copy.ts:68](../../apps/web/src/lib/charter-airport-copy.ts#L68) |
-| `tenant.charterAirport.duplicateArea` | 已走 key | 同一场景里一个机场区域只能绑一个机场 | 文字 | [charter-airport-copy.ts:69](../../apps/web/src/lib/charter-airport-copy.ts#L69) |
-| `tenant.charterAirport.notSaved` | 已走 key | 没有保存。 | 文字 | [charter-airport-copy.ts:70](../../apps/web/src/lib/charter-airport-copy.ts#L70) |
-| `tenant.charterAirport.fixBelow` | 已走 key | 有 {count} 处要改，见下面标红的地方。 | 文字 | [charter-airport-copy.ts:71](../../apps/web/src/lib/charter-airport-copy.ts#L71) |
-| `tenant.charterAirport.versionConflict` | 已走 key | 别人刚改过这个商品，请点「重新读取」后再保存。 | 文字 | [charter-airport-copy.ts:72](../../apps/web/src/lib/charter-airport-copy.ts#L72) |
-| `tenant.charterAirport.pricesExist` | 已走 key | 解绑的机场还有机场套餐价，请先在价格页删掉这些机场的机场套餐价，再解绑。 | 文字 | [charter-airport-copy.ts:73](../../apps/web/src/lib/charter-airport-copy.ts#L73) |
-| `tenant.charterAirport.layoutNotMigrated` | 已走 key | 这个商品还没有迁移到三层区域，不能设机场套餐。 | 文字 | [charter-airport-copy.ts:74](../../apps/web/src/lib/charter-airport-copy.ts#L74) |
-| `tenant.charterAirport.platformEmpty` | 已走 key | 没有绑定机场 | 空状态 | [charter-airport-copy.ts:75](../../apps/web/src/lib/charter-airport-copy.ts#L75) |
-| `tenant.charterAirport.prices.title` | 已走 key | 机场套餐价 | 标题 | [charter-airport-copy.ts:77](../../apps/web/src/lib/charter-airport-copy.ts#L77) |
-| `tenant.charterAirport.prices.lead` | 已走 key | 按场景 × 机场 × 车型组填，列是套餐时长。填了的格是单独价：替换普通套餐价，免掉这一端的上 / 下车加价；空格 = 继承（普通套餐价 + 这一端的加价），灰字是继承后的价。单独价高于继承价的格标黄。含公里、超公里、超时单价不填 = 同普通套餐。 | 说明 | [charter-airport-copy.ts:78](../../apps/web/src/lib/charter-airport-copy.ts#L78) |
-| `tenant.charterAirport.prices.import` | 已走 key | 也可以用价格表导入：「机场场景」一列填「机场开始 / 机场结束」的行就是机场套餐价。 | 文字 | [charter-airport-copy.ts:79](../../apps/web/src/lib/charter-airport-copy.ts#L79) |
-| `tenant.charterAirport.prices.noBindings` | 已走 key | 还没有绑定机场。先在「① 基础信息」的「机场套餐」里绑定机场，再回来填机场套餐价。 | 文字 | [charter-airport-copy.ts:80](../../apps/web/src/lib/charter-airport-copy.ts#L80) |
-| `tenant.charterAirport.prices.noPackages` | 已走 key | 还没有套餐时长：先在上面「套餐价」里加套餐。 | 文字 | [charter-airport-copy.ts:81](../../apps/web/src/lib/charter-airport-copy.ts#L81) |
-| `tenant.charterAirport.prices.loadFailed` | 已走 key | 机场套餐价要用的机场绑定没有加载出来 | 提示 | [charter-airport-copy.ts:82](../../apps/web/src/lib/charter-airport-copy.ts#L82) |
-| `tenant.charterAirport.prices.groupHeader` | 已走 key | 车型组 | 文字 | [charter-airport-copy.ts:83](../../apps/web/src/lib/charter-airport-copy.ts#L83) |
-| `tenant.charterAirport.prices.hoursHeader` | 已走 key | {hours} 小时（{currency}） | 文字 | [charter-airport-copy.ts:84](../../apps/web/src/lib/charter-airport-copy.ts#L84) |
-| `tenant.charterAirport.prices.rowLabel` | 已走 key | {title} · {scenario} · {airport} · {group} · {hours} 小时 | 名称 | [charter-airport-copy.ts:85](../../apps/web/src/lib/charter-airport-copy.ts#L85) |
-| `tenant.charterAirport.prices.groupRow` | 已走 key | {scenario} · {airport}（机场区域：{area}） | 文字 | [charter-airport-copy.ts:86](../../apps/web/src/lib/charter-airport-copy.ts#L86) |
-| `tenant.charterAirport.prices.cellLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的单独价 | 名称 | [charter-airport-copy.ts:87](../../apps/web/src/lib/charter-airport-copy.ts#L87) |
-| `tenant.charterAirport.prices.unitLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的{field} | 名称 | [charter-airport-copy.ts:88](../../apps/web/src/lib/charter-airport-copy.ts#L88) |
-| `tenant.charterAirport.prices.inherit` | 已走 key | 继承：{parts} | 文字 | [charter-airport-copy.ts:89](../../apps/web/src/lib/charter-airport-copy.ts#L89) |
-| `tenant.charterAirport.prices.inheritTotal` | 已走 key | 继承 {amount} | 文字 | [charter-airport-copy.ts:90](../../apps/web/src/lib/charter-airport-copy.ts#L90) |
-| `tenant.charterAirport.prices.part.normal` | 已走 key | 普通 {amount} | 文字 | [charter-airport-copy.ts:91](../../apps/web/src/lib/charter-airport-copy.ts#L91) |
-| `tenant.charterAirport.prices.part.pickup` | 已走 key | 上车加价 {amount} | 文字 | [charter-airport-copy.ts:92](../../apps/web/src/lib/charter-airport-copy.ts#L92) |
-| `tenant.charterAirport.prices.part.dropoff` | 已走 key | 下车加价 {amount} | 文字 | [charter-airport-copy.ts:93](../../apps/web/src/lib/charter-airport-copy.ts#L93) |
-| `tenant.charterAirport.prices.inheritUnknown` | 已走 key | 继承：{reason} | 文字 | [charter-airport-copy.ts:94](../../apps/web/src/lib/charter-airport-copy.ts#L94) |
-| `tenant.charterAirport.prices.reason.noNormal` | 已走 key | 这个时长没有普通套餐价，空着报不出 | 文字 | [charter-airport-copy.ts:95](../../apps/web/src/lib/charter-airport-copy.ts#L95) |
-| `tenant.charterAirport.prices.reason.noLocation` | 已走 key | 机场位置或区域图形没有取到，算不出继承价 | 文字 | [charter-airport-copy.ts:96](../../apps/web/src/lib/charter-airport-copy.ts#L96) |
-| `tenant.charterAirport.prices.reason.noSurcharge` | 已走 key | 这一端没有能用的上 / 下车加价，空着报不出 | 文字 | [charter-airport-copy.ts:97](../../apps/web/src/lib/charter-airport-copy.ts#L97) |
-| `tenant.charterAirport.prices.higher` | 已走 key | 高于继承价 {amount} | 文字 | [charter-airport-copy.ts:98](../../apps/web/src/lib/charter-airport-copy.ts#L98) |
-| `tenant.charterAirport.prices.units` | 已走 key | 单价 | 文字 | [charter-airport-copy.ts:99](../../apps/web/src/lib/charter-airport-copy.ts#L99) |
-| `tenant.charterAirport.prices.unitsOpen` | 已走 key | 展开单价：{label} | 文字 | [charter-airport-copy.ts:100](../../apps/web/src/lib/charter-airport-copy.ts#L100) |
-| `tenant.charterAirport.prices.unitsHint` | 已走 key | 不填 = 同普通套餐 | 说明 | [charter-airport-copy.ts:101](../../apps/web/src/lib/charter-airport-copy.ts#L101) |
-| `tenant.charterAirport.prices.field.price` | 已走 key | 单独价 | 文字 | [charter-airport-copy.ts:102](../../apps/web/src/lib/charter-airport-copy.ts#L102) |
-| `tenant.charterAirport.prices.field.km` | 已走 key | 含公里 | 文字 | [charter-airport-copy.ts:103](../../apps/web/src/lib/charter-airport-copy.ts#L103) |
-| `tenant.charterAirport.prices.field.overKm` | 已走 key | 超公里每公里 | 文字 | [charter-airport-copy.ts:104](../../apps/web/src/lib/charter-airport-copy.ts#L104) |
-| `tenant.charterAirport.prices.field.overtime` | 已走 key | 超时每小时 | 文字 | [charter-airport-copy.ts:105](../../apps/web/src/lib/charter-airport-copy.ts#L105) |
-| `tenant.charterAirport.prices.priceRequired` | 已走 key | 填了单价就要填单独价（单价只在单独定价时有用） | 提示 | [charter-airport-copy.ts:106](../../apps/web/src/lib/charter-airport-copy.ts#L106) |
-| `tenant.charterAirport.prices.kmInvalid` | 已走 key | 含公里请填 1–{max} 的整数 | 提示 | [charter-airport-copy.ts:107](../../apps/web/src/lib/charter-airport-copy.ts#L107) |
-| `tenant.charterAirport.prices.otherSegments` | 已走 key | 另有 {count} 段其他日期的价格，用价格表导入导出修改 | 文字 | [charter-airport-copy.ts:108](../../apps/web/src/lib/charter-airport-copy.ts#L108) |
-| `tenant.charterAirport.prices.unsaved` | 已走 key | 改过，未保存 | 文字 | [charter-airport-copy.ts:109](../../apps/web/src/lib/charter-airport-copy.ts#L109) |
-| `tenant.charterAirport.prices.deleted` | 已走 key | 将删除，改回继承 | 文字 | [charter-airport-copy.ts:110](../../apps/web/src/lib/charter-airport-copy.ts#L110) |
-| `tenant.charterAirport.prices.enabled` | 已走 key | 启用 | 文字 | [charter-airport-copy.ts:111](../../apps/web/src/lib/charter-airport-copy.ts#L111) |
-| `tenant.charterAirport.prices.disabled` | 已走 key | 已停用 | 文字 | [charter-airport-copy.ts:112](../../apps/web/src/lib/charter-airport-copy.ts#L112) |
-| `tenant.charterAirport.prices.upcoming` | 已走 key | {date} 起生效 | 文字 | [charter-airport-copy.ts:113](../../apps/web/src/lib/charter-airport-copy.ts#L113) |
-| `tenant.charterAirport.prices.expired` | 已走 key | 已过期 | 文字 | [charter-airport-copy.ts:114](../../apps/web/src/lib/charter-airport-copy.ts#L114) |
-| `tenant.charterAirport.prices.expiring` | 已走 key | {date} 到期 | 文字 | [charter-airport-copy.ts:115](../../apps/web/src/lib/charter-airport-copy.ts#L115) |
-| `tenant.charterAirport.prices.overlap` | 已走 key | 和这一格别的日期的价格重叠 | 文字 | [charter-airport-copy.ts:116](../../apps/web/src/lib/charter-airport-copy.ts#L116) |
-| `tenant.charterAirport.prices.ineffective` | 已走 key | 绑定已停用，报价时不生效 | 文字 | [charter-airport-copy.ts:117](../../apps/web/src/lib/charter-airport-copy.ts#L117) |
+| `charter.scenario.airportStart` | 已走 key | {airport}接机 + {hours} 小时包车 | 文字 | [charter-airport-copy.ts:11](../../apps/web/src/lib/charter-airport-copy.ts#L11) |
+| `charter.scenario.airportEnd` | 已走 key | {hours} 小时包车 + {airport}送机 | 文字 | [charter-airport-copy.ts:12](../../apps/web/src/lib/charter-airport-copy.ts#L12) |
+| `book.charter.quickAirportStart` | 已走 key | 机场接机开始 | 文字 | [charter-airport-copy.ts:13](../../apps/web/src/lib/charter-airport-copy.ts#L13) |
+| `book.charter.quickAirportEnd` | 已走 key | 机场送机结束 | 文字 | [charter-airport-copy.ts:14](../../apps/web/src/lib/charter-airport-copy.ts#L14) |
+| `book.charter.searchAirportHint` | 已走 key | 在上面的「{label}」里输入机场名称或地址（任何语言都可以，如 成田机场、Narita Airport、羽田第 3 ターミナル），选中后自动识别机场和航站楼 | 说明 | [charter-airport-copy.ts:15](../../apps/web/src/lib/charter-airport-copy.ts#L15) |
+| `book.charter.matchingAirport` | 已走 key | 正在识别机场… | 文字 | [charter-airport-copy.ts:16](../../apps/web/src/lib/charter-airport-copy.ts#L16) |
+| `book.charter.recognized` | 已走 key | 已识别：{place} | 文字 | [charter-airport-copy.ts:17](../../apps/web/src/lib/charter-airport-copy.ts#L17) |
+| `book.charter.noAirport` | 已走 key | 没有认出这是哪个机场。可以照常询价（价格按这个地点算），也可以换一个地点 | 文字 | [charter-airport-copy.ts:18](../../apps/web/src/lib/charter-airport-copy.ts#L18) |
+| `book.charter.matchFailed` | 已走 key | 机场识别暂时用不了，可以照常询价（价格按这个地点算） | 提示 | [charter-airport-copy.ts:19](../../apps/web/src/lib/charter-airport-copy.ts#L19) |
+| `book.charter.anyTerminal` | 已走 key | 不指定航站楼 | 文字 | [charter-airport-copy.ts:20](../../apps/web/src/lib/charter-airport-copy.ts#L20) |
+| `book.charter.terminalOptional` | 已走 key | 航站楼，选填 | 文字 | [charter-airport-copy.ts:21](../../apps/web/src/lib/charter-airport-copy.ts#L21) |
+| `book.charter.terminalFreeHint` | 已走 key | 这个机场没有登记航站楼，知道的话写上（如 第 1 航站楼），不知道可以空着 | 说明 | [charter-airport-copy.ts:22](../../apps/web/src/lib/charter-airport-copy.ts#L22) |
+| `book.charter.terminalFromName` | 已走 key | 已按选中地点的名称填上航站楼，不对可以改 | 名称 | [charter-airport-copy.ts:23](../../apps/web/src/lib/charter-airport-copy.ts#L23) |
+| `book.charter.quickExit` | 已走 key | 改填其他地点 | 文字 | [charter-airport-copy.ts:24](../../apps/web/src/lib/charter-airport-copy.ts#L24) |
+| `book.notes.flightHint` | 已走 key | 如需司机知道航班号，请填在这里 | 说明 | [charter-airport-copy.ts:25](../../apps/web/src/lib/charter-airport-copy.ts#L25) |
+| `book.charter.airportTimingHint` | 已走 key | 包车从预约的上车时间开始计时，没有免费等待。建议把上车时间定在航班落地后 60–90 分钟（国内航班约 60 分钟，国际航班约 90 分钟，留出入境和取行李的时间）；航班可能延误时请再多留一些，或下单前联系客服 | 说明 | [charter-airport-copy.ts:26](../../apps/web/src/lib/charter-airport-copy.ts#L26) |
+| `order.charterScenario.airportStart` | 已走 key | {airport}接机 | 文字 | [charter-airport-copy.ts:27](../../apps/web/src/lib/charter-airport-copy.ts#L27) |
+| `order.charterScenario.airportEnd` | 已走 key | {airport}送机 | 文字 | [charter-airport-copy.ts:28](../../apps/web/src/lib/charter-airport-copy.ts#L28) |
+| `order.charterScenario.own` | 已走 key | 单独定价，已含{end}加价 | 文字 | [charter-airport-copy.ts:29](../../apps/web/src/lib/charter-airport-copy.ts#L29) |
+| `order.charterScenario.inherit` | 已走 key | 继承普通套餐价 | 文字 | [charter-airport-copy.ts:30](../../apps/web/src/lib/charter-airport-copy.ts#L30) |
+| `order.charterScenario.line` | 已走 key | 机场套餐：{what}（{how}） | 文字 | [charter-airport-copy.ts:31](../../apps/web/src/lib/charter-airport-copy.ts#L31) |
+| `order.charterScenario.endPickup` | 已走 key | 上车 | 文字 | [charter-airport-copy.ts:32](../../apps/web/src/lib/charter-airport-copy.ts#L32) |
+| `order.charterScenario.endDropoff` | 已走 key | 下车 | 文字 | [charter-airport-copy.ts:33](../../apps/web/src/lib/charter-airport-copy.ts#L33) |
+| `order.charterScenario.included` | 已走 key | 含在机场套餐里，不另加 | 文字 | [charter-airport-copy.ts:34](../../apps/web/src/lib/charter-airport-copy.ts#L34) |
+| `tenant.charterAirport.title` | 已走 key | 机场套餐 | 标题 | [charter-airport-copy.ts:36](../../apps/web/src/lib/charter-airport-copy.ts#L36) |
+| `tenant.charterAirport.lead` | 已走 key | 上车点在这里绑定的机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；价格页第四张表「机场套餐价」可以按机场单独定价。机场区域只用来判断上下车点在不在机场，要整块落在本商品的服务区域或上下车加价区域里。 | 说明 | [charter-airport-copy.ts:37](../../apps/web/src/lib/charter-airport-copy.ts#L37) |
+| `tenant.charterAirport.leadPlatform` | 已走 key | 上车点在这些机场区域里 = 机场接机开始，下车点在里面 = 机场送机结束；机场套餐价见价格页第四张表。 | 说明 | [charter-airport-copy.ts:38](../../apps/web/src/lib/charter-airport-copy.ts#L38) |
+| `tenant.charterAirport.notMigrated` | 已走 key | 迁移三层区域后可用 | 文字 | [charter-airport-copy.ts:39](../../apps/web/src/lib/charter-airport-copy.ts#L39) |
+| `tenant.charterAirport.group.airportStart` | 已走 key | 机场开始（机场接机开始） | 文字 | [charter-airport-copy.ts:40](../../apps/web/src/lib/charter-airport-copy.ts#L40) |
+| `tenant.charterAirport.group.airportEnd` | 已走 key | 机场结束（机场送机结束） | 文字 | [charter-airport-copy.ts:41](../../apps/web/src/lib/charter-airport-copy.ts#L41) |
+| `tenant.charterAirport.scenario` | 已走 key | 场景 | 文字 | [charter-airport-copy.ts:42](../../apps/web/src/lib/charter-airport-copy.ts#L42) |
+| `tenant.charterAirport.status` | 已走 key | 状态 | 文字 | [charter-airport-copy.ts:43](../../apps/web/src/lib/charter-airport-copy.ts#L43) |
+| `tenant.charterAirport.scenario.airportStart` | 已走 key | 机场开始 | 文字 | [charter-airport-copy.ts:44](../../apps/web/src/lib/charter-airport-copy.ts#L44) |
+| `tenant.charterAirport.scenario.airportEnd` | 已走 key | 机场结束 | 文字 | [charter-airport-copy.ts:45](../../apps/web/src/lib/charter-airport-copy.ts#L45) |
+| `tenant.charterAirport.airport` | 已走 key | 机场 | 文字 | [charter-airport-copy.ts:46](../../apps/web/src/lib/charter-airport-copy.ts#L46) |
+| `tenant.charterAirport.area` | 已走 key | 机场区域 | 文字 | [charter-airport-copy.ts:47](../../apps/web/src/lib/charter-airport-copy.ts#L47) |
+| `tenant.charterAirport.shortName` | 已走 key | 中文简称（选填） | 名称 | [charter-airport-copy.ts:48](../../apps/web/src/lib/charter-airport-copy.ts#L48) |
+| `tenant.charterAirport.shortNameHint` | 已走 key | 前台名称里的机场名，如「成田机场」；不填用主数据的中文名，最多 {max} 字 | 说明 | [charter-airport-copy.ts:49](../../apps/web/src/lib/charter-airport-copy.ts#L49) |
+| `tenant.charterAirport.pickAirport` | 已走 key | 选择机场 | 文字 | [charter-airport-copy.ts:50](../../apps/web/src/lib/charter-airport-copy.ts#L50) |
+| `tenant.charterAirport.pickArea` | 已走 key | 选择机场区域 | 文字 | [charter-airport-copy.ts:51](../../apps/web/src/lib/charter-airport-copy.ts#L51) |
+| `tenant.charterAirport.disabledOption` | 已走 key | {name}（已停用） | 文字 | [charter-airport-copy.ts:52](../../apps/web/src/lib/charter-airport-copy.ts#L52) |
+| `tenant.charterAirport.add` | 已走 key | 添加机场 | 文字 | [charter-airport-copy.ts:53](../../apps/web/src/lib/charter-airport-copy.ts#L53) |
+| `tenant.charterAirport.remove` | 已走 key | 删除 | 文字 | [charter-airport-copy.ts:54](../../apps/web/src/lib/charter-airport-copy.ts#L54) |
+| `tenant.charterAirport.removeLabel` | 已走 key | 删除{group}第 {index} 个机场 | 名称 | [charter-airport-copy.ts:55](../../apps/web/src/lib/charter-airport-copy.ts#L55) |
+| `tenant.charterAirport.rowLabel` | 已走 key | {group}第 {index} 个机场的{field} | 名称 | [charter-airport-copy.ts:56](../../apps/web/src/lib/charter-airport-copy.ts#L56) |
+| `tenant.charterAirport.save` | 已走 key | 保存机场套餐 | 文字 | [charter-airport-copy.ts:57](../../apps/web/src/lib/charter-airport-copy.ts#L57) |
+| `tenant.charterAirport.saved` | 已走 key | 机场套餐已保存 | 文字 | [charter-airport-copy.ts:58](../../apps/web/src/lib/charter-airport-copy.ts#L58) |
+| `tenant.charterAirport.unsaved` | 已走 key | 机场套餐有未保存的修改 | 文字 | [charter-airport-copy.ts:59](../../apps/web/src/lib/charter-airport-copy.ts#L59) |
+| `tenant.charterAirport.empty` | 已走 key | 还没有绑定机场 | 空状态 | [charter-airport-copy.ts:60](../../apps/web/src/lib/charter-airport-copy.ts#L60) |
+| `tenant.charterAirport.ineffective` | 已走 key | 机场区域或机场已停用，报价时这条不生效 | 文字 | [charter-airport-copy.ts:61](../../apps/web/src/lib/charter-airport-copy.ts#L61) |
+| `tenant.charterAirport.loadFailed` | 已走 key | 机场套餐没有加载出来 | 提示 | [charter-airport-copy.ts:62](../../apps/web/src/lib/charter-airport-copy.ts#L62) |
+| `tenant.charterAirport.retry` | 已走 key | 重试 | 文字 | [charter-airport-copy.ts:63](../../apps/web/src/lib/charter-airport-copy.ts#L63) |
+| `tenant.charterAirport.reload` | 已走 key | 重新读取 | 文字 | [charter-airport-copy.ts:64](../../apps/web/src/lib/charter-airport-copy.ts#L64) |
+| `tenant.charterAirport.required.airport` | 已走 key | 请选择机场 | 文字 | [charter-airport-copy.ts:65](../../apps/web/src/lib/charter-airport-copy.ts#L65) |
+| `tenant.charterAirport.required.area` | 已走 key | 请选择机场区域 | 文字 | [charter-airport-copy.ts:66](../../apps/web/src/lib/charter-airport-copy.ts#L66) |
+| `tenant.charterAirport.shortNameTooLong` | 已走 key | 中文简称最多 {max} 字 | 文字 | [charter-airport-copy.ts:67](../../apps/web/src/lib/charter-airport-copy.ts#L67) |
+| `tenant.charterAirport.tooMany` | 已走 key | 一个场景最多绑 {max} 个机场 | 文字 | [charter-airport-copy.ts:68](../../apps/web/src/lib/charter-airport-copy.ts#L68) |
+| `tenant.charterAirport.duplicateAirport` | 已走 key | 同一场景里这个机场绑了两次 | 文字 | [charter-airport-copy.ts:69](../../apps/web/src/lib/charter-airport-copy.ts#L69) |
+| `tenant.charterAirport.duplicateArea` | 已走 key | 同一场景里一个机场区域只能绑一个机场 | 文字 | [charter-airport-copy.ts:70](../../apps/web/src/lib/charter-airport-copy.ts#L70) |
+| `tenant.charterAirport.notSaved` | 已走 key | 没有保存。 | 文字 | [charter-airport-copy.ts:71](../../apps/web/src/lib/charter-airport-copy.ts#L71) |
+| `tenant.charterAirport.fixBelow` | 已走 key | 有 {count} 处要改，见下面标红的地方。 | 文字 | [charter-airport-copy.ts:72](../../apps/web/src/lib/charter-airport-copy.ts#L72) |
+| `tenant.charterAirport.versionConflict` | 已走 key | 别人刚改过这个商品，请点「重新读取」后再保存。 | 文字 | [charter-airport-copy.ts:73](../../apps/web/src/lib/charter-airport-copy.ts#L73) |
+| `tenant.charterAirport.pricesExist` | 已走 key | 解绑的机场还有机场套餐价，请先在价格页删掉这些机场的机场套餐价，再解绑。 | 文字 | [charter-airport-copy.ts:74](../../apps/web/src/lib/charter-airport-copy.ts#L74) |
+| `tenant.charterAirport.layoutNotMigrated` | 已走 key | 这个商品还没有迁移到三层区域，不能设机场套餐。 | 文字 | [charter-airport-copy.ts:75](../../apps/web/src/lib/charter-airport-copy.ts#L75) |
+| `tenant.charterAirport.platformEmpty` | 已走 key | 没有绑定机场 | 空状态 | [charter-airport-copy.ts:76](../../apps/web/src/lib/charter-airport-copy.ts#L76) |
+| `tenant.charterAirport.prices.title` | 已走 key | 机场套餐价 | 标题 | [charter-airport-copy.ts:78](../../apps/web/src/lib/charter-airport-copy.ts#L78) |
+| `tenant.charterAirport.prices.lead` | 已走 key | 按场景 × 机场 × 车型组填，列是套餐时长。填了的格是单独价：替换普通套餐价，免掉这一端的上 / 下车加价；空格 = 继承（普通套餐价 + 这一端的加价），灰字是继承后的价。单独价高于继承价的格标黄。含公里、超公里、超时单价不填 = 同普通套餐。 | 说明 | [charter-airport-copy.ts:79](../../apps/web/src/lib/charter-airport-copy.ts#L79) |
+| `tenant.charterAirport.prices.import` | 已走 key | 也可以用价格表导入：「机场场景」一列填「机场开始 / 机场结束」的行就是机场套餐价。 | 文字 | [charter-airport-copy.ts:80](../../apps/web/src/lib/charter-airport-copy.ts#L80) |
+| `tenant.charterAirport.prices.noBindings` | 已走 key | 还没有绑定机场。先在「① 基础信息」的「机场套餐」里绑定机场，再回来填机场套餐价。 | 文字 | [charter-airport-copy.ts:81](../../apps/web/src/lib/charter-airport-copy.ts#L81) |
+| `tenant.charterAirport.prices.noPackages` | 已走 key | 还没有套餐时长：先在上面「套餐价」里加套餐。 | 文字 | [charter-airport-copy.ts:82](../../apps/web/src/lib/charter-airport-copy.ts#L82) |
+| `tenant.charterAirport.prices.loadFailed` | 已走 key | 机场套餐价要用的机场绑定没有加载出来 | 提示 | [charter-airport-copy.ts:83](../../apps/web/src/lib/charter-airport-copy.ts#L83) |
+| `tenant.charterAirport.prices.groupHeader` | 已走 key | 车型组 | 文字 | [charter-airport-copy.ts:84](../../apps/web/src/lib/charter-airport-copy.ts#L84) |
+| `tenant.charterAirport.prices.hoursHeader` | 已走 key | {hours} 小时（{currency}） | 文字 | [charter-airport-copy.ts:85](../../apps/web/src/lib/charter-airport-copy.ts#L85) |
+| `tenant.charterAirport.prices.rowLabel` | 已走 key | {title} · {scenario} · {airport} · {group} · {hours} 小时 | 名称 | [charter-airport-copy.ts:86](../../apps/web/src/lib/charter-airport-copy.ts#L86) |
+| `tenant.charterAirport.prices.groupRow` | 已走 key | {scenario} · {airport}（机场区域：{area}） | 文字 | [charter-airport-copy.ts:87](../../apps/web/src/lib/charter-airport-copy.ts#L87) |
+| `tenant.charterAirport.prices.cellLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的单独价 | 名称 | [charter-airport-copy.ts:88](../../apps/web/src/lib/charter-airport-copy.ts#L88) |
+| `tenant.charterAirport.prices.unitLabel` | 已走 key | {scenario} · {airport} · {group} · {hours} 小时 的{field} | 名称 | [charter-airport-copy.ts:89](../../apps/web/src/lib/charter-airport-copy.ts#L89) |
+| `tenant.charterAirport.prices.inherit` | 已走 key | 继承：{parts} | 文字 | [charter-airport-copy.ts:90](../../apps/web/src/lib/charter-airport-copy.ts#L90) |
+| `tenant.charterAirport.prices.inheritTotal` | 已走 key | 继承 {amount} | 文字 | [charter-airport-copy.ts:91](../../apps/web/src/lib/charter-airport-copy.ts#L91) |
+| `tenant.charterAirport.prices.part.normal` | 已走 key | 普通 {amount} | 文字 | [charter-airport-copy.ts:92](../../apps/web/src/lib/charter-airport-copy.ts#L92) |
+| `tenant.charterAirport.prices.part.pickup` | 已走 key | 上车加价 {amount} | 文字 | [charter-airport-copy.ts:93](../../apps/web/src/lib/charter-airport-copy.ts#L93) |
+| `tenant.charterAirport.prices.part.dropoff` | 已走 key | 下车加价 {amount} | 文字 | [charter-airport-copy.ts:94](../../apps/web/src/lib/charter-airport-copy.ts#L94) |
+| `tenant.charterAirport.prices.inheritUnknown` | 已走 key | 继承：{reason} | 文字 | [charter-airport-copy.ts:95](../../apps/web/src/lib/charter-airport-copy.ts#L95) |
+| `tenant.charterAirport.prices.reason.noNormal` | 已走 key | 这个时长没有普通套餐价，空着报不出 | 文字 | [charter-airport-copy.ts:96](../../apps/web/src/lib/charter-airport-copy.ts#L96) |
+| `tenant.charterAirport.prices.reason.noLocation` | 已走 key | 机场位置或区域图形没有取到，算不出继承价 | 文字 | [charter-airport-copy.ts:97](../../apps/web/src/lib/charter-airport-copy.ts#L97) |
+| `tenant.charterAirport.prices.reason.noSurcharge` | 已走 key | 这一端没有能用的上 / 下车加价，空着报不出 | 文字 | [charter-airport-copy.ts:98](../../apps/web/src/lib/charter-airport-copy.ts#L98) |
+| `tenant.charterAirport.prices.higher` | 已走 key | 高于继承价 {amount} | 文字 | [charter-airport-copy.ts:99](../../apps/web/src/lib/charter-airport-copy.ts#L99) |
+| `tenant.charterAirport.prices.units` | 已走 key | 单价 | 文字 | [charter-airport-copy.ts:100](../../apps/web/src/lib/charter-airport-copy.ts#L100) |
+| `tenant.charterAirport.prices.unitsOpen` | 已走 key | 展开单价：{label} | 文字 | [charter-airport-copy.ts:101](../../apps/web/src/lib/charter-airport-copy.ts#L101) |
+| `tenant.charterAirport.prices.unitsHint` | 已走 key | 不填 = 同普通套餐 | 说明 | [charter-airport-copy.ts:102](../../apps/web/src/lib/charter-airport-copy.ts#L102) |
+| `tenant.charterAirport.prices.field.price` | 已走 key | 单独价 | 文字 | [charter-airport-copy.ts:103](../../apps/web/src/lib/charter-airport-copy.ts#L103) |
+| `tenant.charterAirport.prices.field.km` | 已走 key | 含公里 | 文字 | [charter-airport-copy.ts:104](../../apps/web/src/lib/charter-airport-copy.ts#L104) |
+| `tenant.charterAirport.prices.field.overKm` | 已走 key | 超公里每公里 | 文字 | [charter-airport-copy.ts:105](../../apps/web/src/lib/charter-airport-copy.ts#L105) |
+| `tenant.charterAirport.prices.field.overtime` | 已走 key | 超时每小时 | 文字 | [charter-airport-copy.ts:106](../../apps/web/src/lib/charter-airport-copy.ts#L106) |
+| `tenant.charterAirport.prices.priceRequired` | 已走 key | 填了单价就要填单独价（单价只在单独定价时有用） | 提示 | [charter-airport-copy.ts:107](../../apps/web/src/lib/charter-airport-copy.ts#L107) |
+| `tenant.charterAirport.prices.kmInvalid` | 已走 key | 含公里请填 1–{max} 的整数 | 提示 | [charter-airport-copy.ts:108](../../apps/web/src/lib/charter-airport-copy.ts#L108) |
+| `tenant.charterAirport.prices.otherSegments` | 已走 key | 另有 {count} 段其他日期的价格，用价格表导入导出修改 | 文字 | [charter-airport-copy.ts:109](../../apps/web/src/lib/charter-airport-copy.ts#L109) |
+| `tenant.charterAirport.prices.unsaved` | 已走 key | 改过，未保存 | 文字 | [charter-airport-copy.ts:110](../../apps/web/src/lib/charter-airport-copy.ts#L110) |
+| `tenant.charterAirport.prices.deleted` | 已走 key | 将删除，改回继承 | 文字 | [charter-airport-copy.ts:111](../../apps/web/src/lib/charter-airport-copy.ts#L111) |
+| `tenant.charterAirport.prices.enabled` | 已走 key | 启用 | 文字 | [charter-airport-copy.ts:112](../../apps/web/src/lib/charter-airport-copy.ts#L112) |
+| `tenant.charterAirport.prices.disabled` | 已走 key | 已停用 | 文字 | [charter-airport-copy.ts:113](../../apps/web/src/lib/charter-airport-copy.ts#L113) |
+| `tenant.charterAirport.prices.upcoming` | 已走 key | {date} 起生效 | 文字 | [charter-airport-copy.ts:114](../../apps/web/src/lib/charter-airport-copy.ts#L114) |
+| `tenant.charterAirport.prices.expired` | 已走 key | 已过期 | 文字 | [charter-airport-copy.ts:115](../../apps/web/src/lib/charter-airport-copy.ts#L115) |
+| `tenant.charterAirport.prices.expiring` | 已走 key | {date} 到期 | 文字 | [charter-airport-copy.ts:116](../../apps/web/src/lib/charter-airport-copy.ts#L116) |
+| `tenant.charterAirport.prices.overlap` | 已走 key | 和这一格别的日期的价格重叠 | 文字 | [charter-airport-copy.ts:117](../../apps/web/src/lib/charter-airport-copy.ts#L117) |
+| `tenant.charterAirport.prices.ineffective` | 已走 key | 绑定已停用，报价时不生效 | 文字 | [charter-airport-copy.ts:118](../../apps/web/src/lib/charter-airport-copy.ts#L118) |
 
 ## 包车三层区域的价格页模型（charter-layers.ts）
 
@@ -1036,38 +1036,38 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `charter-layers.24210ca8` | 写死 | 上车加价 | 文字 | [charter-layers.ts:24](../../apps/web/src/lib/charter-layers.ts#L24) |
-| `charter-layers.4b64d28f` | 写死 | 行程加价 | 文字 | [charter-layers.ts:24](../../apps/web/src/lib/charter-layers.ts#L24)、28 行 |
-| `charter-layers.a36c4b87` | 写死 | 下车加价 | 文字 | [charter-layers.ts:24](../../apps/web/src/lib/charter-layers.ts#L24) |
-| `charter-layers.0b1f8899` | 写死 | 上下车加价 | 标题 | [charter-layers.ts:29](../../apps/web/src/lib/charter-layers.ts#L29) |
-| `charter-layers.aee2f9ca` | 写死 | 套餐价 | 标题 | [charter-layers.ts:30](../../apps/web/src/lib/charter-layers.ts#L30) |
-| `charter-layers.894122e3` | 写死 | 空 = 不报价 | 空状态 | [charter-layers.ts:31](../../apps/web/src/lib/charter-layers.ts#L31) |
-| `charter-layers.578e31f5` | 写死 | 旧的按区域套餐价（只读，迁移前的数据） | 标题 | [charter-layers.ts:32](../../apps/web/src/lib/charter-layers.ts#L32) |
-| `charter-layers.2c930c13` | 写死 | 基础价区域，不能设上下车加价 | 文字 | [charter-layers.ts:33](../../apps/web/src/lib/charter-layers.ts#L33) |
-| `charter-layers.fd5a3015` | 写死 | 这个区域是商品的基础价区域（服务区域），在这里上下车不加价，不能再设上下车加价。 | 文字 | [charter-layers.ts:34](../../apps/web/src/lib/charter-layers.ts#L34) |
-| `charter-layers.5c3f6d33` | 写死 | 删除这一行 | 文字 | [charter-layers.ts:35](../../apps/web/src/lib/charter-layers.ts#L35) |
-| `charter-layers.39e16c9e` | 写死 | 所有套餐 | 文字 | [charter-layers.ts:36](../../apps/web/src/lib/charter-layers.ts#L36) |
-| `charter-layers.7af58208` | 写死 | {count} 格没填 | 文字 | [charter-layers.ts:39](../../apps/web/src/lib/charter-layers.ts#L39) |
-| `charter-layers.eadb348e` | 写死 | 迁移差异 {count} 条 | 文字 | [charter-layers.ts:40](../../apps/web/src/lib/charter-layers.ts#L40) |
-| `charter-layers.590a8735` | 写死 | 请填开始日期 | 文字 | [charter-layers.ts:148](../../apps/web/src/lib/charter-layers.ts#L148) |
-| `charter-layers.5d3cd4ab` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [charter-layers.ts:149](../../apps/web/src/lib/charter-layers.ts#L149)、150 行 |
-| `charter-layers.f73c6b07` | 写死 | 结束日期不能早于开始日期 | 文字 | [charter-layers.ts:151](../../apps/web/src/lib/charter-layers.ts#L151) |
-| `charter-layers.13e81024` | 写死 | 将删除 | 文字 | [charter-layers.ts:268](../../apps/web/src/lib/charter-layers.ts#L268) |
-| `charter-layers.b039e9ef` | 写死 | 和别的加价日期重叠 | 文字 | [charter-layers.ts:270](../../apps/web/src/lib/charter-layers.ts#L270) |
-| `charter-layers.0651fc29` | 写死 | 新的，未保存 | 文字 | [charter-layers.ts:271](../../apps/web/src/lib/charter-layers.ts#L271) |
-| `charter-layers.661e7c78` | 写死 | 改过，未保存 | 文字 | [charter-layers.ts:272](../../apps/web/src/lib/charter-layers.ts#L272) |
-| `charter-layers.b30d1d32` | 写死 | 没填 | 文字 | [charter-layers.ts:274](../../apps/web/src/lib/charter-layers.ts#L274) |
-| `charter-layers.357aa1bd` | 写死 | 已停用 | 文字 | [charter-layers.ts:275](../../apps/web/src/lib/charter-layers.ts#L275) |
-| `charter-layers.1dce79b8` | 写死 | 已过期 | 文字 | [charter-layers.ts:276](../../apps/web/src/lib/charter-layers.ts#L276) |
-| `charter-layers.e7de9457` | 写死 | {validFrom} 起生效 | 文字 | [charter-layers.ts:277](../../apps/web/src/lib/charter-layers.ts#L277) |
-| `charter-layers.737c92bb` | 写死 | 生效中，{validTo} 到期 | 文字 | [charter-layers.ts:278](../../apps/web/src/lib/charter-layers.ts#L278) |
-| `charter-layers.09757216` | 写死 | 生效中 | 文字 | [charter-layers.ts:279](../../apps/web/src/lib/charter-layers.ts#L279) |
-| `charter-layers.a8c960ad` | 写死 | 重叠约 {km2} 平方公里 | 文字 | [charter-layers.ts:309](../../apps/web/src/lib/charter-layers.ts#L309) |
-| `charter-layers.ac3fdf98` | 写死 | 基础价区域「{a}」和上下车加价的区域「{b}」{area}：在基础价区域里上下车不加价，两者不能重叠。请先在区域页面切掉重叠的部分 | 文字 | [charter-layers.ts:310](../../apps/web/src/lib/charter-layers.ts#L310) |
-| `charter-layers.19432972` | 写死 | 基础价区域 | 文字 | [charter-layers.ts:311](../../apps/web/src/lib/charter-layers.ts#L311) |
-| `charter-layers.2840064a` | 写死 | 上下车加价的区域 | 文字 | [charter-layers.ts:311](../../apps/web/src/lib/charter-layers.ts#L311) |
-| `charter-layers.3b6df015` | 写死 | 行程加价的区域 | 文字 | [charter-layers.ts:311](../../apps/web/src/lib/charter-layers.ts#L311) |
-| `charter-layers.8d1610e7` | 写死 | 「{a}」和「{b}」{area}：同一个商品的{where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分 | 文字 | [charter-layers.ts:312](../../apps/web/src/lib/charter-layers.ts#L312) |
+| `charter-layers.4b64d28f` | 写死 | 行程加价 | 文字 | [charter-layers.ts:30](../../apps/web/src/lib/charter-layers.ts#L30)、43 行 |
+| `charter-layers.24210ca8` | 写死 | 上车加价 | 文字 | [charter-layers.ts:33](../../apps/web/src/lib/charter-layers.ts#L33) |
+| `charter-layers.a36c4b87` | 写死 | 下车加价 | 文字 | [charter-layers.ts:36](../../apps/web/src/lib/charter-layers.ts#L36) |
+| `charter-layers.0b1f8899` | 写死 | 上下车加价 | 文字 | [charter-layers.ts:46](../../apps/web/src/lib/charter-layers.ts#L46) |
+| `charter-layers.aee2f9ca` | 写死 | 套餐价 | 文字 | [charter-layers.ts:49](../../apps/web/src/lib/charter-layers.ts#L49) |
+| `charter-layers.894122e3` | 写死 | 空 = 不报价 | 文字 | [charter-layers.ts:52](../../apps/web/src/lib/charter-layers.ts#L52) |
+| `charter-layers.578e31f5` | 写死 | 旧的按区域套餐价（只读，迁移前的数据） | 文字 | [charter-layers.ts:55](../../apps/web/src/lib/charter-layers.ts#L55) |
+| `charter-layers.2c930c13` | 写死 | 基础价区域，不能设上下车加价 | 文字 | [charter-layers.ts:58](../../apps/web/src/lib/charter-layers.ts#L58) |
+| `charter-layers.fd5a3015` | 写死 | 这个区域是商品的基础价区域（服务区域），在这里上下车不加价，不能再设上下车加价。 | 文字 | [charter-layers.ts:61](../../apps/web/src/lib/charter-layers.ts#L61) |
+| `charter-layers.5c3f6d33` | 写死 | 删除这一行 | 文字 | [charter-layers.ts:64](../../apps/web/src/lib/charter-layers.ts#L64) |
+| `charter-layers.39e16c9e` | 写死 | 所有套餐 | 文字 | [charter-layers.ts:67](../../apps/web/src/lib/charter-layers.ts#L67) |
+| `charter-layers.7af58208` | 写死 | {count} 格没填 | 文字 | [charter-layers.ts:71](../../apps/web/src/lib/charter-layers.ts#L71) |
+| `charter-layers.eadb348e` | 写死 | 迁移差异 {count} 条 | 文字 | [charter-layers.ts:72](../../apps/web/src/lib/charter-layers.ts#L72) |
+| `charter-layers.590a8735` | 写死 | 请填开始日期 | 文字 | [charter-layers.ts:180](../../apps/web/src/lib/charter-layers.ts#L180) |
+| `charter-layers.5d3cd4ab` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [charter-layers.ts:181](../../apps/web/src/lib/charter-layers.ts#L181)、182 行 |
+| `charter-layers.f73c6b07` | 写死 | 结束日期不能早于开始日期 | 文字 | [charter-layers.ts:183](../../apps/web/src/lib/charter-layers.ts#L183) |
+| `charter-layers.13e81024` | 写死 | 将删除 | 文字 | [charter-layers.ts:300](../../apps/web/src/lib/charter-layers.ts#L300) |
+| `charter-layers.b039e9ef` | 写死 | 和别的加价日期重叠 | 文字 | [charter-layers.ts:302](../../apps/web/src/lib/charter-layers.ts#L302) |
+| `charter-layers.0651fc29` | 写死 | 新的，未保存 | 文字 | [charter-layers.ts:303](../../apps/web/src/lib/charter-layers.ts#L303) |
+| `charter-layers.661e7c78` | 写死 | 改过，未保存 | 文字 | [charter-layers.ts:304](../../apps/web/src/lib/charter-layers.ts#L304) |
+| `charter-layers.b30d1d32` | 写死 | 没填 | 文字 | [charter-layers.ts:306](../../apps/web/src/lib/charter-layers.ts#L306) |
+| `charter-layers.357aa1bd` | 写死 | 已停用 | 文字 | [charter-layers.ts:307](../../apps/web/src/lib/charter-layers.ts#L307) |
+| `charter-layers.1dce79b8` | 写死 | 已过期 | 文字 | [charter-layers.ts:308](../../apps/web/src/lib/charter-layers.ts#L308) |
+| `charter-layers.e7de9457` | 写死 | {validFrom} 起生效 | 文字 | [charter-layers.ts:309](../../apps/web/src/lib/charter-layers.ts#L309) |
+| `charter-layers.737c92bb` | 写死 | 生效中，{validTo} 到期 | 文字 | [charter-layers.ts:310](../../apps/web/src/lib/charter-layers.ts#L310) |
+| `charter-layers.09757216` | 写死 | 生效中 | 文字 | [charter-layers.ts:311](../../apps/web/src/lib/charter-layers.ts#L311) |
+| `charter-layers.a8c960ad` | 写死 | 重叠约 {km2} 平方公里 | 文字 | [charter-layers.ts:341](../../apps/web/src/lib/charter-layers.ts#L341) |
+| `charter-layers.ac3fdf98` | 写死 | 基础价区域「{a}」和上下车加价的区域「{b}」{area}：在基础价区域里上下车不加价，两者不能重叠。请先在区域页面切掉重叠的部分 | 文字 | [charter-layers.ts:342](../../apps/web/src/lib/charter-layers.ts#L342) |
+| `charter-layers.19432972` | 写死 | 基础价区域 | 文字 | [charter-layers.ts:343](../../apps/web/src/lib/charter-layers.ts#L343) |
+| `charter-layers.2840064a` | 写死 | 上下车加价的区域 | 文字 | [charter-layers.ts:343](../../apps/web/src/lib/charter-layers.ts#L343) |
+| `charter-layers.3b6df015` | 写死 | 行程加价的区域 | 文字 | [charter-layers.ts:343](../../apps/web/src/lib/charter-layers.ts#L343) |
+| `charter-layers.8d1610e7` | 写死 | 「{a}」和「{b}」{area}：同一个商品的{where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分 | 文字 | [charter-layers.ts:344](../../apps/web/src/lib/charter-layers.ts#L344) |
 
 ## 供应商后台的界面语言（console-lang.ts）
 

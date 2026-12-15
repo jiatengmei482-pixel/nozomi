@@ -5,16 +5,30 @@
  * 这里只管：把用户敲的字读成数、和接口的数据互相转换、一个区域的汇总、「一次给所有车型组和套餐填同一个加价」展开成一条条、组成批量保存的请求。
  * 日期重叠用 @nozomi/domain 的 findPriceRuleOverlaps（和后端同一份）；不用浮点数算钱。不依赖浏览器，用 node:test 直接测。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { CURRENCIES, PRICE_LIMITS, type PriceRule, isCurrencyCode, addDays, findPriceRuleOverlaps, priceRuleIsActive, priceRuleIssues } from "@nozomi/domain";
 import { type PriceRuleBatch, type PriceRuleBody, type PriceRuleInput, ruleAreaId } from "../api/prices.ts";
 import { GROUPING_PROBLEM, otherCurrencyProblem, tidyAmountText } from "./amount-input.ts";
 import { CURRENCY_NAMES, moneyText, readAmount, tidyAmountDisplay } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
 
+/** 供应商后台选 English 时的文案（M13-12）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
+
 export const SURCHARGE_MODEL = "charter_area_surcharge" as const;
 export type SurchargeAmountField = "pickup" | "dropoff" | "waypoint";
 export type SurchargeField = SurchargeAmountField | "from" | "to";
-export const SURCHARGE_FIELD_NAMES: Readonly<Record<SurchargeAmountField, string>> = { pickup: "上车加价", dropoff: "下车加价", waypoint: "途经加价" };
+export const SURCHARGE_FIELD_NAMES: Readonly<Record<SurchargeAmountField, string>> = {
+  get pickup(): string {
+    return tx("上车加价", "Pickup surcharge");
+  },
+  get dropoff(): string {
+    return tx("下车加价", "Drop-off surcharge");
+  },
+  get waypoint(): string {
+    return tx("途经加价", "Waypoint surcharge");
+  },
+};
 
 /** 价格规则里是不是区域加价（价格表不显示它们，只在「区域加价」块里）。 */
 export function isSurchargeItem(item: Pick<PriceRuleBody, "pricing_model">): boolean {
@@ -100,18 +114,18 @@ export function readSurchargeAmount(text: string, field: SurchargeAmountField, c
 export function readNamedAmount(text: string, name: string, currency: string): { minor: number } | { problem: string } {
   const read = tidyAmountText(text, currency);
   if (!read.ok) {
-    if (read.reason === "empty") return { problem: `请填${name}，不加钱请填 0` };
-    if (read.reason === "negative") return { problem: `${name}不能是负数` };
+    if (read.reason === "empty") return { problem: tx(`请填${name}，不加钱请填 0`, `Enter ${name}; enter 0 for no surcharge`) };
+    if (read.reason === "negative") return { problem: tx(`${name}不能是负数`, `${name} can't be negative`) };
     if (read.reason === "grouping") return { problem: GROUPING_PROBLEM };
     if (read.reason === "other-currency") return { problem: otherCurrencyProblem(currency) };
-    return { problem: `${name}请填数字` };
+    return { problem: tx(`${name}请填数字`, `${name}: enter a number`) };
   }
   const amount = readAmount(read.text, currency);
   if (!amount.ok) {
     const digits = isCurrencyCode(currency) ? CURRENCIES[currency].minorDigits : 0;
-    return { problem: /小数/.test(amount.message) ? (digits === 0 ? `${CURRENCY_NAMES[currency] ?? `${currency} `}金额不能有小数` : `${currency} 最多 ${digits} 位小数`) : `${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}` };
+    return { problem: /小数/.test(amount.message) ? (digits === 0 ? tx(`${CURRENCY_NAMES[currency] ?? `${currency} `}金额不能有小数`, `${currency} amounts can't have decimals`) : tx(`${currency} 最多 ${digits} 位小数`, `${currency} allows at most ${digits} decimal places`)) : tx(`${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`, `${name} can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`) };
   }
-  if (amount.minor > PRICE_LIMITS.maxAmountMinor) return { problem: `${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}` };
+  if (amount.minor > PRICE_LIMITS.maxAmountMinor) return { problem: tx(`${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`, `${name} can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`) };
   return { minor: amount.minor };
 }
 
@@ -133,15 +147,15 @@ export function readSurchargeRow(row: SurchargeRow, currency: string): Surcharge
   }
   let from: string | null = null;
   let to: string | null = null;
-  if (row.from.trim() === "") problems.push({ field: "from", text: "请填开始日期" });
-  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: "结束日期不能早于开始日期" });
+  if (row.from.trim() === "") problems.push({ field: "from", text: tx("请填开始日期", "Enter a start date") });
+  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: tx("结束日期不能早于开始日期", "The end date can't be earlier than the start date") });
   if (problems.length > 0 || from === null || amounts.pickup === undefined || amounts.dropoff === undefined) return { blank: false, rule: null, input: null, problems };
   const status = row.enabled ? "enabled" : "disabled";
   const rule: PriceRule = { areaId: row.areaId, vehicleGroupId: row.vehicleGroupId, direction: null, packageHours: row.packageHours, pricing: { model: SURCHARGE_MODEL, pickupSurchargeMinor: amounts.pickup, dropoffSurchargeMinor: amounts.dropoff, ...(waypoint === null ? {} : { waypointSurchargeMinor: waypoint }) }, validFrom: from, validTo: to, status };
   // 兜底：域里的规则还认为不对、而上面没有报过的（正常不会有）
-  for (const issue of priceRuleIssues(rule, { category: "charter" })) problems.push({ field: issue.path === "/dropoff_surcharge" ? "dropoff" : issue.path === "/waypoint_surcharge" ? "waypoint" : issue.path === "/valid_to" ? "to" : issue.path === "/valid_from" ? "from" : "pickup", text: `这一行不符合要求（${issue.path.slice(1)}）` });
+  for (const issue of priceRuleIssues(rule, { category: "charter" })) problems.push({ field: issue.path === "/dropoff_surcharge" ? "dropoff" : issue.path === "/waypoint_surcharge" ? "waypoint" : issue.path === "/valid_to" ? "to" : issue.path === "/valid_from" ? "from" : "pickup", text: tx(`这一行不符合要求（${issue.path.slice(1)}）`, `This row doesn't meet the requirements (${issue.path.slice(1)})`) });
   if (problems.length > 0) return { blank: false, rule: null, input: null, problems };
   return { blank: false, rule, input: surchargeInput(row, { pickup: amounts.pickup, dropoff: amounts.dropoff, waypoint }, from, to, status), problems };
 }
@@ -392,6 +406,12 @@ export function commonAmount(rows: readonly SurchargeRow[], areaId: string, fiel
 
 /** 「这一行的意思」里加价那一段（17.2.3）。填 0 写成人话；途经加价没设（null）说明经停点只落在这里时不报价。 */
 export function surchargeSentence(areaName: string, pickupMinor: number, dropoffMinor: number, currency: string, waypointMinor: number | null = null): string {
+  if (documentConsoleLang() === "en") {
+    const partEn = (end: string, minor: number): string => (minor === 0 ? `no surcharge for ${end} in ${areaName}` : `${moneyText(minor, currency)} for ${end} in ${areaName}`);
+    const wayEn = waypointMinor === null ? `orders with a waypoint in ${areaName} (no waypoint surcharge set) don’t quote` : `${partEn("waypoints", waypointMinor)} (once even if several waypoints are here; not added if pickup or drop-off is already in ${areaName})`;
+    const text = `${partEn("pickups", pickupMinor)}, ${partEn("drop-offs", dropoffMinor)}, ${wayEn}.`;
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
   const part = (end: "上车点" | "下车点" | "途经景点", minor: number): string => (minor === 0 ? `${end}在${areaName}时不加钱` : `${end}在${areaName}时加 ${moneyText(minor, currency)}`);
   const way = waypointMinor === null ? `途经景点在${areaName}的单（没设途经加价）不报价` : `${part("途经景点", waypointMinor)}（几个景点都在这里只加一次；上车或下车已经在${areaName}的不再加）`;
   return `${part("上车点", pickupMinor)}，${part("下车点", dropoffMinor)}，${way}。`;
@@ -399,24 +419,24 @@ export function surchargeSentence(areaName: string, pickupMinor: number, dropoff
 
 /** 生效日期的一句话（同价格表）。 */
 export function surchargeValidity(rule: Pick<PriceRule, "validFrom" | "validTo" | "status">): string {
-  return `${rule.validTo === null ? `${rule.validFrom} 起一直有效。` : `${rule.validFrom} 至 ${rule.validTo} 有效。`}${rule.status === "disabled" ? "现在是停用的，不会用来报价。" : ""}`;
+  return tx(`${rule.validTo === null ? `${rule.validFrom} 起一直有效。` : `${rule.validFrom} 至 ${rule.validTo} 有效。`}${rule.status === "disabled" ? "现在是停用的，不会用来报价。" : ""}`, `${rule.validTo === null ? `Valid from ${rule.validFrom}, no end.` : `Valid ${rule.validFrom} to ${rule.validTo}.`}${rule.status === "disabled" ? " Currently disabled and not used for quotes." : ""}`);
 }
 
 /** 这一行现在怎么样（同价格表 3.7 的写法）。 */
 export function surchargeState(row: SurchargeRow, reading: SurchargeReading, overlapping: boolean, today: string): { state: "error" | "overlap" | "deleted" | "new" | "changed" | "blank" | "disabled" | "expired" | "upcoming" | "active"; text: string } {
   const change = surchargeChange(row, reading);
-  if (change === "deleted") return { state: "deleted", text: "将删除" };
+  if (change === "deleted") return { state: "deleted", text: tx("将删除", "Will be deleted") };
   if (reading.problems.length > 0) return { state: "error", text: reading.problems[0]?.text ?? "" };
-  if (overlapping) return { state: "overlap", text: "和别的区域加价日期重叠" };
-  if (change === "new") return { state: "new", text: "新的，未保存" };
-  if (change === "changed") return { state: "changed", text: "改过，未保存" };
+  if (overlapping) return { state: "overlap", text: tx("和别的区域加价日期重叠", "Dates overlap another area surcharge") };
+  if (change === "new") return { state: "new", text: tx("新的，未保存", "New, unsaved") };
+  if (change === "changed") return { state: "changed", text: tx("改过，未保存", "Changed, unsaved") };
   const rule = reading.rule;
-  if (change === "blank" || rule === null) return { state: "blank", text: "没填" };
-  if (rule.status === "disabled") return { state: "disabled", text: "已停用" };
-  if (!priceRuleIsActive(rule, today)) return { state: "expired", text: "已过期" };
-  if (rule.validFrom > today) return { state: "upcoming", text: `${rule.validFrom} 起生效` };
-  if (rule.validTo !== null && rule.validTo <= addDays(today, 30)) return { state: "active", text: `生效中，${rule.validTo} 到期` };
-  return { state: "active", text: "生效中" };
+  if (change === "blank" || rule === null) return { state: "blank", text: tx("没填", "Not filled") };
+  if (rule.status === "disabled") return { state: "disabled", text: tx("已停用", "Disabled") };
+  if (!priceRuleIsActive(rule, today)) return { state: "expired", text: tx("已过期", "Expired") };
+  if (rule.validFrom > today) return { state: "upcoming", text: tx(`${rule.validFrom} 起生效`, `Effective from ${rule.validFrom}`) };
+  if (rule.validTo !== null && rule.validTo <= addDays(today, 30)) return { state: "active", text: tx(`生效中，${rule.validTo} 到期`, `Active, expires ${rule.validTo}`) };
+  return { state: "active", text: tx("生效中", "Active") };
 }
 
 const MERGED_FIELDS = ["pickup", "dropoff", "waypoint", "from", "to", "enabled", "deleted"] as const;

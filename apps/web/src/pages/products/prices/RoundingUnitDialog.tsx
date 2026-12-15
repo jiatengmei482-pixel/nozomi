@@ -2,6 +2,9 @@
  * 修改取整单位（docs/design/pages/tenant-prices.md 第 7 节）。取整单位存在子品牌上，这个子品牌下的所有商品共用；只有管理员能改。
  * 选项来自 @nozomi/domain 的 roundingUnitOptions，例子用 roundToUnit 现算。
  */
+import { productStatusBadge } from "../../../lib/product-display.ts";
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
 import { PRODUCT_STATUS_NAMES, isCurrencyCode, roundToUnit, roundingUnitOptions } from "@nozomi/domain";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -18,6 +21,8 @@ import { saveFailureText } from "../../../lib/product-failure.ts";
 import { pricePath } from "../../../lib/product-paths.ts";
 
 export function RoundingUnitDialog({ open, productId, brandId, brandName, currency, current, onClose, onSaved }: { open: boolean; productId: string; brandId: string; brandName: string; currency: string; current: number; onClose(): void; onSaved(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const toast = useToast();
   const [unit, setUnit] = useState(current);
@@ -41,7 +46,7 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
     setProblem(null);
     setVersion(null);
     loadVersion().catch((err: unknown) => {
-      if (!handleAuthFailure(err)) setProblem("子品牌的设置没有加载出来，请关闭后重试。");
+      if (!handleAuthFailure(err)) setProblem(tx("子品牌的设置没有加载出来，请关闭后重试。", "The sub-brand settings couldn't be loaded. Close and try again."));
     });
     // 只在打开时取一次
   }, [open]);
@@ -54,7 +59,7 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
     setBlocked([]);
     try {
       const saved = await saveRoundingUnit(token, brandId, version, unit);
-      toast(saved.changed_price_count > 0 ? `已保存取整单位，有 ${saved.changed_price_count.toLocaleString("en-US")} 条价格取整后的数变了` : "已保存取整单位");
+      toast(saved.changed_price_count > 0 ? tx(`已保存取整单位，有 ${saved.changed_price_count.toLocaleString("en-US")} 条价格取整后的数变了`, `Rounding unit saved; ${saved.changed_price_count.toLocaleString("en-US")} prices changed after rounding`) : tx("已保存取整单位", "Rounding unit saved"));
       onSaved();
       onClose();
     } catch (err) {
@@ -65,9 +70,9 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
           setUnit(fresh.rounding_unit);
           setLatest(fresh.rounding_unit);
           onSaved();
-          setProblem("这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。");
+          setProblem(tx("这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。", "Someone else just changed this sub-brand. The latest settings are loaded; check and save again."));
         } catch {
-          setProblem("这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。");
+          setProblem(tx("这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。", "Someone else just changed this sub-brand, and the latest settings couldn't be loaded. Close and try again."));
         }
       } else if (err instanceof ApiError && err.code === "ROUNDING_UNIT_ZEROES_PRICES") {
         // 取整单位太大：比半个单位还小的价格会取整成 0，报不出价
@@ -82,32 +87,32 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
             return typeof row["product_id"] === "string" && typeof row["code"] === "string" ? [{ id: row["product_id"], code: row["code"], status: typeof row["status"] === "string" ? row["status"] : "", prices: typeof row["price_count"] === "number" ? row["price_count"] : 0 }] : [];
           }),
         );
-        setProblem(`不能改成 ${label(unit)}：这个子品牌下有${prices !== null ? ` ${prices.toLocaleString("en-US")} 条` : ""}价格取整后会变成 0，报不出价${published !== null && published > 0 ? `（其中 ${published.toLocaleString("en-US")} 个商品已上架）` : ""}。请选小一点的取整单位，或先把这些价格改大。`);
-      } else if (err instanceof ApiError && err.status === 403) setProblem("你没有权限修改取整单位。");
-      else setProblem(saveFailureText(err, "保存"));
+        setProblem(tx(`不能改成 ${label(unit)}：这个子品牌下有${prices !== null ? ` ${prices.toLocaleString("en-US")} 条` : ""}价格取整后会变成 0，报不出价${published !== null && published > 0 ? `（其中 ${published.toLocaleString("en-US")} 个商品已上架）` : ""}。请选小一点的取整单位，或先把这些价格改大。`, `Can't change to ${label(unit)}: ${prices !== null ? `${prices.toLocaleString("en-US")} prices` : "some prices"} under this sub-brand would round to 0 and couldn't quote${published !== null && published > 0 ? ` (${published.toLocaleString("en-US")} listed products)` : ""}. Choose a smaller unit, or raise those prices first.`));
+      } else if (err instanceof ApiError && err.status === 403) setProblem(tx("你没有权限修改取整单位。", "You don't have permission to change the rounding unit."));
+      else setProblem(saveFailureText(err, tx("保存", "Save")));
     } finally {
       setSaving(false);
     }
   };
 
-  const label = (value: number): string => (value === 1 ? `不另外取整（${moneyText(1, currency)}）` : moneyText(value, currency));
+  const label = (value: number): string => (value === 1 ? tx(`不另外取整（${moneyText(1, currency)}）`, `No extra rounding (${moneyText(1, currency)})`) : moneyText(value, currency));
   // 例子：正好一半的往大的取，差一点的往小的取
   const half = unit > 1 ? 231 * unit + unit / 2 : null;
   return (
     <Dialog
       open={open}
       size="form"
-      title="修改取整单位"
+      title={tx("修改取整单位", "Change rounding unit")}
       busy={saving}
       dismissOnBackdrop={false}
       onClose={onClose}
       footer={
         <>
           <Button variant="secondary" disabled={saving} onClick={onClose}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
-          <Button variant="primary" loading={saving} loadingText="保存中…" disabled={version === null && unit !== latest} onClick={() => void save()}>
-            保存
+          <Button variant="primary" loading={saving} loadingText={tx("保存中…", "Saving…")} disabled={version === null && unit !== latest} onClick={() => void save()}>
+            {tx("保存", "Save")}
           </Button>
         </>
       }
@@ -121,22 +126,22 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
                 <span className="error-summary__list">
                   {blocked.map((entry) => (
                     <Link key={entry.id} className="link error-summary__item" to={pricePath(entry.id)} onClick={onClose}>
-                      {`${entry.code}（${(PRODUCT_STATUS_NAMES as Record<string, string>)[entry.status] ?? "商品"}）：${entry.prices.toLocaleString("en-US")} 条价格`}
+                      {tx(`${entry.code}（${(PRODUCT_STATUS_NAMES as Record<string, string>)[entry.status] ?? "商品"}）：${entry.prices.toLocaleString("en-US")} 条价格`, `${entry.code} (${productStatusBadge(entry.status as never).label}): ${entry.prices.toLocaleString("en-US")} prices`)}
                     </Link>
                   ))}
-                  {productCount !== null && productCount > blocked.length && <span>{`还有 ${(productCount - blocked.length).toLocaleString("en-US")} 个商品`}</span>}
+                  {productCount !== null && productCount > blocked.length && <span>{tx(`还有 ${(productCount - blocked.length).toLocaleString("en-US")} 个商品`, `${(productCount - blocked.length).toLocaleString("en-US")} more products`)}</span>}
                 </span>
               )}
             </Alert>
           )}
         </div>
         <Alert kind="warning">
-          <strong className="alert__title">{`这是子品牌「${brandName}」的设置。`}</strong>
-          <span>这个子品牌下的所有商品都会跟着变，已上架的商品也一样。</span>
+          <strong className="alert__title">{tx(`这是子品牌「${brandName}」的设置。`, `This is a setting of sub-brand “${brandName}”.`)}</strong>
+          <span>{tx("这个子品牌下的所有商品都会跟着变，已上架的商品也一样。", "All products under this sub-brand change with it, including listed ones.")}</span>
         </Alert>
         <div className="field">
           <label className="field__label" htmlFor="rounding-unit">
-            取整到
+            {tx("取整到", "Round to")}
             <span className="field__required" aria-hidden="true">
               {" *"}
             </span>
@@ -149,7 +154,7 @@ export function RoundingUnitDialog({ open, productId, brandId, brandName, curren
             ))}
           </select>
           <p className="field__hint" id="rounding-unit-hint" aria-live="polite">
-            {half === null ? "调价后的结算价只按币种的最小单位四舍五入，不另外取整。" : `例：${moneyText(half, currency)} → ${moneyText(roundToUnit(half, unit), currency)}；${moneyText(half - 1, currency)} → ${moneyText(roundToUnit(half - 1, unit), currency)}。四舍五入，正好一半时往大的取。`}
+            {half === null ? tx("调价后的结算价只按币种的最小单位四舍五入，不另外取整。", "Adjusted settlement prices are only rounded to the currency’s smallest unit, with no extra rounding.") : tx(`例：${moneyText(half, currency)} → ${moneyText(roundToUnit(half, unit), currency)}；${moneyText(half - 1, currency)} → ${moneyText(roundToUnit(half - 1, unit), currency)}。四舍五入，正好一半时往大的取。`, `e.g. ${moneyText(half, currency)} → ${moneyText(roundToUnit(half, unit), currency)}; ${moneyText(half - 1, currency)} → ${moneyText(roundToUnit(half - 1, unit), currency)}. Rounded half up.`)}
           </p>
         </div>
       </div>
