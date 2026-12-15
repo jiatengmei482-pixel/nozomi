@@ -634,61 +634,61 @@
 | `price-form.73f00075` | 写死 | 含公里数和超出每公里要一起填，或者都不填 | 文字 | [price-form.ts:91](../../apps/web/src/lib/price-form.ts#L91) |
 | `price-form.68c96492` | 写死 | 含公里数请填 1 到 {…} 之间的整数 | 文字 | [price-form.ts:93](../../apps/web/src/lib/price-form.ts#L93) |
 | `price-form.b3fb99d9` | 写死 | 起步价 | 文字 | [price-form.ts:105](../../apps/web/src/lib/price-form.ts#L105) |
-| `price-form.5ac71c53` | 写死 | {…}金额不能有小数 | 文字 | [price-form.ts:210](../../apps/web/src/lib/price-form.ts#L210) |
-| `price-form.af01883e` | 写死 | {currency} 最多 {digits} 位小数 | 文字 | [price-form.ts:210](../../apps/web/src/lib/price-form.ts#L210) |
-| `price-form.64fdb5ae` | 写死 | 请填数字 | 文字 | [price-form.ts:225](../../apps/web/src/lib/price-form.ts#L225)、255、264、268 行 |
-| `price-form.ca1ac7de` | 写死 | 超出每公里不能是负数 | 文字 | [price-form.ts:225](../../apps/web/src/lib/price-form.ts#L225) |
-| `price-form.d226badf` | 写死 | 超出每公里最多 {…} | 文字 | [price-form.ts:228](../../apps/web/src/lib/price-form.ts#L228) |
-| `price-form.168fc2f3` | 写死 | 请填{name}{…} | 文字 | [price-form.ts:247](../../apps/web/src/lib/price-form.ts#L247) |
-| `price-form.310082b2` | 写死 | ，不另收请填 0 | 文字 | [price-form.ts:247](../../apps/web/src/lib/price-form.ts#L247) |
-| `price-form.373e81b9` | 写死 | {name}不能是负数 | 文字 | [price-form.ts:251](../../apps/web/src/lib/price-form.ts#L251) |
-| `price-form.19f749c6` | 写死 | {name}最多 {…} | 文字 | [price-form.ts:258](../../apps/web/src/lib/price-form.ts#L258) |
-| `price-form.dfbee73d` | 写死 | {name}要大于 0 | 文字 | [price-form.ts:259](../../apps/web/src/lib/price-form.ts#L259) |
-| `price-form.e042e248` | 写死 | 请填 0 到 {…} 之间的数，最多 1 位小数 | 文字 | [price-form.ts:264](../../apps/web/src/lib/price-form.ts#L264) |
-| `price-form.fe346593` | 写死 | 请填 {min} 到 {max} 之间的整数 | 文字 | [price-form.ts:268](../../apps/web/src/lib/price-form.ts#L268) |
-| `price-form.7e13d9b8` | 写死 | 请填开始日期 | 文字 | [price-form.ts:274](../../apps/web/src/lib/price-form.ts#L274) |
-| `price-form.9a67d878` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [price-form.ts:275](../../apps/web/src/lib/price-form.ts#L275)、276 行 |
-| `price-form.ee9487c0` | 写死 | 结束日期不能早于开始日期 | 文字 | [price-form.ts:277](../../apps/web/src/lib/price-form.ts#L277) |
-| `price-form.c8bf57b3` | 写死 | 起步价是 0 时，请填最低消费 | 文字 | [price-form.ts:279](../../apps/web/src/lib/price-form.ts#L279) |
-| `price-form.3cd44cda` | 写死 | 这一行不符合要求（{…}） | 文字 | [price-form.ts:292](../../apps/web/src/lib/price-form.ts#L292) |
-| `price-form.3ea88e5e` | 写死 | 最低消费比起步价低，不会起作用。 | 文字 | [price-form.ts:317](../../apps/web/src/lib/price-form.ts#L317) |
-| `price-form.0c5a39d3` | 写死 | 将删除 | 文字 | [price-form.ts:450](../../apps/web/src/lib/price-form.ts#L450) |
-| `price-form.dbc86be3` | 写死 | 和别的价格日期重叠 | 文字 | [price-form.ts:452](../../apps/web/src/lib/price-form.ts#L452) |
-| `price-form.bca47704` | 写死 | 新的，未保存 | 文字 | [price-form.ts:453](../../apps/web/src/lib/price-form.ts#L453) |
-| `price-form.9c065ccc` | 写死 | 改过，未保存 | 文字 | [price-form.ts:454](../../apps/web/src/lib/price-form.ts#L454) |
-| `price-form.eb143a64` | 写死 | 没有价格 | 文字 | [price-form.ts:455](../../apps/web/src/lib/price-form.ts#L455)、457 行 |
-| `price-form.a1118793` | 写死 | 已停用 | 文字 | [price-form.ts:458](../../apps/web/src/lib/price-form.ts#L458) |
-| `price-form.5bdeac6f` | 写死 | 已过期 | 文字 | [price-form.ts:459](../../apps/web/src/lib/price-form.ts#L459) |
-| `price-form.7c7d646f` | 写死 | {validFrom} 起生效 | 文字 | [price-form.ts:460](../../apps/web/src/lib/price-form.ts#L460) |
-| `price-form.f73db8c0` | 写死 | {validTo} 到期，之后没有价格 | 文字 | [price-form.ts:464](../../apps/web/src/lib/price-form.ts#L464) |
-| `price-form.78fe2909` | 写死 | 生效中 | 文字 | [price-form.ts:466](../../apps/web/src/lib/price-form.ts#L466) |
-| `price-form.ae7c6284` | 写死 | 每单 {…}，不看里程和时长。 | 文字 | [price-form.ts:516](../../apps/web/src/lib/price-form.ts#L516) |
-| `price-form.3b6b6f09` | 写死 | {…} 公里 | 文字 | [price-form.ts:518](../../apps/web/src/lib/price-form.ts#L518) |
-| `price-form.67d04291` | 写死 | 起步价里不含里程 | 文字 | [price-form.ts:518](../../apps/web/src/lib/price-form.ts#L518) |
-| `price-form.9745f356` | 写死 | 起步价里不含时长 | 文字 | [price-form.ts:518](../../apps/web/src/lib/price-form.ts#L518) |
-| `price-form.d295942f` | 写死 | {startMinutes} 分钟 | 文字 | [price-form.ts:518](../../apps/web/src/lib/price-form.ts#L518) |
-| `price-form.47bf86c2` | 写死 | 起步价 {…}（不含里程和时长） | 文字 | [price-form.ts:519](../../apps/web/src/lib/price-form.ts#L519) |
-| `price-form.99866cbb` | 写死 | 以内 | 文字 | [price-form.ts:519](../../apps/web/src/lib/price-form.ts#L519) |
-| `price-form.34aa840b` | 写死 | 每公里 {…}（不足 1 公里按比例） | 文字 | [price-form.ts:520](../../apps/web/src/lib/price-form.ts#L520) |
-| `price-form.389c7c63` | 写死 | 每分钟 {…} | 文字 | [price-form.ts:520](../../apps/web/src/lib/price-form.ts#L520) |
-| `price-form.7a3b5a9b` | 写死 | 超出里程不另收 | 文字 | [price-form.ts:520](../../apps/web/src/lib/price-form.ts#L520) |
-| `price-form.e2e7a4d8` | 写死 | 超出时长不另收 | 文字 | [price-form.ts:520](../../apps/web/src/lib/price-form.ts#L520) |
-| `price-form.2972af97` | 写死 | ；最少收 {…} | 文字 | [price-form.ts:522](../../apps/web/src/lib/price-form.ts#L522) |
-| `price-form.544a45f2` | 写死 | {within}；超出的部分{…}{…}。按预估的里程和时长报价，不按实际跑的结算。例：预估 {…} 公里、{…} 分钟 = {…}。 | 文字 | [price-form.ts:522](../../apps/web/src/lib/price-form.ts#L522) |
-| `price-form.1874272f` | 写死 | 经停点在这个区域加 {…}，同一区域一单只加一次（报价时加进一口价）。 | 文字 | [price-form.ts:524](../../apps/web/src/lib/price-form.ts#L524) |
-| `price-form.e557024d` | 写死 | {…} 小时机场套餐 {…}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。 | 文字 | [price-form.ts:526](../../apps/web/src/lib/price-form.ts#L526) |
-| `price-form.d8bc74fd` | 写死 | 上车点在这个区域加 {…}，下车点在这个区域加 {…}（报价时加进一口价）。 | 文字 | [price-form.ts:527](../../apps/web/src/lib/price-form.ts#L527) |
-| `price-form.5d630933` | 写死 | 超公里每公里 {…} | 文字 | [price-form.ts:528](../../apps/web/src/lib/price-form.ts#L528) |
-| `price-form.959dab98` | 写死 | 超时不另收 | 文字 | [price-form.ts:528](../../apps/web/src/lib/price-form.ts#L528) |
-| `price-form.bd7036cc` | 写死 | 超时每小时 {…} | 文字 | [price-form.ts:528](../../apps/web/src/lib/price-form.ts#L528) |
-| `price-form.d71b3d0d` | 写死 | 超公里不另收 | 文字 | [price-form.ts:528](../../apps/web/src/lib/price-form.ts#L528) |
-| `price-form.23754d19` | 写死 | {…} 小时、{packageKm} 公里以内 {…}；{…}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。 | 文字 | [price-form.ts:529](../../apps/web/src/lib/price-form.ts#L529) |
-| `price-form.0f63807b` | 写死 | 现在是停用的，不会用来报价。 | 文字 | [price-form.ts:533](../../apps/web/src/lib/price-form.ts#L533) |
-| `price-form.acf757e4` | 写死 | {validFrom} 至 {validTo} 有效。 | 文字 | [price-form.ts:533](../../apps/web/src/lib/price-form.ts#L533) |
-| `price-form.d587922a` | 写死 | {validFrom} 起一直有效。 | 文字 | [price-form.ts:533](../../apps/web/src/lib/price-form.ts#L533) |
-| `price-form.04152fc4` | 写死 | 每单 {…}，含 {includedKm} 公里，超出不另收。 | 文字 | [price-form.ts:542](../../apps/web/src/lib/price-form.ts#L542) |
-| `price-form.69fb2f08` | 写死 | 每单 {…}，含 {includedKm} 公里，超出每公里 {…}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 {…} 公里 = {…} + {over} 公里 × {…} = {…}。 | 文字 | [price-form.ts:546](../../apps/web/src/lib/price-form.ts#L546) |
-| `price-form.41f939ca` | 写死 | {text} 起 | 文字 | [price-form.ts:553](../../apps/web/src/lib/price-form.ts#L553) |
+| `price-form.5ac71c53` | 写死 | {…}金额不能有小数 | 文字 | [price-form.ts:213](../../apps/web/src/lib/price-form.ts#L213) |
+| `price-form.af01883e` | 写死 | {currency} 最多 {digits} 位小数 | 文字 | [price-form.ts:213](../../apps/web/src/lib/price-form.ts#L213) |
+| `price-form.64fdb5ae` | 写死 | 请填数字 | 文字 | [price-form.ts:228](../../apps/web/src/lib/price-form.ts#L228)、258、267、271 行 |
+| `price-form.ca1ac7de` | 写死 | 超出每公里不能是负数 | 文字 | [price-form.ts:228](../../apps/web/src/lib/price-form.ts#L228) |
+| `price-form.d226badf` | 写死 | 超出每公里最多 {…} | 文字 | [price-form.ts:231](../../apps/web/src/lib/price-form.ts#L231) |
+| `price-form.168fc2f3` | 写死 | 请填{name}{…} | 文字 | [price-form.ts:250](../../apps/web/src/lib/price-form.ts#L250) |
+| `price-form.310082b2` | 写死 | ，不另收请填 0 | 文字 | [price-form.ts:250](../../apps/web/src/lib/price-form.ts#L250) |
+| `price-form.373e81b9` | 写死 | {name}不能是负数 | 文字 | [price-form.ts:254](../../apps/web/src/lib/price-form.ts#L254) |
+| `price-form.19f749c6` | 写死 | {name}最多 {…} | 文字 | [price-form.ts:261](../../apps/web/src/lib/price-form.ts#L261) |
+| `price-form.dfbee73d` | 写死 | {name}要大于 0 | 文字 | [price-form.ts:262](../../apps/web/src/lib/price-form.ts#L262) |
+| `price-form.e042e248` | 写死 | 请填 0 到 {…} 之间的数，最多 1 位小数 | 文字 | [price-form.ts:267](../../apps/web/src/lib/price-form.ts#L267) |
+| `price-form.fe346593` | 写死 | 请填 {min} 到 {max} 之间的整数 | 文字 | [price-form.ts:271](../../apps/web/src/lib/price-form.ts#L271) |
+| `price-form.7e13d9b8` | 写死 | 请填开始日期 | 文字 | [price-form.ts:277](../../apps/web/src/lib/price-form.ts#L277) |
+| `price-form.9a67d878` | 写死 | 这不是一个日期，请按 2026-10-08 的格式填写 | 文字 | [price-form.ts:278](../../apps/web/src/lib/price-form.ts#L278)、279 行 |
+| `price-form.ee9487c0` | 写死 | 结束日期不能早于开始日期 | 文字 | [price-form.ts:280](../../apps/web/src/lib/price-form.ts#L280) |
+| `price-form.c8bf57b3` | 写死 | 起步价是 0 时，请填最低消费 | 文字 | [price-form.ts:282](../../apps/web/src/lib/price-form.ts#L282) |
+| `price-form.3cd44cda` | 写死 | 这一行不符合要求（{…}） | 文字 | [price-form.ts:295](../../apps/web/src/lib/price-form.ts#L295) |
+| `price-form.3ea88e5e` | 写死 | 最低消费比起步价低，不会起作用。 | 文字 | [price-form.ts:320](../../apps/web/src/lib/price-form.ts#L320) |
+| `price-form.0c5a39d3` | 写死 | 将删除 | 文字 | [price-form.ts:453](../../apps/web/src/lib/price-form.ts#L453) |
+| `price-form.dbc86be3` | 写死 | 和别的价格日期重叠 | 文字 | [price-form.ts:455](../../apps/web/src/lib/price-form.ts#L455) |
+| `price-form.bca47704` | 写死 | 新的，未保存 | 文字 | [price-form.ts:456](../../apps/web/src/lib/price-form.ts#L456) |
+| `price-form.9c065ccc` | 写死 | 改过，未保存 | 文字 | [price-form.ts:457](../../apps/web/src/lib/price-form.ts#L457) |
+| `price-form.eb143a64` | 写死 | 没有价格 | 文字 | [price-form.ts:458](../../apps/web/src/lib/price-form.ts#L458)、460 行 |
+| `price-form.a1118793` | 写死 | 已停用 | 文字 | [price-form.ts:461](../../apps/web/src/lib/price-form.ts#L461) |
+| `price-form.5bdeac6f` | 写死 | 已过期 | 文字 | [price-form.ts:462](../../apps/web/src/lib/price-form.ts#L462) |
+| `price-form.7c7d646f` | 写死 | {validFrom} 起生效 | 文字 | [price-form.ts:463](../../apps/web/src/lib/price-form.ts#L463) |
+| `price-form.f73db8c0` | 写死 | {validTo} 到期，之后没有价格 | 文字 | [price-form.ts:467](../../apps/web/src/lib/price-form.ts#L467) |
+| `price-form.78fe2909` | 写死 | 生效中 | 文字 | [price-form.ts:469](../../apps/web/src/lib/price-form.ts#L469) |
+| `price-form.ae7c6284` | 写死 | 每单 {…}，不看里程和时长。 | 文字 | [price-form.ts:519](../../apps/web/src/lib/price-form.ts#L519) |
+| `price-form.3b6b6f09` | 写死 | {…} 公里 | 文字 | [price-form.ts:521](../../apps/web/src/lib/price-form.ts#L521) |
+| `price-form.67d04291` | 写死 | 起步价里不含里程 | 文字 | [price-form.ts:521](../../apps/web/src/lib/price-form.ts#L521) |
+| `price-form.9745f356` | 写死 | 起步价里不含时长 | 文字 | [price-form.ts:521](../../apps/web/src/lib/price-form.ts#L521) |
+| `price-form.d295942f` | 写死 | {startMinutes} 分钟 | 文字 | [price-form.ts:521](../../apps/web/src/lib/price-form.ts#L521) |
+| `price-form.47bf86c2` | 写死 | 起步价 {…}（不含里程和时长） | 文字 | [price-form.ts:522](../../apps/web/src/lib/price-form.ts#L522) |
+| `price-form.99866cbb` | 写死 | 以内 | 文字 | [price-form.ts:522](../../apps/web/src/lib/price-form.ts#L522) |
+| `price-form.34aa840b` | 写死 | 每公里 {…}（不足 1 公里按比例） | 文字 | [price-form.ts:523](../../apps/web/src/lib/price-form.ts#L523) |
+| `price-form.389c7c63` | 写死 | 每分钟 {…} | 文字 | [price-form.ts:523](../../apps/web/src/lib/price-form.ts#L523) |
+| `price-form.7a3b5a9b` | 写死 | 超出里程不另收 | 文字 | [price-form.ts:523](../../apps/web/src/lib/price-form.ts#L523) |
+| `price-form.e2e7a4d8` | 写死 | 超出时长不另收 | 文字 | [price-form.ts:523](../../apps/web/src/lib/price-form.ts#L523) |
+| `price-form.2972af97` | 写死 | ；最少收 {…} | 文字 | [price-form.ts:525](../../apps/web/src/lib/price-form.ts#L525) |
+| `price-form.544a45f2` | 写死 | {within}；超出的部分{…}{…}。按预估的里程和时长报价，不按实际跑的结算。例：预估 {…} 公里、{…} 分钟 = {…}。 | 文字 | [price-form.ts:525](../../apps/web/src/lib/price-form.ts#L525) |
+| `price-form.1874272f` | 写死 | 经停点在这个区域加 {…}，同一区域一单只加一次（报价时加进一口价）。 | 文字 | [price-form.ts:527](../../apps/web/src/lib/price-form.ts#L527) |
+| `price-form.e557024d` | 写死 | {…} 小时机场套餐 {…}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。 | 文字 | [price-form.ts:529](../../apps/web/src/lib/price-form.ts#L529) |
+| `price-form.d8bc74fd` | 写死 | 上车点在这个区域加 {…}，下车点在这个区域加 {…}（报价时加进一口价）。 | 文字 | [price-form.ts:530](../../apps/web/src/lib/price-form.ts#L530) |
+| `price-form.5d630933` | 写死 | 超公里每公里 {…} | 文字 | [price-form.ts:531](../../apps/web/src/lib/price-form.ts#L531) |
+| `price-form.959dab98` | 写死 | 超时不另收 | 文字 | [price-form.ts:531](../../apps/web/src/lib/price-form.ts#L531) |
+| `price-form.bd7036cc` | 写死 | 超时每小时 {…} | 文字 | [price-form.ts:531](../../apps/web/src/lib/price-form.ts#L531) |
+| `price-form.d71b3d0d` | 写死 | 超公里不另收 | 文字 | [price-form.ts:531](../../apps/web/src/lib/price-form.ts#L531) |
+| `price-form.23754d19` | 写死 | {…} 小时、{packageKm} 公里以内 {…}；{…}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。 | 文字 | [price-form.ts:532](../../apps/web/src/lib/price-form.ts#L532) |
+| `price-form.0f63807b` | 写死 | 现在是停用的，不会用来报价。 | 文字 | [price-form.ts:536](../../apps/web/src/lib/price-form.ts#L536) |
+| `price-form.acf757e4` | 写死 | {validFrom} 至 {validTo} 有效。 | 文字 | [price-form.ts:536](../../apps/web/src/lib/price-form.ts#L536) |
+| `price-form.d587922a` | 写死 | {validFrom} 起一直有效。 | 文字 | [price-form.ts:536](../../apps/web/src/lib/price-form.ts#L536) |
+| `price-form.04152fc4` | 写死 | 每单 {…}，含 {includedKm} 公里，超出不另收。 | 文字 | [price-form.ts:545](../../apps/web/src/lib/price-form.ts#L545) |
+| `price-form.69fb2f08` | 写死 | 每单 {…}，含 {includedKm} 公里，超出每公里 {…}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 {…} 公里 = {…} + {over} 公里 × {…} = {…}。 | 文字 | [price-form.ts:549](../../apps/web/src/lib/price-form.ts#L549) |
+| `price-form.41f939ca` | 写死 | {text} 起 | 文字 | [price-form.ts:556](../../apps/web/src/lib/price-form.ts#L556) |
 
 ## 后台（pricing-basis-display.ts）
 

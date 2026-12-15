@@ -26,6 +26,7 @@ import {
   type StepForm,
   WEEKDAY_NAMES,
   cycleText,
+  weekdayLabel,
   emptyAdjustForm,
   exactMoneyText,
   formFromAdjustRule,
@@ -245,7 +246,7 @@ export function AdjustRuleForm({ shared, ruleId }: { shared: PricesShared; ruleI
   const countryOptions = [...new Set([...knownCountries, ...form.countries])];
   const matchedHolidays = (holidayData?.items ?? []).filter((item) => form.countries.includes(item.country_code) && item.date >= holidayStart && item.date <= holidayTo).sort((x, y) => x.date.localeCompare(y.date));
   const countryLabel = (code: string): string => countryName(code) ?? code;
-  const weekdayName = (date: string): string => WEEKDAY_NAMES[weekdayOf(date) - 1] ?? "";
+  const weekdayName = (date: string): string => weekdayLabel(weekdayOf(date), lang);
 
   const chooseCycle = (cycle: CycleType): void => {
     if (cycle === "holidays" && form.countries.length === 0 && homeCountry !== null && knownCountries.includes(homeCountry)) return change({ cycle, countries: [homeCountry] });
@@ -785,12 +786,12 @@ export function AdjustRuleForm({ shared, ruleId }: { shared: PricesShared; ruleI
             {form.cycle === "weekly" && (
               <div className="adjust-form__sub">
                 <div className="weekdays" id="adjust-weekdays" role="group" aria-label={tx("每周的哪几天", "Which weekdays")}>
-                  {WEEKDAY_NAMES.map((name, index) => {
+                  {WEEKDAY_NAMES.map((_, index) => {
                     const day = index + 1;
                     const on = form.weekdays.includes(day);
                     return (
                       <button key={day} type="button" className={on ? "weekdays__day weekdays__day--on" : "weekdays__day"} aria-pressed={on} disabled={saving} onClick={() => change({ weekdays: on ? form.weekdays.filter((entry) => entry !== day) : [...form.weekdays, day].sort((x, y) => x - y) })}>
-                        {name}
+                        {weekdayLabel(index + 1, lang)}
                       </button>
                     );
                   })}

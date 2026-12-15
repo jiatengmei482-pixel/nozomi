@@ -3602,10 +3602,10 @@
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.7cbd9b27,写死,之后修改任何规则，保存后大约 1 分钟生效。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,347,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.1a4d4901,写死,现在上架也卖不出去,文字,"tx(""Listingnowwon’tsell"")",apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：上架检查（PublishStep.tsx）,PublishStep.23d3b062,写死,：库存是限量的，从今天起没有一天有库存。可以先去设库存，也可以先上架、之后再设。,文字,tx(),apps/web/src/pages/products/PublishStep.tsx,353,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b5bf86c3,写死,按次,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ce66f14a,写死,用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,32,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.712c5279,写死,按用车时间和夜间时段重叠的小时数加收。包车一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eeb3cd7c,写死,按小时,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.b5bf86c3,写死,按次,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.ce66f14a,写死,用车时间在夜间时段里，就加收一次这个金额。接送机一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,33,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.712c5279,写死,按用车时间和夜间时段重叠的小时数加收。包车一般用这种。,说明,hint,apps/web/src/pages/products/ServiceRulesStep.tsx,34,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.eeb3cd7c,写死,按小时,名称,label,apps/web/src/pages/products/ServiceRulesStep.tsx,34,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5a274e6b,写死, / 个,文字,per_item,apps/web/src/pages/products/ServiceRulesStep.tsx,42,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.5c64e323,写死, / 小时,文字,per_duration,apps/web/src/pages/products/ServiceRulesStep.tsx,42,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：② 服务规则（ServiceRulesStep.tsx）,ServiceRulesStep.fd070ba6,写死, / 人,文字,per_person,apps/web/src/pages/products/ServiceRulesStep.tsx,42,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -4088,188 +4088,188 @@
 供应商后台,多个页面共用：导出 / 下载模版（useDownload.tsx）,useDownload.cae8b3aa,写死,已开始下载「{name}」,文字,tx(),apps/web/src/pages/products/inventory/useDownload.tsx,35,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：导出 / 下载模版（useDownload.tsx）,useDownload.76b78876,写死,文件没有准备好，请稍后再试。,文字,tx(),apps/web/src/pages/products/inventory/useDownload.tsx,47,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：导出 / 下载模版（useDownload.tsx）,useDownload.f3c5d269,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/inventory/useDownload.tsx,50,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.35c03763,写死,出行日期里的每一天。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,55,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.db0382e5,写死,每天,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,55 372,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.308c9c2b,写死,出行日期里的每个周几。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,56,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5dad33a4,写死,每周的某几天,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,56,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.13e19698,写死,一天一天挑，不连续也行。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,57,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e1de2297,写死,指定日期,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,57,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.15147943,写死,节假日,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,58,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2b24aee6,写死,平台登记的节假日，出行日期里遇到就算。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,58,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0babdf2c,写死,{name}（复制）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,141,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.25a235a4,写死,‹ 回到调价规则,文字,"tx(""‹Backtoadjustmentrules"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,173,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6d0a0913,写死,‹ 回到价格日历,文字,"tx(""‹Backtothepricecalendar"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,173,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b46e65c3,写死,回到调价规则,按钮,<LinkButton>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,180 194 639 678,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c757579d,写死,运营后台不能新建调价规则,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,180,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dc5eaf82,写死,运营后台只能查看供应商的商品，不能修改。要改的话，请联系供应商在供应商后台新建。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,180,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fcd0f2e7,写死,新建调价规则需要修改商品的权限。需要的话，请联系你们的管理员开通。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,180,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.feded428,写死,你没有权限查看这里,文字,"tx(""Youdon'thavepermissiontoviewthis"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,180,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.20cc64f7,写死,找不到这条调价规则,文字,"tx(""Adjustmentrulenotfound"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,194,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.af9e4ef9,写死,它可能已被别人删除。,文字,"tx(""Someonemayhavedeletedit."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,194,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.223a3391,写死,一个旧的区域,文字,"tx(""Anoldarea"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,202,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.981cc8fb,写死,一个旧的车型组,文字,"tx(""Anoldvehiclegroup"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,206,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2c4f36ac,写死,{packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,227 714,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bd8355de,写死,整个商品,文字,"tx(""Wholeproduct"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,228,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0d7857a3,写死,这不是一个日期，请按 2026-10-08 的格式填写,文字,"tx(""Notadate;usetheformat2026-10-08"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7724bbb0,写死,{date} 已经在里面了,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,259,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7b7531fd,写死,最多 {maxAdjustDates} 个日期,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4fa0111a,写死,已保存「{name}」,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8a21c46d,写死,已新建调价规则「{name}」,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,289,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.455f514d,写死,不能保存。,文字,"tx(""Can'tsave."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,296 297 338,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.77a3fe6e,写死, {count} 条,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,296,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e8e544ea,写死,按适用范围内的{…}价格算，调完不大于 0。请把下调改小、缩小适用范围，或先不勾「启用」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,296,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.10bcf8b2,写死,保存,文字,"tx(""save"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,298 314 1044,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.042da7e3,写死,车型组：有的车型组已经不在这个商品里，请重新选,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a7af24ea,写死,区域：有的区域已经不在这个商品里，请重新选,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,302,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9fba8b5a,写死,提交的内容不符合要求，请检查后重试。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,308,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4752e919,写死,同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,310,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.50f70cd8,写死,这个商品已上架，改成这样就不满足上架的条件了。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b0369a14,写死,没有保存。,文字,"tx(""Notsaved."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9a6c25aa,写死,；另有 {…} 条价格也是这样,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,339,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f3d0c548,写死,按「{…}」的价格 {…} 算，调完不大于 0{…}。请把下调改小、缩小适用范围，或先不勾「启用」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,339,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.80dc506c,写死,试算里填的那个数,文字,"tx(""thenumberenteredinthetrial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,343,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bc8e6a0d,写死,「{…}」的价格,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,343,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.113dc4cd,写死,上调,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,350 1004,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cd23b77f,写死,下调,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,350 1005,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d3391dea,写死,{…}了约 {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,350,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.432c418f,写死,（还没有填{what}）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,361,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5e335587,写死,日期,文字,"tx(""dates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,367,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aaf536e1,写死,周几,文字,"tx(""weekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,370,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.221b9006,写死,哪国的节假日,文字,"tx(""whichcountry’sholidays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,371,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2b7a621f,写死,全天,文字,"tx(""allday"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,376 918,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b3a45341,写死,时段,文字,"tx(""timewindow"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,376 611 913 918,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4d68ff20,写死,车型组,文字,"tx(""vehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 615 960 961,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a20c6ff4,写死,全部车型组,文字,"tx(""allvehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 616 961,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d7a41872,写死,全部区域,文字,"tx(""allareas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 614 950,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f89aa471,写死,区域,文字,"tx(""areas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 613 949 950,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4ae02834,写死,套餐,文字,"tx(""packages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,379 625 979 980,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6fcd226d,写死,全部套餐,文字,"tx(""allpackages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,379 626 980,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c9a9e306,写死,{hours} 小时,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,379 626 983,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4c437c9e,写死,{…} 、{slot}； {…} ：在基础价上 {…} 。,正文,<<>>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,408,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.904b8333,写死,，再,正文,<span>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,419,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cb308f62,写死,怎么调,文字,"tx(""howtoadjust"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,423 629 994,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2f301140,写死,平台还没有登记节假日，暂时不能选。可以先用「指定日期」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,463,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2348b198,写死,新建调价规则,文字,"tx(""Newadjustmentrule"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,489,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.00a925ed,写死,这条规则的意思,文字,"tx(""Whatthisrulemeans"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,495,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.777d31d9,写死,用哪个价来算,文字,"tx(""Pricetocalculatewith"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,501,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a8d092d4,写死,（不超出起步时）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,508,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9f7628b9,写死,自己填一个数,文字,"tx(""Enteranumber"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,512,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.ebdae38b,写死,用来试算的基础价,文字,"tx(""Basepriceforthetrial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,516,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7031ddf7,写死,填一个基础价，这里会一步一步算给你看。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,522,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.ff0a55f7,写死,把「怎么调」的每一步填好，这里会一步一步算给你看。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,524,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aed5f91e,写死,试算,文字,"tx(""Trial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,527,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.af3eb2a3,写死,步骤,文字,"tx(""Step"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,532,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9e62a4e6,写死,变化,文字,"tx(""Change"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aea57740,写死,算完是,文字,"tx(""Result"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,538,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a3587ca6,写死,基础价,文字,"tx(""Baseprice"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bf759ef8,写死,第 {…} 步　{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,550,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5d7f7b7c,写死,（还没取整）,文字,"tx(""(notyetrounded)"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,554,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0cfbb037,写死,四舍五入、取整到 {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,559,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cb42d3ba,写死,四舍五入,文字,"tx(""Roundedtothenearestunit"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,559,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5a5302ea,写死,不大于 0,文字,"tx(""0orless"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,565,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3e78b778,写死,按这个价算下来不大于 0，这样的规则保存不了。请把下调改小。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,576,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.366bea08,写死,和基础价一样,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7ddd40ce,写死,比基础价{…} {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7dfa3589,写死,低,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.940925a1,写死,这条规则单独生效时：{…} → {…}，{…}。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cfb37bad,写死,高,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,579,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.10abf6a5,写死,同一天还命中别的调价规则的话，会接着往下算，最后才取整。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,581,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4702b3d6,写死,名称,文字,"tx(""Name"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,603 726 731 736,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.583260e0,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,605,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1aa12f0e,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,606,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e2c9584f,写死,已启用,文字,"tx(""Enabled"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,606,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1684e06a,写死,出行日期,文字,"tx(""Traveldates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,607 762,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f06a389c,写死,周期,文字,"tx(""Cycle"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,609 779 784,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8357bb5a,写死,方向,文字,"tx(""Direction"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,619 972 973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4ce5cb31,写死,第 {…} 步：{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,632,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1570377d,写死,有 {length} 处需要修改,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,663,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8c5d8171,写死,找不到这条调价规则，它可能已被别人删除。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,675,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1904ab16,写死,这个商品刚被别人修改过，你的修改还没有保存。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,685,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7d9edd9a,写死,点下面的按钮载入最新的内容，你在这里填的会留着。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,686,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.804cf117,写死,载入最新内容，保留我的修改,文字,"tx(""Loadlatestcontentandkeepmychanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,698,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.488a7ac0,写死,已按你在日历上选的填好了日期和适用范围（{…}）。想对全部区域或车型组都调，把下面的「对哪些」改成「全部」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,714,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6361102e,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,717,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a98f9884,写死,给自己人看的名字，会显示在价格日历上。例如「国庆旺季」「周末夜间」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,739,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9515f9e1,写死,保存后启用,文字,"tx(""Enableaftersaving"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,746,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e22b3665,写死,启用这条规则,文字,"tx(""Enablethisrule"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,746,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0a2b355c,写死,不勾 = 先存着，不参与报价。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.55da111f,写死,什么时候,文字,"tx(""When"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,756,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.87ace222,写死,下面三项同时满足的用车时间，才会被这条规则调价。都按{cityName}当地时间。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,758,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.58321eba,写死,从,文字,"tx(""From"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,765 923,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.92933e78,写死,不限,文字,"tx(""Any"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,766,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.da21fd61,写死,出行日期从,文字,"tx(""Traveldatesfrom"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,766,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.00e7368a,写死,到,文字,"tx(""To"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,769 927,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.37d4d7a6,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,770,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.45bf1ef6,写死,出行日期到,文字,"tx(""Traveldatesto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,770,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8ea27f86,写死,看的是用车日期，两头都算在内。「从」留空 = 不限开始；「到」留空 = 一直有效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,774,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.70d6dd1f,写死,每周的哪几天,文字,"tx(""Whichweekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,787,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1ab15f6f,写死,工作日,文字,"tx(""Weekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,798,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a1c289fe,写死,周末,文字,"tx(""Weekends"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,801,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d7a04757,写死,要添加的日期,文字,"tx(""Datetoadd"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,816,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.687f3b53,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,819,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.492acf19,写死,添加,文字,"tx(""Add"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,833,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7dd3f76c,写死,写成 2026-01-31 这样，一次加一天。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,837,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dd5b409f,写死,已选的日期,文字,"tx(""Chosendates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,844,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.700ceba9,写死,去掉 {date},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,848,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6ab56def,写死,节假日没有取到，请检查网络。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,863,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6ebe234c,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,865,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a68c1c5b,写死,平台还没有登记{…}的节假日，暂时不能按{…}的节假日调价。可以先用「指定日期」，或联系平台运营。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,873,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.38831307,写死,哪些国家的节假日,文字,"tx(""Whichcountries’holidays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,876,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2a8d5998,写死,{…}的节假日,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,877,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cba84031,写死,没有数据,文字,"tx(""Nodata"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,877,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dc679aaa,写死,{…}现在没有登记节假日，这一部分不会生效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,885,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.132bacc3,写死,出行日期里没有平台登记的假日，这条规则不会生效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,890,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.206c0c55,写死,今后 12 个月里,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,894,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3b57e94f,写死,{…}有 {length} 个假日：{…}{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,894,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6576fc80,写死,出行日期里,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,894,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.92f7e5db,写死, 等 {length} 个,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,897,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a9cda8d9,写死,节假日以平台登记的为准；平台之后补登或改动，这条规则会跟着变。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,905,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e9c65a93,写死,指定时段,文字,"tx(""Specifictimes"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,918,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6143f3ab,写死,时段从,文字,"tx(""Timewindowfrom"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,924,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.530585da,写死,时段到,文字,"tx(""Timewindowto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,928,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4c7cb5d2,写死,从开始的时间起算，到结束的时间之前为止：填 22:00 到 06:00，06:00 整用车的不算在内。（第 ② 步的服务时间是两头都算。）跨午夜的算在开始的那一天头上。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,935,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d4aa8047,写死,对哪些,文字,"tx(""Appliesto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,944,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6e2e1568,写死,不选就是全部。以后这个商品新加的区域、车型组也算在「全部」里。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,946,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.16cfc12c,写死,指定区域,文字,"tx(""Specificareas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,950 953,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.71328940,写死,已不在这个商品里,文字,"tx(""Nolongerinthisproduct"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,953 964,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fd292799,写死,有 {length} 个已经不在这个商品里，保存时会一起去掉。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,955 966,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e7e339d7,写死,指定车型组,文字,"tx(""Specificvehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,961 964,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6dacda34,写死,接站和送站,文字,"tx(""Stationpickupanddrop-off"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.994003d0,写死,接机和送机,文字,"tx(""Airportpickupanddrop-off"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b2cbc66e,写死,只接机,文字,"tx(""Airportpickuponly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.de2c803f,写死,只接站,文字,"tx(""Stationpickuponly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e4505987,写死,只送站,文字,"tx(""Stationdrop-offonly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e81dbb75,写死,只送机,文字,"tx(""Airportdrop-offonly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,973,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.295e06f7,写死,看的是客人这一单是接还是送，和价格规则里用的是「接送通用」还是单独的那一条无关。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.851c7beb,写死,指定套餐,文字,"tx(""Specificpackages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,980 983,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9927879b,写死,第 {…} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1002,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fb88e79f,写死,第 {…} 步的方向,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1003,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c23b204d,写死,第 {…} 步的方式,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1007,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8bfa73ce,写死,按比例,文字,"tx(""Bypercentage"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1008,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8465e46b,写死,按金额,文字,"tx(""Byamount"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1009,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a98a965b,写死,第 {…} 步的数值,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1012,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.41c22666,写死,第 {…} 步上移,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1016,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0fa2005f,写死,第 {…} 步下移,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1017,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.24d475a9,写死,至少保留一步,文字,"tx(""Keepatleastonestep"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1018,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aa4969b1,写死,删除第 {…} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1018,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.472e4822,写死,加一步,文字,"tx(""Addastep"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1029,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9efcd9cd,写死,最多 {maxAdjustSteps} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1031,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a14807c8,写死,几步从上到下依次算：后一步在前一步算完的结果上接着算。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1033,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.17e25fb1,写死,有未保存的修改,文字,"tx(""Unsavedchanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1039,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3a5a4472,写死,已上架，保存后约 1 分钟生效,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1039,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5d378cdb,写死,请先载入最新内容,文字,"tx(""Loadthelatestcontentfirst"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1039,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c26a8080,写死,这条规则已经不存在,文字,"tx(""Thisrulenolongerexists"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1039,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.34c07a3e,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1041,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.154d2f9f,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1043 1058,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8bfd7017,写死,这条规则调得很多，确认保存？,文字,"tx(""Thisruleadjustsalot.Saveanyway?"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1050,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.65affb96,写死,回去检查,文字,"tx(""Gobackandcheck"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1056,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e6ec0241,写死,确认保存,文字,"tx(""Saveanyway"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1059,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.46fcdf11,写死,按{label}算，{from} 会变成 ,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1066,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0ffdb01e,写死,。如果是多敲了一个 0，请回去改。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1069,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a49897e5,写死,这条调价规则有未保存的修改,文字,"tx(""Thisadjustmentrulehasunsavedchanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1075,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.45470ee6,写死,继续编辑,文字,"tx(""Keepediting"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1087,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c3d6e3a1,写死,不保存，离开,文字,"tx(""Leavewithoutsaving"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1101,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a64888b1,写死,离开后，这里填的内容不会保留。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1106,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.35c03763,写死,出行日期里的每一天。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,56,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.db0382e5,写死,每天,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,56 373,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.308c9c2b,写死,出行日期里的每个周几。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,57,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5dad33a4,写死,每周的某几天,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,57,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.13e19698,写死,一天一天挑，不连续也行。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,58,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e1de2297,写死,指定日期,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,58,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.15147943,写死,节假日,名称,label,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,59,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2b24aee6,写死,平台登记的节假日，出行日期里遇到就算。,说明,hint,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,59,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0babdf2c,写死,{name}（复制）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,142,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.25a235a4,写死,‹ 回到调价规则,文字,"tx(""‹Backtoadjustmentrules"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,174,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6d0a0913,写死,‹ 回到价格日历,文字,"tx(""‹Backtothepricecalendar"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,174,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b46e65c3,写死,回到调价规则,按钮,<LinkButton>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,181 195 640 679,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c757579d,写死,运营后台不能新建调价规则,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dc5eaf82,写死,运营后台只能查看供应商的商品，不能修改。要改的话，请联系供应商在供应商后台新建。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fcd0f2e7,写死,新建调价规则需要修改商品的权限。需要的话，请联系你们的管理员开通。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.feded428,写死,你没有权限查看这里,文字,"tx(""Youdon'thavepermissiontoviewthis"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.20cc64f7,写死,找不到这条调价规则,文字,"tx(""Adjustmentrulenotfound"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,195,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.af9e4ef9,写死,它可能已被别人删除。,文字,"tx(""Someonemayhavedeletedit."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,195,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.223a3391,写死,一个旧的区域,文字,"tx(""Anoldarea"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,203,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.981cc8fb,写死,一个旧的车型组,文字,"tx(""Anoldvehiclegroup"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,207,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2c4f36ac,写死,{packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,228 715,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bd8355de,写死,整个商品,文字,"tx(""Wholeproduct"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,229,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0d7857a3,写死,这不是一个日期，请按 2026-10-08 的格式填写,文字,"tx(""Notadate;usetheformat2026-10-08"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,259,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7724bbb0,写死,{date} 已经在里面了,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,260,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7b7531fd,写死,最多 {maxAdjustDates} 个日期,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4fa0111a,写死,已保存「{name}」,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,290,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8a21c46d,写死,已新建调价规则「{name}」,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,290,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.455f514d,写死,不能保存。,文字,"tx(""Can'tsave."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,297 298 339,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.77a3fe6e,写死, {count} 条,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,297,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e8e544ea,写死,按适用范围内的{…}价格算，调完不大于 0。请把下调改小、缩小适用范围，或先不勾「启用」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,297,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.10bcf8b2,写死,保存,文字,"tx(""save"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,299 315 1045,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.042da7e3,写死,车型组：有的车型组已经不在这个商品里，请重新选,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a7af24ea,写死,区域：有的区域已经不在这个商品里，请重新选,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,303,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9fba8b5a,写死,提交的内容不符合要求，请检查后重试。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,309,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4752e919,写死,同时有其他人在修改相关的数据，这次没有保存成功。请再点一次保存。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.50f70cd8,写死,这个商品已上架，改成这样就不满足上架的条件了。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b0369a14,写死,没有保存。,文字,"tx(""Notsaved."")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9a6c25aa,写死,；另有 {…} 条价格也是这样,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,340,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f3d0c548,写死,按「{…}」的价格 {…} 算，调完不大于 0{…}。请把下调改小、缩小适用范围，或先不勾「启用」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,340,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.80dc506c,写死,试算里填的那个数,文字,"tx(""thenumberenteredinthetrial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,344,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bc8e6a0d,写死,「{…}」的价格,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,344,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.113dc4cd,写死,上调,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,351 1005,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cd23b77f,写死,下调,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,351 1006,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d3391dea,写死,{…}了约 {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,351,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.432c418f,写死,（还没有填{what}）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5e335587,写死,日期,文字,"tx(""dates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,368,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aaf536e1,写死,周几,文字,"tx(""weekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,371,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.221b9006,写死,哪国的节假日,文字,"tx(""whichcountry’sholidays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,372,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2b7a621f,写死,全天,文字,"tx(""allday"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 919,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b3a45341,写死,时段,文字,"tx(""timewindow"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,377 612 914 919,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4d68ff20,写死,车型组,文字,"tx(""vehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,378 616 961 962,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a20c6ff4,写死,全部车型组,文字,"tx(""allvehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,378 617 962,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d7a41872,写死,全部区域,文字,"tx(""allareas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,378 615 951,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f89aa471,写死,区域,文字,"tx(""areas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,378 614 950 951,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4ae02834,写死,套餐,文字,"tx(""packages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,380 626 980 981,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6fcd226d,写死,全部套餐,文字,"tx(""allpackages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,380 627 981,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c9a9e306,写死,{hours} 小时,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,380 627 984,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4c437c9e,写死,{…} 、{slot}； {…} ：在基础价上 {…} 。,正文,<<>>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,409,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.904b8333,写死,，再,正文,<span>,apps/web/src/pages/products/prices/AdjustRuleForm.tsx,420,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cb308f62,写死,怎么调,文字,"tx(""howtoadjust"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,424 630 995,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2f301140,写死,平台还没有登记节假日，暂时不能选。可以先用「指定日期」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,464,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2348b198,写死,新建调价规则,文字,"tx(""Newadjustmentrule"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,490,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.00a925ed,写死,这条规则的意思,文字,"tx(""Whatthisrulemeans"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,496,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.777d31d9,写死,用哪个价来算,文字,"tx(""Pricetocalculatewith"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,502,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a8d092d4,写死,（不超出起步时）,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,509,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9f7628b9,写死,自己填一个数,文字,"tx(""Enteranumber"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,513,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.ebdae38b,写死,用来试算的基础价,文字,"tx(""Basepriceforthetrial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7031ddf7,写死,填一个基础价，这里会一步一步算给你看。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.ff0a55f7,写死,把「怎么调」的每一步填好，这里会一步一步算给你看。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,525,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aed5f91e,写死,试算,文字,"tx(""Trial"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,528,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.af3eb2a3,写死,步骤,文字,"tx(""Step"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,533,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9e62a4e6,写死,变化,文字,"tx(""Change"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,536,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aea57740,写死,算完是,文字,"tx(""Result"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a3587ca6,写死,基础价,文字,"tx(""Baseprice"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,545,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.bf759ef8,写死,第 {…} 步　{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,551,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5d7f7b7c,写死,（还没取整）,文字,"tx(""(notyetrounded)"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,555,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0cfbb037,写死,四舍五入、取整到 {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,560,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cb42d3ba,写死,四舍五入,文字,"tx(""Roundedtothenearestunit"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,560,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5a5302ea,写死,不大于 0,文字,"tx(""0orless"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,566,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3e78b778,写死,按这个价算下来不大于 0，这样的规则保存不了。请把下调改小。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,577,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.366bea08,写死,和基础价一样,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,580,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7ddd40ce,写死,比基础价{…} {…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,580,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7dfa3589,写死,低,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,580,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.940925a1,写死,这条规则单独生效时：{…} → {…}，{…}。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,580,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cfb37bad,写死,高,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,580,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.10abf6a5,写死,同一天还命中别的调价规则的话，会接着往下算，最后才取整。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,582,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4702b3d6,写死,名称,文字,"tx(""Name"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,604 727 732 737,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.583260e0,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,606,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1aa12f0e,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,607,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e2c9584f,写死,已启用,文字,"tx(""Enabled"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,607,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1684e06a,写死,出行日期,文字,"tx(""Traveldates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,608 763,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.f06a389c,写死,周期,文字,"tx(""Cycle"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,610 780 785,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8357bb5a,写死,方向,文字,"tx(""Direction"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,620 973 974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4ce5cb31,写死,第 {…} 步：{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1570377d,写死,有 {length} 处需要修改,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,664,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8c5d8171,写死,找不到这条调价规则，它可能已被别人删除。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,676,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1904ab16,写死,这个商品刚被别人修改过，你的修改还没有保存。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,686,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7d9edd9a,写死,点下面的按钮载入最新的内容，你在这里填的会留着。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.804cf117,写死,载入最新内容，保留我的修改,文字,"tx(""Loadlatestcontentandkeepmychanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,699,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.488a7ac0,写死,已按你在日历上选的填好了日期和适用范围（{…}）。想对全部区域或车型组都调，把下面的「对哪些」改成「全部」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,715,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6361102e,写死,知道了,文字,"tx(""Gotit"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,718,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a98f9884,写死,给自己人看的名字，会显示在价格日历上。例如「国庆旺季」「周末夜间」。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,740,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9515f9e1,写死,保存后启用,文字,"tx(""Enableaftersaving"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e22b3665,写死,启用这条规则,文字,"tx(""Enablethisrule"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,747,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0a2b355c,写死,不勾 = 先存着，不参与报价。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,748,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.55da111f,写死,什么时候,文字,"tx(""When"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,757,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.87ace222,写死,下面三项同时满足的用车时间，才会被这条规则调价。都按{cityName}当地时间。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,759,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.58321eba,写死,从,文字,"tx(""From"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,766 924,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.92933e78,写死,不限,文字,"tx(""Any"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,767,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.da21fd61,写死,出行日期从,文字,"tx(""Traveldatesfrom"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,767,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.00e7368a,写死,到,文字,"tx(""To"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,770 928,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.37d4d7a6,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,771,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.45bf1ef6,写死,出行日期到,文字,"tx(""Traveldatesto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,771,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8ea27f86,写死,看的是用车日期，两头都算在内。「从」留空 = 不限开始；「到」留空 = 一直有效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,775,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.70d6dd1f,写死,每周的哪几天,文字,"tx(""Whichweekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,788,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.1ab15f6f,写死,工作日,文字,"tx(""Weekdays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,799,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a1c289fe,写死,周末,文字,"tx(""Weekends"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,802,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d7a04757,写死,要添加的日期,文字,"tx(""Datetoadd"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,817,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.687f3b53,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,820,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.492acf19,写死,添加,文字,"tx(""Add"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,834,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.7dd3f76c,写死,写成 2026-01-31 这样，一次加一天。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,838,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dd5b409f,写死,已选的日期,文字,"tx(""Chosendates"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,845,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.700ceba9,写死,去掉 {date},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,849,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6ab56def,写死,节假日没有取到，请检查网络。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,864,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6ebe234c,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,866,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a68c1c5b,写死,平台还没有登记{…}的节假日，暂时不能按{…}的节假日调价。可以先用「指定日期」，或联系平台运营。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,874,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.38831307,写死,哪些国家的节假日,文字,"tx(""Whichcountries’holidays"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,877,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.2a8d5998,写死,{…}的节假日,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,878,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.cba84031,写死,没有数据,文字,"tx(""Nodata"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,878,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.dc679aaa,写死,{…}现在没有登记节假日，这一部分不会生效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,886,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.132bacc3,写死,出行日期里没有平台登记的假日，这条规则不会生效。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,891,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.206c0c55,写死,今后 12 个月里,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,895,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3b57e94f,写死,{…}有 {length} 个假日：{…}{…},文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,895,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6576fc80,写死,出行日期里,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,895,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.92f7e5db,写死, 等 {length} 个,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,898,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a9cda8d9,写死,节假日以平台登记的为准；平台之后补登或改动，这条规则会跟着变。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,906,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e9c65a93,写死,指定时段,文字,"tx(""Specifictimes"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,919,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6143f3ab,写死,时段从,文字,"tx(""Timewindowfrom"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,925,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.530585da,写死,时段到,文字,"tx(""Timewindowto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,929,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.4c7cb5d2,写死,从开始的时间起算，到结束的时间之前为止：填 22:00 到 06:00，06:00 整用车的不算在内。（第 ② 步的服务时间是两头都算。）跨午夜的算在开始的那一天头上。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,936,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.d4aa8047,写死,对哪些,文字,"tx(""Appliesto"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,945,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6e2e1568,写死,不选就是全部。以后这个商品新加的区域、车型组也算在「全部」里。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,947,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.16cfc12c,写死,指定区域,文字,"tx(""Specificareas"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,951 954,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.71328940,写死,已不在这个商品里,文字,"tx(""Nolongerinthisproduct"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,954 965,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fd292799,写死,有 {length} 个已经不在这个商品里，保存时会一起去掉。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,956 967,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e7e339d7,写死,指定车型组,文字,"tx(""Specificvehiclegroups"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,962 965,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.6dacda34,写死,接站和送站,文字,"tx(""Stationpickupanddrop-off"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.994003d0,写死,接机和送机,文字,"tx(""Airportpickupanddrop-off"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.b2cbc66e,写死,只接机,文字,"tx(""Airportpickuponly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.de2c803f,写死,只接站,文字,"tx(""Stationpickuponly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e4505987,写死,只送站,文字,"tx(""Stationdrop-offonly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e81dbb75,写死,只送机,文字,"tx(""Airportdrop-offonly"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,974,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.295e06f7,写死,看的是客人这一单是接还是送，和价格规则里用的是「接送通用」还是单独的那一条无关。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,975,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.851c7beb,写死,指定套餐,文字,"tx(""Specificpackages"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,981 984,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9927879b,写死,第 {…} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1003,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.fb88e79f,写死,第 {…} 步的方向,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1004,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c23b204d,写死,第 {…} 步的方式,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1008,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8bfa73ce,写死,按比例,文字,"tx(""Bypercentage"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1009,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8465e46b,写死,按金额,文字,"tx(""Byamount"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1010,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a98a965b,写死,第 {…} 步的数值,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1013,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.41c22666,写死,第 {…} 步上移,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1017,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0fa2005f,写死,第 {…} 步下移,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1018,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.24d475a9,写死,至少保留一步,文字,"tx(""Keepatleastonestep"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1019,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.aa4969b1,写死,删除第 {…} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1019,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.472e4822,写死,加一步,文字,"tx(""Addastep"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1030,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.9efcd9cd,写死,最多 {maxAdjustSteps} 步,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1032,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a14807c8,写死,几步从上到下依次算：后一步在前一步算完的结果上接着算。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1034,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.17e25fb1,写死,有未保存的修改,文字,"tx(""Unsavedchanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1040,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.3a5a4472,写死,已上架，保存后约 1 分钟生效,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1040,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.5d378cdb,写死,请先载入最新内容,文字,"tx(""Loadthelatestcontentfirst"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1040,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c26a8080,写死,这条规则已经不存在,文字,"tx(""Thisrulenolongerexists"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1040,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.34c07a3e,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1042,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.154d2f9f,写死,保存中…,文字,"tx(""Saving…"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1044 1059,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.8bfd7017,写死,这条规则调得很多，确认保存？,文字,"tx(""Thisruleadjustsalot.Saveanyway?"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1051,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.65affb96,写死,回去检查,文字,"tx(""Gobackandcheck"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1057,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.e6ec0241,写死,确认保存,文字,"tx(""Saveanyway"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1060,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.46fcdf11,写死,按{label}算，{from} 会变成 ,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1067,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.0ffdb01e,写死,。如果是多敲了一个 0，请回去改。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1070,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a49897e5,写死,这条调价规则有未保存的修改,文字,"tx(""Thisadjustmentrulehasunsavedchanges"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1076,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.45470ee6,写死,继续编辑,文字,"tx(""Keepediting"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1088,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.c3d6e3a1,写死,不保存，离开,文字,"tx(""Leavewithoutsaving"")",apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1102,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：新建 / 编辑一条调价规则（AdjustRuleForm.tsx）,AdjustRuleForm.a64888b1,写死,离开后，这里填的内容不会保留。,文字,tx(),apps/web/src/pages/products/prices/AdjustRuleForm.tsx,1107,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「调价规则」页签的列表（AdjustRulesTab.tsx）,AdjustRulesTab.611ed1cb,写死,按适用范围内的价格算，调完超过了结算价的上限。请检查是不是多打了几个零。,文字,tooLargeText(),apps/web/src/pages/products/prices/AdjustRulesTab.tsx,57,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「调价规则」页签的列表（AdjustRulesTab.tsx）,AdjustRulesTab.9b96b45f,写死,已不在这个商品里的区域,文字,"tx(""Areanolongerinthisproduct"")",apps/web/src/pages/products/prices/AdjustRulesTab.tsx,109,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：「调价规则」页签的列表（AdjustRulesTab.tsx）,AdjustRulesTab.e0149f5e,写死,已不在这个商品里的车型组,文字,"tx(""Vehiclegroupnolongerinthisproduct"")",apps/web/src/pages/products/prices/AdjustRulesTab.tsx,113,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -4737,209 +4737,209 @@
 供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.90e16d5c,写死,生效日期,文字,"tx(""Validdates"")",apps/web/src/pages/products/prices/LayerTables.tsx,530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.6c73f8cd,写死,{valid_from} 起,文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：包车三层区域的价格页（LayerTables.tsx）,LayerTables.cc94f3b0,写死,{valid_from} 至 {valid_to},文字,tx(),apps/web/src/pages/products/prices/LayerTables.tsx,544,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.88095fcc,写死,分钟,文字,startMin,apps/web/src/pages/products/prices/PriceRulesTab.tsx,92,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f192cd57,写死,公里,文字,startKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,92,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.15689e20,写死, / 公里,文字,perKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.32e71665,写死, / 小时,文字,overHour,apps/web/src/pages/products/prices/PriceRulesTab.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a2deebe1,写死, / 分钟,文字,perMin,apps/web/src/pages/products/prices/PriceRulesTab.tsx,93,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f97ea334,写死,已移除的区域,名称,areaName(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,239,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.abd081b4,写死,已移除的车型组,名称,groupName(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,240,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.da192fa2,写死,{packageHours} 小时,名称,variantName(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,244,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.70b2dacb,写死,（第 {…} 段，共 {length} 段）,文字,segmentOrdinal(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,256,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a021ed40,写死,{from} 起{…},文字,dates,apps/web/src/pages/products/prices/PriceRulesTab.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fade3acd,写死,，到 {to},文字,dates,apps/web/src/pages/products/prices/PriceRulesTab.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fd763190,写死,未填开始日期,文字,dates,apps/web/src/pages/products/prices/PriceRulesTab.tsx,262,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b601a842,写死,（第 {…} 段，共 {length} 段，{dates}）,文字,segmentSuffix(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,263,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.10962a1a,写死,别人也改过这一条，请核对,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,282,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.2da4130d,写死,和 {…} 条价格的日期重叠,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,283,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3545441a,写死,{validFrom} 至 {validTo},文字,span(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,314 711,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.87ef5e54,写死,{validFrom} 起一直有效,文字,span(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,314 711,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.21472b34,写死,（已删除的区域）,名称,surchargeAreaName(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,322,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ec06f3aa,写死,（区域）,名称,surchargeAreaName(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,322,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f25ab924,写死,区域加价 · {…} · {…} · {packageHours} 小时,名称,surchargeLabel(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,324,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9b5c2e3a,写死,生效日期重叠——{…},文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,338 362,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b15db510,写死, · {packageHours} 小时,名称,layerLabel(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,346,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.272a9c86,写死,生效日期重叠——{text},文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,392,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5208d51e,写死,一次最多保存 {maxBatchChanges} 条。请先取消一部分修改，或分两次保存。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,394,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.12963d9e,写死,这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,396 535,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4d207932,写死,「{name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,469,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0c15dbc8,写死,「{name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,470,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d39da4a6,写死,「{name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,471,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0281da96,写死,「{name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,472,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4faa6cc8,写死,有 {count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,478,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5bf4e667,写死,一个商品最多 {maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,478,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.eeeafd11,写死,没有保存。,标题,title,apps/web/src/pages/products/prices/PriceRulesTab.tsx,478 530 535 545 551 590,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.48865b5d,写死,「{…}」已经不在这个商品里，这条价格保存不了。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,515,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7260efc9,写死,有 {…} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,530,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6228aa66,写死,有区域重叠，所以这一批都没有保存。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,545,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c45935a6,写死,迁移前的旧数据是只读的，请点「重新读取价格」后再保存。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,551,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1a46299e,写死,{valid_from} 起一直有效,文字,span(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,568,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d78bfeb1,写死,{valid_from} 至 {valid_to},文字,span(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,568,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.46d6261b,写死,（别人刚加的）,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,585,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.54bcaf76,写死,有 {…} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。{…},文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,590,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7d967cef,写死,请点「重新读取价格」后再检查。,文字,text,apps/web/src/pages/products/prices/PriceRulesTab.tsx,590,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98246f5e,写死,已删除 {deleted} 条价格,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,610,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a70024c1,写死,已保存 {…} 条价格,文字,PriceRulesTab(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,610,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0064349d,写死,有 {changeTotal} 条未保存的修改,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,614,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7a51a46a,写死,未保存的修改已经有 {changeTotal} 条，一次最多保存 {maxBatchChanges} 条，请先保存。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,614,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.97f2eabc,写死,{total} 个组合里 {priced} 个有价格,说明,summary,apps/web/src/pages/products/prices/PriceRulesTab.tsx,616,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.17114024,写死,请填 1 到 {maxPackageHours} 之间的整数,文字,hours,apps/web/src/pages/products/prices/PriceRulesTab.tsx,625,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.213d4602,写死,已经有 {hours} 小时的套餐了,文字,hours,apps/web/src/pages/products/prices/PriceRulesTab.tsx,625,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d28a60ca,写死,请填 1 到 {maxPackageKm} 之间的整数,文字,km,apps/web/src/pages/products/prices/PriceRulesTab.tsx,626,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.64a26a96,写死,点表格里的任何一行，这里会用一句话说明这一行的价格。,文字,meaning(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,657,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.868afa68,写死,点线路价表里的任何一行，这里会用一句话说明这一行的价格。,文字,meaning(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,657,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bba82ad7,写死,取整单位是 {…}，报价时会取整成 {…}。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,668,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.847e88bd,写死,{label}——还没有价格。客人询价这个组合时报不出价。,文字,meaning(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,672,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.683ad020,写死,{label}——新加的一段，请填从哪天开始。上一段「{validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。,文字,meaning(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,675,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27faf9e0,写死,这条线路有了线路价，就不再用区域价，即使区域价更低。,正文,<<>>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,679,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4a3db00d,写死,只管在{…}上车、在{…}下车的单，反方向不算。,正文,<<>>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,679,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d8866526,写死, 反方向（{…}）还没有线路价，用的是区域价。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,695,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.523e6b11,写死,建返程,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,699 855,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8df6484d,写死,和这个组合的另一条价格日期重叠：,正文,<strong>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,710,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.cd2f071e,写死,已把「{validFrom} 起」那一条的结束日期改成 {until},提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,717,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.94828ab7,写死,把那一条的结束日期改成 {until},按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,719,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5a8e946a,写死,到那一行,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,723,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.24fa75e3,写死,{hours} 小时,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,732 1207,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9d1acb23,写死,请选上车区域和下车区域,错误提示,setRoutePickError(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,762,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b007cba2,写死,和 {length} 条返程,提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,776,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b3ee56c2,写死,已添加 {length} 条线路价{…}，还没有保存,提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,776,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c34e9352,写死,已填 {length} 条线路价（{…}），还没有保存,提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,785,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ce6617e,写死,整个商品,文字,zh,apps/web/src/pages/products/prices/PriceRulesTab.tsx,792,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4286d40f,写死,超出含公里数后每公里,文字,header(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,820,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6ae2ea8c,写死,超出每公里,文字,header(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,820,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98929b57,写死,{…}（{currency} / 公里）,文字,header(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,820,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1281d4e0,写死,基础价,名称,name,apps/web/src/pages/products/prices/PriceRulesTab.tsx,821,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b7d08fc1,写死,基础价 / 起步价,名称,name,apps/web/src/pages/products/prices/PriceRulesTab.tsx,821,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5216ca45,写死,③ 价格规则,标题,title,apps/web/src/pages/products/prices/PriceRulesTab.tsx,826,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.db70abb8,写死,保存并下一步,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,826,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.927a521c,写死,返程：,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,841,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4c02b628,写死,两个方向是两组独立的价格,标题,title,apps/web/src/pages/products/prices/PriceRulesTab.tsx,843,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f4427b8f,写死,返程：有，到「{…}」那一组,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,843,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.44682fdb,写死,有,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,848,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27a6980b,写死,没有,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,850,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.aacc9d92,写死,给「{name}」建返程,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,853,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.749276a4,写死,复制线路「{name}」,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,858,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ca085499,写死,复制,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,860,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dcdf5e75,写死,{label}{ordinal} 的{…},读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,897,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0e0576bd,写死,不设,输入框占位,placeholder,apps/web/src/pages/products/prices/PriceRulesTab.tsx,900,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.34c8dc6e,写死,{label}{ordinal} 的生效日期{…},读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,930,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.48c64806,写死,从,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,930,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8936f164,写死,到,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,930 1430 1554,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6678ef90,写死,年-月-日,输入框占位,placeholder,apps/web/src/pages/products/prices/PriceRulesTab.tsx,932,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ae5e925e,写死,一直有效,输入框占位,placeholder,apps/web/src/pages/products/prices/PriceRulesTab.tsx,932,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.234c9c57,写死,已经不在这个商品里的线路或车型组的线路价（{length} 条）,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,948,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.33c2caa5,写死,已经不在这个商品里的区域或车型组的价格（{length} 条）,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,948,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4699cf77,写死,这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,949,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.74a6cdbd,写死,这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,949,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f6738fa3,写死,已停用,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,970 1016,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4eb4cd3c,写死,{label}{ordinal} 的方向,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,983,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27cc719f,写死,{…} 小时,正文,<td>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,993,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.29927ca2,写死,一口价,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,997 1002,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.100a8230,写死,{label}{ordinal} 的计价方式,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,999,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9a501092,写死,启用这条价格：{label}{ordinal},读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1016,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f8c892af,写死,启用,正文,<td>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1016 1431 1555,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d88bc4d2,写死,撤销,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1025,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7ea5a14f,写死,{label}{…} 的更多操作,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1030,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a456447e,写死,已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。,提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1043,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c992636b,写死,已在下面加了一行，从 {from} 开始,提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1043,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a8a3d474,写死,再加一段日期,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1047,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0ae222f,写死,复制这条线路…,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1051,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ced270a,写死,已删除这一行：{label},提示,setAnnounce(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1064,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9a170820,写死,删除这一行,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1068,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b024e4a4,写死,清空这一行,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1072,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5d02c0e7,写死,删除,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1076,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98fac92e,写死,撤销删除,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1076,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.13211ccd,写死,重新读取价格,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1111,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9cd6a2ed,写死,有 {size} 条价格别人也改过同一项。,正文,<strong>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1119,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7c18fed5,写死,已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1120,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bcd150fd,写死,有 {size} 条价格的生效日期重叠，保存前要改。,正文,<strong>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1125,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.784d25b2,写死,还有 {…} 组,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1132,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c1ba1f47,写死,按里程和时长计价的价格现在可以先设好。,正文,<strong>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1139,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4432b64d,写死,按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1140,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ef5bc50,写死,迁移差异（迁移前后套餐价不一致的地方）没有读出来。,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dfded61a,写死,重试,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1151,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bcb3d8f7,写死,本页的分块,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1155 1181,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d50139f9,写死,{itineraryTitle}（{…} 个区域）,正文,<nav>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1159,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.100c0968,写死,{updownTitle}（{…} 个区域）,正文,<nav>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1160,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3cde523c,写死,基础定价,链接,<a>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1187 1199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.659351b0,写死,区域加价（{surchargeAreaCount} 个区域）,链接,<a>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1193,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.11adf206,写死,{packageTitle}（按车型组 × 套餐填一次，整个商品通用）,标题,<h3>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1199,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d19cb1b0,写死,套餐：,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1204,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0eaffd2,写死,删除 {hours} 小时套餐,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1209,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.e9d931d6,写死,新增套餐,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1219 1231 1676,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.88fe3fde,写死,先加一个套餐,标题,<h3>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1226,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8daeea8c,写死,包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1227,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c16a2d5d,写死,包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1227,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5042ac0f,写死,还没有设价格,标题,<CoverageHeading>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1241,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4e6b1e6d,写死,{total} 个组合都有价格,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1245,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ed9261ef,写死,{total} 个组合里 {priced} 个有价格，,正文,<<>>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1249,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.168b66f4,写死,{missing} 个没有价格,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1252,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.2456402a,写死,收起覆盖表,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5b95b0d3,写死,展开覆盖表,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a3a3f7f1,写死,没有价格的组合，客人询价时报不出价。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d2cd1826,写死,在下面的表格里填。每一行是一个组合，填上价格、点保存就行。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.da2df149,写死,供应商还没有给任何组合设价格。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f2f49b0d,写死,看哪个,表单标签,<legend>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1266,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3509cc13,写死,看：,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.914193c5,写死,（缺 {…}）,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1271,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c59b0640,写死,覆盖表,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1276,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b3a4b7f0,写死,各区域、各车型组的价格（{currency}）,正文,<caption>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1278,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6d58ec6f,写死,没有价格,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1299 1307,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bd2e493d,写死,{text}，{text}{…}：{…}。到价格表里看这一行,名称,label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1299,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bd1bc848,写死,通用价,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1311,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.38032d00,写死,{from} 起,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1312,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3051f870,写死,未保存,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1313,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a74ed95c,写死,区域,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1330 1419,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f05829ff,写死,全部,选项,<option>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1332 1344 1515,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d8da1389,写死,车型组,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1342 1420 1513 1546,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d60b3e22,写死,只看没有价格的,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1354,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8b84ddd7,写死,显示已过期的{…},正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1358,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a40c232d,写死,（{hiddenExpired} 条）,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1358,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4b078964,写死,正在准备文件…,文字,buttonContent,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1366,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fd8e06d2,写死,导入 / 导出,正文,<<>>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1370,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9aa67748,写死,下载空白模版,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1377,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.09caf6b0,写死,导出现有的价格（还没有价格）,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1381,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dfe57f8d,写死,导出现有的价格（{length} 条）,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1381,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0ed5922,写死,不含你没保存的修改,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1382,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f88b14fd,写死,导入价格…,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1389,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.95086b33,写死,「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b1ce542a,写死,没有符合条件的价格,标题,<h3>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1402,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.06d203a0,写死,换个条件试试。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1403,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5007cc14,写死,清空筛选,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1412 1539,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d7298ecf,写死,套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填,正文,<caption>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1416,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f3e6c541,写死,价格表：每一行是一条价格，没有价格的组合空着等填,正文,<caption>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1416,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7adf40d6,写死,方向,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1421,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d805905d,写死,套餐,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1422,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.233dde13,写死,计价方式,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1423 1547,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4524cf08,写死,生效日期 从,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1429 1553,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a8e514f4,写死,现在怎么样,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1432 1556,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c6a837c5,写死,操作,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1435 1559,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c25cf868,写死,这一行的意思：,正文,<strong>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1447 1569,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.38fe3740,写死,线路价,标题,<h3>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1457,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.e02737e4,写死,这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1466,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0221207,写死,去第 ① 步选,链接,<Link>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1469,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.31eb029c,写死,服务线路,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1474,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a64f8e21,写死,确认添加,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1489,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3680999a,写死,新增自定义区域,链接,<NewTabLink>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1500,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a406b22b,写死,新区域要先在第 ① 步加进这个商品。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1504,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1718eb53,写死,还没有线路价，每条线路都用上面的区域价。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1508,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1c931c9d,写死,还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1508,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3a3c945c,写死,线路价的车型组,读屏说明,aria-label,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1514,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5aed0ef7,写死,（{routeExpiredCount} 条）,正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1525,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8cb3871d,写死,显示已过期的线路价{…},正文,<span>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1525,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c5b440aa,写死,没有符合条件的线路价,标题,<h4>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1531,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1fb599ea,写死,线路价：按线路分组，每一行是一条线路价（只管这一个方向）,正文,<caption>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1543,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1af02f66,写死,价格（{currency}）,表头,<th>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1550,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.40b325aa,写死,经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，{emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。,说明,lead,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1582,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.41e4e566,写死,上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。{emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。,说明,lead,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1601,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a813f19d,写死,取消,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1682 1718,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fdd2b35a,写死,新增,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1685,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5fd30a61,写死,套餐时长（小时）,表单标签,<label>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1696,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.831a3e71,写死,套餐公里（公里）,表单标签,<label>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1696,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.725f10d6,写死,先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1703,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dabd73c8,写死,删除 {…} 小时套餐？,标题,title,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1712,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c7480c25,写死,标成将删除,按钮,<Button>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1721,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
-供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.01d092b5,写死,这个套餐下的 {length} 条价格会标成「将删除」，点保存后才真的删除。,正文,<p>,apps/web/src/pages/products/prices/PriceRulesTab.tsx,1725,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.88095fcc,写死,分钟,文字,startMin,apps/web/src/pages/products/prices/PriceRulesTab.tsx,94,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f192cd57,写死,公里,文字,startKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,94,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.15689e20,写死, / 公里,文字,perKm,apps/web/src/pages/products/prices/PriceRulesTab.tsx,95,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.32e71665,写死, / 小时,文字,overHour,apps/web/src/pages/products/prices/PriceRulesTab.tsx,95,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a2deebe1,写死, / 分钟,文字,perMin,apps/web/src/pages/products/prices/PriceRulesTab.tsx,95,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f97ea334,写死,已移除的区域,文字,"tx(""Removedarea"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,247,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.abd081b4,写死,已移除的车型组,文字,"tx(""Removedvehiclegroup"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,248,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.da192fa2,写死,{packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,252,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.70b2dacb,写死,（第 {…} 段，共 {length} 段）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,264,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a021ed40,写死,{from} 起{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fade3acd,写死,，到 {to},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fd763190,写死,未填开始日期,文字,"tx(""Nostartdate"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b601a842,写死,（第 {…} 段，共 {length} 段，{dates}）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,271,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.10962a1a,写死,别人也改过这一条，请核对,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,290,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.2da4130d,写死,和 {…} 条价格的日期重叠,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,291,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3545441a,写死,{validFrom} 至 {validTo},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,322 719,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.87ef5e54,写死,{validFrom} 起一直有效,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,322 719,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.21472b34,写死,（已删除的区域）,文字,"tx(""(deletedarea)"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ec06f3aa,写死,（区域）,文字,"tx(""(area)"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,330,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f25ab924,写死,区域加价 · {…} · {…} · {packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,332,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9b5c2e3a,写死,生效日期重叠——{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,346 370,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b15db510,写死, · {packageHours} 小时,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,354,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.272a9c86,写死,生效日期重叠——{text},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,400,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5208d51e,写死,一次最多保存 {maxBatchChanges} 条。请先取消一部分修改，或分两次保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,402,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.12963d9e,写死,这个商品已上架，至少要留 1 条启用、没过期的价格。要把价格全部停掉，请先下架。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,404 543,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4d207932,写死,「{name}」是商品的服务区域，上车、下车在那里都不加价，不能再设区域加价。请换一个商品服务区域以外的区域。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,477,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0c15dbc8,写死,「{name}」的业务类型不是包车或通用，不能做包车的加价区域。请换一个区域，或到区域页面改它的业务类型。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,478,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d39da4a6,写死,「{name}」已经停用，不能新加区域加价。请先到区域页面启用它，或换一个区域。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,479,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0281da96,写死,「{name}」是运营区域，不能做加价区域：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,480,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4faa6cc8,写死,有 {count} 条价格已经被别人删除了。请点「重新读取价格」后再保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,486,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5bf4e667,写死,一个商品最多 {maxPriceRulesPerProduct} 条价格。请先删掉用不到的（例如已过期的）。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,486,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.eeeafd11,写死,没有保存。,文字,"tx(""Notsaved."")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,486 538 543 553 559 598,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.48865b5d,写死,「{…}」已经不在这个商品里，这条价格保存不了。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7260efc9,写死,有 {…} 条价格用到的区域已经不在了（可能刚被删除）。请点「重新读取价格」后再保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,538,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6228aa66,写死,有区域重叠，所以这一批都没有保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,553,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c45935a6,写死,迁移前的旧数据是只读的，请点「重新读取价格」后再保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,559,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1a46299e,写死,{valid_from} 起一直有效,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,576,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d78bfeb1,写死,{valid_from} 至 {valid_to},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,576,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.46d6261b,写死,（别人刚加的）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,593,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.54bcaf76,写死,有 {…} 条价格的生效日期和已有的价格重叠，所以这一批都没有保存。改好以后再点保存。{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,598,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7d967cef,写死,请点「重新读取价格」后再检查。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,598,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98246f5e,写死,已删除 {deleted} 条价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,618,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a70024c1,写死,已保存 {…} 条价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,618,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0064349d,写死,有 {changeTotal} 条未保存的修改,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7a51a46a,写死,未保存的修改已经有 {changeTotal} 条，一次最多保存 {maxBatchChanges} 条，请先保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,622,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.97f2eabc,写死,{total} 个组合里 {priced} 个有价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,624,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.17114024,写死,请填 1 到 {maxPackageHours} 之间的整数,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.213d4602,写死,已经有 {hours} 小时的套餐了,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,633,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d28a60ca,写死,请填 1 到 {maxPackageKm} 之间的整数,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,634,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.64a26a96,写死,点表格里的任何一行，这里会用一句话说明这一行的价格。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,665,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.868afa68,写死,点线路价表里的任何一行，这里会用一句话说明这一行的价格。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,665,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bba82ad7,写死,取整单位是 {…}，报价时会取整成 {…}。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,676,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.847e88bd,写死,{label}——还没有价格。客人询价这个组合时报不出价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,680,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.683ad020,写死,{label}——新加的一段，请填从哪天开始。上一段「{validFrom} 起一直有效」没有结束日期：填好开始日期后，这里会出现按钮，一键把上一段的结束日期改成前一天。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,683,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27faf9e0,写死,这条线路有了线路价，就不再用区域价，即使区域价更低。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4a3db00d,写死,只管在{…}上车、在{…}下车的单，反方向不算。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,687,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d8866526,写死, 反方向（{…}）还没有线路价，用的是区域价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,703,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.523e6b11,写死,建返程,文字,"tx(""Createreturn"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,706 863,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3c06aa12,写死, 和这个组合的另一条价格日期重叠：,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,718,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.cd2f071e,写死,已把「{validFrom} 起」那一条的结束日期改成 {until},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,725,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.94828ab7,写死,把那一条的结束日期改成 {until},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,727,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5a8e946a,写死,到那一行,文字,"tx(""Gotothatrow"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,730,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.24fa75e3,写死,{hours} 小时,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,740 1216,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9d1acb23,写死,请选上车区域和下车区域,文字,"tx(""Chooseapickupareaandadrop-offarea"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,770,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b007cba2,写死,和 {length} 条返程,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,784,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b3ee56c2,写死,已添加 {length} 条线路价{…}，还没有保存,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,784,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c34e9352,写死,已填 {length} 条线路价（{…}），还没有保存,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,793,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ce6617e,写死,整个商品,文字,zh,apps/web/src/pages/products/prices/PriceRulesTab.tsx,800,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4286d40f,写死,超出含公里数后每公里,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6ae2ea8c,写死,超出每公里,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98929b57,写死,{…}（{currency} / 公里）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,828,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1281d4e0,写死,基础价,文字,"tx(""Baseprice"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,829,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b7d08fc1,写死,基础价 / 起步价,文字,"tx(""Baseprice/startingprice"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,829,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5216ca45,写死,③ 价格规则,文字,"tx(""③Pricerules"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,835,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.db70abb8,写死,保存并下一步,文字,"tx(""Saveandnext"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,835,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.927a521c,写死,返程：,文字,"tx(""Return:"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,850,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4c02b628,写死,两个方向是两组独立的价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,852,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f4427b8f,写死,返程：有，到「{…}」那一组,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,852,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.44682fdb,写死,有,文字,"tx(""Yes"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,856,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27a6980b,写死,没有,文字,"tx(""None"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,859,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.aacc9d92,写死,给「{name}」建返程,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,862,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.749276a4,写死,复制线路「{name}」,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,867,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ca085499,写死,复制,文字,"tx(""Copy"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,868,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dcdf5e75,写死,{label}{ordinal} 的{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,906,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.0e0576bd,写死,不设,文字,"tx(""Notset"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,909,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.34c8dc6e,写死,{label}{ordinal} 的生效日期{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,939,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.48c64806,写死,从,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,939,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8936f164,写死,到,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,939 1439 1563,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6678ef90,写死,年-月-日,文字,"tx(""YYYY-MM-DD"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,941,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ae5e925e,写死,一直有效,文字,"tx(""Noend"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,941,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.234c9c57,写死,已经不在这个商品里的线路或车型组的线路价（{length} 条）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,957,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.33c2caa5,写死,已经不在这个商品里的区域或车型组的价格（{length} 条）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,957,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4699cf77,写死,这些价格现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,958,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.74a6cdbd,写死,这些线路价现在不算数；把区域 / 车型组选回来会重新生效。用不到的可以删掉。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,958,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f6738fa3,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,979 1025,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4eb4cd3c,写死,{label}{ordinal} 的方向,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,992,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.27cc719f,写死,{…} 小时,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1002,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.29927ca2,写死,一口价,文字,"tx(""Fixedprice"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1006 1011,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.100a8230,写死,{label}{ordinal} 的计价方式,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1008,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9a501092,写死,启用这条价格：{label}{ordinal},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1025,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f8c892af,写死,启用,文字,"tx(""Active"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1025 1440 1564,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d88bc4d2,写死,撤销,文字,"tx(""Undo"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1033,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7ea5a14f,写死,{label}{…} 的更多操作,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1039,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a456447e,写死,已在下面加了一行。上一段没有结束日期，请填这一段从哪天开始。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1052,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c992636b,写死,已在下面加了一行，从 {from} 开始,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1052,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a8a3d474,写死,再加一段日期,文字,"tx(""Addanotherdateperiod"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1056,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0ae222f,写死,复制这条线路…,文字,"tx(""Copythisroute…"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1060,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ced270a,写死,已删除这一行：{label},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1073,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9a170820,写死,删除这一行,文字,"tx(""Deletethisrow"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1077,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b024e4a4,写死,清空这一行,文字,"tx(""Clearthisrow"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1081,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5d02c0e7,写死,删除,文字,"tx(""Delete"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1085,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.98fac92e,写死,撤销删除,文字,"tx(""Undodelete"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1085,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.13211ccd,写死,重新读取价格,文字,"tx(""Reloadprices"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1119,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9cd6a2ed,写死,有 {size} 条价格别人也改过同一项。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1128,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7c18fed5,写死,已经载入最新内容：你没动过的格子换成了别人改的；你和别人都改了的格子现在是你的修改（行上标着「别人也改过这一条，请核对」）。请核对后再保存。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1129,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bcd150fd,写死,有 {size} 条价格的生效日期重叠，保存前要改。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1134,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.784d25b2,写死,还有 {…} 组,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1141,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c1ba1f47,写死,按里程和时长计价的价格现在可以先设好。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1148,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4432b64d,写死,按客人实际路线的里程和时长报价，要等路线预估功能上线；在那之前，价格日历上显示的是不超出起步里程和起步时长时的价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1149,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8ef5bc50,写死,迁移差异（迁移前后套餐价不一致的地方）没有读出来。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1157,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dfded61a,写死,重试,文字,"tx(""Tryagain"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1159,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bcb3d8f7,写死,本页的分块,文字,"tx(""Sectionsofthispage"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1164 1190,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d50139f9,写死,{itineraryTitle}（{…} 个区域）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1168,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.100c0968,写死,{updownTitle}（{…} 个区域）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1169,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3cde523c,写死,基础定价,文字,"tx(""Basepricing"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1195 1208,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.659351b0,写死,区域加价（{surchargeAreaCount} 个区域）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1202,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.11adf206,写死,{packageTitle}（按车型组 × 套餐填一次，整个商品通用）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1208,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d19cb1b0,写死,套餐：,文字,"tx(""Packages:"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1213,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0eaffd2,写死,删除 {hours} 小时套餐,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1218,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.e9d931d6,写死,新增套餐,文字,"tx(""Newpackage"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1227 1239 1685,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.88fe3fde,写死,先加一个套餐,文字,"tx(""Addapackagefirst"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1235,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8daeea8c,写死,包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个区域和车型组，等你填套餐价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c16a2d5d,写死,包车卖的是套餐，例如「10 小时 / 300 公里」。加了套餐，下面会列出每个车型组，等你填套餐价（整个商品只填一次）。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1236,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5042ac0f,写死,还没有设价格,文字,"tx(""Nopricessetyet"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1250,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4e6b1e6d,写死,{total} 个组合都有价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1254,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.ed9261ef,写死,{total} 个组合里 {priced} 个有价格，,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1258,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.168b66f4,写死,{missing} 个没有价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1261,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.2456402a,写死,收起覆盖表,文字,"tx(""Hidecoverage"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5b95b0d3,写死,展开覆盖表,文字,"tx(""Showcoverage"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1267,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a3a3f7f1,写死,没有价格的组合，客人询价时报不出价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d2cd1826,写死,在下面的表格里填。每一行是一个组合，填上价格、点保存就行。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.da2df149,写死,供应商还没有给任何组合设价格。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1270,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f2f49b0d,写死,看哪个,文字,"tx(""View"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1275,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3509cc13,写死,看：,文字,"tx(""View:"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1276,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.914193c5,写死,（缺 {…}）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1280,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c59b0640,写死,覆盖表,文字,"tx(""Coverage"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1285,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b3a4b7f0,写死,各区域、各车型组的价格（{currency}）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1287,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.6d58ec6f,写死,没有价格,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1308 1315,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bd2e493d,写死,{text}，{text}{…}：{…}。到价格表里看这一行,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1308,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.bd1bc848,写死,通用价,文字,"tx(""Bothdirections"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1320,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.38032d00,写死,{from} 起,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1321,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3051f870,写死,未保存,文字,"tx(""Unsaved"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1322,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a74ed95c,写死,区域,文字,"tx(""Area"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1339 1428,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f05829ff,写死,全部,文字,"tx(""All"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1341 1353 1524,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d8da1389,写死,车型组,文字,"tx(""Vehiclegroup"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1351 1429 1522 1555,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d60b3e22,写死,只看没有价格的,文字,"tx(""Onlywithoutprices"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1363,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8b84ddd7,写死,显示已过期的{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1367,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a40c232d,写死,（{hiddenExpired} 条）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1367,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4b078964,写死,正在准备文件…,文字,"tx(""Preparingfile…"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1375,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fd8e06d2,写死,导入 / 导出,文字,"tx(""Import/export"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1378,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.9aa67748,写死,下载空白模版,文字,"tx(""Downloadblanktemplate"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1386,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.09caf6b0,写死,导出现有的价格（还没有价格）,文字,"tx(""Exportcurrentprices(noneyet)"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1390,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dfe57f8d,写死,导出现有的价格（{length} 条）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1390,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0ed5922,写死,不含你没保存的修改,文字,"tx(""Excludesyourunsavedchanges"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1391,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f88b14fd,写死,导入价格…,文字,"tx(""Importprices…"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1398,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.95086b33,写死,「含公里数」「超出每公里」选填，只有一口价能填，两格要一起填。报价时按客人这一单的路线距离算，超出的部分不足 1 公里按 1 公里，加进一口价（和「里程 + 时长」的按比例不同）。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1407,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b1ce542a,写死,没有符合条件的价格,文字,"tx(""Nopricesmatch"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1411,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.06d203a0,写死,换个条件试试。,文字,"tx(""Tryotherfilters."")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1412,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5007cc14,写死,清空筛选,文字,"tx(""Clearfilters"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1420 1547,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d7298ecf,写死,套餐价：按车型组 × 套餐填一次，整个商品通用，没有价格的组合空着等填,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1425,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.f3e6c541,写死,价格表：每一行是一条价格，没有价格的组合空着等填,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1425,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.7adf40d6,写死,方向,文字,"tx(""Direction"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1430,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.d805905d,写死,套餐,文字,"tx(""Package"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1431,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.233dde13,写死,计价方式,文字,"tx(""Pricingmethod"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1432 1556,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.4524cf08,写死,生效日期 从,文字,"tx(""Validfrom"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1438 1562,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a8e514f4,写死,现在怎么样,文字,"tx(""Statusnow"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1441 1565,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c6a837c5,写死,操作,文字,"tx(""Actions"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1444 1568,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c25cf868,写死,这一行的意思：,文字,"tx(""Whatthisrowmeans:"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1456 1578,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.38fe3740,写死,线路价,文字,"tx(""Routeprices"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1465,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.e02737e4,写死,这个商品只有一个服务区域，没有跨区域的线路。要设线路价，先在第 ① 步多选一个服务区域。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1475,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.b0221207,写死,去第 ① 步选,文字,"tx(""Gotostep①"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1477,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.31eb029c,写死,服务线路,文字,"tx(""Serviceroute"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1483,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a64f8e21,写死,确认添加,文字,"tx(""Add"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1497,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3680999a,写死,新增自定义区域,文字,"tx(""Newcustomarea"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1508,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a406b22b,写死,新区域要先在第 ① 步加进这个商品。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1513,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1718eb53,写死,还没有线路价，每条线路都用上面的区域价。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1c931c9d,写死,还没有线路价，每条线路都用上面的区域价。某条线路要单独定价（例如市区到机场，去和回不一样的价），在上面选上车区域和下车区域，点「确认添加」。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1517,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.3a3c945c,写死,线路价的车型组,文字,"tx(""Vehiclegroupofrouteprices"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1523,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5aed0ef7,写死,（{routeExpiredCount} 条）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1534,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.8cb3871d,写死,显示已过期的线路价{…},文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1534,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c5b440aa,写死,没有符合条件的线路价,文字,"tx(""Noroutepricesmatch"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1540,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1fb599ea,写死,线路价：按线路分组，每一行是一条线路价（只管这一个方向）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1552,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.1af02f66,写死,价格（{currency}）,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1559,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.40b325aa,写死,经停点落在这些区域时加钱：每个区域一单只收一次，不同区域叠加；上车或下车在同一区域也照收。按车型组填一个金额，{emptyCell}（经停在这里时这个车型组不报价，不加钱请填 0）。商品的基础价区域也可以设。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1591,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.41e4e566,写死,上车点、下车点落在这些区域时加钱（离市区远、要空驶的范围）：上车、下车各收一次，同一区域也各收一次。在商品的基础价区域里上下车不加价，所以基础价区域不能设上下车加价。{emptyCell}（不加钱请填 0）。迁移前的途经加价已经搬到「行程加价」。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1610,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.a813f19d,写死,取消,文字,"tx(""Cancel"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1690 1726,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.fdd2b35a,写死,新增,文字,"tx(""Add"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1693,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.5fd30a61,写死,套餐时长（小时）,文字,"tx(""Packagehours(h)"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1705,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.831a3e71,写死,套餐公里（公里）,文字,"tx(""Packagedistance(km)"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1705,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.725f10d6,写死,先给这个套餐的每一行都填上这个公里数，之后可以在表格里一行一行改。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1712,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.dabd73c8,写死,删除 {…} 小时套餐？,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1721,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.c7480c25,写死,标成将删除,文字,"tx(""Markfordeletion"")",apps/web/src/pages/products/prices/PriceRulesTab.tsx,1729,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
+供应商后台,多个页面共用：「价格规则」页签（PriceRulesTab.tsx）,PriceRulesTab.01d092b5,写死,这个套餐下的 {length} 条价格会标成「将删除」，点保存后才真的删除。,文字,tx(),apps/web/src/pages/products/prices/PriceRulesTab.tsx,1734,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.ce3bca73,写死,价格规则,文字,"tx(""Pricerules"")",apps/web/src/pages/products/prices/PricesStep.tsx,82,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.bedc3436,写死,缺 {missing},文字,tx(),apps/web/src/pages/products/prices/PricesStep.tsx,88,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
 供应商后台,多个页面共用：③ 价格规则（PricesStep.tsx）,PricesStep.d0836094,写死,调价规则,文字,"tx(""Adjustments"")",apps/web/src/pages/products/prices/PricesStep.tsx,94,供应商后台 · 商品编辑；运营后台 · 商品（只读查看）
@@ -10829,61 +10829,61 @@
 前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.73f00075,写死,含公里数和超出每公里要一起填，或者都不填,文字,KM_PAIR_PROBLEM,apps/web/src/lib/price-form.ts,91,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.68c96492,写死,含公里数请填 1 到 {…} 之间的整数,文字,INCLUDED_KM_PROBLEM,apps/web/src/lib/price-form.ts,93,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.b3fb99d9,写死,起步价,文字,"tx(""Startingprice"")",apps/web/src/lib/price-form.ts,105,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5ac71c53,写死,{…}金额不能有小数,文字,tx(),apps/web/src/lib/price-form.ts,210,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.af01883e,写死,{currency} 最多 {digits} 位小数,文字,tx(),apps/web/src/lib/price-form.ts,210,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.64fdb5ae,写死,请填数字,文字,"tx(""Enteranumber"")",apps/web/src/lib/price-form.ts,225 255 264 268,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ca1ac7de,写死,超出每公里不能是负数,文字,"tx(""Perextrakmcan'tbenegative"")",apps/web/src/lib/price-form.ts,225,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d226badf,写死,超出每公里最多 {…},文字,tx(),apps/web/src/lib/price-form.ts,228,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.168fc2f3,写死,请填{name}{…},文字,tx(),apps/web/src/lib/price-form.ts,247,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.310082b2,写死,，不另收请填 0,文字,tx(),apps/web/src/lib/price-form.ts,247,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.373e81b9,写死,{name}不能是负数,文字,tx(),apps/web/src/lib/price-form.ts,251,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.19f749c6,写死,{name}最多 {…},文字,tx(),apps/web/src/lib/price-form.ts,258,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.dfbee73d,写死,{name}要大于 0,文字,tx(),apps/web/src/lib/price-form.ts,259,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e042e248,写死,请填 0 到 {…} 之间的数，最多 1 位小数,文字,tx(),apps/web/src/lib/price-form.ts,264,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.fe346593,写死,请填 {min} 到 {max} 之间的整数,文字,tx(),apps/web/src/lib/price-form.ts,268,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7e13d9b8,写死,请填开始日期,文字,"tx(""Enterastartdate"")",apps/web/src/lib/price-form.ts,274,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9a67d878,写死,这不是一个日期，请按 2026-10-08 的格式填写,文字,"tx(""Notadate;usetheformat2026-10-08"")",apps/web/src/lib/price-form.ts,275 276,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ee9487c0,写死,结束日期不能早于开始日期,文字,tx(),apps/web/src/lib/price-form.ts,277,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.c8bf57b3,写死,起步价是 0 时，请填最低消费,文字,tx(),apps/web/src/lib/price-form.ts,279,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3cd44cda,写死,这一行不符合要求（{…}）,文字,tx(),apps/web/src/lib/price-form.ts,292,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3ea88e5e,写死,最低消费比起步价低，不会起作用。,文字,tx(),apps/web/src/lib/price-form.ts,317,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.0c5a39d3,写死,将删除,文字,"tx(""Willbedeleted"")",apps/web/src/lib/price-form.ts,450,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.dbc86be3,写死,和别的价格日期重叠,文字,"tx(""Datesoverlapanotherprice"")",apps/web/src/lib/price-form.ts,452,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.bca47704,写死,新的，未保存,文字,"tx(""New,unsaved"")",apps/web/src/lib/price-form.ts,453,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9c065ccc,写死,改过，未保存,文字,"tx(""Changed,unsaved"")",apps/web/src/lib/price-form.ts,454,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.eb143a64,写死,没有价格,文字,"tx(""Noprice"")",apps/web/src/lib/price-form.ts,455 457,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.a1118793,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/lib/price-form.ts,458,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5bdeac6f,写死,已过期,文字,"tx(""Expired"")",apps/web/src/lib/price-form.ts,459,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7c7d646f,写死,{validFrom} 起生效,文字,tx(),apps/web/src/lib/price-form.ts,460,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.f73db8c0,写死,{validTo} 到期，之后没有价格,文字,tx(),apps/web/src/lib/price-form.ts,464,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.78fe2909,写死,生效中,文字,"tx(""Active"")",apps/web/src/lib/price-form.ts,466,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ae7c6284,写死,每单 {…}，不看里程和时长。,文字,tx(),apps/web/src/lib/price-form.ts,516,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3b6b6f09,写死,{…} 公里,文字,tx(),apps/web/src/lib/price-form.ts,518,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.67d04291,写死,起步价里不含里程,文字,tx(),apps/web/src/lib/price-form.ts,518,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9745f356,写死,起步价里不含时长,文字,"tx(""Notimeincludedinthestartingprice"")",apps/web/src/lib/price-form.ts,518,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d295942f,写死,{startMinutes} 分钟,文字,tx(),apps/web/src/lib/price-form.ts,518,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.47bf86c2,写死,起步价 {…}（不含里程和时长）,文字,tx(),apps/web/src/lib/price-form.ts,519,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.99866cbb,写死,以内,文字,tx(),apps/web/src/lib/price-form.ts,519,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.34aa840b,写死,每公里 {…}（不足 1 公里按比例）,文字,tx(),apps/web/src/lib/price-form.ts,520,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.389c7c63,写死,每分钟 {…},文字,tx(),apps/web/src/lib/price-form.ts,520,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7a3b5a9b,写死,超出里程不另收,文字,"tx(""Nochargeforextradistance"")",apps/web/src/lib/price-form.ts,520,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e2e7a4d8,写死,超出时长不另收,文字,"tx(""Nochargeforextratime"")",apps/web/src/lib/price-form.ts,520,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.2972af97,写死,；最少收 {…},文字,tx(),apps/web/src/lib/price-form.ts,522,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.544a45f2,写死,{within}；超出的部分{…}{…}。按预估的里程和时长报价，不按实际跑的结算。例：预估 {…} 公里、{…} 分钟 = {…}。,文字,tx(),apps/web/src/lib/price-form.ts,522,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.1874272f,写死,经停点在这个区域加 {…}，同一区域一单只加一次（报价时加进一口价）。,文字,tx(),apps/web/src/lib/price-form.ts,524,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e557024d,写死,{…} 小时机场套餐 {…}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。,文字,tx(),apps/web/src/lib/price-form.ts,526,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d8bc74fd,写死,上车点在这个区域加 {…}，下车点在这个区域加 {…}（报价时加进一口价）。,文字,tx(),apps/web/src/lib/price-form.ts,527,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5d630933,写死,超公里每公里 {…},文字,tx(),apps/web/src/lib/price-form.ts,528,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.959dab98,写死,超时不另收,文字,"tx(""Noovertimecharge"")",apps/web/src/lib/price-form.ts,528,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.bd7036cc,写死,超时每小时 {…},文字,tx(),apps/web/src/lib/price-form.ts,528,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d71b3d0d,写死,超公里不另收,文字,"tx(""Noextra-kmcharge"")",apps/web/src/lib/price-form.ts,528,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.23754d19,写死,{…} 小时、{packageKm} 公里以内 {…}；{…}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。,文字,tx(),apps/web/src/lib/price-form.ts,529,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.0f63807b,写死,现在是停用的，不会用来报价。,文字,tx(),apps/web/src/lib/price-form.ts,533,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.acf757e4,写死,{validFrom} 至 {validTo} 有效。,文字,tx(),apps/web/src/lib/price-form.ts,533,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d587922a,写死,{validFrom} 起一直有效。,文字,tx(),apps/web/src/lib/price-form.ts,533,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.04152fc4,写死,每单 {…}，含 {includedKm} 公里，超出不另收。,文字,tx(),apps/web/src/lib/price-form.ts,542,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.69fb2f08,写死,每单 {…}，含 {includedKm} 公里，超出每公里 {…}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 {…} 公里 = {…} + {over} 公里 × {…} = {…}。,文字,tx(),apps/web/src/lib/price-form.ts,546,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
-前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.41f939ca,写死,{text} 起,文字,tx(),apps/web/src/lib/price-form.ts,553,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5ac71c53,写死,{…}金额不能有小数,文字,tx(),apps/web/src/lib/price-form.ts,213,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.af01883e,写死,{currency} 最多 {digits} 位小数,文字,tx(),apps/web/src/lib/price-form.ts,213,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.64fdb5ae,写死,请填数字,文字,"tx(""Enteranumber"")",apps/web/src/lib/price-form.ts,228 258 267 271,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ca1ac7de,写死,超出每公里不能是负数,文字,"tx(""Perextrakmcan'tbenegative"")",apps/web/src/lib/price-form.ts,228,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d226badf,写死,超出每公里最多 {…},文字,tx(),apps/web/src/lib/price-form.ts,231,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.168fc2f3,写死,请填{name}{…},文字,tx(),apps/web/src/lib/price-form.ts,250,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.310082b2,写死,，不另收请填 0,文字,tx(),apps/web/src/lib/price-form.ts,250,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.373e81b9,写死,{name}不能是负数,文字,tx(),apps/web/src/lib/price-form.ts,254,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.19f749c6,写死,{name}最多 {…},文字,tx(),apps/web/src/lib/price-form.ts,261,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.dfbee73d,写死,{name}要大于 0,文字,tx(),apps/web/src/lib/price-form.ts,262,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e042e248,写死,请填 0 到 {…} 之间的数，最多 1 位小数,文字,tx(),apps/web/src/lib/price-form.ts,267,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.fe346593,写死,请填 {min} 到 {max} 之间的整数,文字,tx(),apps/web/src/lib/price-form.ts,271,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7e13d9b8,写死,请填开始日期,文字,"tx(""Enterastartdate"")",apps/web/src/lib/price-form.ts,277,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9a67d878,写死,这不是一个日期，请按 2026-10-08 的格式填写,文字,"tx(""Notadate;usetheformat2026-10-08"")",apps/web/src/lib/price-form.ts,278 279,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ee9487c0,写死,结束日期不能早于开始日期,文字,tx(),apps/web/src/lib/price-form.ts,280,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.c8bf57b3,写死,起步价是 0 时，请填最低消费,文字,tx(),apps/web/src/lib/price-form.ts,282,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3cd44cda,写死,这一行不符合要求（{…}）,文字,tx(),apps/web/src/lib/price-form.ts,295,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3ea88e5e,写死,最低消费比起步价低，不会起作用。,文字,tx(),apps/web/src/lib/price-form.ts,320,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.0c5a39d3,写死,将删除,文字,"tx(""Willbedeleted"")",apps/web/src/lib/price-form.ts,453,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.dbc86be3,写死,和别的价格日期重叠,文字,"tx(""Datesoverlapanotherprice"")",apps/web/src/lib/price-form.ts,455,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.bca47704,写死,新的，未保存,文字,"tx(""New,unsaved"")",apps/web/src/lib/price-form.ts,456,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9c065ccc,写死,改过，未保存,文字,"tx(""Changed,unsaved"")",apps/web/src/lib/price-form.ts,457,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.eb143a64,写死,没有价格,文字,"tx(""Noprice"")",apps/web/src/lib/price-form.ts,458 460,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.a1118793,写死,已停用,文字,"tx(""Disabled"")",apps/web/src/lib/price-form.ts,461,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5bdeac6f,写死,已过期,文字,"tx(""Expired"")",apps/web/src/lib/price-form.ts,462,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7c7d646f,写死,{validFrom} 起生效,文字,tx(),apps/web/src/lib/price-form.ts,463,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.f73db8c0,写死,{validTo} 到期，之后没有价格,文字,tx(),apps/web/src/lib/price-form.ts,467,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.78fe2909,写死,生效中,文字,"tx(""Active"")",apps/web/src/lib/price-form.ts,469,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.ae7c6284,写死,每单 {…}，不看里程和时长。,文字,tx(),apps/web/src/lib/price-form.ts,519,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.3b6b6f09,写死,{…} 公里,文字,tx(),apps/web/src/lib/price-form.ts,521,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.67d04291,写死,起步价里不含里程,文字,tx(),apps/web/src/lib/price-form.ts,521,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.9745f356,写死,起步价里不含时长,文字,"tx(""Notimeincludedinthestartingprice"")",apps/web/src/lib/price-form.ts,521,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d295942f,写死,{startMinutes} 分钟,文字,tx(),apps/web/src/lib/price-form.ts,521,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.47bf86c2,写死,起步价 {…}（不含里程和时长）,文字,tx(),apps/web/src/lib/price-form.ts,522,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.99866cbb,写死,以内,文字,tx(),apps/web/src/lib/price-form.ts,522,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.34aa840b,写死,每公里 {…}（不足 1 公里按比例）,文字,tx(),apps/web/src/lib/price-form.ts,523,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.389c7c63,写死,每分钟 {…},文字,tx(),apps/web/src/lib/price-form.ts,523,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.7a3b5a9b,写死,超出里程不另收,文字,"tx(""Nochargeforextradistance"")",apps/web/src/lib/price-form.ts,523,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e2e7a4d8,写死,超出时长不另收,文字,"tx(""Nochargeforextratime"")",apps/web/src/lib/price-form.ts,523,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.2972af97,写死,；最少收 {…},文字,tx(),apps/web/src/lib/price-form.ts,525,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.544a45f2,写死,{within}；超出的部分{…}{…}。按预估的里程和时长报价，不按实际跑的结算。例：预估 {…} 公里、{…} 分钟 = {…}。,文字,tx(),apps/web/src/lib/price-form.ts,525,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.1874272f,写死,经停点在这个区域加 {…}，同一区域一单只加一次（报价时加进一口价）。,文字,tx(),apps/web/src/lib/price-form.ts,527,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.e557024d,写死,{…} 小时机场套餐 {…}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。,文字,tx(),apps/web/src/lib/price-form.ts,529,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d8bc74fd,写死,上车点在这个区域加 {…}，下车点在这个区域加 {…}（报价时加进一口价）。,文字,tx(),apps/web/src/lib/price-form.ts,530,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.5d630933,写死,超公里每公里 {…},文字,tx(),apps/web/src/lib/price-form.ts,531,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.959dab98,写死,超时不另收,文字,"tx(""Noovertimecharge"")",apps/web/src/lib/price-form.ts,531,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.bd7036cc,写死,超时每小时 {…},文字,tx(),apps/web/src/lib/price-form.ts,531,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d71b3d0d,写死,超公里不另收,文字,"tx(""Noextra-kmcharge"")",apps/web/src/lib/price-form.ts,531,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.23754d19,写死,{…} 小时、{packageKm} 公里以内 {…}；{…}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。,文字,tx(),apps/web/src/lib/price-form.ts,532,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.0f63807b,写死,现在是停用的，不会用来报价。,文字,tx(),apps/web/src/lib/price-form.ts,536,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.acf757e4,写死,{validFrom} 至 {validTo} 有效。,文字,tx(),apps/web/src/lib/price-form.ts,536,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.d587922a,写死,{validFrom} 起一直有效。,文字,tx(),apps/web/src/lib/price-form.ts,536,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.04152fc4,写死,每单 {…}，含 {includedKm} 公里，超出不另收。,文字,tx(),apps/web/src/lib/price-form.ts,545,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.69fb2f08,写死,每单 {…}，含 {includedKm} 公里，超出每公里 {…}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 {…} 公里 = {…} + {over} 公里 × {…} = {…}。,文字,tx(),apps/web/src/lib/price-form.ts,549,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
+前端公共组件和共用文案,「价格规则」页签的表格模型（price-form.ts）,price-form.41f939ca,写死,{text} 起,文字,tx(),apps/web/src/lib/price-form.ts,556,供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 商品编辑；供应商后台 · 工单；供应商后台 · 收款账户 等 28 个页面
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.2356e355,写死,一口价,文字,one_price,apps/web/src/lib/pricing-basis-display.ts,13,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.6605850b,写死,一口价 + 区域外里程费,文字,one_price_outside_km,apps/web/src/lib/pricing-basis-display.ts,14,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
 前端公共组件和共用文案,后台（pricing-basis-display.ts）,pricing-basis-display.d40d8589,写死,计程价（起步价 + 每公里）,文字,distance_only,apps/web/src/lib/pricing-basis-display.ts,15,供应商后台 · Webhook 设置（运营后台的推送记录也在这里）；供应商后台 · 价格规则总览；供应商后台 · 企业信息；供应商后台 · 公司；供应商后台 · 区域列表 等 58 个页面
