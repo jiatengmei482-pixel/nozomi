@@ -6,6 +6,8 @@
  * - 「旧的按区域套餐价」折叠、只读；价格页顶部「迁移差异 N 条」（M9P-05 的只读接口）。
  * 状态由页签（PriceRulesTab）持有：和价格表共用一个保存（改完一批，一次批量保存，同一事务）。金额都是结算价（规则 4：没有对外价、加价比例）。
  */
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { documentConsoleLang, zhEn } from "../../../lib/console-lang.ts";
 import { type LocalizedText, areaUsableByCategory } from "@nozomi/domain";
 import { type ReactNode, useMemo, useState } from "react";
 import type { AreaSummary as TenantArea } from "../../../api/areas.ts";
@@ -128,6 +130,8 @@ export function LayerTable(props: {
   overlapAreaIds: ReadonlySet<string>;
   announce(text: string): void;
 }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { state, title, product, groups, currency, today, readOnly, busy, onPlatform, areas } = props;
   const { rows, added, savedOrder, blocked, model } = state;
   const updown = model === "charter_area_surcharge";
@@ -146,11 +150,11 @@ export function LayerTable(props: {
     if (area) return displayName(area.name).text;
     const own = product.areas.find((entry) => entry.area_id === id);
     if (own) return displayName(own.name).text;
-    return areas?.status === "ready" ? "（已删除的区域）" : "（区域）";
+    return areas?.status === "ready" ? tx("（已删除的区域）", "(deleted area)") : tx("（区域）", "(area)");
   };
-  const groupName = (id: string): string => groups.find((group) => group.id === id)?.name ?? "已移除的车型组";
-  const packageText = (hours: number | null): string => (hours === null ? LAYER_TEXT.allPackages : `${hours} 小时`);
-  const rowLabel = (row: LayerRow): string => `${title} · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} 小时`}`;
+  const groupName = (id: string): string => groups.find((group) => group.id === id)?.name ?? tx("已移除的车型组", "Removed vehicle group");
+  const packageText = (hours: number | null): string => (hours === null ? LAYER_TEXT.allPackages : tx(`${hours} 小时`, `${hours} h`));
+  const rowLabel = (row: LayerRow): string => tx(`${title} · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} 小时`}`, `${title} · ${nameOf(row.areaId)} · ${groupName(row.vehicleGroupId)}${row.packageHours === null ? "" : ` · ${row.packageHours} h`}`);
 
   const listed = [...savedOrder, ...added.filter((id) => !savedOrder.includes(id))];
   const overlaps = useMemo(() => layerOverlaps(rows, currency, blocked), [rows, currency, blocked]);
@@ -158,18 +162,18 @@ export function LayerTable(props: {
 
   // ── 选区域：本供应商启用中、能挂价格、包车能用的；已添加的列出但不能选；上下车加价的基础价区域灰掉（ADR 0093 第七节第 3 条） ──
   const usable = pricingCapable(areaList.filter((area) => area.status === "active" && areaUsableByCategory("charter", area.biz_type)));
-  const optionNote = (id: string): string | null => (updown && productAreaIds.includes(id) ? LAYER_TEXT.baseAreaOption : listed.includes(id) ? "已添加" : null);
+  const optionNote = (id: string): string | null => (updown && productAreaIds.includes(id) ? LAYER_TEXT.baseAreaOption : listed.includes(id) ? tx("已添加", "Added") : null);
   const selectable = usable.filter((area) => optionNote(area.id) === null);
   const canPick = !readOnly && !onPlatform && areas !== null;
   const addArea = (): void => {
     if (picked === "") {
-      setPickError("请先选一个区域");
+      setPickError(tx("请先选一个区域", "Choose an area first"));
       document.getElementById(`${idPrefix}-area`)?.focus();
       return;
     }
     setPickError(null);
     state.setAdded([...added, picked]);
-    props.announce(`已添加「${nameOf(picked)}」，在下面按车型组填${title}，还没有保存`);
+    props.announce(tx(`已添加「${nameOf(picked)}」，在下面按车型组填${title}，还没有保存`, `Added “${nameOf(picked)}”; fill in the ${title.toLowerCase()} by vehicle group below. Not saved yet`));
     const first = groupIds[0];
     const area = picked;
     setPicked("");
@@ -178,7 +182,7 @@ export function LayerTable(props: {
   const dropArea = (areaId: string): void => {
     state.setRows((current) => current.filter((row) => !(row.areaId === areaId && row.id === null)));
     state.setAdded(added.filter((id) => id !== areaId));
-    props.announce(`已去掉「${nameOf(areaId)}」`);
+    props.announce(tx(`已去掉「${nameOf(areaId)}」`, `Removed “${nameOf(areaId)}”`));
   };
 
   const update = (row: LayerRow, change: Partial<LayerRow>): void => {
@@ -206,7 +210,7 @@ export function LayerTable(props: {
         type="text"
         inputMode="decimal"
         autoComplete="off"
-        aria-label={`${rowLabel(row)} 的${LAYER_FIELD_NAMES[field]}`}
+        aria-label={tx(`${rowLabel(row)} 的${LAYER_FIELD_NAMES[field]}`, `${LAYER_FIELD_NAMES[field]} for ${rowLabel(row)}`)}
         placeholder={LAYER_TEXT.emptyCell}
         aria-invalid={bad || undefined}
         value={row[field]}
@@ -226,7 +230,7 @@ export function LayerTable(props: {
     );
   };
   const dateCell = (row: LayerRow, field: "from" | "to", rowLocked: boolean, bad: boolean): ReactNode => {
-    if (readOnly || rowLocked) return <span className="surcharge-detail__text">{row[field] === "" ? (field === "to" ? "一直有效" : "—") : row[field]}</span>;
+    if (readOnly || rowLocked) return <span className="surcharge-detail__text">{row[field] === "" ? (field === "to" ? tx("一直有效", "No end") : "—") : row[field]}</span>;
     return (
       <input
         className="input input--sm input--mono price-table__date"
@@ -234,9 +238,9 @@ export function LayerTable(props: {
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        aria-label={`${rowLabel(row)} 的生效日期${field === "from" ? "从" : "到"}`}
+        aria-label={tx(`${rowLabel(row)} 的生效日期${field === "from" ? "从" : "到"}`, `${rowLabel(row)} valid ${field === "from" ? "from" : "to"}`)}
         aria-invalid={bad || undefined}
-        placeholder={field === "to" ? "一直有效" : "年-月-日"}
+        placeholder={field === "to" ? tx("一直有效", "No end") : tx("年-月-日", "YYYY-MM-DD")}
         value={row[field]}
         onChange={(event) => update(row, { [field]: event.target.value })}
         onBlur={() => {
@@ -273,7 +277,7 @@ export function LayerTable(props: {
         ))}
         <td>{dateCell(row, "from", rowLocked, bad("from"))}</td>
         <td>{dateCell(row, "to", rowLocked, bad("to"))}</td>
-        <td>{readOnly || onBase ? (reading.blank ? "—" : row.enabled ? "启用" : "已停用") : <input type="checkbox" aria-label={`启用这一条：${label}`} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row, { enabled: event.target.checked })} />}</td>
+        <td>{readOnly || onBase ? (reading.blank ? "—" : row.enabled ? tx("启用", "Active") : tx("已停用", "Disabled")) : <input type="checkbox" aria-label={tx(`启用这一条：${label}`, `Activate this row: ${label}`)} checked={row.enabled} disabled={rowLocked} onChange={(event) => update(row, { enabled: event.target.checked })} />}</td>
         <td>
           <span className={`price-state price-state--${onBase && !row.deleted ? "danger" : (TONES[look.state] ?? "muted")}`}>
             <Icon name={onBase && !row.deleted ? "alert-circle" : look.state === "active" ? "check" : look.state === "blank" ? "alert-triangle" : look.state === "error" || look.state === "overlap" ? "alert-circle" : look.state === "upcoming" ? "clock" : look.state === "new" || look.state === "changed" ? "circle" : "minus"} />
@@ -283,12 +287,12 @@ export function LayerTable(props: {
         {!readOnly && (
           <td>
             {row.id !== null ? (
-              <Button size="sm" variant="text" className={onBase && !row.deleted ? "button--danger-text" : undefined} disabled={busy} aria-label={`${row.deleted ? "撤销删除" : onBase ? LAYER_TEXT.deleteRow : "删除"}：${label}`} onClick={() => update(row, { deleted: !row.deleted })}>
-                {row.deleted ? "撤销删除" : onBase ? LAYER_TEXT.deleteRow : "删除"}
+              <Button size="sm" variant="text" className={onBase && !row.deleted ? "button--danger-text" : undefined} disabled={busy} aria-label={tx(`${row.deleted ? "撤销删除" : onBase ? LAYER_TEXT.deleteRow : "删除"}：${label}`, `${row.deleted ? "Undo delete" : onBase ? LAYER_TEXT.deleteRow : "Delete"}: ${label}`)} onClick={() => update(row, { deleted: !row.deleted })}>
+                {row.deleted ? tx("撤销删除", "Undo delete") : onBase ? LAYER_TEXT.deleteRow : tx("删除", "Delete")}
               </Button>
             ) : !reading.blank ? (
-              <Button size="sm" variant="text" disabled={busy} aria-label={`清空这一行：${label}`} onClick={() => state.setRows((current) => current.filter((entry) => entry.key !== row.key))}>
-                清空
+              <Button size="sm" variant="text" disabled={busy} aria-label={tx(`清空这一行：${label}`, `Clear this row: ${label}`)} onClick={() => state.setRows((current) => current.filter((entry) => entry.key !== row.key))}>
+                {tx("清空", "Clear")}
               </Button>
             ) : null}
           </td>
@@ -305,14 +309,14 @@ export function LayerTable(props: {
         {missing > 0 && (
           <span className="surcharge__missing">
             <Icon name="alert-triangle" />
-            {`${missing} 格没填`}
+            {tx(`${missing} 格没填`, `${missing} empty cells`)}
           </span>
         )}
       </h3>
       <p className="surcharge__lead">{props.lead}</p>
       {props.overlapNotes.length > 0 && (
         <Alert kind="danger">
-          <strong className="alert__title">没有保存：区域重叠。</strong>
+          <strong className="alert__title">{tx("没有保存：区域重叠。", "Not saved: areas overlap.")}</strong>
           <span className="error-summary__list">
             {props.overlapNotes.map((note) => (
               <span key={note}>{note}</span>
@@ -324,16 +328,16 @@ export function LayerTable(props: {
         <div className="surcharge-pick">
           {areas?.status === "error" && areas.data === null ? (
             <p className="surcharge-pick__error">
-              区域没有加载出来。
+              {tx("区域没有加载出来。", "Areas couldn't be loaded. ")}
               <Button size="sm" variant="text" onClick={areas.reload}>
-                重试
+                {tx("重试", "Try again")}
               </Button>
             </p>
           ) : (
             <>
               <div className="surcharge-pick__row">
                 <label className="visually-hidden" htmlFor={`${idPrefix}-area`}>
-                  {`选择要设${title}的区域`}
+                  {tx(`选择要设${title}的区域`, `Choose an area for the ${title.toLowerCase()}`)}
                 </label>
                 <select
                   id={`${idPrefix}-area`}
@@ -347,7 +351,7 @@ export function LayerTable(props: {
                     setPickError(null);
                   }}
                 >
-                  <option value="">{areas?.data === null ? "加载中…" : "选择区域"}</option>
+                  <option value="">{areas?.data === null ? tx("加载中…", "Loading…") : tx("选择区域", "Choose an area")}</option>
                   {usable.map((area) => {
                     const note = optionNote(area.id);
                     return (
@@ -358,7 +362,7 @@ export function LayerTable(props: {
                   })}
                 </select>
                 <Button size="sm" className="surcharge-pick__add" disabled={busy || areas?.data === null || selectable.length === 0} onClick={addArea}>
-                  确认添加
+                  {tx("确认添加", "Add")}
                 </Button>
               </div>
               {pickError !== null && (
@@ -366,11 +370,11 @@ export function LayerTable(props: {
                   {pickError}
                 </p>
               )}
-              {areas?.data !== null && selectable.length === 0 && <p className="field__hint">没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。</p>}
+              {areas?.data !== null && selectable.length === 0 && <p className="field__hint">{tx("没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。", "No other areas to choose. Draw the surcharge areas on the Areas page first, then come back to add them.")}</p>}
               {props.canManageAreas && (
                 <div className="surcharge-pick__links">
                   <NewTabLink to={`${AREA_NEW_PATH}?biz=charter&role=pricing`} className="link surcharge-pick__new">
-                    新增自定义区域
+                    {tx("新增自定义区域", "New custom area")}
                   </NewTabLink>
                 </div>
               )}
@@ -379,25 +383,25 @@ export function LayerTable(props: {
         </div>
       )}
       {listed.length === 0 ? (
-        <p className="field__hint">{`还没有${title}的区域。${readOnly || onPlatform ? "" : "在上面选一个区域添加。"}`}</p>
+        <p className="field__hint">{tx(`还没有${title}的区域。${readOnly || onPlatform ? "" : "在上面选一个区域添加。"}`, `No areas for the ${title.toLowerCase()} yet. ${readOnly || onPlatform ? "" : "Choose an area above to add one."}`)}</p>
       ) : (
-        <div className="price-table__scroll" role="region" aria-label={`${title}（${currency}）`} tabIndex={0}>
+        <div className="price-table__scroll" role="region" aria-label={tx(`${title}（${currency}）`, `${title} (${currency})`)} tabIndex={0}>
           <table className="price-table">
-            <caption className="visually-hidden">{`${title}（${currency}，结算价）：每个区域 × 车型组一行，${LAYER_TEXT.emptyCell}`}</caption>
+            <caption className="visually-hidden">{tx(`${title}（${currency}，结算价）：每个区域 × 车型组一行，${LAYER_TEXT.emptyCell}`, `${title} (${currency}, settlement prices): one row per area × vehicle group; ${LAYER_TEXT.emptyCell}`)}</caption>
             <thead>
               <tr>
-                <th scope="col">车型组</th>
-                <th scope="col">套餐</th>
+                <th scope="col">{tx("车型组", "Vehicle group")}</th>
+                <th scope="col">{tx("套餐", "Package")}</th>
                 {fields.map((field) => (
-                  <th key={field} scope="col" className="price-table__number">{`${LAYER_FIELD_NAMES[field]}（${currency}）`}</th>
+                  <th key={field} scope="col" className="price-table__number">{tx(`${LAYER_FIELD_NAMES[field]}（${currency}）`, `${LAYER_FIELD_NAMES[field]} (${currency})`)}</th>
                 ))}
-                <th scope="col">生效日期 从</th>
-                <th scope="col">到</th>
-                <th scope="col">启用</th>
-                <th scope="col">状态</th>
+                <th scope="col">{tx("生效日期 从", "Valid from")}</th>
+                <th scope="col">{tx("到", "To")}</th>
+                <th scope="col">{tx("启用", "Active")}</th>
+                <th scope="col">{tx("状态", "Status")}</th>
                 {!readOnly && (
                   <th scope="col">
-                    <span className="visually-hidden">操作</span>
+                    <span className="visually-hidden">{tx("操作", "Actions")}</span>
                   </th>
                 )}
               </tr>
@@ -416,18 +420,18 @@ export function LayerTable(props: {
                       {areaMissing > 0 && (
                         <span className="surcharge-sum__missing">
                           <Icon name="alert-triangle" />
-                          {`${areaMissing} 格没填`}
+                          {tx(`${areaMissing} 格没填`, `${areaMissing} empty cells`)}
                         </span>
                       )}
                       {props.overlapAreaIds.has(areaId) && (
                         <span className="surcharge-sum__missing">
                           <Icon name="alert-circle" />
-                          和别的区域重叠，见上面
+                          {tx("和别的区域重叠，见上面", "Overlaps another area; see above")}
                         </span>
                       )}
                       {fresh && !readOnly && (
-                        <Button size="sm" variant="text" disabled={busy} aria-label={`去掉「${nameOf(areaId)}」`} onClick={() => dropArea(areaId)}>
-                          去掉
+                        <Button size="sm" variant="text" disabled={busy} aria-label={tx(`去掉「${nameOf(areaId)}」`, `Remove “${nameOf(areaId)}”`)} onClick={() => dropArea(areaId)}>
+                          {tx("去掉", "Remove")}
                         </Button>
                       )}
                     </th>
@@ -445,11 +449,14 @@ export function LayerTable(props: {
 
 /** 页面上的「迁移差异」用的套餐条款写法：套餐价 · 含公里 · 超时 · 超公里（结算价）。 */
 function termsText(terms: CharterPackageTerms, currency: string): string {
-  return `${moneyText(terms.package_price, currency)} · ${terms.package_km} 公里 · 超时 ${moneyText(terms.overtime_per_hour, currency)} / 小时 · 超公里 ${moneyText(terms.over_km_per_km, currency)} / 公里${terms.status === "disabled" ? " · 已停用" : ""}${terms.valid_to === null ? "" : ` · 到 ${terms.valid_to}`}`;
+  const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
+  return tx(`${moneyText(terms.package_price, currency)} · ${terms.package_km} 公里 · 超时 ${moneyText(terms.overtime_per_hour, currency)} / 小时 · 超公里 ${moneyText(terms.over_km_per_km, currency)} / 公里${terms.status === "disabled" ? " · 已停用" : ""}${terms.valid_to === null ? "" : ` · 到 ${terms.valid_to}`}`, `${moneyText(terms.package_price, currency)} · ${terms.package_km} km · overtime ${moneyText(terms.overtime_per_hour, currency)} / h · extra ${moneyText(terms.over_km_per_km, currency)} / km${terms.status === "disabled" ? " · disabled" : ""}${terms.valid_to === null ? "" : ` · until ${terms.valid_to}`}`);
 }
 
 /** 价格页顶部「迁移差异 N 条」（ADR 0093 第六节第 1 小节）：点开看逐条明细。没有差异时不显示。 */
 export function MigrationDiffBanner({ diff, currency, areaName, groupName }: { diff: CharterMigrationDiff | null; currency: string; areaName(id: string): string; groupName(id: string): string }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [open, setOpen] = useState(false);
   const items = diff?.charter_layout === "three_layer" ? diff.items : [];
   if (items.length === 0) return null;
@@ -463,21 +470,21 @@ export function MigrationDiffBanner({ diff, currency, areaName, groupName }: { d
           </span>
         </h3>
         <Button size="sm" variant="text" aria-expanded={open} aria-controls="migration-diff-table" onClick={() => setOpen(!open)}>
-          {open ? "收起明细" : "看明细"}
+          {open ? tx("收起明细", "Hide details") : tx("看明细", "Show details")}
         </Button>
       </div>
-      <p className="field__hint">迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。</p>
+      <p className="field__hint">{tx("迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。", "At migration, product-wide package prices were taken from one service area; the service areas below had different package prices. Quotes now use the product-wide package prices; change them under “Package prices” below.")}</p>
       {open && (
-        <div className="price-table__scroll" id="migration-diff-table" role="region" aria-label="迁移差异明细" tabIndex={0}>
+        <div className="price-table__scroll" id="migration-diff-table" role="region" aria-label={tx("迁移差异明细", "Migration differences")} tabIndex={0}>
           <table className="price-table">
-            <caption className="visually-hidden">{`迁移差异（${currency}，结算价）：区域、车型组、套餐、旧值、整商品值`}</caption>
+            <caption className="visually-hidden">{tx(`迁移差异（${currency}，结算价）：区域、车型组、套餐、旧值、整商品值`, `Migration differences (${currency}, settlement prices): area, vehicle group, package, old value, product-wide value`)}</caption>
             <thead>
               <tr>
-                <th scope="col">区域</th>
-                <th scope="col">车型组</th>
-                <th scope="col">套餐</th>
-                <th scope="col">旧值</th>
-                <th scope="col">整商品值</th>
+                <th scope="col">{tx("区域", "Area")}</th>
+                <th scope="col">{tx("车型组", "Vehicle group")}</th>
+                <th scope="col">{tx("套餐", "Package")}</th>
+                <th scope="col">{tx("旧值", "Old value")}</th>
+                <th scope="col">{tx("整商品值", "Product-wide value")}</th>
               </tr>
             </thead>
             <tbody>
@@ -485,9 +492,9 @@ export function MigrationDiffBanner({ diff, currency, areaName, groupName }: { d
                 <tr key={`${item.old_price_rule_id}-${item.valid_from}`} className="price-table__row">
                   <th scope="row">{areaName(ruleAreaId(item))}</th>
                   <td>{groupName(item.vehicle_group_id)}</td>
-                  <td>{item.package_hours === null ? LAYER_TEXT.allPackages : `${item.package_hours} 小时`}</td>
-                  <td>{`${termsText(item.old, currency)}（${item.valid_from} 起）`}</td>
-                  <td>{item.product === null ? "没有整商品套餐价" : termsText(item.product, currency)}</td>
+                  <td>{item.package_hours === null ? LAYER_TEXT.allPackages : tx(`${item.package_hours} 小时`, `${item.package_hours} h`)}</td>
+                  <td>{tx(`${termsText(item.old, currency)}（${item.valid_from} 起）`, `${termsText(item.old, currency)} (from ${item.valid_from})`)}</td>
+                  <td>{item.product === null ? tx("没有整商品套餐价", "No product-wide package price") : termsText(item.product, currency)}</td>
                 </tr>
               ))}
             </tbody>
@@ -500,26 +507,28 @@ export function MigrationDiffBanner({ diff, currency, areaName, groupName }: { d
 
 /** 「旧的按区域套餐价（只读，迁移前的数据）」：折叠，只能看，不能改、删、加（后端 `CHARTER_LEGACY_READ_ONLY`）。 */
 export function LegacyPackages({ items, currency, areaName, groupName }: { items: readonly PriceRuleBody[]; currency: string; areaName(id: string): string; groupName(id: string): string }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   if (items.length === 0) return null;
   const money = (minor: number | null): string => (minor === null ? "—" : moneyText(minor, currency));
   return (
     <details className="surcharge-deleted" data-legacy-packages>
-      <summary>{`${LAYER_TEXT.legacyTitle}（${items.length} 条）`}</summary>
-      <p className="field__hint">迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。</p>
+      <summary>{tx(`${LAYER_TEXT.legacyTitle}（${items.length} 条）`, `${LAYER_TEXT.legacyTitle} (${items.length})`)}</summary>
+      <p className="field__hint">{tx("迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。", "After migrating to the three area layers, quotes only use the product-wide package prices filled by vehicle group × package above; these were filled by service area before migration, kept for reference and read-only.")}</p>
       <div className="price-table__scroll" role="region" aria-label={LAYER_TEXT.legacyTitle} tabIndex={0}>
         <table className="price-table">
-          <caption className="visually-hidden">{`${LAYER_TEXT.legacyTitle}（${currency}）`}</caption>
+          <caption className="visually-hidden">{tx(`${LAYER_TEXT.legacyTitle}（${currency}）`, `${LAYER_TEXT.legacyTitle} (${currency})`)}</caption>
           <thead>
             <tr>
-              <th scope="col">区域</th>
-              <th scope="col">车型组</th>
-              <th scope="col">套餐</th>
-              <th scope="col" className="price-table__number">套餐公里</th>
-              <th scope="col" className="price-table__number">{`套餐价（${currency}）`}</th>
-              <th scope="col" className="price-table__number">{`超时每小时（${currency}）`}</th>
-              <th scope="col" className="price-table__number">{`超公里每公里（${currency}）`}</th>
-              <th scope="col">生效日期</th>
-              <th scope="col">启用</th>
+              <th scope="col">{tx("区域", "Area")}</th>
+              <th scope="col">{tx("车型组", "Vehicle group")}</th>
+              <th scope="col">{tx("套餐", "Package")}</th>
+              <th scope="col" className="price-table__number">{tx("套餐公里", "Package km")}</th>
+              <th scope="col" className="price-table__number">{tx(`套餐价（${currency}）`, `Package price (${currency})`)}</th>
+              <th scope="col" className="price-table__number">{tx(`超时每小时（${currency}）`, `Overtime per hour (${currency})`)}</th>
+              <th scope="col" className="price-table__number">{tx(`超公里每公里（${currency}）`, `Extra per km (${currency})`)}</th>
+              <th scope="col">{tx("生效日期", "Valid dates")}</th>
+              <th scope="col">{tx("启用", "Active")}</th>
             </tr>
           </thead>
           <tbody>
@@ -527,13 +536,13 @@ export function LegacyPackages({ items, currency, areaName, groupName }: { items
               <tr key={item.id} className="price-table__row">
                 <th scope="row">{areaName(ruleAreaId(item))}</th>
                 <td>{groupName(item.vehicle_group_id)}</td>
-                <td>{item.package_hours === null ? "" : `${item.package_hours} 小时`}</td>
+                <td>{item.package_hours === null ? "" : tx(`${item.package_hours} 小时`, `${item.package_hours} h`)}</td>
                 <td className="price-table__number">{item.package_km ?? "—"}</td>
                 <td className="price-table__number">{money(item.package_price)}</td>
                 <td className="price-table__number">{money(item.overtime_per_hour)}</td>
                 <td className="price-table__number">{money(item.over_km_per_km)}</td>
-                <td>{item.valid_to === null ? `${item.valid_from} 起` : `${item.valid_from} 至 ${item.valid_to}`}</td>
-                <td>{item.status === "enabled" ? "启用" : "已停用"}</td>
+                <td>{item.valid_to === null ? tx(`${item.valid_from} 起`, `From ${item.valid_from}`) : tx(`${item.valid_from} 至 ${item.valid_to}`, `${item.valid_from} to ${item.valid_to}`)}</td>
+                <td>{item.status === "enabled" ? tx("启用", "Active") : tx("已停用", "Disabled")}</td>
               </tr>
             ))}
           </tbody>

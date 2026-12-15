@@ -8,11 +8,15 @@
  * - 商品的基础价区域（服务区域）上的③行：后端不让新建、只能删（`AREA_IS_PRODUCT_AREA`），这里叫「挡住的区域」：只提交删除，不算没填的格。
  * 金额是结算价、最小货币单位整数；日期重叠用 @nozomi/domain 的 findPriceRuleOverlaps（和后端同一份）。不依赖浏览器。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { type PriceRule, type ServiceCategory, addDays, findPriceRuleOverlaps, priceRuleIsActive } from "@nozomi/domain";
 import { type PriceRuleBatch, type PriceRuleBody, type PriceRuleInput, type PriceRules, ruleAreaId } from "../api/prices.ts";
 import { readNamedAmount } from "./area-surcharge.ts";
 import { moneyText } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
+
+/** 供应商后台选 English 时的文案（M13-12）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 /** 整商品套餐价在价格表里的「区域」记号（提交时换回 null） */
 export const WHOLE_PRODUCT_AREA = "";
@@ -21,23 +25,51 @@ export type LayerModel = "charter_itinerary_surcharge" | "charter_area_surcharge
 export type LayerAmountField = "amount" | "pickup" | "dropoff";
 export type LayerField = LayerAmountField | "from" | "to";
 export const LAYER_FIELDS: Readonly<Record<LayerModel, readonly LayerAmountField[]>> = { charter_itinerary_surcharge: ["amount"], charter_area_surcharge: ["pickup", "dropoff"] };
-export const LAYER_FIELD_NAMES: Readonly<Record<LayerAmountField, string>> = { amount: "行程加价", pickup: "上车加价", dropoff: "下车加价" };
+export const LAYER_FIELD_NAMES: Readonly<Record<LayerAmountField, string>> = {
+  get amount(): string {
+    return tx("行程加价", "Itinerary surcharge");
+  },
+  get pickup(): string {
+    return tx("上车加价", "Pickup surcharge");
+  },
+  get dropoff(): string {
+    return tx("下车加价", "Drop-off surcharge");
+  },
+};
 
 /** 页面上的文字（集中放在这里，组件和测试共用） */
 export const LAYER_TEXT = {
-  itineraryTitle: "行程加价",
-  updownTitle: "上下车加价",
-  packageTitle: "套餐价",
-  emptyCell: "空 = 不报价",
-  legacyTitle: "旧的按区域套餐价（只读，迁移前的数据）",
-  baseAreaOption: "基础价区域，不能设上下车加价",
-  baseAreaRow: "这个区域是商品的基础价区域（服务区域），在这里上下车不加价，不能再设上下车加价。",
-  deleteRow: "删除这一行",
-  allPackages: "所有套餐",
-} as const;
+  get itineraryTitle(): string {
+    return tx("行程加价", "Itinerary surcharge");
+  },
+  get updownTitle(): string {
+    return tx("上下车加价", "Pickup/drop-off surcharge");
+  },
+  get packageTitle(): string {
+    return tx("套餐价", "Package prices");
+  },
+  get emptyCell(): string {
+    return tx("空 = 不报价", "Empty = no quote");
+  },
+  get legacyTitle(): string {
+    return tx("旧的按区域套餐价（只读，迁移前的数据）", "Old package prices by area (read-only, pre-migration data)");
+  },
+  get baseAreaOption(): string {
+    return tx("基础价区域，不能设上下车加价", "Base price area; no pickup/drop-off surcharge");
+  },
+  get baseAreaRow(): string {
+    return tx("这个区域是商品的基础价区域（服务区域），在这里上下车不加价，不能再设上下车加价。", "This area is the product’s base price area (service area): pickups and drop-offs here have no surcharge, so no pickup/drop-off surcharge can be set.");
+  },
+  get deleteRow(): string {
+    return tx("删除这一行", "Delete this row");
+  },
+  get allPackages(): string {
+    return tx("所有套餐", "All packages");
+  },
+};
 
-export const missingCellsText = (count: number): string => `${count} 格没填`;
-export const migrationDiffText = (count: number): string => `迁移差异 ${count} 条`;
+export const missingCellsText = (count: number): string => tx(`${count} 格没填`, `${count} empty cells`);
+export const migrationDiffText = (count: number): string => tx(`迁移差异 ${count} 条`, `${count} migration differences`);
 
 export function isLayeredCharter(category: ServiceCategory, prices: Pick<PriceRules, "charter_layout">): boolean {
   return category === "charter" && prices.charter_layout === "three_layer";
@@ -145,10 +177,10 @@ export function readLayerRow(row: LayerRow, currency: string): LayerReading {
   }
   let from: string | null = null;
   let to: string | null = null;
-  if (row.from.trim() === "") problems.push({ field: "from", text: "请填开始日期" });
-  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: "结束日期不能早于开始日期" });
+  if (row.from.trim() === "") problems.push({ field: "from", text: tx("请填开始日期", "Enter a start date") });
+  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: tx("结束日期不能早于开始日期", "The end date can't be earlier than the start date") });
   if (problems.length > 0 || from === null) return { blank: false, rule: null, input: null, problems };
   const status = row.enabled ? "enabled" : "disabled";
   const itinerary = row.model === "charter_itinerary_surcharge";
@@ -265,18 +297,18 @@ export type LayerRowState = "error" | "overlap" | "deleted" | "new" | "changed" 
 /** 这一行现在怎么样（同价格表 3.7 的写法）。 */
 export function layerState(row: LayerRow, reading: LayerReading, overlapping: boolean, today: string): { state: LayerRowState; text: string } {
   const change = layerChange(row, reading);
-  if (change === "deleted") return { state: "deleted", text: "将删除" };
+  if (change === "deleted") return { state: "deleted", text: tx("将删除", "Will be deleted") };
   if (reading.problems.length > 0) return { state: "error", text: reading.problems[0]?.text ?? "" };
-  if (overlapping) return { state: "overlap", text: "和别的加价日期重叠" };
-  if (change === "new") return { state: "new", text: "新的，未保存" };
-  if (change === "changed") return { state: "changed", text: "改过，未保存" };
+  if (overlapping) return { state: "overlap", text: tx("和别的加价日期重叠", "Dates overlap another surcharge") };
+  if (change === "new") return { state: "new", text: tx("新的，未保存", "New, unsaved") };
+  if (change === "changed") return { state: "changed", text: tx("改过，未保存", "Changed, unsaved") };
   const rule = reading.rule;
-  if (change === "blank" || rule === null) return { state: "blank", text: "没填" };
-  if (rule.status === "disabled") return { state: "disabled", text: "已停用" };
-  if (!priceRuleIsActive(rule, today)) return { state: "expired", text: "已过期" };
-  if (rule.validFrom > today) return { state: "upcoming", text: `${rule.validFrom} 起生效` };
-  if (rule.validTo !== null && rule.validTo <= addDays(today, 30)) return { state: "active", text: `生效中，${rule.validTo} 到期` };
-  return { state: "active", text: "生效中" };
+  if (change === "blank" || rule === null) return { state: "blank", text: tx("没填", "Not filled") };
+  if (rule.status === "disabled") return { state: "disabled", text: tx("已停用", "Disabled") };
+  if (!priceRuleIsActive(rule, today)) return { state: "expired", text: tx("已过期", "Expired") };
+  if (rule.validFrom > today) return { state: "upcoming", text: tx(`${rule.validFrom} 起生效`, `Effective from ${rule.validFrom}`) };
+  if (rule.validTo !== null && rule.validTo <= addDays(today, 30)) return { state: "active", text: tx(`生效中，${rule.validTo} 到期`, `Active, expires ${rule.validTo}`) };
+  return { state: "active", text: tx("生效中", "Active") };
 }
 
 /** 保存被拒（`AREA_LAYER_OVERLAP` / `AREA_BASE_SURCHARGE_OVERLAP`）时 `details` 里的重叠：两个区域名、重叠面积（平方公里）、哪一层。 */
@@ -306,8 +338,8 @@ export function layerOverlapDetails(details: Readonly<Record<string, unknown>>):
 /** 一条重叠的一句话：写出两个区域名和重叠面积。 */
 export function layerOverlapSentence(entry: LayerOverlapDetail): string {
   const [a, b] = entry.areas;
-  const area = `重叠约 ${entry.km2} 平方公里`;
-  if (entry.layer === "base_pickup_dropoff") return `基础价区域「${a}」和上下车加价的区域「${b}」${area}：在基础价区域里上下车不加价，两者不能重叠。请先在区域页面切掉重叠的部分`;
-  const where = entry.layer === "itinerary" ? "行程加价的区域" : entry.layer === "base" ? "基础价区域" : "上下车加价的区域";
-  return `「${a}」和「${b}」${area}：同一个商品的${where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分`;
+  const area = tx(`重叠约 ${entry.km2} 平方公里`, `overlapping about ${entry.km2} km²`);
+  if (entry.layer === "base_pickup_dropoff") return tx(`基础价区域「${a}」和上下车加价的区域「${b}」${area}：在基础价区域里上下车不加价，两者不能重叠。请先在区域页面切掉重叠的部分`, `Base price area “${a}” and pickup/drop-off surcharge area “${b}” ${area}: pickups and drop-offs in the base price area have no surcharge, so they can't overlap. Cut the overlap on the Areas page first`);
+  const where = entry.layer === "itinerary" ? tx("行程加价的区域", "itinerary surcharge areas") : entry.layer === "base" ? tx("基础价区域", "base price areas") : tx("上下车加价的区域", "pickup/drop-off surcharge areas");
+  return tx(`「${a}」和「${b}」${area}：同一个商品的${where}不能重叠（一个点只能有一个答案）。请先在区域页面切掉重叠的部分`, `“${a}” and “${b}” ${area}: the ${where} of one product can't overlap (a point can have only one answer). Cut the overlap on the Areas page first`);
 }

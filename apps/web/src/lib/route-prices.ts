@@ -4,11 +4,15 @@
  * 线路价和区域价是同一种价格规则（多一个下车区域），所以行的模型、读法、批量保存都沿用 price-form.ts；这里只管线路特有的部分。
  * 不依赖浏览器，用 node:test 直接测。金额都是结算价（规则 4）。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { PRICE_LIMITS, type PricingModel, applyBasisPoints, findPriceRuleOverlaps, priceRuleIsActive } from "@nozomi/domain";
 import { percentTextToBasisPoints } from "./adjust-form.ts";
-import { INCLUDED_KM_PROBLEM, KM_PAIR_PROBLEM, MODEL_FIELDS, type PriceContext, type PriceField, type PriceRow, type RowProblem, blankRow, liveRules, readRow, rowFields } from "./price-form.ts";
+import { includedKmProblem, kmPairProblem, MODEL_FIELDS, type PriceContext, type PriceField, type PriceRow, type RowProblem, blankRow, liveRules, readRow, rowFields } from "./price-form.ts";
 import { moneyText, readAmount } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
+
+/** 供应商后台选 English 时的文案（M13-12）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 /** 一条线路（单向）：上车区域 → 下车区域。 */
 export interface Route {
@@ -26,6 +30,10 @@ export const ROUTE_LEAD_2 = "有线路价的线路就用线路价，不再和区
 export const RETURN_HELP = "填了会同时建反方向的线路价，车型组、含公里数、生效日期、启用都和去程一样。建好以后是两条独立的价格，各自改、停用、删除。";
 export const INCLUDED_KM_HELP = "一口价里含多少公里。报价时按客人这一单的路线距离算，超出的部分加进一口价。";
 export const KM_PRICE_HELP = "超过含的公里数以后每公里加多少。不足 1 公里按 1 公里算（和「里程 + 时长」的按比例不同）。";
+export const ROUTE_LEAD_EN = "Set a separate price for “pickup in one area, drop-off in another”, for that one direction only.";
+export const ROUTE_LEAD_2_EN = "Routes with a route price use it instead of comparing with area prices; routes without one use the area prices above as usual.";
+export const KM_PRICE_HELP_EN = "How much is added per km beyond the included km. Part of a km counts as 1 km (unlike the prorated “mileage + time”).";
+export const NO_ROUTE_DISTANCE_NOTE_EN = "When the route distance can’t be obtained (map service temporarily unavailable), this price doesn’t quote—better no quote than undercharging.";
 export const NO_ROUTE_DISTANCE_NOTE = "拿不到路线距离时（地图服务暂时不可用），这条价格不报价——宁可报不出，也不少收。";
 
 /** 线路在页面上的排列：按商品区域的先后（上车区域，再下车区域）；不在商品里的放最后。 */
@@ -78,15 +86,15 @@ export function emptyRouteDraft(route: Route, groups: readonly string[], model: 
 /** 对话框里的话：用价格表的同一个读法（readRow）读一行样子，出错文字和表里一样。 */
 export function routeDraftIssues(draft: RouteDraft, context: PriceContext): Partial<Record<RouteDraftField, string>> {
   const issues: Partial<Record<RouteDraftField, string>> = {};
-  if (draft.groups.length === 0) issues.groups = "至少选一个车型组";
+  if (draft.groups.length === 0) issues.groups = tx("至少选一个车型组", "Choose at least one vehicle group");
   const probe = probeRow(draft, draft.route, draft.values);
   const reading = readRow(probe, context);
-  if (reading.blank) issues.base = draft.model === "mileage_time" ? "请填起步价" : "请填价格";
-  for (const problem of reading.problems) if (issues[problem.field] === undefined) issues[problem.field] = draft.model === "fixed" ? problem.text.replace(/基础价/, "价格") : problem.text;
+  if (reading.blank) issues.base = draft.model === "mileage_time" ? tx("请填起步价", "Enter the starting price") : tx("请填价格", "Enter the price");
+  for (const problem of reading.problems) if (issues[problem.field] === undefined) issues[problem.field] = draft.model === "fixed" ? problem.text.replace(/基础价/, "价格").replace(/^Base price/, "Price") : problem.text;
   if (draft.model === "fixed" && draft.returnPrice.trim() !== "") {
     const back = readRow(probeRow(draft, reverseOf(draft.route), { ...draft.values, base: draft.returnPrice }), context);
     const problem = back.problems.find((entry) => entry.field === "base");
-    if (problem) issues.returnPrice = problem.text.replace(/^基础价/, "返程价格");
+    if (problem) issues.returnPrice = problem.text.replace(/^基础价/, "返程价格").replace(/^Base price/, "Return price");
   }
   return issues;
 }
@@ -134,8 +142,8 @@ function overlapsAmong(rows: readonly PriceRow[], added: readonly PriceRow[], co
 }
 
 export function routePlanText(plan: Pick<RoutePlan, "outbound" | "inbound">): string {
-  if (plan.inbound.length === 0) return `会建 ${plan.outbound.length} 条线路价。`;
-  return `会建 ${plan.outbound.length} 条线路价，返程 ${plan.inbound.length} 条，共 ${plan.outbound.length + plan.inbound.length} 条。`;
+  if (plan.inbound.length === 0) return tx(`会建 ${plan.outbound.length} 条线路价。`, `Creates ${plan.outbound.length} route prices.`);
+  return tx(`会建 ${plan.outbound.length} 条线路价，返程 ${plan.inbound.length} 条，共 ${plan.outbound.length + plan.inbound.length} 条。`, `Creates ${plan.outbound.length} route prices and ${plan.inbound.length} return prices, ${plan.outbound.length + plan.inbound.length} in all.`);
 }
 
 // ───── 复制线路（17.3.3）─────
@@ -176,11 +184,11 @@ export function copyGroupOptions(rows: readonly PriceRow[], source: Route, conte
 
 export function copyDraftIssues(draft: CopyDraft, currency: string): Partial<Record<"target" | "groups" | "amount", string>> {
   const issues: Partial<Record<"target" | "groups" | "amount", string>> = {};
-  if (draft.target.from === "" || draft.target.to === "") issues.target = "请选上车区域和下车区域";
-  else if (draft.target.from === draft.target.to) issues.target = "上车区域和下车区域不能相同";
-  else if (draft.target.from === draft.source.from && draft.target.to === draft.source.to) issues.target = "要复制到另一条线路";
-  if (draft.groups.length === 0) issues.groups = "至少勾一个车型组";
-  if (draft.adjust !== "none" && adjustOf(draft, currency) === null) issues.amount = draft.by === "percent" ? "请填 0.01 到 100 之间的百分比，最多 2 位小数" : `请填大于 0 的金额（${currency}）`;
+  if (draft.target.from === "" || draft.target.to === "") issues.target = tx("请选上车区域和下车区域", "Choose the pickup and drop-off areas");
+  else if (draft.target.from === draft.target.to) issues.target = tx("上车区域和下车区域不能相同", "Pickup and drop-off areas can't be the same");
+  else if (draft.target.from === draft.source.from && draft.target.to === draft.source.to) issues.target = tx("要复制到另一条线路", "Copy to another route");
+  if (draft.groups.length === 0) issues.groups = tx("至少勾一个车型组", "Check at least one vehicle group");
+  if (draft.adjust !== "none" && adjustOf(draft, currency) === null) issues.amount = draft.by === "percent" ? tx("请填 0.01 到 100 之间的百分比，最多 2 位小数", "Enter a percentage from 0.01 to 100 with up to 2 decimals") : tx(`请填大于 0 的金额（${currency}）`, `Enter an amount greater than 0 (${currency})`);
   return issues;
 }
 
@@ -249,10 +257,10 @@ export function applyCopy(rows: readonly PriceRow[], plan: CopyPlan): PriceRow[]
 }
 
 export function copyPlanText(plan: CopyPlan): string {
-  const parts = [`会填 ${plan.added.length} 条`];
-  if (plan.skipped > 0) parts.push(`跳过 ${plan.skipped} 条已经有线路价的`);
-  if (plan.notPositive > 0) parts.push(`${plan.notPositive} 条调完不大于 0，不填`);
-  return `${parts.join("，")}。`;
+  const parts = [tx(`会填 ${plan.added.length} 条`, `Fills ${plan.added.length}`)];
+  if (plan.skipped > 0) parts.push(tx(`跳过 ${plan.skipped} 条已经有线路价的`, `skips ${plan.skipped} that already have route prices`));
+  if (plan.notPositive > 0) parts.push(tx(`${plan.notPositive} 条调完不大于 0，不填`, `${plan.notPositive} would be 0 or below after adjusting and aren't filled`));
+  return documentConsoleLang() === "en" ? `${parts.join(", ")}.` : `${parts.join("，")}。`;
 }
 
 // ───── 保存被拒（17.7）─────
@@ -263,20 +271,20 @@ export function copyPlanText(plan: CopyPlan): string {
  */
 export function routeIssue(reason: string, field: string, name: string, currency: string): RowProblem | null {
   if (field === "to_area_id" || field === "area_id") {
-    if (reason === "SAME_AREA") return { field: "base", text: "上车区域和下车区域相同，同一个区域请用区域价。" };
-    if (reason === "AREA_NOT_IN_PRODUCT") return { field: "base", text: `「${name}」已经不在这个商品里，这条线路价保存不了。` };
-    if (reason === "AREA_ROLE_NOT_PRICING") return { field: "base", text: `「${name}」是运营区域，不能用来定价：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。` };
-    if (reason === "NOT_APPLICABLE") return { field: "base", text: "只有点对点能设线路价（下车区域）。" };
+    if (reason === "SAME_AREA") return { field: "base", text: tx("上车区域和下车区域相同，同一个区域请用区域价。", "Pickup and drop-off are the same area; use the area price for the same area.") };
+    if (reason === "AREA_NOT_IN_PRODUCT") return { field: "base", text: tx(`「${name}」已经不在这个商品里，这条线路价保存不了。`, `“${name}” is no longer in this product, so this route price can't be saved.`) };
+    if (reason === "AREA_ROLE_NOT_PRICING") return { field: "base", text: tx(`「${name}」是运营区域，不能用来定价：运营区域只决定能不能接单，不带价格。请换一个报价区域（或到区域页面把它改成「运营 + 报价」）。`, `“${name}” is an operating area and can't be used for pricing: operating areas only decide whether orders can be accepted and carry no price. Choose a pricing area (or change it to “Operating + pricing” on the Areas page).`) };
+    if (reason === "NOT_APPLICABLE") return { field: "base", text: tx("只有点对点能设线路价（下车区域）。", "Only point-to-point products can set route prices (drop-off area).") };
   }
   if (field === "included_km") {
-    if (reason === "REQUIRED") return { field: "inclKm", text: KM_PAIR_PROBLEM };
-    if (reason === "OUT_OF_RANGE" || reason === "INVALID") return { field: "inclKm", text: INCLUDED_KM_PROBLEM };
-    if (reason === "NOT_APPLICABLE") return { field: "inclKm", text: "只有点对点的一口价能设含公里数。" };
+    if (reason === "REQUIRED") return { field: "inclKm", text: kmPairProblem() };
+    if (reason === "OUT_OF_RANGE" || reason === "INVALID") return { field: "inclKm", text: includedKmProblem() };
+    if (reason === "NOT_APPLICABLE") return { field: "inclKm", text: tx("只有点对点的一口价能设含公里数。", "Only point-to-point fixed prices can set included km.") };
   }
   if (field === "over_km_per_km") {
-    if (reason === "REQUIRED") return { field: "kmPrice", text: KM_PAIR_PROBLEM };
-    if (reason === "OUT_OF_RANGE" || reason === "INVALID") return { field: "kmPrice", text: `超出每公里最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}` };
-    if (reason === "NOT_APPLICABLE") return { field: "kmPrice", text: "只有点对点的一口价能设超出每公里。" };
+    if (reason === "REQUIRED") return { field: "kmPrice", text: kmPairProblem() };
+    if (reason === "OUT_OF_RANGE" || reason === "INVALID") return { field: "kmPrice", text: tx(`超出每公里最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`, `Per extra km can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`) };
+    if (reason === "NOT_APPLICABLE") return { field: "kmPrice", text: tx("只有点对点的一口价能设超出每公里。", "Only point-to-point fixed prices can set per extra km.") };
   }
   return null;
 }

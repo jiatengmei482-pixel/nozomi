@@ -14,20 +14,30 @@ import { GuestLangProvider, useChooseGuestLang, useGuestLang } from "./guest-lan
 import { tenantConsoleCopy } from "./tenant-console-texts.ts";
 
 export function TenantLangRoot({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<ConsoleLang>(() => pickConsoleLang(loadConsoleLang()));
+  // `<html lang>` 在渲染前就换好：区域、商品那些说明文字函数按它取语言（documentConsoleLang），
+  // 放到 effect 里换的话，切换语言后的第一次渲染还是旧语言（M13-12）。
+  const [original] = useState(() => document.documentElement.lang);
+  const [lang, setLang] = useState<ConsoleLang>(() => {
+    const picked = pickConsoleLang(loadConsoleLang());
+    document.documentElement.lang = CONSOLE_HTML_LANG[picked];
+    return picked;
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = CONSOLE_HTML_LANG[lang];
+  }, [lang]);
 
   useEffect(() => {
     const root = document.documentElement;
-    const before = root.lang;
-    root.lang = CONSOLE_HTML_LANG[lang];
     return () => {
-      root.lang = before;
+      root.lang = original;
     };
-  }, [lang]);
+  }, [original]);
 
   const choose = useCallback((next: string) => {
     if (!isConsoleLang(next)) return;
     saveConsoleLang(next);
+    document.documentElement.lang = CONSOLE_HTML_LANG[next];
     setLang(next);
   }, []);
 

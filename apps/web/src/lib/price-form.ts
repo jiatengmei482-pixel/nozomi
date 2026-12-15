@@ -3,6 +3,7 @@
  * 这里只管三件事：把用户敲的字读成数（金额、公里、分钟、日期）、把接口的数据和页面上的行互相转换、把一行读成一句人话。
  * 「写得对不对」、日期重叠、缺价的组合、基础价的例子全部问 @nozomi/domain（和后端同一份），不另写规则，不用浮点数算钱。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import {
   CURRENCIES,
   PRICE_LIMITS,
@@ -35,6 +36,9 @@ import { GROUPING_PROBLEM, otherCurrencyProblem, plainDigits, tidyAmountText } f
 import { kmText } from "./distance.ts";
 import { CURRENCY_NAMES, amountText, moneyText, readAmount } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
+
+/** 供应商后台选 English 时的文案（M13-12）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
 
 /** 一行里的各个数（都是用户敲的字）。 */
 export const PRICE_FIELDS = ["base", "startKm", "startMin", "perKm", "perMin", "min", "pkgKm", "pkgPrice", "overHour", "overKm", "inclKm", "kmPrice"] as const;
@@ -74,6 +78,8 @@ export interface PriceContext {
 
 export const FIELD_NAMES: Readonly<Record<PriceField, string>> = { base: "基础价", startKm: "起步里程", startMin: "起步时长", perKm: "超出每公里", perMin: "超出每分钟", min: "最低消费", pkgKm: "套餐公里", pkgPrice: "套餐价", overHour: "超时每小时", overKm: "超公里每公里", inclKm: "含公里数", kmPrice: "超出每公里" };
 /** 每种计价方式用到哪几格（按表格里从左到右）。 */
+export const FIELD_NAMES_EN: Readonly<Record<PriceField, string>> = { base: "Base price", startKm: "Starting distance", startMin: "Starting time", perKm: "Per extra km", perMin: "Per extra minute", min: "Minimum fare", pkgKm: "Package km", pkgPrice: "Package price", overHour: "Overtime per hour", overKm: "Extra per km", inclKm: "Included km", kmPrice: "Per extra km" };
+/** 每种计价方式用到哪几格（按表格里从左到右）。 */
 export const MODEL_FIELDS: Readonly<Record<PricingModel, readonly PriceField[]>> = { fixed: ["base"], mileage_time: ["base", "startKm", "startMin", "perKm", "perMin", "min"], charter_package: ["pkgKm", "pkgPrice", "overHour", "overKm"], charter_area_surcharge: [], charter_itinerary_surcharge: [], charter_airport_package: [] };
 const MONEY_FIELDS: readonly PriceField[] = ["base", "perKm", "perMin", "min", "pkgPrice", "overHour", "overKm"];
 /**
@@ -82,7 +88,9 @@ const MONEY_FIELDS: readonly PriceField[] = ["base", "perKm", "perMin", "min", "
  */
 export const KM_FIELDS = ["inclKm", "kmPrice"] as const satisfies readonly PriceField[];
 export const KM_PAIR_PROBLEM = "含公里数和超出每公里要一起填，或者都不填";
+export const kmPairProblem = (): string => tx(KM_PAIR_PROBLEM, "Fill in both included km and per extra km, or neither");
 export const INCLUDED_KM_PROBLEM = `含公里数请填 1 到 ${PRICE_LIMITS.maxIncludedKm.toLocaleString("en-US")} 之间的整数`;
+export const includedKmProblem = (): string => tx(INCLUDED_KM_PROBLEM, `Included km must be a whole number from 1 to ${PRICE_LIMITS.maxIncludedKm.toLocaleString("en-US")}`);
 
 /** 这一行能填哪几格：计价方式要的，加上点对点一口价可选的含公里数两格。 */
 export function rowFields(model: PricingModel, category: ServiceCategory): readonly PriceField[] {
@@ -93,7 +101,7 @@ export function rowFields(model: PricingModel, category: ServiceCategory): reado
 const ZERO_OK: readonly PriceField[] = ["perKm", "perMin", "overHour", "overKm", "startKm", "startMin"];
 
 export function fieldName(field: PriceField, model: PricingModel): string {
-  return field === "base" && model === "mileage_time" ? "起步价" : FIELD_NAMES[field];
+  return field === "base" && model === "mileage_time" ? tx("起步价", "Starting price") : documentConsoleLang() === "en" ? FIELD_NAMES_EN[field] : FIELD_NAMES[field];
 }
 
 export function directionName(direction: PriceDirection | TripDirection, station: boolean): string {
@@ -187,7 +195,7 @@ export interface RowReading {
 
 function decimalsText(currency: string): string {
   const digits = isCurrencyCode(currency) ? CURRENCIES[currency].minorDigits : 0;
-  return digits === 0 ? `${CURRENCY_NAMES[currency] ?? `${currency} `}金额不能有小数` : `${currency} 最多 ${digits} 位小数`;
+  return digits === 0 ? tx(`${CURRENCY_NAMES[currency] ?? `${currency} `}金额不能有小数`, `${currency} amounts can't have decimals`) : tx(`${currency} 最多 ${digits} 位小数`, `${currency} allows at most ${digits} decimal places`);
 }
 
 /** 读含公里数两格（点对点一口价）：都空 = 不设（null）；只填一个、写错了的记进 problems。 */
@@ -198,14 +206,14 @@ function readKmPair(row: PriceRow, currency: string, problems: RowProblem[]): { 
   if (kmText === "" && priceEmpty) return null;
   let includedKm: number | null = null;
   let perKm: number | null = null;
-  if (kmText === "") problems.push({ field: "inclKm", text: KM_PAIR_PROBLEM });
-  else if (!/^\d+$/.test(kmText) || Number(kmText) < 1 || Number(kmText) > PRICE_LIMITS.maxIncludedKm) problems.push({ field: "inclKm", text: INCLUDED_KM_PROBLEM });
+  if (kmText === "") problems.push({ field: "inclKm", text: kmPairProblem() });
+  else if (!/^\d+$/.test(kmText) || Number(kmText) < 1 || Number(kmText) > PRICE_LIMITS.maxIncludedKm) problems.push({ field: "inclKm", text: includedKmProblem() });
   else includedKm = Number(kmText);
-  if (priceEmpty) problems.push({ field: "kmPrice", text: KM_PAIR_PROBLEM });
-  else if (!price.ok) problems.push({ field: "kmPrice", text: price.reason === "negative" ? "超出每公里不能是负数" : price.reason === "grouping" ? GROUPING_PROBLEM : price.reason === "other-currency" ? otherCurrencyProblem(currency) : "请填数字" });
+  if (priceEmpty) problems.push({ field: "kmPrice", text: kmPairProblem() });
+  else if (!price.ok) problems.push({ field: "kmPrice", text: price.reason === "negative" ? tx("超出每公里不能是负数", "Per extra km can't be negative") : price.reason === "grouping" ? GROUPING_PROBLEM : price.reason === "other-currency" ? otherCurrencyProblem(currency) : tx("请填数字", "Enter a number") });
   else {
     const amount = readAmount(price.text, currency);
-    if (!amount.ok) problems.push({ field: "kmPrice", text: /小数/.test(amount.message) ? decimalsText(currency) : `超出每公里最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}` });
+    if (!amount.ok) problems.push({ field: "kmPrice", text: /小数/.test(amount.message) ? decimalsText(currency) : tx(`超出每公里最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`, `Per extra km can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`) });
     else perKm = amount.minor;
   }
   return includedKm === null || perKm === null ? null : { includedKm, overKmPerKmMinor: perKm };
@@ -224,39 +232,39 @@ export function readRow(row: PriceRow, context: PriceContext): RowReading {
     const text = read !== null ? (read.ok ? read.text : read.reason === "empty" ? "" : read.reason === "negative" ? "-" : "?") : halfWidth(row.values[field]).replace(/[,\s]/g, "");
     if (text === "") {
       if (field === "min") numbers[field] = null;
-      else problems.push({ field, text: `请填${name}${ZERO_OK.includes(field) && field !== "startKm" && field !== "startMin" ? "，不另收请填 0" : ""}` });
+      else problems.push({ field, text: tx(`请填${name}${ZERO_OK.includes(field) && field !== "startKm" && field !== "startMin" ? "，不另收请填 0" : ""}`, `Enter ${name}${ZERO_OK.includes(field) && field !== "startKm" && field !== "startMin" ? "; enter 0 for no charge" : ""}`) });
       continue;
     }
     if (text.startsWith("-")) {
-      problems.push({ field, text: `${name}不能是负数` });
+      problems.push({ field, text: tx(`${name}不能是负数`, `${name} can't be negative`) });
       continue;
     }
     if (money) {
-      if (read !== null && !read.ok) problems.push({ field, text: read.reason === "grouping" ? GROUPING_PROBLEM : read.reason === "other-currency" ? otherCurrencyProblem(context.currency) : "请填数字" });
+      if (read !== null && !read.ok) problems.push({ field, text: read.reason === "grouping" ? GROUPING_PROBLEM : read.reason === "other-currency" ? otherCurrencyProblem(context.currency) : tx("请填数字", "Enter a number") });
       else {
         const amount = readAmount(text, context.currency);
-        if (!amount.ok) problems.push({ field, text: /小数/.test(amount.message) ? decimalsText(context.currency) : `${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, context.currency)}` });
-        else if (amount.minor === 0 && !ZERO_OK.includes(field) && !(field === "base" && row.model === "mileage_time")) problems.push({ field, text: `${name}要大于 0` });
+        if (!amount.ok) problems.push({ field, text: /小数/.test(amount.message) ? decimalsText(context.currency) : tx(`${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, context.currency)}`, `${name} can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, context.currency)}`) });
+        else if (amount.minor === 0 && !ZERO_OK.includes(field) && !(field === "base" && row.model === "mileage_time")) problems.push({ field, text: tx(`${name}要大于 0`, `${name} must be greater than 0`) });
         else numbers[field] = amount.minor;
       }
     } else if (field === "startKm") {
       const meters = kmTextToMeters(text);
-      if (meters === null || meters > PRICE_LIMITS.maxStartMeters) problems.push({ field, text: /^\d+(\.\d+)?$/.test(text) ? `请填 0 到 ${PRICE_LIMITS.maxStartMeters / 1000} 之间的数，最多 1 位小数` : "请填数字" });
+      if (meters === null || meters > PRICE_LIMITS.maxStartMeters) problems.push({ field, text: /^\d+(\.\d+)?$/.test(text) ? tx(`请填 0 到 ${PRICE_LIMITS.maxStartMeters / 1000} 之间的数，最多 1 位小数`, `Enter a number from 0 to ${PRICE_LIMITS.maxStartMeters / 1000} with up to 1 decimal`) : tx("请填数字", "Enter a number") });
       else numbers[field] = meters;
     } else {
       const [min, max] = field === "startMin" ? [0, PRICE_LIMITS.maxStartMinutes] : [1, PRICE_LIMITS.maxPackageKm];
-      if (!/^\d+$/.test(text) || Number(text) < min || Number(text) > max) problems.push({ field, text: /^\d+(\.\d+)?$/.test(text) ? `请填 ${min} 到 ${max} 之间的整数` : "请填数字" });
+      if (!/^\d+$/.test(text) || Number(text) < min || Number(text) > max) problems.push({ field, text: /^\d+(\.\d+)?$/.test(text) ? tx(`请填 ${min} 到 ${max} 之间的整数`, `Enter a whole number from ${min} to ${max}`) : tx("请填数字", "Enter a number") });
       else numbers[field] = Number(text);
     }
   }
   let from: string | null = null;
   let to: string | null = null;
-  if (row.from.trim() === "") problems.push({ field: "from", text: "请填开始日期" });
-  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: "这不是一个日期，请按 2026-10-08 的格式填写" });
-  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: "结束日期不能早于开始日期" });
+  if (row.from.trim() === "") problems.push({ field: "from", text: tx("请填开始日期", "Enter a start date") });
+  else if ((from = tidyDate(row.from)) === null) problems.push({ field: "from", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (row.to.trim() !== "" && (to = tidyDate(row.to)) === null) problems.push({ field: "to", text: tx("这不是一个日期，请按 2026-10-08 的格式填写", "Not a date; use the format 2026-10-08") });
+  if (from !== null && to !== null && to < from) problems.push({ field: "to", text: tx("结束日期不能早于开始日期", "The end date can't be earlier than the start date") });
   const km = context.category === "point_to_point" && row.model === "fixed" ? readKmPair(row, context.currency, problems) : null;
-  if (row.model === "mileage_time" && numbers.base === 0 && numbers.min === null && !problems.some((problem) => problem.field === "min")) problems.push({ field: "min", text: "起步价是 0 时，请填最低消费" });
+  if (row.model === "mileage_time" && numbers.base === 0 && numbers.min === null && !problems.some((problem) => problem.field === "min")) problems.push({ field: "min", text: tx("起步价是 0 时，请填最低消费", "When the starting price is 0, enter a minimum fare") });
   if (problems.length > 0 || from === null) return { blank: false, rule: null, input: null, problems, notes: [] };
 
   const n = (field: PriceField): number => numbers[field] as number;
@@ -269,7 +277,7 @@ export function readRow(row: PriceRow, context: PriceContext): RowReading {
   const status = row.enabled ? "enabled" : "disabled";
   const rule: PriceRule = { areaId: row.areaId, ...(row.toAreaId === null ? {} : { toAreaId: row.toAreaId }), vehicleGroupId: row.vehicleGroupId, direction: row.direction, packageHours: row.packageHours, pricing, validFrom: from, validTo: to, status };
   // 兜底：域里的规则还认为不对、而上面没有报过的（正常不会有）
-  for (const issue of priceRuleIssues(rule, { category: context.category })) problems.push({ field: "base", text: `这一行不符合要求（${issue.path.slice(1)}）` });
+  for (const issue of priceRuleIssues(rule, { category: context.category })) problems.push({ field: "base", text: tx(`这一行不符合要求（${issue.path.slice(1)}）`, `This row doesn't meet the requirements (${issue.path.slice(1)})`) });
   const input: PriceRuleInput = {
     area_id: row.areaId,
     // 点对点总带上下车区域和含公里数：修改时不带会被当成「不填」（区域价、不含公里数）
@@ -294,7 +302,7 @@ export function readRow(row: PriceRow, context: PriceContext): RowReading {
     valid_to: to,
     status,
   };
-  const notes = pricing.model === "mileage_time" && pricing.minPriceMinor !== null && pricing.minPriceMinor < pricing.startPriceMinor ? ["最低消费比起步价低，不会起作用。"] : [];
+  const notes = pricing.model === "mileage_time" && pricing.minPriceMinor !== null && pricing.minPriceMinor < pricing.startPriceMinor ? [tx("最低消费比起步价低，不会起作用。", "The minimum fare is lower than the starting price and has no effect.")] : [];
   return { blank: false, rule: problems.length > 0 ? null : rule, input: problems.length > 0 ? null : input, problems, notes };
 }
 
@@ -427,23 +435,23 @@ export type RowState = "error" | "overlap" | "deleted" | "new" | "changed" | "bl
 /** 这一行现在怎么样（3.7）：从上往下取第一个符合的。 */
 export function rowState(row: PriceRow, reading: RowReading, overlapping: boolean, context: PriceContext, rows: readonly PriceRow[]): { state: RowState; text: string } {
   const change = rowChange(row, reading);
-  if (change === "deleted") return { state: "deleted", text: "将删除" };
+  if (change === "deleted") return { state: "deleted", text: tx("将删除", "Will be deleted") };
   if (reading.problems.length > 0) return { state: "error", text: reading.problems[0]?.text ?? "" };
-  if (overlapping) return { state: "overlap", text: "和别的价格日期重叠" };
-  if (change === "new") return { state: "new", text: "新的，未保存" };
-  if (change === "changed") return { state: "changed", text: "改过，未保存" };
-  if (change === "blank") return { state: "blank", text: "没有价格" };
+  if (overlapping) return { state: "overlap", text: tx("和别的价格日期重叠", "Dates overlap another price") };
+  if (change === "new") return { state: "new", text: tx("新的，未保存", "New, unsaved") };
+  if (change === "changed") return { state: "changed", text: tx("改过，未保存", "Changed, unsaved") };
+  if (change === "blank") return { state: "blank", text: tx("没有价格", "No price") };
   const rule = reading.rule;
-  if (!rule) return { state: "blank", text: "没有价格" };
-  if (rule.status === "disabled") return { state: "disabled", text: "已停用" };
-  if (!priceRuleIsActive(rule, context.today)) return { state: "expired", text: "已过期" };
-  if (rule.validFrom > context.today) return { state: "upcoming", text: `${rule.validFrom} 起生效` };
+  if (!rule) return { state: "blank", text: tx("没有价格", "No price") };
+  if (rule.status === "disabled") return { state: "disabled", text: tx("已停用", "Disabled") };
+  if (!priceRuleIsActive(rule, context.today)) return { state: "expired", text: tx("已过期", "Expired") };
+  if (rule.validFrom > context.today) return { state: "upcoming", text: tx(`${rule.validFrom} 起生效`, `Effective from ${rule.validFrom}`) };
   if (rule.validTo !== null && rule.validTo <= addDays(context.today, 30)) {
     const next = addDays(rule.validTo, 1);
     const continued = liveRules(rows, context).some((entry) => entry.row.key !== row.key && entry.rule.status === "enabled" && entry.rule.areaId === rule.areaId && (entry.rule.toAreaId ?? null) === (rule.toAreaId ?? null) && entry.rule.vehicleGroupId === rule.vehicleGroupId && entry.rule.direction === rule.direction && entry.rule.packageHours === rule.packageHours && entry.rule.validFrom <= next && (entry.rule.validTo === null || entry.rule.validTo >= next));
-    if (!continued) return { state: "expiring", text: `${rule.validTo} 到期，之后没有价格` };
+    if (!continued) return { state: "expiring", text: tx(`${rule.validTo} 到期，之后没有价格`, `Expires ${rule.validTo}; no price after that`) };
   }
-  return { state: "active", text: "生效中" };
+  return { state: "active", text: tx("生效中", "Active") };
 }
 
 const MERGED_ROW_FIELDS = ["direction", "model", "from", "to", "enabled", "deleted"] as const;
@@ -493,24 +501,24 @@ function exactMoney(amount: ReturnType<typeof basePrice>, currency: string): str
 /** 「这一行的意思」里价格那一段（3.10）。 */
 export function pricingSentence(pricing: Pricing, packageHours: number | null, currency: string): string {
   const money = (minor: number): string => moneyText(minor, currency);
-  if (pricing.model === "fixed") return hasIncludedKm(pricing) ? includedKmSentence(pricing, currency) : `每单 ${money(pricing.basePriceMinor)}，不看里程和时长。`;
+  if (pricing.model === "fixed") return hasIncludedKm(pricing) ? includedKmSentence(pricing, currency) : tx(`每单 ${money(pricing.basePriceMinor)}，不看里程和时长。`, `${money(pricing.basePriceMinor)} per order, regardless of distance and time.`);
   if (pricing.model === "mileage_time") {
-    const included = [pricing.startMeters === 0 ? "起步价里不含里程" : `${kmText(pricing.startMeters)} 公里`, pricing.startMinutes === 0 ? "起步价里不含时长" : `${pricing.startMinutes} 分钟`];
-    const within = pricing.startMeters === 0 && pricing.startMinutes === 0 ? `起步价 ${money(pricing.startPriceMinor)}（不含里程和时长）` : `${included.join("、")}${pricing.startMeters > 0 || pricing.startMinutes > 0 ? "以内" : ""} ${money(pricing.startPriceMinor)}`;
-    const over = [pricing.perKmMinor === 0 ? "超出里程不另收" : `每公里 ${money(pricing.perKmMinor)}（不足 1 公里按比例）`, pricing.perMinuteMinor === 0 ? "超出时长不另收" : `每分钟 ${money(pricing.perMinuteMinor)}`];
+    const included = [pricing.startMeters === 0 ? tx("起步价里不含里程", "No distance included in the starting price") : tx(`${kmText(pricing.startMeters)} 公里`, `${kmText(pricing.startMeters)} km`), pricing.startMinutes === 0 ? tx("起步价里不含时长", "No time included in the starting price") : tx(`${pricing.startMinutes} 分钟`, `${pricing.startMinutes} min`)];
+    const within = pricing.startMeters === 0 && pricing.startMinutes === 0 ? tx(`起步价 ${money(pricing.startPriceMinor)}（不含里程和时长）`, `Starting price ${money(pricing.startPriceMinor)} (no distance or time included)`) : tx(`${included.join("、")}${pricing.startMeters > 0 || pricing.startMinutes > 0 ? "以内" : ""} ${money(pricing.startPriceMinor)}`, `${money(pricing.startPriceMinor)}${pricing.startMeters > 0 || pricing.startMinutes > 0 ? " up to " : " for "}${included.join(" and ")}`);
+    const over = [pricing.perKmMinor === 0 ? tx("超出里程不另收", "No charge for extra distance") : tx(`每公里 ${money(pricing.perKmMinor)}（不足 1 公里按比例）`, `${money(pricing.perKmMinor)} per km (prorated below 1 km)`), pricing.perMinuteMinor === 0 ? tx("超出时长不另收", "No charge for extra time") : tx(`每分钟 ${money(pricing.perMinuteMinor)}`, `${money(pricing.perMinuteMinor)} per minute`)];
     const example = basePrice(pricing, { meters: pricing.startMeters + 10_000, minutes: pricing.startMinutes + 20 });
-    return `${within}；超出的部分${over.join("、")}${pricing.minPriceMinor !== null ? `；最少收 ${money(pricing.minPriceMinor)}` : ""}。按预估的里程和时长报价，不按实际跑的结算。例：预估 ${kmText(pricing.startMeters + 10_000)} 公里、${pricing.startMinutes + 20} 分钟 = ${exactMoney(example, currency)}。`;
+    return tx(`${within}；超出的部分${over.join("、")}${pricing.minPriceMinor !== null ? `；最少收 ${money(pricing.minPriceMinor)}` : ""}。按预估的里程和时长报价，不按实际跑的结算。例：预估 ${kmText(pricing.startMeters + 10_000)} 公里、${pricing.startMinutes + 20} 分钟 = ${exactMoney(example, currency)}。`, `${within}; beyond that ${over.join(" and ")}${pricing.minPriceMinor !== null ? `; minimum ${money(pricing.minPriceMinor)}` : ""}. Quoted on estimated distance and time, not settled on actual driving. e.g. estimated ${kmText(pricing.startMeters + 10_000)} km and ${pricing.startMinutes + 20} minutes = ${exactMoney(example, currency)}.`);
   }
-  if (pricing.model === "charter_itinerary_surcharge") return `经停点在这个区域加 ${money(pricing.surchargeMinor)}，同一区域一单只加一次（报价时加进一口价）。`;
+  if (pricing.model === "charter_itinerary_surcharge") return tx(`经停点在这个区域加 ${money(pricing.surchargeMinor)}，同一区域一单只加一次（报价时加进一口价）。`, `Adds ${money(pricing.surchargeMinor)} when a stop is in this area, once per order per area (added to the fixed price when quoting).`);
   // 机场套餐价（M9P-21，ADR 0098）：价格页第四张表在 M9P-22 做；这里先给一句说明
-  if (pricing.model === "charter_airport_package") return `${packageHours ?? ""} 小时机场套餐 ${money(pricing.packagePriceMinor)}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。`;
-  if (pricing.model === "charter_area_surcharge") return `上车点在这个区域加 ${money(pricing.pickupSurchargeMinor)}，下车点在这个区域加 ${money(pricing.dropoffSurchargeMinor)}（报价时加进一口价）。`;
-  const over = [pricing.overtimePerHourMinor === 0 ? "超时不另收" : `超时每小时 ${money(pricing.overtimePerHourMinor)}`, pricing.overKmPerKmMinor === 0 ? "超公里不另收" : `超公里每公里 ${money(pricing.overKmPerKmMinor)}`];
-  return `${packageHours ?? ""} 小时、${pricing.packageKm} 公里以内 ${money(pricing.packagePriceMinor)}；${over.join("，")}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。`;
+  if (pricing.model === "charter_airport_package") return tx(`${packageHours ?? ""} 小时机场套餐 ${money(pricing.packagePriceMinor)}（已含这一端的机场加价；含公里、超时、超公里没填的同普通套餐）。`, `${packageHours ?? ""}-hour airport package ${money(pricing.packagePriceMinor)} (includes this end's airport surcharge; included km, overtime and extra km left empty follow the regular package).`);
+  if (pricing.model === "charter_area_surcharge") return tx(`上车点在这个区域加 ${money(pricing.pickupSurchargeMinor)}，下车点在这个区域加 ${money(pricing.dropoffSurchargeMinor)}（报价时加进一口价）。`, `Adds ${money(pricing.pickupSurchargeMinor)} for pickups in this area and ${money(pricing.dropoffSurchargeMinor)} for drop-offs in this area (added to the fixed price when quoting).`);
+  const over = [pricing.overtimePerHourMinor === 0 ? tx("超时不另收", "No overtime charge") : tx(`超时每小时 ${money(pricing.overtimePerHourMinor)}`, `Overtime ${money(pricing.overtimePerHourMinor)} per hour`), pricing.overKmPerKmMinor === 0 ? tx("超公里不另收", "No extra-km charge") : tx(`超公里每公里 ${money(pricing.overKmPerKmMinor)}`, `Extra ${money(pricing.overKmPerKmMinor)} per km`)];
+  return tx(`${packageHours ?? ""} 小时、${pricing.packageKm} 公里以内 ${money(pricing.packagePriceMinor)}；${over.join("，")}（超出的部分服务结束后按实际结算，不足 1 小时、1 公里的按比例算）。`, `${money(pricing.packagePriceMinor)} for up to ${packageHours ?? ""} hours and ${pricing.packageKm} km; ${over.join(", ")} (excess is settled on actuals after service, prorated below 1 hour or 1 km).`);
 }
 
 export function validitySentence(rule: Pick<PriceRule, "validFrom" | "validTo" | "status">): string {
-  return `${rule.validTo === null ? `${rule.validFrom} 起一直有效。` : `${rule.validFrom} 至 ${rule.validTo} 有效。`}${rule.status === "disabled" ? "现在是停用的，不会用来报价。" : ""}`;
+  return tx(`${rule.validTo === null ? `${rule.validFrom} 起一直有效。` : `${rule.validFrom} 至 ${rule.validTo} 有效。`}${rule.status === "disabled" ? "现在是停用的，不会用来报价。" : ""}`, `${rule.validTo === null ? `Valid from ${rule.validFrom}, no end.` : `Valid ${rule.validFrom} to ${rule.validTo}.`}${rule.status === "disabled" ? " Currently disabled and not used for quotes." : ""}`);
 }
 
 /**
@@ -519,18 +527,18 @@ export function validitySentence(rule: Pick<PriceRule, "validFrom" | "validTo" |
  */
 export function includedKmSentence(pricing: { basePriceMinor: number; includedKm: number; overKmPerKmMinor: number }, currency: string): string {
   const money = (minor: number): string => moneyText(minor, currency);
-  if (pricing.overKmPerKmMinor === 0) return `每单 ${money(pricing.basePriceMinor)}，含 ${pricing.includedKm} 公里，超出不另收。`;
+  if (pricing.overKmPerKmMinor === 0) return tx(`每单 ${money(pricing.basePriceMinor)}，含 ${pricing.includedKm} 公里，超出不另收。`, `${money(pricing.basePriceMinor)} per order, includes ${pricing.includedKm} km, no charge beyond.`);
   const meters = pricing.includedKm * 1000 + 4200;
   const over = overKm(meters, pricing.includedKm);
   const total = fixedPriceWithKm({ model: "fixed", ...pricing }, meters);
-  return `每单 ${money(pricing.basePriceMinor)}，含 ${pricing.includedKm} 公里，超出每公里 ${money(pricing.overKmPerKmMinor)}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 ${kmText(meters)} 公里 = ${money(pricing.basePriceMinor)} + ${over} 公里 × ${money(pricing.overKmPerKmMinor)} = ${money(total)}。`;
+  return tx(`每单 ${money(pricing.basePriceMinor)}，含 ${pricing.includedKm} 公里，超出每公里 ${money(pricing.overKmPerKmMinor)}（不足 1 公里按 1 公里）。按报价时的路线距离算进一口价，客人付的就是这一个价，车开绕路不另收。例：路线 ${kmText(meters)} 公里 = ${money(pricing.basePriceMinor)} + ${over} 公里 × ${money(pricing.overKmPerKmMinor)} = ${money(total)}。`, `${money(pricing.basePriceMinor)} per order, includes ${pricing.includedKm} km, ${money(pricing.overKmPerKmMinor)} per extra km (part of a km counts as 1 km). Added to the fixed price by the route distance at quote time; the customer pays this one price and detours aren't charged. e.g. route ${kmText(meters)} km = ${money(pricing.basePriceMinor)} + ${over} km × ${money(pricing.overKmPerKmMinor)} = ${money(total)}.`);
 }
 
 /** 这条价格能报出的最低数的写法（覆盖表的格子、试算的选项）：里程 + 时长写「…起」。 */
 export function lowestText(pricing: Pricing, currency: string, withCurrency = false): string {
   const full = exactMoney(basePrice(pricing), currency);
   const text = withCurrency ? full : full.slice(currency.length).trim();
-  return pricing.model === "mileage_time" || hasIncludedKm(pricing) ? `${text} 起` : text;
+  return pricing.model === "mileage_time" || hasIncludedKm(pricing) ? tx(`${text} 起`, `From ${text}`) : text;
 }
 
 /** 接口里的全部价格 → 启用且没过期的那些（域里的写法）：调价规则的试算、「调完不大于 0」「碰不碰得到」都只看这些。 */

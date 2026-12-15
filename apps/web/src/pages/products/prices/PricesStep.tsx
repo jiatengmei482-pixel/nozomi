@@ -2,6 +2,8 @@
  * ③ 价格规则（docs/design/pages/tenant-prices.md 第 2 节）：标题、说明行（币种、取整、时区）、三个页签。
  * 页签各有自己的地址，所以是一组链接，不是 tablist。价格规则和调价规则在这里取一次，三个页签共用。
  */
+import { useConsoleLang } from "../../../lib/console-lang-context.tsx";
+import { zhEn } from "../../../lib/console-lang.ts";
 import { CURRENCIES, isCurrencyCode } from "@nozomi/domain";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -38,7 +40,11 @@ export interface PricesShared {
   reloadAdjusts(): void;
 }
 
+const PRICE_INFO_EN = { amounts: "All amounts are ", settlement: "settlement prices", currency: " in ", roundTo: "Adjusted settlement prices are rounded to ", roundHalf: "Adjusted settlement prices are rounded to ", dates: "· Dates use " };
+
 export function PricesStep({ frame, product, rest }: { frame: ProductFrame; product: Product; rest: readonly string[] }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const prices = useLoad<PriceRules>(`price-rules:${product.id}`, (token) => frame.source.priceRules(token, product.id));
   const adjusts = useLoad<AdjustRules>(`adjust-rules:${product.id}`, (token) => frame.source.adjustRules(token, product.id));
   const { step: productPath, price: pricePath } = frame.source.paths;
@@ -73,20 +79,20 @@ export function PricesStep({ frame, product, rest }: { frame: ProductFrame; prod
   const allTabs: { key: PriceTab; name: string; extra?: ReactNode }[] = [
     {
       key: "rules",
-      name: "价格规则",
+      name: tx("价格规则", "Price rules"),
       ...(missing > 0
         ? {
             extra: (
               <span className="price-tabs__missing">
                 <Icon name="alert-triangle" />
-                {`缺 ${missing}`}
+                {tx(`缺 ${missing}`, `${missing} missing`)}
               </span>
             ),
           }
         : {}),
     },
-    { key: "adjust", name: "调价规则", ...(enabledAdjusts > 0 ? { extra: <span className="price-tabs__count">{enabledAdjusts}</span> } : {}) },
-    { key: "calendar", name: "价格日历" },
+    { key: "adjust", name: tx("调价规则", "Adjustments"), ...(enabledAdjusts > 0 ? { extra: <span className="price-tabs__count">{enabledAdjusts}</span> } : {}) },
+    { key: "calendar", name: tx("价格日历", "Price calendar") },
   ];
   const tabs = allTabs.filter((entry) => frame.source.priceTabs.includes(entry.key));
 
@@ -98,16 +104,16 @@ export function PricesStep({ frame, product, rest }: { frame: ProductFrame; prod
       </section>
     );
   } else if (product.areas.length === 0 || product.vehicle_groups.length === 0) {
-    const lacks = product.areas.length === 0 && product.vehicle_groups.length === 0 ? "服务区域和车型组" : product.areas.length === 0 ? "服务区域" : "车型组";
+    const lacks = product.areas.length === 0 && product.vehicle_groups.length === 0 ? tx("服务区域和车型组", "service areas and vehicle groups") : product.areas.length === 0 ? tx("服务区域", "service areas") : tx("车型组", "vehicle groups");
     body = (
       <section className="card">
         <StateBlock
           tone="neutral"
-          title="先选服务区域和车型组"
-          description={`价格是按「区域 × 车型组」一格一格设的。这个商品还没有选${lacks}。`}
+          title={tx("先选服务区域和车型组", "Choose service areas and vehicle groups first")}
+          description={tx(`价格是按「区域 × 车型组」一格一格设的。这个商品还没有选${lacks}。`, `Prices are set cell by cell as “area × vehicle group”. This product has no ${lacks} yet.`)}
           action={
             <LinkButton variant="primary" to={productPath(product.id, "basic", product.areas.length === 0 ? "areas" : "vehicle-groups")}>
-              {frame.readOnly ? "去第 ① 步看" : "去第 ① 步选"}
+              {frame.readOnly ? tx("去第 ① 步看", "View step ①") : tx("去第 ① 步选", "Choose in step ①")}
             </LinkButton>
           }
         />
@@ -124,7 +130,7 @@ export function PricesStep({ frame, product, rest }: { frame: ProductFrame; prod
   return (
     <div className="step">
       <StepTitle ref={heading} enabled={marksFocus}>
-        ③ 价格规则
+        {tx("③ 价格规则", "③ Price rules")}
       </StepTitle>
       {data === null ? (
         <p className="price-info" aria-hidden="true">
@@ -132,20 +138,37 @@ export function PricesStep({ frame, product, rest }: { frame: ProductFrame; prod
         </p>
       ) : (
         <p className="price-info">
-          金额都是<strong>结算价</strong>，币种 <strong>{currency}</strong>
-          {digits === 0 ? `（${CURRENCY_NAMES[currency] ?? `${currency} `}没有小数）` : `（最多 ${digits} 位小数）`} · {data.rounding_unit > 1 ? "调价后的结算价取整到 " : "调价后的结算价四舍五入到 "}
+          {lang === "en" ? (
+            <>
+              {PRICE_INFO_EN.amounts}<strong>{PRICE_INFO_EN.settlement}</strong>{PRICE_INFO_EN.currency}<strong>{currency}</strong>
+              {digits === 0 ? ` (no decimals)` : ` (up to ${digits} decimal places)`} · {data.rounding_unit > 1 ? PRICE_INFO_EN.roundTo : PRICE_INFO_EN.roundHalf}
+            </>
+          ) : (
+            <>
+              金额都是<strong>结算价</strong>，币种 <strong>{currency}</strong>
+              {digits === 0 ? `（${CURRENCY_NAMES[currency] ?? `${currency} `}没有小数）` : `（最多 ${digits} 位小数）`} · {data.rounding_unit > 1 ? "调价后的结算价取整到 " : "调价后的结算价四舍五入到 "}
+            </>
+          )}
           <span className="price-info__keep">
             <strong>{moneyText(data.rounding_unit, currency)}</strong>
             {canSetRounding && product.brand && (
-              <Button variant="text" size="sm" onClick={() => setRounding(true)} aria-label="修改取整单位">
-                修改
+              <Button variant="text" size="sm" onClick={() => setRounding(true)} aria-label={tx("修改取整单位", "Change rounding unit")}>
+                {tx("修改", "Change")}
               </Button>
             )}
           </span>{" "}
-          · 日期按<strong>{`${product.city ? displayName(product.city.name).text : ""}当地时间`}</strong>
+          {lang === "en" ? (
+            <>
+              {PRICE_INFO_EN.dates}<strong>{`${product.city ? displayName(product.city.name, "en").text : ""} local time`}</strong>
+            </>
+          ) : (
+            <>
+              · 日期按<strong>{`${product.city ? displayName(product.city.name).text : ""}当地时间`}</strong>
+            </>
+          )}
         </p>
       )}
-      <nav className="price-tabs" aria-label="价格规则的分区">
+      <nav className="price-tabs" aria-label={tx("价格规则的分区", "Price rule sections")}>
         {tabs.map((entry) => (
           <Link key={entry.key} className={entry.key === tab ? "price-tabs__tab price-tabs__tab--current" : "price-tabs__tab"} to={pricePath(product.id, entry.key)} aria-current={entry.key === tab ? "page" : undefined}>
             {entry.name}

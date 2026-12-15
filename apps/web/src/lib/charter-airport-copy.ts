@@ -2,6 +2,7 @@
  * 包车机场开始 / 机场结束套餐的固定文案（M9P-22，ADR 0098 第三节第 5 小节）。按语言分（M11-04，ADR 0113）：中文全有；
  * 客人看到的（`charter.*`、`book.*`）补了日文、英文，后台的（`order.*`、`tenant.*`）只有中文，取不到时退回中文。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import type { SitePriceBreakdownItem } from "../api/site.ts";
 import type { GuestLang } from "./guest-lang.ts";
 import type { LangTexts } from "./lang-text.ts";
@@ -162,9 +163,105 @@ export const CHARTER_AIRPORT_TEXTS: LangTexts<CharterAirportCopyKey> = {
   },
 };
 
+/** 供应商后台选 English 时后台那几条（tenant.*、order.*）的英文（M13-12）；不放进客人文案表，客人文案三语对照里没有它们。 */
+const CONSOLE_EN: Readonly<Partial<Record<CharterAirportCopyKey, string>>> = {
+  "order.charterScenario.airportStart": "{airport} pickup",
+  "order.charterScenario.airportEnd": "{airport} drop-off",
+  "order.charterScenario.own": "Priced separately, includes the {end} surcharge",
+  "order.charterScenario.inherit": "Uses the regular package price",
+  "order.charterScenario.line": "Airport package: {what} ({how})",
+  "order.charterScenario.endPickup": "pickup",
+  "order.charterScenario.endDropoff": "drop-off",
+  "order.charterScenario.included": "Included in the airport package, no extra charge",
+  "tenant.charterAirport.title": "Airport packages",
+  "tenant.charterAirport.lead": "Pickup inside an airport area bound here = starts with airport pickup; drop-off inside = ends with airport drop-off. The fourth table on the prices page, “Airport package prices”, can price by airport. Airport areas only decide whether pickup or drop-off is at the airport, and must lie entirely within this product’s service areas or pickup/drop-off surcharge areas.",
+  "tenant.charterAirport.leadPlatform": "Pickup inside these airport areas = starts with airport pickup; drop-off inside = ends with airport drop-off. See the fourth table on the prices page for airport package prices.",
+  "tenant.charterAirport.notMigrated": "Available after migrating to the three area layers",
+  "tenant.charterAirport.group.airportStart": "Airport start (starts with airport pickup)",
+  "tenant.charterAirport.group.airportEnd": "Airport end (ends with airport drop-off)",
+  "tenant.charterAirport.scenario": "Scenario",
+  "tenant.charterAirport.status": "Status",
+  "tenant.charterAirport.scenario.airportStart": "Airport start",
+  "tenant.charterAirport.scenario.airportEnd": "Airport end",
+  "tenant.charterAirport.airport": "Airport",
+  "tenant.charterAirport.area": "Airport area",
+  "tenant.charterAirport.shortName": "Chinese short name (optional)",
+  "tenant.charterAirport.shortNameHint": "The airport name in the customer-facing name, e.g. “成田机场”; if empty, the master data’s Chinese name is used. Up to {max} characters",
+  "tenant.charterAirport.pickAirport": "Choose an airport",
+  "tenant.charterAirport.pickArea": "Choose an airport area",
+  "tenant.charterAirport.disabledOption": "{name} (disabled)",
+  "tenant.charterAirport.add": "Add airport",
+  "tenant.charterAirport.remove": "Delete",
+  "tenant.charterAirport.removeLabel": "Delete airport {index} of {group}",
+  "tenant.charterAirport.rowLabel": "{field} of airport {index} in {group}",
+  "tenant.charterAirport.save": "Save airport packages",
+  "tenant.charterAirport.saved": "Airport packages saved",
+  "tenant.charterAirport.unsaved": "Airport packages have unsaved changes",
+  "tenant.charterAirport.empty": "No airports bound yet",
+  "tenant.charterAirport.ineffective": "The airport area or airport is disabled, so this doesn’t apply to quotes",
+  "tenant.charterAirport.loadFailed": "Airport packages couldn’t be loaded",
+  "tenant.charterAirport.retry": "Try again",
+  "tenant.charterAirport.reload": "Reload",
+  "tenant.charterAirport.required.airport": "Choose an airport",
+  "tenant.charterAirport.required.area": "Choose an airport area",
+  "tenant.charterAirport.shortNameTooLong": "The Chinese short name can have at most {max} characters",
+  "tenant.charterAirport.tooMany": "A scenario can bind at most {max} airports",
+  "tenant.charterAirport.duplicateAirport": "This airport is bound twice in the same scenario",
+  "tenant.charterAirport.duplicateArea": "In one scenario, an airport area can be bound to only one airport",
+  "tenant.charterAirport.notSaved": "Not saved.",
+  "tenant.charterAirport.fixBelow": "{count} item(s) to fix; see the red marks below.",
+  "tenant.charterAirport.versionConflict": "Someone just changed this product. Click “Reload” and save again.",
+  "tenant.charterAirport.pricesExist": "The unbound airport still has airport package prices. Delete them on the prices page first, then unbind.",
+  "tenant.charterAirport.layoutNotMigrated": "This product hasn’t been migrated to the three area layers, so airport packages can’t be set.",
+  "tenant.charterAirport.platformEmpty": "No airports bound",
+  "tenant.charterAirport.prices.title": "Airport package prices",
+  "tenant.charterAirport.prices.lead": "Fill by scenario × airport × vehicle group; columns are package hours. A filled cell is a separate price: it replaces the regular package price and waives this end’s pickup/drop-off surcharge. Empty = inherited (regular package price + this end’s surcharge), shown in grey. Separate prices above the inherited price are highlighted. Unit prices for included km, extra km and overtime left empty = same as the regular package.",
+  "tenant.charterAirport.prices.import": "You can also import with the price sheet: rows whose “Airport scenario” column is “Airport start / Airport end” are airport package prices.",
+  "tenant.charterAirport.prices.noBindings": "No airports bound yet. Bind airports under “Airport packages” in “① Basics” first, then come back to fill airport package prices.",
+  "tenant.charterAirport.prices.noPackages": "No package hours yet: add packages under “Package prices” above first.",
+  "tenant.charterAirport.prices.loadFailed": "The airport bindings needed for airport package prices couldn’t be loaded",
+  "tenant.charterAirport.prices.groupHeader": "Vehicle group",
+  "tenant.charterAirport.prices.hoursHeader": "{hours} h ({currency})",
+  "tenant.charterAirport.prices.rowLabel": "{title} · {scenario} · {airport} · {group} · {hours} h",
+  "tenant.charterAirport.prices.groupRow": "{scenario} · {airport} (airport area: {area})",
+  "tenant.charterAirport.prices.cellLabel": "Separate price for {scenario} · {airport} · {group} · {hours} h",
+  "tenant.charterAirport.prices.unitLabel": "{field} for {scenario} · {airport} · {group} · {hours} h",
+  "tenant.charterAirport.prices.inherit": "Inherited: {parts}",
+  "tenant.charterAirport.prices.inheritTotal": "Inherited {amount}",
+  "tenant.charterAirport.prices.part.normal": "regular {amount}",
+  "tenant.charterAirport.prices.part.pickup": "pickup surcharge {amount}",
+  "tenant.charterAirport.prices.part.dropoff": "drop-off surcharge {amount}",
+  "tenant.charterAirport.prices.inheritUnknown": "Inherited: {reason}",
+  "tenant.charterAirport.prices.reason.noNormal": "No regular package price for these hours, so empty can’t quote",
+  "tenant.charterAirport.prices.reason.noLocation": "The airport location or area shape couldn’t be obtained, so the inherited price can’t be calculated",
+  "tenant.charterAirport.prices.reason.noSurcharge": "This end has no usable pickup/drop-off surcharge, so empty can’t quote",
+  "tenant.charterAirport.prices.higher": "Higher than inherited {amount}",
+  "tenant.charterAirport.prices.units": "Unit prices",
+  "tenant.charterAirport.prices.unitsOpen": "Show unit prices: {label}",
+  "tenant.charterAirport.prices.unitsHint": "Empty = same as the regular package",
+  "tenant.charterAirport.prices.field.price": "Separate price",
+  "tenant.charterAirport.prices.field.km": "Included km",
+  "tenant.charterAirport.prices.field.overKm": "Extra per km",
+  "tenant.charterAirport.prices.field.overtime": "Overtime per hour",
+  "tenant.charterAirport.prices.priceRequired": "Unit prices need a separate price (unit prices only apply to separate pricing)",
+  "tenant.charterAirport.prices.kmInvalid": "Included km must be a whole number from 1 to {max}",
+  "tenant.charterAirport.prices.otherSegments": "{count} more price period(s) on other dates; change them with price sheet import/export",
+  "tenant.charterAirport.prices.unsaved": "Changed, unsaved",
+  "tenant.charterAirport.prices.deleted": "Will be deleted, back to inherited",
+  "tenant.charterAirport.prices.enabled": "Active",
+  "tenant.charterAirport.prices.disabled": "Disabled",
+  "tenant.charterAirport.prices.upcoming": "Effective from {date}",
+  "tenant.charterAirport.prices.expired": "Expired",
+  "tenant.charterAirport.prices.expiring": "Expires {date}",
+  "tenant.charterAirport.prices.overlap": "Overlaps another period of this cell",
+  "tenant.charterAirport.prices.ineffective": "Binding disabled, doesn’t apply to quotes",
+};
+
 /** 按 key 取文案，`{name}` 换成给的值；这种语言没有这一条时用中文 */
-export function charterAirportText(key: CharterAirportCopyKey, vars: Readonly<Record<string, string | number>> = {}, lang: GuestLang = "zh"): string {
-  const template = CHARTER_AIRPORT_TEXTS[lang][key] || ZH[key];
+export function charterAirportText(key: CharterAirportCopyKey, vars: Readonly<Record<string, string | number>> = {}, lang?: GuestLang): string {
+  // 后台的（order.*、tenant.*）没指定语言时跟着供应商后台的界面语言（M13-12）
+  const consoleText = lang === undefined && (key.startsWith("tenant.") || key.startsWith("order.")) && documentConsoleLang() === "en" ? CONSOLE_EN[key] : undefined;
+  const template = consoleText ?? (CHARTER_AIRPORT_TEXTS[lang ?? "zh"][key] || ZH[key]);
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
 }
 

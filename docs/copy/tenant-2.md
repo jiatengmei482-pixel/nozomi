@@ -1384,73 +1384,73 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `LayerTables.0ee91476` | 写死 | （已删除的区域） | 文字 | [LayerTables.tsx:149](../../apps/web/src/pages/products/prices/LayerTables.tsx#L149) |
-| `LayerTables.605df69c` | 写死 | （区域） | 文字 | [LayerTables.tsx:149](../../apps/web/src/pages/products/prices/LayerTables.tsx#L149) |
-| `LayerTables.b3733b06` | 写死 | 已移除的车型组 | 名称 | [LayerTables.tsx:151](../../apps/web/src/pages/products/prices/LayerTables.tsx#L151) |
-| `LayerTables.2fc65375` | 写死 | {hours} 小时 | 文字 | [LayerTables.tsx:152](../../apps/web/src/pages/products/prices/LayerTables.tsx#L152) |
-| `LayerTables.c5c9f96c` | 写死 |  · {packageHours} 小时 | 名称 | [LayerTables.tsx:153](../../apps/web/src/pages/products/prices/LayerTables.tsx#L153) |
-| `LayerTables.6a49f608` | 写死 | 已添加 | 说明 | [LayerTables.tsx:161](../../apps/web/src/pages/products/prices/LayerTables.tsx#L161) |
-| `LayerTables.73a7628c` | 写死 | 请先选一个区域 | 错误提示 | [LayerTables.tsx:166](../../apps/web/src/pages/products/prices/LayerTables.tsx#L166) |
-| `LayerTables.7220769d` | 写死 | 已添加「{…}」，在下面按车型组填{title}，还没有保存 | 提示 | [LayerTables.tsx:172](../../apps/web/src/pages/products/prices/LayerTables.tsx#L172) |
-| `LayerTables.52bf57d4` | 写死 | 已去掉「{…}」 | 提示 | [LayerTables.tsx:181](../../apps/web/src/pages/products/prices/LayerTables.tsx#L181) |
-| `LayerTables.388b07a2` | 写死 | {…} 的{…} | 读屏说明 | [LayerTables.tsx:209](../../apps/web/src/pages/products/prices/LayerTables.tsx#L209) |
-| `LayerTables.062d90ce` | 写死 | 一直有效 | 正文 | [LayerTables.tsx:229](../../apps/web/src/pages/products/prices/LayerTables.tsx#L229)、239 行 |
-| `LayerTables.13c1d048` | 写死 | {…} 的生效日期{…} | 读屏说明 | [LayerTables.tsx:237](../../apps/web/src/pages/products/prices/LayerTables.tsx#L237) |
-| `LayerTables.4b89fcd6` | 写死 | 到 | 读屏说明 | [LayerTables.tsx:237](../../apps/web/src/pages/products/prices/LayerTables.tsx#L237)、395 行 |
-| `LayerTables.91230f6b` | 写死 | 从 | 读屏说明 | [LayerTables.tsx:237](../../apps/web/src/pages/products/prices/LayerTables.tsx#L237) |
-| `LayerTables.ae117545` | 写死 | 年-月-日 | 输入框占位 | [LayerTables.tsx:239](../../apps/web/src/pages/products/prices/LayerTables.tsx#L239) |
-| `LayerTables.1129172b` | 写死 | 已停用 | 正文 | [LayerTables.tsx:276](../../apps/web/src/pages/products/prices/LayerTables.tsx#L276)、536 行 |
-| `LayerTables.251cc187` | 写死 | 启用这一条：{label} | 读屏说明 | [LayerTables.tsx:276](../../apps/web/src/pages/products/prices/LayerTables.tsx#L276) |
-| `LayerTables.d42e70d6` | 写死 | 启用 | 正文 | [LayerTables.tsx:276](../../apps/web/src/pages/products/prices/LayerTables.tsx#L276)、396、522、536 行 |
-| `LayerTables.2877f366` | 写死 | 撤销删除 | 读屏说明 | [LayerTables.tsx:286](../../apps/web/src/pages/products/prices/LayerTables.tsx#L286)、287 行 |
-| `LayerTables.482e9367` | 写死 | 删除 | 读屏说明 | [LayerTables.tsx:286](../../apps/web/src/pages/products/prices/LayerTables.tsx#L286)、287 行 |
-| `LayerTables.86ebb14c` | 写死 | 清空这一行：{label} | 读屏说明 | [LayerTables.tsx:290](../../apps/web/src/pages/products/prices/LayerTables.tsx#L290) |
-| `LayerTables.f2891f06` | 写死 | 清空 | 按钮 | [LayerTables.tsx:292](../../apps/web/src/pages/products/prices/LayerTables.tsx#L292) |
-| `LayerTables.b9b31ed9` | 写死 | {missing} 格没填 | 正文 | [LayerTables.tsx:308](../../apps/web/src/pages/products/prices/LayerTables.tsx#L308) |
-| `LayerTables.527c9ab0` | 写死 | 没有保存：区域重叠。 | 正文 | [LayerTables.tsx:315](../../apps/web/src/pages/products/prices/LayerTables.tsx#L315) |
-| `LayerTables.a09893f8` | 写死 | 区域没有加载出来。 | 正文 | [LayerTables.tsx:328](../../apps/web/src/pages/products/prices/LayerTables.tsx#L328) |
-| `LayerTables.6f9334a3` | 写死 | 重试 | 按钮 | [LayerTables.tsx:330](../../apps/web/src/pages/products/prices/LayerTables.tsx#L330) |
-| `LayerTables.ec669495` | 写死 | 选择要设{title}的区域 | 表单标签 | [LayerTables.tsx:336](../../apps/web/src/pages/products/prices/LayerTables.tsx#L336) |
-| `LayerTables.3b9ebd09` | 写死 | 加载中… | 选项 | [LayerTables.tsx:350](../../apps/web/src/pages/products/prices/LayerTables.tsx#L350) |
-| `LayerTables.ea4518a3` | 写死 | 选择区域 | 选项 | [LayerTables.tsx:350](../../apps/web/src/pages/products/prices/LayerTables.tsx#L350) |
-| `LayerTables.fdff0e14` | 写死 | 确认添加 | 按钮 | [LayerTables.tsx:362](../../apps/web/src/pages/products/prices/LayerTables.tsx#L362) |
-| `LayerTables.f4fde097` | 写死 | 没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。 | 正文 | [LayerTables.tsx:369](../../apps/web/src/pages/products/prices/LayerTables.tsx#L369) |
-| `LayerTables.f67bb299` | 写死 | 新增自定义区域 | 链接 | [LayerTables.tsx:374](../../apps/web/src/pages/products/prices/LayerTables.tsx#L374) |
-| `LayerTables.2169daee` | 写死 | 在上面选一个区域添加。 | 正文 | [LayerTables.tsx:382](../../apps/web/src/pages/products/prices/LayerTables.tsx#L382) |
-| `LayerTables.5b53499e` | 写死 | 还没有{title}的区域。{…} | 正文 | [LayerTables.tsx:382](../../apps/web/src/pages/products/prices/LayerTables.tsx#L382) |
-| `LayerTables.c88d50c1` | 写死 | {title}（{currency}，结算价）：每个区域 × 车型组一行，{emptyCell} | 正文 | [LayerTables.tsx:386](../../apps/web/src/pages/products/prices/LayerTables.tsx#L386) |
-| `LayerTables.466069cf` | 写死 | 车型组 | 表头 | [LayerTables.tsx:389](../../apps/web/src/pages/products/prices/LayerTables.tsx#L389)、477、515 行 |
-| `LayerTables.c2ad3fea` | 写死 | 套餐 | 表头 | [LayerTables.tsx:390](../../apps/web/src/pages/products/prices/LayerTables.tsx#L390)、478、516 行 |
-| `LayerTables.8ccaea8f` | 写死 | 生效日期 从 | 表头 | [LayerTables.tsx:394](../../apps/web/src/pages/products/prices/LayerTables.tsx#L394) |
-| `LayerTables.8fe96664` | 写死 | 状态 | 表头 | [LayerTables.tsx:397](../../apps/web/src/pages/products/prices/LayerTables.tsx#L397) |
-| `LayerTables.050cd09c` | 写死 | 操作 | 正文 | [LayerTables.tsx:400](../../apps/web/src/pages/products/prices/LayerTables.tsx#L400) |
-| `LayerTables.f52252b3` | 写死 | {areaMissing} 格没填 | 正文 | [LayerTables.tsx:419](../../apps/web/src/pages/products/prices/LayerTables.tsx#L419) |
-| `LayerTables.d117ac30` | 写死 | 和别的区域重叠，见上面 | 正文 | [LayerTables.tsx:426](../../apps/web/src/pages/products/prices/LayerTables.tsx#L426) |
-| `LayerTables.61ca7431` | 写死 | 去掉「{…}」 | 读屏说明 | [LayerTables.tsx:429](../../apps/web/src/pages/products/prices/LayerTables.tsx#L429) |
-| `LayerTables.eb5a004b` | 写死 | 去掉 | 按钮 | [LayerTables.tsx:431](../../apps/web/src/pages/products/prices/LayerTables.tsx#L431) |
-| `LayerTables.8149ad98` | 写死 | {…} · {package\_km} 公里 · 超时 {…} / 小时 · 超公里 {…} / 公里{…}{…} | 文字 | [LayerTables.tsx:448](../../apps/web/src/pages/products/prices/LayerTables.tsx#L448) |
-| `LayerTables.be2cd80d` | 写死 |  · 已停用 | 文字 | [LayerTables.tsx:448](../../apps/web/src/pages/products/prices/LayerTables.tsx#L448) |
-| `LayerTables.f980ea00` | 写死 |  · 到 {valid\_to} | 文字 | [LayerTables.tsx:448](../../apps/web/src/pages/products/prices/LayerTables.tsx#L448) |
-| `LayerTables.189a59ff` | 写死 | 收起明细 | 按钮 | [LayerTables.tsx:466](../../apps/web/src/pages/products/prices/LayerTables.tsx#L466) |
-| `LayerTables.e54a20c9` | 写死 | 看明细 | 按钮 | [LayerTables.tsx:466](../../apps/web/src/pages/products/prices/LayerTables.tsx#L466) |
-| `LayerTables.99fd3b7f` | 写死 | 迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。 | 正文 | [LayerTables.tsx:469](../../apps/web/src/pages/products/prices/LayerTables.tsx#L469) |
-| `LayerTables.7ee7d175` | 写死 | 迁移差异明细 | 读屏说明 | [LayerTables.tsx:471](../../apps/web/src/pages/products/prices/LayerTables.tsx#L471) |
-| `LayerTables.1ae57186` | 写死 | 迁移差异（{currency}，结算价）：区域、车型组、套餐、旧值、整商品值 | 正文 | [LayerTables.tsx:473](../../apps/web/src/pages/products/prices/LayerTables.tsx#L473) |
-| `LayerTables.6406369b` | 写死 | 区域 | 表头 | [LayerTables.tsx:476](../../apps/web/src/pages/products/prices/LayerTables.tsx#L476)、514 行 |
-| `LayerTables.36e4b3af` | 写死 | 旧值 | 表头 | [LayerTables.tsx:479](../../apps/web/src/pages/products/prices/LayerTables.tsx#L479) |
-| `LayerTables.73e47afa` | 写死 | 整商品值 | 表头 | [LayerTables.tsx:480](../../apps/web/src/pages/products/prices/LayerTables.tsx#L480) |
-| `LayerTables.9e73e2ac` | 写死 | {package\_hours} 小时 | 正文 | [LayerTables.tsx:488](../../apps/web/src/pages/products/prices/LayerTables.tsx#L488)、530 行 |
-| `LayerTables.1539b896` | 写死 | {…}（{valid\_from} 起） | 正文 | [LayerTables.tsx:489](../../apps/web/src/pages/products/prices/LayerTables.tsx#L489) |
-| `LayerTables.4153b6ac` | 写死 | 没有整商品套餐价 | 正文 | [LayerTables.tsx:490](../../apps/web/src/pages/products/prices/LayerTables.tsx#L490) |
-| `LayerTables.ae06aaad` | 写死 | {legacyTitle}（{length} 条） | 正文 | [LayerTables.tsx:507](../../apps/web/src/pages/products/prices/LayerTables.tsx#L507) |
-| `LayerTables.83e39251` | 写死 | 迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。 | 正文 | [LayerTables.tsx:508](../../apps/web/src/pages/products/prices/LayerTables.tsx#L508) |
-| `LayerTables.056e0a48` | 写死 | 套餐公里 | 表头 | [LayerTables.tsx:517](../../apps/web/src/pages/products/prices/LayerTables.tsx#L517) |
-| `LayerTables.313ed4a8` | 写死 | 套餐价（{currency}） | 表头 | [LayerTables.tsx:518](../../apps/web/src/pages/products/prices/LayerTables.tsx#L518) |
-| `LayerTables.60a84923` | 写死 | 超时每小时（{currency}） | 表头 | [LayerTables.tsx:519](../../apps/web/src/pages/products/prices/LayerTables.tsx#L519) |
-| `LayerTables.5b2ee110` | 写死 | 超公里每公里（{currency}） | 表头 | [LayerTables.tsx:520](../../apps/web/src/pages/products/prices/LayerTables.tsx#L520) |
-| `LayerTables.90e16d5c` | 写死 | 生效日期 | 表头 | [LayerTables.tsx:521](../../apps/web/src/pages/products/prices/LayerTables.tsx#L521) |
-| `LayerTables.6c73f8cd` | 写死 | {valid\_from} 起 | 正文 | [LayerTables.tsx:535](../../apps/web/src/pages/products/prices/LayerTables.tsx#L535) |
-| `LayerTables.cc94f3b0` | 写死 | {valid\_from} 至 {valid\_to} | 正文 | [LayerTables.tsx:535](../../apps/web/src/pages/products/prices/LayerTables.tsx#L535) |
+| `LayerTables.0ee91476` | 写死 | （已删除的区域） | 文字 | [LayerTables.tsx:153](../../apps/web/src/pages/products/prices/LayerTables.tsx#L153) |
+| `LayerTables.605df69c` | 写死 | （区域） | 文字 | [LayerTables.tsx:153](../../apps/web/src/pages/products/prices/LayerTables.tsx#L153) |
+| `LayerTables.b3733b06` | 写死 | 已移除的车型组 | 文字 | [LayerTables.tsx:155](../../apps/web/src/pages/products/prices/LayerTables.tsx#L155) |
+| `LayerTables.2fc65375` | 写死 | {hours} 小时 | 文字 | [LayerTables.tsx:156](../../apps/web/src/pages/products/prices/LayerTables.tsx#L156) |
+| `LayerTables.c5c9f96c` | 写死 |  · {packageHours} 小时 | 文字 | [LayerTables.tsx:157](../../apps/web/src/pages/products/prices/LayerTables.tsx#L157) |
+| `LayerTables.6a49f608` | 写死 | 已添加 | 文字 | [LayerTables.tsx:165](../../apps/web/src/pages/products/prices/LayerTables.tsx#L165) |
+| `LayerTables.73a7628c` | 写死 | 请先选一个区域 | 文字 | [LayerTables.tsx:170](../../apps/web/src/pages/products/prices/LayerTables.tsx#L170) |
+| `LayerTables.7220769d` | 写死 | 已添加「{…}」，在下面按车型组填{title}，还没有保存 | 文字 | [LayerTables.tsx:176](../../apps/web/src/pages/products/prices/LayerTables.tsx#L176) |
+| `LayerTables.52bf57d4` | 写死 | 已去掉「{…}」 | 文字 | [LayerTables.tsx:185](../../apps/web/src/pages/products/prices/LayerTables.tsx#L185) |
+| `LayerTables.388b07a2` | 写死 | {…} 的{…} | 文字 | [LayerTables.tsx:213](../../apps/web/src/pages/products/prices/LayerTables.tsx#L213) |
+| `LayerTables.062d90ce` | 写死 | 一直有效 | 文字 | [LayerTables.tsx:233](../../apps/web/src/pages/products/prices/LayerTables.tsx#L233)、243 行 |
+| `LayerTables.13c1d048` | 写死 | {…} 的生效日期{…} | 文字 | [LayerTables.tsx:241](../../apps/web/src/pages/products/prices/LayerTables.tsx#L241) |
+| `LayerTables.4b89fcd6` | 写死 | 到 | 文字 | [LayerTables.tsx:241](../../apps/web/src/pages/products/prices/LayerTables.tsx#L241)、399 行 |
+| `LayerTables.91230f6b` | 写死 | 从 | 文字 | [LayerTables.tsx:241](../../apps/web/src/pages/products/prices/LayerTables.tsx#L241) |
+| `LayerTables.ae117545` | 写死 | 年-月-日 | 文字 | [LayerTables.tsx:243](../../apps/web/src/pages/products/prices/LayerTables.tsx#L243) |
+| `LayerTables.1129172b` | 写死 | 已停用 | 文字 | [LayerTables.tsx:280](../../apps/web/src/pages/products/prices/LayerTables.tsx#L280)、545 行 |
+| `LayerTables.251cc187` | 写死 | 启用这一条：{label} | 文字 | [LayerTables.tsx:280](../../apps/web/src/pages/products/prices/LayerTables.tsx#L280) |
+| `LayerTables.d42e70d6` | 写死 | 启用 | 文字 | [LayerTables.tsx:280](../../apps/web/src/pages/products/prices/LayerTables.tsx#L280)、400、531、545 行 |
+| `LayerTables.2877f366` | 写死 | 撤销删除 | 文字 | [LayerTables.tsx:290](../../apps/web/src/pages/products/prices/LayerTables.tsx#L290)、291 行 |
+| `LayerTables.482e9367` | 写死 | 删除 | 文字 | [LayerTables.tsx:290](../../apps/web/src/pages/products/prices/LayerTables.tsx#L290)、291 行 |
+| `LayerTables.86ebb14c` | 写死 | 清空这一行：{label} | 文字 | [LayerTables.tsx:294](../../apps/web/src/pages/products/prices/LayerTables.tsx#L294) |
+| `LayerTables.f2891f06` | 写死 | 清空 | 文字 | [LayerTables.tsx:295](../../apps/web/src/pages/products/prices/LayerTables.tsx#L295) |
+| `LayerTables.b9b31ed9` | 写死 | {missing} 格没填 | 文字 | [LayerTables.tsx:312](../../apps/web/src/pages/products/prices/LayerTables.tsx#L312) |
+| `LayerTables.527c9ab0` | 写死 | 没有保存：区域重叠。 | 文字 | [LayerTables.tsx:319](../../apps/web/src/pages/products/prices/LayerTables.tsx#L319) |
+| `LayerTables.a09893f8` | 写死 | 区域没有加载出来。 | 文字 | [LayerTables.tsx:331](../../apps/web/src/pages/products/prices/LayerTables.tsx#L331) |
+| `LayerTables.6f9334a3` | 写死 | 重试 | 文字 | [LayerTables.tsx:333](../../apps/web/src/pages/products/prices/LayerTables.tsx#L333) |
+| `LayerTables.ec669495` | 写死 | 选择要设{title}的区域 | 文字 | [LayerTables.tsx:340](../../apps/web/src/pages/products/prices/LayerTables.tsx#L340) |
+| `LayerTables.3b9ebd09` | 写死 | 加载中… | 文字 | [LayerTables.tsx:354](../../apps/web/src/pages/products/prices/LayerTables.tsx#L354) |
+| `LayerTables.ea4518a3` | 写死 | 选择区域 | 文字 | [LayerTables.tsx:354](../../apps/web/src/pages/products/prices/LayerTables.tsx#L354) |
+| `LayerTables.fdff0e14` | 写死 | 确认添加 | 文字 | [LayerTables.tsx:365](../../apps/web/src/pages/products/prices/LayerTables.tsx#L365) |
+| `LayerTables.f4fde097` | 写死 | 没有其他区域可选。先到区域页面画出要加价的区域，再回来添加。 | 文字 | [LayerTables.tsx:373](../../apps/web/src/pages/products/prices/LayerTables.tsx#L373) |
+| `LayerTables.f67bb299` | 写死 | 新增自定义区域 | 文字 | [LayerTables.tsx:377](../../apps/web/src/pages/products/prices/LayerTables.tsx#L377) |
+| `LayerTables.2169daee` | 写死 | 在上面选一个区域添加。 | 文字 | [LayerTables.tsx:386](../../apps/web/src/pages/products/prices/LayerTables.tsx#L386) |
+| `LayerTables.5b53499e` | 写死 | 还没有{title}的区域。{…} | 文字 | [LayerTables.tsx:386](../../apps/web/src/pages/products/prices/LayerTables.tsx#L386) |
+| `LayerTables.c88d50c1` | 写死 | {title}（{currency}，结算价）：每个区域 × 车型组一行，{emptyCell} | 文字 | [LayerTables.tsx:390](../../apps/web/src/pages/products/prices/LayerTables.tsx#L390) |
+| `LayerTables.466069cf` | 写死 | 车型组 | 文字 | [LayerTables.tsx:393](../../apps/web/src/pages/products/prices/LayerTables.tsx#L393)、484、524 行 |
+| `LayerTables.c2ad3fea` | 写死 | 套餐 | 文字 | [LayerTables.tsx:394](../../apps/web/src/pages/products/prices/LayerTables.tsx#L394)、485、525 行 |
+| `LayerTables.8ccaea8f` | 写死 | 生效日期 从 | 文字 | [LayerTables.tsx:398](../../apps/web/src/pages/products/prices/LayerTables.tsx#L398) |
+| `LayerTables.8fe96664` | 写死 | 状态 | 文字 | [LayerTables.tsx:401](../../apps/web/src/pages/products/prices/LayerTables.tsx#L401) |
+| `LayerTables.050cd09c` | 写死 | 操作 | 文字 | [LayerTables.tsx:404](../../apps/web/src/pages/products/prices/LayerTables.tsx#L404) |
+| `LayerTables.f52252b3` | 写死 | {areaMissing} 格没填 | 文字 | [LayerTables.tsx:423](../../apps/web/src/pages/products/prices/LayerTables.tsx#L423) |
+| `LayerTables.d117ac30` | 写死 | 和别的区域重叠，见上面 | 文字 | [LayerTables.tsx:429](../../apps/web/src/pages/products/prices/LayerTables.tsx#L429) |
+| `LayerTables.61ca7431` | 写死 | 去掉「{…}」 | 文字 | [LayerTables.tsx:433](../../apps/web/src/pages/products/prices/LayerTables.tsx#L433) |
+| `LayerTables.eb5a004b` | 写死 | 去掉 | 文字 | [LayerTables.tsx:434](../../apps/web/src/pages/products/prices/LayerTables.tsx#L434) |
+| `LayerTables.8149ad98` | 写死 | {…} · {package\_km} 公里 · 超时 {…} / 小时 · 超公里 {…} / 公里{…}{…} | 文字 | [LayerTables.tsx:453](../../apps/web/src/pages/products/prices/LayerTables.tsx#L453) |
+| `LayerTables.be2cd80d` | 写死 |  · 已停用 | 文字 | [LayerTables.tsx:453](../../apps/web/src/pages/products/prices/LayerTables.tsx#L453) |
+| `LayerTables.f980ea00` | 写死 |  · 到 {valid\_to} | 文字 | [LayerTables.tsx:453](../../apps/web/src/pages/products/prices/LayerTables.tsx#L453) |
+| `LayerTables.189a59ff` | 写死 | 收起明细 | 文字 | [LayerTables.tsx:473](../../apps/web/src/pages/products/prices/LayerTables.tsx#L473) |
+| `LayerTables.e54a20c9` | 写死 | 看明细 | 文字 | [LayerTables.tsx:473](../../apps/web/src/pages/products/prices/LayerTables.tsx#L473) |
+| `LayerTables.99fd3b7f` | 写死 | 迁移时整商品套餐价取自一个服务区域；下面这些服务区域原来的套餐价和它不一样。现在报价都用整商品套餐价，要改请在下面「套餐价」里改。 | 文字 | [LayerTables.tsx:476](../../apps/web/src/pages/products/prices/LayerTables.tsx#L476) |
+| `LayerTables.7ee7d175` | 写死 | 迁移差异明细 | 文字 | [LayerTables.tsx:478](../../apps/web/src/pages/products/prices/LayerTables.tsx#L478) |
+| `LayerTables.1ae57186` | 写死 | 迁移差异（{currency}，结算价）：区域、车型组、套餐、旧值、整商品值 | 文字 | [LayerTables.tsx:480](../../apps/web/src/pages/products/prices/LayerTables.tsx#L480) |
+| `LayerTables.6406369b` | 写死 | 区域 | 文字 | [LayerTables.tsx:483](../../apps/web/src/pages/products/prices/LayerTables.tsx#L483)、523 行 |
+| `LayerTables.36e4b3af` | 写死 | 旧值 | 文字 | [LayerTables.tsx:486](../../apps/web/src/pages/products/prices/LayerTables.tsx#L486) |
+| `LayerTables.73e47afa` | 写死 | 整商品值 | 文字 | [LayerTables.tsx:487](../../apps/web/src/pages/products/prices/LayerTables.tsx#L487) |
+| `LayerTables.9e73e2ac` | 写死 | {package\_hours} 小时 | 文字 | [LayerTables.tsx:495](../../apps/web/src/pages/products/prices/LayerTables.tsx#L495)、539 行 |
+| `LayerTables.1539b896` | 写死 | {…}（{valid\_from} 起） | 文字 | [LayerTables.tsx:496](../../apps/web/src/pages/products/prices/LayerTables.tsx#L496) |
+| `LayerTables.4153b6ac` | 写死 | 没有整商品套餐价 | 文字 | [LayerTables.tsx:497](../../apps/web/src/pages/products/prices/LayerTables.tsx#L497) |
+| `LayerTables.ae06aaad` | 写死 | {legacyTitle}（{length} 条） | 文字 | [LayerTables.tsx:516](../../apps/web/src/pages/products/prices/LayerTables.tsx#L516) |
+| `LayerTables.83e39251` | 写死 | 迁移到三层区域以后，报价只用上面按车型组 × 套餐填的整商品套餐价；这些是迁移前按服务区域填的，留着对照，不能修改。 | 文字 | [LayerTables.tsx:517](../../apps/web/src/pages/products/prices/LayerTables.tsx#L517) |
+| `LayerTables.056e0a48` | 写死 | 套餐公里 | 文字 | [LayerTables.tsx:526](../../apps/web/src/pages/products/prices/LayerTables.tsx#L526) |
+| `LayerTables.313ed4a8` | 写死 | 套餐价（{currency}） | 文字 | [LayerTables.tsx:527](../../apps/web/src/pages/products/prices/LayerTables.tsx#L527) |
+| `LayerTables.60a84923` | 写死 | 超时每小时（{currency}） | 文字 | [LayerTables.tsx:528](../../apps/web/src/pages/products/prices/LayerTables.tsx#L528) |
+| `LayerTables.5b2ee110` | 写死 | 超公里每公里（{currency}） | 文字 | [LayerTables.tsx:529](../../apps/web/src/pages/products/prices/LayerTables.tsx#L529) |
+| `LayerTables.90e16d5c` | 写死 | 生效日期 | 文字 | [LayerTables.tsx:530](../../apps/web/src/pages/products/prices/LayerTables.tsx#L530) |
+| `LayerTables.6c73f8cd` | 写死 | {valid\_from} 起 | 文字 | [LayerTables.tsx:544](../../apps/web/src/pages/products/prices/LayerTables.tsx#L544) |
+| `LayerTables.cc94f3b0` | 写死 | {valid\_from} 至 {valid\_to} | 文字 | [LayerTables.tsx:544](../../apps/web/src/pages/products/prices/LayerTables.tsx#L544) |
 
 ## 多个页面共用：「价格规则」页签（PriceRulesTab.tsx）
 
@@ -1672,30 +1672,30 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PricesStep.ce3bca73` | 写死 | 价格规则 | 名称 | [PricesStep.tsx:76](../../apps/web/src/pages/products/prices/PricesStep.tsx#L76) |
-| `PricesStep.bedc3436` | 写死 | 缺 {missing} | 正文 | [PricesStep.tsx:82](../../apps/web/src/pages/products/prices/PricesStep.tsx#L82) |
-| `PricesStep.d0836094` | 写死 | 调价规则 | 名称 | [PricesStep.tsx:88](../../apps/web/src/pages/products/prices/PricesStep.tsx#L88) |
-| `PricesStep.3de9c15f` | 写死 | 价格日历 | 名称 | [PricesStep.tsx:89](../../apps/web/src/pages/products/prices/PricesStep.tsx#L89) |
-| `PricesStep.4ffa2f7e` | 写死 | 服务区域和车型组 | 文字 | [PricesStep.tsx:101](../../apps/web/src/pages/products/prices/PricesStep.tsx#L101) |
-| `PricesStep.b4bae3e0` | 写死 | 车型组 | 文字 | [PricesStep.tsx:101](../../apps/web/src/pages/products/prices/PricesStep.tsx#L101) |
-| `PricesStep.f72eedd0` | 写死 | 服务区域 | 文字 | [PricesStep.tsx:101](../../apps/web/src/pages/products/prices/PricesStep.tsx#L101) |
-| `PricesStep.b846be17` | 写死 | 先选服务区域和车型组 | 标题 | [PricesStep.tsx:106](../../apps/web/src/pages/products/prices/PricesStep.tsx#L106) |
-| `PricesStep.64874b2d` | 写死 | 价格是按「区域 × 车型组」一格一格设的。这个商品还没有选{lacks}。 | 说明 | [PricesStep.tsx:107](../../apps/web/src/pages/products/prices/PricesStep.tsx#L107) |
-| `PricesStep.24a03a47` | 写死 | 去第 ① 步看 | 按钮 | [PricesStep.tsx:110](../../apps/web/src/pages/products/prices/PricesStep.tsx#L110) |
-| `PricesStep.72f44bd5` | 写死 | 去第 ① 步选 | 按钮 | [PricesStep.tsx:110](../../apps/web/src/pages/products/prices/PricesStep.tsx#L110) |
-| `PricesStep.6268594d` | 写死 | ③ 价格规则 | 标题 | [PricesStep.tsx:128](../../apps/web/src/pages/products/prices/PricesStep.tsx#L128) |
-| `PricesStep.6a13030f` | 写死 | 金额都是 | 正文 | [PricesStep.tsx:135](../../apps/web/src/pages/products/prices/PricesStep.tsx#L135) |
-| `PricesStep.d5e52214` | 写死 | 结算价 | 正文 | [PricesStep.tsx:135](../../apps/web/src/pages/products/prices/PricesStep.tsx#L135) |
-| `PricesStep.f95d3c6f` | 写死 | ，币种 | 正文 | [PricesStep.tsx:135](../../apps/web/src/pages/products/prices/PricesStep.tsx#L135) |
-| `PricesStep.32ea06a6` | 写死 | 调价后的结算价取整到  | 正文 | [PricesStep.tsx:136](../../apps/web/src/pages/products/prices/PricesStep.tsx#L136) |
-| `PricesStep.436193d8` | 写死 | （最多 {digits} 位小数） | 正文 | [PricesStep.tsx:136](../../apps/web/src/pages/products/prices/PricesStep.tsx#L136) |
-| `PricesStep.5627a29f` | 写死 | 调价后的结算价四舍五入到  | 正文 | [PricesStep.tsx:136](../../apps/web/src/pages/products/prices/PricesStep.tsx#L136) |
-| `PricesStep.cb5270ba` | 写死 | （{…}没有小数） | 正文 | [PricesStep.tsx:136](../../apps/web/src/pages/products/prices/PricesStep.tsx#L136) |
-| `PricesStep.6c63c8c6` | 写死 | 修改取整单位 | 读屏说明 | [PricesStep.tsx:140](../../apps/web/src/pages/products/prices/PricesStep.tsx#L140) |
-| `PricesStep.ac369ab9` | 写死 | 修改 | 按钮 | [PricesStep.tsx:142](../../apps/web/src/pages/products/prices/PricesStep.tsx#L142) |
-| `PricesStep.c4efbc28` | 写死 | · 日期按 | 正文 | [PricesStep.tsx:144](../../apps/web/src/pages/products/prices/PricesStep.tsx#L144) |
-| `PricesStep.322148b1` | 写死 | {…}当地时间 | 正文 | [PricesStep.tsx:145](../../apps/web/src/pages/products/prices/PricesStep.tsx#L145) |
-| `PricesStep.5bff6ed4` | 写死 | 价格规则的分区 | 读屏说明 | [PricesStep.tsx:148](../../apps/web/src/pages/products/prices/PricesStep.tsx#L148) |
+| `PricesStep.ce3bca73` | 写死 | 价格规则 | 文字 | [PricesStep.tsx:82](../../apps/web/src/pages/products/prices/PricesStep.tsx#L82) |
+| `PricesStep.bedc3436` | 写死 | 缺 {missing} | 文字 | [PricesStep.tsx:88](../../apps/web/src/pages/products/prices/PricesStep.tsx#L88) |
+| `PricesStep.d0836094` | 写死 | 调价规则 | 文字 | [PricesStep.tsx:94](../../apps/web/src/pages/products/prices/PricesStep.tsx#L94) |
+| `PricesStep.3de9c15f` | 写死 | 价格日历 | 文字 | [PricesStep.tsx:95](../../apps/web/src/pages/products/prices/PricesStep.tsx#L95) |
+| `PricesStep.4ffa2f7e` | 写死 | 服务区域和车型组 | 文字 | [PricesStep.tsx:107](../../apps/web/src/pages/products/prices/PricesStep.tsx#L107) |
+| `PricesStep.b4bae3e0` | 写死 | 车型组 | 文字 | [PricesStep.tsx:107](../../apps/web/src/pages/products/prices/PricesStep.tsx#L107) |
+| `PricesStep.f72eedd0` | 写死 | 服务区域 | 文字 | [PricesStep.tsx:107](../../apps/web/src/pages/products/prices/PricesStep.tsx#L107) |
+| `PricesStep.b846be17` | 写死 | 先选服务区域和车型组 | 文字 | [PricesStep.tsx:112](../../apps/web/src/pages/products/prices/PricesStep.tsx#L112) |
+| `PricesStep.64874b2d` | 写死 | 价格是按「区域 × 车型组」一格一格设的。这个商品还没有选{lacks}。 | 文字 | [PricesStep.tsx:113](../../apps/web/src/pages/products/prices/PricesStep.tsx#L113) |
+| `PricesStep.24a03a47` | 写死 | 去第 ① 步看 | 文字 | [PricesStep.tsx:116](../../apps/web/src/pages/products/prices/PricesStep.tsx#L116) |
+| `PricesStep.72f44bd5` | 写死 | 去第 ① 步选 | 文字 | [PricesStep.tsx:116](../../apps/web/src/pages/products/prices/PricesStep.tsx#L116) |
+| `PricesStep.6268594d` | 写死 | ③ 价格规则 | 文字 | [PricesStep.tsx:133](../../apps/web/src/pages/products/prices/PricesStep.tsx#L133) |
+| `PricesStep.6a13030f` | 写死 | 金额都是 | 正文 | [PricesStep.tsx:148](../../apps/web/src/pages/products/prices/PricesStep.tsx#L148) |
+| `PricesStep.d5e52214` | 写死 | 结算价 | 正文 | [PricesStep.tsx:148](../../apps/web/src/pages/products/prices/PricesStep.tsx#L148) |
+| `PricesStep.f95d3c6f` | 写死 | ，币种 | 正文 | [PricesStep.tsx:148](../../apps/web/src/pages/products/prices/PricesStep.tsx#L148) |
+| `PricesStep.32ea06a6` | 写死 | 调价后的结算价取整到  | 正文 | [PricesStep.tsx:149](../../apps/web/src/pages/products/prices/PricesStep.tsx#L149) |
+| `PricesStep.436193d8` | 写死 | （最多 {digits} 位小数） | 正文 | [PricesStep.tsx:149](../../apps/web/src/pages/products/prices/PricesStep.tsx#L149) |
+| `PricesStep.5627a29f` | 写死 | 调价后的结算价四舍五入到  | 正文 | [PricesStep.tsx:149](../../apps/web/src/pages/products/prices/PricesStep.tsx#L149) |
+| `PricesStep.cb5270ba` | 写死 | （{…}没有小数） | 正文 | [PricesStep.tsx:149](../../apps/web/src/pages/products/prices/PricesStep.tsx#L149) |
+| `PricesStep.6c63c8c6` | 写死 | 修改取整单位 | 文字 | [PricesStep.tsx:155](../../apps/web/src/pages/products/prices/PricesStep.tsx#L155) |
+| `PricesStep.ac369ab9` | 写死 | 修改 | 文字 | [PricesStep.tsx:156](../../apps/web/src/pages/products/prices/PricesStep.tsx#L156) |
+| `PricesStep.322148b1` | 写死 | {…}当地时间 | 正文 | [PricesStep.tsx:166](../../apps/web/src/pages/products/prices/PricesStep.tsx#L166) |
+| `PricesStep.c4efbc28` | 写死 | · 日期按 | 正文 | [PricesStep.tsx:166](../../apps/web/src/pages/products/prices/PricesStep.tsx#L166) |
+| `PricesStep.5bff6ed4` | 写死 | 价格规则的分区 | 文字 | [PricesStep.tsx:171](../../apps/web/src/pages/products/prices/PricesStep.tsx#L171) |
 
 ## 多个页面共用：修改取整单位（RoundingUnitDialog.tsx）
 
@@ -1705,28 +1705,28 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `RoundingUnitDialog.9e063bfd` | 写死 | 子品牌的设置没有加载出来，请关闭后重试。 | 文字 | [RoundingUnitDialog.tsx:44](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L44) |
-| `RoundingUnitDialog.5d0b165a` | 写死 | 已保存取整单位，有 {…} 条价格取整后的数变了 | 提示 | [RoundingUnitDialog.tsx:57](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L57) |
-| `RoundingUnitDialog.6c42cabb` | 写死 | 已保存取整单位 | 提示 | [RoundingUnitDialog.tsx:57](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L57) |
-| `RoundingUnitDialog.ff2b7076` | 写死 | 这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。 | 文字 | [RoundingUnitDialog.tsx:68](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L68) |
-| `RoundingUnitDialog.e6c15c05` | 写死 | 这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。 | 文字 | [RoundingUnitDialog.tsx:70](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L70) |
-| `RoundingUnitDialog.173cce70` | 写死 | 不能改成 {…}：这个子品牌下有{…}价格取整后会变成 0，报不出价{…}。请选小一点的取整单位，或先把这些价格改大。 | 文字 | [RoundingUnitDialog.tsx:85](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L85) |
-| `RoundingUnitDialog.2583362d` | 写死 |  {…} 条 | 文字 | [RoundingUnitDialog.tsx:85](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L85) |
-| `RoundingUnitDialog.c5b0d599` | 写死 | （其中 {…} 个商品已上架） | 文字 | [RoundingUnitDialog.tsx:85](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L85) |
-| `RoundingUnitDialog.db2ee582` | 写死 | 你没有权限修改取整单位。 | 文字 | [RoundingUnitDialog.tsx:86](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L86) |
-| `RoundingUnitDialog.3fa9958f` | 写死 | 保存 | 文字 | [RoundingUnitDialog.tsx:87](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L87)、111 行 |
-| `RoundingUnitDialog.b9883295` | 写死 | 不另外取整（{…}） | 名称 | [RoundingUnitDialog.tsx:93](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L93) |
-| `RoundingUnitDialog.59b67fb1` | 写死 | 修改取整单位 | 标题 | [RoundingUnitDialog.tsx:100](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L100) |
-| `RoundingUnitDialog.b220b72e` | 写死 | 取消 | 按钮 | [RoundingUnitDialog.tsx:108](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L108) |
-| `RoundingUnitDialog.b04bf365` | 写死 | 保存中… | 文字 | [RoundingUnitDialog.tsx:109](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L109) |
-| `RoundingUnitDialog.752f2d08` | 写死 | 商品 | 链接 | [RoundingUnitDialog.tsx:124](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L124) |
-| `RoundingUnitDialog.829d90db` | 写死 | {code}（{…}）：{…} 条价格 | 链接 | [RoundingUnitDialog.tsx:124](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L124) |
-| `RoundingUnitDialog.2ccecb6b` | 写死 | 还有 {…} 个商品 | 正文 | [RoundingUnitDialog.tsx:127](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L127) |
-| `RoundingUnitDialog.ad045bfb` | 写死 | 这是子品牌「{brandName}」的设置。 | 正文 | [RoundingUnitDialog.tsx:134](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L134) |
-| `RoundingUnitDialog.001fa72c` | 写死 | 这个子品牌下的所有商品都会跟着变，已上架的商品也一样。 | 正文 | [RoundingUnitDialog.tsx:135](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L135) |
-| `RoundingUnitDialog.14500740` | 写死 | 取整到 | 表单标签 | [RoundingUnitDialog.tsx:140](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L140) |
-| `RoundingUnitDialog.3e8bb210` | 写死 | 调价后的结算价只按币种的最小单位四舍五入，不另外取整。 | 正文 | [RoundingUnitDialog.tsx:152](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L152) |
-| `RoundingUnitDialog.7f2882e4` | 写死 | 例：{…} → {…}；{…} → {…}。四舍五入，正好一半时往大的取。 | 正文 | [RoundingUnitDialog.tsx:152](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L152) |
+| `RoundingUnitDialog.9e063bfd` | 写死 | 子品牌的设置没有加载出来，请关闭后重试。 | 文字 | [RoundingUnitDialog.tsx:48](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L48) |
+| `RoundingUnitDialog.5d0b165a` | 写死 | 已保存取整单位，有 {…} 条价格取整后的数变了 | 文字 | [RoundingUnitDialog.tsx:61](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L61) |
+| `RoundingUnitDialog.6c42cabb` | 写死 | 已保存取整单位 | 文字 | [RoundingUnitDialog.tsx:61](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L61) |
+| `RoundingUnitDialog.ff2b7076` | 写死 | 这个子品牌刚被别人修改过。已经载入最新的设置，请确认后再保存。 | 文字 | [RoundingUnitDialog.tsx:72](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L72) |
+| `RoundingUnitDialog.e6c15c05` | 写死 | 这个子品牌刚被别人修改过，最新的设置没有加载出来。请关闭后重试。 | 文字 | [RoundingUnitDialog.tsx:74](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L74) |
+| `RoundingUnitDialog.173cce70` | 写死 | 不能改成 {…}：这个子品牌下有{…}价格取整后会变成 0，报不出价{…}。请选小一点的取整单位，或先把这些价格改大。 | 文字 | [RoundingUnitDialog.tsx:89](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L89) |
+| `RoundingUnitDialog.2583362d` | 写死 |  {…} 条 | 文字 | [RoundingUnitDialog.tsx:89](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L89) |
+| `RoundingUnitDialog.c5b0d599` | 写死 | （其中 {…} 个商品已上架） | 文字 | [RoundingUnitDialog.tsx:89](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L89) |
+| `RoundingUnitDialog.db2ee582` | 写死 | 你没有权限修改取整单位。 | 文字 | [RoundingUnitDialog.tsx:90](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L90) |
+| `RoundingUnitDialog.3fa9958f` | 写死 | 保存 | 文字 | [RoundingUnitDialog.tsx:91](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L91)、114 行 |
+| `RoundingUnitDialog.b9883295` | 写死 | 不另外取整（{…}） | 文字 | [RoundingUnitDialog.tsx:97](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L97) |
+| `RoundingUnitDialog.59b67fb1` | 写死 | 修改取整单位 | 文字 | [RoundingUnitDialog.tsx:104](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L104) |
+| `RoundingUnitDialog.b220b72e` | 写死 | 取消 | 文字 | [RoundingUnitDialog.tsx:111](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L111) |
+| `RoundingUnitDialog.b04bf365` | 写死 | 保存中… | 文字 | [RoundingUnitDialog.tsx:113](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L113) |
+| `RoundingUnitDialog.752f2d08` | 写死 | 商品 | 文字 | [RoundingUnitDialog.tsx:128](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L128) |
+| `RoundingUnitDialog.829d90db` | 写死 | {code}（{…}）：{…} 条价格 | 文字 | [RoundingUnitDialog.tsx:128](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L128) |
+| `RoundingUnitDialog.2ccecb6b` | 写死 | 还有 {…} 个商品 | 文字 | [RoundingUnitDialog.tsx:131](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L131) |
+| `RoundingUnitDialog.ad045bfb` | 写死 | 这是子品牌「{brandName}」的设置。 | 文字 | [RoundingUnitDialog.tsx:138](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L138) |
+| `RoundingUnitDialog.001fa72c` | 写死 | 这个子品牌下的所有商品都会跟着变，已上架的商品也一样。 | 文字 | [RoundingUnitDialog.tsx:139](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L139) |
+| `RoundingUnitDialog.14500740` | 写死 | 取整到 | 文字 | [RoundingUnitDialog.tsx:143](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L143) |
+| `RoundingUnitDialog.3e8bb210` | 写死 | 调价后的结算价只按币种的最小单位四舍五入，不另外取整。 | 文字 | [RoundingUnitDialog.tsx:156](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L156) |
+| `RoundingUnitDialog.7f2882e4` | 写死 | 例：{…} → {…}；{…} → {…}。四舍五入，正好一半时往大的取。 | 文字 | [RoundingUnitDialog.tsx:156](../../apps/web/src/pages/products/prices/RoundingUnitDialog.tsx#L156) |
 
 ## 多个页面共用：点对点「线路价」的选线路和两个对话框（RouteDialogs.tsx）
 
@@ -1736,61 +1736,61 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `RouteDialogs.999beef7` | 写死 | 上车区域 | 正文 | [RouteDialogs.tsx:43](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L43) |
-| `RouteDialogs.e03e39a6` | 写死 | 选择区域 | 选项 | [RouteDialogs.tsx:45](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L45)、60 行 |
-| `RouteDialogs.c126106b` | 写死 | 下车区域 | 正文 | [RouteDialogs.tsx:58](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L58) |
-| `RouteDialogs.ef1a7665` | 写死 | {name}（同一个区域用区域价） | 选项 | [RouteDialogs.tsx:63](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L63) |
-| `RouteDialogs.04e680f4` | 写死 | 分钟 | 文字 | [RouteDialogs.tsx:114](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L114) |
-| `RouteDialogs.1e6664d9` | 写死 | 公里 | 文字 | [RouteDialogs.tsx:114](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L114)、189 行 |
-| `RouteDialogs.aa5bb970` | 写死 |  / 公里 | 文字 | [RouteDialogs.tsx:114](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L114) |
-| `RouteDialogs.e969b250` | 写死 |  / 分钟 | 文字 | [RouteDialogs.tsx:114](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L114) |
-| `RouteDialogs.39cff38c` | 写死 | 新增线路价：{name} | 标题 | [RouteDialogs.tsx:150](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L150) |
-| `RouteDialogs.128be64c` | 写死 | 取消 | 按钮 | [RouteDialogs.tsx:157](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L157)、288 行 |
-| `RouteDialogs.3326288b` | 写死 | 添加到表里 | 按钮 | [RouteDialogs.tsx:160](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L160) |
-| `RouteDialogs.52534087` | 写死 | 车型组 | 标题 | [RouteDialogs.tsx:167](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L167) |
-| `RouteDialogs.3ddd48c7` | 写死 | （已有线路价） | 文字 | [RouteDialogs.tsx:170](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L170) |
-| `RouteDialogs.f701a3e7` | 写死 | 计价方式 | 表单标签 | [RouteDialogs.tsx:176](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L176) |
-| `RouteDialogs.6c0962ab` | 写死 | 一口价 | 正文 | [RouteDialogs.tsx:180](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L180) |
-| `RouteDialogs.6f4936d9` | 写死 | {…}上车、{…}下车，每单收多少 | 说明 | [RouteDialogs.tsx:187](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L187) |
-| `RouteDialogs.972a1d93` | 写死 | 价格 | 名称 | [RouteDialogs.tsx:187](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L187)、313 行 |
-| `RouteDialogs.6df9beb8` | 写死 | 返程价格（{back}） | 名称 | [RouteDialogs.tsx:188](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L188) |
-| `RouteDialogs.8e139b87` | 写死 | 选填。{RETURN\_HELP} | 说明 | [RouteDialogs.tsx:188](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L188) |
-| `RouteDialogs.4adc0f61` | 写死 | 含公里数 | 名称 | [RouteDialogs.tsx:189](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L189) |
-| `RouteDialogs.a7beac20` | 写死 | 选填，和「超出每公里」一起填。{INCLUDED\_KM\_HELP} | 说明 | [RouteDialogs.tsx:189](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L189) |
-| `RouteDialogs.1a1f272a` | 写死 | {currency} / 公里 | 文字 | [RouteDialogs.tsx:190](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L190) |
-| `RouteDialogs.85ed340c` | 写死 | 超出每公里 | 名称 | [RouteDialogs.tsx:190](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L190) |
-| `RouteDialogs.31f3bd22` | 写死 | 选填 | 说明 | [RouteDialogs.tsx:204](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L204) |
-| `RouteDialogs.f2bd55a8` | 写死 | 不足 1 公里按比例 | 说明 | [RouteDialogs.tsx:204](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L204) |
-| `RouteDialogs.57cab1ab` | 写死 | 里程 + 时长的线路价没有返程价格和含公里数。要反方向，添加后在这条线路上点「建返程」（复制成反方向）。 | 正文 | [RouteDialogs.tsx:209](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L209) |
-| `RouteDialogs.90fd5992` | 写死 | 生效日期 | 表单标签 | [RouteDialogs.tsx:213](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L213) |
-| `RouteDialogs.b89cef07` | 写死 | 从 | 表单标签 | [RouteDialogs.tsx:215](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L215) |
-| `RouteDialogs.ecea91db` | 写死 | 年-月-日 | 输入框占位 | [RouteDialogs.tsx:216](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L216) |
-| `RouteDialogs.017c0732` | 写死 | 到 | 表单标签 | [RouteDialogs.tsx:219](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L219) |
-| `RouteDialogs.790516ed` | 写死 | 一直有效 | 输入框占位 | [RouteDialogs.tsx:220](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L220) |
-| `RouteDialogs.d0892a61` | 写死 | 启用 | 正文 | [RouteDialogs.tsx:227](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L227) |
-| `RouteDialogs.32230e46` | 写死 | {…} 会和已有的线路价日期重叠。仍然可以添加，到表里再改日期。 | 正文 | [RouteDialogs.tsx:231](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L231) |
-| `RouteDialogs.8d60d881` | 写死 | 去程里有 {overlapOut} 条 | 正文 | [RouteDialogs.tsx:231](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L231) |
-| `RouteDialogs.8fbdfbcc` | 写死 | 返程里有 {overlapBack} 条 | 正文 | [RouteDialogs.tsx:231](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L231) |
-| `RouteDialogs.15998097` | 写死 | 这次会加 {total} 条，加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组。 | 正文 | [RouteDialogs.tsx:238](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L238) |
-| `RouteDialogs.5980d2f0` | 写死 | 复制线路：{…} → {…} | 标题 | [RouteDialogs.tsx:281](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L281) |
-| `RouteDialogs.c5ad1fb4` | 写死 | 复制线路 | 标题 | [RouteDialogs.tsx:281](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L281) |
-| `RouteDialogs.7ca5a063` | 写死 | 复制 | 按钮 | [RouteDialogs.tsx:291](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L291) |
-| `RouteDialogs.1687c298` | 写死 | 复制到 | 表单标签 | [RouteDialogs.tsx:298](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L298) |
-| `RouteDialogs.cb7d0834` | 写死 | 换成反方向 | 按钮 | [RouteDialogs.tsx:303](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L303) |
-| `RouteDialogs.11c0d45a` | 写死 | 复制哪些车型组 | 标题 | [RouteDialogs.tsx:311](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L311) |
-| `RouteDialogs.be18f981` | 写死 | 原样复制 | 正文 | [RouteDialogs.tsx:316](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L316) |
-| `RouteDialogs.4bc565c5` | 写死 | 复制时上调 | 正文 | [RouteDialogs.tsx:317](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L317) |
-| `RouteDialogs.2bca9499` | 写死 | 复制时下调 | 正文 | [RouteDialogs.tsx:318](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L318) |
-| `RouteDialogs.0665205e` | 写死 | 按比例 | 正文 | [RouteDialogs.tsx:330](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L330) |
-| `RouteDialogs.194e6fef` | 写死 | 按金额 | 正文 | [RouteDialogs.tsx:334](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L334) |
-| `RouteDialogs.8ded26be` | 写死 | 调整的金额（{currency}） | 读屏说明 | [RouteDialogs.tsx:337](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L337) |
-| `RouteDialogs.f0380641` | 写死 | 调整的百分比 | 读屏说明 | [RouteDialogs.tsx:337](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L337) |
-| `RouteDialogs.415771ad` | 写死 | 只调价格（起步价）；含公里数、超出每公里和其他的数原样复制。生效日期、启用也原样。 | 正文 | [RouteDialogs.tsx:345](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L345) |
-| `RouteDialogs.f090b1ad` | 写死 | 目标线路已经有价格时 | 表单标签 | [RouteDialogs.tsx:348](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L348) |
-| `RouteDialogs.e428b830` | 写死 | 跳过 | 正文 | [RouteDialogs.tsx:351](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L351) |
-| `RouteDialogs.e12c92f6` | 写死 | 换成复制过去的 | 正文 | [RouteDialogs.tsx:355](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L355) |
-| `RouteDialogs.9a4bf374` | 写死 | 没有可以填的线路价。 | 正文 | [RouteDialogs.tsx:360](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L360) |
-| `RouteDialogs.5245dd5a` | 写死 | 加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存。 | 正文 | [RouteDialogs.tsx:362](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L362) |
+| `RouteDialogs.999beef7` | 写死 | 上车区域 | 文字 | [RouteDialogs.tsx:48](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L48) |
+| `RouteDialogs.e03e39a6` | 写死 | 选择区域 | 文字 | [RouteDialogs.tsx:50](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L50)、65 行 |
+| `RouteDialogs.c126106b` | 写死 | 下车区域 | 文字 | [RouteDialogs.tsx:63](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L63) |
+| `RouteDialogs.ef1a7665` | 写死 | {name}（同一个区域用区域价） | 文字 | [RouteDialogs.tsx:68](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L68) |
+| `RouteDialogs.04e680f4` | 写死 | 分钟 | 文字 | [RouteDialogs.tsx:124](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L124) |
+| `RouteDialogs.1e6664d9` | 写死 | 公里 | 文字 | [RouteDialogs.tsx:124](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L124)、201 行 |
+| `RouteDialogs.aa5bb970` | 写死 |  / 公里 | 文字 | [RouteDialogs.tsx:124](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L124) |
+| `RouteDialogs.e969b250` | 写死 |  / 分钟 | 文字 | [RouteDialogs.tsx:124](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L124) |
+| `RouteDialogs.39cff38c` | 写死 | 新增线路价：{name} | 文字 | [RouteDialogs.tsx:162](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L162) |
+| `RouteDialogs.128be64c` | 写死 | 取消 | 文字 | [RouteDialogs.tsx:168](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L168)、301 行 |
+| `RouteDialogs.3326288b` | 写死 | 添加到表里 | 文字 | [RouteDialogs.tsx:171](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L171) |
+| `RouteDialogs.52534087` | 写死 | 车型组 | 文字 | [RouteDialogs.tsx:179](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L179) |
+| `RouteDialogs.3ddd48c7` | 写死 | （已有线路价） | 文字 | [RouteDialogs.tsx:182](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L182) |
+| `RouteDialogs.f701a3e7` | 写死 | 计价方式 | 文字 | [RouteDialogs.tsx:188](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L188) |
+| `RouteDialogs.6c0962ab` | 写死 | 一口价 | 文字 | [RouteDialogs.tsx:192](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L192) |
+| `RouteDialogs.6f4936d9` | 写死 | {…}上车、{…}下车，每单收多少 | 文字 | [RouteDialogs.tsx:199](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L199) |
+| `RouteDialogs.972a1d93` | 写死 | 价格 | 文字 | [RouteDialogs.tsx:199](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L199)、327 行 |
+| `RouteDialogs.6df9beb8` | 写死 | 返程价格（{back}） | 文字 | [RouteDialogs.tsx:200](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L200) |
+| `RouteDialogs.8e139b87` | 写死 | 选填。{RETURN\_HELP} | 文字 | [RouteDialogs.tsx:200](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L200) |
+| `RouteDialogs.4adc0f61` | 写死 | 含公里数 | 文字 | [RouteDialogs.tsx:201](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L201) |
+| `RouteDialogs.a7beac20` | 写死 | 选填，和「超出每公里」一起填。{INCLUDED\_KM\_HELP} | 文字 | [RouteDialogs.tsx:201](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L201) |
+| `RouteDialogs.1a1f272a` | 写死 | {currency} / 公里 | 文字 | [RouteDialogs.tsx:202](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L202) |
+| `RouteDialogs.85ed340c` | 写死 | 超出每公里 | 文字 | [RouteDialogs.tsx:202](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L202) |
+| `RouteDialogs.31f3bd22` | 写死 | 选填 | 文字 | [RouteDialogs.tsx:216](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L216) |
+| `RouteDialogs.f2bd55a8` | 写死 | 不足 1 公里按比例 | 文字 | [RouteDialogs.tsx:216](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L216) |
+| `RouteDialogs.57cab1ab` | 写死 | 里程 + 时长的线路价没有返程价格和含公里数。要反方向，添加后在这条线路上点「建返程」（复制成反方向）。 | 文字 | [RouteDialogs.tsx:221](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L221) |
+| `RouteDialogs.90fd5992` | 写死 | 生效日期 | 文字 | [RouteDialogs.tsx:225](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L225) |
+| `RouteDialogs.b89cef07` | 写死 | 从 | 文字 | [RouteDialogs.tsx:227](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L227) |
+| `RouteDialogs.ecea91db` | 写死 | 年-月-日 | 文字 | [RouteDialogs.tsx:228](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L228) |
+| `RouteDialogs.017c0732` | 写死 | 到 | 文字 | [RouteDialogs.tsx:231](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L231) |
+| `RouteDialogs.790516ed` | 写死 | 一直有效 | 文字 | [RouteDialogs.tsx:232](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L232) |
+| `RouteDialogs.d0892a61` | 写死 | 启用 | 文字 | [RouteDialogs.tsx:239](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L239) |
+| `RouteDialogs.8d60d881` | 写死 | 去程里有 {overlapOut} 条 | 文字 | [RouteDialogs.tsx:243](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L243) |
+| `RouteDialogs.8fbdfbcc` | 写死 | 返程里有 {overlapBack} 条 | 文字 | [RouteDialogs.tsx:243](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L243) |
+| `RouteDialogs.2070b483` | 写死 | 会和已有的线路价日期重叠。仍然可以添加，到表里再改日期。 | 文字 | [RouteDialogs.tsx:244](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L244) |
+| `RouteDialogs.15998097` | 写死 | 这次会加 {total} 条，加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存，或少勾几个车型组。 | 文字 | [RouteDialogs.tsx:250](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L250) |
+| `RouteDialogs.5980d2f0` | 写死 | 复制线路：{…} → {…} | 文字 | [RouteDialogs.tsx:295](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L295) |
+| `RouteDialogs.c5ad1fb4` | 写死 | 复制线路 | 文字 | [RouteDialogs.tsx:295](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L295) |
+| `RouteDialogs.7ca5a063` | 写死 | 复制 | 文字 | [RouteDialogs.tsx:304](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L304) |
+| `RouteDialogs.1687c298` | 写死 | 复制到 | 文字 | [RouteDialogs.tsx:312](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L312) |
+| `RouteDialogs.cb7d0834` | 写死 | 换成反方向 | 文字 | [RouteDialogs.tsx:316](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L316) |
+| `RouteDialogs.11c0d45a` | 写死 | 复制哪些车型组 | 文字 | [RouteDialogs.tsx:325](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L325) |
+| `RouteDialogs.be18f981` | 写死 | 原样复制 | 文字 | [RouteDialogs.tsx:330](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L330) |
+| `RouteDialogs.4bc565c5` | 写死 | 复制时上调 | 文字 | [RouteDialogs.tsx:331](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L331) |
+| `RouteDialogs.2bca9499` | 写死 | 复制时下调 | 文字 | [RouteDialogs.tsx:332](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L332) |
+| `RouteDialogs.0665205e` | 写死 | 按比例 | 文字 | [RouteDialogs.tsx:344](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L344) |
+| `RouteDialogs.194e6fef` | 写死 | 按金额 | 文字 | [RouteDialogs.tsx:348](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L348) |
+| `RouteDialogs.8ded26be` | 写死 | 调整的金额（{currency}） | 文字 | [RouteDialogs.tsx:351](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L351) |
+| `RouteDialogs.f0380641` | 写死 | 调整的百分比 | 文字 | [RouteDialogs.tsx:351](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L351) |
+| `RouteDialogs.415771ad` | 写死 | 只调价格（起步价）；含公里数、超出每公里和其他的数原样复制。生效日期、启用也原样。 | 文字 | [RouteDialogs.tsx:359](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L359) |
+| `RouteDialogs.f090b1ad` | 写死 | 目标线路已经有价格时 | 文字 | [RouteDialogs.tsx:362](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L362) |
+| `RouteDialogs.e428b830` | 写死 | 跳过 | 文字 | [RouteDialogs.tsx:365](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L365) |
+| `RouteDialogs.e12c92f6` | 写死 | 换成复制过去的 | 文字 | [RouteDialogs.tsx:369](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L369) |
+| `RouteDialogs.9a4bf374` | 写死 | 没有可以填的线路价。 | 文字 | [RouteDialogs.tsx:374](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L374) |
+| `RouteDialogs.5245dd5a` | 写死 | 加上还没保存的 {pending} 条超过了一次最多保存的 {maxBatchChanges} 条。请先保存。 | 文字 | [RouteDialogs.tsx:376](../../apps/web/src/pages/products/prices/RouteDialogs.tsx#L376) |
 
 ## 多个页面共用：商品的下架（useProductActions.tsx）
 
