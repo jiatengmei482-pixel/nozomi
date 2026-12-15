@@ -6,6 +6,7 @@
  * 限定了数据范围的员工不能用财务结算（账单跨城市、跨渠道，切不开）：菜单和首页不给入口；直接打开地址时不发请求，页面写「没有权限」和原因（接口同样 403）。
  * 金额是供应商的结算币种，有正有负；不同币种不相加，批次的合计按币种分开写。
  */
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { type PayoutBatchStatus, STATEMENT_STATUSES, type StatementStatus, billingToday, isBillingPeriod, periodOfDate, shiftPeriod } from "@nozomi/domain";
 import { type ReactNode, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -524,22 +525,23 @@ export function StatementDetailPage() {
 }
 
 /** 账单明细表：运营后台的订单号可以点进订单详情。 */
-export function StatementLineTable({ lines, linkOrder, orderHref }: { lines: PlatformStatementDetail["lines"]; linkOrder?: boolean; orderHref?: (id: string) => string }) {
-  if (lines.length === 0) return <p className="table__muted">没有明细。</p>;
+export function StatementLineTable({ lines, linkOrder, orderHref, lang = "zh" }: { lines: PlatformStatementDetail["lines"]; linkOrder?: boolean; orderHref?: (id: string) => string; lang?: ConsoleLang }) {
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
+  if (lines.length === 0) return <p className="table__muted">{tx("没有明细。", "No line items.")}</p>;
   const href = orderHref ?? platformOrderPath;
   return (
     <div className="table-wrap">
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="账单明细">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={tx("账单明细", "Statement lines")}>
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">种类</th>
-              <th scope="col">订单号</th>
-              <th scope="col">服务日期</th>
+              <th scope="col">{tx("种类", "Kind")}</th>
+              <th scope="col">{tx("订单号", "Order no.")}</th>
+              <th scope="col">{tx("服务日期", "Service date")}</th>
               <th scope="col" className="table__cell--end">
-                金额
+                {tx("金额", "Amount")}
               </th>
-              <th scope="col">怎么来的</th>
+              <th scope="col">{tx("怎么来的", "How it is calculated")}</th>
             </tr>
           </thead>
           <tbody>
@@ -547,9 +549,9 @@ export function StatementLineTable({ lines, linkOrder, orderHref }: { lines: Pla
               <tr key={line.id}>
                 <th scope="row">
                   <span className="badge-row">
-                    {lineKindName(line.kind)}
-                    {line.prior_period && <span className="tag">往期调整</span>}
-                    {line.voided && <span className="tag">已作废</span>}
+                    {lineKindName(line.kind, lang)}
+                    {line.prior_period && <span className="tag">{tx("往期调整", "Prior-period adjustment")}</span>}
+                    {line.voided && <span className="tag">{tx("已作废", "Void")}</span>}
                   </span>
                 </th>
                 <td>
@@ -567,7 +569,7 @@ export function StatementLineTable({ lines, linkOrder, orderHref }: { lines: Pla
                 </td>
                 <td>{line.service_date ?? "—"}</td>
                 <td className="table__cell--end amount">{moneyLabel(line.amount)}</td>
-                <td className="table__cell--wrap">{lineDetailText(line)}</td>
+                <td className="table__cell--wrap">{lineDetailText(line, lang)}</td>
               </tr>
             ))}
           </tbody>

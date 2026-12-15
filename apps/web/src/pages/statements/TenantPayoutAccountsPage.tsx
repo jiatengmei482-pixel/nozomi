@@ -5,6 +5,8 @@
  *   平台两位财务审核后生效，批准之前旧账户继续有效。提交之后这家供应商的所有账号都必须开启两步验证。
  * 账号和动态码只在对话框的状态里，提交成功或关闭后就没了；不写进网址、本地存储。
  */
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { zhEn } from "../../lib/console-lang.ts";
 import { CURRENCIES, PAYOUT_ACCOUNT_ISSUE_MESSAGES, type PayoutAccountIssueReason, type PayoutAccountKind, accountNumberIssue, normalizeAccountNumber, normalizeSwiftBic, normalizeSwiftText, payoutAccountFieldIssues } from "@nozomi/domain";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
@@ -22,9 +24,9 @@ import { StateBlock } from "../../components/States.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { TextField } from "../../components/TextField.tsx";
 import { useToast } from "../../components/Toast.tsx";
-import { PAYOUT_ACCOUNT_STATUS_BADGES } from "../../lib/bank-file-display.ts";
+import { payoutAccountStatusBadge } from "../../lib/bank-file-display.ts";
 import { TENANT_STATEMENTS_PAGE } from "../../lib/billing-display.ts";
-import { failureText } from "../../lib/failure.ts";
+import { apiErrorEnglish, failureText } from "../../lib/failure.ts";
 import { codeProblem, mfaFailureText, recoveryCodeProblem } from "../../lib/mfa-display.ts";
 import { mfaCopy } from "../../lib/mfa-texts.ts";
 import { TENANT_ACCOUNT_SECURITY_PATH } from "../../lib/platform-paths.ts";
@@ -39,6 +41,8 @@ type FieldName = (typeof FIELDS)[number];
 type FieldErrors = Partial<Record<FieldName, string[]>>;
 
 function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, account, handleAuthFailure } = usePortalSession();
   const [currency, setCurrency] = useState("");
   const [kind, setKind] = useState<PayoutAccountKind>("account");
@@ -61,7 +65,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
   });
   const submit = async (): Promise<void> => {
     const next: FieldErrors = {};
-    for (const name of FIELDS) if (values[name].trim() === "") next[name] = ["必填"];
+    for (const name of FIELDS) if (values[name].trim() === "") next[name] = [tx("必填", "Required")];
     // 和后端同一份规则一次查完：别让客户改完一处才看到下一处
     const fieldIssues = payoutAccountFieldIssues({
       beneficiaryName: normalizeSwiftText(values.beneficiary_name),
@@ -77,7 +81,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
     const numberIssue = accountNumberIssue(kind, normalizeAccountNumber(values.account_number));
     if (numberIssue !== null && numberIssue !== "REQUIRED") next.account_number = [PAYOUT_ACCOUNT_ISSUE_MESSAGES[numberIssue]];
     setErrors(next);
-    setCurrencyError(currency === "" ? ["请选币种"] : []);
+    setCurrencyError(currency === "" ? [tx("请选币种", "Choose a currency")] : []);
     const factorIssue = useRecovery ? recoveryCodeProblem(recovery) : codeProblem(code);
     setFactorError(factorIssue === null ? [] : [factorIssue]);
     if (Object.keys(next).length > 0 || currency === "" || factorIssue !== null) return;
@@ -90,7 +94,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
       if (handleAuthFailure(err)) return;
       if (err instanceof ApiError && err.code === "MFA_ENROLLMENT_REQUIRED") setEnrollFirst(true);
       else if (err instanceof ApiError && MFA_CODES.has(err.code)) {
-        setFactorError([mfaFailureText(err)]);
+        setFactorError([mfaFailureText(err, lang)]);
         setCode("");
       } else if (err instanceof ApiError && err.code === "VALIDATION_FAILED") {
         const issues = (err.details["issues"] ?? []) as { path: string; reason?: PayoutAccountIssueReason; message: string }[];
@@ -104,8 +108,8 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
           else elsewhere.push(text);
         }
         setErrors(mapped);
-        if (elsewhere.length > 0 || issues.length === 0) setProblem(elsewhere.join("；") || err.message);
-      } else setProblem(err instanceof ApiError && err.status < 500 ? err.message : failureText(err, "提交"));
+        if (elsewhere.length > 0 || issues.length === 0) setProblem(elsewhere.join("；") || (lang === "en" && err instanceof ApiError ? apiErrorEnglish(err) : err.message));
+      } else setProblem(err instanceof ApiError && err.status < 500 ? (lang === "en" ? apiErrorEnglish(err) : err.message) : failureText(err, "提交", lang));
     } finally {
       setBusy(false);
     }
@@ -114,7 +118,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
   return (
     <Dialog
       open
-      title="提交收款账户"
+      title={tx("提交收款账户", "Submit payout account")}
       size="form"
       busy={busy}
       dismissOnBackdrop={false}
@@ -122,15 +126,15 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
       footer={
         <>
           <Button variant="text" disabled={busy} onClick={onClose}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
           {needsEnrollment ? (
             <LinkButton variant="primary" to={TENANT_ACCOUNT_SECURITY_PATH}>
-              {mfaCopy("goEnroll")}
+              {mfaCopy("goEnroll", {}, lang)}
             </LinkButton>
           ) : (
-            <Button variant="primary" loading={busy} loadingText="提交中…" disabled={enrolled === undefined} onClick={() => void submit()}>
-              提交审核
+            <Button variant="primary" loading={busy} loadingText={tx("提交中…", "Submitting…")} disabled={enrolled === undefined} onClick={() => void submit()}>
+              {tx("提交审核", "Submit for review")}
             </Button>
           )}
         </>
@@ -139,33 +143,33 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
       <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
       {needsEnrollment && (
         <Alert kind="warning">
-          <strong className="alert__title">{mfaCopy("payoutEnrollFirstTitle")}</strong>
-          <span>{mfaCopy("payoutEnrollFirstBody")}</span>
+          <strong className="alert__title">{mfaCopy("payoutEnrollFirstTitle", {}, lang)}</strong>
+          <span>{mfaCopy("payoutEnrollFirstBody", {}, lang)}</span>
         </Alert>
       )}
-      <p>平台审核通过后生效，批准之前现在的账户继续有效。名称和地址请按银行开户资料写英文（国际汇款只能传英文字母、数字和少数符号）。</p>
-      <SelectField label="币种" required placeholder="请选择" value={currency} options={Object.keys(CURRENCIES).map((code) => ({ value: code, label: code }))} errors={currencyError} onChange={setCurrency} />
-      <TextField label="收款人名称（英文）" required autoComplete="off" hint="和银行开户名一致" {...field("beneficiary_name")} />
-      <TextField label="收款人地址（英文）" required autoComplete="off" {...field("beneficiary_address")} />
-      <TextField label="银行名称（英文）" required autoComplete="off" {...field("bank_name")} />
-      <TextField label="银行地址（英文）" required autoComplete="off" {...field("bank_address")} />
-      <TextField label="SWIFT/BIC" required autoComplete="off" hint="8 或 11 位，向开户行查询" {...field("swift_bic")} />
+      <p>{tx("平台审核通过后生效，批准之前现在的账户继续有效。名称和地址请按银行开户资料写英文（国际汇款只能传英文字母、数字和少数符号）。", "It takes effect once the platform approves it; until then your current account stays active. Write names and addresses in English exactly as on the bank records (international transfers accept only Latin letters, digits and a few symbols).")}</p>
+      <SelectField label={tx("币种", "Currency")} required placeholder={tx("请选择", "Choose")} value={currency} options={Object.keys(CURRENCIES).map((code) => ({ value: code, label: code }))} errors={currencyError} onChange={setCurrency} />
+      <TextField label={tx("收款人名称（英文）", "Beneficiary name (English)")} required autoComplete="off" hint={tx("和银行开户名一致", "Same as the bank account name")} {...field("beneficiary_name")} />
+      <TextField label={tx("收款人地址（英文）", "Beneficiary address (English)")} required autoComplete="off" {...field("beneficiary_address")} />
+      <TextField label={tx("银行名称（英文）", "Bank name (English)")} required autoComplete="off" {...field("bank_name")} />
+      <TextField label={tx("银行地址（英文）", "Bank address (English)")} required autoComplete="off" {...field("bank_address")} />
+      <TextField label="SWIFT/BIC" required autoComplete="off" hint={tx("8 或 11 位，向开户行查询", "8 or 11 characters; ask your bank")} {...field("swift_bic")} />
       <RadioGroup<PayoutAccountKind>
-        legend="账号类型"
+        legend={tx("账号类型", "Account number type")}
         name="account-kind"
         options={[
-          { value: "account", label: "银行账号" },
+          { value: "account", label: tx("银行账号", "Bank account number") },
           { value: "iban", label: "IBAN" },
         ]}
         value={kind}
         onChange={setKind}
       />
-      <TextField label={kind === "iban" ? "IBAN" : "银行账号"} required autoComplete="off" hint="保存后只显示末 4 位，请仔细核对" {...field("account_number")} />
+      <TextField label={kind === "iban" ? "IBAN" : tx("银行账号", "Bank account number")} required autoComplete="off" hint={tx("保存后只显示末 4 位，请仔细核对", "Only the last 4 digits are shown after saving, so check carefully")} {...field("account_number")} />
       {!needsEnrollment &&
         (useRecovery ? (
-          <TextField label={mfaCopy("recoveryLabel")} required autoComplete="off" autoCapitalize="none" spellCheck={false} hint={mfaCopy("stepUpRecoveryHint")} value={recovery} errors={factorError} onChange={(event) => setRecovery(event.target.value)} />
+          <TextField label={mfaCopy("recoveryLabel", {}, lang)} required autoComplete="off" autoCapitalize="none" spellCheck={false} hint={mfaCopy("stepUpRecoveryHint", {}, lang)} value={recovery} errors={factorError} onChange={(event) => setRecovery(event.target.value)} />
         ) : (
-          <CodeField label={mfaCopy("stepUpLabel")} value={code} onChange={setCode} errors={factorError} disabled={busy} hint={mfaCopy("payoutStepUpHint")} />
+          <CodeField label={mfaCopy("stepUpLabel", {}, lang)} value={code} onChange={setCode} errors={factorError} disabled={busy} hint={mfaCopy("payoutStepUpHint", {}, lang)} />
         ))}
       {!needsEnrollment && (
         <p>
@@ -177,7 +181,7 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
               setFactorError([]);
             }}
           >
-            {mfaCopy(useRecovery ? "useCode" : "stepUpUseRecovery")}
+            {mfaCopy(useRecovery ? "useCode" : "stepUpUseRecovery", {}, lang)}
           </button>
         </p>
       )}
@@ -186,6 +190,8 @@ function SubmitDialog({ onClose, onDone }: { onClose(): void; onDone(): void }) 
 }
 
 function WithdrawDialog({ account, onClose, onDone }: { account: TenantPayoutAccount; onClose(): void; onDone(): void }) {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { token, handleAuthFailure } = usePortalSession();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -196,7 +202,7 @@ function WithdrawDialog({ account, onClose, onDone }: { account: TenantPayoutAcc
       await withdrawPayoutAccount(token, account.id);
       onDone();
     } catch (err) {
-      if (!handleAuthFailure(err)) setProblem(err instanceof ApiError && err.status < 500 ? err.message : failureText(err, "撤回"));
+      if (!handleAuthFailure(err)) setProblem(err instanceof ApiError && err.status < 500 ? (lang === "en" ? apiErrorEnglish(err) : err.message) : failureText(err, "撤回", lang));
     } finally {
       setBusy(false);
     }
@@ -204,29 +210,31 @@ function WithdrawDialog({ account, onClose, onDone }: { account: TenantPayoutAcc
   return (
     <Dialog
       open
-      title={`撤回 ${account.currency} 账户 ${account.account_masked}？`}
+      title={tx(`撤回 ${account.currency} 账户 ${account.account_masked}？`, `Withdraw ${account.currency} account ${account.account_masked}?`)}
       busy={busy}
       onClose={onClose}
       footer={
         <>
           <Button variant="text" data-autofocus disabled={busy} onClick={onClose}>
-            取消
+            {tx("取消", "Cancel")}
           </Button>
-          <Button variant="primary" loading={busy} loadingText="撤回中…" onClick={() => void submit()}>
-            撤回
+          <Button variant="primary" loading={busy} loadingText={tx("撤回中…", "Withdrawing…")} onClick={() => void submit()}>
+            {tx("撤回", "Withdraw")}
           </Button>
         </>
       }
     >
       <div role="alert">{problem !== null && <Alert kind="danger">{problem}</Alert>}</div>
-      <p>撤回后平台不再审核它；要改就重新提交。</p>
+      <p>{tx("撤回后平台不再审核它；要改就重新提交。", "After withdrawing, the platform will not review it. Submit again to make changes.")}</p>
     </Dialog>
   );
 }
 
 export function TenantPayoutAccountsPage() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const { portal, account, token } = usePortalSession();
-  useDocumentTitle(`收款账户 · NOZOMI ${portal.name}`);
+  useDocumentTitle(tx(`收款账户 · NOZOMI ${portal.name}`, "Payout accounts · NOZOMI Supplier console"));
   const canRead = useTenantCan("company.read");
   const canManage = useTenantCan("company.manage");
   const toast = useToast();
@@ -234,27 +242,27 @@ export function TenantPayoutAccountsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [withdrawing, setWithdrawing] = useState<TenantPayoutAccount | null>(null);
   const shell = (content: ReactNode): ReactNode => (
-    <AppShell pageName="收款账户" trail={[{ label: "账单", to: TENANT_STATEMENTS_PAGE }]}>
-      <Page title="收款账户" action={canManage ? <Button variant="primary" onClick={() => setSubmitting(true)}>提交收款账户</Button> : undefined}>
+    <AppShell pageName={tx("收款账户", "Payout accounts")} trail={[{ label: tx("账单", "Statements"), to: TENANT_STATEMENTS_PAGE }]}>
+      <Page title={tx("收款账户", "Payout accounts")} action={canManage ? <Button variant="primary" onClick={() => setSubmitting(true)}>{tx("提交收款账户", "Submit payout account")}</Button> : undefined}>
         {content}
       </Page>
     </AppShell>
   );
   if (account.status === "ready" && !canRead) return shell(NO_ACCESS);
   const columns: Column<TenantPayoutAccount>[] = [
-    { key: "currency", header: "币种", cell: (row) => row.currency },
-    { key: "status", header: "状态", cell: (row) => <StatusBadge {...PAYOUT_ACCOUNT_STATUS_BADGES[row.status]} /> },
-    { key: "payee", header: "收款人", wrap: true, cardLabel: true, cell: (row) => row.beneficiary_name },
-    { key: "bank", header: "银行", wrap: true, cardLabel: true, cell: (row) => `${row.bank_name} · ${row.swift_bic}` },
-    { key: "account", header: "账号", cardLabel: true, cell: (row) => <span className="mono">{row.account_masked}</span> },
-    { key: "submitted", header: "提交时间", cardLabel: true, cell: (row) => <LocalTime iso={row.submitted_at} /> },
-    { key: "note", header: "说明", wrap: true, cardLabel: true, cell: (row) => row.reject_reason ?? (row.status === "pending" ? "平台审核中" : "—") },
+    { key: "currency", header: tx("币种", "Currency"), cell: (row) => row.currency },
+    { key: "status", header: tx("状态", "Status"), cell: (row) => <StatusBadge {...payoutAccountStatusBadge(row.status, lang)} /> },
+    { key: "payee", header: tx("收款人", "Beneficiary"), wrap: true, cardLabel: true, cell: (row) => row.beneficiary_name },
+    { key: "bank", header: tx("银行", "Bank"), wrap: true, cardLabel: true, cell: (row) => `${row.bank_name} · ${row.swift_bic}` },
+    { key: "account", header: tx("账号", "Account"), cardLabel: true, cell: (row) => <span className="mono">{row.account_masked}</span> },
+    { key: "submitted", header: tx("提交时间", "Submitted at"), cardLabel: true, cell: (row) => <LocalTime iso={row.submitted_at} /> },
+    { key: "note", header: tx("说明", "Note"), wrap: true, cardLabel: true, cell: (row) => row.reject_reason ?? (row.status === "pending" ? tx("平台审核中", "Under platform review") : "—") },
     ...(canManage
       ? [
           {
             key: "actions",
-            header: "操作",
-            cell: (row: TenantPayoutAccount) => (row.status === "pending" ? <Button variant="text" onClick={() => setWithdrawing(row)}>{`撤回 ${row.currency} 账户`}</Button> : "—"),
+            header: tx("操作", "Actions"),
+            cell: (row: TenantPayoutAccount) => (row.status === "pending" ? <Button variant="text" onClick={() => setWithdrawing(row)}>{tx(`撤回 ${row.currency} 账户`, `Withdraw ${row.currency} account`)}</Button> : "—"),
           } satisfies Column<TenantPayoutAccount>,
         ]
       : []),
@@ -262,18 +270,18 @@ export function TenantPayoutAccountsPage() {
   return shell(
     <>
       <p className="page__lead">
-        平台按账单的币种把钱付到这种币种生效中的账户。没有生效账户的账单付不了款。<Link className="link" to={TENANT_STATEMENTS_PAGE}>回到账单</Link>
+        {tx("平台按账单的币种把钱付到这种币种生效中的账户。没有生效账户的账单付不了款。", "The platform pays each statement to your active account in the statement’s currency. Statements without an active account cannot be paid. ")}<Link className="link" to={TENANT_STATEMENTS_PAGE}>{tx("回到账单", "Back to statements")}</Link>
       </p>
-      {state.data?.truncated === true && <Alert kind="warning">记录太多，这里只显示最新的 200 条。</Alert>}
+      {state.data?.truncated === true && <Alert kind="warning">{tx("记录太多，这里只显示最新的 200 条。", "Too many records; only the latest 200 are shown.")}</Alert>}
       <div className="card-table">
-        <DataTable label="收款账户" columns={columns} rows={state.data?.items ?? []} rowKey={(row) => row.id} state={tableStateOf(state.status, state.data !== null)} onRetry={reload} empty={<StateBlock tone="neutral" title="还没有收款账户" description={canManage ? "点右上角提交，平台审核通过后生效。" : "请让管理员提交。"} />} />
+        <DataTable label={tx("收款账户", "Payout accounts")} columns={columns} rows={state.data?.items ?? []} rowKey={(row) => row.id} state={tableStateOf(state.status, state.data !== null)} onRetry={reload} empty={<StateBlock tone="neutral" title={tx("还没有收款账户", "No payout accounts yet")} description={canManage ? tx("点右上角提交，平台审核通过后生效。", "Submit one with the button at the top right; it takes effect once the platform approves it.") : tx("请让管理员提交。", "Ask an administrator to submit one.")} />} />
       </div>
       {submitting && (
         <SubmitDialog
           onClose={() => setSubmitting(false)}
           onDone={() => {
             setSubmitting(false);
-            toast("已提交，平台审核通过后生效");
+            toast(tx("已提交，平台审核通过后生效", "Submitted; it takes effect once the platform approves it"));
             reload();
           }}
         />
@@ -284,7 +292,7 @@ export function TenantPayoutAccountsPage() {
           onClose={() => setWithdrawing(null)}
           onDone={() => {
             setWithdrawing(null);
-            toast("已撤回");
+            toast(tx("已撤回", "Withdrawn"));
             reload();
           }}
         />

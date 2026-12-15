@@ -1,6 +1,7 @@
 /**
  * 收款账户和银行转账文件在页面上的说法（M5-02，ADR 0051）。
  */
+import type { ConsoleLang } from "./console-lang.ts";
 import type { BankFileStatus, ChargeBearer, PayoutAccountStatus } from "@nozomi/domain";
 import type { BadgeSpec } from "../components/StatusBadge.tsx";
 
@@ -26,6 +27,14 @@ export const PAYOUT_ACCOUNT_STATUS_BADGES: Readonly<Record<PayoutAccountStatus, 
   rejected: { tone: "danger", label: "已驳回" },
   withdrawn: { tone: "neutral", label: "已撤回" },
 };
+
+const PAYOUT_ACCOUNT_STATUS_EN: Readonly<Record<PayoutAccountStatus, string>> = { pending: "Pending review", active: "Active", superseded: "Replaced", rejected: "Rejected", withdrawn: "Withdrawn" };
+
+/** 供应商后台选 English 时显示英文（M13-07）。 */
+export function payoutAccountStatusBadge(status: PayoutAccountStatus, lang: ConsoleLang = "zh"): BadgeSpec {
+  const badge = PAYOUT_ACCOUNT_STATUS_BADGES[status];
+  return lang === "en" ? { tone: badge.tone, label: PAYOUT_ACCOUNT_STATUS_EN[status] } : badge;
+}
 
 export const CHARGE_BEARER_NAMES: Readonly<Record<ChargeBearer, string>> = {
   SHA: "SHA：各付各的（常用）",
