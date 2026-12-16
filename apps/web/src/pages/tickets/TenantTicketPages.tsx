@@ -210,7 +210,7 @@ function AppealDialog({ detail, onClose, onDone }: { detail: TenantTicketDetail;
       {!problem?.final && (
         <>
           <p>{tx(`每张判定只能申诉一次（判定后 7 天内，到 ${formatLocalDateTime(detail.ticket.appeal_until ?? "")}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。`, `Each decision can be appealed once (within 7 days, until ${formatLocalDateTime(detail.ticket.appeal_until ?? "")}). Another platform staff member reviews it; if the appeal succeeds, all deductions recorded on this ticket are waived and the record is removed from your score.`)}</p>
-          <TextAreaField ref={field} label={tx("为什么不同意", "Why you disagree")} required maxLength={4000} rows={5} value={reason} readOnly={busy} errors={error === null ? [] : [error]} onChange={(event) => setReason(event.target.value)} hint="如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」" />
+          <TextAreaField ref={field} label={tx("为什么不同意", "Why you disagree")} required maxLength={4000} rows={5} value={reason} readOnly={busy} errors={error === null ? [] : [error]} onChange={(event) => setReason(event.target.value)} hint={tx("如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」", "E.g. “Driver arrived at 10:02, see arrivals board photo and location; customer appeared at 10:40”")} />
         </>
       )}
     </Dialog>
@@ -327,7 +327,7 @@ export function TenantTicketDetailPage() {
             )}
             {canManage && active && (
               <form className="form" onSubmit={(event) => void send(event)} noValidate>
-                <TextAreaField label={tx("回复平台", "Reply to the platform")} maxLength={4000} rows={4} value={reply} readOnly={sending} errors={replyError === null ? [] : [replyError]} onChange={(event) => setReply(event.target.value)} hint="说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。" />
+                <TextAreaField label={tx("回复平台", "Reply to the platform")} maxLength={4000} rows={4} value={reply} readOnly={sending} errors={replyError === null ? [] : [replyError]} onChange={(event) => setReply(event.target.value)} hint={tx("说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。", "Describe what happened. The driver’s arrivals board, name sign and contact photos are under “Evidence” in the order details, and the platform can see them.")} />
                 <div className="action-row">
                   <Button type="submit" variant="primary" loading={sending} loadingText={tx("发送中…", "Sending…")}>
                     {tx("回复", "Reply")}
@@ -451,7 +451,7 @@ export function TenantTicketNewPage() {
     </AppShell>
   );
   if (account.status === "ready" && !canManage) return shell(NO_ACCESS);
-  if (orderId === null) return shell(<StateBlock tone="neutral" title={tx("请从订单详情发起", "Open it from the order details")} description="工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。" action={<LinkButton variant="secondary" to="/orders">去订单</LinkButton>} />);
+  if (orderId === null) return shell(<StateBlock tone="neutral" title={tx("请从订单详情发起", "Open it from the order details")} description={tx("工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。", "A ticket belongs to an order: in the order details, click “Open a ticket about this order”. To appeal a platform decision, click “Appeal” in that ticket.")} action={<LinkButton variant="secondary" to="/orders">{tx("去订单", "Go to orders")}</LinkButton>} />);
   const submit = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     const found: Record<string, string> = {};

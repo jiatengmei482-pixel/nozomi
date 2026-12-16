@@ -7,6 +7,13 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { monthOf, monthWeeks, moveDay, orderedRange, rangeMark, spokenDate, weekdayName } from "../lib/price-calendar.ts";
 import { useScrollToToday } from "../lib/use-scroll-to-today.ts";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+
+const WEEKDAYS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MARK_EN = { start: "Start", end: "End" };
+const TODAY_EN = "Today";
+const shortDateEn = (date: string): string => `${MONTHS_EN[Number(date.slice(5, 7)) - 1] ?? ""} ${Number(date.slice(8))}`;
 
 export interface DaySelection {
   /** 选中的一段（两头都算）；没有选是 null */
@@ -98,6 +105,7 @@ export interface MonthGridProps {
 }
 
 export function MonthGrid({ idPrefix, label, month, today, selection, busy = false, stale = false, cell, locked = () => null, onOpen, onMonth }: MonthGridProps) {
+  const lang = useConsoleLang();
   const dragFrom = useRef<string | null>(null);
   const dragged = useRef(false);
   const weeks = monthWeeks(month);
@@ -182,6 +190,7 @@ export function MonthGrid({ idPrefix, label, month, today, selection, busy = fal
     const days = week.filter((date): date is string => date !== null);
     const first = days[0] as string;
     const last = days.at(-1) as string;
+    if (lang === "en") return first === last ? shortDateEn(first) : `${shortDateEn(first)} – ${Number(last.slice(8))}`;
     return first === last ? `${Number(first.slice(5, 7))} 月 ${Number(first.slice(8))} 日` : `${Number(first.slice(5, 7))} 月 ${Number(first.slice(8))} 日 – ${Number(last.slice(8))} 日`;
   };
 
@@ -191,7 +200,10 @@ export function MonthGrid({ idPrefix, label, month, today, selection, busy = fal
     const isToday = date === today;
     const inRange = range !== null && date >= range.from && date <= range.to;
     const mark = rangeMark(range, date);
-    const spoken = `${spokenDate(date)}，${isToday ? "今天，" : ""}${view.spoken}${reason !== null ? `，${reason}` : ""}${mark ? `，选中的${mark === "起" ? "起点" : "终点"}` : inRange ? "，已选" : ""}`;
+    const spoken =
+      lang === "en"
+        ? `${spokenDate(date)}, ${isToday ? "today, " : ""}${view.spoken}${reason !== null ? `, ${reason}` : ""}${mark ? `, selected ${mark === "起" ? "start" : "end"}` : inRange ? ", selected" : ""}`
+        : `${spokenDate(date)}，${isToday ? "今天，" : ""}${view.spoken}${reason !== null ? `，${reason}` : ""}${mark ? `，选中的${mark === "起" ? "起点" : "终点"}` : inRange ? "，已选" : ""}`;
     const classes = ["calendar__cell", inRange ? "calendar__cell--selected" : "", date < today ? "calendar__cell--past" : "", isToday ? "calendar__cell--today" : "", date === selection.picked ? "calendar__cell--shown" : "", reason !== null ? "calendar__cell--locked" : "", view.className ?? ""].filter((name) => name !== "").join(" ");
     return (
       <div
@@ -221,8 +233,8 @@ export function MonthGrid({ idPrefix, label, month, today, selection, busy = fal
         <span className="calendar__day" aria-hidden="true">
           <span className="calendar__num">{Number(date.slice(8))}</span>
           <span className="calendar__weekday">{weekdayName(date)}</span>
-          {isToday && <span className="calendar__today">今天</span>}
-          {mark && <span className="calendar__mark">{mark}</span>}
+          {isToday && <span className="calendar__today">{lang === "en" ? TODAY_EN : "今天"}</span>}
+          {mark && <span className="calendar__mark">{lang === "en" ? (mark === "起" ? MARK_EN.start : MARK_EN.end) : mark}</span>}
         </span>
         {view.content}
       </div>
@@ -232,7 +244,7 @@ export function MonthGrid({ idPrefix, label, month, today, selection, busy = fal
   return (
     <div className={stale ? "calendar calendar--stale" : "calendar"} role="grid" aria-label={label} aria-busy={busy} onKeyDown={onKey}>
       <div role="row" className="calendar__head">
-        {["周一", "周二", "周三", "周四", "周五", "周六", "周日"].map((name) => (
+        {(lang === "en" ? WEEKDAYS_EN : ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]).map((name) => (
           <span key={name} role="columnheader" className="calendar__head-cell">
             {name}
           </span>

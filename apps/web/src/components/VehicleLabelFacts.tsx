@@ -12,6 +12,7 @@
  * 标签按 `language` 取；不传时按客人页面的界面语言（`useGuestLang`，M11-04；后台没有外层语言，是中文）。
  * - `OrderVehicleDetails`（M7-03）：后台订单详情「行程」卡片里的「车型」和 4 项；接口没给车型组（旧数据、找不到）时什么都不出。
  */
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
 import { VEHICLE_LABEL_TEXTS, type VehicleLabelLanguage, type VehicleLabelLine, type VehicleLabelSource, vehicleLabelLines } from "@nozomi/domain";
 import type { OrderVehicleGroup } from "../api/dispatch.ts";
 import { useGuestLang } from "../lib/guest-lang-context.tsx";
@@ -71,15 +72,22 @@ export function VehicleLabelFacts({ group, language, className = "details" }: { 
   );
 }
 
+const VEHICLE_EN = "Vehicle type";
+
 export function OrderVehicleDetails({ group }: { group: OrderVehicleGroup | null | undefined }) {
+  const consoleLang = useConsoleLang();
   if (group === null || group === undefined) return null;
   const name = displayName(group.name);
+  const en = consoleLang === "en";
   return (
     <>
       <div className="details__item">
-        <dt>车型</dt>
+        <dt>{en ? VEHICLE_EN : "车型"}</dt>
         <dd>
-          <span lang={name.lang}>{name.text}</span>（<span className="mono">{group.code}</span>）
+          <span lang={name.lang}>{name.text}</span>
+          {en ? " (" : "（"}
+          <span className="mono">{group.code}</span>
+          {en ? ")" : "）"}
         </dd>
       </div>
       <VehicleLabelItems group={group} />

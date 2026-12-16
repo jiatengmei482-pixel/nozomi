@@ -4,7 +4,7 @@
  */
 import { useConsoleLang } from "../../lib/console-lang-context.tsx";
 import { zhEn } from "../../lib/console-lang.ts";
-import { type InventoryMode, PRODUCT_CATEGORY_NAMES } from "@nozomi/domain";
+import type { InventoryMode } from "@nozomi/domain";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { type Product, type PublishCheckResult, getProduct, getPublishCheck } from "../../api/products.ts";
@@ -19,7 +19,7 @@ import { CopyButton } from "../../components/FormFields.tsx";
 import { Skeleton, StateBlock } from "../../components/States.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { displayName, formatLocalDateTime, shortName } from "../../lib/master-display.ts";
-import { PRODUCT_STATUS_BADGES, productName } from "../../lib/product-display.ts";
+import { categoryName, productName, productStatusBadge } from "../../lib/product-display.ts";
 import { PRODUCT_LIST_PATH, PRODUCT_STEP_SLUGS, type ProductStepSlug, productPath } from "../../lib/product-paths.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
@@ -182,12 +182,12 @@ export function ProductEditorPage() {
       ? {
           meta: (
             <>
-              <StatusBadge {...PRODUCT_STATUS_BADGES[product.status]} />
+              <StatusBadge {...productStatusBadge(product.status, lang)} />
               <span className="product-meta__code">
                 <span className="product-code">{product.code}</span>
                 <CopyButton text={product.code} label={tx("复制商品编号", "Copy product code")} />
               </span>
-              <span>{[PRODUCT_CATEGORY_NAMES[product.category], product.city ? displayName(product.city.name).text : null, product.poi ? `${displayName(product.poi.name).text}（${product.poi.code}）` : null].filter((part) => part !== null).join(" · ")}</span>
+              <span>{[categoryName(product.category, lang), product.city ? displayName(product.city.name).text : null, product.poi ? `${displayName(product.poi.name).text}（${product.poi.code}）` : null].filter((part) => part !== null).join(" · ")}</span>
               <span>{tx(`最近修改 ${formatLocalDateTime(product.updated_at)}`, `Last modified ${formatLocalDateTime(product.updated_at)}`)}</span>
             </>
           ),

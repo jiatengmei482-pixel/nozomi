@@ -11,6 +11,11 @@ import { durationText, exactKmText } from "./charter-itinerary.ts";
 import { itineraryCopy } from "./itinerary-texts.ts";
 import { moneyText } from "./dispatch-display.ts";
 import { displayName } from "./master-display.ts";
+import { documentConsoleLang } from "./console-lang.ts";
+
+/** 供应商后台选 English 时的文案（M13-14）；运营后台没有 English，照旧中文。 */
+const en = (): boolean => documentConsoleLang() === "en";
+const tx = (zh: string, english: string): string => (en() ? english : zh);
 import { pricingBasisLines } from "./pricing-basis-display.ts";
 
 type Money = { amount: string; currency: string };
@@ -67,19 +72,20 @@ export function charterScenarioLine(scenario: OrderCharterScenarioView | undefin
   return charterAirportText("order.charterScenario.line", { what, how });
 }
 
-const INCLUDED_IN_PACKAGE = charterAirportText("order.charterScenario.included");
+const includedInPackage = (): string => charterAirportText("order.charterScenario.included");
 
 export const DELETED_AREA = "（已删除的区域）";
 
-const areaName = (area: { name: LocalizedText | null }): string => (area.name === null ? DELETED_AREA : displayName(area.name).text);
+const deletedArea = (): string => tx(DELETED_AREA, "(deleted area)");
+const areaName = (area: { name: LocalizedText | null }): string => (area.name === null ? deletedArea() : displayName(area.name).text);
 
 /** 「线路价 · 东京 23 区 → 成田周边」/「区域价 · 东京 23 区」；不知道上车区域（救援、改期后对不上）时只写知道的部分。 */
 export function pricingRouteText(route: OrderPricingRoute | null | undefined): string | null {
   if (route === null || route === undefined) return null;
-  if (route.kind === "area") return route.area === null ? "区域价" : `区域价 · ${areaName(route.area)}`;
+  if (route.kind === "area") return route.area === null ? tx("区域价", "Area price") : tx(`区域价 · ${areaName(route.area)}`, `Area price · ${areaName(route.area)}`);
   const to = route.to_area === null ? null : areaName(route.to_area);
-  if (route.area === null) return to === null ? "线路价" : `线路价 · 下车区域 ${to}`;
-  return `线路价 · ${areaName(route.area)} → ${to ?? DELETED_AREA}`;
+  if (route.area === null) return to === null ? tx("线路价", "Route price") : tx(`线路价 · 下车区域 ${to}`, `Route price · drop-off area ${to}`);
+  return tx(`线路价 · ${areaName(route.area)} → ${to ?? DELETED_AREA}`, `Route price · ${areaName(route.area)} → ${to ?? deletedArea()}`);
 }
 
 /** 金额 → 最小单位（币种不认识、写法不对时 null，不猜） */
@@ -106,6 +112,12 @@ export function tenantDistanceLines(distance: OrderDistanceView | null | undefin
   const perKm = minorOf(distance.over_km_per_km);
   const currency = distance.over_km_per_km.currency;
   const facts = { includedKm: distance.included_km, routeMeters: distance.route_meters, overKm: distance.over_km };
+  if (en()) {
+    const head = `${facts.includedKm.toLocaleString("en-US")} km included · route about ${(Math.max(0, facts.routeMeters) / 1000).toFixed(1)} km (at quote) · `;
+    const over = facts.overKm <= 0 ? `${head}within the included km` : `${head}${facts.overKm.toLocaleString("en-US")} km over`;
+    const tail = facts.overKm <= 0 || perKm === null || !isCurrencyCode(currency) ? "" : perKm === 0 ? ", no extra charge" : ` × ${consoleMoneyText(perKm, currency)}`;
+    return { summary: `${over}${tail}`, meters: `Route ${Math.max(0, Math.trunc(distance.route_meters)).toLocaleString("en-US")} m` };
+  }
   const summary = perKm === null || !isCurrencyCode(currency) ? includedKmSummary(facts) : tenantIncludedKmSummary({ ...facts, overKmPerKmMinor: perKm, currency });
   return { summary, meters: routeMetersText(distance.route_meters) };
 }
@@ -117,10 +129,12 @@ export function hasAreaSurcharge(surcharge: OrderAreaSurchargeView | null | unde
 
 const END_LABELS = { pickup: "上车", dropoff: "下车" } as const;
 const IN_SERVICE_AREA = "在服务区域里，不加价";
+const END_LABELS_EN = { pickup: "Pickup", dropoff: "Drop-off" } as const;
 
 /** 途经加价那几行的开头：「经停（2、4 号点）」——编号同行程列表（上车 = 1，M9P-20），= stopSeq + 1 */
 const waypointLabel = (seqs: readonly number[]): string => {
   const numbers = seqs.filter((seq) => Number.isInteger(seq) && seq >= 1).map(displayStopNumber);
+  if (en()) return numbers.length === 0 ? "Stops" : itineraryCopy("areaStops", { numbers: numbers.join(", ") }, "en");
   return numbers.length === 0 ? "经停" : itineraryCopy("areaStops", { numbers: numbers.join("、") });
 };
 
@@ -130,21 +144,29 @@ export function platformSurchargeLines(surcharge: OrderAreaSurchargeView | null 
   return (["pickup", "dropoff"] as const).map((end) => {
     const entry = surcharge[end];
     if (entry.area_id === null) return `${END_LABELS[end]}：${IN_SERVICE_AREA}`;
-    if (entry.included_in_package === true) return `${END_LABELS[end]}：${INCLUDED_IN_PACKAGE}`;
+    if (entry.included_in_package === true) return `${END_LABELS[end]}：${includedInPackage()}`;
     const sell = entry.sell ?? null;
     return `${END_LABELS[end]}：${areaName({ name: entry.area_name })} · 对外 ${sell === null ? "—" : moneyText(sell)} / 结算 ${moneyText(entry.settlement)}`;
-  }).concat((surcharge.waypoints ?? []).map((entry) => (entry.included_in_package === true ? `${waypointLabel(entry.stop_seqs)}：${INCLUDED_IN_PACKAGE}` : `${waypointLabel(entry.stop_seqs)}：${areaName({ name: entry.area_name })} · 对外 ${entry.sell == null ? "—" : moneyText(entry.sell)} / 结算 ${moneyText(entry.settlement)}`)), scenarioLines(surcharge));
+  }).concat((surcharge.waypoints ?? []).map((entry) => (entry.included_in_package === true ? `${waypointLabel(entry.stop_seqs)}：${includedInPackage()}` : `${waypointLabel(entry.stop_seqs)}：${areaName({ name: entry.area_name })} · 对外 ${entry.sell == null ? "—" : moneyText(entry.sell)} / 结算 ${moneyText(entry.settlement)}`)), scenarioLines(surcharge));
 }
 
 /** 供应商后台「区域加价」：「上车：富士山 · 加 JPY 1,000」「下车：在服务区域里，不加价」。只有结算价。 */
 export function tenantSurchargeLines(surcharge: OrderAreaSurchargeView | null | undefined): string[] | null {
   if (!hasAreaSurcharge(surcharge)) return null;
+  if (en()) {
+    return (["pickup", "dropoff"] as const).map((end) => {
+      const entry = surcharge[end];
+      if (entry.area_id === null) return `${END_LABELS_EN[end]}: in the service area, no surcharge`;
+      if (entry.included_in_package === true) return `${END_LABELS_EN[end]}: ${includedInPackage()}`;
+      return `${END_LABELS_EN[end]}: ${areaName({ name: entry.area_name })} · +${settlementText(entry.settlement)}`;
+    }).concat((surcharge.waypoints ?? []).map((entry) => (entry.included_in_package === true ? `${waypointLabel(entry.stop_seqs)}: ${includedInPackage()}` : `${waypointLabel(entry.stop_seqs)}: ${areaName({ name: entry.area_name })} · +${settlementText(entry.settlement)}`)), scenarioLines(surcharge));
+  }
   return (["pickup", "dropoff"] as const).map((end) => {
     const entry = surcharge[end];
     if (entry.area_id === null) return `${END_LABELS[end]}：${IN_SERVICE_AREA}`;
-    if (entry.included_in_package === true) return `${END_LABELS[end]}：${INCLUDED_IN_PACKAGE}`;
+    if (entry.included_in_package === true) return `${END_LABELS[end]}：${includedInPackage()}`;
     return `${END_LABELS[end]}：${areaName({ name: entry.area_name })} · 加 ${settlementText(entry.settlement)}`;
-  }).concat((surcharge.waypoints ?? []).map((entry) => (entry.included_in_package === true ? `${waypointLabel(entry.stop_seqs)}：${INCLUDED_IN_PACKAGE}` : `${waypointLabel(entry.stop_seqs)}：${areaName({ name: entry.area_name })} · 加 ${settlementText(entry.settlement)}`)), scenarioLines(surcharge));
+  }).concat((surcharge.waypoints ?? []).map((entry) => (entry.included_in_package === true ? `${waypointLabel(entry.stop_seqs)}：${includedInPackage()}` : `${waypointLabel(entry.stop_seqs)}：${areaName({ name: entry.area_name })} · 加 ${settlementText(entry.settlement)}`)), scenarioLines(surcharge));
 }
 
 /** 机场套餐那一行放在最后（没有场景时没有） */
@@ -209,7 +231,7 @@ export interface OrderItineraryMoneyView {
 function overKmRoundingNote(overMeters: number, perKm: Money): string {
   const minor = minorOf(perKm);
   if (minor === null) return "";
-  return (BigInt(Math.max(0, Math.trunc(overMeters))) * BigInt(minor)) % 1_000n === 0n ? "" : itineraryCopy("overKmByMeter");
+  return (BigInt(Math.max(0, Math.trunc(overMeters))) * BigInt(minor)) % 1_000n === 0n ? "" : itineraryCopy("overKmByMeter", {}, en() ? "en" : "zh");
 }
 
 /**
@@ -222,6 +244,15 @@ function overKmRoundingNote(overMeters: number, perKm: Money): string {
 export function itineraryOverageLines(audience: "platform" | "tenant", itinerary: OrderItineraryMoneyView | null | undefined): string[] | null {
   if (itinerary === null || itinerary === undefined) return null;
   const money = (value: Money): string => auditMoney(audience, value);
+  if (audience === "tenant" && en()) {
+    const d = (minutes: number): string => durationText(minutes, "en");
+    return [
+      itineraryCopy("overKmLine", { route: exactKmText(itinerary.route_meters), packageKm: itinerary.package_km, over: exactKmText(itinerary.over_meters), perKm: money(itinerary.over_km_per_km), fee: money(itinerary.over_km_fee), note: overKmRoundingNote(itinerary.over_meters, itinerary.over_km_per_km) }, "en"),
+      itinerary.overtime_at_booking === false
+        ? `Overtime: ${itinerary.estimated_minutes === undefined ? "" : `estimated time (with buffer) ${d(itinerary.estimated_minutes)}, `}estimated ${d(itinerary.route_minutes)} (with stops), package ${d(itinerary.package_minutes)}, ${itinerary.overtime_minutes > 0 ? `about ${d(itinerary.overtime_minutes)} over, not charged in advance; submit the actual time after service` : "within the package time"}`
+        : `Overtime: estimated ${d(itinerary.route_minutes)} (with stops), package ${d(itinerary.package_minutes)}, ${d(itinerary.overtime_minutes)} over × ${money(itinerary.overtime_per_hour)} per hour = ${money(itinerary.overtime_fee)}`,
+    ];
+  }
   return [
     itineraryCopy("overKmLine", {
       route: exactKmText(itinerary.route_meters),

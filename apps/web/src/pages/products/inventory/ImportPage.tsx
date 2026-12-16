@@ -397,7 +397,8 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
           <strong className="alert__title">{tx("检查通过，可以导入", "Check passed; ready to import")}</strong>
           <span>
             {tx("会", "This will ")}<strong>{willDo}</strong>
-            {checked.counts.same > 0 ? tx(`，另有 ${count(checked.counts.same)} ${kind === "prices" ? "行" : "天"}和现在一样，不动`, `, and ${count(checked.counts.same)} ${kind === "prices" ? "row(s)" : "day(s)"} same as now, unchanged`) : ""}。点「确认导入」才会写入。
+            {checked.counts.same > 0 ? tx(`，另有 ${count(checked.counts.same)} ${kind === "prices" ? "行" : "天"}和现在一样，不动`, `, and ${count(checked.counts.same)} ${kind === "prices" ? "row(s)" : "day(s)"} same as now, unchanged`) : ""}
+            {tx("。点「确认导入」才会写入。", ". Nothing is written until you click “Confirm import”.")}
           </span>
         </Alert>
       );
@@ -535,7 +536,7 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
     kind === "prices" ? (
       <ol className="import-guide__list">
         <li>
-          第一行是表头，不要改；每一行是一条价格，<strong>{tx(`一次最多 ${PRICE_LIMITS.maxBatchChanges} 行`, `At most ${PRICE_LIMITS.maxBatchChanges} rows at a time`)}</strong>。
+          {tx("第一行是表头，不要改；每一行是一条价格，", "Don’t change the header row; each row is one price. ")}<strong>{tx(`一次最多 ${PRICE_LIMITS.maxBatchChanges} 行`, `At most ${PRICE_LIMITS.maxBatchChanges} rows at a time`)}</strong>。
         </li>
         <li>
           {tx("「价格编号」：导出的行带着它，", "“Price ID”: exported rows include it; ")}<strong>{tx("留着 = 修改这一条；新增的行留空", "keep it = change that price; leave it empty for new rows")}</strong>{tx("。导入不会删除价格，要删请在页面上删。", ". Importing never deletes prices; delete them on the page.")}
@@ -551,7 +552,7 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
         )}
         {product.category === "charter" && <li>{tx("「上车加价」「下车加价」：只有「计价方式」填「区域加价」的行填，不加钱填 0；这时「区域」填加价区域。", "“Pickup surcharge” and “Drop-off surcharge”: only for rows whose “Pricing” is “Area surcharge”; enter 0 for none. “Area” is then the surcharge area.")}</li>}
         <li>
-          金额是<strong>结算价</strong>，币种 {currency}，{digits === 0 ? tx("只能填整数", "Whole numbers only") : tx(`最多 ${digits} 位小数`, `At most ${digits} decimal places`)}。<strong>小数位多了会报错，不会自动四舍五入。</strong>
+          {tx("金额是", "Amounts are ")}<strong>{tx("结算价", "settlement prices")}</strong>{tx("，币种 ", " in ")}{currency}{tx("，", ", ")}{digits === 0 ? tx("只能填整数", "Whole numbers only") : tx(`最多 ${digits} 位小数`, `At most ${digits} decimal places`)}{tx("。", ". ")}<strong>{tx("小数位多了会报错，不会自动四舍五入。", "Extra decimal places cause an error; they aren’t rounded.")}</strong>
         </li>
         <li>{tx("日期写成 2026-10-01。「生效结束」留空 = 一直有效。", "Write dates like 2026-10-01. Empty “Valid until” = no end.")}</li>
         <li>
@@ -561,7 +562,7 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
     ) : (
       <ol className="import-guide__list">
         <li>
-          第一行是表头，不要改；每一行是一天，<strong>{tx(`一次最多 ${INVENTORY_LIMITS.maxRangeDays} 行`, `At most ${INVENTORY_LIMITS.maxRangeDays} rows at a time`)}</strong>。
+          {tx("第一行是表头，不要改；每一行是一天，", "Don’t change the header row; each row is one day. ")}<strong>{tx(`一次最多 ${INVENTORY_LIMITS.maxRangeDays} 行`, `At most ${INVENTORY_LIMITS.maxRangeDays} rows at a time`)}</strong>。
         </li>
         <li>
           {lang === "en" ? (
@@ -593,7 +594,8 @@ export function ImportPage({ kind, frame, product }: { kind: Kind; frame: Produc
         {download.notice}
       </div>
       <p className="import-page__intro">
-        {kind === "prices" ? tx("先下载模版或导出现有的价格，在 Excel 里填好，再传到这里。", "Download the template or export existing prices, fill it in Excel, then upload it here.") : tx("先导出一段日期的库存，在 Excel 里填好，再传到这里。", "Export inventory for a date range, fill it in Excel, then upload it here.")}传上来以后先检查，<strong>检查不会改动任何东西</strong>；你看过结果、点了确认才会写入。
+        {kind === "prices" ? tx("先下载模版或导出现有的价格，在 Excel 里填好，再传到这里。", "Download the template or export existing prices, fill it in Excel, then upload it here.") : tx("先导出一段日期的库存，在 Excel 里填好，再传到这里。", "Export inventory for a date range, fill it in Excel, then upload it here.")}
+        {tx("传上来以后先检查，", " After upload it is checked first; ")}<strong>{tx("检查不会改动任何东西", "checking changes nothing")}</strong>{tx("；你看过结果、点了确认才会写入。", ". It is written only after you review the result and confirm.")}
       </p>
       <div className="import-page__actions">
         {kind === "prices" ? (

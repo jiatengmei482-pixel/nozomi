@@ -5,6 +5,7 @@
  * 没有经停点的订单不用它（页面照旧只写上车、下车地点）。
  * 指定到达时间（M9P-20 P3）：经停行写「须在 14:00 前到达」；运营 / 供应商订单详情没有逐段时长（订单接口还没有 itinerary.legs，ADR 0096 P1 遗留），不标预计晚到。
  */
+import { documentConsoleLang } from "../lib/console-lang.ts";
 import { useGuestLang } from "../lib/guest-lang-context.tsx";
 import type { GuestLang } from "../lib/guest-lang.ts";
 import { guestUiCopy } from "../lib/guest-ui-texts.ts";
@@ -58,15 +59,20 @@ export function orderStopRows(order: { pickup: { address: string } | null; dropo
 }
 
 /** 运营、供应商订单详情「行程」卡片里的「经停点」一项（`details` 列表的一行）；没有经停点时不出 */
+
+/** 供应商后台选 English 时的文案（M13-14）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
+
 export function OrderStopsItem({ order }: { order: Parameters<typeof orderStopRows>[0] & { itinerary?: OrderItinerary | null } }) {
-  const rows = orderStopRows(order);
+  const lang = documentConsoleLang() === "en" ? "en" : "zh";
+  const rows = orderStopRows(order, lang);
   if (rows === null) return null;
-  const summary = orderItineraryText(order.itinerary);
+  const summary = orderItineraryText(order.itinerary, lang);
   return (
     <div className="details__item">
-      <dt>经停点</dt>
+      <dt>{tx("经停点", "Stops")}</dt>
       <dd>
-        <TripStops rows={rows} label="包车行程" />
+        <TripStops rows={rows} label={tx("包车行程", "Charter itinerary")} />
         {summary !== null && <p className="trip-stops__summary">{summary}</p>}
       </dd>
     </div>

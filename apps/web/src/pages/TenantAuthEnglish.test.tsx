@@ -269,3 +269,14 @@ test("选了 English：商品列表（还没有区域时）一个汉字都没有
   assert.ok(await screen.findByText("Create an area before products"));
   assert.doesNotMatch(visibleAndSpokenText(), HAN);
 });
+
+test("选了 English：价格规则总览（有一个商品）一个汉字都没有，城市名取英文（M13-14）", async () => {
+  const item = { product_id: "p1", code: "PRD-1", status: "published", category: "charter", title: { en: "Tokyo charter" }, city: { id: "c1", name: { zh: "东京", en: "Tokyo" } }, coverage: { total: 2, missing: 1 }, inventory_mode: "limited", no_inventory_ahead: true, price_rule_count: 3, has_active_price: true, active_price_rule_count: 2, enabled_adjust_rule_count: 1 };
+  await expectEnglishPage("/price-rules", "/tenant/v1/price-overview", "Price rules", { products_with_price: 1, products_without_price: 0, published_without_price: 0, published_without_inventory: 1, items: [item] });
+  assert.ok(screen.getByText("Tokyo"));
+  assert.ok(screen.getByText("1 of 2 combinations have no price"));
+});
+
+test("选了 English：找不到的页面一个汉字都没有（M13-14）", async () => {
+  await expectEnglishPage("/no-such-page", "/tenant/v1/none", "Page not found");
+});

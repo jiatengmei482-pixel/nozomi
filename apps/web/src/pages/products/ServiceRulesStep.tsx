@@ -177,6 +177,7 @@ function ItineraryCard({
   );
 }
 
+const LEAD_TIME_TAIL_EN = " no bookings within 24 hours of pickup (unless rush booking is on). 0 = book any time.";
 export function ServiceRulesStep({ frame, product }: { frame: ProductFrame; product: Product }) {
   const lang = useConsoleLang();
   const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
@@ -432,7 +433,8 @@ export function ServiceRulesStep({ frame, product }: { frame: ProductFrame; prod
                   <FieldErrors id="lead-time-error" errors={errors("lead-time-input")} />
                   {lead !== null && leadTimeReadback(lead) !== null && <p className="field__hint readback">{leadTimeReadback(lead)}</p>}
                   {missingHint("lead-time")}
-                  <p className="field__hint">{onPlatform ? "至少提前多久下单。例如 24：" : tx("至少提前多久下单。例如填 24：", "How far in advance orders must be placed. E.g. 24:")}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。</p>
+                  <p className="field__hint">{onPlatform ? "至少提前多久下单。例如 24：" : tx("至少提前多久下单。例如填 24：", "How far in advance orders must be placed. E.g. 24:")}
+                    {lang === "en" && !onPlatform ? LEAD_TIME_TAIL_EN : "用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。"}</p>
                 </div>
 
                 <div className="field">

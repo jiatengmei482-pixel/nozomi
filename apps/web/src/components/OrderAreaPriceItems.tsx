@@ -5,6 +5,7 @@
  * - `audience="tenant"`：只有结算价（规则 4）——用的是供应商接口给的数，里面本来就没有对外价。
  * 这些是说明，不和总价做加减。
  */
+import { documentConsoleLang } from "../lib/console-lang.ts";
 import type { PricingBasis } from "@nozomi/domain";
 import type { ReactNode } from "react";
 import {
@@ -41,6 +42,10 @@ function Lines({ lines }: { lines: readonly string[] }) {
   );
 }
 
+
+/** 供应商后台选 English 时的文案（M13-14）。 */
+const tx = (zh: string, en: string): string => (documentConsoleLang() === "en" ? en : zh);
+
 export function OrderAreaPriceItems({
   audience,
   pricingRoute,
@@ -68,14 +73,14 @@ export function OrderAreaPriceItems({
   const overage = itineraryOverageLines(audience, itinerary);
   return (
     <>
-      {route !== null && <Item label="用的价格">{route}</Item>}
+      {route !== null && <Item label={tx("用的价格", "Price used")}>{route}</Item>}
       {basis !== null && (
-        <Item label="计价方式">
+        <Item label={tx("计价方式", "Pricing method")}>
           <Lines lines={basis} />
         </Item>
       )}
       {platformKm !== null && (
-        <Item label="公里数">
+        <Item label={tx("公里数", "Distance")}>
           <span className="details__lines">
             <span>{platformKm.summary}</span>
             <span className="price">{platformKm.perKm}</span>
@@ -84,7 +89,7 @@ export function OrderAreaPriceItems({
         </Item>
       )}
       {tenantKm !== null && (
-        <Item label="公里数">
+        <Item label={tx("公里数", "Distance")}>
           <span className="details__lines">
             <span>{tenantKm.summary}</span>
             <span className="details__meters mono">{tenantKm.meters}</span>
@@ -92,12 +97,12 @@ export function OrderAreaPriceItems({
         </Item>
       )}
       {surcharge !== null && (
-        <Item label="区域加价">
+        <Item label={tx("区域加价", "Area surcharges")}>
           <Lines lines={surcharge} />
         </Item>
       )}
       {overage !== null && (
-        <Item label="超公里 / 超时">
+        <Item label={tx("超公里 / 超时", "Extra distance / overtime")}>
           <Lines lines={overage} />
         </Item>
       )}

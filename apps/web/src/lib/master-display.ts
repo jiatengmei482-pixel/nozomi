@@ -47,7 +47,9 @@ export interface DisplayText {
  * 返回的 `lang` 是实际取到的那种语言。后台不传。
  */
 export function displayName(name: LocalizedText | null | undefined, lang?: "zh" | "ja" | "en"): DisplayText {
-  const order = lang === undefined ? DISPLAY_ORDER : [lang, ...DISPLAY_ORDER.filter((key) => key !== lang)];
+  // 供应商后台选 English 时（M13-14）：城市、机场、车型组这些主数据名先取英文，没有英文再按原来的顺序
+  const picked = lang ?? (documentConsoleLang() === "en" ? "en" : undefined);
+  const order = picked === undefined ? DISPLAY_ORDER : [picked, ...DISPLAY_ORDER.filter((key) => key !== picked)];
   for (const key of order) {
     const text = name?.[key];
     if (text !== undefined && hasVisibleText(text)) return { text, lang: HTML_LANG[key] };
@@ -82,12 +84,12 @@ export function masterStatusBadge(status: MasterDataStatus, lang: ConsoleLang = 
   return lang === "en" ? { tone: MASTER_STATUS_BADGES[status].tone, label: status === "active" ? "Active" : "Disabled" } : MASTER_STATUS_BADGES[status];
 }
 
-let regionNames: Intl.DisplayNames | null = null;
-/** 中文国名；取不到名字的返回 null。 */
-export function countryName(code: string): string | null {
+const regionNames: Partial<Record<ConsoleLang, Intl.DisplayNames>> = {};
+/** 国名（供应商后台选 English 时英文名，M13-14）；取不到名字的返回 null。 */
+export function countryName(code: string, lang: ConsoleLang = documentConsoleLang()): string | null {
   try {
-    regionNames ??= new Intl.DisplayNames("zh-Hans", { type: "region" });
-    const name = regionNames.of(code);
+    regionNames[lang] ??= new Intl.DisplayNames(lang === "en" ? "en" : "zh-Hans", { type: "region" });
+    const name = regionNames[lang].of(code);
     return name !== undefined && name !== code ? name : null;
   } catch {
     return null;
@@ -97,7 +99,8 @@ export function countryName(code: string): string | null {
 /** 「日本（JP）」；取不到国名时只有代码。 */
 export function countryLabel(code: string): string {
   const name = countryName(code);
-  return name === null ? code : `${name}（${code}）`;
+  if (name === null) return code;
+  return documentConsoleLang() === "en" ? `${name} (${code})` : `${name}（${code}）`;
 }
 
 /** 时区今天实际生效的偏移，写成「UTC+9」「UTC-3:30」；认不出的时区返回 null。 */

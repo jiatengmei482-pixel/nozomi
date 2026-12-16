@@ -275,7 +275,7 @@ function DriverLinkEmailRow({ orderId, initial, canResend, onResent }: { orderId
   const [email, setEmail] = useDriverLinkEmail(orderId, initial);
   const [working, setWorking] = useState(false);
   if (email === null) return null;
-  const notice = driverLinkEmailNotice(email);
+  const notice = driverLinkEmailNotice(email, lang);
   const resend = async (): Promise<void> => {
     setWorking(true);
     try {
