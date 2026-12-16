@@ -552,54 +552,54 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PriceOverviewPage.589204af` | 写死 | 品类 | 名称 | [PriceOverviewPage.tsx:44](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L44)、142 行 |
-| `PriceOverviewPage.a47a39ec` | 写死 | 全部 | 名称 | [PriceOverviewPage.tsx:46](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L46)、53 行 |
-| `PriceOverviewPage.30e7ad32` | 写死 | 状态 | 名称 | [PriceOverviewPage.tsx:51](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L51)、144 行 |
-| `PriceOverviewPage.74b971de` | 写死 | 价格规则 · NOZOMI {name} | 浏览器标题 | [PriceOverviewPage.tsx:67](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L67) |
-| `PriceOverviewPage.429204b7` | 写死 | 价格规则 | 名称 | [PriceOverviewPage.tsx:96](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L96)、97 行 |
-| `PriceOverviewPage.b1fae935` | 写死 | 商品配置 | 名称 | [PriceOverviewPage.tsx:96](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L96) |
-| `PriceOverviewPage.029ca69b` | 写死 | 价格是按商品设的。选一个商品，进去设它的价格、调价规则，或看价格日历。 | 正文 | [PriceOverviewPage.tsx:98](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L98) |
-| `PriceOverviewPage.a24dc9d8` | 写死 | 需要的话，请联系你们的管理员开通。 | 说明 | [PriceOverviewPage.tsx:103](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L103) |
-| `PriceOverviewPage.f69cde47` | 写死 | 你没有权限查看这里 | 标题 | [PriceOverviewPage.tsx:103](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L103) |
-| `PriceOverviewPage.bf771400` | 写死 | 商品 | 文字 | [PriceOverviewPage.tsx:128](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L128) |
-| `PriceOverviewPage.0313cd1c` | 写死 | 城市 | 文字 | [PriceOverviewPage.tsx:143](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L143) |
-| `PriceOverviewPage.19eaf244` | 写死 | 价格 | 文字 | [PriceOverviewPage.tsx:147](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L147) |
-| `PriceOverviewPage.5498bbf4` | 写死 | 已上架，但没有可用的价格 | 文字 | [PriceOverviewPage.tsx:153](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L153) |
-| `PriceOverviewPage.6586afa8` | 写死 | 有 {price\_rule\_count} 条，都停用、过期，或不在现在选的区域和车型组里 | 说明 | [PriceOverviewPage.tsx:153](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L153) |
-| `PriceOverviewPage.9e73182b` | 写死 | 客人现在询不到价 | 说明 | [PriceOverviewPage.tsx:153](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L153) |
-| `PriceOverviewPage.c1ebb673` | 写死 | 还没有设价格 | 文字 | [PriceOverviewPage.tsx:155](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L155) |
-| `PriceOverviewPage.c2d8774d` | 写死 | 有 {price\_rule\_count} 条，都停用或过期了 | 说明 | [PriceOverviewPage.tsx:157](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L157) |
-| `PriceOverviewPage.e46b128d` | 写死 | 没有可用的价格 | 文字 | [PriceOverviewPage.tsx:157](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L157) |
-| `PriceOverviewPage.a248aa7b` | 写死 | {total} 个组合里 {missing} 个没有价格 | 文字 | [PriceOverviewPage.tsx:159](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L159) |
-| `PriceOverviewPage.e1b8201e` | 写死 | {active\_price\_rule\_count} 条生效中的价格 | 文字 | [PriceOverviewPage.tsx:160](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L160) |
-| `PriceOverviewPage.3ddadeb9` | 写死 | {name} 的价格：{text}{…} | 读屏说明 | [PriceOverviewPage.tsx:162](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L162) |
-| `PriceOverviewPage.420ebd9f` | 写死 | 库存 | 文字 | [PriceOverviewPage.tsx:174](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L174)、205 行 |
-| `PriceOverviewPage.7c15d2cd` | 写死 | {…} 的库存：限量，从今天起没有库存 | 读屏说明 | [PriceOverviewPage.tsx:178](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L178) |
-| `PriceOverviewPage.a1fd81f5` | 写死 | 从今天起没有库存 | 正文 | [PriceOverviewPage.tsx:180](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L180) |
-| `PriceOverviewPage.1f11e726` | 写死 | 调价规则 | 文字 | [PriceOverviewPage.tsx:186](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L186)、199 行 |
-| `PriceOverviewPage.c2ae1d68` | 写死 | {enabled\_adjust\_rule\_count} 条启用 | 正文 | [PriceOverviewPage.tsx:186](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L186) |
-| `PriceOverviewPage.2af30ea0` | 写死 | 操作 | 文字 | [PriceOverviewPage.tsx:189](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L189) |
-| `PriceOverviewPage.5f468a19` | 写死 | 看价格 | 读屏说明 | [PriceOverviewPage.tsx:194](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L194)、195 行 |
-| `PriceOverviewPage.e7cda9d3` | 写死 | 设价格 | 读屏说明 | [PriceOverviewPage.tsx:194](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L194)、195 行 |
-| `PriceOverviewPage.77da3eb0` | 写死 | {name} 的更多操作 | 名称 | [PriceOverviewPage.tsx:197](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L197) |
-| `PriceOverviewPage.96dc985b` | 写死 | 更多 | 文字 | [PriceOverviewPage.tsx:197](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L197) |
-| `PriceOverviewPage.ae6353b9` | 写死 | 价格日历 | 正文 | [PriceOverviewPage.tsx:202](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L202) |
-| `PriceOverviewPage.a6018f0c` | 写死 | 所有商品都设了价格 | 标题 | [PriceOverviewPage.tsx:220](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L220) |
-| `PriceOverviewPage.8281b50f` | 写死 | 看全部商品 | 按钮 | [PriceOverviewPage.tsx:224](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L224) |
-| `PriceOverviewPage.3df57b5b` | 写死 | 没有符合条件的商品 | 标题 | [PriceOverviewPage.tsx:230](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L230) |
-| `PriceOverviewPage.380b8256` | 写死 | 换个条件试试，或清空筛选。 | 说明 | [PriceOverviewPage.tsx:231](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L231) |
-| `PriceOverviewPage.809f4a79` | 写死 | 清空筛选 | 按钮 | [PriceOverviewPage.tsx:235](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L235) |
-| `PriceOverviewPage.4e1576ed` | 写死 | 先建商品，再设价格 | 标题 | [PriceOverviewPage.tsx:241](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L241) |
-| `PriceOverviewPage.186bda0d` | 写死 | 价格是按商品设的。你们还没有商品，请先建一个。 | 说明 | [PriceOverviewPage.tsx:242](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L242) |
-| `PriceOverviewPage.571e9586` | 写死 | 新建商品 | 按钮 | [PriceOverviewPage.tsx:248](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L248) |
-| `PriceOverviewPage.987a7fab` | 写死 | 按标题或商品编号搜索 | 名称 | [PriceOverviewPage.tsx:257](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L257) |
-| `PriceOverviewPage.d7cb67d5` | 写死 | 只看还没有设价格的 | 正文 | [PriceOverviewPage.tsx:262](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L262) |
-| `PriceOverviewPage.c5841029` | 写死 | 已上架、没有可用的价格 | 标题 | [PriceOverviewPage.tsx:266](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L266)、267 行 |
-| `PriceOverviewPage.07bb1f9b` | 写死 | 去掉条件「已上架、没有可用的价格」 | 读屏说明 | [PriceOverviewPage.tsx:268](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L268) |
-| `PriceOverviewPage.4b3edf6c` | 写死 | 已上架、从今天起没有库存 | 标题 | [PriceOverviewPage.tsx:276](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L276)、277 行 |
-| `PriceOverviewPage.0b40840a` | 写死 | 去掉条件「已上架、从今天起没有库存」 | 读屏说明 | [PriceOverviewPage.tsx:278](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L278) |
-| `PriceOverviewPage.487670d7` | 写死 | 各商品的价格情况 | 名称 | [PriceOverviewPage.tsx:285](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L285) |
-| `PriceOverviewPage.a49eca4a` | 写死 | 只列出最近改过的 1,000 个商品。 | 正文 | [PriceOverviewPage.tsx:296](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L296) |
+| `PriceOverviewPage.589204af` | 写死 | 品类 | 文字 | [PriceOverviewPage.tsx:50](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L50)、150 行 |
+| `PriceOverviewPage.a47a39ec` | 写死 | 全部 | 文字 | [PriceOverviewPage.tsx:52](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L52)、59 行 |
+| `PriceOverviewPage.30e7ad32` | 写死 | 状态 | 文字 | [PriceOverviewPage.tsx:57](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L57)、152 行 |
+| `PriceOverviewPage.74b971de` | 写死 | 价格规则 · NOZOMI {name} | 文字 | [PriceOverviewPage.tsx:75](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L75) |
+| `PriceOverviewPage.429204b7` | 写死 | 价格规则 | 文字 | [PriceOverviewPage.tsx:104](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L104)、105 行 |
+| `PriceOverviewPage.b1fae935` | 写死 | 商品配置 | 文字 | [PriceOverviewPage.tsx:104](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L104) |
+| `PriceOverviewPage.029ca69b` | 写死 | 价格是按商品设的。选一个商品，进去设它的价格、调价规则，或看价格日历。 | 文字 | [PriceOverviewPage.tsx:106](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L106) |
+| `PriceOverviewPage.a24dc9d8` | 写死 | 需要的话，请联系你们的管理员开通。 | 文字 | [PriceOverviewPage.tsx:111](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L111) |
+| `PriceOverviewPage.f69cde47` | 写死 | 你没有权限查看这里 | 文字 | [PriceOverviewPage.tsx:111](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L111) |
+| `PriceOverviewPage.bf771400` | 写死 | 商品 | 文字 | [PriceOverviewPage.tsx:136](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L136) |
+| `PriceOverviewPage.0313cd1c` | 写死 | 城市 | 文字 | [PriceOverviewPage.tsx:151](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L151) |
+| `PriceOverviewPage.19eaf244` | 写死 | 价格 | 文字 | [PriceOverviewPage.tsx:155](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L155) |
+| `PriceOverviewPage.5498bbf4` | 写死 | 已上架，但没有可用的价格 | 文字 | [PriceOverviewPage.tsx:161](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L161) |
+| `PriceOverviewPage.6586afa8` | 写死 | 有 {price\_rule\_count} 条，都停用、过期，或不在现在选的区域和车型组里 | 文字 | [PriceOverviewPage.tsx:161](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L161) |
+| `PriceOverviewPage.9e73182b` | 写死 | 客人现在询不到价 | 文字 | [PriceOverviewPage.tsx:161](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L161) |
+| `PriceOverviewPage.c1ebb673` | 写死 | 还没有设价格 | 文字 | [PriceOverviewPage.tsx:163](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L163) |
+| `PriceOverviewPage.c2d8774d` | 写死 | 有 {price\_rule\_count} 条，都停用或过期了 | 文字 | [PriceOverviewPage.tsx:165](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L165) |
+| `PriceOverviewPage.e46b128d` | 写死 | 没有可用的价格 | 文字 | [PriceOverviewPage.tsx:165](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L165) |
+| `PriceOverviewPage.a248aa7b` | 写死 | {total} 个组合里 {missing} 个没有价格 | 文字 | [PriceOverviewPage.tsx:167](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L167) |
+| `PriceOverviewPage.e1b8201e` | 写死 | {active\_price\_rule\_count} 条生效中的价格 | 文字 | [PriceOverviewPage.tsx:168](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L168) |
+| `PriceOverviewPage.3ddadeb9` | 写死 | {name} 的价格：{text}{…} | 文字 | [PriceOverviewPage.tsx:170](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L170) |
+| `PriceOverviewPage.420ebd9f` | 写死 | 库存 | 文字 | [PriceOverviewPage.tsx:182](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L182)、213 行 |
+| `PriceOverviewPage.7c15d2cd` | 写死 | {…} 的库存：限量，从今天起没有库存 | 文字 | [PriceOverviewPage.tsx:186](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L186) |
+| `PriceOverviewPage.a1fd81f5` | 写死 | 从今天起没有库存 | 文字 | [PriceOverviewPage.tsx:188](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L188) |
+| `PriceOverviewPage.1f11e726` | 写死 | 调价规则 | 文字 | [PriceOverviewPage.tsx:194](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L194)、207 行 |
+| `PriceOverviewPage.c2ae1d68` | 写死 | {enabled\_adjust\_rule\_count} 条启用 | 文字 | [PriceOverviewPage.tsx:194](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L194) |
+| `PriceOverviewPage.2af30ea0` | 写死 | 操作 | 文字 | [PriceOverviewPage.tsx:197](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L197) |
+| `PriceOverviewPage.5f468a19` | 写死 | 看价格 | 文字 | [PriceOverviewPage.tsx:202](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L202)、203 行 |
+| `PriceOverviewPage.e7cda9d3` | 写死 | 设价格 | 文字 | [PriceOverviewPage.tsx:202](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L202)、203 行 |
+| `PriceOverviewPage.77da3eb0` | 写死 | {name} 的更多操作 | 文字 | [PriceOverviewPage.tsx:205](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L205) |
+| `PriceOverviewPage.96dc985b` | 写死 | 更多 | 文字 | [PriceOverviewPage.tsx:205](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L205) |
+| `PriceOverviewPage.ae6353b9` | 写死 | 价格日历 | 文字 | [PriceOverviewPage.tsx:210](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L210) |
+| `PriceOverviewPage.a6018f0c` | 写死 | 所有商品都设了价格 | 文字 | [PriceOverviewPage.tsx:228](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L228) |
+| `PriceOverviewPage.8281b50f` | 写死 | 看全部商品 | 文字 | [PriceOverviewPage.tsx:231](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L231) |
+| `PriceOverviewPage.3df57b5b` | 写死 | 没有符合条件的商品 | 文字 | [PriceOverviewPage.tsx:238](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L238) |
+| `PriceOverviewPage.380b8256` | 写死 | 换个条件试试，或清空筛选。 | 文字 | [PriceOverviewPage.tsx:239](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L239) |
+| `PriceOverviewPage.809f4a79` | 写死 | 清空筛选 | 文字 | [PriceOverviewPage.tsx:242](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L242) |
+| `PriceOverviewPage.4e1576ed` | 写死 | 先建商品，再设价格 | 文字 | [PriceOverviewPage.tsx:249](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L249) |
+| `PriceOverviewPage.186bda0d` | 写死 | 价格是按商品设的。你们还没有商品，请先建一个。 | 文字 | [PriceOverviewPage.tsx:250](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L250) |
+| `PriceOverviewPage.571e9586` | 写死 | 新建商品 | 文字 | [PriceOverviewPage.tsx:255](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L255) |
+| `PriceOverviewPage.987a7fab` | 写死 | 按标题或商品编号搜索 | 文字 | [PriceOverviewPage.tsx:265](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L265) |
+| `PriceOverviewPage.d7cb67d5` | 写死 | 只看还没有设价格的 | 文字 | [PriceOverviewPage.tsx:270](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L270) |
+| `PriceOverviewPage.c5841029` | 写死 | 已上架、没有可用的价格 | 文字 | [PriceOverviewPage.tsx:274](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L274)、275 行 |
+| `PriceOverviewPage.07bb1f9b` | 写死 | 去掉条件「已上架、没有可用的价格」 | 文字 | [PriceOverviewPage.tsx:276](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L276) |
+| `PriceOverviewPage.4b3edf6c` | 写死 | 已上架、从今天起没有库存 | 文字 | [PriceOverviewPage.tsx:284](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L284)、285 行 |
+| `PriceOverviewPage.0b40840a` | 写死 | 去掉条件「已上架、从今天起没有库存」 | 文字 | [PriceOverviewPage.tsx:286](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L286) |
+| `PriceOverviewPage.487670d7` | 写死 | 各商品的价格情况 | 文字 | [PriceOverviewPage.tsx:293](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L293) |
+| `PriceOverviewPage.a49eca4a` | 写死 | 只列出最近改过的 1,000 个商品。 | 文字 | [PriceOverviewPage.tsx:304](../../apps/web/src/pages/prices/PriceOverviewPage.tsx#L304) |
 
 ## 订单（列表、详情）
 
@@ -807,7 +807,7 @@
 | `TenantRescuePages.961b73d4` | 写死 | 请写明为什么接不了（平台会据此安排救援） | 文字 | [TenantRescuePages.tsx:67](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L67) |
 | `TenantRescuePages.d4b33ef1` | 写死 | 已声明无法履约：平台正在安排救援，违约金 {…}% | 文字 | [TenantRescuePages.tsx:74](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L74) |
 | `TenantRescuePages.2e19956f` | 写死 | 声明 | 文字 | [TenantRescuePages.tsx:76](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L76) |
-| `TenantRescuePages.0e11c4a7` | 写死 | 确认声明 | 按钮 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
+| `TenantRescuePages.0e11c4a7` | 写死 | 确认声明 | 文字 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
 | `TenantRescuePages.a55047f0` | 写死 | 声明无法履约 | 文字 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
 | `TenantRescuePages.b2d0696e` | 写死 | 再想想 | 文字 | [TenantRescuePages.tsx:82](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L82) |
 | `TenantRescuePages.2bf013f4` | 写死 | 声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。 | 文字 | [TenantRescuePages.tsx:83](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L83) |
@@ -836,7 +836,7 @@
 | `TenantRescuePages.4ea1dfb5` | 写死 | 看全部违约金与扣款 | 文字 | [TenantRescuePages.tsx:141](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L141) |
 | `TenantRescuePages.588b767e` | 写死 | 行程 | 文字 | [TenantRescuePages.tsx:178](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L178) |
 | `TenantRescuePages.d82fcb29` | 写死 | 人数行李 | 文字 | [TenantRescuePages.tsx:179](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L179) |
-| `TenantRescuePages.dc7cb3a7` | 写死 | {passengers} 人 {luggage} 件行李 | 正文 | [TenantRescuePages.tsx:179](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L179) |
+| `TenantRescuePages.dc7cb3a7` | 写死 | {passengers} 人 {luggage} 件行李 | 文字 | [TenantRescuePages.tsx:179](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L179) |
 | `TenantRescuePages.aa053df0` | 写死 | 结算价 | 文字 | [TenantRescuePages.tsx:180](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L180) |
 | `TenantRescuePages.7704bf27` | 写死 | 接单期限 | 文字 | [TenantRescuePages.tsx:181](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L181) |
 | `TenantRescuePages.64bc09fa` | 写死 | 拒绝原因 | 文字 | [TenantRescuePages.tsx:182](../../apps/web/src/pages/rescues/TenantRescuePages.tsx#L182) |
@@ -1297,7 +1297,7 @@
 | `TenantTicketPages.ecc17607` | 写死 | 提交中… | 文字 | [TenantTicketPages.tsx:202](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L202)、502 行 |
 | `TenantTicketPages.ada468bc` | 写死 | 提交申诉 | 文字 | [TenantTicketPages.tsx:203](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L203) |
 | `TenantTicketPages.a925841c` | 写死 | 每张判定只能申诉一次（判定后 7 天内，到 {…}）。由另一位平台员工复核；申诉成立的，这张工单记下的应扣款项全部免除、评分里的记录撤销。 | 文字 | [TenantTicketPages.tsx:212](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L212) |
-| `TenantTicketPages.139ea8fb` | 写死 | 如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」 | 说明 | [TenantTicketPages.tsx:213](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L213) |
+| `TenantTicketPages.139ea8fb` | 写死 | 如「司机 10:02 已到达，见到达屏照片和定位；客人 10:40 才出现」 | 文字 | [TenantTicketPages.tsx:213](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L213) |
 | `TenantTicketPages.fe9a3caa` | 写死 | 为什么不同意 | 文字 | [TenantTicketPages.tsx:213](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L213) |
 | `TenantTicketPages.e57e5375` | 写死 | 工单 {ticket\_no} | 文字 | [TenantTicketPages.tsx:236](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L236) |
 | `TenantTicketPages.14784a57` | 写死 | 找不到这张工单 | 文字 | [TenantTicketPages.tsx:244](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L244) |
@@ -1318,7 +1318,7 @@
 | `TenantTicketPages.923e07e6` | 写死 | 原来的工单 | 文字 | [TenantTicketPages.tsx:303](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L303) |
 | `TenantTicketPages.51c773a9` | 写死 | 和平台的对话 | 文字 | [TenantTicketPages.tsx:311](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L311) |
 | `TenantTicketPages.8d55dcf2` | 写死 | 还没有对话。 | 文字 | [TenantTicketPages.tsx:314](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L314) |
-| `TenantTicketPages.1b75ce31` | 写死 | 说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。 | 说明 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
+| `TenantTicketPages.1b75ce31` | 写死 | 说明当时的情况；司机的到达屏、举牌、联系记录照片在订单详情的「证据」里，平台看得到。 | 文字 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
 | `TenantTicketPages.827400f1` | 写死 | 回复平台 | 文字 | [TenantTicketPages.tsx:330](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L330) |
 | `TenantTicketPages.9cef28b1` | 写死 | 发送中… | 文字 | [TenantTicketPages.tsx:332](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L332) |
 | `TenantTicketPages.c845b8be` | 写死 | 你可以查看，但没有回复工单的权限。 | 文字 | [TenantTicketPages.tsx:338](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L338) |
@@ -1339,8 +1339,8 @@
 | `TenantTicketPages.6fd1963f` | 写死 | 发起工单 · NOZOMI {name} | 文字 | [TenantTicketPages.tsx:434](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L434) |
 | `TenantTicketPages.500a6603` | 写死 | 发起工单 | 文字 | [TenantTicketPages.tsx:447](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L447)、448、470、503 行 |
 | `TenantTicketPages.4e1ef02f` | 写死 | 请从订单详情发起 | 文字 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
-| `TenantTicketPages.7665fdc4` | 写死 | 去订单 | 按钮 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
-| `TenantTicketPages.c34e1569` | 写死 | 工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。 | 说明 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
+| `TenantTicketPages.7665fdc4` | 写死 | 去订单 | 文字 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
+| `TenantTicketPages.c34e1569` | 写死 | 工单要绑定一张订单：在订单详情里点「就这一单发起工单」。要对平台的判定申诉，在那张工单里点「申诉」。 | 文字 | [TenantTicketPages.tsx:454](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L454) |
 | `TenantTicketPages.2772f587` | 写死 | 请选择类型 | 文字 | [TenantTicketPages.tsx:458](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L458) |
 | `TenantTicketPages.8a1cab95` | 写死 | 请写标题 | 文字 | [TenantTicketPages.tsx:459](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L459) |
 | `TenantTicketPages.dbda70b4` | 写死 | 请写清楚是什么事 | 文字 | [TenantTicketPages.tsx:460](../../apps/web/src/pages/tickets/TenantTicketPages.tsx#L460) |
@@ -1515,30 +1515,30 @@
 | `AreaMap.51a7eda8` | 写死 | 在禁行区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
 | `AreaMap.6517ae96` | 写死 | 在营运区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
 | `AreaMap.8c3f8ec0` | 写死 | 不在营运区内 | 文字 | [AreaMap.tsx:58](../../apps/web/src/pages/areas/AreaMap.tsx#L58) |
-| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:271](../../apps/web/src/pages/areas/AreaMap.tsx#L271)、408 行 |
-| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 文字 | [AreaMap.tsx:302](../../apps/web/src/pages/areas/AreaMap.tsx#L302) |
-| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 文字 | [AreaMap.tsx:305](../../apps/web/src/pages/areas/AreaMap.tsx#L305) |
-| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 文字 | [AreaMap.tsx:306](../../apps/web/src/pages/areas/AreaMap.tsx#L306) |
-| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 文字 | [AreaMap.tsx:308](../../apps/web/src/pages/areas/AreaMap.tsx#L308) |
-| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 文字 | [AreaMap.tsx:313](../../apps/web/src/pages/areas/AreaMap.tsx#L313) |
-| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 文字 | [AreaMap.tsx:372](../../apps/web/src/pages/areas/AreaMap.tsx#L372) |
-| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:387](../../apps/web/src/pages/areas/AreaMap.tsx#L387) |
-| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:392](../../apps/web/src/pages/areas/AreaMap.tsx#L392) |
-| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:393](../../apps/web/src/pages/areas/AreaMap.tsx#L393) |
-| `AreaMap.616ca5b2` | 写死 | 放大 | 文字 | [AreaMap.tsx:423](../../apps/web/src/pages/areas/AreaMap.tsx#L423) |
-| `AreaMap.93c94c37` | 写死 | 缩小 | 文字 | [AreaMap.tsx:426](../../apps/web/src/pages/areas/AreaMap.tsx#L426) |
-| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 文字 | [AreaMap.tsx:429](../../apps/web/src/pages/areas/AreaMap.tsx#L429) |
-| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 文字 | [AreaMap.tsx:432](../../apps/web/src/pages/areas/AreaMap.tsx#L432) |
-| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 文字 | [AreaMap.tsx:441](../../apps/web/src/pages/areas/AreaMap.tsx#L441) |
-| `AreaMap.1dba7da7` | 写死 | 图例 | 文字 | [AreaMap.tsx:444](../../apps/web/src/pages/areas/AreaMap.tsx#L444) |
-| `AreaMap.40541944` | 写死 | 营运区 | 文字 | [AreaMap.tsx:447](../../apps/web/src/pages/areas/AreaMap.tsx#L447) |
-| `AreaMap.1257ec7d` | 写死 | 禁行区 | 文字 | [AreaMap.tsx:451](../../apps/web/src/pages/areas/AreaMap.tsx#L451) |
-| `AreaMap.cefe256f` | 写死 |  不报价，优先于营运区 | 文字 | [AreaMap.tsx:451](../../apps/web/src/pages/areas/AreaMap.tsx#L451) |
-| `AreaMap.40c4e1e3` | 写死 |  按禁行区算 | 文字 | [AreaMap.tsx:455](../../apps/web/src/pages/areas/AreaMap.tsx#L455) |
-| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 文字 | [AreaMap.tsx:455](../../apps/web/src/pages/areas/AreaMap.tsx#L455) |
-| `AreaMap.06608fdd` | 写死 |  这部分不会报价 | 文字 | [AreaMap.tsx:463](../../apps/web/src/pages/areas/AreaMap.tsx#L463) |
-| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 文字 | [AreaMap.tsx:463](../../apps/web/src/pages/areas/AreaMap.tsx#L463) |
-| `AreaMap.52b9c974` | 写死 | 自测的位置 | 文字 | [AreaMap.tsx:469](../../apps/web/src/pages/areas/AreaMap.tsx#L469) |
+| `AreaMap.55a6573b` | 写死 | 半径 {…} 公里 | 文字 | [AreaMap.tsx:274](../../apps/web/src/pages/areas/AreaMap.tsx#L274)、411 行 |
+| `AreaMap.14e129c3` | 写死 | 点地图加点；双击、按 Enter 或点第一个点完成；Backspace 去掉上一个点；Esc 取消。 | 文字 | [AreaMap.tsx:305](../../apps/web/src/pages/areas/AreaMap.tsx#L305) |
+| `AreaMap.8251cb1e` | 写死 | 点一下定圆心；Esc 取消。 | 文字 | [AreaMap.tsx:308](../../apps/web/src/pages/areas/AreaMap.tsx#L308) |
+| `AreaMap.dda4cac3` | 写死 | 再点一下定半径；Esc 取消。 | 文字 | [AreaMap.tsx:309](../../apps/web/src/pages/areas/AreaMap.tsx#L309) |
+| `AreaMap.3484ba73` | 写死 | 点一个位置来自测；Esc 取消。 | 文字 | [AreaMap.tsx:311](../../apps/web/src/pages/areas/AreaMap.tsx#L311) |
+| `AreaMap.542fad7e` | 写死 | 地图：拖动平移，滚轮或加减号缩放 | 文字 | [AreaMap.tsx:316](../../apps/web/src/pages/areas/AreaMap.tsx#L316) |
+| `AreaMap.a1166660` | 写死 | 在第 {…} 个点后面加一个点 | 文字 | [AreaMap.tsx:375](../../apps/web/src/pages/areas/AreaMap.tsx#L375) |
+| `AreaMap.b38785f5` | 写死 | 第 {…} 个点 | 文字 | [AreaMap.tsx:390](../../apps/web/src/pages/areas/AreaMap.tsx#L390) |
+| `AreaMap.4de42381` | 写死 | 圆心 | 文字 | [AreaMap.tsx:395](../../apps/web/src/pages/areas/AreaMap.tsx#L395) |
+| `AreaMap.75d924cb` | 写死 | 半径 | 文字 | [AreaMap.tsx:396](../../apps/web/src/pages/areas/AreaMap.tsx#L396) |
+| `AreaMap.616ca5b2` | 写死 | 放大 | 文字 | [AreaMap.tsx:426](../../apps/web/src/pages/areas/AreaMap.tsx#L426) |
+| `AreaMap.93c94c37` | 写死 | 缩小 | 文字 | [AreaMap.tsx:429](../../apps/web/src/pages/areas/AreaMap.tsx#L429) |
+| `AreaMap.6fb175f8` | 写死 | 看全部图形 | 文字 | [AreaMap.tsx:432](../../apps/web/src/pages/areas/AreaMap.tsx#L432) |
+| `AreaMap.6e7fc724` | 写死 | 回到城市中心 | 文字 | [AreaMap.tsx:435](../../apps/web/src/pages/areas/AreaMap.tsx#L435) |
+| `AreaMap.41c78e18` | 写死 | 底图没有加载出来。图形照常显示，也可以用左边的坐标表完成全部操作。 | 文字 | [AreaMap.tsx:444](../../apps/web/src/pages/areas/AreaMap.tsx#L444) |
+| `AreaMap.1dba7da7` | 写死 | 图例 | 文字 | [AreaMap.tsx:447](../../apps/web/src/pages/areas/AreaMap.tsx#L447) |
+| `AreaMap.40541944` | 写死 | 营运区 | 文字 | [AreaMap.tsx:450](../../apps/web/src/pages/areas/AreaMap.tsx#L450) |
+| `AreaMap.1257ec7d` | 写死 | 禁行区 | 文字 | [AreaMap.tsx:454](../../apps/web/src/pages/areas/AreaMap.tsx#L454) |
+| `AreaMap.cefe256f` | 写死 |  不报价，优先于营运区 | 文字 | [AreaMap.tsx:454](../../apps/web/src/pages/areas/AreaMap.tsx#L454) |
+| `AreaMap.40c4e1e3` | 写死 |  按禁行区算 | 文字 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
+| `AreaMap.6237f42c` | 写死 | 重叠的地方 | 文字 | [AreaMap.tsx:458](../../apps/web/src/pages/areas/AreaMap.tsx#L458) |
+| `AreaMap.06608fdd` | 写死 |  这部分不会报价 | 文字 | [AreaMap.tsx:466](../../apps/web/src/pages/areas/AreaMap.tsx#L466) |
+| `AreaMap.92e70ade` | 写死 | 超出运营区域 | 文字 | [AreaMap.tsx:466](../../apps/web/src/pages/areas/AreaMap.tsx#L466) |
+| `AreaMap.52b9c974` | 写死 | 自测的位置 | 文字 | [AreaMap.tsx:472](../../apps/web/src/pages/areas/AreaMap.tsx#L472) |
 
 ## 多个页面共用：「在地图上查看」（AreaMapDialog.tsx）
 

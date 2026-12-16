@@ -275,8 +275,13 @@ export function checkReasons(item: PublishCheckItemBody, context: CheckContext):
       const when = typeof detail["date"] === "string" ? `（最早是 ${detail["date"]}${typeof detail["time"] === "string" ? ` ${detail["time"]}` : ""}${typeof detail["day_count"] === "number" && detail["day_count"] > 1 ? `，今后一年里有 ${detail["day_count"]} 天` : ""}）` : "";
       const prices = typeof detail["price_count"] === "number" ? `有 ${detail["price_count"]} 条价格` : "有的价格";
       // 后端给的是完整的中文句子：直接用；没有中文时才用页面按 detail 拼的
-      const text = /[一-鿿]/.test(issue.message) ? issue.message : issue.reason === "ADJUST_STACK_NOT_POSITIVE" ? `${names}同时生效时${when}，${prices}调完不大于 0，报不出来` : `${names}同时生效时${when}，${prices}调完超过了结算价的上限，报不出来`;
-      out.push({ text, anchor: ids.length > 0 ? null : "adjust", ...(ids.length > 0 ? { links: ids.map((id, index) => ({ label: nameList[index] ?? `第 ${index + 1} 条`, anchor: `adjust/${id}` })) } : {}) });
+      const namesEn = nameList.length > 0 ? `“${nameList.join("”, “")}”` : "Some adjustment rules";
+      const whenEn = typeof detail["date"] === "string" ? ` (earliest ${detail["date"]}${typeof detail["time"] === "string" ? ` ${detail["time"]}` : ""}${typeof detail["day_count"] === "number" && detail["day_count"] > 1 ? `, ${detail["day_count"]} days in the next year` : ""})` : "";
+      const pricesEn = typeof detail["price_count"] === "number" ? `${detail["price_count"]} prices` : "some prices";
+      const text = en
+        ? `When ${namesEn} apply together${whenEn}, ${pricesEn} ${issue.reason === "ADJUST_STACK_NOT_POSITIVE" ? "end up at 0 or less" : "exceed the settlement price limit"} and can’t be quoted`
+        : /[一-鿿]/.test(issue.message) ? issue.message : issue.reason === "ADJUST_STACK_NOT_POSITIVE" ? `${names}同时生效时${when}，${prices}调完不大于 0，报不出来` : `${names}同时生效时${when}，${prices}调完超过了结算价的上限，报不出来`;
+      out.push({ text, anchor: ids.length > 0 ? null : "adjust", ...(ids.length > 0 ? { links: ids.map((id, index) => ({ label: nameList[index] ?? (en ? `Rule ${index + 1}` : `第 ${index + 1} 条`), anchor: `adjust/${id}` })) } : {}) });
     }
   } else if (item.key === "inventory") {
     if (take(reason("NO_INVENTORY_AHEAD"))) out.push(one(t("库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。", "Inventory is limited, but no day from today has stock, so it can’t sell even if listed."), ""));

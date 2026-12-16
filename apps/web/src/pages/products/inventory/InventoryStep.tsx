@@ -64,6 +64,9 @@ type Failure = { kind: "conflict" } | { kind: "blocked"; days: BlockedDay[] } | 
 
 const CLEAR_EN = { stop: "Stop sales", clear: "Clear", and: " and ", same: " have the same effect now: no orders on these days. The difference: ", stopMeans: " is your decision “not selling these days”, shown as “Stopped” with no more reminders; ", clearMeans: " means “not decided”, shown as “Not set” and highlighted in the warning color while limited. If unsure, use Stop sales." };
 
+const SELECTED_EN = "Selected ";
+const daysEn = (days: number): string => `, ${days} ${days === 1 ? "day" : "days"}`;
+
 export function InventoryStep({ frame, product }: { frame: ProductFrame; product: Product }) {
   const lang = useConsoleLang();
   const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
@@ -314,7 +317,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
           </h3>
           <div className="stock-calendar__tools">
             {!readOnly && <Button onClick={() => openBatch(today, "")}>{tx("批量设置", "Bulk set")}</Button>}
-            <Dropdown buttonClassName="button button--secondary button--md" buttonContent={download.busy ? tx("正在准备文件…", "Preparing file…") : <>导入 / 导出<Icon name="chevron-down" /></>} align="end">
+            <Dropdown buttonClassName="button button--secondary button--md" buttonContent={download.busy ? tx("正在准备文件…", "Preparing file…") : <>{tx("导入 / 导出", "Import / export")}<Icon name="chevron-down" /></>} align="end">
               <button type="button" role="menuitem" className="menu-item" disabled={download.busy} onClick={() => setExporting(true)}>
                 <span className="menu-item__text">{tx("导出库存…", "Export inventory…")}</span>
               </button>
@@ -350,7 +353,17 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
           {range !== null && range.from !== range.to && (
             <>
               <span className="calendar-bar__text">
-                已选 <strong>{tx(`${range.from} 至 ${range.to}`, `${range.from} to ${range.to}`)}</strong>，共 {daysInRange(range.from, range.to)} 天
+                {lang === "en" ? (
+                  <>
+                    {SELECTED_EN}
+                    <strong>{`${range.from} – ${range.to}`}</strong>
+                    {daysEn(daysInRange(range.from, range.to))}
+                  </>
+                ) : (
+                  <>
+                    已选 <strong>{`${range.from} 至 ${range.to}`}</strong>，共 {daysInRange(range.from, range.to)} 天
+                  </>
+                )}
               </span>
               {!readOnly && (
                 <Button variant="primary" size="sm" onClick={() => openBatch(range.from, range.to)}>
@@ -387,7 +400,7 @@ export function InventoryStep({ frame, product }: { frame: ProductFrame; product
         <p className="calendar-note">{tx(`日期是${cityName}当地的用车日期。没设 = 限量时这一天卖不出去；停售 = 你把这一天设成了 0。`, `Dates are local service dates in ${cityName}. Not set = can't sell that day when limited; Stopped = you set that day to 0.`)}</p>
       </section>
       {bar}
-      <Dialog open={sheet} title={tx(`${shownDate} 的库存`, `Inventory for ${shownDate}`)} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>关闭</Button>}>
+      <Dialog open={sheet} title={tx(`${shownDate} 的库存`, `Inventory for ${shownDate}`)} onClose={() => setSheet(false)} footer={<Button onClick={() => setSheet(false)}>{tx("关闭", "Close")}</Button>}>
         <div className="calendar-detail stock-day">{sheet && panel("stock-sheet-title")}</div>
       </Dialog>
       <ModeDialog

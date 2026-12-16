@@ -5,7 +5,7 @@
  */
 import { useConsoleLang } from "../../lib/console-lang-context.tsx";
 import { zhEn } from "../../lib/console-lang.ts";
-import { AREA_BIZ_TYPE_NAMES, type AreaBizType, type LocalizedText, type MasterDataStatus, PRODUCT_CATEGORY_NAMES, PRODUCT_LIMITS, type ServiceCategory, VEHICLE_GRADES, areaUsableByCategory, emptyServiceRules, isPhoneNumber, publishCheck } from "@nozomi/domain";
+import { type AreaBizType, type LocalizedText, type MasterDataStatus, PRODUCT_CATEGORY_NAMES, PRODUCT_LIMITS, type ServiceCategory, VEHICLE_GRADES, areaUsableByCategory, emptyServiceRules, isPhoneNumber, publishCheck } from "@nozomi/domain";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { type AreaSummary, listTenantCities } from "../../api/areas.ts";
@@ -33,7 +33,7 @@ import { CharterAirportsCard } from "./CharterAirportsCard.tsx";
 import { type StepController, StepShell } from "./StepShell.tsx";
 import { type ProductFrame, type StepProblem, stepMissing } from "./frame.ts";
 import { AreaMapButton } from "../areas/AreaMapDialog.tsx";
-import { hiddenOperatingText, pricingCapable, roleOf } from "../../lib/area-roles.ts";
+import { bizTypeName, hiddenOperatingText, pricingCapable, roleOf } from "../../lib/area-roles.ts";
 
 const CATEGORY_OPTIONS_EN: readonly { value: ServiceCategory; label: string; hint: string }[] = [
   { value: "airport_transfer", label: "Airport transfer", hint: "Airport or station ↔ city, as pickups and drop-offs. One product per airport or station." },
@@ -411,7 +411,7 @@ export function BasicStep({ frame }: { frame: ProductFrame }) {
                     </div>
                     <div className="details__item">
                       <dt>{tx("品类", "Category")}</dt>
-                      <dd>{PRODUCT_CATEGORY_NAMES[product.category]}</dd>
+                      <dd>{categoryNameOf(product.category, lang)}</dd>
                     </div>
                     <div className="details__item">
                       <dt>{tx("城市", "City")}</dt>
@@ -661,7 +661,7 @@ export function BasicStep({ frame }: { frame: ProductFrame }) {
                               value: area.id,
                               label: displayName(area.name).text,
                               keywords: Object.values(area.name).join(" "),
-                              detail: <span className="tag">{AREA_BIZ_TYPE_NAMES[area.biz_type]}</span>,
+                              detail: <span className="tag">{bizTypeName(area.biz_type, lang)}</span>,
                               note: tx(`营运区 ${area.operate_polygon_count} 块 · 禁行区 ${area.forbid_polygon_count} 块`, `${area.operate_polygon_count} service zone(s) · ${area.forbid_polygon_count} excluded zone(s)`),
                             }))}
                             selected={areas.map((area) => area.id)}
@@ -709,7 +709,7 @@ export function BasicStep({ frame }: { frame: ProductFrame }) {
                                   ) : (
                                     <span className="picked__name">{name}</span>
                                   )}
-                                  <span className="tag">{AREA_BIZ_TYPE_NAMES[area.biz]}</span>
+                                  <span className="tag">{bizTypeName(area.biz, lang)}</span>
                                   {area.status === "disabled" && <StatusBadge tone="neutral" label={tx("已停用", "Disabled")} />}
                                 </span>
                                 {!readOnly && (

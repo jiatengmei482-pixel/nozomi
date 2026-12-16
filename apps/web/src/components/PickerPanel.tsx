@@ -2,6 +2,7 @@
  * 多选面板（docs/design/02-components.md 第 26 节的「添加」）：一个按钮，点开是搜索框 + 一列复选框。
  * 已选的是勾着的，取消勾选 = 移除。面板在按钮下方原地展开（不是浮层），Esc 或「完成」收起，焦点回到按钮。
  */
+import { documentConsoleLang } from "../lib/console-lang.ts";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { Button } from "./Button.tsx";
 import { Icon } from "./Icon.tsx";
@@ -68,7 +69,7 @@ export function PickerPanel({ buttonLabel, searchLabel, options, selected, onTog
         >
           <input className="input" type="search" aria-label={searchLabel} placeholder={searchLabel} autoComplete="off" autoFocus value={query} onChange={(event) => setQuery(event.target.value)} />
           {shown.length === 0 ? (
-            <p className="field__hint">{options.length === 0 ? emptyText : "没有匹配的选项"}</p>
+            <p className="field__hint">{options.length === 0 ? emptyText : documentConsoleLang() === "en" ? "No matching options" : "没有匹配的选项"}</p>
           ) : (
             <ul className="picker__list">
               {shown.map((option) => {
@@ -93,7 +94,7 @@ export function PickerPanel({ buttonLabel, searchLabel, options, selected, onTog
           <div className="picker__footer">
             {footer}
             <Button size="sm" variant="primary" onClick={close}>
-              完成
+              {documentConsoleLang() === "en" ? "Done" : "完成"}
             </Button>
           </div>
         </div>

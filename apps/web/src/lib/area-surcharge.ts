@@ -8,7 +8,7 @@
 import { documentConsoleLang } from "./console-lang.ts";
 import { CURRENCIES, PRICE_LIMITS, type PriceRule, isCurrencyCode, addDays, findPriceRuleOverlaps, priceRuleIsActive, priceRuleIssues } from "@nozomi/domain";
 import { type PriceRuleBatch, type PriceRuleBody, type PriceRuleInput, ruleAreaId } from "../api/prices.ts";
-import { GROUPING_PROBLEM, otherCurrencyProblem, tidyAmountText } from "./amount-input.ts";
+import { groupingProblem, otherCurrencyProblem, tidyAmountText } from "./amount-input.ts";
 import { CURRENCY_NAMES, moneyText, readAmount, tidyAmountDisplay } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
 
@@ -116,7 +116,7 @@ export function readNamedAmount(text: string, name: string, currency: string): {
   if (!read.ok) {
     if (read.reason === "empty") return { problem: tx(`请填${name}，不加钱请填 0`, `Enter ${name}; enter 0 for no surcharge`) };
     if (read.reason === "negative") return { problem: tx(`${name}不能是负数`, `${name} can't be negative`) };
-    if (read.reason === "grouping") return { problem: GROUPING_PROBLEM };
+    if (read.reason === "grouping") return { problem: groupingProblem() };
     if (read.reason === "other-currency") return { problem: otherCurrencyProblem(currency) };
     return { problem: tx(`${name}请填数字`, `${name}: enter a number`) };
   }

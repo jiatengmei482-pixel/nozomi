@@ -4,6 +4,7 @@
  * 不认，并且说清楚：逗号后面不是正好三位的（「12,50」可能是把逗号当小数点）、别的币种的代码和符号。
  * 这里只整理写法，不做任何换算；换成最小货币单位由 @nozomi/domain 的 parseMajor 做。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import { CURRENCIES, plainDecimal } from "@nozomi/domain";
 
 export type AmountText =
@@ -52,7 +53,14 @@ export function plainDigits(text: string): string | null {
   return text.replace(/,/g, "");
 }
 
-export const GROUPING_PROBLEM = "逗号的位置不对：千分位的逗号前面不能以 0 开头、后面要正好三位（如 12,500）；小数点请用「.」";
+const GROUPING_PROBLEM_ZH = "逗号的位置不对：千分位的逗号前面不能以 0 开头、后面要正好三位（如 12,500）；小数点请用「.」";
+const GROUPING_PROBLEM_EN = "The comma is in the wrong place: thousands separators can’t follow a leading 0 and need exactly three digits after them (e.g. 12,500); use “.” for decimals";
+/** 千分位写错时的那句（供应商后台选 English 时英文，M13-14）。 */
+export function groupingProblem(): string {
+  return documentConsoleLang() === "en" ? GROUPING_PROBLEM_EN : GROUPING_PROBLEM_ZH;
+}
+export const GROUPING_PROBLEM = GROUPING_PROBLEM_ZH;
 export function otherCurrencyProblem(currency: string | null): string {
+  if (documentConsoleLang() === "en") return `This cell is in ${currency ?? "the product’s currency"}. Don’t add another currency’s symbol; enter the number only`;
   return `这一格的币种是 ${currency ?? "商品的币种"}，请不要带别的币种的符号，只填数字`;
 }

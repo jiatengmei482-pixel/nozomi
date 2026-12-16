@@ -79,7 +79,7 @@ export function DeclareUnableDialog({ order, onClose, onDone }: { order: TenantO
     }
   };
   return (
-    <Dialog open title={tx("声明无法履约", "Declare unable to fulfil")} size="form" busy={busy} onClose={onClose} footer={<><Button variant="text" onClick={onClose}>{tx("再想想", "Not now")}</Button><Button variant="danger" loading={busy} onClick={() => void submit()}>确认声明</Button></>}>
+    <Dialog open title={tx("声明无法履约", "Declare unable to fulfil")} size="form" busy={busy} onClose={onClose} footer={<><Button variant="text" onClick={onClose}>{tx("再想想", "Not now")}</Button><Button variant="danger" loading={busy} onClick={() => void submit()}>{tx("确认声明", "Confirm declaration")}</Button></>}>
       <p>{tx("声明后这一单交给平台找别的供应商救援，你们不能再派车、回传，原来的司机链接立即作废。", "Once you declare, the platform looks for another supplier to rescue this order. You can no longer dispatch or report on it, and the current driver link stops working immediately.")}</p>
       {preview !== null && (
         <dl className="details">
@@ -176,7 +176,7 @@ function OfferCard({ offer, now, canDecide, onChanged }: { offer: TenantRescueOf
       </div>
       <dl className="details">
         <Detail label={tx("行程", "Trip")}>{routeText(offer.trip, undefined, lang)}</Detail>
-        <Detail label={tx("人数行李", "Passengers and luggage")}>{`${offer.trip.passengers} 人 ${offer.trip.luggage} 件行李`}</Detail>
+        <Detail label={tx("人数行李", "Passengers and luggage")}>{tx(`${offer.trip.passengers} 人 ${offer.trip.luggage} 件行李`, `${offer.trip.passengers} passenger(s), ${offer.trip.luggage} bag(s)`)}</Detail>
         <Detail label={tx("结算价", "Settlement")}>{moneyText(offer.settlement.total)}</Detail>
         <Detail label={tx("接单期限", "Accept by")}>{offer.status === "pending" ? (lang === "en" ? `${formatInZone(offer.expires_at, zone)} (${offerRemainingText(offer.expires_at, now, lang)})` : `${formatInZone(offer.expires_at, zone)}（${offerRemainingText(offer.expires_at, now)}）`) : formatInZone(offer.expires_at, zone)}</Detail>
         {offer.decline_reason && <Detail label={tx("拒绝原因", "Reason for declining")}>{offer.decline_reason}</Detail>}
@@ -198,7 +198,7 @@ function OfferCard({ offer, now, canDecide, onChanged }: { offer: TenantRescueOf
       )}
       {problem !== null && <Alert kind="danger">{problem}</Alert>}
       {declining && (
-        <Dialog open title={tx("拒绝救援单", "Decline rescue offer")} size="form" busy={busy} onClose={() => setDeclining(false)} footer={<><Button variant="text" onClick={() => setDeclining(false)}>{tx("不拒绝", "Keep it")}</Button><Button variant="danger" loading={busy} onClick={() => void run(() => declineRescueOffer(token, offer.id, reason.trim() === "" ? null : reason.trim()), "已拒绝", tx("拒绝", "Decline"))}>{tx("拒绝", "Decline")}</Button></>}>
+        <Dialog open title={tx("拒绝救援单", "Decline rescue offer")} size="form" busy={busy} onClose={() => setDeclining(false)} footer={<><Button variant="text" onClick={() => setDeclining(false)}>{tx("不拒绝", "Keep it")}</Button><Button variant="danger" loading={busy} onClick={() => void run(() => declineRescueOffer(token, offer.id, reason.trim() === "" ? null : reason.trim()), tx("已拒绝", "Declined"), tx("拒绝", "Decline"))}>{tx("拒绝", "Decline")}</Button></>}>
           <p>{tx("拒绝不计入你们的履约失败，平台会顺延给下一家。", "Declining does not count as a fulfilment failure; the platform will pass it to the next supplier.")}</p>
           <TextField label={tx("原因（选填）", "Reason (optional)")} value={reason} maxLength={500} onChange={(event) => setReason(event.target.value)} />
         </Dialog>

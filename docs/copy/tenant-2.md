@@ -228,7 +228,7 @@
 | `ServiceRulesStep.7cdd44da` | 写死 | 经停点默认占用 | 文字 | [ServiceRulesStep.tsx:98](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L98) |
 | `ServiceRulesStep.1e8f7ddb` | 写死 | 建议 {stopOccupancyMinutes} | 文字 | [ServiceRulesStep.tsx:101](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L101) |
 | `ServiceRulesStep.6a8fad47` | 写死 | 经停点默认占用（分钟） | 文字 | [ServiceRulesStep.tsx:101](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L101) |
-| `ServiceRulesStep.b9bbdde3` | 写死 | 分钟 | 文字 | [ServiceRulesStep.tsx:102](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L102)、114、139、658 行 |
+| `ServiceRulesStep.b9bbdde3` | 写死 | 分钟 | 文字 | [ServiceRulesStep.tsx:102](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L102)、114、139、660 行 |
 | `ServiceRulesStep.9cee619c` | 写死 | 每个经停点额外算的时间（停车、步行、上下车），和客人填的停留分开算。0 到 {maxStopOccupancyMinutes} 分钟，空着 = 0（不加）。 | 文字 | [ServiceRulesStep.tsx:105](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L105) |
 | `ServiceRulesStep.c0acf465` | 写死 | 建议 {stopOccupancyMinutes} 分钟 | 文字 | [ServiceRulesStep.tsx:106](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L106) |
 | `ServiceRulesStep.8522adb1` | 写死 | 整单缓冲 | 文字 | [ServiceRulesStep.tsx:110](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L110) |
@@ -238,8 +238,8 @@
 | `ServiceRulesStep.ecd4b3b0` | 写死 | 建议 {bufferMinutes} 分钟，填 0 关闭 | 文字 | [ServiceRulesStep.tsx:118](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L118) |
 | `ServiceRulesStep.a0deeb95` | 写死 | 最低套餐（选填） | 文字 | [ServiceRulesStep.tsx:122](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L122) |
 | `ServiceRulesStep.69340154` | 写死 | 最低套餐（小时） | 文字 | [ServiceRulesStep.tsx:125](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L125) |
-| `ServiceRulesStep.cb78c51b` | 写死 | 不限 | 文字 | [ServiceRulesStep.tsx:125](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L125)、381、469 行 |
-| `ServiceRulesStep.23dafa03` | 写死 | 小时 | 文字 | [ServiceRulesStep.tsx:126](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L126)、430 行 |
+| `ServiceRulesStep.cb78c51b` | 写死 | 不限 | 文字 | [ServiceRulesStep.tsx:125](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L125)、382、471 行 |
+| `ServiceRulesStep.23dafa03` | 写死 | 小时 | 文字 | [ServiceRulesStep.tsx:126](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L126)、431 行 |
 | `ServiceRulesStep.ad469f10` | 写死 | 这个商品最短卖几小时，空着 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 正文 | [ServiceRulesStep.tsx:129](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L129) |
 | `ServiceRulesStep.e913cf59` | 写死 | 这个商品最短卖几小时，留空 = 不限。设了以后比它短的套餐不再报价，客人自选时长也选不到。 | 文字 | [ServiceRulesStep.tsx:129](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L129) |
 | `ServiceRulesStep.fb95190e` | 写死 | 可设为 {minPackageHours} 小时 | 文字 | [ServiceRulesStep.tsx:130](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L130) |
@@ -254,141 +254,141 @@
 | `ServiceRulesStep.03db8be0` | 写死 | 下车点行程加价 | 文字 | [ServiceRulesStep.tsx:156](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L156) |
 | `ServiceRulesStep.f256f234` | 写死 | 收下车点行程加价 | 文字 | [ServiceRulesStep.tsx:159](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L159) |
 | `ServiceRulesStep.4d5dbdc0` | 写死 | 没有市外经停时，下车点所在行程区域收一次行程加价。默认开。 | 文字 | [ServiceRulesStep.tsx:162](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L162) |
-| `ServiceRulesStep.e4abfb7d` | 写死 | ② 服务规则 | 文字 | [ServiceRulesStep.tsx:226](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L226)、302 行 |
-| `ServiceRulesStep.12f57427` | 写死 | {minutes} 分钟 | 文字 | [ServiceRulesStep.tsx:243](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L243) |
-| `ServiceRulesStep.e88f4bb1` | 写死 | 不限时 | 文字 | [ServiceRulesStep.tsx:243](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L243)、664 行 |
-| `ServiceRulesStep.39418d25` | 写死 | 「{…}」平台已停用或不再适用，请取消勾选。 | 文字 | [ServiceRulesStep.tsx:266](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L266) |
-| `ServiceRulesStep.17b097d2` | 写死 | 不能少于平台规定的 {…} 分钟 | 文字 | [ServiceRulesStep.tsx:268](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L268) |
-| `ServiceRulesStep.f38fa50f` | 写死 | 全天 24 小时 | 文字 | [ServiceRulesStep.tsx:281](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L281)、413 行 |
-| `ServiceRulesStep.1439af1e` | 写死 | 上车点 | 文字 | [ServiceRulesStep.tsx:290](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L290) |
-| `ServiceRulesStep.39ac9195` | 写死 | 送机 | 文字 | [ServiceRulesStep.tsx:290](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L290) |
-| `ServiceRulesStep.432dbbd0` | 写死 | 送站 | 文字 | [ServiceRulesStep.tsx:290](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L290) |
-| `ServiceRulesStep.7a21dd3d` | 写死 | 接站 | 文字 | [ServiceRulesStep.tsx:290](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L290) |
-| `ServiceRulesStep.e74551f3` | 写死 | 接机 | 文字 | [ServiceRulesStep.tsx:290](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L290) |
-| `ServiceRulesStep.af4d6ca6` | 写死 | 平台规定最少 {minimum} 分钟 | 文字 | [ServiceRulesStep.tsx:293](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L293) |
-| `ServiceRulesStep.1700095b` | 写死 | 从航班实际落地起算。 | 文字 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.339bebd1` | 写死 | 从约定的上车时间起算。 | 文字 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.925affa0` | 写死 | 从列车计划到达时间起算。 | 文字 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
-| `ServiceRulesStep.e32ceda2` | 写死 | 保存并下一步 | 文字 | [ServiceRulesStep.tsx:303](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L303) |
-| `ServiceRulesStep.01f72f1f` | 写死 | 这一页的时间都按 | 正文 | [ServiceRulesStep.tsx:315](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L315) |
-| `ServiceRulesStep.b457721f` | 写死 | {…}当地时间 | 正文 | [ServiceRulesStep.tsx:315](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L315) |
-| `ServiceRulesStep.8ba4094b` | 写死 | 填写和计算 | 正文 | [ServiceRulesStep.tsx:316](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L316) |
-| `ServiceRulesStep.a305c44b` | 写死 | {…}{…}。金额都是结算价，币种 | 正文 | [ServiceRulesStep.tsx:316](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L316) |
-| `ServiceRulesStep.f1df7f6f` | 写死 | 显示和计算 | 正文 | [ServiceRulesStep.tsx:316](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L316) |
-| `ServiceRulesStep.c61696b7` | 写死 | 上架前要填这一项。 | 文字 | [ServiceRulesStep.tsx:327](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L327) |
-| `ServiceRulesStep.97aac394` | 写死 | 从 | 文字 | [ServiceRulesStep.tsx:356](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L356)、388 行 |
-| `ServiceRulesStep.8f3146d7` | 写死 | {name}从 | 文字 | [ServiceRulesStep.tsx:357](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L357) |
-| `ServiceRulesStep.5e32bdd7` | 写死 | 到 | 文字 | [ServiceRulesStep.tsx:360](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L360)、392 行 |
-| `ServiceRulesStep.e98cfc57` | 写死 | 次日 | 文字 | [ServiceRulesStep.tsx:362](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L362) |
-| `ServiceRulesStep.d7cf0fb0` | 写死 | {name}到 | 文字 | [ServiceRulesStep.tsx:363](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L363) |
-| `ServiceRulesStep.84c54d2f` | 写死 | 预订规则 | 文字 | [ServiceRulesStep.tsx:372](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L372) |
-| `ServiceRulesStep.8c83eedd` | 写死 | 下单有效期 | 文字 | [ServiceRulesStep.tsx:376](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L376) |
-| `ServiceRulesStep.76d2667c` | 写死 | 指定日期 | 文字 | [ServiceRulesStep.tsx:381](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L381) |
-| `ServiceRulesStep.0f5cede4` | 写死 | 下单有效期从 | 文字 | [ServiceRulesStep.tsx:389](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L389) |
-| `ServiceRulesStep.ba6d1455` | 写死 | 年-月-日 | 文字 | [ServiceRulesStep.tsx:389](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L389)、393 行 |
-| `ServiceRulesStep.0aa51bb0` | 写死 | 下单有效期到 | 文字 | [ServiceRulesStep.tsx:393](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L393) |
-| `ServiceRulesStep.1c0e0f62` | 写死 | 下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。 | 文字 | [ServiceRulesStep.tsx:398](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L398) |
-| `ServiceRulesStep.6e31addb` | 写死 | 日期写成 2026-01-31 这样；两格都留空 = 不限。 | 文字 | [ServiceRulesStep.tsx:400](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L400) |
-| `ServiceRulesStep.7b871514` | 写死 | 在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。 | 文字 | [ServiceRulesStep.tsx:402](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L402) |
-| `ServiceRulesStep.74c556b5` | 写死 | 服务时间 | 文字 | [ServiceRulesStep.tsx:407](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L407)、410 行 |
-| `ServiceRulesStep.02715b1d` | 写死 | 每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。 | 文字 | [ServiceRulesStep.tsx:420](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L420) |
-| `ServiceRulesStep.e1eca463` | 写死 | 提前预订时长 | 文字 | [ServiceRulesStep.tsx:425](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L425) |
-| `ServiceRulesStep.3b7f12e0` | 写死 | 提前预订时长（小时） | 文字 | [ServiceRulesStep.tsx:429](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L429) |
-| `ServiceRulesStep.5294faa9` | 写死 | {…}用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。 | 正文 | [ServiceRulesStep.tsx:435](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L435) |
-| `ServiceRulesStep.a3e14d6e` | 写死 | 至少提前多久下单。例如 24： | 正文 | [ServiceRulesStep.tsx:435](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L435) |
-| `ServiceRulesStep.f91974b8` | 写死 | 至少提前多久下单。例如填 24： | 文字 | [ServiceRulesStep.tsx:435](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L435) |
-| `ServiceRulesStep.84d7ffdc` | 写死 | 备注（选填） | 文字 | [ServiceRulesStep.tsx:440](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L440) |
-| `ServiceRulesStep.13d2dd49` | 写死 | 预订规则的补充说明，是供应商给自己人写的备忘。 | 正文 | [ServiceRulesStep.tsx:444](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L444) |
-| `ServiceRulesStep.da736412` | 写死 | 预订规则的补充说明，给自己人看的备忘。 | 文字 | [ServiceRulesStep.tsx:444](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L444) |
-| `ServiceRulesStep.a77d9630` | 写死 | 加急预订 | 文字 | [ServiceRulesStep.tsx:451](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L451) |
-| `ServiceRulesStep.a7c3f2dd` | 写死 | 允许加急预订 | 文字 | [ServiceRulesStep.tsx:456](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L456) |
-| `ServiceRulesStep.a4c7d00d` | 写死 | 提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。 | 文字 | [ServiceRulesStep.tsx:458](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L458) |
-| `ServiceRulesStep.0e05c49f` | 写死 | 提前预订时长是 0，客人随时可以订，用不到加急预订。 | 文字 | [ServiceRulesStep.tsx:459](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L459) |
-| `ServiceRulesStep.9f89c152` | 写死 | 保存后，这里填的内容会清除。 | 文字 | [ServiceRulesStep.tsx:460](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L460)、566 行 |
-| `ServiceRulesStep.347a6818` | 写死 | 每日加急库存 | 文字 | [ServiceRulesStep.tsx:466](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L466)、469 行 |
-| `ServiceRulesStep.0cc9a50b` | 写死 | 单 / 天 | 文字 | [ServiceRulesStep.tsx:470](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L470) |
-| `ServiceRulesStep.95a3a039` | 写死 | 空着 = 不限。 | 正文 | [ServiceRulesStep.tsx:473](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L473) |
-| `ServiceRulesStep.a3b78613` | 写死 | 留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。 | 文字 | [ServiceRulesStep.tsx:473](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L473) |
-| `ServiceRulesStep.927b857b` | 写死 | 加急阶梯 | 文字 | [ServiceRulesStep.tsx:477](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L477) |
-| `ServiceRulesStep.ab924b58` | 写死 | 提前不足（小时） | 文字 | [ServiceRulesStep.tsx:485](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L485) |
-| `ServiceRulesStep.a0a54d91` | 写死 | 第 {…} 档：提前不足多少小时 | 文字 | [ServiceRulesStep.tsx:486](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L486) |
-| `ServiceRulesStep.6b561e7e` | 写死 | 加收（{currency}） | 文字 | [ServiceRulesStep.tsx:489](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L489) |
-| `ServiceRulesStep.f4668fb5` | 写死 | 第 {…} 档：加收的金额 | 文字 | [ServiceRulesStep.tsx:490](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L490) |
-| `ServiceRulesStep.79683841` | 写死 | 删除第 {…} 档 | 文字 | [ServiceRulesStep.tsx:492](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L492) |
-| `ServiceRulesStep.df4984ed` | 写死 | 加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。 | 文字 | [ServiceRulesStep.tsx:499](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L499) |
-| `ServiceRulesStep.0d6105f0` | 写死 | 去修改提前预订时长 | 文字 | [ServiceRulesStep.tsx:510](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L510) |
-| `ServiceRulesStep.59be3aa7` | 写死 | 添加一档 | 文字 | [ServiceRulesStep.tsx:518](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L518) |
-| `ServiceRulesStep.4415e6b0` | 写死 | 先填上面的提前预订时长，这里会算出每一段怎么收。 | 文字 | [ServiceRulesStep.tsx:524](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L524) |
-| `ServiceRulesStep.01a65be3` | 写死 | 提前预订时长是 {lead} 小时。 | 文字 | [ServiceRulesStep.tsx:528](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L528) |
-| `ServiceRulesStep.de8dee79` | 写死 | 提前不足 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:531](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L531) |
-| `ServiceRulesStep.eb5eca24` | 写死 | 提前 {from} 到 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:531](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L531) |
-| `ServiceRulesStep.954086ef` | 写死 | {range}：加收 {…} | 文字 | [ServiceRulesStep.tsx:533](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L533) |
-| `ServiceRulesStep.c29916c1` | 写死 | 不接 | 文字 | [ServiceRulesStep.tsx:539](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L539) |
-| `ServiceRulesStep.1005a17b` | 写死 | （不在任何一档里）。 | 正文 | [ServiceRulesStep.tsx:540](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L540) |
-| `ServiceRulesStep.1217568a` | 写死 | （不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」 | 文字 | [ServiceRulesStep.tsx:540](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L540) |
-| `ServiceRulesStep.2860e78e` | 写死 | 夜间加价 | 文字 | [ServiceRulesStep.tsx:558](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L558) |
-| `ServiceRulesStep.64deb9fd` | 写死 | 收夜间加价 | 文字 | [ServiceRulesStep.tsx:563](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L563) |
-| `ServiceRulesStep.81e710da` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。 | 文字 | [ServiceRulesStep.tsx:565](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L565) |
-| `ServiceRulesStep.a535071b` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。 | 正文 | [ServiceRulesStep.tsx:565](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L565) |
-| `ServiceRulesStep.d18e3aad` | 写死 | 夜间时段 | 文字 | [ServiceRulesStep.tsx:572](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L572)、575 行 |
-| `ServiceRulesStep.472ea585` | 写死 | 计费方式 | 文字 | [ServiceRulesStep.tsx:583](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L583) |
-| `ServiceRulesStep.8cd9f219` | 写死 | 金额 | 文字 | [ServiceRulesStep.tsx:600](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L600) |
-| `ServiceRulesStep.79d8c338` | 写死 | {currency} / 小时 | 文字 | [ServiceRulesStep.tsx:603](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L603) |
-| `ServiceRulesStep.916d7474` | 写死 | 夜间加价的金额 | 文字 | [ServiceRulesStep.tsx:603](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L603) |
-| `ServiceRulesStep.e5bb8ed4` | 写死 | 免费等待 | 文字 | [ServiceRulesStep.tsx:613](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L613) |
-| `ServiceRulesStep.5f03d5d7` | 写死 | {fixedWait} 分钟 | 文字 | [ServiceRulesStep.tsx:620](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L620) |
-| `ServiceRulesStep.61f87eca` | 写死 | 平台统一 · 不能修改 | 文字 | [ServiceRulesStep.tsx:621](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L621)、700、826 行 |
-| `ServiceRulesStep.96533967` | 写死 | 所有供应商相同 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
-| `ServiceRulesStep.99e30109` | 写死 | 这里不用设置 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
-| `ServiceRulesStep.b96ffeb1` | 写死 | 包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623) |
-| `ServiceRulesStep.443724a5` | 写死 | 供应商下次保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:624](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L624) |
-| `ServiceRulesStep.a5c4e8fc` | 写死 | 保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:624](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L624) |
-| `ServiceRulesStep.d5202458` | 写死 | 以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…} | 文字 | [ServiceRulesStep.tsx:624](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L624) |
-| `ServiceRulesStep.1fe04c9c` | 写死 | 平台规定了最少要等多久，你可以设得更长，不能更短。 | 文字 | [ServiceRulesStep.tsx:628](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L628) |
-| `ServiceRulesStep.436eba81` | 写死 | 司机到了以后免费等客人多久。 | 文字 | [ServiceRulesStep.tsx:628](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L628) |
-| `ServiceRulesStep.7b50c46a` | 写死 | 平台规定了最少要等多久，供应商可以设得更长，不能更短。 | 正文 | [ServiceRulesStep.tsx:628](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L628) |
-| `ServiceRulesStep.2e0d85dc` | 写死 | 下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。 | 文字 | [ServiceRulesStep.tsx:629](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L629) |
-| `ServiceRulesStep.c11bc265` | 写死 | {…}：等若干分钟 | 文字 | [ServiceRulesStep.tsx:654](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L654) |
-| `ServiceRulesStep.782b1428` | 写死 | 等 | 文字 | [ServiceRulesStep.tsx:656](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L656) |
-| `ServiceRulesStep.2fb06f7b` | 写死 | {…}免费等待的分钟数 | 文字 | [ServiceRulesStep.tsx:657](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L657) |
-| `ServiceRulesStep.92721587` | 写死 | 一直等到客人出现，不收等待费。 | 文字 | [ServiceRulesStep.tsx:665](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L665) |
-| `ServiceRulesStep.c67b59ab` | 写死 | 取消规则 | 文字 | [ServiceRulesStep.tsx:698](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L698) |
-| `ServiceRulesStep.1e11731f` | 写死 | 客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定， | 文字 | [ServiceRulesStep.tsx:702](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L702) |
-| `ServiceRulesStep.a16099c8` | 写死 | 所有供应商相同，这里不用设置。 | 文字 | [ServiceRulesStep.tsx:702](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L702) |
-| `ServiceRulesStep.e41a8a35` | 写死 | 所有供应商相同。 | 正文 | [ServiceRulesStep.tsx:702](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L702) |
-| `ServiceRulesStep.68cf5665` | 写死 | 附加服务 | 文字 | [ServiceRulesStep.tsx:708](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L708) |
-| `ServiceRulesStep.2c1b1a53` | 写死 | 客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。 | 文字 | [ServiceRulesStep.tsx:711](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L711) |
-| `ServiceRulesStep.c8a7c30b` | 写死 | 客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。 | 正文 | [ServiceRulesStep.tsx:711](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L711) |
-| `ServiceRulesStep.79052a95` | 写死 | 正在加载附加服务… | 文字 | [ServiceRulesStep.tsx:714](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L714) |
-| `ServiceRulesStep.fb757e0d` | 写死 | 附加服务没有加载出来。 | 文字 | [ServiceRulesStep.tsx:717](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L717) |
-| `ServiceRulesStep.072ed2fd` | 写死 | 重试 | 文字 | [ServiceRulesStep.tsx:719](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L719) |
-| `ServiceRulesStep.f6951474` | 写死 | 平台还没有适用于{…}的附加服务。 | 文字 | [ServiceRulesStep.tsx:724](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L724) |
-| `ServiceRulesStep.5d7b86e7` | 写死 | 平台已停用 | 文字 | [ServiceRulesStep.tsx:731](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L731) |
-| `ServiceRulesStep.7efa3fba` | 写死 | 不再适用 | 文字 | [ServiceRulesStep.tsx:731](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L731) |
-| `ServiceRulesStep.1f19d990` | 写死 | 单价 | 文字 | [ServiceRulesStep.tsx:748](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L748) |
-| `ServiceRulesStep.88c52105` | 写死 | {name}的单价 | 文字 | [ServiceRulesStep.tsx:749](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L749) |
-| `ServiceRulesStep.c375a825` | 写死 | 免费提供 | 文字 | [ServiceRulesStep.tsx:750](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L750) |
-| `ServiceRulesStep.f723c822` | 写死 | 第一个免费 | 文字 | [ServiceRulesStep.tsx:757](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L757) |
-| `ServiceRulesStep.1bf5abfa` | 写死 | 客人加选的第一个不收钱，从第二个起按单价收。 | 文字 | [ServiceRulesStep.tsx:758](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L758) |
-| `ServiceRulesStep.b052b814` | 写死 | 上架前请取消勾选。 | 文字 | [ServiceRulesStep.tsx:764](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L764) |
-| `ServiceRulesStep.e5b7340f` | 写死 | 包车的超时费、超公里费在「价格规则」里设置。{CHARTER\_SUPPLIER\_PRICE\_NOTE} | 文字 | [ServiceRulesStep.tsx:772](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L772) |
-| `ServiceRulesStep.89bd26f9` | 写死 | 司机语言 | 文字 | [ServiceRulesStep.tsx:775](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L775) |
-| `ServiceRulesStep.b1b08b17` | 写死 | 客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。 | 正文 | [ServiceRulesStep.tsx:776](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L776) |
-| `ServiceRulesStep.c8a560fb` | 写死 | 客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。 | 文字 | [ServiceRulesStep.tsx:776](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L776) |
-| `ServiceRulesStep.0838d32c` | 写死 | 语言 | 文字 | [ServiceRulesStep.tsx:783](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L783)、788 行 |
-| `ServiceRulesStep.366df042` | 写死 | 第 {…} 行：语言 | 文字 | [ServiceRulesStep.tsx:789](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L789) |
-| `ServiceRulesStep.d634f1ac` | 写死 | 请选择 | 文字 | [ServiceRulesStep.tsx:790](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L790) |
-| `ServiceRulesStep.f8f9b0d6` | 写死 | 单价（{currency}） | 文字 | [ServiceRulesStep.tsx:800](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L800) |
-| `ServiceRulesStep.93fcf88d` | 写死 | 第 {…} 行：单价 | 文字 | [ServiceRulesStep.tsx:801](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L801) |
-| `ServiceRulesStep.5aa681fa` | 写死 | 删除第 {…} 行语言 | 文字 | [ServiceRulesStep.tsx:803](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L803) |
-| `ServiceRulesStep.dc4d8654` | 写死 | 添加语言 | 文字 | [ServiceRulesStep.tsx:812](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L812) |
-| `ServiceRulesStep.0fd17285` | 写死 |  都加上了 | 文字 | [ServiceRulesStep.tsx:814](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L814) |
-| `ServiceRulesStep.34c8c412` | 写死 | 服务后加收的费用 | 文字 | [ServiceRulesStep.tsx:824](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L824) |
-| `ServiceRulesStep.28e4b5df` | 写死 | 平台的订单不收现金。 | 文字 | [ServiceRulesStep.tsx:829](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L829) |
-| `ServiceRulesStep.59300d5f` | 写死 |  24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。 | 文字 | [ServiceRulesStep.tsx:829](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L829) |
-| `ServiceRulesStep.af0f5e86` | 写死 | 供应商 | 正文 | [ServiceRulesStep.tsx:829](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L829) |
-| `ServiceRulesStep.bcd1e61c` | 写死 | 超时、超公里等服务后才知道的费用，由{…}在服务结束后 | 正文 | [ServiceRulesStep.tsx:829](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L829) |
-| `ServiceRulesStep.e38087aa` | 写死 | 你们 | 正文 | [ServiceRulesStep.tsx:829](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L829) |
+| `ServiceRulesStep.e4abfb7d` | 写死 | ② 服务规则 | 文字 | [ServiceRulesStep.tsx:227](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L227)、303 行 |
+| `ServiceRulesStep.12f57427` | 写死 | {minutes} 分钟 | 文字 | [ServiceRulesStep.tsx:244](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L244) |
+| `ServiceRulesStep.e88f4bb1` | 写死 | 不限时 | 文字 | [ServiceRulesStep.tsx:244](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L244)、666 行 |
+| `ServiceRulesStep.39418d25` | 写死 | 「{…}」平台已停用或不再适用，请取消勾选。 | 文字 | [ServiceRulesStep.tsx:267](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L267) |
+| `ServiceRulesStep.17b097d2` | 写死 | 不能少于平台规定的 {…} 分钟 | 文字 | [ServiceRulesStep.tsx:269](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L269) |
+| `ServiceRulesStep.f38fa50f` | 写死 | 全天 24 小时 | 文字 | [ServiceRulesStep.tsx:282](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L282)、414 行 |
+| `ServiceRulesStep.1439af1e` | 写死 | 上车点 | 文字 | [ServiceRulesStep.tsx:291](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L291) |
+| `ServiceRulesStep.39ac9195` | 写死 | 送机 | 文字 | [ServiceRulesStep.tsx:291](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L291) |
+| `ServiceRulesStep.432dbbd0` | 写死 | 送站 | 文字 | [ServiceRulesStep.tsx:291](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L291) |
+| `ServiceRulesStep.7a21dd3d` | 写死 | 接站 | 文字 | [ServiceRulesStep.tsx:291](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L291) |
+| `ServiceRulesStep.e74551f3` | 写死 | 接机 | 文字 | [ServiceRulesStep.tsx:291](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L291) |
+| `ServiceRulesStep.af4d6ca6` | 写死 | 平台规定最少 {minimum} 分钟 | 文字 | [ServiceRulesStep.tsx:294](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L294) |
+| `ServiceRulesStep.1700095b` | 写死 | 从航班实际落地起算。 | 文字 | [ServiceRulesStep.tsx:295](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L295) |
+| `ServiceRulesStep.339bebd1` | 写死 | 从约定的上车时间起算。 | 文字 | [ServiceRulesStep.tsx:295](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L295) |
+| `ServiceRulesStep.925affa0` | 写死 | 从列车计划到达时间起算。 | 文字 | [ServiceRulesStep.tsx:295](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L295) |
+| `ServiceRulesStep.e32ceda2` | 写死 | 保存并下一步 | 文字 | [ServiceRulesStep.tsx:304](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L304) |
+| `ServiceRulesStep.01f72f1f` | 写死 | 这一页的时间都按 | 正文 | [ServiceRulesStep.tsx:316](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L316) |
+| `ServiceRulesStep.b457721f` | 写死 | {…}当地时间 | 正文 | [ServiceRulesStep.tsx:316](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L316) |
+| `ServiceRulesStep.8ba4094b` | 写死 | 填写和计算 | 正文 | [ServiceRulesStep.tsx:317](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L317) |
+| `ServiceRulesStep.a305c44b` | 写死 | {…}{…}。金额都是结算价，币种 | 正文 | [ServiceRulesStep.tsx:317](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L317) |
+| `ServiceRulesStep.f1df7f6f` | 写死 | 显示和计算 | 正文 | [ServiceRulesStep.tsx:317](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L317) |
+| `ServiceRulesStep.c61696b7` | 写死 | 上架前要填这一项。 | 文字 | [ServiceRulesStep.tsx:328](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L328) |
+| `ServiceRulesStep.97aac394` | 写死 | 从 | 文字 | [ServiceRulesStep.tsx:357](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L357)、389 行 |
+| `ServiceRulesStep.8f3146d7` | 写死 | {name}从 | 文字 | [ServiceRulesStep.tsx:358](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L358) |
+| `ServiceRulesStep.5e32bdd7` | 写死 | 到 | 文字 | [ServiceRulesStep.tsx:361](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L361)、393 行 |
+| `ServiceRulesStep.e98cfc57` | 写死 | 次日 | 文字 | [ServiceRulesStep.tsx:363](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L363) |
+| `ServiceRulesStep.d7cf0fb0` | 写死 | {name}到 | 文字 | [ServiceRulesStep.tsx:364](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L364) |
+| `ServiceRulesStep.84c54d2f` | 写死 | 预订规则 | 文字 | [ServiceRulesStep.tsx:373](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L373) |
+| `ServiceRulesStep.8c83eedd` | 写死 | 下单有效期 | 文字 | [ServiceRulesStep.tsx:377](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L377) |
+| `ServiceRulesStep.76d2667c` | 写死 | 指定日期 | 文字 | [ServiceRulesStep.tsx:382](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L382) |
+| `ServiceRulesStep.0f5cede4` | 写死 | 下单有效期从 | 文字 | [ServiceRulesStep.tsx:390](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L390) |
+| `ServiceRulesStep.ba6d1455` | 写死 | 年-月-日 | 文字 | [ServiceRulesStep.tsx:390](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L390)、394 行 |
+| `ServiceRulesStep.0aa51bb0` | 写死 | 下单有效期到 | 文字 | [ServiceRulesStep.tsx:394](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L394) |
+| `ServiceRulesStep.1c0e0f62` | 写死 | 下单有效期已经过了（到 {…} 为止），客人现在下不了单。要继续卖，请把结束日期改晚，或改成不限。 | 文字 | [ServiceRulesStep.tsx:399](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L399) |
+| `ServiceRulesStep.6e31addb` | 写死 | 日期写成 2026-01-31 这样；两格都留空 = 不限。 | 文字 | [ServiceRulesStep.tsx:401](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L401) |
+| `ServiceRulesStep.7b871514` | 写死 | 在这段日期里下的单才接（看的是客人下单那一天，不是用车那一天，两端都含）。不限 = 一直可以下单。 | 文字 | [ServiceRulesStep.tsx:403](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L403) |
+| `ServiceRulesStep.74c556b5` | 写死 | 服务时间 | 文字 | [ServiceRulesStep.tsx:408](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L408)、411 行 |
+| `ServiceRulesStep.02715b1d` | 写死 | 每天几点到几点可以用车。用车时间在这个时段里才报价，两端都算在内。结束比开始早就是到第二天。 | 文字 | [ServiceRulesStep.tsx:421](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L421) |
+| `ServiceRulesStep.e1eca463` | 写死 | 提前预订时长 | 文字 | [ServiceRulesStep.tsx:426](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L426) |
+| `ServiceRulesStep.3b7f12e0` | 写死 | 提前预订时长（小时） | 文字 | [ServiceRulesStep.tsx:430](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L430) |
+| `ServiceRulesStep.a3e14d6e` | 写死 | 至少提前多久下单。例如 24： | 正文 | [ServiceRulesStep.tsx:436](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L436) |
+| `ServiceRulesStep.f91974b8` | 写死 | 至少提前多久下单。例如填 24： | 文字 | [ServiceRulesStep.tsx:436](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L436) |
+| `ServiceRulesStep.561e8007` | 写死 | 用车前 24 小时以内就不能订了（开了加急预订的除外）。0 = 随时可以订。 | 正文 | [ServiceRulesStep.tsx:437](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L437) |
+| `ServiceRulesStep.84d7ffdc` | 写死 | 备注（选填） | 文字 | [ServiceRulesStep.tsx:442](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L442) |
+| `ServiceRulesStep.13d2dd49` | 写死 | 预订规则的补充说明，是供应商给自己人写的备忘。 | 正文 | [ServiceRulesStep.tsx:446](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L446) |
+| `ServiceRulesStep.da736412` | 写死 | 预订规则的补充说明，给自己人看的备忘。 | 文字 | [ServiceRulesStep.tsx:446](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L446) |
+| `ServiceRulesStep.a77d9630` | 写死 | 加急预订 | 文字 | [ServiceRulesStep.tsx:453](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L453) |
+| `ServiceRulesStep.a7c3f2dd` | 写死 | 允许加急预订 | 文字 | [ServiceRulesStep.tsx:458](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L458) |
+| `ServiceRulesStep.a4c7d00d` | 写死 | 提前预订时长以内下单 = 加急。例如提前预订时长填 24：用车前 24 小时以内下的单都算加急，按下面的阶梯加收加急费。不开启：不足提前预订时长的一律不报价。 | 文字 | [ServiceRulesStep.tsx:460](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L460) |
+| `ServiceRulesStep.0e05c49f` | 写死 | 提前预订时长是 0，客人随时可以订，用不到加急预订。 | 文字 | [ServiceRulesStep.tsx:461](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L461) |
+| `ServiceRulesStep.9f89c152` | 写死 | 保存后，这里填的内容会清除。 | 文字 | [ServiceRulesStep.tsx:462](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L462)、568 行 |
+| `ServiceRulesStep.347a6818` | 写死 | 每日加急库存 | 文字 | [ServiceRulesStep.tsx:468](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L468)、471 行 |
+| `ServiceRulesStep.0cc9a50b` | 写死 | 单 / 天 | 文字 | [ServiceRulesStep.tsx:472](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L472) |
+| `ServiceRulesStep.95a3a039` | 写死 | 空着 = 不限。 | 正文 | [ServiceRulesStep.tsx:475](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L475) |
+| `ServiceRulesStep.a3b78613` | 写死 | 留空 = 不限。加急单最容易来不及派车，建议填一个你们一天接得住的数。 | 文字 | [ServiceRulesStep.tsx:475](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L475) |
+| `ServiceRulesStep.927b857b` | 写死 | 加急阶梯 | 文字 | [ServiceRulesStep.tsx:479](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L479) |
+| `ServiceRulesStep.ab924b58` | 写死 | 提前不足（小时） | 文字 | [ServiceRulesStep.tsx:487](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L487) |
+| `ServiceRulesStep.a0a54d91` | 写死 | 第 {…} 档：提前不足多少小时 | 文字 | [ServiceRulesStep.tsx:488](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L488) |
+| `ServiceRulesStep.6b561e7e` | 写死 | 加收（{currency}） | 文字 | [ServiceRulesStep.tsx:491](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L491) |
+| `ServiceRulesStep.f4668fb5` | 写死 | 第 {…} 档：加收的金额 | 文字 | [ServiceRulesStep.tsx:492](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L492) |
+| `ServiceRulesStep.79683841` | 写死 | 删除第 {…} 档 | 文字 | [ServiceRulesStep.tsx:494](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L494) |
+| `ServiceRulesStep.df4984ed` | 写死 | 加急阶梯的小时数不能超过提前预订时长（现在是 {lead} 小时）。想让用车前更早下的单也算加急，请先把提前预订时长改大。 | 文字 | [ServiceRulesStep.tsx:501](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L501) |
+| `ServiceRulesStep.0d6105f0` | 写死 | 去修改提前预订时长 | 文字 | [ServiceRulesStep.tsx:512](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L512) |
+| `ServiceRulesStep.59be3aa7` | 写死 | 添加一档 | 文字 | [ServiceRulesStep.tsx:520](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L520) |
+| `ServiceRulesStep.4415e6b0` | 写死 | 先填上面的提前预订时长，这里会算出每一段怎么收。 | 文字 | [ServiceRulesStep.tsx:526](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L526) |
+| `ServiceRulesStep.01a65be3` | 写死 | 提前预订时长是 {lead} 小时。 | 文字 | [ServiceRulesStep.tsx:530](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L530) |
+| `ServiceRulesStep.de8dee79` | 写死 | 提前不足 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:533](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L533) |
+| `ServiceRulesStep.eb5eca24` | 写死 | 提前 {from} 到 {to} 小时下单 | 文字 | [ServiceRulesStep.tsx:533](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L533) |
+| `ServiceRulesStep.954086ef` | 写死 | {range}：加收 {…} | 文字 | [ServiceRulesStep.tsx:535](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L535) |
+| `ServiceRulesStep.c29916c1` | 写死 | 不接 | 文字 | [ServiceRulesStep.tsx:541](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L541) |
+| `ServiceRulesStep.1005a17b` | 写死 | （不在任何一档里）。 | 正文 | [ServiceRulesStep.tsx:542](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L542) |
+| `ServiceRulesStep.1217568a` | 写死 | （不在任何一档里）。要接这一段，请加一档「提前不足 {lead} 小时」 | 文字 | [ServiceRulesStep.tsx:542](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L542) |
+| `ServiceRulesStep.2860e78e` | 写死 | 夜间加价 | 文字 | [ServiceRulesStep.tsx:560](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L560) |
+| `ServiceRulesStep.64deb9fd` | 写死 | 收夜间加价 | 文字 | [ServiceRulesStep.tsx:565](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L565) |
+| `ServiceRulesStep.81e710da` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。不勾 = 不收。 | 文字 | [ServiceRulesStep.tsx:567](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L567) |
+| `ServiceRulesStep.a535071b` | 写死 | 用车时间落在夜间时段里时，在结算价上另加一笔。 | 正文 | [ServiceRulesStep.tsx:567](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L567) |
+| `ServiceRulesStep.d18e3aad` | 写死 | 夜间时段 | 文字 | [ServiceRulesStep.tsx:574](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L574)、577 行 |
+| `ServiceRulesStep.472ea585` | 写死 | 计费方式 | 文字 | [ServiceRulesStep.tsx:585](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L585) |
+| `ServiceRulesStep.8cd9f219` | 写死 | 金额 | 文字 | [ServiceRulesStep.tsx:602](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L602) |
+| `ServiceRulesStep.79d8c338` | 写死 | {currency} / 小时 | 文字 | [ServiceRulesStep.tsx:605](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L605) |
+| `ServiceRulesStep.916d7474` | 写死 | 夜间加价的金额 | 文字 | [ServiceRulesStep.tsx:605](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L605) |
+| `ServiceRulesStep.e5bb8ed4` | 写死 | 免费等待 | 文字 | [ServiceRulesStep.tsx:615](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L615) |
+| `ServiceRulesStep.5f03d5d7` | 写死 | {fixedWait} 分钟 | 文字 | [ServiceRulesStep.tsx:622](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L622) |
+| `ServiceRulesStep.61f87eca` | 写死 | 平台统一 · 不能修改 | 文字 | [ServiceRulesStep.tsx:623](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L623)、702、828 行 |
+| `ServiceRulesStep.96533967` | 写死 | 所有供应商相同 | 文字 | [ServiceRulesStep.tsx:625](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L625) |
+| `ServiceRulesStep.99e30109` | 写死 | 这里不用设置 | 文字 | [ServiceRulesStep.tsx:625](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L625) |
+| `ServiceRulesStep.b96ffeb1` | 写死 | 包车不另外免费等待：从约定的开始时间起就计入套餐时长（平台规定，{…}）。 | 文字 | [ServiceRulesStep.tsx:625](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L625) |
+| `ServiceRulesStep.443724a5` | 写死 | 供应商下次保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:626](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L626) |
+| `ServiceRulesStep.a5c4e8fc` | 写死 | 保存这一步时会改成 0。 | 文字 | [ServiceRulesStep.tsx:626](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L626) |
+| `ServiceRulesStep.d5202458` | 写死 | 以前存的是「{legacyWait}」，报价时已经按 {fixedWait} 分钟算；{…} | 文字 | [ServiceRulesStep.tsx:626](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L626) |
+| `ServiceRulesStep.1fe04c9c` | 写死 | 平台规定了最少要等多久，你可以设得更长，不能更短。 | 文字 | [ServiceRulesStep.tsx:630](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L630) |
+| `ServiceRulesStep.436eba81` | 写死 | 司机到了以后免费等客人多久。 | 文字 | [ServiceRulesStep.tsx:630](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L630) |
+| `ServiceRulesStep.7b50c46a` | 写死 | 平台规定了最少要等多久，供应商可以设得更长，不能更短。 | 正文 | [ServiceRulesStep.tsx:630](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L630) |
+| `ServiceRulesStep.2e0d85dc` | 写死 | 下面是按平台规定的最少时间替你填好的，确认后点保存才会存下来。 | 文字 | [ServiceRulesStep.tsx:631](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L631) |
+| `ServiceRulesStep.c11bc265` | 写死 | {…}：等若干分钟 | 文字 | [ServiceRulesStep.tsx:656](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L656) |
+| `ServiceRulesStep.782b1428` | 写死 | 等 | 文字 | [ServiceRulesStep.tsx:658](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L658) |
+| `ServiceRulesStep.2fb06f7b` | 写死 | {…}免费等待的分钟数 | 文字 | [ServiceRulesStep.tsx:659](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L659) |
+| `ServiceRulesStep.92721587` | 写死 | 一直等到客人出现，不收等待费。 | 文字 | [ServiceRulesStep.tsx:667](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L667) |
+| `ServiceRulesStep.c67b59ab` | 写死 | 取消规则 | 文字 | [ServiceRulesStep.tsx:700](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L700) |
+| `ServiceRulesStep.1e11731f` | 写死 | 客人付款前不知道订单会给哪家供应商，所以取消规则由平台按品类和车型级别统一规定， | 文字 | [ServiceRulesStep.tsx:704](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L704) |
+| `ServiceRulesStep.a16099c8` | 写死 | 所有供应商相同，这里不用设置。 | 文字 | [ServiceRulesStep.tsx:704](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L704) |
+| `ServiceRulesStep.e41a8a35` | 写死 | 所有供应商相同。 | 正文 | [ServiceRulesStep.tsx:704](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L704) |
+| `ServiceRulesStep.68cf5665` | 写死 | 附加服务 | 文字 | [ServiceRulesStep.tsx:710](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L710) |
+| `ServiceRulesStep.2c1b1a53` | 写死 | 客人下单时可以加选的服务，从平台的目录里选你能提供的。单价是结算价；填 0 = 免费提供。 | 文字 | [ServiceRulesStep.tsx:713](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L713) |
+| `ServiceRulesStep.c8a7c30b` | 写死 | 客人下单时可以加选的服务，是供应商从平台的目录里选的。单价是结算价；0 = 免费提供。 | 正文 | [ServiceRulesStep.tsx:713](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L713) |
+| `ServiceRulesStep.79052a95` | 写死 | 正在加载附加服务… | 文字 | [ServiceRulesStep.tsx:716](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L716) |
+| `ServiceRulesStep.fb757e0d` | 写死 | 附加服务没有加载出来。 | 文字 | [ServiceRulesStep.tsx:719](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L719) |
+| `ServiceRulesStep.072ed2fd` | 写死 | 重试 | 文字 | [ServiceRulesStep.tsx:721](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L721) |
+| `ServiceRulesStep.f6951474` | 写死 | 平台还没有适用于{…}的附加服务。 | 文字 | [ServiceRulesStep.tsx:726](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L726) |
+| `ServiceRulesStep.5d7b86e7` | 写死 | 平台已停用 | 文字 | [ServiceRulesStep.tsx:733](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L733) |
+| `ServiceRulesStep.7efa3fba` | 写死 | 不再适用 | 文字 | [ServiceRulesStep.tsx:733](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L733) |
+| `ServiceRulesStep.1f19d990` | 写死 | 单价 | 文字 | [ServiceRulesStep.tsx:750](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L750) |
+| `ServiceRulesStep.88c52105` | 写死 | {name}的单价 | 文字 | [ServiceRulesStep.tsx:751](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L751) |
+| `ServiceRulesStep.c375a825` | 写死 | 免费提供 | 文字 | [ServiceRulesStep.tsx:752](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L752) |
+| `ServiceRulesStep.f723c822` | 写死 | 第一个免费 | 文字 | [ServiceRulesStep.tsx:759](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L759) |
+| `ServiceRulesStep.1bf5abfa` | 写死 | 客人加选的第一个不收钱，从第二个起按单价收。 | 文字 | [ServiceRulesStep.tsx:760](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L760) |
+| `ServiceRulesStep.b052b814` | 写死 | 上架前请取消勾选。 | 文字 | [ServiceRulesStep.tsx:766](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L766) |
+| `ServiceRulesStep.e5b7340f` | 写死 | 包车的超时费、超公里费在「价格规则」里设置。{CHARTER\_SUPPLIER\_PRICE\_NOTE} | 文字 | [ServiceRulesStep.tsx:774](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L774) |
+| `ServiceRulesStep.89bd26f9` | 写死 | 司机语言 | 文字 | [ServiceRulesStep.tsx:777](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L777) |
+| `ServiceRulesStep.b1b08b17` | 写死 | 客人可以指定司机会说的语言。单价 0 = 这种语言免费提供；一行都没有 = 不提供指定语言。 | 正文 | [ServiceRulesStep.tsx:778](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L778) |
+| `ServiceRulesStep.c8a560fb` | 写死 | 客人可以指定司机会说的语言。把你们能提供的语言加上并填单价；填 0 = 这种语言免费提供。一行都不加 = 不提供指定语言。 | 文字 | [ServiceRulesStep.tsx:778](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L778) |
+| `ServiceRulesStep.0838d32c` | 写死 | 语言 | 文字 | [ServiceRulesStep.tsx:785](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L785)、790 行 |
+| `ServiceRulesStep.366df042` | 写死 | 第 {…} 行：语言 | 文字 | [ServiceRulesStep.tsx:791](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L791) |
+| `ServiceRulesStep.d634f1ac` | 写死 | 请选择 | 文字 | [ServiceRulesStep.tsx:792](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L792) |
+| `ServiceRulesStep.f8f9b0d6` | 写死 | 单价（{currency}） | 文字 | [ServiceRulesStep.tsx:802](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L802) |
+| `ServiceRulesStep.93fcf88d` | 写死 | 第 {…} 行：单价 | 文字 | [ServiceRulesStep.tsx:803](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L803) |
+| `ServiceRulesStep.5aa681fa` | 写死 | 删除第 {…} 行语言 | 文字 | [ServiceRulesStep.tsx:805](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L805) |
+| `ServiceRulesStep.dc4d8654` | 写死 | 添加语言 | 文字 | [ServiceRulesStep.tsx:814](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L814) |
+| `ServiceRulesStep.0fd17285` | 写死 |  都加上了 | 文字 | [ServiceRulesStep.tsx:816](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L816) |
+| `ServiceRulesStep.34c8c412` | 写死 | 服务后加收的费用 | 文字 | [ServiceRulesStep.tsx:826](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L826) |
+| `ServiceRulesStep.28e4b5df` | 写死 | 平台的订单不收现金。 | 文字 | [ServiceRulesStep.tsx:831](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L831) |
+| `ServiceRulesStep.59300d5f` | 写死 |  24 小时内在订单里提交，平台从客人下单时保存的支付方式里线上补款；客人有 48 小时可以提出异议。 | 文字 | [ServiceRulesStep.tsx:831](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L831) |
+| `ServiceRulesStep.af0f5e86` | 写死 | 供应商 | 正文 | [ServiceRulesStep.tsx:831](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L831) |
+| `ServiceRulesStep.bcd1e61c` | 写死 | 超时、超公里等服务后才知道的费用，由{…}在服务结束后 | 正文 | [ServiceRulesStep.tsx:831](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L831) |
+| `ServiceRulesStep.e38087aa` | 写死 | 你们 | 正文 | [ServiceRulesStep.tsx:831](../../apps/web/src/pages/products/ServiceRulesStep.tsx#L831) |
 
 ## 多个页面共用：商品配置各步骤「内容还没到手」时显示什么（StepLoadState.tsx）
 
@@ -515,85 +515,85 @@
 | `ImportPage.12ac1e89` | 写死 | 现在不能导入：有 {…} | 文字 | [ImportPage.tsx:385](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L385) |
 | `ImportPage.1f48975b` | 写死 | 只要有一行有问题，整份都不会写入。 | 文字 | [ImportPage.tsx:387](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L387) |
 | `ImportPage.a75da9c0` | 写死 | 请在 Excel 里改好（下面写了是哪一格），保存后点「换一个文件」重新上传。没问题的行不用动。 | 文字 | [ImportPage.tsx:387](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L387) |
-| `ImportPage.7bdfd44a` | 写死 | 文件里没有填任何一行。 | 文字 | [ImportPage.tsx:393](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L393)、478 行 |
+| `ImportPage.7bdfd44a` | 写死 | 文件里没有填任何一行。 | 文字 | [ImportPage.tsx:393](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L393)、479 行 |
 | `ImportPage.ba808585` | 写死 | 文件里的 {…} 行都和现在的一样。 | 文字 | [ImportPage.tsx:393](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L393) |
 | `ImportPage.bde7ad6a` | 写死 | 检查通过，可以导入 | 文字 | [ImportPage.tsx:397](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L397) |
 | `ImportPage.bea00ff0` | 写死 | 会 | 文字 | [ImportPage.tsx:399](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L399) |
-| `ImportPage.32b665e0` | 写死 | {…}。点「确认导入」才会写入。 | 正文 | [ImportPage.tsx:400](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L400) |
 | `ImportPage.3b63450b` | 写死 | ，另有 {…} {…}和现在一样，不动 | 文字 | [ImportPage.tsx:400](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L400) |
-| `ImportPage.505ed1f9` | 写死 | 行 | 文字 | [ImportPage.tsx:400](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L400)、450 行 |
+| `ImportPage.505ed1f9` | 写死 | 行 | 文字 | [ImportPage.tsx:400](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L400)、451 行 |
 | `ImportPage.a78a0844` | 写死 | 天 | 文字 | [ImportPage.tsx:400](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L400) |
-| `ImportPage.5deeb1be` | 写死 | {name} · {…} · {checkedAt} 检查 | 文字 | [ImportPage.tsx:409](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L409) |
-| `ImportPage.d6d211e8` | 写死 | 换一个文件 | 文字 | [ImportPage.tsx:411](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L411)、500 行 |
-| `ImportPage.24fc989c` | 写死 | 各类行数 | 文字 | [ImportPage.tsx:417](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L417) |
-| `ImportPage.8e265e88` | 写死 | 共 {…} 行： | 文字 | [ImportPage.tsx:418](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L418) |
-| `ImportPage.0505b9e1` | 写死 | 只看有问题的 | 文字 | [ImportPage.tsx:428](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L428) |
-| `ImportPage.8ff1303a` | 写死 | 检查结果 | 文字 | [ImportPage.tsx:431](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L431) |
-| `ImportPage.bea4539a` | 写死 | 检查结果，共 {…} 行 | 文字 | [ImportPage.tsx:433](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L433) |
-| `ImportPage.8035e464` | 写死 | Excel 行号 | 文字 | [ImportPage.tsx:436](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L436)、447 行 |
-| `ImportPage.418a4846` | 写死 | 结果 | 文字 | [ImportPage.tsx:437](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L437)、452 行 |
-| `ImportPage.f7d295f8` | 写死 | 这一行是什么 | 文字 | [ImportPage.tsx:438](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L438)、458 行 |
-| `ImportPage.0446fda7` | 写死 | 说明 | 文字 | [ImportPage.tsx:439](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L439)、461 行 |
-| `ImportPage.cdcff9c3` | 写死 | 第  | 正文 | [ImportPage.tsx:448](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L448) |
-| `ImportPage.fa5de1fd` | 写死 | 这一格的内容不对 | 文字 | [ImportPage.tsx:464](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L464) |
-| `ImportPage.25330d2d` | 写死 | 没有这一类的行。 | 文字 | [ImportPage.tsx:478](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L478) |
-| `ImportPage.5734c078` | 写死 | 另有 {…} 行没有问题，没有列出。 | 文字 | [ImportPage.tsx:484](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L484) |
-| `ImportPage.aa0a91e1` | 写死 | 另有 {…} 行没有列出。 | 文字 | [ImportPage.tsx:484](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L484) |
-| `ImportPage.5327806a` | 写死 | ；有变化就不会写入，会请你重新检查。写入是整份一起成功或一起不写。 | 文字 | [ImportPage.tsx:486](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L486) |
-| `ImportPage.cefeb357` | 写死 | 再检查一遍文件和商品有没有变 | 文字 | [ImportPage.tsx:486](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L486) |
-| `ImportPage.d63155da` | 写死 | 检查不会改动任何东西。点「确认导入」时，系统会把这份文件再传一次，并 | 文字 | [ImportPage.tsx:486](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L486) |
-| `ImportPage.78b34f39` | 写死 | 确认导入 | 文字 | [ImportPage.tsx:497](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L497)、520 行 |
-| `ImportPage.29872403` | 写死 | 确认导入？ | 文字 | [ImportPage.tsx:510](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L510) |
-| `ImportPage.b460e999` | 写死 | 取消 | 文字 | [ImportPage.tsx:517](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L517)、631 行 |
-| `ImportPage.ff270788` | 写死 | 正在导入… | 文字 | [ImportPage.tsx:519](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L519) |
-| `ImportPage.580b3419` | 写死 | 这个商品已上架，导入后大约 1 分钟生效。 | 文字 | [ImportPage.tsx:525](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L525) |
-| `ImportPage.63984a85` | 写死 | 会{willDo}。{…} | 文字 | [ImportPage.tsx:525](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L525) |
-| `ImportPage.28e3c93e` | 写死 | ；要改回去，只能再导入一次或在页面上改。 | 文字 | [ImportPage.tsx:527](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L527) |
-| `ImportPage.4a8c0ab1` | 写死 | 写入后不能一键撤销 | 文字 | [ImportPage.tsx:527](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L527) |
-| `ImportPage.06f8ff3c` | 写死 | 第一行是表头，不要改；每一行是一条价格， | 正文 | [ImportPage.tsx:538](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L538) |
-| `ImportPage.240bdc89` | 写死 | 一次最多 {maxBatchChanges} 行 | 文字 | [ImportPage.tsx:538](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L538) |
-| `ImportPage.2ceff7d7` | 写死 | 「价格编号」：导出的行带着它， | 文字 | [ImportPage.tsx:541](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L541) |
-| `ImportPage.7605ea4f` | 写死 | 。导入不会删除价格，要删请在页面上删。 | 文字 | [ImportPage.tsx:541](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L541) |
-| `ImportPage.8835e2db` | 写死 | 留着 = 修改这一条；新增的行留空 | 文字 | [ImportPage.tsx:541](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L541) |
-| `ImportPage.84eee31e` | 写死 | 「区域」填区域的名称，「车型组」填车型组的编码——只能用文件第二张表「填写说明」里列出的。 | 文字 | [ImportPage.tsx:543](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L543) |
-| `ImportPage.05e0b162` | 写死 | 。上车、下车不能是同一个区域。 | 文字 | [ImportPage.tsx:547](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L547) |
-| `ImportPage.44698ada` | 写死 | 「下车区域」：线路价才填（这个商品的另一个服务区域，只管「区域」上车、「下车区域」下车这一个方向）； | 文字 | [ImportPage.tsx:547](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L547) |
-| `ImportPage.fac6965f` | 写死 | 区域价留空 | 文字 | [ImportPage.tsx:547](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L547) |
-| `ImportPage.067598f2` | 写死 | 「含公里数」「超出每公里」：一口价选填，两格要一起填或都空着。含公里数是 1 到 2,000 的整数；超出的部分不足 1 公里按 1 公里算。 | 文字 | [ImportPage.tsx:549](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L549) |
-| `ImportPage.4abc49b3` | 写死 | 「上车加价」「下车加价」：只有「计价方式」填「区域加价」的行填，不加钱填 0；这时「区域」填加价区域。 | 文字 | [ImportPage.tsx:552](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L552) |
-| `ImportPage.0ae88593` | 写死 | 最多 {digits} 位小数 | 文字 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.823ff823` | 写死 | 只能填整数 | 文字 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.887a49d8` | 写死 | 结算价 | 正文 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.8ad0f771` | 写死 | 小数位多了会报错，不会自动四舍五入。 | 正文 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.bce4b823` | 写死 | 金额是 | 正文 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.e043b346` | 写死 | ，币种 {currency}，{…}。 | 正文 | [ImportPage.tsx:554](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L554) |
-| `ImportPage.a7983b4f` | 写死 | 日期写成 2026-10-01。「生效结束」留空 = 一直有效。 | 文字 | [ImportPage.tsx:556](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L556) |
-| `ImportPage.11cddc31` | 写死 | 不要用公式 | 文字 | [ImportPage.tsx:558](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L558) |
-| `ImportPage.b4846857` | 写死 | ：带公式的格子会报错，请填算好的数。 | 文字 | [ImportPage.tsx:558](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L558) |
-| `ImportPage.7a4b0e43` | 写死 | 一次最多 {maxRangeDays} 行 | 文字 | [ImportPage.tsx:564](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L564) |
-| `ImportPage.7ec327b1` | 写死 | 第一行是表头，不要改；每一行是一天， | 正文 | [ImportPage.tsx:564](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L564) |
-| `ImportPage.0dc5416e` | 写死 | （限量时没设的日子卖不出去）。 | 正文 | [ImportPage.tsx:577](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L577) |
-| `ImportPage.a9c5ac34` | 写死 | 填 0 = 停售；留空 = 清除 | 正文 | [ImportPage.tsx:577](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L577) |
-| `ImportPage.c9e0a005` | 写死 | 「可售单数」填 0 到 {…} 的整数。 | 正文 | [ImportPage.tsx:577](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L577) |
-| `ImportPage.574e55ea` | 写死 | 只能改今天和以后的日子。文件里没有的日子不会动。 | 文字 | [ImportPage.tsx:581](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L581) |
-| `ImportPage.576f955b` | 写死 | 不要用公式。 | 文字 | [ImportPage.tsx:583](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L583) |
-| `ImportPage.0e335403` | 写死 | {…}传上来以后先检查， | 正文 | [ImportPage.tsx:596](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L596) |
-| `ImportPage.2b0109b1` | 写死 | 检查不会改动任何东西 | 正文 | [ImportPage.tsx:596](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L596) |
-| `ImportPage.6057a324` | 写死 | 先导出一段日期的库存，在 Excel 里填好，再传到这里。 | 文字 | [ImportPage.tsx:596](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L596) |
-| `ImportPage.a6e25a52` | 写死 | 先下载模版或导出现有的价格，在 Excel 里填好，再传到这里。 | 文字 | [ImportPage.tsx:596](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L596) |
-| `ImportPage.b68da193` | 写死 | ；你看过结果、点了确认才会写入。 | 正文 | [ImportPage.tsx:596](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L596) |
-| `ImportPage.5702aa27` | 写死 | 下载空白模版 | 文字 | [ImportPage.tsx:602](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L602) |
-| `ImportPage.9235a7fc` | 写死 | 导出现有的价格 | 文字 | [ImportPage.tsx:605](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L605) |
-| `ImportPage.5648ee3c` | 写死 | 导出今后 90 天的库存 | 文字 | [ImportPage.tsx:610](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L610) |
-| `ImportPage.c08eb1dd` | 写死 | 正在准备文件… | 文字 | [ImportPage.tsx:613](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L613) |
-| `ImportPage.b03d330e` | 写死 | 怎么填 | 文字 | [ImportPage.tsx:616](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L616) |
-| `ImportPage.d621e82f` | 写死 | {…}没有小数。 | 文字 | [ImportPage.tsx:618](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L618) |
-| `ImportPage.4c67ccc6` | 写死 | 正在检查 | 文字 | [ImportPage.tsx:628](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L628) |
-| `ImportPage.7e0fcd57` | 写死 | 正在检查… | 文字 | [ImportPage.tsx:629](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L629) |
-| `ImportPage.f27473dd` | 写死 | 把 .xlsx 文件拖到这里，或 | 文字 | [ImportPage.tsx:644](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L644) |
-| `ImportPage.72d25a50` | 写死 | 选择文件 | 文字 | [ImportPage.tsx:647](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L647) |
-| `ImportPage.1821e40b` | 写死 | 只收 .xlsx，最大 1 MB | 文字 | [ImportPage.tsx:649](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L649) |
-| `ImportPage.b90ee5ce` | 写死 | 重试 | 文字 | [ImportPage.tsx:659](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L659) |
+| `ImportPage.9771458f` | 写死 | 。点「确认导入」才会写入。 | 文字 | [ImportPage.tsx:401](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L401) |
+| `ImportPage.5deeb1be` | 写死 | {name} · {…} · {checkedAt} 检查 | 文字 | [ImportPage.tsx:410](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L410) |
+| `ImportPage.d6d211e8` | 写死 | 换一个文件 | 文字 | [ImportPage.tsx:412](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L412)、501 行 |
+| `ImportPage.24fc989c` | 写死 | 各类行数 | 文字 | [ImportPage.tsx:418](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L418) |
+| `ImportPage.8e265e88` | 写死 | 共 {…} 行： | 文字 | [ImportPage.tsx:419](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L419) |
+| `ImportPage.0505b9e1` | 写死 | 只看有问题的 | 文字 | [ImportPage.tsx:429](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L429) |
+| `ImportPage.8ff1303a` | 写死 | 检查结果 | 文字 | [ImportPage.tsx:432](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L432) |
+| `ImportPage.bea4539a` | 写死 | 检查结果，共 {…} 行 | 文字 | [ImportPage.tsx:434](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L434) |
+| `ImportPage.8035e464` | 写死 | Excel 行号 | 文字 | [ImportPage.tsx:437](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L437)、448 行 |
+| `ImportPage.418a4846` | 写死 | 结果 | 文字 | [ImportPage.tsx:438](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L438)、453 行 |
+| `ImportPage.f7d295f8` | 写死 | 这一行是什么 | 文字 | [ImportPage.tsx:439](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L439)、459 行 |
+| `ImportPage.0446fda7` | 写死 | 说明 | 文字 | [ImportPage.tsx:440](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L440)、462 行 |
+| `ImportPage.cdcff9c3` | 写死 | 第  | 正文 | [ImportPage.tsx:449](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L449) |
+| `ImportPage.fa5de1fd` | 写死 | 这一格的内容不对 | 文字 | [ImportPage.tsx:465](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L465) |
+| `ImportPage.25330d2d` | 写死 | 没有这一类的行。 | 文字 | [ImportPage.tsx:479](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L479) |
+| `ImportPage.5734c078` | 写死 | 另有 {…} 行没有问题，没有列出。 | 文字 | [ImportPage.tsx:485](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L485) |
+| `ImportPage.aa0a91e1` | 写死 | 另有 {…} 行没有列出。 | 文字 | [ImportPage.tsx:485](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L485) |
+| `ImportPage.5327806a` | 写死 | ；有变化就不会写入，会请你重新检查。写入是整份一起成功或一起不写。 | 文字 | [ImportPage.tsx:487](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L487) |
+| `ImportPage.cefeb357` | 写死 | 再检查一遍文件和商品有没有变 | 文字 | [ImportPage.tsx:487](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L487) |
+| `ImportPage.d63155da` | 写死 | 检查不会改动任何东西。点「确认导入」时，系统会把这份文件再传一次，并 | 文字 | [ImportPage.tsx:487](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L487) |
+| `ImportPage.78b34f39` | 写死 | 确认导入 | 文字 | [ImportPage.tsx:498](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L498)、521 行 |
+| `ImportPage.29872403` | 写死 | 确认导入？ | 文字 | [ImportPage.tsx:511](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L511) |
+| `ImportPage.b460e999` | 写死 | 取消 | 文字 | [ImportPage.tsx:518](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L518)、633 行 |
+| `ImportPage.ff270788` | 写死 | 正在导入… | 文字 | [ImportPage.tsx:520](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L520) |
+| `ImportPage.580b3419` | 写死 | 这个商品已上架，导入后大约 1 分钟生效。 | 文字 | [ImportPage.tsx:526](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L526) |
+| `ImportPage.63984a85` | 写死 | 会{willDo}。{…} | 文字 | [ImportPage.tsx:526](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L526) |
+| `ImportPage.28e3c93e` | 写死 | ；要改回去，只能再导入一次或在页面上改。 | 文字 | [ImportPage.tsx:528](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L528) |
+| `ImportPage.4a8c0ab1` | 写死 | 写入后不能一键撤销 | 文字 | [ImportPage.tsx:528](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L528) |
+| `ImportPage.06f8ff3c` | 写死 | 第一行是表头，不要改；每一行是一条价格， | 文字 | [ImportPage.tsx:539](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L539) |
+| `ImportPage.240bdc89` | 写死 | 一次最多 {maxBatchChanges} 行 | 文字 | [ImportPage.tsx:539](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L539) |
+| `ImportPage.2ceff7d7` | 写死 | 「价格编号」：导出的行带着它， | 文字 | [ImportPage.tsx:542](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L542) |
+| `ImportPage.7605ea4f` | 写死 | 。导入不会删除价格，要删请在页面上删。 | 文字 | [ImportPage.tsx:542](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L542) |
+| `ImportPage.8835e2db` | 写死 | 留着 = 修改这一条；新增的行留空 | 文字 | [ImportPage.tsx:542](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L542) |
+| `ImportPage.84eee31e` | 写死 | 「区域」填区域的名称，「车型组」填车型组的编码——只能用文件第二张表「填写说明」里列出的。 | 文字 | [ImportPage.tsx:544](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L544) |
+| `ImportPage.05e0b162` | 写死 | 。上车、下车不能是同一个区域。 | 文字 | [ImportPage.tsx:548](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L548) |
+| `ImportPage.44698ada` | 写死 | 「下车区域」：线路价才填（这个商品的另一个服务区域，只管「区域」上车、「下车区域」下车这一个方向）； | 文字 | [ImportPage.tsx:548](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L548) |
+| `ImportPage.fac6965f` | 写死 | 区域价留空 | 文字 | [ImportPage.tsx:548](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L548) |
+| `ImportPage.067598f2` | 写死 | 「含公里数」「超出每公里」：一口价选填，两格要一起填或都空着。含公里数是 1 到 2,000 的整数；超出的部分不足 1 公里按 1 公里算。 | 文字 | [ImportPage.tsx:550](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L550) |
+| `ImportPage.4abc49b3` | 写死 | 「上车加价」「下车加价」：只有「计价方式」填「区域加价」的行填，不加钱填 0；这时「区域」填加价区域。 | 文字 | [ImportPage.tsx:553](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L553) |
+| `ImportPage.0ae88593` | 写死 | 最多 {digits} 位小数 | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.823ff823` | 写死 | 只能填整数 | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.887a49d8` | 写死 | 结算价 | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.8ad0f771` | 写死 | 小数位多了会报错，不会自动四舍五入。 | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.a588182b` | 写死 | ，币种  | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.bce4b823` | 写死 | 金额是 | 文字 | [ImportPage.tsx:555](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L555) |
+| `ImportPage.a7983b4f` | 写死 | 日期写成 2026-10-01。「生效结束」留空 = 一直有效。 | 文字 | [ImportPage.tsx:557](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L557) |
+| `ImportPage.11cddc31` | 写死 | 不要用公式 | 文字 | [ImportPage.tsx:559](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L559) |
+| `ImportPage.b4846857` | 写死 | ：带公式的格子会报错，请填算好的数。 | 文字 | [ImportPage.tsx:559](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L559) |
+| `ImportPage.7a4b0e43` | 写死 | 一次最多 {maxRangeDays} 行 | 文字 | [ImportPage.tsx:565](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L565) |
+| `ImportPage.7ec327b1` | 写死 | 第一行是表头，不要改；每一行是一天， | 文字 | [ImportPage.tsx:565](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L565) |
+| `ImportPage.0dc5416e` | 写死 | （限量时没设的日子卖不出去）。 | 正文 | [ImportPage.tsx:578](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L578) |
+| `ImportPage.a9c5ac34` | 写死 | 填 0 = 停售；留空 = 清除 | 正文 | [ImportPage.tsx:578](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L578) |
+| `ImportPage.c9e0a005` | 写死 | 「可售单数」填 0 到 {…} 的整数。 | 正文 | [ImportPage.tsx:578](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L578) |
+| `ImportPage.574e55ea` | 写死 | 只能改今天和以后的日子。文件里没有的日子不会动。 | 文字 | [ImportPage.tsx:582](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L582) |
+| `ImportPage.576f955b` | 写死 | 不要用公式。 | 文字 | [ImportPage.tsx:584](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L584) |
+| `ImportPage.6057a324` | 写死 | 先导出一段日期的库存，在 Excel 里填好，再传到这里。 | 文字 | [ImportPage.tsx:597](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L597) |
+| `ImportPage.a6e25a52` | 写死 | 先下载模版或导出现有的价格，在 Excel 里填好，再传到这里。 | 文字 | [ImportPage.tsx:597](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L597) |
+| `ImportPage.2b0109b1` | 写死 | 检查不会改动任何东西 | 文字 | [ImportPage.tsx:598](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L598) |
+| `ImportPage.b68da193` | 写死 | ；你看过结果、点了确认才会写入。 | 文字 | [ImportPage.tsx:598](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L598) |
+| `ImportPage.c0a5ec9a` | 写死 | 传上来以后先检查， | 文字 | [ImportPage.tsx:598](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L598) |
+| `ImportPage.5702aa27` | 写死 | 下载空白模版 | 文字 | [ImportPage.tsx:604](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L604) |
+| `ImportPage.9235a7fc` | 写死 | 导出现有的价格 | 文字 | [ImportPage.tsx:607](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L607) |
+| `ImportPage.5648ee3c` | 写死 | 导出今后 90 天的库存 | 文字 | [ImportPage.tsx:612](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L612) |
+| `ImportPage.c08eb1dd` | 写死 | 正在准备文件… | 文字 | [ImportPage.tsx:615](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L615) |
+| `ImportPage.b03d330e` | 写死 | 怎么填 | 文字 | [ImportPage.tsx:618](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L618) |
+| `ImportPage.d621e82f` | 写死 | {…}没有小数。 | 文字 | [ImportPage.tsx:620](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L620) |
+| `ImportPage.4c67ccc6` | 写死 | 正在检查 | 文字 | [ImportPage.tsx:630](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L630) |
+| `ImportPage.7e0fcd57` | 写死 | 正在检查… | 文字 | [ImportPage.tsx:631](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L631) |
+| `ImportPage.f27473dd` | 写死 | 把 .xlsx 文件拖到这里，或 | 文字 | [ImportPage.tsx:646](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L646) |
+| `ImportPage.72d25a50` | 写死 | 选择文件 | 文字 | [ImportPage.tsx:649](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L649) |
+| `ImportPage.1821e40b` | 写死 | 只收 .xlsx，最大 1 MB | 文字 | [ImportPage.tsx:651](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L651) |
+| `ImportPage.b90ee5ce` | 写死 | 重试 | 文字 | [ImportPage.tsx:661](../../apps/web/src/pages/products/inventory/ImportPage.tsx#L661) |
 
 ## 多个页面共用：④ 库存（InventoryStep.tsx）
 
@@ -603,138 +603,138 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `InventoryStep.33017a56` | 写死 | 这个商品刚被别人修改过，已经载入最新的库存。请核对后再点一次。 | 文字 | [InventoryStep.tsx:158](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L158) |
-| `InventoryStep.7783dbfa` | 写死 | 同时有其他人在修改，这次没有{action}成功。请再点一次。 | 文字 | [InventoryStep.tsx:163](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L163) |
-| `InventoryStep.b7c038b4` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [InventoryStep.tsx:164](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L164) |
-| `InventoryStep.ddb9d1ff` | 写死 | 找不到这个商品，它可能已被别人删除。 | 文字 | [InventoryStep.tsx:166](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L166) |
-| `InventoryStep.694871cc` | 写死 | 库存按{cityName}当地的用车日期算。一天一个数，不分时段，也不分车型组。 | 文字 | [InventoryStep.tsx:173](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L173) |
-| `InventoryStep.bbcdd5e4` | 写死 | ④ 库存 | 文字 | [InventoryStep.tsx:177](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L177) |
-| `InventoryStep.0f0d7560` | 写死 | 已上架，改完大约 1 分钟生效 | 文字 | [InventoryStep.tsx:182](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L182) |
-| `InventoryStep.e8d222d4` | 写死 | 下一步 | 文字 | [InventoryStep.tsx:184](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L184) |
-| `InventoryStep.bf9179ae` | 写死 | 已经过去，只能看 | 文字 | [InventoryStep.tsx:203](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L203) |
-| `InventoryStep.cab6a71c` | 写死 | 超出可以设库存的范围 | 文字 | [InventoryStep.tsx:203](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L203)、550 行 |
-| `InventoryStep.6ec0cafd` | 写死 | 加载中 | 文字 | [InventoryStep.tsx:213](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L213) |
-| `InventoryStep.ac960dba` | 写死 | 没有加载出来 | 文字 | [InventoryStep.tsx:213](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L213) |
-| `InventoryStep.554c04b8` | 写死 | 已保存 {…} 的库存 | 文字 | [InventoryStep.tsx:239](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L239) |
-| `InventoryStep.510af151` | 写死 | 保存 | 文字 | [InventoryStep.tsx:242](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L242)、412、444、593、791 行 |
-| `InventoryStep.eada68d0` | 写死 | 库存模式 | 文字 | [InventoryStep.tsx:258](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L258) |
-| `InventoryStep.8f9efed0` | 写死 | 现在是： | 文字 | [InventoryStep.tsx:262](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L262) |
-| `InventoryStep.0d83bd13` | 写死 | 下面日历里设的数现在不起作用，改成限量后才生效。 | 文字 | [InventoryStep.tsx:266](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L266) |
-| `InventoryStep.9d3621bc` | 写死 | 每天接多少单都可以，不用设库存。{…} | 文字 | [InventoryStep.tsx:266](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L266) |
-| `InventoryStep.067994ce` | 写死 | 没有设库存的日子卖不出去。 | 文字 | [InventoryStep.tsx:269](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L269) |
-| `InventoryStep.cb6ed4ca` | 写死 | 每天最多接你设的单数。 | 文字 | [InventoryStep.tsx:269](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L269) |
-| `InventoryStep.16d2c181` | 写死 |  已上架，改完大约 1 分钟生效。 | 文字 | [InventoryStep.tsx:272](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L272) |
-| `InventoryStep.8becb910` | 写死 | 改成限量 | 文字 | [InventoryStep.tsx:277](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L277)、645 行 |
-| `InventoryStep.91906ec4` | 写死 | 改成不限量 | 文字 | [InventoryStep.tsx:277](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L277)、645 行 |
-| `InventoryStep.84d87d31` | 写死 | 从今天起没有一天有库存，这个商品现在卖不出去。 | 文字 | [InventoryStep.tsx:284](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L284) |
-| `InventoryStep.33093ea5` | 写死 | 限量时，没有设库存的日子不接单。请给要卖的日子设上库存，或改成不限量。 | 文字 | [InventoryStep.tsx:285](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L285) |
-| `InventoryStep.85f000f4` | 写死 | 批量设置 | 文字 | [InventoryStep.tsx:289](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L289)、316、357 行 |
-| `InventoryStep.c7ea020e` | 写死 | 这个月有 {length} 天没设库存，这些天卖不出去。 | 文字 | [InventoryStep.tsx:298](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L298) |
-| `InventoryStep.f437afef` | 写死 | 给这些天设库存 | 文字 | [InventoryStep.tsx:303](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L303) |
-| `InventoryStep.91607c04` | 写死 | 库存日历 | 文字 | [InventoryStep.tsx:313](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L313) |
-| `InventoryStep.98762d78` | 写死 | 导入 / 导出 | 正文 | [InventoryStep.tsx:317](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L317) |
-| `InventoryStep.a54f47fd` | 写死 | 正在准备文件… | 文字 | [InventoryStep.tsx:317](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L317) |
-| `InventoryStep.2588f9c5` | 写死 | 导出库存… | 文字 | [InventoryStep.tsx:319](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L319) |
-| `InventoryStep.98a006c7` | 写死 | 导入库存… | 文字 | [InventoryStep.tsx:325](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L325) |
-| `InventoryStep.b75525d2` | 写死 | 上个月 | 文字 | [InventoryStep.tsx:333](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L333) |
-| `InventoryStep.2d00106b` | 写死 | 下个月 | 文字 | [InventoryStep.tsx:337](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L337) |
-| `InventoryStep.071c332b` | 写死 | 回到本月 | 文字 | [InventoryStep.tsx:340](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L340) |
-| `InventoryStep.9d201ba5` | 写死 | 选一段日期 | 文字 | [InventoryStep.tsx:344](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L344) |
-| `InventoryStep.b04adf0b` | 写死 | 点一天直接改；拖动或用键盘选一段日期批量设置 | 文字 | [InventoryStep.tsx:346](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L346) |
-| `InventoryStep.74e97652` | 写死 | 再点结束的那一天 | 文字 | [InventoryStep.tsx:348](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L348) |
-| `InventoryStep.824ad41f` | 写死 | 点开始的那一天 | 文字 | [InventoryStep.tsx:348](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L348) |
-| `InventoryStep.76db51da` | 写死 | {from} 至 {to} | 文字 | [InventoryStep.tsx:353](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L353) |
-| `InventoryStep.8d632d03` | 写死 | 已选 | 正文 | [InventoryStep.tsx:353](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L353) |
-| `InventoryStep.da06fa0e` | 写死 | ，共 {…} 天 | 正文 | [InventoryStep.tsx:353](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L353) |
-| `InventoryStep.41ed9d9f` | 写死 | 取消选择 | 文字 | [InventoryStep.tsx:361](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L361) |
-| `InventoryStep.2232f998` | 写死 | {…}每一天的库存 | 文字 | [InventoryStep.tsx:369](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L369) |
-| `InventoryStep.38ab94e7` | 写死 | 日期是{cityName}当地的用车日期。没设 = 限量时这一天卖不出去；停售 = 你把这一天设成了 0。 | 文字 | [InventoryStep.tsx:387](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L387) |
-| `InventoryStep.5716beb5` | 写死 | {shownDate} 的库存 | 文字 | [InventoryStep.tsx:390](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L390) |
-| `InventoryStep.f5486b45` | 写死 | 关闭 | 按钮 | [InventoryStep.tsx:390](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L390) |
-| `InventoryStep.2890dc3d` | 写死 | 已改成限量 | 文字 | [InventoryStep.tsx:408](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L408) |
-| `InventoryStep.a1fd7d38` | 写死 | 已改成不限量 | 文字 | [InventoryStep.tsx:408](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L408) |
-| `InventoryStep.697fbe0a` | 写死 | 系统暂时无法保存，请稍后再试。 | 文字 | [InventoryStep.tsx:414](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L414) |
-| `InventoryStep.2d7b0ff0` | 写死 | 这些天本来就是这样，没有变化 | 文字 | [InventoryStep.tsx:437](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L437) |
-| `InventoryStep.2e1571fa` | 写死 | 已设置 {…} 天的库存 | 文字 | [InventoryStep.tsx:437](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L437) |
-| `InventoryStep.a8925f45` | 写死 | 可售 | 文字 | [InventoryStep.tsx:474](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L474) |
-| `InventoryStep.4e13100d` | 写死 | 可售单数 | 文字 | [InventoryStep.tsx:481](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L481) |
-| `InventoryStep.4ed988b2` | 写死 | 单 | 文字 | [InventoryStep.tsx:487](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L487) |
-| `InventoryStep.800755e4` | 写死 | 停售 | 文字 | [InventoryStep.tsx:493](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L493)、871 行 |
-| `InventoryStep.903a17d3` | 写死 | 这一天不接单。日历上写「停售」。 | 文字 | [InventoryStep.tsx:494](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L494) |
-| `InventoryStep.586b4371` | 写死 | 清除 | 文字 | [InventoryStep.tsx:500](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L500)、871 行 |
-| `InventoryStep.a9ffcc6a` | 写死 | 改回「没设」。{…} | 文字 | [InventoryStep.tsx:501](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L501) |
-| `InventoryStep.bd6f440f` | 写死 | 这一天同样卖不出去，日历上会一直标着提醒你。 | 文字 | [InventoryStep.tsx:501](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L501) |
-| `InventoryStep.f2030dbf` | 写死 | 不限量时没有影响。 | 文字 | [InventoryStep.tsx:501](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L501) |
-| `InventoryStep.5296e9a2` | 写死 | 这一天已经有 {…} 单，不能停售，也不能清除。最少可以改成 {…}（改成 {…} 就是不再接新单）。 | 文字 | [InventoryStep.tsx:504](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L504) |
-| `InventoryStep.d68100f3` | 写死 | 这一天已经有 {…} 单，可售单数不能少于 {…}。 | 文字 | [InventoryStep.tsx:534](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L534) |
-| `InventoryStep.ac581263` | 写死 | 加载中… | 文字 | [InventoryStep.tsx:545](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L545) |
-| `InventoryStep.64306ce4` | 写死 | 没设，卖不出去 | 文字 | [InventoryStep.tsx:550](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L550) |
-| `InventoryStep.890ced0a` | 写死 | 没设 | 文字 | [InventoryStep.tsx:550](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L550) |
-| `InventoryStep.c03c1474` | 写死 | 还剩 {…} 单 | 文字 | [InventoryStep.tsx:550](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L550) |
-| `InventoryStep.3f3004bc` | 写死 | 。现在是不限量，这个数不起作用 | 正文 | [InventoryStep.tsx:553](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L553) |
-| `InventoryStep.59b26d10` | 写死 | 现在是不限量，这一天没有预先设数。 | 正文 | [InventoryStep.tsx:553](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L553) |
-| `InventoryStep.9b4bcbfe` | 写死 |  单 | 文字 | [InventoryStep.tsx:553](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L553) |
-| `InventoryStep.d3e7c693` | 写死 |  · 已售 0 单 · 待付款 0 单 | 正文 | [InventoryStep.tsx:553](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L553) |
-| `InventoryStep.ee37664e` | 写死 | 限量时，没有设库存的日子不接单。 | 正文 | [InventoryStep.tsx:553](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L553) |
-| `InventoryStep.1c964926` | 写死 | 过去的日子只能看。 | 文字 | [InventoryStep.tsx:556](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L556) |
-| `InventoryStep.e314f58d` | 写死 | 最远只能设到 {last}（今天之后 {maxDaysAhead} 天）。 | 文字 | [InventoryStep.tsx:558](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L558) |
-| `InventoryStep.dab00631` | 写死 | 这一天改成： | 文字 | [InventoryStep.tsx:574](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L574) |
-| `InventoryStep.3b8999b0` | 写死 | 这一天改成 | 文字 | [InventoryStep.tsx:577](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L577) |
-| `InventoryStep.70b8b66e` | 写死 | 保存中… | 文字 | [InventoryStep.tsx:592](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L592)、644、778、790 行 |
-| `InventoryStep.67b73742` | 写死 | 改成限量？ | 文字 | [InventoryStep.tsx:631](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L631) |
-| `InventoryStep.9029c8d8` | 写死 | 改成不限量？ | 文字 | [InventoryStep.tsx:631](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L631) |
-| `InventoryStep.1b10d6a4` | 写死 | 取消 | 文字 | [InventoryStep.tsx:637](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L637)、788、951 行 |
-| `InventoryStep.07f48f20` | 写死 | 先去设库存 | 文字 | [InventoryStep.tsx:641](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L641) |
-| `InventoryStep.6654afd2` | 写死 | ，下多少单都会接。你设好的每日库存会留着，但不起作用；以后改回限量时还在。 | 文字 | [InventoryStep.tsx:653](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L653) |
-| `InventoryStep.b994cad0` | 写死 | 每天不再限制接单的数量 | 文字 | [InventoryStep.tsx:653](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L653) |
-| `InventoryStep.e87b931b` | 写死 | 改成不限量后， | 文字 | [InventoryStep.tsx:653](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L653) |
-| `InventoryStep.030e743d` | 写死 | 每天最多接你设的单数；没有设库存的日子卖不出去 | 文字 | [InventoryStep.tsx:658](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L658) |
-| `InventoryStep.3e29473c` | 写死 | 改成限量后， | 文字 | [InventoryStep.tsx:658](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L658) |
-| `InventoryStep.1ae8a56d` | 写死 | 现在改成限量，这个商品每一天都卖不出去，直到你设上。建议先点「先去设库存」，设好再改。 | 文字 | [InventoryStep.tsx:665](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L665) |
-| `InventoryStep.2950045d` | 写死 | 你还没有给任何一天设库存。 | 文字 | [InventoryStep.tsx:665](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L665) |
-| `InventoryStep.71deaae5` | 写死 | 今后一年里，你已经给 {…} 天设了库存（其中 {…} 天有库存可卖），最晚设到 {…}。其余的日子卖不出去。 | 文字 | [InventoryStep.tsx:669](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L669) |
-| `InventoryStep.be1889ce` | 写死 | 这个商品已上架，改完大约 1 分钟生效。 | 文字 | [InventoryStep.tsx:674](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L674) |
-| `InventoryStep.416096cb` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [InventoryStep.tsx:735](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L735) |
-| `InventoryStep.81b6b62e` | 写死 | 到 | 文字 | [InventoryStep.tsx:742](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L742)、938 行 |
-| `InventoryStep.c513fb2f` | 写死 | 从 | 文字 | [InventoryStep.tsx:742](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L742)、938 行 |
-| `InventoryStep.23d34544` | 写死 | 年-月-日 | 文字 | [InventoryStep.tsx:751](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L751) |
-| `InventoryStep.86f65417` | 写死 | 批量设置库存 | 文字 | [InventoryStep.tsx:770](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L770) |
-| `InventoryStep.c237acf4` | 写死 | 要改 {…} 天，确定吗？ | 文字 | [InventoryStep.tsx:777](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L777) |
-| `InventoryStep.7b79abbf` | 写死 | 确定 | 文字 | [InventoryStep.tsx:779](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L779) |
-| `InventoryStep.42d87b64` | 写死 | 再看看 | 文字 | [InventoryStep.tsx:782](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L782) |
-| `InventoryStep.943c6b1d` | 写死 | 日期 | 文字 | [InventoryStep.tsx:810](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L810)、968 行 |
-| `InventoryStep.17416d96` | 写死 | 日期从 | 文字 | [InventoryStep.tsx:816](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L816) |
-| `InventoryStep.ce0f4d61` | 写死 | 日期到 | 文字 | [InventoryStep.tsx:817](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L817) |
-| `InventoryStep.40652e2d` | 写死 | 用车日期，两头都算；写成 2026-01-31 这样。 | 文字 | [InventoryStep.tsx:820](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L820) |
-| `InventoryStep.41b2bd91` | 写死 | 哪几天 | 文字 | [InventoryStep.tsx:824](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L824)、829 行 |
-| `InventoryStep.b6d1a511` | 写死 | 每天 | 文字 | [InventoryStep.tsx:832](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L832) |
-| `InventoryStep.8ab3b601` | 写死 | 只设每周的某几天 | 文字 | [InventoryStep.tsx:836](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L836) |
-| `InventoryStep.013bace2` | 写死 | 每周的哪几天 | 文字 | [InventoryStep.tsx:840](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L840) |
-| `InventoryStep.1905578e` | 写死 | 工作日 | 文字 | [InventoryStep.tsx:852](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L852) |
-| `InventoryStep.f9001f18` | 写死 | 周末 | 文字 | [InventoryStep.tsx:855](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L855) |
-| `InventoryStep.ba761e8d` | 写死 | 设成 | 文字 | [InventoryStep.tsx:863](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L863)、868 行 |
-| `InventoryStep.2062769c` | 写死 | 和 | 正文 | [InventoryStep.tsx:871](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L871) |
-| `InventoryStep.4903acb8` | 写死 | ，现在的效果一样：这些天都不接单。区别是—— | 正文 | [InventoryStep.tsx:871](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L871) |
-| `InventoryStep.96e8fef2` | 写死 | 是「还没定」，日历上写「没设」，限量时会一直用警告色提醒你。不确定就用停售。 | 正文 | [InventoryStep.tsx:871](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L871) |
-| `InventoryStep.e3faae75` | 写死 | 是你定下来的「这几天不卖」，日历上写「停售」，不再提醒； | 正文 | [InventoryStep.tsx:871](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L871) |
-| `InventoryStep.513494c6` | 写死 | 没有保存，一天都没有改。 | 文字 | [InventoryStep.tsx:877](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L877) |
-| `InventoryStep.cd236f87` | 写死 | 这样保存不了。 | 文字 | [InventoryStep.tsx:877](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L877) |
-| `InventoryStep.458422d4` | 写死 | 不能停售，也不能清除： | 文字 | [InventoryStep.tsx:878](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L878) |
-| `InventoryStep.cf533770` | 写死 | 这 {…} 天已经有订单占着库存，{…} | 文字 | [InventoryStep.tsx:878](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L878) |
-| `InventoryStep.d4383bd8` | 写死 | 可售单数不能少于已占用的单数： | 文字 | [InventoryStep.tsx:878](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L878) |
-| `InventoryStep.9b01502e` | 写死 | 还有 {…} 天 | 文字 | [InventoryStep.tsx:885](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L885) |
-| `InventoryStep.4abaee46` | 写死 | 把数量改成不少于  | 文字 | [InventoryStep.tsx:890](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L890) |
-| `InventoryStep.a1c37512` | 写死 | ，或改日期避开这几天。 | 文字 | [InventoryStep.tsx:890](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L890) |
-| `InventoryStep.8e4be60d` | 写死 | 请改日期避开这几天。 | 文字 | [InventoryStep.tsx:893](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L893) |
-| `InventoryStep.8b702b94` | 写死 | 请填开始日期 | 文字 | [InventoryStep.tsx:930](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L930) |
-| `InventoryStep.f5340fbb` | 写死 | 请填结束日期 | 文字 | [InventoryStep.tsx:931](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L931) |
-| `InventoryStep.f7962180` | 写死 | 结束日期不能早于开始日期 | 文字 | [InventoryStep.tsx:932](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L932) |
-| `InventoryStep.6fdcb160` | 写死 | 一次最多导出 {maxRangeDays} 天 | 文字 | [InventoryStep.tsx:933](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L933) |
-| `InventoryStep.30e99ea7` | 写死 | 导出日期从 | 文字 | [InventoryStep.tsx:938](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L938)、970 行 |
-| `InventoryStep.5e0cb5a4` | 写死 | 导出库存 | 文字 | [InventoryStep.tsx:946](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L946) |
-| `InventoryStep.36c14b17` | 写死 | 导出 | 文字 | [InventoryStep.tsx:954](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L954) |
-| `InventoryStep.41221a20` | 写死 | 导出日期到 | 文字 | [InventoryStep.tsx:971](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L971) |
-| `InventoryStep.2a4bb145` | 写死 | 每天一行。没设的日子那一格是空的——填上数再导入就是设置，所以它也是导入用的模版。 | 文字 | [InventoryStep.tsx:976](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L976) |
+| `InventoryStep.33017a56` | 写死 | 这个商品刚被别人修改过，已经载入最新的库存。请核对后再点一次。 | 文字 | [InventoryStep.tsx:161](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L161) |
+| `InventoryStep.7783dbfa` | 写死 | 同时有其他人在修改，这次没有{action}成功。请再点一次。 | 文字 | [InventoryStep.tsx:166](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L166) |
+| `InventoryStep.b7c038b4` | 写死 | 这个商品已上架，改成这样就不满足上架的条件了。 | 文字 | [InventoryStep.tsx:167](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L167) |
+| `InventoryStep.ddb9d1ff` | 写死 | 找不到这个商品，它可能已被别人删除。 | 文字 | [InventoryStep.tsx:169](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L169) |
+| `InventoryStep.694871cc` | 写死 | 库存按{cityName}当地的用车日期算。一天一个数，不分时段，也不分车型组。 | 文字 | [InventoryStep.tsx:176](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L176) |
+| `InventoryStep.bbcdd5e4` | 写死 | ④ 库存 | 文字 | [InventoryStep.tsx:180](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L180) |
+| `InventoryStep.0f0d7560` | 写死 | 已上架，改完大约 1 分钟生效 | 文字 | [InventoryStep.tsx:185](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L185) |
+| `InventoryStep.e8d222d4` | 写死 | 下一步 | 文字 | [InventoryStep.tsx:187](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L187) |
+| `InventoryStep.bf9179ae` | 写死 | 已经过去，只能看 | 文字 | [InventoryStep.tsx:206](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L206) |
+| `InventoryStep.cab6a71c` | 写死 | 超出可以设库存的范围 | 文字 | [InventoryStep.tsx:206](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L206)、563 行 |
+| `InventoryStep.6ec0cafd` | 写死 | 加载中 | 文字 | [InventoryStep.tsx:216](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L216) |
+| `InventoryStep.ac960dba` | 写死 | 没有加载出来 | 文字 | [InventoryStep.tsx:216](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L216) |
+| `InventoryStep.554c04b8` | 写死 | 已保存 {…} 的库存 | 文字 | [InventoryStep.tsx:242](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L242) |
+| `InventoryStep.510af151` | 写死 | 保存 | 文字 | [InventoryStep.tsx:245](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L245)、425、457、606、804 行 |
+| `InventoryStep.eada68d0` | 写死 | 库存模式 | 文字 | [InventoryStep.tsx:261](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L261) |
+| `InventoryStep.8f9efed0` | 写死 | 现在是： | 文字 | [InventoryStep.tsx:265](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L265) |
+| `InventoryStep.0d83bd13` | 写死 | 下面日历里设的数现在不起作用，改成限量后才生效。 | 文字 | [InventoryStep.tsx:269](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L269) |
+| `InventoryStep.9d3621bc` | 写死 | 每天接多少单都可以，不用设库存。{…} | 文字 | [InventoryStep.tsx:269](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L269) |
+| `InventoryStep.067994ce` | 写死 | 没有设库存的日子卖不出去。 | 文字 | [InventoryStep.tsx:272](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L272) |
+| `InventoryStep.cb6ed4ca` | 写死 | 每天最多接你设的单数。 | 文字 | [InventoryStep.tsx:272](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L272) |
+| `InventoryStep.16d2c181` | 写死 |  已上架，改完大约 1 分钟生效。 | 文字 | [InventoryStep.tsx:275](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L275) |
+| `InventoryStep.8becb910` | 写死 | 改成限量 | 文字 | [InventoryStep.tsx:280](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L280)、658 行 |
+| `InventoryStep.91906ec4` | 写死 | 改成不限量 | 文字 | [InventoryStep.tsx:280](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L280)、658 行 |
+| `InventoryStep.84d87d31` | 写死 | 从今天起没有一天有库存，这个商品现在卖不出去。 | 文字 | [InventoryStep.tsx:287](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L287) |
+| `InventoryStep.33093ea5` | 写死 | 限量时，没有设库存的日子不接单。请给要卖的日子设上库存，或改成不限量。 | 文字 | [InventoryStep.tsx:288](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L288) |
+| `InventoryStep.85f000f4` | 写死 | 批量设置 | 文字 | [InventoryStep.tsx:292](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L292)、319、370 行 |
+| `InventoryStep.c7ea020e` | 写死 | 这个月有 {length} 天没设库存，这些天卖不出去。 | 文字 | [InventoryStep.tsx:301](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L301) |
+| `InventoryStep.f437afef` | 写死 | 给这些天设库存 | 文字 | [InventoryStep.tsx:306](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L306) |
+| `InventoryStep.91607c04` | 写死 | 库存日历 | 文字 | [InventoryStep.tsx:316](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L316) |
+| `InventoryStep.98762d78` | 写死 | 导入 / 导出 | 文字 | [InventoryStep.tsx:320](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L320) |
+| `InventoryStep.a54f47fd` | 写死 | 正在准备文件… | 文字 | [InventoryStep.tsx:320](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L320) |
+| `InventoryStep.2588f9c5` | 写死 | 导出库存… | 文字 | [InventoryStep.tsx:322](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L322) |
+| `InventoryStep.98a006c7` | 写死 | 导入库存… | 文字 | [InventoryStep.tsx:328](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L328) |
+| `InventoryStep.b75525d2` | 写死 | 上个月 | 文字 | [InventoryStep.tsx:336](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L336) |
+| `InventoryStep.2d00106b` | 写死 | 下个月 | 文字 | [InventoryStep.tsx:340](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L340) |
+| `InventoryStep.071c332b` | 写死 | 回到本月 | 文字 | [InventoryStep.tsx:343](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L343) |
+| `InventoryStep.9d201ba5` | 写死 | 选一段日期 | 文字 | [InventoryStep.tsx:347](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L347) |
+| `InventoryStep.b04adf0b` | 写死 | 点一天直接改；拖动或用键盘选一段日期批量设置 | 文字 | [InventoryStep.tsx:349](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L349) |
+| `InventoryStep.74e97652` | 写死 | 再点结束的那一天 | 文字 | [InventoryStep.tsx:351](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L351) |
+| `InventoryStep.824ad41f` | 写死 | 点开始的那一天 | 文字 | [InventoryStep.tsx:351](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L351) |
+| `InventoryStep.76db51da` | 写死 | {from} 至 {to} | 正文 | [InventoryStep.tsx:364](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L364) |
+| `InventoryStep.8d632d03` | 写死 | 已选 | 正文 | [InventoryStep.tsx:364](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L364) |
+| `InventoryStep.da06fa0e` | 写死 | ，共 {…} 天 | 正文 | [InventoryStep.tsx:364](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L364) |
+| `InventoryStep.41ed9d9f` | 写死 | 取消选择 | 文字 | [InventoryStep.tsx:374](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L374) |
+| `InventoryStep.2232f998` | 写死 | {…}每一天的库存 | 文字 | [InventoryStep.tsx:382](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L382) |
+| `InventoryStep.38ab94e7` | 写死 | 日期是{cityName}当地的用车日期。没设 = 限量时这一天卖不出去；停售 = 你把这一天设成了 0。 | 文字 | [InventoryStep.tsx:400](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L400) |
+| `InventoryStep.5716beb5` | 写死 | {shownDate} 的库存 | 文字 | [InventoryStep.tsx:403](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L403) |
+| `InventoryStep.f5486b45` | 写死 | 关闭 | 文字 | [InventoryStep.tsx:403](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L403) |
+| `InventoryStep.2890dc3d` | 写死 | 已改成限量 | 文字 | [InventoryStep.tsx:421](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L421) |
+| `InventoryStep.a1fd7d38` | 写死 | 已改成不限量 | 文字 | [InventoryStep.tsx:421](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L421) |
+| `InventoryStep.697fbe0a` | 写死 | 系统暂时无法保存，请稍后再试。 | 文字 | [InventoryStep.tsx:427](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L427) |
+| `InventoryStep.2d7b0ff0` | 写死 | 这些天本来就是这样，没有变化 | 文字 | [InventoryStep.tsx:450](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L450) |
+| `InventoryStep.2e1571fa` | 写死 | 已设置 {…} 天的库存 | 文字 | [InventoryStep.tsx:450](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L450) |
+| `InventoryStep.a8925f45` | 写死 | 可售 | 文字 | [InventoryStep.tsx:487](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L487) |
+| `InventoryStep.4e13100d` | 写死 | 可售单数 | 文字 | [InventoryStep.tsx:494](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L494) |
+| `InventoryStep.4ed988b2` | 写死 | 单 | 文字 | [InventoryStep.tsx:500](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L500) |
+| `InventoryStep.800755e4` | 写死 | 停售 | 文字 | [InventoryStep.tsx:506](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L506)、884 行 |
+| `InventoryStep.903a17d3` | 写死 | 这一天不接单。日历上写「停售」。 | 文字 | [InventoryStep.tsx:507](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L507) |
+| `InventoryStep.586b4371` | 写死 | 清除 | 文字 | [InventoryStep.tsx:513](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L513)、884 行 |
+| `InventoryStep.a9ffcc6a` | 写死 | 改回「没设」。{…} | 文字 | [InventoryStep.tsx:514](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L514) |
+| `InventoryStep.bd6f440f` | 写死 | 这一天同样卖不出去，日历上会一直标着提醒你。 | 文字 | [InventoryStep.tsx:514](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L514) |
+| `InventoryStep.f2030dbf` | 写死 | 不限量时没有影响。 | 文字 | [InventoryStep.tsx:514](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L514) |
+| `InventoryStep.5296e9a2` | 写死 | 这一天已经有 {…} 单，不能停售，也不能清除。最少可以改成 {…}（改成 {…} 就是不再接新单）。 | 文字 | [InventoryStep.tsx:517](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L517) |
+| `InventoryStep.d68100f3` | 写死 | 这一天已经有 {…} 单，可售单数不能少于 {…}。 | 文字 | [InventoryStep.tsx:547](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L547) |
+| `InventoryStep.ac581263` | 写死 | 加载中… | 文字 | [InventoryStep.tsx:558](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L558) |
+| `InventoryStep.64306ce4` | 写死 | 没设，卖不出去 | 文字 | [InventoryStep.tsx:563](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L563) |
+| `InventoryStep.890ced0a` | 写死 | 没设 | 文字 | [InventoryStep.tsx:563](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L563) |
+| `InventoryStep.c03c1474` | 写死 | 还剩 {…} 单 | 文字 | [InventoryStep.tsx:563](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L563) |
+| `InventoryStep.3f3004bc` | 写死 | 。现在是不限量，这个数不起作用 | 正文 | [InventoryStep.tsx:566](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L566) |
+| `InventoryStep.59b26d10` | 写死 | 现在是不限量，这一天没有预先设数。 | 正文 | [InventoryStep.tsx:566](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L566) |
+| `InventoryStep.9b4bcbfe` | 写死 |  单 | 文字 | [InventoryStep.tsx:566](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L566) |
+| `InventoryStep.d3e7c693` | 写死 |  · 已售 0 单 · 待付款 0 单 | 正文 | [InventoryStep.tsx:566](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L566) |
+| `InventoryStep.ee37664e` | 写死 | 限量时，没有设库存的日子不接单。 | 正文 | [InventoryStep.tsx:566](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L566) |
+| `InventoryStep.1c964926` | 写死 | 过去的日子只能看。 | 文字 | [InventoryStep.tsx:569](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L569) |
+| `InventoryStep.e314f58d` | 写死 | 最远只能设到 {last}（今天之后 {maxDaysAhead} 天）。 | 文字 | [InventoryStep.tsx:571](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L571) |
+| `InventoryStep.dab00631` | 写死 | 这一天改成： | 文字 | [InventoryStep.tsx:587](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L587) |
+| `InventoryStep.3b8999b0` | 写死 | 这一天改成 | 文字 | [InventoryStep.tsx:590](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L590) |
+| `InventoryStep.70b8b66e` | 写死 | 保存中… | 文字 | [InventoryStep.tsx:605](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L605)、657、791、803 行 |
+| `InventoryStep.67b73742` | 写死 | 改成限量？ | 文字 | [InventoryStep.tsx:644](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L644) |
+| `InventoryStep.9029c8d8` | 写死 | 改成不限量？ | 文字 | [InventoryStep.tsx:644](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L644) |
+| `InventoryStep.1b10d6a4` | 写死 | 取消 | 文字 | [InventoryStep.tsx:650](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L650)、801、964 行 |
+| `InventoryStep.07f48f20` | 写死 | 先去设库存 | 文字 | [InventoryStep.tsx:654](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L654) |
+| `InventoryStep.6654afd2` | 写死 | ，下多少单都会接。你设好的每日库存会留着，但不起作用；以后改回限量时还在。 | 文字 | [InventoryStep.tsx:666](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L666) |
+| `InventoryStep.b994cad0` | 写死 | 每天不再限制接单的数量 | 文字 | [InventoryStep.tsx:666](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L666) |
+| `InventoryStep.e87b931b` | 写死 | 改成不限量后， | 文字 | [InventoryStep.tsx:666](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L666) |
+| `InventoryStep.030e743d` | 写死 | 每天最多接你设的单数；没有设库存的日子卖不出去 | 文字 | [InventoryStep.tsx:671](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L671) |
+| `InventoryStep.3e29473c` | 写死 | 改成限量后， | 文字 | [InventoryStep.tsx:671](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L671) |
+| `InventoryStep.1ae8a56d` | 写死 | 现在改成限量，这个商品每一天都卖不出去，直到你设上。建议先点「先去设库存」，设好再改。 | 文字 | [InventoryStep.tsx:678](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L678) |
+| `InventoryStep.2950045d` | 写死 | 你还没有给任何一天设库存。 | 文字 | [InventoryStep.tsx:678](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L678) |
+| `InventoryStep.71deaae5` | 写死 | 今后一年里，你已经给 {…} 天设了库存（其中 {…} 天有库存可卖），最晚设到 {…}。其余的日子卖不出去。 | 文字 | [InventoryStep.tsx:682](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L682) |
+| `InventoryStep.be1889ce` | 写死 | 这个商品已上架，改完大约 1 分钟生效。 | 文字 | [InventoryStep.tsx:687](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L687) |
+| `InventoryStep.416096cb` | 写死 | 提交的内容不符合要求，请检查后重试。 | 文字 | [InventoryStep.tsx:748](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L748) |
+| `InventoryStep.81b6b62e` | 写死 | 到 | 文字 | [InventoryStep.tsx:755](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L755)、951 行 |
+| `InventoryStep.c513fb2f` | 写死 | 从 | 文字 | [InventoryStep.tsx:755](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L755)、951 行 |
+| `InventoryStep.23d34544` | 写死 | 年-月-日 | 文字 | [InventoryStep.tsx:764](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L764) |
+| `InventoryStep.86f65417` | 写死 | 批量设置库存 | 文字 | [InventoryStep.tsx:783](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L783) |
+| `InventoryStep.c237acf4` | 写死 | 要改 {…} 天，确定吗？ | 文字 | [InventoryStep.tsx:790](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L790) |
+| `InventoryStep.7b79abbf` | 写死 | 确定 | 文字 | [InventoryStep.tsx:792](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L792) |
+| `InventoryStep.42d87b64` | 写死 | 再看看 | 文字 | [InventoryStep.tsx:795](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L795) |
+| `InventoryStep.943c6b1d` | 写死 | 日期 | 文字 | [InventoryStep.tsx:823](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L823)、981 行 |
+| `InventoryStep.17416d96` | 写死 | 日期从 | 文字 | [InventoryStep.tsx:829](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L829) |
+| `InventoryStep.ce0f4d61` | 写死 | 日期到 | 文字 | [InventoryStep.tsx:830](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L830) |
+| `InventoryStep.40652e2d` | 写死 | 用车日期，两头都算；写成 2026-01-31 这样。 | 文字 | [InventoryStep.tsx:833](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L833) |
+| `InventoryStep.41b2bd91` | 写死 | 哪几天 | 文字 | [InventoryStep.tsx:837](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L837)、842 行 |
+| `InventoryStep.b6d1a511` | 写死 | 每天 | 文字 | [InventoryStep.tsx:845](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L845) |
+| `InventoryStep.8ab3b601` | 写死 | 只设每周的某几天 | 文字 | [InventoryStep.tsx:849](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L849) |
+| `InventoryStep.013bace2` | 写死 | 每周的哪几天 | 文字 | [InventoryStep.tsx:853](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L853) |
+| `InventoryStep.1905578e` | 写死 | 工作日 | 文字 | [InventoryStep.tsx:865](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L865) |
+| `InventoryStep.f9001f18` | 写死 | 周末 | 文字 | [InventoryStep.tsx:868](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L868) |
+| `InventoryStep.ba761e8d` | 写死 | 设成 | 文字 | [InventoryStep.tsx:876](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L876)、881 行 |
+| `InventoryStep.2062769c` | 写死 | 和 | 正文 | [InventoryStep.tsx:884](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L884) |
+| `InventoryStep.4903acb8` | 写死 | ，现在的效果一样：这些天都不接单。区别是—— | 正文 | [InventoryStep.tsx:884](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L884) |
+| `InventoryStep.96e8fef2` | 写死 | 是「还没定」，日历上写「没设」，限量时会一直用警告色提醒你。不确定就用停售。 | 正文 | [InventoryStep.tsx:884](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L884) |
+| `InventoryStep.e3faae75` | 写死 | 是你定下来的「这几天不卖」，日历上写「停售」，不再提醒； | 正文 | [InventoryStep.tsx:884](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L884) |
+| `InventoryStep.513494c6` | 写死 | 没有保存，一天都没有改。 | 文字 | [InventoryStep.tsx:890](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L890) |
+| `InventoryStep.cd236f87` | 写死 | 这样保存不了。 | 文字 | [InventoryStep.tsx:890](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L890) |
+| `InventoryStep.458422d4` | 写死 | 不能停售，也不能清除： | 文字 | [InventoryStep.tsx:891](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L891) |
+| `InventoryStep.cf533770` | 写死 | 这 {…} 天已经有订单占着库存，{…} | 文字 | [InventoryStep.tsx:891](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L891) |
+| `InventoryStep.d4383bd8` | 写死 | 可售单数不能少于已占用的单数： | 文字 | [InventoryStep.tsx:891](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L891) |
+| `InventoryStep.9b01502e` | 写死 | 还有 {…} 天 | 文字 | [InventoryStep.tsx:898](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L898) |
+| `InventoryStep.4abaee46` | 写死 | 把数量改成不少于  | 文字 | [InventoryStep.tsx:903](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L903) |
+| `InventoryStep.a1c37512` | 写死 | ，或改日期避开这几天。 | 文字 | [InventoryStep.tsx:903](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L903) |
+| `InventoryStep.8e4be60d` | 写死 | 请改日期避开这几天。 | 文字 | [InventoryStep.tsx:906](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L906) |
+| `InventoryStep.8b702b94` | 写死 | 请填开始日期 | 文字 | [InventoryStep.tsx:943](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L943) |
+| `InventoryStep.f5340fbb` | 写死 | 请填结束日期 | 文字 | [InventoryStep.tsx:944](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L944) |
+| `InventoryStep.f7962180` | 写死 | 结束日期不能早于开始日期 | 文字 | [InventoryStep.tsx:945](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L945) |
+| `InventoryStep.6fdcb160` | 写死 | 一次最多导出 {maxRangeDays} 天 | 文字 | [InventoryStep.tsx:946](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L946) |
+| `InventoryStep.30e99ea7` | 写死 | 导出日期从 | 文字 | [InventoryStep.tsx:951](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L951)、983 行 |
+| `InventoryStep.5e0cb5a4` | 写死 | 导出库存 | 文字 | [InventoryStep.tsx:959](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L959) |
+| `InventoryStep.36c14b17` | 写死 | 导出 | 文字 | [InventoryStep.tsx:967](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L967) |
+| `InventoryStep.41221a20` | 写死 | 导出日期到 | 文字 | [InventoryStep.tsx:984](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L984) |
+| `InventoryStep.2a4bb145` | 写死 | 每天一行。没设的日子那一格是空的——填上数再导入就是设置，所以它也是导入用的模版。 | 文字 | [InventoryStep.tsx:989](../../apps/web/src/pages/products/inventory/InventoryStep.tsx#L989) |
 
 ## 多个页面共用：导出 / 下载模版（useDownload.tsx）
 
@@ -1799,21 +1799,21 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `useProductActions.6bfa43b5` | 写死 | 已下架「{…}」 | 文字 | [useProductActions.tsx:57](../../apps/web/src/pages/products/useProductActions.tsx#L57) |
-| `useProductActions.b9c083d6` | 写死 | 已删除草稿「{…}」 | 文字 | [useProductActions.tsx:62](../../apps/web/src/pages/products/useProductActions.tsx#L62) |
-| `useProductActions.25e2d7ac` | 写死 | 删除 | 文字 | [useProductActions.tsx:66](../../apps/web/src/pages/products/useProductActions.tsx#L66)、94、160 行 |
-| `useProductActions.90e63c68` | 写死 | 下架 | 文字 | [useProductActions.tsx:66](../../apps/web/src/pages/products/useProductActions.tsx#L66)、94、165 行 |
-| `useProductActions.aa55468f` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useProductActions.tsx:70](../../apps/web/src/pages/products/useProductActions.tsx#L70) |
-| `useProductActions.b75a82fa` | 写死 | 这个商品已经上过架，不再是草稿。不想卖的话可以下架。 | 文字 | [useProductActions.tsx:72](../../apps/web/src/pages/products/useProductActions.tsx#L72) |
-| `useProductActions.0e5f12ca` | 写死 | {verb}没有成功。{…} | 文字 | [useProductActions.tsx:79](../../apps/web/src/pages/products/useProductActions.tsx#L79) |
-| `useProductActions.4e3419f9` | 写死 | 删除草稿「{name}」？ | 文字 | [useProductActions.tsx:98](../../apps/web/src/pages/products/useProductActions.tsx#L98) |
-| `useProductActions.744fb7fb` | 写死 | 下架「{name}」？ | 文字 | [useProductActions.tsx:98](../../apps/web/src/pages/products/useProductActions.tsx#L98) |
-| `useProductActions.0bea47ee` | 写死 | 知道了 | 文字 | [useProductActions.tsx:105](../../apps/web/src/pages/products/useProductActions.tsx#L105) |
-| `useProductActions.785a720a` | 写死 | 取消 | 文字 | [useProductActions.tsx:110](../../apps/web/src/pages/products/useProductActions.tsx#L110) |
-| `useProductActions.2a8ce401` | 写死 | {verb}中… | 文字 | [useProductActions.tsx:112](../../apps/web/src/pages/products/useProductActions.tsx#L112) |
-| `useProductActions.21f602a6` | 写死 | 现在不能{verb}。 | 文字 | [useProductActions.tsx:122](../../apps/web/src/pages/products/useProductActions.tsx#L122) |
-| `useProductActions.88d4aab6` | 写死 | 删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。 | 文字 | [useProductActions.tsx:130](../../apps/web/src/pages/products/useProductActions.tsx#L130) |
-| `useProductActions.1d7fa69f` | 写死 | 下架后，这个商品不再参与报价，不会再有新订单。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
-| `useProductActions.2d8bc7a7` | 写死 | 之后可以重新上架，重新上架时会再检查一遍。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
-| `useProductActions.f75497ce` | 写死 | 已经接到的订单不受影响，仍然要照常履约。 | 文字 | [useProductActions.tsx:133](../../apps/web/src/pages/products/useProductActions.tsx#L133) |
-| `useProductActions.caefd175` | 写死 | 上架检查 | 文字 | [useProductActions.tsx:155](../../apps/web/src/pages/products/useProductActions.tsx#L155) |
+| `useProductActions.6bfa43b5` | 写死 | 已下架「{…}」 | 文字 | [useProductActions.tsx:56](../../apps/web/src/pages/products/useProductActions.tsx#L56) |
+| `useProductActions.b9c083d6` | 写死 | 已删除草稿「{…}」 | 文字 | [useProductActions.tsx:61](../../apps/web/src/pages/products/useProductActions.tsx#L61) |
+| `useProductActions.25e2d7ac` | 写死 | 删除 | 文字 | [useProductActions.tsx:65](../../apps/web/src/pages/products/useProductActions.tsx#L65)、93、159 行 |
+| `useProductActions.90e63c68` | 写死 | 下架 | 文字 | [useProductActions.tsx:65](../../apps/web/src/pages/products/useProductActions.tsx#L65)、93、164 行 |
+| `useProductActions.aa55468f` | 写死 | 「{name}」已经被别人删除了。 | 文字 | [useProductActions.tsx:69](../../apps/web/src/pages/products/useProductActions.tsx#L69) |
+| `useProductActions.b75a82fa` | 写死 | 这个商品已经上过架，不再是草稿。不想卖的话可以下架。 | 文字 | [useProductActions.tsx:71](../../apps/web/src/pages/products/useProductActions.tsx#L71) |
+| `useProductActions.0e5f12ca` | 写死 | {verb}没有成功。{…} | 文字 | [useProductActions.tsx:78](../../apps/web/src/pages/products/useProductActions.tsx#L78) |
+| `useProductActions.4e3419f9` | 写死 | 删除草稿「{name}」？ | 文字 | [useProductActions.tsx:97](../../apps/web/src/pages/products/useProductActions.tsx#L97) |
+| `useProductActions.744fb7fb` | 写死 | 下架「{name}」？ | 文字 | [useProductActions.tsx:97](../../apps/web/src/pages/products/useProductActions.tsx#L97) |
+| `useProductActions.0bea47ee` | 写死 | 知道了 | 文字 | [useProductActions.tsx:104](../../apps/web/src/pages/products/useProductActions.tsx#L104) |
+| `useProductActions.785a720a` | 写死 | 取消 | 文字 | [useProductActions.tsx:109](../../apps/web/src/pages/products/useProductActions.tsx#L109) |
+| `useProductActions.2a8ce401` | 写死 | {verb}中… | 文字 | [useProductActions.tsx:111](../../apps/web/src/pages/products/useProductActions.tsx#L111) |
+| `useProductActions.21f602a6` | 写死 | 现在不能{verb}。 | 文字 | [useProductActions.tsx:121](../../apps/web/src/pages/products/useProductActions.tsx#L121) |
+| `useProductActions.88d4aab6` | 写死 | 删除后不能恢复。这个商品已经填好的基础信息、服务规则和商品详情会一起删除。 | 文字 | [useProductActions.tsx:129](../../apps/web/src/pages/products/useProductActions.tsx#L129) |
+| `useProductActions.1d7fa69f` | 写死 | 下架后，这个商品不再参与报价，不会再有新订单。 | 文字 | [useProductActions.tsx:132](../../apps/web/src/pages/products/useProductActions.tsx#L132) |
+| `useProductActions.2d8bc7a7` | 写死 | 之后可以重新上架，重新上架时会再检查一遍。 | 文字 | [useProductActions.tsx:132](../../apps/web/src/pages/products/useProductActions.tsx#L132) |
+| `useProductActions.f75497ce` | 写死 | 已经接到的订单不受影响，仍然要照常履约。 | 文字 | [useProductActions.tsx:132](../../apps/web/src/pages/products/useProductActions.tsx#L132) |
+| `useProductActions.caefd175` | 写死 | 上架检查 | 文字 | [useProductActions.tsx:154](../../apps/web/src/pages/products/useProductActions.tsx#L154) |

@@ -33,7 +33,7 @@ import {
   scaledInteger,
 } from "@nozomi/domain";
 import { type PriceRuleBatch, type PriceRuleBody, type PriceRuleInput, ruleAreaId } from "../api/prices.ts";
-import { GROUPING_PROBLEM, otherCurrencyProblem, plainDigits, tidyAmountText } from "./amount-input.ts";
+import { groupingProblem, otherCurrencyProblem, plainDigits, tidyAmountText } from "./amount-input.ts";
 import { kmText } from "./distance.ts";
 import { CURRENCY_NAMES, amountText, moneyText, readAmount } from "./product-display.ts";
 import { tidyDate } from "./time-input.ts";
@@ -225,7 +225,7 @@ function readKmPair(row: PriceRow, currency: string, problems: RowProblem[]): { 
   else if (!/^\d+$/.test(kmText) || Number(kmText) < 1 || Number(kmText) > PRICE_LIMITS.maxIncludedKm) problems.push({ field: "inclKm", text: includedKmProblem() });
   else includedKm = Number(kmText);
   if (priceEmpty) problems.push({ field: "kmPrice", text: kmPairProblem() });
-  else if (!price.ok) problems.push({ field: "kmPrice", text: price.reason === "negative" ? tx("超出每公里不能是负数", "Per extra km can't be negative") : price.reason === "grouping" ? GROUPING_PROBLEM : price.reason === "other-currency" ? otherCurrencyProblem(currency) : tx("请填数字", "Enter a number") });
+  else if (!price.ok) problems.push({ field: "kmPrice", text: price.reason === "negative" ? tx("超出每公里不能是负数", "Per extra km can't be negative") : price.reason === "grouping" ? groupingProblem() : price.reason === "other-currency" ? otherCurrencyProblem(currency) : tx("请填数字", "Enter a number") });
   else {
     const amount = readAmount(price.text, currency);
     if (!amount.ok) problems.push({ field: "kmPrice", text: /小数/.test(amount.message) ? decimalsText(currency) : tx(`超出每公里最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`, `Per extra km can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, currency)}`) });
@@ -255,7 +255,7 @@ export function readRow(row: PriceRow, context: PriceContext): RowReading {
       continue;
     }
     if (money) {
-      if (read !== null && !read.ok) problems.push({ field, text: read.reason === "grouping" ? GROUPING_PROBLEM : read.reason === "other-currency" ? otherCurrencyProblem(context.currency) : tx("请填数字", "Enter a number") });
+      if (read !== null && !read.ok) problems.push({ field, text: read.reason === "grouping" ? groupingProblem() : read.reason === "other-currency" ? otherCurrencyProblem(context.currency) : tx("请填数字", "Enter a number") });
       else {
         const amount = readAmount(text, context.currency);
         if (!amount.ok) problems.push({ field, text: /小数/.test(amount.message) ? decimalsText(context.currency) : tx(`${name}最多 ${moneyText(PRICE_LIMITS.maxAmountMinor, context.currency)}`, `${name} can be at most ${moneyText(PRICE_LIMITS.maxAmountMinor, context.currency)}`) });

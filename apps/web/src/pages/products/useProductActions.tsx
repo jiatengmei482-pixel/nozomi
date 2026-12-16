@@ -4,7 +4,6 @@
  */
 import { useConsoleLang } from "../../lib/console-lang-context.tsx";
 import { zhEn } from "../../lib/console-lang.ts";
-import { PRODUCT_CATEGORY_NAMES } from "@nozomi/domain";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 import { ApiError } from "../../api/client.ts";
@@ -15,7 +14,7 @@ import { Button } from "../../components/Button.tsx";
 import { Dialog } from "../../components/Dialog.tsx";
 import { useToast } from "../../components/Toast.tsx";
 import { displayName, shortName } from "../../lib/master-display.ts";
-import { productName } from "../../lib/product-display.ts";
+import { categoryName, productName } from "../../lib/product-display.ts";
 import { productForbiddenText, saveFailureText } from "../../lib/product-failure.ts";
 import { productPath } from "../../lib/product-paths.ts";
 
@@ -96,7 +95,7 @@ export function useProductActions(options: { onUnpublished(product: Product): vo
     <Dialog
       open={pending !== null}
       title={isDelete ? tx(`删除草稿「${name}」？`, `Delete draft “${name}”?`) : tx(`下架「${name}」？`, `Unlist “${name}”?`)}
-      {...(product && isDelete ? { subtitle: `${PRODUCT_CATEGORY_NAMES[product.category]} · ${product.city ? displayName(product.city.name).text : "—"} · ${product.code}` } : {})}
+      {...(product && isDelete ? { subtitle: `${categoryName(product.category, lang)} · ${product.city ? displayName(product.city.name).text : "—"} · ${product.code}` } : {})}
       busy={working}
       onClose={close}
       footer={

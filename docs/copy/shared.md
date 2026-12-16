@@ -78,9 +78,9 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `AccountLoadFailed.ce0341d6` | 写死 | 加载失败 | 标题 | [AccountLoadFailed.tsx:12](../../apps/web/src/components/AccountLoadFailed.tsx#L12) |
-| `AccountLoadFailed.d54bfbd2` | 写死 | 请检查网络后重试。 | 说明 | [AccountLoadFailed.tsx:13](../../apps/web/src/components/AccountLoadFailed.tsx#L13) |
-| `AccountLoadFailed.04dd86e5` | 写死 | 重试 | 按钮 | [AccountLoadFailed.tsx:17](../../apps/web/src/components/AccountLoadFailed.tsx#L17) |
+| `AccountLoadFailed.ce0341d6` | 写死 | 加载失败 | 文字 | [AccountLoadFailed.tsx:16](../../apps/web/src/components/AccountLoadFailed.tsx#L16) |
+| `AccountLoadFailed.d54bfbd2` | 写死 | 请检查网络后重试。 | 文字 | [AccountLoadFailed.tsx:17](../../apps/web/src/components/AccountLoadFailed.tsx#L17) |
+| `AccountLoadFailed.04dd86e5` | 写死 | 重试 | 文字 | [AccountLoadFailed.tsx:20](../../apps/web/src/components/AccountLoadFailed.tsx#L20) |
 
 ## 后台框架（AppShell.tsx）
 
@@ -270,21 +270,21 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `MonthGrid.6a48e10b` | 写死 | {…} 月 {…} 日 | 标题 | [MonthGrid.tsx:185](../../apps/web/src/components/MonthGrid.tsx#L185) |
-| `MonthGrid.eab138f6` | 写死 | {…} 月 {…} 日 – {…} 日 | 标题 | [MonthGrid.tsx:185](../../apps/web/src/components/MonthGrid.tsx#L185) |
-| `MonthGrid.4282ea0b` | 写死 | 终点 | 文字 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
-| `MonthGrid.9bb32397` | 写死 | 起点 | 文字 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
-| `MonthGrid.c24214de` | 写死 | 今天， | 文字 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
-| `MonthGrid.d02f5e33` | 写死 | ，已选 | 文字 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
-| `MonthGrid.e56c4b93` | 写死 | ，选中的{…} | 文字 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
-| `MonthGrid.7f37c749` | 写死 | 今天 | 正文 | [MonthGrid.tsx:224](../../apps/web/src/components/MonthGrid.tsx#L224) |
-| `MonthGrid.1c19d1af` | 写死 | 周四 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.2701e6b7` | 写死 | 周六 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.42910b28` | 写死 | 周二 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.69540dd6` | 写死 | 周三 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.79ba24d4` | 写死 | 周一 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.c6328e7e` | 写死 | 周五 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
-| `MonthGrid.dc8fab92` | 写死 | 周日 | 正文 | [MonthGrid.tsx:235](../../apps/web/src/components/MonthGrid.tsx#L235) |
+| `MonthGrid.6a48e10b` | 写死 | {…} 月 {…} 日 | 标题 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
+| `MonthGrid.eab138f6` | 写死 | {…} 月 {…} 日 – {…} 日 | 标题 | [MonthGrid.tsx:194](../../apps/web/src/components/MonthGrid.tsx#L194) |
+| `MonthGrid.4282ea0b` | 写死 | 终点 | 文字 | [MonthGrid.tsx:206](../../apps/web/src/components/MonthGrid.tsx#L206) |
+| `MonthGrid.9bb32397` | 写死 | 起点 | 文字 | [MonthGrid.tsx:206](../../apps/web/src/components/MonthGrid.tsx#L206) |
+| `MonthGrid.c24214de` | 写死 | 今天， | 文字 | [MonthGrid.tsx:206](../../apps/web/src/components/MonthGrid.tsx#L206) |
+| `MonthGrid.d02f5e33` | 写死 | ，已选 | 文字 | [MonthGrid.tsx:206](../../apps/web/src/components/MonthGrid.tsx#L206) |
+| `MonthGrid.e56c4b93` | 写死 | ，选中的{…} | 文字 | [MonthGrid.tsx:206](../../apps/web/src/components/MonthGrid.tsx#L206) |
+| `MonthGrid.7f37c749` | 写死 | 今天 | 正文 | [MonthGrid.tsx:236](../../apps/web/src/components/MonthGrid.tsx#L236) |
+| `MonthGrid.1c19d1af` | 写死 | 周四 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.2701e6b7` | 写死 | 周六 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.42910b28` | 写死 | 周二 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.69540dd6` | 写死 | 周三 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.79ba24d4` | 写死 | 周一 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.c6328e7e` | 写死 | 周五 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
+| `MonthGrid.dc8fab92` | 写死 | 周日 | 正文 | [MonthGrid.tsx:247](../../apps/web/src/components/MonthGrid.tsx#L247) |
 
 ## 「写一段说明再提交」的对话框（NoteDialog.tsx）
 
@@ -307,10 +307,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `OrderAddons.88be7db1` | 写死 | 已删除的附加服务 | 名称 | [OrderAddons.tsx:20](../../apps/web/src/components/OrderAddons.tsx#L20) |
-| `OrderAddons.be089096` | 写死 | 附加服务 {…} | 名称 | [OrderAddons.tsx:20](../../apps/web/src/components/OrderAddons.tsx#L20) |
-| `OrderAddons.84830c42` | 写死 | 附加服务 | 正文 | [OrderAddons.tsx:33](../../apps/web/src/components/OrderAddons.tsx#L33) |
-| `OrderAddons.f872a5fd` | 写死 | 正在读取附加服务… | 正文 | [OrderAddons.tsx:34](../../apps/web/src/components/OrderAddons.tsx#L34) |
+| `OrderAddons.88be7db1` | 写死 | 已删除的附加服务 | 文字 | [OrderAddons.tsx:24](../../apps/web/src/components/OrderAddons.tsx#L24) |
+| `OrderAddons.be089096` | 写死 | 附加服务 {…} | 文字 | [OrderAddons.tsx:24](../../apps/web/src/components/OrderAddons.tsx#L24) |
+| `OrderAddons.84830c42` | 写死 | 附加服务 | 文字 | [OrderAddons.tsx:37](../../apps/web/src/components/OrderAddons.tsx#L37) |
+| `OrderAddons.f872a5fd` | 写死 | 正在读取附加服务… | 文字 | [OrderAddons.tsx:38](../../apps/web/src/components/OrderAddons.tsx#L38) |
 
 ## 订单详情「行程」卡片里的「用的价格」「计价方式」「公里数」「…（OrderAreaPriceItems.tsx）
 
@@ -320,11 +320,11 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `OrderAreaPriceItems.2cfe6a12` | 写死 | 用的价格 | 名称 | [OrderAreaPriceItems.tsx:71](../../apps/web/src/components/OrderAreaPriceItems.tsx#L71) |
-| `OrderAreaPriceItems.686784e5` | 写死 | 计价方式 | 名称 | [OrderAreaPriceItems.tsx:73](../../apps/web/src/components/OrderAreaPriceItems.tsx#L73) |
-| `OrderAreaPriceItems.0a1977a4` | 写死 | 公里数 | 名称 | [OrderAreaPriceItems.tsx:78](../../apps/web/src/components/OrderAreaPriceItems.tsx#L78)、87 行 |
-| `OrderAreaPriceItems.e294a9dd` | 写死 | 区域加价 | 名称 | [OrderAreaPriceItems.tsx:95](../../apps/web/src/components/OrderAreaPriceItems.tsx#L95) |
-| `OrderAreaPriceItems.001f1d33` | 写死 | 超公里 / 超时 | 名称 | [OrderAreaPriceItems.tsx:100](../../apps/web/src/components/OrderAreaPriceItems.tsx#L100) |
+| `OrderAreaPriceItems.2cfe6a12` | 写死 | 用的价格 | 文字 | [OrderAreaPriceItems.tsx:76](../../apps/web/src/components/OrderAreaPriceItems.tsx#L76) |
+| `OrderAreaPriceItems.686784e5` | 写死 | 计价方式 | 文字 | [OrderAreaPriceItems.tsx:78](../../apps/web/src/components/OrderAreaPriceItems.tsx#L78) |
+| `OrderAreaPriceItems.0a1977a4` | 写死 | 公里数 | 文字 | [OrderAreaPriceItems.tsx:83](../../apps/web/src/components/OrderAreaPriceItems.tsx#L83)、92 行 |
+| `OrderAreaPriceItems.e294a9dd` | 写死 | 区域加价 | 文字 | [OrderAreaPriceItems.tsx:100](../../apps/web/src/components/OrderAreaPriceItems.tsx#L100) |
+| `OrderAreaPriceItems.001f1d33` | 写死 | 超公里 / 超时 | 文字 | [OrderAreaPriceItems.tsx:105](../../apps/web/src/components/OrderAreaPriceItems.tsx#L105) |
 
 ## 多选面板（PickerPanel.tsx）
 
@@ -334,7 +334,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `PickerPanel.7c369f31` | 写死 | 没有匹配的选项 | 正文 | [PickerPanel.tsx:71](../../apps/web/src/components/PickerPanel.tsx#L71) |
+| `PickerPanel.7c369f31` | 写死 | 没有匹配的选项 | 正文 | [PickerPanel.tsx:72](../../apps/web/src/components/PickerPanel.tsx#L72) |
 | `PickerPanel.0853af68` | 写死 | 完成 | 按钮 | [PickerPanel.tsx:97](../../apps/web/src/components/PickerPanel.tsx#L97) |
 
 ## 加载状态与错误状态（States.tsx）
@@ -409,8 +409,8 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `TripStops.73257f8a` | 写死 | 经停点 | 正文 | [TripStops.tsx:67](../../apps/web/src/components/TripStops.tsx#L67) |
-| `TripStops.c9f5da04` | 写死 | 包车行程 | 名称 | [TripStops.tsx:69](../../apps/web/src/components/TripStops.tsx#L69) |
+| `TripStops.73257f8a` | 写死 | 经停点 | 文字 | [TripStops.tsx:73](../../apps/web/src/components/TripStops.tsx#L73) |
+| `TripStops.c9f5da04` | 写死 | 包车行程 | 文字 | [TripStops.tsx:75](../../apps/web/src/components/TripStops.tsx#L75) |
 
 ## 车型标识的 4 项（VehicleLabelFacts.tsx）
 
@@ -420,7 +420,7 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:80](../../apps/web/src/components/VehicleLabelFacts.tsx#L80) |
+| `VehicleLabelFacts.e02dbf60` | 写死 | 车型 | 正文 | [VehicleLabelFacts.tsx:85](../../apps/web/src/components/VehicleLabelFacts.tsx#L85) |
 
 ## 后台外壳（shell-texts.ts）
 
@@ -508,12 +508,12 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `amount-input.0961f29a` | 写死 | 元 | 文字 | [amount-input.ts:15](../../apps/web/src/lib/amount-input.ts#L15) |
-| `amount-input.a0e6bba3` | 写死 | 원 | 文字 | [amount-input.ts:15](../../apps/web/src/lib/amount-input.ts#L15) |
-| `amount-input.cf7ac0fd` | 写死 | 円 | 文字 | [amount-input.ts:15](../../apps/web/src/lib/amount-input.ts#L15) |
-| `amount-input.84581a3b` | 写死 | 逗号的位置不对：千分位的逗号前面不能以 0 开头、后面要正好三位（如 12,500）；小数点请用「.」 | 文字 | [amount-input.ts:55](../../apps/web/src/lib/amount-input.ts#L55) |
-| `amount-input.17e0771e` | 写死 | 这一格的币种是 {…}，请不要带别的币种的符号，只填数字 | 文字 | [amount-input.ts:57](../../apps/web/src/lib/amount-input.ts#L57) |
-| `amount-input.3890e376` | 写死 | 商品的币种 | 文字 | [amount-input.ts:57](../../apps/web/src/lib/amount-input.ts#L57) |
+| `amount-input.0961f29a` | 写死 | 元 | 文字 | [amount-input.ts:16](../../apps/web/src/lib/amount-input.ts#L16) |
+| `amount-input.a0e6bba3` | 写死 | 원 | 文字 | [amount-input.ts:16](../../apps/web/src/lib/amount-input.ts#L16) |
+| `amount-input.cf7ac0fd` | 写死 | 円 | 文字 | [amount-input.ts:16](../../apps/web/src/lib/amount-input.ts#L16) |
+| `amount-input.84581a3b` | 写死 | 逗号的位置不对：千分位的逗号前面不能以 0 开头、后面要正好三位（如 12,500）；小数点请用「.」 | 文字 | [amount-input.ts:56](../../apps/web/src/lib/amount-input.ts#L56) |
+| `amount-input.17e0771e` | 写死 | 这一格的币种是 {…}，请不要带别的币种的符号，只填数字 | 文字 | [amount-input.ts:65](../../apps/web/src/lib/amount-input.ts#L65) |
+| `amount-input.3890e376` | 写死 | 商品的币种 | 文字 | [amount-input.ts:65](../../apps/web/src/lib/amount-input.ts#L65) |
 
 ## 区域地图（area-overview.ts）
 
@@ -1634,31 +1634,31 @@
 | `master-display.70e9ef0b` | 写死 | 日语 | 名称 | [master-display.ts:27](../../apps/web/src/lib/master-display.ts#L27) |
 | `master-display.f835a065` | 写死 | 英语 | 名称 | [master-display.ts:28](../../apps/web/src/lib/master-display.ts#L28) |
 | `master-display.0bfbaa07` | 写死 | 韩语 | 名称 | [master-display.ts:29](../../apps/web/src/lib/master-display.ts#L29) |
-| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:76](../../apps/web/src/lib/master-display.ts#L76) |
-| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:77](../../apps/web/src/lib/master-display.ts#L77) |
-| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:131](../../apps/web/src/lib/master-display.ts#L131) |
-| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
-| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
-| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:132](../../apps/web/src/lib/master-display.ts#L132) |
-| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
-| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:133](../../apps/web/src/lib/master-display.ts#L133) |
-| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
-| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
-| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
-| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
-| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
-| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
-| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
-| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:137](../../apps/web/src/lib/master-display.ts#L137) |
-| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
-| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:139](../../apps/web/src/lib/master-display.ts#L139) |
-| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:140](../../apps/web/src/lib/master-display.ts#L140) |
-| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:197](../../apps/web/src/lib/master-display.ts#L197) |
-| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:199](../../apps/web/src/lib/master-display.ts#L199) |
+| `master-display.dabe6eaa` | 写死 | 启用 | 名称 | [master-display.ts:78](../../apps/web/src/lib/master-display.ts#L78) |
+| `master-display.cdc4807e` | 写死 | 已停用 | 名称 | [master-display.ts:79](../../apps/web/src/lib/master-display.ts#L79) |
+| `master-display.5484a98c` | 写死 | 车站 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.6e184a92` | 写死 | 出口 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.c19bf469` | 写死 | 机场 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.da32d373` | 写死 | 地标 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.ec9f0917` | 写死 | 航站楼 | 文字 | [master-display.ts:134](../../apps/web/src/lib/master-display.ts#L134) |
+| `master-display.02a72fc5` | 写死 | 国际 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.0d7bd247` | 写死 | 国际和国内 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.a88b9440` | 写死 | 国内 | 文字 | [master-display.ts:135](../../apps/web/src/lib/master-display.ts#L135) |
+| `master-display.68dfbf4d` | 写死 | 电动 | 文字 | [master-display.ts:136](../../apps/web/src/lib/master-display.ts#L136) |
+| `master-display.aa38388c` | 写死 | 燃油 | 文字 | [master-display.ts:136](../../apps/web/src/lib/master-display.ts#L136) |
+| `master-display.17939b03` | 写死 | 接送机 | 文字 | [master-display.ts:137](../../apps/web/src/lib/master-display.ts#L137) |
+| `master-display.17cce1d5` | 写死 | 点对点 | 文字 | [master-display.ts:137](../../apps/web/src/lib/master-display.ts#L137) |
+| `master-display.234c0ca1` | 写死 | 包车 | 文字 | [master-display.ts:137](../../apps/web/src/lib/master-display.ts#L137) |
+| `master-display.2c66fbd9` | 写死 | 按时长 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
+| `master-display.396969fd` | 写死 | 按个 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
+| `master-display.4cecc991` | 写死 | 按人 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
+| `master-display.9606e945` | 写死 | 按次 | 文字 | [master-display.ts:138](../../apps/web/src/lib/master-display.ts#L138) |
+| `master-display.dd9e5639` | 写死 | 每个订单收一次 | 文字 | [master-display.ts:140](../../apps/web/src/lib/master-display.ts#L140) |
+| `master-display.9d7cf241` | 写死 | 按数量收，例如每个座椅 | 文字 | [master-display.ts:141](../../apps/web/src/lib/master-display.ts#L141) |
+| `master-display.dc29f913` | 写死 | 按乘客人数收 | 文字 | [master-display.ts:142](../../apps/web/src/lib/master-display.ts#L142) |
+| `master-display.476b72cd` | 写死 | 按服务时长收 | 文字 | [master-display.ts:143](../../apps/web/src/lib/master-display.ts#L143) |
+| `master-display.e2dff6c5` | 写死 | 没有名称或三字代码里带「{query}」的接送点。 | 文字 | [master-display.ts:200](../../apps/web/src/lib/master-display.ts#L200) |
+| `master-display.ba3dc59c` | 写死 | 没有名称里带「{query}」的接送点。有 {length} 个机场或车站目前只有英文名（例如 {code} {text}），请输入英文名或三字代码查找；要用中文名搜，请联系平台运营在「主数据 → 地点」里补上中文名。 | 文字 | [master-display.ts:202](../../apps/web/src/lib/master-display.ts#L202) |
 
 ## 两步验证的文案（mfa-display.ts）
 

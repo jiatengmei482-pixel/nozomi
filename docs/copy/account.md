@@ -138,10 +138,10 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `NotFoundPage.c8147a8d` | 写死 | 找不到这个页面 · NOZOMI {name} | 浏览器标题 | [NotFoundPage.tsx:10](../../apps/web/src/pages/NotFoundPage.tsx#L10) |
-| `NotFoundPage.3d4deec7` | 写死 | 找不到这个页面 | 名称 | [NotFoundPage.tsx:12](../../apps/web/src/pages/NotFoundPage.tsx#L12)、16 行 |
-| `NotFoundPage.dd9ee831` | 写死 | 它可能已被删除，或链接有误。 | 说明 | [NotFoundPage.tsx:17](../../apps/web/src/pages/NotFoundPage.tsx#L17) |
-| `NotFoundPage.e6998b59` | 写死 | 回到首页 | 按钮 | [NotFoundPage.tsx:21](../../apps/web/src/pages/NotFoundPage.tsx#L21) |
+| `NotFoundPage.c8147a8d` | 写死 | 找不到这个页面 · NOZOMI {name} | 文字 | [NotFoundPage.tsx:14](../../apps/web/src/pages/NotFoundPage.tsx#L14) |
+| `NotFoundPage.3d4deec7` | 写死 | 找不到这个页面 | 文字 | [NotFoundPage.tsx:16](../../apps/web/src/pages/NotFoundPage.tsx#L16)、20 行 |
+| `NotFoundPage.dd9ee831` | 写死 | 它可能已被删除，或链接有误。 | 文字 | [NotFoundPage.tsx:21](../../apps/web/src/pages/NotFoundPage.tsx#L21) |
+| `NotFoundPage.e6998b59` | 写死 | 回到首页 | 文字 | [NotFoundPage.tsx:24](../../apps/web/src/pages/NotFoundPage.tsx#L24) |
 
 ## 多个页面共用：表单字段的前端校验（validation.ts）
 

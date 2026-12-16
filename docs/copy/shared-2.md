@@ -204,24 +204,24 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `order-area-price-display.3dbaff4f` | 写死 | （已删除的区域） | 文字 | [order-area-price-display.ts:72](../../apps/web/src/lib/order-area-price-display.ts#L72) |
-| `order-area-price-display.31822b45` | 写死 | 区域价 · {…} | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
-| `order-area-price-display.525c83f4` | 写死 | 区域价 | 文字 | [order-area-price-display.ts:79](../../apps/web/src/lib/order-area-price-display.ts#L79) |
-| `order-area-price-display.a830ec93` | 写死 | 线路价 · 下车区域 {to} | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
-| `order-area-price-display.fba66766` | 写死 | 线路价 | 文字 | [order-area-price-display.ts:81](../../apps/web/src/lib/order-area-price-display.ts#L81) |
-| `order-area-price-display.883b397c` | 写死 | 线路价 · {…} → {…} | 文字 | [order-area-price-display.ts:82](../../apps/web/src/lib/order-area-price-display.ts#L82) |
-| `order-area-price-display.ecbdf417` | 写死 | 每公里 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:100](../../apps/web/src/lib/order-area-price-display.ts#L100) |
-| `order-area-price-display.05cbe51b` | 写死 | 下车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
-| `order-area-price-display.70f793ca` | 写死 | 上车 | 文字 | [order-area-price-display.ts:118](../../apps/web/src/lib/order-area-price-display.ts#L118) |
-| `order-area-price-display.8e166cb3` | 写死 | 在服务区域里，不加价 | 文字 | [order-area-price-display.ts:119](../../apps/web/src/lib/order-area-price-display.ts#L119) |
-| `order-area-price-display.03c72dce` | 写死 | 经停 | 名称 | [order-area-price-display.ts:124](../../apps/web/src/lib/order-area-price-display.ts#L124) |
-| `order-area-price-display.835880d7` | 写死 | {…}：{…} · 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:135](../../apps/web/src/lib/order-area-price-display.ts#L135)、136 行 |
-| `order-area-price-display.979089bd` | 写死 | {…}：{…} · 加 {…} | 文字 | [order-area-price-display.ts:146](../../apps/web/src/lib/order-area-price-display.ts#L146)、147 行 |
-| `order-area-price-display.46dd5f56` | 写死 | 预计超出 {…}，未预收，服务后按实际提交 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.50b7cdb3` | 写死 | 超时：{…}预计 {…}（含停留），套餐 {…}，{…} | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.b3df0780` | 写死 | 未超出套餐时长 | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.e09552b8` | 写死 | 预计用时（含缓冲）{…}， | 文字 | [order-area-price-display.ts:235](../../apps/web/src/lib/order-area-price-display.ts#L235) |
-| `order-area-price-display.fadf9511` | 写死 | 超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…} | 文字 | [order-area-price-display.ts:236](../../apps/web/src/lib/order-area-price-display.ts#L236) |
+| `order-area-price-display.3dbaff4f` | 写死 | （已删除的区域） | 文字 | [order-area-price-display.ts:77](../../apps/web/src/lib/order-area-price-display.ts#L77) |
+| `order-area-price-display.31822b45` | 写死 | 区域价 · {…} | 文字 | [order-area-price-display.ts:85](../../apps/web/src/lib/order-area-price-display.ts#L85) |
+| `order-area-price-display.525c83f4` | 写死 | 区域价 | 文字 | [order-area-price-display.ts:85](../../apps/web/src/lib/order-area-price-display.ts#L85) |
+| `order-area-price-display.a830ec93` | 写死 | 线路价 · 下车区域 {to} | 文字 | [order-area-price-display.ts:87](../../apps/web/src/lib/order-area-price-display.ts#L87) |
+| `order-area-price-display.fba66766` | 写死 | 线路价 | 文字 | [order-area-price-display.ts:87](../../apps/web/src/lib/order-area-price-display.ts#L87) |
+| `order-area-price-display.883b397c` | 写死 | 线路价 · {…} → {…} | 文字 | [order-area-price-display.ts:88](../../apps/web/src/lib/order-area-price-display.ts#L88) |
+| `order-area-price-display.ecbdf417` | 写死 | 每公里 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:106](../../apps/web/src/lib/order-area-price-display.ts#L106) |
+| `order-area-price-display.05cbe51b` | 写死 | 下车 | 文字 | [order-area-price-display.ts:130](../../apps/web/src/lib/order-area-price-display.ts#L130) |
+| `order-area-price-display.70f793ca` | 写死 | 上车 | 文字 | [order-area-price-display.ts:130](../../apps/web/src/lib/order-area-price-display.ts#L130) |
+| `order-area-price-display.8e166cb3` | 写死 | 在服务区域里，不加价 | 文字 | [order-area-price-display.ts:131](../../apps/web/src/lib/order-area-price-display.ts#L131) |
+| `order-area-price-display.03c72dce` | 写死 | 经停 | 名称 | [order-area-price-display.ts:138](../../apps/web/src/lib/order-area-price-display.ts#L138) |
+| `order-area-price-display.835880d7` | 写死 | {…}：{…} · 对外 {…} / 结算 {…} | 文字 | [order-area-price-display.ts:149](../../apps/web/src/lib/order-area-price-display.ts#L149)、150 行 |
+| `order-area-price-display.979089bd` | 写死 | {…}：{…} · 加 {…} | 文字 | [order-area-price-display.ts:168](../../apps/web/src/lib/order-area-price-display.ts#L168)、169 行 |
+| `order-area-price-display.46dd5f56` | 写死 | 预计超出 {…}，未预收，服务后按实际提交 | 文字 | [order-area-price-display.ts:266](../../apps/web/src/lib/order-area-price-display.ts#L266) |
+| `order-area-price-display.50b7cdb3` | 写死 | 超时：{…}预计 {…}（含停留），套餐 {…}，{…} | 文字 | [order-area-price-display.ts:266](../../apps/web/src/lib/order-area-price-display.ts#L266) |
+| `order-area-price-display.b3df0780` | 写死 | 未超出套餐时长 | 文字 | [order-area-price-display.ts:266](../../apps/web/src/lib/order-area-price-display.ts#L266) |
+| `order-area-price-display.e09552b8` | 写死 | 预计用时（含缓冲）{…}， | 文字 | [order-area-price-display.ts:266](../../apps/web/src/lib/order-area-price-display.ts#L266) |
+| `order-area-price-display.fadf9511` | 写死 | 超时：预计 {…}（含停留），套餐 {…}，超出 {…} × 每小时 {…} = {…} | 文字 | [order-area-price-display.ts:267](../../apps/web/src/lib/order-area-price-display.ts#L267) |
 
 ## 订单中心（order-center-display.ts）
 
@@ -698,15 +698,15 @@
 
 | key | 状态 | 中文 | 类型 | 位置 |
 | --- | --- | --- | --- | --- |
-| `pricing-basis-display.2356e355` | 写死 | 一口价 | 文字 | [pricing-basis-display.ts:13](../../apps/web/src/lib/pricing-basis-display.ts#L13) |
-| `pricing-basis-display.6605850b` | 写死 | 一口价 + 区域外里程费 | 文字 | [pricing-basis-display.ts:14](../../apps/web/src/lib/pricing-basis-display.ts#L14) |
-| `pricing-basis-display.d40d8589` | 写死 | 计程价（起步价 + 每公里） | 文字 | [pricing-basis-display.ts:15](../../apps/web/src/lib/pricing-basis-display.ts#L15) |
-| `pricing-basis-display.b49f4ea2` | 写死 | 路线约 {…} 公里（报价时） | 文字 | [pricing-basis-display.ts:33](../../apps/web/src/lib/pricing-basis-display.ts#L33) |
-| `pricing-basis-display.5c46f1b5` | 写死 | 区域外 {km} 公里 × {per\_km} = {fee}（已含在基础价里） | 文字 | [pricing-basis-display.ts:35](../../apps/web/src/lib/pricing-basis-display.ts#L35) |
-| `pricing-basis-display.17aa4936` | 写死 | ，扣掉一口价含的 {included\_km} 公里 | 文字 | [pricing-basis-display.ts:36](../../apps/web/src/lib/pricing-basis-display.ts#L36) |
-| `pricing-basis-display.f382ada0` | 写死 | {route}{…}；不足 1 公里按 1 公里 | 文字 | [pricing-basis-display.ts:36](../../apps/web/src/lib/pricing-basis-display.ts#L36) |
-| `pricing-basis-display.097f7e69` | 写死 | 起步价 {start\_price} + {km} 公里 × {per\_km} = {fee}（已含在基础价里） | 文字 | [pricing-basis-display.ts:38](../../apps/web/src/lib/pricing-basis-display.ts#L38) |
-| `pricing-basis-display.ba95043f` | 写死 | {route}；不足 1 公里按 1 公里 | 文字 | [pricing-basis-display.ts:39](../../apps/web/src/lib/pricing-basis-display.ts#L39) |
+| `pricing-basis-display.2356e355` | 写死 | 一口价 | 文字 | [pricing-basis-display.ts:14](../../apps/web/src/lib/pricing-basis-display.ts#L14) |
+| `pricing-basis-display.6605850b` | 写死 | 一口价 + 区域外里程费 | 文字 | [pricing-basis-display.ts:15](../../apps/web/src/lib/pricing-basis-display.ts#L15) |
+| `pricing-basis-display.d40d8589` | 写死 | 计程价（起步价 + 每公里） | 文字 | [pricing-basis-display.ts:16](../../apps/web/src/lib/pricing-basis-display.ts#L16) |
+| `pricing-basis-display.b49f4ea2` | 写死 | 路线约 {…} 公里（报价时） | 文字 | [pricing-basis-display.ts:49](../../apps/web/src/lib/pricing-basis-display.ts#L49) |
+| `pricing-basis-display.5c46f1b5` | 写死 | 区域外 {km} 公里 × {per\_km} = {fee}（已含在基础价里） | 文字 | [pricing-basis-display.ts:51](../../apps/web/src/lib/pricing-basis-display.ts#L51) |
+| `pricing-basis-display.17aa4936` | 写死 | ，扣掉一口价含的 {included\_km} 公里 | 文字 | [pricing-basis-display.ts:52](../../apps/web/src/lib/pricing-basis-display.ts#L52) |
+| `pricing-basis-display.f382ada0` | 写死 | {route}{…}；不足 1 公里按 1 公里 | 文字 | [pricing-basis-display.ts:52](../../apps/web/src/lib/pricing-basis-display.ts#L52) |
+| `pricing-basis-display.097f7e69` | 写死 | 起步价 {start\_price} + {km} 公里 × {per\_km} = {fee}（已含在基础价里） | 文字 | [pricing-basis-display.ts:54](../../apps/web/src/lib/pricing-basis-display.ts#L54) |
+| `pricing-basis-display.ba95043f` | 写死 | {route}；不足 1 公里按 1 公里 | 文字 | [pricing-basis-display.ts:55](../../apps/web/src/lib/pricing-basis-display.ts#L55) |
 
 ## 商品在界面上怎么写（product-display.ts）
 
@@ -775,15 +775,15 @@
 | `product-display.26717e81` | 写死 | ，今后一年里有 {…} 天 | 文字 | [product-display.ts:275](../../apps/web/src/lib/product-display.ts#L275) |
 | `product-display.9f1f811c` | 写死 | 有 {…} 条价格 | 文字 | [product-display.ts:276](../../apps/web/src/lib/product-display.ts#L276) |
 | `product-display.da8110aa` | 写死 | 有的价格 | 文字 | [product-display.ts:276](../../apps/web/src/lib/product-display.ts#L276) |
-| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:278](../../apps/web/src/lib/product-display.ts#L278) |
-| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:278](../../apps/web/src/lib/product-display.ts#L278) |
-| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:279](../../apps/web/src/lib/product-display.ts#L279) |
-| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:282](../../apps/web/src/lib/product-display.ts#L282) |
-| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:292](../../apps/web/src/lib/product-display.ts#L292) |
-| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:295](../../apps/web/src/lib/product-display.ts#L295) |
-| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:304](../../apps/web/src/lib/product-display.ts#L304) |
-| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:304](../../apps/web/src/lib/product-display.ts#L304) |
-| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:311](../../apps/web/src/lib/product-display.ts#L311) |
+| `product-display.0ac4d0a4` | 写死 | {names}同时生效时{when}，{prices}调完超过了结算价的上限，报不出来 | 文字 | [product-display.ts:283](../../apps/web/src/lib/product-display.ts#L283) |
+| `product-display.3a7d9aff` | 写死 | {names}同时生效时{when}，{prices}调完不大于 0，报不出来 | 文字 | [product-display.ts:283](../../apps/web/src/lib/product-display.ts#L283) |
+| `product-display.e98ccd45` | 写死 | 第 {…} 条 | 名称 | [product-display.ts:284](../../apps/web/src/lib/product-display.ts#L284) |
+| `product-display.f03e63e3` | 写死 | 库存是限量的，但从今天起没有一天有库存——上了架也卖不出去。 | 文字 | [product-display.ts:287](../../apps/web/src/lib/product-display.ts#L287) |
+| `product-display.d428556d` | 写死 | 热门地标「{name}」不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在这里上下车或经停报不出价 | 文字 | [product-display.ts:297](../../apps/web/src/lib/product-display.ts#L297) |
+| `product-display.97fa24c1` | 写死 | 有 {unnamed} 个热门地标不在这个商品的任何区域里（基础价、行程加价、上下车加价区域都没有盖住），客人在那里上下车或经停报不出价 | 文字 | [product-display.ts:300](../../apps/web/src/lib/product-display.ts#L300) |
+| `product-display.0db53618` | 写死 | 一部分 | 文字 | [product-display.ts:309](../../apps/web/src/lib/product-display.ts#L309) |
+| `product-display.470aed49` | 写死 | 报价区域{…}有{…}不在任何运营区域里，那部分不会报价 | 文字 | [product-display.ts:309](../../apps/web/src/lib/product-display.ts#L309) |
+| `product-display.9252469d` | 写死 | 有一项不符合要求 | 文字 | [product-display.ts:316](../../apps/web/src/lib/product-display.ts#L316) |
 
 ## 商品各页面共用的出错文字（product-failure.ts）
 

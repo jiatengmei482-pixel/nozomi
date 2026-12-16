@@ -4,16 +4,20 @@
 import { usePortalSession } from "../auth/PortalSession.tsx";
 import { Button } from "./Button.tsx";
 import { StateBlock } from "./States.tsx";
+import { useConsoleLang } from "../lib/console-lang-context.tsx";
+import { zhEn } from "../lib/console-lang.ts";
 
 export function AccountLoadFailed() {
   const { reloadAccount } = usePortalSession();
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   return (
     <StateBlock
-      title="加载失败"
-      description="请检查网络后重试。"
+      title={tx("加载失败", "Couldn’t load")}
+      description={tx("请检查网络后重试。", "Check your network and try again.")}
       action={
         <Button variant="secondary" onClick={reloadAccount}>
-          重试
+          {tx("重试", "Try again")}
         </Button>
       }
     />

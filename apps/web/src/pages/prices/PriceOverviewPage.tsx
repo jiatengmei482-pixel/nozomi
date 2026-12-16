@@ -2,7 +2,7 @@
  * 菜单里的「价格规则」（docs/design/pages/tenant-prices.md 第 8 节）：一张按价格情况列出所有商品的表，点一个就进它的第 ③ 步。
  * 数据一次取完（最多 1,000 个商品），搜索、筛选、分页都在浏览器里做；条件照常写进网址。
  */
-import { INVENTORY_MODE_NAMES, PRODUCT_CATEGORY_NAMES, PRODUCT_STATUSES, PRODUCT_STATUS_NAMES, type ProductStatus, type ServiceCategory } from "@nozomi/domain";
+import { INVENTORY_MODE_NAMES, PRODUCT_STATUSES, type InventoryMode, type ProductStatus, type ServiceCategory } from "@nozomi/domain";
 import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { type PriceOverview, type PriceOverviewItem, getPriceOverview } from "../../api/prices.ts";
@@ -18,7 +18,9 @@ import { Icon } from "../../components/Icon.tsx";
 import { StateBlock } from "../../components/States.tsx";
 import { StatusBadge } from "../../components/StatusBadge.tsx";
 import { displayName, shortName } from "../../lib/master-display.ts";
-import { PRODUCT_STATUS_BADGES, productName } from "../../lib/product-display.ts";
+import { categoryName, productName, productStatusBadge } from "../../lib/product-display.ts";
+import { useConsoleLang } from "../../lib/console-lang-context.tsx";
+import { type ConsoleLang, zhEn } from "../../lib/console-lang.ts";
 import { PRODUCT_NEW_PATH, inventoryPath, pricePath } from "../../lib/product-paths.ts";
 import { useDocumentTitle } from "../../lib/use-document-title.ts";
 import { useLoad } from "../../lib/use-load.ts";
@@ -28,6 +30,8 @@ export const PRICE_OVERVIEW_PATH = "/price-rules";
 const DEFAULT_PAGE_SIZE = 50;
 const OVERVIEW_LIMIT = 1000;
 const CATEGORIES: readonly ServiceCategory[] = ["airport_transfer", "point_to_point", "charter"];
+const INVENTORY_MODE_NAMES_EN: Readonly<Record<InventoryMode, string>> = { unlimited: "Unlimited", limited: "Limited" };
+const inventoryModeName = (mode: InventoryMode, lang: ConsoleLang): string => (lang === "en" ? INVENTORY_MODE_NAMES_EN[mode] : INVENTORY_MODE_NAMES[mode]);
 
 /** 「还没有设价格」：没有可用的价格，而且商品不是已下架的（和首页那个数的算法一致）。 */
 export function lacksPrice(item: Pick<PriceOverviewItem, "has_active_price" | "status">): boolean {
@@ -35,22 +39,24 @@ export function lacksPrice(item: Pick<PriceOverviewItem, "has_active_price" | "s
 }
 
 function Filters() {
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
   const [category, setCategory] = useFilterParam("category");
   const [status, setStatus] = useFilterParam("status");
   return (
     <>
       <SelectField
         inline
-        label="品类"
+        label={tx("品类", "Category")}
         value={(CATEGORIES as readonly string[]).includes(category ?? "") ? (category as ServiceCategory) : "all"}
-        options={[{ value: "all", label: "全部" }, ...CATEGORIES.map((value) => ({ value, label: PRODUCT_CATEGORY_NAMES[value] }))]}
+        options={[{ value: "all", label: tx("全部", "All") }, ...CATEGORIES.map((value) => ({ value, label: categoryName(value, lang) }))]}
         onChange={(value) => setCategory(value === "all" ? null : value)}
       />
       <SelectField
         inline
-        label="状态"
+        label={tx("状态", "Status")}
         value={(PRODUCT_STATUSES as readonly string[]).includes(status ?? "") ? (status as ProductStatus) : "all"}
-        options={[{ value: "all", label: "全部" }, ...PRODUCT_STATUSES.map((value) => ({ value, label: PRODUCT_STATUS_NAMES[value] }))]}
+        options={[{ value: "all", label: tx("全部", "All") }, ...PRODUCT_STATUSES.map((value) => ({ value, label: productStatusBadge(value, lang).label }))]}
         onChange={(value) => setStatus(value === "all" ? null : value)}
       />
     </>
@@ -64,7 +70,9 @@ export function lostPrice(item: Pick<PriceOverviewItem, "has_active_price" | "st
 
 export function PriceOverviewPage() {
   const { portal, account } = usePortalSession();
-  useDocumentTitle(`价格规则 · NOZOMI ${portal.name}`);
+  const lang = useConsoleLang();
+  const tx = (zh: string, en: string): string => zhEn(lang, zh, en);
+  useDocumentTitle(tx(`价格规则 · NOZOMI ${portal.name}`, "Price rules · NOZOMI Supplier console"));
   const canRead = useTenantCan("product.read");
   const canManage = useTenantCan("product.manage");
   const [params, setParams] = useSearchParams();
@@ -93,14 +101,14 @@ export function PriceOverviewPage() {
   };
 
   const shell = (content: ReactNode): ReactNode => (
-    <AppShell pageName="价格规则" trail={[{ label: "商品配置" }]}>
-      <Page title="价格规则">
-        <p className="page-intro">价格是按商品设的。选一个商品，进去设它的价格、调价规则，或看价格日历。</p>
+    <AppShell pageName={tx("价格规则", "Price rules")} trail={[{ label: tx("商品配置", "Catalog") }]}>
+      <Page title={tx("价格规则", "Price rules")}>
+        <p className="page-intro">{tx("价格是按商品设的。选一个商品，进去设它的价格、调价规则，或看价格日历。", "Prices are set per product. Choose a product to set its prices and adjustment rules, or view its price calendar.")}</p>
         {content}
       </Page>
     </AppShell>
   );
-  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title="你没有权限查看这里" description="需要的话，请联系你们的管理员开通。" />);
+  if (account.status === "ready" && !canRead) return shell(<StateBlock tone="neutral" title={tx("你没有权限查看这里", "You don’t have permission to view this")} description={tx("需要的话，请联系你们的管理员开通。", "Ask your administrator if you need access.")} />);
 
   const all = loaded.state.data?.items ?? [];
   const needle = q.toLowerCase();
@@ -125,7 +133,7 @@ export function PriceOverviewPage() {
   const columns: Column<PriceOverviewItem>[] = [
     {
       key: "product",
-      header: "商品",
+      header: tx("商品", "Product"),
       wrap: true,
       cell: (row) => {
         const shown = productName(row);
@@ -139,27 +147,27 @@ export function PriceOverviewPage() {
         );
       },
     },
-    { key: "category", header: "品类", cell: (row) => <span className="tag">{PRODUCT_CATEGORY_NAMES[row.category]}</span> },
-    { key: "city", header: "城市", cell: (row) => displayName(row.city.name).text },
-    { key: "status", header: "状态", cell: (row) => <StatusBadge {...PRODUCT_STATUS_BADGES[row.status]} /> },
+    { key: "category", header: tx("品类", "Category"), cell: (row) => <span className="tag">{categoryName(row.category, lang)}</span> },
+    { key: "city", header: tx("城市", "City"), cell: (row) => displayName(row.city.name).text },
+    { key: "status", header: tx("状态", "Status"), cell: (row) => <StatusBadge {...productStatusBadge(row.status, lang)} /> },
     {
       key: "price",
-      header: "价格",
+      header: tx("价格", "Prices"),
       wrap: true,
       cell: (row) => {
         const name = shortName(productName(row).text);
         const view =
           lostPrice(row)
-            ? { tone: "danger", icon: "alert-circle" as const, text: "已上架，但没有可用的价格", note: row.price_rule_count === 0 ? "客人现在询不到价" : `有 ${row.price_rule_count} 条，都停用、过期，或不在现在选的区域和车型组里` }
+            ? { tone: "danger", icon: "alert-circle" as const, text: tx("已上架，但没有可用的价格", "Listed, but no usable price"), note: row.price_rule_count === 0 ? tx("客人现在询不到价", "Customers can’t get a quote now") : tx(`有 ${row.price_rule_count} 条，都停用、过期，或不在现在选的区域和车型组里`, `${row.price_rule_count} prices, all disabled, expired, or outside the chosen areas and vehicle groups`) }
             : !row.has_active_price && row.price_rule_count === 0
-            ? { tone: "warning", icon: "alert-triangle" as const, text: "还没有设价格", note: null }
+            ? { tone: "warning", icon: "alert-triangle" as const, text: tx("还没有设价格", "No prices yet"), note: null }
             : !row.has_active_price
-              ? { tone: "plain", icon: "alert-triangle" as const, text: "没有可用的价格", note: `有 ${row.price_rule_count} 条，都停用或过期了` }
+              ? { tone: "plain", icon: "alert-triangle" as const, text: tx("没有可用的价格", "No usable price"), note: tx(`有 ${row.price_rule_count} 条，都停用或过期了`, `${row.price_rule_count} prices, all disabled or expired`) }
               : row.coverage.missing > 0
-                ? { tone: "warning", icon: "alert-triangle" as const, text: `${row.coverage.total} 个组合里 ${row.coverage.missing} 个没有价格`, note: null }
-                : { tone: "success", icon: "check" as const, text: `${row.active_price_rule_count} 条生效中的价格`, note: null };
+                ? { tone: "warning", icon: "alert-triangle" as const, text: tx(`${row.coverage.total} 个组合里 ${row.coverage.missing} 个没有价格`, `${row.coverage.missing} of ${row.coverage.total} combinations have no price`), note: null }
+                : { tone: "success", icon: "check" as const, text: tx(`${row.active_price_rule_count} 条生效中的价格`, `${row.active_price_rule_count} prices in effect`), note: null };
         return (
-          <Link className={`price-overview__price price-overview__price--${view.tone}`} to={pricePath(row.product_id)} aria-label={`${name} 的价格：${view.text}${view.note ? `，${view.note}` : ""}`}>
+          <Link className={`price-overview__price price-overview__price--${view.tone}`} to={pricePath(row.product_id)} aria-label={tx(`${name} 的价格：${view.text}${view.note ? `，${view.note}` : ""}`, `Prices of ${name}: ${view.text}${view.note ? `, ${view.note}` : ""}`)}>
             <Icon name={view.icon} />
             <span>
               {view.text}
@@ -171,38 +179,38 @@ export function PriceOverviewPage() {
     },
     {
       key: "stock",
-      header: "库存",
+      header: tx("库存", "Inventory"),
       wrap: true,
       cell: (row) =>
         row.no_inventory_ahead ? (
-          <Link className="price-overview__price price-overview__price--warning" to={inventoryPath(row.product_id)} aria-label={`${shortName(productName(row).text)} 的库存：限量，从今天起没有库存`}>
+          <Link className="price-overview__price price-overview__price--warning" to={inventoryPath(row.product_id)} aria-label={tx(`${shortName(productName(row).text)} 的库存：限量，从今天起没有库存`, `Inventory of ${shortName(productName(row).text)}: limited, none from today`)}>
             <Icon name="alert-triangle" />
-            <span>从今天起没有库存</span>
+            <span>{tx("从今天起没有库存", "No inventory from today")}</span>
           </Link>
         ) : (
-          INVENTORY_MODE_NAMES[row.inventory_mode]
+          inventoryModeName(row.inventory_mode, lang)
         ),
     },
-    { key: "adjust", header: "调价规则", cell: (row) => (row.enabled_adjust_rule_count === 0 ? "—" : <span className="price-overview__count">{`${row.enabled_adjust_rule_count} 条启用`}</span>) },
+    { key: "adjust", header: tx("调价规则", "Adjustment rules"), cell: (row) => (row.enabled_adjust_rule_count === 0 ? "—" : <span className="price-overview__count">{tx(`${row.enabled_adjust_rule_count} 条启用`, `${row.enabled_adjust_rule_count} enabled`)}</span>) },
     {
       key: "actions",
-      header: "操作",
+      header: tx("操作", "Actions"),
       cell: (row) => {
         const name = shortName(productName(row).text);
         return (
           <span className="table__actions">
-            <LinkButton variant="text" size="sm" to={pricePath(row.product_id)} aria-label={`${canManage ? "设价格" : "看价格"}：${name}`}>
-              {canManage ? "设价格" : "看价格"}
+            <LinkButton variant="text" size="sm" to={pricePath(row.product_id)} aria-label={tx(`${canManage ? "设价格" : "看价格"}：${name}`, `${canManage ? "Set prices" : "View prices"}: ${name}`)}>
+              {canManage ? tx("设价格", "Set prices") : tx("看价格", "View prices")}
             </LinkButton>
-            <Dropdown buttonClassName="button button--text button--sm" buttonContent="更多" label={`${name} 的更多操作`} align="end">
+            <Dropdown buttonClassName="button button--text button--sm" buttonContent={tx("更多", "More")} label={tx(`${name} 的更多操作`, `More actions for ${name}`)} align="end">
               <Link role="menuitem" className="menu-item" to={pricePath(row.product_id, "adjust")}>
-                <span className="menu-item__text">调价规则</span>
+                <span className="menu-item__text">{tx("调价规则", "Adjustment rules")}</span>
               </Link>
               <Link role="menuitem" className="menu-item" to={pricePath(row.product_id, "calendar")}>
-                <span className="menu-item__text">价格日历</span>
+                <span className="menu-item__text">{tx("价格日历", "Price calendar")}</span>
               </Link>
               <Link role="menuitem" className="menu-item" to={inventoryPath(row.product_id)}>
-                <span className="menu-item__text">库存</span>
+                <span className="menu-item__text">{tx("库存", "Inventory")}</span>
               </Link>
             </Dropdown>
           </span>
@@ -217,34 +225,34 @@ export function PriceOverviewPage() {
   const empty = onlyUnpriced && all.length > 0 ? (
     <StateBlock
       tone="neutral"
-      title="所有商品都设了价格"
+      title={tx("所有商品都设了价格", "Every product has prices")}
       action={
         <Button variant="secondary" onClick={() => setParam({ priced: null })}>
-          看全部商品
+          {tx("看全部商品", "View all products")}
         </Button>
       }
     />
   ) : filtered ? (
     <StateBlock
       tone="neutral"
-      title="没有符合条件的商品"
-      description="换个条件试试，或清空筛选。"
+      title={tx("没有符合条件的商品", "No matching products")}
+      description={tx("换个条件试试，或清空筛选。", "Try other filters, or clear them.")}
       action={
         <Button variant="secondary" onClick={clearFilters}>
-          清空筛选
+          {tx("清空筛选", "Clear filters")}
         </Button>
       }
     />
   ) : (
     <StateBlock
       tone="neutral"
-      title="先建商品，再设价格"
-      description="价格是按商品设的。你们还没有商品，请先建一个。"
+      title={tx("先建商品，再设价格", "Create a product first, then set prices")}
+      description={tx("价格是按商品设的。你们还没有商品，请先建一个。", "Prices are set per product. You have no products yet; create one first.")}
       {...(canManage
         ? {
             action: (
               <LinkButton variant="primary" to={PRODUCT_NEW_PATH}>
-                新建商品
+                {tx("新建商品", "New product")}
               </LinkButton>
             ),
           }
@@ -254,18 +262,18 @@ export function PriceOverviewPage() {
 
   return shell(
     <>
-      <FilterBar search={<SearchBox label="按标题或商品编号搜索" value={q} onSearch={(value) => setParam({ q: value })} />} paramNames={["category", "status"]} active={filtered} onClear={clearFilters}>
+      <FilterBar search={<SearchBox label={tx("按标题或商品编号搜索", "Search by title or product code")} value={q} onSearch={(value) => setParam({ q: value })} />} paramNames={["category", "status"]} active={filtered} onClear={clearFilters}>
         <Filters />
       </FilterBar>
       <label className="choice price-overview__only">
         <input type="checkbox" checked={unpricedOnly} onChange={(event) => setParam({ priced: event.target.checked ? "no" : null })} />
-        <span className="choice__text">只看还没有设价格的</span>
+        <span className="choice__text">{tx("只看还没有设价格的", "Only products without prices")}</span>
       </label>
       {lostOnly && (
         <p className="filter-chips">
-          <span className="filter-chip" title="已上架、没有可用的价格">
-            <span className="filter-chip__text">已上架、没有可用的价格</span>
-            <button type="button" className="filter-chip__remove" aria-label="去掉条件「已上架、没有可用的价格」" onClick={() => setParam({ priced: null })}>
+          <span className="filter-chip" title={tx("已上架、没有可用的价格", "Listed, no usable price")}>
+            <span className="filter-chip__text">{tx("已上架、没有可用的价格", "Listed, no usable price")}</span>
+            <button type="button" className="filter-chip__remove" aria-label={tx("去掉条件「已上架、没有可用的价格」", "Remove filter “Listed, no usable price”")} onClick={() => setParam({ priced: null })}>
               <Icon name="x" />
             </button>
           </span>
@@ -273,16 +281,16 @@ export function PriceOverviewPage() {
       )}
       {noStockOnly && (
         <p className="filter-chips">
-          <span className="filter-chip" title="已上架、从今天起没有库存">
-            <span className="filter-chip__text">已上架、从今天起没有库存</span>
-            <button type="button" className="filter-chip__remove" aria-label="去掉条件「已上架、从今天起没有库存」" onClick={() => setParam({ stock: null })}>
+          <span className="filter-chip" title={tx("已上架、从今天起没有库存", "Listed, no inventory from today")}>
+            <span className="filter-chip__text">{tx("已上架、从今天起没有库存", "Listed, no inventory from today")}</span>
+            <button type="button" className="filter-chip__remove" aria-label={tx("去掉条件「已上架、从今天起没有库存」", "Remove filter “Listed, no inventory from today”")} onClick={() => setParam({ stock: null })}>
               <Icon name="x" />
             </button>
           </span>
         </p>
       )}
       <div className="price-overview">
-        <DataTable label="各商品的价格情况" columns={columns} rows={rows} rowKey={(row) => row.product_id} state={tableState} refreshing={state.status === "loading" && state.data !== null} onRetry={loaded.reload} empty={empty} />
+        <DataTable label={tx("各商品的价格情况", "Prices by product")} columns={columns} rows={rows} rowKey={(row) => row.product_id} state={tableState} refreshing={state.status === "loading" && state.data !== null} onRetry={loaded.reload} empty={empty} />
       </div>
       <CursorPagination
         total={state.data ? matched.length : null}
@@ -293,7 +301,7 @@ export function PriceOverviewPage() {
         onPrevious={() => setParam({ page: page - 1 === 1 ? null : String(page - 1) })}
         onNext={() => setParam({ page: String(page + 1) })}
       />
-      {all.length >= OVERVIEW_LIMIT && <p className="page-intro">只列出最近改过的 1,000 个商品。</p>}
+      {all.length >= OVERVIEW_LIMIT && <p className="page-intro">{tx("只列出最近改过的 1,000 个商品。", "Only the 1,000 most recently changed products are listed.")}</p>}
       <Attributions sources={placeSources(false)} />
     </>,
   );

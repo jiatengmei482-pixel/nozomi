@@ -5,6 +5,7 @@
  * - 按计程价：「起步价 JPY 2,000 + 12 公里 × JPY 300 = JPY 5,600」+ 路线。
  * 金额都是结算价（规则 4：供应商只看结算价；运营的对外价另在「对外价」那一项）。钱已含在基础价里，这里是说明，不和总价做加减。
  */
+import { documentConsoleLang } from "./console-lang.ts";
 import type { PricingBasis } from "@nozomi/domain";
 import { kmText } from "./distance.ts";
 
@@ -28,6 +29,21 @@ export interface MileageFacts {
 /** 「计价方式」那一项的几行；一口价、没有计程明细时返回 null（不出现）。 */
 export function pricingBasisLines(basis: PricingBasis | null | undefined, mileage: MileageFacts | null | undefined): string[] | null {
   if (basis === undefined || basis === null || basis === "one_price") return null;
+  if (documentConsoleLang() === "en") {
+    // 供应商后台选 English 时（M13-14）
+    const name: Readonly<Record<string, string>> = { one_price_outside_km: "Fixed price + mileage outside the areas", distance_only: "Distance price (start price + per km)" };
+    const out = [name[basis] ?? basis];
+    if (mileage === null || mileage === undefined) return out;
+    const route = `Route about ${kmText(mileage.route_meters)} km (at quote)`;
+    if (basis === "one_price_outside_km") {
+      out.push(`${mileage.km} km outside the areas × ${mileage.per_km} = ${mileage.fee} (included in the base price)`);
+      out.push(`${route}${mileage.included_km > 0 ? `, minus the ${mileage.included_km} km included in the fixed price` : ""}; part of a km counts as 1 km`);
+    } else {
+      out.push(`Start price ${mileage.start_price} + ${mileage.km} km × ${mileage.per_km} = ${mileage.fee} (included in the base price)`);
+      out.push(`${route}; part of a km counts as 1 km`);
+    }
+    return out;
+  }
   const lines = [PRICING_BASIS_NAMES[basis]];
   if (mileage === null || mileage === undefined) return lines;
   const route = `路线约 ${kmText(mileage.route_meters)} 公里（报价时）`;

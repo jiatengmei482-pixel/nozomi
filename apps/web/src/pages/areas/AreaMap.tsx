@@ -69,6 +69,9 @@ type Drag =
   | { kind: "radius"; key: string };
 
 /** 铺满画布的 45° 斜线（间距 6px）。禁行区的斜纹 = 这组线裁剪到图形内部；线的颜色在样式文件里。 */
+
+/** 底图署名是服务器配置的文字（中文写法「© OpenStreetMap 贡献者」）；供应商后台选 English 时换成英文写法（M13-14）。 */
+const attributionText = (text: string, lang: string): string => (lang === "en" ? text.replace(/OpenStreetMap \S+$/u, "OpenStreetMap contributors") : text);
 export function hatchLines(width: number, height: number): string {
   const step = HATCH_SPACING * Math.SQRT2;
   const parts: string[] = [];
@@ -475,10 +478,10 @@ export function AreaMap({ tiles, shapes, selected, dispatch, readOnly, tool, new
           {tiles.attribution.map((entry) =>
             entry.href !== null ? (
               <a key={entry.text} className="link" href={entry.href} rel="noopener noreferrer">
-                {entry.text}
+                {attributionText(entry.text, lang)}
               </a>
             ) : (
-              <span key={entry.text}>{entry.text}</span>
+              <span key={entry.text}>{attributionText(entry.text, lang)}</span>
             ),
           )}
         </p>
